@@ -287,6 +287,9 @@ jobs:
       - name: Oxford comma report
         continue-on-error: true
         run: python3 scripts/check_oxford_comma.py
+      - name: Academic depth baseline is current
+        continue-on-error: true
+        run: python3 scripts/audit_depth.py --check
       - name: The published docs bundle matches its sources
         continue-on-error: true
         working-directory: web/next-app
