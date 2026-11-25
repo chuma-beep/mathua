@@ -1,0 +1,71 @@
+{
+  "concept_id": "topo.basics.continuous",
+  "domain": "topology",
+  "lesson": "authored/topo.basics.continuous.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Open Set Definition",
+      "note": "The preimage criterion is asserted with 'exactly when' and no proof, and X and Y were introduced as metric spaces. Continuity of maps between general topological spaces, which the concept title promises, is never defined."
+    },
+    {
+      "section": "## Equivalent Conditions",
+      "note": "'the classic theorems fall out cheaply' is the only support offered for composition, connected images, compact images and the extreme value theorem."
+    },
+    {
+      "section": "## Epsilon-Delta Definition",
+      "note": "The metric definition is correct and correctly quantified, including the pointwise and global distinction, but no example and no non-example follow."
+    },
+    {
+      "section": "KP: Equivalent Conditions",
+      "note": "The shard's subgoals ask for compact images with attained extrema, while the generated practice only counts continuous functions on R. Neither the open-set definition nor the topological theorems are exercised."
+    }
+  ],
+  "deficiencies": [
+    "No proof that the preimage characterisation is equivalent to epsilon-delta, which is the entire content of the second section.",
+    "No proof of any of the four theorems, although they are the reason the definition is useful.",
+    "No examples: no discrete space, no indiscrete space, no continuity of a specific map between named spaces.",
+    "No counterexample, such as a continuous bijection whose inverse is not continuous.",
+    "The practice is calculus-level continuity of formulas on R, which does not test the topological definition at all."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Equivalent Conditions",
+      "issue": "'the classic theorems fall out cheaply' is an unsupported claim about proof difficulty where the band requires proof. The four results are stated without hypotheses (for example that the target of the compact-image theorem is Hausdorff if closedness is to follow) and without argument."
+    },
+    {
+      "section": "## Open Set Definition",
+      "issue": "The section claims a 'purely set-theoretic reformulation' but keeps f: X to Y between metric spaces. As written the open-set definition is not a definition for topological spaces, so the concept's stated subject is missing."
+    },
+    {
+      "section": "## Equivalent Conditions",
+      "issue": "The extreme-value statement is correct for a continuous real-valued function on a compact domain, but the lesson does not say that the codomain must be R with its usual topology, which is what makes boundedness and attainment meaningful."
+    }
+  ],
+  "remediation": [
+    "Prove the equivalence of the epsilon-delta and preimage definitions for metric spaces in both directions.",
+    "Restate the open-set definition for arbitrary topological spaces and give the subspace and product examples.",
+    "Prove that continuous images of compact and connected sets are compact and connected.",
+    "Add a counterexample and retarget the practice family to open-set and preimage questions."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

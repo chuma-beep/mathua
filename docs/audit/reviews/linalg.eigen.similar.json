@@ -1,0 +1,59 @@
+{
+  "concept_id": "linalg.eigen.similar",
+  "domain": "linear_algebra",
+  "lesson": "teaching/linalg.eigen.similar.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "thin",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The similarity relation",
+      "note": "Defines B = P⁻¹AP but writes it 'B = P inverse A P', and the section closes with the same filler sentence that appears verbatim in the other two: 'This section develops the idea and connects it to the surrounding linear algebra.'"
+    },
+    {
+      "section": "## Invariants under similarity",
+      "note": "Eigenvalues, trace, determinant and characteristic polynomial are asserted invariant with no derivation; one line of det(P⁻¹AP) = det A · det(P)⁻¹ det(P) would carry the section."
+    },
+    {
+      "section": "## Diagonalisation as similarity",
+      "note": "'A matrix is diagonalisable exactly when it has enough independent eigenvectors to form a basis', with no 2×2 example and no defective matrix such as [[1,1],[0,1]]."
+    },
+    {
+      "section": "KP: The similarity relation",
+      "note": "The three subgoals repeat the prose bullets ('Write the similarity equation'), and the ordinal-1 practice asks 'A has trace X ... what is the trace of A?', which is answerable without using similarity at all."
+    }
+  ],
+  "deficiencies": [
+    "Three copies of a filler sentence promise a connection the lesson never makes.",
+    "Each section ends with a bullet list that restates its own subgoals instead of content.",
+    "No worked example and no counterexample, so 'diagonalisable' is never distinguished from 'has real eigenvalues'.",
+    "The ordinal-1 practice question is tautological; the ordinal-2 and ordinal-3 questions are covered.",
+    "The invariant list uses a serial comma ('eigenvalues, trace, determinant, and characteristic polynomial'), against the repository style rule for authored copy."
+  ],
+  "mathematical_issues": [
+    "Section '## Invariants under similarity': the four invariants are asserted in a single sentence with no argument. det(P⁻¹AP) = det A and tr(P⁻¹AP) = tr A are one-line computations and their absence leaves the section's central claim unsupported."
+  ],
+  "remediation": [
+    "Replace each filler sentence with a real link (to change of basis, to the characteristic polynomial, to the Jordan form).",
+    "Prove det(P⁻¹AP) = det A and tr(P⁻¹AP) = tr A, then add a 2×2 diagonalisation.",
+    "Rewrite the ordinal-1 practice so the learner must use an invariant rather than read it off the question."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

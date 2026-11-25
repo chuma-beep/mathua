@@ -1,0 +1,63 @@
+{
+  "concept_id": "ml.causal.did",
+  "domain": "machine_learning",
+  "lesson": "authored/ml.causal.did.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The estimator",
+      "note": "The method is defined by its estimator; no causal parameter or two-way fixed-effects model is stated."
+    },
+    {
+      "section": "## The table",
+      "note": "\"signs plus, minus, minus, plus\" does not say which cell gets which sign."
+    },
+    {
+      "section": "## The assumption",
+      "note": "\"not testable from the post period alone\" implies pre-period testability, which is not what parallel trends provides."
+    },
+    {
+      "section": "## The table",
+      "note": "No four cell means are filled in, although practice asks the learner to fill them."
+    },
+    {
+      "section": "KP: The table",
+      "note": "The shard asks to apply the signs, but the lesson never maps signs to cells."
+    }
+  ],
+  "deficiencies": [
+    "No estimand, model or notation.",
+    "No numeric two-by-two table.",
+    "No derivation that double differencing removes a group fixed effect.",
+    "No statement of no-anticipation and common-shock assumptions."
+  ],
+  "mathematical_issues": [
+    "## The table: \"The estimate combines them with signs plus, minus, minus, plus\" is ambiguous because the cell order is never fixed, and the formula depends on that order.",
+    "## The assumption: \"That assumption is not testable from the post period alone\" suggests testability from the pre-period; parallel trends is not testable, and pre-trends can only falsify it."
+  ],
+  "remediation": [
+    "Write the ATT as an expectation of the treated change against its counterfactual and label rows and columns of the two-by-two table.",
+    "Derive the estimate as the treated change minus the control change from the parallel-trends counterfactual.",
+    "Replace the testability sentence with \"not testable; pre-trends are a falsification check\"."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

@@ -1,0 +1,57 @@
+{
+  "concept_id": "nt.add.cauchy_davenport",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.cauchy_davenport.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "thin",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The statement",
+      "note": "The statement is correct and complete in words: for nonempty A and B in Z/pZ, the sumset has at least min(p, |A| + |B| - 1) elements."
+    },
+    {
+      "section": "## Sharpness",
+      "note": "'When the two sets are the same interval, the sumset is the doubled interval and the bound is exact' is right, but no numeric interval is computed and no set is written."
+    },
+    {
+      "section": "## The cap",
+      "note": "The cap is explained correctly: when the sizes sum past p the sumset is the whole field, which is why the minimum appears."
+    },
+    {
+      "section": "# The Cauchy-Davenport theorem",
+      "note": "No proof, no history, and no statement that primality is essential. The result fails in Z/6 with A = {0,2,4} and B = {1,3,5}, where the sumset has 3 elements and the bound would be 5."
+    }
+  ],
+  "deficiencies": [
+    "No proof. Cauchy-Davenport has short proofs by induction and by the polynomial method, and neither is sketched.",
+    "No worked sumset in a concrete Z/pZ, although the practice is exactly the min(p, a+b-1) computation.",
+    "No counterexample for composite modulus, so the reader never sees what prime buys.",
+    "No notation |A|, A+B, so the statement never becomes a formula."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Write the statement in symbols and define the sumset.",
+    "Add a small Z/7 example with A = {0,1,2} and B = {0,3}, computing the sumset explicitly.",
+    "Add the Z/6 counterexample to show that primality is not decoration.",
+    "Sketch the induction proof, or at least the polynomial-method idea, and add Vosper as the stability converse."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

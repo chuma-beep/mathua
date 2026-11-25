@@ -1,0 +1,59 @@
+{
+  "concept_id": "ode.adv.systems",
+  "domain": "differential_equations",
+  "lesson": "teaching/ode.systems.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Homogeneous Systems ($\\mathbf{f} = 0$)",
+      "note": "Case 2 says 'The real solution uses e^{at}(cos bt + i sin bt)'. That expression is still complex, and it omits the eigenvector, so the real-valued solution is never formed."
+    },
+    {
+      "section": "## Homogeneous Systems ($\\mathbf{f} = 0$)",
+      "note": "Case 3 is 'Need generalized eigenvectors for a second independent solution'. There is no formula, no example of a defective matrix and no statement of when a repeated eigenvalue still gives two eigenvectors."
+    },
+    {
+      "section": "## Nonhomogeneous Systems",
+      "note": "The variation-of-parameters formula is correct for t₀ = 0, but x(0) = x₀ is never stated, so the term X(t)X⁻¹(0)x₀ has no defined x₀."
+    },
+    {
+      "section": "KP: Complex and repeated eigenvalues",
+      "note": "The shard's section field points at 'Nonhomogeneous Systems', so the third KP resolves to the wrong heading. Its subgoals (split a + bi, build generalized eigenvectors) are taught, badly, under a different heading."
+    }
+  ],
+  "deficiencies": [
+    "Only the distinct-real case has a complete worked example; two of the three cases are one line each.",
+    "No phase portrait or stability discussion, so eigenvalues are computed and never interpreted.",
+    "Trace and determinant are what the generated practice asks for; the lesson computes det(A − λI) but never names the trace.",
+    "The third KP points at the wrong section heading."
+  ],
+  "mathematical_issues": [
+    "Section '## Homogeneous Systems': the 'real solution' for complex eigenvalues is given as e^{at}(cos bt + i sin bt), which is complex, not real, and drops the eigenvector. The real form needs the real and imaginary parts of v e^{(a+bi)t}.",
+    "Section '## Nonhomogeneous Systems': the formula silently assumes the initial condition x(0) = x₀ and a fundamental matrix normalised at 0; neither assumption is stated."
+  ],
+  "remediation": [
+    "Derive the real solution for λ = a ± bi from the complex eigenvector and show one example.",
+    "State and apply the repeated-eigenvalue solution x = e^{λt}(v + tw) with (A − λI)w = v.",
+    "Correct the third KP section field and add a worked nonhomogeneous example with an explicit x₀."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

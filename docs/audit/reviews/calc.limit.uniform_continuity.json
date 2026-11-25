@@ -1,0 +1,76 @@
+{
+  "concept_id": "calc.limit.uniform_continuity",
+  "domain": "real_analysis",
+  "lesson": "algebrica/functions/uniform-continuity.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "adequate",
+    "theorems": "adequate",
+    "proofs": "missing",
+    "counterexamples": "adequate",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## Introduction",
+      "note": "'Continuous functions can be extended from dense subsets to their closures' is false as stated. The extension theorem needs uniform continuity, which is exactly the distinction the lesson is about."
+    },
+    {
+      "section": "## Example 1",
+      "note": "The paragraph announces the [a,b] case and then proves non-uniform continuity on R with x_n = n + 1/n. Those sequences are unbounded and do not support the claim they are attached to, so the contrast between R and [a,b] is asserted rather than shown."
+    },
+    {
+      "section": "## Heine–Cantor Theorem",
+      "note": "The theorem is stated correctly for compact K and for [a,b], and no proof follows. The sequential characterisation is likewise stated and not proved."
+    },
+    {
+      "section": "## Lipschitz Continuity",
+      "note": "'there exists a constant L > 0' excludes constant functions, which are Lipschitz with L = 0."
+    },
+    {
+      "section": "## Example 2",
+      "note": "The sin x example is fully worked and correctly shows that compactness is sufficient but not necessary, which is the strongest pedagogy in the batch."
+    }
+  ],
+  "deficiencies": [
+    "No proof of the Heine–Cantor theorem, the central result of the lesson.",
+    "No proof of the equivalence between the epsilon-delta and sequential characterisations.",
+    "The text asserts that uniform continuity does not imply Lipschitz continuity but gives no example. The square root on [0,1] would settle it in two lines.",
+    "The KP Introduction promises 1/x on (0,1) as a non-uniform case and the lesson never mentions it.",
+    "The KP Heine–Cantor subgoal 'Apply to x^2 on [0,1]' is not worked, although Example 1 only says the restriction holds."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Introduction",
+      "issue": "The extension claim is wrong for continuous functions. A continuous function on a dense subset need not extend continuously to the closure; uniform continuity is the hypothesis that makes the extension exist and unique."
+    },
+    {
+      "section": "## Example 1",
+      "issue": "The logical attachment is broken. 'This can be made precise using the sequential characterization' follows the claim about [a,b], but the sequences x_n = n + 1/n and y_n = n are unbounded and establish the failure on R, not the result on [a,b]."
+    },
+    {
+      "section": "## Lipschitz Continuity",
+      "issue": "The definition requires L > 0. The standard definition allows L greater than or equal to 0, and L > 0 excludes every constant function, so the stated definition is not the usual one."
+    }
+  ],
+  "remediation": [
+    "Add the standard open-cover or bisection proof of Heine–Cantor in a compact section.",
+    "Prove the sequential characterisation in both directions.",
+    "Add sqrt(x) on [0,1] as the uniformly continuous function that is not Lipschitz, with the derivative blow-up shown.",
+    "Work x^2 on [0,1] with an explicit delta and add 1/x on (0,1) as the promised non-uniform case.",
+    "Correct the dense-subset sentence to say uniformly continuous."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

@@ -1,0 +1,66 @@
+{
+  "concept_id": "optim.augmented_lagrangian",
+  "domain": "optimization",
+  "lesson": "authored/optim.augmented_lagrangian.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Updating a multiplier",
+      "note": "The update is given in prose ('adding the weight times the constraint value') and is correct for an equality constraint, but the lesson never says the constraint is h(x) = 0 or treats inequalities by projection."
+    },
+    {
+      "section": "## Evaluating the augmented objective",
+      "note": "The formula f + lambda h + (rho/2) h^2 is described word by word and never written. The practice asks for exactly this evaluation."
+    },
+    {
+      "section": "## Testing a convergence step",
+      "note": "The lede says every outer iteration updates the multiplier and the penalty weight, which contradicts 'The weight is increased only when the violation fails to fall fast enough'."
+    },
+    {
+      "section": "KP: Test convergence",
+      "note": "The third shard points at section 'Evaluating the augmented objective' instead of 'Testing a convergence step', so its subgoals are attached to the wrong text."
+    }
+  ],
+  "deficiencies": [
+    "No constrained problem statement and no formula for the augmented Lagrangian.",
+    "No numeric iteration, although the practice is a numeric substitution into the two formulas.",
+    "The third KP section pointer is wrong, so the convergence shard has no section that supports it.",
+    "No derivation of why the multiplier term removes the need to send rho to infinity."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Updating a multiplier",
+      "issue": "The update lambda <- lambda + rho h(x) is stated for a general constraint. For an inequality constraint the multiplier update requires a projection onto the nonnegative orthant, and the lesson neither states the projection nor restricts itself to equality constraints."
+    },
+    {
+      "section": "# Augmented Lagrangian",
+      "issue": "'Each outer iteration updates the multiplier and the penalty weight' contradicts the later rule that the weight increases only on insufficient decrease of the violation. One of the two statements is wrong."
+    }
+  ],
+  "remediation": [
+    "Write min f(x) subject to h(x) = 0, then L_rho = f + lambda^T h + (rho/2)||h||^2.",
+    "Work one numeric step: given x, lambda, rho and h, compute the new multiplier and the objective.",
+    "Point the third KP at 'Testing a convergence step' and give the violation and multiplier-change tests in symbols.",
+    "Add a two-line explanation of why the multiplier term lets rho stay finite."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

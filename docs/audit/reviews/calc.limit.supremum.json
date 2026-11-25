@@ -1,0 +1,59 @@
+{
+  "concept_id": "calc.limit.supremum",
+  "domain": "real_analysis",
+  "lesson": "algebrica/sets-and-numbers/supremum-and-infimum.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "strong",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "adequate",
+    "proofs": "thin",
+    "counterexamples": "adequate",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## The completeness axiom",
+      "note": "States the least-upper-bound property correctly and explains why the order of R differs from the order of Q."
+    },
+    {
+      "section": "## Supremum",
+      "note": "Gives the epsilon-characterisation and uniqueness in one line but does not prove the equivalence with the sequence characterisation."
+    },
+    {
+      "section": "## Supremum and maximum, infimum and minimum",
+      "note": "Uses (0,1) and [0,1] well but never computes a nontrivial supremum."
+    },
+    {
+      "section": "## The approximation property",
+      "note": "Explains the epsilon-characterisation as a proof tool, the strongest section of the lesson."
+    }
+  ],
+  "deficiencies": [
+    "The discussion of Q misstates what happens there: the set has no least upper bound in Q.",
+    "No proof of the equivalence between the epsilon-characterisation and the sequence characterisation.",
+    "No worked nontrivial supremum, so the epsilon argument is illustrated only on intervals.",
+    "No reasoning exercises, although the concept is in the proof band."
+  ],
+  "mathematical_issues": [
+    "In Q the set {q : q^2 < 2} has no least upper bound, because Q is not complete. The lesson says 'the supremum exists, but it does not belong to the space', which confuses the supremum in R with a supremum in Q. Section: ## Supremum."
+  ],
+  "remediation": [
+    "Correct the Q passage: the set is bounded above in Q but has no supremum in Q, and its supremum in R is sqrt(2).",
+    "Prove the epsilon-characterisation and the sequence characterisation equivalence.",
+    "Add a nontrivial supremum such as {1 - 1/n} and a function example.",
+    "Add proof-style exercises that ask for the epsilon argument."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

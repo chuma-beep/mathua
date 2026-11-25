@@ -1,0 +1,63 @@
+{
+  "concept_id": "ra.deriv.cantor_function",
+  "domain": "real_analysis",
+  "lesson": "authored/ra.deriv.cantor_function.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "thin",
+    "proofs": "thin",
+    "counterexamples": "missing",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The staircase construction",
+      "note": "The values at one third and one ninth make the construction concrete."
+    },
+    {
+      "section": "## Flat intervals",
+      "note": "\"Those intervals have total length 1\" correctly identifies the full-measure flat set."
+    },
+    {
+      "section": "## A singular function",
+      "note": "The identity C(1)-C(0)=1 with vanishing derivative integral is the non-absolute-continuity witness, but the theorem linking the two is not stated."
+    },
+    {
+      "section": "## A singular function",
+      "note": "\"It also maps the Cantor set onto [0,1], so it is not injective\" draws an invalid implication."
+    },
+    {
+      "section": "KP: A singular function",
+      "note": "The shard asks to show non-absolute-continuity and the relation to the Cantor measure; neither is shown."
+    }
+  ],
+  "deficiencies": [
+    "No proof of continuity or of non-absolute-continuity.",
+    "No theorem statement for the fundamental theorem of calculus for absolutely continuous functions.",
+    "No ternary expansion or explicit formula, although practice needs one.",
+    "The Cantor measure is named in the shard but absent from the lesson."
+  ],
+  "mathematical_issues": [
+    "## A singular function: \"It also maps the Cantor set onto [0,1], so it is not injective\" is not a valid inference; a surjection from an uncountable set need not identify two points. Non-injectivity follows from constancy on the removed intervals, or from an explicit pair.",
+    "## A singular function: \"A singular function is continuous and nondecreasing. Its derivative is zero almost everywhere\" presents sufficient properties as a definition; a singular function need not be monotone."
+  ],
+  "remediation": [
+    "Prove continuity as the uniform limit of the staircase approximations.",
+    "Prove non-absolute-continuity: if the function were absolutely continuous, the integral of its derivative would equal the total rise of one, contradicting the zero integral.",
+    "Give the ternary expansion formula and use it to compute the values at one third and one quarter."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

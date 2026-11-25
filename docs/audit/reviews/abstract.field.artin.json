@@ -1,0 +1,60 @@
+{
+  "concept_id": "abstract.field.artin",
+  "domain": "abstract_algebra",
+  "lesson": "authored/abstract.field.artin.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "missing",
+    "notation": "thin",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "adequate",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Statement",
+      "note": "States 'If G is a finite group of automorphisms of a field E' but never defines the fixed field E^G, the automorphism group or a Galois extension."
+    },
+    {
+      "section": "## Degree",
+      "note": "Asserts that '[E:E^G] equals the order of G' with no argument and no worked instance."
+    },
+    {
+      "section": "## Converse",
+      "note": "One sentence, 'Every finite Galois extension arises this way', with no proof and no reference."
+    },
+    {
+      "section": "KP: Statement",
+      "note": "The subgoals 'Take the fixed field, Check the group, Apply the theorem' have no worked instance anywhere in the lesson."
+    }
+  ],
+  "deficiencies": [
+    "No definition of fixed field, automorphism group or Galois extension, so every term in the theorem is assumed.",
+    "No proof or proof sketch of either the degree statement or the converse.",
+    "No worked instance of the construction, although the KP subgoals ask for one.",
+    "The closing paragraph prescribes numeric practice for a structural theorem and gives no numeric instance.",
+    "No counterexample showing why the group must be finite."
+  ],
+  "mathematical_issues": [
+    "The closing claim that Artin's theorem builds a Galois extension from 'any finite group action' omits faithfulness. A non-faithful action gives E/E^G with group G/ker(G), not G. Section: ## Converse."
+  ],
+  "remediation": [
+    "Define E^G, Aut(E) and a Galois extension before the statement.",
+    "Add a proof sketch of [E:E^G] = |G| via linear independence of characters.",
+    "Work one example, for instance a two-element group acting on C(x) by x -> -x.",
+    "Add a counterexample with an infinite automorphism group."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

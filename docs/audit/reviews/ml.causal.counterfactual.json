@@ -1,0 +1,55 @@
+{
+  "concept_id": "ml.causal.counterfactual",
+  "domain": "machine_learning",
+  "lesson": "authored/ml.causal.counterfactual.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Potential outcomes",
+      "note": "Describes the two potential outcomes in words but never introduces Y(1), Y(0) or the observed Y = A Y(1) + (1-A) Y(0)."
+    },
+    {
+      "section": "## The individual effect",
+      "note": "Says the effect 'is never observed directly' and stops; there is no identification argument."
+    },
+    {
+      "section": "## Assumptions",
+      "note": "Names SUTVA and consistency but omits exchangeability/randomization and positivity."
+    }
+  ],
+  "deficiencies": [
+    "No potential-outcomes notation.",
+    "No worked unit or pair of units, so the arithmetic of the individual effect is never shown.",
+    "No derivation of when an average effect is identified.",
+    "No exercise and no discussion of interference or treatment-version violations."
+  ],
+  "mathematical_issues": [
+    "The lesson lists SUTVA and consistency but omits exchangeability/randomization and positivity, the assumptions needed to identify an average effect from observed data. Section: ## Assumptions."
+  ],
+  "remediation": [
+    "Introduce Y(1), Y(0) and Y = A Y(1) + (1-A) Y(0).",
+    "Show the fundamental problem on a two-unit table.",
+    "Derive the difference in means under randomization.",
+    "State SUTVA, consistency, positivity and exchangeability separately."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

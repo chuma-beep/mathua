@@ -1,0 +1,70 @@
+{
+  "concept_id": "optim.adadelta",
+  "domain": "optimization",
+  "lesson": "authored/optim.adadelta.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The step",
+      "note": "'The step is the ratio of the step average to the gradient average' omits multiplication by the current gradient, so the update has no direction. No symbol or equation appears anywhere."
+    },
+    {
+      "section": "## Running averages",
+      "note": "The decayed averages and the decay rho are described but never written, and no numeric value of rho or of the stability constant epsilon is given."
+    },
+    {
+      "section": "## Behaviour",
+      "note": "'Once the gradient average stabilises, the ratio reflects the curvature seen so far' is unsupported: Adadelta uses first-order gradient magnitudes only and carries no curvature information."
+    },
+    {
+      "section": "# The Adadelta method",
+      "note": "No worked step, and the practice family (decay one half, root mean square of two equal squares) is never modelled in the lesson."
+    }
+  ],
+  "deficiencies": [
+    "The update rule is never written, so the concept's definition is missing in substance.",
+    "No worked numerical step, although the practice performs exactly that arithmetic.",
+    "No derivation of the units argument, which is the one genuinely interesting idea in the method.",
+    "No comparison with Adagrad, RMSProp or Adam, although Adagrad is the prerequisite."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## The step",
+      "issue": "The update is incomplete. Adadelta computes delta x_t = -(RMS[delta x]_{t-1} / RMS[g]_t) g_t. The lesson describes the ratio only and never multiplies by the gradient, so the stated 'step' is a scalar with no direction."
+    },
+    {
+      "section": "## Behaviour",
+      "issue": "The claim that the ratio 'reflects the curvature seen so far' is wrong. The running root mean square of past gradients measures gradient magnitude history, not second-order curvature."
+    },
+    {
+      "section": "# The Adadelta method",
+      "issue": "'removes the need for a global learning rate' overstates the paper's claim. A decay rate rho and a stability constant epsilon remain, and epsilon materially changes the early steps."
+    }
+  ],
+  "remediation": [
+    "Write the two running averages with rho and the update with the gradient and epsilon.",
+    "Work three steps on a one-dimensional quadratic with exact numbers.",
+    "Derive the units argument from the ratio of two root mean squares.",
+    "Add the Adagrad and RMSProp comparison, and show what changes in each update."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

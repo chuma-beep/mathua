@@ -1,0 +1,60 @@
+{
+  "concept_id": "nt.add.circle_method",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.circle_method.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The integral",
+      "note": "\"the integral of a product of exponential sums\" never states the exponential sum, the integral or the count it recovers."
+    },
+    {
+      "section": "## The integral",
+      "note": "\"The integrand is periodic, so the integral can be split into arcs\" gives periodicity as the reason for a split that needs none."
+    },
+    {
+      "section": "## Major and minor arcs",
+      "note": "Major and minor are distinguished only qualitatively; no arc, width or error term is specified."
+    },
+    {
+      "section": "## The singular series",
+      "note": "The local factor is named but never evaluated."
+    },
+    {
+      "section": "KP: Major and minor arcs",
+      "note": "Practice asks for Euler totient counts and Farey sequence lengths, which the lesson never defines."
+    }
+  ],
+  "deficiencies": [
+    "No worked representation count, not even Waring's problem for a small exponent.",
+    "No notation for the exponential sum, the generating function or the integral.",
+    "No singular-series local factor computation.",
+    "Practice tests totient and Farey counting rather than the method."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Write the exponential sum and the integral that returns the representation count.",
+    "Work the major arc at a rational with small denominator and show the local factor.",
+    "Replace the Farey and totient practice with a problem that reads a major-arc contribution."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

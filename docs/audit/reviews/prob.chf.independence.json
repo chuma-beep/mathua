@@ -1,0 +1,55 @@
+{
+  "concept_id": "prob.chf.independence",
+  "domain": "probability_theory",
+  "lesson": "teaching/prob.chf.independence.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "adequate",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## The product rule",
+      "note": "Derives the factorisation in words but never writes phi_X(t) = E[e^{itX}] or the product formula in symbols."
+    },
+    {
+      "section": "## Convolution becomes multiplication",
+      "note": "Explains the convolution-to-product idea but gives no example such as a sum of independent normals."
+    },
+    {
+      "section": "## Without independence",
+      "note": "Says the joint transform is 'evaluated along the diagonal', which computes the sum but does not test dependence."
+    }
+  ],
+  "deficiencies": [
+    "No notation for the characteristic function or for the joint transform.",
+    "No worked sum, so the product rule is never applied.",
+    "No exercise.",
+    "The diagonal remark blurs computing the sum with testing independence."
+  ],
+  "mathematical_issues": [
+    "Evaluating the joint characteristic function on the diagonal gives the transform of the sum, but it cannot detect dependence. The factorisation criterion needs phi(s,t) = phi(s,0) phi(0,t) for all s and t, which the lesson does not state. Section: ## Without independence."
+  ],
+  "remediation": [
+    "Define the characteristic function and write the product rule with symbols.",
+    "Prove the rule from independence in three displayed steps.",
+    "Work the sum of two independent normal or Poisson variables.",
+    "State the full factorisation criterion and distinguish it from the diagonal evaluation."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

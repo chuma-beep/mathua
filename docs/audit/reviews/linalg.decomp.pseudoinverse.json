@@ -1,0 +1,56 @@
+{
+  "concept_id": "linalg.decomp.pseudoinverse",
+  "domain": "linear_algebra",
+  "lesson": "authored/linalg.decomp.pseudoinverse.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "missing",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Diagonal pseudoinverse",
+      "note": "The rule is stated exactly ('the reciprocal of each nonzero diagonal entry and zero elsewhere'), but no numeric D is inverted and the Penrose conditions that define the object are never given, so the diagonal case is the whole definition offered."
+    },
+    {
+      "section": "## The product D D plus",
+      "note": "'The trace therefore counts the nonzero diagonal entries. It equals the rank.' This is true for diagonal D and is asserted as if general; the Moore-Penrose identities that make it general are absent."
+    },
+    {
+      "section": "## Rank",
+      "note": "'The pseudoinverse has the same rank' is argued only for diagonal matrices, with no rank-deficient non-diagonal example."
+    },
+    {
+      "section": "KP: Diagonal pseudoinverse",
+      "note": "The generated practice asks for one diagonal entry of D⁺, which the section states exactly; this is the best-aligned practice in the batch, and it is answered by the stated rule alone."
+    }
+  ],
+  "deficiencies": [
+    "No definition through the four Penrose equations or through A = UΣV*, so 'Moore-Penrose' in the title is unsupported.",
+    "No notation: the pseudoinverse is written 'D plus' throughout.",
+    "No least-squares or projection interpretation, which is the reason the object exists.",
+    "No worked numeric diagonal example, although the practice is exactly that."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "State the four Penrose conditions and show that they have a unique solution.",
+    "Write D = diag(2,0,3) and compute D⁺, D D⁺ and D⁺D.",
+    "Add A = UΣV* and A⁺ = VΣ⁺U*, with one 2×1 example."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "medium"
+}

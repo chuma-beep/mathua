@@ -1,0 +1,63 @@
+{
+  "concept_id": "linalg.decomp.cholesky",
+  "domain": "linear_algebra",
+  "lesson": "authored/linalg.decomp.cholesky.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The Cholesky factor",
+      "note": "\"writes a positive-definite matrix as L times L transpose\" omits symmetry and the positive diagonal that make L unique."
+    },
+    {
+      "section": "## Reading the factor",
+      "note": "The formulas are given in words (\"the (2,1) entry divided by the first diagonal entry\"), with no matrix displayed."
+    },
+    {
+      "section": "## The Cholesky factor",
+      "note": "The 2x2 entry relations p squared, p q and q squared plus r squared are derived but no numeric matrix is factored."
+    },
+    {
+      "section": "## Determinant",
+      "note": "The determinant identity is stated and the positive determinant follows, but no example confirms it."
+    },
+    {
+      "section": "KP: The Cholesky factor",
+      "note": "Practice asks for p, q and the determinant, exactly the three quantities the lesson's formulas cover."
+    }
+  ],
+  "deficiencies": [
+    "No numeric 2x2 example, although practice is entirely numeric.",
+    "No matrix notation for A, L or L transpose.",
+    "No statement of existence and uniqueness, or of the positive-diagonal convention.",
+    "No counterexample for an indefinite or non-symmetric matrix."
+  ],
+  "mathematical_issues": [
+    "## The Cholesky factor: the factorisation is asserted for \"a positive-definite matrix\" without requiring symmetry, or Hermitian in the complex case; for a non-symmetric matrix with x transpose A x positive no such L need exist.",
+    "## Reading the factor: positivity of the diagonal is stated only after the factor is introduced, so uniqueness of L is never established."
+  ],
+  "remediation": [
+    "State that a symmetric positive-definite A has a unique lower-triangular L with positive diagonal and A = L L transpose.",
+    "Work A = [[4,2],[2,5]] to p=2, q=1, r=2 and check the determinant.",
+    "Add the indefinite counterexample [[1,0],[0,-1]], where the real square root fails."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

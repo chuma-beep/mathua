@@ -1,0 +1,59 @@
+{
+  "concept_id": "ml.causal.backdoor",
+  "domain": "machine_learning",
+  "lesson": "authored/ml.causal.backdoor.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Blocking",
+      "note": "'Conditioning on a non-collider on the path blocks it.' The rule is stated as the whole blocking condition, so the case the criterion exists to handle, a path with a collider that is already blocked and is opened by conditioning on the collider or its descendant, is never mentioned."
+    },
+    {
+      "section": "## Descendants",
+      "note": "'A descendant of the treatment carries part of the effect. Conditioning on it removes part of the effect as well as the confounding.' This is not the criterion's reason: descendants are excluded because adjusting for them induces over-adjustment bias."
+    },
+    {
+      "section": "## Minimal sets",
+      "note": "Minimality is defined in one sentence, with no graph, no adjustment set and no worked check that removing a member reopens a path."
+    },
+    {
+      "section": "KP: Blocking",
+      "note": "The generated questions ask only how many paths a set must block, so the collider distinction and the descendant rule are never tested."
+    }
+  ],
+  "deficiencies": [
+    "No DAG is drawn, so every statement stays at the level of path names.",
+    "d-separation is used but never defined, and the backdoor path itself is described only as starting with an arrow into the treatment.",
+    "No example of a valid set, a minimal set and an invalid set on one graph.",
+    "The closing boilerplate about 'smaller numbers' and 'the sign of every term' has nothing to do with causal graphs."
+  ],
+  "mathematical_issues": [
+    "Section '## Blocking': the blocking rule is incomplete in a way that changes the answer. A path with an unconditioned collider is already blocked, and conditioning on the collider or one of its descendants opens it; the lesson gives only the non-collider half.",
+    "Section '## Descendants': 'Conditioning on it removes part of the effect as well as the confounding' gives only one side of the story. It omits that conditioning on a descendant can open a collider path and induce bias, which is why the criterion excludes descendants outright rather than only netting off part of the effect."
+  ],
+  "remediation": [
+    "Draw one five-node graph with a confounder, a mediator and a collider, and classify every path.",
+    "State d-separation, then derive the adjustment formula under the criterion.",
+    "Replace the number-of-paths practice with a question that asks which of three candidate sets is valid."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

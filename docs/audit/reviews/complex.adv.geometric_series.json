@@ -1,0 +1,65 @@
+{
+  "concept_id": "complex.adv.geometric_series",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.geometric_series.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "adequate",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "adequate",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Convergence by modulus",
+      "note": "'The partial sums are (1 - r^(n+1))/(1 - r), and r^(n+1) tends to 0 exactly when |r| < 1' is the derivation, and it is carried out rather than quoted."
+    },
+    {
+      "section": "## The sum formula",
+      "note": "The r = i/2 instance is worked for the sum and then for the rectangular form, so the generated family with ratio i/k is directly prepared."
+    },
+    {
+      "section": "## Dividing by a conjugate",
+      "note": "'The denominator is the squared modulus of 1-r, which is never zero when |r| < 1' closes the exactness argument and explains why the practice answers are rational."
+    },
+    {
+      "section": "## The sum formula",
+      "note": "Only the series starting at 1 is treated. The general first term a and the starting index are never written, so a series such as sum a r^k is outside the lesson."
+    }
+  ],
+  "deficiencies": [
+    "No statement that the series diverges for |r| greater than or equal to 1, although the convergence claim is biconditional in the first sentence.",
+    "No general first term or starting index, which the practice family does not need but the next concept will.",
+    "No connection to roots of unity, to De Moivre or to 1/(1-z) as an analytic function, so the result stays a computation."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## The sum formula",
+      "issue": "'it is the analytic continuation of the polynomial identity' is imprecise. The finite identity is an identity of rational functions, and what continues past the disc is the function 1/(1-r), not the series, which diverges outside |r| < 1. The sentence invites the reader to think the series itself continues."
+    },
+    {
+      "section": "## The sum formula",
+      "issue": "The derivation of the partial-sum formula divides by 1 - r before observing that r = 1 is excluded. The exclusion is supplied later by |r| < 1, so the order of the argument is wrong rather than the conclusion."
+    }
+  ],
+  "remediation": [
+    "Add one sentence and one line showing that |r| greater than or equal to 1 makes the terms fail to tend to 0.",
+    "Write the general sum a/(1-r) for sum a r^k, with the starting index stated.",
+    "Replace the analytic-continuation phrase with a precise statement about the rational function 1/(1-z).",
+    "Add the roots-of-unity link: r = exp(2 pi i/n) sits exactly on the boundary where the formula fails."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

@@ -1,0 +1,56 @@
+{
+  "concept_id": "optim.adaptive_regret",
+  "domain": "optimization",
+  "lesson": "authored/optim.adaptive_regret.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## The regret definition",
+      "note": "Defines regret in words but gives no sum over rounds and no comparator notation."
+    },
+    {
+      "section": "## The adaptive bound",
+      "note": "Says the bound depends on sqrt(accumulated squared gradients) and sqrt(T) but states no bound and no constants."
+    },
+    {
+      "section": "## Reading the bound",
+      "note": "Says 'Coordinates with a large history contribute more', which reads as the opposite of AdaGrad's damping."
+    }
+  ],
+  "deficiencies": [
+    "No formula for regret or for the bound.",
+    "No derivation and no worked sequence of losses.",
+    "The per-coordinate step-size behaviour is described backwards.",
+    "No exercise beyond arithmetic on sqrt(T) and log T."
+  ],
+  "mathematical_issues": [
+    "In AdaGrad a coordinate with a large accumulated squared gradient gets a smaller effective step, not more influence. The sentence 'Coordinates with a large history contribute more, which is why the method suits uneven scales' confuses contribution to the bound with the direction of the update. Section: ## The adaptive bound.",
+    "The explanation that a bound growing with the gradient scale shows why adaptive methods tolerate poorly scaled data is muddled: adaptivity normalises the per-coordinate scale, so the bound grows with the scale but the method's step does not. Section: ## Reading the bound."
+  ],
+  "remediation": [
+    "Write R_T = sum_t f_t(w_t) - min_w sum_t f_t(w).",
+    "State the AdaGrad bound with its constants and derive the per-coordinate step.",
+    "Work two rounds with explicit gradients.",
+    "Explain damping as the reason for scale tolerance."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

@@ -1,0 +1,67 @@
+{
+  "concept_id": "ml.bias_variance",
+  "domain": "machine_learning",
+  "lesson": "teaching/ml.bias_variance.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Decomposing the error",
+      "note": "The decomposition is given in words only ('the squared bias ... the variance ... the irreducible noise') and never as expected squared error = noise + bias^2 + variance, which is the formula the practice evaluates."
+    },
+    {
+      "section": "## Decomposing the error",
+      "note": "The conditions that make the split exact are absent: a fixed input x, noise with mean zero and constant variance, and independence of the noise from the fitted model."
+    },
+    {
+      "section": "## Averaging reduces variance",
+      "note": "'If n independent predictions each have variance v, their average has variance v divided by n' is correct, but the next sentence invokes models 'whose errors are not perfectly correlated' without the correlated formula."
+    },
+    {
+      "section": "## Model complexity",
+      "note": "Every claim is hedged with 'tend to', so the section is a heuristic sketch with no example and no measurable criterion."
+    }
+  ],
+  "deficiencies": [
+    "No formula, so the central object of the concept is never stated in symbols.",
+    "No worked decomposition, although the practice supplies bias 0.3, variance 0.2 and noise 0.1 and expects an arithmetic answer.",
+    "No derivation of the decomposition, which is a short and instructive conditional-variance calculation.",
+    "No discussion of what varies in the expectation: the training sample, not the test point.",
+    "No connection to regularisation families beyond one sentence, and no double-descent caveat."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Averaging reduces variance",
+      "issue": "The independent case gives variance v/n, but the sentence then claims ensembles exploit the effect for models 'whose errors are not perfectly correlated'. For exchangeable correlation rho the variance of the average is rho v + (1 - rho) v/n, so the claim needs that formula or the qualification that the reduction is smaller."
+    },
+    {
+      "section": "## Decomposing the error",
+      "issue": "The decomposition is asserted without the assumptions that make it true. Without mean-zero noise independent of the fit, a cross term survives and the three parts do not add."
+    }
+  ],
+  "remediation": [
+    "Write E[(Y - f_hat(x))^2] = sigma^2 + (bias)^2 + variance and define each term as an expectation over training samples.",
+    "Derive it in four lines by adding and subtracting the average prediction and using E[epsilon] = 0.",
+    "Compute the practice instance explicitly: 0.3^2 + 0.2 + 0.1.",
+    "Add the correlated-average formula and one line on why ensembles still help."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

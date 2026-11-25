@@ -1,0 +1,57 @@
+{
+  "concept_id": "complex.adv.conjugate_roots",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.conjugate_roots.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "adequate",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "thin",
+    "derivations": "adequate",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Why pairs appear",
+      "note": "The implication from real coefficients to conjugated outputs is derived, not merely asserted: \"conjugating the input conjugates the output\"."
+    },
+    {
+      "section": "## Why pairs appear",
+      "note": "\"−3 + 2i is not forced by 3 − 2i\" names and rejects the common wrong pairing."
+    },
+    {
+      "section": "## Multiplicity and degree",
+      "note": "The real quadratic from a conjugate pair carries the multiplicity argument and the real factorisation."
+    },
+    {
+      "section": "## Counting roots",
+      "note": "The odd-degree conclusion follows from the pairing, but no polynomial is worked end to end."
+    },
+    {
+      "section": "KP: Counting roots",
+      "note": "The generated quiz tests each claim in the lesson, including the wrong pairing and the multiplicity claim."
+    }
+  ],
+  "deficiencies": [
+    "No fully worked example such as x^2-6x+13 or a quartic with a named conjugate pair.",
+    "Connections stop at the real factorisation; minimal polynomials and applications are not mentioned."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Add one worked quartic: given 3-2i and one real root, reconstruct the polynomial and count the remaining roots.",
+    "Add a short link to the minimal polynomial of a non-real algebraic number."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

@@ -1,0 +1,69 @@
+{
+  "concept_id": "discrete.algorithms.dynamic_programming",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.algorithms.dynamic_programming.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "'Dynamic programming solves a problem by storing the answers to overlapping subproblems' names the technique but not the objects."
+    },
+    {
+      "section": "## Optimal substructure",
+      "note": "Defines optimal substructure in one sentence and claims it 'is the condition that lets a recurrence compute the answer', with no problem where it is checked."
+    },
+    {
+      "section": "## The table recurrence",
+      "note": "Never writes a recurrence or a state, so the section cannot be applied."
+    },
+    {
+      "section": "## Counting and reconstruction",
+      "note": "Describes a choice table with no example of following it."
+    },
+    {
+      "section": "KP: The table recurrence",
+      "note": "Subgoals are the generic 'State the governing relation', 'Identify the quantities', 'Carry out the computation'; no relation or quantity is named."
+    }
+  ],
+  "deficiencies": [
+    "No concrete problem, state, recurrence or table trace.",
+    "No proof that any recurrence is correct.",
+    "No complexity statement.",
+    "Optimal substructure and overlapping subproblems are not separated as distinct requirements.",
+    "No link to the branch-and-bound concept that follows this one.",
+    "Practice asks for coin-change answers the lesson never models."
+  ],
+  "mathematical_issues": [
+    "## Optimal substructure: 'This is the condition that lets a recurrence compute the answer' is incomplete. Dynamic programming also needs overlapping subproblems and a well-founded order on states; overlap is mentioned only in the opening sentence.",
+    "## Counting and reconstruction: 'A separate choice table records which transition produced each value' assumes a single optimal transition. With ties a single recorded choice still reconstructs one optimum, but the lesson does not address ties.",
+    "closing paragraph: 'The first names the object, the second performs the computation and the third reads the result in context' misdescribes the sections: the second defines the recurrence, and no computation is performed anywhere.",
+    "closing paragraph: 'the arithmetic in these families is exact' is unsupported; the practice is combinatorial counting, not arithmetic simplification."
+  ],
+  "remediation": [
+    "Take one problem end to end, for example coin change: state, recurrence, filled table, reconstructed solution, and count of ways.",
+    "Prove the recurrence with the cut argument or the principle of optimality for that problem.",
+    "Give a greedy counterexample to show why the recurrence is needed.",
+    "State the time and space complexity in terms of the state space.",
+    "Align the KP subgoals with the concrete state and recurrence."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

@@ -1,0 +1,66 @@
+{
+  "concept_id": "linalg.apps.leontief",
+  "domain": "linear_algebra",
+  "lesson": "teaching/linalg.apps.leontief.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "thin",
+    "derivations": "adequate",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Consumption and Technology Matrices",
+      "note": "The column convention is stated explicitly ('Its entry a_ij is the amount of sector i's output needed to produce one unit of sector j's output'), which is the main source of index errors in this model."
+    },
+    {
+      "section": "## Solving (I - A)x = d",
+      "note": "The balance equation and its rearrangement are derived, and the one-sector case x = d/(1-a) is worked with the half-output instance."
+    },
+    {
+      "section": "## Productive Economies and the Inverse",
+      "note": "'A positive determinant with nonnegative entries indicates that the economy can meet final demand without negative production' is false. A = 2I gives det(I-A) = 1 and x = -d."
+    },
+    {
+      "section": "## Productive Economies and the Inverse",
+      "note": "No two-sector solve and no numeric inverse, although the practice asks for the determinant of I-A and the total requirements matrix."
+    }
+  ],
+  "deficiencies": [
+    "No numeric two-sector example, so the determinant formula and the inverse are never used on numbers.",
+    "The productivity criterion is wrong, and the row-sum remark is convention-dependent, so the section that should explain when the model is solvable cannot be relied on.",
+    "No Neumann series expansion (I-A)^(-1) = I + A + A^2 + ..., which is both the economic meaning of the inverse and the proof of nonnegativity under the right hypothesis.",
+    "No connection to eigenvalues or to the spectral radius, which is the standard condition."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Productive Economies and the Inverse",
+      "issue": "Positive determinant with A nonnegative does not imply (I-A)^(-1) nonnegative. Counterexample A = 2I: det(I-A) = 1 and (I-A)^(-1) = -I, so final demand produces negative output. The correct condition is spectral radius of A less than 1, for example column sums below 1."
+    },
+    {
+      "section": "## Consumption and Technology Matrices",
+      "issue": "'A row sum below 1 leaves output for final demand' is not the productivity condition and depends on the normalization convention. With the stated column convention the condition is on column sums (each sector's inputs cost less than one unit) or on the spectral radius, not on row sums."
+    }
+  ],
+  "remediation": [
+    "Replace the determinant test with spectral radius less than 1, and show (I-A)^(-1) = sum A^k with nonnegative terms under that hypothesis.",
+    "Work a 2x2 example end to end: A, I-A, its determinant, its inverse and x for a given d.",
+    "State the normalization convention once and make every row-sum and column-sum sentence consistent with it.",
+    "Add the eigenvalue connection the prerequisite chain already makes available."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

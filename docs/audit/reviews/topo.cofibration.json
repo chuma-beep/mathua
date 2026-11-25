@@ -1,0 +1,59 @@
+{
+  "concept_id": "topo.cofibration",
+  "domain": "topology",
+  "lesson": "authored/topo.cofibration.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "missing",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "missing",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "missing"
+  },
+  "evidence": [
+    {
+      "section": "# Cofibrations",
+      "note": "The first sentence is ungrammatical and never defines a cofibration: 'Cofibrations studies a cofibration lets homotopies extend from a subspace to the whole space.'"
+    },
+    {
+      "section": "## The mapping cylinder",
+      "note": "'The mapping cylinder starts from the defining objects' names no objects and gives no construction. There is no space, no map and no cylinder."
+    },
+    {
+      "section": "## Homotopy extension",
+      "note": "'Homotopy extension carries out the computation' contains no statement of the homotopy extension property and no lifting diagram."
+    },
+    {
+      "section": "## Pushouts",
+      "note": "'Pushouts interprets the result' contains no pushout square and no relation to cofibrations. The closing paragraph is duplicated verbatim."
+    }
+  ],
+  "deficiencies": [
+    "No definition of cofibration and no statement of the homotopy extension property.",
+    "No construction of the mapping cylinder and no statement of the pushout that defines it.",
+    "No example, such as the inclusion of a sphere into a disk, and no non-example.",
+    "No theorem, no proof and no reference, although the band requires them.",
+    "The three sections carry template instructions instead of mathematics, and the last paragraph is repeated word for word.",
+    "The practice asks whether a cofibration satisfies the homotopy extension property and whether it gives a homotopy pushout. The lesson supplies the first answer in one clause and never mentions the second."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "State the homotopy extension property with its lifting diagram, and define a cofibration as a map with the HEP.",
+    "Construct the mapping cylinder and show that i: A to X is a cofibration exactly when the cylinder retracts onto X.",
+    "Work the pair (D^n, S^(n-1)) as the standard example and give a non-example.",
+    "Delete the duplicated closing paragraph and replace all three sections with content."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

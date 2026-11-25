@@ -1,0 +1,69 @@
+{
+  "concept_id": "optim.amsgrad",
+  "domain": "optimization",
+  "lesson": "authored/optim.amsgrad.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "Explains the motivation, that a small gradient shrinks the denominator, and the fix in words."
+    },
+    {
+      "section": "## The maximum",
+      "note": "States that the denominator uses the largest decayed second moment, with no update equation."
+    },
+    {
+      "section": "## The consequence",
+      "note": "Claims non-increasing steps and recovered convergence without a statement of the setting."
+    },
+    {
+      "section": "## When it matters",
+      "note": "The sparse and adversarial claim is qualitative."
+    },
+    {
+      "section": "KP: The maximum",
+      "note": "Subgoals 'Keep the largest second moment', 'Never decrease it', 'Prevent step growth' restate the prose."
+    }
+  ],
+  "deficiencies": [
+    "No formulas for the second moment, the running maximum or the update.",
+    "No numeric example.",
+    "No derivation that the step bound is non-increasing.",
+    "No statement of the online convex setting in which the convergence claim holds.",
+    "Generated practice takes maxima of two integers.",
+    "No link to the Adam prerequisite or to bias correction."
+  ],
+  "mathematical_issues": [
+    "## The consequence: 'Steps become non-increasing for a fixed gradient magnitude' is loose. The step is the bias-corrected first moment over the square root of the maximum second moment, and the first moment also changes; the non-increasing quantity is the bound given by the denominator, which the lesson does not state.",
+    "## The consequence: 'Convergence analyses that fail for Adam in some settings hold for the maximum form' needs the setting, namely online convex optimisation with bounded gradients, and a citation. As written it is an unsupported universal claim.",
+    "## When it matters: 'The difference is largest in adversarial or sparse settings where the gradient scale changes sharply' is plausible but unsupported; sparsity alone does not distinguish the two methods.",
+    "opening paragraph: 'a single small gradient can shrink the denominator' is misleading. The second moment is an exponential average of squared gradients, so one small gradient moves it only slightly."
+  ],
+  "remediation": [
+    "Write the Adam and AMSGrad updates side by side and define every symbol.",
+    "Derive the non-increasing step bound from the running maximum.",
+    "State the hypotheses of the convergence result and cite the source.",
+    "Work a two-coordinate example where the maximum changes the step.",
+    "Replace the maximum-of-two-integers practice with a sequence of second-moment updates."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

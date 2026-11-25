@@ -1,0 +1,63 @@
+{
+  "concept_id": "complex.adv.harmonic_conjugate",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.harmonic_conjugate.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "missing",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Find the conjugate",
+      "note": "\"Integrate the Cauchy-Riemann equations\" is the entire method; no u is given and no v is computed."
+    },
+    {
+      "section": "## Verify the Cauchy-Riemann equations",
+      "note": "No differentiability hypothesis accompanies \"A pair that satisfies them is analytic as a complex function\"."
+    },
+    {
+      "section": "## Check harmonicity",
+      "note": "\"A harmonic conjugate exists locally when u is harmonic\" is the only existence statement; the domain hypothesis for a global conjugate is absent."
+    },
+    {
+      "section": "## Find the conjugate",
+      "note": "The Cauchy-Riemann equations are written in words, not as u_x = v_y and u_y = -v_x."
+    },
+    {
+      "section": "KP: Find the conjugate",
+      "note": "The shard subgoals are generic (\"Identify the quantities\") and the lesson supplies no instance in which to identify them."
+    }
+  ],
+  "deficiencies": [
+    "No worked computation of v from a given u, although every practice family is numeric.",
+    "No notation for partial derivatives.",
+    "No explanation of why u+iv is analytic or of the orthogonality of the level curves.",
+    "Existence is described locally only, without a domain hypothesis."
+  ],
+  "mathematical_issues": [
+    "## Verify the Cauchy-Riemann equations: \"A pair that satisfies them is analytic\" omits the requirement that the partial derivatives be continuous, or that the pair be real-differentiable; the Cauchy-Riemann equations alone do not imply analyticity.",
+    "## Check harmonicity: the local existence statement is correct on a disk, but the lesson never says that a global harmonic conjugate needs a simply connected domain, so uniqueness and existence are unscoped."
+  ],
+  "remediation": [
+    "Add u(x,y)=x^2-y^2, integrate to v=2xy+C, and verify both Cauchy-Riemann equations.",
+    "Write the equations with partial derivative notation and add the continuous-partials hypothesis to the analyticity criterion.",
+    "State the simply connected hypothesis for a global harmonic conjugate."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

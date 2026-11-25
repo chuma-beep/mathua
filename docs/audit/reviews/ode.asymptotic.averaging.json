@@ -1,0 +1,57 @@
+{
+  "concept_id": "ode.asymptotic.averaging",
+  "domain": "differential_equations",
+  "lesson": "authored/ode.asymptotic.averaging.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## The averaged field",
+      "note": "Describes the integral 'over one period of the fast oscillation' but never writes the averaged vector field or states periodicity and smoothness."
+    },
+    {
+      "section": "## The error estimate",
+      "note": "Gives O(epsilon) over O(1/epsilon) in words only, with no initial-condition or differentiability hypothesis."
+    },
+    {
+      "section": "## Use",
+      "note": "Links fixed points to periodic states but gives no example of resonance capture and no phase equation."
+    }
+  ],
+  "deficiencies": [
+    "No formula for the averaged field and no notation for the fast and slow variables.",
+    "The hypotheses of the averaging theorem are not stated.",
+    "No worked oscillator, so the learner cannot see the integral evaluated.",
+    "No derivation of the error estimate or of the stability transfer.",
+    "The closing prompt asks for an instance the lesson never models."
+  ],
+  "mathematical_issues": [
+    "The averaging theorem needs the vector field to be smooth and periodic in the fast time and bounded on the domain. The lesson says 'one period' but never states periodicity or smoothness. Section: ## The averaged field.",
+    "The O(epsilon) error estimate also needs the initial data of the true and averaged solutions to be close. That assumption is not stated. Section: ## The error estimate."
+  ],
+  "remediation": [
+    "Write x' = epsilon f(x, t) with f T-periodic in t and define the averaged field as the integral over one period.",
+    "State the averaging theorem with its smoothness and initial-condition hypotheses.",
+    "Work the weakly nonlinear oscillator and evaluate the averaged integral.",
+    "Derive the phase equation for resonance capture."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

@@ -1,0 +1,66 @@
+{
+  "concept_id": "optim.admm",
+  "domain": "optimization",
+  "lesson": "authored/optim.admm.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The split",
+      "note": "The split is described ('A new variable copies the first block') but the problem min f(x) + g(z) subject to Ax + Bz = c is never written."
+    },
+    {
+      "section": "## The steps",
+      "note": "The x, z and dual updates are named with no formula, so the practice item y_new = y + rho r cannot be derived from the text."
+    },
+    {
+      "section": "## The penalty",
+      "note": "'A large penalty enforces agreement quickly and can slow the first block' is asserted without support and is in tension with the standard advice that an oversized rho slows convergence of both blocks."
+    },
+    {
+      "section": "# ADMM",
+      "note": "No convergence hypotheses appear: convex, closed and proper f and g, and full column rank of A are all absent."
+    }
+  ],
+  "deficiencies": [
+    "No augmented Lagrangian written for the split problem, so ADMM is described but never defined.",
+    "No update equations, no scaled dual variable and no residual definitions.",
+    "No worked iteration on a small problem, although every practice item is an arithmetic substitution into an update the lesson omits.",
+    "No stopping criterion in formulas and no discussion of rho adaptation."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## The penalty",
+      "issue": "The claim about a large penalty is unsupported and one-sided. A large rho enforces the constraint in the limit but makes the x-update ill-conditioned, so it can slow both blocks, not only the first."
+    },
+    {
+      "section": "# ADMM",
+      "issue": "The lesson implies convergence without stating any assumption. ADMM converges under convexity and closure of f and g plus a rank condition on A, and it can fail without them."
+    }
+  ],
+  "remediation": [
+    "Write the split problem, its augmented Lagrangian and the three updates in scaled form.",
+    "Define the primal and dual residuals and the standard stopping test.",
+    "Work two iterations of a small lasso or consensus problem with numbers.",
+    "State the convergence assumptions and add one line on rho adaptation."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "medium"
+}

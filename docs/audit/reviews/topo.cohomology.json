@@ -1,0 +1,63 @@
+{
+  "concept_id": "topo.cohomology",
+  "domain": "topology",
+  "lesson": "teaching/topo.cohomology.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "missing",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Worked: the torus",
+      "note": "The three groups and the cup-product generator are listed, but no cochain or coboundary is written."
+    },
+    {
+      "section": "## Worked: de Rham on the circle",
+      "note": "Closed versus exact is explained with the angle form, the clearest computation in the lesson."
+    },
+    {
+      "section": "## Worked: homotopy invariance",
+      "note": "The deformation retraction is asserted, not constructed."
+    },
+    {
+      "section": "## Worked: the torus",
+      "note": "\"counts k-dimensional holes\" is the only definition offered, and it hides torsion."
+    },
+    {
+      "section": "KP: Worked: the torus",
+      "note": "Practice includes torsion, the real projective plane and graded commutativity, none of which the lesson mentions."
+    }
+  ],
+  "deficiencies": [
+    "No formal definition through cochains, the coboundary or the quotient of cocycles by coboundaries.",
+    "No theorem statements, including the universal coefficient theorem and Poincare duality with hypotheses.",
+    "No torsion example in the lesson.",
+    "Practice tests facts absent from the text."
+  ],
+  "mathematical_issues": [
+    "## Worked: the torus: \"H^k(X) counts k-dimensional holes\" is not a definition and fails as a complete description, because integral cohomology can carry torsion that no free hole count sees.",
+    "## Worked: homotopy invariance: \"Poincare duality H^k is isomorphic to H_{n-k} extends the picture to compact orientable n-manifolds\" omits the closed condition; for compact manifolds with boundary the duality is with relative homology."
+  ],
+  "remediation": [
+    "Define cohomology as cocycles modulo coboundaries for a cochain complex.",
+    "State Poincare duality for closed orientable n-manifolds with the coefficient hypothesis and add the real projective plane as the torsion example.",
+    "Replace the true-or-false practice with a computation of the cohomology of a sphere or the real projective plane from a cell structure."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

@@ -1,0 +1,69 @@
+{
+  "concept_id": "ode.asymptotic.adiabatic",
+  "domain": "differential_equations",
+  "lesson": "authored/ode.asymptotic.adiabatic.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "Defines the invariant by behaviour ('stays nearly constant') and names action variables, without the action integral."
+    },
+    {
+      "section": "## Action variable",
+      "note": "States 'the area enclosed by an orbit in phase space divided by two pi' and 'energy divided by the frequency' as facts; the integral is never written and no oscillator is computed."
+    },
+    {
+      "section": "## Slow parameter change",
+      "note": "'The action changes by an amount of order the small parameter per period. The accumulated change stays bounded instead of growing' gives no time scale for the bound."
+    },
+    {
+      "section": "## Consequence",
+      "note": "The swing example is the only application and it is qualitative."
+    },
+    {
+      "section": "KP: Slow parameter change",
+      "note": "Subgoals 'Compare the two time scales', 'Estimate the change per period', 'Bound the accumulation' ask for estimates the lesson never performs."
+    }
+  ],
+  "deficiencies": [
+    "No action integral, no Hamiltonian notation, no small parameter.",
+    "No worked oscillator calculation linking energy, frequency and action.",
+    "No derivation of the per-period change or of the bounded accumulation.",
+    "No statement of the averaging theorem or its hypotheses, although averaging is the prerequisite.",
+    "Practice only divides energy by frequency.",
+    "No connection to the averaging concept listed as the prerequisite."
+  ],
+  "mathematical_issues": [
+    "## Slow parameter change: The claim that the accumulated change 'stays bounded instead of growing' is wrong without a time scale. A change of order epsilon per period over 1/epsilon periods accumulates to order one; uniform boundedness holds only up to times of order 1/epsilon, or exponentially long under analyticity and non-resonance hypotheses that are not stated.",
+    "## Consequence: 'A swing pumped slowly gains amplitude' does not follow from fixed action. With action equal to energy over frequency and energy proportional to frequency squared times amplitude squared, amplitude scales as the inverse square root of frequency, so a slowly raised frequency lowers the amplitude even though the energy rises.",
+    "closing paragraph: 'its error stays bounded for exponentially long times in many systems' is a theorem-level claim with no hypotheses (analyticity, non-resonance, dimension).",
+    "## Action variable: 'it measures amplitude squared times frequency' is only proportional and omits the mass factor."
+  ],
+  "remediation": [
+    "Write the action integral for one degree of freedom and derive energy over frequency for the harmonic oscillator.",
+    "Estimate the change per period with the small parameter explicit and state the time scale on which the accumulated change is small.",
+    "Replace the swing claim with a rope-shortening example and compute the amplitude change.",
+    "State the averaging or Nekhoroshev hypotheses behind the long-time claim, or weaken the claim to the order-one time scale.",
+    "Add a worked example that uses the invariant to predict a frequency or energy change."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

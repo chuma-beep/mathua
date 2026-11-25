@@ -1,0 +1,66 @@
+{
+  "concept_id": "ode.asymptotic.regular",
+  "domain": "differential_equations",
+  "lesson": "authored/ode.asymptotic.regular.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The expansion",
+      "note": "The expansion is described ('a leading term plus the parameter times a correction') but never written as x = x0 + epsilon x1 + ..., and no equation is perturbed."
+    },
+    {
+      "section": "## Order by order",
+      "note": "'Each correction solves a linear problem driven by the previously computed terms' is the heart of the method, but the correction forcing is never formed for any equation."
+    },
+    {
+      "section": "## Validity",
+      "note": "The failure warning ('Near a point where the leading term vanishes the ordering can fail') is the only misconception content and stays abstract."
+    },
+    {
+      "section": "# Regular perturbation",
+      "note": "No worked expansion and no symbol anywhere. The practice family is arithmetic on an expansion that is handed to the learner, so the substitution step the lesson claims to teach is never modelled."
+    }
+  ],
+  "deficiencies": [
+    "No example equation, so the three KP sections have no shared object.",
+    "No notation for the expansion, the small parameter or the order problems.",
+    "No worked leading and first-order solve, which is exactly what the practice family presumes.",
+    "No contrast with the singular case beyond one warning sentence, although the prerequisite chain includes singular perturbation."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Order by order",
+      "issue": "'Each correction solves a linear problem' holds only when the differential equation is linear. The prerequisite ode.nonlinear.perturbation is a nonlinear method, where the correction solves the linearization about the leading solution. The lesson never states the linearity assumption or the linearization step."
+    },
+    {
+      "section": "# Regular perturbation",
+      "issue": "'Regular perturbation is ordinary Taylor expansion in a parameter' is not the definition. Regularity is the condition that the perturbation does not change the order or the domain of the problem; the Taylor series in epsilon exists only when the solution is analytic in epsilon, which is a further assumption."
+    }
+  ],
+  "remediation": [
+    "Perturb y' + y = epsilon y^2 with y(0) = 1, collect orders and show the linear correction problem and its forcing.",
+    "Write x(t, epsilon) = x0 + epsilon x1 + O(epsilon^2) in symbols and define what regularity excludes.",
+    "Add the nonlinear linearization step explicitly, or restrict the lesson to linear equations and say so.",
+    "Work one case where the expansion fails uniformly and identify the offending term."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

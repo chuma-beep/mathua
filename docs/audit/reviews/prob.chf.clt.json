@@ -1,0 +1,63 @@
+{
+  "concept_id": "prob.chf.clt",
+  "domain": "probability_theory",
+  "lesson": "teaching/prob.chf.clt.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Expanding the log transform",
+      "note": "The characteristic function is never defined; \"the transform\" is used throughout."
+    },
+    {
+      "section": "## Expanding the log transform",
+      "note": "The only hypothesis discussion is \"Independence is not even needed for the expansion step\", while independence is needed for the product in the next section."
+    },
+    {
+      "section": "## Multiplying and taking the limit",
+      "note": "The product-to-sum step is stated, but no formula for a characteristic function or its logarithm is written."
+    },
+    {
+      "section": "## Identifying the limit law",
+      "note": "The continuity theorem is invoked without its statement or the uniformity condition."
+    },
+    {
+      "section": "KP: Identifying the limit law",
+      "note": "Practice asks which hypotheses the CLT needs; the lesson states none."
+    }
+  ],
+  "deficiencies": [
+    "No definition of characteristic function.",
+    "No statement of the independent, identically distributed and finite-variance hypotheses.",
+    "No worked summand, not even Bernoulli or uniform.",
+    "No treatment of uniform convergence of the remainders, which is the analytic content."
+  ],
+  "mathematical_issues": [
+    "## Expanding the log transform: the expansion is used without stating the finite-variance hypothesis or that the remainder vanishes uniformly in the parameter on a compact set, so the limit interchange is unjustified as written.",
+    "## Multiplying and taking the limit: multiplying transforms needs independence, and the limit needs identical distributions or a Lindeberg condition; the lesson supplies neither hypothesis explicitly."
+  ],
+  "remediation": [
+    "Define the characteristic function and state the independent, identically distributed, mean-zero, unit-variance hypotheses.",
+    "Expand the logarithm of the transform of the scaled summand with an explicit remainder and prove uniformity on a compact parameter interval.",
+    "Work the Bernoulli one-half summand and check that the limit is the standard normal transform."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

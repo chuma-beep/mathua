@@ -1,0 +1,56 @@
+{
+  "concept_id": "complex.adv.gamma",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.gamma.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Evaluate the gamma function",
+      "note": "All formulas are prose: 'Gamma of z plus 1 equals z Gamma of z'. No integral, product or symbol is given."
+    },
+    {
+      "section": "## Use the reflection formula",
+      "note": "States the reflection formula but gives no derivation and no worked value such as Gamma(1/2)."
+    },
+    {
+      "section": "## Locate the poles",
+      "note": "Correctly lists the poles, but the section is three sentences and never connects the order to a Laurent expansion."
+    }
+  ],
+  "deficiencies": [
+    "The gamma function has no definition beyond 'extends the factorial'.",
+    "No mathematical notation, so the functional equation and reflection formula cannot be read as formulas.",
+    "No worked value, no derivation, no exercise.",
+    "The prerequisites Cauchy integral formula and analytic functions are never used.",
+    "No misconception, for instance that Gamma is defined at zero or that Gamma(n) = n!."
+  ],
+  "mathematical_issues": [
+    "The lesson says the sine zeros 'produce the poles', but sin(pi z) vanishes at every integer while Gamma(z) has poles only at the nonpositive integers. The positive-integer singularities of the product belong to Gamma(1-z). Section: ## Locate the poles."
+  ],
+  "remediation": [
+    "Define Gamma by the integral for Re z > 0 or by the Weierstrass product, then extend by the functional equation.",
+    "Typeset Gamma(z+1) = z Gamma(z) and Gamma(z)Gamma(1-z) = pi/sin(pi z).",
+    "Derive the reflection formula from the Beta integral and work Gamma(1/2) and Gamma(5).",
+    "Show the simple pole at -k through the recurrence."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

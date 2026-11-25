@@ -1,0 +1,59 @@
+{
+  "concept_id": "abstract.field.extension",
+  "domain": "abstract_algebra",
+  "lesson": "teaching/abstract.field.extension.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Worked: [Q(√2):Q] = 2",
+      "note": "Builds a + b√2 and calls {1, √2} independent because '√2 is irrational'; the step from a + b√2 = 0 to √2 = −a/b is not written, and this is the only place the vector-space structure is made concrete."
+    },
+    {
+      "section": "## Worked: splitting x^2 - 2 costs nothing extra",
+      "note": "'no tower needed when one root drags in the other' generalises from one quadratic. x³ − 2, where adjoining one root does not split the polynomial, is the counterexample that would stop the generalisation, and it is absent."
+    },
+    {
+      "section": "## Towers multiply",
+      "note": "The tower law appears as '[K:Q] = [K:F][F:Q]' with the chain Q ⊆ F ⊆ K never introduced, then 2 · 2 = 4 is applied to Q(√2, √3) without showing √3 ∉ Q(√2)."
+    },
+    {
+      "section": "KP: Towers multiply",
+      "note": "The subgoals are 'Stack two quadratics', 'Multiply 2 by 2', 'Read degree 4', but the generated pool tests finite fields, separability and normality, none of which the lesson mentions."
+    }
+  ],
+  "deficiencies": [
+    "No proof of the tower law, which is the only general result in the lesson.",
+    "No counterexample to 'adjoining a root costs its degree', so the irreducibility hypothesis is invisible.",
+    "The quotient-ring prerequisite abstract.rings.quotient is never used; F[x]/(m) is never mentioned.",
+    "No route from splitting fields to normality or to Galois theory."
+  ],
+  "mathematical_issues": [
+    "Section '## Worked: [Q(√2):Q] = 2': 'adjoining a root costs exactly that dimension' omits the irreducibility hypothesis. Adjoining a root of a reducible polynomial can cost less than its degree, and the sentence is stated for a general root.",
+    "Section '## Towers multiply': [Q(√2, √3):Q] = 4 uses [Q(√2, √3):Q(√2)] = 2 without checking that x² − 3 stays irreducible over Q(√2). The conclusion is true, but the assumption is missing rather than shown."
+  ],
+  "remediation": [
+    "Prove the tower law by exhibiting a basis, and label it as a theorem.",
+    "Add Q(∛2) and x³ − 2 as the example where one root does not give the splitting field.",
+    "Show √3 ∉ Q(√2) before quoting degree 4, and define [K:F] as dim_F K before the first example."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

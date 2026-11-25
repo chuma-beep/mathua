@@ -1,0 +1,70 @@
+{
+  "concept_id": "ra.deriv.bounded_variation",
+  "domain": "real_analysis",
+  "lesson": "teaching/ra.deriv.bounded_variation.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "thin",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## Partitions and variation",
+      "note": "The definition is complete in words (supremum over partitions of the sum of absolute changes) but no symbol is written and partitions are never specified as finite with the endpoints of the interval."
+    },
+    {
+      "section": "## Monotone functions",
+      "note": "'Every function of bounded variation is the difference of two increasing functions' is the Jordan decomposition, asserted as 'the main structural theorem' with no construction and no proof."
+    },
+    {
+      "section": "## Monotone functions",
+      "note": "'the integrator must have bounded variation for the integral to behave well' turns a sufficient condition into a necessary one."
+    },
+    {
+      "section": "## Algebra of variation",
+      "note": "'Products also have bounded variation on a bounded interval when both factors are bounded' is false with only boundedness. Both factors must be of bounded variation."
+    }
+  ],
+  "deficiencies": [
+    "No symbols at all: no V_a^b(f), no sup, no partition notation, so the definition cannot be used in a computation.",
+    "No worked variation, although the practice asks for the total variation of kx and of a step function.",
+    "No proof of the Jordan decomposition, of the countable-jump theorem or of completeness, all of which the lesson states.",
+    "No named example of a continuous function with unbounded variation, although the phenomenon is described."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Monotone functions",
+      "issue": "Riemann-Stieltjes integrability with respect to an integrator of bounded variation is a sufficient condition when the integrand is continuous. It is not necessary, so 'must have bounded variation' is wrong."
+    },
+    {
+      "section": "## Algebra of variation",
+      "issue": "The product claim is false as stated. Two bounded functions need not have bounded variation, and their product can fail to have it. The intended hypothesis is that both factors have bounded variation, which does imply the product does."
+    },
+    {
+      "section": "## Partitions and variation",
+      "issue": "The definition omits that the supremum is over finite partitions a = x_0 < ... < x_n = b and that f is real-valued and finite on the closed interval. Without that the object is ambiguous."
+    }
+  ],
+  "remediation": [
+    "Write V_a^b(f) = sup sum |f(x_i) - f(x_{i-1})| over finite partitions, and prove that BV functions are bounded.",
+    "Work V_0^1 of x^2 and of a two-jump step function.",
+    "Prove the Jordan decomposition by constructing the positive and negative variation functions.",
+    "Correct the Riemann-Stieltjes sentence and the product hypothesis, and name x sin(1/x) as the continuous non-BV example."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

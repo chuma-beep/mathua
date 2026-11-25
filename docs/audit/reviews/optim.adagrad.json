@@ -1,0 +1,62 @@
+{
+  "concept_id": "optim.adagrad",
+  "domain": "optimization",
+  "lesson": "authored/optim.adagrad.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The accumulator",
+      "note": "\"adds the square of each gradient coordinate\" does not say whether the current gradient is included before the step is taken."
+    },
+    {
+      "section": "## The accumulator",
+      "note": "The update is prose (\"base step times the gradient divided by the square root of the accumulator\"), with no step size, gradient, accumulator or epsilon symbol."
+    },
+    {
+      "section": "## A scalar case",
+      "note": "The base step over the square root of the count is derived for equal gradients, the one derivation in the lesson."
+    },
+    {
+      "section": "## The effect",
+      "note": "\"The accumulator only grows, so the step eventually becomes very small\" states the limitation without an instance."
+    },
+    {
+      "section": "KP: A scalar case",
+      "note": "Practice asks for accumulated sums and a contrived step; the accumulator is exercised twice."
+    }
+  ],
+  "deficiencies": [
+    "No formal update rule or coordinate-wise example.",
+    "No numeric step computation from a gradient history.",
+    "No epsilon or initialization.",
+    "No comparison with stochastic gradient descent or with later adaptive methods."
+  ],
+  "mathematical_issues": [
+    "## The accumulator: the order of the update is unspecified; if the current squared gradient is added before the step, the first denominator is the gradient magnitude, and if after, it is zero, so the prose does not define the algorithm."
+  ],
+  "remediation": [
+    "Write the accumulator update and the coordinate step explicitly, with initialization and epsilon.",
+    "Work two coordinates with gradients 3 and 0.1 for two steps.",
+    "Show why constant gradients give a step proportional to one over the square root of the step count."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

@@ -1,0 +1,58 @@
+{
+  "concept_id": "topo.brouwer",
+  "domain": "topology",
+  "lesson": "authored/topo.brouwer.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "missing",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "missing"
+  },
+  "evidence": [
+    {
+      "section": "## Fixed points",
+      "note": "The lead sentence is ungrammatical: 'studies Brouwer's theorem guarantees a fixed point'. It never states the theorem's dimension, and its continuity clause sits inside the garbled sentence."
+    },
+    {
+      "section": "## Dimension",
+      "note": "Only says 'Dimension carries out the computation'. No dimension, map or computation is given."
+    },
+    {
+      "section": "## The open disk",
+      "note": "Says the section 'interprets the result' but never states that the open disk fails or gives the standard counterexample."
+    }
+  ],
+  "deficiencies": [
+    "No definition of a fixed point, the closed n-ball or the fixed point property.",
+    "No proof or proof sketch, although the concept is in the proof band.",
+    "No counterexample for the open disk, which the KP section names.",
+    "No worked example in any dimension.",
+    "The prerequisite homotopy and fundamental group is never used.",
+    "Generated practice asks about dimension and the open disk, neither of which the lesson develops."
+  ],
+  "mathematical_issues": [
+    "The theorem statement is garbled and dimensionally imprecise: Brouwer's theorem says every continuous self-map of the closed unit n-ball has a fixed point, for every finite n. The lesson says only 'a closed disk' and never states the continuity hypothesis cleanly. Section: ## Fixed points.",
+    "The open-disk section never states the failure or the counterexample x -> (x + (1,0))/2, which maps the open unit disk into itself with no fixed point. Section: ## The open disk."
+  ],
+  "remediation": [
+    "State Brouwer's theorem for the closed n-ball with the continuity hypothesis.",
+    "Sketch a proof via homology or the fundamental group.",
+    "Give the open-disk counterexample explicitly.",
+    "Add a one-dimensional worked example and exercises."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

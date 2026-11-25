@@ -1,0 +1,63 @@
+{
+  "concept_id": "calc.seq.cauchy",
+  "domain": "real_analysis",
+  "lesson": "algebrica/sequences/cauchy-sequence.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "thin",
+    "derivations": "adequate",
+    "theorems": "adequate",
+    "proofs": "adequate",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## What is a Cauchy sequence",
+      "note": "\"if and only if it is convergent\" is stated as the definition, which is false outside complete spaces."
+    },
+    {
+      "section": "## What is a Cauchy sequence",
+      "note": "The epsilon-N condition itself is written correctly, after the false equivalence."
+    },
+    {
+      "section": "## Theorem",
+      "note": "The triangle-inequality proof that convergence implies Cauchy is complete."
+    },
+    {
+      "section": "## Theorem",
+      "note": "The boundedness proof is complete, including the finite head and the tail bound."
+    },
+    {
+      "section": "KP: Cauchy definition",
+      "note": "Practice asks to test 1/n by squeezing tail differences, which the lesson never demonstrates."
+    }
+  ],
+  "deficiencies": [
+    "The definition is conflated with the completeness theorem.",
+    "No proof that a Cauchy sequence converges in the reals, and completeness is only mentioned in an aside.",
+    "No counterexample in the rationals.",
+    "The examples 1/n and the geometric series are asserted, not verified with epsilon."
+  ],
+  "mathematical_issues": [
+    "## What is a Cauchy sequence: \"Let {a_n} be a sequence. Then {a_n} is a Cauchy sequence if and only if it is convergent\" is false in general metric spaces and in the rationals; only the forward implication is proved, and the converse holds in the reals only by completeness.",
+    "## Theorem: completeness of the reals is used to claim the equivalence but is never stated as a hypothesis or proved, so the \"if and only if\" has no support."
+  ],
+  "remediation": [
+    "Define Cauchy by the epsilon-N condition alone and state \"in the reals, Cauchy if and only if convergent\" as a theorem depending on completeness.",
+    "Prove that a Cauchy sequence converges in the reals via Bolzano-Weierstrass or nested intervals.",
+    "Add the rationals counterexample: a sequence of rationals converging to the square root of two."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

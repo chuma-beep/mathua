@@ -1,0 +1,58 @@
+{
+  "concept_id": "prob.comb.coupon",
+  "domain": "probability_theory",
+  "lesson": "authored/prob.comb.coupon.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Expected time",
+      "note": "The one-line derivation is correct (waiting time geometric with p = (n − k + 1)/n, expectations summing to nH_n), but k is never defined as the number already collected and no numeric instance is given."
+    },
+    {
+      "section": "## Tail",
+      "note": "'Concentration around the harmonic sum follows from independence of the waiting times.' Independence gives Var(sum) = ΣVar; concentration needs the bound Σ n²/k² ≤ π²n²/6, which is absent."
+    },
+    {
+      "section": "## Variants",
+      "note": "'Unequal coupon probabilities change the constants but not the logarithmic order' in one sentence, with no formula and no example."
+    },
+    {
+      "section": "KP: Expected time",
+      "note": "The ordinal-1 practice asks 'How many distinct coupons must be collected?' with answer n, and the ordinal-3 question asks how many terms H_n has. Neither tests the expected time or the tail."
+    }
+  ],
+  "deficiencies": [
+    "No worked instance, such as n = 4 giving 25/3 draws.",
+    "No statement that the waiting times are independent, which the tail section assumes.",
+    "No variance or Chebyshev bound, so the concentration claim has no content.",
+    "All three practice families are tautologies that can be answered from the wording."
+  ],
+  "mathematical_issues": [
+    "Section '## Tail': the concentration claim is unsupported as stated. Independence of the waiting times does not by itself give concentration; the variance computation and a tail inequality are required, and neither appears."
+  ],
+  "remediation": [
+    "Define the waiting time W_k for the k-th new coupon and derive E[T] = Σ E[W_k] = nH_n.",
+    "Compute Var(T) = Σ (1 − p_k)/p_k² ≤ π²n²/6 and apply Chebyshev.",
+    "Add a numeric case and replace the three tautological practice families with expectation and variance questions."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

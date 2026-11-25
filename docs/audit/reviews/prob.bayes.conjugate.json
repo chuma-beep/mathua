@@ -1,0 +1,57 @@
+{
+  "concept_id": "prob.bayes.conjugate",
+  "domain": "probability_theory",
+  "lesson": "authored/prob.bayes.conjugate.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "missing",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "missing"
+  },
+  "evidence": [
+    {
+      "section": "## Posterior parameters",
+      "note": "Defines nothing; the section only says 'Start by writing the definition' and asks for 'the resulting integer'."
+    },
+    {
+      "section": "## Posterior mean",
+      "note": "Repeats the template; no Beta-Binomial or Normal-Normal update is stated."
+    },
+    {
+      "section": "## Predictive",
+      "note": "No predictive distribution, formula or example."
+    }
+  ],
+  "deficiencies": [
+    "The lesson never defines a conjugate prior or a posterior.",
+    "No model, no likelihood and no update formula.",
+    "No worked example, although the generated practice uses a Beta prior.",
+    "The prerequisite Bayes' theorem with priors is not used.",
+    "Posterior parameters and predictive probabilities are described as integers."
+  ],
+  "mathematical_issues": [
+    "The lesson instructs the learner to 'state the resulting integer' for posterior parameters, posterior mean and predictive probability. These quantities are real-valued in general. Sections: ## Posterior parameters, ## Posterior mean and ## Predictive.",
+    "No conjugate pair is named, so the concept's defining property, that the posterior stays in the prior family, is absent. Section: ## Posterior parameters."
+  ],
+  "remediation": [
+    "Define conjugacy as closure of the prior family under the likelihood.",
+    "Derive the Beta-Binomial posterior alpha + successes, beta + failures.",
+    "Give the posterior mean and the Beta-Binomial predictive probability.",
+    "Work numbers and remove the integer framing."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

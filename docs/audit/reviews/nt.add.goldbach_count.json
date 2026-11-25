@@ -1,0 +1,69 @@
+{
+  "concept_id": "nt.add.goldbach_count",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.goldbach_count.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The count",
+      "note": "Defines the count as unordered pairs of primes summing to n, which is precise enough to compute."
+    },
+    {
+      "section": "## Small values",
+      "note": "Lists 8 gives 1, 10 gives 2 and 12 gives 1 without enumerating the pairs."
+    },
+    {
+      "section": "## The asymptotic",
+      "note": "Names the circle method and the singular series without writing either."
+    },
+    {
+      "section": "KP: The asymptotic",
+      "note": "Subgoal 'Write the series' asks for a singular series that the lesson never displays."
+    },
+    {
+      "section": "closing paragraph",
+      "note": "'the count depends on the prime factors of n' is stated with no factor and no example."
+    }
+  ],
+  "deficiencies": [
+    "No notation for the count.",
+    "No enumeration of a single partition.",
+    "No singular series formula or heuristic derivation.",
+    "No statement of what is actually proved, for example for almost all n.",
+    "No link to the prime-counting prerequisite.",
+    "Practice answers are not modelled step by step."
+  ],
+  "mathematical_issues": [
+    "## The asymptotic: 'The prediction is accurate and remains unproved in full' is unsupported. The Hardy-Littlewood asymptotic is a conjecture whose lower-bound half implies binary Goldbach, and 'accurate' is not a mathematical statement.",
+    "## The asymptotic: 'remains unproved in full' omits the precise state of the art, namely that the asymptotic is known for almost all n.",
+    "## Small values: 'The count fluctuates with the arithmetic of n rather than growing monotonically' is true, but the mechanism, the product over primes dividing n of (p-1)/(p-2), is never given.",
+    "## The count: 'It is zero exactly when Goldbach fails for n' is correct only for even n. Odd n are not covered by the definition and the sentence does not restrict to even n."
+  ],
+  "remediation": [
+    "Enumerate 10 = 3 + 7 = 5 + 5 and 12 = 5 + 7.",
+    "Introduce notation for the count and write the singular series.",
+    "State the almost-all-n theorem and separate it from the unproved binary conjecture.",
+    "Restrict the zero statement to even n.",
+    "Add a worked count for n = 100 that shows the prime-factor dependence."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

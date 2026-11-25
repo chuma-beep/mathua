@@ -1,0 +1,59 @@
+{
+  "concept_id": "nt.add.freiman",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.freiman.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Small doubling",
+      "note": "'If the sumset is at most a constant multiple of the set, the set has strong additive structure.' Sets, sumsets, the doubling constant and generalised arithmetic progressions are named but never defined or written."
+    },
+    {
+      "section": "## The 3k minus 4 bound",
+      "note": "The 3k−4 statement is presented as Freiman's theorem. It is a special case whose conclusion is an interval, and 'length at most 2k minus 3' is never defined as a count of terms or as a difference of endpoints."
+    },
+    {
+      "section": "## Consequences",
+      "note": "'It underpins the structure theory of additive combinatorics' with no named consequence and no example of a set with small doubling."
+    },
+    {
+      "section": "KP: The 3k minus 4 bound",
+      "note": "The subgoal 'Check sharpness' is unsupported: the lesson says 'The bound is sharp' and gives no extremal set to check."
+    }
+  ],
+  "deficiencies": [
+    "No quantitative Freiman statement: no dependence of the progression dimension and size on the doubling constant K.",
+    "No definition of a generalised arithmetic progression.",
+    "No worked example, such as |A + A| = 2k − 1 for A = {1, ..., k}, so the small-doubling hypothesis is never seen to hold or fail.",
+    "No named application, although the section is titled Consequences."
+  ],
+  "mathematical_issues": [
+    "Section '## The 3k minus 4 bound': Freiman's theorem is conflated with the 3k−4 theorem. The general theorem concludes containment in a generalised arithmetic progression of bounded dimension and size O(K); the 3k−4 result concludes an interval or AP and is a separate sharp theorem, and the lesson never states the general quantitative form.",
+    "Section '## The 3k minus 4 bound': 'lies in an interval of length at most 2k minus 3' does not say whether length counts the terms of the interval or the distance between its endpoints, and the sharpness claim has no supporting example."
+  ],
+  "remediation": [
+    "Define the sumset, the doubling constant K = |A + A|/|A| and a d-dimensional GAP, then state the theorem with its dependence on K.",
+    "Compute |A + A| for {1, ..., k} and for a short interval union, to show where 3k − 4 sits.",
+    "Add one consequence, for example the structure of sets with small doubling in the integers."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

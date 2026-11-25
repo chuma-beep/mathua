@@ -1,0 +1,70 @@
+{
+  "concept_id": "optim.barrier",
+  "domain": "optimization",
+  "lesson": "authored/optim.barrier.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "Defines the method and the barrier term in words with the right structure."
+    },
+    {
+      "section": "## Evaluating a barrier",
+      "note": "'Add minus the barrier parameter times the logarithm of each slack' is the correct form but is never written as an objective."
+    },
+    {
+      "section": "## Taking a barrier step",
+      "note": "Describes the central-path iteration without a numeric minimisation."
+    },
+    {
+      "section": "## Testing the central path",
+      "note": "States the gap bound without derivation and without the strict-feasibility assumption."
+    },
+    {
+      "section": "KP: Take a barrier step",
+      "note": "Subgoals 'fix the parameter', 'minimize the barrier objective', 'reduce the parameter' never name the objective."
+    }
+  ],
+  "deficiencies": [
+    "No barrier objective written.",
+    "No worked minimisation even for one constraint.",
+    "No derivation of the gap bound.",
+    "No statement of Slater or strict feasibility.",
+    "No link to the active-constraint prerequisite or to duality.",
+    "Practice uses the central-path product, which the lesson never states."
+  ],
+  "mathematical_issues": [
+    "## Evaluating a barrier: 'The term is finite inside the region and tends to infinity at the boundary, so a minimizer cannot approach the boundary too closely' is right for a minimiser at fixed parameter, but the lesson does not say that the barrier is finite only at strictly feasible points.",
+    "## Testing the central path: 'The duality gap at a barrier point is bounded by the parameter times the number of inequalities' is correct, but it is stated with no derivation and no assumption that a strictly feasible point exists.",
+    "## Taking a barrier step: 'Reducing the parameter and repeating moves the path toward the boundary and toward the constrained optimum' is correct in the limit, but the lesson does not say how fast the parameter must fall for a given accuracy.",
+    "## Testing the central path: 'A point is on it when the gradient of the barrier objective vanishes' ignores the case where the barrier subproblem is unbounded below and the minimum is not attained; that assumption is not stated."
+  ],
+  "remediation": [
+    "Write the barrier objective with the constraint signs fixed.",
+    "Solve the one-constraint example by hand and plot the central path.",
+    "Derive the gap bound from complementary slackness.",
+    "State Slater's condition and the need for a strictly feasible start.",
+    "Connect the barrier multiplier to the KKT multiplier and to the active-constraint concept.",
+    "Make the practice ask for a step or a parameter value derived from the objective."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

@@ -1,0 +1,63 @@
+{
+  "concept_id": "topo.basics.metric",
+  "domain": "topology",
+  "lesson": "authored/topo.basics.metric.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "missing",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Definition and Axioms",
+      "note": "The four axioms are stated precisely with quantifiers over all points."
+    },
+    {
+      "section": "## Why Metrics Matter",
+      "note": "\"these three axioms\" contradicts the four listed in the definition."
+    },
+    {
+      "section": "## Examples",
+      "note": "The discrete and taxicab metrics are named, but neither is checked against the axioms."
+    },
+    {
+      "section": "## Examples",
+      "note": "No distance is computed, although practice computes taxicab distances and discrete balls."
+    },
+    {
+      "section": "## Why Metrics Matter",
+      "note": "Limits and continuity are named, but no example connects them to the metric."
+    }
+  ],
+  "deficiencies": [
+    "No verification that any example satisfies the axioms.",
+    "No counterexample such as a squared difference or a pseudometric.",
+    "No theorem, for example the reverse triangle inequality or the open-ball topology.",
+    "Practice uses open balls, which the lesson never defines."
+  ],
+  "mathematical_issues": [
+    "## Why Metrics Matter: \"these three axioms\" is inconsistent with the four axioms listed, and non-negativity is in fact derivable from identity and the triangle inequality, so the axioms as presented are not independent.",
+    "## Definition and Axioms: presenting non-negativity as an independent axiom without noting the redundancy obscures which conditions carry the content."
+  ],
+  "remediation": [
+    "Verify the discrete and taxicab metrics axiom by axiom, including the triangle inequality.",
+    "Add a non-example where the triangle inequality fails and a pseudometric where identity fails.",
+    "Define the open ball and use it for the discrete-metric practice."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

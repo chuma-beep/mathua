@@ -1,0 +1,57 @@
+{
+  "concept_id": "discrete.algorithms.greedy",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.algorithms.greedy.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "missing",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "missing"
+  },
+  "evidence": [
+    {
+      "section": "## Exchange argument",
+      "note": "Only says 'Start by writing the definition, recurrence or condition'. No greedy algorithm, exchange or proof is defined."
+    },
+    {
+      "section": "## Greedy choice",
+      "note": "Repeats the template and asks for 'the resulting integer', which is not what a greedy algorithm generally returns."
+    },
+    {
+      "section": "## Counterexample",
+      "note": "The section promises a counterexample but contains only 'This is the interpretation or synthesis step'."
+    }
+  ],
+  "deficiencies": [
+    "The lesson contains no mathematics: no greedy algorithm, no exchange argument and no worked instance.",
+    "The three sections are interchangeable template paragraphs.",
+    "The prerequisite proof by cases is not used.",
+    "The counterexample section contains no counterexample.",
+    "Generated practice cannot be prepared from this text."
+  ],
+  "mathematical_issues": [
+    "The lesson repeatedly frames the answer as 'the requested integer' and 'the resulting integer', but greedy algorithms return structures or optimisation values that need not be integers. Section: ## Exchange argument.",
+    "The section titled Counterexample gives no counterexample, so the failure mode the concept depends on is absent. Section: ## Counterexample."
+  ],
+  "remediation": [
+    "Rewrite around a concrete problem such as interval scheduling or coin change.",
+    "State the greedy choice and prove it by an exchange argument.",
+    "Give a problem where the greedy choice fails and explain the exchange that repairs it.",
+    "Remove the integer framing and align the practice with the rewritten sections."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

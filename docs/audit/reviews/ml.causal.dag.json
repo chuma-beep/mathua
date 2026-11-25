@@ -1,0 +1,70 @@
+{
+  "concept_id": "ml.causal.dag",
+  "domain": "machine_learning",
+  "lesson": "authored/ml.causal.dag.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "missing",
+    "notation": "thin",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## d-separation",
+      "note": "'Conditioning on a collider blocks a path rather than opening one' is backwards. Conditioning on a collider, or on a descendant of one, opens the path, and that is the feature that makes collider bias possible."
+    },
+    {
+      "section": "## Paths",
+      "note": "'A directed path follows the arrows, and a backdoor path does not' is too loose. A backdoor path is one that starts with an arrow into the treatment, and the lesson never gives that condition."
+    },
+    {
+      "section": "## The structure",
+      "note": "'A graph on n nodes has at most n(n-1) directed edges' is true only for a simple digraph. Self-loops and multiple edges are not excluded."
+    },
+    {
+      "section": "# Causal graphs",
+      "note": "No example graph, no collider, no confounder triangle. The closing template paragraph talks about signs and arithmetic, which do not arise in this concept."
+    }
+  ],
+  "deficiencies": [
+    "No formal definition of d-separation: blocked chains, forks and colliders are never enumerated.",
+    "No backdoor criterion and no adjustment formula, so the claim that the graph 'makes adjustment possible' is never cashed out.",
+    "No example or counterexample. A single three-node graph would show confounding, a collider and a mediator.",
+    "The practice asks only for node counts, edge bounds, cycle counts and the length of a topological order, none of which exercises d-separation."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## d-separation",
+      "issue": "The collider rule is inverted. Conditioning on a collider opens a path; not conditioning leaves it blocked. As written, the lesson teaches the opposite of the rule the concept depends on."
+    },
+    {
+      "section": "## The structure",
+      "issue": "The edge bound needs a simple graph. With a self-loop or parallel edges the bound fails, and the lesson does not state the restriction."
+    },
+    {
+      "section": "## Paths",
+      "issue": "The definition of a backdoor path is incomplete. A path from treatment to outcome that starts with an arrow into the treatment is backdoor only if it does not contain a collider, and the lesson omits both parts."
+    }
+  ],
+  "remediation": [
+    "Replace the collider sentence with the three blocking rules, each with a three-node diagram.",
+    "Define a backdoor path correctly and state the backdoor criterion with an adjustment set.",
+    "Add one worked graph with a confounder, a mediator and a collider, and state which sets are valid.",
+    "Either retarget the practice family to d-separation questions or remove the claim that the practice tests the graph."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

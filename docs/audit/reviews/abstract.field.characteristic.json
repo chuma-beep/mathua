@@ -1,0 +1,66 @@
+{
+  "concept_id": "abstract.field.characteristic",
+  "domain": "abstract_algebra",
+  "lesson": "teaching/abstract.field.characteristic.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Repeatedly adding the identity",
+      "note": "The definition is a bold paragraph above the first heading, not a section, but it is explicit: the least positive n with n added copies of 1 equal to 0, and 0 when none exists. It also states the convention for n times 1."
+    },
+    {
+      "section": "## Repeatedly adding the identity",
+      "note": "The primality argument moves from 'if n = ab with both factors smaller' straight to '(a times 1)(b times 1) = 0', without saying that both factors are nonzero because n is least."
+    },
+    {
+      "section": "## Prime fields and their characteristic",
+      "note": "Two embedding theorems are stated and never proved: F_p inside a field of characteristic p and Q inside a field of characteristic 0."
+    },
+    {
+      "section": "## Worked: F_9 has characteristic 3, not 9",
+      "note": "The only worked example, and it does real work: it separates order from characteristic, which is the standard confusion this concept creates."
+    }
+  ],
+  "deficiencies": [
+    "No labelled theorem and no proof that the characteristic is 0 or prime, although that is the central result of the concept.",
+    "No proof that a field of order p^n has characteristic p, and no field-theoretic argument that the prime subfield is the image of Z, hence Z/pZ.",
+    "No counterexample such as Z/6, where the same computation fails because zero divisors are allowed, so the role of the field axiom is never tested.",
+    "No connection to the Frobenius map, to field extensions or to the fact that char F divides the order of F."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Repeatedly adding the identity",
+      "issue": "The minimality step is missing its assumptions. The argument needs a and b greater than 1 and needs a times 1 and b times 1 to be nonzero, which follows only from n being the least positive integer with n times 1 equal to 0. As written the contradiction does not follow from the stated hypotheses."
+    },
+    {
+      "section": "## Prime fields and their characteristic",
+      "issue": "'A field of characteristic 0 contains a copy of Q' is asserted without the construction: the map Z to F is injective, then fractions are formed inside F. In a proof-band lesson that support is required."
+    }
+  ],
+  "remediation": [
+    "Add a labelled theorem with proof: the kernel of Z to F is pZ for a prime p or is 0, so the characteristic is p or 0.",
+    "Prove that a finite field is a vector space over its prime subfield, hence has order p^n.",
+    "Add Z/6 as the counterexample that shows why the field axiom, not the ring axiom, is used.",
+    "Add one line on the Frobenius endomorphism x to x^p in characteristic p, and on why characteristic 0 forbids it."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

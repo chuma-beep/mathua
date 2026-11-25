@@ -1,0 +1,63 @@
+{
+  "concept_id": "abstract.field.galois_group",
+  "domain": "abstract_algebra",
+  "lesson": "teaching/abstract.field.galois_group.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Worked: x^2 - 2 gives Z_2",
+      "note": "The computation is correct, but the lead definition reduces the term to the undefined 'Galois group of its splitting field'."
+    },
+    {
+      "section": "## Worked: x^3 - 2 gives S_3",
+      "note": "Concludes S_3 from 'both a transposition ... and a 3-cycle present' but never exhibits the 3-cycle."
+    },
+    {
+      "section": "## Discriminants detect A_n",
+      "note": "States 'Square discriminant puts the Galois group inside A_n' with no separability or degree hypothesis."
+    },
+    {
+      "section": "KP: Discriminants detect A_n",
+      "note": "The subgoals ask the learner to 'Check the discriminant is square', but the lesson never computes a discriminant."
+    }
+  ],
+  "deficiencies": [
+    "The central definition reduces the term to an undefined one and omits 'automorphisms of the splitting field fixing the base field'.",
+    "The x^3 - 2 argument asserts a 3-cycle without constructing it.",
+    "The discriminant criterion is stated without hypotheses and without proof.",
+    "No counterexample, for instance a non-Galois extension or a non-square discriminant.",
+    "The listed prerequisite is Finite fields, but the lesson needs field extensions and splitting fields.",
+    "No learner practice, only two worked examples."
+  ],
+  "mathematical_issues": [
+    "The lead paragraph defines the Galois group of a polynomial as 'the Galois group of its splitting field over the base field', which reduces the term to another undefined one and never says the automorphisms fix the base field. Section: ## Worked: x^2 - 2 gives Z_2.",
+    "In the x^3 - 2 example the existence of a 3-cycle is asserted rather than shown. The degree count alone forces S_3, so the sentence overclaims what was demonstrated. Section: ## Worked: x^3 - 2 gives S_3.",
+    "The discriminant criterion is stated without saying the polynomial is separable of degree n. Over Q the characteristic is automatically not 2, but a repeated root still breaks the criterion. Section: ## Discriminants detect A_n."
+  ],
+  "remediation": [
+    "Define the Galois group as Aut_K(L) for a splitting field L of the polynomial.",
+    "Show the 3-cycle in the x^3 - 2 example, for instance omega -> omega^2 with the real root fixed.",
+    "State the discriminant criterion with its hypotheses and prove the easy direction.",
+    "Replace the Finite fields prerequisite with field extensions and splitting fields."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

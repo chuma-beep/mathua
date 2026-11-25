@@ -1,0 +1,59 @@
+{
+  "concept_id": "nt.add.additive_energy",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.additive_energy.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The definition",
+      "note": "Defines the energy as the number of ordered quadruples with equal sums, which is usable, but gives no symbol E(A) and no count for a small set."
+    },
+    {
+      "section": "## Bounds",
+      "note": "States 'at least the cube of the set size and at most the cube of the set size times the set size', and both bounds are wrong."
+    },
+    {
+      "section": "## Structure",
+      "note": "Says large energy forces structure and small energy is pseudorandomness without naming Freiman or any theorem."
+    }
+  ],
+  "deficiencies": [
+    "The two bounds are mathematically wrong, and the generated practice repeats the false cube lower bound.",
+    "No notation E(A), no sum-over-representations formula and no small example.",
+    "No derivation of either bound.",
+    "No named structural theorem behind the 'large energy forces structure' claim.",
+    "No exercise that computes an energy."
+  ],
+  "mathematical_issues": [
+    "The lower bound is false. For a Sidon set E(A) is about 2|A|^2, and even for an interval E(A) is about (2/3)|A|^3, both below |A|^3. The correct general lower bound is |A|^4/|A+A|, which is at least |A|^2. Section: ## Bounds.",
+    "The upper bound is stated as |A|^4, but the standard bound is E(A) <= |A|^3 because each sum has at most |A| representations. Section: ## Bounds.",
+    "The claim that the lower bound 'comes from the trivial quadruples' is consistent with the true |A|^2 bound, not with the stated |A|^3 bound. Section: ## Bounds."
+  ],
+  "remediation": [
+    "Correct the bounds to |A|^4/|A+A| <= E(A) <= |A|^3 and note E(A) >= |A|^2.",
+    "Prove the lower bound by Cauchy-Schwarz on the representation counts.",
+    "Compute E(A) for A = {1,2,3} and for a small Sidon set.",
+    "Name Freiman's theorem and the pseudorandomness converse.",
+    "Fix the generator that asks for the cube as a 'trivial lower bound'."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

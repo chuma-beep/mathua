@@ -1,0 +1,53 @@
+{
+  "concept_id": "ra.deriv.arzela_ascoli",
+  "domain": "real_analysis",
+  "lesson": "teaching/ra.deriv.arzela_ascoli.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "adequate",
+    "proofs": "thin",
+    "counterexamples": "adequate",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## Equicontinuity",
+      "note": "Defines equicontinuity with a common modulus of continuity, a good definition, but never writes the epsilon-delta formula."
+    },
+    {
+      "section": "## Uniform boundedness",
+      "note": "Uses x^n to show that boundedness alone is not enough, a genuine counterexample."
+    },
+    {
+      "section": "## The compactness conclusion",
+      "note": "States the theorem and the diagonal proof in one sentence, which is a sketch rather than a proof."
+    }
+  ],
+  "deficiencies": [
+    "No notation, so the uniform estimates cannot be written.",
+    "No worked example of a compact family beyond the negative x^n example.",
+    "The diagonal argument is named but not carried out.",
+    "No exercise."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Typeset the equicontinuity and uniform-boundedness definitions.",
+    "Write the diagonal proof in numbered steps.",
+    "Add a positive compactness example and a family that fails only equicontinuity.",
+    "State the metric-space hypotheses and add exercises."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

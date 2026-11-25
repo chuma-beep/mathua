@@ -1,0 +1,56 @@
+{
+  "concept_id": "topo.basics.open_closed",
+  "domain": "topology",
+  "lesson": "authored/topo.basics.open_closed.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "thin",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Properties",
+      "note": "'arbitrary unions of open sets are open, and finite intersections of closed sets are closed' is said to follow 'immediately from the definitions' with no De Morgan argument, and the dual finite-intersection-of-open axiom is omitted."
+    },
+    {
+      "section": "## Closed Sets",
+      "note": "Closed is defined as the complement of open, then the limit-point characterisation is asserted; in a metric space that equivalence needs a proof, and the section gives none."
+    },
+    {
+      "section": "## Open Sets",
+      "note": "The only worked check is (0,1) against [0,1] at the endpoint. No set that is neither open nor closed in R is exhibited."
+    },
+    {
+      "section": "KP: Properties",
+      "note": "Practice classifies N, finite sets and half-open intervals in R; the lesson establishes none of these, and N closed needs an argument the lesson never gives."
+    }
+  ],
+  "deficiencies": [
+    "No proof of either closure property, although this is the canonical first proof in a topology course.",
+    "No example of a set that is neither open nor closed, and no counterexample showing that an arbitrary union of closed sets need not be closed.",
+    "The closed-set definition writes \\(F\\\\subseteq X\\) with a doubled backslash, so the subset symbol renders literally.",
+    "Only one of the two dual axioms for open sets is stated."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Prove that arbitrary unions and finite intersections of open sets are open, and derive the closed statements by De Morgan.",
+    "Add [0,1) as a set that is neither open nor closed, and the union of [1/n, 1] as a non-closed union of closed sets.",
+    "Fix the escaped subset symbol and add a proof that closed sets are sequentially closed."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

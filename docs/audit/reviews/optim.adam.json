@@ -1,0 +1,58 @@
+{
+  "concept_id": "optim.adam",
+  "domain": "optimization",
+  "lesson": "authored/optim.adam.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The two averages",
+      "note": "m_t and v_t are described but never written. β, the decay, appears only as 'the decay', so the recursion that defines the method is absent."
+    },
+    {
+      "section": "## Bias correction",
+      "note": "'Both averages start at zero, which biases them low.' The first moment is biased toward zero, not low, and the identity E[m_t] = (1 − β^t)g that makes the correction work is never derived."
+    },
+    {
+      "section": "## The update",
+      "note": "The step is 'the base step times the corrected first moment divided by the square root of the corrected second moment', with no formula and no ε in the denominator."
+    },
+    {
+      "section": "KP: The two averages",
+      "note": "The ordinal-1 practice asks for 4m_new from m_new = βm + (1 − β)g. That recursion is not in the lesson, so the first of the three practice families is unsupported even though the other two are answerable."
+    }
+  ],
+  "deficiencies": [
+    "No equations at all, so the reader cannot implement Adam from the lesson.",
+    "No worked step with numbers, although every practice question is a numeric step.",
+    "No mention of the ε term, of decoupled weight decay, or of the non-convergence example that motivates the method's caveats.",
+    "No connection to Adagrad or momentum beyond the first sentence, although both are mapped prerequisites."
+  ],
+  "mathematical_issues": [
+    "Section '## Bias correction': 'biases them low' is wrong for a signed quantity. The first moment is biased toward zero and may be negative; only the second moment is biased low."
+  ],
+  "remediation": [
+    "Write m_t = β₁m_{t−1} + (1 − β₁)g_t, v_t = β₂v_{t−1} + (1 − β₂)g_t² and the update with ε.",
+    "Derive E[m_t] = (1 − β₁^t)g under a stationary gradient, then show the correction.",
+    "Run one step by hand with β₁ = 0.9, g = 2 and compare the corrected and uncorrected values."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

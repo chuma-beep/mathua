@@ -1,0 +1,55 @@
+{
+  "concept_id": "ml.backpropagation",
+  "domain": "machine_learning",
+  "lesson": "algebrica/various/backpropagation.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## Forward Pass and Loss",
+      "note": "Defines the forward pass and loss clearly but gives no numeric network, loss value or activation derivative."
+    },
+    {
+      "section": "## Backward Sweep",
+      "note": "States dW = (do) h^T and W^T(do) without deriving the chain rule or stating the column-vector convention."
+    },
+    {
+      "section": "## Gradient Descent Update",
+      "note": "Gives the update rule but omits the bias gradient and any condition on eta beyond 'too large diverges'."
+    }
+  ],
+  "deficiencies": [
+    "No worked network with numbers, so the backward formulas are never applied.",
+    "The chain rule is named but not derived through a layer.",
+    "The bias gradient is omitted although biases are introduced.",
+    "No exercise and no discussion of vanishing or exploding gradients."
+  ],
+  "mathematical_issues": [
+    "The formula dW = (do) h^T assumes do and h are column vectors. The lesson does not state that convention, and a row-vector reader would get the transpose wrong. Section: ## Backward Sweep."
+  ],
+  "remediation": [
+    "Add a two-input, two-hidden, one-output network with numbers.",
+    "Derive dW and db for one layer from the chain rule.",
+    "Work one gradient-descent update and compare it with a finite difference.",
+    "Discuss vanishing and exploding gradients as failure cases."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

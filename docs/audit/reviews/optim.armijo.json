@@ -1,0 +1,57 @@
+{
+  "concept_id": "optim.armijo",
+  "domain": "optimization",
+  "lesson": "authored/optim.armijo.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## Testing sufficient decrease",
+      "note": "Defines the test verbally but omits the inequality and the minus sign in the predicted decrease."
+    },
+    {
+      "section": "## Choosing a backtracking step",
+      "note": "Describes shrinking by a fixed factor but gives no factor, no initial step and no example."
+    },
+    {
+      "section": "## Comparing two trial steps",
+      "note": "Advises preferring the larger passing step without discussing the Wolfe curvature condition."
+    }
+  ],
+  "deficiencies": [
+    "No inequality, so the Armijo condition cannot be applied as stated.",
+    "The sign of the predicted decrease is wrong in the prose.",
+    "The evaluation count per trial is wrong.",
+    "No worked line search and no convergence statement.",
+    "No notation for the objective, direction or step size."
+  ],
+  "mathematical_issues": [
+    "For a descent direction p the predicted decrease is -alpha grad f(x)^T p, which is positive. The lesson says 'the step size times the inner product of the gradient with the direction', which is negative, so the stated comparison would accept any step. Section: ## Testing sufficient decrease.",
+    "The test needs f(x) and grad f(x) once, then one new evaluation of f per trial. The claim that every trial costs 'two evaluations' is wrong. Section: ## Testing sufficient decrease."
+  ],
+  "remediation": [
+    "Write f(x + alpha p) <= f(x) + c alpha grad f(x)^T p with 0 < c < 1 and p a descent direction.",
+    "Work a quadratic with c = 0.5 and show the accepted and rejected steps.",
+    "Count evaluations correctly and add the curvature condition.",
+    "State the convergence guarantee under a backtracking line search."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

@@ -1,0 +1,54 @@
+{
+  "concept_id": "discrete.alg.dijkstra",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.alg.dijkstra.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Relaxation",
+      "note": "Describes relaxation correctly but never states the input formally (a weighted graph and a source vertex) or gives pseudocode."
+    },
+    {
+      "section": "## The priority queue",
+      "note": "Gives O((V+E) log V) but no heap-operation count and no decrease-key detail."
+    },
+    {
+      "section": "## Why weights must be non-negative",
+      "note": "Explains the invariant but gives no graph with a negative edge that actually fails."
+    }
+  ],
+  "deficiencies": [
+    "No formal statement of the single-source shortest-path problem or of the algorithm.",
+    "No worked graph with distances, so the relaxation step is never seen in action.",
+    "The complexity bound is asserted rather than derived from heap operations.",
+    "No exercise that asks for a shortest-path computation.",
+    "The prerequisite lesson on greedy algorithms is itself a placeholder, so the exchange-argument basis is unavailable."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "State the input graph, the source and the output distance array.",
+    "Trace a five-vertex graph with numbered distances and show each relaxation.",
+    "Prove the settled-distance invariant by induction on the extraction order.",
+    "Add a negative-edge counterexample and compare with Bellman-Ford."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

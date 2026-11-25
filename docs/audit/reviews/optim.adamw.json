@@ -1,0 +1,68 @@
+{
+  "concept_id": "optim.adamw",
+  "domain": "optimization",
+  "lesson": "authored/optim.adamw.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "Explains the coupling in words and never writes the two updates."
+    },
+    {
+      "section": "## Coupled decay",
+      "note": "Says the decay enters 'before the adaptive scaling' with no formula."
+    },
+    {
+      "section": "## Decoupled decay",
+      "note": "Says parameters are shrunk 'by a factor' without naming the factor."
+    },
+    {
+      "section": "## The effect",
+      "note": "'The two forms agree only when the adaptive denominator is constant' is the only comparison and is imprecise."
+    },
+    {
+      "section": "KP: Decoupled decay",
+      "note": "Subgoals 'Shrink the parameters', 'Add the adaptive step', 'Keep decay uniform' do not mention any symbol."
+    }
+  ],
+  "deficiencies": [
+    "No update equations for Adam or AdamW.",
+    "No numeric example.",
+    "No derivation of the effective decay with and without the adaptive denominator.",
+    "No definition of the second-moment state or of bias correction.",
+    "Generated practice is arithmetic on invented decay and weight numbers.",
+    "No link to the Adam prerequisite."
+  ],
+  "mathematical_issues": [
+    "## The effect: 'The two forms agree only when the adaptive denominator is constant' is not sufficient. With a constant denominator c the coupled update applies decay divided by c and the decoupled one does not, so they agree only when c equals one or the decay is rescaled.",
+    "## The effect: 'the decoupled form usually gives the stronger and more predictable shrinkage' is not generally true. For a coordinate with large second-moment root the coupled form shrinks more, so 'stronger' depends on the coordinate.",
+    "## Coupled decay: 'A coordinate with a large gradient history then receives a decay that is scaled down along with its gradient' is right, but the section does not say that coordinates with small gradients receive a coupled decay that is scaled up."
+  ],
+  "remediation": [
+    "Write the Adam and AdamW updates side by side with all symbols defined.",
+    "Derive the effective decay per coordinate for both forms.",
+    "Work a two-coordinate example where the shrinkage directions differ.",
+    "State the bias-correction step that the second moment uses.",
+    "Replace the arithmetic practice with a comparison of the two updates on given numbers."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

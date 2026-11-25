@@ -1,0 +1,66 @@
+{
+  "concept_id": "ode.asymptotic.boundary_layer",
+  "domain": "differential_equations",
+  "lesson": "authored/ode.asymptotic.boundary_layer.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Thickness",
+      "note": "'For a second-order equation whose highest derivative carries the parameter, the layer width is the parameter itself' is stated as a rule with no equation, no coefficient assumption and no case analysis."
+    },
+    {
+      "section": "## Balancing",
+      "note": "The scaling method is described in prose ('Stretch the independent variable as a power of the parameter') but no exponent is ever selected or computed."
+    },
+    {
+      "section": "## Matching",
+      "note": "Matching is reduced to 'the inner solution ... must equal the outer solution', which conveys the idea but not the intermediate-limit procedure that makes it work."
+    },
+    {
+      "section": "# Boundary layers",
+      "note": "The lesson contains no mathematical symbol at all, so the practice items phrased with epsilon equal to 1/n have nothing in the text to attach to."
+    }
+  ],
+  "deficiencies": [
+    "No model equation such as epsilon y'' + a(x) y' + b(x) y = 0, so the balance has no terms to balance.",
+    "No worked layer, no inner and outer solution and no matched composite.",
+    "No attention to where the layer sits, which boundary condition it rescues or what happens when a(x) vanishes.",
+    "The practice family asks for width denominators and the inner variable. The lesson never defines the stretched variable in symbols, so the arithmetic is not prepared."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Thickness",
+      "issue": "The thickness rule is only one case. With epsilon multiplying the highest derivative the layer width is O(epsilon) when the first-order coefficient is nonzero at the boundary, O(sqrt(epsilon)) at a turning point, and O(epsilon^2) when epsilon^2 multiplies y''. The lesson states the first case as though it were general, and never assumes a(x) does not vanish."
+    },
+    {
+      "section": "## Matching",
+      "issue": "The matching sentence omits the intermediate variable. Setting the inner limit equal to the outer limit is not always valid, and the conditions under which the limits may be interchanged are not stated."
+    }
+  ],
+  "remediation": [
+    "Introduce one explicit equation, stretch x = epsilon^alpha t and compute alpha from the dominant balance.",
+    "Work epsilon y'' + y' + y = 0 on [0,1] with boundary layers at both ends, including the outer solution and the matching constant.",
+    "State and use the condition a(x) nonzero at the boundary, then add the turning-point case as the contrast.",
+    "Introduce the inner variable in symbols so the practice family has a referent."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "medium"
+}

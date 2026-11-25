@@ -1,0 +1,71 @@
+{
+  "concept_id": "prob.bayes.predictive",
+  "domain": "probability_theory",
+  "lesson": "authored/prob.bayes.predictive.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "missing",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "missing",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "# Posterior predictive distributions",
+      "note": "The lesson contains no mathematics. There is no prior, likelihood, posterior, predictive distribution or integral. The body is instructions such as 'Start by writing the definition, recurrence or condition that connects the given data to the requested integer'."
+    },
+    {
+      "section": "## Posterior predictive",
+      "note": "The heading names the concept and the paragraph never does. It opens 'The first family asks for posterior predictive', which is a report about the shard rather than a statement about the mathematics."
+    },
+    {
+      "section": "KP: Posterior predictive",
+      "note": "The shard asks the learner to 'State the resulting integer for posterior predictive'. A posterior predictive distribution is a distribution over future observations, not an integer."
+    },
+    {
+      "section": "KP: Mean",
+      "note": "The generated practice asks for the numerator of a Beta-Bernoulli predictive probability, alpha plus successes. The lesson never mentions Beta, Bernoulli, a prior or conjugacy, so the practice item introduces its own unexplained machinery."
+    }
+  ],
+  "deficiencies": [
+    "The lesson does not state what a posterior predictive distribution is, in words or symbols.",
+    "No formula, so the defining integral p(y_new | y) = integral p(y_new | theta) p(theta | y) dtheta is absent.",
+    "No worked Beta-Bernoulli case, which is the practice family and the natural instance.",
+    "The prerequisites are thin in effect: conjugate priors are named in the prerequisite row but no prior or posterior appears in the lesson.",
+    "The three sections are named after practice families, not after parts of the concept, so the structure cannot carry the content."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "# Posterior predictive distributions",
+      "issue": "The statement that the concept 'separates into three question families: posterior predictive, mean and probability' mischaracterises it. A predictive distribution is a distribution; its mean and a predictive probability are derived quantities, not coordinate parts of the definition."
+    },
+    {
+      "section": "KP: Posterior predictive",
+      "issue": "The subgoal 'State the resulting integer for posterior predictive' is a category error. Numeric practice may ask for a numerator, a denominator or a probability, but not for the distribution as an integer."
+    },
+    {
+      "section": "## Probability",
+      "issue": "'Connect the calculation to the original definition' presupposes a definition that the lesson never gives, so the instruction has no referent."
+    }
+  ],
+  "remediation": [
+    "Write the definition as an integral and say what each factor is.",
+    "Work the Beta-Bernoulli case: prior Beta(a,b), s successes, f failures, predictive success probability (a+s)/(a+b+s+f).",
+    "Replace the three family sections with definition, computation and interpretation of one worked model.",
+    "Align the KP shards to those sections and remove the integer framing."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

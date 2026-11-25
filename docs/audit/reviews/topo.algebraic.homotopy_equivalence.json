@@ -1,0 +1,70 @@
+{
+  "concept_id": "topo.algebraic.homotopy_equivalence",
+  "domain": "topology",
+  "lesson": "teaching/topo.algebraic.homotopy_equivalence.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "missing",
+    "theorems": "adequate",
+    "proofs": "missing",
+    "counterexamples": "adequate",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Homotopy and Deformation",
+      "note": "Defines homotopy as 'a continuous family of maps parametrised by an interval' and homotopy equivalence correctly in words, with no map notation."
+    },
+    {
+      "section": "## The Homotopy Category",
+      "note": "Claims homotopic maps induce the same map on homology and the fundamental group, which is the right theorem, with no proof."
+    },
+    {
+      "section": "## Invariants That Survive",
+      "note": "Lists preserved and non-preserved properties and gives the line versus a point, which is the clearest evidence in the lesson."
+    },
+    {
+      "section": "## Homotopy and Deformation",
+      "note": "'Homotopy equivalence is an equivalence relation on spaces' is asserted, not proved."
+    },
+    {
+      "section": "KP: The Homotopy Category",
+      "note": "Subgoals 'Explain the homotopy category', 'Use it in a concrete example', 'Check the conclusion' are generic and name no example."
+    }
+  ],
+  "deficiencies": [
+    "No formal homotopy or homotopy equivalence definition with a map from a product with the interval.",
+    "No proof that homotopy equivalence is an equivalence relation.",
+    "No proof that the fundamental group is a homotopy invariant.",
+    "No construction of a homotopy equivalence beyond the point examples.",
+    "No computation of a fundamental group.",
+    "The classifying-space and Eilenberg-MacLane remarks are dropped without use."
+  ],
+  "mathematical_issues": [
+    "## Homotopy and Deformation: 'A homotopy between two maps is a continuous family of maps parametrised by an interval' omits that the family must be jointly continuous in the space variable and the parameter.",
+    "## The Homotopy Category: 'The resulting category is coarser than the category of topological spaces' is informal. The homotopy category is a quotient of the category of spaces, and 'coarser' is not a category-theoretic relation between categories.",
+    "## The Homotopy Category: 'the converse is false in general: two simply connected spaces need not be homotopy equivalent' is right, but no example is given, so the reader cannot check it.",
+    "## Invariants That Survive: 'It does not preserve compactness, dimension, metric completeness or cardinality' is true, but dimension needs the caveat that Euclidean spaces of every dimension are contractible, so dimension is not a homotopy invariant at all."
+  ],
+  "remediation": [
+    "Write the homotopy definition with an explicit map and its two endpoint conditions.",
+    "Prove the three axioms that make homotopy equivalence an equivalence relation.",
+    "Compute the fundamental group of the circle as the model example and prove homotopy invariance.",
+    "Give the two-sphere versus the three-sphere as the example for the failed converse.",
+    "Add a proof that a deformation retract is a homotopy equivalence.",
+    "Replace the generic KP subgoals with a concrete pair of spaces to compare."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

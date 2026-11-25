@@ -1,0 +1,59 @@
+{
+  "concept_id": "complex.adv.cross_ratio",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.cross_ratio.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Definition and order",
+      "note": "The order rules are the section's only content, and the pair rule is wrong: 'swapping the pairs sends it to 1 − the value'. The cross-ratio is unchanged when the two pairs are exchanged; 1 − r comes from swapping the two middle points."
+    },
+    {
+      "section": "## Why real values matter",
+      "note": "'The cross-ratio is real exactly when the four points lie on a common circle or line' is correct but asserted; the line-as-circle-through-infinity remark carries the whole justification."
+    },
+    {
+      "section": "## Computing one",
+      "note": "One instance, (0,2;4,8) = 3/2, evaluated correctly. There is no image under a Möbius map, so the invariance that defines the concept is never exercised."
+    },
+    {
+      "section": "KP: Definition and order",
+      "note": "The subgoal 'See how swapping changes the value' is exactly the skill the wrong pair-swap rule would corrupt, so one of the three practice families rests on a false statement."
+    }
+  ],
+  "deficiencies": [
+    "No derivation that the cross-ratio is invariant under a Möbius transformation, which is the one property the lesson claims for it.",
+    "No derivation of the circle-or-line reality criterion.",
+    "No discussion of the six values a cross-ratio takes under permutations, so the order rules are three memorised sentences.",
+    "No example transforming four points and recomputing the value."
+  ],
+  "mathematical_issues": [
+    "Section '## Definition and order': 'swapping the pairs sends it to 1 − the value' is false. Under (z₁,z₂;z₃,z₄) → (z₃,z₄;z₁,z₂) the value is unchanged; 1 − r is produced by (z₁,z₃;z₂,z₄).",
+    "Section '## Definition and order': 'It is the one arrangement of four differences that is unchanged by Möbius transformations' is imprecise. Every permutation of the points yields a Möbius-invariant function of r; the invariance belongs to the cross-ratio as a function of the points, not to a unique arrangement."
+  ],
+  "remediation": [
+    "Correct the pair-swap rule and add the full permutation table r, 1/r, 1 − r, 1/(1 − r), r/(r − 1), (r − 1)/r.",
+    "Prove invariance by direct substitution of (az+b)/(cz+d).",
+    "Add a conjugation example: (0,2;4,8) under z ↦ 2z is unchanged."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

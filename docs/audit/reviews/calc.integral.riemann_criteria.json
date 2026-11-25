@@ -1,0 +1,73 @@
+{
+  "concept_id": "calc.integral.riemann_criteria",
+  "domain": "real_analysis",
+  "lesson": "algebrica/integrals/riemann-integrability-criteria.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "adequate",
+    "proofs": "missing",
+    "counterexamples": "adequate",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Partitions, upper sums, lower sums",
+      "note": "Defines the partition, the supremum and infimum on each cell, and the Darboux sums correctly, and explains why supremum and infimum replace max and min."
+    },
+    {
+      "section": "## The Darboux criterion",
+      "note": "States both forms of the criterion and derives the oscillation expression for the gap, the strongest derivation in this batch."
+    },
+    {
+      "section": "## Common sufficient conditions",
+      "note": "The monotone argument says the endpoint differences 'telescope' in the gap, which is not what happens."
+    },
+    {
+      "section": "## The discontinuity-set criterion",
+      "note": "States the measure-zero criterion and works Dirichlet's function completely, with the gap equal to the interval length."
+    },
+    {
+      "section": "## Recognising Riemann integrability",
+      "note": "The section is a checklist of earlier statements, not a worked recognition, and no specific partition is ever evaluated."
+    }
+  ],
+  "deficiencies": [
+    "No worked computation of the gap for a specific function and partition.",
+    "No proof of the equivalence of the two criteria, the continuity criterion or the measure-zero criterion.",
+    "The monotone proof is wrong as stated because the mesh factor is missing.",
+    "No proof that Thomae's integral is zero.",
+    "No link to the Lebesgue integral that the measure-zero criterion points to.",
+    "The concept is graded as symbolic, but the generator emits multiple-choice concept claims."
+  ],
+  "mathematical_issues": [
+    "## Partitions, upper sums, lower sums: 'As the partition gets finer ... the two approximations are forced closer and closer together' is false for a general bounded function. The lesson's own Dirichlet example gives a gap equal to the interval length for every partition.",
+    "## Partitions, upper sums, lower sums: 'Together, these mean that as partitions get finer, the upper and lower sums are squeezed toward each other' repeats the same error. Monotone bounded families converge to the supremum and infimum, which need not coincide.",
+    "## Common sufficient conditions: 'These differences telescope when summed across the partition, and the total gap can be made small simply by taking the mesh fine enough' is wrong. The gap is a weighted sum of endpoint differences, bounded by the total variation times the mesh, not a telescoping sum.",
+    "## Common sufficient conditions: 'each can be enclosed in a subinterval of arbitrarily small length, while the function remains continuous and well-behaved everywhere else' omits the bound of twice the supremum on the small intervals and the need for the remaining intervals to avoid the discontinuities.",
+    "## The discontinuity-set criterion: The criterion is stated with 'if and only if', but the converse direction is never argued and the theorem is not named.",
+    "## The Darboux criterion: 'One can show that the lower integral is at most the upper integral always holds, regardless of the function' should say for every bounded function; for an unbounded function the sums are not defined.",
+    "## The discontinuity-set criterion: 'So Thomae's function is Riemann integrable and its integral over any interval is zero' needs the step that an integrable function which is zero almost everywhere has zero integral, which is not given."
+  ],
+  "remediation": [
+    "Compute the gap for f(x) = x on [0,1] with the uniform partition and show it tends to zero.",
+    "Prove the epsilon criterion from equality of the upper and lower integrals.",
+    "Correct the monotone argument with the mesh bound and the total variation.",
+    "Prove the finite-discontinuity case with the explicit small-interval estimate.",
+    "Prove the converse of the measure-zero criterion or state it as a named theorem with a reference.",
+    "Align the generator with the symbolic grading type and add a computation item."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

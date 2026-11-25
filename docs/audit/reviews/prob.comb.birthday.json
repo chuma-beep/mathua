@@ -1,0 +1,64 @@
+{
+  "concept_id": "prob.comb.birthday",
+  "domain": "probability_theory",
+  "lesson": "authored/prob.comb.birthday.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "missing",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Complement",
+      "note": "\"which has probability n!/(n^k)\" is not the no-collision probability for k people."
+    },
+    {
+      "section": "## Complement",
+      "note": "The uniform and independent birthday model is never stated."
+    },
+    {
+      "section": "## Threshold",
+      "note": "\"about 23 for 365 days\" is quoted with no computation."
+    },
+    {
+      "section": "## Pairs",
+      "note": "The expected-pair count is given, but it is not distinguished from the collision probability."
+    },
+    {
+      "section": "KP: Complement",
+      "note": "Practice asks pair counts, not the probability the lesson defines."
+    }
+  ],
+  "deficiencies": [
+    "No correct no-collision formula with the falling factorial.",
+    "No computation for 23 people or for general n.",
+    "No explicit model assumption.",
+    "Practice never evaluates a birthday probability."
+  ],
+  "mathematical_issues": [
+    "## Complement: the formula n!/(n^k) is wrong; the probability that k birthdays are distinct is n(n-1)...(n-k+1)/n^k, equal to n!/((n-k)! n^k), while n!/(n^k) exceeds one for k<n and is not a probability.",
+    "## Complement: the lesson assumes uniformly distributed independent birthdays without stating it, so the formula has no model.",
+    "## Pairs: the expected number of shared pairs is correct as the number of people-pairs divided by the number of days, but the number of people is never introduced in that section, so the quantity is undefined."
+  ],
+  "remediation": [
+    "State the model: k people and n equally likely independent birthdays.",
+    "Derive the no-collision product and compute the value near 23 for 365 days.",
+    "Distinguish the expected pair count from the collision probability, and introduce k explicitly."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

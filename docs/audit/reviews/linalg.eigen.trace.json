@@ -1,0 +1,69 @@
+{
+  "concept_id": "linalg.eigen.trace",
+  "domain": "linear_algebra",
+  "lesson": "authored/linalg.eigen.trace.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "thin",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The trace",
+      "note": "Defines the trace as the sum of diagonal entries and notes it is easy to read off; no notation for the trace is introduced."
+    },
+    {
+      "section": "## Why it is the sum",
+      "note": "The coefficient comparison is the right idea but is written in words; no characteristic polynomial is displayed."
+    },
+    {
+      "section": "## Using it",
+      "note": "Says the trace and determinant determine the eigenvalues of a 2x2 matrix, which is exactly what the generator tests."
+    },
+    {
+      "section": "## The trace",
+      "note": "No numeric 2x2 example appears anywhere in the lesson."
+    },
+    {
+      "section": "KP: Why it is the sum",
+      "note": "Subgoals 'Use the characteristic polynomial', 'Invoke the factor theorem', 'Conclude the identity' inherit the wrong attribution."
+    }
+  ],
+  "deficiencies": [
+    "No characteristic polynomial written out.",
+    "No numeric example despite the 2x2 focus.",
+    "No mention that eigenvalues are counted over an algebraically closed field.",
+    "No proof of basis invariance or of the identity for products.",
+    "No link to the determinant product concept.",
+    "The coefficient-root relation is misattributed."
+  ],
+  "mathematical_issues": [
+    "## Why it is the sum: 'that coefficient is also the sum of the roots by the factor theorem' is a misattribution. The relation between coefficients and roots is Vieta's formula; the factor theorem says only that a linear factor divides a polynomial when the polynomial vanishes at the root.",
+    "## Why it is the sum: 'counting each with its algebraic multiplicity' is right, but the field is not specified. Over the reals a matrix may have no eigenvalues and the identity has no meaning without passing to the complex numbers.",
+    "## Using it: 'For larger matrices the pair is no longer sufficient, and the whole polynomial is needed' should say the full characteristic polynomial or the full multiset of coefficients; the trace and determinant are two of n coefficients.",
+    "## The trace: The lesson never says that the trace is basis independent, which is why it can equal a sum of eigenvalues at all."
+  ],
+  "remediation": [
+    "Display the 2x2 characteristic polynomial and read off the trace and determinant coefficients.",
+    "Derive the coefficient-root relation for n = 2 from Vieta, not from the factor theorem.",
+    "Add a numeric example with two distinct eigenvalues and one with a repeated eigenvalue.",
+    "State that eigenvalues are counted over the complex numbers.",
+    "Connect the trace to the determinant product and to basis invariance."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

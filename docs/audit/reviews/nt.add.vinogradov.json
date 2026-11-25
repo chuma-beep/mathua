@@ -1,0 +1,59 @@
+{
+  "concept_id": "nt.add.vinogradov",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.vinogradov.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The statement",
+      "note": "'There is a bound beyond which every odd integer is a sum of three primes. The bound is effective but enormous.' No bound, no asymptotic formula, no singular series and no error term."
+    },
+    {
+      "section": "## The method",
+      "note": "'Major arcs give the main term, and minor arcs are bounded by exponential sum estimates.' No integral over the circle, no major/minor decomposition and no estimate."
+    },
+    {
+      "section": "## Small cases",
+      "note": "'Small odd integers are checked directly, and seven is the first odd integer above five.' The sentence identifies nothing: the theorem's bound is far above 7, and 5, the preceding odd integer, is not a sum of three primes, which the lesson never mentions."
+    },
+    {
+      "section": "KP: Small cases",
+      "note": "The subgoal 'Check a representation' has no worked representation (7 = 2 + 2 + 3), and the generated practice instead counts two-prime representations, which is Goldbach's other half."
+    }
+  ],
+  "deficiencies": [
+    "No formula, no integral and no estimate, so the circle method is a name only.",
+    "No representation of 7 or 9, which is the smallest evidence the theorem could offer.",
+    "No statement that the result is now known for every odd n ≥ 7, so the 'bound is enormous' remark leaves the reader with less than is known.",
+    "Practice asks for counts of prime representations, a computation the lesson never teaches."
+  ],
+  "mathematical_issues": [
+    "Section '## Small cases': 'seven is the first odd integer above five' is vacuous as an explanation and conceals the exceptional case. 5 = 2 + 3 uses two primes, so the 'small odd integers are checked directly' step needs the statement that 5 is excluded and fails.",
+    "Section '## The statement': 'It is the odd case of Goldbach's conjecture, settled asymptotically' is imprecise. Vinogradov's theorem is unconditional for all sufficiently large odd integers, and the even case remains open; 'settled asymptotically' suggests an asymptotic result where an interval result is meant."
+  ],
+  "remediation": [
+    "State Vinogradov's theorem with a named bound and the asymptotic main term n²/(2 log³ n) times the singular series.",
+    "Write the circle-method integral and say what each arc contributes, at least schematically.",
+    "Work 7 = 2 + 2 + 3 and 9 = 3 + 3 + 3 and explain why 5 is the obstruction."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

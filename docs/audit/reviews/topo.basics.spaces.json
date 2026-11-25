@@ -1,0 +1,71 @@
+{
+  "concept_id": "topo.basics.spaces",
+  "domain": "topology",
+  "lesson": "teaching/topo.basics.spaces.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "thin",
+    "worked_examples": "thin",
+    "derivations": "missing",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "adequate",
+    "misconceptions": "adequate",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## What a Topology Is",
+      "note": "States the three axioms correctly and explains why the definition is deliberately sparse."
+    },
+    {
+      "section": "## Comparing Topologies",
+      "note": "Explains coarser and finer and the generated-topology procedure, but never defines a basis or a subbasis."
+    },
+    {
+      "section": "## Open Sets in Practice",
+      "note": "Gives the particular-point and excluded-point topologies and the discrete count, but does not check the axioms for either."
+    },
+    {
+      "section": "KP: Comparing Topologies",
+      "note": "Practice asks for the number of open sets in the particular-point topology, a count the lesson does not state."
+    },
+    {
+      "section": "## Open Sets in Practice",
+      "note": "'exhibit it as a union of basis elements' uses 'basis' before it is defined."
+    }
+  ],
+  "deficiencies": [
+    "No notation for a topology, a space or membership in a topology.",
+    "No proof that any of the listed families is a topology.",
+    "No definition of basis or subbasis.",
+    "No proof that the generated topology is the smallest one.",
+    "No worked proof of openness or non-openness.",
+    "No link to continuity as preimages beyond one sentence."
+  ],
+  "mathematical_issues": [
+    "## Comparing Topologies: 'When a problem asks for the coarsest topology satisfying a condition, the answer is usually a generated topology' is vague. A coarsest topology satisfying an arbitrary condition need not exist, and the sentence hides that the construction works for a given subbasis.",
+    "## Open Sets in Practice: 'The discrete topology on n points has 2 to the n open sets, the indiscrete topology has two' fails at n = 0, where the indiscrete topology has one open set. The edge case is not excluded.",
+    "## Open Sets in Practice: 'The particular point topology ... The excluded point topology ... Both are legitimate topologies' is asserted. Closure under arbitrary unions and finite intersections is never checked for either.",
+    "## What a Topology Is: 'Those three requirements are the whole definition' is correct only once the family is a subset of the power set of the space; the ambient set is implicit and never named.",
+    "## Comparing Topologies: 'One starts with a subbasis, closes under finite intersections, then closes under arbitrary unions' is right, but a subbasis is never defined and the empty intersection convention is unstated."
+  ],
+  "remediation": [
+    "Introduce the pair notation for a topological space and membership notation for open sets.",
+    "Define basis and subbasis before using them.",
+    "Verify the axioms for the particular-point and excluded-point topologies in full.",
+    "Prove that the generated topology is the smallest one containing the subbasis.",
+    "Add a worked proof that a set is open and one that it is not.",
+    "State the n = 0 exception in the counting discussion."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

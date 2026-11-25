@@ -1,0 +1,68 @@
+{
+  "concept_id": "ode.asymptotic.matched",
+  "domain": "differential_equations",
+  "lesson": "authored/ode.asymptotic.matched.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "Describes the method in prose but never writes the matching condition as a limit."
+    },
+    {
+      "section": "## Outer and inner",
+      "note": "Names the outer and inner variables but never sets the stretched variable or writes either expansion."
+    },
+    {
+      "section": "## The matching condition",
+      "note": "'The outer solution expanded near the boundary must equal the inner solution expanded far from it' is the whole statement; no intermediate limit is defined."
+    },
+    {
+      "section": "## Composite expansion",
+      "note": "The composite expression is described in words and never applied to an equation."
+    },
+    {
+      "section": "KP: The matching condition",
+      "note": "Subgoals ask the learner to 'Expand the outer solution near the layer', 'Expand the inner solution far from it', 'Equate order by order' with no expansion in the lesson to work on."
+    }
+  ],
+  "deficiencies": [
+    "No stretched variable, no expansion and no solved boundary-value problem.",
+    "No derivation of the composite formula or of the overlap subtraction.",
+    "No hypotheses: scale separation, a single layer, existence of an intermediate limit.",
+    "No link to the boundary-layer prerequisite.",
+    "Generated practice is arithmetic on invented constants rather than matching.",
+    "The lesson never says how many terms are required for a given accuracy."
+  ],
+  "mathematical_issues": [
+    "## The matching condition: Van Dyke matching compares the outer expansion written in the inner variable with the inner expansion written in the outer variable through an intermediate limit. The lesson's 'outer expanded near the boundary equals inner expanded far from it' omits the intermediate variable and can give different constants depending on the order of the limits.",
+    "## Composite expansion: Subtracting 'their common limit' is correct at leading order, but the lesson does not say that the common part is the matched term, so the formula does not generalise to higher order.",
+    "opening paragraph: 'by requiring their overlapping limits to agree' presumes the limits exist and that the expansions overlap; no assumption is stated."
+  ],
+  "remediation": [
+    "Solve a two-term example such as epsilon y'' + y' + y = 0 with a boundary layer, computing the outer and inner expansions to two orders.",
+    "Define the stretched variable and the intermediate limit explicitly, then match order by order.",
+    "Form the composite expansion and verify both boundary limits.",
+    "State the hypotheses under which a single boundary layer and the matching are valid.",
+    "Replace the arithmetic practice with items that require reading a coefficient from a matched expansion."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

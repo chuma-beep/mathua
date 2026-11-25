@@ -1,0 +1,56 @@
+{
+  "concept_id": "prob.chf.continuity",
+  "domain": "probability_theory",
+  "lesson": "teaching/prob.chf.continuity.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## Transforms identify laws",
+      "note": "The theorem is stated in words. φ, μ_n and ⇒ never appear, so 'pointwise convergence of their transforms' has no notation to attach to."
+    },
+    {
+      "section": "## The role of continuity at zero",
+      "note": "Mass escape is explained well ('the technical condition that prevents probability from escaping'), but no sequence demonstrates it, for example N(0, n) whose transforms converge to 0 off the origin."
+    },
+    {
+      "section": "## The central limit theorem",
+      "note": "'The main use of the theorem is to prove the central limit theorem' with no transform computation, no statement of the standardisation and no limit transform."
+    },
+    {
+      "section": "KP: Transforms identify laws",
+      "note": "The practice asks for the transforms of a sequence and their pointwise limit; the lesson computes no transform, so the KP's first subgoal is not prepared."
+    }
+  ],
+  "deficiencies": [
+    "The theorem is stated and never proved, and the tightness argument that explains the hypothesis is only named.",
+    "No worked example: the Poisson limit of Binomial(n, λ/n) by transforms is the natural one.",
+    "No notation for convergence in distribution or for the transform.",
+    "The practice pool is a true/false count that includes Prokhorov's theorem, density-free inference and inversion, none of which the lesson covers."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Write φ_n(t) = E[e^{itX_n}], state the theorem with μ_n ⇒ μ, and prove the tightness step in outline.",
+    "Work Binomial(n, λ/n) → Poisson through the transform limit.",
+    "Replace the true/false pool with questions that compute a transform and identify a limit law."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

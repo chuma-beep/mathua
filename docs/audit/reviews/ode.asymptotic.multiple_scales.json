@@ -1,0 +1,57 @@
+{
+  "concept_id": "ode.asymptotic.multiple_scales",
+  "domain": "differential_equations",
+  "lesson": "authored/ode.asymptotic.multiple_scales.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Slow times",
+      "note": "Says the derivative 'becomes a sum of partial derivatives' but omits the epsilon weights and never writes tau = epsilon t."
+    },
+    {
+      "section": "## Removing secular terms",
+      "note": "Describes the resonant coefficient and the solvability condition without an expansion or a single forced-oscillator computation."
+    },
+    {
+      "section": "## The amplitude equation",
+      "note": "Asserts a first-order system for amplitude and phase but does not derive it."
+    }
+  ],
+  "deficiencies": [
+    "No notation for the fast time, slow time or expansion.",
+    "No worked weakly nonlinear oscillator.",
+    "No derivation of the amplitude equation or of the secular-term removal.",
+    "The small-parameter and weak-nonlinearity assumptions are never stated.",
+    "No link to the averaging lesson that names this method as its rigorous version."
+  ],
+  "mathematical_issues": [
+    "The derivative expansion is written as a sum of partial derivatives but the epsilon factors that weight each slow time are omitted, so the perturbation orders cannot be separated as stated. Section: ## Slow times.",
+    "The method requires a small parameter, weak nonlinearity and usually a periodic forcing. None of these hypotheses is stated. Section: ## Slow times."
+  ],
+  "remediation": [
+    "Introduce t and T = epsilon t and write d/dt = partial_t + epsilon partial_T + ... .",
+    "Work x'' + x + epsilon x^3 = 0 through second order.",
+    "Derive the amplitude equation by removing the resonant forcing.",
+    "Compare the result with the averaged equation from the averaging lesson."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

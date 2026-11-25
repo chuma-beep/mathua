@@ -1,0 +1,58 @@
+{
+  "concept_id": "discrete.alg.binary_search",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.alg.binary_search.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Logarithmic steps",
+      "note": "'After k comparisons at most n/2^k candidates remain, so the loop runs at most ceil(log2 n) times' — the bound is the lesson's only quantitative claim and it is wrong at n = 4, where three comparisons are needed and ceil(log2 4) = 2."
+    },
+    {
+      "section": "## The invariant",
+      "note": "The inclusive bound invariant is stated correctly, but the KP subgoal 'Handle duplicates' has no counterpart: duplicates, the lower-bound variant and the crossing condition are never discussed."
+    },
+    {
+      "section": "## The halving",
+      "note": "No array, no low/mid/high values and no termination trace, so the invariant is never seen operating."
+    },
+    {
+      "section": "KP: The invariant",
+      "note": "The generated question for this KP asks how many halvings an interval of n items needs, which tests the logarithmic count rather than the invariant, so the subgoal 'State the bound invariant' is never assessed."
+    }
+  ],
+  "deficiencies": [
+    "No worked search on a concrete array.",
+    "No proof of the invariant by induction, which the lesson itself calls the source of correctness.",
+    "The only mapped prerequisite is discrete.algorithms.dynamic_programming, which binary search does not use; the sorted-array precondition and loop invariants are not mapped.",
+    "The closing boilerplate about 'smaller coefficients' and 'the sign of every term' does not describe any operation in this lesson."
+  ],
+  "mathematical_issues": [
+    "Section '## Logarithmic steps': 'at most ceil(log2 n) times' is not the comparison bound. The worst case is floor(log2 n) + 1 comparisons (n = 4 needs 3, n = 8 needs 4), so the claim understates the cost exactly at powers of two."
+  ],
+  "remediation": [
+    "Trace a search for 7 in a ten-element array with the low, mid and high values at each step.",
+    "Correct the bound to floor(log2 n) + 1 and derive it from the recurrence C(n) = 1 + C(floor(n/2)).",
+    "Add the lower-bound and duplicate variant the KP already promises."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

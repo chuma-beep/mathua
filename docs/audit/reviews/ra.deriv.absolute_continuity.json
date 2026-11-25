@@ -1,0 +1,70 @@
+{
+  "concept_id": "ra.deriv.absolute_continuity",
+  "domain": "real_analysis",
+  "lesson": "authored/ra.deriv.absolute_continuity.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "thin",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "'An absolutely continuous function is the integral of its derivative' is a characterisation, not the definition."
+    },
+    {
+      "section": "## The fundamental theorem",
+      "note": "The 'derivation' only treats a linear function and then asserts that absolute continuity extends the identity."
+    },
+    {
+      "section": "## The Cantor function",
+      "note": "Names the standard counterexample and states its properties but does not verify the failure of the epsilon-delta condition."
+    },
+    {
+      "section": "## Epsilon-delta estimate",
+      "note": "The section is named for the definition but never writes the finite disjoint-interval condition."
+    },
+    {
+      "section": "KP: Epsilon-delta estimate",
+      "note": "Subgoals are the generic 'Write the governing relation', 'Substitute the given values', 'Simplify', which do not fit a proof concept."
+    }
+  ],
+  "deficiencies": [
+    "No epsilon-delta definition of absolute continuity.",
+    "No notation for disjoint intervals or the total-variation sum.",
+    "No worked verification that a function is or is not absolutely continuous.",
+    "No proof of the fundamental theorem for absolutely continuous functions.",
+    "No proof that absolute continuity plus zero derivative almost everywhere implies constant, which the Cantor argument needs.",
+    "Generated practice asks for a linear function's total variation."
+  ],
+  "mathematical_issues": [
+    "opening paragraph: 'An absolutely continuous function is the integral of its derivative' omits the constant and the lower limit, and it presumes the derivative exists almost everywhere and the integral is Lebesgue. As stated it is not the definition.",
+    "opening paragraph: 'It is stronger than uniform continuity and weaker than continuous differentiability' is correct, but 'stronger' and 'weaker' are not defined and the implications are not shown.",
+    "## The Cantor function: 'It is not absolutely continuous because it is not constant' needs the theorem that an absolutely continuous function with zero derivative almost everywhere is constant. The lesson neither states nor proves that theorem.",
+    "## Epsilon-delta estimate: 'For a linear function, the total variation is the absolute slope times the interval length. The estimate is exact' is true and irrelevant. A linear function is absolutely continuous, and a single-interval computation cannot exhibit the epsilon-delta condition over finitely many disjoint intervals.",
+    "## The fundamental theorem: 'For a linear function, the difference across an interval is the derivative times the length. Absolute continuity extends this identity to the integral of the derivative' is a plausibility argument, not a derivation; no partition or limit is written."
+  ],
+  "remediation": [
+    "State the epsilon-delta definition first, with disjoint intervals and the sum of absolute differences.",
+    "Prove that continuous differentiability implies absolute continuity and that absolute continuity implies uniform continuity.",
+    "Prove the fundamental theorem for absolutely continuous functions using partitions.",
+    "Verify directly that the Cantor function fails the epsilon-delta condition, and separately prove that zero derivative almost everywhere implies constant.",
+    "Replace the generic KP subgoals and the linear-variation practice with a proof-level task."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

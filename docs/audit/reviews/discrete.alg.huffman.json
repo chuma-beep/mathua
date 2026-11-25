@@ -1,0 +1,67 @@
+{
+  "concept_id": "discrete.alg.huffman",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.alg.huffman.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The greedy merge",
+      "note": "The algorithm is complete and executable: one leaf per symbol, merge the two smallest weights, insert the parent, repeat. This is the strongest part of the lesson."
+    },
+    {
+      "section": "## Optimality",
+      "note": "'An exchange argument shows that the two least frequent symbols may be placed at maximum depth' names the argument and never gives it, so optimality is asserted rather than shown."
+    },
+    {
+      "section": "## Prefix codes",
+      "note": "'Leaves carry symbols, so no code word is a prefix of another' is not sufficient. Prefix-freeness needs that internal nodes carry no symbol and that each symbol sits at exactly one leaf."
+    },
+    {
+      "section": "# Huffman coding",
+      "note": "The closing template paragraph tells the reader to 'check the sign of every term' and says the arithmetic is exact, which is meaningless for a tree-building algorithm."
+    }
+  ],
+  "deficiencies": [
+    "No worked frequency table, no tree and no code words, so the merge rule is never exercised.",
+    "No notation for weights, code lengths or the expected code length, so the optimality claim has no quantity to be optimal about.",
+    "The exchange argument is named only. The proof that swapping the two least frequent symbols to maximum depth cannot increase cost is absent.",
+    "No tie-breaking discussion and no statement that optimality is among binary prefix codes, not among all codes.",
+    "No connection to entropy, to arithmetic coding or to adaptive Huffman."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Prefix codes",
+      "issue": "The stated reason for prefix-freeness does not entail the conclusion. 'Leaves carry symbols' is compatible with two symbols sharing a leaf or a symbol sitting at an internal node; the conclusion needs the tree construction to assign exactly one symbol per leaf and none elsewhere."
+    },
+    {
+      "section": "## Optimality",
+      "issue": "The claim that the two least frequent symbols may be placed at maximum depth is stated without the sibling argument that makes the exchange work, so the greedy step is unsupported where support is required."
+    }
+  ],
+  "remediation": [
+    "Add a five-symbol example with frequencies, build the tree and list the code words and the weighted length.",
+    "Prove the sibling lemma and the exchange step in two short paragraphs.",
+    "Introduce W, the weighted path length, in symbols so 'optimal' has a definition.",
+    "Add one line comparing Huffman length with the entropy lower bound."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

@@ -1,0 +1,59 @@
+{
+  "concept_id": "topo.algebraic.degree",
+  "domain": "topology",
+  "lesson": "teaching/topo.algebraic.degree.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Winding and Degree",
+      "note": "'degree is defined by the induced map on top homology' — homology is neither defined nor a prerequisite; the mapped prerequisites are topo.homotopy.fundamental and topo.covering."
+    },
+    {
+      "section": "## Properties of Degree",
+      "note": "'It is additive under connected sums in the appropriate sense.' The appropriate sense is never supplied, and multiplicativity, homotopy invariance and the surjectivity test are all asserted."
+    },
+    {
+      "section": "## Computing Examples",
+      "note": "Lists z ↦ z^k, its conjugate, rotations and reflections, but computes no degree by counting preimages of a regular value, which is the technique the previous section promises."
+    },
+    {
+      "section": "KP: Winding and Degree",
+      "note": "All three KP subgoals are the same generic triple ('Explain ...', 'Use degree of a map in a concrete example', 'Check the conclusion against the definitions'), so the shard carries no section-specific content."
+    }
+  ],
+  "deficiencies": [
+    "Formulas are written in words: 'z to z to the k' and 'degree minus one to the power n plus one', the second ambiguous between (−1)^{n+1} and −(1^{n+1}).",
+    "No proof of multiplicativity or homotopy invariance, the two properties every computation relies on.",
+    "No counterexample: no degree-zero map that is not obviously null-homotopic, and no map between spheres of different dimensions.",
+    "Homology is used but not mapped as a prerequisite, and no local-degree or preimage-count computation is shown."
+  ],
+  "mathematical_issues": [
+    "Section '## Winding and Degree': the definition invokes 'the induced map on top homology' with homology undefined and absent from the prerequisites, so the definition rests on an unstated theory.",
+    "Section '## Properties of Degree': 'Degree detects surjectivity for maps of spheres. A map of nonzero degree is surjective' is true for maps S^n → S^n but is stated without that dimension restriction, and the factorisation argument assumes S^n minus a point is contractible, which is not shown."
+  ],
+  "remediation": [
+    "Define H_n(S^n) ≅ Z and degree as multiplication by an integer, then give the smooth preimage-count formula and show they agree on z ↦ z^k.",
+    "Prove multiplicativity and homotopy invariance, and work the antipodal map in dimensions 1 and 2.",
+    "Replace the word formulas with z ↦ z^k and (−1)^{n+1}, and rewrite the generic KP subgoals."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "medium"
+}

@@ -1,0 +1,71 @@
+{
+  "concept_id": "linalg.det.properties",
+  "domain": "linear_algebra",
+  "lesson": "teaching/linalg.det.properties.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "missing",
+    "notation": "thin",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Scaling and products",
+      "note": "Lists the three row-operation effects in one paragraph with no matrix and no derivation."
+    },
+    {
+      "section": "## Determinants of inverses",
+      "note": "Gives the inverse rule as a consequence of multiplicativity, which is the only argument in the lesson."
+    },
+    {
+      "section": "## Singular matrices",
+      "note": "States the equivalence with linear dependence but gives no example matrix and no reason."
+    },
+    {
+      "section": "all three sections",
+      "note": "The sentence 'This section develops the idea and connects it to the surrounding linear algebra' appears under every heading and does no such thing."
+    },
+    {
+      "section": "all three sections",
+      "note": "The three bullets per section restate subgoals; none is a worked step."
+    }
+  ],
+  "deficiencies": [
+    "No definition of the determinant or of its alternating multilinear characterisation.",
+    "No geometric meaning: volume scaling would make the k^n rule immediate.",
+    "No numeric matrix anywhere in the lesson.",
+    "No derivation of multiplicativity or of the zero criterion.",
+    "No warning that det(A+B) is not det A + det B.",
+    "No link to eigenvalues, the transpose rule or linear systems."
+  ],
+  "mathematical_issues": [
+    "## Determinants of inverses: The derivation of the inverse rule also needs det(I) = 1, which is never stated.",
+    "## Singular matrices: 'A square matrix has determinant zero exactly when its rows or columns are linearly dependent' is correct, but it is asserted without the rank or elimination argument.",
+    "## Scaling and products: The three row-operation rules are correct, but the lesson calls them 'predictable' without saying that they characterise the determinant as the unique alternating multilinear function normalised at the identity.",
+    "## Scaling and products: 'Scaling the whole n by n matrix by k multiplies the determinant by k raised to n' is stated after the single-row rule without noting that it is that rule applied n times, which is the whole explanation.",
+    "all three sections: 'This section develops the idea and connects it to the surrounding linear algebra' is false in each section; nothing is connected."
+  ],
+  "remediation": [
+    "Give the determinant as the unique alternating multilinear function with value one at the identity, then derive the row rules.",
+    "Derive the k^n rule by applying the single-row rule n times.",
+    "Prove multiplicativity by row reduction, or state it as a theorem with a reference and use it.",
+    "Add a numeric 2x2 and 3x3 computation, including an inverse.",
+    "Add the counterexample det(A+B) not equal to det A + det B.",
+    "Connect the zero criterion to invertibility, to the eigenvalue product and to volume."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

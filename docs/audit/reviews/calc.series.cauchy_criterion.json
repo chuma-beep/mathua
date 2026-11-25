@@ -1,0 +1,58 @@
+{
+  "concept_id": "calc.series.cauchy_criterion",
+  "domain": "real_analysis",
+  "lesson": "algebrica/series/cauchy-convergence-criterion-series.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "adequate",
+    "derivations": "thin",
+    "theorems": "adequate",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Cauchy’s convergence criterion",
+      "note": "'For this reason, the criterion is proven.' The section restates the sequence criterion, substitutes s_{n+p} − s_n, and asserts the conclusion. Completeness of R, which is the actual content of the equivalence, is never named."
+    },
+    {
+      "section": "## Example 2",
+      "note": "Repeats Example 1 with x = 0.5. The two examples are the same computation, and no divergent or borderline series is tested."
+    },
+    {
+      "section": "## Glossary",
+      "note": "The third KP resolves to the glossary, so one third of the generated practice is drawn from definitions rather than from the criterion."
+    },
+    {
+      "section": "KP: Introduction",
+      "note": "The subgoal 'Preview harmonic tails failing' has no counterpart in the lesson: the harmonic series appears nowhere, although the generated practice tests it."
+    }
+  ],
+  "deficiencies": [
+    "No valid proof, and no statement of completeness, so the equivalence is assumed rather than shown.",
+    "No counterexample: the harmonic series is the obvious illustration that a_n → 0 is not enough, and it is absent from the lesson while present in the practice.",
+    "The practice is yes/no recall, although the concept is graded symbolic.",
+    "No comparison with the p-series or the integral test, so the criterion has no neighbours."
+  ],
+  "mathematical_issues": [
+    "Section '## Cauchy’s convergence criterion': the argument is circular for its stated purpose. It invokes the Cauchy criterion for sequences, which is equivalent to completeness of R, and then presents the substitution as the proof; the completeness assumption is missing."
+  ],
+  "remediation": [
+    "State that R is complete and that a series converges iff its partial sums form a Cauchy sequence, then prove the tail form in both directions with the quantifiers written out.",
+    "Add the harmonic series as a non-Cauchy tail example, and one p-series tail bound.",
+    "Replace the yes/no practice with a symbolic tail estimate and keep the glossary out of practice."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

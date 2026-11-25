@@ -1,0 +1,58 @@
+{
+  "concept_id": "optim.active_set",
+  "domain": "optimization",
+  "lesson": "authored/optim.active_set.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Choosing the working set",
+      "note": "Describes adding and dropping constraints but never states the inequality convention that determines the multiplier sign."
+    },
+    {
+      "section": "## Taking an active-set step",
+      "note": "Says 'Solve the KKT system' without saying the problem is a quadratic program, so the step is undefined for nonlinear constraints."
+    },
+    {
+      "section": "## Testing optimality on a face",
+      "note": "Claims active-set methods are 'finite and exact for quadratic programs' without convexity, nondegeneracy or exact-arithmetic hypotheses."
+    }
+  ],
+  "deficiencies": [
+    "No notation for the QP, the working set or the multipliers.",
+    "No worked quadratic program, so no step is ever taken.",
+    "The sign convention for multipliers is missing.",
+    "The finiteness and exactness claim is overstated.",
+    "No link to the simplex method despite the simplex prerequisite."
+  ],
+  "mathematical_issues": [
+    "The rule 'a negative multiplier means the constraint leaves the working set' depends on writing the constraints in a fixed direction. The lesson never states whether it minimises with g_i(x) <= 0 or a_i^T x >= b_i, so the sign rule is incomplete. Section: ## Choosing the working set.",
+    "The lesson does not say it is treating a quadratic program, so 'Solve the KKT system for the current working set' reads as general nonlinear advice. For nonlinear constraints an active-set method needs a quadratic-program subproblem to obtain a feasible direction. Section: ## Taking an active-set step.",
+    "Finite termination of active-set methods for quadratic programs needs convexity, nondegeneracy and exact arithmetic. The unqualified claim 'finite and exact' is not supported. Section: ## Testing optimality on a face."
+  ],
+  "remediation": [
+    "State the QP and the multiplier sign convention explicitly.",
+    "Work a two-variable QP with one active constraint through add, solve and drop.",
+    "Derive the reduced-gradient test from the KKT conditions.",
+    "Add the nondegeneracy caveat and a cycling example."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

@@ -1,0 +1,62 @@
+{
+  "concept_id": "nt.add.sumsets",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.sumsets.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The definition",
+      "note": "A+B is defined correctly in words, but never as the set of a+b with a in A and b in B."
+    },
+    {
+      "section": "## Intervals",
+      "note": "The size |A+B| = |A|+|B|-1 is stated with \"Overlap accounts for the missing one\", and no interval is added."
+    },
+    {
+      "section": "## Doubling",
+      "note": "\"A small doubling constant forces A to resemble a progression\" is Freiman's theorem with no finiteness hypothesis or bound."
+    },
+    {
+      "section": "## The definition",
+      "note": "No example set is added; the reader never sees an element enumerated."
+    },
+    {
+      "section": "KP: Intervals",
+      "note": "Practice asks interval sizes, but the lesson gives only the formula."
+    }
+  ],
+  "deficiencies": [
+    "No worked sumset enumeration.",
+    "No set-builder notation.",
+    "The doubling claim is qualitative and unusable as stated.",
+    "Practice includes sumsets modulo m, which the lesson does not define."
+  ],
+  "mathematical_issues": [
+    "## Doubling: \"A small doubling constant forces A to resemble a progression\" states Freiman's theorem without finiteness, a quantified smallness condition or a description of the resulting progression."
+  ],
+  "remediation": [
+    "Define A+B with set-builder notation and compute two small examples.",
+    "Prove the interval formula by identifying the full range of sums and the bijection.",
+    "State Freiman's theorem with the doubling bound and the dimension of the progression, or remove the claim."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

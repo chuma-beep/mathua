@@ -1,0 +1,54 @@
+{
+  "concept_id": "topo.algebraic.mayer_vietoris",
+  "domain": "topology",
+  "lesson": "teaching/topo.algebraic.mayer_vietoris.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "adequate",
+    "proofs": "thin",
+    "counterexamples": "thin",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## The Exact Sequence",
+      "note": "Describes the long exact sequence but never writes it or defines reduced homology."
+    },
+    {
+      "section": "## Connecting Homomorphisms",
+      "note": "Defines the connecting map by 'a diagram chase' in one paragraph, with no diagram or chain-level formula."
+    },
+    {
+      "section": "## Computing Homology",
+      "note": "Describes the torus decomposition but computes no Betti number."
+    }
+  ],
+  "deficiencies": [
+    "No exact sequence, no indices and no maps are written.",
+    "The connecting homomorphism is described but never defined on chains.",
+    "The torus example stops before the computation it advertises.",
+    "The closed-set failure claim has no concrete example.",
+    "No exercise that chases a cycle."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Write the sequence with H_n(A), H_n(B), H_n(A cap B) and the maps.",
+    "Define the connecting map on a chain and verify exactness at one spot.",
+    "Compute H_*(T^2) from the two-cylinder cover and list the Betti numbers.",
+    "Give a closed-cover counterexample and add a diagram-chasing exercise."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

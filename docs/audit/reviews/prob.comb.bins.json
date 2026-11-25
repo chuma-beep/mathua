@@ -1,0 +1,66 @@
+{
+  "concept_id": "prob.comb.bins",
+  "domain": "probability_theory",
+  "lesson": "authored/prob.comb.bins.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Maximum load",
+      "note": "'With n balls and n bins the maximum load is about log n/log log n with high probability' is correct, but no model is set up: m balls, n bins, X_i the load of bin i and M the maximum are never defined."
+    },
+    {
+      "section": "## Two choices",
+      "note": "The log log n result is stated without the log 2 constant, without the d-choice generalisation and without the mechanism that produces the improvement."
+    },
+    {
+      "section": "## Concentration",
+      "note": "'The maximum load concentrates because each bin's load is a sum of independent indicators' does not explain the maximum. The maximum is not a sum, and the bin loads are dependent."
+    },
+    {
+      "section": "KP: Concentration",
+      "note": "The practice asks 'How many bins receive balls?' and answers n. That is false whenever a bin is empty, and the lesson never defines the number of non-empty bins."
+    }
+  ],
+  "deficiencies": [
+    "No worked probability, for example the chance that a given bin is empty, (1 - 1/n)^n, which is the building block of every bound in this subject.",
+    "No union bound and no tail estimate, so the concentration claim has no derivation.",
+    "No notation for loads, the maximum or the indicator variables.",
+    "The practice family is arithmetic on stated counts and is partly wrong, so it neither tests nor reinforces the two results."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Concentration",
+      "issue": "The stated reason for concentration is inadequate. For a fixed bin the indicators are independent, but the maximum of the loads requires a union bound over bins, and the loads themselves are negatively associated rather than independent. The lemma does not follow from the sentence given."
+    },
+    {
+      "section": "KP: Concentration",
+      "issue": "The practice item 'How many bins receive balls?' with answer n is false in general. The number of non-empty bins is random and is at most min(m, n)."
+    }
+  ],
+  "remediation": [
+    "Define m, n, X_i and M, then compute P(bin i is empty) and E[M] for small n.",
+    "Derive the log n/log log n bound with a union bound and the Chernoff estimate.",
+    "State the two-choice result with its log 2 constant and one line on why the lighter of two bins is better.",
+    "Replace the practice family with empty-bin and maximum-load questions, and fix the non-empty-bin answer."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

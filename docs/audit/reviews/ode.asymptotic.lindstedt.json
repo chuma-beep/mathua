@@ -1,0 +1,59 @@
+{
+  "concept_id": "ode.asymptotic.lindstedt",
+  "domain": "differential_equations",
+  "lesson": "authored/ode.asymptotic.lindstedt.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Strained coordinate",
+      "note": "No equation, no τ = ωt, no expansion of x or ω. The method is described only in words, so there is nothing to apply."
+    },
+    {
+      "section": "## Choosing the frequency correction",
+      "note": "'the frequency shift is proportional to the square of the amplitude' gives the scaling but not the coefficient; the practice asks for three eighths, which appears nowhere in the lesson."
+    },
+    {
+      "section": "## The result",
+      "note": "'The oscillation keeps a fixed period at each order' and 'agrees with the exact pendulum period at small amplitude' are asserted; no period is ever written."
+    },
+    {
+      "section": "KP: The result",
+      "note": "The subgoal 'Write the period' cannot be met from the lesson, and the three practice families are division exercises about a coefficient the lesson never supplies."
+    }
+  ],
+  "deficiencies": [
+    "No governing equation (Duffing or van der Pol), so the secular term is never exhibited.",
+    "No expansion ansatz, so the strained coordinate remains a metaphor.",
+    "No worked order-one calculation, no coefficient 3/8, no period formula.",
+    "The closing paragraph and the 'To check your understanding' line are generic scaffolding."
+  ],
+  "mathematical_issues": [
+    "Section '## The result': 'agrees with the exact pendulum period at small amplitude' is unsupported and, as written, misleading. The pendulum is a softening nonlinearity whose leading correction is −θ₀²/16, so the sign and coefficient differ from the εA² shift described; agreement needs the equation and scaling that the lesson never states.",
+    "Section '## Choosing the frequency correction': the εA² dependence is claimed for 'a symmetric nonlinearity' with no equation, so the claim cannot be checked against any model."
+  ],
+  "remediation": [
+    "Start from x'' + x + εx³ = 0, set τ = ωt with ω = 1 + εω₁, and carry the expansion to first order.",
+    "Choose ω₁ to kill the cos τ term and show ω₁ = 3A²/8, then write the period.",
+    "Derive the pendulum correction separately and compare the two scalings explicitly."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

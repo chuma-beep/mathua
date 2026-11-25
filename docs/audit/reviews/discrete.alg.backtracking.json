@@ -1,0 +1,60 @@
+{
+  "concept_id": "discrete.alg.backtracking",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.alg.backtracking.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The search tree",
+      "note": "The tree is described in words; there is no pseudocode, state tuple or branching-factor notation."
+    },
+    {
+      "section": "## N queens",
+      "note": "\"A partial board with two queens attacking is pruned immediately\" is the only instance, and no board or trace is shown."
+    },
+    {
+      "section": "## N queens",
+      "note": "The diagonal conflict test in terms of row and column is never written."
+    },
+    {
+      "section": "## Pruning",
+      "note": "\"A partial assignment that already violates a constraint cannot be completed\" states the correctness condition for pruning."
+    },
+    {
+      "section": "KP: Pruning",
+      "note": "The shard asks to count pruned boards, but the lesson counts none."
+    }
+  ],
+  "deficiencies": [
+    "No worked N-queens trace or node count.",
+    "No pseudocode for the recursive search.",
+    "No correctness or complexity argument beyond one sentence.",
+    "The appended practice note about coefficients and signs does not apply to a combinatorial search."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Give pseudocode for search(assignment) with the feasibility test and the undo step.",
+    "Trace 4-queens, showing the first pruned partial board and the two solutions.",
+    "Derive the b^d worst case and explain why pruning preserves completeness."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

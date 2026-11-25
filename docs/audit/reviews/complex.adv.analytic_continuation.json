@@ -1,0 +1,56 @@
+{
+  "concept_id": "complex.adv.analytic_continuation",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.analytic_continuation.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Continue a power series",
+      "note": "'Re-expand the function around a new centre inside the old disk' is the whole procedure: no coefficient formula, no series, no path, no example."
+    },
+    {
+      "section": "## Find the new radius",
+      "note": "States 'the radius is the distance from the new centre to the nearest singularity' but computes no radius and never writes the series of a named function such as 1/(1−z)."
+    },
+    {
+      "section": "## Identify the obstruction",
+      "note": "The last paragraph leaves mathematics for template prose: 'A complete answer states the governing relation, substitutes the given values and reads the result in the language of the problem'. That is advice about answering questions, not content about analytic continuation."
+    },
+    {
+      "section": "KP: Continue a power series",
+      "note": "All three KP labels reuse the same three subgoals, each of the form 'State the governing relation for analytic continuation' and 'Carry out the continue a power series computation', so the shard does not distinguish the three sections either."
+    }
+  ],
+  "deficiencies": [
+    "No mathematical notation at all: no power series, no disc, no path, no continuation formula.",
+    "No worked example of re-expansion, so the three named obstructions (pole, branch point, natural boundary) remain labels.",
+    "No statement that the continuation depends on the path, which is the point of the concept.",
+    "Template prose about practice replaces mathematical content in a graded lesson."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Expand 1/(1−z) about z = i/2 and compute the new radius, then follow a path around the pole.",
+    "Write log z along a path, show the 2πi monodromy, and state the path-dependence that follows.",
+    "Replace the closing template paragraph with a fourth section on the identity theorem or delete it."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}

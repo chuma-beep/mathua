@@ -1,0 +1,59 @@
+{
+  "concept_id": "ml.causal.do",
+  "domain": "machine_learning",
+  "lesson": "authored/ml.causal.do.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The rules",
+      "note": "'Three rules insert or delete observations and interventions. Each rule requires a d-separation statement in a mutilated graph.' None of the three rules is written, so the section named for them contains no rule, no premise and no conclusion."
+    },
+    {
+      "section": "## The intervention",
+      "note": "'Setting a variable to a value removes the edges into it. The resulting graph describes the post-intervention distribution.' The graph surgery is right, but the truncated factorisation that makes the sentence true is never written."
+    },
+    {
+      "section": "## Identifiability",
+      "note": "'A causal effect is identifiable when the rules reduce it to observed quantities' is circular while the rules are absent, and no effect is reduced."
+    },
+    {
+      "section": "KP: The rules",
+      "note": "The subgoals 'Apply rule one', 'Apply rule two' and 'Check the separation' cannot be attempted from the lesson, so all three practice families reduce to counting the number of rules."
+    }
+  ],
+  "deficiencies": [
+    "No P(y | do(x)) notation and no distinction between P(y | do(x)) and P(y | x).",
+    "No example, such as the front-door graph, where the rules identify an effect that the backdoor criterion does not.",
+    "No statement of the Markov and faithfulness assumptions the calculus rests on.",
+    "The closing boilerplate is unrelated to graphical models."
+  ],
+  "mathematical_issues": [
+    "Section '## The intervention': 'The resulting graph describes the post-intervention distribution' is asserted without the truncated factorisation P(y | do(x)) = Σ_z P(y | x, z)P(z) or the Markov assumption it depends on.",
+    "Section '## The rules': the claim that each rule is 'licensed by a graphical condition' cannot be checked because no condition is stated; the d-separation premises are missing from a lesson whose subject is those premises."
+  ],
+  "remediation": [
+    "Write the three rules with their d-separation premises in the mutilated graphs G_X, G_Xbar and G_XbarZ.",
+    "Work the front-door graph through rule 2 and rule 3 to an observed expression.",
+    "Add one non-identifiable graph and say why no sequence applies."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

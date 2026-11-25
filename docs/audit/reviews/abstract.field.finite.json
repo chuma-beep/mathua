@@ -1,0 +1,72 @@
+{
+  "concept_id": "abstract.field.finite",
+  "domain": "abstract_algebra",
+  "lesson": "teaching/abstract.field.finite.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "thin",
+    "worked_examples": "thin",
+    "derivations": "missing",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "thin",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening definition",
+      "note": "Defines a finite field and states the prime-power classification in one sentence, the strongest definition in this batch."
+    },
+    {
+      "section": "## Worked: F_4 exists, order-6 fields do not",
+      "note": "Asserts that x^2+x+1 is available but never checks that it is irreducible over F_2, and rejects order 6 in a single clause."
+    },
+    {
+      "section": "## Worked: F_4^× has order 3",
+      "note": "'The nonzero elements form a cyclic group: some element cubes to 1 first' is asserted, not shown, and the phrasing does not identify a generator."
+    },
+    {
+      "section": "## Frobenius",
+      "note": "States that x -> x^p is an automorphism and that the Galois group is cyclic of order n, with no injectivity argument and no fixed field."
+    },
+    {
+      "section": "KP: Frobenius",
+      "note": "Subgoals 'Apply x to x^p', 'Generate the Galois group', 'Read order n' restate the sentence without asking for a fixed field or a computation."
+    }
+  ],
+  "deficiencies": [
+    "The classification is stated but not derived, and no characteristic p appears anywhere.",
+    "No construction of F_{p^n} as F_p[x]/(f) with f irreducible of degree n.",
+    "Cyclicity of the unit group is asserted without proof or citation.",
+    "The subfield theorem (F_{p^m} inside F_{p^n} exactly when m divides n) is missing, although the next concept depends on it.",
+    "No example of two different irreducible polynomials producing the same field.",
+    "Notation switches between blackboard F and plain F_4 in the same lesson."
+  ],
+  "mathematical_issues": [
+    "## Worked: F_4 exists, order-6 fields do not: 'additive group would be Z_6' assumes the additive group is cyclic. A group of order 6 need not be, and the correct argument is that the additive group is a vector space over its prime field, so its order is p^n.",
+    "## Worked: F_4 exists, order-6 fields do not: 'whose non-units kill the field axioms' is a slogan rather than an argument. The precise failure is that in Z_6 the product 2 times 3 is zero with both factors nonzero.",
+    "## Worked: F_4^× has order 3: 'some element cubes to 1 first' is not a criterion for cyclicity and misreads a group of order 3, where every nonidentity element already has order 3.",
+    "## Worked: F_4^× has order 3: 'in general the unit group has order p^n - 1, always cyclic' states cyclicity of the multiplicative group without proof and without naming it as a theorem.",
+    "## Frobenius: 'x -> x^p is an automorphism' needs injectivity, which follows because a field has no nilpotents, and finiteness for surjectivity; neither step is given.",
+    "## Frobenius: The fixed field of Frobenius is not identified, so 'of order n' follows from nothing that is stated."
+  ],
+  "remediation": [
+    "Construct F_4 explicitly and verify that x^2+x+1 has no root in F_2, then check the field axioms in the quotient.",
+    "Prove the order filter through the characteristic and the additive group as a vector space over F_p.",
+    "Prove or cite the cyclicity of F_q^× and identify a generator for F_4 and F_8.",
+    "Add the subfield theorem with the divisibility condition and the degree formula.",
+    "Prove Frobenius is injective and identify its fixed field, then read off the group order.",
+    "Use one notation for the field throughout."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

@@ -1,0 +1,60 @@
+{
+  "concept_id": "discrete.alg.merge_sort",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.alg.merge_sort.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Divide and merge",
+      "note": "The algorithm is stated, but no array is split and no two runs are merged."
+    },
+    {
+      "section": "## The recurrence",
+      "note": "\"the master theorem resolves to O(n log n)\" gives the result without the case analysis or the regularity check."
+    },
+    {
+      "section": "## Stability",
+      "note": "\"Taking the left element on ties preserves the original order\" explains stability precisely."
+    },
+    {
+      "section": "## Divide and merge",
+      "note": "\"Every case costs linearithmic time\" is a statement about Theta, not O, and is not separated from the recurrence."
+    },
+    {
+      "section": "KP: The recurrence",
+      "note": "The shard asks to count merge work, which the lesson never does."
+    }
+  ],
+  "deficiencies": [
+    "No worked merge of two sorted runs.",
+    "No derivation of the master-theorem case.",
+    "No analysis of the auxiliary array size.",
+    "Practice asks level and merge counts that the lesson does not derive."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Merge [2,5,9] with [1,7,8] step by step, including the tie rule.",
+    "Show that T(n)=2T(n/2)+cn gives Theta(n log n) with a=2, b=2 and f(n)=Theta(n).",
+    "Derive the ceil(log2 n) level count and the n-1 merges used by practice."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

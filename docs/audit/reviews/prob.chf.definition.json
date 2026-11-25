@@ -1,0 +1,69 @@
+{
+  "concept_id": "prob.chf.definition",
+  "domain": "probability_theory",
+  "lesson": "teaching/prob.chf.definition.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening definition",
+      "note": "Gives the characteristic function as the expectation of the complex exponential and identifies it as the Fourier transform, a real definition with notation."
+    },
+    {
+      "section": "## Definition and existence",
+      "note": "The modulus-one existence argument is correct and compact; boundedness and uniform continuity are asserted."
+    },
+    {
+      "section": "## Reading off familiar laws",
+      "note": "Describes the Bernoulli and normal transforms in words rather than writing the two exponentials."
+    },
+    {
+      "section": "## Why they are used",
+      "note": "Explains the product and power mechanism for sums, which is the key idea, without a worked sum."
+    },
+    {
+      "section": "KP: Reading off familiar laws",
+      "note": "Subgoal 'Expand the expectation for a two-point law' is not carried out in the lesson."
+    }
+  ],
+  "deficiencies": [
+    "No displayed formula for either example transform.",
+    "No proof of uniform continuity or of the bound.",
+    "No statement that the characteristic function determines the law, which is the point of identifying limit laws.",
+    "No worked computation of a sum's transform.",
+    "No link to the moment generating function beyond one comparison sentence.",
+    "No statement of the continuity theorem."
+  ],
+  "mathematical_issues": [
+    "## Reading off familiar laws: The Bernoulli transform is written as 'one half plus one half times the exponential' and the exponent is not given, so the formula is incomplete as written.",
+    "## Definition and existence: 'The function is bounded by one and uniformly continuous' is true, but it needs either the continuity theorem or an epsilon argument; the lesson gives neither.",
+    "## Why they are used: 'Recognising these transforms is how the limit theorems identify their limit laws' relies on the uniqueness theorem, which is never stated.",
+    "## Definition and existence: 'the expectation is finite for every distribution' is correct because the integrand has modulus one, but the lesson compresses the reason to 'the modulus is one' without saying that a bounded measurable function is integrable."
+  ],
+  "remediation": [
+    "Write the Bernoulli and normal transforms in full.",
+    "Add a three-point worked example and the transform of a sum of two independent Bernoullis.",
+    "State the uniqueness and continuity theorems and use them to justify identifying a limit law.",
+    "Prove boundedness and uniform continuity, or cite the standard argument.",
+    "Contrast the characteristic function with the moment generating function on a heavy-tailed example."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

@@ -1,0 +1,69 @@
+{
+  "concept_id": "complex.adv.branches",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.branches.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Choose the principal value",
+      "note": "Describes the principal argument as lying 'between minus pi and pi' in words, with no formula for Arg z or Log z."
+    },
+    {
+      "section": "## Locate the branch cut",
+      "note": "States that crossing the cut changes the value by 'a multiple of 2 pi i' but never writes arg z + 2 pi k or shows the jump."
+    },
+    {
+      "section": "## Test continuity across the cut",
+      "note": "Tells the learner to 'approach the cut from above and below' without a worked limit, so no computation is modelled."
+    },
+    {
+      "section": "closing paragraph",
+      "note": "The claim that 'the practice sequence asks one family from each section' is boilerplate; the generator asks for a principal argument in degrees while the lesson works only in radians."
+    },
+    {
+      "section": "KP: Choose the principal value",
+      "note": "All three subgoals say 'State the governing relation', 'Identify the quantities', 'Carry out the computation' without naming the relation, so the shard adds no content."
+    }
+  ],
+  "deficiencies": [
+    "No definition of a branch, a branch cut or a principal value.",
+    "No formula or notation for argument, principal argument or the principal logarithm.",
+    "No worked example of any kind, so the three section headings have no computations under them.",
+    "No reason why the cut is the negative real axis, and no statement of the range convention.",
+    "The lesson never mentions degrees, which the generated practice uses.",
+    "No link to the complex logarithm concept listed as the prerequisite."
+  ],
+  "mathematical_issues": [
+    "## Choose the principal value: 'The principal argument lies between minus pi and pi' should be the half-open interval from minus pi to pi, excluding minus pi and including pi. With the open interval the argument of minus one is undefined, and that point is exactly what the practice asks about.",
+    "## Locate the branch cut: 'For the principal logarithm the cut is the negative real axis' is true only for that convention. The lesson never says whether the negative axis belongs to the principal range or to the next branch.",
+    "## Test continuity across the cut: 'A different branch can make the function continuous on the cut but not around the origin' is ambiguous. No branch of the logarithm is continuous on a closed curve around zero, and the sentence does not say that the cut has moved.",
+    "## Test continuity across the cut: The paragraph about how 'a complete answer' is graded is not supported by the lesson or by the generator, which checks a number."
+  ],
+  "remediation": [
+    "Define the principal argument on the half-open interval and the principal logarithm from it, with notation.",
+    "Derive the 2 pi i jump across the negative axis using arguments above and below the cut.",
+    "Work Log(-1), Log(i) and Log(1+i), then show that no continuous branch exists on the punctured plane.",
+    "State whether practice uses radians or degrees and add the conversion if degrees are kept.",
+    "Replace the generic closing paragraph with a statement of what each section computes."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

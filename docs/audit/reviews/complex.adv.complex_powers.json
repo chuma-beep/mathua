@@ -1,0 +1,70 @@
+{
+  "concept_id": "complex.adv.complex_powers",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.complex_powers.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Evaluate a power",
+      "note": "'Write z to the w as e to the w log z' is the definition, spelled out in words. No symbol is written and no formula is displayed anywhere in the lesson."
+    },
+    {
+      "section": "## Apply the principal branch",
+      "note": "The branch family is given as 'a factor of e to the 2 pi i w' with no integer k, so the set of values and its indexing are never stated."
+    },
+    {
+      "section": "## Use the exponential identity",
+      "note": "The warning that the identity is not automatic across branches is the right warning, but no example where it fails is given."
+    },
+    {
+      "section": "# Complex exponentiation",
+      "note": "No value such as i^i or (1+i)^i is computed, and the closing paragraph is generic template prose about stating the governing relation."
+    }
+  ],
+  "deficiencies": [
+    "The formula z^w = exp(w log z) is never written, and the domain z not equal to 0 is never stated.",
+    "No worked example of a multivalued power, although multivaluedness is the concept.",
+    "No derivation that different branches differ by exp(2 pi i k w).",
+    "The generated practice asks for the real or imaginary part of (1+i)^n, an integer power computed by binomial expansion. The lesson never covers integer powers of a fixed complex number, so the practice tests a different skill."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Evaluate a power",
+      "issue": "The definition omits z not equal to 0. The logarithm does not exist at 0, so the formula is undefined at the origin, and no branch can repair it."
+    },
+    {
+      "section": "## Apply the principal branch",
+      "issue": "The branch factor is stated as exp(2 pi i w) rather than exp(2 pi i k w) for an integer k. Only the principal alternative is described, and the integer index that generates the family is missing."
+    },
+    {
+      "section": "## Use the exponential identity",
+      "issue": "The exponential law exp(a+b) = exp(a)exp(b) is true, but the text uses it to justify simplifying 'a product of powers'. For multivalued powers z^a z^b is not z^(a+b), so the inference is unsupported without a fixed branch."
+    }
+  ],
+  "remediation": [
+    "Write z^w = exp(w Log z) with Log z = ln|z| + i arg z, and state z not equal to 0.",
+    "Derive the branch family exp(2 pi i k w) by adding 2 pi k to the argument.",
+    "Work i^i and (1+i)^i through the principal branch and list all values.",
+    "Either add integer powers of 1+i to the lesson, worked by De Moivre, or change the practice family to a genuine branch computation."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

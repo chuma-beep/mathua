@@ -1,0 +1,75 @@
+{
+  "concept_id": "abstract.field.hilbert90",
+  "domain": "abstract_algebra",
+  "lesson": "authored/abstract.field.hilbert90.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "missing",
+    "notation": "thin",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "missing",
+    "practice": "adequate",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Statement",
+      "note": "One sentence carries the theorem, with no norm map defined and no displayed formula: 'elements of norm one are exactly those of the form x/sigma(x)'."
+    },
+    {
+      "section": "## Norm kernel",
+      "note": "'The kernel of the norm map has size equal to the degree of the extension' is false. The norm-one group is in bijection with L^*/K^*, so its size is infinite for infinite fields and (q^n - 1)/(q - 1) in the finite case, never n."
+    },
+    {
+      "section": "## Vanishing",
+      "note": "'H^1(G, E^*) is trivial for a cyclic group' drops the hypothesis that E is a cyclic Galois extension of the fixed field and that G is its Galois group."
+    },
+    {
+      "section": "# Hilbert's theorem 90",
+      "note": "The closing paragraph is generic template text ('work a numeric instance of each', 'check the sign of every term') that has nothing to do with Galois cohomology."
+    }
+  ],
+  "deficiencies": [
+    "No definition of the norm N(x) as the product of the conjugates, and no definition of the action of G on L^*.",
+    "No worked instance, for example Q(i)/Q with an explicit x and its norm.",
+    "No proof of either direction of the theorem, and no identification of the cocycle that makes the proof work.",
+    "The KP subgoals ('Take the cocycle', 'Show triviality') name steps the lesson never performs.",
+    "No counterexample for a non-cyclic or non-Galois extension, where the conclusion can fail."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## Norm kernel",
+      "issue": "The size claim for the norm kernel is wrong for every case: finite fields give 1 + q + ... + q^(n-1) elements, not n, and infinite fields give infinitely many."
+    },
+    {
+      "section": "## Vanishing",
+      "issue": "The vanishing statement needs the extension to be Galois with that cyclic Galois group. Vanishing of H^1 for an arbitrary cyclic action on a field is not Hilbert 90."
+    },
+    {
+      "section": "# Hilbert's theorem 90",
+      "issue": "'identifies a first cohomology group with a quotient of the multiplicative group by norms' conflates H^1 with the Tate H^0, which is the cokernel of the norm. H^1 is ker(N)/(sigma - 1)L^*, and the norm cokernel is a different object."
+    },
+    {
+      "section": "## Statement",
+      "issue": "The theorem is stated for a cyclic Galois extension but never says finite, and never says that sigma generates the full Galois group rather than a subgroup."
+    }
+  ],
+  "remediation": [
+    "Define L/K, G, sigma and N explicitly, then state the theorem with all hypotheses in symbols.",
+    "Add the two-line proof that N(x/sigma(x)) = 1 by telescoping, then the cocycle argument for the converse.",
+    "Replace the kernel-size sentence with the correct count, or state the true n-indexed object (the cokernel is not it either).",
+    "Add the quadratic example Q(i)/Q with x = (1+i)/(1-i) worked end to end."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

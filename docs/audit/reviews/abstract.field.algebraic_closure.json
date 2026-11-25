@@ -1,0 +1,70 @@
+{
+  "concept_id": "abstract.field.algebraic_closure",
+  "domain": "abstract_algebra",
+  "lesson": "teaching/abstract.field.algebraic_closure.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "missing",
+    "intuition": "missing",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "thin",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Roots of Every Polynomial",
+      "note": "Lists two properties, 'contains a root of every nonconstant polynomial' and 'contains no proper algebraically closed subfield over the base', but never gives the defining condition that the closure be algebraic over the base."
+    },
+    {
+      "section": "## Roots of Every Polynomial",
+      "note": "The only example is 'The complex numbers are the algebraic closure of the real numbers'; no notation such as F-bar appears anywhere in the lesson."
+    },
+    {
+      "section": "## Existence and Uniqueness",
+      "note": "'The proof uses Zorn's lemma to assemble a maximal algebraic extension' is a one-line gesture: no chain union, no verification that the union is algebraic, no argument that maximality forces algebraic closedness."
+    },
+    {
+      "section": "## Finite Subfields",
+      "note": "'Its finite subfields correspond to degrees that divide one another' is the whole statement of the subfield lattice; no indexing by q^n and no divisibility condition are made explicit."
+    },
+    {
+      "section": "KP: Finite Subfields",
+      "note": "The subgoals and the generated practice ask only for the size of a finite subfield, so the closure itself is never exercised."
+    }
+  ],
+  "deficiencies": [
+    "No definition of 'algebraic over F', no notation for the closure and no extension-degree notation.",
+    "No construction of the closure for any field and no example beyond C over R.",
+    "The existence and uniqueness theorem is asserted with no hypotheses and no proof.",
+    "No counterexample separating 'contains a root of every polynomial over F' from 'is algebraically closed'.",
+    "The finite-subfield structure is asserted in a form a learner cannot use to compute an inclusion.",
+    "Generated practice tests finite-field sizes rather than any property of the closure."
+  ],
+  "mathematical_issues": [
+    "## Roots of Every Polynomial: 'An algebraic closure contains a root of every nonconstant polynomial over the base field' describes relative algebraic closedness only. A field such as the algebraic closure of F adjoin a transcendental contains roots of every polynomial over F yet is not algebraically closed, so the sentence is not a definition of algebraic closure.",
+    "## Roots of Every Polynomial: 'contains no proper algebraically closed subfield over the base' uses undefined 'subfield over the base'. The intended condition is that no proper intermediate field is algebraically closed.",
+    "## Finite Subfields: 'Its finite subfields correspond to degrees that divide one another' is imprecise. For each n there is exactly one subfield of size q^n, and the subfield of size q^m lies in the one of size q^n exactly when m divides n. As written no field is attached to a degree.",
+    "## Existence and Uniqueness: The claim that a maximal algebraic extension is algebraically closed is the hard step and is left unstated; Zorn's lemma alone does not produce a field in which every polynomial splits.",
+    "## Finite Subfields: 'The algebraic closure of a finite field is infinite' is true but is asserted without the directed-union argument that also explains the subfield lattice."
+  ],
+  "remediation": [
+    "Define algebraic closure as an algebraically closed algebraic extension, introduce F-bar, and derive the minimality property from algebraicity.",
+    "Prove existence in explicit steps: build a splitting field, take the union of a chain, then show the maximal algebraic extension is algebraically closed.",
+    "Work the example of the closure of F_2 as the directed union of the F_{2^n}, with the divisibility rule for subfields and the degree of each extension.",
+    "Add a non-example (a transcendental extension that is not algebraically closed) and a counterexample to the naive root condition.",
+    "Change the practice target to a degree or inclusion question inside the closure instead of the size of one finite field."
+  ],
+  "prepares_for_practice": "no",
+  "confidence": "high"
+}

@@ -1,0 +1,56 @@
+{
+  "concept_id": "nt.add.partitions",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.partitions.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "adequate"
+  },
+  "evidence": [
+    {
+      "section": "## The count",
+      "note": "Defines a partition correctly and lists p(0) to p(6), but never writes p(n) as a symbol and never gives the generating function."
+    },
+    {
+      "section": "## Distinct parts",
+      "note": "States the distinct/odd equinumerosity and Euler's identity without a bijection or a product formula."
+    },
+    {
+      "section": "## The recurrence",
+      "note": "Names the pentagonal number theorem but gives neither the recurrence nor a single pentagonal number."
+    }
+  ],
+  "deficiencies": [
+    "No notation p(n) and no generating function, although both are named.",
+    "No derivation of Euler's identity or of the pentagonal recurrence.",
+    "The recurrence section never states the recurrence, so the KP subgoal 'Apply the recurrence' cannot be met.",
+    "The generated KP3 practice asks for partitions into at most two parts, which the lesson never discusses.",
+    "No worked enumeration beyond the list of values."
+  ],
+  "mathematical_issues": [
+    "Euler's identity and the pentagonal recurrence are asserted without statement or derivation, so the claims are unsupported at the level the KP sections require. Sections: ## Distinct parts and ## The recurrence."
+  ],
+  "remediation": [
+    "Write p(n) and the generating function product over (1 - x^k)^{-1}.",
+    "Give the bijection between distinct and odd partitions.",
+    "State Euler's recurrence with the generalised pentagonal numbers and apply it to p(7).",
+    "Align the KP3 practice with the recurrence or change the KP label."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

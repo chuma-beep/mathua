@@ -1,0 +1,59 @@
+{
+  "concept_id": "optim.bang_bang",
+  "domain": "optimization",
+  "lesson": "authored/optim.bang_bang.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The switching function",
+      "note": "'the pointwise minimum sits at a bound' needs a compact admissible control set. The set (for example |u| ≤ 1) is never stated, so the conclusion has no hypothesis."
+    },
+    {
+      "section": "## Singular arcs",
+      "note": "'A singular arc requires higher derivatives of the switching function to be analysed, and it may be optimal or not.' No condition, no example and no Legendre-Clebsch statement."
+    },
+    {
+      "section": "## Why it matters",
+      "note": "Chattering and smoothing are named, but no time-optimal problem is solved and no trajectory is drawn."
+    },
+    {
+      "section": "KP: Switching function",
+      "note": "The practice asks how many bang-bang arcs follow k switches; the lesson never states that k interior zeros of the switching function split the horizon into k + 1 arcs."
+    }
+  ],
+  "deficiencies": [
+    "No Hamiltonian, no costate equation and no minimum principle statement, so 'the Hamiltonian is linear in the control' is unverifiable.",
+    "No worked time-optimal problem, such as the double integrator.",
+    "The generated ordinal-1 question has a wrong answer for an even number of switches: it always returns the upper bound after 'switches k times from the lower bound', which should return the lower bound when k is even.",
+    "No notation: no u, H, σ or sign function."
+  ],
+  "mathematical_issues": [
+    "Section '## The switching function': the bang-bang conclusion is stated without the compact control set and the linear-in-u Hamiltonian it requires; 'unless the coefficient vanishes' is the only qualification given.",
+    "Section '## Why it matters': 'Bang-bang controls are the rule in time-optimal problems' is stated for time-optimal problems in general. It needs control-affine dynamics and a bounded control set, neither of which is named."
+  ],
+  "remediation": [
+    "State the control system, the cost and the admissible set, then write H = λ₀L + λᵀf and the switching function σ = λᵀb.",
+    "Solve the double integrator to the origin and draw the switching curve.",
+    "Correct the practice generator so an even number of switches returns the lower bound."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

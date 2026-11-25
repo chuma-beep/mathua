@@ -1,0 +1,69 @@
+{
+  "concept_id": "complex.adv.elliptic",
+  "domain": "complex_numbers",
+  "lesson": "authored/complex.adv.elliptic.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "'Elliptic functions are meromorphic and doubly periodic. They are the natural functions on a torus.' is a verbal definition with no lattice and no nonconstant requirement."
+    },
+    {
+      "section": "## Find the periods",
+      "note": "Says the period lattice 'generates all periods' but never writes the lattice as a rank-two additive group or states that the period ratio is non-real."
+    },
+    {
+      "section": "## Locate the poles",
+      "note": "States the two-pole and zero-residue facts, which the practice then asks as constants, without a worked residue computation."
+    },
+    {
+      "section": "## Use the addition relation",
+      "note": "Mentions 'a differential equation with a cubic right-hand side' without writing the Weierstrass equation or the addition formula."
+    },
+    {
+      "section": "KP: Locate the poles",
+      "note": "The subgoal and the practice both reduce to the constant 0, so a learner can answer without reading the section."
+    }
+  ],
+  "deficiencies": [
+    "No definition of the Weierstrass function, the period lattice or the fundamental parallelogram.",
+    "No example of an elliptic function and no numeric data of any kind.",
+    "No derivation of the differential equation or the addition formula.",
+    "The residue-sum and pole-count facts are asserted without the residue theorem they depend on, although Laurent series is a prerequisite.",
+    "Practice answers are constants independent of the function named in the question.",
+    "The torus and group-law remarks are never cashed out as a computation."
+  ],
+  "mathematical_issues": [
+    "opening paragraph: The definition omits 'nonconstant'. Constant functions are meromorphic and doubly periodic, so they satisfy the sentence, and the later claim that a nonconstant elliptic function has two independent periods then looks like it follows from the definition.",
+    "## Find the periods: 'The quotient of the plane by the lattice is a torus' requires the lattice to have rank two; rank is asserted, not shown, and the non-real ratio is never stated.",
+    "## Use the addition relation: 'The relation is the group law on the torus' is a slogan. The group law is not stated, so the connection cannot be used.",
+    "## Locate the poles: 'A single simple pole is impossible' is correct, but the reason (the residue sum is zero) is asserted, and the section does not say that the residue theorem needs the boundary integrals to cancel in pairs."
+  ],
+  "remediation": [
+    "Define the lattice and the Weierstrass function from it, with notation.",
+    "Write the differential equation and check it for the Weierstrass function.",
+    "Prove the residue sum is zero using the periodicity of the antiderivative.",
+    "Give one fully worked example with a named function, period lattice and pole divisor.",
+    "Make at least one practice item depend on the coefficients rather than a universal constant."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

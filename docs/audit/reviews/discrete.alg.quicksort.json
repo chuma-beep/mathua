@@ -1,0 +1,58 @@
+{
+  "concept_id": "discrete.alg.quicksort",
+  "domain": "discrete_math",
+  "lesson": "authored/discrete.alg.quicksort.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Expected cost",
+      "note": "'With random pivots the recurrence is T(n) = 2T(n/2) + O(n), giving O(n log n) expected time. Balanced splits are typical, not guaranteed.' The displayed recurrence is the balanced case; the expectation over all pivots is never derived, so expected and typical are conflated."
+    },
+    {
+      "section": "## Partitioning",
+      "note": "One paragraph describes the pass. There is no array, no pivot choice, no Lomuto or Hoare scheme and no stability or in-place remark, so a learner cannot execute a partition."
+    },
+    {
+      "section": "## Worst case",
+      "note": "T(n) = T(n−1) + O(n) is written and not solved; the n(n−1)/2 comparison count that the practice asks for is absent."
+    },
+    {
+      "section": "KP: Partitioning",
+      "note": "The practice generated for ordinal 1 asks the worst-case pair count, which belongs to KP3. Partition work, the KP's actual subject, is never assessed."
+    }
+  ],
+  "deficiencies": [
+    "No partition trace on a concrete array.",
+    "No solution of either recurrence, so both complexity claims are asserted.",
+    "The only mapped prerequisite is dynamic programming, which quicksort does not use; recursion and expected value are not mapped.",
+    "Tail recursion, pivot randomisation and the three-way partition are mentioned only as production folklore."
+  ],
+  "mathematical_issues": [
+    "Section '## Expected cost': presenting T(n) = 2T(n/2) + O(n) as the expected-cost recurrence is wrong. The expected cost satisfies E[T(n)] = (2/n)Σ_{i<n} E[T(i)] + O(n), whose solution is 2n ln n + O(n); the balanced split is the typical path, not the expectation."
+  ],
+  "remediation": [
+    "Partition [5,3,8,1,9,2] around the last element step by step.",
+    "Derive the expected cost by linearity over pairs, then solve the worst-case recurrence to n(n−1)/2.",
+    "Generate the ordinal-1 practice from the partition pass and move the worst-case question to KP3."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

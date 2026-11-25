@@ -1,0 +1,63 @@
+{
+  "concept_id": "ml.causal.ate",
+  "domain": "machine_learning",
+  "lesson": "authored/ml.causal.ate.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The definition",
+      "note": "The estimand is first \"mean difference between treated and control potential outcomes\", then \"mean treated outcome minus the mean control outcome\", which reads as observed means."
+    },
+    {
+      "section": "## Estimation",
+      "note": "\"Randomisation makes the difference in means unbiased\" gives no identification assumptions."
+    },
+    {
+      "section": "## The ATT",
+      "note": "The ATE and ATT distinction is stated, but no heterogeneous example separates them."
+    },
+    {
+      "section": "## The definition",
+      "note": "No expectation or potential-outcome notation appears; the whole lesson is prose."
+    },
+    {
+      "section": "KP: The definition",
+      "note": "Practice asks how many units or means enter, not for an effect."
+    }
+  ],
+  "deficiencies": [
+    "No numeric potential-outcome table from which an ATE and an ATT can be computed.",
+    "No statement of SUTVA, consistency, positivity or randomisation as identification assumptions.",
+    "No notation for the two potential outcomes or their expectations.",
+    "Practice tests counting rather than effect estimation."
+  ],
+  "mathematical_issues": [
+    "## The definition: \"The effect is the mean treated outcome minus the mean control outcome\" conflates the potential-outcome estimand with the observed difference in means; the two coincide only under the identification assumptions in ## Estimation, which are not stated.",
+    "## Estimation: unbiasedness of the difference in means is claimed for randomisation without naming no interference, consistency and positivity."
+  ],
+  "remediation": [
+    "Define the ATE as the expectation of Y(1)-Y(0) and the ATT as its conditional version given treatment.",
+    "Add a four-unit potential-outcome table in which the ATE and ATT differ.",
+    "State the randomisation identification assumptions before the unbiasedness claim."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

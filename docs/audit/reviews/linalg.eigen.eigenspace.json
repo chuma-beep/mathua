@@ -1,0 +1,61 @@
+{
+  "concept_id": "linalg.eigen.eigenspace",
+  "domain": "linear_algebra",
+  "lesson": "teaching/linalg.eigen.eigenspace.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "adequate",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The Eigenspace of an Eigenvalue",
+      "note": "\"It contains the zero vector and every eigenvector\" corrects the usual exclusion of zero from the eigenspace while keeping it out of the eigenvector set."
+    },
+    {
+      "section": "## Geometric Multiplicity",
+      "note": "The identity dim E_lambda = n - rank(A - lambda I) connects the definition to rank-nullity."
+    },
+    {
+      "section": "## Algebraic versus Geometric Multiplicity",
+      "note": "\"The geometric multiplicity can never exceed it\" is asserted, not derived."
+    },
+    {
+      "section": "## Algebraic versus Geometric Multiplicity",
+      "note": "The diagonalisability criterion has no matrix example, so equality of multiplicities is never seen."
+    },
+    {
+      "section": "KP: Geometric multiplicity",
+      "note": "Practice supplies n and the rank and asks for n minus rank; the lesson states that formula directly."
+    }
+  ],
+  "deficiencies": [
+    "No worked 2x2 or 3x3 matrix with a basis of an eigenspace.",
+    "No derivation that geometric multiplicity is at most algebraic multiplicity.",
+    "No explanation of the field or splitting assumption in the diagonalisability criterion."
+  ],
+  "mathematical_issues": [
+    "## Algebraic versus Geometric Multiplicity: the equivalence \"diagonalisable exactly when the geometric multiplicities add up to n\" assumes the characteristic polynomial splits over the field; over the reals a rotation has no eigenvalues and the criterion as worded does not apply."
+  ],
+  "remediation": [
+    "Work A = [[2,1],[0,2]]: the eigenspace for 2 is one-dimensional, the algebraic multiplicity is 2, and A is not diagonalisable.",
+    "Prove that dim E_lambda is at most the algebraic multiplicity by restricting A - lambda I.",
+    "State \"over a field in which the characteristic polynomial splits\" in the criterion."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

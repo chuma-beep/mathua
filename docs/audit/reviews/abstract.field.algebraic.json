@@ -1,0 +1,58 @@
+{
+  "concept_id": "abstract.field.algebraic",
+  "domain": "abstract_algebra",
+  "lesson": "teaching/abstract.field.algebraic.md",
+  "band": "proof",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "thin",
+    "notation": "adequate",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "missing",
+    "proofs": "missing",
+    "counterexamples": "missing",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Elements that satisfy a polynomial",
+      "note": "The algebraic and transcendental definitions are correct, but 'π and e are transcendental over Q, and so is 1/π' arrives with no theorem, attribution or argument. The section's only method is the existence test, which cannot establish transcendence at all."
+    },
+    {
+      "section": "## Worked: sqrt(2) is algebraic, pi is not",
+      "note": "Item 3 reads 'π satisfies no nonzero polynomial with rational coefficients, so it is transcendental'. That is Lindemann's theorem restated as a step, not a computation a learner can carry out, so the section labelled Worked contains no work for its second half."
+    },
+    {
+      "section": "## The minimal polynomial sets the degree",
+      "note": "Irreducibility of the minimal polynomial and [F(α):F] = deg m are asserted in one sentence; there is no argument that the powers below the degree span F(α), which is the whole content of the claim."
+    },
+    {
+      "section": "KP: Elements that satisfy a polynomial",
+      "note": "The generated practice asks whether the algebraic numbers are countable, whether they form a field, and whether every element of a finite extension is algebraic. The section teaches none of these, so KP alignment here proves only that a heading exists."
+    }
+  ],
+  "deficiencies": [
+    "No statement or proof that F(α) ≅ F[x]/(m), which is why the extension degree equals the minimal-polynomial degree.",
+    "No example of an algebraic irrational beyond √2 and √3, and no example separating algebraic from transcendental except the bare assertions about π and e.",
+    "No exercise asks for reasoning; the practice pool is a true/false count over fixed facts."
+  ],
+  "mathematical_issues": [
+    "Section 'Elements that satisfy a polynomial': transcendence of e and π is presented as an observation. It is a deep theorem (Hermite, Lindemann); in a proof-band lesson the result needs a named theorem and an indication that it is not proved here.",
+    "Section 'Worked: sqrt(2) is algebraic, pi is not': 'π satisfies no nonzero polynomial with rational coefficients' is offered as a verification step, which is an unsupported claim in the place where support is expected."
+  ],
+  "remediation": [
+    "State the theorem F(α) ≅ F[x]/(m) and prove the degree statement by reducing to the division algorithm.",
+    "Add the standard counterexample family: x³ − 2 and Q(∛2), and an algebraic irrational such as the golden ratio.",
+    "Replace the true/false practice with questions that ask for a minimal polynomial and a degree, and cite Lindemann before using π."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

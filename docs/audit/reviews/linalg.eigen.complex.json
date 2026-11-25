@@ -1,0 +1,56 @@
+{
+  "concept_id": "linalg.eigen.complex",
+  "domain": "linear_algebra",
+  "lesson": "teaching/linalg.eigen.complex.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## A rotation has no real eigenvector",
+      "note": "Says 'Write the matrix of a quarter turn' in a bullet but never writes the matrix or solves its characteristic equation."
+    },
+    {
+      "section": "## Complex conjugate pairs",
+      "note": "States the conjugate-pair fact without proof or a worked matrix."
+    },
+    {
+      "section": "## Trace and determinant",
+      "note": "Gives trace = twice the real part and determinant = squared modulus without restricting to 2x2."
+    }
+  ],
+  "deficiencies": [
+    "No matrix is ever written, although the KP subgoals ask the learner to write one.",
+    "The trace and determinant identities are asserted, not derived.",
+    "The 2x2 restriction on those identities is missing.",
+    "Only one sentence of connection to the surrounding linear algebra.",
+    "The per-section bullets are task prompts rather than worked practice."
+  ],
+  "mathematical_issues": [
+    "The identities trace = 2p and determinant = p^2 + q^2 hold for a 2x2 real matrix whose eigenvalues are exactly p +/- qi. For larger matrices the trace is the sum over all eigenvalues, so 'equals twice the real part' is false as stated. Section: ## Trace and determinant."
+  ],
+  "remediation": [
+    "Write the quarter-turn matrix and solve lambda^2 + 1 = 0.",
+    "Work a 2x2 matrix with eigenvalues 1 +/- 2i and find an eigenvector.",
+    "Derive trace and determinant from the characteristic polynomial.",
+    "State the dimension restriction explicitly."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

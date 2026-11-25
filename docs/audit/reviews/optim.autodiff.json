@@ -1,0 +1,60 @@
+{
+  "concept_id": "optim.autodiff",
+  "domain": "optimization",
+  "lesson": "authored/optim.autodiff.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "adequate",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## Forward and reverse",
+      "note": "\"It is neither symbolic nor numerical\" is the defining contrast, and it is stated clearly."
+    },
+    {
+      "section": "## Forward and reverse",
+      "note": "\"costing one pass for a scalar output regardless of input count\" is asserted, not derived from the graph."
+    },
+    {
+      "section": "## The graph",
+      "note": "No example function is differentiated, so chain-rule composition is never shown."
+    },
+    {
+      "section": "## Memory against time",
+      "note": "Checkpointing is named but not costed."
+    },
+    {
+      "section": "KP: The graph",
+      "note": "Practice asks operation counts; the lesson gives no count for a concrete graph."
+    }
+  ],
+  "deficiencies": [
+    "No worked derivative of a small program.",
+    "No notation for adjoints, Jacobian-vector products or the recorded graph.",
+    "No derivation of the reverse-mode cost.",
+    "No link to backpropagation, complex-step or matrix-free prerequisites."
+  ],
+  "mathematical_issues": [],
+  "remediation": [
+    "Differentiate a two-variable function by hand in forward and reverse mode and compare the operation counts.",
+    "Write the adjoint recurrence for a node with several parents.",
+    "Add one checkpointed segment showing stored and recomputed states."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

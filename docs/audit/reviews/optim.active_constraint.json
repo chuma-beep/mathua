@@ -1,0 +1,69 @@
+{
+  "concept_id": "optim.active_constraint",
+  "domain": "optimization",
+  "lesson": "authored/optim.active_constraint.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "adequate",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "thin",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "Defines active and inactive constraints by equality and slack, which is precise."
+    },
+    {
+      "section": "## Identifying active constraints",
+      "note": "Describes the evaluate-and-compare test but writes no constraint of the standard inequality form and no multiplier."
+    },
+    {
+      "section": "## Testing a candidate",
+      "note": "Uses 'complementary slackness' and 'positive multiplier' with no sign convention."
+    },
+    {
+      "section": "## Counting active inequalities",
+      "note": "The vertex, edge and interior count is the best intuition in the lesson and assumes linear constraints without saying so."
+    },
+    {
+      "section": "KP: Identify the active set",
+      "note": "The only numeric instance, (2,1) with x + 2y <= 4 and 2x + y <= 5, is in the KP visual rather than in the lesson."
+    }
+  ],
+  "deficiencies": [
+    "No KKT system written, although KKT is the prerequisite.",
+    "No sign convention for constraints and multipliers.",
+    "No constraint qualification.",
+    "No numeric instance in the lesson prose.",
+    "No link to the KKT concept or to linear programming.",
+    "Practice only computes slacks and never tests a candidate."
+  ],
+  "mathematical_issues": [
+    "## Testing a candidate: 'check which constraints are active, then solve the equality-constrained stationarity system for those' presumes LICQ or another constraint qualification. Without it the active-set equations can be inconsistent at a true optimum.",
+    "## Testing a candidate: 'A positive multiplier on an inactive constraint disqualifies the candidate' depends on the convention that constraints are written as g_i <= 0 with multipliers nonnegative. The lesson never fixes the convention, and under the opposite convention the sign reverses.",
+    "## Counting active inequalities: 'In two variables, two independent active constraints pin a vertex, one leaves an edge, and none leaves an interior point' is true for linear inequalities in the plane, not for nonlinear constraints, where an active constraint need not bound an edge.",
+    "## Identifying active constraints: 'The comparison must use the same tolerance as the solver' is a numerical remark presented as part of the mathematics; it is useful but is not a property of the active set."
+  ],
+  "remediation": [
+    "Write the KKT system with a fixed sign convention and state LICQ.",
+    "Solve a linear program by hand and identify its active set at the optimum.",
+    "Prove complementary slackness for the convex case.",
+    "Move the (2,1) example into the lesson and add a candidate test that fails.",
+    "Add a nonlinear example where the geometric count does not apply."
+  ],
+  "prepares_for_practice": "yes",
+  "confidence": "high"
+}

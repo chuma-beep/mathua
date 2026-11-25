@@ -1,0 +1,67 @@
+{
+  "concept_id": "nt.add.schnirelmann",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.schnirelmann.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The definition",
+      "note": "'The density of a set is the infimum over n of the count up to n divided by n' never says that the count is of positive elements and that n runs over positive integers, so the value for a set containing 0 is ambiguous."
+    },
+    {
+      "section": "## The sumset bound",
+      "note": "'The required number of copies is bounded by the reciprocal of the density' states the theorem without the hypothesis 1 in A or the exact form h >= 1/sigma."
+    },
+    {
+      "section": "## Applications",
+      "note": "Schnirelmann and Vinogradov are named only. No theorem is stated and no comparison is drawn, although the prerequisite is Vinogradov."
+    },
+    {
+      "section": "KP: The definition",
+      "note": "The generated practice asserts that the multiples of m together with zero have Schnirelmann density 1/m. That is false: the count up to 1 is 0, so the density is 0. The lesson's ambiguous definition is the likely source."
+    }
+  ],
+  "deficiencies": [
+    "No example computing sigma for a small set, which is the only way the infimum definition becomes usable.",
+    "No notation: no sigma(A), no A(n), no hA.",
+    "No proof or derivation of the sumset bound, and no statement of the exact constant.",
+    "The practice family drills a false density claim for multiples of m, so the lesson's ambiguity is amplified into a wrong answer key.",
+    "No discussion of why sigma is a minimum rather than a limit, although that is the one insight the lesson names."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## The definition",
+      "issue": "The definition omits the counting convention. With A(n) the number of positive elements of A up to n, sigma(A) is well defined and sigma({0}) = 0. If 0 is counted, sigma({0}) = 1. The lesson's phrase 'count up to n' admits both readings."
+    },
+    {
+      "section": "## Applications",
+      "issue": "'every integer is a sum of a bounded number of primes' includes 0 and 1 without a convention. The theorem is normally stated for integers greater than 1, or with 1 counted as a summand by convention."
+    }
+  ],
+  "remediation": [
+    "Define A(n) = |A intersect {1,...,n}| and sigma(A) = inf over n >= 1 of A(n)/n.",
+    "Compute sigma for the even numbers (0) and for {1,2,3,...} (1) to show the range and the role of 1.",
+    "State the exact bound h >= 1/sigma and prove the two-set case.",
+    "Fix the practice premise or replace it with a set whose density is actually 1/m, such as all residues in a complete set of residues."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

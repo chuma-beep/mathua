@@ -1,0 +1,71 @@
+{
+  "concept_id": "nt.add.additive_bases",
+  "domain": "number_theory",
+  "lesson": "authored/nt.add.additive_bases.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "adequate",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "Defines a basis of order h as representing 'every positive integer as a sum of h elements', without saying that repetitions are allowed or whether 'at most h' is meant."
+    },
+    {
+      "section": "## The order",
+      "note": "Cites Lagrange for squares and the order of the positive integers but gives no verification that four squares are needed."
+    },
+    {
+      "section": "## Counting elements",
+      "note": "'Counting the possible sums of h elements bounds the size of the set below the h-th root of the target' is the only argument and is not carried out."
+    },
+    {
+      "section": "## Examples",
+      "note": "Names order nine for cubes and order one for the positive integers; no set is tested."
+    },
+    {
+      "section": "closing paragraph",
+      "note": "Tells the learner to 'count sums' but no count is shown, and the practice evaluates a Waring formula the lesson never gives."
+    }
+  ],
+  "deficiencies": [
+    "No examples of a basis other than the trivial one.",
+    "No counting argument written with a target bound and an exponent.",
+    "No distinction between exact order and at most h.",
+    "No nonnegativity convention for powers.",
+    "No proof that four squares are necessary.",
+    "Practice asks for g(k) using a formula the lesson never states."
+  ],
+  "mathematical_issues": [
+    "opening paragraph: 'represents every positive integer as a sum of h elements' is ambiguous between exactly h and at most h. With nonnegative elements the two differ once zero is excluded, and the lesson fixes neither convention.",
+    "## Counting elements: 'bounds the size of the set below the h-th root of the target' is not a statement. The bound is that the set has at least N to the power 1/h elements up to N, and the phrasing does not say what is bounded by what.",
+    "## The order: 'Squares have order four by Lagrange's theorem' misnames the four-square theorem; 'Lagrange's theorem' usually names the group-theoretic result. The lesson also does not say the squares are nonnegative.",
+    "## Examples: 'Cubes have order nine' is Waring's g(3) = 9 for nonnegative cubes. If negative cubes are allowed the order drops, so the convention matters and is unstated.",
+    "closing paragraph: 'the arithmetic in these families is exact, so a mismatch means a sign or an order of operations' is unsupported; the practice is formula evaluation and enumeration, not arithmetic simplification."
+  ],
+  "remediation": [
+    "Fix the conventions: nonnegative elements, repetitions allowed, at most h or exactly h.",
+    "Write the counting bound with N and h and derive it.",
+    "Verify that 7 needs four squares, which shows three do not suffice.",
+    "Give a basis and a non-basis example, and compute the order of a small finite set.",
+    "Either derive the Waring g(k) formula or stop testing it.",
+    "State the four-square theorem by its usual name."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

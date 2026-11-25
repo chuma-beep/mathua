@@ -1,0 +1,69 @@
+{
+  "concept_id": "ml.causal.confounding",
+  "domain": "machine_learning",
+  "lesson": "authored/ml.causal.confounding.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "opening paragraph",
+      "note": "'A confounder influences both the treatment and the outcome' is the colloquial definition and does not exclude a mediator."
+    },
+    {
+      "section": "## The backdoor path",
+      "note": "'A confounder opens a path from treatment to outcome that does not pass through the treatment effect' is close, but 'block' is never defined."
+    },
+    {
+      "section": "## Adjustment",
+      "note": "States the adjustment condition without d-separation, colliders or the do-operator."
+    },
+    {
+      "section": "## The bias",
+      "note": "'The unadjusted difference equals the true effect plus the confounding bias' is stated as an identity with no model."
+    },
+    {
+      "section": "KP: The bias",
+      "note": "Subgoals 'Compare the difference', 'Add the bias', 'Balance the groups' have no worked table behind them, and the practice counts paths."
+    }
+  ],
+  "deficiencies": [
+    "No graph is drawn and there is no notation for treatment, outcome or confounder.",
+    "No adjustment formula.",
+    "No numeric example, and no example of sign reversal.",
+    "No definition of blocking or of a collider.",
+    "No distinction between a confounder and a mediator.",
+    "Generated practice counts paths and covariates instead of reasoning about adjustment."
+  ],
+  "mathematical_issues": [
+    "## Adjustment: The criterion is given as 'block every backdoor path' plus 'must not contain descendants of the treatment'. That is the backdoor criterion, but without a definition of blocking a learner can condition on a collider and believe the path is blocked, which opens it instead.",
+    "## The bias: 'The unadjusted difference equals the true effect plus the confounding bias' holds as an additive decomposition only under a linear constant-effect model. For risk differences and risk ratios the decomposition differs or is only approximate.",
+    "## The bias: 'The bias vanishes only when the confounder is balanced across groups' is too strong. Balance is sufficient but not necessary, and cancelling effects can give zero bias without balance.",
+    "opening paragraph: 'Ignoring it mixes the treatment effect with the effect of the confounder' does not distinguish confounding from mediation or from collider bias."
+  ],
+  "remediation": [
+    "Draw the canonical treatment-confounder-outcome graph and introduce node notation.",
+    "Define d-separation and state the backdoor criterion with the adjustment formula.",
+    "Work a 2x2 table where the unadjusted difference has the wrong sign.",
+    "Add a collider example showing that adjusting for it creates bias.",
+    "Replace the path-counting practice with a question that asks whether a given set is a valid adjustment set."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

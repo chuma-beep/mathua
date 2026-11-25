@@ -1,0 +1,62 @@
+{
+  "concept_id": "optim.adversarial_training",
+  "domain": "optimization",
+  "lesson": "authored/optim.adversarial_training.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "adequate",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "missing",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "thin",
+    "practice": "thin",
+    "prerequisites": "thin",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "## The inner attack",
+      "note": "\"A few projected gradient steps\" describes the attack without the projection, the step size or the ball."
+    },
+    {
+      "section": "## The outer objective",
+      "note": "\"The model therefore learns a decision boundary that has margin\" is a heuristic, not a derived property."
+    },
+    {
+      "section": "## The trade",
+      "note": "\"determines both the guarantee and the price\" overstates what empirical adversarial training certifies."
+    },
+    {
+      "section": "## The trade",
+      "note": "No clean accuracy, robust accuracy or budget is given numerically."
+    },
+    {
+      "section": "KP: The trade",
+      "note": "Practice subtracts a drop from a clean score; the lesson never defines robust accuracy numerically."
+    }
+  ],
+  "deficiencies": [
+    "No formal min-max objective with a perturbation variable and radius.",
+    "No worked projected-gradient step.",
+    "No distinction between empirical and certified robustness.",
+    "No link to the robust-minimax or sharpness-aware prerequisites."
+  ],
+  "mathematical_issues": [
+    "## The trade: \"The size of the perturbation set determines both the guarantee and the price\" claims a guarantee from adversarial training, but standard projected-gradient adversarial training is empirical and certifies nothing about every perturbation in the ball."
+  ],
+  "remediation": [
+    "Write the min-max objective over perturbations of bounded norm and the projected-gradient iteration.",
+    "Work one input, one sign step and the resulting perturbed input.",
+    "Separate empirical robust accuracy from a certified radius, and link to robust minimax."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "high"
+}

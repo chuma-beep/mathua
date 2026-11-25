@@ -1,0 +1,71 @@
+{
+  "concept_id": "linalg.eigen.det_product",
+  "domain": "linear_algebra",
+  "lesson": "authored/linalg.eigen.det_product.md",
+  "band": "procedural",
+  "automated_verdict": "thin",
+  "human_verdict": "thin",
+  "reviewer": "depth-review",
+  "reviewed_at": "2026-11-25",
+  "dimensions": {
+    "definition": "thin",
+    "intuition": "thin",
+    "notation": "missing",
+    "worked_examples": "missing",
+    "derivations": "thin",
+    "theorems": "not_applicable",
+    "proofs": "not_applicable",
+    "counterexamples": "not_applicable",
+    "misconceptions": "missing",
+    "practice": "thin",
+    "prerequisites": "adequate",
+    "connections": "thin"
+  },
+  "evidence": [
+    {
+      "section": "# The determinant as a product of eigenvalues",
+      "note": "The lesson opens with a heading and no definition. Eigenvalues are never defined and the determinant is introduced only as 'the factor by which a matrix scales signed area'."
+    },
+    {
+      "section": "## Why it is the product",
+      "note": "The constant-term argument is the right derivation, but 'the determinant as its constant term, with a sign' is left vague. For det(A - lambda I) the constant term is det A and the sign belongs to det(lambda I - A)."
+    },
+    {
+      "section": "## Both invariants together",
+      "note": "No matrix is ever written, so the practice item that recovers one eigenvalue from the determinant and the trace has no model to copy."
+    },
+    {
+      "section": "## Both invariants together",
+      "note": "'for a two-by-two matrix the pair determines them completely' is true only over C. A rotation has determinant 1 and trace 0 with no real eigenvalues."
+    }
+  ],
+  "deficiencies": [
+    "No definition of eigenvalue or eigenvector, although both prerequisites supply the computation and this lesson is the theory.",
+    "No symbol anywhere: no A, lambda, det, tr or characteristic polynomial.",
+    "No worked 2x2 matrix, no product computed and no missing eigenvalue recovered.",
+    "No statement of the multiplicity convention or of the field over which the eigenvalues are taken.",
+    "No proof that the characteristic polynomial's constant term is the determinant."
+  ],
+  "mathematical_issues": [
+    {
+      "section": "## The determinant",
+      "issue": "'It equals the product of the eigenvalues, counting multiplicity, which is the second of the two invariants a matrix carries' is false as a general claim. A matrix has many invariants, and trace and determinant are the two elementary symmetric functions only for 2x2 matrices. The sentence presents a 2x2 fact as a universal one."
+    },
+    {
+      "section": "## Why it is the product",
+      "issue": "'The characteristic polynomial has the determinant as its constant term, with a sign' is imprecise and, for the usual det(A - lambda I), wrong as phrased: the constant term is det A exactly and the leading coefficient carries the sign (-1)^n."
+    },
+    {
+      "section": "## Both invariants together",
+      "issue": "The claim that the pair determines both eigenvalues needs eigenvalues counted in C. Over R a rotation gives no real eigenvalues, so the stated recovery can fail without any warning."
+    }
+  ],
+  "remediation": [
+    "Define eigenvalue and eigenvector, then define the characteristic polynomial and its degree.",
+    "Write the derivation in symbols: det(A - lambda I) = (-1)^n prod(lambda - lambda_i), evaluate at lambda = 0.",
+    "Work a 2x2 matrix with det 6 and trace 5, and recover the eigenvalues 2 and 3.",
+    "State that eigenvalues are counted with multiplicity over C, with the rotation as the real counterexample."
+  ],
+  "prepares_for_practice": "partly",
+  "confidence": "medium"
+}
