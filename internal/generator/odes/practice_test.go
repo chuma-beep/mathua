@@ -15,7 +15,7 @@ func TestSystemsGenFollowsTheKPs(t *testing.T) {
 	g := &systemsGen{}
 
 	rowOne := regexp.MustCompile(`x' = (\d+) x \+ (\d+) y`)
-	eigen := regexp.MustCompile(`eigenvalues \\?\((\d+)\\?\) and \\?\((-?\d+)\\?\)`)
+	eigen := regexp.MustCompile(`eigenvalues (\d+) and (-?\d+)`)
 	for i := 0; i < 200; i++ {
 		p := g.Generate(generator.GeneratorContext{KPOrdinal: 1})
 		m := rowOne.FindStringSubmatch(p.Question)

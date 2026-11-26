@@ -12,6 +12,7 @@ const (
 	GradingOrdering       GradingType = "ordering"
 	GradingTuple          GradingType = "tuple"
 	GradingComplex        GradingType = "complex"
+	GradingExact          GradingType = "exact"
 )
 
 type Result struct {

@@ -7,10 +7,12 @@ package probability
 
 import (
 	"fmt"
+	"math/big"
 	"math/rand"
 	"strconv"
 	"strings"
 
+	"github.com/chuma-beep/mathua/internal/exact"
 	"github.com/chuma-beep/mathua/internal/generator"
 )
 
@@ -355,21 +357,35 @@ func w6LocalCLT(kp int) generator.Problem {
 }
 
 func w6Conjugate(kp int) generator.Problem {
-	a := w6PRem(1, 5)
-	b := w6PRem(1, 5)
-	s := w6PRem(1, 5)
-	fail := w6PRem(1, 5)
-	f := map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "successes": strconv.Itoa(s), "failures": strconv.Itoa(fail)}
+	a, b := w6PRem(1, 5), w6PRem(1, 5)
+	s, fail := w6PRem(1, 5), w6PRem(1, 5)
+	alpha, beta := a+s, b+fail
+	total := alpha + beta
+	f := map[string]string{
+		"a": strconv.Itoa(a), "b": strconv.Itoa(b),
+		"successes": strconv.Itoa(s), "failures": strconv.Itoa(fail),
+		"alpha": strconv.Itoa(alpha), "beta": strconv.Itoa(beta), "total": strconv.Itoa(total),
+	}
+	// The conjugate practice asks for the real-valued quantities the lesson
+	// derives. They are exact fractions, so the answers are written in lowest
+	// terms and graded by the exact grader rather than the numeric tolerance.
+	frac := func(num, den int) string {
+		return exact.Format(new(big.Rat).SetFrac(big.NewInt(int64(num)), big.NewInt(int64(den))))
+	}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes. What is the posterior alpha?", a, b, s), strconv.Itoa(a+s),
-			"Add successes to alpha.", f)
+		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes and %d failures. Enter the posterior mean as an exact fraction.", a, b, s, fail), frac(alpha, total),
+			fmt.Sprintf("The posterior is Beta(%d,%d), so the mean is alpha/(alpha+beta) = %d/%d = %s. This is a real number, not an integer.", alpha, beta, alpha, total, frac(alpha, total)), f)
 	case 2:
-		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d failures. What is the posterior beta?", a, b, fail), strconv.Itoa(b+fail),
-			"Add failures to beta.", f)
+		num := alpha * (alpha + 1)
+		den := total * (total + 1)
+		return w6PM(kp, fmt.Sprintf("With the same Beta(%d,%d) posterior after %d successes and %d failures, enter the probability that the next two trials are both successes, as an exact fraction.", alpha, beta, s, fail), frac(num, den),
+			fmt.Sprintf("Given the parameter the trials are independent, so the predictive is (alpha)(alpha+1)/(T(T+1)) = %d·%d/(%d·%d) = %s. It is not the square of the one-step predictive, because the parameter is still uncertain.", alpha, alpha+1, total, total+1, frac(num, den)), f)
 	default:
-		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes and %d failures. What is the posterior total strength?", a, b, s, fail), strconv.Itoa(a+b+s+fail),
-			"Add the four counts.", f)
+		num := alpha * beta
+		den := total * total * (total + 1)
+		return w6PM(kp, fmt.Sprintf("With the same Beta(%d,%d) posterior after %d successes and %d failures, enter the posterior variance as an exact fraction.", alpha, beta, s, fail), frac(num, den),
+			fmt.Sprintf("For Beta(alpha,beta) the variance is alpha·beta/((alpha+beta)^2(alpha+beta+1)) = %d·%d/(%d^2·%d) = %s.", alpha, beta, total, total+1, frac(num, den)), f)
 	}
 }
 
@@ -378,21 +394,24 @@ func w6Predictive(kp int) generator.Problem {
 	b := w6PRem(1, 5)
 	s := w6PRem(1, 5)
 	fail := w6PRem(1, 5)
-	total := a + b + s + fail
+	alpha, beta := a+s, b+fail
+	total := alpha + beta
 	f := map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "successes": strconv.Itoa(s), "failures": strconv.Itoa(fail), "total": strconv.Itoa(total)}
+	frac := func(num, den int) string {
+		return exact.Format(new(big.Rat).SetFrac(big.NewInt(int64(num)), big.NewInt(int64(den))))
+	}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes and %d failures. The one-step predictive is P(next success) = (alpha + s)/(alpha + beta + s + f). What is the denominator alpha + beta + s + f?", a, b, s, fail), strconv.Itoa(total),
-			fmt.Sprintf("The posterior is Beta(%d,%d). Its total strength is %d + %d + %d + %d = %d, the normalising constant of the predictive integral.", a+s, b+fail, a, b, s, fail, total), f)
+		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes and %d failures. Enter the one-step predictive probability that the next trial is a success, as an exact fraction.", a, b, s, fail), frac(alpha, total),
+			fmt.Sprintf("The predictive integrates the likelihood against the posterior, which gives (alpha+s)/(alpha+beta+s+f) = %d/%d = %s. The mean and a probability are derived quantities, not separate families.", alpha, total, frac(alpha, total)), f)
 	case 2:
-		numer := (a + s) * (a + s + 1)
-		return w6PM(kp, fmt.Sprintf("With the same Beta(%d,%d) prior and %d successes and %d failures, two future trials are conditionally independent given the parameter. Their success probability is (alpha + s)(alpha + s + 1)/(T(T + 1)) with T = %d. What is the numerator (alpha + s)(alpha + s + 1)?", a, b, s, fail, total), strconv.Itoa(numer),
-			fmt.Sprintf("After one imagined success the parameter count becomes %d, so the second factor is %d + 1 = %d and the numerator is %d·%d = %d. The denominator T(T + 1) = %d·%d reflects the parameter uncertainty that the one-step predictive hides.", a+s, a+s, a+s+1, a+s, a+s+1, numer, total, total+1), f)
+		num := alpha * (alpha + 1)
+		den := total * (total + 1)
+		return w6PM(kp, fmt.Sprintf("With the same Beta(%d,%d) prior and %d successes and %d failures, enter the probability that the next two trials are both successes, as an exact fraction.", a, b, s, fail), frac(num, den),
+			fmt.Sprintf("Conditionally on the parameter the trials are independent, so the predictive is alpha(alpha+1)/(T(T+1)) = %d·%d/(%d·%d) = %s. Squaring the one-step value would treat the parameter as known.", alpha, alpha+1, total, total+1, frac(num, den)), f)
 	default:
-		// Squaring the one-step predictive treats the parameter as known, which is
-		// the plug-in error the lesson separates from the predictive distribution.
-		return w6PM(kp, fmt.Sprintf("With a Beta(%d,%d) prior, %d successes and %d failures, is P(two future successes) equal to P(one future success) squared? Enter 1 for yes and 0 for no.", a, b, s, fail), "0",
-			fmt.Sprintf("No. P(two successes) = %d/(%d·%d), while the square of the one-step value is (%d/%d)^2. They agree only in the limit of infinite data, when the posterior concentrates and parameter uncertainty vanishes.", (a+s)*(a+s+1), total, total+1, a+s, total), f)
+		return w6PM(kp, fmt.Sprintf("With the same Beta(%d,%d) prior and %d successes and %d failures, enter the predictive probability that the next trial is a failure, as an exact fraction.", a, b, s, fail), frac(beta, total),
+			fmt.Sprintf("By the same integral with the failure likelihood the value is (beta+f)/(T) = %d/%d = %s. The two predictive probabilities add to one.", beta, total, frac(beta, total)), f)
 	}
 }
 

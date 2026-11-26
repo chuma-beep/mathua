@@ -817,11 +817,11 @@ func (g *systemsGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		// A symmetric matrix with rows (a,b), (b,a) has eigenvalues a+b and a-b
 		// with eigenvectors (1,1) and (1,-1), so the larger eigenmode's exponent
 		// is read off the entries.
-		a := smallInt(2, 6)
-		b := smallInt(1, 4)
+		a := smallInt(2, 12)
+		b := smallInt(1, 10)
 		larger := a + b
 		return generator.Problem{
-			Question: fmt.Sprintf("For the system \\(x' = %d x + %d y\\) and \\(y' = %d x + %d y\\), the coefficient matrix has eigenvalues \\(%d\\) and \\(%d\\). Enter the exponent of the faster-growing eigenmode.", a, b, b, a, a+b, a-b),
+			Question: fmt.Sprintf("For the system \\(x' = %d x + %d y\\) and \\(y' = %d x + %d y\\), the coefficient matrix has eigenvalues %d and %d. Enter the exponent of the faster-growing eigenmode.", a, b, b, a, a+b, a-b),
 			Answer:   fmt.Sprintf("%d", larger),
 			Explanation: fmt.Sprintf(
 				"Take \\(x = v e^{\\lambda t}\\) and solve \\(Av = \\lambda v\\). The matrix is symmetric with equal diagonal entries, so its eigenvectors are \\((1,1)\\) and \\((1,-1)\\) with eigenvalues %d and %d. The faster-growing mode is the one with the larger exponent, %d.",
@@ -832,9 +832,10 @@ func (g *systemsGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 	case 2:
 		// A repeated eigenvalue with a single eigenvector is exactly the case that
 		// needs the t e^{lambda t} term, so the item asks for the eigenvector count.
-		l := smallInt(2, 7)
+		l := smallInt(2, 30)
+		b := smallInt(1, 5)
 		return generator.Problem{
-			Question: fmt.Sprintf("The system \\(x' = %d x + y\\) and \\(y' = %d y\\) has the repeated eigenvalue %d. How many linearly independent eigenvectors does the coefficient matrix have? Enter a number.", l, l, l),
+			Question: fmt.Sprintf("The system \\(x' = %d x + %d y\\) and \\(y' = %d y\\) has the repeated eigenvalue %d. How many linearly independent eigenvectors does the coefficient matrix have? Enter a number.", l, b, l, l),
 			Answer:   "1",
 			Explanation: fmt.Sprintf(
 				"Subtracting %d from the diagonal leaves \\(\\begin{pmatrix}0 & 1 \\\\ 0 & 0\\end{pmatrix}\\), whose null space is spanned by \\((1,0)\\) alone. One eigenvector for a double eigenvalue is why the second solution needs the \\(t e^{%d t}\\) term: solve \\((A - %d I)w = v\\) for the partner vector.",

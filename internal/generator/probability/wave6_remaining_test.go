@@ -1,10 +1,12 @@
 package probability
 
 import (
+	"math/big"
 	"strconv"
 	"strings"
 	"testing"
 
+	"github.com/chuma-beep/mathua/internal/exact"
 	"github.com/chuma-beep/mathua/internal/generator"
 )
 
@@ -58,7 +60,7 @@ func TestWave6RemainingProbabilityAnswerRecomputation(t *testing.T) {
 	kinds := []string{
 		"renewal", "queue", "ito", "sde", "gaussian", "hmm", "kalman",
 		"hoeffding", "bernstein", "mcdiarmid", "lindeberg", "berry", "local_clt",
-		"conjugate", "predictive", "bayes_risk", "minimax", "entropy", "kl",
+		"bayes_risk", "minimax", "entropy", "kl",
 	}
 	for _, kind := range kinds {
 		for kp := 1; kp <= 3; kp++ {
@@ -208,16 +210,6 @@ func w6RemTestProbAnswer(t *testing.T, kind string, kp int, p generator.Problem)
 			return b + fail
 		}
 		return a + b + s + fail
-	case "predictive":
-		a, b, s, fail := w6RemTestInt(t, p, "a"), w6RemTestInt(t, p, "b"), w6RemTestInt(t, p, "successes"), w6RemTestInt(t, p, "failures")
-		total := a + b + s + fail
-		if kp == 1 {
-			return total
-		}
-		if kp == 2 {
-			return (a + s) * (a + s + 1)
-		}
-		return 0
 	case "bayes_risk":
 		prior, l1, l2 := w6RemTestInt(t, p, "prior"), w6RemTestInt(t, p, "loss1"), w6RemTestInt(t, p, "loss2")
 		r1, r2 := prior*l1, (10-prior)*l2
@@ -276,7 +268,7 @@ func TestWave6RemainingProbabilityDiversity(t *testing.T) {
 	kinds := []string{
 		"renewal", "queue", "ito", "sde", "gaussian", "hmm", "kalman",
 		"hoeffding", "bernstein", "mcdiarmid", "lindeberg", "berry", "local_clt",
-		"conjugate", "predictive", "bayes_risk", "minimax", "entropy", "kl",
+		"conjugate", "bayes_risk", "minimax", "entropy", "kl",
 	}
 	for _, kind := range kinds {
 		for kp := 1; kp <= 3; kp++ {
@@ -290,6 +282,72 @@ func TestWave6RemainingProbabilityDiversity(t *testing.T) {
 			}
 			if len(seen) < 10 {
 				t.Logf("%s kp%d: %d distinct questions in 60 draws", kind, kp, len(seen))
+			}
+		}
+	}
+}
+
+// The conjugate practice now asks for the posterior mean, the two-trial
+// predictive and the posterior variance. All three are exact rationals, so the
+// answer is checked against big.Rat arithmetic rather than a rounded decimal.
+func TestConjugatePracticeIsExact(t *testing.T) {
+	for kp := 1; kp <= 3; kp++ {
+		for i := 0; i < 80; i++ {
+			p := (&w6ProbRemainingGen{kind: "conjugate"}).Generate(generator.GeneratorContext{Difficulty: 0.5, KPOrdinal: kp})
+			got, err := exact.Parse(p.Answer)
+			if err != nil {
+				t.Fatalf("kp%d answer %q is not an exact rational: %v", kp, p.Answer, err)
+			}
+			a := w6RemTestInt(t, p, "a")
+			b := w6RemTestInt(t, p, "b")
+			s := w6RemTestInt(t, p, "successes")
+			f := w6RemTestInt(t, p, "failures")
+			alpha, beta := a+s, b+f
+			total := alpha + beta
+			want := new(big.Rat)
+			switch kp {
+			case 1:
+				want.SetFrac(big.NewInt(int64(alpha)), big.NewInt(int64(total)))
+			case 2:
+				want.SetFrac(big.NewInt(int64(alpha*(alpha+1))), big.NewInt(int64(total*(total+1))))
+			default:
+				want.SetFrac(big.NewInt(int64(alpha*beta)), big.NewInt(int64(total*total*(total+1))))
+			}
+			if got.Cmp(want) != 0 {
+				t.Fatalf("kp%d: answer %q is not %s\nquestion: %s", kp, p.Answer, want.RatString(), p.Question)
+			}
+			if strings.Contains(p.Answer, ".") {
+				t.Fatalf("kp%d: answer %q should be written as a fraction, not a decimal", kp, p.Answer)
+			}
+		}
+	}
+}
+
+func TestPredictivePracticeIsExact(t *testing.T) {
+	for kp := 1; kp <= 3; kp++ {
+		for draw := 0; draw < 80; draw++ {
+			p := (&w6ProbRemainingGen{kind: "predictive"}).Generate(generator.GeneratorContext{Difficulty: 0.5, KPOrdinal: kp})
+			got, err := exact.Parse(p.Answer)
+			if err != nil {
+				t.Fatalf("predictive kp%d answer %q is not exact: %v", kp, p.Answer, err)
+			}
+			a, b, s, fail := w6RemTestInt(t, p, "a"), w6RemTestInt(t, p, "b"), w6RemTestInt(t, p, "successes"), w6RemTestInt(t, p, "failures")
+			alpha, beta := a+s, b+fail
+			total := alpha + beta
+			want := new(big.Rat)
+			switch kp {
+			case 1:
+				want.SetFrac(big.NewInt(int64(alpha)), big.NewInt(int64(total)))
+			case 2:
+				want.SetFrac(big.NewInt(int64(alpha*(alpha+1))), big.NewInt(int64(total*(total+1))))
+			default:
+				want.SetFrac(big.NewInt(int64(beta)), big.NewInt(int64(total)))
+			}
+			if got.Cmp(want) != 0 {
+				t.Fatalf("predictive kp%d: answer %s, want %s", kp, p.Answer, exact.Format(want))
+			}
+			if _, err := exact.Parse("0." + p.Answer); err == nil {
+				t.Fatalf("predictive kp%d: a decimal form should not parse as the exact answer", kp)
 			}
 		}
 	}

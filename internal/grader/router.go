@@ -51,6 +51,8 @@ func (r *Router) Grade(gradingType GradingType, expected, answer string) Result 
 		return r.tuple.grade(expected, answer)
 	case GradingComplex:
 		return r.complex.grade(expected, answer)
+	case GradingExact:
+		return gradeExact(expected, answer)
 	default:
 		return r.tuple.grade(expected, answer)
 	}

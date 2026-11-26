@@ -1133,7 +1133,7 @@
     "label": "Conjugate priors",
     "domain": "probability_theory",
     "subdomain": "probability_theory.foundations",
-    "grading_type": "numeric",
+    "grading_type": "exact",
     "prerequisites": [
       "prob.bayes.prior"
     ],
@@ -1147,7 +1147,7 @@
     "label": "Posterior predictive distributions",
     "domain": "probability_theory",
     "subdomain": "probability_theory.foundations",
-    "grading_type": "numeric",
+    "grading_type": "exact",
     "prerequisites": [
       "prob.bayes.conjugate"
     ],
