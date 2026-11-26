@@ -8,10 +8,10 @@ import Loading from '../../components/Loading'
 import SectionHeader from '../../components/SectionHeader'
 import BriefingCard, { QUIZ_BRIEFING } from '../../components/BriefingCard'
 import ReportButton from '../../components/ReportButton'
-import { proofOrderSubmission, startQuizSession, submitQuizAnswer, skipQuizQuestion, type ProofItem } from '../../lib/api'
+import { startQuizSession, submitQuizAnswer, skipQuizQuestion, type ProofItem } from '../../lib/api'
 import { formatForGradingType, formatForQuestion, type AnswerFormat, type QuestionFormatFields } from '../../lib/answerFormat'
 import ChoiceOptions from '../../components/ChoiceOptions'
-import ProofOrderInput from '../../components/proof/ProofOrderInput'
+import ProofInput, { proofAnswerForOrder, proofInitialOrder, proofSeedAnswer } from '../../components/proof/ProofInput'
 import { stemWithoutChoices } from '../../lib/choices'
 import SubmitErrorBlock, {
   MAX_SKIPS,
@@ -168,18 +168,14 @@ export default function QuizHost() {
   }
 
   // A proof question is answered by ordering public statements. Seed the answer
-  // with the served order so Check is available immediately, exactly as Learn
-  // does. The key is never part of this payload.
+  // with the served order so Check is available immediately for a supported
+  // kind; an unsupported kind seeds nothing and the dispatcher explains why.
+  // The key is never part of this payload.
   function applyQuizProof(proof: ProofItem | null) {
     setQuizProof(proof)
-    if (!proof?.steps?.length) {
-      setQuizOrder([])
-      setQuizAnswerInput('')
-      return
-    }
-    const ids = proof.steps.map(step => step.id)
-    setQuizOrder(ids)
-    setQuizAnswerInput(proofOrderSubmission(ids))
+    const initialOrder = proofInitialOrder(proof)
+    setQuizOrder(initialOrder)
+    setQuizAnswerInput(proofSeedAnswer(proof))
   }
 
   // The quiz starts from the intro screen, not on mount, timing and
@@ -449,10 +445,10 @@ export default function QuizHost() {
             <>
               <form onSubmit={e => { e.preventDefault(); void submitQuizAnswerFn(false) }} className={`flex gap-3 min-w-0 ${quizProof ? 'flex-col' : 'flex-col sm:flex-row'}`}>
                 {quizProof ? (
-                  <ProofOrderInput
-                    steps={quizProof.steps ?? []}
+                  <ProofInput
+                    proof={quizProof}
                     order={quizOrder}
-                    onChange={ids => { setQuizOrder(ids); setQuizAnswerInput(proofOrderSubmission(ids)) }}
+                    onChange={ids => { setQuizOrder(ids); setQuizAnswerInput(proofAnswerForOrder(quizProof, ids)) }}
                     disabled={loading}
                   />
                 ) : (

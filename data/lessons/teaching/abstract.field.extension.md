@@ -79,7 +79,7 @@ The tower law then gives
 \]
 with basis \(\{1, \sqrt{2}, \sqrt{3}, \sqrt{6}\}\). The step \([ \mathbb{Q}(\sqrt{2}) : \mathbb{Q} ] = 2\) is justified by the irreducibility of \(x^2 - 2\) over \(\mathbb{Q}\), and the second step by the irreducibility just checked; neither factor is assumed from the shape of the notation.
 
-**Example.** The tower law also computes degrees one root at a time. For \(x^3 - 2\), the field \(\mathbb{Q}(\sqrt[3]{2})\) has degree \(3\), and adjoining \(\sqrt{3}\) to \(\mathbb{Q}\) has degree \(2\); the two steps are independent because \(\sqrt{3} \notin \mathbb{Q}(\sqrt[3]{2})\), which follows by a real-embedding argument, so the compositum has degree \(6\).
+**Example.** The tower law also computes degrees one root at a time. For \(x^3 - 2\), the field \(\mathbb{Q}(\sqrt[3]{2})\) has degree \(3\), and adjoining \(\sqrt{3}\) to \(\mathbb{Q}\) has degree \(2\). If \(\sqrt{3}\) lay in \(\mathbb{Q}(\sqrt[3]{2})\), then \(\mathbb{Q}(\sqrt{3})\) would be an intermediate field of degree \(2\), contradicting the tower law because \(2\) does not divide \(3\). Hence the two steps are independent and the compositum has degree \(6\).
 
 ## Splitting fields and a root that is not enough
 

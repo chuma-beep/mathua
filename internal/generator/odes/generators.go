@@ -838,7 +838,7 @@ func (g *systemsGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 			Question: fmt.Sprintf("The system \\(x' = %d x + %d y\\) and \\(y' = %d y\\) has the repeated eigenvalue %d. How many linearly independent eigenvectors does the coefficient matrix have? Enter a number.", l, b, l, l),
 			Answer:   "1",
 			Explanation: fmt.Sprintf(
-				"Subtracting %d from the diagonal leaves \\(\\begin{pmatrix}0 & 1 \\\\ 0 & 0\\end{pmatrix}\\), whose null space is spanned by \\((1,0)\\) alone. One eigenvector for a double eigenvalue is why the second solution needs the \\(t e^{%d t}\\) term: solve \\((A - %d I)w = v\\) for the partner vector.",
+				"Subtracting %d from the diagonal leaves \\(\\begin{pmatrix}0 & 1 \\\\ 0 & 0\\end{pmatrix}\\), whose null space is spanned by \\((1,0)\\) alone. One eigenvector for a double eigenvalue is why the second solution is \\(e^{%d t}(t v + w)\\): solve \\((A - %d I)w = v\\) for the partner vector \\(w\\).",
 				l, l, l,
 			),
 		}

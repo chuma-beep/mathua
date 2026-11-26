@@ -1243,7 +1243,8 @@
     "subdomain": "real_analysis.deriv",
     "grading_type": "numeric",
     "prerequisites": [
-      "ra.deriv.bounded_variation"
+      "ra.deriv.bounded_variation",
+      "ra.measure.lebesgue_integral"
     ],
     "mastery_threshold": {
       "streak": 10,

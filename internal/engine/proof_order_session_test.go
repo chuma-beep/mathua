@@ -16,7 +16,8 @@ import (
 // The Stage 4 pilot needs the session lifecycle, not only the generator:
 // a proof must survive a reload of the process, accept any valid topological
 // order, price a dependency violation the way the contract says and refuse a
-// malformed submission, all without persisting an item grading type.
+// malformed submission. The item grading type is persisted with the active
+// session; this test keeps the separate envelope backstop covered.
 
 // proofForkEnvelope is a proof whose middle two steps commute. Two different
 // sequences are valid proofs of it, which is what a real proof looks like and
@@ -98,11 +99,12 @@ func proofSession(t *testing.T, e *Engine, name string) (*storage.Student, strin
 	return st, sess.ID, q.AttemptID
 }
 
-// A restored process rehydrates the active session row, which never stored an
-// item grading type. The concept declared proof and the envelope identifies
-// itself, so a correct order must still be graded as a proof after the reload.
-// If it were graded numerically the full order would score zero, which is what
-// makes this test meaningful rather than a restatement of the happy path.
+// A restored process rehydrates the active session row, which now carries the
+// item grading type. This concept declared proof as well, and the envelope
+// identifies itself, so a correct order must still be graded as a proof after
+// the reload through every one of those paths. If it were graded numerically
+// the full order would score zero, which is what makes this test meaningful
+// rather than a restatement of the happy path.
 func TestProofGradesAfterSessionRehydration(t *testing.T) {
 	envelope := proofTestEnvelope(t)
 	e, store := proofOrderEngine(t, envelope)

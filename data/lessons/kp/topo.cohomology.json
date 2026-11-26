@@ -12,7 +12,7 @@
     "label": "Poincare duality and torsion",
     "section": "Poincare duality and torsion",
     "subgoals": [
-      "State duality for closed orientable manifolds and name the coefficient hypothesis",
+      "State duality for closed orientable manifolds and explain why closedness and orientability are needed",
       "Show duality fails on the open interval without closedness",
       "Compute the projective plane with integer and mod 2 coefficients and read the torsion through Ext"
     ]

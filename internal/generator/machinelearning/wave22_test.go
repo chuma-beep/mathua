@@ -435,7 +435,7 @@ func TestWave22AnswersRecompute(t *testing.T) {
 		{"ml.causal.dag", func(t *testing.T, p generator.Problem, kp int) int {
 			n := wave22Fact(t, p, "n")
 			if kp == 1 {
-				return n * (n - 1)
+				return n * (n - 1) / 2
 			}
 			if kp == 2 {
 				return 0

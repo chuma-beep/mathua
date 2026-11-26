@@ -43,7 +43,8 @@
     "subgoals": [
       "Relate the number of independent active constraints to the dimension of the feasible set",
       "Recognise a vertex as n active constraints, an edge as one and an interior point as none",
-      "Identify a degenerate vertex by dependent active gradients and nonunique multipliers"
+      "Identify a degenerate vertex by dependent active gradients and nonunique multipliers",
+      "Prove that stationarity plus complementary slackness gives a global minimum, and show stationarity alone does not"
     ]
   }
 ]

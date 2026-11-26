@@ -13,7 +13,7 @@ import Loading from '../../components/Loading'
 import type { DiagnosticProgress, GoalPlanRes } from '../../lib/api'
 import type { AnswerFormat } from '../../lib/answerFormat'
 import ChoiceOptions from '../../components/ChoiceOptions'
-import ProofOrderInput from '../../components/proof/ProofOrderInput'
+import ProofInput from '../../components/proof/ProofInput'
 import type { ProofItem } from '../../lib/api'
 import { stemWithoutChoices } from '../../lib/choices'
 import { domainLabels, type DomainInfo } from './domains'
@@ -342,8 +342,8 @@ export function DiagnosticStep({
           >
             <label htmlFor="onboard-answer" className="sr-only">Your answer</label>
             {proof ? (
-              <ProofOrderInput
-                steps={proof.steps ?? []}
+              <ProofInput
+                proof={proof}
                 order={proofOrder ?? []}
                 onChange={onProofOrderChange ?? (() => {})}
                 disabled={loading}

@@ -9,12 +9,11 @@ import XPTaskSummary from '../../components/XPTaskSummary'
 import { MathAnswerInput, type MathFocusHandle } from '../../components/math/MathInput'
 import { formatForQuestion } from '../../lib/answerFormat'
 import { stemWithoutChoices } from '../../lib/choices'
-import ProofOrderInput from '../../components/proof/ProofOrderInput'
+import ProofInput, { proofAnswerForOrder, proofInitialOrder, proofSeedAnswer } from '../../components/proof/ProofInput'
 import {
   finalizeTimedQuiz,
   getTimedQuiz,
   getTimedQuizResult,
-  proofOrderSubmission,
   skipTimedQuizItem,
   startTimedQuizSession,
   submitTimedQuizAnswer,
@@ -68,17 +67,13 @@ export default function TimedQuizHost() {
   const expiredRef = useRef(false)
 
   // Seed a proof item's arrangement when it is served. The submitted answer is
-  // the submission JSON, so the existing submit path needs no special case.
+  // the submission JSON, so the existing submit path needs no special case. An
+  // unsupported kind seeds nothing, which leaves Check disabled.
   const servedItem = session?.items[index]
   const servedProof = servedItem?.proof ?? null
   useEffect(() => {
-    if (!servedProof?.steps?.length) {
-      setOrder([])
-      return
-    }
-    const ids = servedProof.steps.map(step => step.id)
-    setOrder(ids)
-    setAnswer(proofOrderSubmission(ids))
+    setOrder(proofInitialOrder(servedProof))
+    setAnswer(proofSeedAnswer(servedProof))
   }, [servedProof])
 
   const loadSummary = useCallback(async () => {
@@ -379,10 +374,10 @@ export default function TimedQuizHost() {
             <form onSubmit={(event) => { event.preventDefault(); void submit(false) }} className={`flex gap-3 ${servedProof ? 'flex-col' : 'flex-col sm:flex-row'}`}>
               <label htmlFor="timed-quiz-answer" className="sr-only">Your answer</label>
               {servedProof ? (
-                <ProofOrderInput
-                  steps={servedProof.steps ?? []}
+                <ProofInput
+                  proof={servedProof}
                   order={order}
-                  onChange={ids => { setOrder(ids); setAnswer(proofOrderSubmission(ids)) }}
+                  onChange={ids => { setOrder(ids); setAnswer(proofAnswerForOrder(servedProof, ids)) }}
                   disabled={busy}
                 />
               ) : phoneKeypad ? (

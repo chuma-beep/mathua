@@ -1,11 +1,39 @@
 package realanalysis
 
 import (
+	"regexp"
 	"strconv"
 	"testing"
 
 	"github.com/chuma-beep/mathua/internal/generator"
 )
+
+// The Cantor-function item used to name an arbitrary interval [c,d]. On a flat
+// piece of the Cantor function the restriction is constant and therefore
+// absolutely continuous, so that item could publish a false answer. The claim
+// is valid on [0, 1/n] for n >= 2, where the restriction is nonconstant.
+func TestAbsoluteContinuityCantorItemUsesFullInterval(t *testing.T) {
+	g := &w5RARemainingGen{kind: "absolute_continuity"}
+	interval := regexp.MustCompile(`\[0,1/(\d+)\]`)
+	seen := map[string]bool{}
+	for i := 0; i < 100; i++ {
+		p := g.Generate(generator.GeneratorContext{KPOrdinal: 2})
+		match := interval.FindStringSubmatch(p.Question)
+		if match == nil {
+			t.Fatalf("Cantor item must ask about a nondegenerate interval [0,1/n], got %q", p.Question)
+		}
+		if match[1] == "1" {
+			t.Fatalf("the interval must be strictly smaller than [0,1], got %q", p.Question)
+		}
+		if p.Answer != "0" {
+			t.Fatalf("the Cantor function is not absolutely continuous on the interval, got answer %s", p.Answer)
+		}
+		seen[p.Question] = true
+	}
+	if len(seen) < 10 {
+		t.Fatalf("the Cantor item supplies only %d distinct questions, want at least 10", len(seen))
+	}
+}
 
 func w5RTestAbs(n int) int {
 	if n < 0 {

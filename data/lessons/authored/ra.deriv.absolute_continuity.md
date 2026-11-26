@@ -88,7 +88,23 @@ The statement is stronger than the Riemann integral version: it names the exact 
 
 **Step 1: absolute continuity gives bounded variation.** Partition \([a, b]\) into finitely many intervals and apply the definition with \(\varepsilon = 1\). There is a \(\delta > 0\) such that any disjoint family of total length below \(\delta\) has total variation below \(1\). Cover \([a, b]\) by finitely many intervals of length below \(\delta\); on each, the variation is bounded by \(1\), so the total variation over \([a, b]\) is finite. A bounded-variation function is the difference of two monotone functions, and monotone functions are differentiable almost everywhere. Hence \(f'\) exists almost everywhere.
 
-**Step 2: the derivative is integrable and the integral is well defined.** Since \(f\) has bounded variation, \(f'\) is bounded in absolute value by the total variation on a set of full measure and is measurable; the integral \(\int_a^x f'(t)\, dt\) therefore exists.
+**Step 2: the derivative is integrable and the integral is well defined.** By the Jordan decomposition, \(f=p-q\) with \(p\) and \(q\) monotone increasing on \([a,b]\). A monotone function is differentiable almost everywhere, and its derivative is measurable and satisfies
+
+\[
+\int_a^b p'(t)\, dt \le p(b)-p(a),
+\]
+
+by Fatou's lemma applied to the difference quotients; the same holds for \(q\). Hence \(f'=p'-q'\) almost everywhere, \(|f'|\le p'+q'\), and
+
+\[
+\int_a^b |f'(t)|\, dt
+\le \int_a^b p'(t)\, dt+\int_a^b q'(t)\, dt
+\le (p(b)-p(a))+(q(b)-q(a))<\infty .
+\]
+
+Therefore \(f'\in L^1([a,b])\), and the integral \(\int_a^x f'(t)\, dt\) exists for every \(x\in[a,b]\).
+
+The pointwise bound \(|f'(x)|\le \operatorname{TV}(f)\) is false, and it is worth seeing why the integral argument above is the correct one. For \(f(x)=x^2\) on \([0,1]\), the total variation is \(f(1)-f(0)=1\), while \(f'(1)=2\). Only the integral of \(|f'|\) is controlled by the total variation, not its pointwise size.
 
 **Step 3: the difference is constant.** Define
 \[
@@ -96,10 +112,38 @@ g(x) = f(x) - f(a) - \int_a^x f'(t)\, dt.
 \]
 The function \(g\) is absolutely continuous, as a difference of absolutely continuous functions, and \(g' = 0\) almost everywhere. It remains to show that an absolutely continuous function with zero derivative almost everywhere is constant.
 
-Fix \(c < d\) in \([a, b]\) and \(\varepsilon > 0\). Choose \(\delta\) from the absolute continuity of \(g\). Let \(E\) be the set of points of \((c, d)\) where \(g'\) exists and equals \(0\); its complement has measure zero. For each \(x \in E\), differentiability gives an interval \((x, x + h)\) on which \(|g(x + h) - g(x)| < \varepsilon h\). A covering argument (Vitali's covering lemma, or a finite subcover of the intervals after shrinking) selects finitely many disjoint such intervals covering \(E\) up to a set of measure below \(\delta\), and the complement is covered by intervals of total length below \(\delta\). On the first family the total change is at most \(\varepsilon (d - c)\), and on the second it is at most \(\varepsilon\) by absolute continuity. Therefore
+Fix \(c < d\) in \([a, b]\) and \(\varepsilon > 0\). Choose \(\delta > 0\) from the absolute continuity of \(g\) for this \(\varepsilon\). Let \(E\) be the set of points of \((c, d)\) where \(g'\) exists and equals \(0\); its complement has measure zero. For each \(x \in E\), differentiability gives an \(h_x > 0\) with
+
 \[
-|g(d) - g(c)| \le \varepsilon (d - c) + \varepsilon.
+|g(y) - g(x)| \le \varepsilon (y - x) \qquad \text{whenever } x \le y \le x + h_x .
 \]
+
+Let \(\mathcal{V}\) be the family of all intervals \([x, x+h]\) with \(x \in E\) and \(0 < h \le \min(h_x, d-x)\). The next lemma supplies a finite disjoint subfamily that covers almost all of \(E\).
+
+**Lemma (Vitali covering, interval form).** Let \(E \subset (c, d)\) and suppose that for each \(x \in E\) the family contains intervals \([x, x+h] \subset (c,d)\) of arbitrarily small length. Then for every \(\eta > 0\) there are finitely many pairwise disjoint intervals from the family whose union covers \(E\) except a set of measure at most \(\eta\).
+
+*Proof.* Build a disjoint sequence \(I_1, I_2, \dots\) by induction. At step \(n\), let \(E_n\) be the part of \(E\) not covered by \(I_1, \dots, I_{n-1}\). If \(E_n\) is empty, stop. Otherwise let \(s_n\) be the supremum of the lengths of intervals in the family that meet \(E_n\) and are disjoint from \(I_1, \dots, I_{n-1}\), and choose \(I_n\) with \(|I_n| > s_n/2\). This is possible because a point of \(E_n\) lies outside the finite union of the closed intervals already chosen, so some sufficiently short interval around it is available and \(s_n > 0\). The intervals are disjoint and lie in \((c,d)\), so \(\sum_n |I_n| \le d-c < \infty\).
+
+Let \(R = E \setminus \bigcup_n I_n\) and suppose \(|R| > 0\). Choose \(N\) with \(\sum_{n>N} |I_n| < |R|/5\). For \(x \in R\), choose \(I_x \in \mathcal{V}\) that is disjoint from \(I_1, \dots, I_N\) and short enough to lie in the complement of their union. The interval \(I_x\) cannot be disjoint from every later \(I_n\): if it were, then at every step \(n > N\) it would be a candidate for \(s_n\), so \(|I_n| > |I_x|/2\) for infinitely many disjoint intervals in the bounded interval \((c,d)\), whose total length would be infinite. Let \(n > N\) be the first index with \(I_x \cap I_n \neq \emptyset\). At step \(n\), the interval \(I_x\) met \(E_n\) and was disjoint from \(I_1, \dots, I_{n-1}\), so \(|I_x| \le s_n < 2|I_n|\). Two intersecting intervals, one at most twice the length of the other, satisfy \(I_x \subset 5I_n\), where \(5I_n\) is the interval with the same centre and five times the length. Hence \(R \subset \bigcup_{n>N} 5I_n\), and
+
+\[
+|R| \le 5 \sum_{n>N} |I_n| < |R|,
+\]
+
+a contradiction. Therefore \(|R| = 0\). Discarding all but finitely many intervals so that the tail has total length below \(\eta\) leaves a residual set of measure below \(\eta\). \(\square\)
+
+Apply the lemma with \(\eta = \delta/2\), and let \(U_\delta\) be the union of the selected intervals. Since \(E\) has full measure in \((c,d)\), the complement of \(U_\delta\) in \([c,d]\) is a finite union of intervals of total length below \(\delta\). On each selected interval \([x, x+h]\), the choice of \(h_x\) gives
+
+\[
+|g(x+h)-g(x)| \le \varepsilon h .
+\]
+
+On the complement, absolute continuity gives total variation below \(\varepsilon\). The selected intervals and their complement partition \([c,d]\), so the variation over \([c,d]\) is at most the sum of the variations over the two parts. Therefore
+
+\[
+|g(d) - g(c)| \le \varepsilon \sum |I_j| + \varepsilon \le \varepsilon (d - c) + \varepsilon.
+\]
+
 Since \(\varepsilon > 0\) is arbitrary, \(g(d) = g(c)\). The interval was arbitrary, so \(g\) is constant, and \(g(a) = 0\) gives \(g \equiv 0\). Hence \(f(x) = f(a) + \int_a^x f'(t)\, dt\). \(\square\)
 
 **Example.** For \(f(x) = x^2\) on \([0, 1]\), the theorem gives

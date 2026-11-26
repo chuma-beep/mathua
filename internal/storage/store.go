@@ -93,20 +93,25 @@ type ActiveSession struct {
 	ConceptID string
 	// Difficulty the currently-served question was generated at. Zero means the question
 	// was not generated at this difficulty, and the attempt is written with a NULL.
-	Difficulty     *float64
-	ConceptName    string
-	ExpectedAnswer string
-	AttemptID      string
-	Question       string
-	Explanation    string
-	Diagram        string
-	IsReview       bool
-	Answered       bool
-	LastConceptID  string
-	SessionReview  int
-	SessionNew     int
-	KPOrdinal      int
-	UpdatedAt      time.Time
+	Difficulty *float64
+	// ItemGradingType is the grading type the generator declared for the served
+	// problem, empty when the concept's grading_type applies. It is persisted
+	// beside the answer key so a process restart cannot change which grader the
+	// already-served question is scored by.
+	ItemGradingType string
+	ConceptName     string
+	ExpectedAnswer  string
+	AttemptID       string
+	Question        string
+	Explanation     string
+	Diagram         string
+	IsReview        bool
+	Answered        bool
+	LastConceptID   string
+	SessionReview   int
+	SessionNew      int
+	KPOrdinal       int
+	UpdatedAt       time.Time
 }
 
 // AttemptRow is the minimum a replay needs from the attempts table. The XP

@@ -14,7 +14,7 @@
     "subgoals": [
       "Take the real and imaginary parts of v e^{(a+bi)t} to get the two real solutions",
       "Work the rotation matrix with eigenvalues plus and minus i",
-      "Solve (A - lambda I)w = v and write e^{lambda t}(v + t w) for a repeated eigenvalue"
+      "Solve (A - lambda I)w = v and write e^{lambda t}(t v + w) for a repeated eigenvalue"
     ]
   },
   {

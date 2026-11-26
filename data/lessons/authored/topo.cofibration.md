@@ -70,15 +70,7 @@ and
 q : M_i \longrightarrow X, \qquad [(a, t)] \longmapsto i(a), \quad [x] \longmapsto x.
 \]
 
-**Theorem.** The inclusion \(i : A \to X\) is a cofibration if and only if \(X\) is a deformation retract of its mapping cylinder \(M_i\).
-
-*Proof.* If \(i\) is a cofibration, apply the HEP to the homotopy
-\[
-h : A \times I \to M_i, \qquad h(a, t) = [(a, t)],
-\]
-with initial map \(f : X \to M_i\) the inclusion of the \(X\) end. The extension \(H : X \times I \to M_i\) satisfies \(H(x, 0) = [x]\), and at \(t = 1\) it produces a map \(r : M_i \to X \subset M_i\) that is the identity on \(X\). The same homotopy, read backwards, deforms \(M_i\) onto \(X\): the formula \(H(x, t)\) gives the track from \([x]\) to \(r([x])\), and on the cylinder part \([(a, t)]\) the track is already the segment of \(A \times I\). Hence \(X\) is a deformation retract of \(M_i\).
-
-Conversely, suppose \(r_t : M_i \to M_i\) is a deformation retraction onto \(X\), with \(r_0 = \mathrm{id}\) and \(r_1(M_i) \subset X\). Given \(h : A \times I \to Y\) and \(f : X \to Y\), define \(H(x, t) = f(r_1(r_t([x])))\). At \(t = 0\) this is \(f(x)\), and on \(A \times I\) the deformation follows the cylinder coordinate, so \(H(i(a), t) = h(a, t)\). Thus \(i\) has the HEP. \(\square\)
+The mapping cylinder is the standard factorization of an arbitrary map into a cofibration followed by a homotopy equivalence. The inclusion \(a \mapsto [(a,1)]\) is a cofibration because \(A \times \{1\}\) has a collar inside \(M_i\), and the map \(q : M_i \to X\) is a homotopy equivalence because the cylinder can be contracted onto its \(X\) end. This is the construction used in the corollary below. It does not assert that \(A\) is a deformation retract of the whole cylinder, which is a different and generally false claim.
 
 **Corollary.** Every map \(i : A \to X\) factors as
 \[

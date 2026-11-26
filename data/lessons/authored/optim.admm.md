@@ -16,7 +16,12 @@ The variables are separated in the objective and coupled only by the linear cons
 L_\rho(x,z,u) = f(x) + g(z) + \frac{\rho}{2}\lVert Ax + Bz - c + u \rVert_2^2 .
 \]
 
-The quadratic term is the ordinary Lagrangian penalty plus a proximal term in the constraint residual. The parameter \(\rho > 0\) sets how strongly a violation is punished. The scaling absorbs the multiplier into \(u\), which is why the updates below carry no separate \(y\).
+The quadratic term is the augmented penalty. With the unscaled multiplier \(y = \rho u\), completing the square gives
+\[
+y^{\top}(Ax+Bz-c) + \frac{\rho}{2}\lVert Ax+Bz-c\rVert_2^2
+= \frac{\rho}{2}\lVert Ax+Bz-c+u\rVert_2^2 - \frac{\rho}{2}\lVert u\rVert_2^2,
+\]
+and the last term does not depend on \(x\) or \(z\). The parameter \(\rho > 0\) sets how strongly a violation is punished. The scaling absorbs the multiplier into \(u\), which is why the updates below carry no separate \(y\).
 
 ## The three updates
 
@@ -49,11 +54,11 @@ u^{k+1} = u^k + x^{k+1} - z^{k+1}.
 Starting from \(x^0 = z^0 = u^0 = 0\):
 
 \[
-x^1 = 2, \quad z^1 = -\tfrac{2}{3}, \quad u^1 = \tfrac{8}{3}, \qquad
-x^2 = \tfrac{8}{9}, \quad z^2 = \tfrac{8}{9}, \quad u^2 = \tfrac{8}{3}.
+x^1 = 2, \quad z^1 = 0, \quad u^1 = 2, \qquad
+x^2 = \tfrac{4}{3}, \quad z^2 = \tfrac{4}{9}, \quad u^2 = \tfrac{26}{9}.
 \]
 
-The second iterate already satisfies the constraint exactly, and the common value \(8/9\) is moving toward the true minimiser \(x = z = 1\), obtained by minimising \((x-3)^2 + (x+1)^2\).
+Each number is obtained by substituting into the update above: \(x^1 = (6+0-0)/3 = 2\), then \(z^1 = (2+0-2)/3 = 0\), then \(u^1 = 0+2-0 = 2\), and in the second sweep \(x^2 = (6+0-2)/3 = 4/3\), \(z^2 = (4/3+2-2)/3 = 4/9\), \(u^2 = 2+4/3-4/9 = 26/9\). The constraint residual after two sweeps is \(x^2 - z^2 = 8/9\), so the constraint is not yet satisfied exactly. The blocks move from \(2\) and \(0\) toward the common minimiser \(x = z = 1\), obtained by minimising \((x-3)^2 + (x+1)^2\).
 
 ## Residuals, stopping and convergence
 
@@ -66,10 +71,10 @@ r^{k+1} = A x^{k+1} + B z^{k+1} - c,
 and the dual residual is the change in the \(z\)-block that the dual update has not yet absorbed,
 
 \[
-s^{k+1} = \rho A^{\top} B \left( z^{k} - z^{k+1} \right).
+s^{k+1} = \rho A^{\top} B \left( z^{k+1} - z^k \right).
 \]
 
-In the example, \(r^1 = 8/3\), \(r^2 = 0\), and \(s^2 = -(2/3 + 8/9) = -14/9\). A standard stopping test is
+In the example, \(A = 1\) and \(B = -1\), so \(s^{k+1} = \rho(z^k - z^{k+1})\). The primal residuals are \(r^1 = 2\) and \(r^2 = 8/9\), and the dual residual at the second sweep is \(s^2 = z^1 - z^2 = -4/9\). A standard stopping test is
 
 \[
 \lVert r^{k+1} \rVert \le \varepsilon_{\text{pri}}

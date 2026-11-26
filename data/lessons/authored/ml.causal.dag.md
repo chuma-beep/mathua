@@ -6,9 +6,9 @@ A causal graph records which variables may influence which. It is a bookkeeping 
 
 A **directed graph** \(G = (V, E)\) has a finite vertex set \(V\) and a set of directed edges \(E \subseteq V \times V\). We write \(X \to Y\) for an edge from \(X\) to \(Y\), call \(X\) a **parent** of \(Y\) and \(Y\) a **child** of \(X\). A graph is **simple** when it has no self-loop \(X \to X\) and no two distinct edges between the same ordered pair. Most causal results assume a simple graph, and the edge count below does too.
 
-A graph is **acyclic** when no directed cycle \(X_1 \to X_2 \to \dots \to X_k \to X_1\) exists. A simple acyclic directed graph on \(n\) vertices has at most \(n(n-1)\) directed edges, because each unordered pair carries at most one arrow in one of the two possible directions. Dropping simplicity breaks the bound: a self-loop already adds an edge, and parallel edges add without limit.
+A graph is **acyclic** when no directed cycle \(X_1 \to X_2 \to \dots \to X_k \to X_1\) exists. A simple acyclic directed graph on \(n\) vertices has at most \(n(n-1)/2\) directed edges, because each unordered pair carries at most one arrow: choosing both directions on a pair creates a two-cycle. Dropping acyclicity allows both directions on every pair and raises the bound to \(n(n-1)\). Dropping simplicity breaks the bound further: a self-loop already adds an edge, and parallel edges add without limit.
 
-**Example.** The graph with vertices \(C, T, Y\) and edges \(C \to T\), \(C \to Y\), \(T \to Y\) has \(n = 3\) and 3 edges, under the bound \(3 \cdot 2 = 6\). It is simple and acyclic, and it is the smallest graph in which \(T\) and \(Y\) share a cause.
+**Example.** The graph with vertices \(C, T, Y\) and edges \(C \to T\), \(C \to Y\), \(T \to Y\) has \(n = 3\) and 3 edges, which is the bound \(3 \cdot 2 / 2 = 3\). It is simple and acyclic, and it is the smallest graph in which \(T\) and \(Y\) share a cause.
 
 ## Paths
 

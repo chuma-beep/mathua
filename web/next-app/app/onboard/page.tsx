@@ -14,7 +14,6 @@ import {
   resumeGoalDiagnostic,
   skipGoalQuestion,
   retryGoalQuestion,
-  proofOrderSubmission,
   type ProofItem,
   type GoalDiagStartRes,
   type GoalPlanRes,
@@ -28,6 +27,7 @@ import {
   type SubmitError,
 } from '../../components/SubmitErrorBlock'
 import { ensureGuestId, setUserInfo, getUserInfo } from '../../lib/auth'
+import { proofAnswerForOrder, proofInitialOrder, proofSeedAnswer } from '../../components/proof/ProofInput'
 import { concepts as conceptsData } from '../../lib/conceptData'
 import { scopeSize } from '../../lib/diagnosticScope'
 import type { MathFocusHandle } from '@/components/math/MathInput'
@@ -265,17 +265,12 @@ export default function OnboardPage() {
   // a bug that would only appear for guests.
   // A proof question is answered by ordering its public statements. The answer
   // field carries the submission JSON so the one submit path is unchanged, and
-  // the answer key is never part of this state.
+  // the answer key is never part of this state. An unsupported kind seeds
+  // nothing, so the dispatcher's state stays unsubmittable.
   function applyProof(proofItem: ProofItem | null) {
     setProof(proofItem)
-    if (!proofItem?.steps?.length) {
-      setProofOrder([])
-      setAnswerInput('')
-      return
-    }
-    const ids = proofItem.steps.map(step => step.id)
-    setProofOrder(ids)
-    setAnswerInput(proofOrderSubmission(ids))
+    setProofOrder(proofInitialOrder(proofItem))
+    setAnswerInput(proofSeedAnswer(proofItem))
   }
 
   function beginSession(res: GoalDiagStartRes) {
@@ -662,7 +657,7 @@ export default function OnboardPage() {
               answerInput={answerInput}
               proof={proof}
               proofOrder={proofOrder}
-              onProofOrderChange={(ids) => { setProofOrder(ids); setAnswerInput(proofOrderSubmission(ids)) }}
+              onProofOrderChange={(ids) => { setProofOrder(ids); setAnswerInput(proofAnswerForOrder(proof, ids)) }}
               lastResult={lastResult}
               accuracy={accuracy}
               loading={loading}

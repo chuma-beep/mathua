@@ -46,12 +46,12 @@ The path is the ray starting at \(2\) for \(\mu = 1\) and moving to \(1\) as \(\
 
 ## Strict feasibility and the gap bound
 
-**The assumption.** A point \(\bar x\) with \(g_i(\bar x) < 0\) for every \(i\) is strictly feasible, and its existence is Slater's condition. Without such a point the barrier domain is empty and no subproblem has a solution. Strict feasibility is also what makes the duality argument below work without extra constraint qualifications. For affine constraints the condition weakens to feasibility, but for nonlinear constraints it cannot be dropped: two constraints that touch only at a single point have a nonempty feasible set and an empty barrier domain.
+**The assumption.** A point \(\bar x\) with \(g_i(\bar x) < 0\) for every \(i\) is strictly feasible, and its existence is Slater's condition. Without such a point the barrier domain is empty and no subproblem has a solution. Strict feasibility also keeps every slack \(-g_i(x_\mu)\) positive, so the multipliers \(\lambda_i = \mu/(-g_i(x_\mu))\) below are finite. The gap argument itself uses convexity and weak duality and needs no separate constraint qualification. For affine constraints the strict-feasibility condition weakens to feasibility, but for nonlinear constraints it cannot be dropped: two constraints that touch only at a single point have a nonempty feasible set and an empty barrier domain.
 
 **The derivation.** At \(x_\mu\), define \(\lambda_i = \mu / (-g_i(x_\mu)) > 0\). The stationarity condition becomes
 
 \[
-\nabla f(x_\mu) - \sum_{i=1}^{m} \lambda_i \nabla g_i(x_\mu) = 0 ,
+\nabla f(x_\mu) + \sum_{i=1}^{m} \lambda_i \nabla g_i(x_\mu) = 0 ,
 \]
 
 which is the KKT stationarity condition for the original problem, with nonnegative multipliers. Complementary slackness holds in the scaled form
@@ -60,13 +60,25 @@ which is the KKT stationarity condition for the original problem, with nonnegati
 \lambda_i \big(-g_i(x_\mu)\big) = \mu \quad \text{for each } i .
 \]
 
-The Lagrange dual function at these multipliers satisfies
+The Lagrange dual function at these multipliers is
 
 \[
-d(\lambda) = \min_x \Big( f(x) + \sum_i \lambda_i g_i(x) \Big) \le f(x_\mu) + \sum_i \lambda_i g_i(x_\mu) = f(x_\mu) - \sum_i \lambda_i \big(-g_i(x_\mu)\big) = f(x_\mu) - m\mu .
+d(\lambda) = \min_x \Big( f(x) + \sum_i \lambda_i g_i(x) \Big).
 \]
 
-Since the optimal value \(f^\star\) is at most \(d(\lambda)\), this gives
+For fixed \(\lambda\), the Lagrangian is convex, and its gradient at \(x_\mu\) is \(\nabla f(x_\mu) + \sum_i \lambda_i \nabla g_i(x_\mu) = 0\). Hence \(x_\mu\) minimises the Lagrangian over all \(x\), not merely over the feasible set, and the minimum is attained at \(x_\mu\). Therefore
+
+\[
+d(\lambda) = f(x_\mu) + \sum_i \lambda_i g_i(x_\mu) = f(x_\mu) - \sum_i \lambda_i \big(-g_i(x_\mu)\big) = f(x_\mu) - m\mu .
+\]
+
+Weak duality gives \(d(\lambda) \le f^\star\) for every \(\lambda \ge 0\), and here the inequality points from the dual value up to the primal optimum. Combining the equality with weak duality gives
+
+\[
+f(x_\mu) - m\mu = d(\lambda) \le f^\star,
+\]
+
+which rearranges to
 
 \[
 f(x_\mu) - f^\star \le m\mu .

@@ -35,10 +35,14 @@ func TestSystemsGenFollowsTheKPs(t *testing.T) {
 		}
 	}
 
+	partner := regexp.MustCompile(`e\^\{\d+ t\}\(t v \+ w\)`)
 	for i := 0; i < 50; i++ {
 		p := g.Generate(generator.GeneratorContext{KPOrdinal: 2})
 		if p.Answer != "1" {
 			t.Fatalf("a repeated eigenvalue with one eigenvector should answer 1, got %s in %q", p.Answer, p.Question)
+		}
+		if !partner.MatchString(p.Explanation) {
+			t.Fatalf("the repeated-eigenvalue explanation must give e^{lambda t}(t v + w), got %q", p.Explanation)
 		}
 	}
 

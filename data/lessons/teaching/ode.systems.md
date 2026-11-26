@@ -45,10 +45,10 @@ The real part \(a\) controls growth or decay, the imaginary part \(b\) controls 
 
 \[
 \mathbf{x}_1(t) = \begin{pmatrix} \cos t \\ \sin t \end{pmatrix}, \qquad
-\mathbf{x}_2(t) = \begin{pmatrix} \sin t \\ -\cos t \end{pmatrix},
+\mathbf{x}_2(t) = \begin{pmatrix} \sin t \\ -\cos t \end{pmatrix}.
 \]
 
-which are the expected clockwise rotation and its quarter turn.
+The first solution moves counterclockwise around the unit circle. The second satisfies \(\mathbf{x}_2(t) = \mathbf{x}_1(t - \pi/2)\), so it is the same counterclockwise motion one quarter period later.
 
 **Repeated eigenvalues.** If \(\lambda\) has only one independent eigenvector \(\mathbf{v}\), a second solution is found from a generalized eigenvector \(\mathbf{w}\) solving
 
@@ -59,10 +59,16 @@ which are the expected clockwise rotation and its quarter turn.
 Then
 
 \[
-\mathbf{x}(t) = e^{\lambda t}\big(\mathbf{v} + t\mathbf{w}\big)
+\mathbf{x}(t) = e^{\lambda t}\big(t\mathbf{v} + \mathbf{w}\big)
 \]
 
-is a solution, since differentiating gives \(e^{\lambda t}\big(\mathbf{v} + \lambda t\mathbf{v} + \lambda\mathbf{w}\big)\) while \(A e^{\lambda t}(\mathbf{v} + t\mathbf{w}) = e^{\lambda t}\big(\lambda t\mathbf{v} + \lambda\mathbf{w} + \mathbf{v}\big)\). Together with \(e^{\lambda t}\mathbf{v}\) it gives the general solution
+is a solution. Differentiating gives \(e^{\lambda t}\big(\mathbf{v} + \lambda t\mathbf{v} + \lambda\mathbf{w}\big)\), while
+\[
+A e^{\lambda t}\big(t\mathbf{v} + \mathbf{w}\big)
+= e^{\lambda t}\big(tA\mathbf{v} + A\mathbf{w}\big)
+= e^{\lambda t}\big(\lambda t\mathbf{v} + \lambda\mathbf{w} + \mathbf{v}\big),
+\]
+using \(A\mathbf{v} = \lambda\mathbf{v}\) and \((A - \lambda I)\mathbf{w} = \mathbf{v}\). The two expressions agree. Together with \(e^{\lambda t}\mathbf{v}\) it gives the general solution
 
 \[
 \mathbf{x}(t) = C_1 e^{\lambda t}\mathbf{v} + C_2 e^{\lambda t}\big(t\mathbf{v} + \mathbf{w}\big).

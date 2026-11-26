@@ -22,7 +22,7 @@
     "section": "Strict feasibility and the gap bound",
     "subgoals": [
       "Define Slater's condition and give constraints that touch at one point with no strictly feasible point",
-      "Derive f(x_mu) - f* at most m mu from complementary slackness and the dual bound",
+      "Derive f(x_mu) - f* at most m mu by showing x_mu minimises the convex Lagrangian and applying weak duality",
       "Turn the gap bound into a stopping rule and name the conditioning problem as mu becomes small"
     ]
   }

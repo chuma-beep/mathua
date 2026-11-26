@@ -80,7 +80,7 @@ Each \(\mathbb{F}_{2^n}\) is the set of roots of \(x^{2^n} - x\), and the inclus
 \]
 because \(\mathbb{F}_{2^n}\) has \(2^n\) elements and is an \(n\)-dimensional vector space over \(\mathbb{F}_2\).
 
-The divisibility rule follows from the same count. If \(\mathbb{F}_{2^m} \subseteq \mathbb{F}_{2^n}\), then \(\mathbb{F}_{2^n}\) is a vector space over \(\mathbb{F}_{2^m}\), so \(2^n = (2^m)^d\) for some \(d\), which forces \(m \mid n\). Conversely, if \(m \mid n\), the multiplicative group of \(\mathbb{F}_{2^n}\) is cyclic of order \(2^n - 1\), and \(2^m - 1\) divides \(2^n - 1\); the fixed field of the subgroup of order \(2^m - 1\) has \(2^m\) elements.
+The divisibility rule follows from the same count. If \(\mathbb{F}_{2^m} \subseteq \mathbb{F}_{2^n}\), then \(\mathbb{F}_{2^n}\) is a vector space over \(\mathbb{F}_{2^m}\), so \(2^n = (2^m)^d\) for some \(d\), which forces \(m \mid n\). Conversely, if \(m \mid n\), the subfield fixed by the Frobenius map \(x \mapsto x^{2^m}\), equivalently the roots of \(x^{2^m} - x\), has \(2^m\) elements; its nonzero elements form the subgroup of order \(2^m - 1\) inside the cyclic group of order \(2^n - 1\).
 
 **Example.** The field \(\mathbb{F}_4\) sits inside \(\mathbb{F}_{16}\) because \(2 \mid 4\), and \(\mathbb{F}_8\) does not sit inside \(\mathbb{F}_{16}\) because \(3 \nmid 4\). Both \(\mathbb{F}_4\) and \(\mathbb{F}_8\) sit inside \(\mathbb{F}_{64}\), and their intersection is \(\mathbb{F}_2\), since \(\gcd(2,3)=1\).
 

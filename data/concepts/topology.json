@@ -321,7 +321,8 @@
     "subdomain": "topology.algebraic",
     "grading_type": "numeric",
     "prerequisites": [
-      "topo.homotopy.fundamental"
+      "topo.homotopy.fundamental",
+      "topo.homology.cellular"
     ],
     "mastery_threshold": {
       "streak": 10,

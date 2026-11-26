@@ -14,7 +14,7 @@
     "subgoals": [
       "State the two backdoor conditions and reject a set containing a descendant of the treatment",
       "Write the adjustment formula as a weighted average of within-stratum comparisons",
-      "Compute the adjusted difference from the two-stratum table and compare it with the unadjusted wrong-sign difference"
+      "Compute the adjusted difference with treatment better by ten points in each stratum and compare it with the unadjusted wrong-sign difference"
     ]
   },
   {

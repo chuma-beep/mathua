@@ -101,10 +101,6 @@ func restoreRowbreaks(s string) string {
 	return rbRestoreRe.ReplaceAllString(s, "\\\\$1")
 }
 
-// pureCurrencyRe matches content that is a price or measurement, digits,
-// separators, optional ÷/× chains, trailing punctuation and nothing else.
-var pureCurrencyRe = regexp.MustCompile(`^[\d.,]+([ \t]?[÷×][ \t]?\d[\d.,]*)*[.,;:!?]?$`)
-
 // Brace-corruption repairs for scrape artifacts where an argument's opening
 // brace was written as a closing one: \frac}{a}}{b}}, \sqrt{}{x}},
 // e^}{x^2}, \mathrm}{d}. Each pass handles one shape; run via
@@ -299,15 +295,17 @@ func canonicalizeOnce(s string, a Adapter) string {
 		case latexnorm.Inline:
 			// A scanner-validated pair can still be prose: word-problem
 			// prices ($5, saves $10) pair on one line but carry no math
-			// markers. Digits + no markers + pure numeric means
-			// currency/prose; a space only counts when the span also has a
-			// letter, so letterless lists (1, 2, 3) and factorial-adjacent
-			// text stay math. Anything else is math.
+			// markers. Digits + no markers + a space and a letter means
+			// currency/prose; a closed numeric span is math, because a
+			// price is written `$5` (one dollar), never `$5$` (a pair).
+			// Treating bare numerals as currency here also corrupted
+			// explicit `\(1\)` on the fixed-point rescan: pass one emits
+			// `$1$`, pass two escaped it to literal `\$1\$`. Letterless
+			// lists (1, 2, 3) and factorial-adjacent text stay math too.
 			content := r.Content
 			if hasDigitRe.MatchString(content) &&
 				!proseMathMarkerRe.MatchString(content) &&
-				(pureCurrencyRe.MatchString(content) ||
-					(strings.Contains(content, " ") && hasLetterRe.MatchString(content))) {
+				(strings.Contains(content, " ") && hasLetterRe.MatchString(content)) {
 				b.WriteString(`\$` + content + `\$`)
 				continue
 			}

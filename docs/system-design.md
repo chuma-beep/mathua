@@ -166,7 +166,7 @@ Migrations are embedded directly in the application binary  --  no external migr
 
 ### Dual-Database Strategy
 
-The `Repository` interface abstracts the storage layer (`store.go:127`):
+The `Repository` interface abstracts the storage layer (`store.go:1125`):
 
 - **SQLiteStore**  --  Fully implemented (`sqlite.go:1`, `WAL` `migrate.go:23`), used for local dev and `DATABASE_URL=sqlite:mathua.db` / `:memory:` tests
 - **PostgresStore**  --  Fully implemented via `pgx/v5/stdlib` (`postgres.go:21` `pgSchema`, `$1` placeholders, `STRING_AGG` for activity, `RANDOM()` for questions), used when `DATABASE_URL=postgres://` `main.go:69`
@@ -580,7 +580,7 @@ Trade-off: generation latency. Complex polynomial questions require a SymPy subp
 
 ### Why No ORM?
 
-The schema has 51 tables with straightforward relationships. Raw SQL with `database/sql` gives:
+The schema has 52 tables with straightforward relationships. Raw SQL with `database/sql` gives:
 - Full control over query optimization (especially the SM-2 upsert and leaderboard queries)
 - No query generation overhead
 - Transparent SQL for debugging

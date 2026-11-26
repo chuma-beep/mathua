@@ -8,10 +8,10 @@ import Loading from '../../components/Loading'
 import SectionHeader from '../../components/SectionHeader'
 import BriefingCard, { REVIEW_BRIEFING } from '../../components/BriefingCard'
 import ReportButton from '../../components/ReportButton'
-import { getErrorStatus, proofOrderSubmission, startReviewSession, submitReviewAnswer, type ProofItem } from '../../lib/api'
+import { getErrorStatus, startReviewSession, submitReviewAnswer, type ProofItem } from '../../lib/api'
 import { formatForGradingType, type AnswerFormat } from '../../lib/answerFormat'
 import ChoiceOptions from '../../components/ChoiceOptions'
-import ProofOrderInput from '../../components/proof/ProofOrderInput'
+import ProofInput, { proofAnswerForOrder, proofInitialOrder, proofSeedAnswer } from '../../components/proof/ProofInput'
 import { stemWithoutChoices } from '../../lib/choices'
 import SubmitErrorBlock, { toSubmitError, type SubmitError } from '../../components/SubmitErrorBlock'
 import XPAdjustmentNote from '../../components/XPAdjustmentNote'
@@ -106,18 +106,13 @@ export default function ReviewHost() {
   }
 
   // A proof question is answered by ordering its steps, so the answer field is
-  // never empty and Check is live from the first render. The payload is the
-  // public statements only; the key never reaches this component.
+  // never empty and Check is live from the first render. An unsupported kind
+  // seeds no answer and the dispatcher shows why. The payload is the public
+  // statements only; the key never reaches this component.
   function applyProofQuestion(proof: ProofItem | null) {
     setReviewProof(proof)
-    if (!proof?.steps?.length) {
-      setReviewOrder([])
-      setReviewAnswerInput('')
-      return
-    }
-    const ids = proof.steps.map(step => step.id)
-    setReviewOrder(ids)
-    setReviewAnswerInput(proofOrderSubmission(ids))
+    setReviewOrder(proofInitialOrder(proof))
+    setReviewAnswerInput(proofSeedAnswer(proof))
   }
 
   // The review starts from the intro screen, not on mount, timing and
@@ -306,10 +301,10 @@ export default function ReviewHost() {
             <>
               <form onSubmit={e => { e.preventDefault(); void submitReviewFn() }} className={`flex gap-3 min-w-0 ${reviewProof ? 'flex-col' : 'flex-col sm:flex-row'}`}>
                 {reviewProof ? (
-                  <ProofOrderInput
-                    steps={reviewProof.steps ?? []}
+                  <ProofInput
+                    proof={reviewProof}
                     order={reviewOrder}
-                    onChange={ids => { setReviewOrder(ids); setReviewAnswerInput(proofOrderSubmission(ids)) }}
+                    onChange={ids => { setReviewOrder(ids); setReviewAnswerInput(proofAnswerForOrder(reviewProof, ids)) }}
                     disabled={loading}
                   />
                 ) : (

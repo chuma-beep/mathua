@@ -64,7 +64,7 @@ func (g *activeConstraintGen) Generate(ctx generator.GeneratorContext) generator
 		lambda := limit(1, 6)
 		p := q + lambda
 		return at(kp, fmt.Sprintf("Minimise (x - %d)^2 subject to x = %d. Writing the Lagrangian as (x - %d)^2 + λ(x - %d), enter the multiplier λ at the constrained optimum.", p, q, p, q), 2*(p-q),
-			fmt.Sprintf("Stationarity gives 2(x - %d) + λ = 0. At x = %d this reads 2(%d - %d) + λ = 0, so λ = 2·%d = %d. The multiplier is positive because the equality pulls the unconstrained minimiser %d up to %d.", p, q, q, p, p-q, 2*(p-q), p, q))
+			fmt.Sprintf("Stationarity gives 2(x - %d) + λ = 0. At x = %d this reads 2(%d - %d) + λ = 0, so λ = 2·%d = %d. The multiplier is positive because the equality pulls the unconstrained minimiser %d down to %d.", p, q, q, p, p-q, 2*(p-q), p, q))
 	}
 }
 
@@ -118,7 +118,7 @@ func (g *barrierGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		m := limit(2, 6)
 		mu := limit(1, 9)
 		return at(kp, fmt.Sprintf("A convex problem has %d inequality constraints, and its barrier subproblem is solved at barrier parameter μ = %d from a strictly feasible point. The duality gap then satisfies f(x) - f* ≤ m μ. Enter that bound for m = %d and μ = %d.", m, mu, m, mu), m*mu,
-			fmt.Sprintf("With \\(m = %d\\) and \\(\\mu = %d\\), the bound is \\(m\\mu = %d\\). It comes from complementary slackness \\(\\lambda_i(-g_i) = \\mu\\) summed over the constraints, and it needs strict feasibility so the barrier and its derivatives exist.", m, mu, m*mu))
+			fmt.Sprintf("With \\(m = %d\\) and \\(\\mu = %d\\), the bound is \\(m\\mu = %d\\). It comes from the fact that \\(x_\\mu\\) minimises the convex Lagrangian, so \\(d(\\lambda) = f(x_\\mu) - m\\mu\\), together with weak duality \\(d(\\lambda) \\le f^*\\). It needs strict feasibility so the barrier and its derivatives exist.", m, mu, m*mu))
 	}
 }
 

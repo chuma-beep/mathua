@@ -13,7 +13,7 @@
     "section": "The mapping cylinder",
     "subgoals": [
       "Build M_i as the quotient of A x I disjoint union X with (a,0) identified with i(a)",
-      "Prove that i is a cofibration exactly when X is a deformation retract of M_i",
+      "Show that the inclusion of A into M_i is a cofibration with a collar and that q: M_i -> X is a homotopy equivalence",
       "Factor an arbitrary map as a cofibration followed by a homotopy equivalence"
     ]
   },

@@ -732,10 +732,10 @@ func w22DAG(o int) generator.Problem {
 	w22I(f, "n", n)
 	switch o {
 	case 1:
-		// Without the simple-graph hypothesis a node may carry a self-loop, so the
-		// bound would be n^2. The lesson now states the hypothesis, and the item
-		// has to state it too or the answer is wrong.
-		return w22P(o, fmt.Sprintf("A simple directed graph on %d nodes has no self-loops and no parallel edges. At most how many directed edges can it have?", n), strconv.Itoa(n*(n-1)), "Each ordered pair of distinct nodes gives at most one edge, so the bound is n(n-1). Dropping simplicity would allow self-loops and raise the bound to n^2.", f)
+		// A simple acyclic directed graph cannot carry both arrows on a pair:
+		// that would be a two-cycle. The lesson states this bound, and the item
+		// must state acyclicity too or the answer would be n(n-1).
+		return w22P(o, fmt.Sprintf("A simple acyclic directed graph on %d nodes has no self-loops, no parallel edges and no directed cycles. At most how many directed edges can it have?", n), strconv.Itoa(n*(n-1)/2), "Each unordered pair of distinct nodes carries at most one arrow, so the bound is n(n-1)/2. Dropping acyclicity would allow both arrows on every pair and raise the bound to n(n-1).", f)
 	case 2:
 		return w22P(o, fmt.Sprintf("A causal graph on %d nodes must be acyclic. How many directed cycles may it contain?", n), "0", "Acyclicity forbids every cycle.", f)
 	default:

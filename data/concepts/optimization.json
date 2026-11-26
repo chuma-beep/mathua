@@ -626,7 +626,8 @@
     "subdomain": "optimization.constrained",
     "grading_type": "numeric",
     "prerequisites": [
-      "optim.active_constraint"
+      "optim.active_constraint",
+      "optim.weak_duality"
     ],
     "key_prerequisites": [
       "optim.active_constraint"

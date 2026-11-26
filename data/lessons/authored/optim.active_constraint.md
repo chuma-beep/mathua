@@ -55,7 +55,7 @@ subject to
 x + 2y \le 4, \qquad 2x + y \le 5, \qquad x \ge 0, \qquad y \ge 0 .
 \]
 
-Write the last two as \(-x \le 0\) and \(-y \le 0\). The first two resource lines meet where \(x + 2y = 4\) and \(2x + y = 5\), which gives \(x = y = 2\) and then \(x + 2y = 6 > 4\), so that intersection is infeasible. The vertices of the feasible region are \((0,0)\), \((2.5, 0)\), and the two intersections of a resource line with an axis: \((4, 0)\) is infeasible because \(2(4) + 0 = 8 > 5\); on \(x + 2y = 4\) with \(y = 0\) we get \((4,0)\) again, so the relevant vertex there is where \(x = 0\), namely \((0,2)\); and the intersection of the two resource lines with each other is infeasible. Checking the feasible vertices gives values \(0\), \(-2.5\), \(-2\), and the best is at \((2,1)\): \(x + 2y = 4\), \(2x + y = 5\), objective \(-3\).
+Write the last two as \(-x \le 0\) and \(-y \le 0\). The two resource lines meet where \(x + 2y = 4\) and \(2x + y = 5\). Subtracting the second equation from twice the first gives \(3y = 3\), so \(y = 1\) and \(x = 2\); the intersection is \((2,1)\) and it is feasible. The feasible region is the quadrilateral with vertices \((0,0)\), \((5/2,0)\), \((2,1)\) and \((0,2)\). Each of these is the intersection of two boundary lines. Two other pairwise intersections are not vertices of the feasible region: \((4,0)\), where \(x + 2y = 4\) meets \(y = 0\), violates \(2x + y \le 5\), and \((0,5)\), where \(2x + y = 5\) meets \(x = 0\), violates \(x + 2y \le 4\). The objective values at the four feasible vertices are \(0\), \(-5/2\), \(-3\) and \(-2\), so the minimum is \(-3\) at \((2,1)\), where both resource constraints are active.
 
 At \((2,1)\) both resource constraints are active and both bounds are inactive. Stationarity is
 
@@ -73,16 +73,24 @@ In \(n\) variables, LICQ allows at most \(n\) active constraints with positive m
 
 When more than \(n\) constraints are active at the same point the vertex is **degenerate**. Then the gradients are dependent by counting, LICQ fails, and the multipliers need not be unique. Degeneracy is not a rare pathology in practice: redundant constraints, duplicated rows and constraints that meet at a point all produce it, and it is the usual reason an active-set solver stalls or cycles.
 
-**Proposition (complementary slackness for a convex problem).** Suppose \(f\) and the \(g_i\) are convex and differentiable, \(x^*\) is feasible, and there are \(\lambda_i \ge 0\) with \(\nabla f(x^*) + \sum_i \lambda_i \nabla g_i(x^*) = 0\). Then \(\lambda_i g_i(x^*) = 0\) for every \(i\).
-
-*Proof.* Convexity gives \(L(x, \lambda) \ge L(x^*, \lambda) + \nabla_x L(x^*, \lambda)^{\mathsf T}(x - x^*)\) for every \(x\), and the gradient term vanishes at \(x^*\), so \(x^*\) minimises \(L(\cdot, \lambda)\) over all \(x\). In particular
+**Proposition (KKT sufficiency for a convex problem).** Suppose \(f\) and the \(g_i\) are convex and differentiable, \(x^*\) is feasible, and there are \(\lambda_i \ge 0\) satisfying stationarity and complementary slackness:
 
 \[
-f(x^*) = L(x^*, \lambda) - \sum_i \lambda_i g_i(x^*) \ge f(x^*) - \sum_i \lambda_i g_i(x^*),
+\nabla f(x^*) + \sum_i \lambda_i \nabla g_i(x^*) = 0, \qquad \lambda_i g_i(x^*) = 0 \quad \text{for every } i.
 \]
 
-because \(L(x^*, \lambda) \ge L(x^*, \lambda)\). Hence \(\sum_i \lambda_i g_i(x^*) \ge 0\). Each summand is nonpositive, since \(\lambda_i \ge 0\) and \(g_i(x^*) \le 0\), so the only way the sum can be nonnegative is that every summand is zero. Therefore \(\lambda_i g_i(x^*) = 0\) for each \(i\). \(\square\)
+Then \(x^*\) is a global minimiser of \(f\) over the feasible set.
 
-The proof also shows why the sign convention matters: with \(g_i \ge 0\) and nonnegative multipliers every summand would be nonnegative and the conclusion would be immediate but the stationarity equation would have the opposite sign. One convention, used consistently, is what makes the algebra checkable.
+*Proof.* For fixed \(\lambda\), the Lagrangian \(L(\cdot, \lambda)\) is convex, and its gradient vanishes at \(x^*\), so \(x^*\) minimises \(L(\cdot, \lambda)\) over all of \(\mathbb{R}^n\). For any feasible \(x\), the inequalities \(g_i(x) \le 0\) and the signs \(\lambda_i \ge 0\) give \(\lambda_i g_i(x) \le 0\), hence \(L(x, \lambda) \le f(x)\). Therefore
+
+\[
+f(x) \ge L(x, \lambda) \ge L(x^*, \lambda) = f(x^*) + \sum_i \lambda_i g_i(x^*) = f(x^*),
+\]
+
+where the last equality is complementary slackness. Every feasible \(x\) has \(f(x) \ge f(x^*)\), so \(x^*\) is a global minimiser. \(\square\)
+
+Stationarity alone is not enough, and complementary slackness cannot be derived from it. Minimise \(f(x) = -x\) subject to \(g(x) = x - 1 \le 0\), and test \(x^* = 0\). The point is feasible, and stationarity reads \(-1 + \lambda = 0\), so \(\lambda = 1 \ge 0\). But \(\lambda g(x^*) = 1 \cdot (-1) = -1 \ne 0\), and \(x^* = 0\) is not optimal because \(x = 1\) is feasible with \(f(1) = -1 < 0\). The missing hypothesis is complementary slackness itself. At a true optimum a constraint qualification supplies multipliers that satisfy it, but a stationary pair alone does not.
+
+The proof also shows why the sign convention matters: with \(g_i \ge 0\) and nonnegative multipliers the stationarity equation would have the opposite sign. One convention, used consistently, is what makes the algebra checkable.
 
 So the active set is the bridge between an inequality-constrained problem and an equality-constrained one. Finding it is most of the work, LICQ is what licenses the equality solve, and complementary slackness is the certificate that the guess was right.

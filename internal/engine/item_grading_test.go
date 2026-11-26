@@ -196,6 +196,104 @@ func proofEngine(t *testing.T) *Engine {
 	return e
 }
 
+// The mixed-type session is the case the durable column exists for: a numeric
+// concept can serve one proof item, and a process that restarts between serving
+// and answering must grade the question the learner saw, not the concept's
+// default grader. The item type is checked on the row and after rehydration,
+// because a test that only submits a valid envelope cannot tell the explicit
+// type from the envelope's self-identification backstop.
+func TestItemGradingTypeSurvivesRehydrationOnAMixedSession(t *testing.T) {
+	e := proofEngine(t)
+	st, sessionID, attemptID := proofSession(t, e, "mixed-session")
+
+	rec, err := e.repo.GetActiveSession(sessionID)
+	if err != nil {
+		t.Fatalf("read active session: %v", err)
+	}
+	if rec == nil || rec.ItemGradingType != "proof" {
+		t.Fatalf("persisted item grading type = %+v, want proof", rec)
+	}
+	q, err := e.GetCurrentQuestion(sessionID, st.ID)
+	if err != nil {
+		t.Fatalf("current question: %v", err)
+	}
+	if q == nil || q.GradingType != "proof" {
+		t.Fatalf("served question grading type = %+v, want proof", q)
+	}
+
+	// A second engine over the same store is a restarted process: it holds no
+	// in-memory session and only the persisted row can tell it how to grade.
+	restarted := New(e.repo.(*storage.SQLiteStore), e.dag, e.registry, nil, nil)
+	t.Cleanup(restarted.Close)
+	resumed, err := restarted.GetCurrentQuestion(sessionID, st.ID)
+	if err != nil {
+		t.Fatalf("rehydrated current question: %v", err)
+	}
+	if resumed == nil || resumed.GradingType != "proof" {
+		t.Fatalf("rehydrated grading type = %+v, want proof", resumed)
+	}
+	if resumed.Proof == nil || len(resumed.Proof.Steps) != 3 {
+		t.Fatalf("rehydrated question lost its public proof payload: %+v", resumed)
+	}
+
+	res, err := restarted.SubmitAnswer(sessionID, st.ID, attemptID, proofTestSubmission(t, "s1", "s2"), 5.0)
+	if err != nil {
+		t.Fatalf("grade rehydrated mixed session: %v", err)
+	}
+	if !res.Correct || res.Ungraded || res.Score != 1 {
+		t.Fatalf("rehydrated mixed session did not grade as a proof: %+v", res)
+	}
+	if res.ExpectedAnswer != "" {
+		t.Fatalf("rehydrated response leaked the envelope: %q", res.ExpectedAnswer)
+	}
+}
+
+// An ordinary generator that declares no item type must behave exactly as it
+// did before the column: the row stores the empty fallback and the served
+// question still reports the concept's numeric type.
+func TestOrdinaryNumericSessionKeepsTheConceptFallback(t *testing.T) {
+	e := testEngine(t)
+	st, err := e.CreateStudent("ordinary-numeric")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sess, err := e.repo.CreateSession(st.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q, err := e.NextQuestion(sess.ID, st.ID)
+	if err != nil {
+		t.Fatalf("next question: %v", err)
+	}
+	if q == nil || q.GradingType != "numeric" || q.Proof != nil {
+		t.Fatalf("ordinary numeric question = %+v", q)
+	}
+	rec, err := e.repo.GetActiveSession(sess.ID)
+	if err != nil {
+		t.Fatalf("read active session: %v", err)
+	}
+	if rec == nil || rec.ItemGradingType != "" {
+		t.Fatalf("ordinary numeric session persisted an item type: %+v", rec)
+	}
+
+	restarted := New(e.repo.(*storage.SQLiteStore), e.dag, e.registry, nil, nil)
+	t.Cleanup(restarted.Close)
+	again, err := restarted.GetCurrentQuestion(sess.ID, st.ID)
+	if err != nil {
+		t.Fatalf("rehydrated current question: %v", err)
+	}
+	if again == nil || again.GradingType != "numeric" {
+		t.Fatalf("rehydrated ordinary question = %+v, want numeric", again)
+	}
+	res, err := restarted.SubmitAnswer(sess.ID, st.ID, q.AttemptID, "42", 3.0)
+	if err != nil {
+		t.Fatalf("grade ordinary numeric answer: %v", err)
+	}
+	if !res.Correct || res.Ungraded {
+		t.Fatalf("ordinary numeric answer did not grade: %+v", res)
+	}
+}
+
 // The envelope holds the private key, so no response may echo it. The learner
 // already has the public payload that was served with the question.
 func TestProofAnswerIsNeverRevealedToTheClient(t *testing.T) {

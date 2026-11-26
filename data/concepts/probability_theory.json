@@ -1135,7 +1135,8 @@
     "subdomain": "probability_theory.foundations",
     "grading_type": "exact",
     "prerequisites": [
-      "prob.bayes.prior"
+      "prob.bayes.prior",
+      "stat.dist.beta"
     ],
     "mastery_threshold": {
       "streak": 10,

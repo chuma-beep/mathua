@@ -272,6 +272,7 @@ CREATE TABLE IF NOT EXISTS active_sessions (
     session_new     INTEGER NOT NULL DEFAULT 0,
     difficulty      DOUBLE PRECISION,
     kp_ordinal      INTEGER NOT NULL DEFAULT 0,
+    item_grading_type TEXT NOT NULL DEFAULT '',
     updated_at      TEXT NOT NULL DEFAULT (now()::text)
 );
 
@@ -840,6 +841,7 @@ func pgAuthMigrate(db *sql.DB) error {
 		"ALTER TABLE attempts ADD COLUMN IF NOT EXISTS difficulty DOUBLE PRECISION",
 		"ALTER TABLE active_sessions ADD COLUMN IF NOT EXISTS difficulty DOUBLE PRECISION",
 		"ALTER TABLE active_sessions ADD COLUMN IF NOT EXISTS kp_ordinal INTEGER NOT NULL DEFAULT 0",
+		"ALTER TABLE active_sessions ADD COLUMN IF NOT EXISTS item_grading_type TEXT NOT NULL DEFAULT ''",
 		// The administrative role. NOT NULL DEFAULT 'student' migrates every existing account
 		// to a learner, which is the only safe direction: nothing in a pre-role database
 		// carries evidence about who was administering anything, because it could not.
@@ -2064,7 +2066,8 @@ func (s *PostgresStore) GetActiveSession(sessionID string) (*ActiveSession, erro
 	row := s.db.QueryRow(`
 		SELECT session_id, student_id, concept_id, concept_name, expected_answer,
 		       attempt_id, question, explanation, diagram, is_review, answered,
-		       last_concept_id, session_review, session_new, difficulty, kp_ordinal, updated_at
+		       last_concept_id, session_review, session_new, difficulty, kp_ordinal,
+		       item_grading_type, updated_at
 		FROM active_sessions WHERE session_id = $1
 	`, sessionID)
 	var a ActiveSession
@@ -2072,7 +2075,8 @@ func (s *PostgresStore) GetActiveSession(sessionID string) (*ActiveSession, erro
 	var updatedAt string
 	if err := row.Scan(&a.SessionID, &a.StudentID, &a.ConceptID, &a.ConceptName, &a.ExpectedAnswer,
 		&a.AttemptID, &a.Question, &a.Explanation, &a.Diagram, &isReview, &answered,
-		&a.LastConceptID, &a.SessionReview, &a.SessionNew, &a.Difficulty, &a.KPOrdinal, &updatedAt); err != nil {
+		&a.LastConceptID, &a.SessionReview, &a.SessionNew, &a.Difficulty, &a.KPOrdinal,
+		&a.ItemGradingType, &updatedAt); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
 		}
@@ -2094,8 +2098,9 @@ func (s *PostgresStore) UpsertActiveSession(a *ActiveSession) error {
 		INSERT INTO active_sessions
 			(session_id, student_id, concept_id, concept_name, expected_answer,
 			 attempt_id, question, explanation, diagram, is_review, answered,
-			 last_concept_id, session_review, session_new, difficulty, kp_ordinal, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+			 last_concept_id, session_review, session_new, difficulty, kp_ordinal,
+			 item_grading_type, updated_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
 		ON CONFLICT(session_id) DO UPDATE SET
 			student_id      = EXCLUDED.student_id,
 			concept_id      = EXCLUDED.concept_id,
@@ -2112,10 +2117,12 @@ func (s *PostgresStore) UpsertActiveSession(a *ActiveSession) error {
 			session_new     = EXCLUDED.session_new,
 			difficulty      = EXCLUDED.difficulty,
 			kp_ordinal      = EXCLUDED.kp_ordinal,
+			item_grading_type = EXCLUDED.item_grading_type,
 			updated_at      = EXCLUDED.updated_at
 	`, a.SessionID, a.StudentID, a.ConceptID, a.ConceptName, a.ExpectedAnswer,
 		a.AttemptID, a.Question, a.Explanation, a.Diagram, boolToInt(a.IsReview), boolToInt(a.Answered),
-		a.LastConceptID, a.SessionReview, a.SessionNew, a.Difficulty, a.KPOrdinal, now)
+		a.LastConceptID, a.SessionReview, a.SessionNew, a.Difficulty, a.KPOrdinal,
+		a.ItemGradingType, now)
 	if err != nil {
 		return fmt.Errorf("upsert active session: %w", err)
 	}

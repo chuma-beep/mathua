@@ -185,6 +185,7 @@ func authMigrate(db *sql.DB) error {
 		"ALTER TABLE attempts ADD COLUMN difficulty REAL",
 		"ALTER TABLE active_sessions ADD COLUMN difficulty REAL",
 		"ALTER TABLE active_sessions ADD COLUMN kp_ordinal INTEGER NOT NULL DEFAULT 0",
+		"ALTER TABLE active_sessions ADD COLUMN item_grading_type TEXT NOT NULL DEFAULT ''",
 		// The administrative role. NOT NULL DEFAULT 'student' means every existing account is
 		// migrated to a learner, which is the only direction that can be migrated safely: there
 		// is no evidence in a pre-role database about who was administering anything, because
@@ -1464,7 +1465,8 @@ func (s *SQLiteStore) GetActiveSession(sessionID string) (*ActiveSession, error)
 	row := s.db.QueryRow(`
 		SELECT session_id, student_id, concept_id, concept_name, expected_answer,
 		       attempt_id, question, explanation, diagram, is_review, answered,
-		       last_concept_id, session_review, session_new, difficulty, kp_ordinal, updated_at
+		       last_concept_id, session_review, session_new, difficulty, kp_ordinal,
+		       item_grading_type, updated_at
 		FROM active_sessions WHERE session_id = ?
 	`, sessionID)
 	var a ActiveSession
@@ -1472,7 +1474,8 @@ func (s *SQLiteStore) GetActiveSession(sessionID string) (*ActiveSession, error)
 	var updatedAt string
 	if err := row.Scan(&a.SessionID, &a.StudentID, &a.ConceptID, &a.ConceptName, &a.ExpectedAnswer,
 		&a.AttemptID, &a.Question, &a.Explanation, &a.Diagram, &isReview, &answered,
-		&a.LastConceptID, &a.SessionReview, &a.SessionNew, &a.Difficulty, &a.KPOrdinal, &updatedAt); err != nil {
+		&a.LastConceptID, &a.SessionReview, &a.SessionNew, &a.Difficulty, &a.KPOrdinal,
+		&a.ItemGradingType, &updatedAt); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
 		}
@@ -1494,8 +1497,9 @@ func (s *SQLiteStore) UpsertActiveSession(a *ActiveSession) error {
 		INSERT INTO active_sessions
 			(session_id, student_id, concept_id, concept_name, expected_answer,
 			 attempt_id, question, explanation, diagram, is_review, answered,
-			 last_concept_id, session_review, session_new, difficulty, kp_ordinal, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+			 last_concept_id, session_review, session_new, difficulty, kp_ordinal,
+			 item_grading_type, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT(session_id) DO UPDATE SET
 			student_id      = excluded.student_id,
 			concept_id      = excluded.concept_id,
@@ -1512,10 +1516,12 @@ func (s *SQLiteStore) UpsertActiveSession(a *ActiveSession) error {
 			session_new     = excluded.session_new,
 			difficulty      = excluded.difficulty,
 			kp_ordinal      = excluded.kp_ordinal,
+			item_grading_type = excluded.item_grading_type,
 			updated_at      = excluded.updated_at
 	`, a.SessionID, a.StudentID, a.ConceptID, a.ConceptName, a.ExpectedAnswer,
 		a.AttemptID, a.Question, a.Explanation, a.Diagram, boolToInt(a.IsReview), boolToInt(a.Answered),
-		a.LastConceptID, a.SessionReview, a.SessionNew, a.Difficulty, a.KPOrdinal, now)
+		a.LastConceptID, a.SessionReview, a.SessionNew, a.Difficulty, a.KPOrdinal,
+		a.ItemGradingType, now)
 	if err != nil {
 		return fmt.Errorf("upsert active session: %w", err)
 	}

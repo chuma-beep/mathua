@@ -3,27 +3,27 @@
     "label": "The structure",
     "section": "The structure",
     "subgoals": [
-      "Count the nodes",
-      "Bound the edges",
-      "Check acyclicity"
+      "Distinguish a simple directed graph from one with self-loops or parallel edges",
+      "Bound the edges of a simple acyclic graph by n(n-1)/2 and explain why acyclicity halves the simple directed bound",
+      "Check acyclicity and identify a directed cycle"
     ]
   },
   {
     "label": "Paths",
     "section": "Paths",
     "subgoals": [
-      "Follow the arrows",
-      "Find a backdoor path",
-      "Separate the kinds"
+      "Follow the arrows along a directed path and distinguish it from an undirected path",
+      "Identify a backdoor path by its first edge pointing into the treatment",
+      "Classify a length-two path as a chain, fork or collider"
     ]
   },
   {
     "label": "d-separation",
     "section": "d-separation",
     "subgoals": [
-      "Block a path",
-      "Condition on a collider",
-      "Test separation"
+      "Block a path at a conditioned chain or fork",
+      "State that a collider is blocked until it or a descendant is conditioned on, and that conditioning opens it",
+      "Apply the backdoor criterion and reject adjustment sets containing descendants of the treatment"
     ]
   }
 ]

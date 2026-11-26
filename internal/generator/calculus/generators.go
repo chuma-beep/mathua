@@ -2282,7 +2282,7 @@ type cauchySeqGen struct{}
 
 func (g *cauchySeqGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	claims := []conceptClaim{
-		{question: "Does Cauchy mean terms get arbitrarily close as n increases? (yes/no)", correct: "yes", reason: "A sequence is Cauchy where for any ε>0, there exists N such that |aₘ-aₙ|<ε for all m,n>N; terms get arbitrarily close as n increases.", distractors: []string{"no"}},
+		{question: "Is this the Cauchy condition: for every ε>0 there is N with |aₘ-aₙ|<ε for all m,n>N? (yes/no)", correct: "yes", reason: "A sequence is Cauchy where for every ε>0 there exists N such that |aₘ-aₙ|<ε for all m,n>N. The single index n in the informal phrase is not enough.", distractors: []string{"no"}},
 		{question: "In ℝ, do all Cauchy sequences converge?", correct: "yes", reason: "ℝ is complete, every Cauchy sequence in ℝ converges to a real number.", distractors: []string{"no"}},
 		{question: "In ℚ, do all Cauchy sequences converge?", correct: "no", reason: "ℚ is not complete. E.g., a sequence of rationals converging to √2 is Cauchy in ℚ but does not converge in ℚ.", distractors: []string{"yes"}},
 		{question: "Is every convergent sequence Cauchy?", correct: "yes", reason: "Every convergent sequence is Cauchy. In ℝ, the converse also holds: Cauchy ⟺ convergent.", distractors: []string{"no"}},

@@ -1,8 +1,10 @@
 package storage
 
 import (
+	"database/sql"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -1176,6 +1178,51 @@ func TestActiveSession_DifficultySurvivesTheRoundTrip(t *testing.T) {
 	}
 }
 
+// The item grading type sits beside the answer key for the same reason the
+// difficulty does: a restart between serving a question and answering it must
+// not change which grader scores the question the learner actually saw.
+func TestActiveSession_ItemGradingTypeSurvivesRoundTrip(t *testing.T) {
+	store := newTestStore(t)
+	stu, _ := store.CreateStudent("item-type-session")
+	sess, _ := store.CreateSession(stu.ID)
+
+	if err := store.UpsertActiveSession(&ActiveSession{
+		SessionID:       sess.ID,
+		StudentID:       stu.ID,
+		ConceptID:       "c1",
+		ConceptName:     "C1",
+		ExpectedAnswer:  "{}",
+		ItemGradingType: "proof",
+		AttemptID:       "a1",
+		Question:        "q1",
+	}); err != nil {
+		t.Fatalf("upsert: %v", err)
+	}
+	got, err := store.GetActiveSession(sess.ID)
+	if err != nil {
+		t.Fatalf("get: %v", err)
+	}
+	if got == nil {
+		t.Fatal("no active session returned")
+	}
+	if got.ItemGradingType != "proof" {
+		t.Errorf("item grading type = %q, want proof", got.ItemGradingType)
+	}
+
+	// An item that declared no type keeps the empty string, so grading falls
+	// back to the concept exactly as it did before the column existed.
+	if err := store.UpsertActiveSession(&ActiveSession{
+		SessionID: sess.ID, StudentID: stu.ID, ConceptID: "c2",
+		ConceptName: "C2", ExpectedAnswer: "1", AttemptID: "a2", Question: "q2",
+	}); err != nil {
+		t.Fatalf("upsert empty: %v", err)
+	}
+	got, _ = store.GetActiveSession(sess.ID)
+	if got.ItemGradingType != "" {
+		t.Errorf("unspecified item grading type = %q, want empty", got.ItemGradingType)
+	}
+}
+
 func TestActiveSession_KPOrdinalSurvivesRoundTrip(t *testing.T) {
 	store := newTestStore(t)
 	stu, _ := store.CreateStudent("kp-session-student")
@@ -1695,5 +1742,66 @@ func TestRemedialQueue_ResetProgressAndAccountDelete(t *testing.T) {
 	}
 	if len(q) != 0 {
 		t.Fatalf("expected empty remedial queue after delete account, got %v", q)
+	}
+}
+
+// TestSQLiteUpgradesAnExistingActiveSessionSchema is the upgrade path, not a
+// fresh-database test: it creates the pre-item-grading-type table, inserts a
+// live row, then opens the store so the ALTER migration runs.
+func TestSQLiteUpgradesAnExistingActiveSessionSchema(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "upgrade.db")
+	raw, err := sql.Open("sqlite3", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = raw.Exec(`CREATE TABLE active_sessions (
+		session_id TEXT PRIMARY KEY,
+		student_id TEXT NOT NULL,
+		concept_id TEXT NOT NULL,
+		concept_name TEXT NOT NULL DEFAULT '',
+		expected_answer TEXT NOT NULL DEFAULT '',
+		attempt_id TEXT NOT NULL DEFAULT '',
+		question TEXT NOT NULL DEFAULT '',
+		explanation TEXT NOT NULL DEFAULT '',
+		diagram TEXT NOT NULL DEFAULT '',
+		is_review INTEGER NOT NULL DEFAULT 0,
+		answered INTEGER NOT NULL DEFAULT 0,
+		last_concept_id TEXT NOT NULL DEFAULT '',
+		session_review INTEGER NOT NULL DEFAULT 0,
+		session_new INTEGER NOT NULL DEFAULT 0,
+		difficulty REAL,
+		kp_ordinal INTEGER NOT NULL DEFAULT 0,
+		updated_at TEXT NOT NULL DEFAULT ''
+	)`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = raw.Exec(`INSERT INTO active_sessions
+		(session_id, student_id, concept_id, expected_answer, attempt_id, question, updated_at)
+		VALUES ('s1', 'st1', 'calc.limit.continuity', '42', 'a1', 'What is 6 times 7?', '2026-11-26T00:00:00Z')`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := raw.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	store, err := NewSQLiteStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	got, err := store.GetActiveSession("s1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got == nil {
+		t.Fatal("existing active session was lost by the migration")
+	}
+	if got.ExpectedAnswer != "42" || got.AttemptID != "a1" {
+		t.Fatalf("migration changed existing data: %+v", got)
+	}
+	if got.ItemGradingType != "" {
+		t.Fatalf("migrated item grading type = %q, want empty concept fallback", got.ItemGradingType)
 	}
 }

@@ -272,6 +272,39 @@ func TestCanonicalizeCurrencyPairs(t *testing.T) {
 	}
 }
 
+// TestCanonicalizeNumericMathStaysMath pins the round trip that the currency
+// heuristic used to corrupt: explicit \(N\) math becomes $N$ on the first
+// pass, and the fixed-point rescan must leave that closed numeric span as
+// math instead of escaping it to literal \$N\$. A closed span is a pair,
+// which is math; a price is written with a single opening dollar and has no
+// closer.
+func TestCanonicalizeNumericMathStaysMath(t *testing.T) {
+	for _, in := range []string{`\(1\)`, `\(0\)`, `\(0.4\)`} {
+		got := Canonicalize(in, Authored)
+		want := "$" + strings.TrimSuffix(strings.TrimPrefix(in, `\(`), `\)`) + "$"
+		if got != want {
+			t.Errorf("%s canonicalized to %q, want %q", in, got, want)
+		}
+		if again := Canonicalize(got, Authored); again != got {
+			t.Errorf("%s is not stable: %q -> %q", in, got, again)
+		}
+		if w := Validate(got, Authored); len(w) != 0 {
+			t.Errorf("%s should not warn, got %v", in, w)
+		}
+	}
+
+	// An explicit escaped pair is a content defect and must still be caught.
+	if w := Validate(`converges to \$1\$.`, Authored); len(w) == 0 {
+		t.Error("escaped \\$1\\$ must still warn as an over-escaped number")
+	}
+
+	// Genuine word-problem currency still pairs and escapes as prose.
+	got := Canonicalize(`costs $5, saves $10 and pays $20 total`, ORCCA)
+	if !strings.Contains(got, `\$5,`) || !strings.Contains(got, `\$20`) {
+		t.Errorf("genuine currency was not escaped: %q", got)
+	}
+}
+
 func TestCanonicalizeFactorialAndListsAreMath(t *testing.T) {
 	// Factorials are math, never currency, even though 7! matches the
 	// trailing-punctuation shape of an excited price.

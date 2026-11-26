@@ -179,28 +179,29 @@ func connectedProblem() generator.Problem {
 }
 
 func continuousProblem() generator.Problem {
-	a := rand.Intn(12) - 6
-	k := 1 + rand.Intn(5)
-	m := 1 + rand.Intn(5)
 	pool := []topoVerdict{
-		{fmt.Sprintf("x^2 + %dx + %d", k, m), true, "a polynomial is continuous"},
-		{fmt.Sprintf("|x - %d|", a), true, "the absolute value of a continuous function is continuous"},
-		{fmt.Sprintf("1/(x^2 + %d)", k), true, "the denominator never vanishes"},
-		{"sin x", true, "the sine function is continuous"},
-		{"e^x", true, "the exponential is continuous"},
-		{"cos x", true, "the cosine function is continuous"},
-		{"x^3", true, "a polynomial is continuous"},
-		{fmt.Sprintf("x + 1/(x^2 + %d)", k), true, "a sum of continuous functions is continuous"},
-		{"floor(x)", false, "the floor function jumps at every integer"},
-		{fmt.Sprintf("1/(x - %d)", a), false, "the function has a pole at x = a"},
-		{"1/x", false, "the function has a pole at x = 0"},
-		{fmt.Sprintf("sqrt(x - %d)", a), false, "the function is not defined for x < a"},
-		{"tan x", false, "the tangent has poles at odd multiples of pi/2"},
-		{fmt.Sprintf("1/(x - %d)^2", a), false, "the function has a pole at x = a"},
-		{"the step function", false, "the step function jumps at the origin"},
-		{fmt.Sprintf("ln|x - %d|", a), false, "the logarithm has a pole at x = a"},
+		{"the preimage of every open set is open", true, "that is the open-set definition of continuity"},
+		{"the preimage of every closed set is closed", true, "complements and preimages commute with set difference"},
+		{"the image of every compact set is compact when the codomain is Hausdorff", true, "continuous maps send compact sets to compact sets in a Hausdorff codomain"},
+		{"the image of every connected set is connected", true, "continuous images of connected spaces are connected"},
+		{"a composition of continuous maps is continuous", true, "continuity is preserved by composition"},
+		{"every continuous bijection has a continuous inverse", false, "that needs compactness or an open-map hypothesis"},
+		{"the image of every open set is open", false, "continuous maps need not be open"},
+		{"the preimage of every compact set is compact", false, "that is properness, not continuity"},
+		{"every continuous map from a compact space to a Hausdorff space is closed", true, "a compact subset is closed in a Hausdorff space, and its continuous image is compact, hence closed"},
+		{"every continuous map is open", false, "the map from an interval onto a circle identifies the endpoints and is not open at them"},
+		{"the preimage of a connected set under a continuous map is connected", false, "preimages of connected sets need not be connected"},
+		{"a continuous map on a disconnected space is constant", false, "continuity does not force a map on a disconnected space to be constant"},
+		{"f(x) = x^2 from R to R is continuous", true, "a polynomial is continuous"},
+		{"f(x) = 1/x on R minus {0} is continuous", true, "a rational function is continuous where its denominator is nonzero"},
+		{"the identity map on a space with two different topologies is always continuous", false, "it is continuous only when the domain topology is finer"},
+		{"a constant map is continuous", true, "the preimage of an open set is either empty or the whole space"},
+		{"the inclusion of a subspace is continuous", true, "the subspace topology is defined to make the inclusion continuous"},
+		{"a map into a product is continuous exactly when each coordinate map is", true, "the product topology is the initial topology of the projections"},
+		{"the image of a closed set under a continuous map is closed", false, "continuous maps need not be closed"},
+		{"a bijection is continuous exactly when its inverse is", false, "continuity of a bijection and of its inverse are independent without extra hypotheses"},
 	}
-	return countTopoVerdicts("How many of these functions are continuous on R?", pool)
+	return countTopoVerdicts("How many of these statements about continuous maps are true?", pool)
 }
 
 func limitPointProblem() generator.Problem {

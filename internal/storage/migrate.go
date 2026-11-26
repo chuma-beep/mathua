@@ -271,6 +271,7 @@ CREATE TABLE IF NOT EXISTS active_sessions (
     session_new     INTEGER NOT NULL DEFAULT 0,
     difficulty      REAL,
     kp_ordinal      INTEGER NOT NULL DEFAULT 0,
+    item_grading_type TEXT NOT NULL DEFAULT '',
     updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

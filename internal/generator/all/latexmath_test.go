@@ -40,11 +40,13 @@ func overescapedHit(s string) string {
 }
 
 func TestOverescapedNumberClassifier(t *testing.T) {
+	// A closed numeric span is math by construction. A price is written with a
+	// single opening dollar and no closer, so it is handled separately below.
 	cases := []struct{ in, want string }{
-		{`\(1\)`, `\$1\$`},
-		{`\(0\)`, `\$0\$`},
-		{`$1$`, `\$1\$`},
-		{`\(16\) points`, `\$16\$`},
+		{`\(1\)`, ""},
+		{`\(0\)`, ""},
+		{`$1$`, ""},
+		{`\(16\) points`, ""},
 		// A minus sign is another token, so a negative number is not over-escaped.
 		{`\(-3\)`, ""},
 		{`price \$5 and \$7`, ""},

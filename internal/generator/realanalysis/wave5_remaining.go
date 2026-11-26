@@ -546,8 +546,16 @@ func w5AbsoluteContinuity(kp int) generator.Problem {
 		return w5R(kp, fmt.Sprintf("For \\(f(x)=%d x+%d\\), what is \\(f(%d)-f(%d)\\)? (enter a number)", a, b, d, c), strconv.Itoa(a*(d-c)),
 			fmt.Sprintf("The constant cancels and the difference is \\((%d)((%d)-(%d))=%d\\).", a, d, c, a*(d-c)), f)
 	case 2:
-		return w5R(kp, fmt.Sprintf("On the interval \\([%d,%d]\\), the Cantor function is continuous and nondecreasing, but its derivative is zero almost everywhere. Is it absolutely continuous there? Enter 1 for yes and 0 for no.", c, d), "0",
-			"A function whose derivative is zero almost everywhere but which is not constant fails absolute continuity. The answer is 0.", f)
+		// The earlier item named an arbitrary interval [c,d]. On a flat piece of
+		// the Cantor function the restriction is constant and therefore
+		// absolutely continuous, so that item could publish a false answer. The
+		// singular argument applies on every interval [0, 1/n] with n >= 2,
+		// where the function is nonconstant and its derivative vanishes almost
+		// everywhere.
+		n := w5RR(2, 11)
+		w5RI(f, "n", n)
+		return w5R(kp, fmt.Sprintf("On the interval \\([0,1/%d]\\), the Cantor function is continuous and nondecreasing, and its derivative is zero almost everywhere. Is its restriction absolutely continuous there? Enter 1 (yes) and 0 (no).", n), "0",
+			fmt.Sprintf("An absolutely continuous function with derivative zero almost everywhere is constant. On \\([0,1/%d]\\) the Cantor function is not constant, so it is not absolutely continuous. The answer is 0.", n), f)
 	default:
 		return w5R(kp, fmt.Sprintf("For \\(f(x)=%d x+%d\\) on the interval \\([%d,%d]\\), what is its total variation? (enter a number)", a, b, c, d), strconv.Itoa(w5Abs(a)*(d-c)),
 			fmt.Sprintf("A linear function has total variation \\(|%d|(%d-%d)=%d\\).", a, d, c, w5Abs(a)*(d-c)), f)

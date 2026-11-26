@@ -12,7 +12,7 @@ is a field. Writing $\omega$ for the class of $x$, the relation $\omega^2 + \ome
 
 The general order statement is a filter. If $F$ is a finite field, its characteristic is a prime $p$, because the characteristic generates a subring isomorphic to $\mathbb{Z}/m$ and a field cannot contain zero divisors. The additive group of $F$ is then a vector space over $\mathbb{F}_p$, so $|F| = p^n$ for the dimension $n$.
 
-This is why no field has six elements. In $\mathbb{Z}/6$ the elements $2$ and $3$ are nonzero and $2 \cdot 3 = 0$, so $\mathbb{Z}/6$ is not even a domain; a field of characteristic $6$ would contain that failure. Six is not a prime power, and neither is any composite with more than one prime factor. A field of order $p^n$ exists for every prime $p$ and every $n \ge 1$, built as $\mathbb{F}_p[x]/(f)$ for an irreducible $f$ of degree $n$, so the filter is exact.
+This is why no field has six elements. In $\mathbb{Z}/6$ the elements $2$ and $3$ are nonzero and $2 \cdot 3 = 0$, so $\mathbb{Z}/6$ is not even a domain; a field of characteristic $6$ would contain that failure. Six is not a prime power, and neither is any composite with more than one prime factor. A field of order $p^n$ exists for every prime $p$ and every $n \ge 1$, built as $\mathbb{F}_p[x]/(f)$ for an irreducible $f$ of degree $n$. Such an $f$ exists: $x^{p^n}-x$ is squarefree, its irreducible factors have degrees dividing $n$, and the factor containing a root of degree $n$ supplies the required polynomial. The filter is therefore exact.
 
 ## Worked: F_4^× has order 3
 

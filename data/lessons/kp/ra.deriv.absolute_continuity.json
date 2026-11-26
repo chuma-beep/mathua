@@ -22,7 +22,8 @@
     "section": "The fundamental theorem",
     "subgoals": [
       "State the fundamental theorem for an absolutely continuous function and its integral",
-      "Prove that an AC function with derivative zero almost everywhere is constant",
+      "Prove that f' is integrable from the Jordan decomposition and the integral bound, not from a pointwise bound by total variation",
+      "Prove that an AC function with derivative zero almost everywhere is constant with the Vitali covering lemma",
       "Check the theorem on x squared and explain why the Cantor function fails it"
     ]
   }

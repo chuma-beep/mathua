@@ -13,7 +13,7 @@
     "section": "Proof",
     "subgoals": [
       "Telescope N(x/sigma(x)) to x/sigma^n(x) = 1",
-      "Find c with y sigma(c) different from c",
+      "Use the independence of the automorphisms to choose c with the shifted sum nonzero",
       "Build x from the shifted sum and conclude y = x/sigma(x)"
     ]
   },
@@ -21,7 +21,7 @@
     "label": "Norm-one elements and the kernel count",
     "section": "Norm-one elements and the kernel count",
     "subgoals": [
-      "Count the norm-one kernel as 1 + q + ... + q^(n-1) for F_(q^n)/F_q",
+      "Count the norm-one kernel as (q^n - 1)/(q - 1) = 1 + q + ... + q^(n-1) for F_(q^n)/F_q",
       "Explain why the kernel is infinite over an infinite field",
       "Check alpha/sigma(alpha) has norm one in Q(zeta_3)(cuberoot 2)"
     ]

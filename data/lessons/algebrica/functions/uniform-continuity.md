@@ -24,7 +24,7 @@ f(x_n) - f(y_n) = \left(n + \frac1n\right)^2 - n^2 = 2 + \frac{1}{n^2},
 
 which does not tend to zero. These sequences are unbounded, so they show a failure on \(\mathbb{R}\), not a failure on a closed interval.
 
-Continuity alone does not let a function on a dense subset extend to the closure. If \(f\) is uniformly continuous on a dense subset \(D\) of \(X\), a continuous extension to \(X\) exists and is unique because Cauchy sequences in \(D\) have Cauchy images. Without uniform continuity the extension can fail: \(f(x) = 1/x\) on \((0,1)\) has no continuous extension to \([0,1]\).
+Continuity alone does not let a function on a dense subset extend to the closure. If \(Y\) is complete and \(f\) is uniformly continuous on a dense subset \(D\) of \(X\), a continuous extension to \(X\) exists and is unique because Cauchy sequences in \(D\) have Cauchy images. In particular this holds for real-valued functions. Without uniform continuity the extension can fail: \(f(x) = 1/x\) on \((0,1)\) has no continuous extension to \([0,1]\).
 
 ## The definition and Lipschitz maps
 

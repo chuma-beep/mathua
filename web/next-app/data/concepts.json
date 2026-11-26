@@ -2277,7 +2277,7 @@
     "domain": "algebra",
     "grading_type": "expression",
     "id": "alg.factor.trinomial",
-    "label": "Factor trinomials of the form x\u00b2 + bx + c",
+    "label": "Factor trinomials of the form x² + bx + c",
     "mastery_threshold": {
       "avg_time_seconds": 20,
       "streak": 10
@@ -2308,7 +2308,7 @@
     "domain": "algebra",
     "grading_type": "expression",
     "id": "alg.factor.ac_method",
-    "label": "Factor trinomials ax\u00b2 + bx + c using AC method",
+    "label": "Factor trinomials ax² + bx + c using AC method",
     "mastery_threshold": {
       "avg_time_seconds": 25,
       "streak": 10
@@ -11710,7 +11710,7 @@
     "domain": "complex_numbers",
     "grading_type": "numeric",
     "id": "complex.adv.mobius",
-    "label": "M\u00f6bius transformations",
+    "label": "Möbius transformations",
     "mastery_threshold": {
       "avg_time_seconds": 24,
       "streak": 10
@@ -12274,7 +12274,7 @@
     "domain": "complex_numbers",
     "grading_type": "numeric",
     "id": "complex.adv.rouche",
-    "label": "Rouch\u00e9's theorem",
+    "label": "Rouché's theorem",
     "mastery_threshold": {
       "avg_time_seconds": 26,
       "streak": 10
@@ -21432,7 +21432,7 @@
     "domain": "graph_theory",
     "grading_type": "numeric",
     "id": "graph.turan",
-    "label": "Tur\u00e1n's theorem",
+    "label": "Turán's theorem",
     "mastery_threshold": {
       "avg_time_seconds": 28,
       "streak": 10
@@ -26687,7 +26687,7 @@
     "domain": "number_theory",
     "grading_type": "numeric",
     "id": "nt.basics.bezout",
-    "label": "B\u00e9zout's identity",
+    "label": "Bézout's identity",
     "mastery_threshold": {
       "avg_time_seconds": 15,
       "streak": 10
@@ -26801,7 +26801,7 @@
     "domain": "number_theory",
     "grading_type": "numeric",
     "id": "nt.adv.mobius",
-    "label": "M\u00f6bius function and inversion",
+    "label": "Möbius function and inversion",
     "mastery_threshold": {
       "avg_time_seconds": 24,
       "streak": 10
@@ -29038,7 +29038,7 @@
     "domain": "numerical_analysis",
     "grading_type": "numeric",
     "id": "numa.roots.aitken",
-    "label": "Aitken's \u0394\u00b2 acceleration",
+    "label": "Aitken's Δ² acceleration",
     "mastery_threshold": {
       "avg_time_seconds": 26,
       "streak": 10
@@ -29220,7 +29220,7 @@
     "domain": "numerical_analysis",
     "grading_type": "numeric",
     "id": "numa.approx.pade",
-    "label": "Pad\u00e9 approximants",
+    "label": "Padé approximants",
     "mastery_threshold": {
       "avg_time_seconds": 28,
       "streak": 10
@@ -30874,7 +30874,8 @@
       "streak": 10
     },
     "prerequisites": [
-      "optim.active_constraint"
+      "optim.active_constraint",
+      "optim.weak_duality"
     ],
     "subdomain": "optimization.constrained"
   },
@@ -38649,7 +38650,7 @@
   },
   {
     "domain": "probability_theory",
-    "grading_type": "numeric",
+    "grading_type": "exact",
     "id": "prob.bayes.conjugate",
     "label": "Conjugate priors",
     "mastery_threshold": {
@@ -38657,13 +38658,14 @@
       "streak": 10
     },
     "prerequisites": [
-      "prob.bayes.prior"
+      "prob.bayes.prior",
+      "stat.dist.beta"
     ],
     "subdomain": "probability_theory.foundations"
   },
   {
     "domain": "probability_theory",
-    "grading_type": "numeric",
+    "grading_type": "exact",
     "id": "prob.bayes.predictive",
     "label": "Posterior predictive distributions",
     "mastery_threshold": {
@@ -40644,7 +40646,8 @@
       "streak": 10
     },
     "prerequisites": [
-      "ra.deriv.bounded_variation"
+      "ra.deriv.bounded_variation",
+      "ra.measure.lebesgue_integral"
     ],
     "subdomain": "real_analysis.deriv"
   },
@@ -43153,7 +43156,8 @@
       "streak": 10
     },
     "prerequisites": [
-      "topo.homotopy.fundamental"
+      "topo.homotopy.fundamental",
+      "topo.homology.cellular"
     ],
     "subdomain": "topology.algebraic"
   },
@@ -43161,7 +43165,7 @@
     "domain": "topology",
     "grading_type": "numeric",
     "id": "topo.compactification.stone_cech",
-    "label": "Stone-\u010cech compactification",
+    "label": "Stone-Čech compactification",
     "mastery_threshold": {
       "avg_time_seconds": 26,
       "streak": 10
@@ -44896,7 +44900,7 @@
     "domain": "trigonometry",
     "grading_type": "numeric",
     "id": "trig.ident.pythagorean",
-    "label": "Pythagorean identity sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1",
+    "label": "Pythagorean identity sin²θ + cos²θ = 1",
     "mastery_threshold": {
       "avg_time_seconds": 15,
       "streak": 10
@@ -44911,7 +44915,7 @@
     "domain": "trigonometry",
     "grading_type": "numeric",
     "id": "trig.basics.special_angles",
-    "label": "Exact values for 30\u00b0, 45\u00b0, 60\u00b0",
+    "label": "Exact values for 30°, 45°, 60°",
     "mastery_threshold": {
       "avg_time_seconds": 15,
       "streak": 10

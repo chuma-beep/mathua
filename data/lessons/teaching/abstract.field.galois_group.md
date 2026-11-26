@@ -25,7 +25,7 @@ and the splitting field is \(L = \mathbb{Q}(a, \omega)\). The degree is \([L:\ma
 Since \(|\operatorname{Gal}(f/\mathbb{Q})| = [L:\mathbb{Q}] = 6\) for a splitting field of a separable polynomial, the group has six elements and injects into \(S_3\), so it is all of \(S_3\). It is still worth writing the two generators down, because the claim is that both kinds of permutation occur.
 
 - Conjugation \(\tau(\omega) = \omega^2\), \(\tau(a) = a\) fixes \(a\) and swaps \(a\omega\) and \(a\omega^2\). On the three roots it is the transposition \((a\omega\ a\omega^2)\).
-- The map \(\sigma(a) = a\omega\), \(\sigma(\omega) = \omega\) fixes \(\omega\) and cycles the roots: \(a \mapsto a\omega \mapsto a\omega^2 \mapsto a\). It is a \(\mathbb{Q}\)-automorphism of \(L\) because it is the substitution induced by \(a \mapsto a\omega\) on \(\mathbb{Q}[a]\), and it is the 3-cycle \((a\ a\omega\ a\omega^2)\).
+- The map \(\sigma(a) = a\omega\), \(\sigma(\omega) = \omega\) fixes \(\omega\) and cycles the roots: \(a \mapsto a\omega \mapsto a\omega^2 \mapsto a\). It is a \(\mathbb{Q}\)-automorphism of \(L = \mathbb{Q}(a,\omega)\), not of \(\mathbb{Q}[a]\), given by the isomorphism extension theorem applied to \(a \mapsto a\omega\) while fixing \(\omega\); it is the 3-cycle \((a\ a\omega\ a\omega^2)\).
 
 The transposition and the 3-cycle generate \(S_3\), and \(\sigma\tau \ne \tau\sigma\), so the group is nonabelian. The degree count alone would only give an order, not the structure; exhibiting the cycle is what identifies the group.
 

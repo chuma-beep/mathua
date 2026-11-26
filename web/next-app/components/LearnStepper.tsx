@@ -14,11 +14,11 @@ import LessonAssets from './LessonAssets'
 // a figure it does not have.
 const VisualFigure = dynamic(() => import('./visual/VisualFigure'), { ssr: false })
 import ChoiceOptions from './ChoiceOptions'
-import ProofOrderInput from './proof/ProofOrderInput'
+import ProofInput, { proofAnswerForOrder, proofSeedAnswer } from './proof/ProofInput'
 import { stemWithoutChoices } from '../lib/choices'
 import ConceptReference from './ConceptReference'
 import PrerequisitePanel from './PrerequisitePanel'
-import { getLessonKPs, getLessonPractice, getLessonReadiness, submitStudyAnswer, getProgress, getErrorStatus, getTopicLockedPrerequisites, proofOrderSubmission, type EligibilityPrereq, type KpInfo, type PracticeQuestion, type ReadinessRes, type ConceptProgress } from '../lib/api'
+import { getLessonKPs, getLessonPractice, getLessonReadiness, submitStudyAnswer, getProgress, getErrorStatus, getTopicLockedPrerequisites, type EligibilityPrereq, type KpInfo, type PracticeQuestion, type ReadinessRes, type ConceptProgress } from '../lib/api'
 import ReportButton from './ReportButton'
 import { getUserInfo } from '../lib/auth'
 import { upcomingLocked, hrefConceptId, type Shelf, type LockedSuccessor } from '../lib/nextUp'
@@ -48,11 +48,10 @@ interface QEntry {
 }
 
 // A proof question's answer is the arrangement itself, not text. It starts as
-// the served order so Check is reachable immediately, and every Move up or Move
-// down rewrites it through proofOrderSubmission.
+// the served order so Check is reachable immediately for a supported kind, and
+// every Move up or Move down rewrites it through the dispatcher.
 function initialProofAnswer(q: PracticeQuestion): string {
-  const steps = q.proof?.steps
-  return steps && steps.length > 0 ? proofOrderSubmission(steps.map((step) => step.id)) : ''
+  return proofSeedAnswer(q.proof)
 }
 
 // proofOrderOf reads the arrangement back out of the answer string. An id the
@@ -957,10 +956,10 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
               {!locked && !blocked && (
                 <form ref={qe.key === lastEntryKey ? answerFormRef : undefined} onSubmit={ev => { ev.preventDefault(); handleCheck(qe.key) }} className={qe.q.proof ? 'clear-of-tabs mt-3 flex flex-col gap-2' : 'clear-of-tabs mt-3 flex flex-col sm:flex-row gap-2'}>
                   {qe.q.proof ? (
-                    <ProofOrderInput
-                      steps={qe.q.proof.steps ?? []}
+                    <ProofInput
+                      proof={qe.q.proof}
                       order={proofOrderOf(qe)}
-                      onChange={ids => setEntry(qe.key, { answer: proofOrderSubmission(ids) })}
+                      onChange={ids => setEntry(qe.key, { answer: proofAnswerForOrder(qe.q.proof, ids) })}
                       disabled={qe.checking}
                     />
                   ) : (

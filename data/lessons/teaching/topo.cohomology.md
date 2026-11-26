@@ -1,6 +1,6 @@
 # Cohomology
 
-Homology builds groups from chains, and cohomology assigns numbers to those chains. The two theories agree on the groups for spaces with finitely generated homology, but cohomology also carries a product, detects torsion that homology hides from a naive count of holes, and turns a geometric question into a linear one: solve \(\delta \varphi = 0\) modulo \(\delta \psi\).
+Homology builds groups from chains, and cohomology assigns numbers to those chains. With field coefficients the two theories agree; with integer coefficients the universal coefficient theorem adds an \(\operatorname{Ext}\) term, so cohomology can detect torsion in a degree where a naive count of holes does not. It also carries a product, and it turns a geometric question into a linear one: solve \(\delta \varphi = 0\) modulo \(\delta \psi\).
 
 ## Cochains, cocycles and cohomology
 

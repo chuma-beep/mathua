@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import KatexContent from './KatexContent'
-import ProofOrderInput from './proof/ProofOrderInput'
+import ProofInput, { proofAnswerForOrder, proofInitialOrder } from './proof/ProofInput'
 import { MathAnswerInput } from './math/MathInput'
-import { gradeLabAnswer, getErrorMessage, proofOrderSubmission, type AdminGradeRes, type LabQuestion } from '../lib/api'
+import { gradeLabAnswer, getErrorMessage, type AdminGradeRes, type LabQuestion } from '../lib/api'
 
 // One generated question, tryable in place with the same field the learner gets.
 //
@@ -24,7 +24,7 @@ export default function LabQuestionCard({
   index: number
 }) {
   const [answer, setAnswer] = useState('')
-  const [order, setOrder] = useState<string[]>(() => question.proof?.steps?.map((step) => step.id) ?? [])
+  const [order, setOrder] = useState<string[]>(() => proofInitialOrder(question.proof))
   const [result, setResult] = useState<AdminGradeRes | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -33,8 +33,9 @@ export default function LabQuestionCard({
   const fieldID = `lab-answer-${conceptId}-${index}`
   const proof = question.proof
   // A proof item's answer is the arrangement, not text, so the check below and
-  // the submission both read the ordered ids.
-  const submitted = proof ? proofOrderSubmission(order) : answer
+  // the submission both read the ordered ids. An unsupported kind yields an
+  // empty answer, which keeps the grade button disabled.
+  const submitted = proof ? proofAnswerForOrder(proof, order) : answer
 
   async function grade() {
     if (busy || !submitted.trim()) return
@@ -63,10 +64,10 @@ export default function LabQuestionCard({
         {proof ? (
           <>
             <p className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
-              Proof order
+              {proof.kind === 'proof_order' ? 'Proof order' : 'Proof item'}
             </p>
-            <ProofOrderInput
-              steps={proof.steps ?? []}
+            <ProofInput
+              proof={proof}
               order={order}
               onChange={setOrder}
               disabled={busy}

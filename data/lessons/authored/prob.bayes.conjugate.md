@@ -30,9 +30,9 @@ E[\theta \mid s,f] = \frac{\alpha+s}{\alpha+\beta+s+f}.
 
 The prior mean \(\alpha/(\alpha+\beta)\) is a weighted average of itself and the observed success rate \(s/(s+f)\), with weights proportional to the prior strength \(\alpha+\beta\) and the sample size \(s+f\). This is not a shrinkage slogan: it is the arithmetic of the two parameter counts.
 
-**Example.** With prior \(\mathrm{Beta}(2,3)\), four successes and one failure give mean \(6/10 = 0.6\). The prior mean was \(0.4\) and the observed rate was \(0.8\), so the posterior mean lies between them and closer to the observation because the sample is larger than the prior strength.
+**Example.** With prior \(\mathrm{Beta}(2,3)\), four successes and one failure give mean \(6/10 = 0.6\). The prior mean was \(0.4\) and the observed rate was \(0.8\). The sample size \(5\) equals the prior strength \(5\), so the posterior mean is exactly the midpoint of the two.
 
-The parameters and the mean are real numbers. A question that asks for the posterior parameters or the posterior mean has a real answer, usually a rational one, and it is not an integer in general.
+The posterior parameters \(\alpha+s\) and \(\beta+f\) are positive integers. The posterior mean and the predictive probability are real numbers, usually rational and not integers.
 
 ## Predictive
 

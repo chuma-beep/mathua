@@ -35,15 +35,15 @@ In expectation form, the adjusted difference is a weighted average of the within
 | Stratum | Treated | Events | Untreated | Events |
 | --- | --- | --- | --- | --- |
 | \(A\) | 10 | 1 (10%) | 190 | 38 (20%) |
-| \(B\) | 190 | 171 (90%) | 10 | 8 (80%) |
+| \(B\) | 190 | 152 (80%) | 10 | 9 (90%) |
 
-Within each stratum treatment is better by ten percentage points. Overall the treated group has \(172/200 = 86\%\) events and the untreated group \(46/200 = 23\%\), so the unadjusted comparison says treatment is far worse. The treated group is concentrated in the high-risk stratum, so the comparison is measuring the stratum, not the treatment. Adjustment with weights \(1/2\) and \(1/2\) gives
+Within each stratum treatment is better by ten percentage points. Overall the treated group has \(153/200 = 76.5\%\) events and the untreated group \(47/200 = 23.5\%\), so the unadjusted comparison says treatment is far worse. The treated group is concentrated in the high-risk stratum, so the comparison is measuring the stratum, not the treatment. Adjustment with weights \(1/2\) and \(1/2\) gives
 
 \[
-\tfrac12(0.10) + \tfrac12(0.90) = 0.50, \qquad \tfrac12(0.20) + \tfrac12(0.80) = 0.50,
+\tfrac12(0.10) + \tfrac12(0.80) = 0.45, \qquad \tfrac12(0.20) + \tfrac12(0.90) = 0.55,
 \]
 
-a difference of zero, which is the effect in this table.
+a difference of \(-0.10\): treatment lowers the event rate by ten percentage points, which is the effect in this table.
 
 ## The bias
 

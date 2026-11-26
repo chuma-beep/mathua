@@ -14,7 +14,8 @@
     "subgoals": [
       "Minimise over x with z and u held fixed",
       "Minimise over z using the new x, which is what makes the step alternating",
-      "Update the scaled dual with the new constraint residual"
+      "Update the scaled dual with the new constraint residual",
+      "Recompute the first two iterates of the consensus example from the update equations"
     ]
   },
   {

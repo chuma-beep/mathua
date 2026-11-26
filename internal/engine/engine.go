@@ -815,7 +815,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 			ConceptID:      as.conceptID,
 			ConceptName:    cLabel,
 			Question:       as.questionText,
-			GradingType:    e.gradingTypeFor(as.conceptID),
+			GradingType:    e.servedGradingType(as.conceptID, as.itemGradingType),
 			IsReview:       false,
 			AttemptID:      as.attemptID,
 			Lesson:         lesson,
@@ -885,7 +885,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 			ConceptID:      cid,
 			ConceptName:    c.Label,
 			Question:       prob.Question,
-			GradingType:    e.gradingTypeFor(cid),
+			GradingType:    e.servedGradingType(cid, prob.GradingType),
 			Proof:          PublicProofPayload(prob.Answer),
 			IsReview:       false,
 			AttemptID:      as.attemptID,
@@ -979,7 +979,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 		ConceptID:      next.Concept.ID,
 		ConceptName:    next.Concept.Label,
 		Question:       prob.Question,
-		GradingType:    e.gradingTypeFor(next.Concept.ID),
+		GradingType:    e.servedGradingType(next.Concept.ID, prob.GradingType),
 		Proof:          PublicProofPayload(prob.Answer),
 		IsReview:       next.IsReview,
 		AttemptID:      as.attemptID,
@@ -1055,7 +1055,7 @@ func (e *Engine) NextReviewQuestion(sessionID, studentID string) (*Question, err
 		ConceptID:   next.Concept.ID,
 		ConceptName: next.Concept.Label,
 		Question:    prob.Question,
-		GradingType: e.gradingTypeFor(next.Concept.ID),
+		GradingType: e.servedGradingType(next.Concept.ID, prob.GradingType),
 		Proof:       PublicProofPayload(prob.Answer),
 		IsReview:    true,
 		AttemptID:   as.attemptID,
@@ -1466,6 +1466,17 @@ func (e *Engine) gradingTypeFor(conceptID string) string {
 		return c.GradingType
 	}
 	return ""
+}
+
+// servedGradingType resolves the type the served item declared first and the
+// concept second. An item that declares no type inherits the concept's, which
+// is the same fallback gradeAnswer applies; a served item that declares one
+// reports it, so the client sees the kind it is actually answering.
+func (e *Engine) servedGradingType(conceptID, itemGradingType string) string {
+	if itemGradingType != "" {
+		return itemGradingType
+	}
+	return e.gradingTypeFor(conceptID)
 }
 
 func (e *Engine) SubmitAnswer(sessionID, studentID, attemptID, answer string, elapsedSeconds float64) (result *AnswerResult, err error) {
@@ -3936,22 +3947,23 @@ func (e *Engine) persistActiveSession(sessionID, studentID string, as *activeSes
 		return
 	}
 	rec := &storage.ActiveSession{
-		SessionID:      sessionID,
-		StudentID:      studentID,
-		ConceptID:      as.conceptID,
-		ConceptName:    as.conceptName,
-		ExpectedAnswer: as.expectedAnswer,
-		AttemptID:      as.attemptID,
-		Question:       questionText,
-		Explanation:    as.explanation,
-		Diagram:        diagramForConcept(as.conceptID),
-		IsReview:       as.isReview,
-		Answered:       as.answered,
-		LastConceptID:  as.lastConceptID,
-		SessionReview:  as.sessionReview,
-		SessionNew:     as.sessionNew,
-		Difficulty:     attemptDifficulty(as),
-		KPOrdinal:      as.kpOrdinal,
+		SessionID:       sessionID,
+		StudentID:       studentID,
+		ConceptID:       as.conceptID,
+		ConceptName:     as.conceptName,
+		ExpectedAnswer:  as.expectedAnswer,
+		ItemGradingType: as.itemGradingType,
+		AttemptID:       as.attemptID,
+		Question:        questionText,
+		Explanation:     as.explanation,
+		Diagram:         diagramForConcept(as.conceptID),
+		IsReview:        as.isReview,
+		Answered:        as.answered,
+		LastConceptID:   as.lastConceptID,
+		SessionReview:   as.sessionReview,
+		SessionNew:      as.sessionNew,
+		Difficulty:      attemptDifficulty(as),
+		KPOrdinal:       as.kpOrdinal,
 	}
 	if err := e.repo.UpsertActiveSession(rec); err != nil {
 		log.Printf("warning: persist active session %s: %v", sessionID, err)
@@ -4008,21 +4020,22 @@ func (e *Engine) rehydrateActiveSession(sessionID, studentID string) *activeSess
 		}
 	}
 	return &activeSession{
-		studentID:      studentID,
-		conceptID:      rec.ConceptID,
-		conceptName:    rec.ConceptName,
-		expectedAnswer: rec.ExpectedAnswer,
-		explanation:    rec.Explanation,
-		requiredStreak: reqStreak,
-		timeThreshold:  timeThresh,
-		isReview:       rec.IsReview,
-		answered:       rec.Answered,
-		attemptID:      rec.AttemptID,
-		questionText:   rec.Question,
-		lastConceptID:  rec.LastConceptID,
-		sessionReview:  rec.SessionReview,
-		sessionNew:     rec.SessionNew,
-		kpOrdinal:      rec.KPOrdinal,
+		studentID:       studentID,
+		conceptID:       rec.ConceptID,
+		conceptName:     rec.ConceptName,
+		expectedAnswer:  rec.ExpectedAnswer,
+		itemGradingType: rec.ItemGradingType,
+		explanation:     rec.Explanation,
+		requiredStreak:  reqStreak,
+		timeThreshold:   timeThresh,
+		isReview:        rec.IsReview,
+		answered:        rec.Answered,
+		attemptID:       rec.AttemptID,
+		questionText:    rec.Question,
+		lastConceptID:   rec.LastConceptID,
+		sessionReview:   rec.SessionReview,
+		sessionNew:      rec.SessionNew,
+		kpOrdinal:       rec.KPOrdinal,
 	}
 }
 
@@ -4057,7 +4070,7 @@ func (e *Engine) GetCurrentQuestion(sessionID, studentID string) (*Question, err
 		ConceptID:      as.conceptID,
 		ConceptName:    as.conceptName,
 		Question:       as.questionText,
-		GradingType:    e.gradingTypeFor(as.conceptID),
+		GradingType:    e.servedGradingType(as.conceptID, as.itemGradingType),
 		Proof:          PublicProofPayload(as.expectedAnswer),
 		IsReview:       as.isReview,
 		AttemptID:      as.attemptID,
