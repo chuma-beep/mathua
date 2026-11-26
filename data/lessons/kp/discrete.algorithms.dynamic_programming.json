@@ -1,29 +1,29 @@
 [
   {
-    "label": "Optimal substructure",
-    "section": "Optimal substructure",
+    "label": "Optimal substructure and overlapping subproblems",
+    "section": "Optimal substructure and overlapping subproblems",
     "subgoals": [
-      "State the governing relation for dynamic programming",
-      "Identify the quantities in the optimal substructure step",
-      "Carry out the optimal substructure computation"
+      "State all three requirements: optimal substructure, overlapping subproblems and a well-founded state order",
+      "Prove the optimum contains an optimum of the remainder with the cut argument",
+      "Show greedy fails on coin change with denominations 1, 3, 4 and target 6"
     ]
   },
   {
-    "label": "The table recurrence",
-    "section": "The table recurrence",
+    "label": "The coin-change recurrence",
+    "section": "The coin-change recurrence",
     "subgoals": [
-      "State the governing relation for dynamic programming",
-      "Identify the quantities in the the table recurrence step",
-      "Carry out the the table recurrence computation"
+      "Write d(0)=0 and d(t)=1+min over coins c at most t of d(t-c)",
+      "Fill the table for denominations 1, 3, 4 up to 6 and read d(6)=2",
+      "Explain why filling by increasing amount never reads an unknown entry"
     ]
   },
   {
-    "label": "Counting and reconstruction",
-    "section": "Counting and reconstruction",
+    "label": "Reconstruction and counting",
+    "section": "Reconstruction and counting",
     "subgoals": [
-      "State the governing relation for dynamic programming",
-      "Identify the quantities in the counting and reconstruction step",
-      "Carry out the counting and reconstruction computation"
+      "Reconstruct 3+3 from the recorded choices and say what happens when two coins tie",
+      "Process denominations in the outer loop to count multisets, and see how swapping the loops counts sequences instead",
+      "Explain why the counting recurrence cannot reuse the minimisation table"
     ]
   }
 ]

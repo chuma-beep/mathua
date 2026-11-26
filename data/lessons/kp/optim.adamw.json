@@ -3,27 +3,27 @@
     "label": "Coupled decay",
     "section": "Coupled decay",
     "subgoals": [
-      "Add decay to the gradient",
-      "Scale by the denominator",
-      "Lose per-coordinate parity"
+      "Add the penalty gradient to the data gradient before the moments",
+      "Write the update and isolate the factor multiplying the parameter",
+      "Show the decay depends on the adaptive denominator"
     ]
   },
   {
     "label": "Decoupled decay",
     "section": "Decoupled decay",
     "subgoals": [
-      "Shrink the parameters",
-      "Add the adaptive step",
-      "Keep decay uniform"
+      "Form the moments from the data gradient alone",
+      "Subtract eta times lambda times theta after the adaptive step",
+      "Show the decay factor is the same for every coordinate"
     ]
   },
   {
     "label": "The effect",
     "section": "The effect",
     "subgoals": [
-      "Agree only when constant",
-      "Differ in general",
-      "Prefer predictable shrinkage"
+      "Compute the coupled and decoupled decay factors for two coordinates with different gradient scales",
+      "State exactly when the two forms agree and why a constant denominator is not enough",
+      "Explain what AdamW guarantees and how the learning rate affects its decay"
     ]
   }
 ]

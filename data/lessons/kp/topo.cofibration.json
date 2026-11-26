@@ -1,29 +1,29 @@
 [
   {
+    "label": "The homotopy extension property",
+    "section": "The homotopy extension property",
+    "subgoals": [
+      "Write the HEP quantifiers for a map i: A -> X and say which homotopy is extended",
+      "State the equivalent retraction of X x I onto X x {0} union A x I and prove the two forms agree",
+      "Explain why the definition quantifies over every test space Y and how the dual notion is a fibration"
+    ]
+  },
+  {
     "label": "The mapping cylinder",
     "section": "The mapping cylinder",
     "subgoals": [
-      "State the relation behind cofibrations",
-      "Identify the data in the mapping cylinder",
-      "Carry out the the mapping cylinder step"
+      "Build M_i as the quotient of A x I disjoint union X with (a,0) identified with i(a)",
+      "Prove that i is a cofibration exactly when X is a deformation retract of M_i",
+      "Factor an arbitrary map as a cofibration followed by a homotopy equivalence"
     ]
   },
   {
-    "label": "Homotopy extension",
-    "section": "Homotopy extension",
+    "label": "Examples and non-examples",
+    "section": "Examples, pushouts and non-examples",
     "subgoals": [
-      "State the relation behind cofibrations",
-      "Identify the data in homotopy extension",
-      "Carry out the homotopy extension step"
-    ]
-  },
-  {
-    "label": "Pushouts",
-    "section": "Pushouts",
-    "subgoals": [
-      "State the relation behind cofibrations",
-      "Identify the data in pushouts",
-      "Carry out the pushouts step"
+      "Give the radial retraction proving that (D^n, S^{n-1}) has the HEP",
+      "Show that a pushout of a cofibration is a cofibration and apply it to a cell attachment",
+      "Show that {0} in {0} union {1/n} is not a cofibration and say which retraction fails"
     ]
   }
 ]

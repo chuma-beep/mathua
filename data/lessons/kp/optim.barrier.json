@@ -1,29 +1,29 @@
 [
   {
-    "label": "Evaluate the barrier",
-    "section": "Evaluating a barrier",
+    "label": "The barrier objective",
+    "section": "The barrier objective",
     "subgoals": [
-      "compute the objective",
-      "add logarithmic slack terms",
-      "keep the point strictly interior"
+      "Write f(x) minus mu times the sum of log of minus g_i, with g_i at most zero fixed",
+      "State that the barrier is finite only at strictly feasible points",
+      "Explain why a wrong constraint sign makes the barrier finite on the wrong set"
     ]
   },
   {
-    "label": "Take a barrier step",
-    "section": "Taking a barrier step",
+    "label": "The central path",
+    "section": "The central path",
     "subgoals": [
-      "fix the parameter",
-      "minimize the barrier objective",
-      "reduce the parameter"
+      "Minimise x minus mu log(x minus 1) to get x = 1 + mu",
+      "Write the stationarity condition of the barrier objective and see the multipliers appear",
+      "Describe how decreasing mu with a warm start traces the path to the boundary"
     ]
   },
   {
-    "label": "Check the central path",
-    "section": "Testing the central path",
+    "label": "Strict feasibility and the gap bound",
+    "section": "Strict feasibility and the gap bound",
     "subgoals": [
-      "check the barrier gradient",
-      "use the gap bound",
-      "relate the parameter to accuracy"
+      "Define Slater's condition and give constraints that touch at one point with no strictly feasible point",
+      "Derive f(x_mu) - f* at most m mu from complementary slackness and the dual bound",
+      "Turn the gap bound into a stopping rule and name the conditioning problem as mu becomes small"
     ]
   }
 ]

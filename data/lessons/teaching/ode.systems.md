@@ -1,42 +1,101 @@
 # Systems of Differential Equations
 
-A system of first-order linear ODEs has the form:
+A system of first-order linear ODEs is written
 
-$$x_1' = a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n + f_1(t)$$
-$$x_2' = a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n + f_2(t)$$
-$$\vdots$$
-$$x_n' = a_{n1}x_1 + a_{n2}x_2 + \cdots + a_{nn}x_n + f_n(t)$$
+\[
+\mathbf{x}' = A\mathbf{x} + \mathbf{f}(t),
+\]
 
-In matrix form: $\mathbf{x}' = A\mathbf{x} + \mathbf{f}(t)$
+where \(\mathbf{x}(t) \in \mathbb{R}^n\), \(A\) is a constant \(n \times n\) matrix and \(\mathbf{f}\) is a forcing term. The homogeneous case \(\mathbf{f} = 0\) is solved by eigenvectors and eigenvalues. The inhomogeneous case adds a particular solution to the homogeneous ones. The eigenvalue structure decides which of three solution forms applies, and each form has to be derived rather than guessed.
 
-## Homogeneous Systems ($\mathbf{f} = 0$)
+## Homogeneous systems
 
-Assume solutions of the form $\mathbf{x} = \mathbf{v}e^{\lambda t}$.
+For \(\mathbf{x}' = A\mathbf{x}\), substitute the ansatz \(\mathbf{x} = \mathbf{v}e^{\lambda t}\). Then \(\mathbf{x}' = \lambda \mathbf{v} e^{\lambda t}\) and \(A\mathbf{x} = A\mathbf{v}e^{\lambda t}\), so the ansatz solves the system exactly when
 
-Substitute: $A\mathbf{v} = \lambda\mathbf{v}$, so $\lambda$ is an eigenvalue and $\mathbf{v}$ an eigenvector of $A$.
+\[
+A\mathbf{v} = \lambda \mathbf{v}.
+\]
 
-**Case 1: Real distinct eigenvalues**
-General solution: $\mathbf{x} = C_1\mathbf{v}_1 e^{\lambda_1 t} + C_2\mathbf{v}_2 e^{\lambda_2 t}$
+Thus \(\lambda\) is an eigenvalue of \(A\) and \(\mathbf{v}\) a corresponding eigenvector.
 
-**Example 1:** Solve $\mathbf{x}' = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix} \mathbf{x}$.
+**Real distinct eigenvalues.** If \(\lambda_1 \ne \lambda_2\) are real with eigenvectors \(\mathbf{v}_1, \mathbf{v}_2\), the solutions \(\mathbf{v}_1 e^{\lambda_1 t}\) and \(\mathbf{v}_2 e^{\lambda_2 t}\) are independent, and the general solution is
 
-Eigenvalues: $\det(A - \lambda I) = (3-\lambda)^2 - 1 = \lambda^2 - 6\lambda + 8 = 0$
-$\lambda_1 = 4$, $\lambda_2 = 2$
+\[
+\mathbf{x}(t) = C_1 \mathbf{v}_1 e^{\lambda_1 t} + C_2 \mathbf{v}_2 e^{\lambda_2 t}.
+\]
 
-Eigenvectors:
-$\lambda = 4$: $(A - 4I)\mathbf{v} = 0$, $\begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}\mathbf{v} = 0$, $\mathbf{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$
-$\lambda = 2$: $(A - 2I)\mathbf{v} = 0$, $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}\mathbf{v} = 0$, $\mathbf{v}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$
+**Example.** Solve \(\mathbf{x}' = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}\mathbf{x}\). The characteristic polynomial is \((3-\lambda)^2 - 1 = \lambda^2 - 6\lambda + 8\), so \(\lambda_1 = 4\) and \(\lambda_2 = 2\). For \(\lambda = 4\), \((A - 4I)\mathbf{v} = 0\) gives the vector \((1,1)\); for \(\lambda = 2\), \((A - 2I)\mathbf{v} = 0\) gives \((1,-1)\). The general solution is
 
-Solution: $\mathbf{x} = C_1\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{4t} + C_2\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{2t}$
+\[
+\mathbf{x}(t) = C_1 \begin{pmatrix} 1 \\ 1 \end{pmatrix} e^{4t} + C_2 \begin{pmatrix} 1 \\ -1 \end{pmatrix} e^{2t}.
+\]
 
-**Case 2: Complex eigenvalues** $\lambda = a \pm bi$
-The real solution uses $e^{at}(\cos bt + i\sin bt)$.
+## Complex and repeated eigenvalues
 
-**Case 3: Repeated eigenvalues**
-Need generalized eigenvectors for a second independent solution.
+**Complex eigenvalues.** Suppose \(\lambda = a + bi\) with \(b \ne 0\) is an eigenvalue and \(\mathbf{v} = \mathbf{p} + i\mathbf{q}\) an eigenvector with real vectors \(\mathbf{p}, \mathbf{q}\). The complex solution is \(\mathbf{v}e^{(a+bi)t}\). Its real and imaginary parts are each real solutions, because \(A\) is real:
 
-## Nonhomogeneous Systems
+\[
+\mathbf{x}_1(t) = e^{at}\big(\mathbf{p}\cos bt - \mathbf{q}\sin bt\big), \qquad
+\mathbf{x}_2(t) = e^{at}\big(\mathbf{p}\sin bt + \mathbf{q}\cos bt\big).
+\]
 
-Use variation of parameters:
-$$\mathbf{x}(t) = X(t)X^{-1}(0)\mathbf{x}_0 + X(t)\int_0^t X^{-1}(s)\mathbf{f}(s) ds$$
-where $X(t)$ is a fundamental matrix whose columns are solutions of the homogeneous system.
+The real part \(a\) controls growth or decay, the imaginary part \(b\) controls oscillation, and the eigenvector supplies the directions. Writing the real solution as \(e^{at}(\cos bt + i\sin bt)\) alone is not a real solution: it drops the eigenvector and keeps the imaginary unit.
+
+**Example.** For \(A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\) the eigenvalues are \(\pm i\), so \(a = 0\) and \(b = 1\). The eigenvector for \(i\) is \((1,-i)\), giving \(\mathbf{p} = (1,0)\) and \(\mathbf{q} = (0,-1)\). The two real solutions are
+
+\[
+\mathbf{x}_1(t) = \begin{pmatrix} \cos t \\ \sin t \end{pmatrix}, \qquad
+\mathbf{x}_2(t) = \begin{pmatrix} \sin t \\ -\cos t \end{pmatrix},
+\]
+
+which are the expected clockwise rotation and its quarter turn.
+
+**Repeated eigenvalues.** If \(\lambda\) has only one independent eigenvector \(\mathbf{v}\), a second solution is found from a generalized eigenvector \(\mathbf{w}\) solving
+
+\[
+(A - \lambda I)\mathbf{w} = \mathbf{v}.
+\]
+
+Then
+
+\[
+\mathbf{x}(t) = e^{\lambda t}\big(\mathbf{v} + t\mathbf{w}\big)
+\]
+
+is a solution, since differentiating gives \(e^{\lambda t}\big(\mathbf{v} + \lambda t\mathbf{v} + \lambda\mathbf{w}\big)\) while \(A e^{\lambda t}(\mathbf{v} + t\mathbf{w}) = e^{\lambda t}\big(\lambda t\mathbf{v} + \lambda\mathbf{w} + \mathbf{v}\big)\). Together with \(e^{\lambda t}\mathbf{v}\) it gives the general solution
+
+\[
+\mathbf{x}(t) = C_1 e^{\lambda t}\mathbf{v} + C_2 e^{\lambda t}\big(t\mathbf{v} + \mathbf{w}\big).
+\]
+
+**Example.** For \(A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\), \(\lambda = 1\) is repeated and \(\mathbf{v} = (1,0)\) spans the eigenspace. Solving \((A - I)\mathbf{w} = \mathbf{v}\) gives \(\mathbf{w} = (0,1)\), so the general solution is
+
+\[
+\mathbf{x}(t) = C_1 e^{t}\begin{pmatrix} 1 \\ 0 \end{pmatrix} + C_2 e^{t}\begin{pmatrix} t \\ 1 \end{pmatrix}.
+\]
+
+If the repeated eigenvalue still has two independent eigenvectors, as with a multiple of the identity, the diagonal form applies and no generalized vector is needed.
+
+## Nonhomogeneous systems
+
+For \(\mathbf{x}' = A\mathbf{x} + \mathbf{f}(t)\), let \(X(t)\) be a fundamental matrix whose columns are \(n\) independent solutions of the homogeneous system. Then
+
+\[
+\mathbf{x}(t) = X(t)X(0)^{-1}\mathbf{x}_0 + X(t)\int_0^t X(s)^{-1}\mathbf{f}(s)\,ds,
+\]
+
+where \(\mathbf{x}(0) = \mathbf{x}_0\) is the stated initial condition. The formula assumes that the initial time is \(0\) and that \(X(0)\) is invertible, which holds for any fundamental matrix because its columns are independent at every \(t\). For an initial time \(t_0\), replace \(X(0)^{-1}\mathbf{x}_0\) by \(X(t_0)^{-1}\mathbf{x}_0\) and start the integral at \(t_0\). The first term is the homogeneous solution matching the initial data; the second is the particular solution generated by the forcing.
+
+**Example.** Solve \(x' = 2x + 3\) with \(x(0) = 1\). Here \(X(t) = e^{2t}\), so
+
+\[
+x(t) = e^{2t}\cdot 1 + e^{2t}\int_0^t e^{-2s}\cdot 3\,ds
+= e^{2t} + \frac{3}{2}\big(e^{2t} - 1\big)
+= \frac{5}{2}e^{2t} - \frac{3}{2}.
+\]
+
+The check is direct: \(x(0) = 1\), and \(x'(t) = 5e^{2t}\) while \(2x + 3 = 5e^{2t} - 3 + 3 = 5e^{2t}\).
+
+The constant forcing also has a steady state. Solving \(2x + 3 = 0\) gives \(x = -3/2\), the value the solution approaches only if the homogeneous part decays; here it grows, so the steady state is unstable and the solution leaves it. This is the same information the sign of the real part of the eigenvalue carries in the homogeneous case.
+
+**Choosing the form.** Three questions decide the method. Are the eigenvalues real and distinct, complex, or repeated? For complex eigenvalues, is the eigenvector available in complex form so that its real and imaginary parts can be taken? For repeated eigenvalues, is there a second independent eigenvector, or is a generalized one required? Guessing a solution form without answering these questions is the most common source of missing solutions, because the repeated case loses one dimension of eigenvectors and the complex case hides two real solutions inside one complex one.

@@ -3,27 +3,27 @@
     "label": "Worked: F_4 exists, order-6 fields do not",
     "section": "Worked: F_4 exists, order-6 fields do not",
     "subgoals": [
-      "Check 4 as a prime power",
-      "Reject 6 as non-prime-power",
-      "Filter by order first"
+      "Check that x^2 + x + 1 has no root in F_2, so the quotient is a field",
+      "Read omega^2 = omega + 1 and list the four elements",
+      "Show 2*3 = 0 in Z/6 to rule out order 6, then use the prime-power argument"
     ]
   },
   {
     "label": "Worked: F_4^× has order 3",
     "section": "Worked: F_4^× has order 3",
     "subgoals": [
-      "Remove 0 from 4 elements",
-      "Note cyclicity",
-      "Generalize to p^n - 1"
+      "Remove zero and count the three remaining elements",
+      "Compute the powers of omega and show it generates the group",
+      "Explain the cyclicity proof by counting roots of x^d - 1 and identify a generator of F_8"
     ]
   },
   {
     "label": "Frobenius",
     "section": "Frobenius",
     "subgoals": [
-      "Apply x to x^p",
-      "Generate the Galois group",
-      "Read order n"
+      "Check that x -> x^p is additive using the binomial theorem modulo p",
+      "Show it is injective and hence an automorphism on a finite field",
+      "Read its order and fixed field, and identify it as a generator of the Galois group"
     ]
   }
 ]

@@ -72,18 +72,48 @@ func (g *characteristicGen) Generate(ctx generator.GeneratorContext) generator.P
 type finiteFieldOrderGen struct{}
 
 func (g *finiteFieldOrderGen) Generate(ctx generator.GeneratorContext) generator.Problem {
+	// The lesson now has three objectives: the order filter, the cyclic group of
+	// units and the Frobenius automorphism. The old item only asked p^n and
+	// ignored the KP ordinal, so every ordinal tested the same fact.
 	primes := []int{2, 3, 5, 7, 11, 13}
 	p := primes[rand.Intn(len(primes))]
-	n := 1 + rand.Intn(4)
+	n := 2 + rand.Intn(4)
 	order := abstractPow(p, n)
-	return generator.Problem{
-		Question: fmt.Sprintf("Every finite field has p to the n elements for a prime p and a positive integer n. For p = %d and n = %d, how many elements does the field have?", p, n),
-		Answer:   strconv.Itoa(order),
-		Explanation: fmt.Sprintf("The field is a vector space of dimension %d over its prime field with %d elements, so it has %d to the %d elements, which is %d.",
-			n, p, p, n, order),
-		Facts: map[string]string{
-			"p": strconv.Itoa(p), "n": strconv.Itoa(n), "answer": strconv.Itoa(order),
-		},
+	kp := ctx.KPOrdinal
+	if kp < 1 || kp > 3 {
+		kp = 1
+	}
+	facts := map[string]string{"p": strconv.Itoa(p), "n": strconv.Itoa(n)}
+	switch kp {
+	case 1:
+		answer := strconv.Itoa(order)
+		facts["answer"] = answer
+		return generator.Problem{
+			Question: fmt.Sprintf("A finite field has characteristic %d, and its additive group is a vector space of dimension n over the prime field. For n = %d, how many elements does the field have?", p, n),
+			Answer:   answer,
+			Explanation: fmt.Sprintf("The field is a vector space of dimension %d over \\(\\mathbb{F}_{%d}\\), so its order is \\(%d^{%d} = %d\\). No other order is possible: the characteristic is prime and the additive group is a vector space over the prime field.",
+				n, p, p, n, order),
+			Facts: facts,
+		}
+	case 2:
+		answer := strconv.Itoa(order - 1)
+		facts["answer"] = answer
+		return generator.Problem{
+			Question:    fmt.Sprintf("For the field with %d to the %d elements, how many nonzero elements does the multiplicative group contain?", p, n),
+			Answer:      answer,
+			Explanation: fmt.Sprintf("The field has \\(%d\\) elements, so \\(\\mathbb{F}_{%d}^{\\times}\\) has order \\(%d - 1 = %d\\). That group is cyclic, so it has a generator of exactly that order.", order, order, order, order-1),
+			Facts:       facts,
+		}
+	default:
+		answer := strconv.Itoa(n)
+		facts["answer"] = answer
+		return generator.Problem{
+			Question: fmt.Sprintf("On the field with %d to the %d elements, the Frobenius map sends x to x to the %d. How many times must it be applied before it is the identity?", p, n, p),
+			Answer:   answer,
+			Explanation: fmt.Sprintf("The Frobenius map is an automorphism, and every element of \\(\\mathbb{F}_{%d^{%d}}\\) satisfies \\(x^{%d^{%d}} = x\\). Its order is therefore %d, and it generates the cyclic Galois group of that order.",
+				p, n, p, n, n),
+			Facts: facts,
+		}
 	}
 }
 

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Worked: the torus",
-    "section": "Worked: the torus",
+    "label": "Cochains, cocycles and cohomology",
+    "section": "Cochains, cocycles and cohomology",
     "subgoals": [
-      "Count the connected components",
-      "Read two 1-cycles off the factors",
-      "Cup the generators into H^2"
+      "Define C^k as homomorphisms from chains and delta by precomposition with the boundary",
+      "Check that delta squared is zero because the boundary squared is zero",
+      "Compute H^0 and H^1 of the three-edge simplicial circle"
     ]
   },
   {
-    "label": "Worked: de Rham on the circle",
-    "section": "Worked: de Rham on the circle",
+    "label": "Poincare duality and torsion",
+    "section": "Poincare duality and torsion",
     "subgoals": [
-      "Write closed 1-forms as multiples of dt",
-      "Integrate exact forms to zero",
-      "Count one class per hole"
+      "State duality for closed orientable manifolds and name the coefficient hypothesis",
+      "Show duality fails on the open interval without closedness",
+      "Compute the projective plane with integer and mod 2 coefficients and read the torsion through Ext"
     ]
   },
   {
-    "label": "Worked: homotopy invariance",
-    "section": "Worked: homotopy invariance",
+    "label": "Computing from a cell structure",
+    "section": "Computing from a cell structure",
     "subgoals": [
-      "Retract the punctured plane to the circle",
-      "Carry cohomology along the retraction",
-      "Read H^1 off the circle"
+      "Write the cellular cochain complex and dualise each attaching degree",
+      "Compute the cohomology of the sphere and of the projective plane from its cells",
+      "Recover the torus groups and identify the cup product generator of H^2"
     ]
   }
 ]

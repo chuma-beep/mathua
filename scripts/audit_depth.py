@@ -151,14 +151,19 @@ def analyse(text: str, kps: list | None) -> dict:
     low = text.lower()
     head_text = " | ".join(heads).lower()
     intro = re.split(r"(?m)^#{2,4}\s+", text, maxsplit=1)[0]
+    # Lessons label structure in three ways: plain lines ("Proof. ..."), emphasis
+    # ("**Proposition.**", "*Proof.*"), and callout directives ("::: example").
+    # The start-of-line checks below must see the label itself, not its markup,
+    # or a lesson that carries the proof is recorded as having none.
+    plain = re.sub(r"(?m)^\s*(?:[*_]{1,3}|:::+)\s*", "", text)
     has = {
-        "definition": bool(re.search(r"\bdefinition\b", head_text)) or bool(re.search(r"(?im)^\s*(definition|def\.)\b|\bis defined as\b", text)),
+        "definition": bool(re.search(r"\bdefinition\b", head_text)) or bool(re.search(r"(?im)^\s*(definition|def\.)\b|\bis defined as\b", plain)),
         "intuition": len(intro.split()) >= 30,
         "notation": ("\\(" in text) or ("$" in text),
-        "example": bool(re.search(r"\b(example|worked example|worked)\b", head_text)) or bool(re.search(r"(?im)^\s*(example|worked example)\b|\bfor example\b|\bexample\s*:", text)),
+        "example": bool(re.search(r"\b(example|worked example|worked)\b", head_text)) or bool(re.search(r"(?im)^\s*(example|worked example)\b|\bfor example\b|\bexample\s*:", plain)),
         "derivation": bool(re.search(r"\b(derivation|derive|deriving)\b", head_text)) or bool(re.search(r"\bderivation\b", low)),
-        "theorem": bool(re.search(r"\b(theorem|proposition|lemma|corollary)\b", head_text)) or bool(re.search(r"(?im)^\s*(theorem|proposition|lemma|corollary)\b", text)),
-        "proof": bool(re.search(r"\bproof\b", head_text)) or bool(re.search(r"(?im)^\s*(proof|proof sketch)\b", text)),
+        "theorem": bool(re.search(r"\b(theorem|proposition|lemma|corollary)\b", head_text)) or bool(re.search(r"(?im)^\s*(theorem|proposition|lemma|corollary)\b", plain)),
+        "proof": bool(re.search(r"\bproof\b", head_text)) or bool(re.search(r"(?im)^\s*(proof|proof sketch)\b", plain)),
         "counterexample": "counterexample" in low,
         "misconception": bool(re.search(r"\b(misconception|common mistake|pitfall|caution)\b", low)),
         "connections": bool(re.search(r"\b(see also|related|connection)\b", head_text)),

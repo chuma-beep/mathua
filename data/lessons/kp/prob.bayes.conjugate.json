@@ -3,27 +3,27 @@
     "label": "Posterior parameters",
     "section": "Posterior parameters",
     "subgoals": [
-      "Identify the data for posterior parameters",
-      "Apply the conjugate priors relation",
-      "State the resulting integer for posterior parameters"
+      "Multiply the prior kernel by the likelihood kernel and collect the exponents",
+      "Read the posterior as Beta(alpha + successes, beta + failures)",
+      "Explain why staying in the prior family is the defining property of conjugacy"
     ]
   },
   {
     "label": "Posterior mean",
     "section": "Posterior mean",
     "subgoals": [
-      "Identify the data for posterior mean",
-      "Apply the conjugate priors relation",
-      "State the resulting integer for posterior mean"
+      "Compute (alpha + s)/(alpha + beta + s + f) for the updated Beta",
+      "Compare the posterior mean with the prior mean and with the sample proportion",
+      "Explain the shrinkage toward the prior and why the value is not an integer"
     ]
   },
   {
     "label": "Predictive",
     "section": "Predictive",
     "subgoals": [
-      "Identify the data for predictive",
-      "Apply the conjugate priors relation",
-      "State the resulting integer for predictive"
+      "Integrate the likelihood against the posterior to get the predictive probability",
+      "Read the one-step predictive as the posterior mean",
+      "Compute two successes as (alpha+s)(alpha+s+1)/(T(T+1)) and say why squaring the one-step value is wrong"
     ]
   }
 ]

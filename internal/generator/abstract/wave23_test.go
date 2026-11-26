@@ -444,10 +444,20 @@ func TestWave23AnswersRecompute(t *testing.T) {
 		}},
 		{"abstract.field.hilbert90", func(t *testing.T, p generator.Problem, kp int) int {
 			n := wave23Fact(t, p, "n")
-			if kp == 2 {
+			q := wave23Fact(t, p, "q")
+			switch kp {
+			case 1:
+				kernel, power := 0, 1
+				for i := 0; i < n; i++ {
+					kernel += power
+					power *= q
+				}
+				return kernel
+			case 2:
 				return 1
+			default:
+				return n - 1
 			}
-			return n
 		}},
 		{"abstract.field.local", func(t *testing.T, p generator.Problem, kp int) int {
 			pp, e, ff := wave23Fact(t, p, "p"), wave23Fact(t, p, "e"), wave23Fact(t, p, "f")

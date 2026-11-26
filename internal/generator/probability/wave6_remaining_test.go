@@ -212,12 +212,12 @@ func w6RemTestProbAnswer(t *testing.T, kind string, kp int, p generator.Problem)
 		a, b, s, fail := w6RemTestInt(t, p, "a"), w6RemTestInt(t, p, "b"), w6RemTestInt(t, p, "successes"), w6RemTestInt(t, p, "failures")
 		total := a + b + s + fail
 		if kp == 1 {
-			return a + s
-		}
-		if kp == 2 {
 			return total
 		}
-		return b + fail
+		if kp == 2 {
+			return (a + s) * (a + s + 1)
+		}
+		return 0
 	case "bayes_risk":
 		prior, l1, l2 := w6RemTestInt(t, p, "prior"), w6RemTestInt(t, p, "loss1"), w6RemTestInt(t, p, "loss2")
 		r1, r2 := prior*l1, (10-prior)*l2

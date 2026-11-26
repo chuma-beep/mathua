@@ -3,27 +3,27 @@
     "label": "Definition and axioms",
     "section": "Definition and Axioms",
     "subgoals": [
-      "State the four metric axioms",
-      "Check symmetry and non-negativity on the real line",
-      "Verify the triangle inequality on two points"
+      "Derive non-negativity from identity, symmetry and the triangle inequality",
+      "State which axiom couples three points and which fixes the zero distance",
+      "Explain why a pseudometric satisfies every axiom except identity"
     ]
   },
   {
-    "label": "Examples",
-    "section": "Examples",
+    "label": "Checking the axioms",
+    "section": "Checking the Axioms",
     "subgoals": [
-      "Compute a Euclidean distance in the plane",
-      "Contrast the discrete and taxicab metrics",
-      "Give a non-numeric example of a metric space"
+      "Verify the triangle inequality for the discrete metric",
+      "Verify the taxicab triangle inequality one coordinate at a time",
+      "Show that d(x,y) = (x-y)^2 on the real line fails the triangle inequality"
     ]
   },
   {
-    "label": "Why metrics matter",
-    "section": "Why Metrics Matter",
+    "label": "Open balls",
+    "section": "Open Balls and Why the Axioms Matter",
     "subgoals": [
-      "Phrase closeness using only the metric",
-      "Explain why limits need no coordinates",
-      "Preview open sets and continuity ahead"
+      "Describe B(x,1) and B(x,2) in the discrete metric",
+      "Draw the taxicab ball of radius 2 about the origin",
+      "Rewrite convergence as every ball containing a tail of the sequence"
     ]
   }
 ]

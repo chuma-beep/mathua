@@ -1,116 +1,52 @@
-
 # Supremum and Infimum
 
+A set of real numbers can fail to have a largest element and still have a sharp upper edge: \((0,1)\) has no maximum, yet nothing above \(1\) is needed to bound it. The supremum is that edge. Its existence is the one order property that separates \(\mathbb{R}\) from \(\mathbb{Q}\).
 
 ## The completeness axiom
 
-Although real numbers are frequently introduced via their algebraic properties, the essential distinction between \( \mathbb{R} \) and \( \mathbb{Q} \) lies in their order structure, particularly a unique property of that order. Specifically, every non-empty subset of \( \mathbb{R} \) that is bounded above possesses a least upper bound that remains within \( \mathbb{R} \). This property is known as the completeness axiom and serves as a foundational characteristic of the real line. The notions of supremum and infimum provide practical means to apply this axiom.
+Let \(A \subseteq \mathbb{R}\) be non-empty. A number \(M\) is an **upper bound** of \(A\) when \(a \le M\) for every \(a \in A\); then \(A\) is **bounded above**. A number \(m\) is a **lower bound** when \(a \ge m\) for every \(a \in A\); then \(A\) is **bounded below**. Upper bounds are never unique: if \(M\) bounds \(A\), so does every larger number.
+
+**Completeness axiom.** Every non-empty subset of \(\mathbb{R}\) that is bounded above has a least upper bound in \(\mathbb{R}\).
+
+This is not a theorem about algebra. It is the axiom that rules out gaps in the line, and \(\mathbb{Q}\) satisfies every ordered-field axiom while failing it. Consider
+
+\[
+A = \{\, q \in \mathbb{Q} : q > 0 \text{ and } q^2 < 2 \,\}.
+\]
+
+The set is non-empty (\(1 \in A\)) and bounded above in \(\mathbb{Q}\) by \(2\). It has no least upper bound in \(\mathbb{Q}\). Suppose \(s \in \mathbb{Q}\) were one. Since no rational squares to \(2\), either \(s^2 < 2\) or \(s^2 > 2\). If \(s^2 < 2\), choose a small rational \(\delta > 0\) with \((s+\delta)^2 < 2\); then \(s+\delta \in A\), so \(s\) is not an upper bound. If \(s^2 > 2\), choose \(\delta > 0\) with \((s-\delta)^2 > 2\); then \(s-\delta\) is still an upper bound, so \(s\) is not the least one. Both cases contradict the choice of \(s\).
+
+Inside \(\mathbb{R}\) the same set has the least upper bound \(\sqrt{2}\), because completeness supplies one and \(s^2 = 2\) is the only value that survives the argument above. The distinction matters: in \(\mathbb{Q}\) the supremum **does not exist**; it is not a real number sitting outside the space.
 
 ## Upper and lower bounds
 
-Consider a non-empty set \( A \subseteq \mathbb{R} \). A real number \( M \) is defined as an upper bound of \( A \) if:
+For a non-empty \(A \subseteq \mathbb{R}\), the **supremum** \(\sup A\) is the least upper bound, and the **infimum** \(\inf A\) is the greatest lower bound. When \(A\) is unbounded above, write \(\sup A = +\infty\); when unbounded below, \(\inf A = -\infty\).
 
-\[ a \leq M \quad \forall \\, a \in A \]
+The useful form of the definition is local. A number \(s\) is \(\sup A\) exactly when
 
-If such a number exists, the set \( A \) is bounded above. Similarly, a real number \( m \) is a lower bound of \( A \) if:
+\[
+\text{(i) } a \le s \text{ for all } a \in A, \qquad
+\text{(ii) for every } \varepsilon > 0 \text{ there is } a \in A \text{ with } a > s - \varepsilon .
+\]
 
-\[ a \geq m \quad \forall \\, a \in A \]
+Condition (i) says \(s\) bounds \(A\); condition (ii) says no smaller number does. The pair determines \(s\) uniquely: if \(s\) and \(s'\) both satisfy it, then \(s \le s'\) and \(s' \le s\), so \(s = s'\). Dually, \(i = \inf A\) exactly when \(i \le a\) for all \(a \in A\) and every \(\varepsilon > 0\) admits \(a \in A\) with \(a < i + \varepsilon\).
 
-In this case, \( A \) is bounded below. A set is considered bounded if it is both bounded above and below, that is, there exists \( K > 0 \) such that:
+**Example.** Two examples show the edge need not belong to the set. For \(A = (0,1)\), the number \(1\) satisfies both conditions: it bounds the interval, and for any \(\varepsilon > 0\) the point \(\max(1/2, 1-\varepsilon/2)\) lies in \(A\) and exceeds \(1-\varepsilon\). Hence \(\sup(0,1) = 1\), while \(1 \notin (0,1)\). For \(A = \{\, 1 - 1/n : n \ge 1 \,\}\), again \(\sup A = 1\): every element is below \(1\), and \(1 - 1/n > 1 - \varepsilon\) once \(n > 1/\varepsilon\). The infimum is \(0\), also not in the set.
 
-\[ |a| \leq K \quad \forall \\, a \in A \]
-
-Upper bounds, when they exist, are generally not unique. For example, if \( M \) is an upper bound of \( A \), then \( M + 1 \) and \( M + 100 \) are also upper bounds. The same applies symmetrically to lower bounds. If \( m \) is a lower bound of \( A \), so is \( m - 1 \). The least upper bound is called the supremum, and the greatest lower bound is called the infimum.
-
-![Img. 1](svg/supremum-and-infimum-1.svg)
-
-+ If \( A \) is non-empty but not bounded above, the supremum is conventionally defined as \(\sup A = +\infty \).
-
-+ If \( A \) is not bounded below, the infimum is set as \( \inf A = -\infty \).
-
-+ For the empty set, the conventions \( \sup \emptyset = -\infty \) and \( \inf \emptyset = +\infty \) are employed.
 ## Supremum
 
-Consider a non-empty subset \( A \subseteq \mathbb{R} \) that is bounded above. The supremum of \( A \), denoted \( \sup A \), is defined as its least upper bound. A real number \( s \) is equal to \( \sup A \) if and only if both of the following conditions are satisfied. The first condition says that \( s \) is an upper bound of \( A \):
-\[ a \leq s \quad \forall \\, a \in A \]
+The least-upper-bound definition and the \(\varepsilon\)-condition are equivalent, and the proof is the definition read twice.
 
-The second condition ensures that any number strictly less than \( s \) is exceeded by some element of \( A \):
-\[ \forall \\; \varepsilon > 0 \quad \exists \\, a \in A : a > s - \varepsilon \]
+**Proposition.** Let \(A \neq \emptyset\) and let \(s\) be an upper bound of \(A\). Then \(s = \sup A\) if and only if for every \(\varepsilon > 0\) there is \(a \in A\) with \(a > s - \varepsilon\).
 
-Together, these conditions determine \( s \). There can be only one least upper bound. If both \( s \) and \( s' \) satisfy the definition, then we have:
+*Proof.* If \(s = \sup A\) and some \(\varepsilon > 0\) had \(a \le s - \varepsilon\) for all \(a \in A\), then \(s - \varepsilon\) would be a smaller upper bound, contradicting minimality. Conversely, suppose the \(\varepsilon\)-condition holds and \(M\) is any upper bound of \(A\). If \(M < s\), take \(\varepsilon = s - M > 0\); the condition gives \(a \in A\) with \(a > s - \varepsilon = M\), contradicting that \(M\) bounds \(A\). So \(s \le M\) for every upper bound, and \(s\) is the least one. \(\square\)
 
-\[ s \leq s' \\, \wedge \\, s' \leq s \\, \to s = s' \]
+The same idea gives a sequential characterisation, which is how suprema are computed in practice.
 
-An equivalent characterisation states that \( s = \sup A \) if and only if \( s \) is an upper bound of \( A \) and there exists a sequence \( (a_n) \subseteq A \) such that \( a_n \to s \).
+**Proposition.** \(s = \sup A\) if and only if \(s\) is an upper bound of \(A\) and there is a sequence \((a_n)\) in \(A\) with \(a_n \to s\).
 
-> The completeness axiom ensures that \( \sup A \) exists in \( \mathbb{R} \) whenever \( A \) is non-empty and bounded above. This property does not hold in \( \mathbb{Q} \). For example, the set \( \{q \in \mathbb{Q} : q^2 < 2\} \) is bounded above in \( \mathbb{Q} \), but its least upper bound is \( \sqrt{2} \), which is not a rational number. In this case, the supremum exists, but it does not belong to the space. Such a situation cannot occur in \( \mathbb{R} \).
+*Proof.* If \(s = \sup A\), apply the \(\varepsilon\)-condition with \(\varepsilon = 1/n\): choose \(a_n \in A\) with \(s - 1/n < a_n \le s\). Then \(0 \le s - a_n < 1/n\), so \(a_n \to s\). Conversely, suppose \(a_n \in A\) and \(a_n \to s\). If \(M < s\) were an upper bound, choose \(N\) with \(|a_n - s| < s - M\) for \(n \ge N\); then \(a_n > M\), contradicting that \(M\) bounds \(A\). Hence no number below \(s\) bounds \(A\), and \(s = \sup A\). \(\square\)
 
-## Infimum
+A function can be read the same way. Let \(f(x) = x/(1+x)\) on \((0,\infty)\). It is increasing, because \(f'(x) = 1/(1+x)^2 > 0\), and \(f(x) < 1\) for every \(x > 0\), while \(f(x) \to 1\) as \(x \to \infty\). So the range \(f((0,\infty)) = (0,1)\) has supremum \(1\), not attained, and infimum \(0\), also not attained. The sequence \(x_n = n\) gives \(f(x_n) \to 1\), which is the sequential characterisation applied to the range.
 
-Consider a non-empty subset \( A \subseteq \mathbb{R} \) that is bounded below. The infimum of \( A \), denoted \( \inf A \), is defined as its greatest lower bound. A real number \( i \) is equal to \( \inf A \) if and only if both of the following conditions are satisfied. The first condition says that \( i \) is a lower bound of \( A \):
-
-\[ a \geq i \quad \forall \\, a \in A \]
-
-The second condition ensures that any number strictly greater than \( i \) is preceded by some element of \( A \):
-
-\[ \forall \\; \varepsilon > 0 \quad \exists \\, a \in A : a < i + \varepsilon \]
-
-Together, these conditions uniquely determine \( i \). There can be only one greatest lower bound. If both \( i \) and \( i' \) satisfy the definition, then we have
-
-\[ i \geq i' \\, \wedge \\, i' \geq i \\, \to i = i' \]
-
-An equivalent characterisation states that \( i = \inf A \) if and only if \( i \) is a lower bound of \( A \) and there exists a sequence \( (a_n) \subseteq A \) such that \( a_n \to i \).
-
-## Supremum and maximum, infimum and minimum
-
-The relationship between supremum and maximum, as well as between infimum and minimum, is frequently misunderstood. The maximum of a set \( A \) is defined as an element of \( A \) that is greater than or equal to every other element. When a maximum exists we have:
-
-\[ \max A = \sup A \]
-
-The supremum does not necessarily belong to the set \( A \). For example, consider \( A = (0, 1) \). Every element of \( A \) is strictly less than 1, so \( \sup A = 1 \). Since \( 1 \notin A \), the set \( A \) does not possess a maximum. The number 1 serves as the least upper bound, but it is not an element of \( A \). Similarly, \( \inf A = 0 \), yet \( 0 \notin A \), so \( A \) lacks a minimum. In contrast, for \( B = [0,1] \) we have:
-
-\[ \sup B = \max B = 1 \qquad \inf B = \min B = 0 \]
-
-since the boundary points are included in the set.
-
-![Img. 2](svg/supremum-and-infimum-2.svg)
-
-
-In general, the following holds:
-
-\[ \max A \text{ exists} \to \max A = \sup A \]
-\[ \min A \text{ exists} \to \min A = \inf A \]
-
-The converse does not hold in general. Whether a function actually attains its supremum is a non-trivial question. The Weierstrass theorem gives a sufficient condition: if a function is continuous on a closed and bounded interval, then the supremum and infimum are attained, and the maximum and minimum exist. Outside these conditions, the question must be examined case by case.
-
-## Supremum and infimum of functions
-
-The concepts of supremum and infimum extend naturally to functions. For a function \( f : D \to \mathbb{R} \), the supremum of \( f \) over \( D \) is defined as the supremum of its image:
-
-\[ \sup_{x \in D} f(x) = \sup \{ f(x) : x \in D \} \]
-
-Similarly, the infimum is defined as:
-
-\[ \inf_{x \in D} f(x) = \inf \{ f(x) : x \in D \} \]
-
-These quantities represent the least upper bound and greatest lower bound of the values assumed by \( f \), without requiring that these bounds are actually attained.
-
-+ A real number \( s \) is equal to \( \sup_{x \in D} f(x) \) if and only if \( f(x) \leq s \) for all \( x \in D \), and for every \( \varepsilon > 0 \), there exists \( x \in D \) such that \( f(x) > s - \varepsilon \).
-
-+ Symmetrically, a real number \( i \) is equal to \( \inf_{x \in D} f(x) \) if and only if \( f(x) \geq i \) for all \( x \in D \), and for every \( \varepsilon > 0 \), there exists \( x \in D \) such that \( f(x) < i + \varepsilon \).
-
-The supremum and infimum of a function are not necessarily attained. For instance, for \( f(x) = x \) defined on the open interval \( (0, 1) \), \( \sup_{x \in (0,1)} f(x) = 1 \), yet there is no \( x \in (0, 1) \) such that \( f(x) = 1 \). If the supremum is attained at some point \( x_0 \in D \), meaning \( f(x_0) = \sup_{x \in D} f(x) \), it coincides with the maximum of \( f \) over \( D \). The same relationship holds between the infimum and the minimum.
-
-> The definitions of supremum and infimum for a function prompt consideration of their distinction from maximum and minimum values. Supremum and infimum represent bounds that the function may approach but does not necessarily attain, whereas maximum and minimum refer to values that the function actually achieves at specific points in \( D \).
-
-## The approximation property
-
-The \( \varepsilon \)-characterisation of the supremum and infimum is more than a definitional detail; it is the form in which these concepts most frequently appear in proofs. This characterisation is often presented as a standalone property. If \( s = \sup A \), then for every \( \varepsilon > 0 \) there exists an element \( a \in A \) such that
-
-\[ s - \varepsilon < a \leq s \]
-
-Equivalently, no number strictly less than \( s \) serves as an upper bound for \( A \). The analogous statement applies to the infimum: if \( i = \inf A \), then for every \( \varepsilon > 0 \) there exists \( a \in A \) such that:
-
-\[ i \leq a < i + \varepsilon. \]
-
-This property is used throughout analysis whenever one needs to extract elements of a set arbitrarily close to its supremum or infimum, and it appears naturally in existence arguments such as the proof of the Bolzano-Weierstrass theorem and the construction of the Riemann integral.
+Infima are the mirror image: reverse every inequality and replace "least upper" by "greatest lower". Thus \(\inf\{\, 1/n : n \ge 1 \,\} = 0\), and the dual \(\varepsilon\)-condition reads: for every \(\varepsilon > 0\) there is \(a \in A\) with \(a < i + \varepsilon\).

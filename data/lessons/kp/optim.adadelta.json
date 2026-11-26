@@ -3,27 +3,27 @@
     "label": "Running averages",
     "section": "Running averages",
     "subgoals": [
-      "Track squared gradients",
-      "Track squared updates",
-      "Choose the decay"
+      "Update the squared-gradient average with rho and the new gradient",
+      "Update the squared-update average with the step actually taken",
+      "Keep the two averages in their own units, f^2/x^2 and x^2"
     ]
   },
   {
     "label": "The step",
     "section": "The step",
     "subgoals": [
-      "Take the root ratio",
-      "Add a stability constant",
-      "Drop the global rate"
+      "Take the ratio of the two root mean squares so the objective scale cancels",
+      "Use the previous update average in the numerator, since the current step is unknown",
+      "Add epsilon to both roots so the first step stays finite"
     ]
   },
   {
     "label": "Behaviour",
     "section": "Behaviour",
     "subgoals": [
-      "Start cautiously",
-      "Adapt per coordinate",
-      "Reflect seen curvature"
+      "Show that no global learning rate is needed and the method is scale invariant",
+      "Explain why large-gradient coordinates move less than flat ones",
+      "Reject the curvature reading of the ratio and say what the ratio actually compares"
     ]
   }
 ]

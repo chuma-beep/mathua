@@ -1,29 +1,29 @@
 [
   {
+    "label": "Definition and first consequences",
+    "section": "Definition and first consequences",
+    "subgoals": [
+      "Write the epsilon-delta definition over every finite family of disjoint intervals",
+      "Prove that absolute continuity implies uniform continuity using one interval",
+      "Use the Cantor function to show that uniform continuity does not imply absolute continuity"
+    ]
+  },
+  {
+    "label": "Differentiable functions and uniform continuity",
+    "section": "Differentiable functions and uniform continuity",
+    "subgoals": [
+      "Prove that a C^1 function is absolutely continuous with the mean value theorem",
+      "Separate the implications C^1 to AC to uniformly continuous with the examples |x| and sqrt x",
+      "Show that x sin(1/x) is continuous but has infinite total variation and is not AC"
+    ]
+  },
+  {
     "label": "The fundamental theorem",
     "section": "The fundamental theorem",
     "subgoals": [
-      "Write the governing relation for absolutely continuous functions",
-      "Substitute the given values in the the fundamental theorem step",
-      "Simplify and state the the fundamental theorem result"
-    ]
-  },
-  {
-    "label": "The Cantor function",
-    "section": "The Cantor function",
-    "subgoals": [
-      "Write the governing relation for absolutely continuous functions",
-      "Substitute the given values in the the cantor function step",
-      "Simplify and state the the cantor function result"
-    ]
-  },
-  {
-    "label": "Epsilon-delta estimate",
-    "section": "Epsilon-delta estimate",
-    "subgoals": [
-      "Write the governing relation for absolutely continuous functions",
-      "Substitute the given values in the epsilon-delta estimate step",
-      "Simplify and state the epsilon-delta estimate result"
+      "State the fundamental theorem for an absolutely continuous function and its integral",
+      "Prove that an AC function with derivative zero almost everywhere is constant",
+      "Check the theorem on x squared and explain why the Cantor function fails it"
     ]
   }
 ]

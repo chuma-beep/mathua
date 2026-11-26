@@ -1,29 +1,29 @@
 [
   {
-    "label": "Statement",
-    "section": "Statement",
+    "label": "Statement and hypotheses",
+    "section": "Statement and hypotheses",
     "subgoals": [
-      "Compute the norm",
-      "Write the ratio",
-      "Check the generator"
+      "Write L/K, G, the generator sigma and the norm N(x)",
+      "Check that the extension is Galois, cyclic and of order n",
+      "State the additive analogue for the trace"
     ]
   },
   {
-    "label": "Vanishing",
-    "section": "Vanishing",
+    "label": "Proof",
+    "section": "Proof",
     "subgoals": [
-      "Take the cocycle",
-      "Apply the ratio",
-      "Show triviality"
+      "Telescope N(x/sigma(x)) to x/sigma^n(x) = 1",
+      "Find c with y sigma(c) different from c",
+      "Build x from the shifted sum and conclude y = x/sigma(x)"
     ]
   },
   {
-    "label": "Norm kernel",
-    "section": "Norm kernel",
+    "label": "Norm-one elements and the kernel count",
+    "section": "Norm-one elements and the kernel count",
     "subgoals": [
-      "Count the kernel",
-      "Compare with the degree",
-      "Confirm the size"
+      "Count the norm-one kernel as 1 + q + ... + q^(n-1) for F_(q^n)/F_q",
+      "Explain why the kernel is infinite over an infinite field",
+      "Check alpha/sigma(alpha) has norm one in Q(zeta_3)(cuberoot 2)"
     ]
   }
 ]

@@ -244,18 +244,25 @@ func w7Fibration(kp int) generator.Problem {
 }
 
 func w7Cofibration(kp int) generator.Problem {
-	n := w7TR(2, 12)
+	// The earlier version asked whether a cofibration has the homotopy
+	// extension property, which is the definition restated, and drew a random
+	// n that no item used. These items keep a computed parameter and ask about
+	// the objects the lesson builds: the retraction target, the mapping
+	// cylinder and a cell attachment.
+	n := w7TR(2, 9)
 	f := map[string]string{"n": strconv.Itoa(n)}
 	switch kp {
 	case 1:
-		return w7T(kp, fmt.Sprintf("A cofibration has mapping cylinder over an n-cell with n=%d. What is the dimension of the cylinder?", n), strconv.Itoa(n+1),
-			"The mapping cylinder adds one dimension.", f)
+		return w7T(kp, fmt.Sprintf("For the pair \\( (D^{%d}, S^{%d}) \\), the retraction form of the homotopy extension property uses \\( D^{%d}\\times\\{0\\} \\cup S^{%d}\\times I \\). What is the dimension of that union?", n, n-1, n, n-1), strconv.Itoa(n),
+			fmt.Sprintf("Both pieces have dimension %d: the disk is %d-dimensional, and multiplying the %d-sphere by the interval adds one dimension back. The radial projection retracts the cylinder onto the union.", n, n, n-1), f)
 	case 2:
-		return w7T(kp, fmt.Sprintf("Does a cofibration with n=%d satisfy the homotopy extension property? Enter 1 for yes and 0 for no.", n), "1",
-			"Cofibrations are defined by the homotopy extension property.", f)
+		return w7T(kp, fmt.Sprintf("The inclusion \\( S^{%d} \\to D^{%d} \\) is a cofibration. What is the dimension of its mapping cylinder?", n-1, n), strconv.Itoa(n),
+			fmt.Sprintf("The mapping cylinder is homeomorphic to \\(D^{%d}\\): the cylinder on the boundary is glued to the disk along its base, which is the disk again. Its dimension is %d, not %d.", n, n, n+1), f)
 	default:
-		return w7T(kp, fmt.Sprintf("Does a cofibration with n=%d form a homotopy pushout? Enter 1 for yes and 0 for no.", n), "1",
-			"Cofibrations give homotopy pushouts.", f)
+		k := w7TR(2, 9)
+		f["k"] = strconv.Itoa(k)
+		return w7T(kp, fmt.Sprintf("A finite CW complex has %d cells. One %d-cell is attached along its boundary. How many cells does the new complex have?", k, n), strconv.Itoa(k+1),
+			fmt.Sprintf("The attachment is a pushout of the cofibration \\(S^{%d} \\to D^{%d}\\), and it adds exactly one cell, so %d + 1 = %d.", n-1, n, k, k+1), f)
 	}
 }
 
@@ -357,14 +364,19 @@ func w7Brouwer(kp int) generator.Problem {
 	f := map[string]string{"n": strconv.Itoa(n)}
 	switch kp {
 	case 1:
-		return w7T(kp, fmt.Sprintf("Brouwer's theorem applies to a closed disk of dimension %d. What is its dimension?", n), strconv.Itoa(n),
-			"The disk has the same dimension as the ambient Euclidean space.", f)
+		// The old item asked for the dimension of a ball already described as
+		// n-dimensional, which restated its own premise. The proof turns on the
+		// boundary being one dimension lower, so that is the quantity asked for.
+		return w7T(kp, fmt.Sprintf("The closed ball \\(D^{%d}\\) has boundary \\(S^{%d}\\). What is the dimension of that boundary?", n, n-1), strconv.Itoa(n-1),
+			fmt.Sprintf("The boundary of \\(D^{%d}\\) is the sphere \\(S^{%d}\\), which is %d-dimensional. The theorem holds because no continuous map can retract the ball onto that sphere.", n, n-1, n-1), f)
 	case 2:
 		return w7T(kp, fmt.Sprintf("Does every continuous map from the closed n-disk to itself with n=%d have a fixed point? Enter 1 for yes and 0 for no.", n), "1",
 			"Brouwer's fixed point theorem guarantees a fixed point for every continuous self-map of a closed disk.", f)
 	default:
-		return w7T(kp, fmt.Sprintf("Does the open n-disk with n=%d have the Brouwer fixed point property for every continuous self-map? Enter 1 for yes and 0 for no.", n), "0",
-			"The open disk is not compact, and translations give counterexamples.", f)
+		// The dimension varies so the item is not one fixed sentence, while the
+		// map stays the one the lesson writes out.
+		return w7T(kp, fmt.Sprintf("On the open unit ball in \\(\\mathbb{R}^{%d}\\), define \\(f(x) = (x + e_1)/2\\). Does f have a fixed point? Enter 1 for yes and 0 for no.", n), "0",
+			"A fixed point would need \\(x = e_1\\), which has norm 1 and lies on the boundary, not in the open ball. The map is continuous and sends the ball into itself, so the failure is precisely the openness of the domain.", f)
 	}
 }
 

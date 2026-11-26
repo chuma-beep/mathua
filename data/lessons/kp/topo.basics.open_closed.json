@@ -3,27 +3,27 @@
     "label": "Open Sets",
     "section": "Open Sets",
     "subgoals": [
-      "Surround every x in U by an epsilon-ball inside U",
-      "Confirm (0, 1) stays inside under small nudges",
-      "Reject [0, 1] at endpoint 0 hitting negatives"
+      "Prove (0, 1) is open by choosing r = min(x, 1 - x)",
+      "Show a union of open sets is open by taking one member that contains the point",
+      "Show a finite intersection is open with the smallest of finitely many radii, and see why finitely many matters"
     ]
   },
   {
     "label": "Closed Sets",
     "section": "Closed Sets",
     "subgoals": [
-      "Complement F against X and test openness",
-      "Trap all limit points inside F",
-      "Check [0, 1] sequences converge within [0, 1]"
+      "Take complements to turn each open-set rule into a closed-set rule",
+      "Prove a closed set contains the limit of every sequence drawn from it",
+      "Show the union of [1/n, 1] is (0, 1], which is not closed because 0 is missing"
     ]
   },
   {
     "label": "Properties",
     "section": "Properties",
     "subgoals": [
-      "Allow sets both open and closed, or neither",
-      "Union arbitrary opens into an open",
-      "Intersect finitely many closed into a closed"
+      "Name a set that is both open and closed, and one that is neither",
+      "Use [0, 1) to separate not open from closed",
+      "Apply the union and intersection table without assuming the other operation follows"
     ]
   }
 ]

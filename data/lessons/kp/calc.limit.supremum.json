@@ -3,27 +3,27 @@
     "label": "The completeness axiom",
     "section": "The completeness axiom",
     "subgoals": [
-      "Invoke least-upper-bound for bounded-above sets",
-      "Separate bounded vs unbounded",
-      "Preview sup(0,1) = 1"
+      "Separate an upper bound from the least upper bound",
+      "Show the set of rationals q with q^2 < 2 has no supremum in Q",
+      "State the least-upper-bound axiom for R and name sqrt 2 in the real case"
     ]
   },
   {
     "label": "Upper and lower bounds",
     "section": "Upper and lower bounds",
     "subgoals": [
-      "Exhibit M bounding all x in S",
-      "Test 1 as bound for (0,1)",
-      "Find least such M"
+      "Write the epsilon-characterisation of a supremum",
+      "Compute sup(0,1) = 1 and sup{1 - 1/n} = 1 without assuming attainment",
+      "Write the matching epsilon-condition for an infimum"
     ]
   },
   {
     "label": "Supremum",
     "section": "Supremum",
     "subgoals": [
-      "Show 1 bounds (0,1) above",
-      "Beat any smaller candidate with x = (m+1)/2",
-      "Conclude sup = 1 outside set"
+      "Prove the epsilon-characterisation from the least-upper-bound definition",
+      "Turn any supremum into a sequence a_n in A with a_n approaching s",
+      "Find the supremum and infimum of x/(1+x) on (0, infinity) and realise each by a sequence"
     ]
   }
 ]

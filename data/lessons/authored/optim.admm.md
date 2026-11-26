@@ -1,21 +1,84 @@
-# ADMM
+# Alternating direction method of multipliers
 
-The alternating direction method of multipliers splits a problem into two blocks and alternates between them with a dual update.
+ADMM splits a problem into two blocks that are solved one at a time, and ties them together with a dual update. It is useful exactly when each block is easy alone and the coupling makes the pair hard together.
 
-## The split
+## The split and the augmented Lagrangian
 
-A new variable copies the first block and an equality constraint ties the two. The split makes each block easy on its own.
+Write the problem as
 
-## The steps
+\[
+\min_{x,z} f(x) + g(z) \quad \text{subject to } Ax + Bz = c.
+\]
 
-One step minimises over the first block, one over the second, and one updates the dual variable. The second step often has a closed form.
+The variables are separated in the objective and coupled only by the linear constraint. The augmented Lagrangian, in scaled form with dual variable \(u = y/\rho\), is
 
-## The penalty
+\[
+L_\rho(x,z,u) = f(x) + g(z) + \frac{\rho}{2}\lVert Ax + Bz - c + u \rVert_2^2 .
+\]
 
-A quadratic penalty keeps the two blocks close. A large penalty enforces agreement quickly and can slow the first block, so the choice is a trade-off.
+The quadratic term is the ordinary Lagrangian penalty plus a proximal term in the constraint residual. The parameter \(\rho > 0\) sets how strongly a violation is punished. The scaling absorbs the multiplier into \(u\), which is why the updates below carry no separate \(y\).
 
-To check your understanding, write the copy constraint, minimise one block and choose a penalty.
+## The three updates
 
-ADMM is the augmented Lagrangian with the minimisation split into easy pieces.
+Each iteration performs one minimisation per block, then a dual ascent step:
 
-Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller coefficients and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+\[
+\begin{aligned}
+x^{k+1} &= \arg\min_x \; f(x) + \frac{\rho}{2}\lVert A x + B z^k - c + u^k \rVert_2^2, \\
+z^{k+1} &= \arg\min_z \; g(z) + \frac{\rho}{2}\lVert A x^{k+1} + B z - c + u^k \rVert_2^2, \\
+u^{k+1} &= u^k + A x^{k+1} + B z^{k+1} - c .
+\end{aligned}
+\]
+
+The \(x\)-update uses the previous \(z\), the \(z\)-update uses the new \(x\), and the dual step adds the current constraint residual. That asymmetry is the "alternating" in the name: it is what keeps each subproblem in one block.
+
+**Example.** Take the consensus problem
+
+\[
+\min_{x,z} (x-3)^2 + (z+1)^2 \quad \text{subject to } x - z = 0,
+\]
+
+so \(f(x) = (x-3)^2\), \(g(z) = (z+1)^2\), \(A = 1\), \(B = -1\), \(c = 0\). With \(\rho = 1\) the three updates are
+
+\[
+x^{k+1} = \frac{6 + z^k - u^k}{3}, \qquad
+z^{k+1} = \frac{x^{k+1} + u^k - 2}{3}, \qquad
+u^{k+1} = u^k + x^{k+1} - z^{k+1}.
+\]
+
+Starting from \(x^0 = z^0 = u^0 = 0\):
+
+\[
+x^1 = 2, \quad z^1 = -\tfrac{2}{3}, \quad u^1 = \tfrac{8}{3}, \qquad
+x^2 = \tfrac{8}{9}, \quad z^2 = \tfrac{8}{9}, \quad u^2 = \tfrac{8}{3}.
+\]
+
+The second iterate already satisfies the constraint exactly, and the common value \(8/9\) is moving toward the true minimiser \(x = z = 1\), obtained by minimising \((x-3)^2 + (x+1)^2\).
+
+## Residuals, stopping and convergence
+
+Two residuals measure progress. The primal residual is the constraint violation,
+
+\[
+r^{k+1} = A x^{k+1} + B z^{k+1} - c,
+\]
+
+and the dual residual is the change in the \(z\)-block that the dual update has not yet absorbed,
+
+\[
+s^{k+1} = \rho A^{\top} B \left( z^{k} - z^{k+1} \right).
+\]
+
+In the example, \(r^1 = 8/3\), \(r^2 = 0\), and \(s^2 = -(2/3 + 8/9) = -14/9\). A standard stopping test is
+
+\[
+\lVert r^{k+1} \rVert \le \varepsilon_{\text{pri}}
+\quad \text{and} \quad
+\lVert s^{k+1} \rVert \le \varepsilon_{\text{dual}},
+\]
+
+with the tolerances scaled by the sizes of \(Ax\), \(Bz\) and \(c\) so the test is invariant to units.
+
+Convergence is not automatic. A sufficient condition is that \(f\) and \(g\) are convex, closed and proper, and that the constraint matrix has full column rank in the relevant blocks, so each subproblem has a unique solution. Without convexity, or with a rank deficiency that allows the objective to drift along the null space, the iterates can diverge or cycle; the algorithm is a method for a class of problems, not a general solver.
+
+**Penalty trade-off.** Raising \(\rho\) punishes constraint violations more strongly and can reduce the primal residual quickly, but it also makes the quadratic term dominate the \(x\)-update, so that subproblem becomes ill-conditioned and the dual residual falls slowly. Neither a very small nor a very large fixed \(\rho\) is good. Practical implementations monitor \(r\) and \(s\) and rescale \(\rho\) — for instance multiplying it by a constant when one residual is much larger than the other, and dividing \(u\) by the same factor to keep the scaled form consistent.

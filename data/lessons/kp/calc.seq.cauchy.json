@@ -3,27 +3,27 @@
     "label": "Cauchy definition",
     "section": "What is a Cauchy sequence",
     "subgoals": [
-      "State |a_n - a_m| < ε for n,m past N",
-      "Test 1/n by squeezing tail differences",
-      "Conclude stability without naming the limit"
+      "Write the epsilon-N condition and read it as the terms soon staying within epsilon of each other",
+      "Verify 1/n is Cauchy by bounding |1/m - 1/n| with 2/N",
+      "Show (-1)^n fails with epsilon = 1, and see why bounded does not imply Cauchy"
     ]
   },
   {
     "label": "Convergent implies Cauchy",
-    "section": "Theorem",
+    "section": "Convergent implies Cauchy",
     "subgoals": [
-      "Split ε into halves around the limit L",
-      "Apply the triangle inequality",
-      "Conclude every convergent sequence is Cauchy"
+      "Split epsilon in half between the tail and the limit",
+      "Apply the triangle inequality to compare two late terms through the limit",
+      "Name a space where the converse fails and say which hypothesis is missing"
     ]
   },
   {
-    "label": "Cauchy implies bounded",
-    "section": "Theorem",
+    "label": "Completeness and the converse",
+    "section": "Completeness and the converse",
     "subgoals": [
-      "Freeze ε = 1 past the threshold N",
-      "Bound the tail by |x_N| + 1",
-      "Cap the head with a finite maximum"
+      "State what completeness adds and prove a Cauchy sequence is bounded",
+      "Extract a convergent subsequence and pass the Cauchy bound to the full sequence",
+      "Give the rational truncations of sqrt 2 as a Cauchy sequence with no limit in Q"
     ]
   }
 ]

@@ -732,7 +732,10 @@ func w22DAG(o int) generator.Problem {
 	w22I(f, "n", n)
 	switch o {
 	case 1:
-		return w22P(o, fmt.Sprintf("A directed graph on %d nodes has at most how many directed edges before any restriction?", n), strconv.Itoa(n*(n-1)), "Every ordered pair is a possible edge.", f)
+		// Without the simple-graph hypothesis a node may carry a self-loop, so the
+		// bound would be n^2. The lesson now states the hypothesis, and the item
+		// has to state it too or the answer is wrong.
+		return w22P(o, fmt.Sprintf("A simple directed graph on %d nodes has no self-loops and no parallel edges. At most how many directed edges can it have?", n), strconv.Itoa(n*(n-1)), "Each ordered pair of distinct nodes gives at most one edge, so the bound is n(n-1). Dropping simplicity would allow self-loops and raise the bound to n^2.", f)
 	case 2:
 		return w22P(o, fmt.Sprintf("A causal graph on %d nodes must be acyclic. How many directed cycles may it contain?", n), "0", "Acyclicity forbids every cycle.", f)
 	default:

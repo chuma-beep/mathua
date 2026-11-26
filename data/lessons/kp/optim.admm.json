@@ -1,29 +1,29 @@
 [
   {
-    "label": "The split",
-    "section": "The split",
+    "label": "The split and the augmented Lagrangian",
+    "section": "The split and the augmented Lagrangian",
     "subgoals": [
-      "Write the copy constraint",
-      "Identify the blocks",
-      "Choose an order"
+      "Write the split problem with the copy constraint Ax + Bz = c",
+      "Form the scaled augmented Lagrangian and name the penalty term and the scaled dual u = y/rho",
+      "Explain why rho sets the penalty strength and why the multiplier is absorbed into u"
     ]
   },
   {
-    "label": "The steps",
-    "section": "The steps",
+    "label": "The three updates",
+    "section": "The three updates",
     "subgoals": [
-      "Minimise one block",
-      "Minimise the other",
-      "Update the dual"
+      "Minimise over x with z and u held fixed",
+      "Minimise over z using the new x, which is what makes the step alternating",
+      "Update the scaled dual with the new constraint residual"
     ]
   },
   {
-    "label": "The penalty",
-    "section": "The penalty",
+    "label": "Residuals, stopping and convergence",
+    "section": "Residuals, stopping and convergence",
     "subgoals": [
-      "Choose a penalty",
-      "Measure a residual",
-      "Adjust the penalty"
+      "Compute the primal residual and the dual residual from two consecutive iterates",
+      "Apply the stopping test to both residuals with the chosen tolerances",
+      "State the convexity and rank hypotheses for convergence and the effect of raising rho"
     ]
   }
 ]

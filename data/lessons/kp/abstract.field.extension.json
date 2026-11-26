@@ -1,29 +1,29 @@
 [
   {
-    "label": "Worked: [Q(√2):Q] = 2",
-    "section": "Worked: [Q(√2):Q] = 2",
+    "label": "Degree and adjoining a root",
+    "section": "Degree and adjoining a root",
     "subgoals": [
-      "Write elements as a+b√2",
-      "Check independence of {1, √2}",
-      "Read degree 2"
+      "Define [K:F] as the dimension of K over F and compute it for C over R",
+      "Prove that adjoining a root of an irreducible polynomial of degree n gives degree n",
+      "Show with x^2 - 1 that a reducible polynomial can cost less than its degree"
     ]
   },
   {
-    "label": "Worked: splitting x^2 - 2 costs nothing extra",
-    "section": "Worked: splitting x^2 - 2 costs nothing extra",
+    "label": "The tower law",
+    "section": "The tower law",
     "subgoals": [
-      "Adjoin √2",
-      "Get -√2 free",
-      "Stop at degree 2"
+      "Prove the tower law by exhibiting the basis u_i v_j of L over F",
+      "Show that the square root of 3 is not in Q of the square root of 2",
+      "Use two quadratic steps to conclude that Q(sqrt2, sqrt3) has degree 4"
     ]
   },
   {
-    "label": "Towers multiply",
-    "section": "Towers multiply",
+    "label": "Splitting fields and a root that is not enough",
+    "section": "Splitting fields and a root that is not enough",
     "subgoals": [
-      "Stack two quadratics",
-      "Multiply 2 by 2",
-      "Read degree 4"
+      "Define a splitting field and check that Q(sqrt2) splits x^2 - 2",
+      "Show that Q of the cube root of 2 misses the complex roots of x^3 - 2",
+      "Compute the degree 6 of the splitting field of x^3 - 2 from the two steps"
     ]
   }
 ]

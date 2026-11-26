@@ -1,29 +1,29 @@
 [
   {
-    "label": "Fixed points",
-    "section": "Fixed points",
+    "label": "The theorem and its hypotheses",
+    "section": "The theorem and its hypotheses",
     "subgoals": [
-      "State the relation behind the brouwer fixed point theorem",
-      "Identify the data in fixed points",
-      "Carry out the fixed points step"
+      "State the theorem for the closed unit ball in R^n with the continuity hypothesis",
+      "Separate the four hypotheses: finite dimension, closed and bounded, self-map and continuity",
+      "Give a counterexample for each dropped hypothesis, including the discontinuous map at the origin"
     ]
   },
   {
-    "label": "Dimension",
-    "section": "Dimension",
+    "label": "The open disk and other failures",
+    "section": "The open disk and other failures",
     "subgoals": [
-      "State the relation behind the brouwer fixed point theorem",
-      "Identify the data in dimension",
-      "Carry out the dimension step"
+      "Show that (x + (1,0))/2 maps the open disk into itself with no fixed point",
+      "Explain why the missing hypothesis is compactness, not continuity",
+      "Define a retraction and state why the boundary being pinned matters"
     ]
   },
   {
-    "label": "The open disk",
-    "section": "The open disk",
+    "label": "Sketch of the proof",
+    "section": "Sketch of the proof",
     "subgoals": [
-      "State the relation behind the brouwer fixed point theorem",
-      "Identify the data in the open disk",
-      "Carry out the the open disk step"
+      "Construct the retraction from a fixed-point-free map by extending the ray from f(x) through x",
+      "Rule out a retraction in dimension 2 using the fundamental group of the circle",
+      "Rule it out in general dimension using the top homology of the sphere"
     ]
   }
 ]

@@ -287,19 +287,28 @@ var wave12FamiliesB = map[string][3]func() trio{
 	},
 	"optim.admm": {
 		func() trio {
-			x1, x2 := limit(1, 9), limit(1, 9)
-			return mk(fmt.Sprintf("An ADMM x-update averages two local values %d and %d. Enter the average, using integer division.", x1, x2), (x1+x2)/2,
-				fmt.Sprintf("(%d + %d)/2 = %d.", x1, x2, (x1+x2)/2))
+			// The scaled x-update for min (x-a)^2 + (z-b)^2 subject to x = z with
+			// rho = 1. u is chosen so the numerator divides by 3 and the answer stays
+			// an integer.
+			a, z := limit(1, 6), limit(1, 9)
+			u := (2*a + z) % 3
+			return mk(fmt.Sprintf("For min (x-%d)^2 + (z-b)^2 subject to x = z, the scaled ADMM x-update with ρ = 1 is x = (2a + z - u)/3. At a = %d, z = %d and u = %d, enter x.", a, a, z, u), (2*a+z-u)/3,
+				fmt.Sprintf("The augmented term adds (ρ/2)(x - z + u)^2, whose derivative contributes the z - u part. Then x = (2·%d + %d - %d)/3 = %d.", a, z, u, (2*a+z-u)/3))
 		},
 		func() trio {
-			y, rho, residual := limit(1, 6), limit(1, 5), limit(1, 8)
-			return mk(fmt.Sprintf("The dual update is y_new = y + ρ r with y = %d, ρ = %d and residual r = %d. Enter y_new.", y, rho, residual), y+rho*residual,
-				fmt.Sprintf("%d + %d·%d = %d.", y, rho, residual, y+rho*residual))
+			// The scaled dual update after a full sweep, with the constraint residual
+			// written out as x - z rather than left as an unexplained r.
+			u, x, z := limit(1, 6), limit(1, 9), limit(1, 9)
+			return mk(fmt.Sprintf("A scaled ADMM iterate has u = %d, x = %d and z = %d with constraint x - z = 0. The update is u_new = u + (x - z). Enter u_new.", u, x, z), u+x-z,
+				fmt.Sprintf("The constraint residual is %d - %d = %d, so u_new = %d + %d = %d.", x, z, x-z, u, x-z, u+x-z))
 		},
 		func() trio {
-			primal, dual := limit(1, 9), limit(1, 9)
-			return mk(fmt.Sprintf("A stopping rule tests primal residual %d plus dual residual %d against a tolerance. Enter their sum.", primal, dual), primal+dual,
-				fmt.Sprintf("%d + %d = %d.", primal, dual, primal+dual))
+			// The dual residual for the difference constraint x - z = 0 is
+			// s = rho (z_old - z_new); the stopping test compares each residual norm
+			// with its own tolerance rather than adding the residuals.
+			rho, zOld, zNew := limit(1, 5), limit(1, 9), limit(1, 9)
+			return mk(fmt.Sprintf("For the constraint x - z = 0 the dual residual is s = ρ(z_old - z_new). At ρ = %d, z_old = %d and z_new = %d, enter s.", rho, zOld, zNew), rho*(zOld-zNew),
+				fmt.Sprintf("s = %d·(%d - %d) = %d. The stopping test checks ||r|| ≤ eps_pri and ||s|| ≤ eps_dual separately, so adding the two residuals is not the rule.", rho, zOld, zNew, rho*(zOld-zNew)))
 		},
 	},
 	"optim.consensus": {

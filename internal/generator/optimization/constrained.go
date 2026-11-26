@@ -48,16 +48,23 @@ func (g *activeConstraintGen) Generate(ctx generator.GeneratorContext) generator
 		return at(kp, fmt.Sprintf("The constraint is %d x + %d y ≤ %d and the candidate is (%d, %d). Enter its slack.", a, b, a*x+b*y+slack, x, y), slack,
 			fmt.Sprintf("ax + by = %d, so the slack is %d - %d = %d.", a*x+b*y, a*x+b*y+slack, a*x+b*y, slack))
 	case 2:
-		x, y := limit(1, 6), limit(1, 6)
-		s1 := limit(1, 5) + x + y
-		s2 := limit(1, 5) + 2*x + y
-		answer := minInt(s1-(x+y), s2-(2*x+y))
-		return at(kp, fmt.Sprintf("At (%d, %d) the constraints x + y ≤ %d and 2x + y ≤ %d are tested. Enter the smaller slack, which measures the tightest constraint.", x, y, s1, s2), answer,
-			fmt.Sprintf("The slacks are %d and %d, so the smaller is %d.", s1-(x+y), s2-(2*x+y), answer))
+		// A scalar coordinate of the stationarity condition, so the multiplier is
+		// recovered rather than restated. The constraint is written g <= 0 and the
+		// multiplier is nonnegative, the convention the lesson fixes.
+		a := limit(2, 6)
+		lambda := limit(1, 4)
+		c := a * lambda
+		return at(kp, fmt.Sprintf("At an optimum the objective has partial derivative -%d in x, and the active constraint written g(x) ≤ 0 has partial derivative %d in x. Stationarity reads -%d + λ·%d = 0. Enter λ.", c, a, c, a), lambda,
+			fmt.Sprintf("Stationarity in that coordinate gives λ = %d/%d = %d. The multiplier is nonnegative because the constraint is written as g ≤ 0 and the objective term is subtracted.", c, a, lambda))
 	default:
-		a, x := limit(2, 9), limit(1, 7)
-		return at(kp, fmt.Sprintf("The constraint %d x ≤ b is active at x = %d. Enter b.", a, x), a*x,
-			fmt.Sprintf("Active means equality, so b = %d·%d = %d.", a, x, a*x))
+		// A multiplier recovered from stationarity on an equality-constrained
+		// quadratic. A constant answer would pass no variety gate and would teach
+		// nothing, so the data vary and the multiplier is computed.
+		q := limit(1, 8)
+		lambda := limit(1, 6)
+		p := q + lambda
+		return at(kp, fmt.Sprintf("Minimise (x - %d)^2 subject to x = %d. Writing the Lagrangian as (x - %d)^2 + λ(x - %d), enter the multiplier λ at the constrained optimum.", p, q, p, q), 2*(p-q),
+			fmt.Sprintf("Stationarity gives 2(x - %d) + λ = 0. At x = %d this reads 2(%d - %d) + λ = 0, so λ = 2·%d = %d. The multiplier is positive because the equality pulls the unconstrained minimiser %d up to %d.", p, q, q, p, p-q, 2*(p-q), p, q))
 	}
 }
 
@@ -105,9 +112,13 @@ func (g *barrierGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		return at(kp, fmt.Sprintf("On the central path the multiplier and the distance to the boundary satisfy λ(x - 1) = μ. At x = %d and λ = %d, enter μ.", x, lambda), lambda*(x-1),
 			fmt.Sprintf("μ = %d·%d = %d.", lambda, x-1, lambda*(x-1)))
 	default:
-		x, lambda := limit(2, 12), limit(1, 9)
-		return at(kp, fmt.Sprintf("A barrier iterate has x = %d and multiplier λ = %d. Enter the central-path product λ(x - 1).", x, lambda), lambda*(x-1),
-			fmt.Sprintf("The product is %d·%d = %d, which equals the barrier parameter on the central path.", lambda, x-1, lambda*(x-1)))
+		// The old third item repeated the product from kp2 with new numbers, so it
+		// measured nothing new. The stopping rule is the part of the method the
+		// learner has to apply, so the item asks for the guarantee itself.
+		m := limit(2, 6)
+		mu := limit(1, 9)
+		return at(kp, fmt.Sprintf("A convex problem has %d inequality constraints, and its barrier subproblem is solved at barrier parameter μ = %d from a strictly feasible point. The duality gap then satisfies f(x) - f* ≤ m μ. Enter that bound for m = %d and μ = %d.", m, mu, m, mu), m*mu,
+			fmt.Sprintf("With \\(m = %d\\) and \\(\\mu = %d\\), the bound is \\(m\\mu = %d\\). It comes from complementary slackness \\(\\lambda_i(-g_i) = \\mu\\) summed over the constraints, and it needs strict feasibility so the barrier and its derivatives exist.", m, mu, m*mu))
 	}
 }
 

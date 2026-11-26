@@ -804,88 +804,56 @@ func (g *laplaceGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 type systemsGen struct{}
 
 func (g *systemsGen) Generate(ctx generator.GeneratorContext) generator.Problem {
-	mode := rand.Intn(5)
-	switch mode {
-	case 0:
-		// Trace of coefficient matrix A: tr(A) = a + d
-		a := smallInt(1, 6)
-		b := smallInt(1, 6)
-		c := smallInt(1, 6)
-		d := smallInt(1, 6)
-		tr := a + d
-		return generator.Problem{
-			Question: fmt.Sprintf("For the linear system of differential equations \\(x' = %d x + %d y\\) and \\(y' = %d x + %d y\\), what is the trace \\(\\operatorname{tr}(A)\\) of the coefficient matrix \\(A\\)?", a, b, c, d),
-			Answer:   fmt.Sprintf("%d", tr),
-			Explanation: fmt.Sprintf(
-				"The coefficient matrix is \\(A = \\begin{pmatrix} %d & %d \\\\ %d & %d \\end{pmatrix}\\). The trace is the sum of the diagonal entries: \\(\\operatorname{tr}(A) = %d + %d = %d\\).",
-				a, b, c, d, a, d, tr,
-			),
-		}
-
+	// The earlier version ignored the KP ordinal and drew one of five items about
+	// trace, determinant or the phase-portrait discriminant. Those are linear
+	// algebra of the coefficient matrix, not the solving methods the lesson
+	// teaches, so the KP now selects the method and every item depends on a solution.
+	kp := ctx.KPOrdinal
+	if kp < 1 || kp > 3 {
+		kp = 1
+	}
+	switch kp {
 	case 1:
-		// Determinant of coefficient matrix A: det(A) = a*d - b*c
-		a := smallInt(1, 5)
-		b := smallInt(1, 5)
-		c := smallInt(1, 5)
-		d := smallInt(1, 5)
-		detA := a*d - b*c
+		// A symmetric matrix with rows (a,b), (b,a) has eigenvalues a+b and a-b
+		// with eigenvectors (1,1) and (1,-1), so the larger eigenmode's exponent
+		// is read off the entries.
+		a := smallInt(2, 6)
+		b := smallInt(1, 4)
+		larger := a + b
 		return generator.Problem{
-			Question: fmt.Sprintf("For the linear system \\(x' = %d x + %d y\\) and \\(y' = %d x + %d y\\), what is the determinant \\(\\det(A)\\) of the coefficient matrix \\(A\\)?", a, b, c, d),
-			Answer:   fmt.Sprintf("%d", detA),
+			Question: fmt.Sprintf("For the system \\(x' = %d x + %d y\\) and \\(y' = %d x + %d y\\), the coefficient matrix has eigenvalues \\(%d\\) and \\(%d\\). Enter the exponent of the faster-growing eigenmode.", a, b, b, a, a+b, a-b),
+			Answer:   fmt.Sprintf("%d", larger),
 			Explanation: fmt.Sprintf(
-				"The coefficient matrix is \\(A = \\begin{pmatrix} %d & %d \\\\ %d & %d \\end{pmatrix}\\). Its determinant is \\(\\det(A) = (%d)(%d) - (%d)(%d) = %d - %d = %d\\).",
-				a, b, c, d, a, d, b, c, a*d, b*c, detA,
+				"Take \\(x = v e^{\\lambda t}\\) and solve \\(Av = \\lambda v\\). The matrix is symmetric with equal diagonal entries, so its eigenvectors are \\((1,1)\\) and \\((1,-1)\\) with eigenvalues %d and %d. The faster-growing mode is the one with the larger exponent, %d.",
+				a+b, a-b, larger,
 			),
 		}
 
 	case 2:
-		// Triangular matrix eigenvalues: max(lambda1, lambda2)
-		l1 := smallInt(1, 5)
-		l2 := l1 + smallInt(1, 4)
-		b := smallInt(1, 6)
-		maxL := l2
+		// A repeated eigenvalue with a single eigenvector is exactly the case that
+		// needs the t e^{lambda t} term, so the item asks for the eigenvector count.
+		l := smallInt(2, 7)
 		return generator.Problem{
-			Question: fmt.Sprintf("For the coupled system \\(x' = %d x + %d y\\) and \\(y' = %d y\\), what is the largest eigenvalue \\(\\lambda_{\\max}\\) of the system matrix?", l1, b, l2),
-			Answer:   fmt.Sprintf("%d", maxL),
+			Question: fmt.Sprintf("The system \\(x' = %d x + y\\) and \\(y' = %d y\\) has the repeated eigenvalue %d. How many linearly independent eigenvectors does the coefficient matrix have? Enter a number.", l, l, l),
+			Answer:   "1",
 			Explanation: fmt.Sprintf(
-				"The coefficient matrix \\(A = \\begin{pmatrix} %d & %d \\\\ 0 & %d \\end{pmatrix}\\) is upper triangular, so its eigenvalues are the diagonal entries %d and %d. The largest eigenvalue is %d.",
-				l1, b, l2, l1, l2, maxL,
-			),
-		}
-
-	case 3:
-		// Uncoupled system initial velocity squared: [x'(0)]^2 + [y'(0)]^2
-		a := smallInt(1, 4)
-		b := smallInt(1, 4)
-		x0 := smallInt(1, 3)
-		y0 := smallInt(1, 3)
-		vx := a * x0
-		vy := b * y0
-		vSq := vx*vx + vy*vy
-		return generator.Problem{
-			Question: fmt.Sprintf("For the system \\(x' = %d x\\) and \\(y' = %d y\\) with initial conditions \\(x(0) = %d\\) and \\(y(0) = %d\\), what is the squared initial speed \\([x'(0)]^2 + [y'(0)]^2\\)?", a, b, x0, y0),
-			Answer:   fmt.Sprintf("%d", vSq),
-			Explanation: fmt.Sprintf(
-				"At \\(t = 0\\), the velocity components are \\(x'(0) = %d(%d) = %d\\) and \\(y'(0) = %d(%d) = %d\\). The squared initial speed is \\((%d)^2 + (%d)^2 = %d + %d = %d\\).",
-				a, x0, vx, b, y0, vy, vx, vy, vx*vx, vy*vy, vSq,
+				"Subtracting %d from the diagonal leaves \\(\\begin{pmatrix}0 & 1 \\\\ 0 & 0\\end{pmatrix}\\), whose null space is spanned by \\((1,0)\\) alone. One eigenvector for a double eigenvalue is why the second solution needs the \\(t e^{%d t}\\) term: solve \\((A - %d I)w = v\\) for the partner vector.",
+				l, l, l,
 			),
 		}
 
 	default:
-		// Phase portrait discriminant D = tau^2 - 4*Delta
-		a := smallInt(1, 4)
-		b := smallInt(1, 3)
-		c := smallInt(1, 3)
-		d := smallInt(1, 4)
-		tau := a + d
-		detA := a*d - b*c
-		disc := tau*tau - 4*detA
+		// A scalar forced equation: the equilibrium is the constant that removes
+		// the forcing, and the solution is that constant plus a decaying defect.
+		a := smallInt(2, 5)
+		q := smallInt(1, 6)
+		x0 := q + smallInt(1, 4)
 		return generator.Problem{
-			Question: fmt.Sprintf("For the planar linear system with coefficient matrix \\(A = \\begin{pmatrix} %d & %d \\\\ %d & %d \\end{pmatrix}\\), what is the discriminant \\(D = \\tau^2 - 4\\Delta\\) that classifies the phase portrait?", a, b, c, d),
-			Answer:   fmt.Sprintf("%d", disc),
+			Question: fmt.Sprintf("The forced equation \\(x' = %d x - %d\\) has the solution \\(x(t) = q + (x(0) - q)e^{%d t}\\), where \\(q\\) is the equilibrium, and \\(x(0) = %d\\). Enter \\(q\\).", a, a*q, a, x0),
+			Answer:   fmt.Sprintf("%d", q),
 			Explanation: fmt.Sprintf(
-				"The trace is \\(\\tau = %d + %d = %d\\) and determinant is \\(\\Delta = (%d)(%d) - (%d)(%d) = %d - %d = %d\\). The discriminant is \\(D = \\tau^2 - 4\\Delta = (%d)^2 - 4(%d) = %d - %d = %d\\).",
-				a, d, tau, a, d, b, c, a*d, b*c, detA, tau, detA, tau*tau, 4*detA, disc,
+				"At an equilibrium the derivative is zero, so \\(%d q - %d = 0\\) and \\(q = %d\\). Substituting the initial condition gives \\(x(t) = %d + (%d - %d)e^{%d t}\\), which satisfies \\(x(0) = %d\\) and approaches the equilibrium as \\(t\\) grows.",
+				a, a*q, q, q, x0, q, a, x0,
 			),
 		}
 	}

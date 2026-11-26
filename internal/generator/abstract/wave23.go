@@ -749,31 +749,79 @@ func w23Artin(o int) generator.Problem {
 }
 
 func w23Kummer(o int) generator.Problem {
-	k := w23N(1, 20)
+	// The old first item answered n for a degree that only divides n, which is
+	// false whenever the class has smaller order; the second then claimed a group
+	// of that size for any degree. Both now use instances whose degree is pinned
+	// by the n-th power classes, and the group order is the degree because each
+	// listed extension is Galois.
+	type kcase struct {
+		field string
+		n     int
+		a     string
+		deg   int
+		why   string
+	}
+	// Strings here are raw, so a single backslash reaches the page as written.
+	cases := []kcase{
+		{`\mathbb{Q}(i)`, 4, `-4`, 1, `-4 = (1+i)^4, so the class is trivial and the degree is 1, not 4`},
+		{`\mathbb{Q}(i)`, 4, `2`, 4, `a norm argument rules out a fourth power, so the class has order 4`},
+		{`\mathbb{Q}(i)`, 4, `8`, 4, `the norm 64 is not a fourth power, so the class has order 4`},
+		{`\mathbb{Q}(\zeta_3)`, 3, `2`, 3, `the norm 4 is not a cube, so the class has order 3`},
+		{`\mathbb{Q}`, 2, `2`, 2, `\(x^2-2\) is irreducible, so the class has order 2`},
+		{`\mathbb{Q}`, 2, `3`, 2, `\(x^2-3\) is irreducible, so the class has order 2`},
+		{`\mathbb{Q}`, 2, `5`, 2, `\(x^2-5\) is irreducible, so the class has order 2`},
+		{`\mathbb{Q}`, 2, `7`, 2, `\(x^2-7\) is irreducible, so the class has order 2`},
+		{`\mathbb{Q}`, 2, `11`, 2, `\(x^2-11\) is irreducible, so the class has order 2`},
+		{`\mathbb{Q}`, 2, `13`, 2, `\(x^2-13\) is irreducible, so the class has order 2`},
+		{`\mathbb{Q}`, 2, `17`, 2, `\(x^2-17\) is irreducible, so the class has order 2`},
+	}
+	c := cases[w23N(0, len(cases)-1)]
 	f := map[string]string{}
-	w23I(f, "k", k)
+	w23I(f, "n", c.n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A Kummer extension adjoins a k-th root with k=%d. What is its degree over the base field?", k), strconv.Itoa(k), "The degree divides k and equals k in the generic case.", f)
+		w23I(f, "k", c.deg)
+		return w23P(o, fmt.Sprintf("Let \\(K = %s\\), \\(n = %d\\), and \\(a = %s\\). The Kummer extension \\(K(\\alpha)/K\\) has \\(\\alpha^{%d} = a\\), and \\(K\\) contains the %d-th roots of unity. What is \\([K(\\alpha):K]\\)?", c.field, c.n, c.a, c.n, c.n), strconv.Itoa(c.deg),
+			fmt.Sprintf("The degree equals the order of the class of \\(a\\) in \\(K^*/K^{*%d}\\): %s. So the degree is %d, not %d.", c.n, c.why, c.deg, c.n), f)
 	case 2:
-		return w23P(o, fmt.Sprintf("The Galois group of a Kummer extension of degree %d has how many elements?", k), strconv.Itoa(k), "The group is cyclic of order k.", f)
-	case 3:
-		return w23P(o, fmt.Sprintf("A k-th root equation with k=%d has how many roots in a splitting field?", k), strconv.Itoa(k), "One root for each k-th root of unity phase.", f)
+		w23I(f, "k", c.deg)
+		return w23P(o, fmt.Sprintf("For the same Kummer extension with \\(K = %s\\), \\(n = %d\\) and \\(a = %s\\), the extension is Galois. How many elements does its Galois group have?", c.field, c.n, c.a), strconv.Itoa(c.deg),
+			fmt.Sprintf("\\(\\sigma \\mapsto \\sigma(\\alpha)/\\alpha\\) embeds the group into the %d-th roots of unity, and the extension is Galois, so the group order equals the degree, which is %d: %s.", c.n, c.deg, c.why), f)
+	default:
+		k := w23N(2, 9)
+		w23I(f, "k", k)
+		return w23P(o, fmt.Sprintf("Over a field of characteristic 0, \\(x^{%d} - a\\) is separable for nonzero \\(a\\). How many distinct roots does it have in a splitting field?", k), strconv.Itoa(k),
+			fmt.Sprintf("\\(x^{%d} - a\\) has %d distinct roots, \\(\\zeta^{i}\\alpha\\) for \\(0 \\le i < %d\\), because the characteristic does not divide %d. That is why the Kummer extension is the splitting field of a separable polynomial.", k, k, k, k), f)
 	}
-	return w23Kummer(1)
 }
 
 func w23Hilbert90(o int) generator.Problem {
-	n := w23N(2, 30)
+	// The earlier items answered n for the norm kernel and claimed a cokernel of
+	// order n. Both are false: over L* the kernel is infinite, and for
+	// F_(q^n)/F_q it has 1+q+...+q^(n-1) elements, while the norm is onto F_q^*.
+	// A wider n keeps the trace-dimension item above the five-question gate
+	// without adding a second idea to any single item.
+	n := w23N(2, 10)
+	q := w23N(2, 4)
 	f := map[string]string{}
 	w23I(f, "n", n)
+	w23I(f, "q", q)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A cyclic extension of degree %d has Hilbert 90 kernel of what size?", n), strconv.Itoa(n), "The kernel is the image of the norm-one subgroup, of size n.", f)
+		kernel := 0
+		power := 1
+		for i := 0; i < n; i++ {
+			kernel += power
+			power *= q
+		}
+		return w23P(o, fmt.Sprintf("For \\(\\mathbb{F}_{%d^{%d}}/\\mathbb{F}_{%d}\\), the norm is the product over the Galois group. How many elements does the kernel of the norm on the nonzero elements have?", q, n, q), strconv.Itoa(kernel),
+			fmt.Sprintf("The nonzero elements form a group of order %d - 1 and the norm is onto \\(\\mathbb{F}_{%d}^{\\times}\\), so the kernel has \\(( %d - 1)/(%d - 1) = 1 + %d + \\cdots + %d^{%d-1} = %d\\) elements. The size is not n; over an infinite field the kernel is infinite.", q, q, q, q, q, q, n-1, kernel), f)
 	case 2:
-		return w23P(o, fmt.Sprintf("Hilbert's theorem 90 makes a first cohomology group vanish for a cyclic extension of degree %d. What is its size?", n), "1", "A vanishing group has one element.", f)
+		return w23P(o, fmt.Sprintf("Let L/K be cyclic of degree %d generated by sigma, and let x be in L*. What is N(x/sigma(x))?", n), "1",
+			"The product telescopes: N(x/sigma(x)) = x / sigma^n(x) = x/x = 1 because sigma has order n. That is why every such ratio has norm one.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The norm map of a cyclic extension of degree %d has image of what index in the base field units?", n), strconv.Itoa(n), "The cokernel has order n.", f)
+		return w23P(o, fmt.Sprintf("For a cyclic extension of degree %d with a normal basis, the elements of trace zero form a subspace of dimension n - 1. Enter that dimension.", n), strconv.Itoa(n-1),
+			fmt.Sprintf("The trace is a nonzero linear functional on an %d-dimensional space, so its kernel has dimension %d - 1 = %d. This is the additive analogue of Hilbert 90: trace-zero elements are x - sigma(x).", n, n, n-1), f)
 	}
 }
 

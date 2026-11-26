@@ -3,27 +3,27 @@
     "label": "The backdoor path",
     "section": "The backdoor path",
     "subgoals": [
-      "Draw the path",
-      "Check the arrows",
-      "Identify the confounder"
+      "Draw the graph with edges C to T, C to Y and T to Y and mark the backdoor path",
+      "Block a chain and a fork by the middle node and block a collider by leaving it and its descendants alone",
+      "Explain why conditioning on a collider opens a path instead of closing it"
     ]
   },
   {
     "label": "Adjustment",
     "section": "Adjustment",
     "subgoals": [
-      "Choose a set",
-      "Block every path",
-      "Avoid descendants"
+      "State the two backdoor conditions and reject a set containing a descendant of the treatment",
+      "Write the adjustment formula as a weighted average of within-stratum comparisons",
+      "Compute the adjusted difference from the two-stratum table and compare it with the unadjusted wrong-sign difference"
     ]
   },
   {
     "label": "The bias",
     "section": "The bias",
     "subgoals": [
-      "Compare the difference",
-      "Add the bias",
-      "Balance the groups"
+      "Write the observed difference as the average treatment effect plus a selection term",
+      "Derive the product form beta times delta under a linear constant-effect outcome",
+      "Say exactly when the bias vanishes and why adjusting for a collider makes it worse"
     ]
   }
 ]

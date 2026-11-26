@@ -1,29 +1,32 @@
 [
   {
-    "label": "Introduction",
-    "section": "Introduction",
+    "label": "Partitions, upper sums and lower sums",
+    "section": "Partitions, upper sums and lower sums",
     "subgoals": [
-      "Contrast Riemann sums vs Darboux bounds",
-      "Preview U-L to 0 as the test",
-      "Flag Dirichlet as non-integrable"
+      "Write the Darboux sums from the supremum and infimum of the function on each subinterval",
+      "Prove that refining a partition cannot increase the upper sum or decrease the lower sum",
+      "Compute the gap 1/n for f(x)=x on [0,1] with the uniform partition and let n grow",
+      "Use the Dirichlet function to show that finer partitions need not close the gap"
     ]
   },
   {
-    "label": "Partitions, upper sums, lower sums",
-    "section": "Partitions, upper sums, lower sums",
+    "label": "The epsilon criterion",
+    "section": "The epsilon criterion",
     "subgoals": [
-      "Partition [a,b] and compute sup/inf per cell",
-      "Form upper U and lower L sums",
-      "Refine until U-L < eps"
+      "Define the upper and lower integrals and integrability as their equality",
+      "Prove that equality of the integrals gives a partition with gap below every epsilon",
+      "Prove the converse by showing a fixed positive difference survives every partition",
+      "Rewrite the gap as a sum of oscillations times subinterval widths"
     ]
   },
   {
-    "label": "The Darboux criterion",
-    "section": "The Darboux criterion",
+    "label": "Sufficient conditions and non-examples",
+    "section": "Sufficient conditions and non-examples",
     "subgoals": [
-      "Test U(P)-L(P) to 0 under refinement",
-      "Certify continuous functions integrable",
-      "Reject unbounded functions outright"
+      "Prove that a continuous function is integrable using uniform continuity",
+      "Prove that a monotone function has gap at most mesh times f(b) minus f(a)",
+      "Cover finitely many discontinuities by small intervals and bound the rest",
+      "Show that the Dirichlet function fails while Thomae's function integrates to zero"
     ]
   }
 ]

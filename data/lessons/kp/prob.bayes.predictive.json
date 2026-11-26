@@ -1,29 +1,29 @@
 [
   {
-    "label": "Posterior predictive",
-    "section": "Posterior predictive",
+    "label": "Definition and assumptions",
+    "section": "Definition and Assumptions",
     "subgoals": [
-      "Identify the data for posterior predictive",
-      "Apply the posterior predictive distributions relation",
-      "State the resulting integer for posterior predictive"
+      "Write the predictive as the integral of the sampling model against the posterior and name each factor",
+      "State exchangeability, conditional independence and correct model specification as the assumptions",
+      "Separate observation noise from parameter uncertainty in the total variance identity"
     ]
   },
   {
-    "label": "Mean",
-    "section": "Mean",
+    "label": "The Beta-Bernoulli model",
+    "section": "The Beta-Bernoulli model",
     "subgoals": [
-      "Identify the data for mean",
-      "Apply the posterior predictive distributions relation",
-      "State the resulting integer for mean"
+      "Derive (a+s)/(a+b+s+f) from the Beta integral after s successes and f failures",
+      "Compute the predictive probability of two successes as E[theta squared], not as the square of the one-step probability",
+      "Explain why the one-step predictive equals the posterior mean in this model but not in general"
     ]
   },
   {
-    "label": "Probability",
-    "section": "Probability",
+    "label": "Interpretation",
+    "section": "Interpretation",
     "subgoals": [
-      "Identify the data for probability",
-      "Apply the posterior predictive distributions relation",
-      "State the resulting integer for probability"
+      "Distinguish the posterior over the parameter from the predictive over the next observation",
+      "Check a predictive answer lies in the support of the observable",
+      "Explain why a narrow posterior still leaves a wide predictive when the sampling model is noisy"
     ]
   }
 ]

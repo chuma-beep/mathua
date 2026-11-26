@@ -2139,18 +2139,39 @@ func (g *littleOGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 type uniformContinuityGen struct{}
 
 func (g *uniformContinuityGen) Generate(ctx generator.GeneratorContext) generator.Problem {
-	type entry struct {
-		q, a, e string
+	// The table used to ignore the KP ordinal, so all three sections of the
+	// lesson were tested by the same five rows. Each ordinal now asks one of the
+	// lesson's questions with a drawn parameter, and the sqrt case is justified by
+	// the algebraic estimate rather than by compactness, which does not apply to
+	// an unbounded interval.
+	kp := ctx.KPOrdinal
+	if kp < 1 || kp > 3 {
+		kp = 1
 	}
-	table := []entry{
-		{"What is uniform continuity? (yes/no: delta depends only on epsilon)", "yes", "A function is uniformly continuous if for any ε>0, there exists δ>0 (depending only on ε, not on the point) such that |x-y|<δ implies |f(x)-f(y)|<ε for ALL x,y."},
-		{"Is f(x)=x² uniformly continuous on ℝ?", "no", "x² is not uniformly continuous on ℝ because the slope grows unbounded. However, it IS uniformly continuous on bounded intervals."},
-		{"Is f(x)=x uniformly continuous on ℝ?", "yes", "|x-y|<δ implies |f(x)-f(y)|=|x-y|<δ. Just take δ=ε. f(x)=x is uniformly continuous on ℝ."},
-		{"Is f(x)=√x uniformly continuous on [0,∞)?", "yes", "√x is continuous on [0,∞) and continuous functions on closed bounded intervals are uniformly continuous. The extension to [0,∞) works due to decreasing slope."},
-		{"What theorem guarantees uniform continuity on [a,b]?", "Heine-Cantor theorem", "The Heine-Cantor theorem states that a continuous function on a closed bounded interval [a,b] is uniformly continuous."},
+	switch kp {
+	case 1:
+		k := 2 + rand.Intn(8)
+		return generator.Problem{
+			Question:    fmt.Sprintf("Is f(x) = %d x uniformly continuous on ℝ? Enter yes or no.", k),
+			Answer:      "yes",
+			Explanation: fmt.Sprintf("Take δ = ε/%d. If |x - y| < δ then |f(x) - f(y)| = %d|x - y| < ε, and the same δ works at every point. A linear map fixes the ratio between the output and input tolerances.", k, k),
+		}
+	case 2:
+		k := 1 + rand.Intn(6)
+		return generator.Problem{
+			Question:    fmt.Sprintf("Is f(x) = %d x² uniformly continuous on ℝ? Enter yes or no.", k),
+			Answer:      "no",
+			Explanation: fmt.Sprintf("The points x_n = n and y_n = n + 1/n are within 1/n of each other, but f(x_n) - f(y_n) = %d(2 + 1/n²), which does not tend to zero. The slope grows without bound, so no single δ works at every point. By contrast √x on [0, ∞) is uniformly continuous: |√x - √y| ≤ √|x - y|, even though its derivative is unbounded at 0 and it is not Lipschitz.", k),
+		}
+	default:
+		a := 1 + rand.Intn(6)
+		b := a + 1 + rand.Intn(6)
+		return generator.Problem{
+			Question:    fmt.Sprintf("A continuous f on the closed interval [%d, %d] is uniformly continuous there. Which theorem supplies this? Enter its name.", a, b),
+			Answer:      "Heine-Cantor theorem",
+			Explanation: fmt.Sprintf("On the compact interval [%d, %d] every continuous function is uniformly continuous: the open-cover or bisection proof uses compactness to extract a single δ. Continuity alone on a non-compact set does not give the conclusion, as x² on ℝ shows.", a, b),
+		}
 	}
-	e := table[rand.Intn(len(table))]
-	return generator.Problem{Question: e.q, Answer: e.a, Explanation: e.e}
 }
 
 type weierstrassLimitGen struct{}

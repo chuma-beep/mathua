@@ -504,24 +504,56 @@ func w6DP(kp int) generator.Problem {
 	target := w6DR(5, 12)
 	f := map[string]string{"coins": w6DJoin(coins)}
 	w6DI(f, "target", target)
+	optimal := w6MinCoins(coins, target)
 	switch kp {
 	case 1:
 		t := w6DR(1, target)
 		w6DI(f, "t", t)
 		ans := w6MinCoins(coins, t)
-		noun := "coins"
-		if ans == 1 {
-			noun = "coin"
-		}
 		return w6D(kp, fmt.Sprintf("With unlimited coins of denominations %s, let dp[t] be the minimum number of coins needed to make t. What is dp[%d]?", w6DJoin(coins), t), strconv.Itoa(ans),
-			fmt.Sprintf("Build dp from 1 to %d. The minimum for %d is %d %s.", t, t, ans, noun), f)
+			fmt.Sprintf("The state is the amount left. With \\(dp[0] = 0\\) and \\(dp[t] = 1 + \\min_{c \\le t} dp[t-c]\\), filling t = 1 up to %d gives dp[%d] = %d. Optimal substructure is what makes the smaller states reusable, and the amount order is what makes them already computed.", t, t, ans), f)
 	case 2:
-		ans := w6MinCoins(coins, target)
-		return w6D(kp, fmt.Sprintf("With unlimited coins of denominations %s, what is the minimum number of coins needed to make %d?", w6DJoin(coins), target), strconv.Itoa(ans),
-			fmt.Sprintf("The dynamic program for the minimum coin count gives %d coins for %d.", ans, target), f)
+		// The user requires at least one deterministic greedy failure in the
+		// dynamic-programming practice. Every case below is an instance where the
+		// largest-coin-first strategy uses strictly more coins than the recurrence.
+		type failcase struct {
+			coins  []int
+			target int
+		}
+		failures := []failcase{
+			{[]int{1, 3, 4}, 6},
+			{[]int{1, 3, 4}, 10},
+			{[]int{1, 3, 4}, 14},
+			{[]int{1, 3, 4}, 18},
+			{[]int{1, 4, 5}, 8},
+			{[]int{1, 4, 5}, 12},
+			{[]int{1, 4, 5}, 13},
+			{[]int{1, 4, 5}, 22},
+		}
+		c := failures[rand.Intn(len(failures))]
+		coins = c.coins
+		target = c.target
+		f = map[string]string{"coins": w6DJoin(coins)}
+		w6DI(f, "target", target)
+		optimal = w6MinCoins(coins, target)
+		greedy := 0
+		remaining := target
+		for remaining > 0 {
+			for i := len(coins) - 1; i >= 0; i-- {
+				if coins[i] <= remaining {
+					remaining -= coins[i]
+					greedy++
+					break
+				}
+			}
+		}
+		w6DI(f, "greedy", greedy)
+		return w6D(kp, fmt.Sprintf("With unlimited coins of denominations %s, what is the minimum number of coins needed to make %d?", w6DJoin(coins), target), strconv.Itoa(optimal),
+			fmt.Sprintf("The recurrence \\(dp[t] = 1 + \\min_{c \\le t} dp[t-c]\\) gives %d coins for %d. A greedy strategy taking the largest coin that fits uses %d, so this instance separates greedy from the optimum.", optimal, target, greedy), f)
+
 	default:
 		ans := w6CountWays(coins, target)
 		return w6D(kp, fmt.Sprintf("With unlimited coins of denominations %s, how many ways are there to make %d? The order of the coins does not matter.", w6DJoin(coins), target), strconv.Itoa(ans),
-			fmt.Sprintf("Use the unbounded-coin recurrence and treat each denomination in turn. The count is %d.", ans), f)
+			fmt.Sprintf("With \\(w[0] = 1\\) and, for each denomination c in turn, \\(w[t] += w[t-c]\\), the count for %d is %d. The coin loop must be outside the amount loop: swapping them counts ordered sequences, not sets of coins, because each order reaches the same total by a different path.", target, ans), f)
 	}
 }

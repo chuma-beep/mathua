@@ -1,26 +1,30 @@
 [
   {
-    "label": "Roots of Every Polynomial",
-    "section": "Roots of Every Polynomial",
+    "label": "Definition and first examples",
+    "section": "Definition and first examples",
     "subgoals": [
-      "An algebraic closure contains a root of every nonconstant polynomial over the base field.",
-      "It is algebraically closed and contains no proper algebraically closed subfield over the base."
+      "Define algebraically closed, algebraic extension and algebraic closure, and write the closure as F-bar",
+      "Explain why C is an algebraic closure of R while C is not algebraic over Q",
+      "Use F(t) to show that containing roots of polynomials over the base is weaker than being algebraically closed",
+      "Prove that no proper intermediate field of an algebraic closure is algebraically closed"
     ]
   },
   {
-    "label": "Existence and Uniqueness",
-    "section": "Existence and Uniqueness",
+    "label": "Existence and uniqueness",
+    "section": "Existence and uniqueness",
     "subgoals": [
-      "Every field has an algebraic closure, and any two are isomorphic over the base field.",
-      "The proof uses Zorn's lemma to assemble a maximal algebraic extension."
+      "Build an extension containing a root of every polynomial over F using a maximal ideal",
+      "Iterate the construction into a chain, take the union, and pass to the elements algebraic over F",
+      "Show the resulting field is algebraically closed, and explain uniqueness up to F-isomorphism"
     ]
   },
   {
-    "label": "Finite Subfields",
-    "section": "Finite Subfields",
+    "label": "Finite fields and the closure of F_2",
+    "section": "Finite fields and the closure of F_2",
     "subgoals": [
-      "The algebraic closure of a finite field is infinite.",
-      "Its finite subfields correspond to degrees that divide one another."
+      "Identify F_{2^n} with the roots of x^{2^n} - x and state its degree over F_2",
+      "Prove that F_{2^m} lies in F_{2^n} exactly when m divides n",
+      "Place F_4 and F_8 inside F_64 and decide which lies in F_16"
     ]
   }
 ]

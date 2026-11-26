@@ -1,17 +1,79 @@
 # Logarithmic barrier method
 
-A barrier method keeps the iterates strictly inside the feasible region by adding a logarithmic term that grows without bound at the boundary. Decreasing the barrier parameter traces a path of interior minimizers toward the constrained optimum. The method is naturally suited to inequalities and produces strictly feasible iterates throughout.
+A barrier method turns a constrained problem into a sequence of unconstrained ones. Each unconstrained problem is finite only strictly inside the feasible region, so the iterates never touch the boundary, and the sequence of minimisers approaches the constrained optimum as the barrier weakens. The method needs more than a boundary repulsion to be correct: the constraint signs must be fixed, a strictly feasible point must exist and the barrier parameter must go to zero.
 
-## Evaluating a barrier
+## The barrier objective
 
-Add minus the barrier parameter times the logarithm of each slack to the objective. The term is finite inside the region and tends to infinity at the boundary, so a minimizer cannot approach the boundary too closely. The barrier parameter controls how strong that repulsion is.
+Write the problem with inequality constraints in the form
 
-## Taking a barrier step
+\[
+\min f(x) \quad \text{subject to} \quad g_i(x) \le 0,\ i = 1,\dots,m .
+\]
 
-For a fixed parameter, minimize the barrier objective from a strictly interior point. The result is the next point on the central path. Reducing the parameter and repeating moves the path toward the boundary and toward the constrained optimum.
+For this sign convention the slack of constraint \(i\) is \(-g_i(x)\), which is positive exactly at strictly feasible points. The logarithmic barrier objective is
 
-## Testing the central path
+\[
+\varphi_\mu(x) = f(x) - \mu \sum_{i=1}^{m} \log\big(-g_i(x)\big), \qquad \mu > 0,
+\]
 
-The central path is the set of minimizers as the parameter varies. A point is on it when the gradient of the barrier objective vanishes. The duality gap at a barrier point is bounded by the parameter times the number of inequalities, which gives a computable stopping rule.
+with domain \(\{x : g_i(x) < 0 \text{ for all } i\}\). The sign is part of the definition. With constraints written as \(g_i(x) \ge 0\) the slack is \(g_i\) and the term is \(-\mu \sum \log g_i\); writing \(-g_i\) under a \(g_i \ge 0\) convention flips the feasible set and silently makes the barrier finite where the constraint is violated.
 
-Barriers replace a hard boundary with a smooth repulsion. They are the interior-point idea, and the parameter schedule is what connects the interior to the solution.
+The logarithmic term tends to \(+\infty\) as any slack tends to zero, so a minimiser of \(\varphi_\mu\) cannot approach the boundary too closely at fixed \(\mu\). Two points matter here. The barrier is finite only at strictly feasible points, so the domain is the open feasible region, not its closure. And the repulsion is relative to \(\mu\): a large \(\mu\) keeps the iterate well inside, a small \(\mu\) allows it close to the boundary while still keeping it interior.
+
+## The central path
+
+For each \(\mu > 0\), let \(x_\mu\) minimise \(\varphi_\mu\). The set \(\{x_\mu : \mu > 0\}\) is the central path. It is characterised by the stationarity condition
+
+\[
+\nabla f(x_\mu) + \mu \sum_{i=1}^{m} \frac{\nabla g_i(x_\mu)}{-g_i(x_\mu)} = 0 .
+\]
+
+Decreasing \(\mu\) and re-minimising, starting from the previous \(x_\mu\), traces the path toward the boundary and toward the constrained solution. The warm start is why the method is practical: each new subproblem begins near its own solution.
+
+**Example.** Minimise \(x\) subject to \(x \ge 1\), that is \(g(x) = 1 - x \le 0\). The barrier objective is
+
+\[
+\varphi_\mu(x) = x - \mu \log(x-1), \qquad x > 1 ,
+\]
+
+and \(\varphi_\mu'(x) = 1 - \mu/(x-1)\). Setting this to zero gives \(x - 1 = \mu\), so
+
+\[
+x_\mu = 1 + \mu .
+\]
+
+The path is the ray starting at \(2\) for \(\mu = 1\) and moving to \(1\) as \(\mu \to 0\). The objective value at the barrier point is \(1 + \mu\), while the constrained minimum is \(1\), so the objective gap equals \(\mu\) exactly. This is the gap bound in its smallest possible instance.
+
+## Strict feasibility and the gap bound
+
+**The assumption.** A point \(\bar x\) with \(g_i(\bar x) < 0\) for every \(i\) is strictly feasible, and its existence is Slater's condition. Without such a point the barrier domain is empty and no subproblem has a solution. Strict feasibility is also what makes the duality argument below work without extra constraint qualifications. For affine constraints the condition weakens to feasibility, but for nonlinear constraints it cannot be dropped: two constraints that touch only at a single point have a nonempty feasible set and an empty barrier domain.
+
+**The derivation.** At \(x_\mu\), define \(\lambda_i = \mu / (-g_i(x_\mu)) > 0\). The stationarity condition becomes
+
+\[
+\nabla f(x_\mu) - \sum_{i=1}^{m} \lambda_i \nabla g_i(x_\mu) = 0 ,
+\]
+
+which is the KKT stationarity condition for the original problem, with nonnegative multipliers. Complementary slackness holds in the scaled form
+
+\[
+\lambda_i \big(-g_i(x_\mu)\big) = \mu \quad \text{for each } i .
+\]
+
+The Lagrange dual function at these multipliers satisfies
+
+\[
+d(\lambda) = \min_x \Big( f(x) + \sum_i \lambda_i g_i(x) \Big) \le f(x_\mu) + \sum_i \lambda_i g_i(x_\mu) = f(x_\mu) - \sum_i \lambda_i \big(-g_i(x_\mu)\big) = f(x_\mu) - m\mu .
+\]
+
+Since the optimal value \(f^\star\) is at most \(d(\lambda)\), this gives
+
+\[
+f(x_\mu) - f^\star \le m\mu .
+\]
+
+The bound is what makes the stopping rule meaningful: to guarantee an objective error below a tolerance, choose \(\mu\) below tolerance divided by the number of inequalities. It does not bound the distance to an optimal point, and it does not bound constraint violation in a form that is independent of the problem.
+
+**When the method applies.** The standard guarantee needs \(f\) and the \(g_i\) convex and twice differentiable, a strictly feasible starting point and an attained minimiser of each barrier subproblem. Convexity is what makes each subproblem's local minimiser global and what makes the dual bound an optimality certificate. If the objective is unbounded below on the feasible set, the barrier objectives are unbounded too and the path does not exist. As \(\mu\) becomes very small the Hessian of the barrier becomes badly conditioned near active constraints, so the last iterations are the most delicate numerically; that is a conditioning fact, not a failure of the theory.
+
+A practical method therefore alternates two guarantees. The barrier keeps every iterate strictly feasible, so intermediate answers are at least admissible. The gap bound converts the current parameter into a certificate on objective accuracy. Neither statement says the iterates are close to the solution in norm, and neither survives dropping strict feasibility.

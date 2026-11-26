@@ -1,152 +1,124 @@
-# Riemann Integrability Criteria
+# Riemann integrability criteria
 
+The Riemann integral is built from two approximations: rectangles that sit above the graph and rectangles that sit below it. A bounded function is integrable exactly when those two approximations can be made arbitrarily close, and the criteria below decide when that happens without computing either one explicitly.
 
-## Introduction
+## Partitions, upper sums and lower sums
 
-The Riemann integral is built to measure the net area under a bounded function on a closed interval by approximating it with rectangles. The subtle point is not computing the integral once it exists, but deciding when the limiting process is well-defined. This page collects the most useful criteria for Riemann integrability, in a form that is easy to apply when you meet a function that is not obviously continuous. 
-
-> If you want the definition and basic properties of the definite integral first, see: Definite Integrals.
-
-## Partitions, upper sums, lower sums
-
-Let \( f:[a,b]\to\mathbb{R} \) be bounded. A partition \( P \) of \( [a,b] \) is a finite collection of points
-
-\[P=\{x_0,x_1,\dots,x_n\}\]
-\[a=x_0<x_1<\cdots<x_n=b\]
-
-On each subinterval \( [x_{i-1},x_i] \) we record how high and how low the function can reach. Since \( f \) is bounded, both quantities are well defined:
-
-\[M_i=\sup_{x\in[x_{i-1},x_i]} f(x)\]
-\[m_i=\inf_{x\in[x_{i-1},x_i]} f(x)\]
-
-+ \( M_i \) is the least upper bound of \( f \) on that subinterval (the smallest value that is still at least as large as every value \( f \) takes there). 
-+ \( m_i \) is the greatest lower bound (the largest value that is still no greater than any value \( f \) takes there). 
-
-![Img. 1](svg/riemann-integrability-criteria-1.svg)
-
-The diagram above shows the lower sum: each rectangle is built using the infimum of \( f \) on its subinterval, so every rectangle fits entirely below the curve. No part of any rectangle sticks out above it. The diagram below shows the upper sum: here each rectangle uses the supremum, so the rectangles overshoot the curve and cover more area than is actually there. The true area under the curve lies somewhere between the two.
-
-![Img. 2](svg/riemann-integrability-criteria-2.svg)
-
-As the partition gets finer and the subintervals shrink, the rectangles in both sums become thinner and more numerous, and the two approximations are forced closer and closer together.
-
-
-When \( f \) is continuous, these coincide with the actual maximum and minimum on the subinterval. For a general bounded function, sup and inf are used because a maximum or minimum may not be attained. Using \( M_i \) and \( m_i \), we define the Darboux upper and lower sums:
-
-\[U(f,P)=\sum_{i=1}^n M_i(x_i-x_{i-1})\]
-\[L(f,P)=\sum_{i=1}^n m_i(x_i-x_{i-1})\]
-
-Two facts keep the whole construction coherent. First, making a partition finer, adding points to it, can only push upper sums down and lower sums up. Second, no matter which partition you choose, the lower sum never exceeds the upper sum:
-
+Let \(f : [a, b] \to \mathbb{R}\) be bounded. A **partition** of \([a, b]\) is a finite set
 \[
-L(f,P) \leq U(f,P)
+P = \{a = x_0 < x_1 < \cdots < x_n = b\}.
+\]
+Write \(\Delta x_i = x_i - x_{i-1}\) and
+\[
+M_i = \sup_{[x_{i-1}, x_i]} f, \qquad m_i = \inf_{[x_{i-1}, x_i]} f.
+\]
+The **upper and lower Darboux sums** are
+\[
+U(f, P) = \sum_{i=1}^{n} M_i \Delta x_i, \qquad L(f, P) = \sum_{i=1}^{n} m_i \Delta x_i.
+\]
+Because \(m_i \le M_i\), every partition satisfies \(L(f, P) \le U(f, P)\). The **mesh** of \(P\) is \(\|P\| = \max_i \Delta x_i\).
+
+Boundedness is part of the hypothesis. An unbounded function has \(M_i = \infty\) or \(m_i = -\infty\) on some interval, so neither sum is a real number; the Riemann integral is defined only for bounded functions.
+
+**Lemma.** If \(Q\) refines \(P\), meaning \(P \subseteq Q\), then
+\[
+L(f, P) \le L(f, Q) \le U(f, Q) \le U(f, P).
 \]
 
-Together, these mean that as partitions get finer, the upper and lower sums are squeezed toward each other. When they meet at a common limit, the function is integrable and that limit is the integral.
-
-## The Darboux criterion
-
-Before stating the criterion, it helps to fix two numbers that summarize all possible upper and lower sums at once. Define the upper and lower integrals as:
-
-\[U(f)=\inf_{P} U(f,P)\]
-\[L(f)=\sup_{P} L(f,P)\]
-
-where the infimum and supremum range over all partitions \( P \) of \( [a,b] \). In plain terms: 
-
-+ \( U(f) \) is the smallest value the upper sums can be pushed down to, by choosing finer and finer partitions. 
-+ \( L(f) \) is the largest value the lower sums can be pushed up to. 
-
-One can show that \( L(f) \leq U(f) \) always holds, regardless of the function.
-
-
-A bounded function \( f \) is Riemann integrable on \( [a,b] \) if and only if these two numbers coincide:
-
+*Proof.* It is enough to add one point \(c \in (x_{i-1}, x_i)\), because a refinement is a finite sequence of such additions. On the split interval,
 \[
-U(f) = L(f)
+\sup_{[x_{i-1}, c]} f \cdot (c - x_{i-1}) + \sup_{[c, x_i]} f \cdot (x_i - c) \le M_i (c - x_{i-1}) + M_i (x_i - c) = M_i \Delta x_i,
+\]
+and similarly
+\[
+\inf_{[x_{i-1}, c]} f \cdot (c - x_{i-1}) + \inf_{[c, x_i]} f \cdot (x_i - c) \ge m_i \Delta x_i.
+\]
+The other intervals are unchanged, so the upper sum cannot increase and the lower sum cannot decrease. Repeating the argument for each added point proves the lemma. \(\square\)
+
+The **upper and lower integrals** are
+\[
+\overline{\int_a^b} f = \inf_P U(f, P), \qquad \underline{\int_a^b} f = \sup_P L(f, P),
+\]
+where the infimum and supremum run over all partitions. The lemma shows that refining only improves each side: upper sums move down and lower sums move up.
+
+**Example.** For \(f(x) = x\) on \([0, 1]\) with the uniform partition \(P_n\) into \(n\) equal pieces, \(M_i = i/n\) and \(m_i = (i-1)/n\). Hence
+\[
+U(f, P_n) = \sum_{i=1}^{n} \frac{i}{n} \cdot \frac{1}{n} = \frac{n+1}{2n}, \qquad
+L(f, P_n) = \sum_{i=1}^{n} \frac{i-1}{n} \cdot \frac{1}{n} = \frac{n-1}{2n},
+\]
+so
+\[
+U(f, P_n) - L(f, P_n) = \frac{1}{n}.
+\]
+The gap tends to \(0\) as \(n \to \infty\), and both sums tend to \(1/2\), which is the integral.
+
+**Counterexample.** Let \(f\) be the Dirichlet function, equal to \(1\) on the rationals and \(0\) on the irrationals. Every interval of positive length contains both a rational and an irrational, so \(M_i = 1\) and \(m_i = 0\) for every \(i\), and
+\[
+U(f, P) - L(f, P) = \sum_i (1 - 0)\Delta x_i = b - a
+\]
+for every partition \(P\), however fine. Refining does not bring the two sums closer. The monotone improvement of each side is real, but it does not by itself force the gap to zero; the gap can stay at its maximum for every partition.
+
+This is the reason the phrase "as the partition gets finer the two approximations are squeezed together" cannot be used as a definition or a proof. It is true for continuous functions and for monotone functions, and it is false for bounded functions in general.
+
+## The epsilon criterion
+
+A bounded function \(f\) on \([a, b]\) is **Riemann integrable** when the upper and lower integrals coincide:
+\[
+\overline{\int_a^b} f = \underline{\int_a^b} f.
+\]
+The common value is the integral \(\int_a^b f\).
+
+**Theorem (epsilon criterion).** A bounded function \(f\) on \([a, b]\) is Riemann integrable if and only if, for every \(\varepsilon > 0\), there is a partition \(P\) with
+\[
+U(f, P) - L(f, P) < \varepsilon.
 \]
 
-In that case, their common value is the integral:
-
+*Proof.* Suppose first that \(f\) is integrable, with common value \(I\). By the definition of the upper and lower integrals, choose partitions \(P_1\) and \(P_2\) with
 \[
-\int_a^b f(x)\\,dx = U(f) = L(f)
+U(f, P_1) < I + \frac{\varepsilon}{2}, \qquad L(f, P_2) > I - \frac{\varepsilon}{2}.
 \]
-
-This is clean as a definition, but in practice it is hard to compute \( U(f) \) and \( L(f) \) directly. The following equivalent formulation is far more useful when you actually want to prove integrability: a bounded function \( f \) is Riemann integrable on \( [a,b] \) if and only if for every \( \varepsilon > 0 \) there exists a partition \( P \) such that
-
+Let \(P\) be a common refinement of \(P_1\) and \(P_2\), which exists by taking the union of the two sets of points. The refinement lemma gives
 \[
-U(f,P) - L(f,P) < \varepsilon
+U(f, P) \le U(f, P_1) < I + \frac{\varepsilon}{2}, \qquad L(f, P) \ge L(f, P_2) > I - \frac{\varepsilon}{2},
 \]
+so \(U(f, P) - L(f, P) < \varepsilon\).
 
-![Img. 3](svg/riemann-integrability-criteria-3.svg)
-
-The difference becomes clear looking at the two diagrams. With a coarse partition, each rectangle is wide enough to leave a noticeable gap between the upper and lower bounds. Narrowing the subintervals forces both sums to track the curve more closely, and the space between them shrinks accordingly.
-
-![Img. 4](svg/riemann-integrability-criteria-4.svg)
-
-In other words, you can always find a partition that forces the upper and lower sums as close together as you like. This is the criterion to reach for when you want to prove integrability by squeezing the two sums toward each other.
-
-
-On each subinterval \( [x_{i-1},x_i] \), the difference \( M_i - m_i \) represents the range of values taken by \( f \) on that portion of the interval, that is, its oscillation over that segment. A straightforward computation then shows that:
-
+Conversely, suppose that for every \(\varepsilon > 0\) there is a partition with the gap below \(\varepsilon\). For that partition,
 \[
-U(f,P) - L(f,P) = \sum_{i=1}^n (M_i - m_i)(x_i - x_{i-1})
+0 \le \overline{\int_a^b} f - \underline{\int_a^b} f \le U(f, P) - L(f, P) < \varepsilon.
 \]
+The left-hand difference is a fixed non-negative number, independent of \(\varepsilon\). A non-negative number smaller than every positive number is zero, so the upper and lower integrals coincide and \(f\) is integrable. \(\square\)
 
-This is the central idea. A function is integrable if we can divide the interval into sufficiently small pieces so that the variation of the function on each piece contributes only a negligible error to the total sum. If, on the contrary, the function keeps oscillating in an uncontrollable way on every subinterval, no matter how fine the partition, then this condition cannot be met, and the function fails to be integrable in the Riemann sense.
+The oscillation of \(f\) on an interval is \(\omega_i = M_i - m_i\), and the gap is \(\sum_i \omega_i \Delta x_i\). The criterion therefore says that integrability is the possibility of making a weighted sum of oscillations small by choosing the partition, not the possibility of making the partition fine.
 
-> Once a function is known to be Riemann integrable, the Fundamental Theorem of Calculus provides the main tool for evaluating it.
+## Sufficient conditions and non-examples
 
-## Common sufficient conditions
+**Theorem.** If \(f\) is continuous on \([a, b]\), then \(f\) is Riemann integrable.
 
-The Darboux criterion is the foundation, but in practice most functions you encounter fall into one of three categories that guarantee integrability without any direct computation of sums. A function \( f \) on \( [a,b] \) is Riemann integrable if it satisfies any one of the following conditions.
-
-+ If \( f \) is continuous on \( [a,b] \), integrability follows from uniform continuity: on a closed bounded interval, continuity forces the oscillation \( M_i - m_i \) to be uniformly small on every sufficiently short subinterval, which is exactly what the Darboux criterion requires.
-
-+ If \( f \) is monotone on \( [a,b] \), the oscillation on each subinterval reduces to a difference of endpoint values. These differences telescope when summed across the partition, and the total \( U(f,P) - L(f,P) \) can be made small simply by taking the mesh fine enough.
-
-+ If \( f \) is bounded and has only finitely many discontinuities, each can be enclosed in a subinterval of arbitrarily small length, while the function remains continuous and well-behaved everywhere else.
-
-> These three conditions are independent: a function can be monotone without being continuous, and can have finitely many discontinuities without being monotone. What they share is that none of them allows discontinuities to accumulate densely, and that is the key.
-
-
-## The discontinuity-set criterion
-
-A bounded function \( f:[a,b]\to\mathbb{R} \) is Riemann integrable if and only if its set of discontinuities has Lebesgue measure zero. A set \( D \subset [a,b] \) has measure zero if for every \( \varepsilon > 0 \) you can cover \( D \) with a countable collection of intervals whose total length is less than \( \varepsilon \). The discontinuities can be hidden inside intervals that, taken together, occupy as little of the real line as you want. Two examples show what this means in practice.
-
-> Lebesgue measure is the standard way of assigning length to subsets of the real line. For an interval \( [c,d] \) it equals \( d - c \). A set has measure zero if it can be covered by intervals of arbitrarily small total length, it occupies no space on the line in any meaningful sense. Finite and countable sets, such as the rationals, all have measure zero.
-
-
-Dirichlet's function is defined as:
-
+*Proof.* A continuous function on a closed bounded interval is uniformly continuous. Given \(\varepsilon > 0\), choose \(\delta > 0\) such that \(|f(x) - f(y)| < \varepsilon/(b - a)\) whenever \(|x - y| < \delta\). Take any partition with mesh below \(\delta\). On each interval, \(M_i - m_i \le \varepsilon/(b-a)\), so
 \[
-f(x) =
-\begin{cases}
-1 & x \in \mathbb{Q} \\\\[6pt]
-0 & x \notin \mathbb{Q}
-\end{cases}
+U(f, P) - L(f, P) = \sum_i (M_i - m_i)\Delta x_i \le \frac{\varepsilon}{b-a}\sum_i \Delta x_i = \varepsilon.
 \]
+The epsilon criterion applies. \(\square\)
 
-It is discontinuous at every point of \( [a,b] \), so its discontinuity set is the entire interval, which does not have measure zero. It is not Riemann integrable. Every subinterval contains both rationals and irrationals, so every \( M_i = 1 \) and every \( m_i = 0 \), which gives \( U(f,P) - L(f,P) = b - a \) for every partition \( P \), regardless of how fine it is.
+**Theorem.** If \(f\) is monotone on \([a, b]\), then \(f\) is Riemann integrable.
 
-
-Thomae's function is defined as
-
+*Proof.* Suppose \(f\) is increasing. On \([x_{i-1}, x_i]\), the supremum is \(f(x_i)\) and the infimum is \(f(x_{i-1})\), so
 \[
-t(x) =
-\begin{cases}
-0 & x \notin \mathbb{Q} \\\\
-\dfrac{1}{q} & x = \dfrac{p}{q} \text{ in lowest terms}
-\end{cases}
+U(f, P) - L(f, P) = \sum_i \bigl(f(x_i) - f(x_{i-1})\bigr)\Delta x_i \le \|P\| \sum_i \bigl(f(x_i) - f(x_{i-1})\bigr) = \|P\|\bigl(f(b) - f(a)\bigr),
 \]
+because the sum telescopes. Given \(\varepsilon > 0\), choose a partition with mesh below \(\varepsilon/(f(b) - f(a))\) when \(f(b) > f(a)\); a constant function is trivially integrable. The epsilon criterion applies, and the decreasing case is the same with the signs reversed. \(\square\)
 
-It is discontinuous exactly at the rationals and continuous at every irrational. The rationals in \( [a,b] \) form a countable set, and every countable set has measure zero. So Thomae's function is Riemann integrable and its integral over any interval is zero, despite being discontinuous at infinitely many points.
+The bound is worth reading: the gap is at most the mesh times the total variation \(f(b) - f(a)\). For \(f(x) = x\) on \([0,1]\), the total variation is \(1\) and the gap is \(1/n\), which matches the computation above.
 
-## Recognising Riemann integrability
+**Theorem.** If \(f\) is bounded and has finitely many discontinuities in \([a, b]\), then \(f\) is Riemann integrable.
 
-When you encounter a bounded function \( f \) on \( [a,b] \) and need to decide whether it is Riemann integrable, the following sequence of checks usually settles the question quickly.
+*Sketch.* Let \(|f| \le M\). Given \(\varepsilon > 0\), cover the finitely many discontinuities by finitely many open intervals whose total length is below \(\varepsilon/(4M)\). On the complement, a finite union of closed intervals, \(f\) is uniformly continuous, so a sufficiently fine partition there has oscillation sum below \(\varepsilon/2\). Adding the boundary points of the cover produces a partition of \([a, b]\) whose total gap is below \(\varepsilon\). \(\square\)
 
-+ If \( f \) is continuous on \( [a,b] \), then it is integrable.
-+ If \( f \) is monotone on \( [a,b] \), then it is integrable.
-+ If \( f \) has only finitely many discontinuities, then it is integrable.
-+ If the discontinuities of \( f \) form a set of measure zero, then it is integrable.
-+ If \( f \) is discontinuous on a set that cannot be made small, show that \( U(f,P) - L(f,P) \) stays bounded away from zero for every partition \( P \). Then \( f \) is not Riemann integrable.
+**Example (Thomae's function).** Define \(f(x) = 1/q\) when \(x = p/q\) is rational in lowest terms with \(q \ge 1\), and \(f(x) = 0\) when \(x\) is irrational. This function is discontinuous at every rational and continuous at every irrational, so its discontinuity set is infinite, yet it is integrable with integral \(0\). For a given \(\varepsilon > 0\) there are only finitely many rationals with denominator \(q \le 1/\varepsilon\) in \([0,1]\); cover them by finitely many intervals of total length below \(\varepsilon\). On the rest of the interval, \(f < \varepsilon\), so the upper sum is at most \(\varepsilon + \varepsilon\). Hence the gap can be made small.
+
+**Theorem (Lebesgue criterion).** A bounded function \(f\) on \([a, b]\) is Riemann integrable if and only if its set of discontinuities has Lebesgue measure zero.
+
+The criterion explains both examples: the Dirichlet function is discontinuous everywhere, and \([a,b]\) does not have measure zero; Thomae's function is discontinuous on the countable set of rationals, which does have measure zero. The proof of the general criterion needs the language of measure theory, in particular the structure of open covers and the oscillation sets \(\{x : \omega_f(x) \ge 1/n\}\). The epsilon criterion proved above is the part that can be used without that language, and it is enough to prove integrability for continuous, monotone and finitely discontinuous functions.
+
+The next concept, the fundamental theorem of calculus, shows that for a continuous integrand the integral can be differentiated back to the integrand. That theorem is a statement about the integral as a function of its upper limit; the criteria here decide when the integral exists at all.

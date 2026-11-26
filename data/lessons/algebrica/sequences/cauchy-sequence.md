@@ -1,88 +1,99 @@
-> Content sourced from [Algebrica](https://algebrica.org/cauchy-sequence/), CC BY-NC 4.0
+# Cauchy sequences
+
+> Adapted from [Algebrica](https://algebrica.org/cauchy-sequence/), CC BY-NC 4.0. The completeness hypothesis and the rational counterexample are added here, because the original page presents "Cauchy if and only if convergent" as a definition.
+
+A convergent sequence is one whose terms approach a named limit. The Cauchy condition asks for less and for something different: it asks that the terms eventually cluster together, without naming any point they cluster around. In the real line the two ideas agree, but that agreement is a theorem about the line, not a definition, and it fails in other spaces.
 
 ## What is a Cauchy sequence
 
-A **Cauchy sequence** is a special type of [sequence](<../sequences>) where, as you move further along, the terms get closer and closer to each other. It doesn’t matter what the [limit](<../limits>) is or even if you know it: what matters is that the difference between the terms becomes smaller and smaller. This idea is important because it helps us understand whether a sequence is behaving in a stable way, even before knowing exactly what it’s approaching. In formal terms:
+Let \((x_n)\) be a sequence in a metric space \((X,d)\). It is **Cauchy** when
 
+\[
+\forall \varepsilon>0\ \exists N\ \forall m,n\ge N:\quad d(x_m,x_n)<\varepsilon .
+\]
 
-Let \( {a_n} \) be a sequence. Then \( {a_n} \) is a Cauchy sequence if and only if it is convergent. In other words, the following condition holds:
+Equivalently, the diameter of every tail \(\{x_n : n\ge N\}\) tends to zero. No limit appears in the definition, and no point outside the sequence is mentioned, so the condition can be tested from the terms alone.
 
-\[\forall \varepsilon > 0 \quad \exists \nu \in \mathbb{N} : \quad |a_n - a_m| < \varepsilon \quad \forall n, m > \nu \]
+::: example
+For \(x_n = 1/n\) in \(\mathbb{R}\), take \(N > 2/\varepsilon\). If \(m,n\ge N\), then
 
-##### This criterion also applies to [series](<../series>) and allows us to prove [convergence](<../cauchy-convergence-criterion-series/>) without knowing the exact value of the sum. Instead of computing a limit, we check whether the terms of the sequence of partial sums get arbitrarily close to one another.
+\[
+\left|\frac{1}{m}-\frac{1}{n}\right| \le \frac{1}{m}+\frac{1}{n} \le \frac{2}{N} < \varepsilon,
+\]
 
+so \((1/n)\) is Cauchy. The same computation shows that any sequence with \(d(x_m,x_n)\le C/N\) for \(m,n\ge N\) is Cauchy.
+:::
 
-A sequence of the form \( a_n = \frac{1}{n} \) is a Cauchy sequence, where the values get closer and closer to each other as ( n ) increases. When plotted on a graph, it shows:
+::: example
+The sequence \(x_n=(-1)^n\) is not Cauchy. Consecutive terms differ by \(2\), so with \(\varepsilon = 1\) no tail has diameter below \(1\): for every \(N\), the pair \(m=N\), \(n=N+1\) violates the condition.
+:::
 
-  * a curve starting from \( a_1 = 1 \) that decreases rapidly,
-  * points that become increasingly dense near zero,
-  * the distance between any two terms \( a_n \) and \( a_m \), for large \( n \) and \( m \), becomes smaller and smaller.
+Boundedness is necessary, as the next section shows, but it is not sufficient: \((-1)^n\) is bounded and not Cauchy. Nor is it enough for the terms to get closer to each other in a loose sense. The harmonic partial sums
 
+\[
+H_n = 1+\frac12+\cdots+\frac1n
+\]
 
-![Convergent sequence.](/diagrams/algebrica/sequences-conv-1.png)
+satisfy \(H_{2N}-H_N \ge \frac12\) for every \(N\), so they are not Cauchy, and the divergence of the harmonic series is exactly the failure of this condition.
 
-As \( n \) increases, the terms become smaller and smaller, approaching zero. This is a classic example of a sequence that converges to 0.
+## Convergent implies Cauchy
 
+::: proposition
+If \((x_n)\) converges to \(L\) in a metric space \((X,d)\), then \((x_n)\) is Cauchy.
+:::
 
-Another example of a Cauchy sequence is given by the sequence defined as:
+::: proof
+Let \(\varepsilon>0\). Convergence gives \(N\) with \(d(x_n,L)<\varepsilon/2\) for all \(n\ge N\). For \(m,n\ge N\), the triangle inequality gives
 
-\[a_n = 1 + \frac{1}{2} + \frac{1}{4} + \dots + \frac{1}{2^n} \]
+\[
+d(x_m,x_n)\le d(x_m,L)+d(L,x_n) < \frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
+\]
 
-This is the sum of the first \( n \) terms of a geometric progression with ratio \( \frac{1}{2} \). This sequence is a Cauchy sequence because:
+So \((x_n)\) is Cauchy.
+:::
 
-  * The terms get closer and closer to each other.
-  * Each new term adds less and less to the total sum.
-  * The distance between \( a_n \) and \( a_m \) (for \( m > n \)) becomes extremely small, since you are only adding values like:  
-\( \begin{align}\\\\[0.5em]\dfrac{1}{2^{n+1}}, \dfrac{1}{2^{n+2}}, \dots \end{align}\)
+The converse is not true in an arbitrary metric space. In \(X=(0,1)\) with the usual distance, the sequence \(x_n=1/n\) is Cauchy by the first example, but it has no limit in \(X\), because its only limit in \(\mathbb{R}\) is \(0\), which is not a point of \(X\). The sequence does not fail to converge because it misbehaves; the space is missing the point it approaches.
 
+## Completeness and the converse
 
-![](/diagrams/algebrica/cauchy-sequence-1.png)
+A metric space \((X,d)\) is **complete** when every Cauchy sequence in \(X\) converges to a point of \(X\). Completeness is a property of the space, not of any one sequence.
 
-In the limit, this sequence converges to 2, reinforcing that it is both a Cauchy and convergent sequence.
+::: lemma
+Every Cauchy sequence in a metric space is bounded.
+:::
 
-##### In general, a numerical sequence is called a [geometric progression](<../sequences>) when the ratio between each term and its previous one is constant
+::: proof
+Take \(\varepsilon=1\) and let \(N\) be the corresponding index. For \(n\ge N\),
 
-## Theorem
+\[
+d(x_n,x_N)<1,
+\]
 
-Every convergent sequence \( (x_n)_n \) is a Cauchy sequence.
+so the tail lies in the ball \(B(x_N,1)\). The finite set \(\{x_1,\dots,x_{N-1}\}\) has a largest distance \(M\) from \(x_N\), so every term lies in \(B(x_N,\max(1,M))\).
+:::
 
-##### A Cauchy allows us to detect convergence based solely on how close the terms get to each other, without needing to know the actual limit. In complete spaces like the real numbers, this internal consistency is enough to ensure the sequence converges.
+::: theorem
+\(\mathbb{R}\) with the usual distance is complete.
+:::
 
+::: proof
+Let \((x_n)\) be Cauchy in \(\mathbb{R}\). By the lemma it is bounded, so the Bolzano-Weierstrass theorem gives a convergent subsequence \(x_{n_k}\to L\).
 
-In fact, let \( (x_n) \) be a convergent sequence in \( \mathbb{R} \), and let \( L \in \mathbb{R} \) be its limit. By definition of convergence we have:
+Let \(\varepsilon>0\). Choose \(K\) with \(d(x_{n_k},L)<\varepsilon/2\) for \(k\ge K\), and choose \(N\) with \(d(x_m,x_n)<\varepsilon/2\) for \(m,n\ge N\). Pick \(k\ge K\) such that \(n_k\ge N\). Then for every \(n\ge N\),
 
-\[\forall \varepsilon > 0, \ \exists N \in \mathbb{N} \ \text{such that} \ |x_n - L| < \frac{\varepsilon}{2} \quad \forall \, n \geq N \]
+\[
+d(x_n,L)\le d(x_n,x_{n_k})+d(x_{n_k},L)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
+\]
 
-Now, for any \( n, m \geq N \), we apply the triangle inequality:
+So \(x_n\to L\).
+:::
 
-\[|x_n - x_m| = |x_n - L + L - x_m| \leq |x_n - L| + |x_m - L| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \]
+::: example
+The rationals are not complete. Let \(x_n\) be the truncation of \(\sqrt2\) to \(n\) decimal places, so \(x_1=1.4\), \(x_2=1.41\), \(x_3=1.414\), and so on. The differences satisfy \(|x_m-x_n|\le 10^{-\min(m,n)}\), so \((x_n)\) is Cauchy in \(\mathbb{Q}\). If it converged to \(q\in\mathbb{Q}\), then \(q^2=2\), which is impossible, so the sequence has no limit in \(\mathbb{Q}\). In \(\mathbb{R}\) the same sequence converges to \(\sqrt2\).
+:::
 
-Thus, we have:
+::: remark
+A closed subset of a complete space is complete, and an open subset usually is not: \((0,1)\) is not complete while \([0,1]\) is. This is one reason closed sets appear whenever existence of limits is claimed.
+:::
 
-\[\forall \varepsilon > 0, \ \exists N \in \mathbb{N} \ \text{such that} \ |x_n - x_m| < \varepsilon \quad \forall \, n, m \geq N \]
-
-This is exactly the definition of a Cauchy sequence. Therefore, every convergent sequence is a Cauchy sequence.
-
-## Theorem
-
-Every Cauchy sequence \( (x_n) \) is also a [bounded sequence](<../convergent-and-divergent-sequences/>). In fact, by definition, if \( (x_n) \) is a Cauchy sequence, then:
-
-\[\forall \varepsilon > 0, \ \exists N \in \mathbb{N} \ \text{such that} \ |x_n - x_m| < \varepsilon \quad \forall n, m \geq N \]
-
-Let’s choose \( \varepsilon = 1 \). Then there exists \( N \in \mathbb{N} \) such that:
-
-\[|x_n - x_m| < 1 \quad \forall n, m \geq N \]
-
-Fix \( m = N \), so we get:
-
-\[|x_n - x_N| < 1 \Rightarrow |x_n| \leq |x_N| + 1 \quad \forall n \geq N \]
-
-Now define:
-
-\[M_1 := \max{|x_0|, |x_1|, \dots, |x_{N-1}|}, \quad M_2 := |x_N| + 1 \]
-
-Let:
-
-\[M := \max{M_1, M_2} \Rightarrow |x_n| \leq M \quad \forall n \in \mathbb{N} \]
-
-Therefore, the sequence \( (x_n) \) stays entirely within a finite interval and is thus bounded.
+The Cauchy condition is valuable because it can be checked without knowing the limit in advance. Completeness is what turns that check into an existence statement, and it is the hypothesis behind the contraction mapping theorem, the convergence of absolutely convergent series and most of analysis.

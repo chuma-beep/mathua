@@ -6,12 +6,14 @@
       "generator": "abstract",
       "kps": 360,
       "kps_aligned": 120,
-      "median_words": 190,
-      "proof_gap": 120,
+      "median_words": 192,
+      "proof_gap": 114,
       "verdicts": {
-        "thin": 120
+        "adequate": 4,
+        "strong": 2,
+        "thin": 114
       },
-      "weak_example": 76
+      "weak_example": 73
     },
     {
       "concepts": 171,
@@ -22,11 +24,11 @@
       "median_words": 596,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 75,
+        "adequate": 81,
         "strong": 7,
-        "thin": 89
+        "thin": 83
       },
-      "weak_example": 89
+      "weak_example": 83
     },
     {
       "concepts": 120,
@@ -37,10 +39,10 @@
       "median_words": 249,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 5,
-        "thin": 115
+        "adequate": 8,
+        "thin": 112
       },
-      "weak_example": 77
+      "weak_example": 74
     },
     {
       "concepts": 120,
@@ -66,8 +68,8 @@
       "median_words": 274,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 49,
-        "strong": 7,
+        "adequate": 47,
+        "strong": 9,
         "thin": 64
       },
       "weak_example": 64
@@ -111,10 +113,10 @@
       "median_words": 195,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 30,
-        "thin": 90
+        "adequate": 37,
+        "thin": 83
       },
-      "weak_example": 90
+      "weak_example": 83
     },
     {
       "concepts": 120,
@@ -122,14 +124,14 @@
       "generator": "discrete",
       "kps": 360,
       "kps_aligned": 120,
-      "median_words": 255,
+      "median_words": 256,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 24,
-        "strong": 5,
-        "thin": 91
+        "adequate": 25,
+        "strong": 6,
+        "thin": 89
       },
-      "weak_example": 91
+      "weak_example": 89
     },
     {
       "concepts": 1,
@@ -211,10 +213,10 @@
       "median_words": 210,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 37,
-        "thin": 82
+        "adequate": 39,
+        "thin": 80
       },
-      "weak_example": 82
+      "weak_example": 80
     },
     {
       "concepts": 121,
@@ -225,8 +227,8 @@
       "median_words": 230,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 33,
-        "strong": 2,
+        "adequate": 31,
+        "strong": 4,
         "thin": 86
       },
       "weak_example": 86
@@ -251,13 +253,14 @@
       "generator": "optimization",
       "kps": 600,
       "kps_aligned": 200,
-      "median_words": 220,
+      "median_words": 223,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 3,
-        "thin": 197
+        "adequate": 4,
+        "strong": 2,
+        "thin": 194
       },
-      "weak_example": 197
+      "weak_example": 194
     },
     {
       "concepts": 120,
@@ -268,10 +271,10 @@
       "median_words": 244,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 12,
-        "thin": 108
+        "adequate": 15,
+        "thin": 105
       },
-      "weak_example": 76
+      "weak_example": 73
     },
     {
       "concepts": 120,
@@ -297,11 +300,11 @@
       "median_words": 220,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 43,
+        "adequate": 45,
         "strong": 1,
-        "thin": 76
+        "thin": 74
       },
-      "weak_example": 76
+      "weak_example": 74
     },
     {
       "concepts": 120,
@@ -309,13 +312,14 @@
       "generator": "realanalysis",
       "kps": 360,
       "kps_aligned": 120,
-      "median_words": 282,
-      "proof_gap": 119,
+      "median_words": 283,
+      "proof_gap": 114,
       "verdicts": {
-        "adequate": 1,
-        "thin": 119
+        "adequate": 3,
+        "strong": 3,
+        "thin": 114
       },
-      "weak_example": 97
+      "weak_example": 94
     },
     {
       "concepts": 120,
@@ -326,11 +330,11 @@
       "median_words": 254,
       "proof_gap": 0,
       "verdicts": {
-        "adequate": 51,
+        "adequate": 55,
         "strong": 3,
-        "thin": 66
+        "thin": 62
       },
-      "weak_example": 66
+      "weak_example": 62
     },
     {
       "concepts": 122,
@@ -338,12 +342,14 @@
       "generator": "topology",
       "kps": 366,
       "kps_aligned": 122,
-      "median_words": 227,
-      "proof_gap": 122,
+      "median_words": 229,
+      "proof_gap": 116,
       "verdicts": {
-        "thin": 122
+        "adequate": 2,
+        "strong": 4,
+        "thin": 116
       },
-      "weak_example": 91
+      "weak_example": 86
     },
     {
       "concepts": 120,
@@ -374,30 +380,30 @@
       "thin": 2996
     },
     "counterexamples": {
-      "adequate": 9,
-      "missing": 353,
+      "adequate": 18,
+      "missing": 344,
       "not_applicable": 2653
     },
     "definition": {
-      "adequate": 336,
-      "missing": 2679
+      "adequate": 356,
+      "missing": 2659
     },
     "derivations": {
-      "adequate": 26,
-      "missing": 2629,
+      "adequate": 27,
+      "missing": 2628,
       "thin": 360
     },
     "intuition": {
-      "adequate": 1236,
-      "missing": 1779
+      "adequate": 1251,
+      "missing": 1764
     },
     "misconceptions": {
-      "adequate": 24,
-      "thin": 2991
+      "adequate": 25,
+      "thin": 2990
     },
     "notation": {
-      "adequate": 1655,
-      "missing": 1360
+      "adequate": 1670,
+      "missing": 1345
     },
     "practice": {
       "adequate": 3015
@@ -406,18 +412,18 @@
       "adequate": 3015
     },
     "proofs": {
-      "adequate": 5,
-      "missing": 357,
+      "adequate": 22,
+      "missing": 340,
       "not_applicable": 2653
     },
     "theorems": {
-      "adequate": 15,
-      "missing": 347,
+      "adequate": 28,
+      "missing": 334,
       "not_applicable": 2653
     },
     "worked_examples": {
-      "adequate": 922,
-      "missing": 2093
+      "adequate": 965,
+      "missing": 2050
     }
   },
   "generated_by": "scripts/audit_depth.py",
@@ -432,20 +438,6 @@
     "enrichment"
   ],
   "proof_gaps": [
-    {
-      "concept": "abstract.field.algebraic",
-      "domain": "abstract_algebra",
-      "lesson": "teaching/abstract.field.algebraic.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "abstract.field.algebraic_closure",
-      "domain": "abstract_algebra",
-      "lesson": "teaching/abstract.field.algebraic_closure.md",
-      "proof": false,
-      "theorem": false
-    },
     {
       "concept": "abstract.field.artin",
       "domain": "abstract_algebra",
@@ -468,37 +460,9 @@
       "theorem": false
     },
     {
-      "concept": "abstract.field.extension",
-      "domain": "abstract_algebra",
-      "lesson": "teaching/abstract.field.extension.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
       "concept": "abstract.field.finite",
       "domain": "abstract_algebra",
       "lesson": "teaching/abstract.field.finite.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "abstract.field.galois_group",
-      "domain": "abstract_algebra",
-      "lesson": "teaching/abstract.field.galois_group.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "abstract.field.hilbert90",
-      "domain": "abstract_algebra",
-      "lesson": "authored/abstract.field.hilbert90.md",
-      "proof": false,
-      "theorem": true
-    },
-    {
-      "concept": "abstract.field.kummer",
-      "domain": "abstract_algebra",
-      "lesson": "authored/abstract.field.kummer.md",
       "proof": false,
       "theorem": false
     },
@@ -1273,46 +1237,11 @@
       "theorem": false
     },
     {
-      "concept": "calc.integral.riemann_criteria",
-      "domain": "real_analysis",
-      "lesson": "algebrica/integrals/riemann-integrability-criteria.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "calc.limit.supremum",
-      "domain": "real_analysis",
-      "lesson": "algebrica/sets-and-numbers/supremum-and-infimum.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "calc.limit.uniform_continuity",
-      "domain": "real_analysis",
-      "lesson": "algebrica/functions/uniform-continuity.md",
-      "proof": false,
-      "theorem": true
-    },
-    {
-      "concept": "calc.seq.cauchy",
-      "domain": "real_analysis",
-      "lesson": "algebrica/sequences/cauchy-sequence.md",
-      "proof": false,
-      "theorem": true
-    },
-    {
       "concept": "calc.series.cauchy_criterion",
       "domain": "real_analysis",
       "lesson": "algebrica/series/cauchy-convergence-criterion-series.md",
       "proof": false,
       "theorem": false
-    },
-    {
-      "concept": "ra.deriv.absolute_continuity",
-      "domain": "real_analysis",
-      "lesson": "authored/ra.deriv.absolute_continuity.md",
-      "proof": false,
-      "theorem": true
     },
     {
       "concept": "ra.deriv.arzela_ascoli",
@@ -2127,51 +2056,9 @@
       "theorem": false
     },
     {
-      "concept": "topo.basics.continuous",
-      "domain": "topology",
-      "lesson": "authored/topo.basics.continuous.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "topo.basics.metric",
-      "domain": "topology",
-      "lesson": "authored/topo.basics.metric.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "topo.basics.open_closed",
-      "domain": "topology",
-      "lesson": "authored/topo.basics.open_closed.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
       "concept": "topo.basics.spaces",
       "domain": "topology",
       "lesson": "teaching/topo.basics.spaces.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "topo.brouwer",
-      "domain": "topology",
-      "lesson": "authored/topo.brouwer.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "topo.cofibration",
-      "domain": "topology",
-      "lesson": "authored/topo.cofibration.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "topo.cohomology",
-      "domain": "topology",
-      "lesson": "teaching/topo.cohomology.md",
       "proof": false,
       "theorem": false
     },
@@ -2963,30 +2850,15 @@
   "rubric": "docs/academic-depth.md",
   "schema": 1,
   "status_counts": {
-    "adequate": 674,
-    "strong": 55,
-    "thin": 2286
+    "adequate": 707,
+    "strong": 71,
+    "thin": 2237
   },
   "weak_examples": [
-    {
-      "concept": "abstract.field.algebraic_closure",
-      "domain": "abstract_algebra",
-      "lesson": "teaching/abstract.field.algebraic_closure.md"
-    },
     {
       "concept": "abstract.field.artin",
       "domain": "abstract_algebra",
       "lesson": "authored/abstract.field.artin.md"
-    },
-    {
-      "concept": "abstract.field.hilbert90",
-      "domain": "abstract_algebra",
-      "lesson": "authored/abstract.field.hilbert90.md"
-    },
-    {
-      "concept": "abstract.field.kummer",
-      "domain": "abstract_algebra",
-      "lesson": "authored/abstract.field.kummer.md"
     },
     {
       "concept": "abstract.field.local",
@@ -3389,16 +3261,6 @@
       "lesson": "teaching/alg.eq.rational.word.md"
     },
     {
-      "concept": "alg.eq.vars_both_sides",
-      "domain": "algebra",
-      "lesson": "teaching/alg.eq.vars_both_sides.md"
-    },
-    {
-      "concept": "alg.eq.vars_both_sides.word",
-      "domain": "algebra",
-      "lesson": "teaching/alg.eq.vars_both_sides.md"
-    },
-    {
       "concept": "alg.exp.concept",
       "domain": "algebra",
       "lesson": "algebrica/functions/exponential-function.md"
@@ -3529,16 +3391,6 @@
       "lesson": "teaching/alg.ineq.linear_programming.md"
     },
     {
-      "concept": "alg.ineq.two_var",
-      "domain": "algebra",
-      "lesson": "teaching/alg.ineq.two_var.md"
-    },
-    {
-      "concept": "alg.linear.graph",
-      "domain": "algebra",
-      "lesson": "teaching/alg.linear.graph.md"
-    },
-    {
       "concept": "alg.linear.horizontal_vertical",
       "domain": "algebra",
       "lesson": "teaching/alg.linear.horizontal_vertical.md"
@@ -3549,19 +3401,9 @@
       "lesson": "authored/alg.linear.intercepts.md"
     },
     {
-      "concept": "alg.linear.parallel_perp",
-      "domain": "algebra",
-      "lesson": "teaching/alg.linear.parallel_perp.md"
-    },
-    {
       "concept": "alg.linear.point_slope",
       "domain": "algebra",
       "lesson": "teaching/alg.linear.point_slope.md"
-    },
-    {
-      "concept": "alg.linear.slope",
-      "domain": "algebra",
-      "lesson": "teaching/alg.linear.slope.md"
     },
     {
       "concept": "alg.linear.two_points",
@@ -4064,11 +3906,6 @@
       "lesson": "authored/arith.ops.near_doubles.md"
     },
     {
-      "concept": "arith.order_ops.basic",
-      "domain": "arithmetic",
-      "lesson": "teaching/arith.order_ops.basic.md"
-    },
-    {
       "concept": "arith.order_ops.brackets",
       "domain": "arithmetic",
       "lesson": "authored/arith.order_ops.brackets.md"
@@ -4079,19 +3916,9 @@
       "lesson": "authored/arith.order_ops.exponents.md"
     },
     {
-      "concept": "arith.order_ops.full",
-      "domain": "arithmetic",
-      "lesson": "teaching/arith.order_ops.full.md"
-    },
-    {
       "concept": "arith.order_ops.negatives",
       "domain": "arithmetic",
       "lesson": "authored/arith.order_ops.negatives.md"
-    },
-    {
-      "concept": "arith.order_ops.nested",
-      "domain": "arithmetic",
-      "lesson": "teaching/arith.order_ops.nested.md"
     },
     {
       "concept": "arith.place.base_five",
@@ -4494,11 +4321,6 @@
       "lesson": "teaching/calc.integral.rationalizing.md"
     },
     {
-      "concept": "calc.integral.riemann_criteria",
-      "domain": "real_analysis",
-      "lesson": "algebrica/integrals/riemann-integrability-criteria.md"
-    },
-    {
       "concept": "calc.integral.riemann_sums",
       "domain": "calc1",
       "lesson": "teaching/calc.integral.riemann_sums.md"
@@ -4847,11 +4669,6 @@
       "concept": "calc.seq.arithmetic_sum",
       "domain": "calc3",
       "lesson": "authored/calc.seq.arithmetic_sum.md"
-    },
-    {
-      "concept": "calc.seq.cauchy",
-      "domain": "real_analysis",
-      "lesson": "algebrica/sequences/cauchy-sequence.md"
     },
     {
       "concept": "calc.seq.euler",
@@ -5867,16 +5684,6 @@
       "concept": "discrete.alg.quicksort",
       "domain": "discrete_math",
       "lesson": "authored/discrete.alg.quicksort.md"
-    },
-    {
-      "concept": "discrete.algorithms.dynamic_programming",
-      "domain": "discrete_math",
-      "lesson": "authored/discrete.algorithms.dynamic_programming.md"
-    },
-    {
-      "concept": "discrete.algorithms.greedy",
-      "domain": "discrete_math",
-      "lesson": "authored/discrete.algorithms.greedy.md"
     },
     {
       "concept": "discrete.automata.cfg",
@@ -7834,19 +7641,9 @@
       "lesson": "authored/ml.causal.backdoor.md"
     },
     {
-      "concept": "ml.causal.confounding",
-      "domain": "machine_learning",
-      "lesson": "authored/ml.causal.confounding.md"
-    },
-    {
       "concept": "ml.causal.counterfactual",
       "domain": "machine_learning",
       "lesson": "authored/ml.causal.counterfactual.md"
-    },
-    {
-      "concept": "ml.causal.dag",
-      "domain": "machine_learning",
-      "lesson": "authored/ml.causal.dag.md"
     },
     {
       "concept": "ml.causal.did",
@@ -9059,11 +8856,6 @@
       "lesson": "authored/numa.stochastic.stratified.md"
     },
     {
-      "concept": "ode.adv.systems",
-      "domain": "differential_equations",
-      "lesson": "teaching/ode.systems.md"
-    },
-    {
       "concept": "ode.asymptotic.adiabatic",
       "domain": "differential_equations",
       "lesson": "authored/ode.asymptotic.adiabatic.md"
@@ -9204,19 +8996,9 @@
       "lesson": "authored/ode.first_order.clairaut.md"
     },
     {
-      "concept": "ode.first_order.exact",
-      "domain": "differential_equations",
-      "lesson": "teaching/ode.exact.md"
-    },
-    {
       "concept": "ode.first_order.homogeneous_substitution",
       "domain": "differential_equations",
       "lesson": "authored/ode.first_order.homogeneous_substitution.md"
-    },
-    {
-      "concept": "ode.first_order.linear",
-      "domain": "differential_equations",
-      "lesson": "teaching/ode.linear_first.md"
     },
     {
       "concept": "ode.first_order.logistic",
@@ -9227,11 +9009,6 @@
       "concept": "ode.first_order.riccati",
       "domain": "differential_equations",
       "lesson": "authored/ode.first_order.riccati.md"
-    },
-    {
-      "concept": "ode.first_order.separable",
-      "domain": "differential_equations",
-      "lesson": "teaching/ode.separable.md"
     },
     {
       "concept": "ode.integral.fredholm",
@@ -9364,19 +9141,9 @@
       "lesson": "authored/ode.second_order.frobenius.md"
     },
     {
-      "concept": "ode.second_order.homogeneous",
-      "domain": "differential_equations",
-      "lesson": "teaching/ode.homogeneous.md"
-    },
-    {
       "concept": "ode.second_order.legendre",
       "domain": "differential_equations",
       "lesson": "authored/ode.second_order.legendre.md"
-    },
-    {
-      "concept": "ode.second_order.nonhomogeneous",
-      "domain": "differential_equations",
-      "lesson": "teaching/ode.nonhomogeneous.md"
     },
     {
       "concept": "ode.stiff.a_stability",
@@ -9449,11 +9216,6 @@
       "lesson": "authored/ode.transforms.inverse_laplace.md"
     },
     {
-      "concept": "ode.transforms.laplace",
-      "domain": "differential_equations",
-      "lesson": "teaching/ode.laplace.md"
-    },
-    {
       "concept": "ode.transforms.periodic",
       "domain": "differential_equations",
       "lesson": "authored/ode.transforms.periodic.md"
@@ -9509,11 +9271,6 @@
       "lesson": "authored/ode.wronskian.md"
     },
     {
-      "concept": "optim.active_constraint",
-      "domain": "optimization",
-      "lesson": "authored/optim.active_constraint.md"
-    },
-    {
       "concept": "optim.active_set",
       "domain": "optimization",
       "lesson": "authored/optim.active_set.md"
@@ -9542,11 +9299,6 @@
       "concept": "optim.adaptive_regret",
       "domain": "optimization",
       "lesson": "authored/optim.adaptive_regret.md"
-    },
-    {
-      "concept": "optim.admm",
-      "domain": "optimization",
-      "lesson": "authored/optim.admm.md"
     },
     {
       "concept": "optim.adversarial_training",
@@ -9582,11 +9334,6 @@
       "concept": "optim.bang_bang",
       "domain": "optimization",
       "lesson": "authored/optim.bang_bang.md"
-    },
-    {
-      "concept": "optim.barrier",
-      "domain": "optimization",
-      "lesson": "authored/optim.barrier.md"
     },
     {
       "concept": "optim.basic_solution",
@@ -10589,11 +10336,6 @@
       "lesson": "authored/prealg.eq.proportion.md"
     },
     {
-      "concept": "prealg.eq.two_step",
-      "domain": "prealgebra",
-      "lesson": "teaching/prealg.eq.two_step.md"
-    },
-    {
       "concept": "prealg.eq.variables_both_sides",
       "domain": "prealgebra",
       "lesson": "authored/prealg.eq.variables_both_sides.md"
@@ -10687,16 +10429,6 @@
       "concept": "prealg.ineq.negative",
       "domain": "prealgebra",
       "lesson": "teaching/prealg.ineq.negative.md"
-    },
-    {
-      "concept": "prealg.ineq.one_step",
-      "domain": "prealgebra",
-      "lesson": "teaching/prealg.ineq.one_step.md"
-    },
-    {
-      "concept": "prealg.ineq.two_step",
-      "domain": "prealgebra",
-      "lesson": "teaching/prealg.ineq.two_step.md"
     },
     {
       "concept": "prealg.ineq.word",
@@ -11224,16 +10956,6 @@
       "lesson": "authored/precalc.vector.work.md"
     },
     {
-      "concept": "prob.bayes.conjugate",
-      "domain": "probability_theory",
-      "lesson": "authored/prob.bayes.conjugate.md"
-    },
-    {
-      "concept": "prob.bayes.predictive",
-      "domain": "probability_theory",
-      "lesson": "authored/prob.bayes.predictive.md"
-    },
-    {
       "concept": "prob.chf.clt",
       "domain": "probability_theory",
       "lesson": "teaching/prob.chf.clt.md"
@@ -11602,11 +11324,6 @@
       "concept": "prob.stoch.quadratic_variation",
       "domain": "probability_theory",
       "lesson": "authored/prob.stoch.quadratic_variation.md"
-    },
-    {
-      "concept": "ra.deriv.absolute_continuity",
-      "domain": "real_analysis",
-      "lesson": "authored/ra.deriv.absolute_continuity.md"
     },
     {
       "concept": "ra.deriv.arzela_ascoli",
@@ -12129,11 +11846,6 @@
       "lesson": "authored/stat.adv.coefficient_variation.md"
     },
     {
-      "concept": "stat.data.bar_graph",
-      "domain": "statistics",
-      "lesson": "teaching/stat.data.bar_graph.md"
-    },
-    {
       "concept": "stat.data.box_plot",
       "domain": "statistics",
       "lesson": "teaching/stat.data.box_plot.md"
@@ -12142,11 +11854,6 @@
       "concept": "stat.data.cumulative_frequency",
       "domain": "statistics",
       "lesson": "authored/stat.data.cumulative_frequency.md"
-    },
-    {
-      "concept": "stat.data.line_plot",
-      "domain": "statistics",
-      "lesson": "teaching/stat.data.line_plot.md"
     },
     {
       "concept": "stat.data.mean",
@@ -12172,16 +11879,6 @@
       "concept": "stat.data.percentile",
       "domain": "statistics",
       "lesson": "authored/stat.data.percentile.md"
-    },
-    {
-      "concept": "stat.data.range",
-      "domain": "statistics",
-      "lesson": "teaching/stat.data.range.md"
-    },
-    {
-      "concept": "stat.data.read_table",
-      "domain": "statistics",
-      "lesson": "teaching/stat.data.read_table.md"
     },
     {
       "concept": "stat.data.skew",
@@ -12469,34 +12166,9 @@
       "lesson": "teaching/topo.algebraic.mayer_vietoris.md"
     },
     {
-      "concept": "topo.basics.continuous",
-      "domain": "topology",
-      "lesson": "authored/topo.basics.continuous.md"
-    },
-    {
-      "concept": "topo.basics.metric",
-      "domain": "topology",
-      "lesson": "authored/topo.basics.metric.md"
-    },
-    {
-      "concept": "topo.basics.open_closed",
-      "domain": "topology",
-      "lesson": "authored/topo.basics.open_closed.md"
-    },
-    {
       "concept": "topo.basics.spaces",
       "domain": "topology",
       "lesson": "teaching/topo.basics.spaces.md"
-    },
-    {
-      "concept": "topo.brouwer",
-      "domain": "topology",
-      "lesson": "authored/topo.brouwer.md"
-    },
-    {
-      "concept": "topo.cofibration",
-      "domain": "topology",
-      "lesson": "authored/topo.cofibration.md"
     },
     {
       "concept": "topo.cohomology.de_rham",

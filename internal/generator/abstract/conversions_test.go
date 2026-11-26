@@ -103,8 +103,16 @@ func TestConvertedAnswersRecomputeFromFacts(t *testing.T) {
 		p := abstractSample(t, reg, "abstract.field.finite", i)
 		prime := convertedInt(t, p.Facts, "p")
 		degree := convertedInt(t, p.Facts, "n")
-		if want := abstractPow(prime, degree); p.Answer != strconv.Itoa(want) {
-			t.Fatalf("finite field: p=%d n=%d answer=%s want %d", prime, degree, p.Answer, want)
+		order := abstractPow(prime, degree)
+		want := order
+		switch p.KPOrdinal {
+		case 2:
+			want = order - 1
+		case 3:
+			want = degree
+		}
+		if p.Answer != strconv.Itoa(want) {
+			t.Fatalf("finite field kp%d: p=%d n=%d answer=%s want %d", p.KPOrdinal, prime, degree, p.Answer, want)
 		}
 	}
 

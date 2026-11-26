@@ -146,10 +146,10 @@ func w7RemTestTopologyAnswer(t *testing.T, kind string, kp int, p generator.Prob
 		return base
 	case "cofibration":
 		n := w7RemTestInt(t, p, "n")
-		if kp == 1 {
-			return n + 1
+		if kp == 3 {
+			return w7RemTestInt(t, p, "k") + 1
 		}
-		return 1
+		return n
 	case "simplicial_homology":
 		n, k := w7RemTestInt(t, p, "n"), w7RemTestInt(t, p, "k")
 		if kp == 1 {
@@ -198,7 +198,7 @@ func w7RemTestTopologyAnswer(t *testing.T, kind string, kp int, p generator.Prob
 	case "brouwer":
 		n := w7RemTestInt(t, p, "n")
 		if kp == 1 {
-			return n
+			return n - 1
 		}
 		if kp == 2 {
 			return 1

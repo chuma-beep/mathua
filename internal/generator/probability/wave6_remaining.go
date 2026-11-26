@@ -382,14 +382,17 @@ func w6Predictive(kp int) generator.Problem {
 	f := map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "successes": strconv.Itoa(s), "failures": strconv.Itoa(fail), "total": strconv.Itoa(total)}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) posterior after %d successes and %d failures is used to predict the next trial. What is the numerator of the predictive success probability?", a, b, s, fail), strconv.Itoa(a+s),
-			"The predictive numerator is alpha plus successes.", f)
+		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes and %d failures. The one-step predictive is P(next success) = (alpha + s)/(alpha + beta + s + f). What is the denominator alpha + beta + s + f?", a, b, s, fail), strconv.Itoa(total),
+			fmt.Sprintf("The posterior is Beta(%d,%d). Its total strength is %d + %d + %d + %d = %d, the normalising constant of the predictive integral.", a+s, b+fail, a, b, s, fail, total), f)
 	case 2:
-		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes and %d failures. What is the denominator of the predictive success probability?", a, b, s, fail), strconv.Itoa(total),
-			"The denominator is the posterior total strength.", f)
+		numer := (a + s) * (a + s + 1)
+		return w6PM(kp, fmt.Sprintf("With the same Beta(%d,%d) prior and %d successes and %d failures, two future trials are conditionally independent given the parameter. Their success probability is (alpha + s)(alpha + s + 1)/(T(T + 1)) with T = %d. What is the numerator (alpha + s)(alpha + s + 1)?", a, b, s, fail, total), strconv.Itoa(numer),
+			fmt.Sprintf("After one imagined success the parameter count becomes %d, so the second factor is %d + 1 = %d and the numerator is %d·%d = %d. The denominator T(T + 1) = %d·%d reflects the parameter uncertainty that the one-step predictive hides.", a+s, a+s, a+s+1, a+s, a+s+1, numer, total, total+1), f)
 	default:
-		return w6PM(kp, fmt.Sprintf("A Beta(%d,%d) prior sees %d successes and %d failures. What is the numerator of the predictive failure probability?", a, b, s, fail), strconv.Itoa(b+fail),
-			"The failure numerator is beta plus failures.", f)
+		// Squaring the one-step predictive treats the parameter as known, which is
+		// the plug-in error the lesson separates from the predictive distribution.
+		return w6PM(kp, fmt.Sprintf("With a Beta(%d,%d) prior, %d successes and %d failures, is P(two future successes) equal to P(one future success) squared? Enter 1 for yes and 0 for no.", a, b, s, fail), "0",
+			fmt.Sprintf("No. P(two successes) = %d/(%d·%d), while the square of the one-step value is (%d/%d)^2. They agree only in the limit of infinite data, when the posterior concentrates and parameter uncertainty vanishes.", (a+s)*(a+s+1), total, total+1, a+s, total), f)
 	}
 }
 
