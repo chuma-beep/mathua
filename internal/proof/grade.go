@@ -208,6 +208,9 @@ func gradeOrder(item *PublicItem, key *AnswerKey, sub *Submission, budget Points
 // so a partially sound proof cannot read as complete, and every extra
 // assumption costs twenty points.
 func gradeAssumption(item *PublicItem, key *AnswerKey, sub *Submission, budget Points) (int, string) {
+	if len(key.AssumptionRoles) > 0 {
+		return gradeAssumptionRoles(item, key, sub, budget)
+	}
 	required := setOf(key.RequiredAssumptions)
 	chosen := setOf(sub.Selected)
 
@@ -245,6 +248,69 @@ func gradeAssumption(item *PublicItem, key *AnswerKey, sub *Submission, budget P
 	if len(extra) > 0 {
 		fmt.Fprintf(&b, " Not needed: %s.", describeAssumptions(item, extra))
 	}
+	return points, b.String()
+}
+
+func gradeAssumptionRoles(item *PublicItem, key *AnswerKey, sub *Submission, budget Points) (int, string) {
+	chosen := setOf(sub.Selected)
+	necessary := make([]string, 0, len(key.AssumptionRoles))
+	sufficient := make([]string, 0)
+	irrelevant := make([]string, 0)
+	for _, v := range key.AssumptionRoles {
+		switch v.Role {
+		case RoleNecessary:
+			necessary = append(necessary, v.ID)
+		case RoleSufficient:
+			sufficient = append(sufficient, v.ID)
+		case RoleIrrelevant:
+			irrelevant = append(irrelevant, v.ID)
+		}
+	}
+
+	accepted := 0
+	missing := make([]string, 0, len(necessary))
+	for _, id := range necessary {
+		if chosen[id] {
+			accepted++
+		} else {
+			missing = append(missing, id)
+		}
+	}
+	var overstrong, unrelated []string
+	for _, id := range sufficient {
+		if chosen[id] {
+			overstrong = append(overstrong, id)
+		}
+	}
+	for _, id := range irrelevant {
+		if chosen[id] {
+			unrelated = append(unrelated, id)
+		}
+	}
+
+	points := 0
+	if len(necessary) > 0 {
+		points = (budget.Assumption * accepted) / len(necessary)
+	}
+	if len(missing) > 0 && points > 50 {
+		points = 50
+	}
+	points -= 5 * len(overstrong)
+	points -= 10 * len(unrelated)
+	points = clampPoints(points)
+
+	var b strings.Builder
+	fmt.Fprintf(&b, "You accepted %d of %d necessary assumptions.", accepted, len(necessary))
+	if len(missing) > 0 {
+		fmt.Fprintf(&b, " Missing necessary assumptions: %s.", describeAssumptions(item, missing))
+	}
+	if len(overstrong) > 0 {
+		fmt.Fprintf(&b, " Sufficient but stronger than needed: %s. Each costs 5 points.", describeAssumptions(item, overstrong))
+	}
+	if len(unrelated) > 0 {
+		fmt.Fprintf(&b, " Irrelevant to the claim: %s. Each costs 10 points.", describeAssumptions(item, unrelated))
+	}
+	fmt.Fprintf(&b, " You earned %d of %d assumption points; partial credit does not count toward mastery.", points, budget.Assumption)
 	return points, b.String()
 }
 

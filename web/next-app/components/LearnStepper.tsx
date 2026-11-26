@@ -60,7 +60,11 @@ function initialProofAnswer(q: PracticeQuestion): string {
 function proofOrderOf(entry: QEntry): string[] {
   const known = entry.q.proof?.steps?.map((step) => step.id) ?? []
   try {
-    const parsed = JSON.parse(entry.answer) as { order?: unknown }
+    const parsed = JSON.parse(entry.answer) as { order?: unknown; candidate_id?: unknown; selected?: unknown }
+    if (typeof parsed.candidate_id === 'string') return [parsed.candidate_id]
+    if (Array.isArray(parsed.selected)) {
+      return parsed.selected.filter((id): id is string => typeof id === 'string')
+    }
     if (Array.isArray(parsed.order)) {
       const kept: string[] = []
       for (const id of parsed.order) {
@@ -1033,7 +1037,34 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
                       Score: {Math.round(qe.feedback.score * 100)} / 100
                     </p>
                   )}
-                  {qe.q.proof && (
+                  {qe.q.proof?.kind === 'counterexample' && (
+                    <div className="mt-2">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-muted">Your choice</p>
+                      {(() => {
+                        const id = proofOrderOf(qe)[0]
+                        const candidate = qe.q.proof?.candidates?.find(c => c.id === id)
+                        return candidate ? (
+                          <KatexContent className="mt-1 text-xs font-mono text-mathua-secondary">{candidate.statement}</KatexContent>
+                        ) : null
+                      })()}
+                    </div>
+                  )}
+                  {qe.q.proof?.kind === 'assumption' && (
+                    <div className="mt-2">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-muted">Your assumptions</p>
+                      <ul className="mt-1 space-y-1">
+                        {proofOrderOf(qe).map((id) => {
+                          const assumption = qe.q.proof?.assumptions?.find(a => a.id === id)
+                          return assumption ? (
+                            <li key={id}>
+                              <KatexContent className="text-xs font-mono text-mathua-secondary">{assumption.statement}</KatexContent>
+                            </li>
+                          ) : null
+                        })}
+                      </ul>
+                    </div>
+                  )}
+                  {qe.q.proof?.kind === 'proof_order' && (
                     <div className="mt-2">
                       <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-muted">Your order</p>
                       <ol className="mt-1 space-y-1">

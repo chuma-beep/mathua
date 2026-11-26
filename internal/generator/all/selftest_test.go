@@ -87,6 +87,28 @@ func selfTestProof(t *testing.T, answer string) grader.Result {
 	if err != nil {
 		return grader.Result{Unavailable: true, Feedback: err.Error()}
 	}
+	if env.Public.Kind == proof.KindAssumption {
+		selected := make([]string, 0)
+		for _, role := range env.Key.AssumptionRoles {
+			if role.Role == proof.RoleNecessary {
+				selected = append(selected, role.ID)
+			}
+		}
+		if len(selected) == 0 {
+			return grader.Result{Unavailable: true, Feedback: "assumption key has no necessary assumption"}
+		}
+		res := env.Grade(&proof.Submission{Version: proof.Version, Kind: proof.KindAssumption, Selected: selected})
+		return grader.Result{Correct: res.Correct, Score: res.Score, Feedback: res.Feedback, Unavailable: res.Unavailable}
+	}
+	if env.Public.Kind == proof.KindCounterexample {
+		for _, v := range env.Key.Verdicts {
+			if v.HypothesesHold && !v.ConclusionHolds {
+				res := env.Grade(&proof.Submission{Version: proof.Version, Kind: proof.KindCounterexample, CandidateID: v.ID})
+				return grader.Result{Correct: res.Correct, Score: res.Score, Feedback: res.Feedback, Unavailable: res.Unavailable}
+			}
+		}
+		return grader.Result{Unavailable: true, Feedback: "counterexample key has no valid candidate"}
+	}
 	if env.Public.Kind != proof.KindOrder {
 		return grader.Result{Unavailable: true, Feedback: "self-test has no submission builder for " + string(env.Public.Kind)}
 	}

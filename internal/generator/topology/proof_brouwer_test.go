@@ -78,6 +78,15 @@ func TestBrouwerProofServesThreeAlignedVariants(t *testing.T) {
 		if strings.Contains(p.Question, `"key"`) {
 			t.Fatalf("kp%d: question carries a key field", kp)
 		}
+		wantKind := proof.KindOrder
+		if kp == 1 {
+			wantKind = proof.KindAssumption
+		} else if kp == 2 {
+			wantKind = proof.KindCounterexample
+		}
+		if env.Public.Kind != wantKind {
+			t.Fatalf("kp%d kind = %q, want %q", kp, env.Public.Kind, wantKind)
+		}
 		seen[p.Question] = true
 	}
 	if len(seen) != 3 {
@@ -102,7 +111,7 @@ func TestBrouwerProofPublicPayloadHasNoKey(t *testing.T) {
 }
 
 func TestBrouwerProofFullOrderScoresOne(t *testing.T) {
-	for kp := 1; kp <= 3; kp++ {
+	for _, kp := range []int{3} {
 		_, env := brouwerProblem(t, kp)
 		res := submitOrder(t, env, proofOrder(t, &env.Key))
 		if !res.Correct || res.Score != 1 || res.Unavailable {
@@ -152,7 +161,7 @@ func reverseProofOrder(t *testing.T, key *proof.AnswerKey) []string {
 // Every dependency graph is a logical-necessity graph, not a narrative, so
 // each variant has more than one valid order and all of them earn full credit.
 func TestBrouwerProofAlternativeTopologicalOrderIsFullCredit(t *testing.T) {
-	for kp := 1; kp <= 3; kp++ {
+	for _, kp := range []int{3} {
 		_, env := brouwerProblem(t, kp)
 		firstOrder := proofOrder(t, &env.Key)
 		alternative := reverseProofOrder(t, &env.Key)
@@ -198,12 +207,6 @@ func TestBrouwerProofDependencyGraphsAreExact(t *testing.T) {
 			{0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5},
 			{0, 6}, {1, 6}, {2, 6}, {3, 6}, {4, 6}, {5, 6},
 		},
-		2: {
-			{0, 1}, {0, 2}, {0, 3}, {0, 5},
-			{1, 4}, {3, 4},
-			{1, 6}, {2, 6}, {4, 6}, {5, 6},
-			{7, 8}, {8, 9},
-		},
 		3: {
 			{0, 1},
 			{1, 2}, {1, 3},
@@ -213,7 +216,7 @@ func TestBrouwerProofDependencyGraphsAreExact(t *testing.T) {
 			{8, 9},
 		},
 	}
-	for kp := 1; kp <= 3; kp++ {
+	for _, kp := range []int{3} {
 		_, env := brouwerProblem(t, kp)
 		if len(env.Key.RequiredSteps) != len(brouwerVariants[kp-1].steps) {
 			t.Fatalf("kp%d: %d required steps, want %d", kp, len(env.Key.RequiredSteps), len(brouwerVariants[kp-1].steps))
@@ -235,25 +238,7 @@ func TestBrouwerProofDependencyGraphsAreExact(t *testing.T) {
 // A theorem-last order is not a proof. The counterexamples are measured
 // against the theorem statement, so that edge is part of the assessment rather
 // than a narration preference.
-func TestBrouwerProofTheoremLastIsNotFullCredit(t *testing.T) {
-	_, env := brouwerProblem(t, 1)
-	order := make([]string, 0, len(env.Key.RequiredSteps))
-	for _, canonical := range []int{1, 2, 3, 4, 5, 6, 0} {
-		order = append(order, canonicalID(t, env, 1, canonical))
-	}
-	res := submitOrder(t, env, order)
-	if res.Correct || res.Unavailable {
-		t.Fatalf("theorem-last order: %+v", res)
-	}
-	if res.Score != 0.67 {
-		t.Fatalf("theorem-last score %v, want 0.67", res.Score)
-	}
-}
-
-// enumerateOrders returns every topological order of the key. The pilot claims
-// every valid order is a proof, so the test grades all of them rather than a
-// hand-picked pair.
-func enumerateOrders(t *testing.T, key proof.AnswerKey) [][]string {
+func enumerateOrders(t *testing.T, key *proof.AnswerKey) [][]string {
 	t.Helper()
 	indeg := make(map[string]int, len(key.RequiredSteps))
 	adj := make(map[string][]string, len(key.RequiredSteps))
@@ -264,26 +249,21 @@ func enumerateOrders(t *testing.T, key proof.AnswerKey) [][]string {
 		adj[d.From] = append(adj[d.From], d.To)
 		indeg[d.To]++
 	}
-	remaining := make(map[string]bool, len(key.RequiredSteps))
-	for _, id := range key.RequiredSteps {
-		remaining[id] = true
-	}
 	var out [][]string
-	path := make([]string, 0, len(key.RequiredSteps))
+	order := make([]string, 0, len(key.RequiredSteps))
 	var walk func()
 	walk = func() {
-		if len(path) == len(key.RequiredSteps) {
-			order := make([]string, len(path))
-			copy(order, path)
-			out = append(out, order)
+		if len(order) == len(key.RequiredSteps) {
+			cp := append([]string(nil), order...)
+			out = append(out, cp)
 			return
 		}
 		for _, id := range key.RequiredSteps {
-			if !remaining[id] || indeg[id] != 0 {
+			if indeg[id] != 0 {
 				continue
 			}
-			remaining[id] = false
-			path = append(path, id)
+			indeg[id] = -1
+			order = append(order, id)
 			for _, to := range adj[id] {
 				indeg[to]--
 			}
@@ -291,8 +271,8 @@ func enumerateOrders(t *testing.T, key proof.AnswerKey) [][]string {
 			for _, to := range adj[id] {
 				indeg[to]++
 			}
-			path = path[:len(path)-1]
-			remaining[id] = true
+			order = order[:len(order)-1]
+			indeg[id] = 0
 		}
 	}
 	walk()
@@ -300,9 +280,9 @@ func enumerateOrders(t *testing.T, key proof.AnswerKey) [][]string {
 }
 
 func TestBrouwerProofEveryTopologicalOrderScoresFullCredit(t *testing.T) {
-	for kp := 1; kp <= 3; kp++ {
+	for _, kp := range []int{3} {
 		_, env := brouwerProblem(t, kp)
-		orders := enumerateOrders(t, env.Key)
+		orders := enumerateOrders(t, &env.Key)
 		if len(orders) == 0 {
 			t.Fatalf("kp%d: no topological order", kp)
 		}
@@ -326,8 +306,6 @@ func TestBrouwerProofScoreFixtures(t *testing.T) {
 		want    float64
 		wantMsg string
 	}{
-		{kp: 1, omit: 6, want: 0.61, wantMsg: "Still missing:"},
-		{kp: 2, omit: 9, want: 0.91, wantMsg: "Still missing:"},
 		{kp: 3, omit: 9, want: 0.91, wantMsg: "Still missing:"},
 	} {
 		_, env := brouwerProblem(t, tc.kp)
@@ -404,7 +382,7 @@ func TestBrouwerProofDependencyViolationScoresPartialCredit(t *testing.T) {
 }
 
 func TestBrouwerProofUnknownAndDuplicateIDsScoreZero(t *testing.T) {
-	_, env := brouwerProblem(t, 1)
+	_, env := brouwerProblem(t, 3)
 	order := proofOrder(t, &env.Key)
 
 	unknown := append(append([]string{}, order...), "nope")
@@ -418,7 +396,7 @@ func TestBrouwerProofUnknownAndDuplicateIDsScoreZero(t *testing.T) {
 }
 
 func TestBrouwerProofDistractorCostsTheMisplacedPenalty(t *testing.T) {
-	_, env := brouwerProblem(t, 1)
+	_, env := brouwerProblem(t, 3)
 	order := append(proofOrder(t, &env.Key), env.Key.Distractors[0])
 	res := submitOrder(t, env, order)
 	if res.Correct || res.Unavailable {
@@ -443,5 +421,139 @@ func TestBrouwerProofMeetsTheVarietyFloor(t *testing.T) {
 	}
 	if len(seen) < 29 {
 		t.Fatalf("only %d distinct questions in 60 draws, want at least 29", len(seen))
+	}
+}
+
+func submitCandidate(t *testing.T, env *proof.Envelope, id string) proof.Result {
+	t.Helper()
+	return env.Grade(&proof.Submission{Version: proof.Version, Kind: proof.KindCounterexample, CandidateID: id})
+}
+
+func TestBrouwerCounterexampleSelectionGradesTheViolatingExample(t *testing.T) {
+	_, env := brouwerProblem(t, 2)
+	if env.Public.Kind != proof.KindCounterexample || len(env.Public.Candidates) < 4 {
+		t.Fatalf("kp2 is not a counterexample item: %+v", env.Public)
+	}
+	valid := 0
+	for _, v := range env.Key.Verdicts {
+		res := submitCandidate(t, env, v.ID)
+		if v.HypothesesHold && !v.ConclusionHolds {
+			valid++
+			if !res.Correct || res.Score != 1 || res.Unavailable {
+				t.Fatalf("valid counterexample %s scored %+v", v.ID, res)
+			}
+		} else if res.Correct || res.Score != 0 || res.Unavailable {
+			t.Fatalf("invalid candidate %s scored %+v", v.ID, res)
+		}
+	}
+	if valid != 1 {
+		t.Fatalf("got %d valid counterexamples, want exactly the standard open-disk map", valid)
+	}
+}
+
+func TestBrouwerCounterexampleRejectsUnknownAndEmptySubmissions(t *testing.T) {
+	_, env := brouwerProblem(t, 2)
+	if res := submitCandidate(t, env, "nope"); res.Correct || res.Score != 0 || res.Unavailable {
+		t.Fatalf("unknown candidate: %+v", res)
+	}
+	if res := submitCandidate(t, env, ""); res.Correct || res.Score != 0 || res.Unavailable {
+		t.Fatalf("empty candidate: %+v", res)
+	}
+}
+
+func submitAssumption(t *testing.T, env *proof.Envelope, ids []string) proof.Result {
+	t.Helper()
+	return env.Grade(&proof.Submission{Version: proof.Version, Kind: proof.KindAssumption, Selected: ids})
+}
+
+func TestBrouwerAssumptionRolesGradeLogicalNecessity(t *testing.T) {
+	_, env := brouwerProblem(t, 1)
+	if env.Public.Kind != proof.KindAssumption {
+		t.Fatalf("kp1 is not an assumption item: %+v", env.Public)
+	}
+	var necessary, sufficient, irrelevant []string
+	for _, r := range env.Key.AssumptionRoles {
+		switch r.Role {
+		case proof.RoleNecessary:
+			necessary = append(necessary, r.ID)
+		case proof.RoleSufficient:
+			sufficient = append(sufficient, r.ID)
+		case proof.RoleIrrelevant:
+			irrelevant = append(irrelevant, r.ID)
+		}
+	}
+	if len(necessary) != 5 || len(sufficient) != 2 || len(irrelevant) != 3 {
+		t.Fatalf("unexpected role counts: necessary=%d sufficient=%d irrelevant=%d", len(necessary), len(sufficient), len(irrelevant))
+	}
+
+	full := submitAssumption(t, env, append(append([]string{}, necessary...), sufficient...))
+	if full.Correct || full.Score != 0.90 || full.Unavailable {
+		t.Fatalf("sufficient but unnecessary selections should be near miss, got %+v", full)
+	}
+	if !strings.Contains(full.Feedback, "stronger than needed") {
+		t.Fatalf("feedback does not name the sufficient assumptions: %q", full.Feedback)
+	}
+
+	withIrrelevant := submitAssumption(t, env, append(append([]string{}, necessary...), irrelevant[0]))
+	if withIrrelevant.Score != 0.90 || !strings.Contains(withIrrelevant.Feedback, "Irrelevant") {
+		t.Fatalf("irrelevant selection should cost ten points and be named: %+v", withIrrelevant)
+	}
+
+	missing := submitAssumption(t, env, necessary[:4])
+	if missing.Score != 0.50 || !strings.Contains(missing.Feedback, "Missing necessary") {
+		t.Fatalf("missing necessary assumption should cap at 50 and be named: %+v", missing)
+	}
+}
+
+func TestBrouwerAssumptionFeedbackNeverShowsNegativeCredit(t *testing.T) {
+	_, env := brouwerProblem(t, 1)
+	var sufficient string
+	for _, r := range env.Key.AssumptionRoles {
+		if r.Role == proof.RoleSufficient {
+			sufficient = r.ID
+			break
+		}
+	}
+	if sufficient == "" {
+		t.Fatal("assumption item has no sufficient role to probe")
+	}
+	res := submitAssumption(t, env, []string{sufficient})
+	if res.Score != 0 || res.Correct {
+		t.Fatalf("sufficient-only submission: %+v", res)
+	}
+	if strings.Contains(res.Feedback, "You earned -") || !strings.Contains(res.Feedback, "You earned 0 of 100") {
+		t.Fatalf("feedback reports negative credit: %q", res.Feedback)
+	}
+}
+
+// A proof concept can carry all three assessment kinds. The ordinal selects one
+// kind deterministically, and the unqualified practice feed must not collapse
+// onto a single kind across repeated sessions.
+func TestBrouwerProofFeedsEveryAssessmentKind(t *testing.T) {
+	want := map[int]proof.Kind{
+		1: proof.KindAssumption,
+		2: proof.KindCounterexample,
+		3: proof.KindOrder,
+	}
+	for kp, kind := range want {
+		_, env := brouwerProblem(t, kp)
+		if env.Public.Kind != kind {
+			t.Fatalf("kp%d kind = %q, want %q", kp, env.Public.Kind, kind)
+		}
+	}
+
+	counts := map[proof.Kind]int{}
+	for i := 0; i < 300; i++ {
+		p := (&brouwerProofGen{}).Generate(generator.GeneratorContext{Difficulty: 0.5})
+		env, err := proof.ParseEnvelope([]byte(p.Answer))
+		if err != nil {
+			t.Fatalf("draw %d: %v", i, err)
+		}
+		counts[env.Public.Kind]++
+	}
+	for _, kind := range []proof.Kind{proof.KindAssumption, proof.KindCounterexample, proof.KindOrder} {
+		if counts[kind] < 50 {
+			t.Fatalf("kind %q appeared %d times in 300 draws; distribution collapsed: %v", kind, counts[kind], counts)
+		}
 	}
 }

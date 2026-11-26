@@ -1282,6 +1282,7 @@ export interface ProofSubmission {
 	kind: ProofItem['kind']
 	order?: string[]
 	selected?: string[]
+	candidate_id?: string
 }
 
 export function proofOrderSubmission(order: string[]): string {
@@ -1289,6 +1290,24 @@ export function proofOrderSubmission(order: string[]): string {
 		v: 1,
 		kind: 'proof_order',
 		order,
+	}
+	return JSON.stringify(submission)
+}
+
+export function proofCounterexampleSubmission(candidateId: string): string {
+	const submission: ProofSubmission = {
+		v: 1,
+		kind: 'counterexample',
+		candidate_id: candidateId,
+	}
+	return JSON.stringify(submission)
+}
+
+export function proofAssumptionSubmission(selected: string[]): string {
+	const submission: ProofSubmission = {
+		v: 1,
+		kind: 'assumption',
+		selected,
 	}
 	return JSON.stringify(submission)
 }

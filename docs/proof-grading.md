@@ -1,12 +1,13 @@
-# Proof grading: Stages 1 to 4
+# Proof grading: Stages 1 to 6
 
-Status: Stage 4 pilot implemented. Contracts, validation and scoring live in `internal/proof`;
-the grader is reachable as `GradingProof` through the type router, and the engine resolves a
-grading type per item. Exactly one concept, `topo.brouwer`, is opted into `proof` and serves a
-three-variant `proof_order` item. Learn, review, the routine quiz, the timed quiz and the goal
-diagnostic all carry the public statements and render the arrangement control; the admin lab
-does the same through an opaque server-side reference. No schema migration exists, and no other
-concept is opted in.
+Status: counterexample selection and assumption identification implemented. Contracts, validation and scoring live in
+`internal/proof`; the grader is reachable as `GradingProof` through the type router, and the
+engine resolves a grading type per item. Exactly one concept, `topo.brouwer`, is opted into
+`proof` and mixes assumption identification, counterexample selection and `proof_order`. Learn, review,
+the routine quiz, the timed quiz and the goal diagnostic all carry the public payload and
+render the matching control; the admin lab does the same through an opaque server-side
+reference. The active-session row persists the served item grading type, and no other concept
+is opted in.
 
 Structured proof grading is not free-form proof verification. Every item here is a
 selection or an ordering over a finite set of statements the item itself supplies. Nothing
@@ -169,6 +170,30 @@ violations and the feedback reports the checkable count separately.
 An assumption item caps at 50 when a required assumption is missing: the structure can be
 right while a hypothesis is absent, and that is never full credit.
 
+### Assumption roles
+
+An assumption key may instead carry one private role per offered assumption:
+
+- `necessary`: removing it makes the claim fail. These are the only assumptions that earn
+  selection credit.
+- `sufficient_unnecessary`: it makes the claim true but is stronger than the claim requires.
+  Selecting it is not a missing assumption; it costs 5 points and the feedback says it is
+  stronger than needed.
+- `irrelevant`: it has no bearing on the claim. Selecting it costs 10 points.
+
+A necessary assumption the learner leaves out is a **missing assumption**. It reduces the
+necessary-selection fraction and caps the item at 50, so an incomplete selection can never earn
+full credit. The roles never travel to the client. The grader computes
+
+```
+points = clamp(0, 100, (100 * necessary_selected) / necessary_total
+                         - 5 * sufficient_selected
+                         - 10 * irrelevant_selected)
+```
+
+and caps at 50 when a necessary assumption is missing. `Correct` is still only `points == 100`.
+Partial assumption credit is a miss: no XP, no streak, no mastery or progression.
+
 ## 5. Edge-case matrix
 
 | Case | Expected |
@@ -189,6 +214,9 @@ structurally valid, so Stage 2 cannot drift from this document without a failing
 
 ## 6. Limits
 
+- The pilot scores structured selections against a private rubric. It is not a general measure
+  of theorem-proving ability and must not be presented as equivalent to independently
+  constructing a proof.
 - Structured items only: selection, ordering, assumption identification and a finite
   counterexample choice.
 - No free-form proofs, no prose, no user-defined objects or expressions.
@@ -263,12 +291,11 @@ byte-identical to their previous values.
 
 ### Known limit
 
-The durable active-session row has no column for the item grading type, so a session
-rehydrated after a server restart loses the explicit override. Grading is still correct,
-because the envelope carries its own identity and the backstop above routes it to the proof
-grader; what is lost is the declaration, not the behaviour. The Stage 4 pilot still opts the
-concept into `proof`, so the served type and the stored type agree. Adding the column would
-need a migration and is deferred.
+The durable active-session row stores the served item grading type in
+`active_sessions.item_grading_type`, with an empty value meaning the concept fallback. SQLite
+and Postgres both migrate existing rows to the empty value, and a rehydrated session restores
+the type before grading. The envelope backstop remains as a second line of defence. A mixed
+concept therefore survives a process restart with the correct grader.
 
 ## 8. Compatibility and gates
 
@@ -284,7 +311,8 @@ fails if any of them moves.
 | 2 | Pure Go grader for one kind, deterministic scoring, unit tests | Stage 1 approved |
 | 3 | `GradingProof`, per-item grading type on `Problem`, loader and audit support, engine routing | Stage 2 approved |
 | 4 | One `proof_order` pilot concept rendered and graded end to end | Stage 3 approved |
-| 5 | Compatibility snapshot proving numeric and exact results unchanged | In place; required before expanding |
+| 5 | Counterexample selection on the same concept, mixed with proof_order | Stage 4 approved |
+| 6 | Assumption identification with private logical roles | Stage 5 approved; this document |
 
 A partial proof score travels in the live answer response (`score`), and the grader's
 statement-level feedback travels with it. The durable attempt row records correctness, the
@@ -293,18 +321,21 @@ so attempt history and moderation reports do not show the fraction. Recording it
 a schema change and is deferred. A partial score is not a mastery increment: the attempt is
 recorded as a miss, awards no XP, resets the streak and never advances progression.
 
-## 9. The Stage 4 pilot
+## 9. The proof pilot
 
 - **Concept.** `topo.brouwer`, the Brouwer fixed point theorem. The concept record in
   `data/concepts/topology.json` declares `"grading_type": "proof"`, so the engine reaches the
   proof grader through the ordinary concept fallback.
-- **Items.** `internal/generator/topology/proof_brouwer.go` serves three knowledge-point
-  variants: the four hypotheses and the five counterexamples that show each is necessary, the
-  open-disk failure with the
-  compactness conclusion and retraction definition and the retraction proof with the
-  dimension-one, dimension-two and homology no-retraction arguments. Each variant has one
-  distractor and a dependency graph built from logical necessity, so every topological order is
-  a valid proof and earns full credit.
+- **Items.** `internal/generator/topology/proof_brouwer.go` mixes three kinds on the one proof
+  concept. The hypotheses variant is assumption identification: finite dimension, closedness,
+  boundedness, continuity and the self-map property are necessary, a contraction or isometry
+  is sufficient but unnecessary, and connectedness, injectivity and completeness are
+  irrelevant. The open-disk
+  variant is counterexample selection: it offers one map that satisfies the hypotheses and has
+  no fixed point, alongside candidates that hold the conclusion or fail the hypotheses. The
+  retraction variant is `proof_order`, with a dependency graph built from logical necessity, so
+  every topological order is a valid proof and earns full credit. Each key keeps its roles,
+  verdicts or canonical order server-side.
 - **Transport.** The practice and session payloads carry `proof`, a public payload copied out
   of the stored envelope. The lab carries `proof` plus an opaque `proof_ref`; a reference is
   bound to its originating concept, expires after an hour and is rejected with 403 when
@@ -312,7 +343,8 @@ recorded as a miss, awards no XP, resets the streak and never advances progressi
   rejected. No response carries the envelope.
 - **Hosts.** Learn (`LearnStepper`), review (`ReviewHost`), the routine quiz (`QuizHost`), the
   timed quiz (`TimedQuizHost`) and the goal diagnostic (`DiagnosticStep`) render
-  `components/proof/ProofOrderInput.tsx`. It is keyboard-first and non-drag: Move up, Move down,
+  `components/proof/ProofInput.tsx`, which dispatches to the order control, the
+  counterexample radio group or the assumption checkbox group. The order control is keyboard-first and non-drag: Move up, Move down,
   Set aside and Include, with an `aria-live` announcement and focus restoration.
 - **Reports.** A proof report carries no expected answer from the browser. Replay first recovers the envelope from the attempt row for the
   report's session and concept. Real Learn

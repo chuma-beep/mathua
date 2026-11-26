@@ -81,6 +81,29 @@ type CandidateVerdict struct {
 	ConclusionHolds bool   `json:"conclusion_holds"`
 }
 
+// AssumptionRole is the server-side logical role of one offered assumption.
+// It never travels to the client: the learner must reason about the role, not
+// read it from the payload.
+type AssumptionRole string
+
+const (
+	// RoleNecessary means removing the assumption breaks the claim.
+	RoleNecessary AssumptionRole = "necessary"
+	// RoleSufficient means the assumption is strong enough to imply the claim
+	// but stronger than the claim requires.
+	RoleSufficient AssumptionRole = "sufficient_unnecessary"
+	// RoleIrrelevant means the assumption has no bearing on the claim.
+	RoleIrrelevant AssumptionRole = "irrelevant"
+)
+
+// AssumptionVerdict records one assumption's role. A necessary assumption that
+// the learner omits is a missing assumption; no separate "missing" role is
+// stored because it is a property of the submission, not the item.
+type AssumptionVerdict struct {
+	ID   string         `json:"id"`
+	Role AssumptionRole `json:"role"`
+}
+
 // Points is the optional explicit budget for an item. A nil budget means
 // the documented defaults apply. When present, the field for the item's
 // kind must equal the denominator and every other field must be zero.
@@ -94,14 +117,15 @@ type Points struct {
 // AnswerKey is the private contract. It is stored server-side and is
 // never rendered to the learner.
 type AnswerKey struct {
-	Version             int                `json:"v"`
-	Kind                Kind               `json:"kind"`
-	RequiredSteps       []string           `json:"required_steps,omitempty"`
-	Dependencies        []Dependency       `json:"dependencies,omitempty"`
-	Distractors         []string           `json:"distractors,omitempty"`
-	RequiredAssumptions []string           `json:"required_assumptions,omitempty"`
-	Verdicts            []CandidateVerdict `json:"candidates,omitempty"`
-	Points              *Points            `json:"points,omitempty"`
+	Version             int                 `json:"v"`
+	Kind                Kind                `json:"kind"`
+	RequiredSteps       []string            `json:"required_steps,omitempty"`
+	Dependencies        []Dependency        `json:"dependencies,omitempty"`
+	Distractors         []string            `json:"distractors,omitempty"`
+	RequiredAssumptions []string            `json:"required_assumptions,omitempty"`
+	AssumptionRoles     []AssumptionVerdict `json:"assumption_roles,omitempty"`
+	Verdicts            []CandidateVerdict  `json:"candidates,omitempty"`
+	Points              *Points             `json:"points,omitempty"`
 }
 
 // Submission is the learner's attempt. Only the field for the declared

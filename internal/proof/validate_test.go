@@ -278,3 +278,36 @@ func TestScoringCasesAreStructurallyValid(t *testing.T) {
 		}
 	}
 }
+
+func TestValidateKeyRequiresOneRolePerAssumption(t *testing.T) {
+	item := &PublicItem{
+		Version: Version,
+		Kind:    KindAssumption,
+		Prompt:  "Select.",
+		Assumptions: []Assumption{
+			{ID: "a1", Statement: "first"},
+			{ID: "a2", Statement: "second"},
+		},
+	}
+	partial := &AnswerKey{
+		Version: Version,
+		Kind:    KindAssumption,
+		AssumptionRoles: []AssumptionVerdict{
+			{ID: "a1", Role: RoleNecessary},
+		},
+	}
+	if err := ValidateKey(item, partial); err == nil {
+		t.Fatal("a public assumption with no role must be rejected, not left as a free option")
+	}
+	full := &AnswerKey{
+		Version: Version,
+		Kind:    KindAssumption,
+		AssumptionRoles: []AssumptionVerdict{
+			{ID: "a1", Role: RoleNecessary},
+			{ID: "a2", Role: RoleIrrelevant},
+		},
+	}
+	if err := ValidateKey(item, full); err != nil {
+		t.Fatalf("complete role map rejected: %v", err)
+	}
+}

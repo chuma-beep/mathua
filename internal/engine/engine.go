@@ -1342,6 +1342,7 @@ func isProofEnvelope(expected string) bool {
 		`"distractors"`,
 		`"required_assumptions"`,
 		`"candidates"`,
+		`"assumption_roles"`,
 	}
 	var fields map[string]json.RawMessage
 	if err := json.Unmarshal([]byte(trimmed), &fields); err != nil {
@@ -1358,7 +1359,7 @@ func isProofEnvelope(expected string) bool {
 	}
 	for name := range fields {
 		switch strings.ToLower(name) {
-		case "key", "public", "required_steps", "dependencies", "distractors", "required_assumptions", "candidates":
+		case "key", "public", "required_steps", "dependencies", "distractors", "required_assumptions", "candidates", "assumption_roles":
 			return true
 		}
 	}

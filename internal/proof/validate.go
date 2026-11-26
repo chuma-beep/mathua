@@ -111,11 +111,20 @@ func ValidateKey(item *PublicItem, key *AnswerKey) error {
 			return keyErr("proof_steps keys carry no dependencies")
 		}
 	case KindAssumption:
-		if len(key.RequiredAssumptions) == 0 {
-			return keyErr("no required assumptions, so the assumption score would divide by zero")
-		}
-		if err := subset("required assumption", key.RequiredAssumptions, assumptions); err != nil {
-			return err
+		if len(key.AssumptionRoles) > 0 {
+			if err := validateAssumptionRoles(assumptions, key.AssumptionRoles); err != nil {
+				return err
+			}
+			if len(key.RequiredAssumptions) > 0 {
+				return keyErr("assumption key carries both roles and required_assumptions")
+			}
+		} else {
+			if len(key.RequiredAssumptions) == 0 {
+				return keyErr("no required assumptions, so the assumption score would divide by zero")
+			}
+			if err := subset("required assumption", key.RequiredAssumptions, assumptions); err != nil {
+				return err
+			}
 		}
 	case KindCounterexample:
 		if err := validateVerdicts(candidates, key.Verdicts); err != nil {
@@ -124,6 +133,34 @@ func ValidateKey(item *PublicItem, key *AnswerKey) error {
 	}
 
 	return validatePoints(item.Kind, key.Points)
+}
+
+func validateAssumptionRoles(assumptions map[string]bool, roles []AssumptionVerdict) error {
+	if len(roles) != len(assumptions) {
+		return keyErr("assumption key has %d roles for %d public assumptions", len(roles), len(assumptions))
+	}
+	seen := map[string]bool{}
+	necessary := 0
+	for _, r := range roles {
+		if !assumptions[r.ID] {
+			return keyErr("assumption role %q is not in the public payload", r.ID)
+		}
+		if seen[r.ID] {
+			return keyErr("assumption %q has more than one role", r.ID)
+		}
+		seen[r.ID] = true
+		switch r.Role {
+		case RoleNecessary:
+			necessary++
+		case RoleSufficient, RoleIrrelevant:
+		default:
+			return keyErr("assumption %q has unknown role %q", r.ID, r.Role)
+		}
+	}
+	if necessary == 0 {
+		return keyErr("assumption key has no necessary assumption")
+	}
+	return nil
 }
 
 func validateDependencies(required []string, deps []Dependency) error {

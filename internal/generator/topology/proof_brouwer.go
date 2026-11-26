@@ -17,16 +17,16 @@ import (
 // topology generator reads.
 var brouwerDraws atomic.Int64
 
-// brouwerProofGen serves the single proof_order pilot for topo.brouwer. It is
+// brouwerProofGen serves the structured proof pilot for topo.brouwer. It is
 // the only generator in the curriculum that answers with a proof envelope, and
 // the concept is opted into the proof grading type, so the engine reaches the
 // proof grader through the ordinary concept fallback.
 //
-// The item is structured, not free-form: the learner orders statements the item
-// supplies. The canonical proof order lives in the private key, the displayed
-// order is shuffled from the global source the registry seeds, and the ids are
-// assigned after the shuffle so an id never reveals a statement's position in
-// the proof.
+// One variant is an assumption-identification item, one is a
+// counterexample-selection item and one is an ordered proof. The private key
+// holds the assumption roles, candidate verdicts or canonical order; the public
+// statements are shuffled, and the ids are assigned after the shuffle so an id
+// never reveals a statement's position.
 type brouwerProofGen struct{}
 
 // brouwerVariant is one knowledge-point variant of the pilot. Steps are listed
@@ -36,67 +36,70 @@ type brouwerProofGen struct{}
 // The dependency graph is built from justification, not narrative order: a
 // step is joined to another when the later statement cannot be justified
 // without the earlier one. A few definitional or framing edges remain, such as
-// the theorem statement that frames KP1's conclusion or the definition that
-// introduces the open disk; they keep the item readable as one argument and do
-// not admit an invalid order. Every topological order of the graph is a valid
-// proof and earns full credit.
+// the theorem statement that frames KP1's conclusion; they keep the item
+// readable as one argument and do not admit an invalid order. Every
+// topological order of the graph is a valid proof and earns full credit.
 type brouwerVariant struct {
+	kind        proof.Kind
 	prompt      string
 	steps       []string
 	deps        [][2]int
 	distractor  string
+	candidates  []string
+	verdicts    [][2]bool
+	assumptions []string
+	roles       []proof.AssumptionRole
 	explanation string
 }
 
 var brouwerVariants = []brouwerVariant{
 	{
-		prompt: "Arrange these steps into an argument that each hypothesis of Brouwer's fixed-point theorem is necessary.",
-		steps: []string{
-			"Brouwer's theorem: for n >= 1, every continuous map f from the closed unit ball D^n into itself has a fixed point.",
-			"Finite dimension: in the closed unit ball of the Hilbert space l^2, the continuous self-map T(x) = (sqrt(1 - ||x||^2), x_1, x_2, ...) has no fixed point, so the theorem fails without finite dimension.",
-			"Closedness: on D = (0, 1), which is not closed, the continuous self-map f(x) = x/2 has no fixed point.",
-			"Boundedness: on D = R, which is closed but unbounded, the continuous self-map f(x) = x + 1 has no fixed point.",
-			"Self-map: f(x) = x + 1 is continuous from [0, 1] into R but not into [0, 1], and it has no fixed point in [0, 1].",
-			"Continuity: on the closed unit disk, f(x) = -x for x != 0 and f(0) = e_1 is a self-map with no fixed point, and it is discontinuous at 0.",
-			"So dropping finite dimension, either half of closed-and-bounded, self-mapping or continuity each admits one of these counterexamples, and none of the four hypotheses is redundant.",
+		kind:   proof.KindAssumption,
+		prompt: "The claim is: every continuous self-map of the closed unit ball in finite-dimensional R^n has a fixed point. Select the assumptions that are necessary for this claim.",
+		assumptions: []string{
+			"The ambient space is finite-dimensional real Euclidean space R^n.",
+			"The domain is closed in R^n.",
+			"The domain is bounded.",
+			"The map is continuous.",
+			"The map sends the closed unit ball into itself.",
+			"The map is a contraction of the ball into itself.",
+			"The map is an isometry of the ball onto itself.",
+			"The ball is connected.",
+			"The map is injective.",
+			"The ambient metric is complete.",
 		},
-		// The counterexamples do not depend on each other, but each one names
-		// the theorem it violates, so all five depend on step 0. They jointly
-		// support the necessity conclusion at step 6.
-		deps:       [][2]int{{0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {1, 6}, {2, 6}, {3, 6}, {4, 6}, {5, 6}, {0, 6}},
-		distractor: "All four hypotheses are automatic for any continuous map between metric spaces.",
-		explanation: "The counterexamples are the content: each one drops one hypothesis and exhibits a map " +
-			"with no fixed point. Together they show none of the hypotheses is redundant, and the theorem " +
-			"is the statement that they are jointly sufficient.",
+		roles: []proof.AssumptionRole{
+			proof.RoleNecessary,
+			proof.RoleNecessary,
+			proof.RoleNecessary,
+			proof.RoleNecessary,
+			proof.RoleNecessary,
+			proof.RoleSufficient,
+			proof.RoleSufficient,
+			proof.RoleIrrelevant,
+			proof.RoleIrrelevant,
+			proof.RoleIrrelevant,
+		},
+		explanation: "Finite dimension, closedness, boundedness, continuity and the self-map property are all necessary. The l2 shift map refutes finite dimension, the open disk with (x + (1,0))/2 refutes closedness, R with x+1 refutes boundedness, a discontinuous map at the origin refutes continuity, and x+1 from the ball into R refutes the self-map property. A contraction or an isometry is sufficient but stronger than needed. Connectedness, injectivity and completeness are irrelevant to the claim.",
 	},
 	{
-		prompt: "Arrange these steps into an argument about the open disk, compactness and retractions.",
-		steps: []string{
-			"Let D be the open unit disk and define f(x) = (x + e_1)/2 for x in D.",
-			"For |x| < 1, |f(x)| <= (|x| + 1)/2 < 1, so f maps D into itself.",
-			"The map f is continuous.",
-			"A fixed point would satisfy x = (x + e_1)/2, hence x = e_1.",
-			"The point e_1 has norm 1 and is not in D, so f has no fixed point in D.",
-			"The open disk D is not compact, while the closed unit ball is compact.",
-			"So the hypothesis that fails here is compactness, not continuity or self-mapping.",
-			"A retraction is a continuous map r from a space X onto a subspace A with r(a) = a for every a in A.",
-			"For the ball onto its boundary, a retraction must fix every boundary point.",
-			"Ruling out such a retraction is equivalent to Brouwer's theorem for the closed ball.",
+		kind:   proof.KindCounterexample,
+		prompt: "Which of these maps is a counterexample to the claim that every continuous self-map of the open unit disk has a fixed point?",
+		candidates: []string{
+			"f(x) = (x + (1,0))/2 on the open unit disk.",
+			"f(x) = x on the open unit disk.",
+			"f(x) = (x + 0.5(1,0))/2 on the open unit disk.",
+			"f(x) = x + 1 from the interval (0,1) into R.",
+			"f(x) = -x on the open unit disk.",
 		},
-		// Continuity is independent of the image bound, and the fixed-point
-		// algebra uses only the definition of f, so those two narrative edges
-		// are deliberately absent. Steps 7 to 9 are a separate chain and may be
-		// interleaved anywhere with steps 0 to 6.
-		deps: [][2]int{
-			{0, 1}, {0, 2}, {0, 3}, {0, 5},
-			{1, 4}, {3, 4},
-			{1, 6}, {2, 6}, {4, 6}, {5, 6},
-			{7, 8}, {8, 9},
+		verdicts: [][2]bool{
+			{true, false},
+			{true, true},
+			{true, true},
+			{false, false},
+			{true, true},
 		},
-		distractor: "The open disk is compact, so Brouwer's theorem forces a fixed point.",
-		explanation: "The open disk is not compact. This map is the standard witness: it is continuous and " +
-			"maps the disk into itself, but its only fixed-point candidate sits on the boundary. Ruling out " +
-			"a retraction onto that boundary is the compact-domain form of the theorem.",
+		explanation: "The claim is false: (x + e_1)/2 is continuous and maps the open disk into itself, but a fixed point would have to be (1,0), which is on the boundary. The identity, the shifted half-map and -x all have fixed points; x+1 is not a self-map of the disk.",
 	},
 	{
 		prompt: "Arrange these steps into the retraction proof of Brouwer's fixed point theorem, including the dimension-two and general no-retraction arguments.",
@@ -138,6 +141,60 @@ func (g *brouwerProofGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		kp = 1 + rng.Intn(len(brouwerVariants))
 	}
 	v := brouwerVariants[kp-1]
+
+	if v.kind == proof.KindAssumption {
+		order := make([]int, len(v.assumptions))
+		for i := range order {
+			order[i] = i
+		}
+		rng.Shuffle(len(order), func(i, j int) { order[i], order[j] = order[j], order[i] })
+		assumptions := make([]proof.Assumption, 0, len(order))
+		roles := make([]proof.AssumptionVerdict, 0, len(order))
+		lines := make([]string, 0, len(order))
+		for pos, canonical := range order {
+			id := fmt.Sprintf("a%d", pos+1)
+			assumptions = append(assumptions, proof.Assumption{ID: id, Statement: v.assumptions[canonical]})
+			roles = append(roles, proof.AssumptionVerdict{ID: id, Role: v.roles[canonical]})
+			lines = append(lines, fmt.Sprintf("%d. %s", pos+1, v.assumptions[canonical]))
+		}
+		env := proof.Envelope{
+			Version: proof.Version,
+			Public:  proof.PublicItem{Version: proof.Version, Kind: proof.KindAssumption, Prompt: v.prompt, Assumptions: assumptions},
+			Key:     proof.AnswerKey{Version: proof.Version, Kind: proof.KindAssumption, AssumptionRoles: roles},
+		}
+		data, err := json.Marshal(env)
+		if err != nil {
+			return generator.Problem{Question: v.prompt, Explanation: v.explanation, GradingType: "proof"}
+		}
+		return generator.Problem{Question: v.prompt + "\n\n" + strings.Join(lines, "\n"), Answer: string(data), Explanation: v.explanation, GradingType: "proof"}
+	}
+
+	if v.kind == proof.KindCounterexample {
+		order := make([]int, len(v.candidates))
+		for i := range order {
+			order[i] = i
+		}
+		rng.Shuffle(len(order), func(i, j int) { order[i], order[j] = order[j], order[i] })
+		candidates := make([]proof.Candidate, 0, len(order))
+		verd := make([]proof.CandidateVerdict, 0, len(order))
+		lines := make([]string, 0, len(order))
+		for pos, canonical := range order {
+			id := fmt.Sprintf("c%d", pos+1)
+			candidates = append(candidates, proof.Candidate{ID: id, Statement: v.candidates[canonical]})
+			verd = append(verd, proof.CandidateVerdict{ID: id, HypothesesHold: v.verdicts[canonical][0], ConclusionHolds: v.verdicts[canonical][1]})
+			lines = append(lines, fmt.Sprintf("%d. %s", pos+1, v.candidates[canonical]))
+		}
+		env := proof.Envelope{
+			Version: proof.Version,
+			Public:  proof.PublicItem{Version: proof.Version, Kind: proof.KindCounterexample, Prompt: v.prompt, Candidates: candidates},
+			Key:     proof.AnswerKey{Version: proof.Version, Kind: proof.KindCounterexample, Verdicts: verd},
+		}
+		data, err := json.Marshal(env)
+		if err != nil {
+			return generator.Problem{Question: v.prompt, Explanation: v.explanation, GradingType: "proof"}
+		}
+		return generator.Problem{Question: v.prompt + "\n\n" + strings.Join(lines, "\n"), Answer: string(data), Explanation: v.explanation, GradingType: "proof"}
+	}
 
 	texts := make([]string, 0, len(v.steps)+1)
 	texts = append(texts, v.steps...)

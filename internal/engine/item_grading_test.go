@@ -371,6 +371,7 @@ func TestRedactExpectedAnswerLeavesOrdinaryAnswersAlone(t *testing.T) {
 		{"proof envelope with whitespace", "  " + envelope + "\n", ""},
 		{"field names in another case", upperEnvelope, ""},
 		{"public payload without a key", `{"v":1,"public":{"v":1,"kind":"proof_order"}}`, ""},
+		{"bare assumption key", `{"v":1,"kind":"assumption","assumption_roles":[{"id":"a1","role":"necessary"}]}`, ""},
 	}
 	for _, c := range cases {
 		if got := RedactExpectedAnswer(c.in); got != c.want {
@@ -421,5 +422,91 @@ func TestStudyResponseCarriesUngraded(t *testing.T) {
 	body := studyAnswerResponseJSON(&AnswerResult{Ungraded: true, Feedback: "Grading service error"})
 	if !strings.Contains(body, `"ungraded":true`) {
 		t.Fatalf("ungraded missing from study response: %s", body)
+	}
+}
+
+func TestCounterexampleSelectionGradesThroughTheItemType(t *testing.T) {
+	env := proof.Envelope{
+		Version: proof.Version,
+		Public: proof.PublicItem{
+			Version: proof.Version,
+			Kind:    proof.KindCounterexample,
+			Prompt:  "Choose a counterexample.",
+			Candidates: []proof.Candidate{
+				{ID: "c1", Statement: "A map with no fixed point that still satisfies the hypotheses."},
+				{ID: "c2", Statement: "A map whose conclusion holds."},
+			},
+		},
+		Key: proof.AnswerKey{
+			Version: proof.Version,
+			Kind:    proof.KindCounterexample,
+			Verdicts: []proof.CandidateVerdict{
+				{ID: "c1", HypothesesHold: true, ConclusionHolds: false},
+				{ID: "c2", HypothesesHold: true, ConclusionHolds: true},
+			},
+		},
+	}
+	data, err := json.Marshal(env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := proofEngine(t)
+	valid := e.GradeAnswerForItem("p", "proof", string(data), `{"v":1,"kind":"counterexample","candidate_id":"c1"}`)
+	if !valid.Correct || valid.Score != 1 || valid.Unavailable {
+		t.Fatalf("valid counterexample: %+v", valid)
+	}
+	invalid := e.GradeAnswerForItem("p", "proof", string(data), `{"v":1,"kind":"counterexample","candidate_id":"c2"}`)
+	if invalid.Correct || invalid.Score != 0 || invalid.Unavailable {
+		t.Fatalf("invalid counterexample: %+v", invalid)
+	}
+	malformed := e.GradeAnswerForItem("p", "proof", string(data), `{"v":1}`)
+	if malformed.Correct || malformed.Score != 0 || malformed.Unavailable {
+		t.Fatalf("malformed submission: %+v", malformed)
+	}
+}
+
+func TestAssumptionRolesGradeLogicalRoleNotVocabulary(t *testing.T) {
+	env := proof.Envelope{
+		Version: proof.Version,
+		Public: proof.PublicItem{
+			Version: proof.Version,
+			Kind:    proof.KindAssumption,
+			Prompt:  "Select the necessary assumptions.",
+			Assumptions: []proof.Assumption{
+				{ID: "a1", Statement: "The map is continuous."},
+				{ID: "a2", Statement: "The map is a contraction."},
+				{ID: "a3", Statement: "The map is injective."},
+			},
+		},
+		Key: proof.AnswerKey{
+			Version: proof.Version,
+			Kind:    proof.KindAssumption,
+			AssumptionRoles: []proof.AssumptionVerdict{
+				{ID: "a1", Role: proof.RoleNecessary},
+				{ID: "a2", Role: proof.RoleSufficient},
+				{ID: "a3", Role: proof.RoleIrrelevant},
+			},
+		},
+	}
+	data, err := json.Marshal(env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := proofEngine(t)
+	full := e.GradeAnswerForItem("p", "proof", string(data), `{"v":1,"kind":"assumption","selected":["a1"]}`)
+	if !full.Correct || full.Score != 1 || full.Unavailable {
+		t.Fatalf("necessary assumption: %+v", full)
+	}
+	overstrong := e.GradeAnswerForItem("p", "proof", string(data), `{"v":1,"kind":"assumption","selected":["a1","a2"]}`)
+	if overstrong.Correct || overstrong.Score != 0.95 || !strings.Contains(overstrong.Feedback, "stronger than needed") {
+		t.Fatalf("sufficient but unnecessary: %+v", overstrong)
+	}
+	irrelevant := e.GradeAnswerForItem("p", "proof", string(data), `{"v":1,"kind":"assumption","selected":["a1","a3"]}`)
+	if irrelevant.Correct || irrelevant.Score != 0.90 || !strings.Contains(irrelevant.Feedback, "Irrelevant") {
+		t.Fatalf("irrelevant assumption: %+v", irrelevant)
+	}
+	malformed := e.GradeAnswerForItem("p", "proof", string(data), `{"v":1}`)
+	if malformed.Correct || malformed.Score != 0 || malformed.Unavailable {
+		t.Fatalf("malformed assumption submission: %+v", malformed)
 	}
 }

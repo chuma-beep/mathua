@@ -1,39 +1,51 @@
 'use client'
 
 import ProofOrderInput from './ProofOrderInput'
-import { proofOrderSubmission, type ProofItem } from '../../lib/api'
+import CounterexampleInput from './CounterexampleInput'
+import AssumptionInput from './AssumptionInput'
+import {
+  proofAssumptionSubmission,
+  proofCounterexampleSubmission,
+  proofOrderSubmission,
+  type ProofItem,
+} from '../../lib/api'
 
-// One dispatcher for every proof answer surface. Only proof_order has an input
-// today; adding a second kind means adding a case here rather than editing
-// every host. An unknown kind is shown as an explicit unsupported state and
-// seeds no submission, so a future server can serve it without any current
-// host silently submitting the wrong shape.
+// One dispatcher for every proof answer surface. A supported kind has a real
+// input; an unknown kind is shown as an explicit unsupported state and seeds
+// no submission, so a future server can serve it without any host silently
+// submitting the wrong shape.
 export function isSupportedProofKind(kind: ProofItem['kind']): boolean {
-  return kind === 'proof_order'
+  return kind === 'proof_order' || kind === 'counterexample' || kind === 'assumption'
 }
 
-// The order a proof_order item starts with. Any other kind starts empty, which
-// keeps the host's Check button disabled until an input for it exists.
+// The order a proof_order item starts with. Other kinds start empty, which
+// keeps the host's Check button disabled until the learner selects something.
 export function proofInitialOrder(proof: ProofItem | null | undefined): string[] {
-  if (!proof || !isSupportedProofKind(proof.kind)) return []
+  if (!proof || proof.kind !== 'proof_order') return []
   return proof.steps?.map((step) => step.id) ?? []
 }
 
-// The answer a freshly served item submits. Empty for an unsupported kind so
-// no host can post a proof_order payload for a different contract.
+// The answer a freshly served item submits. Empty until the learner acts.
 export function proofSeedAnswer(proof: ProofItem | null | undefined): string {
   const order = proofInitialOrder(proof)
   return order.length > 0 ? proofOrderSubmission(order) : ''
 }
 
-// The answer for the learner's current arrangement. Every host funnels moves
-// through this, so an unsupported kind stays unsubmittable even if its public
-// payload happens to carry steps.
+// The answer for the learner's current selection or arrangement. Every host
+// funnels changes through this, so an unsupported kind stays unsubmittable.
 export function proofAnswerForOrder(
   proof: ProofItem | null | undefined,
   order: string[],
 ): string {
-  return proof && isSupportedProofKind(proof.kind) ? proofOrderSubmission(order) : ''
+  if (!proof) return ''
+  if (proof.kind === 'proof_order') return proofOrderSubmission(order)
+  if (proof.kind === 'counterexample') {
+    return order[0] ? proofCounterexampleSubmission(order[0]) : ''
+  }
+  if (proof.kind === 'assumption') {
+    return order.length > 0 ? proofAssumptionSubmission(order) : ''
+  }
+  return ''
 }
 
 export default function ProofInput({
@@ -52,6 +64,28 @@ export default function ProofInput({
       <ProofOrderInput
         steps={proof.steps ?? []}
         order={order}
+        onChange={onChange}
+        disabled={disabled}
+      />
+    )
+  }
+
+  if (proof.kind === 'counterexample') {
+    return (
+      <CounterexampleInput
+        candidates={proof.candidates ?? []}
+        selected={order[0] ?? ''}
+        onChange={(id) => onChange([id])}
+        disabled={disabled}
+      />
+    )
+  }
+
+  if (proof.kind === 'assumption') {
+    return (
+      <AssumptionInput
+        assumptions={proof.assumptions ?? []}
+        selected={order}
         onChange={onChange}
         disabled={disabled}
       />
