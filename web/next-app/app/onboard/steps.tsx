@@ -13,6 +13,8 @@ import Loading from '../../components/Loading'
 import type { DiagnosticProgress, GoalPlanRes } from '../../lib/api'
 import type { AnswerFormat } from '../../lib/answerFormat'
 import ChoiceOptions from '../../components/ChoiceOptions'
+import ProofOrderInput from '../../components/proof/ProofOrderInput'
+import type { ProofItem } from '../../lib/api'
 import { stemWithoutChoices } from '../../lib/choices'
 import { domainLabels, type DomainInfo } from './domains'
 import { MathAnswerInput, type MathFocusHandle } from '@/components/math/MathInput'
@@ -250,6 +252,9 @@ export function DiagnosticStep({
   progress,
   questionCount,
   answerInput,
+  proof,
+  proofOrder,
+  onProofOrderChange,
   lastResult,
   accuracy,
   loading,
@@ -277,7 +282,10 @@ export function DiagnosticStep({
   progress: DiagnosticProgress | null
   questionCount: number
   answerInput: string
-  lastResult: { correct: boolean; feedback: string } | null
+  proof?: ProofItem | null
+  proofOrder?: string[]
+  onProofOrderChange?: (order: string[]) => void
+  lastResult: { correct: boolean; feedback: string; score?: number; gradingFeedback?: string } | null
   accuracy: { correct: number; total: number }
   loading: boolean
   inputRef: RefObject<MathFocusHandle | null>
@@ -317,7 +325,7 @@ export function DiagnosticStep({
         <div className="bg-mathua-surface border border-mathua-border rounded-none p-4 sm:p-6 mb-6 w-full max-w-full min-w-0 overflow-hidden">
           <div className="bg-mathua-code border border-mathua-border rounded-none p-4 sm:p-6 text-center mb-4 w-full max-w-full min-w-0 overflow-hidden">
             <div className="w-full max-w-full min-w-0 overflow-hidden">
-              <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{stemWithoutChoices(question)}</KatexContent>
+              <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{proof ? proof.prompt : stemWithoutChoices(question)}</KatexContent>
             </div>
           </div>
           {/* The controls belong to the question that is still unanswered.
@@ -327,12 +335,20 @@ export function DiagnosticStep({
               question underneath the verdict. */}
           {!lastResult && (
             <>
-          <ChoiceOptions question={question} value={answerInput} onPick={onInputChange} disabled={loading || lastResult !== null} />
+          {!proof ? <ChoiceOptions question={question} value={answerInput} onPick={onInputChange} disabled={loading || lastResult !== null} /> : null}
           <form
             onSubmit={e => { e.preventDefault(); onSubmit() }}
             className="flex flex-col sm:flex-row gap-3 min-w-0"
           >
             <label htmlFor="onboard-answer" className="sr-only">Your answer</label>
+            {proof ? (
+              <ProofOrderInput
+                steps={proof.steps ?? []}
+                order={proofOrder ?? []}
+                onChange={onProofOrderChange ?? (() => {})}
+                disabled={loading}
+              />
+            ) : (
             <MathAnswerInput
               id="onboard-answer"
               value={answerInput}
@@ -346,6 +362,7 @@ export function DiagnosticStep({
               className="sm:flex-1"
               focusRef={inputRef}
             />
+            )}
             <button
               type="submit"
               disabled={!answerInput.trim() || loading || lastResult !== null}
@@ -357,7 +374,7 @@ export function DiagnosticStep({
             </>
           )}
           <div className="mt-2 flex items-center justify-between gap-2">
-            <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p>
+            {!proof ? <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p> : <span />}
             {!lastResult && (
               <button
                 type="button"
@@ -378,6 +395,7 @@ export function DiagnosticStep({
               source="diagnostic"
               sessionId={sessionId}
               answerGiven={answerInput}
+              gradingType={proof ? 'proof' : undefined}
               answerHint={answerFormat.hint}
               answerInputMode={answerFormat.inputMode}
             />
@@ -387,6 +405,12 @@ export function DiagnosticStep({
         {lastResult && (
           <div className={`bg-mathua-surface border rounded-none p-4 mb-4 text-center ${lastResult.correct ? 'border-mathua-green' : 'border-mathua-red'}`}>
             <KatexContent className={lastResult.correct ? 'text-mathua-green' : 'text-mathua-red'}>{lastResult.feedback}</KatexContent>
+            {proof && lastResult.score !== undefined ? (
+              <p className="mt-2 font-mono text-xs text-mathua-secondary">Score: {Math.round(lastResult.score * 100)} / 100</p>
+            ) : null}
+            {proof && lastResult.gradingFeedback ? (
+              <KatexContent className="mt-2 text-mathua-secondary text-sm">{lastResult.gradingFeedback}</KatexContent>
+            ) : null}
             {/* The verdict is an assessment action, not a teaching one. A Learn
                 link here invited the learner to leave the adaptive run, biased
                 the questions that followed if they returned, and duplicated the

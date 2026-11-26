@@ -54,6 +54,8 @@ func DefaultAnswerFormat(gradingType string) AnswerFormat {
 		return AnswerFormat{Hint: "Separate values with commas in the order requested, e.g. 2, 3 or (2, 3)", InputMode: "text"}
 	case "complex":
 		return AnswerFormat{Hint: "Answer as a + bi", InputMode: "text"}
+	case "proof":
+		return AnswerFormat{Hint: "Arrange the steps in the order the proof needs", InputMode: "text"}
 	default:
 		return AnswerFormat{Hint: "Answer in the form shown", InputMode: "text"}
 	}

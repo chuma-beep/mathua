@@ -48,7 +48,7 @@ func w7RemTestBinom(n, k int) int {
 }
 
 func TestWave7RemainingTopologyAnswerRecomputation(t *testing.T) {
-	kinds := []string{"filters", "paracompact", "partition_unity", "function_space", "uniform_space", "limit_point_compact", "continuum", "homotopy_group", "fibration", "cofibration", "simplicial_homology", "singular_homology", "poincare_duality", "jones_polynomial", "seifert_surface", "brouwer"}
+	kinds := []string{"filters", "paracompact", "partition_unity", "function_space", "uniform_space", "limit_point_compact", "continuum", "homotopy_group", "fibration", "cofibration", "simplicial_homology", "singular_homology", "poincare_duality", "jones_polynomial", "seifert_surface"}
 	for _, kind := range kinds {
 		for kp := 1; kp <= 3; kp++ {
 			for draw := 0; draw < 40; draw++ {
@@ -195,22 +195,13 @@ func w7RemTestTopologyAnswer(t *testing.T, kind string, kp int, p generator.Prob
 			return 2*g + c
 		}
 		return c
-	case "brouwer":
-		n := w7RemTestInt(t, p, "n")
-		if kp == 1 {
-			return n - 1
-		}
-		if kp == 2 {
-			return 1
-		}
-		return 0
 	}
 	t.Fatalf("unknown kind %q", kind)
 	return 0
 }
 
 func TestWave7RemainingTopologyDiversity(t *testing.T) {
-	kinds := []string{"filters", "paracompact", "partition_unity", "function_space", "uniform_space", "limit_point_compact", "continuum", "homotopy_group", "fibration", "cofibration", "simplicial_homology", "singular_homology", "poincare_duality", "jones_polynomial", "seifert_surface", "brouwer"}
+	kinds := []string{"filters", "paracompact", "partition_unity", "function_space", "uniform_space", "limit_point_compact", "continuum", "homotopy_group", "fibration", "cofibration", "simplicial_homology", "singular_homology", "poincare_duality", "jones_polynomial", "seifert_surface"}
 	for _, kind := range kinds {
 		for kp := 1; kp <= 3; kp++ {
 			seen := map[string]bool{}

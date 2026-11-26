@@ -41,6 +41,15 @@ vi.mock('../components/math/MathInput', () => ({
   ),
 }))
 
+vi.mock('../components/proof/ProofOrderInput', () => ({
+  default: ({ order, onChange }: { order: string[]; onChange: (order: string[]) => void }) => (
+    <>
+      <span data-testid="proof-order">{order.join(',')}</span>
+      <button type="button" onClick={() => onChange([...order].reverse())}>reverse proof</button>
+    </>
+  ),
+}))
+
 const start = {
   session_id: 's1',
   concept_id: 'a',
@@ -129,5 +138,52 @@ describe('QuizHost completion lifecycle', () => {
 
     await waitFor(() => expect(startQuizSession).toHaveBeenCalledTimes(2))
     expect(await screen.findByText(/quiz question 1 of 2/i)).toBeTruthy()
+  })
+
+  it('submits a proof order and keeps its score on the completion screen', async () => {
+    vi.mocked(startQuizSession).mockResolvedValue({
+      ...start,
+      questions_total: 1,
+      grading_type: 'proof',
+      question: 'Arrange the steps.',
+      proof: {
+        v: 1,
+        kind: 'proof_order',
+        prompt: 'Arrange the steps.',
+        steps: [
+          { id: 's1', statement: 'Assume the contrary.' },
+          { id: 's2', statement: 'Reach the contradiction.' },
+        ],
+      },
+    } as Awaited<ReturnType<typeof startQuizSession>>)
+    vi.mocked(submitQuizAnswer).mockResolvedValue({
+      done: true,
+      correct: false,
+      feedback: 'You placed 2 of 2 required steps.',
+      grading_feedback: 'You placed 1 of 1 dependencies respected.',
+      score: 0.86,
+      xp: 0,
+      retake_available: false,
+      concept_id: 'p',
+      concept_name: 'Brouwer',
+      question: '',
+      grading_type: 'proof',
+    } as Awaited<ReturnType<typeof submitQuizAnswer>>)
+
+    render(<QuizHost />)
+    fireEvent.click(screen.getByRole('button', { name: /start quiz/i }))
+    fireEvent.click(await screen.findByRole('button', { name: /reverse proof/i }))
+    await waitFor(() => expect(screen.getByTestId('proof-order').textContent).toBe('s2,s1'))
+    fireEvent.click(screen.getByRole('button', { name: /check answer/i }))
+
+    const call = vi.mocked(submitQuizAnswer).mock.calls.at(-1)
+    expect(call).toBeTruthy()
+    const submitted = JSON.parse(call![2] as string) as { order: string[] }
+    expect(submitted.order).toEqual(['s2', 's1'])
+
+    expect(await screen.findByText(/quiz complete/i, {}, { timeout: 3000 })).toBeTruthy()
+    expect(screen.getByText(/last proof/i)).toBeTruthy()
+    expect(screen.getByText(/score: 86 \/ 100/i)).toBeTruthy()
+    expect(screen.getByText(/dependencies respected/i)).toBeTruthy()
   })
 })

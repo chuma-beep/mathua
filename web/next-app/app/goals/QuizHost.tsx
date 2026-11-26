@@ -8,9 +8,10 @@ import Loading from '../../components/Loading'
 import SectionHeader from '../../components/SectionHeader'
 import BriefingCard, { QUIZ_BRIEFING } from '../../components/BriefingCard'
 import ReportButton from '../../components/ReportButton'
-import { startQuizSession, submitQuizAnswer, skipQuizQuestion } from '../../lib/api'
+import { proofOrderSubmission, startQuizSession, submitQuizAnswer, skipQuizQuestion, type ProofItem } from '../../lib/api'
 import { formatForGradingType, formatForQuestion, type AnswerFormat, type QuestionFormatFields } from '../../lib/answerFormat'
 import ChoiceOptions from '../../components/ChoiceOptions'
+import ProofOrderInput from '../../components/proof/ProofOrderInput'
 import { stemWithoutChoices } from '../../lib/choices'
 import SubmitErrorBlock, {
   MAX_SKIPS,
@@ -74,13 +75,15 @@ export default function QuizHost() {
   const [quizConceptName, setQuizConceptName] = useState('')
   const [quizCount, setQuizCount] = useState(0)
   const [quizAnswerInput, setQuizAnswerInput] = useState('')
+  const [quizProof, setQuizProof] = useState<ProofItem | null>(null)
+  const [quizOrder, setQuizOrder] = useState<string[]>([])
   // Verdict only. A test verifies knowledge and does not teach, so the response carries no
   // solution and this holds none: `conceptId` is here so a miss can hand the learner to Learn,
   // which is the one surface allowed to explain.
   //
   // `dontKnow` is what the learner did, not what they scored: an admitted unknown still counts as
   // a miss, but the verdict must not read as "you were close and wrong".
-  const [quizLastResult, setQuizLastResult] = useState<{ correct: boolean; feedback: string; conceptId: string; xp?: number; xpAdjustment?: number; xpNote?: string; xpSource?: string; dontKnow?: boolean } | null>(null)
+  const [quizLastResult, setQuizLastResult] = useState<{ correct: boolean; feedback: string; conceptId: string; xp?: number; xpAdjustment?: number; xpNote?: string; xpSource?: string; dontKnow?: boolean; score?: number; gradingFeedback?: string } | null>(null)
   const [quizAnswerXP, setQuizAnswerXP] = useState(0)
   const [quizAdjustment, setQuizAdjustment] = useState(0)
   const [quizAdjustmentNote, setQuizAdjustmentNote] = useState<string | undefined>()
@@ -106,6 +109,7 @@ export default function QuizHost() {
     gradingType: string
     answerHint?: string
     answerInputMode?: string
+    proof: ProofItem | null
   } | null>(null)
 
   async function startQuiz() {
@@ -134,7 +138,7 @@ export default function QuizHost() {
       setQuizAdjustmentNote(undefined)
       setQuizAdjustmentSource(undefined)
       setQuizLastResult(null)
-      setQuizAnswerInput('')
+      applyQuizProof(res.proof ?? null)
       setQuizClosedBook(!!res.closed_book)
       setQuizQuestionsTotal(res.questions_total ?? 0)
       setQuizRemedial([])
@@ -161,6 +165,21 @@ export default function QuizHost() {
     } finally {
       setLoading(false)
     }
+  }
+
+  // A proof question is answered by ordering public statements. Seed the answer
+  // with the served order so Check is available immediately, exactly as Learn
+  // does. The key is never part of this payload.
+  function applyQuizProof(proof: ProofItem | null) {
+    setQuizProof(proof)
+    if (!proof?.steps?.length) {
+      setQuizOrder([])
+      setQuizAnswerInput('')
+      return
+    }
+    const ids = proof.steps.map(step => step.id)
+    setQuizOrder(ids)
+    setQuizAnswerInput(proofOrderSubmission(ids))
   }
 
   // The quiz starts from the intro screen, not on mount, timing and
@@ -190,7 +209,7 @@ export default function QuizHost() {
       setQuizAdjustment(prev => prev + (data.xp_adjustment ?? 0))
       if (data.xp_note) setQuizAdjustmentNote(data.xp_note)
       if (data.xp_source) setQuizAdjustmentSource(data.xp_source)
-      setQuizLastResult({ correct, feedback, conceptId: quizConceptId.current, xp: data.xp, xpAdjustment: data.xp_adjustment, xpNote: data.xp_note, xpSource: data.xp_source, dontKnow })
+      setQuizLastResult({ correct, feedback, conceptId: quizConceptId.current, xp: data.xp, xpAdjustment: data.xp_adjustment, xpNote: data.xp_note, xpSource: data.xp_source, dontKnow, score: data.score, gradingFeedback: data.grading_feedback })
       if (data.remedial?.length) {
         setQuizRemedial(prev => Array.from(new Set([...prev, ...(data.remedial ?? [])])))
       }
@@ -214,6 +233,7 @@ export default function QuizHost() {
         gradingType: data.grading_type || '',
         answerHint: data.answer_hint,
         answerInputMode: data.answer_input_mode,
+        proof: data.proof ?? null,
       }
       setLoading(false)
     } catch (e) {
@@ -222,14 +242,14 @@ export default function QuizHost() {
     }
   }
 
-  function applyQuizQuestion(question: string, cid: string, name: string, gradingType: string, format?: QuestionFormatFields) {
+  function applyQuizQuestion(question: string, cid: string, name: string, gradingType: string, format?: QuestionFormatFields, proof: ProofItem | null = null) {
     setQuizQuestion(question)
     quizConceptId.current = cid
     quizShownAt.current = Date.now()
     setQuizConceptName(name)
     setQuizCount(prev => prev + 1)
     setQuizLastResult(null)
-    setQuizAnswerInput('')
+    applyQuizProof(proof)
     setAnswerFormat(format ? formatForQuestion(format) : formatForGradingType(gradingType))
     quizGradingType.current = gradingType
     setSubmitError(null)
@@ -258,6 +278,7 @@ export default function QuizHost() {
         data.concept_name || '',
         data.grading_type || '',
         data,
+        data.proof ?? null,
       )
     } catch (e) {
       setSubmitError(toSubmitError(e, 'Failed to skip quiz question.'))
@@ -287,6 +308,7 @@ export default function QuizHost() {
         answer_hint: staged.answerHint,
         answer_input_mode: staged.answerInputMode,
       },
+      staged.proof,
     )
   }
 
@@ -361,6 +383,15 @@ export default function QuizHost() {
               source={quizAdjustmentSource}
               className="mt-6 text-left"
             />
+            {quizProof && quizLastResult && quizLastResult.score !== undefined && (
+              <div className="mt-6 border border-mathua-border bg-mathua-surface p-4 text-left">
+                <p className="font-mono text-xs uppercase tracking-wider text-mathua-muted mb-2">Last proof</p>
+                <p className="font-mono text-xs text-mathua-secondary">Score: {Math.round(quizLastResult.score * 100)} / 100</p>
+                {quizLastResult.gradingFeedback && (
+                  <KatexContent className="mt-2 text-mathua-secondary text-sm whitespace-pre-wrap">{quizLastResult.gradingFeedback}</KatexContent>
+                )}
+              </div>
+            )}
             {quizRemedial.length > 0 && (
               <div className="mt-6 border border-mathua-border bg-mathua-surface p-4 text-left">
                 <p className="font-mono text-xs uppercase tracking-wider text-mathua-muted mb-2">Focus next in Learn</p>
@@ -411,31 +442,42 @@ export default function QuizHost() {
         </div>
         <div className={`bg-mathua-surface border rounded-none p-4 sm:p-6 mb-6 transition-colors w-full max-w-full min-w-0 overflow-hidden ${quizLastResult ? (quizLastResult.correct ? 'border-mathua-green-faint' : 'border-mathua-red-faint') : 'border-mathua-border'}`}>
           <div className="bg-mathua-code border border-mathua-border rounded-none p-4 sm:p-6 text-center mb-4">
-            <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{stemWithoutChoices(quizQuestion)}</KatexContent>
+            <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{quizProof ? quizProof.prompt : stemWithoutChoices(quizQuestion)}</KatexContent>
           </div>
-          <ChoiceOptions question={quizQuestion} value={quizAnswerInput} onPick={setQuizAnswerInput} disabled={loading} />
+          {!quizProof ? <ChoiceOptions question={quizQuestion} value={quizAnswerInput} onPick={setQuizAnswerInput} disabled={loading} /> : null}
           {!quizLastResult ? (
             <>
-              <form onSubmit={e => { e.preventDefault(); void submitQuizAnswerFn(false) }} className="flex flex-col sm:flex-row gap-3 min-w-0">
-                <label htmlFor="quiz-answer" className="sr-only">Your answer</label>
-                <MathAnswerInput
-                  id="quiz-answer"
-                  value={quizAnswerInput}
-                  onChange={setQuizAnswerInput}
-                  onSubmit={() => void submitQuizAnswerFn(false)}
-                  gradingType={quizGradingType.current}
-                  conceptId={quizConceptId.current}
-                  disabled={loading}
-                  status={quizLastResult ? (quizLastResult.correct ? 'correct' : 'incorrect') : 'default'}
-                  inputMode={answerFormat.inputMode}
-              placeholder="Your answer..."
-                  className="sm:flex-1"
-                  focusRef={quizInputRef}
-                />
+              <form onSubmit={e => { e.preventDefault(); void submitQuizAnswerFn(false) }} className={`flex gap-3 min-w-0 ${quizProof ? 'flex-col' : 'flex-col sm:flex-row'}`}>
+                {quizProof ? (
+                  <ProofOrderInput
+                    steps={quizProof.steps ?? []}
+                    order={quizOrder}
+                    onChange={ids => { setQuizOrder(ids); setQuizAnswerInput(proofOrderSubmission(ids)) }}
+                    disabled={loading}
+                  />
+                ) : (
+                  <>
+                    <label htmlFor="quiz-answer" className="sr-only">Your answer</label>
+                    <MathAnswerInput
+                      id="quiz-answer"
+                      value={quizAnswerInput}
+                      onChange={setQuizAnswerInput}
+                      onSubmit={() => void submitQuizAnswerFn(false)}
+                      gradingType={quizGradingType.current}
+                      conceptId={quizConceptId.current}
+                      disabled={loading}
+                      status={quizLastResult ? (quizLastResult.correct ? 'correct' : 'incorrect') : 'default'}
+                      inputMode={answerFormat.inputMode}
+                      placeholder="Your answer..."
+                      className="sm:flex-1"
+                      focusRef={quizInputRef}
+                    />
+                  </>
+                )}
                 <button type="submit" disabled={!quizAnswerInput.trim() || loading} className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none h-12 px-6 font-medium text-sm disabled:opacity-50 shrink-0 w-auto self-end sm:self-auto">Check Answer</button>
               </form>
               <div className="mt-2 flex items-center justify-between gap-2">
-                <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p>
+                {!quizProof ? <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p> : <span />}
                 <button
                   type="button"
                   onClick={() => { void submitQuizAnswerFn(true) }}
@@ -464,6 +506,12 @@ export default function QuizHost() {
           ) : (
             <div className="animate-fadeIn">
               <p className={`text-base font-medium mb-2 ${quizLastResult.correct ? 'text-mathua-green' : 'text-mathua-red'}`}>{quizLastResult.dontKnow ? 'No answer' : quizLastResult.correct ? '✓ Correct!' : '✗ Not quite'}</p>
+              {quizProof && quizLastResult.score !== undefined ? (
+                <p className="mb-2 font-mono text-xs text-mathua-secondary">Score: {Math.round(quizLastResult.score * 100)} / 100</p>
+              ) : null}
+              {quizProof && quizLastResult.gradingFeedback ? (
+                <KatexContent className="mb-2 text-mathua-secondary text-sm whitespace-pre-wrap">{quizLastResult.gradingFeedback}</KatexContent>
+              ) : null}
               {/* Assessment state, and nothing else. This used to render the served worked
                   solution and a one-sentence diagnosis on both verdicts; the diagnosis was
                   answer-revealing on its own ("you are exactly one away"), and the solution

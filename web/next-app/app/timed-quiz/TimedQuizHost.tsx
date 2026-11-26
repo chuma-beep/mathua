@@ -9,10 +9,12 @@ import XPTaskSummary from '../../components/XPTaskSummary'
 import { MathAnswerInput, type MathFocusHandle } from '../../components/math/MathInput'
 import { formatForQuestion } from '../../lib/answerFormat'
 import { stemWithoutChoices } from '../../lib/choices'
+import ProofOrderInput from '../../components/proof/ProofOrderInput'
 import {
   finalizeTimedQuiz,
   getTimedQuiz,
   getTimedQuizResult,
+  proofOrderSubmission,
   skipTimedQuizItem,
   startTimedQuizSession,
   submitTimedQuizAnswer,
@@ -46,6 +48,7 @@ export default function TimedQuizHost() {
   const [result, setResult] = useState<TimedQuizResultRes | null>(null)
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState('')
+  const [order, setOrder] = useState<string[]>([])
   const [feedback, setFeedback] = useState<TimedQuizAnswerRes | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -63,6 +66,20 @@ export default function TimedQuizHost() {
   const submissionIds = useRef<Record<string, string>>({})
   const questionShownAt = useRef(0)
   const expiredRef = useRef(false)
+
+  // Seed a proof item's arrangement when it is served. The submitted answer is
+  // the submission JSON, so the existing submit path needs no special case.
+  const servedItem = session?.items[index]
+  const servedProof = servedItem?.proof ?? null
+  useEffect(() => {
+    if (!servedProof?.steps?.length) {
+      setOrder([])
+      return
+    }
+    const ids = servedProof.steps.map(step => step.id)
+    setOrder(ids)
+    setAnswer(proofOrderSubmission(ids))
+  }, [servedProof])
 
   const loadSummary = useCallback(async () => {
     try {
@@ -287,9 +304,15 @@ export default function TimedQuizHost() {
                 </span>
               </div>
               <KatexContent className="text-mathua-primary text-sm whitespace-pre-wrap break-words">{stemWithoutChoices(item.question)}</KatexContent>
-              {item.status !== 'skipped' && (
+              {item.proof && item.score !== undefined && (
+                <p className="mt-2 font-mono text-xs text-mathua-secondary">Score: {Math.round(item.score * 100)} / 100</p>
+              )}
+              {item.proof && item.grading_feedback && (
+                <KatexContent className="mt-2 text-mathua-secondary text-sm whitespace-pre-wrap">{item.grading_feedback}</KatexContent>
+              )}
+              {!item.proof && item.status !== 'skipped' && (
                 <p className="mt-2 font-mono text-xs text-mathua-secondary">
-                  Your answer: {item.answer || 'None'} · Expected: {item.expected_answer}
+                  Your answer: {item.answer || 'None'}{item.expected_answer ? ` · Expected: ${item.expected_answer}` : ''}
                 </p>
               )}
               {item.explanation && (
@@ -339,9 +362,9 @@ export default function TimedQuizHost() {
         </div>
         <div className="border border-mathua-border rounded-none p-4 sm:p-6 mb-6">
           <div className="bg-mathua-code border border-mathua-border rounded-none p-4 sm:p-6 text-center mb-4">
-            <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{stemWithoutChoices(item.question)}</KatexContent>
+            <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{servedProof ? servedProof.prompt : stemWithoutChoices(item.question)}</KatexContent>
           </div>
-          {!feedback && (
+          {!feedback && !servedProof && (
             <div className="mb-2 flex justify-end">
               <button
                 type="button"
@@ -353,9 +376,16 @@ export default function TimedQuizHost() {
             </div>
           )}
           {!feedback ? (
-            <form onSubmit={(event) => { event.preventDefault(); void submit(false) }} className="flex flex-col sm:flex-row gap-3">
+            <form onSubmit={(event) => { event.preventDefault(); void submit(false) }} className={`flex gap-3 ${servedProof ? 'flex-col' : 'flex-col sm:flex-row'}`}>
               <label htmlFor="timed-quiz-answer" className="sr-only">Your answer</label>
-              {phoneKeypad ? (
+              {servedProof ? (
+                <ProofOrderInput
+                  steps={servedProof.steps ?? []}
+                  order={order}
+                  onChange={ids => { setOrder(ids); setAnswer(proofOrderSubmission(ids)) }}
+                  disabled={busy}
+                />
+              ) : phoneKeypad ? (
                 <input
                   ref={phoneInputRef}
                   id="timed-quiz-answer"
@@ -392,6 +422,12 @@ export default function TimedQuizHost() {
               <p className={`font-mono text-[11px] uppercase tracking-wider mb-2 ${feedback.correct ? 'text-mathua-green' : 'text-mathua-red'}`}>
                 {feedback.correct ? 'Correct' : 'Incorrect'} {feedback.xp ? `· +${feedback.xp} XP` : ''}
               </p>
+              {servedProof && feedback.score !== undefined ? (
+                <p className="mb-2 font-mono text-xs text-mathua-secondary">Score: {Math.round(feedback.score * 100)} / 100</p>
+              ) : null}
+              {feedback.grading_feedback && (
+                <KatexContent className="text-mathua-secondary text-sm whitespace-pre-wrap">{feedback.grading_feedback}</KatexContent>
+              )}
               {feedback.explanation && (
                 <KatexContent className="text-mathua-secondary text-sm whitespace-pre-wrap">{feedback.explanation}</KatexContent>
               )}
@@ -408,7 +444,7 @@ export default function TimedQuizHost() {
           )}
           {!feedback && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p>
+              {!servedProof ? <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p> : <span />}
               <div className="flex gap-3">
                 <button type="button" onClick={() => void submit(true)} disabled={busy} className="font-mono text-[11px] text-mathua-muted hover:text-mathua-red underline underline-offset-2">
                   I don&apos;t know

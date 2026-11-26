@@ -26,7 +26,7 @@ export default function ReportReplay({ report }: { report: QuestionReport }) {
     answer_hint: report.answer_hint,
     answer_input_mode: report.answer_input_mode,
   })
-  const canReplay = Boolean(report.concept_id && report.expected)
+  const canReplay = Boolean(report.concept_id && (report.expected || report.grading_type === 'proof'))
 
   async function replay() {
     if (busy) return
@@ -68,7 +68,9 @@ export default function ReportReplay({ report }: { report: QuestionReport }) {
               </div>
               <div className="sm:col-span-2">
                 <dt className="text-mathua-muted">Expected answer</dt>
-                <dd className="break-words text-mathua-primary">{report.expected}</dd>
+                <dd className="break-words text-mathua-primary">
+                  {report.expected || 'Recovered from the stored attempt; the browser never received it.'}
+                </dd>
               </div>
               {report.answer_given ? (
                 <div className="sm:col-span-2">

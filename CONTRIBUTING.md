@@ -73,7 +73,7 @@ Concepts live in per-domain files under `data/concepts/`. Each file is a JSON ar
 ]
 ```
 
-Valid `grading_type` values: `numeric`, `polynomial`, `expression`, `multiple_choice`, `comparison`, `ordering`, `tuple`, `complex`, `symbolic` (9 total, checked by `validate` in `internal/concepts/loader.go`).
+Valid `grading_type` values: `numeric`, `polynomial`, `expression`, `multiple_choice`, `comparison`, `ordering`, `tuple`, `complex`, `symbolic`, `exact`, `proof` (11 total, checked by `validate` in `internal/concepts/loader.go`).
 
 > The prerequisites list is the most important field. What must a student absolutely know before attempting this? If in doubt, add the prerequisite, the graph validator will catch cycles.
 
@@ -241,7 +241,7 @@ A validator runs on every pull request. It checks invariants before any merge ca
 1. **No cycles**, including `prerequisites` + `encompasses` edges (`internal/concepts/loader.go` Kahn’s)
 2. **No orphans**, every `prerequisites`/`encompasses`/`key_prerequisites` must exist (`internal/concepts/loader.go`)
 3. **No dup IDs, no empty label/domain, valid `mastery_threshold`** (`internal/concepts/loader.go`)
-4. **No singleton `interference_group`** (`internal/concepts/loader.go`), valid `grading_type` enum (9 values `internal/concepts/loader.go`), `variants` `0.1–1.0` difficulty
+4. **No singleton `interference_group`** (`internal/concepts/loader.go`), valid `grading_type` enum (11 values `internal/concepts/loader.go`), `variants` `0.1–1.0` difficulty
 
 A second audit guards the lesson corpus (`python3 scripts/audit_lessons.py:191`). It fails on these conditions:
 
@@ -250,7 +250,7 @@ A second audit guards the lesson corpus (`python3 scripts/audit_lessons.py:191`)
 - a lesson file that is missing on disk
 - an orphaned source
 - a KP shard section that does not resolve (all 3015 shard files × 3 = 9045 KPs)
-- a diagram mapping that points at a missing asset or a non-existent concept (`engine.go:743`, 183 diagrams)
+- a diagram mapping that points at a missing asset or a non-existent concept (`engine.go:1067`, 183 diagrams)
 - a stale course target
 - a `grading_type` or `threshold` that fails its sanity check
 - incorrect `enrichment.json` wiring

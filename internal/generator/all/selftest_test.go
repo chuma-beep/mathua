@@ -9,6 +9,7 @@ import (
 
 	"github.com/chuma-beep/mathua/internal/generator"
 	"github.com/chuma-beep/mathua/internal/grader"
+	"github.com/chuma-beep/mathua/internal/proof"
 )
 
 // doubledCommand matches a LaTeX control sequence that was written with two
@@ -63,6 +64,9 @@ func loadGradingTypes(t *testing.T) map[string]grader.GradingType {
 // own Grade decides the mark, otherwise the router decides by grading type.
 func gradeLikeTheEngine(t *testing.T, reg *generator.Registry, types map[string]grader.GradingType, id string, p generator.Problem) (grader.Result, bool) {
 	t.Helper()
+	if types[id] == grader.GradingProof {
+		return selfTestProof(t, p.Answer), true
+	}
 	if gen, err := reg.Get(id); err == nil {
 		if custom, ok := gen.(interface {
 			Grade(string, string) grader.Result
@@ -71,6 +75,50 @@ func gradeLikeTheEngine(t *testing.T, reg *generator.Registry, types map[string]
 		}
 	}
 	return grader.NewRouter().Grade(types[id], p.Answer, p.Answer), true
+}
+
+// selfTestProof builds the submission a learner would send for a proof item: a
+// topological order of the required steps. The answer itself is the envelope,
+// not a submission, so the corpus sweep needs this to ask whether the key is
+// answerable at all.
+func selfTestProof(t *testing.T, answer string) grader.Result {
+	t.Helper()
+	env, err := proof.ParseEnvelope([]byte(answer))
+	if err != nil {
+		return grader.Result{Unavailable: true, Feedback: err.Error()}
+	}
+	if env.Public.Kind != proof.KindOrder {
+		return grader.Result{Unavailable: true, Feedback: "self-test has no submission builder for " + string(env.Public.Kind)}
+	}
+	indeg := map[string]int{}
+	adj := map[string][]string{}
+	for _, id := range env.Key.RequiredSteps {
+		indeg[id] = 0
+	}
+	for _, d := range env.Key.Dependencies {
+		adj[d.From] = append(adj[d.From], d.To)
+		indeg[d.To]++
+	}
+	ready := make([]string, 0, len(env.Key.RequiredSteps))
+	for _, id := range env.Key.RequiredSteps {
+		if indeg[id] == 0 {
+			ready = append(ready, id)
+		}
+	}
+	order := make([]string, 0, len(env.Key.RequiredSteps))
+	for len(ready) > 0 {
+		id := ready[0]
+		ready = ready[1:]
+		order = append(order, id)
+		for _, to := range adj[id] {
+			indeg[to]--
+			if indeg[to] == 0 {
+				ready = append(ready, to)
+			}
+		}
+	}
+	res := env.Grade(&proof.Submission{Version: proof.Version, Kind: proof.KindOrder, Order: order})
+	return grader.Result{Correct: res.Correct, Score: res.Score, Feedback: res.Feedback, Unavailable: res.Unavailable}
 }
 
 // TestEveryConceptGradesItsOwnAnswer is the check that the corpus is

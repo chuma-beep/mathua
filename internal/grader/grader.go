@@ -13,6 +13,10 @@ const (
 	GradingTuple          GradingType = "tuple"
 	GradingComplex        GradingType = "complex"
 	GradingExact          GradingType = "exact"
+	// GradingProof scores a structured proof item against a private key that
+	// travels with the item. It is not free-form proof verification: the item
+	// offers steps, assumptions or candidates and the key says which are sound.
+	GradingProof GradingType = "proof"
 )
 
 type Result struct {

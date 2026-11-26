@@ -97,6 +97,19 @@ describe('ReportReplay', () => {
     expect(input.value).toBe('9.2')
   })
 
+  it('replays a proof report whose key was never sent to the browser', () => {
+    render(<ReportReplay report={report({
+      concept_id: 'topo.brouwer',
+      grading_type: 'proof',
+      expected: '',
+      question: 'Arrange the steps into the retraction proof.',
+      answer_given: '{"v":1,"kind":"proof_order","order":["s1","s2"]}',
+    })} />)
+
+    expect(screen.getByText(/Recovered from the stored attempt/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /grade this answer/i })).toBeInTheDocument()
+  })
+
   it('refuses to guess when the report has no concept to grade against', () => {
     render(<ReportReplay report={report({ concept_id: '', expected: '' })} />)
 

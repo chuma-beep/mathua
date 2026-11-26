@@ -25,9 +25,9 @@ The web server exposes a REST API through Go's standard `net/http` package. No e
 - **Mastery & Spaced Repetition**, Tracks mastery via streak and response time. Simplified SM-2 algorithm schedules reviews.
 - **Scoring**, Two scores: lifetime topic score (permanent) and weekly score (resets every Monday).
 
-### Grading, nine types, six Go graders + SymPy
+### Grading, eleven types, eight Go graders + SymPy
 
-The `grading_type` on each concept selects the grader. One `Router` dispatches nine enum values. Six are pure Go. Three route to SymPy:
+The `grading_type` on each concept selects the grader. One `Router` dispatches eleven enum values. Eight are pure Go. Three route to SymPy:
 
 - **Numeric**, integer, float, fraction, mixed number, scientific notation (pure Go).
 - **Choice**, case-insensitive multiple-choice matching.
@@ -35,6 +35,8 @@ The `grading_type` on each concept selects the grader. One `Router` dispatches n
 - **Ordering** ordered sequences separated by delimiters.
 - **Tuple**, coordinate/n-tuple parsing.
 - **Complex**, `a + bi` forms.
+- **Exact**, exact string or form matching.
+- **Proof**, a structured proof envelope graded by the proof grader.
 
 **Symbolic, Polynomial, Expression**, routed through a long-lived Python subprocess running `grading/sympy_service.py`. The Go client sends a JSON expression pair over stdin. SymPy parses both into expression trees. SymPy then tests equivalence (`simplify(expected - answer) == 0`, with expand/factor/trigsimp/radsimp/powsimp and numerical verification). Python and SymPy are **installed in the production image** and pinned in `grading/requirements.txt`.
 
@@ -59,7 +61,7 @@ Locates a student's knowledge frontier using a compressed covering set + info-ga
 
 The engine asks two probes per concept in the cover. It stops at 25 questions once the cover is finished. A narrow scope runs out of cover first and stops sooner. A five-concept scope asks ten questions and still reports `min_total: 25`. The engine does not pad the difference.
 
-The engine targets `80%` difficulty via `engine.computeDifficulty` (`internal/engine/engine.go:610`, `weakness→difficulty` 0.3–0.8). It uses the neutral difficulty 0.55 until the concept has six graded attempts.
+The engine targets `80%` difficulty via `engine.computeDifficulty` (`internal/engine/engine.go:671`, `weakness→difficulty` 0.3–0.8). It uses the neutral difficulty 0.55 until the concept has six graded attempts.
 
 ## Full documentation
 

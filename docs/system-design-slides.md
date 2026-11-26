@@ -71,7 +71,7 @@ Quality from: correctness + response time ratio.
 
 ![width:1000](diagrams/system-design-grading-pipeline-dark.svg)
 
-9 grading types: 6 pure-Go graders, SymPy (shipped in the image) for symbolic/polynomial/expression.
+11 grading types: 8 pure-Go graders, SymPy (shipped in the image) for symbolic/polynomial/expression.
 
 ---
 

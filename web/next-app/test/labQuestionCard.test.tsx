@@ -84,7 +84,7 @@ describe('LabQuestionCard', () => {
     fireEvent.change(screen.getByLabelText('Answer to question 1'), { target: { value: '9 R 2' } })
     fireEvent.click(screen.getByRole('button', { name: 'Grade this answer' }))
     await waitFor(() => expect(screen.getByText('Correct')).toBeTruthy())
-    expect(vi.mocked(gradeLabAnswer)).toHaveBeenCalledWith('arith.div.remainder', '9 R 2', '9 R 2')
+    expect(vi.mocked(gradeLabAnswer)).toHaveBeenCalledWith('arith.div.remainder', '9 R 2', '9 R 2', undefined)
     expect(screen.getByText(/Writes nothing/)).toBeTruthy()
   })
 
@@ -118,5 +118,78 @@ describe('LabQuestionCard', () => {
     fireEvent.change(screen.getByLabelText('Answer to question 1'), { target: { value: '9 R 2' } })
     fireEvent.click(screen.getByRole('button', { name: 'Grade this answer' }))
     await waitFor(() => expect(screen.getByText(/not evidence either way/)).toBeTruthy())
+  })
+})
+
+// The pilot's proof item: the lab receives steps and a server-side reference
+// and never the answer, so the card may not render the expected answer or send
+// one back.
+const proofQuestion = {
+  question: 'Arrange these steps into a proof.\n\n1. Assume the contrary.\n2. Construct the retraction.\n3. Reach the contradiction.',
+  explanation: 'The canonical order follows the dependencies.',
+  answer_hint: 'Arrange the steps in the order the proof needs',
+  answer_input_mode: 'text' as const,
+  proof: {
+    v: 1,
+    kind: 'proof_order' as const,
+    prompt: 'Arrange these steps into a proof.',
+    steps: [
+      { id: 's1', statement: 'Assume the contrary.' },
+      { id: 's2', statement: 'Construct the retraction.' },
+      { id: 's3', statement: 'Reach the contradiction.' },
+    ],
+  },
+  proof_ref: 'opaque-reference',
+}
+
+function renderProofCard() {
+  return render(
+    <ul>
+      <LabQuestionCard
+        question={proofQuestion}
+        conceptId="topo.brouwer"
+        gradingType="proof"
+        index={0}
+      />
+    </ul>,
+  )
+}
+
+describe('LabQuestionCard proof order', () => {
+  beforeEach(() => {
+    vi.mocked(gradeLabAnswer).mockReset()
+  })
+
+  it('renders the public steps without an expected-answer reveal', () => {
+    const { container } = renderProofCard()
+    expect(screen.getByText('Arrange these steps into a proof.')).toBeTruthy()
+    expect(screen.getByText('Assume the contrary.')).toBeTruthy()
+    expect(screen.getByText('Reach the contradiction.')).toBeTruthy()
+    expect(container.querySelector('ol')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Show expected answer' })).toBeNull()
+    expect(screen.queryByText(/required_steps/)).toBeNull()
+  })
+
+  it('submits the ordered ids against the reference and shows the score', async () => {
+    vi.mocked(gradeLabAnswer).mockResolvedValue({
+      correct: false,
+      score: 0.7,
+      feedback: 'You placed 3 of 3 required steps. 1 of 2 dependencies respected.',
+      expected: '',
+      graded_answer: '{"v":1,"kind":"proof_order","order":["s1","s2","s3"]}',
+      writes: false,
+    })
+    renderProofCard()
+    fireEvent.click(screen.getByRole('button', { name: 'Grade this answer' }))
+    await waitFor(() => expect(screen.getByText('Incorrect')).toBeTruthy())
+
+    const call = vi.mocked(gradeLabAnswer).mock.calls[0]
+    expect(call[0]).toBe('topo.brouwer')
+    expect(call[1]).toBe('')
+    expect(JSON.parse(call[2])).toEqual({ v: 1, kind: 'proof_order', order: ['s1', 's2', 's3'] })
+    expect(call[3]).toBe('opaque-reference')
+    expect(document.body.textContent).toContain('dependencies respected')
+    expect(screen.getByText('score 0.70')).toBeTruthy()
+    expect(screen.queryByText(/Graded/)).toBeNull()
   })
 })

@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/chuma-beep/mathua/internal/admin"
+	"github.com/chuma-beep/mathua/internal/engine"
 	"github.com/chuma-beep/mathua/internal/leaderboard"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
@@ -257,11 +258,58 @@ func (s *Server) handleAdminReportGrade(w http.ResponseWriter, r *http.Request, 
 	if answer == "" {
 		answer = strings.TrimSpace(report.AnswerGiven)
 	}
-	if report.ConceptID == "" || report.Expected == "" || answer == "" {
+	expected := report.Expected
+	if expected == "" && report.ReporterID != "" && report.SessionID != "" {
+		// A proof item never sends its expected answer to the browser, so the
+		// report row has none. The attempt row does: the server stored the
+		// envelope when it served the question. Recover it here so moderation
+		// replay keeps working without ever putting the key on the wire.
+		if report.SessionID != "" {
+			if attempts, err := s.repo.GetSessionAttempts(report.ReporterID, report.SessionID); err == nil {
+				expected = proofEnvelopeFromAttempts(attempts, report.ConceptID, report.Question, answer)
+			}
+		}
+	}
+	if expected == "" && report.ReporterID != "" && report.ConceptID != "" {
+		// The Learn card reports without a session id and a quiz report carries
+		// the quiz session, while the attempt is stored under the study session.
+		// Neither session lookup can find the envelope, so fall back to the
+		// reporter's recent attempts for this concept. Only envelopes qualify:
+		// a report with no expected answer is a proof report by construction.
+		if attempts, err := s.repo.GetRecentAttemptsForConcept(report.ReporterID, report.ConceptID, 50); err == nil {
+			expected = proofEnvelopeFromAttempts(attempts, report.ConceptID, report.Question, answer)
+		}
+	}
+	if report.ConceptID == "" || expected == "" || answer == "" {
 		writeError(w, "this report has no concept, expected answer and given answer to replay", 400)
 		return
 	}
-	s.writeGradeResult(w, report.ConceptID, report.Expected, answer)
+	s.writeGradeResult(w, report.ConceptID, expected, answer)
+}
+
+// proofEnvelopeFromAttempts returns the newest proof envelope among the given
+// attempts, requiring the attempt to match the reported question when one was
+// recorded and preferring the attempt whose answer matches. The question match
+// matters: two proof variants can share the identical submission JSON while
+// having different keys, so an answer-only match can replay the wrong item.
+func proofEnvelopeFromAttempts(attempts []storage.AttemptEntry, conceptID, question, answer string) string {
+	for i := len(attempts) - 1; i >= 0; i-- {
+		attempt := attempts[i]
+		if attempt.ConceptID != conceptID || attempt.Expected == "" {
+			continue
+		}
+		if engine.PublicProofPayload(attempt.Expected) == nil {
+			continue
+		}
+		if question != "" && attempt.Question != question {
+			continue
+		}
+		if answer != "" && attempt.Answer != answer {
+			continue
+		}
+		return attempt.Expected
+	}
+	return ""
 }
 
 // POST /api/admin/reports/bulk, one decision across a concept's unsettled

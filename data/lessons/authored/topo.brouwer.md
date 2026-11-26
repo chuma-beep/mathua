@@ -1,6 +1,6 @@
 # The Brouwer fixed point theorem
 
-The Brouwer fixed point theorem says that a continuous map from a closed ball into itself must leave at least one point where it agrees with the identity. Every word in that sentence carries a hypothesis, and the standard informal versions drop at least one of them. This lesson states the theorem exactly, shows what fails when a hypothesis is removed, and sketches the proof that a ball cannot retract onto its boundary.
+The Brouwer fixed point theorem says that a continuous map from a closed ball into itself must leave at least one point where it agrees with the identity. Every word in that sentence carries a hypothesis, and the standard informal versions drop at least one of them. This lesson states the theorem exactly, shows what fails when a hypothesis is removed and sketches the proof that a ball cannot retract onto its boundary.
 
 ## The theorem and its hypotheses
 
@@ -8,7 +8,7 @@ The Brouwer fixed point theorem says that a continuous map from a closed ball in
 
 The hypotheses are separate requirements, not adjectives of convenience.
 
-- **Dimension.** The statement holds for every finite \(n\). It is not a statement about "a disk" in general, and it is not a statement about spheres: a rotation of the circle \(S^1\) has no fixed point, and the sphere is not a ball.
+- **Dimension.** The statement holds for every finite \(n\). It is not a statement about "a disk" in general, and it is not a statement about spheres: a nontrivial rotation of the circle \(S^1\) has no fixed point, and the sphere is not a ball. Dimension cannot be dropped either. On the Hilbert space \(\ell^2\), the closed unit ball is closed and bounded but not compact, and \(T(x) = \big(\sqrt{1-\|x\|^2}, x_1, x_2, \ldots\big)\) is a continuous self-map of it with no fixed point: a fixed point would force \(x = (c, c, \ldots)\) with \(c = \sqrt{1-\|x\|^2}\), and \(c = 0\) contradicts that equation while \(c > 0\) makes \(\|x\|\) infinite. The failure is again a failure of compactness, which is why the finite-dimensional hypothesis and the closed-and-bounded hypothesis are two faces of the same requirement.
 - **Closed and bounded.** The domain is \(D^n\), the closure of the open ball. Both closedness and boundedness are used: an unbounded closed set such as \(\mathbb{R}\) admits \(f(x) = x+1\) with no fixed point, and the open interval \((0,1)\) admits \(f(x) = x/2\), whose only fixed point would be \(0\), which the set does not contain.
 - **Self-map.** The codomain is the same ball. A continuous map from the ball into a larger space need not fix anything; for instance a translation of the plane restricted to the ball has no fixed point.
 - **Continuity.** Without it the conclusion fails, as the example after this list shows.
@@ -33,7 +33,7 @@ The same map shows what the theorem is not saying. It is not true that "every co
 
 ## Sketch of the proof
 
-**Step 1: no fixed point gives a retraction.** Suppose \(f : D^n \to D^n\) is continuous and has no fixed point. For each \(x\), let \(r(x)\) be the point where the ray starting at \(f(x)\) and passing through \(x\) meets the sphere \(S^{n-1}\). Explicitly, \(r(x) = f(x) + t(x)\big(x - f(x)\big)\) where \(t(x) \ge 0\) is chosen so that \(\|r(x)\| = 1\); solving the quadratic gives a continuous formula because \(x - f(x) \ne 0\). For \(x\) on the sphere, \(r(x) = x\), so \(r\) is a retraction of the ball onto its boundary.
+**Step 1: no fixed point gives a retraction.** Suppose \(f : D^n \to D^n\) is continuous and has no fixed point. For each \(x\), let \(r(x)\) be the point where the ray starting at \(f(x)\) and passing through \(x\) meets the sphere \(S^{n-1}\). Explicitly, \(r(x) = f(x) + t(x)\big(x - f(x)\big)\) where \(t(x) \ge 0\) is the larger root of \(\|r(x)\| = 1\), the far intersection of the ray with the sphere; solving the quadratic gives a continuous formula because \(x - f(x) \ne 0\), and the larger root is \(t(x)=1\) when \(x\) is on the sphere. For \(x\) on the sphere, \(r(x) = x\), so \(r\) is a retraction of the ball onto its boundary.
 
 **Step 2: no retraction exists.** For \(n = 1\), a retraction of \([-1,1]\) onto \(\{-1,1\}\) would be continuous and surjective onto a disconnected set on a connected domain, which is impossible. For \(n = 2\), the fundamental group gives the argument: \(\pi_1(S^1) \cong \mathbb{Z}\) and \(\pi_1(D^2) = 0\). A retraction would make the inclusion \(S^1 \to D^2\) injective on fundamental groups, since \(r \circ i\) is the identity on \(S^1\), so \(\mathbb{Z}\) would inject into the trivial group. For general \(n\), the same argument uses homology: \(H_{n-1}(S^{n-1}) \cong \mathbb{Z}\) while \(H_{n-1}(D^n) = 0\), and a retraction would again force an injection from \(\mathbb{Z}\) into \(0\).
 

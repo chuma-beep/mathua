@@ -27,7 +27,6 @@ func registerWave7Remaining(reg *generator.Registry) {
 		"topo.poincare_duality":    "poincare_duality",
 		"topo.jones_polynomial":    "jones_polynomial",
 		"topo.seifert_surface":     "seifert_surface",
-		"topo.brouwer":             "brouwer",
 	} {
 		reg.Register(id, &w7TopologyRemainingGen{kind: kind})
 	}
@@ -71,8 +70,6 @@ func (g *w7TopologyRemainingGen) Generate(ctx generator.GeneratorContext) genera
 		return w7JonesPolynomial(kp)
 	case "seifert_surface":
 		return w7SeifertSurface(kp)
-	case "brouwer":
-		return w7Brouwer(kp)
 	}
 	return generator.Problem{Question: "What is 2 + 2? (enter a number)", Answer: "4", Explanation: "2 + 2 = 4."}
 }
@@ -356,27 +353,6 @@ func w7SeifertSurface(kp int) generator.Problem {
 	default:
 		return w7T(kp, fmt.Sprintf("A Seifert surface with genus %d has how many boundary components in this instance?", g), strconv.Itoa(c),
 			"The boundary-component count is part of the surface data.", f)
-	}
-}
-
-func w7Brouwer(kp int) generator.Problem {
-	n := w7TR(2, 12)
-	f := map[string]string{"n": strconv.Itoa(n)}
-	switch kp {
-	case 1:
-		// The old item asked for the dimension of a ball already described as
-		// n-dimensional, which restated its own premise. The proof turns on the
-		// boundary being one dimension lower, so that is the quantity asked for.
-		return w7T(kp, fmt.Sprintf("The closed ball \\(D^{%d}\\) has boundary \\(S^{%d}\\). What is the dimension of that boundary?", n, n-1), strconv.Itoa(n-1),
-			fmt.Sprintf("The boundary of \\(D^{%d}\\) is the sphere \\(S^{%d}\\), which is %d-dimensional. The theorem holds because no continuous map can retract the ball onto that sphere.", n, n-1, n-1), f)
-	case 2:
-		return w7T(kp, fmt.Sprintf("Does every continuous map from the closed n-disk to itself with n=%d have a fixed point? Enter 1 for yes and 0 for no.", n), "1",
-			"Brouwer's fixed point theorem guarantees a fixed point for every continuous self-map of a closed disk.", f)
-	default:
-		// The dimension varies so the item is not one fixed sentence, while the
-		// map stays the one the lesson writes out.
-		return w7T(kp, fmt.Sprintf("On the open unit ball in \\(\\mathbb{R}^{%d}\\), define \\(f(x) = (x + e_1)/2\\). Does f have a fixed point? Enter 1 for yes and 0 for no.", n), "0",
-			"A fixed point would need \\(x = e_1\\), which has norm 1 and lies on the boundary, not in the open ball. The map is continuous and sends the ball into itself, so the failure is precisely the openness of the domain.", f)
 	}
 }
 

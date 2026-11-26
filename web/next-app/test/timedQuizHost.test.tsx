@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import TimedQuizHost from '../app/timed-quiz/TimedQuizHost'
-import { getTimedQuiz, startTimedQuizSession, submitTimedQuizAnswer } from '../lib/api'
+import { getTimedQuiz, startTimedQuizSession, submitTimedQuizAnswer, type TimedQuizSessionRes } from '../lib/api'
 import { findAnswerField, typeAnswer } from './helpers/answerInput'
 
 vi.mock('../lib/api', async (importOriginal) => {
@@ -58,7 +58,7 @@ const session = {
       status: 'served',
     },
   ],
-} as Awaited<ReturnType<typeof startTimedQuizSession>>
+} as TimedQuizSessionRes
 
 const result = {
   run_id: 'run-1',
@@ -159,6 +159,60 @@ describe('TimedQuizHost', () => {
       const field = screen.getByLabelText('Your answer')
       expect(field.tagName.toLowerCase()).toBe('input')
       expect(field).toHaveAttribute('inputmode', 'numeric')
+    })
+  })
+
+  it('renders a proof arrangement, submits ordered ids and shows the grader feedback', async () => {
+    vi.mocked(startTimedQuizSession).mockResolvedValue({
+      ...session,
+      items: [
+        {
+          ...session.items[0],
+          question: 'Arrange the steps into a proof.',
+          grading_type: 'proof',
+          answer_input_mode: 'text',
+          proof: {
+            v: 1,
+            kind: 'proof_order',
+            prompt: 'Arrange the steps into a proof.',
+            steps: [
+              { id: 's1', statement: 'Assume the contrary.' },
+              { id: 's2', statement: 'Reach the contradiction.' },
+            ],
+          },
+        },
+      ],
+    })
+    vi.mocked(submitTimedQuizAnswer).mockResolvedValue({
+      run_id: 'run-1',
+      item_id: 'run-1:0',
+      correct: false,
+      score: 0.86,
+      feedback: 'You placed 1 of 2 required steps.',
+      grading_feedback: 'You placed "Reach the contradiction." before "Assume the contrary.", but the reverse dependency is required.',
+      explanation: 'The contradiction proves the theorem.',
+      xp: 0,
+      completed: false,
+    })
+
+    render(<TimedQuizHost />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start timed quiz' }))
+    expect(await screen.findByText('Assume the contrary.')).toBeDefined()
+    // The arrangement seeds its submission in an effect, so the button is
+    // disabled for the first render. Wait for it rather than racing the effect.
+    const check = screen.getByRole('button', { name: 'Check answer' })
+    await waitFor(() => expect(check).toHaveProperty('disabled', false))
+    const before = vi.mocked(submitTimedQuizAnswer).mock.calls.length
+    fireEvent.click(check)
+
+    await waitFor(() => expect(vi.mocked(submitTimedQuizAnswer).mock.calls.length).toBe(before + 1))
+    await waitFor(() => expect(document.body.textContent).toContain('Score: 86 / 100'), { timeout: 3000 })
+    expect(document.body.textContent).toContain('reverse dependency is required')
+    const submitted = vi.mocked(submitTimedQuizAnswer).mock.calls.at(-1)![2]
+    expect(JSON.parse(submitted)).toEqual({
+      v: 1,
+      kind: 'proof_order',
+      order: ['s1', 's2'],
     })
   })
 

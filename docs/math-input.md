@@ -47,8 +47,7 @@ type MathInputValue = { latex: string; plainAnswer: string; mathJson?: unknown }
 
 ### Which concepts get the editor
 
-`components/math/keyboards.ts` is the only place this is decided, and the answer is now all
-of them: `MATH_GRADING_TYPES` holds every one of the nine `grading_type` values.
+`components/math/keyboards.ts` is the only place this is decided. `MATH_GRADING_TYPES` holds the nine grading types that take a math editor: `numeric`, `symbolic`, `expression`, `polynomial`, `complex`, `multiple_choice`, `tuple`, `ordering` and `comparison`. The other two of the eleven grading types, `exact` and `proof`, use a text or structured answer host instead.
 
 | `grading_type` | control | concepts |
 |---|---|---|

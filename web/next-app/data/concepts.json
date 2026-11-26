@@ -43852,7 +43852,7 @@
   },
   {
     "domain": "topology",
-    "grading_type": "numeric",
+    "grading_type": "proof",
     "id": "topo.brouwer",
     "label": "The Brouwer fixed point theorem",
     "mastery_threshold": {

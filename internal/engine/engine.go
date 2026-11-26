@@ -24,6 +24,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/lessons"
 	"github.com/chuma-beep/mathua/internal/mastery"
 	"github.com/chuma-beep/mathua/internal/planning"
+	"github.com/chuma-beep/mathua/internal/proof"
 	"github.com/chuma-beep/mathua/internal/quiz"
 	"github.com/chuma-beep/mathua/internal/repetition"
 	"github.com/chuma-beep/mathua/internal/scheduler"
@@ -54,12 +55,17 @@ type activeSession struct {
 	conceptID      string
 	conceptName    string
 	expectedAnswer string
-	explanation    string
-	requiredStreak int
-	timeThreshold  float64
-	isReview       bool
-	answered       bool
-	attemptID      string
+	// itemGradingType is the per-item override the served Problem carried, empty
+	// when the concept's grading_type applies. It is kept beside the expected
+	// answer so grading uses the type the question was authored for rather than
+	// whatever the concept file says later.
+	itemGradingType string
+	explanation     string
+	requiredStreak  int
+	timeThreshold   float64
+	isReview        bool
+	answered        bool
+	attemptID       string
 	// The result of the last accepted attempt, so a client retry of the same
 	// attemptID gets the same answer back instead of an error. Keyed by the id
 	// that was answered, not by the id currently being served: by the time the
@@ -154,7 +160,11 @@ type Question struct {
 	Diagram     string          `json:"diagram,omitempty"`
 	// GradingType lets every answer host (study, review, quiz, diagnostic)
 	// show the right input hint/keyboard. Empty means "unknown".
-	GradingType    string                   `json:"grading_type,omitempty"`
+	GradingType string `json:"grading_type,omitempty"`
+	// Proof is the public half of a structured proof item. It travels with the
+	// question so every answer host can render the arrangement, not only the
+	// study feed. The private key stays in the answer the server holds.
+	Proof          *proof.PublicItem        `json:"proof,omitempty"`
 	KPOrdinal      int                      `json:"kp_ordinal,omitempty"`
 	KnowledgePoint *concepts.KnowledgePoint `json:"knowledge_point,omitempty"`
 	ScaffoldActive bool                     `json:"scaffold_active,omitempty"`
@@ -163,7 +173,12 @@ type Question struct {
 }
 
 type AnswerResult struct {
-	Correct        bool           `json:"correct"`
+	Correct bool `json:"correct"`
+	// Score is the graded fraction in [0, 1]. For a proof item it is the
+	// partial-credit score the arrangement earned; for every other item it is
+	// the same 1-or-0 value Correct reports. It is a float without omitempty so
+	// a zero reaches the client rather than disappearing.
+	Score          float64        `json:"score"`
 	Feedback       string         `json:"feedback"`
 	NewStatus      mastery.Status `json:"new_status"`
 	Explanation    string         `json:"explanation"`
@@ -415,6 +430,11 @@ type Anchor struct {
 	// attempt is credited with the difficulty of the question that was served rather than
 	// whatever the grading path happens to know.
 	Difficulty *float64 `json:"difficulty,omitempty"`
+	// ItemGradingType is the grading type the generator declared for this item,
+	// when it declared one. Empty means "use the concept's type". It travels
+	// with the anchor so a rehydrated or reloaded study card grades the served
+	// item, not only the concept.
+	ItemGradingType string `json:"item_grading_type,omitempty"`
 }
 
 // SetStudyAnchor stores a single anchor for a concept (question key "").
@@ -775,6 +795,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 		as.conceptName = cLabel
 		as.questionText = fmt.Sprintf("[Subgoal %d of %d] %s", step.Ordinal, len(as.activeScaffold.Steps), step.Prompt)
 		as.expectedAnswer = step.Answer
+		as.itemGradingType = ""
 		as.explanation = step.Explanation
 		as.isReview = false
 		as.questionDifficulty = as.activeScaffold.ParentDifficulty
@@ -846,6 +867,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 			return nil, fmt.Errorf("generate remedial problem: %w", err)
 		}
 		as.expectedAnswer = prob.Answer
+		as.itemGradingType = prob.GradingType
 		as.explanation = prob.Explanation
 		as.isReview = false
 		as.questionText = prob.Question
@@ -864,6 +886,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 			ConceptName:    c.Label,
 			Question:       prob.Question,
 			GradingType:    e.gradingTypeFor(cid),
+			Proof:          PublicProofPayload(prob.Answer),
 			IsReview:       false,
 			AttemptID:      as.attemptID,
 			Lesson:         lesson,
@@ -926,6 +949,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 	as.conceptID = next.Concept.ID
 	as.conceptName = next.Concept.Label
 	as.expectedAnswer = prob.Answer
+	as.itemGradingType = prob.GradingType
 	as.explanation = prob.Explanation
 	as.requiredStreak = next.Concept.MasteryThreshold.Streak
 	as.timeThreshold = e.accommodatedThreshold(studentID, next.Concept.MasteryThreshold.AvgTimeSeconds)
@@ -956,6 +980,7 @@ func (e *Engine) NextQuestion(sessionID, studentID string) (*Question, error) {
 		ConceptName:    next.Concept.Label,
 		Question:       prob.Question,
 		GradingType:    e.gradingTypeFor(next.Concept.ID),
+		Proof:          PublicProofPayload(prob.Answer),
 		IsReview:       next.IsReview,
 		AttemptID:      as.attemptID,
 		Lesson:         lesson,
@@ -1006,6 +1031,7 @@ func (e *Engine) NextReviewQuestion(sessionID, studentID string) (*Question, err
 	as.conceptID = next.Concept.ID
 	as.conceptName = next.Concept.Label
 	as.expectedAnswer = prob.Answer
+	as.itemGradingType = prob.GradingType
 	as.explanation = prob.Explanation
 	as.requiredStreak = next.Concept.MasteryThreshold.Streak
 	as.timeThreshold = e.accommodatedThreshold(studentID, next.Concept.MasteryThreshold.AvgTimeSeconds)
@@ -1030,6 +1056,7 @@ func (e *Engine) NextReviewQuestion(sessionID, studentID string) (*Question, err
 		ConceptName: next.Concept.Label,
 		Question:    prob.Question,
 		GradingType: e.gradingTypeFor(next.Concept.ID),
+		Proof:       PublicProofPayload(prob.Answer),
 		IsReview:    true,
 		AttemptID:   as.attemptID,
 		Lesson:      lesson,
@@ -1281,11 +1308,104 @@ func diagramForConcept(id string) string {
 	return ""
 }
 
-// gradeAnswer uses the generator's own grader when available, otherwise falls back to the type-based router.
-func (e *Engine) gradeAnswer(conceptID string, expectedAnswer, userAnswer string) grader.Result {
-	gradingType := grader.GradingNumeric
-	if c := e.dag.Concept(conceptID); c != nil {
-		gradingType = grader.GradingType(c.GradingType)
+// PublicProofPayload returns the public half of a structured proof envelope, or
+// nil when the answer is not an envelope. Callers attach it to a served
+// Question so an answer host can render the arrangement; the key is dropped
+// with the rest of the parsed document.
+func PublicProofPayload(answer string) *proof.PublicItem {
+	env, err := proof.ParseEnvelope([]byte(answer))
+	if err != nil {
+		return nil
+	}
+	public := env.Public
+	return &public
+}
+
+// isProofEnvelope reports whether expected is a persisted proof envelope. The
+// contract names the private key "key" in the document, so the field is checked
+// rather than the whole document re-validated: an envelope from a newer version
+// is still recognised instead of being graded or revealed as if it were an
+// answer. A bare answer key, which has required_steps or the other key-side
+// fields but no envelope wrapper, is private material too, so it is recognised
+// by those field names. Nothing else the engine stores is a JSON object with
+// these top-level fields.
+func isProofEnvelope(expected string) bool {
+	trimmed := strings.TrimSpace(expected)
+	if !strings.HasPrefix(trimmed, "{") {
+		return false
+	}
+	proofFields := []string{
+		`"key"`,
+		`"public"`,
+		`"required_steps"`,
+		`"dependencies"`,
+		`"distractors"`,
+		`"required_assumptions"`,
+		`"candidates"`,
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(trimmed), &fields); err != nil {
+		// A truncated or invalid envelope still holds private material. Shape
+		// is enough to keep it out of a reveal path. Go's decoder matches JSON
+		// field names case-insensitively, so the shape check must too.
+		lower := strings.ToLower(trimmed)
+		for _, field := range proofFields {
+			if strings.Contains(lower, field) {
+				return true
+			}
+		}
+		return false
+	}
+	for name := range fields {
+		switch strings.ToLower(name) {
+		case "key", "public", "required_steps", "dependencies", "distractors", "required_assumptions", "candidates":
+			return true
+		}
+	}
+	return false
+}
+
+// IsProofEnvelope reports whether a persisted answer is shaped like a proof
+// envelope, including a malformed one. Callers that must not echo an expected
+// answer use it before parsing, because a malformed envelope still carries a
+// private key and must not fall through to a reveal path.
+func IsProofEnvelope(answer string) bool { return isProofEnvelope(answer) }
+
+// RedactExpectedAnswer removes a structured proof envelope from a client-facing
+// answer reveal. The envelope carries the private key beside the public payload,
+// so it must never leave the server: the learner already has the payload that
+// was served with the question. The check reads the document rather than the
+// grading type, because an item can override its concept's type and a reveal
+// path that was not handed the item type must still refuse to leak the key. A
+// value that is not an envelope is returned unchanged, so every numeric, exact
+// and symbolic reveal is byte-identical to what it was before proof grading
+// existed.
+func RedactExpectedAnswer(expected string) string {
+	if isProofEnvelope(expected) {
+		return ""
+	}
+	return expected
+}
+
+// gradeAnswer uses the generator's own grader when available, otherwise falls
+// back to the type-based router. The grading type is resolved per item first,
+// then from the concept, then numeric: an item may be authored with a different
+// kind from its concept, and a concept whose file has no type still grades.
+func (e *Engine) gradeAnswer(conceptID, itemGradingType, expectedAnswer, userAnswer string) grader.Result {
+	gradingType := grader.GradingType(itemGradingType)
+	if gradingType == "" {
+		gradingType = grader.GradingNumeric
+		if c := e.dag.Concept(conceptID); c != nil {
+			gradingType = grader.GradingType(c.GradingType)
+		}
+	}
+	// The envelope identifies itself. A path that was not handed the item type,
+	// such as the anchor-based study path or a quiz, must still grade a proof as
+	// a proof: routing it to the numeric grader would mark a correct proof wrong
+	// for an authoring omission. This is a backstop behind the explicit type,
+	// never a replacement for it.
+	if isProofEnvelope(expectedAnswer) {
+		gradingType = grader.GradingProof
 	}
 	var res grader.Result
 	if gen, err := e.registry.Get(conceptID); err == nil {
@@ -1312,7 +1432,15 @@ func (e *Engine) gradeAnswer(conceptID string, expectedAnswer, userAnswer string
 // concepts (e.g. "5 R 3", "3 sqrt(2)", matrices, ratios) grade identically
 // everywhere instead of being mis-graded by the bare router.
 func (e *Engine) GradeAnswer(conceptID, expectedAnswer, userAnswer string) grader.Result {
-	return e.gradeAnswer(conceptID, expectedAnswer, userAnswer)
+	return e.gradeAnswer(conceptID, "", expectedAnswer, userAnswer)
+}
+
+// GradeAnswerForItem is GradeAnswer with a per-item grading type. Pass the same
+// string the served Problem carried in GradingType; an empty type means the
+// concept's grading_type applies. Proof items use this path because their
+// answer key travels in expectedAnswer as a proof envelope.
+func (e *Engine) GradeAnswerForItem(conceptID, itemGradingType, expectedAnswer, userAnswer string) grader.Result {
+	return e.gradeAnswer(conceptID, itemGradingType, expectedAnswer, userAnswer)
 }
 
 // GradeAnswerForQuestion grades against the stem that was served, so a choice
@@ -1320,7 +1448,15 @@ func (e *Engine) GradeAnswer(conceptID, expectedAnswer, userAnswer string) grade
 // cannot do that, because it never sees the question. Every caller that still
 // holds the served problem should use this one.
 func (e *Engine) GradeAnswerForQuestion(conceptID, question, expectedAnswer, userAnswer string) grader.Result {
-	return e.gradeAnswer(conceptID, expectedAnswer, resolveChoiceAnswer(question, userAnswer))
+	return e.gradeAnswer(conceptID, "", expectedAnswer, resolveChoiceAnswer(question, userAnswer))
+}
+
+// GradeAnswerForItemQuestion is GradeAnswerForQuestion for a served problem
+// that declared its own grading type. The item declaration wins over the
+// concept's, which is what makes a structured proof item on a numeric concept
+// grade through the proof grader rather than the numeric router.
+func (e *Engine) GradeAnswerForItemQuestion(conceptID, itemGradingType, question, expectedAnswer, userAnswer string) grader.Result {
+	return e.gradeAnswer(conceptID, itemGradingType, expectedAnswer, resolveChoiceAnswer(question, userAnswer))
 }
 
 // gradingTypeFor returns a concept's grading_type ("" if unknown), so served
@@ -1408,6 +1544,7 @@ func (e *Engine) SubmitAnswer(sessionID, studentID, attemptID, answer string, el
 	sessionFields := struct {
 		conceptID          string
 		expectedAnswer     string
+		itemGradingType    string
 		explanation        string
 		questionText       string
 		questionDifficulty float64
@@ -1418,6 +1555,7 @@ func (e *Engine) SubmitAnswer(sessionID, studentID, attemptID, answer string, el
 	}{
 		conceptID:          as.conceptID,
 		expectedAnswer:     as.expectedAnswer,
+		itemGradingType:    as.itemGradingType,
 		explanation:        as.explanation,
 		questionText:       as.questionText,
 		questionDifficulty: as.questionDifficulty,
@@ -1434,13 +1572,18 @@ func (e *Engine) SubmitAnswer(sessionID, studentID, attemptID, answer string, el
 	as.answerDone = make(chan struct{})
 	e.mu.Unlock()
 
-	gr := e.gradeAnswer(sessionFields.conceptID, sessionFields.expectedAnswer, resolveChoiceAnswer(sessionFields.questionText, answer))
+	gr := e.gradeAnswer(sessionFields.conceptID, sessionFields.itemGradingType, sessionFields.expectedAnswer, resolveChoiceAnswer(sessionFields.questionText, answer))
 	if gr.Unavailable {
 		// Grader infrastructure fault, never a student miss. Re-arm the
 		// pending question so the client can retry, and record nothing.
 		e.mu.Lock()
 		if cur := e.sessions[sessionID]; cur == as {
 			as.answered = false
+			// Clear the just-answered attempt. The question is still the
+			// active one, so the client's retry with the same attempt id must
+			// not look like a duplicate submission of a finished answer.
+			as.lastAnsweredID = ""
+			as.lastResult = nil
 		}
 		e.mu.Unlock()
 		return &AnswerResult{Ungraded: true, Feedback: gr.Feedback}, nil
@@ -1859,6 +2002,7 @@ func (e *Engine) SubmitAnswer(sessionID, studentID, attemptID, answer string, el
 
 	return &AnswerResult{
 		Correct:        gr.Correct,
+		Score:          gr.Score,
 		Feedback:       gr.Feedback,
 		Diagnosis:      gr.Diagnosis,
 		NewStatus:      newStatus,
@@ -1868,7 +2012,7 @@ func (e *Engine) SubmitAnswer(sessionID, studentID, attemptID, answer string, el
 		Streak:         progress.Streak,
 		RequiredStreak: sessionFields.requiredStreak,
 		XP:             xp,
-		ExpectedAnswer: sessionFields.expectedAnswer,
+		ExpectedAnswer: RedactExpectedAnswer(sessionFields.expectedAnswer),
 		Halted:         halted,
 		Remedial:       remedial,
 		KPOrdinal:      resKPOrdinal,
@@ -1926,7 +2070,7 @@ func (e *Engine) submitStudyAnswer(studentID, conceptID, answer string, elapsedS
 	if strings.HasSuffix(conceptID, ".word") {
 		taskType = TaskMultistep
 	}
-	return e.submitAnswerWithTask(studentID, conceptID, answer, "", elapsedSeconds, taskType, true, false, questionText, submissionID, "study", nil, "", false)
+	return e.submitAnswerWithTask(studentID, conceptID, answer, "", elapsedSeconds, taskType, true, false, questionText, "", submissionID, "study", nil, "", false)
 }
 
 // SubmitQuizAnswer is the single-path quiz grader: TaskQuiz base XP (20),
@@ -1948,7 +2092,7 @@ func (e *Engine) SubmitQuizAnswer(studentID, conceptID, answer, expected string,
 // performance is judged over the whole quiz. Existing callers keep the old
 // behaviour through SubmitQuizAnswer.
 func (e *Engine) SubmitQuizAnswerWithCompletion(studentID, conceptID, answer, expected string, elapsedSeconds float64, questionText string, difficulty *float64, taskID string, complete bool) (*AnswerResult, error) {
-	return e.submitAnswerWithTask(studentID, conceptID, answer, expected, elapsedSeconds, TaskQuiz, false, false, questionText, "", "", difficulty, taskID, complete)
+	return e.submitAnswerWithTask(studentID, conceptID, answer, expected, elapsedSeconds, TaskQuiz, false, false, questionText, "", "", "", difficulty, taskID, complete)
 }
 
 // SubmitQuizDontKnow records an admitted unknown ("I don't know" button) as
@@ -1959,7 +2103,7 @@ func (e *Engine) SubmitQuizDontKnow(studentID, conceptID, expected string, elaps
 }
 
 func (e *Engine) SubmitQuizDontKnowWithCompletion(studentID, conceptID, expected string, elapsedSeconds float64, questionText string, difficulty *float64, taskID string, complete bool) (*AnswerResult, error) {
-	return e.submitAnswerWithTask(studentID, conceptID, "", expected, elapsedSeconds, TaskQuiz, false, true, questionText, "", "", difficulty, taskID, complete)
+	return e.submitAnswerWithTask(studentID, conceptID, "", expected, elapsedSeconds, TaskQuiz, false, true, questionText, "", "", "", difficulty, taskID, complete)
 }
 
 // SubmitTimedQuizAnswer grades one answer in a durable timed run. It uses the
@@ -1971,7 +2115,14 @@ func (e *Engine) SubmitTimedQuizAnswer(studentID, conceptID, answer, expected st
 }
 
 func (e *Engine) SubmitTimedQuizAnswerWithCompletion(studentID, conceptID, answer, expected string, elapsedSeconds float64, questionText string, difficulty *float64, submissionID, taskID string, complete bool) (*AnswerResult, error) {
-	return e.submitAnswerWithTask(studentID, conceptID, answer, expected, elapsedSeconds, TaskQuiz, false, false, questionText, submissionID, "timed_quiz", difficulty, taskID, complete)
+	return e.submitAnswerWithTask(studentID, conceptID, answer, expected, elapsedSeconds, TaskQuiz, false, false, questionText, "", submissionID, "timed_quiz", difficulty, taskID, complete)
+}
+
+// SubmitTimedQuizAnswerWithItemTypeCompletion is the timed path for a served
+// item that declared its own grading type. Without it an item-level proof on a
+// numeric concept would be recorded as a numeric miss when its key is broken.
+func (e *Engine) SubmitTimedQuizAnswerWithItemTypeCompletion(studentID, conceptID, itemGradingType, answer, expected string, elapsedSeconds float64, questionText string, difficulty *float64, submissionID, taskID string, complete bool) (*AnswerResult, error) {
+	return e.submitAnswerWithTask(studentID, conceptID, answer, expected, elapsedSeconds, TaskQuiz, false, false, questionText, itemGradingType, submissionID, "timed_quiz", difficulty, taskID, complete)
 }
 
 // SubmitTimedQuizDontKnow records an admitted unknown in a timed run. It is a
@@ -1982,7 +2133,7 @@ func (e *Engine) SubmitTimedQuizDontKnow(studentID, conceptID, expected string, 
 }
 
 func (e *Engine) SubmitTimedQuizDontKnowWithCompletion(studentID, conceptID, expected string, elapsedSeconds float64, questionText string, difficulty *float64, submissionID, taskID string, complete bool) (*AnswerResult, error) {
-	return e.submitAnswerWithTask(studentID, conceptID, "", expected, elapsedSeconds, TaskQuiz, false, true, questionText, submissionID, "timed_quiz", difficulty, taskID, complete)
+	return e.submitAnswerWithTask(studentID, conceptID, "", expected, elapsedSeconds, TaskQuiz, false, true, questionText, "", submissionID, "timed_quiz", difficulty, taskID, complete)
 }
 
 // difficulty is the difficulty the question that produced this attempt was served at, or
@@ -1990,10 +2141,11 @@ func (e *Engine) SubmitTimedQuizDontKnowWithCompletion(studentID, conceptID, exp
 // passed by the caller from the served problem. It is never derived from the learner's
 // current weakness, because that is a different number: it is the difficulty a *future*
 // question would get, not the one the learner just answered.
-func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected string, elapsedSeconds float64, taskType string, useAnchor bool, dontKnow bool, questionText, submissionID, operation string, difficulty *float64, taskID string, taskComplete bool) (*AnswerResult, error) {
+func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected string, elapsedSeconds float64, taskType string, useAnchor bool, dontKnow bool, questionText string, servedItemGradingType string, submissionID, operation string, difficulty *float64, taskID string, taskComplete bool) (*AnswerResult, error) {
 	if e.dag.Concept(conceptID) == nil {
 		return nil, fmt.Errorf("%w: %q", ErrUnknownConcept, conceptID)
 	}
+	itemGradingType := servedItemGradingType
 	if useAnchor {
 		anchor, found := e.studyAnchorFor(studentID, conceptID, questionText)
 		if !found || anchor.Answer == "" {
@@ -2003,6 +2155,7 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 			return nil, ErrNoStudyAnchor
 		}
 		expected = anchor.Answer
+		itemGradingType = anchor.ItemGradingType
 		// The anchor is the record of what was served, so it wins over the argument. This
 		// is the study path's equivalent of the quiz passing LastProblem.Difficulty: both
 		// read the number from the question the learner actually saw.
@@ -2046,7 +2199,7 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 	// option text back unchanged: the answer control rewrites what it renders.
 	// The attempt keeps the letter the learner chose; the grader needs the text
 	// the anchor stores.
-	gr := e.gradeAnswer(conceptID, expected, resolveChoiceAnswer(questionText, answer))
+	gr := e.gradeAnswer(conceptID, itemGradingType, expected, resolveChoiceAnswer(questionText, answer))
 	if dontKnow {
 		gr = grader.Result{Correct: false}
 	}
@@ -2250,6 +2403,7 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 
 	return &AnswerResult{
 		Correct:        gr.Correct,
+		Score:          gr.Score,
 		Feedback:       gr.Feedback,
 		Diagnosis:      gr.Diagnosis,
 		NewStatus:      newStatus,
@@ -2259,7 +2413,7 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 		Streak:         progress.Streak,
 		RequiredStreak: requiredStreak,
 		XP:             xp,
-		ExpectedAnswer: expected,
+		ExpectedAnswer: RedactExpectedAnswer(expected),
 		Halted:         halted,
 		Remedial:       remedial,
 		KPOrdinal:      resKPOrdinal,
@@ -2294,6 +2448,7 @@ func studySubmissionHash(studentID, conceptID, answer string, elapsed float64, q
 func studyAnswerResponseJSON(res *AnswerResult) string {
 	b, err := json.Marshal(map[string]interface{}{
 		"correct":         res.Correct,
+		"score":           res.Score,
 		"feedback":        res.Feedback,
 		"diagnosis":       res.Diagnosis,
 		"explanation":     res.Explanation,
@@ -2302,6 +2457,7 @@ func studyAnswerResponseJSON(res *AnswerResult) string {
 		"required_streak": res.RequiredStreak,
 		"xp":              res.XP,
 		"expected_answer": res.ExpectedAnswer,
+		"ungraded":        res.Ungraded,
 		"halted":          res.Halted,
 		"scaffold_active": res.ScaffoldActive,
 		"scaffold_step":   res.ScaffoldStep,
@@ -2399,6 +2555,7 @@ func (e *Engine) commitStudyAnswer(studentID, conceptID, submissionID, answer st
 
 	res := &AnswerResult{
 		Correct:        gr.Correct,
+		Score:          gr.Score,
 		Feedback:       gr.Feedback,
 		Diagnosis:      gr.Diagnosis,
 		NewStatus:      newStatus,
@@ -2408,7 +2565,7 @@ func (e *Engine) commitStudyAnswer(studentID, conceptID, submissionID, answer st
 		Streak:         progress.Streak,
 		RequiredStreak: ga.requiredStreak,
 		XP:             xp,
-		ExpectedAnswer: attemptEntry.Expected,
+		ExpectedAnswer: RedactExpectedAnswer(attemptEntry.Expected),
 		Halted:         halted,
 		Remedial:       remedial,
 		XPAdjustment:   xpAdjustment,
@@ -2674,9 +2831,11 @@ func (e *Engine) StartTimedQuiz(studentID string) (*storage.TimedQuizRun, []stor
 		if prob == nil {
 			break
 		}
-		gradingType := ""
-		if c := e.dag.Concept(cid); c != nil {
-			gradingType = c.GradingType
+		gradingType := prob.GradingType
+		if gradingType == "" {
+			if c := e.dag.Concept(cid); c != nil {
+				gradingType = c.GradingType
+			}
 		}
 		items = append(items, storage.TimedQuizItem{
 			ID:             fmt.Sprintf("%s:%d", runID, i),
@@ -3079,6 +3238,11 @@ func (e *Engine) GetShareReport(token string) (*ShareReport, error) {
 	if len(attempts) > 500 {
 		attempts = attempts[:500]
 	}
+	// The share payload is read by a parent or teacher through a link, so it is
+	// a client surface like any other: a proof envelope must not travel in it.
+	for i := range attempts {
+		attempts[i].Expected = RedactExpectedAnswer(attempts[i].Expected)
+	}
 	weakAll := e.weaknessMapFromProgress(progress)
 	filteredWeak := make(map[string]float64)
 	for id, w := range weakAll {
@@ -3198,6 +3362,7 @@ func (e *Engine) StartGoalDiagnostic(studentID string, conceptIDs []string) (*di
 		ConceptName: label,
 		Question:    prob.Question,
 		GradingType: e.gradingTypeFor(cid),
+		Proof:       PublicProofPayload(prob.Answer),
 	}, nil
 }
 
@@ -3893,6 +4058,7 @@ func (e *Engine) GetCurrentQuestion(sessionID, studentID string) (*Question, err
 		ConceptName:    as.conceptName,
 		Question:       as.questionText,
 		GradingType:    e.gradingTypeFor(as.conceptID),
+		Proof:          PublicProofPayload(as.expectedAnswer),
 		IsReview:       as.isReview,
 		AttemptID:      as.attemptID,
 		Lesson:         lesson,

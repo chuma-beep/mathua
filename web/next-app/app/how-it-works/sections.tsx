@@ -327,7 +327,7 @@ export function SymbolicGradingSection() {
         <code style={mutedCodeStyle}>(x+2)(x+3)</code>,{' '}
         <code style={mutedCodeStyle}>2x&#178; + 3x - 5</code>{' '}
         where numeric comparison is no longer sufficient. Mathua uses a mixed Go/Python
-        grading system: the router dispatches nine grading types, six pure-Go graders and
+        grading system: the router dispatches eleven grading types, eight pure-Go graders and
         mathematical equivalence for algebra, calculus, differential equations and
         trigonometry is handled by a Python subprocess running{' '}
         <code style={inlineCodeStyle}>sympy</code>, bundled into the production image.

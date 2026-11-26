@@ -14,6 +14,8 @@ import {
   resumeGoalDiagnostic,
   skipGoalQuestion,
   retryGoalQuestion,
+  proofOrderSubmission,
+  type ProofItem,
   type GoalDiagStartRes,
   type GoalPlanRes,
   type DiagnosticProgress,
@@ -150,7 +152,7 @@ export default function OnboardPage() {
   const conceptId = useRef('')
   // Next question staged from the submit response, revealed by goNext(),
   // never fetched. Cleared on advance, so double-press is a no-op.
-  const pendingNext = useRef<{ question: string; conceptId: string; conceptName: string; format: AnswerFormat } | null>(null)
+  const pendingNext = useRef<{ question: string; conceptId: string; conceptName: string; format: AnswerFormat; proof: ProofItem | null } | null>(null)
   // Whether the last attempt was an admitted unknown. A retry that forgets this
   // posts an empty graded answer, so the learner is marked wrong for a question
   // they said they could not answer.
@@ -160,7 +162,9 @@ export default function OnboardPage() {
   const [questionCount, setQuestionCount] = useState(0)
   const [progress, setProgress] = useState<DiagnosticProgress | null>(null)
   const [answerInput, setAnswerInput] = useState('')
-  const [lastResult, setLastResult] = useState<{ correct: boolean; feedback: string } | null>(null)
+  const [proof, setProof] = useState<ProofItem | null>(null)
+  const [proofOrder, setProofOrder] = useState<string[]>([])
+  const [lastResult, setLastResult] = useState<{ correct: boolean; feedback: string; score?: number; gradingFeedback?: string } | null>(null)
   const [accuracy, setAccuracy] = useState<{ correct: number; total: number }>({ correct: 0, total: 0 })
   const [hasPaused, setHasPaused] = useState(false)
   // A guest has no token until something mints one, and /onboard was one of the
@@ -259,6 +263,21 @@ export default function OnboardPage() {
   // has handed back a session. Kept in one place because the two paths differ
   // only in which call opened it, and a field added to one but not the other is
   // a bug that would only appear for guests.
+  // A proof question is answered by ordering its public statements. The answer
+  // field carries the submission JSON so the one submit path is unchanged, and
+  // the answer key is never part of this state.
+  function applyProof(proofItem: ProofItem | null) {
+    setProof(proofItem)
+    if (!proofItem?.steps?.length) {
+      setProofOrder([])
+      setAnswerInput('')
+      return
+    }
+    const ids = proofItem.steps.map(step => step.id)
+    setProofOrder(ids)
+    setAnswerInput(proofOrderSubmission(ids))
+  }
+
   function beginSession(res: GoalDiagStartRes) {
     sessionId.current = res.session_id
     storeSession(res.session_id, 'diagnostic')
@@ -272,7 +291,7 @@ export default function OnboardPage() {
     setProgress(res.progress ?? null)
     setAccuracy({ correct: 0, total: 0 })
     setLastResult(null)
-    setAnswerInput('')
+    applyProof(res.proof ?? null)
     pendingNext.current = null
     setSubmitError(null)
     setPlanError('')
@@ -357,7 +376,7 @@ export default function OnboardPage() {
         setQuestionCount(data.progress.answered + 1)
       }
       setLastResult(null)
-      setAnswerInput('')
+      applyProof(data.proof ?? null)
       pendingNext.current = null
       setSubmitError(null)
       setPlanError('')
@@ -394,6 +413,17 @@ export default function OnboardPage() {
       if (data.progress) setProgress(data.progress)
 
       if (data.done) {
+        // The last answer is still a graded answer. Keep its proof score and
+        // statement feedback on screen while the plan loads instead of
+        // replacing the card with a bare progress line.
+        if (data.score !== undefined || data.grading_feedback) {
+          setLastResult({
+            correct,
+            feedback: data.feedback || (correct ? 'Correct!' : 'Not quite.'),
+            score: data.score,
+            gradingFeedback: data.grading_feedback,
+          })
+        }
         setFinished(true)
         // The plan request can take its whole timeout, and leaving the loading
         // flag set makes every control look dead once the last answer is in.
@@ -414,14 +444,14 @@ export default function OnboardPage() {
       if (dontKnow) {
         // Cleanly advance to the next probe without holding on a dead-end feedback card
         setAccuracy(prev => ({ correct: prev.correct, total: prev.total + 1 }))
-        applyQuestion(data.question, data.concept_id || '', data.concept_name || '', formatForQuestion(data))
+        applyQuestion(data.question, data.concept_id || '', data.concept_name || '', formatForQuestion(data), data.proof ?? null)
         setLoading(false)
         return
       }
 
       const feedback = data.feedback || (correct ? 'Correct!' : 'Not quite.')
       setAccuracy(prev => ({ correct: prev.correct + (correct ? 1 : 0), total: prev.total + 1 }))
-      setLastResult({ correct, feedback })
+      setLastResult({ correct, feedback, score: data.score, gradingFeedback: data.grading_feedback })
       setRetryAvailable(data.retry_available === true)
       setRetryConcept(conceptId.current)
 
@@ -432,6 +462,7 @@ export default function OnboardPage() {
         conceptId: data.concept_id || '',
         conceptName: data.concept_name || '',
         format: formatForQuestion(data),
+        proof: data.proof ?? null,
       }
       setLoading(false)
     } catch (e) {
@@ -477,7 +508,7 @@ export default function OnboardPage() {
     }
   }
 
-  function applyQuestion(question: string, cid: string, name: string, format: AnswerFormat) {
+  function applyQuestion(question: string, cid: string, name: string, format: AnswerFormat, proofItem: ProofItem | null = null) {
     setQuestion(question)
     conceptId.current = cid
     questionShownAt.current = Date.now()
@@ -485,7 +516,7 @@ export default function OnboardPage() {
     setAnswerFormat(format)
     setQuestionCount(prev => prev + 1)
     setLastResult(null)
-    setAnswerInput('')
+    applyProof(proofItem)
     setSubmitError(null)
     setRetryAvailable(false)
     setRetryConcept('')
@@ -506,7 +537,7 @@ export default function OnboardPage() {
       setConceptName(data.concept_name || '')
       setAnswerFormat(formatForQuestion(data))
       setLastResult(null)
-      setAnswerInput('')
+      applyProof(data.proof ?? null)
     } catch (e) {
       setSubmitError(toSubmitError(e, 'Failed to retry question.'))
     } finally {
@@ -529,7 +560,7 @@ export default function OnboardPage() {
         }, 800)
         return
       }
-      applyQuestion(data.question || '', data.concept_id || '', data.concept_name || '', formatForQuestion(data))
+      applyQuestion(data.question || '', data.concept_id || '', data.concept_name || '', formatForQuestion(data), data.proof ?? null)
     } catch (e) {
       setSubmitError(toSubmitError(e, 'Failed to skip question.'))
     } finally {
@@ -555,7 +586,7 @@ export default function OnboardPage() {
     const staged = pendingNext.current
     if (!staged) return
     pendingNext.current = null
-    applyQuestion(staged.question, staged.conceptId, staged.conceptName, staged.format)
+    applyQuestion(staged.question, staged.conceptId, staged.conceptName, staged.format, staged.proof)
   }
 
   // Keyboard flow: put the cursor back in the answer box whenever a fresh
@@ -629,6 +660,9 @@ export default function OnboardPage() {
               progress={progress}
               questionCount={questionCount}
               answerInput={answerInput}
+              proof={proof}
+              proofOrder={proofOrder}
+              onProofOrderChange={(ids) => { setProofOrder(ids); setAnswerInput(proofOrderSubmission(ids)) }}
               lastResult={lastResult}
               accuracy={accuracy}
               loading={loading}

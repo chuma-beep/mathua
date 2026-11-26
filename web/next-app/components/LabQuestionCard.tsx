@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import KatexContent from './KatexContent'
+import ProofOrderInput from './proof/ProofOrderInput'
 import { MathAnswerInput } from './math/MathInput'
-import { gradeLabAnswer, getErrorMessage, type AdminGradeRes, type LabQuestion } from '../lib/api'
+import { gradeLabAnswer, getErrorMessage, proofOrderSubmission, type AdminGradeRes, type LabQuestion } from '../lib/api'
 
 // One generated question, tryable in place with the same field the learner gets.
 //
@@ -23,19 +24,24 @@ export default function LabQuestionCard({
   index: number
 }) {
   const [answer, setAnswer] = useState('')
+  const [order, setOrder] = useState<string[]>(() => question.proof?.steps?.map((step) => step.id) ?? [])
   const [result, setResult] = useState<AdminGradeRes | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [revealed, setRevealed] = useState(false)
 
   const fieldID = `lab-answer-${conceptId}-${index}`
+  const proof = question.proof
+  // A proof item's answer is the arrangement, not text, so the check below and
+  // the submission both read the ordered ids.
+  const submitted = proof ? proofOrderSubmission(order) : answer
 
   async function grade() {
-    if (busy || !answer.trim()) return
+    if (busy || !submitted.trim()) return
     setBusy(true)
     setError('')
     try {
-      setResult(await gradeLabAnswer(conceptId, question.answer, answer))
+      setResult(await gradeLabAnswer(conceptId, question.answer ?? '', submitted, question.proof_ref))
     } catch (e) {
       setError(getErrorMessage(e))
     } finally {
@@ -50,25 +56,41 @@ export default function LabQuestionCard({
           <span className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">Question {index + 1}</span>
           <span className="font-mono text-[10px] text-mathua-muted">{question.answer_input_mode}</span>
         </div>
-        <KatexContent className="text-mathua-primary text-sm">{question.question}</KatexContent>
+        <KatexContent className="text-mathua-primary text-sm">{proof?.prompt ?? question.question}</KatexContent>
       </div>
 
       <div className="p-4">
-        <label htmlFor={fieldID} className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
-          Answer
-        </label>
-        <MathAnswerInput
-          id={fieldID}
-          value={answer}
-          onChange={setAnswer}
-          onSubmit={grade}
-          gradingType={gradingType}
-          conceptId={conceptId}
-          inputMode={question.answer_input_mode}
-          disabled={busy}
-          ariaLabel={`Answer to question ${index + 1}`}
-          placeholder="Your answer"
-        />
+        {proof ? (
+          <>
+            <p className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+              Proof order
+            </p>
+            <ProofOrderInput
+              steps={proof.steps ?? []}
+              order={order}
+              onChange={setOrder}
+              disabled={busy}
+            />
+          </>
+        ) : (
+          <>
+            <label htmlFor={fieldID} className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+              Answer
+            </label>
+            <MathAnswerInput
+              id={fieldID}
+              value={answer}
+              onChange={setAnswer}
+              onSubmit={grade}
+              gradingType={gradingType}
+              conceptId={conceptId}
+              inputMode={question.answer_input_mode}
+              disabled={busy}
+              ariaLabel={`Answer to question ${index + 1}`}
+              placeholder="Your answer"
+            />
+          </>
+        )}
         <p className="mt-2 font-mono text-[11px] text-mathua-secondary">{question.answer_hint}</p>
 
         {error && <p role="alert" className="mt-3 font-mono text-[11px] text-mathua-red">{error}</p>}
@@ -77,22 +99,24 @@ export default function LabQuestionCard({
           <button
             type="button"
             onClick={grade}
-            disabled={busy || !answer.trim()}
+            disabled={busy || !submitted.trim()}
             className="border border-mathua-primary px-3 h-9 font-mono text-xs text-mathua-primary hover:bg-mathua-hover disabled:opacity-50"
           >
             {busy ? 'Grading…' : 'Grade this answer'}
           </button>
-          <button
-            type="button"
-            onClick={() => setRevealed((v) => !v)}
-            className="border border-mathua-border px-3 h-9 font-mono text-xs text-mathua-secondary hover:text-mathua-primary"
-          >
-            {revealed ? 'Hide expected answer' : 'Show expected answer'}
-          </button>
+          {!proof && (
+            <button
+              type="button"
+              onClick={() => setRevealed((v) => !v)}
+              className="border border-mathua-border px-3 h-9 font-mono text-xs text-mathua-secondary hover:text-mathua-primary"
+            >
+              {revealed ? 'Hide expected answer' : 'Show expected answer'}
+            </button>
+          )}
           <span className="font-mono text-[10px] text-mathua-muted">Writes nothing: no XP, streak, attempt or mastery.</span>
         </div>
 
-        {revealed && (
+        {revealed && !proof && (
           <dl className="mt-3 border border-mathua-border bg-mathua-code p-3 font-mono text-[11px]">
             <dt className="text-mathua-muted">Expected answer</dt>
             <dd className="break-words text-mathua-primary">{question.answer}</dd>
@@ -116,9 +140,11 @@ export default function LabQuestionCard({
                 The grader could not evaluate this answer, so a wrong verdict is not evidence either way.
               </p>
             )}
-            <p className="mt-2 font-mono text-[10px] text-mathua-muted">
-              Graded {JSON.stringify(result.graded_answer)} against {JSON.stringify(result.expected)}
-            </p>
+            {!proof && (
+              <p className="mt-2 font-mono text-[10px] text-mathua-muted">
+                Graded {JSON.stringify(result.graded_answer)} against {JSON.stringify(result.expected)}
+              </p>
+            )}
           </div>
         )}
       </div>

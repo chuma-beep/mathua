@@ -217,7 +217,7 @@ def main():
 
     # 8. Grading type enum + threshold sanity + enrichment wiring
     try:
-        allowed_grading = {"multiple_choice", "numeric", "symbolic", "complex", "expression", "ordering", "tuple", "polynomial", "comparison", "exact"}
+        allowed_grading = {"multiple_choice", "numeric", "symbolic", "complex", "expression", "ordering", "tuple", "polynomial", "comparison", "exact", "proof"}
         thresh_warn = []
         grading_bad = []
         for name in os.listdir(CONCEPTS_DIR):

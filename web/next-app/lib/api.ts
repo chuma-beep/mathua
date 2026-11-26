@@ -125,6 +125,9 @@ export interface Question {
   }
   diagram?: string
   grading_type?: string
+  // Public statements for a structured proof item. The key stays on the
+  // server; this is everything a host needs to render the arrangement.
+  proof?: ProofItem
   scaffold_active?: boolean
   scaffold_step?: number
   scaffold_total?: number
@@ -153,6 +156,8 @@ export interface AnswerResult {
   xp_reason_code?: string
   xp_source?: 'performance' | 'effort' | 'legacy'
   expected_answer: string
+  /** Graded fraction, 0..1. Partial proof credit travels here. */
+  score?: number
   ungraded?: boolean
   scaffold_active?: boolean
   scaffold_step?: number
@@ -661,6 +666,7 @@ export interface GoalDiagStartRes {
   concept_name?: string
   question?: string
   grading_type?: string
+  proof?: ProofItem
   answer_hint?: string
   answer_input_mode?: 'numeric' | 'text'
   done?: boolean
@@ -675,10 +681,15 @@ export interface GoalDiagAnswerRes {
   concept_name?: string
   question?: string
   grading_type?: string
+  proof?: ProofItem
   answer_hint?: string
   answer_input_mode?: 'numeric' | 'text'
   retry_available?: boolean
   progress?: DiagnosticProgress
+  /** Graded fraction, 0..1. Only a proof diagnostic sends it. */
+  score?: number
+  /** The proof grader's statement-level feedback, when there is one. */
+  grading_feedback?: string
 }
 
 export interface GoalPlanRes {
@@ -1246,6 +1257,42 @@ export async function getLessons(studentId?: string): Promise<LessonsRes> {
 	return validateResponse(LessonsResSchema, await res.json(), 'getLessons') as LessonsRes
 }
 
+// One statement in a structured proof item. The id is what the learner submits
+// in the order array; the statement is what the card renders.
+export interface ProofStep {
+	id: string
+	statement: string
+}
+
+// The public half of a structured proof item. The private half (the answer key)
+// never leaves the server, so this is the whole shape a browser can see.
+export interface ProofItem {
+	v: number
+	kind: 'proof_steps' | 'proof_order' | 'assumption' | 'counterexample'
+	prompt: string
+	steps?: ProofStep[]
+	assumptions?: ProofStep[]
+	candidates?: ProofStep[]
+}
+
+// The submission a proof item is graded against. It travels in the ordinary
+// answer string, so every existing answer path carries it unchanged.
+export interface ProofSubmission {
+	v: number
+	kind: ProofItem['kind']
+	order?: string[]
+	selected?: string[]
+}
+
+export function proofOrderSubmission(order: string[]): string {
+	const submission: ProofSubmission = {
+		v: 1,
+		kind: 'proof_order',
+		order,
+	}
+	return JSON.stringify(submission)
+}
+
 export interface PracticeQuestion {
 	question: string
 	// The answer and explanation are deliberately absent. They are returned by
@@ -1255,6 +1302,9 @@ export interface PracticeQuestion {
 	// concept's grading type describes the grader and not the answer syntax.
 	answer_hint?: string
 	answer_input_mode?: 'numeric' | 'text'
+	// Proof is the public payload of a structured proof item. It carries the
+	// statements to arrange and never the key that says which order is right.
+	proof?: ProofItem
 }
 
 export interface LessonPracticeRes {
@@ -1457,6 +1507,8 @@ export async function getLessonEligibility(conceptId: string): Promise<Readiness
 
 export interface StudyAnswerRes {
 	correct: boolean
+	/** Graded fraction in [0, 1]. Present for proof items, whose partial credit needs naming. */
+	score?: number
 	feedback: string
 	explanation?: string
 	new_status?: string
@@ -1608,6 +1660,7 @@ export interface QuizStartRes {
   question?: string
   done?: boolean
   grading_type?: string
+  proof?: ProofItem
   answer_hint?: string
   answer_input_mode?: 'numeric' | 'text'
   // Closed-book response metadata; the time limit classifies slow answers, not a hard deadline.
@@ -1618,6 +1671,10 @@ export interface QuizStartRes {
 export interface QuizAnswerRes {
   done: boolean
   correct?: boolean
+  /** Graded fraction, 0..1. Partial proof credit travels here. */
+  score?: number
+  /** Structured proof feedback naming the statements that were missing or misplaced. */
+  grading_feedback?: string
   // A verdict, or one of the grader's bare status tokens ("Not equivalent"). Never the
   // solution: a test measures knowledge and does not teach, so the response carries no
   // explanation and no answer-revealing diagnosis. Instruction is reached through /learn.
@@ -1641,6 +1698,7 @@ export interface QuizAnswerRes {
   concept_name?: string
   question?: string
   grading_type?: string
+  proof?: ProofItem
   answer_hint?: string
   answer_input_mode?: 'numeric' | 'text'
 	// Immediate remedial concepts and whether the server will allow a retake.
@@ -1749,6 +1807,7 @@ export interface TimedQuizQuestion {
 	position: number
 	question: string
 	grading_type?: string
+	proof?: ProofItem
 	answer_hint?: string
 	answer_input_mode?: 'numeric' | 'text'
 	served_at: number
@@ -1778,6 +1837,12 @@ export interface TimedQuizResultItem {
 	correct: boolean
 	status: string
 	explanation: string
+	/** True for a structured proof item; its answer is a submission, not text. */
+	proof?: boolean
+	/** Graded fraction, 0..1, recomputed from the stored envelope. */
+	score?: number
+	/** Statement-level grader feedback for a proof item. */
+	grading_feedback?: string
 	xp_earned: number
 	xp_adjustment?: number
 	xp_note?: string
@@ -1804,7 +1869,11 @@ export interface TimedQuizAnswerRes {
 	concept_id?: string
 	concept_name?: string
 	correct?: boolean
+	/** Graded fraction, 0..1. Partial proof credit travels here. */
+	score?: number
 	feedback?: string
+	/** Statement-level grader feedback for a proof item. */
+	grading_feedback?: string
 	explanation?: string
 	xp?: number
 	xp_adjustment?: number
@@ -3391,10 +3460,14 @@ export async function listAdminContent(
 // replay uses. `writes: false` in each response is the server stating that.
 export interface LabQuestion {
 	question: string
-	answer: string
+	// Absent for a structured proof item: its answer is the private key, so the
+	// browser gets proof and proof_ref instead.
+	answer?: string
 	explanation: string
 	answer_hint: string
 	answer_input_mode: 'numeric' | 'text'
+	proof?: ProofItem
+	proof_ref?: string
 }
 
 export interface LabGenerateRes {
@@ -3426,11 +3499,17 @@ export async function gradeLabAnswer(
 	conceptId: string,
 	expected: string,
 	answer: string,
+	proofRef?: string,
 ): Promise<AdminGradeRes> {
+	// A proof item has no expected answer the browser may hold, so it submits the
+	// opaque reference instead and the server resolves the key against it.
+	const body = proofRef
+		? { concept_id: conceptId, proof_ref: proofRef, answer }
+		: { concept_id: conceptId, expected, answer }
 	const res = await authedFetch(`${API_BASE}/api/admin/lab/grade`, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({ concept_id: conceptId, expected, answer }),
+		body: JSON.stringify(body),
 	})
 	if (!res.ok) await throwWithResponse(res, 'Could not grade the answer')
 	const data = (await res.json()) as AdminGradeRes

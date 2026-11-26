@@ -1026,7 +1026,7 @@
     "label": "The Brouwer fixed point theorem",
     "domain": "topology",
     "subdomain": "topology.algebraic",
-    "grading_type": "numeric",
+    "grading_type": "proof",
     "prerequisites": [
       "topo.homotopy"
     ],

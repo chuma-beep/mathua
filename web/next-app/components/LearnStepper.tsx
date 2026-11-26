@@ -14,10 +14,11 @@ import LessonAssets from './LessonAssets'
 // a figure it does not have.
 const VisualFigure = dynamic(() => import('./visual/VisualFigure'), { ssr: false })
 import ChoiceOptions from './ChoiceOptions'
+import ProofOrderInput from './proof/ProofOrderInput'
 import { stemWithoutChoices } from '../lib/choices'
 import ConceptReference from './ConceptReference'
 import PrerequisitePanel from './PrerequisitePanel'
-import { getLessonKPs, getLessonPractice, getLessonReadiness, submitStudyAnswer, getProgress, getErrorStatus, getTopicLockedPrerequisites, type EligibilityPrereq, type KpInfo, type PracticeQuestion, type ReadinessRes, type ConceptProgress } from '../lib/api'
+import { getLessonKPs, getLessonPractice, getLessonReadiness, submitStudyAnswer, getProgress, getErrorStatus, getTopicLockedPrerequisites, proofOrderSubmission, type EligibilityPrereq, type KpInfo, type PracticeQuestion, type ReadinessRes, type ConceptProgress } from '../lib/api'
 import ReportButton from './ReportButton'
 import { getUserInfo } from '../lib/auth'
 import { upcomingLocked, hrefConceptId, type Shelf, type LockedSuccessor } from '../lib/nextUp'
@@ -43,7 +44,33 @@ interface QEntry {
   error?: string
   blockedPrerequisiteIds?: string[]
   servedAt: number
-  feedback: { correct: boolean; text: string; expected: string; diagnosis?: string; xp: number; xpAdjustment?: number; xpNote?: string; xpSource?: string } | null
+  feedback: { correct: boolean; text: string; scoring?: string; score?: number; expected: string; diagnosis?: string; xp: number; xpAdjustment?: number; xpNote?: string; xpSource?: string } | null
+}
+
+// A proof question's answer is the arrangement itself, not text. It starts as
+// the served order so Check is reachable immediately, and every Move up or Move
+// down rewrites it through proofOrderSubmission.
+function initialProofAnswer(q: PracticeQuestion): string {
+  const steps = q.proof?.steps
+  return steps && steps.length > 0 ? proofOrderSubmission(steps.map((step) => step.id)) : ''
+}
+
+// proofOrderOf reads the arrangement back out of the answer string. An id the
+// answer no longer names stays omitted: setting a statement aside is part of the
+// answer, and appending it back would silently undo that on the next move.
+function proofOrderOf(entry: QEntry): string[] {
+  const known = entry.q.proof?.steps?.map((step) => step.id) ?? []
+  try {
+    const parsed = JSON.parse(entry.answer) as { order?: unknown }
+    if (Array.isArray(parsed.order)) {
+      const kept: string[] = []
+      for (const id of parsed.order) {
+        if (typeof id === 'string' && known.includes(id) && !kept.includes(id)) kept.push(id)
+      }
+      return kept
+    }
+  } catch {}
+  return known
 }
 
 type Entry =
@@ -376,7 +403,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
       setError('Could not load a question. Check your connection and try again.')
       return
     }
-    const entry: QEntry = { key: nextKey(), kind: 'q', kpIndex, q, answer: '', checking: false, servedAt: Date.now(), feedback: null }
+    const entry: QEntry = { key: nextKey(), kind: 'q', kpIndex, q, answer: initialProofAnswer(q), checking: false, servedAt: Date.now(), feedback: null }
     setEntries(prev => [...prev, entry])
   }
 
@@ -423,7 +450,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
     if (nq) {
       setEntries(prev => [
         ...prev,
-        { key: nextKey(), kind: 'q', kpIndex: ni, q: nq, answer: '', checking: false, servedAt: Date.now(), feedback: null },
+        { key: nextKey(), kind: 'q', kpIndex: ni, q: nq, answer: initialProofAnswer(nq), checking: false, servedAt: Date.now(), feedback: null },
       ])
     } else {
       setEntries(prev => [
@@ -456,7 +483,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
     if (nq) {
       setEntries(prev => [
         ...prev,
-        { key: nextKey(), kind: 'q', kpIndex: from.kpIndex, q: nq, answer: '', checking: false, servedAt: Date.now(), feedback: null },
+        { key: nextKey(), kind: 'q', kpIndex: from.kpIndex, q: nq, answer: initialProofAnswer(nq), checking: false, servedAt: Date.now(), feedback: null },
       ])
       return
     }
@@ -488,6 +515,8 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
           feedback: {
             correct: true,
             text: res.explanation ?? '',
+            scoring: entry.q.proof ? res.feedback ?? '' : undefined,
+            score: entry.q.proof ? res.score : undefined,
             expected: res.expected_answer ?? '',
             diagnosis: res.diagnosis,
             xp: res.xp ?? 0,
@@ -522,6 +551,8 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
           feedback: {
             correct: false,
             text: res.explanation || '',
+            scoring: entry.q.proof ? res.feedback ?? '' : undefined,
+            score: entry.q.proof ? res.score : undefined,
             expected: res.expected_answer ?? '',
             diagnosis: res.diagnosis,
             xp: 0,
@@ -538,7 +569,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
               setEntries(prev => [
                 ...prev,
                 { key: nextKey(), kind: 'halt' },
-                { key: nextKey(), kind: 'q', kpIndex: entry.kpIndex, q: nq, answer: '', checking: false, servedAt: Date.now(), feedback: null } as QEntry,
+                { key: nextKey(), kind: 'q', kpIndex: entry.kpIndex, q: nq, answer: initialProofAnswer(nq), checking: false, servedAt: Date.now(), feedback: null } as QEntry,
               ])
             } else {
               // The halt note still belongs even with no question to put under it, and the
@@ -576,7 +607,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
           if (practiceEpochRef.current !== epoch) return
           if (fresh.length > 0) {
             seenRef.current = [...seenRef.current, fresh[0].question].slice(-20)
-            setEntry(key, { q: fresh[0], answer: '', servedAt: Date.now(), error: 'That question could not be graded. Here is a fresh one. Enter your answer and press Check.' })
+            setEntry(key, { q: fresh[0], answer: initialProofAnswer(fresh[0]), servedAt: Date.now(), error: 'That question could not be graded. Here is a fresh one. Answer it and press Check.' })
             setBuffer(prev => [...prev, ...fresh.slice(1)].slice(0, 6))
             return
           }
@@ -919,10 +950,21 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
           const blocked = qe.blockedPrerequisiteIds !== undefined
           return (
             <div key={qe.key} ref={qe.key === lastEntryKey ? questionCardRef : undefined} className={`clear-of-tabs border bg-mathua-surface p-6 ${qe.feedback?.correct ? 'border-mathua-green-faint' : qe.feedback ? 'border-mathua-red-faint' : 'border-mathua-border'}`}>
-              <KatexContent className="text-sm text-mathua-primary font-mono whitespace-pre-wrap">{stemWithoutChoices(qe.q.question)}</KatexContent>
-              <ChoiceOptions question={qe.q.question} value={qe.answer} onPick={v => setEntry(qe.key, { answer: v })} disabled={locked || blocked || qe.checking} />
+              <KatexContent className="text-sm text-mathua-primary font-mono whitespace-pre-wrap">{qe.q.proof ? qe.q.proof.prompt : stemWithoutChoices(qe.q.question)}</KatexContent>
+              {!qe.q.proof && (
+                <ChoiceOptions question={qe.q.question} value={qe.answer} onPick={v => setEntry(qe.key, { answer: v })} disabled={locked || blocked || qe.checking} />
+              )}
               {!locked && !blocked && (
-                <form ref={qe.key === lastEntryKey ? answerFormRef : undefined} onSubmit={ev => { ev.preventDefault(); handleCheck(qe.key) }} className="clear-of-tabs mt-3 flex flex-col sm:flex-row gap-2">
+                <form ref={qe.key === lastEntryKey ? answerFormRef : undefined} onSubmit={ev => { ev.preventDefault(); handleCheck(qe.key) }} className={qe.q.proof ? 'clear-of-tabs mt-3 flex flex-col gap-2' : 'clear-of-tabs mt-3 flex flex-col sm:flex-row gap-2'}>
+                  {qe.q.proof ? (
+                    <ProofOrderInput
+                      steps={qe.q.proof.steps ?? []}
+                      order={proofOrderOf(qe)}
+                      onChange={ids => setEntry(qe.key, { answer: proofOrderSubmission(ids) })}
+                      disabled={qe.checking}
+                    />
+                  ) : (
+                    <>
                   <label htmlFor={`learn-answer-${qe.key}`} className="sr-only">Your answer</label>
                   <MathAnswerInput
                     id={`learn-answer-${qe.key}`}
@@ -938,14 +980,20 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
                   placeholder="Your answer"
                     className="sm:flex-1"
                   />
+                    </>
+                  )}
                   <button type="submit" disabled={qe.checking || !qe.answer.trim()} className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint px-6 h-12 text-sm font-mono disabled:opacity-50 w-auto self-end sm:self-auto shrink-0">Check</button>
                 </form>
               )}
-              {!locked && !blocked && <p className="mt-2 font-mono text-[11px] text-mathua-muted">{format.hint}</p>}
+              {!locked && !blocked && !qe.q.proof && <p className="mt-2 font-mono text-[11px] text-mathua-muted">{format.hint}</p>}
               {!locked && qe.error && <p role="alert" className="mt-2 font-mono text-xs text-red-400">{qe.error}</p>}
               {blocked && (
                 <div>
-                  <p className="mt-2 font-mono text-xs text-mathua-secondary">Your answer: {qe.answer}</p>
+                  {qe.q.proof ? (
+                    <p className="mt-2 font-mono text-xs text-mathua-secondary">Your arrangement is kept. The prerequisite below comes first.</p>
+                  ) : (
+                    <p className="mt-2 font-mono text-xs text-mathua-secondary">Your answer: {qe.answer}</p>
+                  )}
                   <PrerequisitePanel
                     heading="Review prerequisites to continue"
                     intro="Study the prerequisites below, then use their practice action. Return here when you are ready."
@@ -977,17 +1025,42 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
                 <div className="mt-3">
                   <p className={`font-mono text-xs ${qe.feedback.correct ? 'text-green-400' : 'text-red-400'}`}>
                     {qe.feedback.correct ? `✓ ${qe.feedback.xp ? `+${qe.feedback.xp} XP` : 'Correct'}` : '✗ Not quite.'}{' '}
-                    <span className="text-mathua-muted">you answered “{qe.answer}”</span>
+                    <span className="text-mathua-muted">
+                      {qe.q.proof ? 'your arrangement was graded' : `you answered “${qe.answer}”`}
+                    </span>
                   </p>
+                  {qe.q.proof && qe.feedback.score !== undefined && (
+                    <p className="mt-2 font-mono text-xs text-mathua-primary">
+                      Score: {Math.round(qe.feedback.score * 100)} / 100
+                    </p>
+                  )}
+                  {qe.q.proof && (
+                    <div className="mt-2">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-muted">Your order</p>
+                      <ol className="mt-1 space-y-1">
+                        {proofOrderOf(qe).map((id, i) => {
+                          const step = qe.q.proof?.steps?.find(s => s.id === id)
+                          return step ? (
+                            <li key={`${id}-${i}`} className="flex items-start gap-2">
+                              <span className="font-mono text-[11px] text-mathua-muted">{i + 1}</span>
+                              <KatexContent className="text-xs font-mono text-mathua-secondary">{step.statement}</KatexContent>
+                            </li>
+                          ) : null
+                        })}
+                      </ol>
+                    </div>
+                  )}
                   <XPAdjustmentNote
                     adjustment={qe.feedback.xpAdjustment}
                     note={qe.feedback.xpNote}
                     source={qe.feedback.xpSource}
                     className="mt-2"
                   />
-                  <p className="mt-1.5 font-mono text-xs text-mathua-primary">
-                    Answer: <KatexContent>{qe.feedback.expected}</KatexContent>
-                  </p>
+                  {!qe.q.proof && (
+                    <p className="mt-1.5 font-mono text-xs text-mathua-primary">
+                      Answer: <KatexContent>{qe.feedback.expected}</KatexContent>
+                    </p>
+                  )}
                   {/* The explanation is the solution for *this* instance, shown
                       on both verdicts: a correct answer still needs the
                       reasoning that made it right. Guarded on a non-empty
@@ -996,6 +1069,17 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
                   {/* The mistake, when it can be named with certainty. It is
                       a description of what happened, never a hint about what
                       to do, and it is empty far more often than not. */}
+                  {/* The grader's own account of a proof arrangement: which
+                      required steps are missing, which are not part of the
+                      proof, and how many dependencies the order respected.
+                      The explanation below is the generated solution, which
+                      cannot name the learner's specific arrangement. */}
+                  {qe.q.proof && qe.feedback.scoring && (
+                    <div className="mt-2">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-muted">Grading</p>
+                      <KatexContent className="mt-1 text-xs font-mono text-mathua-secondary">{qe.feedback.scoring}</KatexContent>
+                    </div>
+                  )}
                   {qe.feedback.diagnosis && (
                     <p data-diagnosis className="mt-2 font-mono text-[11px] text-mathua-muted">{qe.feedback.diagnosis}</p>
                   )}

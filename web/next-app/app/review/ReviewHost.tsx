@@ -8,9 +8,10 @@ import Loading from '../../components/Loading'
 import SectionHeader from '../../components/SectionHeader'
 import BriefingCard, { REVIEW_BRIEFING } from '../../components/BriefingCard'
 import ReportButton from '../../components/ReportButton'
-import { getErrorStatus, startReviewSession, submitReviewAnswer } from '../../lib/api'
+import { getErrorStatus, proofOrderSubmission, startReviewSession, submitReviewAnswer, type ProofItem } from '../../lib/api'
 import { formatForGradingType, type AnswerFormat } from '../../lib/answerFormat'
 import ChoiceOptions from '../../components/ChoiceOptions'
+import ProofOrderInput from '../../components/proof/ProofOrderInput'
 import { stemWithoutChoices } from '../../lib/choices'
 import SubmitErrorBlock, { toSubmitError, type SubmitError } from '../../components/SubmitErrorBlock'
 import XPAdjustmentNote from '../../components/XPAdjustmentNote'
@@ -39,7 +40,9 @@ export default function ReviewHost() {
   const [reviewConcept, setReviewConcept] = useState('')
   const [reviewCount, setReviewCount] = useState(0)
   const [reviewAnswerInput, setReviewAnswerInput] = useState('')
-  const [reviewLastResult, setReviewLastResult] = useState<{ correct: boolean; feedback: string; explanation?: string; diagnosis?: string; xp?: number; xpAdjustment?: number; xpNote?: string; xpSource?: string } | null>(null)
+  const [reviewProof, setReviewProof] = useState<ProofItem | null>(null)
+  const [reviewOrder, setReviewOrder] = useState<string[]>([])
+  const [reviewLastResult, setReviewLastResult] = useState<{ correct: boolean; feedback: string; explanation?: string; diagnosis?: string; xp?: number; xpAdjustment?: number; xpNote?: string; xpSource?: string; score?: number } | null>(null)
   const [reviewAccuracy, setReviewAccuracy] = useState({ correct: 0, total: 0 })
   const [reviewXp, setReviewXp] = useState(0)
   const [reviewAnswerXp, setReviewAnswerXp] = useState(0)
@@ -58,6 +61,7 @@ export default function ReviewHost() {
     conceptName: string
     attemptId: string
     gradingType: string
+    proof: ProofItem | null
   } | null>(null)
 
   async function startReview() {
@@ -87,7 +91,7 @@ export default function ReviewHost() {
       setReviewAdjustmentNote('')
       setReviewAdjustmentSource('')
       setReviewLastResult(null)
-      setReviewAnswerInput('')
+      applyProofQuestion(res.question.proof ?? null)
       setEmpty(false)
       pendingReviewNext.current = null
       setSubmitError(null)
@@ -99,6 +103,21 @@ export default function ReviewHost() {
     } finally {
       setLoading(false)
     }
+  }
+
+  // A proof question is answered by ordering its steps, so the answer field is
+  // never empty and Check is live from the first render. The payload is the
+  // public statements only; the key never reaches this component.
+  function applyProofQuestion(proof: ProofItem | null) {
+    setReviewProof(proof)
+    if (!proof?.steps?.length) {
+      setReviewOrder([])
+      setReviewAnswerInput('')
+      return
+    }
+    const ids = proof.steps.map(step => step.id)
+    setReviewOrder(ids)
+    setReviewAnswerInput(proofOrderSubmission(ids))
   }
 
   // The review starts from the intro screen, not on mount, timing and
@@ -131,7 +150,7 @@ export default function ReviewHost() {
       setReviewAdjustment(prev => prev + xpAdjustment)
       if (data.result?.xp_note) setReviewAdjustmentNote(data.result.xp_note)
       if (data.result?.xp_source) setReviewAdjustmentSource(data.result.xp_source)
-      setReviewLastResult({ correct, feedback, explanation: data.result?.explanation, diagnosis: data.result?.diagnosis, xp, xpAdjustment, xpNote: data.result?.xp_note, xpSource: data.result?.xp_source })
+      setReviewLastResult({ correct, feedback, explanation: data.result?.explanation, diagnosis: data.result?.diagnosis, xp, xpAdjustment, xpNote: data.result?.xp_note, xpSource: data.result?.xp_source, score: data.result?.score })
       if (data.done) {
         setFinished(true)
         setTimeout(() => {
@@ -147,6 +166,7 @@ export default function ReviewHost() {
         conceptName: data.next_question.concept_name,
         attemptId: data.next_question.attempt_id ?? '',
         gradingType: data.next_question.grading_type ?? '',
+        proof: data.next_question.proof ?? null,
       }
       setLoading(false)
     } catch (e) {
@@ -166,7 +186,7 @@ export default function ReviewHost() {
     }
   }
 
-  function applyReviewQuestion(question: string, cid: string, name: string, attemptId: string, gradingType: string) {
+  function applyReviewQuestion(question: string, cid: string, name: string, attemptId: string, gradingType: string, proof: ProofItem | null) {
     setReviewQuestion(question)
     reviewConceptId.current = cid
     reviewShownAt.current = Date.now()
@@ -177,7 +197,7 @@ export default function ReviewHost() {
     reviewGradingType.current = gradingType
     setReviewCount(prev => prev + 1)
     setReviewLastResult(null)
-    setReviewAnswerInput('')
+    applyProofQuestion(proof)
     setSubmitError(null)
   }
 
@@ -192,7 +212,7 @@ export default function ReviewHost() {
     const staged = pendingReviewNext.current
     if (!staged) return
     pendingReviewNext.current = null
-    applyReviewQuestion(staged.question, staged.conceptId, staged.conceptName, staged.attemptId, staged.gradingType)
+    applyReviewQuestion(staged.question, staged.conceptId, staged.conceptName, staged.attemptId, staged.gradingType, staged.proof)
   }
 
   if (phase === 'intro') {
@@ -279,32 +299,45 @@ export default function ReviewHost() {
         </div>
         <div className={`bg-mathua-surface border rounded-none p-4 sm:p-6 mb-6 transition-colors w-full max-w-full min-w-0 overflow-hidden ${reviewLastResult ? (reviewLastResult.correct ? 'border-mathua-green-faint' : 'border-mathua-red-faint') : 'border-mathua-border'}`}>
           <div className="bg-mathua-code border border-mathua-border rounded-none p-4 sm:p-6 text-center mb-4">
-            <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{stemWithoutChoices(reviewQuestion)}</KatexContent>
+            <KatexContent className="text-mathua-primary text-lg font-mono font-light whitespace-pre-wrap break-words">{reviewProof ? reviewProof.prompt : stemWithoutChoices(reviewQuestion)}</KatexContent>
           </div>
-          <ChoiceOptions question={reviewQuestion} value={reviewAnswerInput} onPick={setReviewAnswerInput} disabled={loading} />
+          {!reviewProof ? <ChoiceOptions question={reviewQuestion} value={reviewAnswerInput} onPick={setReviewAnswerInput} disabled={loading} /> : null}
           {!reviewLastResult ? (
             <>
-              <form onSubmit={e => { e.preventDefault(); void submitReviewFn() }} className="flex flex-col sm:flex-row gap-3 min-w-0">
-                <label htmlFor="review-answer" className="sr-only">Your answer</label>
-                <MathAnswerInput
-                  id="review-answer"
-                  value={reviewAnswerInput}
-                  onChange={setReviewAnswerInput}
-                  onSubmit={() => void submitReviewFn()}
-                  gradingType={reviewGradingType.current}
-                  conceptId={reviewConceptId.current}
-                  disabled={loading}
-                  status={reviewLastResult ? (reviewLastResult.correct ? 'correct' : 'incorrect') : 'default'}
-                  inputMode={answerFormat.inputMode}
-              placeholder="Your answer..."
-                  className="sm:flex-1"
-                  focusRef={reviewInputRef}
-                />
+              <form onSubmit={e => { e.preventDefault(); void submitReviewFn() }} className={`flex gap-3 min-w-0 ${reviewProof ? 'flex-col' : 'flex-col sm:flex-row'}`}>
+                {reviewProof ? (
+                  <ProofOrderInput
+                    steps={reviewProof.steps ?? []}
+                    order={reviewOrder}
+                    onChange={ids => { setReviewOrder(ids); setReviewAnswerInput(proofOrderSubmission(ids)) }}
+                    disabled={loading}
+                  />
+                ) : (
+                  <>
+                    <label htmlFor="review-answer" className="sr-only">Your answer</label>
+                    <MathAnswerInput
+                      id="review-answer"
+                      value={reviewAnswerInput}
+                      onChange={setReviewAnswerInput}
+                      onSubmit={() => void submitReviewFn()}
+                      gradingType={reviewGradingType.current}
+                      conceptId={reviewConceptId.current}
+                      disabled={loading}
+                      status={reviewLastResult ? (reviewLastResult.correct ? 'correct' : 'incorrect') : 'default'}
+                      inputMode={answerFormat.inputMode}
+                      placeholder="Your answer..."
+                      className="sm:flex-1"
+                      focusRef={reviewInputRef}
+                    />
+                  </>
+                )}
                 <button type="submit" disabled={!reviewAnswerInput.trim() || loading} className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none h-12 px-6 font-medium text-sm disabled:opacity-50 shrink-0 w-auto self-end sm:self-auto">Check Answer</button>
               </form>
-              <div className="mt-2 flex items-center justify-between gap-2">
-                <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p>
-              </div>
+              {!reviewProof ? (
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] text-mathua-muted">{answerFormat.hint}</p>
+                </div>
+              ) : null}
               <div className="mt-2 flex justify-end">
                 <ReportButton
                   key={`rev-${reviewCount}-${reviewAttemptId.current || reviewQuestion}`}
@@ -315,6 +348,7 @@ export default function ReviewHost() {
                   sessionId={reviewSessionId.current}
                   attemptId={reviewAttemptId.current}
                   answerGiven={reviewAnswerInput}
+                  gradingType={reviewGradingType.current}
                   answerHint={answerFormat.hint}
                   answerInputMode={answerFormat.inputMode}
                 />
@@ -323,6 +357,12 @@ export default function ReviewHost() {
           ) : (
             <div className="animate-fadeIn">
               <p className={`text-base font-medium mb-2 text-center ${reviewLastResult.correct ? 'text-mathua-green' : 'text-mathua-red'}`}>{reviewLastResult.correct ? '✓ Correct!' : '✗ Not quite'}</p>
+              {reviewProof && reviewLastResult.score !== undefined ? (
+                <p className="mb-2 text-center font-mono text-xs text-mathua-secondary">Score: {Math.round(reviewLastResult.score * 100)} / 100</p>
+              ) : null}
+              {reviewProof ? (
+                <KatexContent className="text-mathua-secondary text-sm text-left whitespace-pre-wrap">{reviewLastResult.feedback}</KatexContent>
+              ) : null}
               {/* The explanation is the solution for this instance and is the
                   body of the result; `feedback` is the grader's verdict token
                   ("Incorrect"), so showing it above the working is noise. Fall

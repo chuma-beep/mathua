@@ -50,6 +50,12 @@ type Problem struct {
 	Difficulty *float64
 	// KPOrdinal records the 1-indexed knowledge point ordinal the problem was generated for.
 	KPOrdinal int
+	// GradingType overrides the concept's grading_type for this one item when it
+	// is not empty. A concept can therefore serve a mixture, for example a
+	// numeric practice family beside a structured proof item, without splitting
+	// the concept in two. Empty means the concept's type applies, and a
+	// GradedGenerator still takes precedence over both.
+	GradingType string
 	// ScaffoldSteps holds intermediate subgoals for active cognitive step-down when missed.
 	ScaffoldSteps []ScaffoldStep
 }

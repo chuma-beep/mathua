@@ -25,6 +25,10 @@ func Register(reg *generator.Registry) {
 	reg.Register("topo.compact.local", &localCompactGen{})
 	reg.Register("topo.separation.tietze", &tietzeGen{})
 	reg.Register("topo.homotopy", &homotopyGen{})
+	// The single proof_order pilot. The concept is opted into the proof grading
+	// type in data/concepts/topology.json, so the engine reaches the proof
+	// grader through the ordinary concept fallback.
+	reg.Register("topo.brouwer", &brouwerProofGen{})
 	reg.Register("topo.manifold", &manifoldGen{})
 	reg.Register("topo.connected.local_path", &localPathGen{})
 	reg.Register("topo.compact.one_point", &onePointGen{})

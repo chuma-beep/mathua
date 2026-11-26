@@ -116,3 +116,51 @@ describe('ReviewHost', () => {
     expect(screen.getByRole('button', { name: 'Restart review' })).toBeTruthy()
   })
 })
+
+// A proof concept can be scheduled for review. The host must render the
+// arrangement instead of a text field and submit the ordered ids, and it must
+// never expose the key.
+describe('ReviewHost proof items', () => {
+  const proofQuestion = {
+    concept_id: 'topo.brouwer',
+    concept_name: 'The Brouwer fixed point theorem',
+    question: 'Arrange these steps into the retraction proof.',
+    is_review: true,
+    attempt_id: 'a-proof',
+    grading_type: 'proof',
+    proof: {
+      v: 1,
+      kind: 'proof_order' as const,
+      prompt: 'Arrange these steps into the retraction proof.',
+      steps: [
+        { id: 's1', statement: 'Assume the map has no fixed point.' },
+        { id: 's2', statement: 'Construct the retraction.' },
+        { id: 's3', statement: 'Reach the contradiction.' },
+      ],
+    },
+  }
+
+  it('renders the arrangement and submits the order', async () => {
+    vi.mocked(startReviewSession).mockResolvedValue({
+      student_id: 's1', session_id: 'r1', question: proofQuestion,
+    } as never)
+    vi.mocked(submitReviewAnswer).mockResolvedValueOnce({
+      result: { ...result(false, 0), score: 0.86, feedback: 'You placed 3 of 3 required steps. 2 of 2 dependencies respected.' },
+      next_question: null,
+      done: true,
+    })
+    render(<ReviewHost />)
+    fireEvent.click(screen.getByRole('button', { name: /Start review/ }))
+
+    expect(await screen.findByText('Assume the map has no fixed point.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Move step 2 up/ })).toBeTruthy()
+    expect(document.body.textContent).not.toContain('required_steps')
+    expect(document.body.textContent).not.toContain('"key"')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }))
+    expect(await screen.findByText(/Score: 86 \/ 100/)).toBeTruthy()
+    const submitted = vi.mocked(submitReviewAnswer).mock.calls[0][1]
+    expect(JSON.parse(submitted)).toEqual({ v: 1, kind: 'proof_order', order: ['s1', 's2', 's3'] })
+    expect(document.body.textContent).not.toContain('Answer:')
+  })
+})

@@ -33,7 +33,7 @@ Mathua follows a five-layer architecture. All layers are compiled into a single 
 | **UI** | React/Next.js (static export) | Rendering, user interaction, client state |
 | **API** | `net/http` (Go stdlib) | REST endpoints, JWT auth, rate limiting, CORS |
 | **Core Engine** | Go | DAG loading, SM-2 scheduling, problem generation, mastery tracking, scoring, weakness propagation, CAT diagnostic |
-| **Grading** | Go + SymPy (Python subprocess, shipped in the image) | 9 grading types: 6 pure-Go graders + SymPy for symbolic/polynomial/expression |
+| **Grading** | Go + SymPy (Python subprocess, shipped in the image) | 11 grading types: 8 pure-Go graders + SymPy for symbolic/polynomial/expression |
 | **Storage** | SQLite (local/dev), PostgreSQL (production) | Persistence via `Repository` interface |
 
 The architecture is streamlined with a single UI delivery method through the REST API.
@@ -608,5 +608,5 @@ The Go binary serves the Next.js static export directly. This means:
 
 ## Summary
 
-Mathua is an intentionally simple system. One language (Go), two databases (SQLite + PostgreSQL via `pgx/v5` `storage/postgres.go:21` / `storage/sqlite.go:1`, same `Repository` `internal/storage/store.go`), one engine core with a single delivery method through the REST API. The complexity is in the algorithms  --  SM-2 spaced repetition scaled by `learningSpeed`, CAT compressed-cover + info-gain diagnostics, 23 domain registries (3015 concepts), 9 grading types via `Router`  --  not in the infrastructure. Every component can be understood by reading its source file start to finish.
+Mathua is an intentionally simple system. One language (Go), two databases (SQLite + PostgreSQL via `pgx/v5` `storage/postgres.go:21` / `storage/sqlite.go:1`, same `Repository` `internal/storage/store.go`), one engine core with a single delivery method through the REST API. The complexity is in the algorithms  --  SM-2 spaced repetition scaled by `learningSpeed`, CAT compressed-cover + info-gain diagnostics, 23 domain registries (3015 concepts), 11 grading types via `Router`  --  not in the infrastructure. Every component can be understood by reading its source file start to finish.
 
