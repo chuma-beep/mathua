@@ -77,6 +77,9 @@ func (g *w6ProbRemainingGen) Generate(ctx generator.GeneratorContext) generator.
 	case "local_clt":
 		return w6LocalCLT(kp)
 	case "conjugate":
+		if ctx.KPOrdinal == 2 || (ctx.KPOrdinal == 0 && rand.Intn(2) == 0) {
+			return bayesConjugateCounterexample()
+		}
 		return w6Conjugate(kp)
 	case "predictive":
 		return w6Predictive(kp)

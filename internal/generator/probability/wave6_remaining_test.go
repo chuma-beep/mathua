@@ -287,11 +287,11 @@ func TestWave6RemainingProbabilityDiversity(t *testing.T) {
 	}
 }
 
-// The conjugate practice now asks for the posterior mean, the two-trial
-// predictive and the posterior variance. All three are exact rationals, so the
-// answer is checked against big.Rat arithmetic rather than a rounded decimal.
+// The conjugate practice asks for the posterior mean, the two-trial
+// predictive and the posterior variance as exact rationals. KP2 is the
+// counterexample item, so the rational check covers the two numeric KPs.
 func TestConjugatePracticeIsExact(t *testing.T) {
-	for kp := 1; kp <= 3; kp++ {
+	for _, kp := range []int{1, 3} {
 		for i := 0; i < 80; i++ {
 			p := (&w6ProbRemainingGen{kind: "conjugate"}).Generate(generator.GeneratorContext{Difficulty: 0.5, KPOrdinal: kp})
 			got, err := exact.Parse(p.Answer)

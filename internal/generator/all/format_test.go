@@ -80,6 +80,11 @@ func TestAnswerFormatMatchesTheAnswer(t *testing.T) {
 				continue
 			}
 			for _, p := range problems {
+				if p.GradingType != "" {
+					// The concept declares numeric, but this served item has its
+					// own grading type and a proof payload, not a keypad answer.
+					continue
+				}
 				if !numericKeypadAnswer.MatchString(p.Answer) {
 					bad[c.ID] = p.Answer
 					break

@@ -336,6 +336,10 @@ recorded as a miss, awards no XP, resets the streak and never advances progressi
   retraction variant is `proof_order`, with a dependency graph built from logical necessity, so
   every topological order is a valid proof and earns full credit. Each key keeps its roles,
   verdicts or canonical order server-side.
+- **Per-item generalisation.** `abstract.field.extension` and `prob.bayes.conjugate` remain
+  numeric and exact concepts respectively. Each serves one structured item at KP2 and keeps numeric items on the other
+  knowledge points, so the override is per item rather than a concept-wide opt-in. The durable
+  session column stores the served type and restores it after a restart.
 - **Transport.** The practice and session payloads carry `proof`, a public payload copied out
   of the stored envelope. The lab carries `proof` plus an opaque `proof_ref`; a reference is
   bound to its originating concept, expires after an hour and is rejected with 403 when

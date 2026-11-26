@@ -122,6 +122,9 @@ func (g *finiteFieldOrderGen) Generate(ctx generator.GeneratorContext) generator
 type fieldExtensionGen struct{}
 
 func (g *fieldExtensionGen) Generate(ctx generator.GeneratorContext) generator.Problem {
+	if ctx.KPOrdinal == 2 || (ctx.KPOrdinal == 0 && rand.Intn(2) == 0) {
+		return fieldExtensionAssumption()
+	}
 	return fieldExtensionsProblem()
 }
 
