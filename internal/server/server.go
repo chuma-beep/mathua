@@ -1721,15 +1721,21 @@ func (s *Server) handleGoalPlan(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "diagnostic session not found", 404)
 		return
 	}
-	// If caller is authenticated, verify session ownership
-	if authStudentID, _ := r.Context().Value(authStudentKey{}).(string); authStudentID != "" {
-		session.Lock()
-		owner := session.StudentID
-		session.Unlock()
-		if owner != "" && owner != authStudentID {
-			writeError(w, "diagnostic session does not belong to authenticated user", 403)
-			return
-		}
+	// A diagnostic completion is learning evidence. An authenticated caller
+	// must own the session; a credential-less guest run is allowed to consume
+	// its plan but emits no event, because there is no verified identity to
+	// attribute it to.
+	authStudentID, _ := r.Context().Value(authStudentKey{}).(string)
+	session.Lock()
+	owner := session.StudentID
+	session.Unlock()
+	if authStudentID != "" && (owner == "" || owner != authStudentID) {
+		writeError(w, "diagnostic session does not belong to authenticated user", 403)
+		return
+	}
+	eventStudentID := ""
+	if authStudentID != "" && owner == authStudentID {
+		eventStudentID = authStudentID
 	}
 	session.Lock()
 	studentID := session.StudentID
@@ -1754,7 +1760,7 @@ func (s *Server) handleGoalPlan(w http.ResponseWriter, r *http.Request) {
 	if err := s.repo.SetDiagnosticCompleted(studentID); err != nil {
 		log.Printf("warning: failed to set diagnostic completed: %v", err)
 	}
-	s.emitDiagnosticCompleted(studentID, req.SessionID)
+	s.emitDiagnosticCompleted(eventStudentID, req.SessionID)
 
 	// Clean up session: the plan is now the durable record of this run.
 	s.endDiagnosticSession(req.SessionID)
@@ -2845,7 +2851,6 @@ func (s *Server) handleReviewsSession(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to create session", 500)
 		return
 	}
-	s.emitReturnReview(studentID, sess.ID)
 	if err := s.eng.EnsureReviewRun(studentID, sess.ID); err != nil {
 		log.Printf("handleReviewsSession: ensure review run %s: %v", sess.ID, err)
 		writeError(w, "failed to create review run", 500)
@@ -2909,6 +2914,14 @@ func (s *Server) handleReviewsAnswer(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, answerRes{Result: result, NextQuestion: nil, Done: false})
 		return
 	}
+	reviewConcept := ""
+	if active, aerr := s.repo.GetActiveSession(req.SessionID); aerr == nil && active != nil {
+		reviewConcept = active.LastConceptID
+		if reviewConcept == "" {
+			reviewConcept = active.ConceptID
+		}
+	}
+	s.emitReviewProgression(studentID, req.AttemptID, reviewConcept, result.XP)
 	next, err := s.eng.NextReviewQuestion(req.SessionID, studentID)
 	if err != nil {
 		// A failed next-question lookup is not a completed review. Do not
@@ -2918,6 +2931,7 @@ func (s *Server) handleReviewsAnswer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if next == nil {
+		s.emitReturnReview(studentID, req.SessionID)
 		final, ferr := s.eng.FinalizeReviewPerformance(studentID, req.SessionID)
 		if ferr != nil {
 			log.Printf("handleReviewsAnswer: finalize review run %s: %v", req.SessionID, ferr)
@@ -3431,6 +3445,10 @@ func (s *Server) handleStudyAnswer(w http.ResponseWriter, r *http.Request) {
 		writeTopicLocked(w, el)
 		return
 	}
+	priorMastered := false
+	if p, perr := s.repo.GetProgress(studentID, req.ConceptID); perr == nil && p != nil {
+		priorMastered = p.Status == string(mastery.StatusMastered) || p.Status == "DECAYING"
+	}
 	var res *engine.AnswerResult
 	var err error
 	res, err = s.eng.SubmitStudyAnswerWithSubmission(studentID, req.ConceptID, req.Answer, req.Elapsed, req.Question, req.SubmissionID)
@@ -3463,9 +3481,9 @@ func (s *Server) handleStudyAnswer(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to submit study answer", 500)
 		return
 	}
-	if res != nil {
+	if res != nil && !res.Ungraded {
 		s.emitLearningProgression(studentID, req.SubmissionID, req.ConceptID, res.XP)
-		if res.NewStatus == mastery.StatusMastered {
+		if !priorMastered && res.NewStatus == mastery.StatusMastered {
 			s.emitFirstMastery(studentID, req.ConceptID, "study")
 		}
 	}
@@ -4742,7 +4760,11 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 	var remedial []string
 	var xpAdjustment int
 	var xpNote, xpReasonCode, xpSource string
+	quizPriorMastered := false
 	if studentID != "" {
+		if p, perr := s.repo.GetProgress(studentID, req.ConceptID); perr == nil && p != nil {
+			quizPriorMastered = p.Status == string(mastery.StatusMastered) || p.Status == "DECAYING"
+		}
 		var res *engine.AnswerResult
 		var err error
 		// The difficulty comes off the problem that was served, which quiz.NextQuestion
@@ -4764,7 +4786,7 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 			// grade above stands, XP just isn't awarded.
 			log.Printf("handleQuizAnswer: SubmitQuizAnswer failed for %s/%s: %v", studentID, req.ConceptID, err)
 			xp = 0
-		} else if res != nil {
+		} else if res != nil && !res.Ungraded {
 			xp = res.XP
 			xpAdjustment = res.XPAdjustment
 			xpNote = res.XPNote
@@ -4772,7 +4794,7 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 			xpSource = res.XPSource
 			newStatus = string(res.NewStatus)
 			s.emitQuizProgression(studentID, req.SessionID, req.ConceptID, res.XP)
-			if res.NewStatus == mastery.StatusMastered {
+			if !quizPriorMastered && res.NewStatus == mastery.StatusMastered {
 				s.emitFirstMastery(studentID, req.ConceptID, "quiz")
 			}
 			// Immediate remedial on a quiz miss.

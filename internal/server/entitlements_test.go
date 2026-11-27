@@ -304,7 +304,7 @@ func TestStudyAnswerEmitsProgressionAndFirstMastery(t *testing.T) {
 	}
 }
 
-func TestReviewSessionEmitsReturnReview(t *testing.T) {
+func TestReviewSessionDoesNotEmitBeforeCompletion(t *testing.T) {
 	_, mux, store := guestServer(t)
 	token, sid := quizGuest(t, mux)
 
@@ -317,8 +317,8 @@ func TestReviewSessionEmitsReturnReview(t *testing.T) {
 	}
 
 	events := listProductEvents(t, store, sid)
-	if got := countProductEvents(events, productEventReturnReview); got != 1 {
-		t.Fatalf("return_review events = %d, want 1", got)
+	if got := countProductEvents(events, productEventReturnReview); got != 0 {
+		t.Fatalf("starting a review emitted %d return_review events, want 0", got)
 	}
 }
 
@@ -353,5 +353,66 @@ func TestDiagnosticCompletionEmitsProductEvent(t *testing.T) {
 	events := listProductEvents(t, store, sid)
 	if got := countProductEvents(events, productEventDiagnosticCompleted); got != 1 {
 		t.Fatalf("diagnostic_completed events = %d, want 1", got)
+	}
+}
+
+func TestFirstMasteryRequiresATransition(t *testing.T) {
+	_, mux, store := guestServer(t)
+	token, sid := quizGuest(t, mux)
+
+	now := time.Now().UTC()
+	if err := store.UpsertProgress(&storage.ConceptProgress{
+		StudentID: sid, ConceptID: "a", Status: "MASTERED", Streak: 3, MasteredAt: &now,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	rec := authedGet(t, mux, "/api/lessons/a/practice?count=1", token)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("practice: %d %s", rec.Code, rec.Body.String())
+	}
+	var served struct {
+		Questions []struct {
+			Question string `json:"question"`
+		} `json:"questions"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &served); err != nil || len(served.Questions) == 0 {
+		t.Fatalf("decode practice: %v %q", err, rec.Body.String())
+	}
+	body, _ := json.Marshal(map[string]interface{}{
+		"concept_id": "a", "answer": "999", "elapsed": 5.0,
+		"question": served.Questions[0].Question, "submission_id": "already-mastered",
+	})
+	answerRec := httptest.NewRecorder()
+	answerReq := httptest.NewRequest(http.MethodPost, "/api/study/answer", bytes.NewReader(body))
+	answerReq.Header.Set("Authorization", "Bearer "+token)
+	answerReq.Header.Set("Content-Type", "application/json")
+	mux.ServeHTTP(answerRec, answerReq)
+	if answerRec.Code != http.StatusOK {
+		t.Fatalf("study answer: %d %s", answerRec.Code, answerRec.Body.String())
+	}
+
+	events := listProductEvents(t, store, sid)
+	if got := countProductEvents(events, productEventFirstMastery); got != 0 {
+		t.Fatalf("already-mastered concept emitted %d first_mastery events", got)
+	}
+}
+
+func TestResetKeepsLifetimeFirstMastery(t *testing.T) {
+	srv, mux, store := guestServer(t)
+	token, sid := quizGuest(t, mux)
+	srv.emitFirstMastery(sid, "a", "study")
+
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/api/account/reset", bytes.NewReader([]byte(`{"phrase":"reset my progress"}`)))
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("reset: %d %s", rec.Code, rec.Body.String())
+	}
+	events := listProductEvents(t, store, sid)
+	if got := countProductEvents(events, productEventFirstMastery); got != 1 {
+		t.Fatalf("reset left %d first_mastery events, want the lifetime event preserved", got)
 	}
 }

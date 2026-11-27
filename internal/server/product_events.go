@@ -1,6 +1,8 @@
 package server
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"log"
 	"strings"
 
@@ -21,6 +23,16 @@ const (
 func (s *Server) productEventStore() (storage.ProductEventStore, bool) {
 	store, ok := s.repo.(storage.ProductEventStore)
 	return store, ok
+}
+
+// opaqueEventKey hashes client or session identifiers before they reach the
+// analytics table. The dedup key must be stable across retries, but it must not
+// become a free-text channel: a submission id is client-supplied and could
+// contain an email address. The event type is in the prefix, and the table's
+// unique key is (student_id, dedup_key), so two learners cannot collide.
+func opaqueEventKey(prefix, value string) string {
+	sum := sha256.Sum256([]byte(value))
+	return prefix + ":" + hex.EncodeToString(sum[:16])
 }
 
 // recordProductEvent writes one event. It is best-effort on purpose: analytics
@@ -55,7 +67,7 @@ func (s *Server) emitDiagnosticCompleted(studentID, sessionID string) {
 	if sessionID == "" {
 		return
 	}
-	s.recordProductEvent(studentID, productEventDiagnosticCompleted, "diagnostic:"+sessionID, "", "diagnostic", 0)
+	s.recordProductEvent(studentID, productEventDiagnosticCompleted, opaqueEventKey("diagnostic", sessionID), "", "diagnostic", 0)
 }
 
 // emitFirstMastery records the first time a learner reaches mastery on one
@@ -65,16 +77,17 @@ func (s *Server) emitFirstMastery(studentID, conceptID, source string) {
 	if conceptID == "" {
 		return
 	}
-	s.recordProductEvent(studentID, productEventFirstMastery, "mastery:"+conceptID, conceptID, source, 0)
+	s.recordProductEvent(studentID, productEventFirstMastery, opaqueEventKey("mastery", conceptID), conceptID, source, 0)
 }
 
-// emitReturnReview records that a learner started a review run. The session id
-// is the dedup key, so opening the same run again does not inflate the count.
+// emitReturnReview records one completed review run. It is emitted from the
+// answer path only when the run reaches its end, not when it is created, so an
+// abandoned session is not learning activity.
 func (s *Server) emitReturnReview(studentID, sessionID string) {
 	if sessionID == "" {
 		return
 	}
-	s.recordProductEvent(studentID, productEventReturnReview, "review:"+sessionID, "", "review", 0)
+	s.recordProductEvent(studentID, productEventReturnReview, opaqueEventKey("review", sessionID), "", "review", 0)
 }
 
 // emitLearningProgression records one accepted study answer. The submission id
@@ -85,7 +98,17 @@ func (s *Server) emitLearningProgression(studentID, submissionID, conceptID stri
 	if submissionID == "" {
 		return
 	}
-	s.recordProductEvent(studentID, productEventLearningProgression, "submission:"+submissionID, conceptID, "study", int64(xp))
+	s.recordProductEvent(studentID, productEventLearningProgression, opaqueEventKey("submission", submissionID), conceptID, "study", int64(xp))
+}
+
+// emitReviewProgression records an accepted review answer with its own source,
+// so review work is not indistinguishable from study in the event stream.
+func (s *Server) emitReviewProgression(studentID, attemptID, conceptID string, xp int) {
+	if attemptID == "" {
+		return
+	}
+	s.recordProductEvent(studentID, productEventLearningProgression,
+		"review:"+opaqueEventKey("attempt", attemptID), conceptID, "review", int64(xp))
 }
 
 // emitQuizProgression is the quiz path's version. A quiz answer has no client
@@ -95,5 +118,5 @@ func (s *Server) emitQuizProgression(studentID, sessionID, conceptID string, xp 
 		return
 	}
 	s.recordProductEvent(studentID, productEventLearningProgression,
-		"quiz:"+sessionID+":"+conceptID, conceptID, "quiz", int64(xp))
+		opaqueEventKey("quiz", sessionID+":"+conceptID), conceptID, "quiz", int64(xp))
 }

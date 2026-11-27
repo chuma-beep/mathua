@@ -1574,7 +1574,7 @@ func (s *SQLiteStore) ResetProgress(studentID string) error {
 		{"DELETE FROM server_sessions WHERE kind IN ('study_expected','study_plan') AND (key = ? OR key LIKE ? || '|%')", []interface{}{studentID, studentID}},
 		{"DELETE FROM xp_events WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM effort_signals WHERE student_id = ?", []interface{}{studentID}},
-		{"DELETE FROM product_events WHERE student_id = ?", []interface{}{studentID}},
+		{"DELETE FROM product_events WHERE student_id = ? AND event_name <> 'first_mastery'", []interface{}{studentID}},
 		{"DELETE FROM review_runs WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM notification_deliveries WHERE notification_id IN (SELECT id FROM notifications WHERE student_id = ?)", []interface{}{studentID}},
 		{"DELETE FROM notification_push_subscriptions WHERE student_id = ?", []interface{}{studentID}},
