@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Breadth-first search",
+    "section": "Breadth-first search",
+    "subgoals": [
+      "Use a queue and a visited set",
+      "Visit by non-decreasing distance",
+      "Read the order from the neighbour order"
+    ]
+  },
+  {
+    "label": "Depth-first search",
+    "section": "Depth-first search",
+    "subgoals": [
+      "Follow one neighbour to the end",
+      "Record discovery and finish times",
+      "Separate tree edges from back and cross edges"
+    ]
+  },
+  {
+    "label": "Cost on adjacency lists",
+    "section": "Cost on adjacency lists",
+    "subgoals": [
+      "Count the adjacency entries",
+      "Use 2E for an undirected graph",
+      "Contrast with the matrix cost V^2"
+    ]
+  }
+]

@@ -48,6 +48,20 @@ func raBridgeProblem(o int, question, answer, explanation string) generator.Prob
 	}
 }
 
+func raBridgeProblemWithFacts(o int, question, answer, explanation string, facts map[string]string) generator.Problem {
+	if facts == nil {
+		facts = map[string]string{}
+	}
+	facts["answer"] = answer
+	return generator.Problem{
+		Question:    question,
+		Answer:      answer,
+		Explanation: explanation,
+		Facts:       facts,
+		KPOrdinal:   o,
+	}
+}
+
 func raBridgeDecimal(v float64, places int) string {
 	s := strconv.FormatFloat(v, 'f', places, 64)
 	s = strings.TrimRight(s, "0")
@@ -302,44 +316,115 @@ func weierstrassMProblem(o int) generator.Problem {
 }
 
 func boundedVariationProblem(o int) generator.Problem {
+	facts := func(kind string, kv map[string]int) map[string]string {
+		out := map[string]string{"mode": kind}
+		for k, v := range kv {
+			out[k] = strconv.Itoa(v)
+		}
+		return out
+	}
 	switch o {
 	case 1:
-		k := 2 + rand.Intn(8)
-		a := rand.Intn(5)
-		b := a + 1 + rand.Intn(6)
-		ans := k * (b - a)
-		return raBridgeProblem(o, fmt.Sprintf("What is the total variation of f(x) = %d x on [%d, %d]? (enter a number)", k, a, b), strconv.Itoa(ans), fmt.Sprintf("A linear function increases steadily, so its variation is f(%d) - f(%d) = %d.", b, a, ans))
+		switch rand.Intn(4) {
+		case 0:
+			k := 2 + rand.Intn(8)
+			a := rand.Intn(5)
+			b := a + 1 + rand.Intn(6)
+			ans := k * (b - a)
+			return raBridgeProblemWithFacts(o, fmt.Sprintf("What is the total variation of f(x) = %d x on [%d, %d]? (enter a number)", k, a, b), strconv.Itoa(ans),
+				fmt.Sprintf("A linear function with positive slope increases steadily, so its variation is f(%d) - f(%d) = %d - %d = %d.", b, a, k*b, k*a, ans), facts("linear", map[string]int{"k": k, "a": a, "b": b}))
+		case 1:
+			a := rand.Intn(4)
+			b := a + 2 + rand.Intn(5)
+			ans := b*b - a*a
+			return raBridgeProblemWithFacts(o, fmt.Sprintf("What is the total variation of f(x) = x^2 on [%d, %d]? (enter a number)", a, b), strconv.Itoa(ans),
+				fmt.Sprintf("x^2 is increasing on this interval, so the variation is f(%d) - f(%d) = %d - %d = %d.", b, a, b*b, a*a, ans), facts("quadratic", map[string]int{"a": a, "b": b}))
+		case 2:
+			a := 1 + rand.Intn(9)
+			ans := 2 * a
+			return raBridgeProblemWithFacts(o, fmt.Sprintf("What is the total variation of f(x) = |x| on [%d, %d]? (enter a number)", -a, a), strconv.Itoa(ans),
+				fmt.Sprintf("The function decreases from %d to 0 and then increases back to %d, so the total travel is %d + %d = %d.", a, a, a, a, ans), facts("absolute", map[string]int{"a": a}))
+		default:
+			n := 3 + rand.Intn(4)
+			jumps := make([]string, n)
+			total := 0
+			directions := make([]string, n)
+			for i := 0; i < n; i++ {
+				d := 1 + rand.Intn(9)
+				total += d
+				jumps[i] = strconv.Itoa(d)
+				sign := "up"
+				if rand.Intn(2) == 0 {
+					sign = "down"
+				}
+				directions[i] = sign
+			}
+			return raBridgeProblemWithFacts(o, fmt.Sprintf("A step function has successive jumps of sizes %s at successive points and is constant between jumps. What is its total variation on the interval? (enter a number)", strings.Join(jumps, ", ")), strconv.Itoa(total),
+				fmt.Sprintf("The absolute value of each jump counts once, so the total variation is %s = %d, whatever the directions %s.", strings.Join(jumps, " + "), total, strings.Join(directions, ", ")), facts("step", map[string]int{"total": total}))
+		}
 	case 2:
-		n := 3 + rand.Intn(4)
-		jumps := make([]string, n)
-		total := 0
-		for i := 0; i < n; i++ {
-			d := 1 + rand.Intn(9)
-			total += d
-			jumps[i] = strconv.Itoa(d)
+		p := 1 + rand.Intn(9)
+		n := 1 + rand.Intn(9)
+		if rand.Intn(2) == 0 {
+			return raBridgeProblemWithFacts(o, fmt.Sprintf("A bounded variation function has positive variation P_a^b(f) = %d and negative variation N_a^b(f) = %d. What is its total variation V_a^b(f)? (enter a number)", p, n), strconv.Itoa(p+n),
+				fmt.Sprintf("The identity V = P + N gives %d + %d = %d.", p, n, p+n), facts("sum", map[string]int{"p": p, "n": n}))
 		}
-		return raBridgeProblem(o, fmt.Sprintf("A step function jumps upward by %s at successive points in an interval and is constant between jumps. What is its total variation on the interval? (enter a number)", strings.Join(jumps, ", ")), strconv.Itoa(total), fmt.Sprintf("The total variation of a step function is the sum of the jump sizes: %s = %d.", strings.Join(jumps, " + "), total))
+		return raBridgeProblemWithFacts(o, fmt.Sprintf("A bounded variation function has P_a^b(f) = %d and N_a^b(f) = %d. What is f(b) - f(a)? (enter a number)", p, n), strconv.Itoa(p-n),
+			fmt.Sprintf("The identity P - N = f(b) - f(a) gives %d - %d = %d.", p, n, p-n), facts("difference", map[string]int{"p": p, "n": n}))
 	default:
-		pool := []raBridgeItem{
-			{"x on [0, 1]", true, "monotone functions have bounded variation"},
-			{"x^2 on [0, 1]", true, "monotone increasing"},
-			{"e^x on [0, 1]", true, "monotone increasing"},
-			{"arctan x on [0, 1]", true, "monotone increasing"},
-			{"a step function with finitely many jumps on [0, 1]", true, "the variation is the sum of the jumps"},
-			{"|x| on [-1, 1]", true, "monotone on each side of zero"},
-			{"sqrt(x) on [0, 1]", true, "monotone increasing"},
-			{"sin x on [0, 1]", true, "monotone on this interval"},
-			{"sin(1/x) on (0, 1]", false, "it oscillates infinitely often near zero"},
-			{"cos(1/x) on (0, 1]", false, "it oscillates infinitely often near zero"},
-			{"x sin(1/x) on (0, 1]", false, "its variation is unbounded near zero"},
-			{"x^2 sin(1/x^2) on (0, 1]", false, "its variation is unbounded near zero"},
-			{"1/x on (0, 1]", false, "it is unbounded"},
-			{"tan x on (0, 1]", false, "it is unbounded near pi/2"},
-			{"e^(1/x) on (0, 1]", false, "it is unbounded near zero"},
-			{"1/(1-x) on (0, 1)", false, "it is unbounded near 1"},
+		switch rand.Intn(3) {
+		case 0:
+			p := boundedVariationCountProblem(o)
+			if p.Facts == nil {
+				p.Facts = map[string]string{}
+			}
+			p.Facts["mode"] = "count"
+			p.Facts["answer"] = p.Answer
+			return p
+		case 1:
+			vf := 1 + rand.Intn(8)
+			vg := 1 + rand.Intn(8)
+			return raBridgeProblemWithFacts(o, fmt.Sprintf("If V(f) = %d and V(g) = %d, what upper bound does V(f+g) <= V(f) + V(g) give for V(f+g)? (enter a number)", vf, vg), strconv.Itoa(vf+vg),
+				fmt.Sprintf("The triangle inequality for variation gives V(f+g) <= V(f) + V(g) = %d + %d = %d.", vf, vg, vf+vg), facts("triangle", map[string]int{"vf": vf, "vg": vg}))
+		default:
+			supf := 1 + rand.Intn(4)
+			vg := 1 + rand.Intn(5)
+			supg := 1 + rand.Intn(4)
+			vf := 1 + rand.Intn(5)
+			ans := supf*vg + supg*vf
+			return raBridgeProblemWithFacts(o, fmt.Sprintf("If sup|f| = %d, V(g) = %d, sup|g| = %d and V(f) = %d, what bound does V(fg) <= sup|f| V(g) + sup|g| V(f) give for V(fg)? (enter a number)", supf, vg, supg, vf), strconv.Itoa(ans),
+				fmt.Sprintf("Substitute the four values: %d x %d + %d x %d = %d + %d = %d.", supf, vg, supg, vf, supf*vg, supg*vf, ans), facts("product", map[string]int{"supf": supf, "vg": vg, "supg": supg, "vf": vf}))
 		}
-		return raBridgeCount(o, "How many of these functions have bounded variation on the stated interval?", pool, 8)
 	}
+}
+
+// boundedVariationPool lists the classification items for the third knowledge
+// point. It is a separate function so a test can check every verdict, including
+// the items a given draw does not show.
+func boundedVariationPool() []raBridgeItem {
+	return []raBridgeItem{
+		{"x on [0, 1]", true, "monotone functions have bounded variation"},
+		{"x^2 on [0, 1]", true, "monotone increasing"},
+		{"e^x on [0, 1]", true, "monotone increasing"},
+		{"arctan x on [0, 1]", true, "monotone increasing"},
+		{"a step function with finitely many jumps on [0, 1]", true, "the variation is the sum of the jumps"},
+		{"|x| on [-1, 1]", true, "monotone on each side of zero"},
+		{"sqrt(x) on [0, 1]", true, "monotone increasing"},
+		{"sin x on [0, 1]", true, "monotone on this interval"},
+		{"tan x on (0, 1]", true, "increasing on this interval, since 1 < pi/2"},
+		{"sin(1/x) on (0, 1]", false, "it oscillates infinitely often near zero"},
+		{"cos(1/x) on (0, 1]", false, "it oscillates infinitely often near zero"},
+		{"x sin(1/x) on (0, 1]", false, "its variation is unbounded near zero"},
+		{"x^2 sin(1/x^2) on (0, 1]", false, "its variation is unbounded near zero"},
+		{"1/x on (0, 1]", false, "it is unbounded"},
+		{"tan x on (0, 1.6]", false, "it is unbounded near pi/2, and pi/2 < 1.6"},
+		{"e^(1/x) on (0, 1]", false, "it is unbounded near zero"},
+		{"1/(1-x) on (0, 1)", false, "it is unbounded near 1"},
+	}
+}
+
+func boundedVariationCountProblem(o int) generator.Problem {
+	return raBridgeCount(o, "How many of these functions have bounded variation on the stated interval?", boundedVariationPool(), 8)
 }
 
 func riemannStieltjesProblem(o int) generator.Problem {

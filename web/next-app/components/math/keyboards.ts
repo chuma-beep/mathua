@@ -77,6 +77,7 @@ const DOMAIN_MODES: Record<string, MathKeyboardMode> = {
   trigonometry: 'algebra',
   precalculus: 'algebra',
   discrete_math: 'algebra',
+  data_structures_algorithms: 'algebra',
   topology: 'algebra',
   machine_learning: 'algebra',
   geometry: 'geometry',

@@ -1,0 +1,238 @@
+[
+  {
+    "id": "dsa.foundations.cost",
+    "label": "Cost models and asymptotic notation",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.foundations",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "discrete.sequences.growth_rates",
+      "discrete.proof.invariant"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 45.0
+    }
+  },
+  {
+    "id": "dsa.foundations.recurrences",
+    "label": "Recurrences and divide-and-conquer analysis",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.foundations",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.foundations.cost",
+      "discrete.recurrence.master_theorem",
+      "discrete.sequences.recurrence"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.arrays.invariant",
+    "label": "Arrays, loops and loop invariants",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.foundations",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.foundations.cost",
+      "discrete.proof.invariant"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 50.0
+    }
+  },
+  {
+    "id": "dsa.sorting.lower_bound",
+    "label": "The comparison-sorting lower bound",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.sorting",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.foundations.recurrences",
+      "discrete.combinatorics.counting_principle"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.sorting.merge",
+    "label": "Merge sort: merging, stability and recurrence",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.sorting",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.foundations.recurrences",
+      "dsa.arrays.invariant",
+      "discrete.alg.merge_sort"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.sorting.quick",
+    "label": "Quicksort: partitioning and expected time",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.sorting",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.sorting.merge",
+      "dsa.foundations.cost",
+      "discrete.alg.quicksort"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.sorting.heap",
+    "label": "Heaps, heapsort and priority queues",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.sorting",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.arrays.invariant",
+      "discrete.graphs.trees",
+      "dsa.foundations.cost"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.search.binary",
+    "label": "Binary search and ordered-search invariants",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.search",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.arrays.invariant",
+      "discrete.alg.binary_search",
+      "dsa.foundations.cost"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 45.0
+    }
+  },
+  {
+    "id": "dsa.hashing",
+    "label": "Hash tables, load factor and amortized resizing",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.search",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.foundations.cost",
+      "discrete.combinatorics.counting_principle",
+      "dsa.arrays.invariant"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.trees.bst",
+    "label": "Binary search trees",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.trees",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.search.binary",
+      "discrete.graphs.trees"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.trees.balanced",
+    "label": "Balanced search trees",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.trees",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.trees.bst",
+      "dsa.foundations.recurrences"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 65.0
+    }
+  },
+  {
+    "id": "dsa.sets.unionfind",
+    "label": "Union-find with ranking and path compression",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.trees",
+    "grading_type": "tuple",
+    "prerequisites": [
+      "dsa.foundations.cost",
+      "graph.union_find"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.graphs.traversal",
+    "label": "Breadth-first and depth-first traversal",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.graphs",
+    "grading_type": "ordering",
+    "prerequisites": [
+      "dsa.foundations.cost",
+      "dsa.arrays.invariant",
+      "graph.bfs",
+      "graph.dfs"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 55.0
+    }
+  },
+  {
+    "id": "dsa.graphs.shortest",
+    "label": "Dijkstra's algorithm and shortest paths",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.graphs",
+    "grading_type": "tuple",
+    "prerequisites": [
+      "dsa.graphs.traversal",
+      "dsa.sorting.heap",
+      "graph.shortest_path"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 65.0
+    }
+  },
+  {
+    "id": "dsa.graphs.mst",
+    "label": "Kruskal's and Prim's minimum spanning trees",
+    "domain": "data_structures_algorithms",
+    "subdomain": "data_structures_algorithms.graphs",
+    "grading_type": "numeric",
+    "prerequisites": [
+      "dsa.sets.unionfind",
+      "dsa.graphs.traversal",
+      "graph.mst",
+      "dsa.sorting.heap"
+    ],
+    "mastery_threshold": {
+      "streak": 10,
+      "avg_time_seconds": 65.0
+    }
+  }
+]

@@ -58,6 +58,7 @@ func TestDomainToCourse_AllDomains(t *testing.T) {
 		{"real_analysis", "real_analysis.sequences", "ra"},
 		{"graph_theory", "graph_theory.basics", "graph"},
 		{"numerical_analysis", "numerical_analysis.methods", "numa"},
+		{"data_structures_algorithms", "data_structures_algorithms.sorting", "dsa1"},
 
 		// Unknown fallback
 		{"unknown_domain", "unknown_subdomain", ""},

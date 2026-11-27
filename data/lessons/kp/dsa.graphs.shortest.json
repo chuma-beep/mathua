@@ -1,0 +1,29 @@
+[
+  {
+    "label": "The greedy invariant",
+    "section": "The greedy invariant",
+    "subgoals": [
+      "Extract the minimum tentative distance",
+      "Settle a vertex only once",
+      "Relax the outgoing edges"
+    ]
+  },
+  {
+    "label": "Correctness assumptions",
+    "section": "Correctness assumptions",
+    "subgoals": [
+      "Identify nonnegative weights as necessary",
+      "Test connectivity for necessity",
+      "Reject distinct weights as irrelevant"
+    ]
+  },
+  {
+    "label": "Priority queues and negative edges",
+    "section": "Priority queues and negative edges",
+    "subgoals": [
+      "Cost a binary-heap implementation",
+      "Cost an array implementation",
+      "Use Bellman-Ford when weights are negative"
+    ]
+  }
+]

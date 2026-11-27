@@ -5,8 +5,8 @@
   "band_width": 3,
   "note": "DRAFT, ADR-046 D3. Band width is the open decision (how often a learner is assessed), not product policy. Unit prerequisite order is DERIVED from the concept DAG and deliberately not stored: authoring it would be a second hierarchy. Do not hand-edit concept_ids; regenerate with `go run ./cmd/masteryunits -band N`.",
   "source": "data/concepts",
-  "concept_count": 3015,
-  "unit_count": 165,
+  "concept_count": 3030,
+  "unit_count": 167,
   "units": [
     {
       "id": "abstract_algebra.b6",
@@ -1608,6 +1608,53 @@
         "complex.topology.riemann_sphere"
       ],
       "concept_count": 30
+    },
+    {
+      "id": "data_structures_algorithms.b9",
+      "title": "Data Structures Algorithms · Stage 10",
+      "domain": "data_structures_algorithms",
+      "band": 9,
+      "depth_min": 28,
+      "depth_max": 29,
+      "subdomains": [
+        "data_structures_algorithms.foundations",
+        "data_structures_algorithms.trees"
+      ],
+      "concept_ids": [
+        "dsa.arrays.invariant",
+        "dsa.foundations.cost",
+        "dsa.foundations.recurrences",
+        "dsa.sets.unionfind"
+      ],
+      "concept_count": 4
+    },
+    {
+      "id": "data_structures_algorithms.b10",
+      "title": "Data Structures Algorithms · Stage 11",
+      "domain": "data_structures_algorithms",
+      "band": 10,
+      "depth_min": 30,
+      "depth_max": 32,
+      "subdomains": [
+        "data_structures_algorithms.graphs",
+        "data_structures_algorithms.search",
+        "data_structures_algorithms.sorting",
+        "data_structures_algorithms.trees"
+      ],
+      "concept_ids": [
+        "dsa.graphs.mst",
+        "dsa.graphs.shortest",
+        "dsa.graphs.traversal",
+        "dsa.hashing",
+        "dsa.search.binary",
+        "dsa.sorting.heap",
+        "dsa.sorting.lower_bound",
+        "dsa.sorting.merge",
+        "dsa.sorting.quick",
+        "dsa.trees.balanced",
+        "dsa.trees.bst"
+      ],
+      "concept_count": 11
     },
     {
       "id": "differential_equations.b11",

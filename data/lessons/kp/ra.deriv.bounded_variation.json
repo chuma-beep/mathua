@@ -3,27 +3,27 @@
     "label": "Partitions and variation",
     "section": "Partitions and variation",
     "subgoals": [
-      "Explain the main idea of partitions and variation.",
-      "Apply the result in partitions and variation to a concrete example.",
-      "Recognise a common mistake involving partitions and variation."
+      "Write V_a^b(f) as the supremum of variation sums over finite partitions of [a,b]",
+      "Prove that a bounded variation function is bounded by |f(a)| + V_a^b(f)",
+      "Compute the variation of x^2 and sin x and show that x sin(1/x) is not of bounded variation"
     ]
   },
   {
-    "label": "Monotone functions",
-    "section": "Monotone functions",
+    "label": "The Jordan decomposition",
+    "section": "The Jordan decomposition",
     "subgoals": [
-      "Explain the main idea of monotone functions.",
-      "Apply the result in monotone functions to a concrete example.",
-      "Recognise a common mistake involving monotone functions."
+      "Define the positive and negative variation P_a^x(f) and N_a^x(f)",
+      "Prove P + N = V and P - N = f(x) - f(a) and construct f = g - h with g and h increasing",
+      "Derive the countable discontinuity set and separate a jump from a removable discontinuity"
     ]
   },
   {
-    "label": "Algebra of variation",
-    "section": "Algebra of variation",
+    "label": "The algebra of variation",
+    "section": "The algebra of variation",
     "subgoals": [
-      "Explain the main idea of algebra of variation.",
-      "Apply the result in algebra of variation to a concrete example.",
-      "Recognise a common mistake involving algebra of variation."
+      "Prove V(f+g) <= V(f) + V(g) and V(cf) = |c| V(f)",
+      "Correct the product claim to the hypothesis that both factors have bounded variation",
+      "Show that |f(a)| + V_a^b(f) is a norm and sketch the completeness argument"
     ]
   }
 ]

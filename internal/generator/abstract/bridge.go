@@ -42,6 +42,20 @@ func abstractBridgeProblem(ordinal int, question, answer, explanation string) ge
 	}
 }
 
+func abstractBridgeProblemWithFacts(ordinal int, question, answer, explanation string, facts map[string]string) generator.Problem {
+	if facts == nil {
+		facts = map[string]string{}
+	}
+	facts["answer"] = answer
+	return generator.Problem{
+		Question:    question,
+		Answer:      answer,
+		Explanation: explanation,
+		KPOrdinal:   ordinal,
+		Facts:       facts,
+	}
+}
+
 func abstractLCM(a, b int) int { return a / abstractGCD(a, b) * b }
 
 func abstractPhi(n int) int {
@@ -100,6 +114,43 @@ func abstractDivisors(n int) []int {
 		}
 	}
 	return out
+}
+
+// abstractPrimePowerBase returns the prime p when n = p^k for some k >= 1,
+// and zero otherwise. It is the case split behind the value Phi_n(1).
+func abstractPrimePowerBase(n int) int {
+	p := 0
+	m := n
+	for f := 2; f*f <= m; f++ {
+		if m%f == 0 {
+			if p != 0 {
+				return 0
+			}
+			p = f
+			for m%f == 0 {
+				m /= f
+			}
+		}
+	}
+	if m > 1 {
+		if p != 0 {
+			return 0
+		}
+		p = m
+	}
+	return p
+}
+
+// abstractCyclotomicValueAtOne is the value of Phi_n at 1:
+// 0 for n = 1, p for n = p^k, and 1 otherwise.
+func abstractCyclotomicValueAtOne(n int) int {
+	if n == 1 {
+		return 0
+	}
+	if p := abstractPrimePowerBase(n); p > 0 {
+		return p
+	}
+	return 1
 }
 
 func abstractIrreducibleCount(p, n int) int {
@@ -214,16 +265,70 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 	case "cyclotomic":
 		switch o {
 		case 1:
-			n := 3 + rand.Intn(38)
-			phi := abstractPhi(n)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the degree of the cyclotomic polynomial Phi_%d? (enter a number)", n), strconv.Itoa(phi), fmt.Sprintf("The degree is Euler phi of %d, which is %d.", n, phi))
+			switch rand.Intn(3) {
+			case 0:
+				n := 3 + rand.Intn(38)
+				phi := abstractPhi(n)
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("The cyclotomic polynomial Phi_%d has what degree? (enter a number)", n), strconv.Itoa(phi),
+					fmt.Sprintf("By definition Phi_%d has one factor for each primitive %d-th root, and there are phi(%d) = %d of them.", n, n, n, phi),
+					map[string]string{"mode": "degree", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
+			case 1:
+				n := 4 + rand.Intn(33)
+				value := abstractCyclotomicValueAtOne(n)
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("What is Phi_%d(1)? (enter a number)", n), strconv.Itoa(value),
+					fmt.Sprintf("The identity 1 + x + ... + x^(%d-1) = product of Phi_d(x) over d dividing %d and d > 1 gives %d = product of the values at 1. Here Phi_%d(1) = %d.", n, n, n, n, value),
+					map[string]string{"mode": "value_at_one", "n": strconv.Itoa(n), "value": strconv.Itoa(value)})
+			default:
+				p := []int{2, 3, 5, 7}[rand.Intn(4)]
+				k := 2
+				n := abstractPow(p, k)
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("For n = %d, what is Phi_n(1)? (enter a number)", n), strconv.Itoa(p),
+					fmt.Sprintf("n = %d is the prime power %d^%d, and Phi_(p^k)(1) = p. So Phi_%d(1) = %d.", n, p, k, n, p),
+					map[string]string{"mode": "prime_power", "n": strconv.Itoa(n), "p": strconv.Itoa(p)})
+			}
 		case 2:
-			n := 3 + rand.Intn(38)
-			phi := abstractPhi(n)
-			return abstractBridgeProblem(o, fmt.Sprintf("How many primitive %d-th roots of unity are there? (enter a number)", n), strconv.Itoa(phi), fmt.Sprintf("The primitive roots are counted by Euler phi, and phi(%d) = %d.", n, phi))
+			switch rand.Intn(3) {
+			case 0:
+				n := 4 + rand.Intn(27)
+				count := len(abstractDivisors(n))
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many cyclotomic polynomials appear in the factorisation of x^%d - 1? (enter a number)", n), strconv.Itoa(count),
+					fmt.Sprintf("x^%d - 1 = product of Phi_d over the divisors d of %d, so there is one factor for each of the %d divisors.", n, n, count),
+					map[string]string{"mode": "factor_count", "n": strconv.Itoa(n), "count": strconv.Itoa(count)})
+			case 1:
+				n := 4 + rand.Intn(27)
+				count := len(abstractDivisors(n))
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many monic irreducible factors does x^%d - 1 have over Q? (enter a number)", n), strconv.Itoa(count),
+					fmt.Sprintf("Each Phi_d is irreducible over Q, and x^%d - 1 is the product of the Phi_d over the %d divisors of %d.", n, count, n),
+					map[string]string{"mode": "irreducible_count", "n": strconv.Itoa(n), "count": strconv.Itoa(count)})
+			default:
+				n := 4 + rand.Intn(27)
+				phi := abstractPhi(n)
+				count := len(abstractDivisors(n))
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("For n = %d, what is phi(n) + tau(n), where tau(n) is the number of positive divisors of n? (enter a number)", n), strconv.Itoa(phi+count),
+					fmt.Sprintf("phi(%d) = %d and tau(%d) = %d, so the sum is %d.", n, phi, n, count, phi+count),
+					map[string]string{"mode": "phi_plus_tau", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi), "count": strconv.Itoa(count)})
+			}
 		default:
-			n := 4 + rand.Intn(27)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the sum of phi(d) over all positive divisors d of %d? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("The identity sum of phi(d) over divisors of %d equals %d.", n, n))
+			switch rand.Intn(3) {
+			case 0:
+				n := 3 + rand.Intn(38)
+				phi := abstractPhi(n)
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("What is [Q(zeta_%d):Q] for a primitive %d-th root of unity? (enter a number)", n, n), strconv.Itoa(phi),
+					fmt.Sprintf("The minimal polynomial of zeta_%d is Phi_%d, whose degree is phi(%d) = %d.", n, n, n, phi),
+					map[string]string{"mode": "extension_degree", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
+			case 1:
+				n := 3 + rand.Intn(38)
+				phi := abstractPhi(n)
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many primitive %d-th roots of unity are there? (enter a number)", n), strconv.Itoa(phi),
+					fmt.Sprintf("The primitive roots are the powers zeta_%d^k with gcd(k, %d) = 1, and there are phi(%d) = %d of them.", n, n, n, phi),
+					map[string]string{"mode": "primitive_root_count", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
+			default:
+				n := 3 + rand.Intn(38)
+				phi := abstractPhi(n)
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many elements does Gal(Q(zeta_%d)/Q) have? (enter a number)", n), strconv.Itoa(phi),
+					fmt.Sprintf("The Galois group is isomorphic to the units modulo %d, which number phi(%d) = %d.", n, n, phi),
+					map[string]string{"mode": "galois_order", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
+			}
 		}
 	case "algebraic_closure":
 		switch o {

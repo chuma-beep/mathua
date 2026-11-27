@@ -1,29 +1,29 @@
 [
   {
-    "label": "Choose the principal value",
-    "section": "Choose the principal value",
+    "label": "Argument and the principal logarithm",
+    "section": "Argument and the principal logarithm",
     "subgoals": [
-      "State the governing relation for principal values and branch cuts",
-      "Identify the quantities in the choose the principal value step",
-      "Carry out the choose the principal value computation"
+      "Define arg z, the half-open principal range (-pi, pi] and Log z = ln|z| + i Arg z",
+      "Evaluate Log(-1), Log(i), Log(1+i) and Log(-1-i) with the correct quadrant",
+      "Show that no continuous logarithm exists on the punctured plane by winding once around zero"
     ]
   },
   {
-    "label": "Locate the branch cut",
-    "section": "Locate the branch cut",
+    "label": "The branch cut and the jump",
+    "section": "The branch cut and the jump",
     "subgoals": [
-      "State the governing relation for principal values and branch cuts",
-      "Identify the quantities in the locate the branch cut step",
-      "Carry out the locate the branch cut computation"
+      "Identify the principal cut as the negative real axis and state which endpoint belongs to the range",
+      "Compute the two one-sided limits of Log at -r and show that they differ by 2 pi i",
+      "Give a branch with a different cut and explain why moving the cut moves the discontinuity"
     ]
   },
   {
-    "label": "Test continuity across the cut",
-    "section": "Test continuity across the cut",
+    "label": "Branches on domains",
+    "section": "Branches on domains",
     "subgoals": [
-      "State the governing relation for principal values and branch cuts",
-      "Identify the quantities in the test continuity across the cut step",
-      "Carry out the test continuity across the cut computation"
+      "Define a branch of the logarithm and show that two branches differ by a constant 2 pi i k",
+      "Prove that a simply connected domain away from zero carries a branch by integrating 1/z",
+      "Correct Log(zw) = Log z + Log w with the counterexample z = w = -1"
     ]
   }
 ]

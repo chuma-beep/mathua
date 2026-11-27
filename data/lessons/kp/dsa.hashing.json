@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Load factor",
+    "section": "Load factor",
+    "subgoals": [
+      "Compute alpha=n/m",
+      "Read the probe formula",
+      "Keep alpha away from one"
+    ]
+  },
+  {
+    "label": "Collisions and chaining",
+    "section": "Collisions and chaining",
+    "subgoals": [
+      "Count bucket collisions",
+      "Explain a bad hash function",
+      "Separate expected from worst case"
+    ]
+  },
+  {
+    "label": "Resizing and amortized cost",
+    "section": "Resizing and amortized cost",
+    "subgoals": [
+      "Sum the copied keys over doublings",
+      "Divide by the number of insertions",
+      "Separate amortized from expected"
+    ]
+  }
+]

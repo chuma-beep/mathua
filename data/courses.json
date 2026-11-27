@@ -2888,5 +2888,28 @@
       "optim.weight_decay",
       "optim.zero_sum_game"
     ]
+  },
+  {
+    "id": "dsa1",
+    "name": "Data Structures and Algorithms I",
+    "grade": "university",
+    "description": "Cost models, recurrences, sorting, search structures, hashing, balanced trees, disjoint-set union and graph traversal and optimisation.",
+    "targets": [
+      "dsa.foundations.cost",
+      "dsa.foundations.recurrences",
+      "dsa.arrays.invariant",
+      "dsa.sorting.lower_bound",
+      "dsa.sorting.merge",
+      "dsa.sorting.quick",
+      "dsa.sorting.heap",
+      "dsa.search.binary",
+      "dsa.hashing",
+      "dsa.trees.bst",
+      "dsa.trees.balanced",
+      "dsa.sets.unionfind",
+      "dsa.graphs.traversal",
+      "dsa.graphs.shortest",
+      "dsa.graphs.mst"
+    ]
   }
 ]

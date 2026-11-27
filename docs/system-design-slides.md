@@ -38,7 +38,7 @@ A single Go binary, a web delivery mode, one engine core.
 
 ![width:1000](diagrams/system-design-data-model-dark.svg)
 
-52 tables. Five carry the learning loop: `students`, `concept_progress`, `sessions`, `attempts`, `questions`.
+54 tables. Five carry the learning loop: `students`, `concept_progress`, `sessions`, `attempts`, `questions`.
 
 ---
 
@@ -136,7 +136,7 @@ Middleware: CORS, logging, JWT auth, rate limiting (5/min on auth).
 
 ![width:1000](diagrams/system-design-cat-diagnostic-dark.svg)
 
-Info-gain CAT over a compressed covering set. 25-45 questions against all 3015 concepts.
+Info-gain CAT over a compressed covering set. 25-45 questions against all 3030 concepts.
 
 ---
 

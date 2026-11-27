@@ -22,6 +22,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/generator/combinatorics"
 	"github.com/chuma-beep/mathua/internal/generator/complex"
 	"github.com/chuma-beep/mathua/internal/generator/discrete"
+	"github.com/chuma-beep/mathua/internal/generator/dsa"
 	"github.com/chuma-beep/mathua/internal/generator/fractions"
 	"github.com/chuma-beep/mathua/internal/generator/geometry"
 	"github.com/chuma-beep/mathua/internal/generator/graphtheory"
@@ -58,6 +59,7 @@ func Register(reg *generator.Registry) {
 	linalg.Register(reg)
 	machinelearning.Register(reg)
 	discrete.Register(reg)
+	dsa.Register(reg)
 	calculus.Register(reg)
 	odes.Register(reg)
 	abstract.Register(reg)

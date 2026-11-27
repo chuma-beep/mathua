@@ -1,0 +1,99 @@
+package server
+
+import (
+	"log"
+	"strings"
+
+	"github.com/chuma-beep/mathua/internal/storage"
+)
+
+// First-party product event names. They are deliberately few and stable; a
+// dashboard can be built without a second event vocabulary growing in handlers.
+const (
+	productEventDiagnosticCompleted = "diagnostic_completed"
+	productEventFirstMastery        = "first_mastery"
+	productEventReturnReview        = "return_review"
+	productEventLearningProgression = "learning_progression"
+)
+
+// productEventStore returns the analytics surface when the repository offers
+// it. An embedded or minimal test repository simply records nothing.
+func (s *Server) productEventStore() (storage.ProductEventStore, bool) {
+	store, ok := s.repo.(storage.ProductEventStore)
+	return store, ok
+}
+
+// recordProductEvent writes one event. It is best-effort on purpose: analytics
+// must never fail a diagnostic, a review or an answer that was already graded.
+// An empty identity is skipped rather than inventing an anonymous learner.
+func (s *Server) recordProductEvent(studentID, name, dedupKey, conceptID, source string, value int64) {
+	studentID = strings.TrimSpace(studentID)
+	dedupKey = strings.TrimSpace(dedupKey)
+	if studentID == "" || dedupKey == "" {
+		return
+	}
+	store, ok := s.productEventStore()
+	if !ok {
+		return
+	}
+	if _, err := store.RecordProductEvent(storage.ProductEvent{
+		StudentID: studentID,
+		Name:      name,
+		DedupKey:  dedupKey,
+		ConceptID: conceptID,
+		Source:    source,
+		Value:     value,
+	}); err != nil {
+		log.Printf("warning: record product event %s for %s: %v", name, studentID, err)
+	}
+}
+
+// emitDiagnosticCompleted records one completed diagnostic run. The session id
+// is the dedup key, so a retried plan request cannot count the completion twice
+// while a legitimate retake remains a separate event.
+func (s *Server) emitDiagnosticCompleted(studentID, sessionID string) {
+	if sessionID == "" {
+		return
+	}
+	s.recordProductEvent(studentID, productEventDiagnosticCompleted, "diagnostic:"+sessionID, "", "diagnostic", 0)
+}
+
+// emitFirstMastery records the first time a learner reaches mastery on one
+// concept. The concept id is the dedup key: later correct answers on an already
+// mastered concept are progression, not a first mastery.
+func (s *Server) emitFirstMastery(studentID, conceptID, source string) {
+	if conceptID == "" {
+		return
+	}
+	s.recordProductEvent(studentID, productEventFirstMastery, "mastery:"+conceptID, conceptID, source, 0)
+}
+
+// emitReturnReview records that a learner started a review run. The session id
+// is the dedup key, so opening the same run again does not inflate the count.
+func (s *Server) emitReturnReview(studentID, sessionID string) {
+	if sessionID == "" {
+		return
+	}
+	s.recordProductEvent(studentID, productEventReturnReview, "review:"+sessionID, "", "review", 0)
+}
+
+// emitLearningProgression records one accepted study answer. The submission id
+// is chosen once per logical answer by the client and is already the engine's
+// idempotency key, so a retry writes no second event. Value is the XP the answer
+// earned, never the answer itself.
+func (s *Server) emitLearningProgression(studentID, submissionID, conceptID string, xp int) {
+	if submissionID == "" {
+		return
+	}
+	s.recordProductEvent(studentID, productEventLearningProgression, "submission:"+submissionID, conceptID, "study", int64(xp))
+}
+
+// emitQuizProgression is the quiz path's version. A quiz answer has no client
+// submission id, so the quiz session plus concept is the natural retry key.
+func (s *Server) emitQuizProgression(studentID, sessionID, conceptID string, xp int) {
+	if sessionID == "" || conceptID == "" {
+		return
+	}
+	s.recordProductEvent(studentID, productEventLearningProgression,
+		"quiz:"+sessionID+":"+conceptID, conceptID, "quiz", int64(xp))
+}

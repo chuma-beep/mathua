@@ -1574,6 +1574,7 @@ func (s *SQLiteStore) ResetProgress(studentID string) error {
 		{"DELETE FROM server_sessions WHERE kind IN ('study_expected','study_plan') AND (key = ? OR key LIKE ? || '|%')", []interface{}{studentID, studentID}},
 		{"DELETE FROM xp_events WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM effort_signals WHERE student_id = ?", []interface{}{studentID}},
+		{"DELETE FROM product_events WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM review_runs WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM notification_deliveries WHERE notification_id IN (SELECT id FROM notifications WHERE student_id = ?)", []interface{}{studentID}},
 		{"DELETE FROM notification_push_subscriptions WHERE student_id = ?", []interface{}{studentID}},
@@ -1649,6 +1650,8 @@ func (s *SQLiteStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM ai_usage WHERE usage_key = ?", []interface{}{studentID}},
 		{"DELETE FROM friendships WHERE student_a = ? OR student_b = ?", []interface{}{studentID, studentID}},
 		{"DELETE FROM friend_blocks WHERE blocker_id = ? OR blocked_id = ?", []interface{}{studentID, studentID}},
+		{"DELETE FROM product_events WHERE student_id = ?", []interface{}{studentID}},
+		{"DELETE FROM entitlements WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM students WHERE id = ?", []interface{}{studentID}},
 	}
 	for _, st := range stmts {

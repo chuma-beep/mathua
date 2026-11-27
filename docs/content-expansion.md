@@ -25,8 +25,8 @@ and the artifact it describes are one fact (AGENTS.md section 7).
 | Courses | `data/courses.json` | named target sets |
 | Destinations | `data/destinations.json` | named bundles of courses |
 
-Two numbers are useful to hold together. There are 3015 concepts, and there are 3015 KP shard files
-holding 9045 knowledge points, three per concept.
+Two numbers are useful to hold together. There are 3030 concepts, and there are 3030 KP shard files
+holding 9090 knowledge points, three per concept.
 
 ## 2. The pipeline
 
@@ -53,11 +53,11 @@ leaves the learner a placeholder instead of a worked example, and the audit refu
 All four content and documentation guards pass on the current corpus:
 
 ```
-OK: 2150 concepts across 24 domains                   scripts/validate_graph.go
+OK: 2150 concepts across 25 domains                   scripts/validate_graph.go
 OK: 2150 concepts mapped, 2150 entries, 2049 sources,
     2150 kp files, 6450 KPs, kp shards resolved,
     0 issues                                          scripts/audit_lessons.py
-counts ok: 2150 concepts, 2150 KP files, 29 courses   scripts/counts.py --check
+counts ok: 2150 concepts, 2150 KP files, 30 courses   scripts/counts.py --check
 OK: docs agree with the code and the corpus           scripts/check_docs.py
 ```
 
@@ -69,11 +69,11 @@ means a new thin concept cannot be added quietly.
 
 ## 4. Where the corpus is thin
 
-### 4.1 The course catalog reaches 3015 of the 3015 concepts
+### 4.1 The course catalog reaches 3030 of the 3030 concepts
 
 Courses carry target sets, and a target expands to its transitive prerequisite closure in
-`internal/planning/planner.go:64` (`collectChain`). Across the 29 courses those closures reach
-3015 of the 3015 concepts: 0 of them have a node, a generator, a lesson and three KP shards and
+`internal/planning/planner.go:64` (`collectChain`). Across the 30 courses those closures reach
+3030 of the 3030 concepts: 0 of them have a node, a generator, a lesson and three KP shards and
 still sit outside every named course path. The wiring batch of 2026-10-19 moved the 149 that used
 to sit there into the courses that teach their subject, and the table stays as the measurement on
 the number, because a concept that no course targets is unreachable whatever the diagnostic
@@ -405,7 +405,7 @@ because the change this section prepares for is the one that would have tripped 
 
 ### 5.5 The concept target, and where it goes
 
-The catalog holds 3015 concepts. The remaining per-domain targets add up to 0, and this is the
+The catalog holds 3030 concepts. The remaining per-domain targets add up to 0, and this is the
 table that says where: the 2,150-concept target agreed on 2026-11-12. `Now` is read from the corpus;
 `Target` is the decision. The rows keep the order step 6 of section 6 used, largest deficit first.
 
@@ -430,6 +430,7 @@ table that says where: the 2,150-concept target agreed on 2026-11-12. `Now` is r
 | graph_theory | university | 120 | 120 | +0 |
 | numerical_analysis | university | 120 | 120 | +0 |
 | differential_equations | university | 120 | 120 | +0 |
+| data_structures_algorithms | university | 15 | 15 | +0 |
 | trigonometry | school | 120 | 120 | +0 |
 | arithmetic | school | 120 | 120 | +0 |
 | prealgebra | school | 120 | 120 | +0 |

@@ -437,7 +437,15 @@ func TestWave23AnswersRecompute(t *testing.T) {
 			return 1
 		}},
 		{"abstract.field.artin", func(t *testing.T, p generator.Problem, kp int) int {
-			return wave23Fact(t, p, "n")
+			n := wave23Fact(t, p, "n")
+			switch p.Facts["mode"] {
+			case "fixed_field", "theorem", "converse":
+				return n
+			case "nonfaithful_galois", "nonfaithful_kernel":
+				return n / wave23Fact(t, p, "k")
+			default:
+				return 0
+			}
 		}},
 		{"abstract.field.kummer", func(t *testing.T, p generator.Problem, kp int) int {
 			return wave23Fact(t, p, "k")

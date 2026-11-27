@@ -228,38 +228,63 @@ func w4Branches(kp int) generator.Problem {
 		w4CI(f, "re", re)
 		w4CI(f, "im", im)
 		return w4C(kp, fmt.Sprintf("What is the principal argument of %s, in degrees? (enter a number)", w4Point(re, im)), strconv.Itoa(d.deg),
-			fmt.Sprintf("The point %s lies at %d degrees from the positive real axis, inside the principal range (-180, 180], so its principal argument is %d degrees.", w4Point(re, im), d.deg, d.deg), f)
+			fmt.Sprintf("The point %s lies at %d degrees from the positive real axis, inside the principal range (-180, 180], so its principal argument is %d degrees. In radians the range is (-pi, pi], with 180 degrees = pi.", w4Point(re, im), d.deg, d.deg), f)
 	case 2:
-		if rand.Intn(2) == 0 {
+		switch rand.Intn(4) {
+		case 0:
 			r := w4CR(2, 14)
 			w4CI(f, "n", r)
 			return w4C(kp, fmt.Sprintf("On the circle |z|=%d, how many points lie on the principal branch cut of Log? (enter a number)", r), "1",
-				"The principal logarithm is cut along the negative real axis. That ray meets the circle at exactly one point, z=-"+strconv.Itoa(r)+".", f)
+				"The principal logarithm is cut along the negative real axis, including the origin. That ray meets the circle at exactly one point, z=-"+strconv.Itoa(r)+", which is assigned the angle 180 degrees and lies in the half-open range (-180, 180].", f)
+		case 1:
+			d := w4Dirs[rand.Intn(len(w4Dirs))]
+			r := w4CR(2, 9)
+			re, im := r*d.re, r*d.im
+			onCut := 0
+			if d.deg == 180 {
+				onCut = 1
+			}
+			w4CI(f, "n", r)
+			w4CI(f, "re", re)
+			w4CI(f, "im", im)
+			w4CI(f, "on_cut", onCut)
+			place := "does not lie on"
+			if onCut == 1 {
+				place = "lies on"
+			}
+			return w4C(kp, fmt.Sprintf("For the principal Log, is the point %s on the branch cut? Enter 1 for yes and 0 for no.", w4Point(re, im)), strconv.Itoa(onCut),
+				fmt.Sprintf("The cut is the negative real axis. The point %s %s that ray.", w4Point(re, im), place), f)
+		case 2:
+			r := w4CR(2, 14)
+			w4CI(f, "n", r)
+			w4CI(f, "jump", 2)
+			return w4C(kp, fmt.Sprintf("When z crosses the principal branch cut at -%d from above to below, by how many multiples of pi i do the one-sided values of Log differ? (enter a number)", r), "2",
+				"Above the cut the principal argument approaches +180 degrees, and below it approaches -180 degrees. Since 180 degrees = pi radians, the logarithmic values differ by 2 pi i, that is two multiples of pi i.", f)
+		default:
+			r := w4CR(2, 14)
+			k := w4CR(1, 5)
+			w4CI(f, "n", r)
+			w4CI(f, "k", k)
+			return w4C(kp, fmt.Sprintf("For z=-%d+%di and z=-%d-%di, is the principal logarithm continuous across the cut? Enter 1 for yes and 0 for no.", r, k, r, k), "0",
+				"The principal arguments approach +180 degrees from above the cut and -180 degrees from below, so the values jump by 2 pi i and the function is not continuous across it. The cut is the negative real axis, and the principal range is (-180, 180].", f)
 		}
-		d := w4Dirs[rand.Intn(len(w4Dirs))]
-		r := w4CR(2, 9)
-		re, im := r*d.re, r*d.im
-		onCut := 0
-		if d.deg == 180 {
-			onCut = 1
-		}
-		w4CI(f, "n", r)
-		w4CI(f, "re", re)
-		w4CI(f, "im", im)
-		w4CI(f, "on_cut", onCut)
-		place := "does not lie on"
-		if onCut == 1 {
-			place = "lies on"
-		}
-		return w4C(kp, fmt.Sprintf("For the principal Log, is the point %s on the branch cut? Enter 1 for yes and 0 for no.", w4Point(re, im)), strconv.Itoa(onCut),
-			fmt.Sprintf("The cut is the negative real axis. The point %s %s that ray.", w4Point(re, im), place), f)
 	default:
-		r := w4CR(2, 14)
-		k := w4CR(1, 5)
-		w4CI(f, "n", r)
-		w4CI(f, "k", k)
-		return w4C(kp, fmt.Sprintf("For z=-%d+%di and z=-%d-%di, is the principal logarithm continuous across the cut? Enter 1 for yes and 0 for no.", r, k, r, k), "0",
-			"The principal arguments approach +180 degrees from above the cut and -180 degrees from below, so the values jump by 2 pi i and the function is not continuous across it.", f)
+		switch rand.Intn(4) {
+		case 0:
+			return w4C(kp, "On the punctured plane C minus {0}, does a continuous branch of the logarithm exist? Enter 1 for yes and 0 for no.", "0",
+				"A continuous argument would wind once around the origin, but a continuous real-valued argument cannot return to its starting value after a full turn. The punctured plane is not simply connected, so no continuous branch exists.", f)
+		case 1:
+			return w4C(kp, "On C minus the negative real axis, does a continuous branch of the logarithm exist? Enter 1 for yes and 0 for no.", "1",
+				"The slit plane is simply connected and does not contain the origin, so the principal logarithm is continuous there. Its imaginary part is the principal argument in (-pi, pi).", f)
+		case 2:
+			return w4C(kp, "For z = w = -1, does the identity Log(zw) = Log z + Log w hold for the principal logarithm? Enter 1 for yes and 0 for no.", "0",
+				"Log(zw)=Log(1)=0, while Log(-1)+Log(-1)=i pi + i pi = 2 pi i. The identity fails because the principal arguments add outside the principal range, so the sum needs the correction 2 pi i k.", f)
+		default:
+			k := w4CR(2, 12)
+			w4CI(f, "k", k)
+			return w4C(kp, fmt.Sprintf("Two branches of the logarithm on a connected domain satisfy Log_2(z) = Log_1(z) + 2 pi i k. If their difference is %d pi i, enter k.", 2*k), strconv.Itoa(k),
+				"Every branch differs from every other by a constant multiple of 2 pi i. A difference of "+strconv.Itoa(2*k)+" pi i is "+strconv.Itoa(k)+" times 2 pi i, so k = "+strconv.Itoa(k)+".", f)
+		}
 	}
 }
 

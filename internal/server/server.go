@@ -27,6 +27,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/diagnostic"
 	"github.com/chuma-beep/mathua/internal/engine"
+	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/generator"
 	"github.com/chuma-beep/mathua/internal/grader"
 	"github.com/chuma-beep/mathua/internal/leaderboard"
@@ -220,6 +221,10 @@ type Server struct {
 	turnstileSecret string
 	turnstileURL    string
 	turnstileClient *http.Client
+	// entitlementResolver is the one place plan state becomes capabilities.
+	// Handlers never compare plan strings; they ask this resolver, directly or
+	// through requireCapability.
+	entitlementResolver *entitlements.Resolver
 }
 
 // AILimits are the per-request token budgets the AI handlers apply.
@@ -286,6 +291,7 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		aiAssistantMaxTokens: ai.DefaultAssistantMaxTokens,
 		aiGoalMaxTokens:      ai.DefaultGoalMaxTokens,
 		ipHeader:             trustedHeader,
+		entitlementResolver:  entitlements.NewResolver(),
 	}
 	// MATHUA_LOADTEST=1 relaxes rate limits so load generators measure the
 	// app and database instead of the limiter. Local/staging use only,
@@ -543,6 +549,9 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/progress/", logRequest(cors(s.optionalAuthMiddleware(s.handleProgress))))
 	mux.HandleFunc("/api/scores/", logRequest(cors(s.optionalAuthMiddleware(s.handleScores))))
 	mux.HandleFunc("/api/config", logRequest(cors(getOnly(s.handleConfig))))
+	// The resolved plan and capabilities for the caller only. Anonymous callers
+	// get Free, which is the same answer the resolver gives an unreadable row.
+	mux.HandleFunc("/api/entitlements", logRequest(cors(s.optionalAuthMiddleware(s.handleEntitlements))))
 	mux.HandleFunc("/api/graph", logRequest(cors(s.handleGraph)))
 	mux.HandleFunc("/api/curriculum/domains", logRequest(cors(s.optionalAuthMiddleware(s.handleCurriculumDomains))))
 	mux.HandleFunc("/api/curriculum/domains/", logRequest(cors(s.optionalAuthMiddleware(s.handleCurriculumDomain))))
@@ -1745,6 +1754,7 @@ func (s *Server) handleGoalPlan(w http.ResponseWriter, r *http.Request) {
 	if err := s.repo.SetDiagnosticCompleted(studentID); err != nil {
 		log.Printf("warning: failed to set diagnostic completed: %v", err)
 	}
+	s.emitDiagnosticCompleted(studentID, req.SessionID)
 
 	// Clean up session: the plan is now the durable record of this run.
 	s.endDiagnosticSession(req.SessionID)
@@ -2835,6 +2845,7 @@ func (s *Server) handleReviewsSession(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to create session", 500)
 		return
 	}
+	s.emitReturnReview(studentID, sess.ID)
 	if err := s.eng.EnsureReviewRun(studentID, sess.ID); err != nil {
 		log.Printf("handleReviewsSession: ensure review run %s: %v", sess.ID, err)
 		writeError(w, "failed to create review run", 500)
@@ -3451,6 +3462,12 @@ func (s *Server) handleStudyAnswer(w http.ResponseWriter, r *http.Request) {
 		}
 		writeError(w, "failed to submit study answer", 500)
 		return
+	}
+	if res != nil {
+		s.emitLearningProgression(studentID, req.SubmissionID, req.ConceptID, res.XP)
+		if res.NewStatus == mastery.StatusMastered {
+			s.emitFirstMastery(studentID, req.ConceptID, "study")
+		}
 	}
 	if res.ResponseJSON != "" {
 		w.Header().Set("Content-Type", "application/json")
@@ -4754,6 +4771,10 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 			xpReasonCode = res.XPReasonCode
 			xpSource = res.XPSource
 			newStatus = string(res.NewStatus)
+			s.emitQuizProgression(studentID, req.SessionID, req.ConceptID, res.XP)
+			if res.NewStatus == mastery.StatusMastered {
+				s.emitFirstMastery(studentID, req.ConceptID, "quiz")
+			}
 			// Immediate remedial on a quiz miss.
 			remedial = res.Remedial
 		}

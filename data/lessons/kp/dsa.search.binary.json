@@ -1,0 +1,29 @@
+[
+  {
+    "label": "The halving argument",
+    "section": "The halving argument",
+    "subgoals": [
+      "Compare with the middle",
+      "Discard one half",
+      "Bound the number of halvings"
+    ]
+  },
+  {
+    "label": "The bound invariant",
+    "section": "The bound invariant",
+    "subgoals": [
+      "State the closed-interval invariant",
+      "Preserve it when a bound moves",
+      "Read absence from lo greater than hi"
+    ]
+  },
+  {
+    "label": "Lower bound and duplicates",
+    "section": "Lower bound and duplicates",
+    "subgoals": [
+      "Continue left after a match",
+      "Name the first-occurrence boundary",
+      "Find an insertion point when absent"
+    ]
+  }
+]

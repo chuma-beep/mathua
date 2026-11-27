@@ -1,29 +1,29 @@
 [
   {
-    "label": "Statement",
-    "section": "Statement",
+    "label": "Fixed fields and automorphisms",
+    "section": "Fixed fields and automorphisms",
     "subgoals": [
-      "Take the fixed field",
-      "Check the group",
-      "Apply the theorem"
+      "Define Aut(E), the fixed field E^G and the relative group Gal(E/F) with notation",
+      "Show that E^G is a subfield and compute it for the automorphism x -> -x on C(x)",
+      "Distinguish a subgroup of Aut(E) from an arbitrary finite group action"
     ]
   },
   {
-    "label": "Degree",
-    "section": "Degree",
+    "label": "The theorem and the degree",
+    "section": "The theorem and the degree",
     "subgoals": [
-      "Count automorphisms",
-      "Compare with the degree",
-      "Confirm equality"
+      "State Artin's theorem with the finite subgroup and the fixed field as hypotheses",
+      "Prove |G| <= [E:E^G] from Dedekind independence of distinct automorphisms",
+      "Prove [E:E^G] <= |G| with the minimal-support relation and identify Gal(E/E^G) with G"
     ]
   },
   {
-    "label": "Converse",
-    "section": "Converse",
+    "label": "The converse and the finite hypothesis",
+    "section": "The converse and the finite hypothesis",
     "subgoals": [
-      "Start from a Galois extension",
-      "Take its group",
-      "Recover the fixed field"
+      "Recover a finite Galois extension as E/E^G with G equal to its Galois group",
+      "Show that [Q(x):Q] is infinite for G = Aut_Q(Q(x)), so finiteness cannot be dropped",
+      "Explain why a non-faithful action gives G/ker rather than G"
     ]
   }
 ]

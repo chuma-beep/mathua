@@ -1,0 +1,29 @@
+[
+  {
+    "label": "The heap property",
+    "section": "The heap property",
+    "subgoals": [
+      "Read parent and child indices",
+      "Check the max-heap order",
+      "Compute the height of a complete heap"
+    ]
+  },
+  {
+    "label": "Sift-down and heapsort",
+    "section": "Sift-down and heapsort",
+    "subgoals": [
+      "Swap with the larger child",
+      "Restore the heap along one path",
+      "Count the removals in heapsort"
+    ]
+  },
+  {
+    "label": "Build-heap and priority queues",
+    "section": "Build-heap and priority queues",
+    "subgoals": [
+      "Sum the work by node height",
+      "Separate build-heap from repeated insertion",
+      "State the cost of extract-maximum"
+    ]
+  }
+]

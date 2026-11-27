@@ -178,6 +178,8 @@ func domainToCourse(c *concepts.Concept) string {
 		return "numa"
 	case strings.HasPrefix(d, "probability_theory"):
 		return "prob"
+	case strings.HasPrefix(d, "data_structures_algorithms"):
+		return "dsa1"
 	}
 	return ""
 }

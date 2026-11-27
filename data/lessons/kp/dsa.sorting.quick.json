@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Partitioning",
+    "section": "Partitioning",
+    "subgoals": [
+      "State the Lomuto boundary invariant",
+      "Move a key at most the pivot",
+      "Place the pivot in its final position"
+    ]
+  },
+  {
+    "label": "Worst and average cases",
+    "section": "Worst and average cases",
+    "subgoals": [
+      "Derive the quadratic worst case",
+      "Write the expected recurrence",
+      "Distinguish expected from average"
+    ]
+  },
+  {
+    "label": "Randomised pivots",
+    "section": "Randomised pivots",
+    "subgoals": [
+      "Choose a pivot uniformly",
+      "Estimate a balanced-split probability",
+      "Explain why randomisation keeps the worst case"
+    ]
+  }
+]

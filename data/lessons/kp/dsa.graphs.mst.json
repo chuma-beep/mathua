@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Cuts and the greedy choice",
+    "section": "Cuts and the greedy choice",
+    "subgoals": [
+      "Identify the edges crossing a cut",
+      "Select a minimum crossing edge",
+      "State the cut property"
+    ]
+  },
+  {
+    "label": "Kruskal and Prim",
+    "section": "Kruskal and Prim",
+    "subgoals": [
+      "Sort the edges by weight",
+      "Use union-find to reject a cycle",
+      "Grow a tree with a priority queue"
+    ]
+  },
+  {
+    "label": "The exchange argument",
+    "section": "The exchange argument",
+    "subgoals": [
+      "Add a safe edge to a tree",
+      "Remove a crossing edge from the cycle",
+      "Show the total weight does not increase"
+    ]
+  }
+]

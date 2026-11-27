@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Unrolling a recurrence",
+    "section": "Unrolling a recurrence",
+    "subgoals": [
+      "Write T(n) from the recursive calls",
+      "Substitute until the base case",
+      "Sum the resulting arithmetic series"
+    ]
+  },
+  {
+    "label": "The master theorem",
+    "section": "The master theorem",
+    "subgoals": [
+      "Compare log_b(a) with d",
+      "Choose the dominating term",
+      "Read the resulting exponent"
+    ]
+  },
+  {
+    "label": "Recursion trees and leaf counts",
+    "section": "Recursion trees and leaf counts",
+    "subgoals": [
+      "Draw the levels of the recursion tree",
+      "Sum the work on one level",
+      "Count the leaves at the base"
+    ]
+  }
+]

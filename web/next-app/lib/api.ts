@@ -18,6 +18,13 @@ const AuthResSchema = z.object({
   diagnostic_completed: z.boolean(),
 })
 
+const EntitlementSchema = z.object({
+  plan: z.string(),
+  status: z.string(),
+  premium: z.boolean(),
+  capabilities: z.array(z.string()),
+})
+
 const ScoresSchema = z.object({
   lifetime_points: z.number(),
   weekly_score: z.number(),
@@ -598,6 +605,24 @@ export async function getConfig(): Promise<ConfigRes | null> {
 	const res = await authedFetch(`${API_BASE}/api/config`)
 	if (!res.ok) return null
 	return res.json()
+}
+
+/**
+ * The caller's resolved plan and capabilities. The server decides this, and an
+ * anonymous or unreadable plan comes back as Free; the client must not infer a
+ * tier from a stored flag. No current page gates learning content on it.
+ */
+export interface Entitlement {
+  plan: string
+  status: string
+  premium: boolean
+  capabilities: string[]
+}
+
+export async function getEntitlements(): Promise<Entitlement> {
+  const res = await authedFetch(`${API_BASE}/api/entitlements`, { cache: 'no-store' })
+  if (!res.ok) throw new Error(`Entitlements fetch failed: ${res.status}`)
+  return validateResponse(EntitlementSchema, await res.json(), 'getEntitlements') as Entitlement
 }
 
 export async function googleOneTap(idToken: string): Promise<AuthRes> {

@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Counting operations",
+    "section": "Counting operations",
+    "subgoals": [
+      "Count a single loop",
+      "Count a triangular pair loop",
+      "Count a loop whose counter doubles"
+    ]
+  },
+  {
+    "label": "Asymptotic classes",
+    "section": "Asymptotic classes",
+    "subgoals": [
+      "Identify the dominant term",
+      "Distinguish O, Omega and Theta",
+      "Read the exponent of a polynomial"
+    ]
+  },
+  {
+    "label": "Worst, average and amortized",
+    "section": "Worst, average and amortized",
+    "subgoals": [
+      "Name the input set a worst case quantifies over",
+      "State when an average needs a distribution",
+      "Sum a doubling sequence into an amortized cost"
+    ]
+  }
+]

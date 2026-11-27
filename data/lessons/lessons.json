@@ -12058,5 +12058,65 @@
   {
     "concept_id": "frac.mixed.word_compare",
     "source": "authored/frac.mixed.word_compare.md"
+  },
+  {
+    "concept_id": "dsa.arrays.invariant",
+    "source": "authored/dsa.arrays.invariant.md"
+  },
+  {
+    "concept_id": "dsa.foundations.cost",
+    "source": "authored/dsa.foundations.cost.md"
+  },
+  {
+    "concept_id": "dsa.foundations.recurrences",
+    "source": "authored/dsa.foundations.recurrences.md"
+  },
+  {
+    "concept_id": "dsa.graphs.mst",
+    "source": "authored/dsa.graphs.mst.md"
+  },
+  {
+    "concept_id": "dsa.graphs.shortest",
+    "source": "authored/dsa.graphs.shortest.md"
+  },
+  {
+    "concept_id": "dsa.graphs.traversal",
+    "source": "authored/dsa.graphs.traversal.md"
+  },
+  {
+    "concept_id": "dsa.hashing",
+    "source": "authored/dsa.hashing.md"
+  },
+  {
+    "concept_id": "dsa.search.binary",
+    "source": "authored/dsa.search.binary.md"
+  },
+  {
+    "concept_id": "dsa.sets.unionfind",
+    "source": "authored/dsa.sets.unionfind.md"
+  },
+  {
+    "concept_id": "dsa.sorting.heap",
+    "source": "authored/dsa.sorting.heap.md"
+  },
+  {
+    "concept_id": "dsa.sorting.lower_bound",
+    "source": "authored/dsa.sorting.lower_bound.md"
+  },
+  {
+    "concept_id": "dsa.sorting.merge",
+    "source": "authored/dsa.sorting.merge.md"
+  },
+  {
+    "concept_id": "dsa.sorting.quick",
+    "source": "authored/dsa.sorting.quick.md"
+  },
+  {
+    "concept_id": "dsa.trees.balanced",
+    "source": "authored/dsa.trees.balanced.md"
+  },
+  {
+    "concept_id": "dsa.trees.bst",
+    "source": "authored/dsa.trees.bst.md"
   }
 ]

@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Decision trees and leaves",
+    "section": "Decision trees and leaves",
+    "subgoals": [
+      "Count the input permutations",
+      "Require a distinct leaf per permutation",
+      "Convert leaves to comparisons"
+    ]
+  },
+  {
+    "label": "The height bound",
+    "section": "The height bound",
+    "subgoals": [
+      "Bound leaves by 2^h",
+      "Take the ceiling of log2(n!)",
+      "Separate worst case from average case"
+    ]
+  },
+  {
+    "label": "What the lower bound assumes",
+    "section": "What the lower bound assumes",
+    "subgoals": [
+      "Name the comparison model",
+      "Test whether distinctness is needed",
+      "Reject stability and in-place as irrelevant"
+    ]
+  }
+]

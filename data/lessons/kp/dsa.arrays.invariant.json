@@ -1,0 +1,29 @@
+[
+  {
+    "label": "The loop invariant",
+    "section": "The loop invariant",
+    "subgoals": [
+      "State the prefix property that must hold",
+      "Check initialisation",
+      "Check maintenance across one iteration"
+    ]
+  },
+  {
+    "label": "Tracing a pass",
+    "section": "Tracing a pass",
+    "subgoals": [
+      "Write the array after one pass",
+      "Track which entries move",
+      "Detect a violated invariant in a trace"
+    ]
+  },
+  {
+    "label": "Termination and variants",
+    "section": "Termination and variants",
+    "subgoals": [
+      "Choose a non-negative integer variant",
+      "Show the variant decreases",
+      "Bound the iteration count from the variant"
+    ]
+  }
+]

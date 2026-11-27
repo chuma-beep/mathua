@@ -6,14 +6,14 @@
       "generator": "abstract",
       "kps": 360,
       "kps_aligned": 120,
-      "median_words": 192,
-      "proof_gap": 114,
+      "median_words": 193,
+      "proof_gap": 112,
       "verdicts": {
         "adequate": 4,
-        "strong": 2,
-        "thin": 114
+        "strong": 4,
+        "thin": 112
       },
-      "weak_example": 73
+      "weak_example": 72
     },
     {
       "concepts": 171,
@@ -95,14 +95,27 @@
       "generator": "complex",
       "kps": 363,
       "kps_aligned": 121,
-      "median_words": 200,
+      "median_words": 201,
       "proof_gap": 0,
       "verdicts": {
         "adequate": 22,
-        "strong": 1,
-        "thin": 98
+        "strong": 2,
+        "thin": 97
       },
-      "weak_example": 98
+      "weak_example": 97
+    },
+    {
+      "concepts": 15,
+      "domain": "data_structures_algorithms",
+      "generator": "dsa",
+      "kps": 45,
+      "kps_aligned": 15,
+      "median_words": 356,
+      "proof_gap": 0,
+      "verdicts": {
+        "thin": 15
+      },
+      "weak_example": 15
     },
     {
       "concepts": 120,
@@ -313,13 +326,13 @@
       "kps": 360,
       "kps_aligned": 120,
       "median_words": 283,
-      "proof_gap": 114,
+      "proof_gap": 113,
       "verdicts": {
         "adequate": 3,
-        "strong": 3,
-        "thin": 114
+        "strong": 4,
+        "thin": 113
       },
-      "weak_example": 94
+      "weak_example": 93
     },
     {
       "concepts": 120,
@@ -343,13 +356,13 @@
       "kps": 366,
       "kps_aligned": 122,
       "median_words": 229,
-      "proof_gap": 116,
+      "proof_gap": 115,
       "verdicts": {
         "adequate": 2,
-        "strong": 4,
-        "thin": 116
+        "strong": 5,
+        "thin": 115
       },
-      "weak_example": 86
+      "weak_example": 85
     },
     {
       "concepts": 120,
@@ -368,62 +381,62 @@
     }
   ],
   "corpus": {
-    "concepts": 3015,
-    "domains": 25,
-    "knowledge_points": 9045,
-    "lessons_mapped": 3015
+    "concepts": 3030,
+    "domains": 26,
+    "knowledge_points": 9090,
+    "lessons_mapped": 3030
   },
   "dangling_prerequisites": [],
   "dimension_status": {
     "connections": {
-      "adequate": 19,
-      "thin": 2996
+      "adequate": 24,
+      "thin": 3006
     },
     "counterexamples": {
-      "adequate": 18,
-      "missing": 344,
-      "not_applicable": 2653
+      "adequate": 21,
+      "missing": 341,
+      "not_applicable": 2668
     },
     "definition": {
-      "adequate": 356,
-      "missing": 2659
+      "adequate": 361,
+      "missing": 2669
     },
     "derivations": {
-      "adequate": 27,
-      "missing": 2628,
+      "adequate": 32,
+      "missing": 2638,
       "thin": 360
     },
     "intuition": {
-      "adequate": 1251,
-      "missing": 1764
+      "adequate": 1271,
+      "missing": 1759
     },
     "misconceptions": {
-      "adequate": 25,
-      "thin": 2990
+      "adequate": 30,
+      "thin": 3000
     },
     "notation": {
-      "adequate": 1670,
-      "missing": 1345
+      "adequate": 1689,
+      "missing": 1341
     },
     "practice": {
-      "adequate": 3015
+      "adequate": 3030
     },
     "prerequisites": {
-      "adequate": 3015
+      "adequate": 3030
     },
     "proofs": {
-      "adequate": 22,
-      "missing": 340,
-      "not_applicable": 2653
+      "adequate": 26,
+      "missing": 336,
+      "not_applicable": 2668
     },
     "theorems": {
-      "adequate": 28,
-      "missing": 334,
-      "not_applicable": 2653
+      "adequate": 32,
+      "missing": 330,
+      "not_applicable": 2668
     },
     "worked_examples": {
-      "adequate": 965,
-      "missing": 2050
+      "adequate": 969,
+      "missing": 2061
     }
   },
   "generated_by": "scripts/audit_depth.py",
@@ -439,23 +452,9 @@
   ],
   "proof_gaps": [
     {
-      "concept": "abstract.field.artin",
-      "domain": "abstract_algebra",
-      "lesson": "authored/abstract.field.artin.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
       "concept": "abstract.field.characteristic",
       "domain": "abstract_algebra",
       "lesson": "teaching/abstract.field.characteristic.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "abstract.field.cyclotomic",
-      "domain": "abstract_algebra",
-      "lesson": "teaching/abstract.field.cyclotomic.md",
       "proof": false,
       "theorem": false
     },
@@ -1247,13 +1246,6 @@
       "concept": "ra.deriv.arzela_ascoli",
       "domain": "real_analysis",
       "lesson": "teaching/ra.deriv.arzela_ascoli.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
-      "concept": "ra.deriv.bounded_variation",
-      "domain": "real_analysis",
-      "lesson": "teaching/ra.deriv.bounded_variation.md",
       "proof": false,
       "theorem": false
     },
@@ -2056,13 +2048,6 @@
       "theorem": false
     },
     {
-      "concept": "topo.basics.spaces",
-      "domain": "topology",
-      "lesson": "teaching/topo.basics.spaces.md",
-      "proof": false,
-      "theorem": false
-    },
-    {
       "concept": "topo.cohomology.de_rham",
       "domain": "topology",
       "lesson": "teaching/topology/de-rham-cohomology.md",
@@ -2851,15 +2836,10 @@
   "schema": 1,
   "status_counts": {
     "adequate": 707,
-    "strong": 71,
-    "thin": 2237
+    "strong": 76,
+    "thin": 2247
   },
   "weak_examples": [
-    {
-      "concept": "abstract.field.artin",
-      "domain": "abstract_algebra",
-      "lesson": "authored/abstract.field.artin.md"
-    },
     {
       "concept": "abstract.field.local",
       "domain": "abstract_algebra",
@@ -5121,11 +5101,6 @@
       "lesson": "authored/complex.adv.analytic_continuation.md"
     },
     {
-      "concept": "complex.adv.branches",
-      "domain": "complex_numbers",
-      "lesson": "authored/complex.adv.branches.md"
-    },
-    {
       "concept": "complex.adv.casorati",
       "domain": "complex_numbers",
       "lesson": "authored/complex.adv.casorati.md"
@@ -6094,6 +6069,81 @@
       "concept": "discrete.sets.relation_closure",
       "domain": "discrete_math",
       "lesson": "teaching/discrete.sets.relation_closure.md"
+    },
+    {
+      "concept": "dsa.arrays.invariant",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.arrays.invariant.md"
+    },
+    {
+      "concept": "dsa.foundations.cost",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.foundations.cost.md"
+    },
+    {
+      "concept": "dsa.foundations.recurrences",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.foundations.recurrences.md"
+    },
+    {
+      "concept": "dsa.graphs.mst",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.graphs.mst.md"
+    },
+    {
+      "concept": "dsa.graphs.shortest",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.graphs.shortest.md"
+    },
+    {
+      "concept": "dsa.graphs.traversal",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.graphs.traversal.md"
+    },
+    {
+      "concept": "dsa.hashing",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.hashing.md"
+    },
+    {
+      "concept": "dsa.search.binary",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.search.binary.md"
+    },
+    {
+      "concept": "dsa.sets.unionfind",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.sets.unionfind.md"
+    },
+    {
+      "concept": "dsa.sorting.heap",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.sorting.heap.md"
+    },
+    {
+      "concept": "dsa.sorting.lower_bound",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.sorting.lower_bound.md"
+    },
+    {
+      "concept": "dsa.sorting.merge",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.sorting.merge.md"
+    },
+    {
+      "concept": "dsa.sorting.quick",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.sorting.quick.md"
+    },
+    {
+      "concept": "dsa.trees.balanced",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.trees.balanced.md"
+    },
+    {
+      "concept": "dsa.trees.bst",
+      "domain": "data_structures_algorithms",
+      "lesson": "authored/dsa.trees.bst.md"
     },
     {
       "concept": "frac.add.number_line",
@@ -11331,11 +11381,6 @@
       "lesson": "teaching/ra.deriv.arzela_ascoli.md"
     },
     {
-      "concept": "ra.deriv.bounded_variation",
-      "domain": "real_analysis",
-      "lesson": "teaching/ra.deriv.bounded_variation.md"
-    },
-    {
       "concept": "ra.deriv.cantor_function",
       "domain": "real_analysis",
       "lesson": "authored/ra.deriv.cantor_function.md"
@@ -12164,11 +12209,6 @@
       "concept": "topo.algebraic.mayer_vietoris",
       "domain": "topology",
       "lesson": "teaching/topo.algebraic.mayer_vietoris.md"
-    },
-    {
-      "concept": "topo.basics.spaces",
-      "domain": "topology",
-      "lesson": "teaching/topo.basics.spaces.md"
     },
     {
       "concept": "topo.cohomology.de_rham",

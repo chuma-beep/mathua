@@ -735,17 +735,93 @@ func w23Primitive(o int) generator.Problem {
 }
 
 func w23Artin(o int) generator.Problem {
-	n := w23N(2, 20)
 	f := map[string]string{}
-	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A finite group of order %d acts faithfully on a field. What is the degree of the fixed field extension?", n), strconv.Itoa(n), "Artin's theorem makes the degree the group order.", f)
+		type scaling struct {
+			ordinal string
+			order   int
+		}
+		cases := []scaling{
+			{"second", 2}, {"third", 3}, {"fourth", 4}, {"fifth", 5},
+			{"sixth", 6}, {"eighth", 8}, {"twelfth", 12},
+		}
+		c := cases[w23N(0, len(cases)-1)]
+		w23I(f, "n", c.order)
+		f["mode"] = "fixed_field"
+		return w23P(o, fmt.Sprintf("Let \\(E = \\mathbb{C}(x)\\) and let \\(\\sigma(x) = \\zeta x\\), where \\(\\zeta\\) is a primitive %s root of unity. The group \\(G = \\langle \\sigma \\rangle\\) acts on \\(E\\). What is \\([E:E^G]\\)?", c.ordinal),
+			strconv.Itoa(c.order),
+			fmt.Sprintf("Artin's theorem gives \\([E:E^G] = |G|\\). A primitive %s root of unity has order %d, so \\(|G| = %d\\) and \\(E^G = \\mathbb{C}(x^{%d})\\).", c.ordinal, c.order, c.order, c.order), f)
 	case 2:
-		return w23P(o, fmt.Sprintf("A group of order %d acts on a field. How many elements does the group have?", n), strconv.Itoa(n), "The order counts the elements.", f)
+		type namedGroup struct {
+			name  string
+			order int
+		}
+		groups := []namedGroup{
+			{"S_3", 6}, {"D_4", 8}, {"Q_8", 8}, {"C_2 x C_2", 4},
+			{"A_4", 12}, {"S_4", 24}, {"C_7", 7},
+		}
+		g := groups[w23N(0, len(groups)-1)]
+		w23I(f, "n", g.order)
+		f["mode"] = "theorem"
+		return w23P(o, fmt.Sprintf("A finite group \\(G\\) isomorphic to \\(%s\\) is a subgroup of \\(\\mathrm{Aut}(E)\\). What is \\([E:E^G]\\)?", g.name),
+			strconv.Itoa(g.order),
+			fmt.Sprintf("Artin's theorem makes the degree the group order. \\(|%s| = %d\\), so \\([E:E^G] = %d\\).", g.name, g.order, g.order), f)
 	default:
-		return w23P(o, fmt.Sprintf("The fixed field of a group of order %d has index how large in the ambient field extension?", n), strconv.Itoa(n), "The index equals the group order.", f)
+		switch rand.Intn(4) {
+		case 0:
+			n, k := w23CompositeWithDivisor()
+			w23I(f, "n", n)
+			w23I(f, "k", k)
+			f["mode"] = "nonfaithful_galois"
+			return w23P(o, fmt.Sprintf("A finite group \\(G\\) of order %d acts on \\(E\\) through a homomorphism with kernel of order %d. What is the order of \\(\\mathrm{Gal}(E/E^G)\\)?", n, k),
+				strconv.Itoa(n/k),
+				fmt.Sprintf("The action factors through \\(G/K\\), which has order \\(%d/%d = %d\\). Artin's theorem applies to the image, so the Galois group has order %d, not %d.", n, k, n/k, n/k, n), f)
+		case 1:
+			n, k := w23CompositeWithDivisor()
+			w23I(f, "n", n)
+			w23I(f, "k", k)
+			f["mode"] = "nonfaithful_kernel"
+			return w23P(o, fmt.Sprintf("A group \\(G\\) of order %d acts on \\(E\\) with image of order %d in \\(\\mathrm{Aut}(E)\\). What is the order of the kernel of the action?", n, k),
+				strconv.Itoa(n/k),
+				fmt.Sprintf("The first isomorphism theorem gives \\(|G| = |\\ker| \\cdot |\\mathrm{im}|\\), so the kernel has order \\(%d/%d = %d\\). The fixed field sees the image, not the kernel.", n, k, n/k), f)
+		case 2:
+			type namedGroup struct {
+				name  string
+				order int
+			}
+			groups := []namedGroup{{"S_3", 6}, {"D_4", 8}, {"A_4", 12}, {"S_4", 24}, {"C_7", 7}}
+			g := groups[w23N(0, len(groups)-1)]
+			w23I(f, "n", g.order)
+			f["mode"] = "converse"
+			return w23P(o, fmt.Sprintf("A finite Galois extension \\(L/K\\) has Galois group isomorphic to \\(%s\\). What is \\([L:K]\\)?", g.name),
+				strconv.Itoa(g.order),
+				fmt.Sprintf("For a finite Galois extension \\([L:K] = |\\mathrm{Gal}(L/K)|\\). Since \\(|%s| = %d\\), the degree is %d.", g.name, g.order, g.order), f)
+		default:
+			f["n"] = "0"
+			f["mode"] = "infinite"
+			return w23P(o, "The group \\(G = \\mathrm{Aut}_{\\mathbb{Q}}(\\mathbb{Q}(x))\\) is infinite. Is \\([\\mathbb{Q}(x):\\mathbb{Q}(x)^G]\\) finite? Enter 1 for yes and 0 for no.",
+				"0",
+				"Every \\(\\mathbb{Q}(x)\\)-automorphism is a Möbius transformation with rational coefficients, so \\(G \\cong \\mathrm{PGL}_2(\\mathbb{Q})\\) is infinite. Its fixed field is \\(\\mathbb{Q}\\), and \\([\\mathbb{Q}(x):\\mathbb{Q}]\\) is infinite. Artin's theorem needs a finite group, so the degree statement fails here.", f)
+		}
 	}
+}
+
+// w23CompositeWithDivisor returns a composite integer n and a proper divisor k
+// with 2 <= k < n. Non-faithful actions need a kernel or an image whose order is
+// a proper divisor, so a prime group would make the quotient the whole group.
+func w23CompositeWithDivisor() (int, int) {
+	n := 12 + rand.Intn(19)
+	divs := []int{}
+	for d := 2; d < n; d++ {
+		if n%d == 0 {
+			divs = append(divs, d)
+		}
+	}
+	if len(divs) == 0 {
+		return 12, 3
+	}
+	return n, divs[rand.Intn(len(divs))]
 }
 
 func w23Kummer(o int) generator.Problem {

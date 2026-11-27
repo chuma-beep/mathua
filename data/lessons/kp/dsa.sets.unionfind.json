@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Parent pointers and forests",
+    "section": "Parent pointers and forests",
+    "subgoals": [
+      "Follow parent pointers to a root",
+      "Link one root under another",
+      "Read the partition from the parent array"
+    ]
+  },
+  {
+    "label": "Union by rank",
+    "section": "Union by rank",
+    "subgoals": [
+      "Attach the shorter tree",
+      "Relate height to the size bound",
+      "Avoid the chain built by naive union"
+    ]
+  },
+  {
+    "label": "Path compression and amortized time",
+    "section": "Path compression and amortized time",
+    "subgoals": [
+      "Flatten a find path",
+      "Count the parent changes",
+      "State the inverse-Ackermann amortized bound"
+    ]
+  }
+]

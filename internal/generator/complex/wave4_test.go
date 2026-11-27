@@ -3,6 +3,7 @@ package complex
 import (
 	"math"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/chuma-beep/mathua/internal/generator"
@@ -95,17 +96,27 @@ func w4TestComplexAnswer(t *testing.T, kind string, kp int, p generator.Problem)
 			im := w4TestInt(t, p, "im")
 			return int(math.Round(math.Atan2(float64(im), float64(re)) * 180 / math.Pi))
 		case 2:
-			// A circle meets the cut once; the point form publishes its verdict.
-			if v, ok := p.Facts["on_cut"]; ok {
-				answer, err := strconv.Atoi(v)
-				if err != nil {
-					t.Fatalf("on_cut fact %q is not an integer", v)
-				}
-				return answer
+			switch {
+			case strings.Contains(p.Question, "how many points"):
+				return 1
+			case strings.Contains(p.Question, "on the branch cut"):
+				return w4TestInt(t, p, "on_cut")
+			case strings.Contains(p.Question, "multiples of pi i"):
+				return 2
+			default:
+				return 0
 			}
-			return 1
 		default:
-			return 0
+			switch {
+			case strings.Contains(p.Question, "punctured plane"):
+				return 0
+			case strings.Contains(p.Question, "negative real axis"):
+				return 1
+			case strings.Contains(p.Question, "Log(zw)"):
+				return 0
+			default:
+				return w4TestInt(t, p, "k")
+			}
 		}
 	case "complex_powers":
 		n := w4TestInt(t, p, "n")

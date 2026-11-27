@@ -551,7 +551,44 @@ CREATE TABLE IF NOT EXISTS fire_activations (
     revision        BIGINT NOT NULL
 );
 
--- Targeted remedial queue: 2-miss halt remedial prerequisites survive restarts.
+-- Server-side subscription state; see the SQLite schema for why no payment
+-- provider is consulted at read time and why valid_until = 0 is not a grant.
+CREATE TABLE IF NOT EXISTS entitlements (
+    student_id  TEXT PRIMARY KEY,
+    plan        TEXT NOT NULL DEFAULT 'free',
+    status      TEXT NOT NULL DEFAULT 'unknown',
+    source      TEXT NOT NULL DEFAULT '',
+    valid_until BIGINT NOT NULL DEFAULT 0,
+    updated_at  BIGINT NOT NULL,
+    revision    BIGINT NOT NULL DEFAULT 1,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_entitlements_plan_status
+    ON entitlements(plan, status);
+
+-- First-party product analytics; the column list deliberately excludes any
+-- answer, expected-answer, question or free-form property field.
+CREATE TABLE IF NOT EXISTS product_events (
+    id          BIGSERIAL PRIMARY KEY,
+    student_id  TEXT NOT NULL,
+    event_name  TEXT NOT NULL,
+    dedup_key   TEXT NOT NULL,
+    occurred_at BIGINT NOT NULL,
+    concept_id  TEXT NOT NULL DEFAULT '',
+    source      TEXT NOT NULL DEFAULT '',
+    value       BIGINT NOT NULL DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_product_events_dedup
+    ON product_events(student_id, dedup_key);
+CREATE INDEX IF NOT EXISTS idx_product_events_student_time
+    ON product_events(student_id, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_product_events_name_time
+    ON product_events(event_name, occurred_at);
+
+-- Targeted remedial queue: 2-miss halt remedial prerequisites survive Fly.io restarts.
 CREATE TABLE IF NOT EXISTS student_remedial_queue (
     student_id TEXT NOT NULL,
     concept_id TEXT NOT NULL,
@@ -2178,6 +2215,7 @@ func (s *PostgresStore) ResetProgress(studentID string) error {
 		{"DELETE FROM server_sessions WHERE kind IN ('study_expected','study_plan') AND (key = $1 OR key LIKE $1 || '|%')", []interface{}{studentID}},
 		{"DELETE FROM xp_events WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM effort_signals WHERE student_id = $1", []interface{}{studentID}},
+		{"DELETE FROM product_events WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM review_runs WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM notification_deliveries WHERE notification_id IN (SELECT id FROM notifications WHERE student_id = $1)", []interface{}{studentID}},
 		{"DELETE FROM notification_push_subscriptions WHERE student_id = $1", []interface{}{studentID}},
@@ -2255,6 +2293,8 @@ func (s *PostgresStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM ai_usage WHERE usage_key = $1", []interface{}{studentID}},
 		{"DELETE FROM friendships WHERE student_a = $1 OR student_b = $1", []interface{}{studentID}},
 		{"DELETE FROM friend_blocks WHERE blocker_id = $1 OR blocked_id = $1", []interface{}{studentID}},
+		{"DELETE FROM product_events WHERE student_id = $1", []interface{}{studentID}},
+		{"DELETE FROM entitlements WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM students WHERE id = $1", []interface{}{studentID}},
 	}
 	for _, st := range stmts {

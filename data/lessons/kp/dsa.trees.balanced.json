@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Balance factors",
+    "section": "Balance factors",
+    "subgoals": [
+      "Compute left height minus right height",
+      "Locate the first violated node",
+      "Choose a single or double rotation"
+    ]
+  },
+  {
+    "label": "Height bounds",
+    "section": "Height bounds",
+    "subgoals": [
+      "Write the minimum-node recurrence",
+      "Solve it up to a constant",
+      "Relate minimum nodes to height"
+    ]
+  },
+  {
+    "label": "Rotations and red-black trees",
+    "section": "Rotations and red-black trees",
+    "subgoals": [
+      "Preserve inorder order under rotation",
+      "State the red-black height bound",
+      "Compare AVL and red-black trade-offs"
+    ]
+  }
+]

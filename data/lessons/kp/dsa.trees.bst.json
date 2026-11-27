@@ -1,0 +1,29 @@
+[
+  {
+    "label": "The BST invariant",
+    "section": "The BST invariant",
+    "subgoals": [
+      "Check a node against its ancestor range",
+      "Test the invariant globally",
+      "Use inorder order as a witness"
+    ]
+  },
+  {
+    "label": "Search and insertion",
+    "section": "Search and insertion",
+    "subgoals": [
+      "Follow one root-to-leaf path",
+      "Count the comparisons",
+      "Attach a new key at a leaf"
+    ]
+  },
+  {
+    "label": "Deletion and height",
+    "section": "Deletion and height",
+    "subgoals": [
+      "Handle a leaf and a single child",
+      "Replace a two-child node by its successor",
+      "Relate height to the worst-case cost"
+    ]
+  }
+]

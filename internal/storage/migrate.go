@@ -770,6 +770,49 @@ CREATE TABLE IF NOT EXISTS fire_activations (
     revision        INTEGER NOT NULL
 );
 
+-- Server-side subscription state. Mathua owns this row; no payment provider is
+-- consulted at read time, and an anonymous or missing row resolves to Free in
+-- internal/entitlements. valid_until is the end of the paid period as a Unix
+-- nanosecond timestamp, with 0 meaning "not recorded", which the resolver
+-- treats as Free rather than as a lifetime grant.
+CREATE TABLE IF NOT EXISTS entitlements (
+    student_id  TEXT PRIMARY KEY,
+    plan        TEXT NOT NULL DEFAULT 'free',
+    status      TEXT NOT NULL DEFAULT 'unknown',
+    source      TEXT NOT NULL DEFAULT '',
+    valid_until INTEGER NOT NULL DEFAULT 0,
+    updated_at  INTEGER NOT NULL,
+    revision    INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_entitlements_plan_status
+    ON entitlements(plan, status);
+
+-- First-party product analytics. The schema has no answer, expected-answer,
+-- question, response or free-form property column, so an answer key cannot be
+-- written here even by a caller that tries. UNIQUE(student_id, dedup_key) is
+-- the retry guard: an event is identified by the thing that produced it, not
+-- by the request that delivered it.
+CREATE TABLE IF NOT EXISTS product_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id  TEXT NOT NULL,
+    event_name  TEXT NOT NULL,
+    dedup_key   TEXT NOT NULL,
+    occurred_at INTEGER NOT NULL,
+    concept_id  TEXT NOT NULL DEFAULT '',
+    source      TEXT NOT NULL DEFAULT '',
+    value       INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_product_events_dedup
+    ON product_events(student_id, dedup_key);
+CREATE INDEX IF NOT EXISTS idx_product_events_student_time
+    ON product_events(student_id, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_product_events_name_time
+    ON product_events(event_name, occurred_at);
+
 -- Targeted remedial queue: 2-miss halt remedial prerequisites survive Fly.io restarts.
 CREATE TABLE IF NOT EXISTS student_remedial_queue (
     student_id TEXT NOT NULL,

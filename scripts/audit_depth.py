@@ -79,6 +79,7 @@ DOMAIN_GENERATOR = {
     "graph_theory": "graphtheory",
     "machine_learning": "machinelearning",
     "discrete_math": "discrete",
+    "data_structures_algorithms": "dsa",
     "numerical_analysis": "numerical",
     "calc1": "calculus",
     "calc2": "calculus",

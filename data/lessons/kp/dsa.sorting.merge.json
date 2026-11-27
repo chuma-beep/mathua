@@ -1,0 +1,29 @@
+[
+  {
+    "label": "The merge step",
+    "section": "The merge step",
+    "subgoals": [
+      "Compare the two run fronts",
+      "Preserve sortedness of the output",
+      "Count the comparisons in a merge"
+    ]
+  },
+  {
+    "label": "The recurrence",
+    "section": "The recurrence",
+    "subgoals": [
+      "Write T(n)=2T(n/2)+Theta(n)",
+      "Apply the master theorem",
+      "Distinguish the levels from the leaves"
+    ]
+  },
+  {
+    "label": "Stability and inversions",
+    "section": "Stability and inversions",
+    "subgoals": [
+      "Break ties to the left run",
+      "Identify the inversion pairs",
+      "Count inversions across a merge"
+    ]
+  }
+]
