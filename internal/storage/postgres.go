@@ -569,6 +569,10 @@ CREATE INDEX IF NOT EXISTS idx_entitlements_plan_status
 
 -- First-party product analytics; the column list deliberately excludes any
 -- answer, expected-answer, question or free-form property field.
+--
+-- Migration history: dedup_key is now opaque. The table is assumed never to
+-- have been deployed with the old literal keys; if it was, drop it or rehash
+-- every key once before the opaque writers start.
 CREATE TABLE IF NOT EXISTS product_events (
     id          BIGSERIAL PRIMARY KEY,
     student_id  TEXT NOT NULL,

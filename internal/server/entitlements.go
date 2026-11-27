@@ -3,6 +3,7 @@ package server
 import (
 	"log"
 	"net/http"
+	"strings"
 
 	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/storage"
@@ -32,6 +33,31 @@ func (s *Server) entitlementForStudent(studentID string) entitlements.Entitlemen
 		return resolver.Resolve(nil)
 	}
 	if record == nil {
+		return resolver.Resolve(nil)
+	}
+	// A paid plan belongs to an account, not to a disposable guest row. The
+	// guest id can be claimed with a bearer token, and a share report used to
+	// expose it; resolving a guest to Free keeps a premium entitlement from
+	// travelling with an id that was never proven to belong to the caller.
+	// This fails closed: a missing row or an unreadable identity list is Free.
+	student, err := s.repo.GetStudent(studentID)
+	if err != nil {
+		log.Printf("warning: entitlement identity lookup for %s: %v", studentID, err)
+		return resolver.Resolve(nil)
+	}
+	if student == nil {
+		return resolver.Resolve(nil)
+	}
+	identities, err := s.repo.ListIdentities(studentID)
+	if err != nil {
+		log.Printf("warning: entitlement identity list for %s: %v", studentID, err)
+		return resolver.Resolve(nil)
+	}
+	registered := strings.TrimSpace(student.PasswordHash) != "" ||
+		strings.TrimSpace(student.Email) != "" ||
+		strings.TrimSpace(student.GoogleID) != "" ||
+		len(identities) > 0
+	if !registered {
 		return resolver.Resolve(nil)
 	}
 	return resolver.Resolve(&entitlements.State{

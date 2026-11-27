@@ -794,6 +794,11 @@ CREATE INDEX IF NOT EXISTS idx_entitlements_plan_status
 -- written here even by a caller that tries. UNIQUE(student_id, dedup_key) is
 -- the retry guard: an event is identified by the thing that produced it, not
 -- by the request that delivered it.
+--
+-- Migration history: dedup_key changed from client-visible literal values to
+-- opaque hashes. This table is assumed never to have been deployed, so no
+-- backfill is needed. If it was deployed before that change, drop the table (or
+-- rehash every dedup_key once) before starting the opaque writers.
 CREATE TABLE IF NOT EXISTS product_events (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     student_id  TEXT NOT NULL,

@@ -144,7 +144,18 @@ func TestEntitlementsEndpointInvalidPlanIsFree(t *testing.T) {
 		t.Fatalf("invalid plan = %q premium=%v, want free", got.Plan, got.Premium)
 	}
 
+	// A premium row on a credential-less guest is not enough: without a
+	// credential the row cannot be proven to belong to anyone, so it stays Free.
 	seedPremium(t, store, sid)
+	if got := getEntitlements(t, mux, token); got.Plan != entitlements.PlanFree || got.Premium {
+		t.Fatalf("guest with premium row = %q premium=%v, want free", got.Plan, got.Premium)
+	}
+
+	// Once the guest row carries a real credential it is an account, and the
+	// premium row applies.
+	if _, err := store.AdoptGuestAsUser(sid, "Learner", "learner-"+sid, "hashed"); err != nil {
+		t.Fatalf("adopt guest: %v", err)
+	}
 	premium := getEntitlements(t, mux, token)
 	if premium.Plan != entitlements.PlanPremium || !premium.Premium {
 		t.Fatalf("valid plan = %q premium=%v, want premium", premium.Plan, premium.Premium)
@@ -173,6 +184,125 @@ func TestEntitlementUnavailableStoreResolvesFree(t *testing.T) {
 	}
 }
 
+func TestReviewProgressionRecordsEachConceptWithoutDuplicates(t *testing.T) {
+	_, mux, store, token, sid := setupTestServerWithPlanner(t)
+
+	// Two mastered concepts whose reviews are overdue. Review order between
+	// equal-priority candidates is deliberately random, so the test records
+	// which question it answered rather than assuming a then b.
+	old := time.Now().UTC().AddDate(0, 0, -30)
+	for _, cid := range []string{"a", "b"} {
+		if err := store.UpsertProgress(&storage.ConceptProgress{
+			StudentID:     sid,
+			ConceptID:     cid,
+			Status:        "MASTERED",
+			Streak:        3,
+			Attempts:      4,
+			LastAttempted: &old,
+			LastReviewed:  &old,
+			NextReviewDue: &old,
+		}); err != nil {
+			t.Fatalf("seed due review %s: %v", cid, err)
+		}
+	}
+
+	post := func(path, body string) *httptest.ResponseRecorder {
+		t.Helper()
+		rec := httptest.NewRecorder()
+		req := httptest.NewRequest(http.MethodPost, path, bytes.NewBufferString(body))
+		req.Header.Set("Authorization", "Bearer "+token)
+		mux.ServeHTTP(rec, req)
+		return rec
+	}
+
+	start := post("/api/reviews/session", `{}`)
+	if start.Code != http.StatusOK {
+		t.Fatalf("start review = %d: %s", start.Code, start.Body.String())
+	}
+	var started startSessionRes
+	if err := json.Unmarshal(start.Body.Bytes(), &started); err != nil {
+		t.Fatalf("decode review session: %v", err)
+	}
+	if started.Question == nil {
+		t.Fatal("review session served no question despite two due concepts")
+	}
+
+	var answered []string
+	var last answerRes
+	var lastAttemptID string
+	current := started.Question
+	for i := 0; i < 4 && current != nil; i++ {
+		answered = append(answered, current.ConceptID)
+		lastAttemptID = current.AttemptID
+		body, _ := json.Marshal(answerReq{
+			SessionID: started.SessionID,
+			AttemptID: current.AttemptID,
+			Answer:    "4",
+			Elapsed:   1,
+		})
+		rec := post("/api/reviews/answer", string(body))
+		if rec.Code != http.StatusOK {
+			t.Fatalf("review answer %s = %d: %s", current.ConceptID, rec.Code, rec.Body.String())
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &last); err != nil {
+			t.Fatalf("decode review answer: %v", err)
+		}
+		if last.Result == nil || last.Result.Ungraded {
+			t.Fatalf("review answer %s was not graded: %+v", current.ConceptID, last.Result)
+		}
+		current = last.NextQuestion
+	}
+	if len(answered) != 2 {
+		t.Fatalf("answered %d questions, want both due concepts: %v", len(answered), answered)
+	}
+	if !last.Done {
+		t.Fatalf("final review answer done = false: %+v", last)
+	}
+
+	events := listProductEvents(t, store, sid)
+	if got := countProductEvents(events, "return_review"); got != 1 {
+		t.Fatalf("return_review events = %d, want exactly one at completion", got)
+	}
+	var progressionConcepts []string
+	for _, event := range events {
+		if event.Name != "learning_progression" {
+			continue
+		}
+		if event.Source != "review" {
+			t.Fatalf("review progression source = %q, want review", event.Source)
+		}
+		progressionConcepts = append(progressionConcepts, event.ConceptID)
+	}
+	if len(progressionConcepts) != 2 {
+		t.Fatalf("review progression events = %d (%v), want one per accepted answer", len(progressionConcepts), progressionConcepts)
+	}
+	seen := map[string]bool{}
+	for _, cid := range progressionConcepts {
+		seen[cid] = true
+	}
+	for _, cid := range answered {
+		if !seen[cid] {
+			t.Fatalf("no review progression event for answered concept %q: %v", cid, progressionConcepts)
+		}
+	}
+
+	// Replaying the final submission must not add a second event for it.
+	before := len(listProductEvents(t, store, sid))
+	body, _ := json.Marshal(answerReq{
+		SessionID: started.SessionID,
+		AttemptID: lastAttemptID,
+		Answer:    "4",
+		Elapsed:   1,
+	})
+	if rec := post("/api/reviews/answer", string(body)); rec.Code != http.StatusOK {
+		t.Fatalf("duplicate final review answer = %d: %s", rec.Code, rec.Body.String())
+	}
+	after := listProductEvents(t, store, sid)
+	if len(after) != before {
+		t.Fatalf("duplicate final answer added events: before=%d after=%d", before, len(after))
+	}
+}
+
 func TestRequireCapabilityDeniesFreeServerSide(t *testing.T) {
 	s, mux, store := guestServer(t)
 	token, sid := quizGuest(t, mux)
@@ -195,7 +325,17 @@ func TestRequireCapabilityDeniesFreeServerSide(t *testing.T) {
 		t.Fatalf("denial body = %s, want a capability error", rec.Body.String())
 	}
 
-	// The same route opens for an active premium plan.
+	// A premium row on the guest row does not open the route: the row has no
+	// credential, so it is not an account the plan can belong to.
+	seedPremium(t, store, sid)
+	if rec := authedGet(t, mux, "/api/test/premium-only", token); rec.Code != http.StatusForbidden {
+		t.Fatalf("guest with premium row = %d, want 403: %s", rec.Code, rec.Body.String())
+	}
+
+	// The same route opens for an active premium plan on a registered account.
+	if _, err := store.AdoptGuestAsUser(sid, "Learner", "learner-"+sid, "hashed"); err != nil {
+		t.Fatalf("adopt guest: %v", err)
+	}
 	seedPremium(t, store, sid)
 	if rec := authedGet(t, mux, "/api/test/premium-only", token); rec.Code != http.StatusOK {
 		t.Fatalf("premium route = %d, want 200: %s", rec.Code, rec.Body.String())

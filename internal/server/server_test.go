@@ -1384,6 +1384,34 @@ func TestGuestToken_CreateAndReadOwn(t *testing.T) {
 	}
 }
 
+func TestGoalDiagnosticStart_RefusesExistingGuestWithoutToken(t *testing.T) {
+	_, mux, store, _, _ := setupTestServerWithPlanner(t)
+	ghost := "guest_diag_abc123"
+	if _, err := store.ClaimGuestStudent(ghost, "Guest"); err != nil {
+		t.Fatalf("seed guest: %v", err)
+	}
+
+	body := `{"student_id":"` + ghost + `","concept_ids":["a"]}`
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/goal/diagnostic", bytes.NewReader([]byte(body))))
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("anonymous diagnostic on existing guest: expected 401, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	// The guest's own token is ownership proof, so the same run is allowed.
+	own, err := auth.IssueGuestToken(ghost)
+	if err != nil {
+		t.Fatalf("issue token: %v", err)
+	}
+	req := httptest.NewRequest("POST", "/api/goal/diagnostic", bytes.NewReader([]byte(body)))
+	req.Header.Set("Authorization", "Bearer "+own)
+	rec = httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("owned guest diagnostic: expected 200, got %d: %s", rec.Code, rec.Body.String())
+	}
+}
+
 func TestGuestToken_ClaimAdoptsProgress(t *testing.T) {
 	_, mux, store := guestServer(t)
 
@@ -1394,7 +1422,23 @@ func TestGuestToken_ClaimAdoptsProgress(t *testing.T) {
 		t.Fatalf("seed guest row: %v", err)
 	}
 	_ = store.UpsertProgress(&storage.ConceptProgress{StudentID: ghost, ConceptID: "a", Status: "LEARNING"})
-	rec := postGuest(t, mux, `{"student_id":"`+ghost+`"}`, "")
+	// An existing row is not itself a credential: a bare id must not mint a
+	// token. The holder proves ownership with the row's own token.
+	if refused := postGuest(t, mux, `{"student_id":"`+ghost+`"}`, ""); refused.Code != 401 {
+		t.Fatalf("bare existing guest id: expected 401, got %d: %s", refused.Code, refused.Body.String())
+	}
+	other, err := auth.IssueGuestToken("guest_someone_else")
+	if err != nil {
+		t.Fatalf("issue other token: %v", err)
+	}
+	if refused := postGuest(t, mux, `{"student_id":"`+ghost+`"}`, other); refused.Code != 403 {
+		t.Fatalf("other learner token: expected 403, got %d: %s", refused.Code, refused.Body.String())
+	}
+	own, err := auth.IssueGuestToken(ghost)
+	if err != nil {
+		t.Fatalf("issue own token: %v", err)
+	}
+	rec := postGuest(t, mux, `{"student_id":"`+ghost+`"}`, own)
 	if rec.Code != 200 {
 		t.Fatalf("claim: expected 200, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -1433,12 +1477,31 @@ func TestSignupAdoptsGuestProgress(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("seed guest progress: %v", err)
 	}
-	signup := func(body string) *httptest.ResponseRecorder {
+	signup := func(body, token string) *httptest.ResponseRecorder {
 		rec := httptest.NewRecorder()
-		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/auth/signup", bytes.NewReader([]byte(body))))
+		req := httptest.NewRequest("POST", "/api/auth/signup", bytes.NewReader([]byte(body)))
+		if token != "" {
+			req.Header.Set("Authorization", "Bearer "+token)
+		}
+		mux.ServeHTTP(rec, req)
 		return rec
 	}
-	rec := signup(`{"name":"Ada","username":"ada_guest","password":"Engine!n1","email":"ada-guest@example.com","student_id":"` + guest.ID + `"}`)
+	body := `{"name":"Ada","username":"ada_guest","password":"Engine!n1","email":"ada-guest@example.com","student_id":"` + guest.ID + `"}`
+	if rec := signup(body, ""); rec.Code != 401 {
+		t.Fatalf("bare guest id on signup: expected 401, got %d: %s", rec.Code, rec.Body.String())
+	}
+	other, err := auth.IssueGuestToken("guest_someone_else")
+	if err != nil {
+		t.Fatalf("issue other token: %v", err)
+	}
+	if rec := signup(body, other); rec.Code != 403 {
+		t.Fatalf("other learner token on signup: expected 403, got %d: %s", rec.Code, rec.Body.String())
+	}
+	own, err := auth.IssueGuestToken(guest.ID)
+	if err != nil {
+		t.Fatalf("issue own token: %v", err)
+	}
+	rec := signup(body, own)
 	if rec.Code != 200 {
 		t.Fatalf("signup with guest: expected 200, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -1461,7 +1524,7 @@ func TestSignupAdoptsGuestProgress(t *testing.T) {
 	if login.Code != 200 {
 		t.Fatalf("login after adoption: expected 200, got %d: %s", login.Code, login.Body.String())
 	}
-	again := signup(`{"name":"Other","username":"other_guest","password":"Engine!n2","email":"other-guest@example.com","student_id":"` + guest.ID + `"}`)
+	again := signup(`{"name":"Other","username":"other_guest","password":"Engine!n2","email":"other-guest@example.com","student_id":"`+guest.ID+`"}`, own)
 	if again.Code != 403 {
 		t.Fatalf("second adoption: expected 403, got %d: %s", again.Code, again.Body.String())
 	}

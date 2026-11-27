@@ -446,7 +446,8 @@ export async function getMyLeague(week?: string): Promise<MyLeague | null> {
 }
 
 export interface ShareReport {
-  student_id: string
+  // The share link identifies one learner by display name. No internal student
+  // id is returned: it is a bearer-claim handle for credential-less guest rows.
   name: string
   scores: Scores
   activity: DailyActivity[]
@@ -457,7 +458,9 @@ export interface ShareReport {
 
 export interface AttemptRecord {
   session_id: string
-  student_id: string
+  // Optional because the share report omits it; authenticated attempt history
+  // still includes the caller's own id.
+  student_id?: string
   concept_id: string
   concept_name?: string
   answer: string

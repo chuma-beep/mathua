@@ -763,7 +763,7 @@ func TestDestinationsAndPlanRoutes(t *testing.T) {
 }
 
 func TestShareReportRoutes(t *testing.T) {
-	_, mux, _, token, _ := setupTestServerWithPlanner(t)
+	_, mux, store, token, sid := setupTestServerWithPlanner(t)
 
 	// Share method check
 	req := httptest.NewRequest("GET", "/api/share", nil)
@@ -802,11 +802,37 @@ func TestShareReportRoutes(t *testing.T) {
 		t.Fatalf("expected enabled with token, got %+v", shareRes)
 	}
 
+	// Seed real learner state so the redaction assertions below are not
+	// vacuous: an empty progress map and no attempts would pass even if the
+	// report serialised the student id everywhere.
+	if err := store.UpsertProgress(&storage.ConceptProgress{
+		StudentID: sid, ConceptID: "a", Status: "PRACTICING", Attempts: 1,
+	}); err != nil {
+		t.Fatalf("seed share progress: %v", err)
+	}
+	sess, err := store.CreateSession(sid)
+	if err != nil {
+		t.Fatalf("seed share session: %v", err)
+	}
+	if _, err := store.RecordAttempt(storage.AttemptEntry{
+		SessionID: sess.ID, StudentID: sid, ConceptID: "a", Answer: "4", Expected: "4",
+		Correct: true, ElapsedSeconds: 2, Timestamp: time.Now().UTC(),
+	}); err != nil {
+		t.Fatalf("seed share attempt: %v", err)
+	}
+
 	// View share report by token (public endpoint)
 	rec = httptest.NewRecorder()
 	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/share/"+shareRes.Token, nil))
 	if rec.Code != 200 {
 		t.Fatalf("expected 200 for share report, got %d: %s", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	if strings.Contains(body, `"student_id"`) || (sid != "" && strings.Contains(body, sid)) {
+		t.Fatalf("share report exposed the learner id: %s", body)
+	}
+	if !strings.Contains(body, `"scores"`) {
+		t.Fatalf("share report lost its oversight payload: %s", body)
 	}
 
 	// View share report by invalid token

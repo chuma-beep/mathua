@@ -3193,7 +3193,11 @@ func (e *Engine) GetMyLeagueWeek(studentID, anchor string) (*leaderboard.MyLeagu
 
 // ShareReport is the read-only parent/teacher view of a student.
 type ShareReport struct {
-	StudentID string                              `json:"student_id"`
+	// StudentID is kept for server-side callers and tests. It is not part of
+	// the share payload: a share link is handed to a parent or teacher, and the
+	// learner's internal id would let a credential-less guest row be claimed
+	// through /api/auth/guest. The report carries the display name it needs.
+	StudentID string                              `json:"-"`
 	Name      string                              `json:"name"`
 	Scores    *scoring.Scores                     `json:"scores"`
 	Activity  []storage.DailyActivity             `json:"activity"`
@@ -3254,6 +3258,18 @@ func (e *Engine) GetShareReport(token string) (*ShareReport, error) {
 	// a client surface like any other: a proof envelope must not travel in it.
 	for i := range attempts {
 		attempts[i].Expected = RedactExpectedAnswer(attempts[i].Expected)
+		// The report is joined to one learner. Repeating that id on every row
+		// adds nothing for the reader and would leak it through the same link.
+		attempts[i].StudentID = ""
+	}
+	// The progress map carries the same id on every concept. A share link is
+	// public, and a credential-less guest id is the handle the claim routes
+	// check, so blank it here too; the reader already knows the report is one
+	// learner's.
+	for _, p := range progress {
+		if p != nil {
+			p.StudentID = ""
+		}
 	}
 	weakAll := e.weaknessMapFromProgress(progress)
 	filteredWeak := make(map[string]float64)

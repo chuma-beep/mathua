@@ -1158,6 +1158,23 @@ func (s *Server) handleGoalDiagnosticStart(w http.ResponseWriter, r *http.Reques
 					writeError(w, "account already registered, log in instead", 403)
 					return
 				}
+				// An existing guest row is not a bearer credential. Without
+				// this check an anonymous caller who guessed or was shown a
+				// guest id could write diagnostic state onto that learner.
+				token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+				if token == "" || s.auth == nil {
+					writeError(w, "guest token required to use this guest", 401)
+					return
+				}
+				owner, err := s.auth.ValidateToken(token)
+				if err != nil {
+					writeError(w, "invalid token", 401)
+					return
+				}
+				if owner != guestID {
+					writeError(w, "token does not belong to this guest", 403)
+					return
+				}
 			}
 			studentID = guestID
 		}
@@ -5294,7 +5311,9 @@ type authRes struct {
 // Body: { student_id? (existing guest ID to claim), name? }.
 // Claimable rows are credential-less by construction: no password hash, no
 // email, no linked OAuth identity. Anything with a credential → 403 (use
-// signup/login, this is what stops guest-claim account takeover).
+// signup/login, this is what stops guest-claim account takeover). An existing
+// guest row is reissued only to a valid bearer token for that same row, so a
+// leaked id is not itself a credential.
 // Unknown IDs are adopted only under the `guest_` prefix (progress rows
 // keyed by that ID predate any students row); anything else → 404.
 // Rate-limited with the other auth endpoints.
@@ -5358,6 +5377,30 @@ func (s *Server) handleGuestToken(w http.ResponseWriter, r *http.Request) {
 				writeError(w, "account already registered, log in instead", 403)
 				return
 			}
+			// An existing row is reissued only to the holder of its token.
+			// Without this proof, a leaked or guessed guest id (including one
+			// exposed by a share report) would mint a bearer token for that
+			// learner. A brand-new guest is still created above, and an
+			// unknown guest_ id is still claimed below; neither can name an
+			// existing row.
+			token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+			if token == "" {
+				writeError(w, "guest token required to reclaim this guest", 401)
+				return
+			}
+			if s.auth == nil {
+				writeError(w, "guest token required to reclaim this guest", 401)
+				return
+			}
+			owner, err := s.auth.ValidateToken(token)
+			if err != nil {
+				writeError(w, "invalid token", 401)
+				return
+			}
+			if owner != sid {
+				writeError(w, "token does not belong to this guest", 403)
+				return
+			}
 		}
 	}
 	token, err := auth.IssueGuestToken(sid)
@@ -5408,6 +5451,32 @@ func (s *Server) handleSignup(w http.ResponseWriter, r *http.Request) {
 	} else if existing != nil {
 		writeError(w, "email already in use", 409)
 		return
+	}
+	// A guest id is not itself a credential. Adopting an existing
+	// credential-less row on signup is the same takeover as the guest-token
+	// endpoint: the caller must present that row's own bearer token. A new
+	// `guest_` id (no row yet) is still adopted, because there is nothing to
+	// take over, and a registered row is refused by SignupWithGuest below.
+	if guestID := strings.TrimSpace(req.StudentID); guestID != "" {
+		if existing, err := s.repo.GetStudent(guestID); err != nil {
+			writeError(w, "signup failed: "+err.Error(), 500)
+			return
+		} else if existing != nil && strings.TrimSpace(existing.PasswordHash) == "" && strings.TrimSpace(existing.Email) == "" {
+			token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+			if token == "" || s.auth == nil {
+				writeError(w, "guest token required to claim this guest", 401)
+				return
+			}
+			owner, err := s.auth.ValidateToken(token)
+			if err != nil {
+				writeError(w, "invalid token", 401)
+				return
+			}
+			if owner != guestID {
+				writeError(w, "token does not belong to this guest", 403)
+				return
+			}
+		}
 	}
 	token, st, err := s.auth.SignupWithGuest(req.Name, req.Username, req.Password, req.StudentID)
 	if err != nil {

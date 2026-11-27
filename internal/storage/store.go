@@ -129,7 +129,7 @@ type AttemptEntry struct {
 	// ID is the persistent row id (set on read; ignored on insert).
 	ID             int64     `json:"id,omitempty"`
 	SessionID      string    `json:"session_id"`
-	StudentID      string    `json:"student_id"`
+	StudentID      string    `json:"student_id,omitempty"`
 	ConceptID      string    `json:"concept_id"`
 	Answer         string    `json:"answer"`
 	Expected       string    `json:"expected"`
