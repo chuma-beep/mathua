@@ -69,6 +69,12 @@ _CALL_FUNCS = tuple(sorted(_POWER_FUNCS + ('sqrt', 'exp', 'Abs'), key=len, rever
 
 _FUNC_CALL_RE = re.compile(r"(" + "|".join(_CALL_FUNCS) + r")\s*\(")
 
+_ALIAS_NAMES = tuple(sorted(_FUNC_ALIASES, key=len, reverse=True))
+_UNPAREN_ALIAS_RE = re.compile(r"(?<![a-zA-Z_])(" + "|".join(_ALIAS_NAMES) + r")(?=\s)")
+_KNOWN_FUNCS = frozenset(_CALL_FUNCS) | frozenset(_FUNC_ALIASES.values())
+
+_PI_RE = re.compile(r"π")
+
 _FUNC_POWER_RE = re.compile(
     r"(" + "|".join(_POWER_FUNCS) + r")\s*(?:\^|\*\*)\s*(?:\((\d+)\)|(\d+))\s*\("
 )
@@ -77,10 +83,11 @@ _INTEGRAL_CONST_RE = re.compile(r"(?<=\S)\s*[+-]\s*[Cc](?:_\d+)?\s*$")
 _EXPECTED_INTEGRAL_RE = re.compile(r"\S\s*[+-]\s*C(?:_\d+)?\s*$")
 
 # Group unparenthesized coefficient-variable exponents on Euler's number
-# (e.g. e^2x -> e^(2x), e^-3x -> e^(-3x)) while leaving chained powers
-# (e^-x^2), function exponents (e^sin(x)) and spaces intact for SymPy.
+# (e.g. e^2x -> e^(2x), e^-3x -> e^(-3x), e^2x_1 -> e^(2x_1)) while leaving
+# chained powers (e^-x^2), function exponents (e^sin(x), e^2sin x) and spaces
+# intact for SymPy.
 _EULER_MONOMIAL_EXP_RE = re.compile(
-    r"e(\^|\*\*)([+-]?\d+(?:\.\d+)?[a-zA-Z]+)(?![a-zA-Z\^]|\*\*)"
+    r"e(\^|\*\*)([+-]?\d+(?:\.\d+)?)([a-zA-Z][a-zA-Z0-9_]*)(?![a-zA-Z0-9_\^]|\*\*)"
 )
 
 
@@ -132,7 +139,29 @@ def _normalize_func_calls(s: str) -> str:
         prefix = '*' if start > 0 and (s[start - 1].isalnum() or s[start - 1] == ')') else ''
         return f"{prefix}{name}("
 
-    return _FUNC_CALL_RE.sub(repl, s)
+    s = _FUNC_CALL_RE.sub(repl, s)
+    return _UNPAREN_ALIAS_RE.sub(lambda m: _FUNC_ALIASES[m.group(1)], s)
+
+
+def _normalize_unicode_pi(s: str) -> str:
+    """Replace Unicode pi with ASCII pi while preserving implicit multiplication boundaries."""
+    def repl(m: re.Match) -> str:
+        start, end = m.start(), m.end()
+        left = '*' if start > 0 and (s[start - 1].isascii() and (s[start - 1].isalpha() or s[start - 1] in '_)')) else ''
+        right = '*' if end < len(s) and ((s[end].isascii() and (s[end].isalnum() or s[end] in '_(')) or s[end] == 'π') else ''
+        return f"{left}pi{right}"
+
+    return _PI_RE.sub(repl, s)
+
+
+def _group_euler_monomial_exp(s: str) -> str:
+    """Group coefficient-variable exponents on e without swallowing function names."""
+    def repl(m: re.Match) -> str:
+        if m.group(3) in _KNOWN_FUNCS:
+            return m.group(0)
+        return f"e{m.group(1)}({m.group(2)}{m.group(3)})"
+
+    return _EULER_MONOMIAL_EXP_RE.sub(repl, s)
 
 
 def preprocess(s: str, is_integral: bool = False) -> str:
@@ -148,7 +177,7 @@ def preprocess(s: str, is_integral: bool = False) -> str:
         s = _INTEGRAL_CONST_RE.sub("", s)
 
     # Normalize Unicode pi before function and multiplication passes
-    s = s.replace("π", "pi")
+    s = _normalize_unicode_pi(s)
 
     # Rewrite trig/log power notation (sin^2(x) -> ((sin(x))**2))
     s = _rewrite_func_powers(s)
@@ -162,7 +191,7 @@ def preprocess(s: str, is_integral: bool = False) -> str:
     s = _normalize_func_calls(s)
 
     # Group unparenthesized coefficient-variable exponents on e (e.g. e^-2x -> e^(-2x))
-    s = _EULER_MONOMIAL_EXP_RE.sub(r"e\1(\2)", s)
+    s = _group_euler_monomial_exp(s)
 
     # Help with implicit multiplication: 2sin(x) -> 2*sin(x), 2x -> 2*x
     s = re.sub(r"(\d)([a-zA-Z(])", r"\1*\2", s)

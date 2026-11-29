@@ -254,9 +254,31 @@ def test_inverse_trig_not_split_into_product():
         ("x*arcsin(x)", "xarcsin(x)"),
         ("x*asin(x)", "xasin(x)"),
         ("sech(x)^2", "sech^2(x)"),
+        ("pi/4", "arctan 1"),
+        ("0", "arccos 1"),
+        ("0", "arcsin 0"),
+        ("pi/3", "arcsec 2"),
+        ("0", "arcsinh 0"),
+        ("arctan(x)", "arctan x"),
+        ("arccos(x)", "arccos x"),
+        ("arcsin(x)", "arcsin x"),
+        ("pi/2", "2arctan 1"),
+        ("x*arctan(x)", "x arctan x"),
+        ("log(2)", "ln 2"),
+        ("log(x)", "ln x"),
+        ("2*log(x)", "2ln x"),
     ]:
         correct, feedback = sympy_service.grade(expected, answer)
         assert correct is True, f"Expected True for ({expected!r}, {answer!r}), got {feedback!r}"
+
+    for expected, answer in [
+        ("log(1)", "ln + 1"),
+        ("atan(1)", "arctan + 1"),
+    ]:
+        correct, feedback = sympy_service.grade(expected, answer)
+        assert correct is False and "Parse error" in feedback, (
+            f"Expected Parse error for ({expected!r}, {answer!r}), got {(correct, feedback)!r}"
+        )
 
 
 def test_euler_exponents_preserve_precedence_and_functions():
@@ -281,6 +303,13 @@ def test_euler_exponents_preserve_precedence_and_functions():
         ("e^(-x)", "e^- x"),
         ("e^(x+1)", "e^ (x+1)"),
         ("e^Abs(x)", "e^|x|"),
+        ("exp(2*x_1)", "e^2x_1"),
+        ("exp(-2*x_1)", "e^-2x_1"),
+        ("exp(2*t_0)", "e^2t_0"),
+        ("exp(2*x2)", "e^2x2"),
+        ("e^2 * pi / 4", "e^2arctan 1"),
+        ("e^2 * log(x)", "e^2ln x"),
+        ("e^2 * sin(x)", "e^2sin x"),
     ]:
         correct, feedback = sympy_service.grade(expected, answer)
         assert correct is True, f"Expected True for ({expected!r}, {answer!r}), got {feedback!r}"
@@ -290,6 +319,8 @@ def test_euler_exponents_preserve_precedence_and_functions():
         ("e^(2x)", "e^x^2"),
         ("x^2*e^2", "xe^2x"),
         ("e^(2*x)*y^2", "e^2xy^2"),
+        ("_1*exp(2*x)", "e^2x_1"),
+        ("2*exp(2*x)", "e^2x2"),
         ("x", "e^sin(x)"),
         ("x", "e^cos(x)"),
         ("x", "e^tan(x)"),
@@ -324,6 +355,14 @@ def test_unicode_pi_and_implicit_function_multiplication():
     for expected, answer in [
         ("2*pi", "2π"),
         ("pi/2", "π/2"),
+        ("2*pi*r", "2πr"),
+        ("pi*r^2", "πr^2"),
+        ("sin(pi*x)", "sin(πx)"),
+        ("x*pi", "xπ"),
+        ("-1", "e^(Iπ)"),
+        ("pi*(x+1)", "π(x+1)"),
+        ("(x+1)*pi", "(x+1)π"),
+        ("pi^2", "ππ"),
         ("x*ln(x)", "xln(x)"),
         ("x*ln|x|", "xln|x|"),
         ("x*sec(x)", "xsec(x)"),
@@ -333,6 +372,13 @@ def test_unicode_pi_and_implicit_function_multiplication():
     ]:
         correct, feedback = sympy_service.grade(expected, answer)
         assert correct is True, f"Expected True for ({expected!r}, {answer!r}), got {feedback!r}"
+
+    for expected, answer in [
+        ("2*p*i*r", "2πr"),
+        ("p*i*r^2", "πr^2"),
+    ]:
+        correct, _ = sympy_service.grade(expected, answer)
+        assert correct is False, f"Expected False for ({expected!r}, {answer!r})"
 
 
 def test_numerical_check_is_deterministic_across_calls():
