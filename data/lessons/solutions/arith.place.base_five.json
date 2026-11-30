@@ -1,18 +1,18 @@
 {
   "concept": "arith.place.base_five",
-  "setup": "This instance for Base-five place value publishes [[n]], [[numeral]].",
+  "setup": "A number can be written in base five, using only the digits 0 through 4 and powers of five as place values.",
   "steps": [
     {
-      "fact": "n",
-      "say": "Read [[n]] from the generated instance."
+      "fact": "numeral",
+      "say": "The base-five numeral is [[numeral]]. Each digit is multiplied by its place value: ones, fives, twenty-fives and so on."
     },
     {
-      "fact": "numeral",
-      "say": "Read [[numeral]] from the generated instance."
+      "fact": "n",
+      "say": "Expanding the places gives [[n]]."
     },
     {
       "fact": "answer",
-      "say": "Apply the relation for Base-five place value. The requested value is [[answer]]."
+      "say": "The requested value is [[answer]]."
     }
   ],
   "answer": "The answer is [[answer]]."
