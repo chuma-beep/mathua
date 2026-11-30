@@ -1,29 +1,29 @@
 [
   {
-    "label": "The idea",
-    "section": "The idea",
+    "label": "Place values in base five",
+    "section": "Place values in base five",
     "subgoals": [
-      "State the relation used in the idea",
-      "Identify the quantities in the the idea step",
-      "Carry out the the idea computation for base-five place value"
+      "Name the place value of each position (1, 5, 25, 125)",
+      "Expand a base-five numeral into powers of five",
+      "Compute the base-ten value from the expansion"
     ]
   },
   {
-    "label": "The computation",
-    "section": "The computation",
+    "label": "Converting from base ten to base five",
+    "section": "Converting from base ten to base five",
     "subgoals": [
-      "State the relation used in the computation",
-      "Identify the quantities in the the computation step",
-      "Carry out the the computation computation for base-five place value"
+      "Divide by five and record the remainder",
+      "Repeat with the quotient until it reaches zero",
+      "Read remainders from bottom to top as the base-five numeral"
     ]
   },
   {
-    "label": "Reading the result",
-    "section": "Reading the result",
+    "label": "Digits in base five",
+    "section": "Digits in base five",
     "subgoals": [
-      "State the relation used in reading the result",
-      "Identify the quantities in the reading the result step",
-      "Carry out the reading the result computation for base-five place value"
+      "Identify the valid digits (0-4)",
+      "Regroup five ones into one five",
+      "Regroup five fives into one twenty-five"
     ]
   }
 ]

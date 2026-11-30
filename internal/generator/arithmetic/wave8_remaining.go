@@ -136,13 +136,8 @@ func w8BaseFive(kp int) generator.Problem {
 		return w8R(kp, fmt.Sprintf("What is the largest power of five that is at most %d? (enter a number)", n), strconv.Itoa(p),
 			fmt.Sprintf("Multiply by five until the next power would exceed %d. The largest power is %d.", n, p), f)
 	default:
-		sum := 0
-		for _, r := range numeral {
-			sum += int(r - '0')
-		}
-		w8RI(f, "digit_sum", sum)
-		return w8R(kp, fmt.Sprintf("What is the sum of the digits of the base-five numeral \\(%s_5\\)? (enter a number)", numeral), strconv.Itoa(sum),
-			fmt.Sprintf("The digits of %s add to %d.", numeral, sum), f)
+		return w8R(kp, fmt.Sprintf("What is %d written as a base-five numeral? (enter a number)", n), numeral,
+			fmt.Sprintf("Repeatedly divide %d by 5 and read the remainders from last to first to get %s.", n, numeral), f)
 	}
 }
 
