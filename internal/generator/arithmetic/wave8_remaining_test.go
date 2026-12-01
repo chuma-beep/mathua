@@ -61,11 +61,8 @@ func w8RemArithAnswer(t *testing.T, kind string, kp int, p generator.Problem) in
 		if kp == 2 {
 			return w8RTInt(t, p, "power")
 		}
-		s := 0
-		for _, c := range p.Facts["numeral"] {
-			s += int(c - '0')
-		}
-		return s
+		numeral, _ := strconv.Atoi(p.Facts["numeral"])
+		return numeral
 	case "roman":
 		if kp == 1 {
 			return w8RTInt(t, p, "n")
