@@ -8,8 +8,8 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-63 paragraphs across 34 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
-and 38 `likely`. Every one sits
+55 paragraphs across 32 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+and 25 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
 drops the image, so that it needed no judgement, held 49 rows again, every one of them restored by
@@ -1433,6 +1433,14 @@ under `public/diagrams/algebra/`. The likely tier moves from 44 to 38 and the or
 same graph with its slope triangle, the three-runner race and its three slope-triangle panels, and
 the tree height graph. They are `slope-*.svg` under `public/diagrams/algebra/`. The likely tier
 moves from 38 to 33 and the orphan total from 68 to 63.
+
+**The one-step equation diagrams, 2026-12-02.** Four diagrams landed across the two one-step
+lessons: the mystery-number flow for addition with its subtract-2 return arrow, the flow for
+multiplication with its divide-2 return, and the before-and-after balance scale for `x+2=6` and
+for `2x=6`. They are `mystery-add.svg`, `mystery-multiply.svg`, `balance-add.svg` and
+`balance-multiply.svg` under `public/diagrams/algebra/`. The two lesson files share one body, so
+the likely tier moves from 33 to 25 and the orphan total from 63 to 55; the lesson count drops
+from 34 to 32 because both files lose their last caption.
 
 ## 8. Order of work
 

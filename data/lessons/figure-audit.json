@@ -358,62 +358,6 @@
       "reason": "duplicated 2x in this lesson"
     },
     {
-      "lesson": "teaching/prealg.eq.one_step_add.md",
-      "line": 43,
-      "text": "Add 2 to mystery number to get 6, or subtract 2 from 6 to get mystery number",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.eq.one_step_add.md",
-      "line": 59,
-      "text": "Multiply mystery number by 2 to get 6, or divide 6 by 2 to get mystery number",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.eq.one_step_add.md",
-      "line": 75,
-      "text": "Balance scale representing $x+2=6$, and the solution after taking away 2 from each side",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.eq.one_step_add.md",
-      "line": 91,
-      "text": "Balance scale representing $2x=6$, and the solution after taking away half from each side",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.eq.one_step_mult.md",
-      "line": 43,
-      "text": "Add 2 to mystery number to get 6, or subtract 2 from 6 to get mystery number",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.eq.one_step_mult.md",
-      "line": 59,
-      "text": "Multiply mystery number by 2 to get 6, or divide 6 by 2 to get mystery number",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.eq.one_step_mult.md",
-      "line": 75,
-      "text": "Balance scale representing $x+2=6$, and the solution after taking away 2 from each side",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.eq.one_step_mult.md",
-      "line": 91,
-      "text": "Balance scale representing $2x=6$, and the solution after taking away half from each side",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/prealg.eq.word.md",
       "line": 45,
       "text": "Amount in Savings Account",
@@ -643,8 +587,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 467,
-    "shipped": 795,
+    "referenced": 471,
+    "shipped": 799,
     "unreferenced_content": 308,
     "candidates": [
       {

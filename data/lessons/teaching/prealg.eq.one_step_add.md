@@ -40,7 +40,7 @@ If a number plus 2 is 6, what is the number?
 
 If a number *plus*2 equals 6, then the number is a little smaller than 6. We should be able to *subtract*2 from 6 to get that unknown number. (We are using the *opposite* operation from addition, which is subtraction.)
 
-*Add 2 to mystery number to get 6, or subtract 2 from 6 to get mystery number*
+![A mystery number plus 2 makes 6, so subtracting 2 from 6 recovers the mystery number.](/diagrams/algebra/mystery-add.svg)
 
 Doing that subtraction: $6-2=4$.
 
@@ -56,7 +56,7 @@ Does this strategy work with multiplication and division?
 
 If a number multiplied by 2 makes 6, what is that number? The mystery number is small, since it gets multiplied by 2 to make 6. If we *divide*6 by 2, we will find the unknown number. Note that division is the opposite action of multiplication.
 
-*Multiply mystery number by 2 to get 6, or divide 6 by 2 to get mystery number*
+![A mystery number times 2 makes 6, so dividing 6 by 2 recovers the mystery number.](/diagrams/algebra/mystery-multiply.svg)
 
 So the unknown number is $\frac{6}{2}=3$.
 
@@ -72,7 +72,7 @@ $$
 
 . Picture the equal sign as the middle of a balanced scale. The left side has a brick labeled "$x$ lb" together with 2 one-pound bricks. So the total weight on the left is $x+2$. The right side has 6 one-pound bricks.  the figure  (left side) shows the scale.
 
-*Balance scale representing $x+2=6$, and the solution after taking away 2 from each side*
+![Two balance scales. The first holds an unknown brick and two one-pound bricks against six one-pound bricks; the second, after removing two from each side, holds the unknown brick against four.](/diagrams/algebra/balance-add.svg)
 
 To find the weight of the unknown brick, we can take away 2 one-pound bricks from *each* side of the scale and that will keep the scale balanced.  the figure  (right side) shows the solution.
 
@@ -88,7 +88,7 @@ In theory, there could have been more than one solution to the equation (althoug
 
 We have learned we can add or subtract the same number on each side of the equal sign, just like we can add or remove the same amount of weight on a balanced scale. Can we multiply and divide the same number on each side of the equal sign? Let's look at  the example  again: If a number times 2 is 6, what is the number? Another balance scale can help visualize this.
 
-*Balance scale representing $2x=6$, and the solution after taking away half from each side*
+![Two balance scales. The first holds two unknown bricks against six one-pound bricks; the second, after halving each side, holds one unknown brick against three.](/diagrams/algebra/balance-multiply.svg)
 
 At first, the scale is balanced. If we cut the weight in half on both sides, it should still be balanced. We can see from the scale that $x=3$ is correct.
 

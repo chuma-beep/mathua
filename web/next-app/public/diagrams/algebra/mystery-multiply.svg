@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="210" viewBox="0 0 540 210" role="img" aria-labelledby="t d">
+  <title id="t">Mystery number times two</title>
+  <desc id="d">A box labelled mystery number with an arrow labelled times 2 to a box labelled 6, and a return arrow labelled divide by 2.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker></defs>
+<rect x="40" y="70" width="150" height="56" rx="6" fill="#E6E6E6" stroke="#333333" stroke-width="1.5"/><text x="115.0" y="102.0" fill="#333333" font-size="12" text-anchor="middle">mystery number</text><rect x="340" y="70" width="110" height="56" rx="6" fill="#E6E6E6" stroke="#333333" stroke-width="1.5"/><text x="395.0" y="102.0" fill="#333333" font-size="12" text-anchor="middle">6</text><path d="M192 98 L336 98" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/><text x="264" y="86" fill="#636363" font-size="14" text-anchor="middle">× 2</text><path d="M395 130 C395 180 140 180 120 132" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="258" y="176" fill="#636363" font-size="14" text-anchor="middle">÷ 2</text></svg>
