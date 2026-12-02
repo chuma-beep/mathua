@@ -12,7 +12,7 @@ func TestAuth_LoginOrCreateGoogle_NewAndReturning(t *testing.T) {
 	svc := newTestService(t)
 
 	// New user creates account
-	tok1, st1, err := svc.LoginOrCreateGoogle("Ada Lovelace", "ada.google@example.com", "google-uid-12345", "https://example.com/avatar.png")
+	tok1, st1, err := svc.LoginOrCreateGoogle("Ada Lovelace", "ada.google@example.com", "google-uid-12345", "https://example.com/avatar.png", true)
 	if err != nil {
 		t.Fatalf("LoginOrCreateGoogle new student: %v", err)
 	}
@@ -33,7 +33,7 @@ func TestAuth_LoginOrCreateGoogle_NewAndReturning(t *testing.T) {
 	}
 
 	// Returning user returns same student
-	tok2, st2, err := svc.LoginOrCreateGoogle("Ada L.", "ada.google@example.com", "google-uid-12345", "https://example.com/avatar2.png")
+	tok2, st2, err := svc.LoginOrCreateGoogle("Ada L.", "ada.google@example.com", "google-uid-12345", "https://example.com/avatar2.png", true)
 	if err != nil {
 		t.Fatalf("LoginOrCreateGoogle returning student: %v", err)
 	}

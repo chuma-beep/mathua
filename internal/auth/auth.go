@@ -342,7 +342,7 @@ func (a *AuthService) LoginOrCreateOAuth(p OAuthProfile) (string, *storage.Stude
 	if p.Email != "" && p.EmailVerified {
 		if st, err := a.repo.FindByEmail(p.Email); err != nil {
 			return "", nil, err
-		} else if st != nil && (st.EmailVerified || st.PasswordHash == "") {
+		} else if st != nil && st.EmailVerified {
 			if err := a.repo.CreateIdentity(p.Provider, p.ProviderID, st.ID, p.Email, true); err != nil {
 				return "", nil, err
 			}
@@ -393,10 +393,11 @@ func (a *AuthService) LoginOrCreateOAuth(p OAuthProfile) (string, *storage.Stude
 }
 
 // LoginOrCreateGoogle keeps the Google call sites stable, both One-Tap and
-// the redirect flow converge here. Google emails are provider-verified.
-func (a *AuthService) LoginOrCreateGoogle(name, email, googleID, avatarURL string) (string, *storage.Student, error) {
+// the redirect flow converge here. emailVerified is Google's email_verified
+// claim, not an inference from a non-empty address.
+func (a *AuthService) LoginOrCreateGoogle(name, email, googleID, avatarURL string, emailVerified bool) (string, *storage.Student, error) {
 	return a.LoginOrCreateOAuth(OAuthProfile{
-		Provider: "google", ProviderID: googleID, Email: email, EmailVerified: email != "",
+		Provider: "google", ProviderID: googleID, Email: email, EmailVerified: emailVerified,
 		Name: name, AvatarURL: avatarURL,
 	})
 }

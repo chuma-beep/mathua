@@ -64,6 +64,11 @@ func ExchangeMicrosoftCode(ctx context.Context, code, redirectURI string) (OAuth
 		Email         string `json:"email"`
 		Name          string `json:"name"`
 		PreferredName string `json:"preferred_username"`
+		// xms_edov is Entra's "email verified by owner" claim. Without it a
+		// tenant administrator can set any address on a user, which is the
+		// nOAuth takeover this flag closes.
+		XMSEDov       bool `json:"xms_edov"`
+		EmailVerified bool `json:"email_verified"`
 	}
 	if err := oauthGetJSON(ctx, "https://graph.microsoft.com/oidc/userinfo", tok.AccessToken, &ui); err != nil {
 		return OAuthProfile{}, err
@@ -77,7 +82,7 @@ func ExchangeMicrosoftCode(ctx context.Context, code, redirectURI string) (OAuth
 	}
 	return OAuthProfile{
 		Provider: "microsoft", ProviderID: ui.Sub,
-		Email: ui.Email, EmailVerified: ui.Email != "",
+		Email: ui.Email, EmailVerified: ui.Email != "" && (ui.XMSEDov || ui.EmailVerified),
 		Name: name,
 	}, nil
 }

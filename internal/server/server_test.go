@@ -2490,3 +2490,45 @@ func TestSessionExchangeEndpoint(t *testing.T) {
 		t.Fatalf("replay: %d %s, want 401", rec.Code, rec.Body.String())
 	}
 }
+
+func TestOAuthLoginRejectsOpenRedirectReturn(t *testing.T) {
+	_, mux, _ := varyingGuestServer(t)
+	t.Setenv("GITHUB_CLIENT_ID", "test-client")
+	t.Setenv("GITHUB_CLIENT_SECRET", "test-secret")
+
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/auth/github/login?return=//evil.example/x", nil))
+	if rec.Code != 302 {
+		t.Fatalf("login: %d %s", rec.Code, rec.Body.String())
+	}
+	found := false
+	for _, c := range rec.Result().Cookies() {
+		if c.Name == "oauth_return" {
+			found = true
+			if c.Value != "/profile" {
+				t.Errorf("oauth_return = %q, want /profile", c.Value)
+			}
+		}
+	}
+	if !found {
+		t.Error("login did not set oauth_return")
+	}
+}
+
+func TestOAuthCallbackValidatesStateBeforeRedirect(t *testing.T) {
+	_, mux, _ := varyingGuestServer(t)
+	t.Setenv("GITHUB_CLIENT_ID", "test-client")
+	t.Setenv("GITHUB_CLIENT_SECRET", "test-secret")
+
+	// A forged error callback must not redirect to the cookie's return path.
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "/api/auth/github/callback?error=access_denied&state=forged", nil)
+	req.AddCookie(&http.Cookie{Name: "oauth_return", Value: "//evil.example/x"})
+	mux.ServeHTTP(rec, req)
+	if rec.Code != 400 {
+		t.Fatalf("bad state: %d %s, want 400", rec.Code, rec.Body.String())
+	}
+	if loc := rec.Header().Get("Location"); loc != "" {
+		t.Errorf("bad state redirected to %q", loc)
+	}
+}

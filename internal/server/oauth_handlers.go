@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/chuma-beep/mathua/internal/auth"
+	"github.com/chuma-beep/mathua/internal/integrations"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
 
@@ -88,6 +89,13 @@ func (s *Server) handleOAuthLogin(w http.ResponseWriter, r *http.Request) {
 	if ret == "" {
 		ret = "/profile"
 	}
+	// Only a local path may travel through the dance. A protocol-relative or
+	// absolute address here would turn the callback into an open redirect.
+	if safe, err := integrations.LocalReturnTo(ret); err == nil {
+		ret = safe
+	} else {
+		ret = "/profile"
+	}
 	oauthCookieValue(w, r, "oauth_return", ret)
 	if intent == "link" {
 		oauthCookieValue(w, r, "oauth_link", r.URL.Query().Get("link_token"))
@@ -124,6 +132,11 @@ func (s *Server) handleOAuthCallback(w http.ResponseWriter, r *http.Request) {
 	if c, err := r.Cookie("oauth_return"); err == nil && c.Value != "" {
 		ret = c.Value
 	}
+	if safe, err := integrations.LocalReturnTo(ret); err == nil {
+		ret = safe
+	} else {
+		ret = "/profile"
+	}
 	fail := func(code string) {
 		u := ret
 		sep := "?"
@@ -132,14 +145,17 @@ func (s *Server) handleOAuthCallback(w http.ResponseWriter, r *http.Request) {
 		}
 		http.Redirect(w, r, u+sep+"error="+code, http.StatusFound)
 	}
-	if r.FormValue("error") != "" {
-		fail(provider + "_denied")
-		return
-	}
+	// Validate state before any redirect. The provider's error callback carries
+	// state too, so a forged callback cannot steer the browser to the cookie
+	// destination with an error code it chose.
 	state := r.FormValue("state")
 	cookie, _ := r.Cookie("oauth_state")
 	if state == "" || cookie == nil || cookie.Value != state {
 		writeError(w, "invalid oauth state", 400)
+		return
+	}
+	if r.FormValue("error") != "" {
+		fail(provider + "_denied")
 		return
 	}
 	code := r.FormValue("code")

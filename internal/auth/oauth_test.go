@@ -180,28 +180,29 @@ func TestLinkTokenFlow(t *testing.T) {
 	}
 }
 
-func TestOAuth_MergesPasswordlessUnverifiedRow(t *testing.T) {
+func TestOAuth_UnverifiedRowIsNotMerged(t *testing.T) {
 	svc := newTestService(t)
 	repo := svc.repo
-	// OAuth-created row with a provider-unverified email: no password.
+	// OAuth-created row with a provider-unverified email: no password. Merging a
+	// verified provider into it would hand a second person access to a row that
+	// was created from an unproven claim: the account-pre-hijack shape.
 	first, err := repo.CreateOAuthUser("github", "gh-1", "G", "g@example.com", false, "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Same mailbox, provider-verified, different provider → join, not fork.
-	tok, st, err := svc.LoginOrCreateOAuth(OAuthProfile{
+	_, st, err := svc.LoginOrCreateOAuth(OAuthProfile{
 		Provider: "google", ProviderID: "google-uid-9",
 		Email: "g@example.com", EmailVerified: true, Name: "G",
 	})
-	if err != nil || tok == "" {
-		t.Fatalf("expected merge+login, got %v", err)
+	if err != ErrEmailInUse {
+		t.Fatalf("expected ErrEmailInUse, got %v (student %v)", err, st)
 	}
-	if st.ID != first.ID {
-		t.Errorf("expected merge into %q, got %q", first.ID, st.ID)
+	ids, err := repo.ListIdentities(first.ID)
+	if err != nil {
+		t.Fatal(err)
 	}
-	ids, err := repo.ListIdentities(st.ID)
-	if err != nil || len(ids) != 2 {
-		t.Errorf("expected two linked identities, got %+v %v", ids, err)
+	if len(ids) != 1 || ids[0].Provider != "github" {
+		t.Errorf("an unverified row gained an identity: %+v", ids)
 	}
 }
 
@@ -306,5 +307,34 @@ func TestOAuth_GoogleLoginRepairsTheVerifiedFlag(t *testing.T) {
 	}
 	if !fresh.EmailVerified {
 		t.Error("stored row is still unverified after a Google login")
+	}
+}
+
+func TestOAuth_UnverifiedClaimNeverLinks(t *testing.T) {
+	svc := newTestService(t)
+	repo := svc.repo
+	st, err := repo.CreateUser("Ada", "ada3", "hash")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.SetEmail(st.ID, "ada3@example.com"); err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.SetEmailVerified(st.ID, true); err != nil {
+		t.Fatal(err)
+	}
+	_, _, err = svc.LoginOrCreateOAuth(OAuthProfile{
+		Provider: "google", ProviderID: "google-unverified-1",
+		Email: "ada3@example.com", EmailVerified: false, Name: "Ada",
+	})
+	if err != ErrEmailInUse {
+		t.Fatalf("expected ErrEmailInUse, got %v", err)
+	}
+	ids, err := repo.ListIdentities(st.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(ids) != 0 {
+		t.Errorf("unverified claim created an identity: %+v", ids)
 	}
 }

@@ -19,6 +19,9 @@ type GoogleProfile struct {
 	Email    string
 	Name     string
 	Picture  string
+	// EmailVerified is Google's own claim that the account holder controls the
+	// mailbox. Auto-linking an existing account must never trust a bare address.
+	EmailVerified bool
 }
 
 // googleClientID resolves GOOGLE_CLIENT_ID (also supports GOOGLE_OAUTH_CLIENT_ID).
@@ -85,13 +88,14 @@ func VerifyGoogleIDToken(ctx context.Context, idToken string) (*GoogleProfile, e
 	email, _ := claims["email"].(string)
 	name, _ := claims["name"].(string)
 	picture, _ := claims["picture"].(string)
+	verified, _ := claims["email_verified"].(bool)
 	if gid == "" {
 		return nil, fmt.Errorf("google id_token missing sub")
 	}
 	if name == "" {
 		name = email
 	}
-	return &GoogleProfile{GoogleID: gid, Email: email, Name: name, Picture: picture}, nil
+	return &GoogleProfile{GoogleID: gid, Email: email, Name: name, Picture: picture, EmailVerified: verified}, nil
 }
 
 // Exchange Google OAuth code for profile (full redirect flow).
@@ -144,11 +148,12 @@ func ExchangeGoogleCode(ctx context.Context, code string, r *http.Request) (*Goo
 			email, _ := claims["email"].(string)
 			name, _ := claims["name"].(string)
 			picture, _ := claims["picture"].(string)
+			verified, _ := claims["email_verified"].(bool)
 			if gid != "" {
 				if name == "" {
 					name = email
 				}
-				return &GoogleProfile{GoogleID: gid, Email: email, Name: name, Picture: picture}, nil
+				return &GoogleProfile{GoogleID: gid, Email: email, Name: name, Picture: picture, EmailVerified: verified}, nil
 			}
 		}
 	}
@@ -167,10 +172,11 @@ func ExchangeGoogleCode(ctx context.Context, code string, r *http.Request) (*Goo
 		return nil, fmt.Errorf("google userinfo %d", res2.StatusCode)
 	}
 	var ui struct {
-		ID      string `json:"id"`
-		Email   string `json:"email"`
-		Name    string `json:"name"`
-		Picture string `json:"picture"`
+		ID            string `json:"id"`
+		Email         string `json:"email"`
+		Name          string `json:"name"`
+		Picture       string `json:"picture"`
+		VerifiedEmail bool   `json:"verified_email"`
 	}
 	if err := json.NewDecoder(res2.Body).Decode(&ui); err != nil {
 		return nil, err
@@ -181,5 +187,5 @@ func ExchangeGoogleCode(ctx context.Context, code string, r *http.Request) (*Goo
 	if ui.Name == "" {
 		ui.Name = ui.Email
 	}
-	return &GoogleProfile{GoogleID: ui.ID, Email: ui.Email, Name: ui.Name, Picture: ui.Picture}, nil
+	return &GoogleProfile{GoogleID: ui.ID, Email: ui.Email, Name: ui.Name, Picture: ui.Picture, EmailVerified: ui.VerifiedEmail}, nil
 }

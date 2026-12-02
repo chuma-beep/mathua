@@ -6032,7 +6032,7 @@ func (s *Server) handleGoogleOneTap(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "invalid google token: "+err.Error(), 401)
 		return
 	}
-	token, st, err := s.auth.LoginOrCreateGoogle(profile.Name, profile.Email, profile.GoogleID, profile.Picture)
+	token, st, err := s.auth.LoginOrCreateGoogle(profile.Name, profile.Email, profile.GoogleID, profile.Picture, profile.EmailVerified)
 	if err != nil {
 		writeError(w, "google login failed: "+err.Error(), 500)
 		return
@@ -6118,6 +6118,11 @@ func (s *Server) handleGoogleLogin(w http.ResponseWriter, r *http.Request) {
 	if ret == "" {
 		ret = "/profile"
 	}
+	if safe, err := integrations.LocalReturnTo(ret); err == nil {
+		ret = safe
+	} else {
+		ret = "/profile"
+	}
 	http.SetCookie(w, &http.Cookie{Name: "oauth_return", Value: ret, Path: "/", HttpOnly: false, SameSite: http.SameSiteLaxMode, MaxAge: 600})
 	q := url.Values{}
 	q.Set("client_id", clientID)
@@ -6157,7 +6162,7 @@ func (s *Server) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/login?error=google_failed", http.StatusFound)
 		return
 	}
-	_, st, err := s.auth.LoginOrCreateGoogle(profile.Name, profile.Email, profile.GoogleID, profile.Picture)
+	_, st, err := s.auth.LoginOrCreateGoogle(profile.Name, profile.Email, profile.GoogleID, profile.Picture, profile.EmailVerified)
 	if err != nil {
 		log.Printf("google login create: %v", err)
 		http.Redirect(w, r, "/login?error=google_failed", http.StatusFound)

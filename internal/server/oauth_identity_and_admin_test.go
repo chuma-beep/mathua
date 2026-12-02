@@ -321,9 +321,22 @@ func TestOAuth_LoginAndCallbackHandling(t *testing.T) {
 		t.Fatalf("PUT oauth callback code: %d, want 405", rec.Code)
 	}
 
-	// Error parameter triggers redirect to profile with error code.
+	// An error parameter without a valid state is a forged callback and must not
+	// redirect anywhere, even to the cookie's return path.
 	rec = httptest.NewRecorder()
 	req = httptest.NewRequest(http.MethodGet, "/api/auth/github/callback?error=access_denied", nil)
+	env.mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("stateless oauth error code: %d, want 400", rec.Code)
+	}
+	if loc := rec.Header().Get("Location"); loc != "" {
+		t.Fatalf("stateless oauth error redirected to %s", loc)
+	}
+
+	// With a valid state the provider's denial redirects with the error code.
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest(http.MethodGet, "/api/auth/github/callback?error=access_denied&state=state123", nil)
+	req.AddCookie(&http.Cookie{Name: "oauth_state", Value: "state123"})
 	env.mux.ServeHTTP(rec, req)
 	if rec.Code != http.StatusFound {
 		t.Fatalf("oauth callback error code: %d, want 302", rec.Code)

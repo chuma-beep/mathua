@@ -56,12 +56,13 @@ func ExchangeFacebookCode(ctx context.Context, code, redirectURI string) (OAuthP
 	if tok.AccessToken == "" {
 		return OAuthProfile{}, fmt.Errorf("no access_token from facebook")
 	}
-	meURL := "https://graph.facebook.com/v21.0/me?fields=id,name,email,picture.type(large)&access_token=" + url.QueryEscape(tok.AccessToken)
+	meURL := "https://graph.facebook.com/v21.0/me?fields=id,name,email,verified,picture.type(large)&access_token=" + url.QueryEscape(tok.AccessToken)
 	var me struct {
-		ID      string `json:"id"`
-		Name    string `json:"name"`
-		Email   string `json:"email"`
-		Picture struct {
+		ID       string `json:"id"`
+		Name     string `json:"name"`
+		Email    string `json:"email"`
+		Verified bool   `json:"verified"`
+		Picture  struct {
 			Data struct {
 				URL string `json:"url"`
 			} `json:"data"`
@@ -75,7 +76,7 @@ func ExchangeFacebookCode(ctx context.Context, code, redirectURI string) (OAuthP
 	}
 	return OAuthProfile{
 		Provider: "facebook", ProviderID: me.ID,
-		Email: me.Email, EmailVerified: me.Email != "",
+		Email: me.Email, EmailVerified: me.Email != "" && me.Verified,
 		Name: me.Name, AvatarURL: me.Picture.Data.URL,
 	}, nil
 }
