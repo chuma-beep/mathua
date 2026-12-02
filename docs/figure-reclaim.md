@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-46 paragraphs across 29 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+43 paragraphs across 28 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
 and 16 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -1449,6 +1449,14 @@ of the United States unemployment rate from 2000 to 2012, `unemployment-rate.svg
 `public/diagrams/algebra/`. Only the graph is a picture; the values of a square root are a table.
 The likely tier moves from 25 to 16 and the orphan total from 55 to 46; the lesson count drops from
 32 to 29 because each file loses its last caption.
+
+**The parallel and perpendicular lines, 2026-12-02.** Four figures landed in
+`alg.linear.parallel_perp`: the vertical line `x=650` for the fixed television price, the
+horizontal and vertical comparison with slope 0 and an undefined slope, the two trees growing
+at 2 feet every 3 years from starting heights of 2 and 5 feet, and the perpendicular pair
+`y=2x` and `y=-x/2` with slope triangles and a right-angle marker. They are `parallel-*.svg`
+under `public/diagrams/algebra/`. The orphan total moves from 46 to 43 and the likely tier from
+16 to 13.
 
 ## 8. Order of work
 

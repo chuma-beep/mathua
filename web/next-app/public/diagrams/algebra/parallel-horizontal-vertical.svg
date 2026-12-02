@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="315" viewBox="0 0 640 315" role="img" aria-labelledby="t d">
+<title id="t">Horizontal and vertical lines</title>
+<desc id="d">Two panels. On the left the horizontal line y equals 3 has slope 0. On the right the vertical line x equals 3 has an undefined slope.</desc>
+<rect x="45.0" y="40.0" width="250.0" height="215.0" fill="none" stroke="#BABABA" stroke-width="1"/>
+<path d="M55.0 150.0 L285.0 150.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M170.0 50.0 L170.0 245.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M55.0 100.0 L285.0 100.0" stroke="#333333" stroke-width="2" fill="none"/>
+<text x="262.0" y="92.0" fill="#333333" font-size="12" text-anchor="middle">y = 3</text>
+<text x="170.0" y="278.0" fill="#636363" font-size="11" text-anchor="middle">(a) horizontal</text>
+<text x="170.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">slope 0</text>
+<rect x="345.0" y="40.0" width="250.0" height="215.0" fill="none" stroke="#BABABA" stroke-width="1"/>
+<path d="M355.0 150.0 L585.0 150.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M470.0 50.0 L470.0 245.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M520.0 50.0 L520.0 245.0" stroke="#333333" stroke-width="2" fill="none"/>
+<text x="514.0" y="66.0" fill="#333333" font-size="12" text-anchor="end">x = 3</text>
+<text x="470.0" y="278.0" fill="#636363" font-size="11" text-anchor="middle">(b) vertical</text>
+<text x="470.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">slope undefined</text>
+</svg>

@@ -82,13 +82,11 @@ Plotting Points
 
 Let $x$ represent the price of a new 60-inch television at Target on Black Friday (which was $$\$650$$), and let $y$ be the number of hours you will watch something on this TV over its lifetime. What is the relationship between $x$ and $y$?
 
-Well, there is no getting around the fact that $x=650$. As for $y$, without any extra information about your viewing habits, it could theoretically be as low as 0 or it could be anything larger than that. If we graph this scenario, we have to graph the equation $x=650$ which we now know to give a vertical line, and we get  the figure .
+Well, there is no getting around the fact that $x=650$. As for $y$, without any extra information about your viewing habits, it could theoretically be as low as 0 or it could be anything larger than that. If we graph this scenario, we have to graph the equation $x=650$ which we now know to give a vertical line, and we get a vertical line.
 
-*&#xA;&#x20;         New TV: hours watched versus purchase price; negative $y$-values omitted since they
-&#x20;         make no sense in context
-&#x20;      &#x20;*
+![A vertical line at x = 650 on a graph of hours watched against the purchase price.](/diagrams/algebra/parallel-tv-vertical.svg)
 
-*Summary of Horizontal and Vertical Line Equations*
+![Two panels comparing a horizontal line with slope 0 and a vertical line with undefined slope.](/diagrams/algebra/parallel-horizontal-vertical.svg)
 
 ## Parallel Lines
 
@@ -96,9 +94,9 @@ What makes two lines parallel?
 
 **Example**
 
-Two trees were planted in the same year, and their growth over time is modeled by the two lines in  the figure . Use linear equations to model each tree's growth, and interpret their meanings in this context.
+Two trees were planted in the same year, and their growth over time is modeled by the two lines below. Use linear equations to model each tree's growth, and interpret their meanings in this context.
 
-*Two Trees' Growth Chart*
+![Two parallel lines showing Tree 1 starting at 2 feet and Tree 2 at 5 feet, each rising 2 feet every 3 years.](/diagrams/algebra/parallel-two-trees.svg)
 
 We can see Tree 1's equation is $y=\frac{2}{3}x+2$, and Tree 2's equation is $y=\frac{2}{3}x+5$. Both trees have been growing at the same rate, $\frac{2}{3}$ feet per year, or 2 feet every 3 years. The two lines have the same slope $\frac{2}{3}$. No matter which line we look at, moving rightward 3 units causes us to move upward 2 units, and so the two lines will never meet. They are parallel.
 
@@ -112,11 +110,11 @@ For any two non-vertical lines, they are parallel if and only if they have the s
 
 ## Perpendicular Lines
 
-The slopes of two perpendicular lines have a special relationship too.  the figure  walks you through an explanation of this relationship.
+The slopes of two perpendicular lines have a special relationship too. The figure below walks you through the relationship.
 
-*The relationship between slopes of perpendicular lines*
+![The lines y = 2x and y = -x/2 crossing at a right angle, with slope triangles.](/diagrams/algebra/parallel-perpendicular.svg)
 
-When the first line in  the figure  has slope $m$, the second has slope
+When the first line below has slope $m$, the second has slope
 
 $$
  \frac{\Delta y}{\Delta x}=\frac{-1}{m}=-\frac{1}{m} 

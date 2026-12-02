@@ -8,27 +8,6 @@
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
-      "lesson": "teaching/alg.linear.parallel_perp.md",
-      "line": 91,
-      "text": "Summary of Horizontal and Vertical Line Equations",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.linear.parallel_perp.md",
-      "line": 101,
-      "text": "Two Trees' Growth Chart",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.linear.parallel_perp.md",
-      "line": 117,
-      "text": "The relationship between slopes of perpendicular lines",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/alg.linear.standard_form.md",
       "line": 211,
       "text": "Graphing $2x-3y=0 $ with Slope Triangles",
@@ -524,8 +503,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 472,
-    "shipped": 800,
+    "referenced": 476,
+    "shipped": 804,
     "unreferenced_content": 308,
     "candidates": [
       {
@@ -4542,15 +4521,6 @@
         ]
       },
       {
-        "lesson": "teaching/alg.linear.parallel_perp.md",
-        "figures_referenced": false,
-        "exact_stem_match": [],
-        "topic_word_match": [
-          "/diagrams/algebrica/linear-equations-1.svg",
-          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
-        ]
-      },
-      {
         "lesson": "teaching/alg.linear.point_slope.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -7375,6 +7345,15 @@
       },
       {
         "lesson": "algebrica/vectors-and-matrices/linear-combinations.md",
+        "figures_referenced": true,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/linear-equations-1.svg",
+          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
+        ]
+      },
+      {
+        "lesson": "teaching/alg.linear.parallel_perp.md",
         "figures_referenced": true,
         "exact_stem_match": [],
         "topic_word_match": [
