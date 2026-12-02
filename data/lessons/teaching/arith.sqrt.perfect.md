@@ -14,7 +14,7 @@ The *absolute value* of a number is the distance between that number and 0 on a 
 
 Let's look at $\abs{2}$ and $\abs{-2}$, the absolute value of 2 and the absolute value of $-2$.
 
-*$\abs{2}$ and $\abs{-2}$*
+![A number line from minus 3 to 3. The points minus 2 and 2 are each two units from 0.](/diagrams/algebra/absolute-value-distance.svg)
 
 Since the distance between 2 and 0 on the number line is 2 units, the absolute value of 2 is 2. We write $\abs{2}=2$.
 

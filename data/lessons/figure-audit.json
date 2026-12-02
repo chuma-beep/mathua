@@ -1,13 +1,6 @@
 {
   "orphan_caption_candidates": [
     {
-      "lesson": "teaching/alg.ineq.compound.md",
-      "line": 7,
-      "text": "Possible SAT Scores",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/alg.linear.standard_form.md",
       "line": 211,
       "text": "Graphing $2x-3y=0 $ with Slope Triangles",
@@ -18,13 +11,6 @@
       "lesson": "teaching/alg.systems.word.md",
       "line": 45,
       "text": "Amount in Savings Account",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/arith.sqrt.perfect.md",
-      "line": 17,
-      "text": "$\\abs{2}$ and $\\abs{-2}$",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
@@ -274,13 +260,6 @@
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
-      "lesson": "teaching/prealg.ineq.one_step.md",
-      "line": 57,
-      "text": "When two numbers are multiplied by a negative number, their relationship changes",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/trig.period.md",
       "line": 12,
       "text": "Figure 1 Light can be separated into colors because of its wavelike properties. (credit: \"wonderferret\"/ Flickr)",
@@ -495,8 +474,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 476,
-    "shipped": 804,
+    "referenced": 479,
+    "shipped": 807,
     "unreferenced_content": 308,
     "candidates": [
       {
@@ -4689,15 +4668,6 @@
         ]
       },
       {
-        "lesson": "teaching/arith.sqrt.perfect.md",
-        "figures_referenced": false,
-        "exact_stem_match": [],
-        "topic_word_match": [
-          "/diagrams/arithmetic/sqrt-perfect.svg",
-          "/diagrams/arithmetic/sqrt-simplify.svg"
-        ]
-      },
-      {
         "lesson": "teaching/calc.integral.beta.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -7565,6 +7535,15 @@
           "/diagrams/arithmetic/round-hundreds.svg",
           "/diagrams/arithmetic/round-tens.svg",
           "/diagrams/arithmetic/round-thousands.svg"
+        ]
+      },
+      {
+        "lesson": "teaching/arith.sqrt.perfect.md",
+        "figures_referenced": true,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/sqrt-perfect.svg",
+          "/diagrams/arithmetic/sqrt-simplify.svg"
         ]
       },
       {

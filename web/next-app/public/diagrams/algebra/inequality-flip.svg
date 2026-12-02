@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-labelledby="t d">
+  <title id="t">Multiplying an inequality by a negative number</title>
+  <desc id="d">Two number lines. Above, 2 is less than 4. Below, after multiplying by minus 1, minus 2 is greater than minus 4.</desc>
+<path d="M60 90 L500 90" stroke="#333333" stroke-width="1.5"/>
+  <path d="M490 85 L500 90 L490 95" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M120.0 85 L120.0 95" stroke="#BABABA" stroke-width="1"/>
+  <text x="120.0" y="112" fill="#636363" font-size="12" text-anchor="middle">-4</text>
+  <path d="M200.0 85 L200.0 95" stroke="#BABABA" stroke-width="1"/>
+  <text x="200.0" y="112" fill="#636363" font-size="12" text-anchor="middle">-2</text>
+  <path d="M280.0 85 L280.0 95" stroke="#BABABA" stroke-width="1"/>
+  <text x="280.0" y="112" fill="#636363" font-size="12" text-anchor="middle">0</text>
+  <path d="M360.0 85 L360.0 95" stroke="#BABABA" stroke-width="1"/>
+  <text x="360.0" y="112" fill="#636363" font-size="12" text-anchor="middle">2</text>
+  <path d="M440.0 85 L440.0 95" stroke="#BABABA" stroke-width="1"/>
+  <text x="440.0" y="112" fill="#636363" font-size="12" text-anchor="middle">4</text>
+  <circle cx="360.0" cy="90" r="4" fill="#333333"/>
+  <circle cx="440.0" cy="90" r="4" fill="#333333"/>
+  <text x="400.0" y="52" fill="#636363" font-size="13" text-anchor="middle">2 &lt; 4</text>
+  <text x="280.0" y="158" fill="#636363" font-size="12" text-anchor="middle">multiply both sides by -1</text>
+  <path d="M280.0 168 L280.0 188" stroke="#636363" stroke-width="1"/>
+  <path d="M275.0 182 L280.0 188 L285.0 182" fill="none" stroke="#636363" stroke-width="1"/>
+  <path d="M60 210 L500 210" stroke="#333333" stroke-width="1.5"/>
+  <path d="M490 205 L500 210 L490 215" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M120.0 205 L120.0 215" stroke="#BABABA" stroke-width="1"/>
+  <text x="120.0" y="232" fill="#636363" font-size="12" text-anchor="middle">-4</text>
+  <path d="M200.0 205 L200.0 215" stroke="#BABABA" stroke-width="1"/>
+  <text x="200.0" y="232" fill="#636363" font-size="12" text-anchor="middle">-2</text>
+  <path d="M280.0 205 L280.0 215" stroke="#BABABA" stroke-width="1"/>
+  <text x="280.0" y="232" fill="#636363" font-size="12" text-anchor="middle">0</text>
+  <path d="M360.0 205 L360.0 215" stroke="#BABABA" stroke-width="1"/>
+  <text x="360.0" y="232" fill="#636363" font-size="12" text-anchor="middle">2</text>
+  <path d="M440.0 205 L440.0 215" stroke="#BABABA" stroke-width="1"/>
+  <text x="440.0" y="232" fill="#636363" font-size="12" text-anchor="middle">4</text>
+  <circle cx="120.0" cy="210" r="4" fill="#333333"/>
+  <circle cx="200.0" cy="210" r="4" fill="#333333"/>
+  <text x="160.0" y="274" fill="#636363" font-size="13" text-anchor="middle">-2 &gt; -4</text></svg>

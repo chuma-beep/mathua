@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" viewBox="0 0 620 210" role="img" aria-labelledby="t d">
+  <title id="t">Absolute value as distance on a number line</title>
+  <desc id="d">A number line from minus 3 to 3. The points minus 2 and 2 are both two units from 0.</desc>
+<path d="M60 130 L560 130" stroke="#333333" stroke-width="1.5"/>
+  <path d="M550 125 L560 130 L550 135" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M101.7 125 L101.7 135" stroke="#BABABA" stroke-width="1"/>
+  <text x="101.7" y="152" fill="#636363" font-size="12" text-anchor="middle">-3</text>
+  <path d="M171.1 125 L171.1 135" stroke="#BABABA" stroke-width="1"/>
+  <text x="171.1" y="152" fill="#636363" font-size="12" text-anchor="middle">-2</text>
+  <path d="M240.6 125 L240.6 135" stroke="#BABABA" stroke-width="1"/>
+  <text x="240.6" y="152" fill="#636363" font-size="12" text-anchor="middle">-1</text>
+  <path d="M310.0 125 L310.0 135" stroke="#BABABA" stroke-width="1"/>
+  <text x="310.0" y="152" fill="#636363" font-size="12" text-anchor="middle">0</text>
+  <path d="M379.4 125 L379.4 135" stroke="#BABABA" stroke-width="1"/>
+  <text x="379.4" y="152" fill="#636363" font-size="12" text-anchor="middle">1</text>
+  <path d="M448.9 125 L448.9 135" stroke="#BABABA" stroke-width="1"/>
+  <text x="448.9" y="152" fill="#636363" font-size="12" text-anchor="middle">2</text>
+  <path d="M518.3 125 L518.3 135" stroke="#BABABA" stroke-width="1"/>
+  <text x="518.3" y="152" fill="#636363" font-size="12" text-anchor="middle">3</text>
+  <circle cx="171.1" cy="130" r="4" fill="#333333"/>
+  <circle cx="448.9" cy="130" r="4" fill="#333333"/>
+  <circle cx="310.0" cy="130" r="4" fill="#333333"/>
+  <path d="M171.1 112 L310.0 112" stroke="#636363" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M171.1 108 L171.1 116 M310.0 108 L310.0 116" stroke="#636363" stroke-width="1"/>
+  <text x="240.6" y="104" fill="#636363" font-size="11" text-anchor="middle">2 units</text>
+  <path d="M448.9 112 L310.0 112" stroke="#636363" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M448.9 108 L448.9 116 M310.0 108 L310.0 116" stroke="#636363" stroke-width="1"/>
+  <text x="379.4" y="104" fill="#636363" font-size="11" text-anchor="middle">2 units</text></svg>

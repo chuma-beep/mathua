@@ -52,9 +52,9 @@ It worked! The number $-3$ is a solution, and both $-2$ and 0 are *not*. This is
 
 ## Negation
 
-Something interesting happens when we multiply or divide by a *negative* number on each side of an inequality: the direction reverses! To understand why, consider  the figure , where the numbers 2 and 4 are each multiplied by $-1$.
+Something interesting happens when we multiply or divide by a *negative* number on each side of an inequality: the direction reverses! To understand why, consider the number lines below, where the numbers 2 and 4 are each multiplied by $-1$.
 
-*When two numbers are multiplied by a negative number, their relationship changes*
+![Two number lines. Above, 2 is less than 4. Below, after multiplying by minus 1, minus 2 is greater than minus 4.](/diagrams/algebra/inequality-flip.svg)
 
 Starting with $2\lt4$, if we multipled each sides by $-1$ and left the inequality sign alone, we would get the *false* inequality $-2\reject{\lt}-4$. We should change the direction so we have the *true* inequality $-2\gt-4$.
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="200" viewBox="0 0 660 200" role="img" aria-labelledby="t d">
+  <title id="t">Possible SAT scores on a number line</title>
+  <desc id="d">A number line from 400 to 1600, shaded between closed endpoints at 400 and 1600.</desc>
+<path d="M50 120 L610 120" stroke="#333333" stroke-width="1.5"/>
+  <path d="M600 115 L610 120 L600 125" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M106.0 115 L106.0 125" stroke="#BABABA" stroke-width="1"/>
+  <text x="106.0" y="142" fill="#636363" font-size="12" text-anchor="middle">400</text>
+  <path d="M255.3 115 L255.3 125" stroke="#BABABA" stroke-width="1"/>
+  <text x="255.3" y="142" fill="#636363" font-size="12" text-anchor="middle">800</text>
+  <path d="M404.7 115 L404.7 125" stroke="#BABABA" stroke-width="1"/>
+  <text x="404.7" y="142" fill="#636363" font-size="12" text-anchor="middle">1200</text>
+  <path d="M554.0 115 L554.0 125" stroke="#BABABA" stroke-width="1"/>
+  <text x="554.0" y="142" fill="#636363" font-size="12" text-anchor="middle">1600</text>
+  <path d="M106.0 120 L554.0 120" stroke="#333333" stroke-width="4"/>
+  <circle cx="106.0" cy="120" r="4" fill="#333333"/>
+  <circle cx="554.0" cy="120" r="4" fill="#333333"/>
+  <text x="330.0" y="88" fill="#636363" font-size="13" text-anchor="middle">400 &#8804; score &#8804; 1600</text>
+  <text x="330.0" y="174" fill="#636363" font-size="12" text-anchor="middle">every possible SAT score</text></svg>

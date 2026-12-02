@@ -4,7 +4,7 @@
 
 On the newest version of the SAT (an exam that often qualifies students for colleges) the minimum score that you can earn is 400 and the maximum score that you can earn is 1600. This means that only numbers between 400 and 1600, including these endpoints, are possible scores. To plot all of these values on a number line would look something like:
 
-*Possible SAT Scores*
+![A number line from 400 to 1600 with closed endpoints and the interval shaded.](/diagrams/algebra/sat-score-interval.svg)
 
 Going back to the original statement, "the minimum score that you can earn is 400 and the maximum score that you can earn is 1600," this really says two things. First, it says that $(\text{a SAT score})\geq400$, and second, that $(\text{a SAT score})\le1600$. When we combine two inequalities like this into a single problem, it becomes a *compound inequality*.
 
