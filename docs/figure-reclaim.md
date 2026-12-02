@@ -8,8 +8,8 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-74 paragraphs across 36 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
-and 51 `likely`. Every one sits
+68 paragraphs across 35 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+and 38 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
 drops the image, so that it needed no judgement, held 49 rows again, every one of them restored by
@@ -1420,6 +1420,14 @@ the monomial rectangle for `2x(3x+4)`, the four cells of `(x+2)(x+3)` tagged F, 
 empty and filled grids for that product, the same pair for `(2x-3y)(4x-5y)`, and the two by three
 grid for `(x+5)(x^2-4x+6)`. They are `generic-rectangle-*.svg` under
 `public/diagrams/algebra/`. The likely tier moves from 51 to 44 and the orphan total from 81 to 74.
+
+**The two-variable inequality graphs, 2026-12-02.** Six plots landed in `alg.ineq.two_var`: the
+absolute-value graph `y=|(2/3)x+1|` meeting `y=3` at `(-6,3)` and `(3,3)`, the shallower
+`y=|(1/3)x+2|` meeting it at `(-15,3)` and `(3,3)`, the parabola `42(x-2)^2-60` crossing
+`21x-39` at `(1,-18)` and `(3.5,34.5)`, the two shaded region graphs for the inequality and its
+reverse, and Phuong's climb model `2.1-0.3077|x-3.25|` with `y=1.1`. They are `ineq-*.svg`
+under `public/diagrams/algebra/`. The likely tier moves from 44 to 38 and the orphan total from
+74 to 68.
 
 ## 8. Order of work
 

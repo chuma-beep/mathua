@@ -50,48 +50,6 @@
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
-      "lesson": "teaching/alg.ineq.two_var.md",
-      "line": 42,
-      "text": "$y=\\abs{\\frac{2}{3}x+1}$ and $y=3$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.ineq.two_var.md",
-      "line": 62,
-      "text": "$y=\\abs{\\frac{1}{3}x+2}$ and $y=3$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.ineq.two_var.md",
-      "line": 75,
-      "text": "Points of intersection for $y=42(x-2)^2-60$ and $y=21x-39$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.ineq.two_var.md",
-      "line": 81,
-      "text": "Where $42(x-2)^2-60\\ge21x-39$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.ineq.two_var.md",
-      "line": 86,
-      "text": "Where $42(x-2)^2-60\\lt21x-39$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.ineq.two_var.md",
-      "line": 121,
-      "text": "$y=f(x)$ and $y=1.1$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/alg.linear.parallel_perp.md",
       "line": 91,
       "text": "Summary of Horizontal and Vertical Line Equations",
@@ -720,8 +678,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 456,
-    "shipped": 784,
+    "referenced": 462,
+    "shipped": 790,
     "unreferenced_content": 308,
     "candidates": [
       {

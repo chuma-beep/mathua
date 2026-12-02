@@ -39,7 +39,7 @@ To solve the inequality $\abs{\frac{2}{3}x+1} \lt 3$, we will start by making a 
 
 The portion of the graph of $y=\abs{\frac{2}{3}x+1}$ that is below $y=3$ is highlighted and the $x$-values of that highlighted region are trapped between $-6$ and 3: $-6 \lt x \lt 3$. That means that the solution set is $(-6,3)$. Note that we shouldn't include the endpoints of the interval because at those values, the two graphs are *equal* whereas the original inequality was only *less than* and not equal.
 
-*$y=\abs{\frac{2}{3}x+1}$ and $y=3$*
+![The V-shaped graph of y equals the absolute value of two thirds x plus one, crossed by y equals 3 at x equals minus 6 and x equals 3.](/diagrams/algebra/ineq-abs-two-thirds.svg)
 
 The last examples had absolute value expressions being *less than* some value. We now need to investigate what happens when we have an absolute value expression that is *greater than* a value.
 
@@ -59,7 +59,7 @@ To solve the inequality $\abs{\frac{1}{3}x+2} \ge 6$, we will start by making a 
 
 The portion of the graph of $y=\abs{\frac{1}{3}x+2}$ that is above $y=6$ is highlighted and the $x$-values of that highlighted region are those below (or equal to) $-24$ and those above (or equal to) 12: $x \le -24 \text{ or } x \ge 12$. That means that the solution set is $(-\infty,-24]\cup[12,\infty)$.
 
-*$y=\abs{\frac{1}{3}x+2}$ and $y=3$*
+![The V-shaped graph of y equals the absolute value of one third x plus two, crossed by y equals 3 at x equals minus 15 and x equals 3.](/diagrams/algebra/ineq-abs-one-third.svg)
 
 Solving inequalities with quadratic expressions graphically is very similar to solving absolute value inequalities graphically.
 
@@ -72,18 +72,18 @@ Graphically solve the following quadratic inequalities.
 
 For both parts of this example, we start by graphing the equations $y=42(x-2)^2-60$ and $y=21x-39$ using graphing technology, and determining the points of intersection.
 
-*Points of intersection for $y=42(x-2)^2-60$ and $y=21x-39$*
+![The parabola y equals 42 times x minus 2 squared minus 60 and the line y equals 21x minus 39, meeting at (1, -18) and (3.5, 34.5).](/diagrams/algebra/ineq-parabola-line-intersections.svg)
 
 1. To solve $42(x-2)^2-60 \ge 21x-39$, we need to determine where the $y$-values of the parabola are higher than (or equal to) those of the line. This region is highlighted in  Figure .
 
    We can see that $42(x-2)^2-60 \ge 21x-39$ for all values of $x$ where $x\le 1$ or $x\ge 3.5$. We can write this solution set in  interval notation  as $(-\infty,1]\cup[3.5,\infty)$ or in  set-builder notation  as $\{x\mid x\le 1 \text{ or } x\ge 3.5\}$.
 
-   *Where $42(x-2)^2-60\ge21x-39$*
+   ![The parabola and line shaded where the parabola lies above the line, to the left of x equals 1 and to the right of x equals 3.5.](/diagrams/algebra/ineq-parabola-above-line.svg)
 2. To now solve $42(x-2)^2-60 \lt 21x-39$, we will need to determine where the $y$-values of the parabola are *less* than those of the line. This region is highlighted in  Figure .
 
    So the solutions to this inequality include all values of $x$ for which $1\lt x \lt 3.5$. We can write this solution set in  interval notation  as $(1,3.5)$ or in  set-builder notation  as $\{x \mid 1 \lt x \lt 3.5\}$.
 
-   *Where $42(x-2)^2-60\lt21x-39$*
+   ![The parabola and line shaded where the line lies above the parabola, between x equals 1 and x equals 3.5.](/diagrams/algebra/ineq-line-above-parabola.svg)
 
 ## Solving Compound Inequalities Graphically
 
@@ -118,7 +118,7 @@ Phuong is taking the standard climbing route on Mount Hood from Timberline Lodge
 
    Next, we should note that we are looking for the $x$-values of the intersections. These solutions are 0 and 6.5. According to the model, Phuong will be at 1.1 miles of elevation after walking about 0 miles as well as about 6.5 miles along the trail. This implies that Timberline Lodge is at 1.1 miles of elevation. In addition, it implies that the entire hike is 6.5 miles round trip, ending at Timberline Lodge again.
 
-   *$y=f(x)$ and $y=1.1$*
+   ![The graph of f of x equals 2.1 minus 0.3077 times the absolute value of x minus 3.25, peaking at (3.25, 2.1) and meeting y equals 1.1 at x equals 0 and x equals 6.5.](/diagrams/algebra/ineq-climb-model.svg)
 2) The inequality we are looking for will describe when the altitude is below 1.5 miles, but also above 1.1 miles based on the reality of the situation (since the model only works above Timberline lodge at 1.1 miles of altitude). Since $f(x)$ is the altitude, the inequality we need is $1.1\le f(x)\lt 1.5$, which becomes $1.1\le2.1-0.3077\cdot\abs{x-3.25}\lt 1.5$.
 
    Let's examine the graph again to solve this inequality: We are looking for places on the graph where the $y$-value is above 1.1, but also where the graph is below 1.5. To find this, we will draw in lines at both of those $y$-values and find intersections with $f$.
