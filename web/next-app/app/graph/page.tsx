@@ -12,7 +12,7 @@ import Footer from '../../components/Footer'
 import GoalPicker from '../../components/GoalPicker'
 import { concepts as conceptsData } from '../../lib/conceptData'
 import { getScores, getGraph, getProgress, getWeaknesses, getGoal as fetchGoal, setGoal as saveGoal, clearGoal as deleteGoal, healthCheck, type ConceptProgress, type GraphRes, type Scores } from '../../lib/api'
-import { getUserInfo } from '../../lib/auth'
+import { ensureGuestId } from '../../lib/auth'
 import { useAuthState } from '../../hooks/useAuthState'
 import { deriveStatuses } from '../../lib/graphStatus'
 import { DOMAIN_ORDER, domainLabel } from '../../lib/graphDomains'
@@ -129,7 +129,16 @@ function GraphContent() {
     replace(qs ? `/graph?${qs}` : '/graph', { scroll: false })
   }, [replace, searchParams])
   const [selectedId, setSelectedId] = useState<string | null>(conceptParam)
-  const { loggedIn } = useAuthState()
+  const { loggedIn, user } = useAuthState()
+  // The guest token is minted asynchronously and broadcasts auth-changed. The
+  // progress fetch needs one more pass once it exists, or it runs before the
+  // token and sees nothing.
+  const [authTick, setAuthTick] = useState(0)
+  useEffect(() => {
+    const bump = () => setAuthTick(t => t + 1)
+    window.addEventListener('auth-changed', bump)
+    return () => window.removeEventListener('auth-changed', bump)
+  }, [])
 
   const loadGraph = useCallback(() => {
     setGraphError(false)
@@ -185,10 +194,11 @@ function GraphContent() {
 
   useEffect(() => {
     // Guest progress is authorised by the API too (`guest_` ids), so a guest
-    // diagnostic colours the map instead of being silently dropped.
-    const user = getUserInfo()
-    if (!user) return
-    const id = user.student_id
+    // diagnostic colours the map instead of being silently dropped. A guest has
+    // no mathua_user entry: its identity is the local guest id plus the guest
+    // token authedFetch already attaches.
+    const id = user?.student_id ?? ensureGuestId()
+    if (!id) return
     dedupeInFlight(`scores:${id}`, () => getScores(id)).then(setScores).catch(() => console.error('getScores failed'))
     dedupeInFlight(`progress:${id}`, () => getProgress(id)).then(setRawProgress).catch(() => console.error('getProgress failed'))
     dedupeInFlight('weaknesses', getWeaknesses).then(w => {
@@ -198,7 +208,7 @@ function GraphContent() {
       }
       setWeakByDomain(byDomain)
     }).catch(() => console.error('getWeaknesses failed'))
-  }, [loggedIn])
+  }, [loggedIn, user?.student_id, authTick])
 
   useEffect(() => {
     setSelectedId(conceptParam)
@@ -352,7 +362,10 @@ function GraphContent() {
   // The ALL filter used to mount all 3030 nodes and 5612 edges at once. Fit to a
   // 12,270 x 8,820 px layout that is a wall of unreadable labels, so the page now
   // opens on a domain overview and mounts the flow only for a domain, goal or focus.
-  const showDomainOverview = !activeDomain && !focusId && !goalId && !goalPathOnly
+  // goalPathOnly only decides how much of a goal is mounted. It must not keep
+  // the overview alive: with no goal it is the initial true value, and including
+  // it here hid the overview and mounted the whole 3030-node map instead.
+  const showDomainOverview = !activeDomain && !focusId && !goalId
   const domainCards = useMemo(() => domains.map(d => {
     let total = 0
     let learned = 0
@@ -513,7 +526,7 @@ function GraphContent() {
         </button>
         {!goalId && (
           <p className="max-w-[420px] px-2 text-center text-[11px] text-mathua-secondary">
-            Pick any concept to set a goal. The full graph stays visible.
+            Pick any concept to set a goal. The map trims to its prerequisite path.
           </p>
         )}
       </div>

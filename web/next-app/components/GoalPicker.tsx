@@ -68,7 +68,7 @@ export default function GoalPicker({ concepts, currentGoalId, onSelect, onClose 
           <div className="min-w-0">
             <h2 className="text-sm text-mathua-primary">Choose a goal</h2>
             <p className="mt-1 text-[11px] text-mathua-secondary">
-              Choose a goal to highlight its path. The full graph stays visible.
+              Choose a goal to highlight its path. The map trims to its prerequisite path.
             </p>
           </div>
           <button
