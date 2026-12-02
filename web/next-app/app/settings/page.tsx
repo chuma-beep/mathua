@@ -11,7 +11,7 @@ import DailyGoalControl from '../../components/DailyGoalControl'
 import PlanEditor from '../../components/PlanEditor'
 import { Input } from '@/components/ui/input'
 import Footer from '../../components/Footer'
-import { getSettings, getScores, updateSettings, updateProfileName, changePassword, uploadAvatar, deleteAvatar, avatarImageUrl, getIdentities, deleteIdentity, createLinkToken, requestEmailVerification, startOAuthLogin, getConfig, OAUTH_LABELS, type OAuthProvider, enableShare, disableShare, type UserSettings, getNotificationPreferences, updateNotificationPreferences, listPushDevices, revokePushDevice, type NotificationPreferences, type NotificationDevice } from '../../lib/api'
+import { getSettings, getScores, updateSettings, updateProfileName, changePassword, uploadAvatar, deleteAvatar, avatarImageUrl, getIdentities, deleteIdentity, createLinkToken, requestEmailVerification, startOAuthLogin, getConfig, OAUTH_LABELS, type OAuthProvider, enableShare, disableShare, type UserSettings, getNotificationPreferences, updateNotificationPreferences, listPushDevices, revokePushDevice, type NotificationPreferences, type NotificationDevice, getBillingStatus, type BillingStatus } from '../../lib/api'
 import { browserPushSupported, subscribeBrowserPush, unsubscribeBrowserPush } from '../../lib/push'
 import { isLoggedIn, getUserInfo, setUserInfo } from '../../lib/auth'
 import { DICEBEAR_STYLES, dicebearUrl, randomDicebear, type DicebearPick } from '../../lib/dicebear'
@@ -66,6 +66,23 @@ function toggleStudyDay(days: string, day: string): string {
   return STUDY_DAYS.map(d => d.value).filter(d => current.has(d)).join(',')
 }
 
+function billingDate(value?: string): string {
+  if (!value) return ''
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  return date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+// The API reports "unknown" for a learner with no subscription record, which is
+// the normal state of a free account rather than a fault. Naming it for what it
+// is avoids showing a free learner a word that reads like a data problem.
+function billingStatusLabel(billing: BillingStatus): string {
+  if (!billing.status || billing.status === 'unknown') {
+    return billing.plan === 'premium' ? 'active' : 'No subscription'
+  }
+  return billing.status.replace(/_/g, ' ')
+}
+
 export default function SettingsPage() {
   const { push } = useRouter()
   const [settings, setSettings] = useState<UserSettings>({})
@@ -106,6 +123,7 @@ export default function SettingsPage() {
   const [pushSupported, setPushSupported] = useState<boolean | null>(null)
   const [pushDevices, setPushDevices] = useState<NotificationDevice[]>([])
   const [revokingDevice, setRevokingDevice] = useState('')
+  const [billing, setBilling] = useState<BillingStatus | null>(null)
 
   useEffect(() => {
     if (!isLoggedIn()) {
@@ -121,6 +139,10 @@ export default function SettingsPage() {
       setLoading(false)
     })
     getIdentities().then(setIdentities).catch(() => {})
+    // Billing is a read. A learner with no subscription, or a deployment with
+    // no provider configured, gets a plain Free answer, and a failure here must
+    // not stop the rest of the settings page from loading.
+    getBillingStatus().then(setBilling).catch(() => {})
     const info = getUserInfo()
     if (info?.student_id) {
       getScores(info.student_id).then(s => setDailyGoal(s.daily_xp_goal)).catch(() => {})
@@ -621,6 +643,53 @@ export default function SettingsPage() {
                     </button>
                   )}
                 </div>
+              </div>
+
+              <div id="subscription" className="border-t border-mathua-border pt-6 min-w-0 scroll-mt-24">
+                <span className="font-mono text-sm text-mathua-primary">Plan and billing</span>
+                <p className="text-mathua-muted text-xs mt-1">
+                  The server decides your plan from Mathua&apos;s own records. This section only reads it.
+                </p>
+                {billing === null ? (
+                  <p className="mt-3 font-mono text-[11px] text-mathua-muted">Reading your plan.</p>
+                ) : (
+                  <>
+                    <dl className="mt-3 grid gap-2 font-mono text-[11px] sm:grid-cols-2">
+                      <div>
+                        <dt className="uppercase tracking-wide text-mathua-muted">Plan</dt>
+                        <dd className="mt-1 text-mathua-primary">
+                          {billing.plan === 'premium' ? 'Mathua Plus' : 'Free'}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="uppercase tracking-wide text-mathua-muted">Status</dt>
+                        <dd className="mt-1 text-mathua-primary">{billingStatusLabel(billing)}</dd>
+                      </div>
+                      {billing.valid_until ? (
+                        <div>
+                          <dt className="uppercase tracking-wide text-mathua-muted">Access until</dt>
+                          <dd className="mt-1 text-mathua-primary">{billingDate(billing.valid_until)}</dd>
+                        </div>
+                      ) : null}
+                      {billing.current_period_end ? (
+                        <div>
+                          <dt className="uppercase tracking-wide text-mathua-muted">Paid through</dt>
+                          <dd className="mt-1 text-mathua-primary">{billingDate(billing.current_period_end)}</dd>
+                        </div>
+                      ) : null}
+                      {billing.cancel_at ? (
+                        <div>
+                          <dt className="uppercase tracking-wide text-mathua-muted">Cancels</dt>
+                          <dd className="mt-1 text-mathua-primary">{billingDate(billing.cancel_at)}</dd>
+                        </div>
+                      ) : null}
+                    </dl>
+                    <p className="mt-3 font-mono text-[11px] leading-5 text-mathua-secondary">{billing.message}</p>
+                  </>
+                )}
+                <Link href="/upgrade" className="mt-3 inline-flex min-h-[44px] items-center font-mono text-xs text-mathua-blue hover:text-mathua-blue-hover">
+                  {billing?.plan === 'premium' ? 'See what Plus includes' : 'Compare Free and Plus'}
+                </Link>
               </div>
 
               <div id="notifications" className="border-t border-mathua-border pt-6 min-w-0 scroll-mt-24">

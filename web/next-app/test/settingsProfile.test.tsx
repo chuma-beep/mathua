@@ -16,6 +16,7 @@ const startOAuthLoginMock = vi.fn()
 const getNotificationPreferencesMock = vi.fn()
 const updateNotificationPreferencesMock = vi.fn()
 const listPushDevicesMock = vi.fn()
+const getBillingStatusMock = vi.fn()
 
 let mockUser: { student_id: string; name: string; username: string } | null = {
   student_id: 's1',
@@ -40,6 +41,7 @@ vi.mock('../lib/api', () => ({
   updateProfileName: (...a: unknown[]) => updateProfileNameMock(...a),
   changePassword: (...a: unknown[]) => changePasswordMock(...a),
   getIdentities: (...a: unknown[]) => getIdentitiesMock(...a),
+  getBillingStatus: (...a: unknown[]) => getBillingStatusMock(...a),
   deleteIdentity: (...a: unknown[]) => deleteIdentityMock(...a),
   createLinkToken: (...a: unknown[]) => createLinkTokenMock(...a),
   requestEmailVerification: (...a: unknown[]) => requestEmailVerificationMock(...a),
@@ -111,6 +113,16 @@ describe('Settings Profile section', () => {
     getNotificationPreferencesMock.mockReset().mockResolvedValue(defaultNotificationPrefs)
     updateNotificationPreferencesMock.mockReset().mockImplementation(async (prefs: typeof defaultNotificationPrefs) => prefs)
     listPushDevicesMock.mockReset().mockResolvedValue([])
+    getBillingStatusMock.mockReset().mockResolvedValue({
+      configured: false,
+      checkout_available: false,
+      prices_approved: false,
+      provider: 'manual',
+      plan: 'free',
+      status: 'free',
+      source: 'default',
+      message: 'Billing is not open yet. No payment can be taken from this page.',
+    })
     setUserInfoMock.mockClear()
   })
 
@@ -131,6 +143,33 @@ describe('Settings Profile section', () => {
     })
     render(<SettingsPage />)
     expect(await screen.findByText(/No device is registered for push/)).toBeTruthy()
+  })
+
+  it('reads the plan from the server and offers a comparison', async () => {
+    render(<SettingsPage />)
+    expect(await screen.findByText('Compare Free and Plus')).toBeTruthy()
+    expect(await screen.findByText('Billing is not open yet. No payment can be taken from this page.')).toBeTruthy()
+    expect(screen.getByText('Free')).toBeTruthy()
+  })
+
+  it('shows the paid-through and cancellation dates for an active Plus plan', async () => {
+    getBillingStatusMock.mockResolvedValue({
+      configured: true,
+      checkout_available: false,
+      prices_approved: false,
+      provider: 'paddle',
+      plan: 'premium',
+      status: 'active',
+      source: 'paddle',
+      current_period_end: '2027-01-15T12:00:00Z',
+      cancel_at: '2027-01-01T12:00:00Z',
+      message: 'Mathua Plus is active.',
+    })
+    render(<SettingsPage />)
+    expect(await screen.findByText('Mathua Plus')).toBeTruthy()
+    expect(await screen.findByText(/January 15, 2027/)).toBeTruthy()
+    expect(await screen.findByText(/January 1, 2027/)).toBeTruthy()
+    expect(screen.getByText('See what Plus includes')).toBeTruthy()
   })
 
   it('prefills the display name and saves it', async () => {
