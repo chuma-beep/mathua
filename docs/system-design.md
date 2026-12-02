@@ -668,7 +668,7 @@ machine. Production checkout is not enabled in this tree.
 
 The commercial tables are `entitlements`, `billing_subscriptions`, `billing_events`,
 `contributors` and `contributor_audit`. Course Mapper adds seven owner-scoped tables.
-All are included in the 66-table count.
+All are included in the 74-table count.
 
 ## 13. Production Operations and Backup
 
