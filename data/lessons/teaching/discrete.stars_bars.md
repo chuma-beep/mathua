@@ -28,3 +28,27 @@ Require $x_i\ge1$ and shift down to the nonnegative case:
 3. Each $y$-solution lifts to exactly one $x$-solution by adding 1 back.
 
 So positive solutions to $k$ variables summing to $n$ number $\binom{n-1}{k-1}$.
+
+## Theorem (stars and bars)
+
+The number of solutions in non-negative integers of $x_1+\cdots+x_k=n$ is $\binom{n+k-1}{k-1}$.
+
+## Proof
+
+Represent a solution by a row of $n$ stars and $k-1$ bars, where $x_i$ is the number of stars between bar $i-1$ and bar $i$. Every solution gives one such arrangement and every arrangement gives one solution, so the two sets are in bijection. An arrangement uses $n+k-1$ positions, and choosing the $k-1$ bar positions determines it.
+
+## Worked example
+
+**Step 1.** Count non-negative solutions of $x_1+x_2+x_3=5$.
+
+**Step 2.** Here $n=5$, $k=3$, so the count is $\binom{5+2}{2}=\binom72$.
+
+**Step 3.** $\binom72=21$.
+
+**Answer.** 21 solutions, for instance $(2,0,3)$ and $(5,0,0)$.
+
+**Check.** Counting by the value of $x_3$: $6+5+4+3+2+1=21$.
+
+### Common mistake
+
+Using $\binom{n+k}{k}$, which counts solutions in *positive* integers for a different $n$.

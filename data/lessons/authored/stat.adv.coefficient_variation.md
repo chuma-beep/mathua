@@ -33,3 +33,29 @@ Two samples are compared by forming the ratio of their coefficients of variation
 The comparison is only meaningful when both means are positive and measured on scales that can be rescaled. A coefficient of variation for a temperature in degrees Celsius is not comparable with one for a temperature in kelvin, because the zero point matters. For ratio-scale measurements such as length, mass or money, the comparison is safe.
 
 Reporting the ratio rather than the two coefficients also removes the percent sign and makes the conclusion a single number. A ratio of 1.4 says the first sample is 40 percent more variable than the second, relative to their own means.
+
+## Worked example
+
+Two laboratories report the same standard deviation of 4 mg/L, but one works at a mean concentration of 50 mg/L and the other at 200 mg/L. Which measurement is more precise relative to its own level?
+
+1. For the first laboratory,
+\[
+CV = \frac{4}{50}\times 100\% = 8\%.
+\]
+2. For the second,
+\[
+CV = \frac{4}{200}\times 100\% = 2\%.
+\]
+3. The absolute spread is identical, but the second laboratory varies by only one fiftieth of its level, so it is the more precise of the two.
+
+## Derivation
+
+The coefficient of variation is the standard deviation measured in units of the mean. If every observation is multiplied by a positive constant \(c\), the new mean is \(c\bar{x}\) and the new standard deviation is \(cs\), because deviations scale by \(c\) and so do their squares before the square root is taken. Hence
+\[
+CV(cx) = \frac{cs}{c\bar{x}}\times 100\% = \frac{s}{\bar{x}}\times 100\% = CV(x).
+\]
+The constant cancels, which is exactly why the ratio is unitless. A change of units, from grams to milligrams for instance, leaves it unchanged, while the standard deviation itself changes by the same factor. The ratio is only meaningful when the mean is positive and measured on a ratio scale, since a shift of origin does not cancel: replacing \(x\) by \(x+d\) changes the mean but not the spread.
+
+### Common mistake
+
+A negative mean makes the ratio negative without any change in spread, so the sign of the coefficient says nothing about variability. The measure is also undefined at a mean of zero, where the ratio blows up even though the data may be perfectly well behaved.

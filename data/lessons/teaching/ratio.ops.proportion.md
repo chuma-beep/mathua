@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A proportion is an equation between two ratios, and solving it uses cross multiplication or a scale factor. Proportions model situations where quantities grow together at a constant ratio.
+
 ## 6.5 Solve Proportions and their Applications
 
 ### Learning Objectives
@@ -548,3 +550,21 @@ Translate and solve using proportions: What percent of 72 is $27?$
 ### Try It 6.108
 
 Translate and solve using proportions: What percent of 92 is $23?$
+
+## Worked example
+
+If 4 pens cost 6, how much do 10 pens cost?
+
+**Step 1.** Set the proportion 4/6 = 10/x.
+
+**Step 2.** Cross multiply: 4x = 60.
+
+**Step 3.** x = 15.
+
+**Answer.** 10 pens cost 15.
+
+**Check.** The unit price is 1.5, and 10 × 1.5 = 15.
+
+### Common mistake
+
+The ratios must pair corresponding quantities in the same order. Writing 4/10 = 6/x pairs pens with pens in one ratio and pens with cost in the other, giving 15 as well here by coincidence but failing in general. Align like quantities vertically.

@@ -172,3 +172,32 @@ and for the second:
 \]
 
 Both results are zero, confirming that \(\mathbf{u} \times \mathbf{v}\) is perpendicular to both factors.
+
+## Theorem (a vector and its magnitude)
+
+A vector $\mathbf v=(x,y)$ in the plane has magnitude $|\mathbf v|=\sqrt{x^2+y^2}$, and $|\mathbf v|=0$ exactly when $\mathbf v=\mathbf 0$.
+
+## Proof
+
+Place the tail of $\mathbf v$ at the origin. The displacement of $x$ along the first axis and $y$ along the second is the leg pair of a right triangle with hypotenuse $|\mathbf v|$, so Pythagoras gives $|\mathbf v|^2=x^2+y^2$. Since a sum of squares is a sum of non-negative terms, it vanishes only when $x=y=0$.
+
+## Worked example
+
+Take $\mathbf v=(3,-4)$.
+
+**Step 1.** Square each component: $3^2=9$ and $(-4)^2=16$.
+
+**Step 2.** Add and take the square root: $|\mathbf v|=\sqrt{9+16}=\sqrt{25}=5$.
+
+**Answer.** $|\mathbf v|=5$.
+
+**Check.** The triangle with legs $3$ and $4$ is the $3$-$4$-$5$ triangle, closed exactly when the hypotenuse is $5$.
+
+### Common mistake
+
+Adding the components, $3+(-4)=-1$, is not a length. The magnitude adds squares, not entries.
+
+## Theorem (the dot product measures an angle)
+
+For nonzero $\mathbf u,\mathbf v$ with angle $\theta$ between them,
+$$\mathbf u\cdot\mathbf v=|\mathbf u||\mathbf v|\cos\theta .$$

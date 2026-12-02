@@ -160,3 +160,25 @@ What does it mean for a rate of change to be positive versus negative?
 
 ##
 
+## Worked example
+
+Two samples have the same range:
+\[
+A: 0,\ 48,\ 49,\ 50,\ 52,\ 100
+\qquad
+B: 0,\ 10,\ 25,\ 75,\ 90,\ 100.
+\]
+Compute the range and the standard deviation of each and explain what the range fails to detect.
+
+1. Both ranges are \(100-0=100\).
+2. For \(A\) the mean is 49.83 and the deviations are about \(-49.83,-1.83,-0.83,0.17,2.17,50.17\), whose squares sum to roughly 5010, giving a variance near 835 and a standard deviation near 28.9.
+3. For \(B\) the mean is 50 and the deviations are \(-50,-40,-25,25,40,50\), whose squares sum to 9450, giving a variance near 1575 and a standard deviation near 39.7.
+4. The range is identical, but \(B\) is much more spread out because its values sit near the extremes instead of near the middle.
+
+## Derivation
+
+The range depends only on the two extreme order statistics. For \(n\) independent observations from a uniform distribution on \([a,b]\), rescale to \([0,1]\) and let \(R\) be the range. The probability that all observations lie in an interval of length \(r\) is \(n r^{n-1}(1-r)+r^n\), obtained by placing the interval's lower end at the minimum, so the density of \(R\) is \(n(n-1)r^{n-2}(1-r)\) and
+\[
+E[R]=n(n-1)\int_0^1 r^{n-1}(1-r)\,dr=\frac{n-1}{n+1}.
+\]
+The expectation approaches the full width only as \(n\) grows, so the raw range is a biased estimate of the span and its bias depends on sample size. Its breakdown point is zero, and it is blind to every observation between the extremes, which is exactly the information the standard deviation uses.

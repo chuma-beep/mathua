@@ -28,3 +28,29 @@ each cycle is.
 Keeping the two separate is the point of naming them. Amplitude is vertical size; period is
 horizontal spacing; they are set by different parts of the expression and can be changed one at a
 time.
+
+## Theorem (Amplitude of a sinusoid)
+
+For $y = A\sin(B(x - C)) + D$ with $A \ne 0$, the amplitude is $|A|$, the period is $2\pi/|B|$, the phase shift is $C$, and the vertical shift is $D$. The graph oscillates between $D - |A|$ and $D + |A|$.
+
+## Proof
+
+The sine factor ranges over $[-1,1]$, so multiplying by $A$ and adding $D$ gives the range $[D - |A|, D + |A|]$, and the amplitude is half the difference of the extremes, namely $|A|$. The period is determined by $B$ because the sine repeats when $B(x - C)$ increases by $2\pi$. The horizontal translation by $C$ is the phase shift.
+
+## Worked example
+
+Describe $y = -3\sin(2x - \pi) + 1$.
+
+**Step 1.** Write it as $-3\sin(2(x - \pi/2)) + 1$.
+
+**Step 2.** Amplitude $3$, period $\pi$, phase shift $\pi/2$ right, vertical shift $1$.
+
+**Step 3.** The range is $[-2, 4]$.
+
+**Answer.** The graph oscillates between $-2$ and $4$ with period $\pi$.
+
+**Check.** At $x = \pi/2$ the sine is $0$ so $y = 1$, the midline, and at $x = 3\pi/4$ the sine is $-1$ so $y = 4$, the maximum.
+
+### Counterexample
+
+Amplitude is not the coefficient when it is negative, and reading $-3$ as an amplitude of $-3$ misplaces the graph. The amplitude is $|-3| = 3$, while the negative sign reflects the wave across the midline. Treating the sign as part of the amplitude reverses the peaks and troughs relative to the model.

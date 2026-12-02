@@ -23,3 +23,33 @@ So with exactly two odds the trail must start at one odd vertex and die at the o
 ## Eulerian is not Hamiltonian
 
 The Petersen graph is connected with all vertices of degree 3, yet it has no Hamiltonian cycle: no degree parity test can certify a vertex-covering cycle. Meanwhile $K_{3,3}$ is bipartite, so $\chi(K_{3,3})=2$, and every tree is bipartite too. In general, Eulerian questions are about edges and parity, while Hamiltonian and coloring questions are about vertices and need separate arguments.
+
+## Theorem (Euler's circuit criterion)
+
+A connected graph has a closed walk that uses every edge exactly once if and only if every vertex has even degree.
+
+## Proof
+
+If such a circuit exists, then every time it passes through a vertex it uses one edge to enter and one to leave, so the edges at each vertex pair up and the degree is even.
+
+Conversely, suppose all degrees are even. Start at any vertex and walk without repeating edges until no unused edge remains at the current vertex; the walk cannot get stuck anywhere except the start, because each visit uses up edges in pairs, so it returns to the start and forms a closed trail $T$. If $T$ does not use every edge, connectivity gives a vertex $v$ on $T$ with an unused edge; start a second closed trail from $v$ by the same argument and splice it into $T$ at $v$, which is possible because both trails pass through $v$. Repeating this splicing consumes all edges and produces an Eulerian circuit.
+
+## Worked example
+
+Decide whether the Königsberg multigraph and $K_5$ are Eulerian.
+
+**Step 1.** Königsberg has four land masses with degrees $3,3,3,5$, so four vertices have odd degree.
+
+**Step 2.** By the theorem, no Eulerian circuit exists; the odd vertices are exactly the ones an open Eulerian trail would have to start and end at, and there are four of them.
+
+**Step 3.** $K_5$ has $\Delta=4$, and every vertex has degree 4, even.
+
+**Step 4.** $K_5$ is connected and all degrees are even, so an Eulerian circuit exists using all $\binom52=10$ edges.
+
+**Answer.** Königsberg is not Eulerian; $K_5$ is.
+
+**Check.** In $K_5$ the sum of degrees is $5\cdot4=20=2|E|$, consistent with 10 edges, and $K_5$ is connected.
+
+### Common mistake
+
+Confusing an Eulerian circuit with a Hamiltonian cycle: $K_5$ has both, but the Petersen graph has neither, and a graph with all even degrees may have no Hamiltonian cycle at all. A second mistake is forgetting connectivity: two disjoint cycles have all degrees even but no single circuit covering both.

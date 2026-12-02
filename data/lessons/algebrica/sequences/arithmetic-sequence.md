@@ -68,3 +68,33 @@ We want to calculate the sum of the first 5 terms \( (n = 5).\) Using the formul
 \[S_5 = 5 \cdot \frac{2 + 10}{2} = 5 \cdot 6 = 30 \]
 
 ##### This illustrates the same reasoning behind Gauss’s trick: by pairing the first and last terms, you can quickly compute the total sum of an arithmetic progression.
+
+## Theorem (sum of an arithmetic sequence)
+
+Let $(a_n)$ be arithmetic: $a_n = a_1 + (n-1)d$ for a common difference $d$. Then the $n$-th term is that formula and the partial sums satisfy
+
+$$S_n \;=\; \sum_{k=1}^{n} a_k \;=\; \frac{n\,(a_1 + a_n)}{2}.$$
+
+## Proof
+
+Write the sum forwards and backwards:
+
+$$S_n = a_1 + (a_1+d) + \cdots + a_n, \qquad S_n = a_n + (a_n-d) + \cdots + a_1.$$
+
+Adding column by column, each of the $n$ columns contains the pair $a_1 + a_n$, because the $k$-th term from the front and the $k$-th from the back differ by $(n-1-2(k-1))d$ in opposite directions. Hence $2S_n = n(a_1+a_n)$, and dividing by 2 gives the claim. The same result follows by induction on $n$ using $S_{n+1} = S_n + a_{n+1}$.
+
+## Worked example
+
+**Step 1.** Identify the first term, the common difference and the count. The sequence $3, 7, 11, \dots$ has $a_1 = 3$ and $d = 4$, and we want the sum of the first $25$ terms, so $n = 25$.
+
+**Step 2.** Compute the last term: $a_{25} = a_1 + 24d = 3 + 24\cdot 4 = 99$.
+
+**Step 3.** Apply the sum formula: $S_{25} = \frac{25\,(3 + 99)}{2} = \frac{25 \cdot 102}{2} = 1275$.
+
+**Answer.** The first $25$ terms sum to $1275$.
+
+**Check.** The average of the first and last term is $\frac{3+99}{2} = 51$, and $25 \cdot 51 = 1275$. A direct count of the number of terms: $99 = 3 + 4\cdot 24$, so there are $24+1 = 25$ terms, matching $n$.
+
+### Common mistake
+
+Counting the terms as $\frac{a_n - a_1}{d} = 24$ instead of $24 + 1 = 25$. For $3,7,11,\dots,99$ the difference quotient measures the number of *steps*, and a list of $25$ terms has $24$ steps. Using $24$ in the formula gives $1224$, not $1275$.

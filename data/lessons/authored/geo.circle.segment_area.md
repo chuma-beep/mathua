@@ -19,3 +19,15 @@ To check your understanding, name the two pieces, use the angle fraction and add
 A segment is a sector with a triangle removed.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller coefficients and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem (Area of a circular segment)
+
+The segment cut off by a chord subtending angle θ at the centre has area ½r²(θ − sinθ).
+
+## Derivation
+
+The segment is the sector minus the isosceles triangle formed by the radii. The sector has area ½r²θ and the triangle ½r²sinθ, so their difference is the segment.
+
+## Worked example
+
+Find the segment area for r = 4 and θ = π/2. **Step 1.** Sector ½·16·π/2 = 4π. **Step 2.** Triangle ½·16·1 = 8. **Step 3.** Segment 4π − 8 ≈ 4.566. **Answer.** 4π − 8. **Check.** The value is positive and smaller than the sector, as a difference of two positive parts must be.

@@ -23,3 +23,25 @@ Diagonal dominance is a convenient sufficient condition. If every row has a diag
 For symmetric positive definite matrices, Gauss-Seidel converges even without diagonal dominance. Jacobi may fail, so the structure of the matrix matters.
 
 When no theorem applies, the spectral radius can be estimated numerically or observed during a trial run. A radius close to one warns that convergence will be slow.
+
+## Theorem (the convergence rate is the spectral radius)
+
+For a stationary iteration $x_{k+1}=Tx_k+c$ with $\rho(T)<1$, the number of steps to reduce the error by a factor $\tau$ is approximately $\log\tau/\log\rho$, and the asymptotic rate is $-\log\rho$.
+
+## Proof
+
+The error satisfies $e_k=T^ke_0$, and for any $\varepsilon>0$ there is a norm with $\|T\|\le\rho+\varepsilon$, so $\|e_k\|\le(\rho+\varepsilon)^k\|e_0\|$. Setting that below $\tau\|e_0\|$ and solving gives $k\ge\log\tau/\log(\rho+\varepsilon)$, and letting $\varepsilon\to0$ gives the stated estimate.
+
+## Worked example
+
+**Step 1.** $\rho=0.5$, target reduction $10^{-6}$.
+**Step 2.** Need $0.5^k\le10^{-6}$, so $k\ge\log(10^{-6})/\log(0.5)=19.93$.
+**Step 3.** With $\rho=0.9$ the same target needs $131$ steps.
+
+**Answer.** 20 steps at $\rho=0.5$, 131 at $\rho=0.9$.
+
+**Check.** $0.5^{20}=9.54\times10^{-7}$ is just below the target, while $0.5^{19}=1.91\times10^{-6}$ is above it.
+
+### Common mistake
+
+using $ho$ itself as the error after one step; the error after $k$ steps is $ho^k$, which decays geometrically.

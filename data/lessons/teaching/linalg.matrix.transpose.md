@@ -29,3 +29,29 @@ This section develops the idea and connects it to the surrounding linear algebra
 - State the condition for symmetry
 - Test a small matrix for symmetry
 - Connect symmetry to the transpose
+
+## Theorem (the transpose reverses products)
+
+For conformable matrices, $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$, and $(A^{\mathsf T})^{\mathsf T}=A$.
+
+## Proof
+
+The $(i,j)$ entry of $(AB)^{\mathsf T}$ is $(AB)_{ji}=\sum_k a_{jk}b_{ki}$, which is the sum over $k$ of $(B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj}$, the $(i,j)$ entry of $B^{\mathsf T}A^{\mathsf T}$. The double transpose identity is immediate from the definition $(A^{\mathsf T})_{ij}=a_{ji}$.
+
+## Worked example
+
+Take $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+
+**Step 1.** $AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}$, so $(AB)^{\mathsf T}=\begin{pmatrix}2&4\\1&3\end{pmatrix}$.
+
+**Step 2.** $B^{\mathsf T}=B$ and $A^{\mathsf T}=\begin{pmatrix}1&3\\2&4\end{pmatrix}$, so $B^{\mathsf T}A^{\mathsf T}=\begin{pmatrix}2&4\\1&3\end{pmatrix}$.
+
+**Step 3.** The two agree.
+
+**Answer.** $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$ verified on this pair.
+
+**Check.** The order matters: $A^{\mathsf T}B^{\mathsf T}=\begin{pmatrix}3&1\\4&2\end{pmatrix}$, which is different.
+
+### Common mistake
+
+Writing $(AB)^{\mathsf T}=A^{\mathsf T}B^{\mathsf T}$. The reversal is the whole content of the identity.

@@ -275,3 +275,25 @@ Every coefficient cancels and the result is the zero polynomial. By the conventi
 \[ \deg\bigl(P(x) - Q(x)\bigr) = -\infty \]
 
 This is the extreme case of the bound \( \deg(P - Q) \leq \max\\{\deg P,\\, \deg Q\\} \), in which the difference loses every term and the inequality becomes vacuous on the right-hand side. The convention \( \deg 0 = -\infty \) ensures that the multiplicative identity \( \deg(PQ) = \deg P + \deg Q \) continues to hold without exception, since adding \( -\infty \) to any finite degree yields \( -\infty \).
+
+## Theorem (adding polynomials collects like terms)
+
+The sum of polynomials is formed by adding coefficients of equal powers, and the difference by subtracting them; the degree of the sum is at most the larger degree.
+
+## Proof
+
+Grouping terms by exponent gives a single term $\left(a_i\pm b_i\right)x^i$ for each $i$; no new exponent appears, so the degree cannot exceed the maximum of the two degrees.
+
+## Worked example
+
+**Step 1.** $p=2x^3-4x+1$, $q=-x^3+5x-7$.
+**Step 2.** $p+q=x^3+x-6$.
+**Step 3.** $p-q=3x^3-9x+8$.
+
+**Answer.** $p+q=x^3+x-6$ and $p-q=3x^3-9x+8$.
+
+**Check.** At $x=1$: $p=-1$, $q=-3$, so $p+q=-4$ and $x^3+x-6=-4$; $p-q=2$ and $3-9+8=2$.
+
+### Common mistake
+
+dropping the sign on the constant when subtracting, or subtracting only the first term of $q$.

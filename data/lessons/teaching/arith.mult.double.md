@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Multiplying a two-digit number by a one-digit number uses the same facts as single-digit multiplication, applied column by column with carries. Place value is what decides how large each partial product is. This section moves from the model to the written method.
+
 ## 1.4 Multiply Whole Numbers
 
 ### Learning Objectives
@@ -773,3 +775,7 @@ Zoila bought a rectangular rug. The rug is 8 feet long by 5 feet wide. What is t
 ### Try It 1.110
 
 Rene’s driveway is a rectangle 45 feet long by 20 feet wide. What is the area of the driveway?
+
+### Common mistake: losing a carry between columns
+
+When a column multiplies to ten or more, the extra is carried to the next column and added there. Dropping it undercounts by ten or a hundred, and the error usually appears in the middle digits. Write the carry above the next column and add it before multiplying.

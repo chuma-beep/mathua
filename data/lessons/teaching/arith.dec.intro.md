@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Decimals write fractions whose denominators are powers of ten, so the digits to the right of the point count tenths, hundredths and thousandths. The place-value pattern that governs whole numbers continues past the point. This section reads, writes and compares decimal numbers.
+
 ## 5.1 Decimals
 
 ### Learning Objectives
@@ -747,3 +749,7 @@ Round 6.582 to the nearest (a) hundredth (b) tenth (c) whole number.
 ### Try It 5.20
 
 Round 15.2175 to the nearest (a) thousandth (b) hundredth (c) tenth.
+
+### Common mistake: comparing decimals by counting digits
+
+More digits does not mean a larger number. Zero point five is greater than zero point four nine, although the second has two decimal places and the first has one. Compare from the tenths place rightwards, and write a trailing zero if that helps align the columns.

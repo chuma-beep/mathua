@@ -13,3 +13,29 @@ Every metric space has a completion, the smallest complete space containing it, 
 ## Uses
 
 Completeness is what turns an approximation into existence: a sequence of better and better candidates converges precisely when the space is complete. The contraction mapping principle and the existence theorems for differential equations depend on it, as does the Baire category theorem. In each case a Cauchy sequence of approximate solutions is produced and completeness supplies the actual solution, which is the pattern behind numerical analysis as much as behind pure existence proofs.
+
+## Theorem (Closed subsets of a complete space are complete)
+
+Let $(X,d)$ be complete and $F \subseteq X$ closed. Then $F$ with the restricted metric is complete.
+
+## Proof
+
+Let $(x_n)$ be Cauchy in $F$. It is Cauchy in $X$, so it converges to some $x \in X$ by completeness. Since $x_n \in F$ for all $n$ and $F$ is closed, the limit lies in $F$: were $x \notin F$, the open set $X \setminus F$ would contain a ball about $x$, which the sequence would eventually enter, contradicting $x_n \in F$. So the sequence converges in $F$.
+
+## Worked example
+
+Show $[0,1]$ is complete.
+
+**Step 1.** $\mathbb{R}$ is complete.
+
+**Step 2.** $[0,1]$ is closed, being the complement of $(-\infty,0) \cup (1,\infty)$.
+
+**Step 3.** A Cauchy sequence in $[0,1]$ converges in $\mathbb{R}$ to a limit, and closedness places that limit back in $[0,1]$.
+
+**Answer.** $[0,1]$ is complete.
+
+**Check.** The sequence $x_n = 1 - 1/n$ is Cauchy in $[0,1]$ with limit $1 \in [0,1]$, whereas in $(0,1)$ the same sequence has no limit in the space.
+
+### Counterexample
+
+Completeness is a property of the space, not of the sequence, and a closed subset of an incomplete space need not be complete either. In $\mathbb{Q}$, the set $\{q : q^2 < 2, q > 0\}$ is closed in $\mathbb{Q}$ and bounded, but it is not complete: its decimal truncations form a Cauchy sequence with no rational limit.

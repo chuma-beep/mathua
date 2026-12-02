@@ -1,3 +1,5 @@
+Time units are not decimal, so conversions use 60 seconds to a minute, 60 minutes to an hour and 24 hours to a day. Mixed units require carrying at 60 rather than at 10, which is where errors arise.
+
 # Converting units of time
 
 ## Hours and minutes
@@ -19,3 +21,21 @@ Elapsed time is the difference between an end time and a start time. Convert bot
 Check the elapsed time by adding it back to the start time. The result must equal the end time.
 
 A final check is to restate the answer in the units and context of the original question. If the result is plausible and the units match, the calculation is ready.
+
+## Worked example
+
+Add 1 h 45 min and 2 h 30 min.
+
+**Step 1.** Add hours: 3.
+
+**Step 2.** Add minutes: 75.
+
+**Step 3.** Carry 60 minutes as an hour: 4 h 15 min.
+
+**Answer.** 4 hours 15 minutes.
+
+**Check.** 105 min + 150 min = 255 min = 4 h 15 min, matching.
+
+### Common mistake
+
+Minutes carry at 60, not 100. Writing 1 h 45 min + 2 h 30 min as 3 h 75 min leaves an invalid time and, if treated as 3.75 hours, misstates the total by about half an hour. Carry whenever minutes reach 60.

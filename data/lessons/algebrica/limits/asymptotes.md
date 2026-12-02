@@ -127,3 +127,19 @@ Asymptotes come in different forms and follow specific rules that are worth keep
   * Vertical asymptotes typically occur at points where the function is undefined as a result of division by zero. These asymptotes correspond to non-removable discontinuities.
   * Horizontal asymptotes characterise the end behaviour of a function as it approaches a constant value when \( x \) becomes very large or very small.
   * Oblique asymptotes occur when the degree of the numerator exceeds that of the denominator by exactly one, causing the function to approach a slanted line as \( x \) approaches infinity.
+
+## Theorem (Asymptotes read from limits)
+
+Let \(f\) be defined for all sufficiently large \(x\). The line \(y=mx+b\) is an oblique asymptote of the graph as \(x\to+\infty\) exactly when
+\[
+\lim_{x\to+\infty}\bigl(f(x)-mx-b\bigr)=0 .
+\]
+The case \(m=0\) is a horizontal asymptote. The line \(x=a\) is a vertical asymptote exactly when \(|f(x)|\to+\infty\) as \(x\to a\) from at least one side.
+
+## Proof
+
+If the displayed limit is zero, then the vertical distance between the graph and the line tends to zero, which is the definition of the line being an asymptote; conversely that distance tending to zero is exactly the limit statement. For the vertical case, \(|f(x)|\to+\infty\) means that for every \(N\) there is \(\delta>0\) with \(|f(x)|>N\) when \(0<|x-a|<\delta\), which says the graph leaves every horizontal strip and approaches the vertical line. The two definitions are the standard metric formulations of the same geometric picture.
+
+### Common mistake
+
+An asymptote is a statement about the tail or about a blow-up, not a line the graph may not cross. The curve \(y=\sin x/x\) crosses its horizontal asymptote \(y=0\) infinitely often, and \(y=x+\sin x/x\) crosses its oblique asymptote repeatedly. A second error is to call \(x=a\) a vertical asymptote when \(f\) merely has a removable hole there: \(x=1\) is not an asymptote of \((x^2-1)/(x-1)\), because the function tends to 2, not to infinity.

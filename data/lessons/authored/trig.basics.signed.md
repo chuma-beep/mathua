@@ -24,3 +24,29 @@ Add whole turns until the angle lands in a convenient range. For -1000 degrees, 
 is coterminal with 330. The cosine of that angle is 0.8660.
 
 Reduce first, then evaluate. Keep the sign of the reduced angle throughout.
+
+## Theorem (Signed angles and orientation)
+
+A counterclockwise angle is positive and a clockwise angle is negative. For any angle, $\sin(-\theta) = -\sin\theta$ and $\cos(-\theta) = \cos\theta$, so the sign of an angle affects the sine and tangent but not the cosine.
+
+## Proof
+
+Negating the angle reflects the unit-circle point across the $x$-axis, which preserves the $x$-coordinate and negates the $y$-coordinate. The definitions of sine and cosine read off those coordinates, giving the two relations; tangent is the ratio, so its sign flips as well.
+
+## Worked example
+
+Compute $\sin(-30^\circ)$, $\cos(-30^\circ)$ and $\tan(-30^\circ)$.
+
+**Step 1.** $\sin(30^\circ) = 1/2$, so $\sin(-30^\circ) = -1/2$.
+
+**Step 2.** $\cos(30^\circ) = \sqrt3/2 = \cos(-30^\circ)$.
+
+**Step 3.** The tangent is $-1/\sqrt3 = -\sqrt3/3$.
+
+**Answer.** The values are $-1/2$, $\sqrt3/2$ and $-\sqrt3/3$.
+
+**Check.** The point at $-30^\circ$ is $(\sqrt3/2, -1/2)$, on the unit circle, matching the computed coordinates.
+
+### Counterexample
+
+Orientation matters in the rotation formulas, and ignoring a sign reverses a rotation. Rotating a point by $-\pi/2$ and by $+\pi/2$ send $(1,0)$ to $(0,-1)$ and $(0,1)$ respectively; treating the two as equal would place every image on the wrong side. The sign of an angle is a real degree of freedom, not a convention to be discarded.

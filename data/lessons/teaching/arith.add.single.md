@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Single-digit addition is the fluency the rest of arithmetic is built on. If these facts are slow, every later column, fraction and algebra step inherits the delay. This section builds them from counting, then from memory.
+
 ## 1.2 Add Whole Numbers
 
 ### Learning Objectives
@@ -31,6 +33,10 @@ To describe addition, we can use symbols and words.
 | Operation | Notation | Expression | Read as         | Result                     |
 |-----------|----------|------------|-----------------|----------------------------|
 | Addition  | $+$    | $3 + 4$  | three plus four | the sum of 3 and 4 |
+
+### Common mistake: losing the running total
+
+Counting on with fingers is reliable only while you keep the total you have reached. A learner who counts "six, seven, eight" while starting again at five gets seven. Say the running total, or use a fact you already know, rather than counting from one each time.
 
 ### Example 1.11
 

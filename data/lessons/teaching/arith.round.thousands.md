@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Rounding to the nearest thousand follows the same rule at a larger place, so the hundreds digit decides the direction. The skill is steady at every scale, which is why the same method appears for tens, hundreds and thousands. This section practises it at the largest place in this domain.
+
 ## 1.1 Introduction to Whole Numbers
 
 ### Learning Objectives
@@ -546,3 +548,7 @@ Round to the nearest thousand: 63,921.
 ### Try It 1.20
 
 Round to the nearest thousand: 156,437.
+
+### Common mistake: rounding twice in one step
+
+Rounding 8,749 to the nearest thousand gives 9,000, because the hundreds digit is seven. Rounding to hundreds first and then to thousands can give 8,000 and lose the original value. Round once, from the original number, to the place that was asked for.

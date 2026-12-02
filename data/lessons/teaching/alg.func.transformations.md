@@ -13,3 +13,21 @@ Multiplying the output by a constant stretches the graph vertically when the con
 ## Order matters
 
 When several transformations are applied at once, the order in which they are read changes the result. A horizontal shift followed by a horizontal stretch is not the same as the stretch followed by the shift, because the shift is itself scaled by the stretch. The reliable method is to identify the parent function, list the transformations from the outside in, and apply them to the coordinates of a few known points rather than to the formula alone.
+
+## Theorem (order of transformations)
+
+For $y=a\\,f\\bigl(b(x-h)\\bigr)+k$, the graph of $f$ is stretched vertically by $|a|$ and reflected when $a<0$, compressed horizontally by $|b|$, shifted right by $h$ and up by $k$; the horizontal shift is $h$, not $bh$.
+
+## Worked example
+
+**Step 1.** Start from $\sqrt x$ and factor the inside: $\sqrt{x-3}$ shifts right by 3.
+**Step 2.** Multiply by $-2$: reflect in the $x$-axis and stretch by 2, so the range becomes $(-\infty,0]$.
+**Step 3.** Add 1: shift up, giving range $(-\infty,1]$ and points $(3,1)$, $(4,-1)$, $(7,-3)$.
+
+**Answer.** $y=-2\sqrt{x-3}+1$ with domain $[3,\infty)$, range $(-\infty,1]$.
+
+**Check.** At $x=7$: $-2\cdot2+1=-3$, matching the listed point.
+
+### Common mistake
+
+Reading the shift from $2x-6$ as 6 instead of factoring $2(x-3)$ and using 3.

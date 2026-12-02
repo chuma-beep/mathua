@@ -1,3 +1,5 @@
+A literal equation is solved for a named variable by the same inverse operations, treating the other letters as fixed numbers. The result is a formula expressing one quantity in terms of the others.
+
 # Solving a formula for a variable
 
 ## Rearranging by inverse operations
@@ -11,3 +13,21 @@ After rearranging, substitute the given values and compute. If P = 34 and l = 8,
 ## Checking the rearranged formula
 
 Substitute the recovered value into the original formula and see whether the stated value returns. For a trapezoid area A = (b1 + b2)h / 2, the rearranged height is h = 2A / (b1 + b2). Put the height back into the area formula. If the area matches, the rearrangement is correct. A check with numbers catches a sign error or a reversed division.
+
+## Worked example
+
+Solve P = 2l + 2w for w.
+
+**Step 1.** Subtract 2l: P − 2l = 2w.
+
+**Step 2.** Divide by 2.
+
+**Step 3.** w = (P − 2l)/2.
+
+**Answer.** w = P/2 − l.
+
+**Check.** Substituting w back: 2l + 2(P/2 − l) = P, as needed.
+
+### Common mistake
+
+Dividing only one term by 2 leaves the formula wrong: writing w = P/2 − 2l mishandles the second term. The whole side must be divided, giving P/2 − l. Use parentheses while rearranging, then simplify.

@@ -13,3 +13,29 @@ The hardest part of a proportion is usually writing it, not solving it. The two 
 ## Direct and inverse variation
 
 A direct proportion says two quantities grow together, so their ratio is constant; an inverse proportion says one grows as the other shrinks, so their product is constant. Cross-multiplication solves both, but the setup differs: the direct case sets up equal fractions, and the inverse case sets the two products equal. Reading the physical situation tells you which form is right.
+
+## Theorem (cross multiplication)
+
+For $b,d\neq0$, $\dfrac{a}{b}=\dfrac{c}{d}$ if and only if $ad=bc$.
+
+## Proof
+
+Multiply both sides by $bd$, which is nonzero: $\frac{a}{b}bd=ad$ and $\frac{c}{d}bd=cb$. Since multiplying an equality by a nonzero number is reversible, the two equations are equivalent.
+
+## Worked example
+
+Solve $\dfrac{x}{3}=\dfrac{x+2}{5}$.
+
+**Step 1.** Cross multiply: $5x=3(x+2)$.
+
+**Step 2.** Expand and collect: $5x=3x+6$, so $2x=6$.
+
+**Step 3.** $x=3$, and neither denominator is zero.
+
+**Answer.** $x=3$.
+
+**Check.** Left $\frac33=1$, right $\frac55=1$.
+
+### Common mistake
+
+Cross multiplying when a denominator contains a variable that could be zero, without checking the candidate against the domain.

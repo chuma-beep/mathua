@@ -181,3 +181,23 @@ Requires
 Enables
 
 The following concepts, [Definite Integrals](https://algebrica.org/definite-integrals/), are required as prerequisites for this entry.
+
+## Derivation
+
+On one subinterval $[x_0,x_0+h]$, the trapezoid rule replaces $f$ by the linear interpolant through the endpoints. The interpolant is
+
+$$\ell(x)=f(x_0)+\frac{f(x_0+h)-f(x_0)}{h}(x-x_0),$$
+
+and integrating it over the subinterval gives
+
+$$\int_{x_0}^{x_0+h}\ell(x)\,dx=\frac{h}{2}\big(f(x_0)+f(x_0+h)\big).$$
+
+Summing over $n$ equal subintervals with $h=(b-a)/n$ gives
+
+$$T_n=\frac{h}{2}\left(f(a)+2\sum_{i=1}^{n-1}f(x_i)+f(b)\right).$$
+
+For Simpson's rule, interpolate $f$ by the quadratic through three equally spaced points $x_0,x_1,x_2$. Integrating the Lagrange basis gives the weights $h/3$, $4h/3$, $h/3$, so on one double panel
+
+$$\int_{x_0}^{x_2}f\approx\frac{h}{3}\big(f_0+4f_1+f_2\big).$$
+
+Summing over $n/2$ double panels with $n$ even produces the composite rule. The error of each rule comes from integrating the interpolation error: the linear interpolant has error $f''(\xi)(x-x_0)(x-x_0-h)/2$, whose integral is $-h^3f''/12$, and the quadratic interpolant has error $f'''(\xi)(x-x_0)(x-x_1)(x-x_2)/6$, whose integral over the panel vanishes, leaving the fourth-order term responsible for Simpson's $h^4$ accuracy.

@@ -159,3 +159,29 @@ Therefore, the general solution is:
   * Cauchy problem: the task of finding a solution to a differential equation that satisfies given initial conditions, typically expressed as: \[y(x_0) = y_0,\quad y'(x_0) = y_1, \ldots \]
 
   * Integral curves: the graphs of the solutions of a differential equation, representing how the function evolves along the plane.
+
+## Theorem (order, linearity and what a solution must satisfy)
+
+An $n$-th order ordinary differential equation is an identity $F(t,y,y',\dots,y^{(n)})=0$; it is linear when $F$ is affine in $(y,\dots,y^{(n)})$, and a solution on an interval $I$ is a function with $n$ continuous derivatives satisfying the identity for every $t\in I$. An initial value problem adds $n$ conditions at one point, which is exactly the number needed to pin down the $n$ free constants of a general solution.
+
+## Proof
+
+Subtract two solutions of a linear homogeneous equation: the difference satisfies the same equation because $F$ is linear in the derivatives, so the solution set is a vector space; its dimension is $n$ because the map sending a solution to its jet $(y,\dots,y^{(n-1)})$ at $t_0$ is linear and injective (uniqueness), and its image has dimension $n$ by existence for each prescribed jet. Hence $n$ conditions determine a unique member, while fewer leave a family.
+
+## Worked example
+
+Classify $y''+y=0$ and $y'=y^2$.
+
+**Step 1.** The first has order 2 and is linear: the unknown and its derivatives appear to the first power with coefficient functions of $t$ only.
+
+**Step 2.** Its general solution is $C_1\cos t+C_2\sin t$, two constants, matching the two conditions $y(0)=y_0$, $y'(0)=v_0$.
+
+**Step 3.** The second is first order and nonlinear because of $y^2$; separating gives $y=1/(C-t)$, one constant and blow-up at $t=C$.
+
+**Answer.** Order 2 linear versus order 1 nonlinear, with two and one constants respectively.
+
+**Check.** $y=\cos t$ satisfies $y''+y=-\cos+\cos=0$; $y=1/(1-t)$ satisfies $y'=1/(1-t)^2=y^2$.
+
+### Common mistake
+
+Counting the number of constants rather than the order, or calling an equation linear because each term looks simple: $y y'=1$ is nonlinear.

@@ -29,3 +29,27 @@ The unweighted mean treats every observation as equally important, while the wei
 If the larger values carry the larger weights, the weighted mean lies above the unweighted mean. If the larger values carry the smaller weights, the weighted mean lies below it. The two means agree when the weights are equal or when the weights happen to be uncorrelated with the values.
 
 That comparison is useful in practice. A weighted mean above the unweighted mean says the assessment scheme rewards the stronger performances. A weighted mean below it says the scheme rewards the weaker ones, which is worth noticing before a grade is published.
+
+## Worked example
+
+A course grade combines a project scored 82 and worth 20 percent, a midterm scored 74 and worth 30 percent and a final scored 91 and worth 50 percent. Compute the weighted mean and check it against the mean of the three scores.
+
+1. The weighted numerator is
+\[
+0.20(82)+0.30(74)+0.50(91)=16.4+22.2+45.5=84.1.
+\]
+2. The weights sum to 1, so the weighted mean is 84.1.
+3. The unweighted mean is \((82+74+91)/3=247/3\approx82.33\).
+4. The grade is higher than the plain mean because the strongest score carries the largest weight.
+
+## Derivation
+
+The weighted mean is the ordinary mean of a data set in which each value \(x_i\) is repeated \(w_i\) times. Replicating the values and averaging gives
+\[
+\frac{\sum_{i}\sum_{k=1}^{w_i}x_i}{\sum_i w_i}=\frac{\sum_i w_i x_i}{\sum_i w_i}.
+\]
+This identity requires the weights to be positive integers, and the formula extends it to any positive weights by continuity. Scaling every weight by the same constant multiplies numerator and denominator by that constant, so the result is unchanged and the weights may be read as shares, percentages or counts. The weighted mean also minimises the weighted sum of squares \(\sum_i w_i(x_i-c)^2\), whose derivative \(-2\sum_i w_i(x_i-c)\) vanishes at \(c=\bar{x}_w\). Grouped data use the same formula with each class midpoint as the value and the class frequency as the weight.
+
+### Common mistake
+
+A weight is not a value. Adding a weight to the list of observations, or averaging the weights with the values, produces a number with no interpretation. Weights must also be positive: a negative weight can put the weighted mean outside the range of the data.

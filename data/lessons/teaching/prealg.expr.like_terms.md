@@ -163,3 +163,6 @@ What might help when you are combining like terms, and one of the terms is a lon
 
 ##
 
+### Common mistake
+
+Like terms share the same variable part, including its exponent. 3x and 5x² are not like terms, and combining them as 8x² is wrong; only 3x + 5x = 8x is valid. Compare the variable and its exponent before adding coefficients.

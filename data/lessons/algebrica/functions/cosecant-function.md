@@ -58,3 +58,29 @@ $$\int \csc(x) \ dx = -\ln\left|\csc(x) + \cot(x)\right| + c$$
 The cosecant function can also be written using imaginary numbers. With $e^{ix}$ the exponential function of base $e$ and $i$ the imaginary unit, Euler's formula gives:
 
 $$\csc(x) = \frac{2i}{e^{ix} - e^{-ix}}$$
+
+## Theorem (Properties of the cosecant function)
+
+$\csc x = 1/\sin x$ has period $2\pi$, is odd, has range $(-\infty,-1] \cup [1,\infty)$, asymptotes at multiples of $\pi$, and derivative $-\csc x\cot x$.
+
+## Proof
+
+Oddness passes to the reciprocal, and the period is that of sine. Since $|\sin x| \le 1$ with equality at odd multiples of $\pi/2$, the reciprocal has magnitude at least $1$. The derivative follows from differentiating $(\sin x)^{-1}$ and using the chain rule, and the asymptotes sit where the sine vanishes.
+
+## Worked example
+
+Evaluate $\csc(7\pi/6)$ and its sign.
+
+**Step 1.** $\sin(7\pi/6) = -1/2$.
+
+**Step 2.** The reciprocal is $-2$.
+
+**Step 3.** The angle is in the third quadrant, where the sine is negative, so the cosecant is negative.
+
+**Answer.** $\csc(7\pi/6) = -2$.
+
+**Check.** $\csc(7\pi/6) = -2$ and $\csc(\pi/6) = 2$, consistent with oddness, since $7\pi/6 = \pi + \pi/6$ and the reflection through the origin negates.
+
+### Counterexample
+
+Cosecant and arcsine are not inverses, and reading the notation that way is a real error. $\csc(\pi/6) = 2$, but $\arcsin(2)$ is undefined because $2$ is outside $[-1,1]$. The reciprocal of a function and the inverse function are different operations, and only the latter can be applied to values outside the range of the original.

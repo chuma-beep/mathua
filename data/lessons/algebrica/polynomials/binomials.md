@@ -179,3 +179,25 @@ Combining all the terms, we get the expanded form:
 \]  
 
 This example shows how the binomial theorem provides a systematic way to expand powers of a binomial expression, where each coefficient corresponds to a term in the fifth row of Pascal’s triangle.
+
+## Theorem (the product of two binomials)
+
+$(ax+b)(cx+d)=acx^2+(ad+bc)x+bd$, the four partial products, with degree at most 2.
+
+## Proof
+
+Distributivity gives $ax(cx+d)+b(cx+d)=acx^2+adx+bcx+bd$; collecting the $x$ terms gives the stated middle coefficient.
+
+## Worked example
+
+**Step 1.** $(2x+3)(x-5)$.
+**Step 2.** $2x\cdot x=2x^2$, $2x\cdot(-5)=-10x$, $3\cdot x=3x$, $3\cdot(-5)=-15$.
+**Step 3.** Combine: $2x^2-7x-15$.
+
+**Answer.** $2x^2-7x-15$.
+
+**Check.** At $x=2$: left $=7\cdot(-3)=-21$; right $=8-14-15=-21$.
+
+### Common mistake
+
+forgetting one of the two cross products, which loses the middle term.

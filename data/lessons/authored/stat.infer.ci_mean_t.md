@@ -45,3 +45,38 @@ The interval is
 If the sample mean is 52 and the margin is 7.687, the interval runs from 44.313 to 59.687. The interpretation is about the procedure: if many samples were drawn and the same calculation were repeated, about 95 percent of the resulting intervals would contain the true mean. It is not a statement that the true mean has a 95 percent probability of lying in this particular interval.
 
 The interval is wider when the sample is small, when the standard deviation is large or when the confidence level is higher. Those three effects all enter through the same product, which is why the margin is the quantity to inspect first.
+
+## Worked example
+
+A sample of 16 observations has mean 52 and standard deviation 10. Construct the 95 percent confidence interval using \(t^*=2.131\) for 15 degrees of freedom, and compare the margin with the one the normal value would give.
+
+1. The standard error is
+\[
+SE=\frac{10}{\sqrt{16}}=2.5.
+\]
+2. The margin is
+\[
+E=2.131\cdot2.5=5.3275.
+\]
+3. The interval is
+\[
+52\pm5.3275,
+\]
+that is from \(46.6725\) to \(57.3275\).
+4. With the normal value 1.96 the margin would be \(4.9\), so using \(z\) would understate the margin by about 0.43.
+
+## Derivation
+
+The interval is built from the pivot
+\[
+t=\frac{\bar{X}-\mu}{S/\sqrt{n}},
+\]
+which has a \(t\) distribution with \(n-1\) degrees of freedom when the population is normal. Rearranging the event \(-t^*\le t\le t^*\) gives
+\[
+P\left(\bar{X}-t^*\frac{S}{\sqrt{n}}\le\mu\le\bar{X}+t^*\frac{S}{\sqrt{n}}\right)=1-\alpha.
+\]
+The degrees of freedom are \(n-1\) because \(S^2\) is computed around \(\bar{X}\), and the \(n\) deviations satisfy one linear constraint, leaving \(n-1\) independent pieces of information. As \(n\) grows the \(t\) critical value falls toward the normal one, so the penalty for estimating \(\sigma\) vanishes. The coverage statement is about the procedure: before the sample is drawn, the random interval covers \(\mu\) with probability \(1-\alpha\); after it is drawn, the numbers either contain \(\mu\) or do not.
+
+### Common mistake
+
+The interval is not a prediction interval for a future observation. A prediction interval must add the observation's own variance, so it is wider by a factor that grows as the sample shrinks.

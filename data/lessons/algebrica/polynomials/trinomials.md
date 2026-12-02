@@ -211,3 +211,27 @@ A quadratic trinomial \(ax^2 + bx + c\) with \(\Delta < 0\) cannot be decomposed
 The corresponding factorisation is \(a(x - x_1)(x - x_2)\), which holds in \(\mathbb{C}[x]\). This result follows from the Fundamental Theorem of Algebra, which states that every non-constant polynomial over \(\mathbb{C}\) can be factored completely into linear factors.
 
 > This irreducibility constitutes a property with significant implications in real analysis and integration theory. Specifically, integrals involving an irreducible quadratic in the denominator necessitate completing the square and substitution, rather than employing partial fractions with real linear factors.
+
+## Theorem (monic quadratic factorisation)
+
+For $x^2+bx+c$ with integer coefficients, if integers $p,q$ satisfy $p+q=b$ and $pq=c$ then $x^2+bx+c=(x+p)(x+q)$, and any integer factorisation arises this way.
+
+## Proof
+
+Expanding $(x+p)(x+q)$ gives $x^2+(p+q)x+pq$, so the two coefficient conditions are exactly what is needed. Conversely, if $x^2+bx+c=(x+p)(x+q)$ over $\mathbb Z$ then comparing coefficients gives the same pair, so the search over divisor pairs of $c$ is exhaustive.
+
+## Worked example
+
+Factor $x^2-7x+12$.
+
+**Step 1.** Need $pq=12$ and $p+q=-7$; both must be negative.
+
+**Step 2.** The pair $-3,-4$ works: sum $-7$, product 12.
+
+**Answer.** $(x-3)(x-4)$.
+
+**Check.** Expanding gives $x^2-7x+12$.
+
+### Common mistake
+
+Choosing a pair with the right product but the wrong sum sign.

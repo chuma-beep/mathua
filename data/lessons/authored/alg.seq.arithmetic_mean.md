@@ -25,3 +25,29 @@ Once the common difference is known, each mean is a step from the previous term.
 With first term 2 and difference 5, the third mean is \(2 + 3 \times 5 = 17\). Counting from the first mean, not from the first term, is what makes the index \(j\) correct.
 
 A useful check is symmetry. The means are equally spaced, so the first and last means are the same distance from the midpoint. If the computed list is not symmetric about the average of the endpoints, an index or a gap was miscounted.
+
+## Theorem (arithmetic means)
+
+Three numbers $a,b,c$ are consecutive terms of an arithmetic sequence exactly when $b=\dfrac{a+c}{2}$, and the arithmetic mean of $n$ numbers is their sum divided by $n$.
+
+## Proof
+
+Consecutive arithmetic terms satisfy $b-a=c-b$, which rearranges to $2b=a+c$. Conversely that relation gives equal differences, so the three terms are in arithmetic progression. For $n$ numbers the mean is defined as the sum divided by the count, which makes it the value every term would take if the total were spread evenly.
+
+## Worked example
+
+Insert two arithmetic means between 5 and 20.
+
+**Step 1.** Four terms with $a=5$ and $a_4=20$.
+
+**Step 2.** $5+3d=20$ gives $d=5$.
+
+**Step 3.** The means are 10 and 15.
+
+**Answer.** $5,10,15,20$.
+
+**Check.** Each gap is 5, and the mean of 5 and 20 is $12.5$, midway between the two inserted terms.
+
+### Common mistake
+
+Inserting the single mean $12.5$ when two means were asked for, which changes the count of intervals.

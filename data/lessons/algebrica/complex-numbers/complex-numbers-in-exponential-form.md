@@ -213,3 +213,25 @@ Euler's formula is the bridge between the trigonometric form and the exponential
 $$z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$$
 
 The exponential form simplifies multiplication, division, and powers to operations on moduli and arguments, making it the most compact representation for algebraic manipulation of complex numbers.
+
+## Theorem (properties of the complex exponential)
+
+Define $\exp(z)=e^{x}(\cos y+i\sin y)$ for $z=x+iy$. Then $\exp$ is entire, $\exp'=\exp$, $\exp(z+w)=\exp(z)\exp(w)$, $\exp$ has period $2\pi i$, and $\exp(z)\ne0$ for every $z$.
+
+## Worked example
+
+Evaluate $\exp(1+i\pi/4)$ and locate it.
+
+**Step 1.** Here $x=1$ and $y=\pi/4$, so $|\exp(z)|=e^1=e$.
+
+**Step 2.** $\cos(\pi/4)=\sin(\pi/4)=\sqrt2/2$, so $\exp(z)=e\left(\frac{\sqrt2}{2}+i\frac{\sqrt2}{2}\right)$.
+
+**Step 3.** In Cartesian form this is $\frac{e\sqrt2}{2}(1+i)\approx1.922(1+i)$.
+
+**Answer.** $\exp(1+i\pi/4)=\frac{e\sqrt2}{2}(1+i)$, a point of modulus $e$ at argument $\pi/4$.
+
+**Check.** Modulus: $\frac{e\sqrt2}{2}\sqrt2=e$, as required. Argument: both components are equal and positive, so the argument is $\pi/4$.
+
+### Common mistake
+
+The exponential is not injective on $\mathbb{C}$, because $\exp(z+2\pi i)=\exp(z)$. Values that share a modulus and differ by a multiple of $2\pi$ in argument coincide, so $\exp(1)=\exp(1+2\pi i)=e$; on the other hand $\exp$ never takes the value $0$, so an equation like $\exp(z)=0$ has no solution at all.

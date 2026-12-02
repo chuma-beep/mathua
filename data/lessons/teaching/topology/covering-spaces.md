@@ -48,3 +48,33 @@ simply connected **universal cover** corresponds to the trivial subgroup. The
 2-sphere \(S^2\) is simply connected, so every covering of \(S^2\) is a
 homeomorphism. Real projective space \(\mathbb{RP}^n\) has universal cover
 \(S^n\) with deck group \(\mathbb{Z}/2\).
+
+## Theorem
+
+**Theorem.** Let $p : E \to B$ be a covering map and let $B$ be connected. Then all fibres $p^{-1}(b)$ have the same cardinality.
+
+## Proof
+
+For $n \in \mathbb{N} \cup \{\infty\}$ let $B_n = \{b \in B : \lvert p^{-1}(b)\rvert = n\}$. These sets partition $B$; it suffices to show each $B_n$ is open and closed.
+
+Fix $b \in B_n$. Since $p$ is a covering, there is an open neighbourhood $U$ of $b$ that is evenly covered: $p^{-1}(U) = \bigsqcup_\alpha V_\alpha$ with each $V_\alpha \to U$ a homeomorphism. For $u \in U$, the fibre $p^{-1}(u)$ meets each $V_\alpha$ in exactly one point, and meets no other sheet. Hence $\lvert p^{-1}(u) \rvert = \lvert\{\alpha\}\rvert = n$ and $U \subseteq B_n$. So $B_n$ is open, and its complement, the union of the other $B_m$, is open, so $B_n$ is closed as well.
+
+Since $B$ is connected and $B_n$ is a non-empty clopen set for the $n$ of any point, only one $B_n$ is non-empty, so all fibres have cardinality $n$.
+
+## Worked example
+
+Take $p : \mathbb{R} \to S^1$, $p(t) = e^{2\pi i t}$.
+
+**Step 1.** For $b = e^{2\pi i s}$, the fibre is $p^{-1}(b) = \{s + k : k \in \mathbb{Z}\}$, which is countably infinite.
+
+**Step 2.** The circle is connected, so by the theorem every fibre has countably infinite cardinality.
+
+**Step 3.** Check directly at $b = 1$: $p^{-1}(1) = \mathbb{Z}$, infinite.
+
+**Answer.** Every fibre is countably infinite, and each point of $S^1$ has a small arc evenly covered by intervals of length $1$.
+
+**Check.** The restriction of $p$ to $(s - 1/4, s + 1/4) + k$ maps homeomorphically onto the arc of points within angle $\pi/2$ of $b$, and these arcs over all $k$ are disjoint and cover $p^{-1}$ of that arc.
+
+### Counterexample
+
+A local homeomorphism need not be a covering, so the fibre argument does not apply. The restriction $q : (0,2) \to S^1$, $q(t) = e^{2\pi i t}$, is a local homeomorphism. The fibre over $1$ is $\{1\}$ inside $(0,2)$, of size one, while the fibre over $-1$ is $\{1/2, 3/2\}$, of size two. The domain $(0,2)$ is connected but $q$ is not a covering: points near $1$ on the circle have an arc whose preimage includes a piece near $0$ that is not in the domain.

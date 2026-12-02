@@ -105,3 +105,29 @@ The check is direct: \(x(0) = 1\), and \(x'(t) = 5e^{2t}\) while \(2x + 3 = 5e^{
 The constant forcing also has a steady state. Solving \(2x + 3 = 0\) gives \(x = -3/2\), the value the solution approaches only if the homogeneous part decays; here it grows, so the steady state is unstable and the solution leaves it. This is the same information the sign of the real part of the eigenvalue carries in the homogeneous case.
 
 **Choosing the form.** Three questions decide the method. Are the eigenvalues real and distinct, complex, or repeated? For complex eigenvalues, is the eigenvector available in complex form so that its real and imaginary parts can be taken? For repeated eigenvalues, is there a second independent eigenvector, or is a generalized one required? Guessing a solution form without answering these questions is the most common source of missing solutions, because the repeated case loses one dimension of eigenvectors and the complex case hides two real solutions inside one complex one.
+
+## Theorem (the stable manifold theorem for hyperbolic equilibria)
+
+Let $\dot X=F(X)$ be $C^1$ with $F(0)=0$ and $A=DF(0)$ hyperbolic, meaning no eigenvalue has zero real part. Then near the origin the flow is topologically conjugate to its linearisation $\dot X=AX$: there are $C^1$ invariant manifolds tangent at 0 to the stable and unstable eigenspaces, of dimensions equal to the counts of eigenvalues with negative and positive real part.
+
+## Proof
+
+The proof splits $X=(u,v)$ along the spectral subspaces and applies the contraction mapping theorem on a space of bounded trajectories: the stable manifold is the fixed point of a map sending a candidate graph $u=\phi(v)$ to the integral of the nonlinearity along the linear flow. Hyperbolicity gives a spectral gap, hence contraction, and the implicit function theorem produces the tangent graphs; conjugacy then follows from the same estimates.
+
+## Worked example
+
+For the pendulum $\theta''+\sin\theta=0$ consider the upward equilibrium $\theta=\pi$.
+
+**Step 1.** With $\varphi=\theta-\pi$, $\varphi''-\sin\varphi=0$, so the linearisation at 0 is $\varphi''-\varphi=0$ with roots $\pm1$.
+
+**Step 2.** The equilibrium is a saddle: one stable direction, one unstable.
+
+**Step 3.** At $\theta=0$ instead, $\theta''+\theta=0$ has roots $\pm i$, not hyperbolic, so the theorem says nothing there — correctly, since the true motion is a centre but the linearisation cannot distinguish centre from focus.
+
+**Answer.** Upward equilibrium: hyperbolic saddle with a 1-dimensional stable and 1-dimensional unstable manifold; downward equilibrium: non-hyperbolic centre.
+
+**Check.** Energy $E=\tfrac12(\theta')^2-\cos\theta$ is conserved and equals 1 at both equilibria, and level sets through $E=1$ cross at the top (saddle) while near the bottom they are closed.
+
+### Common mistake
+
+Applying linearisation at a non-hyperbolic point. For $\theta''+\theta^3=0$ the linearisation at 0 is $\theta''=0$, whose solutions do not resemble the nonlinear centre.

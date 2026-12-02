@@ -58,3 +58,29 @@ $$\int \sec(x) \ dx = \ln\left|\sec(x) + \tan(x)\right| + c$$
 The secant function can also be written using imaginary numbers. With $e^{ix}$ the exponential function of base $e$ and $i$ the imaginary unit, Euler's formula gives:
 
 $$\sec(x) = \frac{2}{e^{ix} + e^{-ix}}$$
+
+## Theorem (Properties of the secant function)
+
+$\sec x = 1/\cos x$ has period $2\pi$, is even, satisfies $\sec x \ge 1$ or $\sec x \le -1$, and has vertical asymptotes at odd multiples of $\pi/2$. Its derivative is $\sec x\tan x$.
+
+## Proof
+
+The reciprocal of an even function is even, and the period of the cosine carries over. Since $|\cos x| \le 1$, the reciprocal has magnitude at least $1$, with equality at multiples of $\pi$. The derivative follows from the chain rule applied to $(\cos x)^{-1}$, and the asymptotes occur where the cosine vanishes.
+
+## Worked example
+
+Find the derivative of $\sec x$ at $x = \pi/4$.
+
+**Step 1.** $\sec(\pi/4) = \sqrt2$ and $\tan(\pi/4) = 1$.
+
+**Step 2.** The derivative is $\sqrt2\cdot1 = \sqrt2$.
+
+**Step 3.** Numerically about $1.414$.
+
+**Answer.** $(\sec)'(\pi/4) = \sqrt2$.
+
+**Check.** The difference quotient from $\pi/4 - 0.001$ to $\pi/4 + 0.001$ gives about $1.414$, consistent with the formula.
+
+### Counterexample
+
+The secant has no zeros, so equations of the form $\sec x = 0$ have no solution. This is a consequence of the range $(-\infty,-1] \cup [1,\infty)$; a solver that mechanically inverts to $\cos x = 1/0$ produces an undefined expression rather than a root. The absence of zeros matters in integration, where $\sec$ never changes sign on a branch.

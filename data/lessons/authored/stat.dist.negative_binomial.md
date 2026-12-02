@@ -37,3 +37,31 @@ E[X - r] = \frac{r(1-p)}{p} = r\left(\frac{1}{p} - 1\right).
 \]
 
 The failure form is often more natural in applications. A quality inspector who needs three acceptable parts expects \(r(1-p)/p\) rejects before the quota is filled, and that number can be much larger than \(r\) when \(p\) is small. The variance is \(r(1-p)/p^2\), which grows quickly as \(p\) falls, so the waiting time becomes less predictable as success becomes rarer.
+
+## Worked example
+
+A test is repeated until three successes are recorded, with success probability \(0.4\) on each independent trial. Find the probability that exactly six trials are needed and the expected number of trials.
+
+1. The sixth trial must be the third success, and the first five trials must contain exactly two successes and three failures.
+2. The number of arrangements is \(\binom{5}{2}=10\).
+3. The probability of each arrangement is
+\[
+(0.4)^3(0.6)^3=0.064\cdot0.216=0.013824.
+\]
+4. Hence
+\[
+P(X=6)=10\cdot0.013824=0.13824.
+\]
+5. The expected number of trials is \(r/p=3/0.4=7.5\).
+
+## Derivation
+
+For \(X\) to equal \(k\), the \(k\)-th trial must be a success and the first \(k-1\) trials must contain exactly \(r-1\) successes. The first condition fixes one factor \(p\); the second contributes \(\binom{k-1}{r-1}p^{r-1}(1-p)^{k-r}\). Multiplying,
+\[
+P(X=k)=\binom{k-1}{r-1}p^r(1-p)^{k-r},\qquad k=r,r+1,\dots
+\]
+The expectation can be obtained by writing \(X\) as the sum of \(r\) independent waiting times, each geometric with mean \(1/p\): the time to the first success, then the time from the first success to the second and so on. Linearity gives \(E[X]=r/p\) without any series summation. The same decomposition gives \(\operatorname{Var}(X)=r(1-p)/p^2\), since the geometric variances add.
+
+### Common mistake
+
+The negative binomial counts trials, not failures. The expected number of failures before the \(r\)-th success is \(r(1-p)/p\), which is smaller than \(r/p\) by exactly \(r\). Mixing the two conventions shifts the distribution by \(r\).

@@ -15,3 +15,10 @@ Simplify \(\frac{3/4}{9/8}\). The lower fraction is \(\frac{9}{8}\), whose recip
 Multiply the simplified value by the lower fraction: \(\frac{2}{3} \times \frac{9}{8} = \frac{18}{24} = \frac{3}{4}\), which is the upper fraction. For the second case, \(\frac{3}{4} \times \frac{10}{9} = \frac{30}{36} = \frac{5}{6}\). The check also confirms that the lower fraction was nonzero, since a zero there would have no reciprocal.
 
 A complex fraction is a division with the sign hidden and one inversion removes the stack.
+
+### Common mistake
+
+Invert the lower fraction only, never the upper one and never both. For
+\(\frac{1/2}{3/4}\) the value is \(\frac{1}{2} \times \frac{4}{3} = \frac{2}{3}\).
+Flipping both fractions gives \(\frac{2}{1} \times \frac{3}{4} = \frac{3}{2}\), a different
+number, so the rule is not symmetric in the two levels of the stack.

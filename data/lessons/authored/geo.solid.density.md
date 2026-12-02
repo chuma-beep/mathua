@@ -19,3 +19,15 @@ Divide mass by density to recover volume. The result is in the volume unit used 
 Check by multiplying the recovered volume by the density. The product must return the original mass.
 
 A final check is to restate the answer in the units and context of the original question. If the result is plausible and the units match, the calculation is ready.
+
+## Theorem (Density and volume)
+
+Density is mass per unit volume, ρ = m/V, so mass is density times volume and volume is mass divided by density.
+
+## Derivation
+
+Density is a material property measured as the ratio, and rearranging gives the other two quantities. Units must be consistent, such as g/cm³ with mass in grams and volume in cubic centimetres.
+
+## Worked example
+
+A block of volume 250 cm³ has mass 675 g. Find its density and the mass of a 400 cm³ block of the same material. **Step 1.** ρ = 675/250 = 2.7 g/cm³. **Step 2.** m = 2.7·400. **Step 3.** That is 1080 g. **Answer.** 2.7 g/cm³ and 1080 g. **Check.** 1080/400 = 2.7, recovering the density.

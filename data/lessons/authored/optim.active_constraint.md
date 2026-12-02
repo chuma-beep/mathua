@@ -94,3 +94,27 @@ Stationarity alone is not enough, and complementary slackness cannot be derived 
 The proof also shows why the sign convention matters: with \(g_i \ge 0\) and nonnegative multipliers the stationarity equation would have the opposite sign. One convention, used consistently, is what makes the algebra checkable.
 
 So the active set is the bridge between an inequality-constrained problem and an equality-constrained one. Finding it is most of the work, LICQ is what licenses the equality solve, and complementary slackness is the certificate that the guess was right.
+
+## Worked example
+
+Minimise \((x-2)^2+(y-2)^2\) subject to \(x+y\le3\), \(x,y\ge0\).
+
+**Step 1. Try the unconstrained point.** \((2,2)\) gives the value \(0\) but \(2+2=4>3\), so it is infeasible.
+
+**Step 2. Guess the active set.** Only \(x+y=3\) can be active at the projection.
+
+**Step 3. Solve with that constraint.** Minimise \((x-2)^2+(y-2)^2\) on \(x+y=3\): the closest point to \((2,2)\) on that line is \((1.5,1.5)\), with value \(0.5\).
+
+**Step 4. Check the multiplier sign.** With \(L=(x-2)^2+(y-2)^2+\mu(x+y-3)\), stationarity gives \(2(x-2)=-\mu\) and \(2(y-2)=-\mu\), so \(x=y=1.5\) and \(\mu=1>0\).
+
+**Answer.** The constraint \(x+y\le3\) is active, \(x\ge0\) and \(y\ge0\) are inactive, and the minimum is \(0.5\).
+
+**Check.** The multiplier is positive, which is exactly the condition that the constraint is pushing the solution in the direction it resists.
+
+## Theorem
+
+At a KKT point, an inequality with a strictly positive multiplier must be active, and one with a strictly positive slack must have a zero multiplier. The second fact is what makes an active-set method able to drop constraints it guessed wrongly.
+
+### Common mistake
+
+Treating an inactive constraint as having a negative multiplier. The multiplier of an inactive constraint is zero, so a negative value means the active set was guessed wrongly.

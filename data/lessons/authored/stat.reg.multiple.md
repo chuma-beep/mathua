@@ -43,3 +43,35 @@ where \(n\) is the number of observations and \(k\) is the number of predictors.
 The penalty grows as \(k\) approaches \(n-1\), and the formula is undefined when \(n-k-1 = 0\). A model with as many predictors as observations can fit the data perfectly and says nothing about a new observation, which is why the adjusted measure refuses that case.
 
 Adjusted \(R^2\) is useful for comparing models with different numbers of predictors on the same data. It is not a measure of causal importance, and it does not replace a residual analysis. A high adjusted value with a patterned residual plot is still a model that is missing structure.
+
+## Worked example
+
+A fitted model is $\hat{y} = 12 + 3x_1 - 2x_2$. At $x_1 = 4$ and $x_2 = 5$ the prediction is
+
+$$\hat{y} = 12 + 12 - 10 = 14.$$
+
+An observed response of $17$ at that point has residual $e = 17 - 14 = 3$: the model under-predicts by three units.
+
+Suppose the same model has $R^2 = 0.80$ on $n = 50$ observations with $k = 2$ predictors. Then
+
+$$R^2_{\text{adj}} = 1 - (1 - 0.80)\frac{49}{47} = 0.791.$$
+
+The adjustment is small here because the sample is large relative to the number of predictors. With $n = 12$ and $k = 2$ the same $R^2$ would fall to $1 - 0.2(11/9) = 0.756$.
+
+## Derivation
+
+Stack the rows into a design matrix $X$ with one row per observation and one column per parameter, including a column of ones for the intercept. The residual sum of squares is
+
+$$SSE(\beta) = (y - X\beta)^\top(y - X\beta).$$
+
+Differentiating with respect to the vector $\beta$ and setting the result to zero gives the normal equations
+
+$$X^\top X\beta = X^\top y, \qquad \hat{\beta} = (X^\top X)^{-1}X^\top y,$$
+
+provided $X$ has full column rank. The fitted values are $\hat{y} = X\hat{\beta} = Hy$ with the hat matrix $H = X(X^\top X)^{-1}X^\top$, which is symmetric and idempotent.
+
+Each coefficient is a partial effect because the other columns are held fixed in the normal equations. The Frisch-Waugh-Lovell theorem makes this precise: regress $y$ and $x_j$ separately on all the other predictors, then regress the residuals of $y$ on the residuals of $x_j$. The resulting simple slope equals $\hat{b}_j$. That is why a coefficient can have the opposite sign to the raw correlation: the other predictors absorb part of the variation.
+
+The adjusted $R^2$ compares unbiased variance estimates rather than raw sums of squares:
+
+$$R^2_{\text{adj}} = 1 - \frac{SSE/(n-k-1)}{SST/(n-1)} = 1 - (1-R^2)\frac{n-1}{n-k-1}.$$

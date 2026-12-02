@@ -1,3 +1,5 @@
+Expanded form writes a power as repeated multiplication, so 2⁵ means five factors of 2. The exponent counts factors, not the number of multiplications you perform, and the distinction matters for small exponents.
+
 # Writing a power in expanded form
 
 ## Expanded Form of a Power
@@ -17,3 +19,21 @@ The base must be identical in every factor. A product such as \\(5 \\times 5 \\t
 Evaluate by expanding and multiplying in stages. For \\(3^4\\), the factors are four 3s. Pairing them helps: \\(3 \\times 3 = 9\\) and \\(3 \\times 3 = 9\\), so the product is \\(9 \\times 9 = 81\\).
 
 Another example is \\(2^5\\), which is \\(2 \\times 2 \\times 2 \\times 2 \\times 2 = 32\\). Powers grow quickly, so a small increase in the exponent changes the value a great deal. Estimate the size before multiplying to catch an error early.
+
+## Worked example
+
+Write 3⁴ in expanded form and evaluate.
+
+**Step 1.** Four factors: 3 × 3 × 3 × 3.
+
+**Step 2.** Multiply in pairs: 9 × 9.
+
+**Step 3.** The value is 81.
+
+**Answer.** 3⁴ = 81.
+
+**Check.** 3² = 9 and 3⁴ = 9² = 81, consistent with adding exponents.
+
+### Common mistake
+
+The exponent is not a multiplier. 3⁴ is not 3 × 4 = 12, which is the single most common error with exponents; it is 81. The exponent counts how many times the base appears as a factor.

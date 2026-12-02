@@ -25,3 +25,25 @@ Prediction substitutes a new input into \(y = a b^{x}\). Once \(a\) and \(b\) ar
 For \(y = 3 \cdot 2^{x}\), the prediction at \(x = 5\) is \(3 \times 32 = 96\). The same model gives \(3 \times 2^{0} = 3\) at the start, so the value has grown by a factor of 32 over five steps.
 
 Predictions outside the data range are extrapolations. The arithmetic still works, but the claim that the pattern continues is an assumption about the situation, not a result of the regression.
+
+## Theorem (exponential regression linearises by logarithms)
+
+Fitting $y=Ca^x$ by least squares is done by fitting $\ln y=\ln C+x\ln a$ linearly and exponentiating the intercept and slope.
+
+## Proof
+
+Taking logarithms turns the multiplicative model into an additive one, and least squares on the transformed data minimises the squared errors in $\ln y$. The fitted line has slope $\ln a$ and intercept $\ln C$, so exponentiating recovers $a$ and $C$. The transformation changes the error weighting, which is why residuals should be inspected on the original scale.
+
+## Worked example
+
+**Step 1.** Data $(0,2)$, $(1,6)$, $(2,18)$ give $\ln y=(0.6931,1.7918,2.8904)$.
+**Step 2.** The line through the first and last has slope $1.0986=\ln3$ and intercept $0.6931=\ln2$.
+**Step 3.** The middle point lies on it exactly, so the fit is $y=2\cdot3^x$.
+
+**Answer.** $y=2\cdot3^x$.
+
+**Check.** $2\cdot3^1=6$ and $2\cdot3^2=18$, matching every point.
+
+### Common mistake
+
+fitting $y=C+ax$ linearly and calling the result exponential.

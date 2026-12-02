@@ -187,3 +187,19 @@ All seven indeterminate forms share a fundamental limitation: the symbolic expre
   * **Harvard University, O. Knill**. [Infinity and Indeterminate Forms](https://people.math.harvard.edu/~knill/teaching/math1a2024/handouts/lecture10.pdf)
 
   * **University of Toronto – J. Campesato**. [Indeterminate Forms and L’Hôpital’s Rule](https://www.math.toronto.edu/campesat/ens/1819/lec21-1128.pdf)
+
+## Theorem (Indeterminate forms)
+
+The expressions
+\[
+\frac{0}{0},\quad \frac{\infty}{\infty},\quad 0\cdot\infty,\quad \infty-\infty,\quad 1^{\infty},\quad 0^{0},\quad \infty^{0}
+\]
+are indeterminate: knowing only the limiting behaviour of the parts does not determine the limit of the whole. Each can be rewritten as a quotient so that l'Hopital's rule or an algebraic simplification applies, and the resulting value depends on the particular functions.
+
+## Proof
+
+The claim is that no single value is forced, and it is proved by exhibiting pairs with the same form and different limits. For \(0/0\), \(x/x\to 1\) while \(x^2/x\to 0\) and \(x/x^2\to\infty\) as \(x\to 0\). For \(\infty-\infty\), \((x+1)-x\to 1\) while \(x^2-x\to\infty\). For \(1^\infty\), \((1+1/x)^x\to e\) while \((1+1/x)^{x^2}\to\infty\). Each rewriting is legitimate where the parts are defined and nonzero: \(f/g\) for a product \(fg\), \(f/(1/g)\) for a quotient, and \(\exp(g\log f)\) for a power. L'Hopital's rule then applies to the quotient form when its hypotheses hold.
+
+### Common mistake
+
+The symbol \(0/0\) is not a number and must never be simplified to 0 or 1. A related error is to apply l'Hopital's rule to a form that is not indeterminate, such as \(1/0\) or \(2/3\), where the rule does not apply and can produce a wrong value. Finally, rewriting \(1^\infty\) as \(e^{0}\) loses the rate at which the exponent grows, which is precisely what determines the limit.

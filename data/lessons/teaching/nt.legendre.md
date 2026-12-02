@@ -28,3 +28,33 @@ The supplement says \((2/p) = 1\) exactly when \(p\) is 1 or 7 mod 8. Check \(p 
 3. Contrast \(p = 5\): 5 mod 8 is 5, predicting -1, matching \((2/5) = -1\) above.
 
 So the residue class of \(p\) mod 8 decides \((2/p)\) with no search at all.
+
+## Theorem (Euler's criterion)
+
+Let $p$ be an odd prime and $p\nmid a$. Then
+$$a^{(p-1)/2}\equiv \left(\frac{a}{p}\right)\pmod p,$$
+where $\left(\frac{a}{p}\right)=1$ when $a$ is a quadratic residue mod $p$ and $-1$ otherwise.
+
+## Proof
+
+The group $(\mathbb Z/p)^\times$ is cyclic of order $p-1$; let $g$ be a generator and write $a\equiv g^k$. Then
+$$a^{(p-1)/2}\equiv g^{k(p-1)/2}=\left(g^{(p-1)/2}\right)^{k}\equiv(-1)^k,$$
+because $g^{(p-1)/2}$ has order $2$ and the only element of order $2$ in a field is $-1$. A unit is a square exactly when its discrete logarithm $k$ is even, since the squares are $g^{2},g^{4},\dots$ Hence $a^{(p-1)/2}\equiv 1$ iff $a$ is a residue and $\equiv-1$ iff it is not.
+
+## Worked example
+
+Take $p=13$ and $a=3$.
+
+**Step 1.** The exponent is $(p-1)/2=6$, so compute $3^{6}\bmod 13$.
+
+**Step 2.** $3^{2}=9$, $3^{4}=81\equiv 3$, hence $3^{6}=3^{4}\cdot 3^{2}\equiv 3\cdot 9=27\equiv 1$.
+
+**Step 3.** Criterion gives $\left(\frac{3}{13}\right)=1$, so $3$ is a square mod $13$.
+
+**Answer.** $3$ is a quadratic residue mod $13$, and indeed $4^{2}=16\equiv 3$.
+
+**Check.** The residues mod $13$ are $1,4,9,3,12,10$ (from $1^2,\dots,6^2$); $3$ appears and $2$ does not. For $a=2$: $2^{6}=64\equiv 12\equiv-1$, correctly predicting a non-residue.
+
+### Common mistake
+
+Applying the criterion when $p\mid a$ (then $a^{(p-1)/2}\equiv 0$, not $\pm1$), or using it with a composite modulus, where no such criterion holds.

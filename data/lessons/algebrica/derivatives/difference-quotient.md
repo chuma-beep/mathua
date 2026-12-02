@@ -101,3 +101,23 @@ As \( h \to 0 \), this slope approaches \( \dfrac{1}{4} \) which is precisely th
   * **Harvard University, O. Knill**. [Introduction to Calculus](https://people.math.harvard.edu/~knill/teaching/math1a_2012/handouts/math1a_2012.pdf)
 
   * **California State University San Marcos**. [Difference Quotient](https://www.csusm.edu/mathlab/documents/differencequotient-r6.pdf)
+
+## Theorem (The symmetric difference quotient)
+
+If \(f\) is differentiable at \(x\), then
+\[
+\frac{f(x+h) - f(x-h)}{2h} \longrightarrow f'(x) \quad \text{as } h \to 0 .
+\]
+Consequently the symmetric quotient has an error of order \(h^{2}\) for twice differentiable \(f\), while the one-sided quotient has an error of order \(h\).
+
+## Proof
+
+Write each value by its first-order expansion: \(f(x+h) = f(x) + hf'(x) + o(h)\) and \(f(x-h) = f(x) - hf'(x) + o(h)\). Subtracting gives \(2hf'(x) + o(h)\), and dividing by \(2h\) gives \(f'(x) + o(1)\). With a second derivative, Taylor's theorem gives the sharper form
+\[
+f(x+h) - f(x-h) = 2hf'(x) + \frac{h^{3}}{3}f^{\prime\prime\prime}(\xi),
+\]
+so the quotient differs from \(f'(x)\) by \(O(h^{2})\).
+
+### Common mistake
+
+For the symmetric quotient the leading error cancels, which is why numerical differentiation often uses it. The forward quotient \((f(x+h)-f(x))/h\) keeps the \(h f''(x)/2\) term and is only first-order accurate.

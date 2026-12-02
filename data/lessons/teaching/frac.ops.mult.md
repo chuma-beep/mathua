@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Multiplication of fractions scales one quantity by another, so the result is usually smaller than either factor when both lie below one. Multiplying numerators together over denominators together expresses that scaling as a single fraction.
+
 ## 4.2 Multiply and Divide Fractions
 
 ### Learning Objectives
@@ -701,3 +703,7 @@ Divide, and write the answer in simplified form: $\frac{7}{27} \div \frac{35}{36
 ### Try It 4.72
 
 Divide, and write the answer in simplified form: $\frac{5}{14} \div \frac{15}{28}.$
+
+### Common mistake
+
+The product of two proper fractions is smaller than both: \(\frac{2}{3} \times \frac{3}{5} = \frac{6}{15} = \frac{2}{5}\), not \(\frac{5}{8}\) from adding the parts. Multiplication here is scaling, not repeated addition of the same quantity.

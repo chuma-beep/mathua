@@ -43,3 +43,32 @@ choosing the pair that shares an image and then labelling the \(n\) images. For 
 The two routes are the same count, which is the point of keeping both: the Stirling form says what a surjection *is*, and the alternating sum computes how many there are.
 
 A common error is to count the onto functions as \(n!\cdot S(m,n)\) with the blocks filled in the wrong order, or to use \(n^m - n(n-1)^m\) and stop there. The second undercounts precisely when \(m\) is large enough for a function to miss two images, which the \(m=5, n=3\) value shows: the truncated expression gives \(243-96=147\), and 150 is right.
+
+## Theorem (surjection count)
+
+The number of onto functions from a set of size $m$ to a set of size $n$ is
+$$n!\,S(m,n),$$
+where $S(m,n)$ is the Stirling number of the second kind, and equivalently
+$$\sum_{j=0}^{n}(-1)^j\binom{n}{j}(n-j)^m .$$
+
+## Proof
+
+A surjection partitions the $m$-element domain into $n$ non-empty blocks, one per image point, which can be done in $S(m,n)$ ways, and then assigns the $n$ blocks bijectively to the $n$ image points, which can be done in $n!$ ways. For the second form, apply inclusion–exclusion to the $n$ conditions "value $i$ is missed": there are $(n-j)^m$ functions missing a fixed set of $j$ values, and $\binom{n}{j}$ such sets.
+
+## Worked example
+
+Count the onto functions from a 5-element set to a 3-element set.
+
+**Step 1.** Count partitions of 5 elements into 3 non-empty blocks: $S(5,3)=25$.
+
+**Step 2.** Assign the three blocks to the three image points: $3!=6$.
+
+**Step 3.** Multiply: $25\cdot 6=150$.
+
+**Answer.** 150 onto functions.
+
+**Check.** Inclusion–exclusion gives $3^5-3\cdot 2^5+3\cdot 1^5=243-96+3=150$.
+
+### Common mistake
+
+Using $n^m=243$, which counts all functions including those missing an image point; the difference $243-150=93$ is exactly the number of non-surjective ones.

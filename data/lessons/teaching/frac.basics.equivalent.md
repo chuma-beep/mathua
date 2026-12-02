@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Two fractions are equivalent when they name the same point on the number line, even though their numerators and denominators differ. Multiplying the numerator and the denominator by the same nonzero number cuts every piece into smaller equal pieces without changing how much of the whole is covered. Dividing both by a common factor reverses that cut. Equivalence is what makes a common denominator possible.
+
 ## 4.1 Visualize Fractions
 
 ### Learning Objectives
@@ -647,3 +649,7 @@ Order each of the following pairs of numbers, using $<$ or $\text{>:}$
 2.  (b)$-2\frac{1}{4}\text{\;\;}-2$
 3.  (c)$- \frac{3}{5}\underset{\;\;}{\quad} - \frac{4}{5}$
 4.  (d)$-4\underset{\;\;}{\quad} - \frac{10}{3}$
+
+### Common mistake
+
+Adding the same number to the numerator and the denominator does not preserve value. From 1/2, adding one to each part gives 2/3, and 2/3 is larger than 1/2. Only multiplication or division by the same nonzero number leaves the value unchanged, because those operations change the number of pieces and the size of each piece in the same proportion.

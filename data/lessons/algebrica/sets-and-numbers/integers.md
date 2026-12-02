@@ -178,3 +178,27 @@ Thus, \( p(n) \) is true for every \( n \in \mathbb{N}.\) A concrete illustratio
 \[ \frac{n(n+1)}{2} \]
 
 The base case \( n = 1 \) is immediate: both sides equal 1. For the inductive step, assuming the identity holds for some \( n \), one adds \( n+1 \) to both sides and verifies that the result matches the formula evaluated at \( n+1 \). Since the natural numbers embed into \( \mathbb{Z} \) as the non-negative integers, this identity holds in \(\mathbb{Z}\) as well, and the same method extends to any statement about \(\mathbb{Z}\) that can be reduced to a property of \(\mathbb{N}\) through the construction of the integers from ordered pairs of naturals.
+
+## Theorem (divisibility and linear combinations)
+
+For integers $a\neq 0$, $b$, write $a\mid b$ when $b=ak$ for some integer $k$. If $a\mid b$ and $a\mid c$ then $a\mid (mb+nc)$ for all integers $m,n$.
+
+## Proof
+
+Write $b=ak_1$ and $c=ak_2$. Then $mb+nc = m(ak_1)+n(ak_2) = a(mk_1+nk_2)$, and $mk_1+nk_2$ is an integer, so $a$ divides the combination. The same computation with $m=1,n=-1$ gives $a\mid(b-c)$, which is the step the Euclidean algorithm relies on.
+
+## Worked example
+
+**Step 1.** Test $7\mid 91$: $91=7\cdot 13$, so yes.
+
+**Step 2.** Because 7 divides both 91 and 56, it divides $91-56=35$, and indeed $35=7\cdot 5$.
+
+**Step 3.** Apply the rule for 11: $4-5+7=6$, and $11\nmid 6$, so $11\nmid 457$.
+
+**Answer.** $7\mid 91$ and $11\nmid 457$.
+
+**Check.** $457 = 11\cdot 41 + 6$: the remainder 6 matches the alternating digit sum, so the rule and the division agree.
+
+### Common mistake
+
+Treating $a\mid(bc)$ as a statement about $a\mid b$ or $a\mid c$. For $6\mid(4\cdot 3)$ neither factor is divisible by 6.

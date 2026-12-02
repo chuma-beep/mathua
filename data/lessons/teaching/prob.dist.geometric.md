@@ -25,3 +25,29 @@ The defining feature of the geometric distribution is memorylessness: P(X > m + 
 This property distinguishes the geometric model from most other counting distributions. A sum of geometric variables is not geometric, and a distribution with a changing success probability is not geometric either. The property also provides a quick test: if a proposed waiting-time model does not satisfy the conditional identity, it cannot be geometric.
 
 The continuous counterpart is the exponential distribution, which is the only memoryless continuous distribution. Both models appear in reliability and queueing problems. Recognising the shared structure helps when translating a discrete count into a continuous time, and it explains why the same exponential formulas keep appearing in both settings.
+
+## Theorem (the geometric distribution)
+
+The number of trials up to and including the first success has $P(X=k)=(1-p)^{k-1}p$ for $k\ge1$, with $E[X]=1/p$ and $\mathrm{Var}(X)=(1-p)/p^2$.
+
+## Proof
+
+The event $X=k$ requires $k-1$ failures then a success, probability $(1-p)^{k-1}p$ by independence. For the mean, $E[X]=\sum_{k\ge1}kq^{k-1}p$ with $q=1-p$; using $\sum_{k\ge1}kq^{k-1}=1/(1-q)^2$ gives $p/p^2=1/p$. Differentiating the geometric sum twice and simplifying gives the variance.
+
+## Worked example
+
+A die is rolled until a 6 appears. Find the mean and $P(X>3)$.
+
+**Step 1.** $p=1/6$, so $E[X]=6$.
+
+**Step 2.** $P(X>3)=q^3=(5/6)^3=0.5787$.
+
+**Step 3.** Directly, $P(X>3)$ is the probability the first three rolls are all non-6.
+
+**Answer.** mean 6 rolls, $P(X>3)=0.5787$.
+
+**Check.** $E[X]=1/p=6$ and the tail formula $P(X>k)=q^k$ agrees with summing $(1/6)(5/6)^{k-1}$ from $k=4$ onward, which is $(5/6)^3$.
+
+### Common mistake
+
+using $(1-p)^kp$ for $X=k$, which is the count of failures before the first success and has mean $(1-p)/p$, not $1/p$.

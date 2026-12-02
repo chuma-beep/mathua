@@ -194,3 +194,25 @@ The sign chart shows that \((a - 2)(a + 1) < 0\) when the parameter lies between
 \[-1 < a < 2 \]
 
 The product of the solutions satisfies \(x_{1}x_{2} < 2\) if and only if \(-1 < a < 2.\)
+
+## Theorem (parameters constrain the root pattern)
+
+For $x^2+px+q=0$ with a parameter, the sign of the discriminant $p^2-4q$ and Vieta's relations $r_1+r_2=-p$, $r_1r_2=q$ turn a condition on the roots into an inequality or equation on the parameter.
+
+## Proof
+
+Vieta holds for every quadratic by expanding $(x-r_1)(x-r_2)$, so real roots require $p^2-4q\ge0$; equal roots require $p^2=4q$; roots of opposite sign require $q=r_1r_2<0$. Each condition is therefore a statement about $p,q$ alone.
+
+## Worked example
+
+**Step 1.** Find $k$ so that $x^2+kx+9=0$ has one repeated root.
+**Step 2.** Repeated means $\Delta=k^2-36=0$.
+**Step 3.** $k=\pm6$, and the root is $-k/2=\mp3$.
+
+**Answer.** $k=6$ gives the double root $-3$; $k=-6$ gives $3$.
+
+**Check.** At $k=6$: $x^2+6x+9=(x+3)^2$, touching the axis once.
+
+### Common mistake
+
+imposing $\Delta>0$ for a repeated root, which actually demands $\Delta=0$.

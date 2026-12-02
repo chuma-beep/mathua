@@ -1,5 +1,7 @@
 # Unit price from a total
 
+A unit price divides the total cost by the size, which turns two different packs into one comparison.
+
 Unit price from a total divides the total cost by the number of items.
 
 ## The idea
@@ -15,3 +17,11 @@ Divide the total cost by the item count and check that the product returns the t
 Multiplying the unit price by the count should return the total. A useful final step is to compare the answer with the original quantities and with any obvious bound. If the result is a count or a length, it should be nonnegative. If it is a fraction or a sine, it should lie in its usual range. Record the answer in the form the question requests.
 
 The three sections form one chain. The first names the object, the second performs the computation and the third checks the result. Practice asks one family from each section, so the three moves stay connected.
+
+## Worked example
+
+Five kilograms of rice cost \$12.50. The unit price is \(12.50 \div 5 = \$2.50\) per kilogram. A 3 kg bag at \$8.10 is \(\$2.70\) per kilogram, so the first is better value.
+
+### Common mistake
+
+Comparing the pack prices without dividing by the size, which favours the smaller bag.

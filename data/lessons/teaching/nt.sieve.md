@@ -28,3 +28,31 @@ Brun's sieve caps twin-prime counts where Eratosthenes would overcount:
 3. Summing that bound shows reciprocal twin primes converge (Brun's constant), without deciding whether twins are infinite.
 
 So truncation trades exactness for control: an upper bound strong enough to settle convergence.
+
+## Theorem (the sieve of Eratosthenes is exact)
+
+Marking multiples of every prime $p\le\sqrt n$ starting from $p^{2}$ leaves precisely the integers $2\le m\le n$ that are prime.
+
+## Proof
+
+If $m\le n$ is composite, write $m=ab$ with $1<a\le b<m$. Then $a\le\sqrt m\le\sqrt n$, and $a$ has a prime divisor $p\le a\le\sqrt n$ with $p\mid m$; since $p<m$, the multiple is marked. Hence no composite survives. Conversely a prime $q\le n$ is never marked, because a marking removes only proper multiples $kp$ with $k\ge p$.
+
+## Worked example
+
+Sieve $2\le m\le 30$.
+
+**Step 1.** $\sqrt{30}\approx 5.477$, so the only primes to use are $2,3,5$.
+
+**Step 2.** Strike multiples of $2$ from $4$: $4,6,8,10,12,14,16,18,20,22,24,26,28,30$.
+
+**Step 3.** Strike multiples of $3$ from $9$: $9,15,21,27$ (the rest were already struck).
+
+**Step 4.** Strike multiples of $5$ from $25$: $25$.
+
+**Answer.** The survivors are $2,3,5,7,11,13,17,19,23,29$, exactly ten primes.
+
+**Check.** $49>30$, so no multiple of $7$ needs striking; and $\pi(30)=10$ matches the known table.
+
+### Common mistake
+
+Sifting up to $n$ instead of $\sqrt n$ (wasteful but harmless), or starting the marking at $2p$ rather than $p^{2}$ and thereby "striking" the prime $p$ itself; also forgetting that $1$ is not prime.

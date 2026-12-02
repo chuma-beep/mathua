@@ -44,3 +44,11 @@ No. An obtuse angle must measure less than $180^\circ$. An angle of $200^\circ$ 
 - An angle has two sides and a vertex; its size is its opening.
 - Acute: less than $90^\circ$. Right: exactly $90^\circ$. Obtuse: between $90^\circ$ and $180^\circ$.
 - A straight angle measures exactly $180^\circ$.
+
+## Theorem (Classification of angles)
+
+An acute angle is between 0° and 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, a straight angle is 180°, and a reflex angle is between 180° and 360°.
+
+## Derivation
+
+The classification compares the opening to the quarter turn. A quarter turn is 90°, so angles below it close more than a corner and angles above it open wider. Names track the comparison, not any measurement of the drawn arms, whose length is irrelevant.

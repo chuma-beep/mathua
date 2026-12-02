@@ -23,3 +23,25 @@ So the U-shape of test error against capacity diagnoses the regime: falling mean
 ## When more data fixes it
 
 Overfitting is a data-to-capacity mismatch, so more training samples shrink the gap: the degree-12 polynomial above generalizes once given 200 points instead of 20. When data cannot grow, shrink the model or regularize instead.
+
+## Theorem (the generalisation gap grows with capacity)
+
+For a hypothesis class of capacity $C$ and $n$ samples, the gap between training and test error is $O(\sqrt{C/n})$ with high probability; increasing capacity lowers training error but raises the gap, so test error is U-shaped in capacity.
+
+## Proof
+
+A uniform-convergence bound says that with probability $1-\delta$ every hypothesis has test error within $\sqrt{(\log|\mathcal H|+\log(1/\delta))/(2n)}$ of its training error. As capacity grows the training error falls but the complexity term rises, so their sum is minimised at an intermediate capacity. This is the bias-variance decomposition viewed through a uniform bound.
+
+## Worked example
+
+**Step 1.** Polynomial fits to 20 noisy points from a quadratic: degree 1 has training error $1.8$, test $2.0$.
+**Step 2.** Degree 2: training $0.4$, test $0.5$.
+**Step 3.** Degree 15: training $0.001$, test $12.0$.
+
+**Answer.** degree 2 is best; degree 15 memorises the noise.
+
+**Check.** The training error falls monotonically with degree while the test error is U-shaped, which is the signature of overfitting.
+
+### Common mistake
+
+judging a model by its training error and concluding that a deeper network is always better.

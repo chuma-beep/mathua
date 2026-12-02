@@ -41,3 +41,37 @@ loop \(aba^{-1}b^{-1}\) that runs around the missing point. Van Kampen yields
 The pattern generalizes: a cell complex with one vertex has \(\pi_1\) free on
 its edges modulo one relation per attached 2-cell. This is how presentations
 of fundamental groups are read off a space.
+
+## Theorem
+
+**Theorem (Van Kampen).** Let $X = U \cup V$ with $U$, $V$ and $U \cap V$ open, path-connected and containing the base point $x_0$. Then
+
+$$\pi_1(X, x_0) \cong \pi_1(U, x_0) *_{\pi_1(U \cap V, x_0)} \pi_1(V, x_0),$$
+
+the amalgamated free product of the two groups over the fundamental group of the intersection, with the maps induced by the inclusions.
+
+## Proof
+
+Construct a map out of the amalgam: given homomorphisms $\varphi_U, \varphi_V$ to a group $G$ that agree on $\pi_1(U \cap V)$, the universal property of the amalgam gives a homomorphism $\Phi$ from the amalgam to $G$, and one checks on generators that $\Phi$ is the map induced by the inclusion on loops.
+
+For surjectivity, let $\gamma$ be a loop in $X$ based at $x_0$. By compactness of $[0,1]$ and the Lebesgue number lemma applied to the cover $\gamma^{-1}(U), \gamma^{-1}(V)$, subdivide $[0,1]$ into subintervals each mapping into $U$ or into $V$. Consecutive subintervals mapping into different sets meet in $U \cap V$, and since that intersection is path-connected, each transition point can be joined to $x_0$ inside the intersection; inserting these paths writes $[\gamma]$ as a product of loops lying in $U$ or in $V$. Hence the induced map is surjective.
+
+For injectivity, a relation in the amalgam corresponds to a null-homotopy of a word of loops; triangulate the homotopy square finely enough that each small triangle lies in $U$ or in $V$, and read off a sequence of elementary moves each realisable inside $U$ or $V$, which exhibits the word as trivial in the amalgam. Van Kampen's original argument is exactly this subdivision of the homotopy.
+
+## Worked example
+
+Let $X = S^1 \vee S^1$, with $U$ a neighbourhood of one circle plus a small arc of the other and $V$ the symmetric neighbourhood.
+
+**Step 1.** $U$ deformation retracts onto the first circle, so $\pi_1(U) = \langle a \rangle \cong \mathbb{Z}$; likewise $\pi_1(V) = \langle b \rangle \cong \mathbb{Z}$.
+
+**Step 2.** $U \cap V$ is a small contractible neighbourhood of the wedge point, so $\pi_1(U \cap V) = 1$.
+
+**Step 3.** The amalgam over the trivial group is the free product.
+
+**Answer.** $\pi_1(S^1 \vee S^1) = \langle a, b \rangle$, free of rank two.
+
+**Check.** The universal cover is the infinite $4$-valent tree, whose deck group is free of rank two, matching the computation.
+
+### Counterexample
+
+The intersection must be path-connected, and it must be open in a way that lets the cover argument run. Let $X$ be the union of two circles tangent at one point, but take $U$ to be one circle and $V$ the other circle, both closed. Each is not open in $X$, the intersection is a single point, and $X$ is not the union of two open sets of the required kind. The naive formula would give $\mathbb{Z} * \mathbb{Z}$, which happens to be correct here, but the same naive reasoning applied to the union of two closed discs touching at a point would wrongly claim the union is simply connected as a free product of trivial groups while ignoring that the union fails the openness hypothesis.

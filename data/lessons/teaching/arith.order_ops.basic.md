@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Order of operations is the agreement that decides which operation in an expression is computed first, so the same expression cannot produce two answers. Brackets, then powers, then multiplication and division, then addition and subtraction. This section applies that order to whole-number expressions.
+
 # Order of Operations
 
 When you write something down, it's important that the people who read it will understand what you actually meant. But language can be ambiguous. If we say in English, "two times three squared", do we mean that:
@@ -10,6 +12,8 @@ When you write something down, it's important that the people who read it will u
 So it makes a difference, and the English phrase "two times three squared" is arguably ambiguous.
 
 English is allowed to be ambiguous. But math needs to be unambiguous and mean the same thing for everyone who reads it. So for this reason, there are some rules that we've all agreed to that control what a math expression really means. These rules are called the "order of operations", which we review here.
+
+Multiplication binds tighter than addition, so a mixed expression is not read left to right.
 
 ## Grouping Symbols
 
@@ -192,3 +196,11 @@ You might notice in  the exercise  that $-4^3$ and $(-4)^3$ each have the same r
 
 ##
 
+
+### Common mistake: working strictly left to right
+
+In four plus three times two, the multiplication happens first and the answer is ten, not fourteen. Left-to-right reading is correct only within operations of the same rank, so multiplication and division are handled before addition and subtraction regardless of position.
+
+## Worked example
+
+\(6 + 3 \times 4\). Multiply first: \(3 \times 4 = 12\), then add 6: \(6 + 12 = 18\). Reading left to right would give 36, which is wrong.

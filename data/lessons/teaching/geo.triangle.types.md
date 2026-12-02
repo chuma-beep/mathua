@@ -52,3 +52,25 @@ No. Sides 2, 2, 2 make it equilateral, so all three angles are equal. If one ang
 - By sides: scalene (no equal), isosceles (two equal), equilateral (all equal).
 - By angles: acute (all under $90^\circ$), right (one $90^\circ$), obtuse (one over $90^\circ$).
 - Each triangle takes one name from each classification.
+
+## Theorem (Classifying triangles)
+
+A triangle is equilateral with three equal sides, isosceles with at least two equal sides, and scalene with none. By angle it is acute, right or obtuse.
+
+## Derivation
+
+The side classification counts equal lengths and the angle classification compares the largest angle with 90°. Equilateral is a special isosceles triangle, and equiangular forces equilateral by the angle sum and the converse of the base angles theorem.
+
+## Worked example
+
+A triangle has sides 5, 5 and 8. Classify it by sides and by angles.
+
+**Step 1.** Two sides are equal, so it is isosceles.
+
+**Step 2.** Compare 8² = 64 with 5² + 5² = 50; since 64 > 50, the angle opposite 8 is obtuse.
+
+**Step 3.** So the triangle is isosceles and obtuse.
+
+**Answer.** Isosceles and obtuse.
+
+**Check.** The base angles are (180 − θ)/2 with θ obtuse, so both are acute, as an obtuse isosceles triangle requires.

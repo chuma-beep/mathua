@@ -25,3 +25,25 @@ A fractional logarithm value produces a power equation with a fractional exponen
 The operation that undoes the exponent \(1/2\) is squaring. In general, the operation that undoes \(1/n\) is the \(n\)-th power. Applying the inverse to both sides is valid because both sides are positive.
 
 After solving, substitute the candidate back into the original logarithm. For \(b = 9\), \(\log_9(3) = 1/2\) because \(9^{1/2} = 3\). The check confirms both the value and the direction of the exponent.
+
+## Theorem (solving logarithm equations by exponentiating)
+
+The equation $\log_b u=c$ is equivalent to $u=b^c$ on the domain $u>0$; equations with logarithms on both sides are solved by equating arguments after checking positivity.
+
+## Proof
+
+Exponentiating both sides with base $b$ is the inverse operation to $\log_b$, and it is legitimate because $\log_b$ is a bijection from $(0,\infty)$ onto $\mathbb R$. A solution of $u=b^c$ with $u>0$ therefore corresponds to a genuine solution, while any candidate with $u\le0$ lies outside the domain.
+
+## Worked example
+
+**Step 1.** $\log_5(2x+1)=2$.
+**Step 2.** $2x+1=25$.
+**Step 3.** $x=12$.
+
+**Answer.** $x=12$.
+
+**Check.** $\log_5 25=2$, and the argument 25 is positive.
+
+### Common mistake
+
+exponentiating and keeping a root with a negative argument.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Three-digit addition repeats the same column rule on more places, so the risk moves from understanding to bookkeeping. One dropped carry in the hundreds changes the answer by a hundred. This section practises the longer column until the carry is automatic.
+
 ## 1.2 Add Whole Numbers
 
 ### Learning Objectives
@@ -36,6 +38,10 @@ To describe addition, we can use symbols and words.
 | Operation | Notation | Expression | Read as         | Result                     |
 |-----------|----------|------------|-----------------|----------------------------|
 | Addition  | $+$    | $3 + 4$  | three plus four | the sum of 3 and 4 |
+
+### Common mistake: dropping a carry in a long column
+
+With three or more digits there are more carries to hold, and the frequent error is to carry into the ones column out of habit or to forget a carry when the next column is a zero. Writing the carry small above the next column, and checking each column once more from the right, catches both.
 
 ### Example 1.11
 

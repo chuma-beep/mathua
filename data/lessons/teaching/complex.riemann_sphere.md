@@ -28,3 +28,29 @@ Study $f(z)=z^2$ at $\infty$ via $w=1/z$:
 3. Conclude $z^2$ has a double pole at $\infty$ on the sphere.
 
 So meromorphic functions on the sphere are exactly rational functions: poles of finite order everywhere including $\infty$ leave only quotients of polynomials.
+
+## Theorem (the Riemann sphere)
+
+The one-point compactification $\hat{\mathbb{C}} = \mathbb{C}\cup\{\infty\}$ is homeomorphic to $S^2$ via stereographic projection $\sigma(z) = \left(\frac{2x}{1+|z|^2}, \frac{2y}{1+|z|^2}, \frac{|z|^2-1}{1+|z|^2}\right)$ for $z = x+iy$ and $\sigma(\infty) = (0,0,1)$. Under $\sigma$ the map $z \mapsto 1/z$ extends to a homeomorphism of $\hat{\mathbb{C}}$ exchanging $0$ and $\infty$.
+
+## Proof
+
+For $z \in \mathbb{C}$ one computes $|\sigma(z)|^2 = \frac{4|z|^2 + (|z|^2-1)^2}{(1+|z|^2)^2} = 1$, so the image lies on the sphere, and $\sigma$ is injective with inverse $z = \frac{X+iY}{1-Z}$ for $Z \ne 1$. As $|z| \to \infty$ the image tends to $(0,0,1)$, so $\sigma$ extends continuously to the compactification, and a continuous bijection from a compact space to a Hausdorff space is a homeomorphism. The inversion $z\mapsto1/z$ becomes $(X,Y,Z)\mapsto(X,-Y,-Z)$ in these coordinates up to the reflection $(X,Y)\mapsto(X,-Y)$, which is continuous on the sphere and swaps the poles.
+
+## Worked example
+
+Map $z = 1$, $z = i$ and $z = \infty$ to the sphere and check the inversion.
+
+**Step 1.** $z=1$: $|z|^2 = 1$, so $\sigma(1) = (2/2, 0, 0) = (1,0,0)$, the equator point with longitude $0$.
+
+**Step 2.** $z=i$: $\sigma(i) = (0, 2/2, 0) = (0,1,0)$, the equatorial point $90^\circ$ along.
+
+**Step 3.** $z=\infty$ maps to $(0,0,1)$, the north pole, and $z=0$ to $(0,0,-1)$. Inversion sends $1 \mapsto 1$ (fixed), $i \mapsto -i$ and $0 \leftrightarrow \infty$.
+
+**Answer.** $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$ respectively.
+
+**Check.** For $z=1$, $\sigma$ has norm $\sqrt{1} = 1$; the inverse formula returns $(1+0i)/(1-0) = 1$.
+
+### Common mistake
+
+Placing $\infty$ at the south pole. The projection is from the north pole, so $0$ goes to the south pole and $\infty$ to the north; swapping them reverses the orientation of every statement about vanishing and poles at infinity.

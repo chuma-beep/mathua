@@ -24,3 +24,33 @@ The derivative formula also yields Cauchy's estimates. If f is bounded by M on a
 
 For computation, the most useful cases are the first and second derivatives. They appear when an integrand has a double or triple pole, and they let us evaluate residues without expanding a full Laurent series. The factorial in the formula is easy to forget, so check the order of the pole against the power in the denominator.
 
+## Theorem (Cauchy integral formula)
+
+Let $f$ be analytic on and inside a simple closed curve $\gamma$, and let $a$ lie inside. Then
+$$f(a) = \frac{1}{2\pi i}\oint_\gamma \frac{f(z)}{z-a}\,dz .$$
+
+## Proof
+
+Let $C_r$ be the circle $|z-a| = r$ small enough to lie inside $\gamma$. The function
+$$g(z) = \frac{f(z) - f(a)}{z-a}$$
+extends continuously to $a$ with value $f'(a)$, so it is analytic on the region between $\gamma$ and $C_r$. Cauchy–Goursat applied to the annular region gives
+$$\oint_\gamma \frac{f(z)}{z-a}\,dz = \oint_{C_r} \frac{f(z)}{z-a}\,dz .$$
+On $C_r$ write $f(z) = f(a) + (f(z) - f(a))$. The first part contributes $f(a)\cdot 2\pi i$. The second is bounded by $2\pi r \cdot \max_{|z-a|=r}|f(z)-f(a)|/r = 2\pi \max |f(z)-f(a)| \to 0$ as $r \to 0$ by continuity.
+
+## Worked example
+
+Compute $\displaystyle\oint_{|z|=2} \frac{e^z}{z-1}\,dz$.
+
+**Step 1.** $f(z) = e^z$ is entire, and $a = 1$ lies inside $|z| = 2$.
+
+**Step 2.** The formula gives $\oint = 2\pi i\, f(1) = 2\pi i\, e$.
+
+**Step 3.** Magnitude $|2\pi i e| = 2\pi e \approx 17.08$.
+
+**Answer.** $2\pi i e$.
+
+**Check.** Shrinking the contour to $|z-1| = \varepsilon$: on it $e^z \approx e$, so the integral is $\approx e \oint dz/(z-1) = 2\pi i e$, with error $O(\varepsilon)$.
+
+### Common mistake
+
+Using the formula when $a$ is outside. If $a$ lies outside $\gamma$, the integrand is analytic inside and the integral is $0$, not $2\pi i f(a)$.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Every fraction has one position on the number line. The denominator says how many equal steps divide each unit interval, and the numerator says how many steps to take from zero. A proper fraction falls between 0 and 1, a mixed number falls between two consecutive whole numbers, and a negative fraction is the mirror image of its positive counterpart.
+
 ## 4.1 Visualize Fractions
 
 ### Learning Objectives
@@ -647,3 +649,7 @@ Order each of the following pairs of numbers, using $<$ or $\text{>:}$
 2.  (b)$-2\frac{1}{4}\text{\;\;}-2$
 3.  (c)$- \frac{3}{5}\underset{\;\;}{\quad} - \frac{4}{5}$
 4.  (d)$-4\underset{\;\;}{\quad} - \frac{10}{3}$
+
+### Common mistake
+
+A denominator does not choose the whole-number interval of a point. To place $7/4$, a learner may mark 7 on the line and then move four steps. Convert first: $7/4 = 1\frac{3}{4}$, so the point lies between 1 and 2, three quarters of the way across. The denominator divides each unit interval; it never selects the interval.

@@ -21,3 +21,29 @@ A Pythagorean triple such as \((a,b,c)=(5,3,4)\) makes the arithmetic exact. The
 The foci always lie inside the ellipse because \(c<a\). A value of \(c\) larger than \(a\) signals an arithmetic or axis error.
 
 The focal distance is always smaller than the semi-major axis. Equality would collapse the ellipse onto a line segment.
+
+## Theorem (foci of an ellipse)
+
+For $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ with $a>b>0$, the foci are $(\pm c,0)$ with $c^2=a^2-b^2$, and every point on the ellipse has distances to the foci summing to $2a$.
+
+## Proof
+
+Let $P=(x,y)$ lie on the ellipse and compute the sum of distances to $(\pm c,0)$. Squaring and using $y^2=b^2(1-x^2/a^2)$ reduces the sum to $2a$ precisely when $c^2=a^2-b^2$; conversely that choice makes the sum constant, which is the defining focal property.
+
+## Worked example
+
+Find the foci of $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$.
+
+**Step 1.** $a=5$, $b=3$.
+
+**Step 2.** $c^2=25-9=16$, so $c=4$.
+
+**Step 3.** The major axis is horizontal, so the foci are $(\pm4,0)$.
+
+**Answer.** $(\pm4,0)$, with focal sum $2a=10$.
+
+**Check.** At $(5,0)$ the distances are $1$ and $9$, summing to 10; at $(0,3)$ each is $\sqrt{16+9}=5$, summing to 10.
+
+### Common mistake
+
+Using $c^2=a^2+b^2$, which belongs to the hyperbola, and placing the foci outside the ellipse.

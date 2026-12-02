@@ -31,3 +31,27 @@ C(x)=\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/2)^{2n}x^{4n+1}}{(2n)!(4n+1)}.
 The coefficient of \(x^{4n+1}\) is the displayed fraction. For \(n=0\) it is 1, for \(n=1\) it is \(-\pi^2/40\), and the signs alternate.
 
 The numerical values in this lesson are approximations obtained by summing the series through enough terms. The series converges for every \(x\), but the number of useful terms grows with \(x\).
+
+## Worked example
+
+Estimate $S(1)=\int_0^1\sin(\pi t^2/2)\,dt$ from its Maclaurin series. Term-by-term integration gives
+
+$$S(x)=\frac{\pi x^3}{6}-\frac{\pi^3x^7}{336}+\frac{\pi^5x^{11}}{42240}-\cdots,$$
+
+because the $n$-th term is $(-1)^n(\pi/2)^{2n+1}x^{4n+3}/((2n+1)!(4n+3))$. At $x=1$,
+
+$$S(1)=0.523599-0.092281+0.007245-0.000312=0.438251,$$
+
+and the next term is smaller than $10^{-5}$. The numerical value is $0.438259$, so truncating after four terms already gives five correct digits. The same computation for $C(1)$ gives $0.779893$.
+
+## Derivation
+
+The power series for $\sin u$ converges uniformly on every bounded interval, so it may be integrated term by term:
+
+$$\sin\left(\frac{\pi t^2}{2}\right)=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}\left(\frac{\pi t^2}{2}\right)^{2n+1}.$$
+
+Integrating $t^{4n+2}$ over $[0,x]$ produces the factor $x^{4n+3}/(4n+3)$, which is the formula used above. The limit at infinity is a separate question, since the series does not converge uniformly on $[0,\infty)$. Substitute $u=\pi t^2/2$, so $dt=du/\sqrt{2\pi u}$, to obtain
+
+$$\int_0^\infty\sin\left(\frac{\pi t^2}{2}\right)dt=\frac{1}{\sqrt{2\pi}}\int_0^\infty\frac{\sin u}{\sqrt u}\,du.$$
+
+The last integral converges by Dirichlet's test with $f(u)=\sin u$ and $g(u)=u^{-1/2}$, and its value is $\sqrt{\pi/2}$, which gives $1/2$ after the factor.

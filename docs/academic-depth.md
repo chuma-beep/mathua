@@ -1,6 +1,6 @@
 # Academic depth
 
-Mathua covers 3,015 concepts across 24 domains. Coverage is not the gap. Depth is.
+Mathua covers 3,030 concepts across 25 domains. Coverage is not the gap. Depth is.
 This document defines how depth is judged, what automation may and may not decide, and
 how the review that follows is recorded.
 

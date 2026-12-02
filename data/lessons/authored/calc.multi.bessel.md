@@ -25,3 +25,40 @@ At \(x=2\) the ratio \(x/2\) is 1, so \(J_{0}(2)\) is the alternating sum \(1-1+
 The partial sums are 0, 0.25, 0.2222 and 0.22396, settling near 0.2239. A few terms already give four correct digits. The first positive zero is at 2.4048.
 
 The series gives values near the origin. The zeros give the frequencies of a drum.
+
+## Theorem (Bessel functions and their orthogonality)
+
+For $n\ge0$ the equation $x^2y''+xy'+(x^2-n^2)y=0$ has the solution
+$J_n(x)=\sum_{k\ge0}\frac{(-1)^k}{k!\,\Gamma(k+n+1)}\big(\frac{x}{2}\big)^{2k+n}$, which converges
+for every $x>0$; different zeros of $J_n$ give orthogonal functions with weight $x$.
+
+## Proof
+
+Substitute $y=\sum a_kx^{k+\rho}$; the indicial equation gives $\rho=\pm n$. For $\rho=n$ the
+recurrence is $a_k=-\frac{a_{k-2}}{k(k+2n)}$, which produces the displayed series. The ratio of
+successive terms tends to zero, so the series converges everywhere. For orthogonality put the
+equation in Sturm–Liouville form $(xy')'+ \big(x-\frac{n^2}{x}\big)y=0$ and repeat the
+self-adjoint subtraction used for Legendre, leaving the boundary term $x(J_n(\alpha x)J_n'(\beta
+x)-\dots)$ and hence weight $x$.
+
+## Worked example
+
+Compute $J_0$ to three terms and evaluate at $x=1$.
+
+**Step 1.** $J_0(x)=\sum_k\frac{(-1)^k}{(k!)^2}\big(\frac{x}{2}\big)^{2k}
+=1-\frac{x^2}{4}+\frac{x^4}{64}-\cdots$.
+
+**Step 2.** At $x=1$: $1-0.25+0.015625=0.765625$.
+
+**Step 3.** The next term is $-\frac{1}{2304}\approx-0.000434$, so
+$J_0(1)\approx0.76519$.
+
+**Answer.** $J_0(1)\approx0.7652$, matching the tabulated value.
+
+**Check.** $J_0(0)=1$ because only the $k=0$ term survives, and $J_0'(0)=0$ because the series
+has only even powers. Both hold.
+
+### Common mistake
+
+Assuming $J_n$ vanishes at multiples of $\pi$ like sines. The zeros $2.405,5.520,8.654,\dots$ are
+not equally spaced, and $J_0(0)=1$ while $\sin0=0$.

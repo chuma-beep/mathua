@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Rounding to the nearest ten replaces a number with the multiple of ten closest to it, which makes mental arithmetic and estimation possible. The decision depends on the ones digit. This section practises the rule and the language of rounding.
+
 ## 1.1 Introduction to Whole Numbers
 
 ### Learning Objectives
@@ -546,3 +548,7 @@ Round to the nearest thousand: 63,921.
 ### Try It 1.20
 
 Round to the nearest thousand: 156,437.
+
+### Common mistake: always rounding down, or rounding a five the wrong way
+
+A ones digit of five or more rounds up, and four or less rounds down, so thirty-five rounds to forty. Rounding every number down loses the whole point of an estimate. Locate the halfway point between the two tens before deciding.

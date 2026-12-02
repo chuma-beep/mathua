@@ -166,3 +166,25 @@ distinct real solutions, a repeated solution, or a pair of complex conjugate sol
       - _two distinct real solutions_
         the parabola crosses the \( x \)-axis at two separate points
         \[x = \frac{-b \pm \sqrt{\Delta}}{2a}\]
+
+## Theorem (completing the square solves every quadratic)
+
+Every quadratic $ax^2+bx+c$ with $a\neq0$ can be written as $a\left(x+\tfrac{b}{2a}\right)^2+\left(c-\tfrac{b^2}{4a}\right)$, which shows the vertex is at $x=-\tfrac{b}{2a}$ and makes the roots immediate.
+
+## Proof
+
+Expand the completed form: $a\left(x+\tfrac{b}{2a}\right)^2=a\left(x^2+\tfrac{b}{a}x+\tfrac{b^2}{4a^2}\right)=ax^2+bx+\tfrac{b^2}{4a}$. Adding the constant $c-\tfrac{b^2}{4a}$ returns $ax^2+bx+c$, so the rewriting is an identity. Setting the completed form to zero isolates the square, and the bracket vanishes exactly at the vertex.
+
+## Worked example
+
+**Step 1.** $x^2-6x+5=(x-3)^2-9+5=(x-3)^2-4$.
+**Step 2.** Set to zero: $(x-3)^2=4$.
+**Step 3.** $x-3=\pm2$, so $x=1$ or $x=5$.
+
+**Answer.** vertex $(3,-4)$, roots 1 and 5.
+
+**Check.** $f(3)=-4$ and $f(1)=f(5)=0$.
+
+### Common mistake
+
+halving $b$ but not squaring it, which shifts the vertex and the roots.

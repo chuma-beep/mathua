@@ -23,3 +23,25 @@ A linear system is solved in two triangular passes. First solve L y = b by forwa
 Each pass costs O(n^2) operations, so the factorization dominates the total cost. Reusing the factor is therefore valuable when several right-hand sides share the same matrix.
 
 The same factor also gives a cheap determinant, the product of the squared diagonal entries, and a test for positive definiteness. If a diagonal entry fails to be positive, the matrix is not positive definite.
+
+## Theorem (Cholesky halves the work for symmetric positive definite systems)
+
+For symmetric positive definite $A$ there is a unique lower triangular $L$ with positive diagonal and $A=LL^{\mathsf T}$; forming it costs $\frac13n^3$ flops and needs no pivoting, and the factorisation detects positive definiteness by failure.
+
+## Proof
+
+The LDL factorisation of a positive definite matrix has positive pivots, since each pivot is the ratio of consecutive leading principal minors, which are positive by Sylvester's criterion. Taking $L$ to absorb the square roots of $D$ gives the Cholesky factor, and matching entries from the top-left determines each entry uniquely with the positive square root. Only the lower triangle is stored, hence half the work of LU.
+
+## Worked example
+
+**Step 1.** Factor $A=\begin{pmatrix}4&2\\2&5\end{pmatrix}$.
+**Step 2.** $l_{11}=2$, $l_{21}=2/2=1$, $l_{22}=\sqrt{5-1}=2$.
+**Step 3.** $L=\begin{pmatrix}2&0\\1&2\end{pmatrix}$.
+
+**Answer.** $L=\begin{pmatrix}2&0\\1&2\end{pmatrix}$.
+
+**Check.** $LL^{\mathsf T}=\begin{pmatrix}4&2\\2&1+4\end{pmatrix}=\begin{pmatrix}4&2\\2&5\end{pmatrix}$.
+
+### Common mistake
+
+attempting Cholesky on an indefinite matrix; the square root of a negative pivot appears, which is the intended failure signal.

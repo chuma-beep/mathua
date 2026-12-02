@@ -17,3 +17,27 @@ A path on n vertices has n-2 cut vertices, because the two endpoints are the onl
 A graph is biconnected when it remains connected after any single vertex is removed. A cycle is the simplest biconnected graph, and a complete graph is biconnected for three or more vertices. A single edge is not biconnected in the strict sense but is still a block.
 
 Finding blocks is a standard depth-first search task: low-link values identify the edges that cannot be bypassed. The resulting decomposition supports network reliability questions and separates independent cycles from connecting bridges.
+
+## Theorem (blocks are the maximal 2-connected pieces)
+
+A block of a connected graph is a maximal subgraph with no cut vertex: a maximal 2-connected subgraph, or a bridge together with its endpoints, or an isolated vertex. Distinct blocks meet in at most one vertex, every edge lies in exactly one block, and the block-cut graph is a tree.
+
+## Proof
+
+If two blocks shared two vertices $u,v$, then any two vertices of their union could be joined through $u$ or $v$ without a cut vertex, making the union 2-connected and contradicting maximality. Every edge lies in some block (a bridge is its own), and the blocks partition the edges. A cycle in the block-cut graph would make the union of the blocks along it 2-connected, contradicting maximality, so the block-cut graph is acyclic and connected, hence a tree.
+
+## Worked example
+
+**Step 1.** Two triangles sharing the vertex $v$ have two blocks, the two triangles.
+
+**Step 2.** They meet only in $v$, the single cut vertex.
+
+**Step 3.** The block-cut graph has three nodes and two edges: a path, hence a tree.
+
+**Answer.** 2 blocks, 1 cut vertex, block-cut tree with 3 nodes.
+
+**Check.** The six edges of the two triangles partition as three and three, as the edge-partition property requires.
+
+### Common mistake
+
+treating a bridge as a 2-connected block; it is a block of the degenerate kind, with two vertices and one edge.

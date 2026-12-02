@@ -583,3 +583,29 @@ y = - 67.5\cos\left( {\frac{\pi}{15}t} \right) + 69.5
 $$
 
 where $t$ is in minutes and $y$ is measured in meters.
+
+## Theorem (Period of a transformed sinusoid)
+
+The functions $\sin(Bx)$ and $\cos(Bx)$ have period $2\pi/|B|$, while $\tan(Bx)$ and $\cot(Bx)$ have period $\pi/|B|$.
+
+## Proof
+
+The function $\sin(Bx)$ repeats when $Bx$ increases by $2\pi$, that is when $x$ increases by $2\pi/|B|$, and no smaller positive increment works because sine itself has no smaller period. The tangent repeats when its argument increases by $\pi$, giving the smaller period.
+
+## Worked example
+
+Find the period of $y = \cos(4x)$ and sketch one cycle.
+
+**Step 1.** $B = 4$, so the period is $2\pi/4 = \pi/2$.
+
+**Step 2.** One cycle runs from $x = 0$ to $x = \pi/2$.
+
+**Step 3.** The maxima sit at $x = 0$ and $x = \pi/2$, the minimum at $x = \pi/4$.
+
+**Answer.** The period is $\pi/2$, so there are four full cycles in $[0, 2\pi]$.
+
+**Check.** $\cos(4(x + \pi/2)) = \cos(4x + 2\pi) = \cos(4x)$, confirming the period, and $\cos(4\cdot\pi/2) = 1$ at the start of the next cycle.
+
+### Counterexample
+
+A larger coefficient shortens the period, and reversing that intuition compresses time incorrectly. The function $\sin(2x)$ has period $\pi$, half of the standard $2\pi$, not $4\pi$. Reading the coefficient as a stretch factor rather than a compression is the most common graph error in this family.

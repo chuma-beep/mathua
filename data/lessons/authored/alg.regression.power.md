@@ -25,3 +25,29 @@ Prediction substitutes the new input into \(y = a x^{b}\). The exponent is appli
 For \(y = 2x^2\), the prediction at \(x = 4\) is \(2 \times 16 = 32\). The same model gives 8 at \(x = 2\) and 18 at \(x = 3\).
 
 Power models appear in geometry and physics whenever area or volume scales with a length. The exponent is often a small integer or a simple fraction, and the coefficient carries the units and the constant factor.
+
+## Theorem (linearising a power law)
+
+If $y=ax^b$ with $a>0$ and $x>0$, then $\log y=\log a+b\log x$: the log-log plot is a line of slope $b$ and intercept $\log a$.
+
+## Proof
+
+Take logarithms of both sides and use $\log(ax^b)=\log a+b\log x$, which holds because logarithms turn products into sums and powers into multiples. The relation between $\log y$ and $\log x$ is therefore affine with slope $b$.
+
+## Worked example
+
+Fit $y=ax^b$ to $(1,2)$, $(2,8)$, $(4,32)$.
+
+**Step 1.** Logs: $(0,0.6931)$, $(0.6931,2.0794)$, $(1.3863,3.4657)$.
+
+**Step 2.** Slope $=(3.4657-0.6931)/(1.3863-0)=2.7726/1.3863=2$.
+
+**Step 3.** Intercept $0.6931=\log2$, so $a=2$.
+
+**Answer.** $y=2x^2$.
+
+**Check.** At $x=4$: $2(16)=32$, and at $x=2$: $8$.
+
+### Common mistake
+
+Fitting a straight line to $(x,y)$ instead of $(\log x,\log y)$, which reports an exponential rather than a power law.

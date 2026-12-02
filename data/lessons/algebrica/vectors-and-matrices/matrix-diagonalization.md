@@ -187,3 +187,29 @@ D^k = \begin{pmatrix} \lambda_1^k & & \\ & \ddots & \\ & & \lambda_n^k \end{pmat
 \]
 
 This observation transforms an otherwise laborious matrix multiplication into a straightforward scalar computation.
+
+## Theorem (diagonalisability criterion)
+
+An $n\times n$ matrix is diagonalisable over $\mathbb C$ exactly when it has $n$ linearly independent eigenvectors, equivalently when the geometric multiplicity equals the algebraic multiplicity for every eigenvalue. Then $A=PDP^{-1}$ with the eigenvectors as the columns of $P$.
+
+## Proof
+
+If $A=PDP^{-1}$ with $D$ diagonal, the columns of $P$ satisfy $Ap_j=d_{jj}p_j$ and are independent because $P$ is invertible, giving $n$ eigenvectors. Conversely, given independent eigenvectors $p_1,\dots,p_n$ with $Ap_j=\lambda_jp_j$, the matrix $P=[p_1\cdots p_n]$ is invertible and $AP=PD$, so $A=PDP^{-1}$.
+
+## Worked example
+
+Diagonalise $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$.
+
+**Step 1.** Eigenpairs $(5,(1,1))$ and $(2,(1,-2))$.
+
+**Step 2.** $P=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$ has $\det P=-3$, so $P^{-1}=\frac{-1}{3}\begin{pmatrix}-2&-1\\-1&1\end{pmatrix}$.
+
+**Step 3.** Then $PDP^{-1}$ reproduces $A$ with $D=\mathrm{diag}(5,2)$.
+
+**Answer.** $A=P\begin{pmatrix}5&0\\0&2\end{pmatrix}P^{-1}$.
+
+**Check.** $AP=\begin{pmatrix}4&1\\2&3\end{pmatrix}\begin{pmatrix}1&1\\1&-2\end{pmatrix}=\begin{pmatrix}5&2\\5&-4\end{pmatrix}=PD$, since the columns are $5(1,1)$ and $2(1,-2)$.
+
+### Common mistake
+
+Writing $A=PDP^{-1}$ with $P$ whose columns are not eigenvectors, or using $P^{-1}DP$ and getting a different matrix.

@@ -198,3 +198,23 @@ The set of complex numbers \( \mathbb{C} \) cannot be ordered in a way that is c
 + If \( i > 0 \), then multiplying both sides by \( i \) gives \( i^2 = -1 > 0 \), which is a contradiction.  
 + If \( i < 0 \), multiplying both sides by \( i \) again leads to the same contradiction: \( -1 > 0 \).  
 Since neither case is valid, no total order on \( \mathbb{C} \) can be defined.
+
+## Worked example
+
+Multiply $z = 3 + 2i$ by $w = 1 - 4i$ and reduce to the form $a + bi$.
+
+**Step 1.** Expand as for real binomials: $(3 + 2i)(1 - 4i) = 3 - 12i + 2i - 8i^2$.
+
+**Step 2.** Use $i^2 = -1$, so $-8i^2 = 8$.
+
+**Step 3.** Collect real and imaginary parts: $(3 + 8) + (-12 + 2)i = 11 - 10i$.
+
+**Answer.** $zw = 11 - 10i$.
+
+**Check.** Multiply the moduli: $|z| = \sqrt{13}$ and $|w| = \sqrt{17}$, so $|zw| = \sqrt{221} \approx 14.87$. And $|11 - 10i| = \sqrt{121 + 100} = \sqrt{221}$, matching.
+
+## Derivation
+
+Write $z = a + bi$ and $w = c + di$ with $a, b, c, d \in \mathbb{R}$. By distributivity and commutativity,
+$zw = ac + adi + bci + bdi^2 = (ac - bd) + (ad + bc)i$,
+where the single relation $i^2 = -1$ is the only extra rule beyond the field axioms for $\mathbb{R}$. Everything else is ordinary algebra applied to a formal symbol, which is why the complex numbers are simultaneously a two-dimensional real vector space and a field.

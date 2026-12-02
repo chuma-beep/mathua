@@ -43,3 +43,35 @@ This ratio depends only on the log-scale standard deviation. It is a compact mea
 Because the ratio is unitless, it can be compared across variables measured in different units. That is useful when two income distributions have different currencies but a similar shape. The ratio reports the shape without the scale.
 
 The same factor appears in the mean formula, so the two results are one fact seen from two directions. Computing either one checks the other, and that consistency is worth using when a result looks surprising.
+
+## Worked example
+
+A positive quantity satisfies \(\ln X\sim N(0,0.25)\). Find the median, the mean and the probability that \(X\) exceeds 2, using \(\Phi(1.386)\approx0.917\).
+
+1. The median is \(e^{\mu}=e^{0}=1\).
+2. The mean is
+\[
+e^{\mu+\sigma^2/2}=e^{0+0.125}\approx1.1331.
+\]
+3. The event \(X>2\) is \(\ln X>\ln 2\approx0.6931\). Standardising with \(\sigma=0.5\),
+\[
+z=\frac{0.6931-0}{0.5}=1.3863.
+\]
+4. Thus \(P(X>2)=1-\Phi(1.3863)\approx1-0.917=0.083\).
+
+## Derivation
+
+The mean follows by completing the square in the exponent. With \(Y=\ln X\sim N(\mu,\sigma^2)\),
+\[
+E[X]=E[e^{Y}]=\frac{1}{\sigma\sqrt{2\pi}}\int_{-\infty}^{\infty}
+\exp\left(y-\frac{(y-\mu)^2}{2\sigma^2}\right)dy.
+\]
+Write the exponent as
+\[
+-\frac{(y-\mu-\sigma^2)^2}{2\sigma^2}+\mu+\frac{\sigma^2}{2},
+\]
+so the integral of the Gaussian factor is one and
+\[
+E[X]=e^{\mu+\sigma^2/2}.
+\]
+The same shift appears in every moment: \(E[X^r]=e^{r\mu+r^2\sigma^2/2}\). Since the exponential is increasing, quantiles transform directly, so the median is \(e^{\mu}\) and the \(p\)-quantile is \(e^{\mu+\sigma z_p}\). The mean exceeds the median by the factor \(e^{\sigma^2/2}\), which grows with the log-scale variance and measures the right skew.

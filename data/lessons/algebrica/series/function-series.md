@@ -34,3 +34,15 @@ of convergence, which is why the term-by-term rules for power series need no
 separate justification. Fourier series show the sharp edge: \(\sum \sin(nx)/n\)
 converges pointwise but not uniformly near the jump, and term-by-term
 differentiation fails there.
+
+## Derivation
+
+A series of functions $\sum f_n$ converges pointwise on a set $E$ when the numerical series converges at each $x$. It converges uniformly when the sup norm of the tail tends to zero:
+
+$$\sup_{x\in E}\left|\sum_{n=N}^\infty f_n(x)\right|\to0.$$
+
+Uniform convergence is what lets limits, derivatives and integrals pass through the sum. The Weierstrass M-test supplies it from a numerical bound: if $|f_n(x)|\le M_n$ for every $x$ and $\sum M_n$ converges, then for $N>M$,
+
+$$\sup_x\left|\sum_{n=M+1}^N f_n(x)\right|\le\sum_{n=M+1}^N M_n,$$
+
+and the right side can be made small uniformly in $x$ by the Cauchy criterion for $\sum M_n$. Hence the series is uniformly Cauchy, and completeness of the space of bounded functions gives a continuous limit when the $f_n$ are continuous. Pointwise convergence alone does not suffice: a series of continuous functions can converge pointwise to a discontinuous limit, which is why the sup norm appears in the definition.

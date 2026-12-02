@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Carrying is what keeps place value honest when a column adds to ten or more. Without it, the digits of a sum stop meaning what their position says they mean. This section builds the idea from base-ten blocks, then turns the same exchange into the written carry.
+
 ## 1.2 Add Whole Numbers
 
 ### Learning Objectives
@@ -364,6 +366,10 @@ When the sum in a place value column is greater than 9, we carry over to the nex
 1.  Step 1. Write the numbers so each place value lines up vertically.
 2.  Step 2. Add the digits in each place value. Work from right to left starting with the ones place. If a sum in a place value is more than 9, carry to the next place value.
 3.  Step 3. Continue adding each place value from right to left, adding each place value and carrying if needed.
+
+### Common mistake: carrying into the wrong column
+
+The carried ten belongs to the next column to the left, not to the column you just finished. Writing it above the ones column adds it as one instead of ten, and the sum comes out eleven short for every carry. A second common mistake is to forget the carried digit when the next column is added, which loses that ten in the same way.
 
 ### Example 1.18
 

@@ -185,3 +185,29 @@ The solution is: \[\forall \, x \in \mathbb{R}\]
   * **Stony Brook University**. [Quadratic Inequalities](https://www.math.stonybrook.edu/Videos/MAP103Online/Handouts/Lecture-31-Handout.pdf)
   * **University of Illinois at Chicago, J. Baldwin**. [Solving Inequalities and Quadratics](http://homepages.math.uic.edu/~jbaldwin/alginit/solquadsh.pdf)
   * **University of Chicago M. Hidegkuti**. [Quadratic Inequalities](https://teaching.martahidegkuti.com/shared/lnotes/4_collegealgebra/inequalities/inequality2.pdf)
+
+## Theorem (sign of a quadratic)
+
+For $f(x)=a(x-r_1)(x-r_2)$ with real roots $r_1<r_2$: if $a>0$ then $f>0$ on $(-\infty,r_1)\cup(r_2,\infty)$ and $f<0$ on $(r_1,r_2)$; if $a<0$ the signs reverse. With no real roots, $f$ has the sign of $a$ everywhere.
+
+## Proof
+
+The product of the two linear factors is positive exactly when they have the same sign, which happens outside the interval between the roots and only there. The leading coefficient $a$ multiplies the whole product, flipping every sign when it is negative. With no real roots the parabola does not cross the axis, so it stays on one side, the side indicated by $a$.
+
+## Worked example
+
+Solve $x^2-x-6<0$.
+
+**Step 1.** Factor: $(x-3)(x+2)<0$.
+
+**Step 2.** Roots $-2$ and $3$; $a=1>0$, so the product is negative between them.
+
+**Step 3.** Solution $(-2,3)$.
+
+**Answer.** $-2<x<3$.
+
+**Check.** At $x=0$: $-6<0$, satisfied; at $x=4$: $16-4-6=6>0$, not satisfied.
+
+### Common mistake
+
+Writing $x<-2$ or $x>3$ for "$<0$", which is the solution of the opposite inequality.

@@ -104,3 +104,29 @@ The solution to the system is:
 \[x = 1 \quad\quad y = 2 \]
 
 ##### Remember that the solution to a system of linear equations refers to the \(n\)-tuple of values that satisfies all equations in the system simultaneously. In this case, the pair \( (x, y) = (1, 2) \) is the only combination of values that makes both equations true at the same time.
+
+## Theorem (Cramer's rule)
+
+If $A$ is invertible, the solution of $Ax=b$ has $x_i=\det A_i/\det A$, where $A_i$ is $A$ with column $i$ replaced by $b$.
+
+## Proof
+
+Write $A$ columnwise as $(a_1,\dots,a_n)$ and expand $b=Ax=\sum_jx_ja_j$. Then $\det(a_1,\dots,a_{i-1},b,a_{i+1},\dots,a_n)=\sum_jx_j\det(a_1,\dots,a_{i-1},a_j,a_{i+1},\dots,a_n)$ by multilinearity. Every term with $j\neq i$ has a repeated column and vanishes, leaving $x_i\det A$. Dividing by the nonzero determinant gives the rule.
+
+## Worked example
+
+Solve $2x+y=5$, $x+3y=10$.
+
+**Step 1.** $\det A=6-1=5$.
+
+**Step 2.** $\det A_1=\det\begin{pmatrix}5&1\\10&3\end{pmatrix}=15-10=5$, so $x=1$.
+
+**Step 3.** $\det A_2=\det\begin{pmatrix}2&5\\1&10\end{pmatrix}=20-5=15$, so $y=3$.
+
+**Answer.** $x=1$, $y=3$.
+
+**Check.** $2(1)+3=5$ and $1+9=10$.
+
+### Common mistake
+
+Replacing a row instead of a column, or using the rule with $\det A=0$; then the formula divides by zero and the system is either inconsistent or underdetermined.

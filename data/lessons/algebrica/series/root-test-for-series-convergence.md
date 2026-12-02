@@ -112,3 +112,17 @@ Since the limit is less than 1, the Root Test tells us that the series converges
   * [Geometric series](<../geometric-series>): a series of the form \( \sum_{n=0}^{\infty} ar^n \), which converges if \( |r| < 1 \) and diverges if \( |r| \geq 1.\)
 
   * [Comparison test](<../series-with-positive-terms/>): a test for the convergence or divergence of a series by comparing it to another series whose convergence or divergence is known.
+
+## Derivation
+
+Let $L=\limsup_{n\to\infty}|a_n|^{1/n}$.
+
+If $L<1$, choose $q$ with $L<q<1$. By the definition of the limit superior, for all sufficiently large $n$,
+
+$$|a_n|^{1/n}\le q,\qquad\text{so}\qquad |a_n|\le q^n.$$
+
+The tail of $\sum|a_n|$ is then dominated by the geometric tail $\sum q^n$, which converges, so the series converges absolutely.
+
+If $L>1$, choose $q$ with $1<q<L$. Infinitely many $n$ satisfy $|a_n|^{1/n}\ge q$, hence $|a_n|\ge q^n>1$ along that subsequence. The terms do not tend to zero, so the series diverges.
+
+If $L=1$ the test gives no information: $\sum1/n$ and $\sum1/n^2$ both have $L=1$, and the first diverges while the second converges. The root test is stronger than the ratio test when the ratio limit fails, because the limit superior of the $n$-th roots always exists in the extended sense while the ratio need not converge.

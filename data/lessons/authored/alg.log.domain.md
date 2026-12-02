@@ -25,3 +25,25 @@ When the argument is quadratic, the logarithm is defined wherever the quadratic 
 If \(k\) is positive, the solution is \(x < -\sqrt{k}\) or \(x > \sqrt{k}\). The interval between the two square roots is excluded because the quadratic is negative there.
 
 The smallest positive integer in the domain is the first integer greater than \(\sqrt{k}\). Since the inequality is strict, that value is \(\lfloor \sqrt{k} \rfloor + 1\). The same reasoning applies to the negative branch, where the largest negative integer is one less than \(-\sqrt{k}\).
+
+## Theorem (the domain of a logarithm)
+
+$\log_b u$ requires $u>0$; for a composite argument the domain is the solution set of the inequality $u(x)>0$, intersected with the domain of $u$ itself.
+
+## Proof
+
+The logarithm is defined only on $(0,\infty)$ because $b^x$ has range $(0,\infty)$; composing with $u$ restricts to the preimage of that interval, that is where $u(x)>0$. Points where $u$ is itself undefined are excluded automatically.
+
+## Worked example
+
+**Step 1.** $f(x)=\log_3(5-2x)$ needs $5-2x>0$.
+**Step 2.** So $x<2.5$.
+**Step 3.** Domain $(-\infty,2.5)$.
+
+**Answer.** domain $(-\infty,2.5)$.
+
+**Check.** At $x=0$ the argument is 5 and the value is $\log_3 5$; at $x=3$ the argument is $-1$, undefined.
+
+### Common mistake
+
+including the endpoint where the argument is zero, which makes the logarithm tend to $-\infty$.

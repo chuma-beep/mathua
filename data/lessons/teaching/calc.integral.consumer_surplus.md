@@ -13,3 +13,15 @@ For a demand curve that falls linearly, the surplus has a closed form. The quant
 ## Producer surplus and welfare
 
 The producer surplus is the mirror area between the price line and the supply curve, the gain to sellers. Total welfare is the sum of the two surpluses. A tax or a price control changes the quantity and so changes both triangles; the lost area between the old and new quantities is the deadweight loss. All of these are integrals or triangle areas, which is why the consumer and producer surpluses are taught as applications of the definite integral.
+
+## Derivation
+
+Let $D(q)$ be the inverse demand curve, the price at which consumers buy quantity $q$, and let $p^*$ be the market price with quantity $q^*$, so $D(q^*)=p^*$. A consumer who values the good at $D(q)$ but pays $p^*$ gains $D(q)-p^*$ on the $q$-th unit. Summing the gains over units from $0$ to $q^*$ gives the surplus as a Riemann sum,
+
+$$\sum_{i=1}^n\big(D(q_i)-p^*\big)\Delta q_i,$$
+
+which converges to
+
+$$CS=\int_0^{q^*}\big(D(q)-p^*\big)\,dq=\int_0^{q^*}D(q)\,dq-p^*q^*.$$
+
+The surplus is the area between the demand curve and the horizontal price line. For a linear demand $D(q)=a-bq$, the integral is $aq^*-bq^{*2}/2$, and subtracting $p^*q^*=(a-bq^*)q^*$ leaves $bq^{*2}/2$, the triangle above the price. Producer surplus is the mirror computation between the price line and the supply curve. Both are applications of the area-between-curves formula, with price as the height and quantity as the horizontal coordinate.

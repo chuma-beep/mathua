@@ -187,3 +187,24 @@ The order of operations say that operations inside parentheses should get the hi
 
 ##
 
+## Theorem (evaluating exponential expressions)
+
+To evaluate $a^x$ use the exponent laws: $a^{m/n}=\sqrt[n]{a^m}$ for positive $a$, $a^{-x}=1/a^x$, and $a^0=1$.
+
+## Proof
+
+The rational exponent is defined so that $(a^{m/n})^n=a^m$, which forces $a^{m/n}$ to be the $n$-th root of $a^m$ when $a>0$. The negative exponent follows from $a^xa^{-x}=a^0=1$, and the zero exponent from the same identity with $x=0$.
+
+## Worked example
+
+**Step 1.** $8^{2/3}=(\sqrt[3]8)^2=2^2=4$.
+**Step 2.** $16^{-1/2}=1/\sqrt{16}=0.25$.
+**Step 3.** $5^0=1$.
+
+**Answer.** $4$, $0.25$ and $1$.
+
+**Check.** $8^{2/3}=4$ because $4^3=64=8^2$.
+
+### Common mistake
+
+writing $8^{2/3}$ as $(8^2)^{1/3}$ but then taking the cube root of 16 incorrectly; both routes give 4 only when done exactly.

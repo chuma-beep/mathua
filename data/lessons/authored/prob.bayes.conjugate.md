@@ -51,3 +51,27 @@ P(y_1 = y_2 = 1 \mid s,f) = \frac{(\alpha+s)(\alpha+s+1)}{(\alpha+\beta+s+f)(\al
 **Example.** With \(\mathrm{Beta}(2,3)\) after four successes and one failure, one future success has probability \(0.6\), while two have probability \((6 \cdot 7)/(10 \cdot 11) = 42/110 \approx 0.3818\). Squaring \(0.6\) gives \(0.36\), which is the answer a plug-in rule would give and is not the predictive probability.
 
 Conjugacy is a computational convenience, not an assumption about the world: the model still has to match the data, and a conjugate prior can be a poor description. The next concept, the predictive distribution, separates the parameter uncertainty shown here from the observation model itself.
+
+## Theorem (Beta-Bernoulli conjugacy)
+
+Let \(X_1,\dots,X_n\mid\theta\) be independent Bernoulli\((\theta)\) and let \(\theta\) have a Beta\((a,b)\) prior. After observing \(s\) successes and \(f=n-s\) failures, the posterior is Beta\((a+s,b+f)\). The family of beta distributions is therefore conjugate to the Bernoulli likelihood.
+
+## Proof
+
+The prior density is
+\[
+\pi(\theta)=\frac{\theta^{a-1}(1-\theta)^{b-1}}{B(a,b)},\qquad 0<\theta<1 .
+\]
+The likelihood of the sample depends on the data only through \(s\), because
+\[
+\prod_{i=1}^n\theta^{X_i}(1-\theta)^{1-X_i}=\theta^s(1-\theta)^{n-s}.
+\]
+Multiplying and ignoring constants that do not contain \(\theta\),
+\[
+\pi(\theta\mid x)\propto\theta^{a+s-1}(1-\theta)^{b+n-s-1}.
+\]
+The right side has the kernel of a Beta\((a+s,b+n-s)\) density. Since the posterior is a density and the beta normalising constant is determined by its parameters, the constant of proportionality is exactly \(1/B(a+s,b+n-s)\), so the posterior is that beta distribution.
+
+### Common mistake
+
+Conjugacy does not mean the posterior mean equals the prior mean. With a Beta\((2,2)\) prior and one success, the posterior is Beta\((3,2)\), whose mean is \(3/5=0.6\) rather than \(1/2\). The data pulled the mean, as it should. Conjugacy preserves the family, not the summary numbers.

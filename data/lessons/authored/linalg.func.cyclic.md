@@ -19,3 +19,29 @@ To check your understanding, iterate the map, find the first relation and write 
 Cyclic subspaces reduce a linear map to a single vector and its orbit.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller coefficients and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem (cyclic vectors and the minimal polynomial)
+
+A vector $v$ is cyclic for $T$ on an $n$-dimensional space iff $\{v,Tv,\dots,T^{n-1}v\}$ is a basis, iff the minimal polynomial of $T$ has degree $n$, iff $T$ is similar to the companion matrix of that polynomial.
+
+## Proof
+
+The vectors $v,Tv,\dots$ span the cyclic subspace $Z(v,T)$ and the first dependence among them is exactly the minimal polynomial of $T$ restricted to that subspace. If the degree is $n$ the $n$ vectors are independent and span $V$, so they form a basis and the matrix in that basis is companion. Conversely a companion matrix of a degree-$n$ polynomial has $e_1$ cyclic, since $e_1,Ae_1,\dots$ shifts the standard basis into place.
+
+## Worked example
+
+Take $A=\begin{pmatrix}0&-6\\1&5\end{pmatrix}$, the companion matrix of $t^2-5t+6$.
+
+**Step 1.** $e_1=(1,0)$ and $Ae_1=(0,1)$ are independent, so $e_1$ is cyclic.
+
+**Step 2.** The characteristic polynomial is $t^2-5t+6=(t-2)(t-3)$, of degree 2 $=n$.
+
+**Step 3.** Confirmed by $A^2-5A+6I=0$ with eigenvalues 2 and 3.
+
+**Answer.** $e_1$ is cyclic and the minimal polynomial equals the characteristic polynomial.
+
+**Check.** $(A-2I)(A-3I)=0$ and neither factor alone annihilates $A$, since $A-2I\neq0$ and $A-3I\neq0$.
+
+### Common mistake
+
+Assuming every matrix has a cyclic vector; a scalar multiple of the identity needs $n$ cyclic factors, so no single vector generates.

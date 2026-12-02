@@ -279,3 +279,29 @@ The equality holds. Thus, the solution to the equation is:
   * **City University of New York**. [College Algebra and Trigonometry](https://openlab.citytech.cuny.edu/shavermat1275cofall2019/files/2019/08/1566849743-AlgebraTrigBook.pdf)
 
   * **University of British Columbia**. [Differentiation and Radical Equations Section](https://www.math.ubc.ca/~feldman/m101/clp/clp_notes_100.pdf)
+
+## Theorem (squaring is not reversible, so radical equations need checking)
+
+Isolating a square root and squaring gives an equation whose solutions contain those of the original; every candidate must be substituted back because squaring can introduce solutions of $u=-a$ from $u^2=a^2$.
+
+## Proof
+
+For nonnegative $u$ and $v$, $u=v$ implies $u^2=v^2$, so the original solutions survive; the converse fails when $u=-v$, so the squared equation has extra solutions. Hence the solution set of the original is a subset of that of the squared equation, and substitution decides membership.
+
+## Worked example
+
+Solve $\sqrt{x+3}=x-3$.
+
+**Step 1.** The right side must be nonnegative, so $x\ge3$.
+
+**Step 2.** Square: $x+3=x^2-6x+9$, that is $x^2-7x+6=0$.
+
+**Step 3.** $x=1$ or $x=6$; only $x=6$ satisfies $x\ge3$.
+
+**Answer.** $x=6$.
+
+**Check.** $\sqrt{9}=3$ and $6-3=3$; at $x=1$ the left side is 2 and the right $-2$.
+
+### Common mistake
+
+Dropping the sign restriction on the isolated side before squaring.

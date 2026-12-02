@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+The greatest common factor is the largest whole number that divides two or more numbers exactly, and it is the number used to simplify a fraction in one step. Finding a common factor is easy, finding the greatest is the skill. This section compares listing, prime factorisation and the division method.
+
 # Factoring Out the Common Factor
 
 In  Chapter , we learned how to multiply polynomials, such as when you start with $(x+2)(x+3)$ and obtain $x^2+5x+6$. This chapter, starting with this section, is about the *opposite* process---factoring. For example, starting with $x^2+5x+6$ and obtaining $(x+2)(x+3)$. We will start with the simplest kind of factoring: for example starting with $x^2+2x$ and obtaining $x(x+2)$.
@@ -168,3 +170,7 @@ If a simplified polynomial has four terms, and you factor out its greatest commo
 
 ##
 
+
+### Common mistake: stopping at any common factor
+
+Two numbers can share several factors, and simplifying by a smaller one leaves a fraction that still needs work. If both numbers still share a factor, the greatest common factor has not been found. Check the result: a simplified fraction has no common factor left except one.

@@ -103,3 +103,29 @@ By representing the values assumed by each pair \((x, y)\), we obtain the follow
 This example helps visualize how probabilities can be distributed across two discrete random variables. Each cell in the table represents the likelihood of a specific combination of black and white balls being drawn. By summing across rows and columns, we obtain the marginal probabilities of \(X\) and \(Y\), confirming that the total probability of all possible outcomes equals one.
 
 ##### It’s a simple yet effective way to understand how joint distributions organize and relate probabilities in a two-variable system.
+
+## Derivation of the pmf and its summaries
+
+A discrete random variable takes countably many values $x_1, x_2, \dots$ with probabilities
+
+$$p(x) = P(X = x), \qquad p(x) \ge 0, \qquad \sum_x p(x) = 1.$$
+
+The sum is $1$ because the events $\{X = x\}$ are disjoint and fill the sample space. The cumulative distribution is the step function
+
+$$F(x) = P(X \le x) = \sum_{x_i \le x} p(x_i),$$
+
+which jumps by $p(x)$ at each value and is constant between values.
+
+The expectation is the probability-weighted average
+
+$$E[X] = \sum_x x\,p(x),$$
+
+provided the sum converges absolutely; otherwise the expectation is undefined, not infinite by default. Linearity follows term by term:
+
+$$E[aX + b] = \sum_x (ax+b)p(x) = a\sum_x x p(x) + b\sum_x p(x) = aE[X] + b.$$
+
+For the variance, expand the square around $\mu = E[X]$:
+
+$$\operatorname{Var}(X) = \sum_x (x-\mu)^2 p(x) = \sum_x x^2 p(x) - 2\mu\sum_x x p(x) + \mu^2\sum_x p(x) = E[X^2] - \mu^2.$$
+
+The second form is usually the faster one to compute, but it can suffer cancellation when the values are large and the spread is small.

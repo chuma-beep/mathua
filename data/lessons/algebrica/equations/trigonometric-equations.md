@@ -122,3 +122,29 @@ Thus, the general solutions can be written as:
 \[x = \frac{-\pi - 8}{12} + \frac{2k\pi}{3}, \quad k \in \mathbb{Z} \]
 
 These represent all possible values of \( x \) that satisfy the given equation.
+
+## Theorem (Solving a basic trigonometric equation)
+
+The equation $\sin\theta = c$ with $|c| \le 1$ has solutions $\theta = \alpha + 2k\pi$ and $\theta = \pi - \alpha + 2k\pi$, where $\alpha = \arcsin c$. Similarly $\cos\theta = c$ has $\theta = \pm\alpha + 2k\pi$ with $\alpha = \arccos c$, and $\tan\theta = c$ has $\theta = \arctan c + k\pi$.
+
+## Proof
+
+The unit-circle point with a given sine has a fixed $y$-coordinate, met at the angle $\alpha$ and at its reflection $\pi - \alpha$; periodicity repeats both. For cosine the fixed $x$-coordinate is met at $\pm\alpha$; for tangent the ratio repeats every $\pi$. Completeness follows because the inverse functions are bijective on their branches and periodicity covers the rest.
+
+## Worked example
+
+Solve $2\cos\theta - 1 = 0$ for $\theta \in [0, 2\pi)$.
+
+**Step 1.** $\cos\theta = 1/2$.
+
+**Step 2.** $\alpha = \pi/3$, so the solutions are $\pm\pi/3$ plus periods.
+
+**Step 3.** Inside $[0,2\pi)$ these are $\pi/3$ and $5\pi/3$.
+
+**Answer.** $\theta \in \{\pi/3, 5\pi/3\}$.
+
+**Check.** $\cos(\pi/3) = 1/2$ and $\cos(5\pi/3) = 1/2$, and no other point in the interval has that cosine.
+
+### Counterexample
+
+Dividing by a trigonometric factor can destroy solutions, which is why factoring is safer than cancelling. The equation $\sin\theta\cos\theta = \cos\theta$ has solutions where $\cos\theta = 0$, namely $\pi/2$ and $3\pi/2$, as well as $\sin\theta = 1$; cancelling the cosine loses the first two. Every solution of the cancelled factor must be checked against the original.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Fractions with the same denominator add and subtract by counting parts of one fixed size. The denominator stays put because the part size does not change, and only the count of parts enters the arithmetic.
+
 ## 4.4 Add and Subtract Fractions with Common Denominators
 
 ### Learning Objectives
@@ -330,3 +332,7 @@ Simplify: $\frac{2}{5} + \left( {- \frac{4}{5}} \right) - \frac{3}{5}.$
 ### Try It 4.124
 
 Simplify: $\frac{5}{9} + \left( {- \frac{4}{9}} \right) - \frac{7}{9}.$
+
+### Common mistake
+
+\(\frac{5}{8} - \frac{2}{8} = \frac{3}{8}\), not \(\frac{3}{0}\) and not \(\frac{3}{16}\): the denominator names the part and is not operated on. Adding the denominators is the same error in the other direction.

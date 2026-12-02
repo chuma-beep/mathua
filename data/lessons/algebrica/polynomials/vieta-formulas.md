@@ -185,3 +185,25 @@ Behind Vieta's formulas lies a more general phenomenon. The elementary symmetric
 Vieta's formulas record one half of this picture, expressing the coefficients of the polynomial in terms of the elementary symmetric polynomials. The other half consists of expressing other symmetric quantities of the roots, such as the power sums \(x_1^p + x_2^p + \cdots + x_n^p\), in terms of the same \(e_k\). These conversions are organised by Newton's identities. Together, the two results form the foundation on which more advanced developments rest, including the systematic study of how the roots of a polynomial transform under permutations, which eventually leads to the framework of Galois theory.
 
 > When the roots are not all distinct, Vieta's formulas remain valid provided that each root is listed in the elementary symmetric polynomials according to its multiplicity. A double root \(x_0\), for instance, appears as \(x_1 = x_2 = x_0\) in the list, and contributes accordingly to each \(e_k\).
+
+## Theorem (Vieta's formulas)
+
+For $a_nx^n+\cdots+a_0$ with roots $r_i$ counted with multiplicity, $\sum r_i=-a_{n-1}/a_n$ and $\prod r_i=(-1)^na_0/a_n$.
+
+## Proof
+
+Factor $p=a_n\prod(x-r_i)$ and compare coefficients: the coefficient of $x^{n-1}$ is $-a_n\sum r_i$, and the constant term is $a_n(-1)^n\prod r_i$.
+
+## Worked example
+
+**Step 1.** $2x^2-7x+3$ has roots $1/2$ and 3.
+**Step 2.** Sum $=3.5=7/2=-(-7)/2$.
+**Step 3.** Product $=1.5=3/2$.
+
+**Answer.** sum $7/2$, product $3/2$.
+
+**Check.** The discriminant $49-24=25$ is a perfect square, consistent with rational roots.
+
+### Common mistake
+
+sign errors in the sum formula, which has a minus sign, and in the product for odd degree.

@@ -15,3 +15,7 @@ Add \(\frac{1}{4}\) and \(\frac{1}{6}\). The product 24 is a common denominator,
 Subtract one addend from the sum: \(\frac{5}{12} - \frac{1}{4} = \frac{5}{12} - \frac{3}{12} = \frac{2}{12} = \frac{1}{6}\), which returns the other addend. A decimal check gives \(0.25 + 0.1667 = 0.4167\) and \(\frac{5}{12}\) is 0.4167.
 
 The denominators multiply and only the numerators add.
+
+### Common mistake
+
+Unit fractions do not add by adding their denominators. The sum $\frac{1}{2} + \frac{1}{3}$ is $\frac{5}{6}$, not $\frac{1}{5}$ and not $\frac{2}{5}$. Both proposed values lie below $\frac{1}{2}$, although the true sum exceeds either addend. Multiply the denominators to obtain a common denominator, then add the cross products.

@@ -27,3 +27,11 @@ To count the rearrangements of the word \(LEVEL\), first tally the letters: two 
 \[\frac{5!}{2!\,2!\,1!} = 30.\]
 
 A useful check is to list the multiset in two different orders of the groups: the denominator does not depend on the order the groups are written in, so 30 is the only sensible answer, and an answer that changed with the order would show a mistake in the tally rather than in the formula.
+
+## Theorem (multinomial count)
+
+The number of ways to split $n$ distinct objects into labelled groups of sizes $k_1,\dots,k_r$ with $k_1+\cdots+k_r=n$ is $\frac{n!}{k_1!k_2!\cdots k_r!}$.
+
+## Proof
+
+Choose the first group in $\binom{n}{k_1}$ ways, the second in $\binom{n-k_1}{k_2}$ ways, and so on. The product telescopes to $\frac{n!}{k_1!\cdots k_r!}$ because the intermediate factorials cancel.

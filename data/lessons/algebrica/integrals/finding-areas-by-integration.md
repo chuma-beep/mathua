@@ -174,3 +174,15 @@ The symmetry of the result is not a coincidence: \( f(x) = x^3 - 3x \) is an odd
     - _split and integrate over each subinterval_
       always subtract the lower curve from the upper one on each piece
     - _sum the results_
+
+## Derivation
+
+Suppose $f(x)\ge g(x)$ on $[a,b]$. Partition the interval and erect a rectangle on the $i$-th subinterval with height $f(\xi_i)-g(\xi_i)$ and width $\Delta x_i$. The rectangle lies inside the region between the graphs, so the sum
+
+$$\sum_{i=1}^n\big(f(\xi_i)-g(\xi_i)\big)\Delta x_i$$
+
+approximates the area from below in the sense of a Riemann sum. Refining the partition makes the union of rectangles exhaust the region, and the sum converges to
+
+$$A=\int_a^b\big(f(x)-g(x)\big)\,dx.$$
+
+The formula is the difference of the two signed areas, which is why the order matters: reversing the curves gives the negative value. If the curves cross inside the interval, the integral of $f-g$ counts regions where $g>f$ negatively, so the geometric area is obtained by splitting at the crossing points and integrating $|f-g|$ on each piece. The same argument works for $x$ as a function of $y$, with the roles of the axes exchanged.

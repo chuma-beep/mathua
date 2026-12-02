@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Simplifying a ratio divides both parts by their greatest common divisor, giving the same comparison with smaller numbers. The simplified ratio is not a smaller quantity; it is the same relationship in lowest terms.
+
 ## 5.6 Ratios and Rate
 
 ### Learning Objectives
@@ -436,3 +438,21 @@ Translate the word phrase into an algebraic expression.
 Translate the word phrase into an algebraic expression.
 
 (a) $m$ miles per 9 hours (b) $x$ students to 8 buses (c) $y$ dollars for 40 hours
+
+## Worked example
+
+Simplify 45 : 60.
+
+**Step 1.** The greatest common divisor of 45 and 60 is 15.
+
+**Step 2.** Divide both parts: 3 : 4.
+
+**Step 3.** The value of the ratio is unchanged.
+
+**Answer.** 45 : 60 = 3 : 4.
+
+**Check.** 45/60 = 0.75 = 3/4, confirming the simplification.
+
+### Common mistake
+
+Subtracting the same amount from both parts is not simplifying. 45 − 15 : 60 − 15 gives 30 : 45, a different ratio; only division by a common factor preserves the comparison. Check by converting to a fraction.

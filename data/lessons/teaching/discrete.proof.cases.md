@@ -23,3 +23,29 @@ Begin by announcing the case split, then prove each case under its own heading. 
 At the end, state that the cases exhaust the possibilities and therefore the claim is proved. That sentence is part of the proof, not decoration.
 
 Proof by cases is often combined with contradiction or with a direct algebraic argument inside each case.
+
+## Theorem (proof by exhaustion of cases)
+
+If a statement holds under each of finitely many cases that exhaust all possibilities, then it holds always.
+
+## Proof
+
+Let the cases be $C_1,\dots,C_k$ with $C_1\vee\cdots\vee C_k$ a tautology from the definitions involved. Suppose each implication $C_i\to S$ has been established. For any object $x$ one of the $C_i$ holds, and then $S$ follows by the corresponding implication. Since $x$ was arbitrary, $S$ holds universally. The rule is sound because the disjunction of the cases is itself a theorem, so no object escapes all branches.
+
+## Worked example
+
+Prove that $n^2+n$ is even for every integer $n$.
+
+**Step 1.** Every integer is even or odd, so the two cases exhaust $\mathbb{Z}$.
+
+**Step 2.** If $n = 2k$ then $n^2+n = 4k^2+2k = 2(2k^2+k)$, even.
+
+**Step 3.** If $n = 2k+1$ then $n^2+n = (4k^2+4k+1)+(2k+1) = 4k^2+6k+2 = 2(2k^2+3k+1)$, even.
+
+**Answer.** The expression is even in both cases, hence for all integers.
+
+**Check.** Test $n=-3$: $9-3 = 6$, even, and the odd case with $k=-2$ gives $2(8-6+1) = 6$.
+
+### Common mistake
+
+Leaving a case uncovered. Splitting only into positive and non-positive integers and then assuming $n>0$ in the algebra silently drops $n=0$, so the proof covers less than the claim.

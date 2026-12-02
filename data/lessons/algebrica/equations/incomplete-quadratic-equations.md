@@ -75,3 +75,25 @@ For equations of the form \(ax^2 + bx = 0\), a frequent error consists in dividi
 \[ax^2 = bx\]
 
 Dividing by \(x\) is not a valid operation here, since \(x = 0\) is itself a solution and division by zero is undefined. This manipulation eliminates the root \(x = 0\) and reduces the equation to a linear one, producing only the solution \(x = -b/a\). The correct approach is to collect \(x\) as a common factor, as shown above.
+
+## Theorem (incomplete quadratics factor directly)
+
+If $b=0$ then $ax^2+c=0$ gives $x^2=-c/a$; if $c=0$ then $ax^2+bx=x(ax+b)=0$ gives $x=0$ and $x=-b/a$. No formula is needed.
+
+## Proof
+
+With $b=0$ isolating $x^2$ is legitimate because $a\neq0$. With $c=0$ the expression has a common factor $x$, and a product is zero exactly when a factor is, giving both roots including the one at the origin.
+
+## Worked example
+
+**Step 1.** $3x^2-12=0$ gives $x^2=4$.
+**Step 2.** $x=\pm2$.
+**Step 3.** $2x^2+5x=0$ gives $x(2x+5)=0$, so $x=0$ or $x=-2.5$.
+
+**Answer.** $x=\pm2$ for the first; $x=0,-2.5$ for the second.
+
+**Check.** $3(2)^2-12=0$ and $2(0)+5(0)=0$.
+
+### Common mistake
+
+dividing $2x^2+5x=0$ by $x$ and losing the root $x=0$.

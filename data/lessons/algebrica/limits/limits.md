@@ -203,3 +203,68 @@ When working with limits, you use algebraic operations to combine, break apart, 
   * **University of California, Berkeley R. Wang**. [Limits](https://math.berkeley.edu/~ruiwang/pdf/104.pdf)
 
   * **MIT D. Jerison**. [Limits and Continuity](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/session-4-limits-and-continuity/)
+
+## Theorem (uniqueness and algebra of limits)
+
+Suppose \(\lim_{x\to a}f(x)=L\) and \(\lim_{x\to a}g(x)=M\). Then the
+limit of \(f\) is unique, and
+\[
+\lim_{x\to a}(f+g)=L+M,\qquad
+\lim_{x\to a}(fg)=LM,\qquad
+\lim_{x\to a}\frac{f}{g}=\frac{L}{M}\ \text{ when }M\neq 0.
+\]
+
+## Proof
+
+For uniqueness, suppose the limit were also \(L'\neq L\). Let
+\(\varepsilon=|L-L'|/2\). There is a punctured neighbourhood of \(a\) on which
+\(|f(x)-L|<\varepsilon\) and \(|f(x)-L'|<\varepsilon\). Then
+\[
+|L-L'|\le|L-f(x)|+|f(x)-L'|<2\varepsilon=|L-L'|,
+\]
+a contradiction, so \(L=L'\).
+
+For the sum, given \(\varepsilon>0\) choose \(\delta_{1}\) with
+\(|f(x)-L|<\varepsilon/2\) and \(\delta_{2}\) with
+\(|g(x)-M|<\varepsilon/2\) for \(0<|x-a|<\delta\), where
+\(\delta=\min(\delta_{1},\delta_{2})\). The triangle inequality gives
+\(|f(x)+g(x)-(L+M)|<\varepsilon\).
+
+For the product, write
+\[
+f(x)g(x)-LM=(f(x)-L)g(x)+L(g(x)-M).
+\]
+Near \(a\), \(|g(x)|\le |M|+1\), so the first term is at most
+\((|M|+1)|f(x)-L|\) and the second at most \(|L|\,|g(x)-M|\). Each can be made
+smaller than \(\varepsilon/2\) by choosing \(\delta\) small enough.
+
+For the quotient, it is enough to treat \(1/g\). Since \(M\neq 0\), for \(x\)
+close to \(a\) we have \(|g(x)|>|M|/2\), and
+\[
+\left|\frac{1}{g(x)}-\frac{1}{M}\right|
+=\frac{|M-g(x)|}{|g(x)M|}\le\frac{2}{|M|^{2}}|g(x)-M|,
+\]
+which tends to \(0\). Apply the product rule to \(f\cdot(1/g)\).
+
+## Worked example
+
+Evaluate \(\displaystyle\lim_{x\to 2}\frac{x^{2}-4}{x-2}\).
+
+Factor the numerator as \((x-2)(x+2)\). For \(x\neq 2\) the factor \(x-2\) may
+be cancelled, leaving \(x+2\). Therefore
+\[
+\lim_{x\to 2}\frac{x^{2}-4}{x-2}=\lim_{x\to 2}(x+2)=4.
+\]
+
+**Answer.** \(4\).
+
+**Check.** At \(x=1.99\) the quotient is \(3.9601-4=-0.0399\) divided by \(-0.01\),
+which is \(3.99\). At \(x=2.01\) it is \(0.0401/0.01=4.01\). Both values are
+close to \(4\).
+
+### Common mistake
+
+Cancelling \((x-2)/(x-2)\) is valid only for \(x\neq 2\), and the limit
+never evaluates the function at \(2\). The conclusion is not that the original
+quotient equals \(4\) at \(x=2\); it is undefined there. A form \(0/0\) is
+indeterminate, not evidence that the limit fails to exist.

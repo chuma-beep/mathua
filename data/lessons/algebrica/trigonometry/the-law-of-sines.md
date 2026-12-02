@@ -114,3 +114,29 @@ b \sin(\alpha) = 10 \cdot \sin 35^\circ \approx 5.74
 \]
 
 Since \(a = 7\) satisfies \(5.74 < 7 < 10\), the configuration falls in the range where two triangles coexist, which is precisely the outcome obtained from the algebraic analysis.
+
+## Theorem (Law of sines)
+
+In a triangle with sides $a, b, c$ opposite angles $A, B, C$, $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R$, where $R$ is the circumradius.
+
+## Proof
+
+Drop the altitude from $C$ to side $c$, dividing the base into parts $h/\tan A$ and $h/\tan B$ with $h = b\sin A$. Computing the same altitude from the other side gives $h = a\sin B$, so $a\sin B = b\sin A$ and the first equality follows. The common ratio is the diameter, seen by inscribing the triangle in its circumcircle and using the inscribed-angle theorem: side $a$ subtends a chord whose length is $2R\sin A$.
+
+## Worked example
+
+Two angles of a triangle are $40^\circ$ and $60^\circ$, and the side opposite $40^\circ$ is $8$. Find the side opposite $60^\circ$.
+
+**Step 1.** The ratio is $8/\sin 40^\circ \approx 12.446$.
+
+**Step 2.** The required side is $12.446\sin 60^\circ \approx 10.778$.
+
+**Step 3.** Its opposite angle is the larger one, so the side is longer than $8$, consistent.
+
+**Answer.** The side is about $10.78$ units.
+
+**Check.** The angles sum to $100^\circ$, leaving $80^\circ$ for the third, and the sides $8, 10.78$ and the third are in increasing order with the angles, as the law requires.
+
+### Counterexample
+
+The law of sines does not determine a triangle from two sides and a non-included angle, and the ambiguous case is real. Given $a = 10$, $b = 12$ and $A = 30^\circ$, the equation gives $\sin B = 12\sin 30^\circ/10 = 0.6$, with two possible angles $B \approx 36.87^\circ$ and $143.13^\circ$. Both may give valid triangles, so the data admit two solutions rather than one.

@@ -37,3 +37,21 @@ The case \(L=1\) is not a gap in the proof but a statement about the borderline:
 The root test resolves some of the same cases and sometimes reports where the ratio cannot: with \(L' = \limsup |a_{n}|^{1/n}\), the conclusions \(L'<1\) and \(L'>1\) are the same as the ratio's, but the limit superior exists more often. For series whose terms contain \(n\)-th powers, the root is the shorter computation, because \(|a_{n}|^{1/n}\) removes the power while the ratio keeps it.
 
 What is left after both is a genuinely borderline comparison. \(\sum 1/(n\log n)\) has ratio and root limit 1, and it diverges only because the integral test can see the logarithm; \(\sum 1/(n(\log n)^{2})\) converges for the same reason. No ratio can separate those two, which is the honest reading of \(L=1\): the test has told you that the terms decay, and nothing about how fast.
+
+## Derivation
+
+Suppose $a_n\ne0$ and $\left|a_{n+1}/a_n\right|\to L$.
+
+If $L<1$, choose $q$ with $L<q<1$. For all sufficiently large $n$,
+
+$$\left|\frac{a_{n+1}}{a_n}\right|\le q.$$
+
+Chaining these inequalities from an index $N$ onward,
+
+$$|a_{N+k}|\le|a_N|q^k.$$
+
+The tail of $\sum|a_n|$ is therefore dominated by a constant times the geometric series $\sum q^k$, so the series converges absolutely.
+
+If $L>1$, then eventually $|a_{n+1}|>|a_n|$, so the terms increase in modulus and cannot tend to zero. The series diverges.
+
+If $L=1$ the test is inconclusive, as $\sum1/n$ and $\sum1/n^2$ both have ratio limit one. The root test is stronger in general, because the ratio limit may fail to exist while the root limit superior does; when the ratio limit exists, the two tests give the same threshold.

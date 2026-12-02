@@ -57,3 +57,25 @@ $180^\circ - 110^\circ = 70^\circ$
 - Vertical angles: opposite angles at an intersection; always equal.
 - Linear pairs are supplementary (add to $180^\circ$).
 - For parallel lines cut by a transversal: corresponding, alternate interior, and alternate exterior angles are equal; same-side interior angles add to $180^\circ$.
+
+## Theorem (Vertical angles are equal)
+
+When two lines cross, the two pairs of opposite angles are equal.
+
+## Derivation
+
+The four angles around the intersection sum to a full turn, and adjacent angles form linear pairs summing to 180°. If one angle is x, its neighbour on either side is 180° − x, so the angle opposite is x again. The conclusion uses only the straight-angle property.
+
+## Worked example
+
+Two lines cross and one of the four angles is 115°. Find the other three.
+
+**Step 1.** The angle adjacent to it is 180° − 115° = 65°.
+
+**Step 2.** The angle vertical to 115° is 115°.
+
+**Step 3.** The remaining angle is vertical to 65°, so also 65°.
+
+**Answer.** 65°, 115° and 65°.
+
+**Check.** The four angles sum to 115 + 65 + 115 + 65 = 360°, a full turn.

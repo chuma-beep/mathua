@@ -178,3 +178,31 @@ The corresponding values of $i^i$ are:
 $$i^i=\left\{\ e^{-\pi/2-2k\pi}\mid k\in\mathbb{Z}\ \right\}$$
 
 Every value in this set is a positive real number. For the principal logarithm, $k=0,$ so the principal value of $i^i$ is $e^{-\pi/2}.$
+
+## Theorem (the complex logarithm is multi-valued)
+
+For $z\ne0$, every solution of $\exp(w)=z$ is
+$$ w=\ln|z|+i(\arg z+2\pi k),\qquad k\in\mathbb{Z}. $$
+On the slit plane $\mathbb{C}\setminus(-\infty,0]$ the principal branch $\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z$ with $\operatorname{Arg}\in(-\pi,\pi)$ is analytic and satisfies $\operatorname{Log}'(z)=1/z$.
+
+## Proof
+
+If $w=a+ib$ then $\exp(w)=e^a(\cos b+i\sin b)=z$ forces $e^a=|z|$, hence $a=\ln|z|$, and $b$ to be an argument of $z$, determined up to $2\pi$. For the principal branch, $\operatorname{Log}$ is the inverse of the restriction of $\exp$ to the strip $|\operatorname{Im}w|<\pi$, where $\exp$ is injective with non-zero derivative; the inverse function theorem for holomorphic maps gives analyticity and $\operatorname{Log}'(z)=1/\exp'(w)=1/z$.
+
+## Worked example
+
+Compute the principal logarithm of $z=-1+i$.
+
+**Step 1.** $|z|=\sqrt{1+1}=\sqrt2$, so $\ln|z|=\frac12\ln2$.
+
+**Step 2.** The point lies in the second quadrant with $\tan\theta=-1$, so $\operatorname{Arg}z=3\pi/4$, inside $(-\pi,\pi]$.
+
+**Step 3.** Combine: $\operatorname{Log}(-1+i)=\frac12\ln2+\frac{3\pi i}{4}$.
+
+**Answer.** $\operatorname{Log}(-1+i)=\frac12\ln2+\frac{3\pi i}{4}\approx0.3466+2.3562i$.
+
+**Check.** Exponentiate: $e^{0.3466}=1.4142=\sqrt2$ and $e^{3\pi i/4}=\cos(135^\circ)+i\sin(135^\circ)=\frac{\sqrt2}{2}(-1+i)$; multiplying gives $-1+i$.
+
+### Common mistake
+
+The rule $\log(zw)=\log z+\log w$ fails for the principal branch because the sum of two principal arguments can leave $(-\pi,\pi]$. With $z=w=-1+i$ both have $\operatorname{Arg}=3\pi/4$, and $\operatorname{Log}(z)+\operatorname{Log}(w)=\ln2+\frac{3\pi i}{2}$, while $zw=-2i$ has $\operatorname{Log}(zw)=\ln2-\frac{\pi i}{2}$; the two differ by $2\pi i$, exactly the correction of one winding.

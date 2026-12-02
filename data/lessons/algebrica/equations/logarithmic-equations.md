@@ -86,3 +86,29 @@ Now let’s verify that the solutions satisfy the domain:
 The solution to the equation is:
 
 \[x = 1 \pm \sqrt{2} \]
+
+## Theorem (logarithm equations require the domain first)
+
+For $\log_b u=\log_b v$ with $b>0$, $b\neq1$, the solutions are the $u=v>0$; candidates must satisfy every argument positive.
+
+## Proof
+
+The logarithm is the inverse of $x\mapsto b^x$ on $(0,\infty)$, so it is injective there; hence equal logarithms force equal arguments. Conversely equal positive arguments give equal logarithms. Arguments that are nonpositive lie outside the domain and must be discarded whatever the algebra produces.
+
+## Worked example
+
+Solve $\log_2 x+\log_2(x-2)=3$.
+
+**Step 1.** Domain: $x>2$. Combine: $\log_2\bigl(x(x-2)\bigr)=3$.
+
+**Step 2.** So $x(x-2)=8$, that is $x^2-2x-8=0$.
+
+**Step 3.** $x=4$ or $x=-2$; only $x=4$ is in the domain.
+
+**Answer.** $x=4$.
+
+**Check.** $\log_2 4+\log_2 2=2+1=3$.
+
+### Common mistake
+
+Combining logs before stating the domain, then keeping an inadmissible root.

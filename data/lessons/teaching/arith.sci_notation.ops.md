@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Arithmetic in scientific notation separates the digit parts from the powers of ten, so large numbers can be multiplied and divided without writing every zero. The exponents are added or subtracted and the digit part is adjusted back into range. This section practises that adjustment.
+
 # Scientific Notation
 
 Very large and very small numbers can be awkward to write and calculate with. These kinds of numbers can show in the sciences. For example in biology, a human hair might be as thick as 0.000181 meters. And the closest that Mars gets to the sun is 206620000 meters. Keeping track of the decimal places and extra zeros raises the potential for mistakes to be made. In this section, we discuss a format used for very large and very small numbers called *scientific notation* that helps alleviate the issues with these numbers.
@@ -217,3 +219,7 @@ Why do we bother having scientific notation for numbers?
 
 ##
 
+
+### Common mistake: leaving the digit part outside the one-to-ten range
+
+Multiplying 4 times 10 cubed by 3 times 10 squared gives 12 times 10 to the fifth, which is not standard form. The digit part must be between one and ten, so the answer becomes 1.2 times 10 to the sixth. Adjust after every multiplication.

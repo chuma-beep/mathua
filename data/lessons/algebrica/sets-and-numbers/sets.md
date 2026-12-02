@@ -389,3 +389,27 @@ In the first case, when \(a = b\) we have \(\\{a, b\\} = \\{a\\}\), so the left-
 If \(a \neq b\), then the left-hand side contains two distinct elements: \(\\{a\\}\) and \(\\{a, b\\}\). The singleton \(\\{a\\}\) must correspond to either \(\\{c\\}\) or \(\\{c, d\\}\) on the right-hand side. If \(\\{a\\} = \\{c, d\\}\), then \(c = d = a\), which would make \(\\{c\\} = \\{c, d\\}\), resulting in a singleton on the right, contradicting the presence of two distinct elements on the left. Therefore, \(\\{a\\} = \\{c\\}\), so \(a = c\). It follows that \(\\{a, b\\} = \\{c, d\\} = \\{a, d\\}\), and since \(a \neq b\), it must be that \(b = d\).
 
 In both cases, \(a = c\) and \(b = d\), as required. The converse is straightforward, since if \(a = c\) and \(b = d\) then the two sets are identical by substitution.
+
+## Theorem (De Morgan's laws)
+
+For sets $A,B$ in a universe $U$, $(A\cup B)^c=A^c\cap B^c$ and $(A\cap B)^c=A^c\cup B^c$.
+
+## Proof
+
+Take $x\in U$. Then $x\in(A\cup B)^c$ iff $x\notin A\cup B$ iff $x\notin A$ and $x\notin B$ iff $x\in A^c\cap B^c$. The second law follows by replacing $A$ with $A^c$ and $B$ with $B^c$ in the first, since complementation is an involution.
+
+## Worked example
+
+**Step 1.** $U=\{1,2,3,4,5,6\}$, $A=\{1,2,3,4\}$, $B=\{3,4,5\}$.
+
+**Step 2.** $A\cup B=\{1,2,3,4,5\}$, so its complement is $\{6\}$.
+
+**Step 3.** $A^c=\{5,6\}$ and $B^c=\{1,2,6\}$, whose intersection is $\{6\}$.
+
+**Answer.** Both sides equal $\{6\}$.
+
+**Check.** $A^c\cup B^c=\{1,2,5,6\}$, the complement of $A\cap B=\{3,4\}$, as the second law predicts.
+
+### Common mistake
+
+Writing $(A\cup B)^c=A^c\cup B^c$, which keeps 5 and 6 in the first example.

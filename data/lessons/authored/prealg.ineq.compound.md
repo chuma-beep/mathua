@@ -1,3 +1,5 @@
+A compound inequality joins two conditions with and or or, and the solution is their intersection or union respectively. With and, both must hold, which usually gives a single interval.
+
 # Compound inequalities in one variable
 
 ## Between Two Bounds
@@ -17,3 +19,21 @@ The length of that interval is \\(3 - (-2) = 5\\). Endpoints rarely change the a
 Counting whole numbers inside an interval needs care at both ends. The integers satisfying \\(-2 \\le x \\le 3\\) are -2, -1, 0, 1, 2 and 3.
 
 There are six of them, found from \\(3 - (-2) + 1 = 6\\). The extra 1 appears because both endpoints count. With a strict inequality at one end, omit that endpoint and subtract one from the count, which is where most counting errors begin.
+
+## Worked example
+
+Solve −1 < 2x + 3 ≤ 7.
+
+**Step 1.** Subtract 3 throughout: −4 < 2x ≤ 4.
+
+**Step 2.** Divide by 2: −2 < x ≤ 2.
+
+**Step 3.** Both bounds use the same operations, so the directions are unchanged.
+
+**Answer.** The solution is (−2, 2].
+
+**Check.** At x = 2 the value is 7, included; at x = −2 it is −1, excluded, matching the strict left bound.
+
+### Common mistake
+
+Operations must be applied to all three parts, not just two. Subtracting 3 from the middle and right but not the left changes the comparison; the same operation goes through the entire chain. Dividing by a negative would also reverse both signs.

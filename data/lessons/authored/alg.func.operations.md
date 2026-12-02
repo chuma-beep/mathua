@@ -25,3 +25,21 @@ The product is defined by \((f \cdot g)(x) = f(x) \cdot g(x)\). Multiply the two
 At \(x = 2\) the product is \(7 \times (-2) = -14\). Expanding the general rule gives \((f \cdot g)(x) = (3x+1)(x-4) = 3x^2 - 11x - 4\), and substituting \(x = 2\) gives \(12 - 22 - 4 = -14\).
 
 Combining functions is the foundation for composition, which applies one function to the output of another. Sums, differences and products combine outputs side by side. Composition chains them.
+
+## Theorem (domains of sums and quotients)
+
+For $f,g$ with domains $D_f,D_g$, the domain of $f+g$, $f-g$ and $fg$ is $D_f\\cap D_g$, and the domain of $f/g$ is $(D_f\\cap D_g)\\setminus\\{x:g(x)=0\\}$.
+
+## Worked example
+
+**Step 1.** $D_f=[0,\infty)$ from the square root, and $D_g=\mathbb R\setminus\{2\}$.
+**Step 2.** Intersect: $[0,\infty)\setminus\{2\}$.
+**Step 3.** For the quotient also exclude zeros of $g$; here $g$ has none beyond 2.
+
+**Answer.** Domain $[0,2)\cup(2,\infty)$.
+
+**Check.** At $x=4$: $f=2$, $g=1/2$, sum $2.5$; at $x=2$ the sum is undefined.
+
+### Common mistake
+
+Taking the union of the domains, which admits points where one function is undefined.

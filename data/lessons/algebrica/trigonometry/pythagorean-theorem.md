@@ -107,3 +107,25 @@ The real part \(a\) and the imaginary part \(b\) identify the point of coordinat
 The modulus of a complex number is therefore a direct geometric application of the Pythagorean theorem in the Cartesian plane.
 
 This construction holds for every complex number \(z = a + bi\). Its modulus is always the distance from the origin to the point \((a, b)\), computed through the Pythagorean theorem applied to the right triangle with legs \(a\) and \(b\).
+
+## Theorem (Pythagorean theorem)
+
+In a right triangle with legs a and b and hypotenuse c, a² + b² = c².
+
+## Derivation
+
+Arrange four congruent right triangles inside a square of side a + b, leaving a tilted inner square of side c. The large square has area (a + b)² = a² + 2ab + b², and the four triangles have total area 2ab, so the inner square has area a² + b². Since it is also c², the identity follows.
+
+## Worked example
+
+A right triangle has legs 9 and 12. Find the hypotenuse.
+
+**Step 1.** Square the legs: 81 and 144.
+
+**Step 2.** Add: 225.
+
+**Step 3.** Take the square root: 15.
+
+**Answer.** The hypotenuse is 15.
+
+**Check.** 9-12-15 is a 3-4-5 triangle scaled by 3, and 3² + 4² = 5² confirms the pattern.

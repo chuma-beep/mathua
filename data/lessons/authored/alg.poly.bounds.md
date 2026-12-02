@@ -25,3 +25,29 @@ For a polynomial with integer coefficients, every rational root written in lowes
 If the constant term has 4 positive divisors and the leading coefficient has 2, the theorem produces \(2 \times 4 \times 2 = 16\) signed candidates. The list may contain repeats after reduction, but it is still finite.
 
 Testing candidates is the last step. A candidate that survives is a root. A candidate that fails is discarded, and the bound and divisor counts explain why the list was complete in the first place.
+
+## Theorem (Cauchy's root bound)
+
+Every real root $r$ of $p(x)=a_nx^n+\cdots+a_0$ with $a_n\neq0$ satisfies $|r|\le1+\max_{i<n}|a_i/a_n|$.
+
+## Proof
+
+Suppose $|r|>1$. From $a_nr^n=-\sum_{i<n}a_ir^i$ we get $|a_n||r|^n\le M\sum_{i<n}|r|^i<M|r|^n/(|r|-1)$ with $M=\max|a_i|$, so $|r|-1<M/|a_n|$. Hence any root with $|r|>1$ obeys the stated bound, and roots with $|r|\le1$ do too.
+
+## Worked example
+
+Bound the roots of $x^3-2x^2-5x+6$.
+
+**Step 1.** $a_n=1$ and the largest coefficient modulus among the others is $6$.
+
+**Step 2.** The bound is $1+6=7$.
+
+**Step 3.** The roots are $1$, $3$, $-2$, all below 7.
+
+**Answer.** $|r|\le7$.
+
+**Check.** $3\le7$ and $|-2|\le7$, as claimed, so the bound is valid though not tight.
+
+### Common mistake
+
+Reading the bound as the largest root; it is an upper limit, often loose by a factor of two or more.

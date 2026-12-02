@@ -161,3 +161,19 @@ It’s important to note the relationship between big O and [little-o notation](
   * **Rice University, J. A. Dobelman**. [Big O and Little o](https://www.stat.rice.edu/~dobelman/notes_papers/math/big_O.little_o.pdf)
 
   * **Simon Fraser University, R. Lockhart**. [Landau Notation: Big O and Little o](https://www.sfu.ca/~lockhart/richard/830/20_3/lectures/Landau/web.pdf)
+
+## Theorem (Big-O and little-o)
+
+Let \(g\) be nonzero near \(a\). One writes \(f(x)=O(g(x))\) as \(x\to a\) when there are constants \(C>0\) and \(\delta>0\) with
+\[
+|f(x)| \le C\,|g(x)| \quad \text{for } 0<|x-a|<\delta .
+\]
+One writes \(f(x)=o(g(x))\) when \(f(x)/g(x)\to 0\). Every little-o relation implies the corresponding big-O relation, and both are transitive.
+
+## Proof
+
+If \(f=o(g)\), then for \(\varepsilon=1\) there is \(\delta>0\) with \(|f(x)/g(x)|<1\) near \(a\), hence \(|f(x)|\le |g(x)|\) there, so \(f=O(g)\). For transitivity, suppose \(f=O(g)\) and \(g=O(h)\), with constants \(C_1,\delta_1\) and \(C_2,\delta_2\). On the smaller punctured neighbourhood, \(|f(x)|\le C_1|g(x)|\le C_1C_2|h(x)|\), so \(f=O(h)\). The same chaining with constants tending to zero proves transitivity for little-o.
+
+### Common mistake
+
+The symbol \(O(g)\) denotes a class of functions, not a single function, so an expression such as \(O(x)=O(x^2)\) as \(x\to 0\) is false in the set sense even though the reverse inclusion holds. It is also wrong to read \(f=O(g)\) as "\(f\) is approximately \(g\)": \(1000x=O(x)\) and \(\sin x=O(x)\), but neither is close to \(x\) in general.

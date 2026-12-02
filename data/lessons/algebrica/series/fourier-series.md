@@ -88,3 +88,19 @@ At points where \( f \) is continuous, the series converges to \( f(x) \). At ju
   * **Stanford University**. [The Fourier Transform and Its Applications](https://see.stanford.edu/materials/lsoftaee261/book-fall-07.pdf)
   * **Oxford University Press**. [Fourier Series and Fourier Transforms](https://academic.oup.com/book/54863/chapter/422699978)
   * **R. Herman**. [An Introduction to Fourier and Complex Analysis](https://people.uncw.edu/hermanr/mat367/fcabook/FCA)
+
+## Derivation
+
+Let $f$ have period $2L$ and suppose it is written as
+
+$$f(x)=\frac{a_0}{2}+\sum_{n=1}^\infty\left(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right).$$
+
+The functions $1$, $\cos(n\pi x/L)$ and $\sin(n\pi x/L)$ are orthogonal on $[-L,L]$:
+
+$$\int_{-L}^L\cos\frac{n\pi x}{L}\cos\frac{m\pi x}{L}\,dx=L\delta_{nm},\qquad \int_{-L}^L\sin\frac{n\pi x}{L}\sin\frac{m\pi x}{L}\,dx=L\delta_{nm},$$
+
+and every mixed integral vanishes. Multiply the series by $\cos(m\pi x/L)$ and integrate term by term, which is legitimate under uniform convergence. Orthogonality kills every term except $n=m$, leaving
+
+$$a_m=\frac1L\int_{-L}^L f(x)\cos\frac{m\pi x}{L}\,dx.$$
+
+The same computation with $\sin(m\pi x/L)$ gives $b_m$, and integrating without a factor gives $a_0=\frac1L\int_{-L}^L f$. Parseval's identity follows by multiplying the series by $f$ and integrating, which turns the mean square into the sum of squared coefficients.

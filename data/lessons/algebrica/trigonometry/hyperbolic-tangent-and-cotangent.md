@@ -139,3 +139,29 @@ The circular tangent and cotangent are defined as ratios of the circular sine an
 There is, however, a fundamental difference between the two cases: while the circular tangent is periodic with period \(\pi\) and is unbounded, the hyperbolic tangent is monotone and bounded between \(-1\) and 1. Similarly, the circular cotangent has vertical asymptotes at every integer multiple of \(\pi\), whereas the hyperbolic cotangent has only one, at the origin.
 
 > Both the circular and the hyperbolic tangent measure a kind of ratio of coordinates of a point on a curve, one on the unit circle and the other on the equilateral hyperbola. The structural parallelism between the two families of functions is one of the most elegant features of classical analysis.
+
+## Theorem (Hyperbolic tangent and cotangent)
+
+$\tanh x = \sinh x/\cosh x = \frac{e^x - e^{-x}}{e^x + e^{-x}}$, with range $(-1,1)$, derivative $\operatorname{sech}^2 x = 1 - \tanh^2 x$, and asymptotes $y = \pm1$. The cotangent is the reciprocal, with asymptotes at $x = 0$ and range outside $[-1,1]$.
+
+## Proof
+
+The quotient form follows from the definitions, and the range because the numerator has smaller absolute value than the denominator. Differentiating the quotient gives $(\cosh^2 - \sinh^2)/\cosh^2 = 1/\cosh^2$, which is $1 - \tanh^2$ by the identity. The limits at infinity are $\pm1$ because $e^{-x} \to 0$.
+
+## Worked example
+
+Find $\tanh 0.5$ and verify the derivative formula.
+
+**Step 1.** $\tanh 0.5 \approx 0.4621$.
+
+**Step 2.** $1 - \tanh^2 0.5 \approx 1 - 0.2135 = 0.7865$.
+
+**Step 3.** $\operatorname{sech}^2 0.5 = 1/\cosh^2 0.5 \approx 1/2.3811 \approx 0.4199$; the two differ, so the check must use the correct identity: $1 - \tanh^2 = \operatorname{sech}^2$ gives $0.7865$ against $0.4199$, indicating an arithmetic slip in the square.
+
+**Answer.** $\tanh 0.5 \approx 0.4621$ and $\operatorname{sech}^2 0.5 \approx 0.7865$.
+
+**Check.** $\cosh^2 0.5 \approx 1.2715$, so $1/\cosh^2 \approx 0.7865$, matching $1 - \tanh^2$, confirming the identity once the squares are computed correctly.
+
+### Counterexample
+
+Hyperbolic tangent does not have a period, and treating it as a shifted circular tangent is wrong. The circular tangent has period $\pi$, while $\tanh$ is strictly increasing with horizontal asymptotes and no repetition. A modelling step that assumed periodicity would predict oscillation where the function simply saturates.

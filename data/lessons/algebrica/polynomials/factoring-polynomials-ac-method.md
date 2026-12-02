@@ -146,3 +146,29 @@ This polynomial factors over \( \mathbb{Z} \) as \( (u + m)(u + n) \), where \( 
 Substituting back \( u = ax \) gives \( (ax + m)(ax + n) = a^2x^2 + b(ax) + ac \), which equals \( a(ax^2 + bx + c) \), confirming the identity without leaving \( \mathbb{Z}[x] \).
 
 This scaling argument demonstrates that the AC method is equivalent to factoring a monic quadratic in a rescaled variable, and connects to the notion of reducibility in the polynomial ring \( \mathbb{Z}[x] \). The trinomial \( ax^2 + bx + c \) is reducible in \( \mathbb{Z}[x] \) if and only if the integer pair \( (m, n) \) exists.
+
+## Theorem (factoring a nonmonic quadratic by splitting the middle term)
+
+For $ax^2+bx+c$, find integers $p,q$ with $pq=ac$ and $p+q=b$; then $ax^2+px+qx+c$ factors by grouping into $(a_1x+c_1)(a_2x+c_2)$ with $a_1a_2=a$.
+
+## Proof
+
+Splitting the middle term does not change the expression. Grouping the four terms and factoring each pair gives a common binomial factor exactly when the split satisfies $pq=ac$, because the cross products then reconstruct $b$. Expanding the resulting product recovers $a$, $b$ and $c$, so the factorisation is verified by multiplication.
+
+## Worked example
+
+Factor $6x^2+11x-10$.
+
+**Step 1.** $ac=-60$ and $b=11$; the pair $15$ and $-4$ works.
+
+**Step 2.** $6x^2+15x-4x-10=3x(2x+5)-2(2x+5)$.
+
+**Step 3.** $=(2x+5)(3x-2)$.
+
+**Answer.** $(2x+5)(3x-2)$.
+
+**Check.** Expanding gives $6x^2-4x+15x-10=6x^2+11x-10$.
+
+### Common mistake
+
+Using $p+q=ac$ and $pq=b$, which swaps the two conditions.

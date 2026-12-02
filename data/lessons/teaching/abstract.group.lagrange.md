@@ -23,3 +23,29 @@ So Lagrange rules subgroups out by arithmetic alone, before any structural analy
 ## Converse fails
 
 Divisibility is necessary, not sufficient: $A_4$ has order 12 but no subgroup of order 6, even though 6 divides 12. Lagrange constrains; it does not construct.
+
+## Theorem (Lagrange's theorem)
+
+If $H$ is a subgroup of a finite group $G$, then $|G| = |H|\,[G:H]$, so $|H|$ divides $|G|$.
+
+## Proof
+
+The left cosets $gH$ partition $G$: every $g$ lies in $gH$, and if $aH \cap bH \ne \emptyset$ then $a^{-1}b \in H$, from which $aH = bH$. The map $h \mapsto gh$ is a bijection $H \to gH$, so every coset has $|H|$ elements. If there are $k$ cosets, $|G| = k|H|$.
+
+## Worked example
+
+Determine the possible orders of subgroups of a group of order $21$.
+
+**Step 1.** The divisors of $21$ are $1, 3, 7, 21$.
+
+**Step 2.** Subgroups of each of these orders may exist, and no others.
+
+**Step 3.** Sylow's theorem further forces a normal subgroup of order $7$, since $n_7 \equiv 1 \pmod 7$ divides $3$, hence $n_7 = 1$.
+
+**Answer.** Subgroup orders lie in $\{1,3,7,21\}$, and a normal subgroup of order $7$ exists.
+
+**Check.** The index of the order-$7$ subgroup is $3$, prime, so conjugating it gives at most $3$ conjugates, all of order $7$ sharing the identity, which is consistent with only one existing.
+
+### Counterexample
+
+The converse of Lagrange fails, so divisibility does not guarantee a subgroup. The group $A_4$ has order $12$, and $6$ divides $12$, yet $A_4$ has no subgroup of order $6$: such a subgroup would have index $2$, hence be normal, and would contain all eight 3-cycles together with the identity, which already exceeds $6$ elements. Lagrange's theorem restricts orders; it does not realise them.

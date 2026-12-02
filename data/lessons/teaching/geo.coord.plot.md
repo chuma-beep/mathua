@@ -98,3 +98,14 @@ How does math notation like $(-1,4)$ potentially mean two very different things,
 
 **Exercise**
 
+## Theorem (Plotting points)
+
+A point (x, y) is plotted x units right (negative left) and y units up (negative down) from the origin.
+
+## Derivation
+
+The coordinates are signed distances along the two perpendicular axes, so the signs select the quadrant. Reading a graph reverses the process: drop perpendiculars to each axis.
+
+## Worked example
+
+Plot A(−3, 2) and B(4, −1) and find the quadrant of each. **Step 1.** A is left and up: quadrant II. **Step 2.** B is right and down: quadrant IV. **Step 3.** Both are two steps from the axes. **Answer.** II and IV. **Check.** A has x negative and y positive, matching quadrant II; B has the opposite signs, matching IV.

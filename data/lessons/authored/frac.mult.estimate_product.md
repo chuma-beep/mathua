@@ -15,3 +15,10 @@ Estimate \(\frac{11}{12} \times \frac{5}{8}\). The first factor rounds to 1 and 
 Bracket the first product. A lower bound is \(\frac{3}{4} \times \frac{1}{2} = \frac{3}{8}\) and an upper bound is \(1 \times \frac{3}{4} = \frac{3}{4}\). The exact value \(\frac{55}{96}\) lies between \(\frac{36}{96}\) and \(\frac{72}{96}\), so the estimate sits inside the bracket.
 
 An estimate is a size and a bracket is a guarantee.
+
+### Common mistake
+
+Multiplying does not always enlarge. When both factors lie between \(0\) and \(1\) the product
+is smaller than either one: \(\frac{7}{8} \times \frac{5}{6} = \frac{35}{48}\), about
+\(0.729\), which is below both \(\frac{7}{8}\) and \(\frac{5}{6}\). An estimate near \(1.7\)
+comes from adding the factors instead of multiplying them.

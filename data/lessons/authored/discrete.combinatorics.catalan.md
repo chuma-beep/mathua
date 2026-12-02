@@ -25,3 +25,31 @@ The division by \(n+1\) is exact for every \(n\), so the closed form computes an
 Many problems that look unrelated share this count, because each one can be cut at a first return the way the parentheses are cut. Triangulations of a convex polygon with \(n+2\) sides, full binary trees with \(n+1\) leaves, monotone paths that do not cross the diagonal, and the ways to bracket a product of \(n+1\) factors are all \(C_n\).
 
 Recognizing one of these shapes is the practical skill: the count itself is one formula, and choosing the formula is the work.
+
+## Theorem (Catalan numbers count Dyck paths)
+
+The number of lattice paths from $(0,0)$ to $(n,n)$ that never rise above the diagonal, using steps $(1,0)$ and $(0,1)$, is the Catalan number
+$$C_n=\frac{1}{n+1}\binom{2n}{n}.$$
+
+## Proof
+
+There are $\binom{2n}{n}$ paths in total. Call a path **bad** if it touches the line $y=x+1$. For a bad path, let $t$ be the first time it reaches that line and reflect the remainder of the path in $y=x+1$. The reflected path ends at $(n-1,n+1)$, and the map is a bijection between bad paths and all paths from $(0,0)$ to $(n-1,n+1)$, of which there are $\binom{2n}{n-1}$. Hence
+$$C_n=\binom{2n}{n}-\binom{2n}{n-1}=\binom{2n}{n}\left(1-\frac{n}{n+1}\right)=\frac{1}{n+1}\binom{2n}{n}.$$
+
+## Worked example
+
+Count the Dyck paths with $n=4$.
+
+**Step 1.** Compute $\binom{8}{4}=70$.
+
+**Step 2.** Compute the bad-path count $\binom{8}{3}=56$.
+
+**Step 3.** Subtract: $70-56=14$.
+
+**Answer.** $C_4=14$ valid paths.
+
+**Check.** The formula gives $\frac{1}{5}\binom{8}{4}=\frac{70}{5}=14$, and the sequence $C_0,C_1,C_2,C_3,C_4=1,1,2,5,14$ is the known start of the Catalan numbers.
+
+### Common mistake
+
+Subtracting $\binom{2n}{n-1}$ from the wrong total, or forgetting the division by $n+1$. For $n=4$ the total 70 and the bad count 56 differ by exactly 14; dividing 70 by 5 also gives 14, and using both at once gives the wrong answer $\frac{14}{5}$.

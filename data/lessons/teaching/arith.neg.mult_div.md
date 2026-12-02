@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Multiplication and division with signed numbers follow one rule about pairs of signs, and the rule is a consequence of repeated addition rather than a convention. Getting it right is essential before working with algebraic expressions. This section derives and applies it.
+
 # Arithmetic with Negative Numbers
 
 There are special things to consider when adding, subtracting, multiplying, dividing, and raising to powers, when negative numbers are involved. This section reviews those arithmetic operations with negative numbers.
@@ -302,3 +304,7 @@ Be careful: here we are raising *positive*5 to the second power to get 25 and *t
 
 ##
 
+
+### Common mistake: treating a product of two negatives as negative
+
+Minus three times minus four is positive twelve, because multiplying by a negative reverses direction twice. Only an odd number of negative factors leaves the result negative. Count the negative signs before deciding the sign of the answer.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A fraction describes parts of a whole only when the whole is divided into equal parts. The denominator records how many equal parts make the whole, and the numerator records how many of those parts the fraction names. A shape cut into unequal pieces cannot be read as a fraction of the whole, even when the number of pieces matches the denominator.
+
 ## 4.1 Visualize Fractions
 
 ### Learning Objectives
@@ -647,3 +649,7 @@ Order each of the following pairs of numbers, using $<$ or $\text{>:}$
 2.  (b)$-2\frac{1}{4}\text{\;\;}-2$
 3.  (c)$- \frac{3}{5}\underset{\;\;}{\quad} - \frac{4}{5}$
 4.  (d)$-4\underset{\;\;}{\quad} - \frac{10}{3}$
+
+### Common mistake
+
+Unequal pieces do not supply a denominator. If a circle is cut into four pieces of different sizes, shading two of them does not produce $2/4$, because the pieces are not equal. The definition of a fraction requires equal parts, so a picture with unequal pieces must be redrawn or measured before it can be read as a fraction.

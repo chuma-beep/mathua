@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A terminating decimal converts to a fraction by writing it over the power of ten that matches its last place, then simplifying. The value is unchanged by simplifying, though the unsimplified form shows the place value most clearly.
+
 ## 5.3 Decimals and Fractions
 
 ### Learning Objectives
@@ -430,3 +432,21 @@ A circle has radius $\frac{5}{21}$ meters. Approximate its (a) circumference and
 ### Try It 5.78
 
 A circle has radius $\frac{10}{33}$ inches. Approximate its (a) circumference and (b) area.
+
+## Worked example
+
+Convert 0.36 to a fraction in lowest terms.
+
+**Step 1.** The last digit is in the hundredths place, so write 36/100.
+
+**Step 2.** The greatest common divisor of 36 and 100 is 4.
+
+**Step 3.** Divide: 36/100 = 9/25.
+
+**Answer.** 0.36 = 9/25.
+
+**Check.** 9 ÷ 25 = 0.36 exactly, and 9 and 25 share no factor other than 1.
+
+### Common mistake
+
+The denominator is the power of ten for the last place, not the number of digits times ten. Writing 0.36 as 36/10 gives 3.6, ten times too large. Count decimal places: one place gives tenths, two gives hundredths, three gives thousandths.

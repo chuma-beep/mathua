@@ -25,3 +25,29 @@ For a sinusoidal force and no damping, the trial particular solution is A cos(om
 With damping, the same trial form works, but the algebra is longer because the first derivative contributes sine and cosine terms. The amplitude can be written as F0 divided by the square root of (k - m omega^2)^2 + (c omega)^2. That denominator measures how far the driving frequency is from resonance and how much damping is present.
 
 After finding the particular solution, add the homogeneous solution and apply the initial conditions to the combined expression. A common mistake is to apply initial conditions to the particular solution alone. The constants in the homogeneous part are what make the full solution satisfy the starting displacement and velocity.
+
+## Theorem (forced undamped oscillator)
+
+For $y''+\omega_0^2y=F_0\cos\omega t$ with $\omega\neq\omega_0$, the steady-state solution is
+$$y_p=\frac{F_0}{\omega_0^2-\omega^2}\cos\omega t,$$
+whose amplitude blows up as $\omega\to\omega_0$; at $\omega=\omega_0$ the solution is $\frac{F_0}{2\omega_0}t\sin\omega_0t$, growing without bound.
+
+## Proof
+
+For $\omega\neq\omega_0$ substitute $A\cos\omega t$ to get $A(\omega_0^2-\omega^2)=F_0$. At resonance that ansatz fails, and $At\sin\omega_0t$ works because $y''+\omega_0^2y=2A\omega_0\cos\omega_0t$, giving $A=F_0/(2\omega_0)$.
+
+## Worked example
+
+Solve $y''+4y=\cos t$.
+
+**Step 1.** $\omega_0=2$, $\omega=1$, $F_0=1$, so $A=1/(4-1)=\tfrac13$.
+
+**Step 2.** The homogeneous part has frequency 2, so $y=\tfrac13\cos t+C_1\cos2t+C_2\sin2t$.
+
+**Answer.** $y=\tfrac13\cos t+C_1\cos2t+C_2\sin2t$.
+
+**Check.** $y_p''+4y_p=-\tfrac13\cos t+\tfrac43\cos t=\cos t$.
+
+### Common mistake
+
+Reading the amplitude as $F_0/\omega_0^2$ for every frequency. The response depends on the detuning $\omega_0^2-\omega^2$ and its sign flips the phase above resonance.

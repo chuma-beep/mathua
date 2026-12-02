@@ -129,3 +129,42 @@ The [uniform distribution](<../uniform-distribution/>) can be regarded as a spec
 \[f(x) = \begin{cases} \dfrac{1}{b - a} & a < x < b \\\\[10pt] 0 & \text{otherwise} \end{cases} \]
 
 For \( a = 0 \) and \( b = 1 \), this expression reduces to \( f(x) = 1 \), which corresponds exactly to the \(B(1, 1)\) distribution. In this case, the two parameters of the beta distribution take the values \( \alpha = 1 \) and \( \beta = 1 \), producing a constant probability density across the interval \(0, 1\).
+
+## Worked example
+
+The proportion of a task completed by noon is modelled by a Beta distribution with \(\alpha=2\) and \(\beta=3\). Write its density, compute the mean and variance, and find the probability that less than half the task is done.
+
+1. The density is
+\[
+f(x)=\frac{x^{2-1}(1-x)^{3-1}}{B(2,3)}=12x(1-x)^2,\qquad 0<x<1,
+\]
+since \(B(2,3)=\Gamma(2)\Gamma(3)/\Gamma(5)=2/24=1/12\).
+2. The mean is
+\[
+\frac{\alpha}{\alpha+\beta}=\frac{2}{5}=0.4.
+\]
+3. The variance is
+\[
+\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}=\frac{6}{25\cdot6}=0.04,
+\]
+so the standard deviation is \(0.2\).
+4. The probability of less than half is
+\[
+\int_0^{1/2}12x(1-x)^2\,dx=12\left[\frac{x^2}{2}-\frac{2x^3}{3}+\frac{x^4}{4}\right]_0^{1/2}
+=12\left(\frac18-\frac1{12}+\frac1{64}\right)=\frac{11}{16}.
+\]
+So the model puts probability \(0.6875\) on less than half the task being done.
+
+## Derivation
+
+The normalising constant is the reciprocal of the beta integral,
+\[
+B(\alpha,\beta)=\int_0^1 x^{\alpha-1}(1-x)^{\beta-1}\,dx=\frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}.
+\]
+To obtain the mean, multiply the density by \(x\) and rewrite the integrand as a beta density with parameters \(\alpha+1\) and \(\beta\):
+\[
+E[X]=\frac{1}{B(\alpha,\beta)}\int_0^1 x^{\alpha}(1-x)^{\beta-1}dx
+=\frac{B(\alpha+1,\beta)}{B(\alpha,\beta)}
+=\frac{\alpha}{\alpha+\beta},
+\]
+using \(\Gamma(\alpha+1)=\alpha\Gamma(\alpha)\). Repeating the argument for \(E[X^2]\) gives \(B(\alpha+2,\beta)/B(\alpha,\beta)=\alpha(\alpha+1)/((\alpha+\beta)(\alpha+\beta+1))\), and subtracting the squared mean produces the variance. The beta family is the natural prior for a proportion because its support is \((0,1)\) and its two parameters can encode any balance of prior successes and failures.

@@ -32,3 +32,26 @@ for almost every pair. Equivalently, the conditional density of $X$ given $Y=y$ 
 
 A rectangular support with a constant joint density is the simplest independent case. A triangular support usually signals dependence, because the allowable range of one variable changes with the other.
 
+## Theorem (Conditional density from the joint density)
+
+Let \((X,Y)\) have joint density \(f_{X,Y}\) and let \(f_Y(y)=\int f_{X,Y}(x,y)\,dx\) be the marginal density of \(Y\). For \(y\) with \(f_Y(y)>0\), the conditional density of \(X\) given \(Y=y\) is
+\[
+f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)} .
+\]
+For each such \(y\) this is a probability density in \(x\).
+
+## Proof
+
+Fix \(y\) with \(f_Y(y)>0\). The conditional distribution function is defined by
+\[
+F_{X\mid Y}(x\mid y)=\lim_{h\downarrow0}\frac{P(X\le x,\ y<Y\le y+h)}{P(y<Y\le y+h)} .
+\]
+For small \(h\), the numerator is approximately \(h\int_{-\infty}^x f_{X,Y}(u,y)\,du\) and the denominator is approximately \(h f_Y(y)\). The ratio tends to
+\[
+\frac{\int_{-\infty}^x f_{X,Y}(u,y)\,du}{f_Y(y)}=\int_{-\infty}^x\frac{f_{X,Y}(u,y)}{f_Y(y)}\,du .
+\]
+Differentiating in \(x\) gives the stated density. Setting \(x\to\infty\) shows that it integrates to one.
+
+### Common mistake
+
+The denominator is the marginal density of \(Y\), not the joint density and not the marginal of \(X\). Dividing by \(f_{X,Y}(x,y)\) gives a function of two variables that does not integrate to one in \(x\), and dividing by \(f_X(x)\) gives the conditional density of the wrong variable.

@@ -46,3 +46,11 @@ The angles measure $36^\circ$ and $54^\circ$, and indeed $36^\circ + 54^\circ = 
 - Complementary angles: two angles whose measures add to $90^\circ$.
 - Supplementary angles: two angles whose measures add to $180^\circ$.
 - To find a complement, subtract from $90^\circ$; to find a supplement, subtract from $180^\circ$.
+
+## Theorem (Complementary and supplementary pairs)
+
+Two angles are complementary when their measures sum to 90° and supplementary when they sum to 180°. Complements and supplements are unique for a given angle.
+
+## Derivation
+
+Uniqueness follows from subtraction: the complement of x is 90° − x and the supplement 180° − x, each determined. A pair sums to a right or straight angle, and neither can be negative, so complements exist only for angles below 90°.

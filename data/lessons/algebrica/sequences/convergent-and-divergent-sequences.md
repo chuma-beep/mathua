@@ -111,3 +111,17 @@ It exhibits the following behavior:
 As shown in the graph, when \( q = 2 \), the values of the geometric sequence \( a_n = q^n \) grow [exponentially](<../exponential-function>). As \( n \) increases, each term doubles the previous one, leading to a rapid escalation in magnitude.
 
 ##### Take a closer look at the difference between an [arithmetic progression](<../arithmetic-sequence>) and a geometric progression to better understand how their structures and growth patterns differ.
+
+## Theorem (Monotone convergence and subsequences)
+
+Every bounded monotone sequence of real numbers converges. A bounded increasing sequence converges to its supremum, and a bounded decreasing sequence converges to its infimum. Moreover, a sequence converges to \(L\) exactly when every subsequence converges to \(L\), and a convergent sequence is Cauchy.
+
+## Proof
+
+Let \((a_n)\) be increasing and bounded above, and let \(L=\sup\{a_n\}\). For \(\varepsilon>0\), the number \(L-\varepsilon\) is not an upper bound, so some \(a_N>L-\varepsilon\). Monotonicity gives \(a_n\ge a_N>L-\varepsilon\) for all \(n\ge N\), while \(a_n\le L\) by definition of the supremum. Hence \(|a_n-L|<\varepsilon\) for \(n\ge N\), which is convergence to \(L\). The decreasing case applies the result to \(-a_n\).
+
+If \(a_n\to L\), any subsequence inherits the same eventual bound, so it converges to the same \(L\). Conversely, if every subsequence converges to \(L\), the whole sequence is the subsequence indexed by all \(n\), so it converges. For the Cauchy claim, given \(\varepsilon>0\) choose \(N\) with \(|a_n-L|<\varepsilon/2\) for \(n\ge N\); then \(|a_m-a_n|\le|a_m-L|+|a_n-L|<\varepsilon\) for \(m,n\ge N\).
+
+### Common mistake
+
+Boundedness alone does not give convergence: \((-1)^n\) is bounded and divergent. Monotonicity alone does not either: \(a_n=n\) is increasing and unbounded. A third error is to conclude convergence from the existence of one convergent subsequence, which only shows the sequence has a cluster point; the whole sequence may still oscillate between two such points.

@@ -104,3 +104,31 @@ Equivalently, we have:
 \[H(x) = \frac{1 + \operatorname{sgn}(x)}{2} \]
 
 This relationship is frequently utilised as converting between these representations can simplify calculations. The Heaviside function maps \((-\infty, 0)\) to 0 and \((0, +\infty)\) to 1, and may therefore be interpreted as a shifted and rescaled form of the sign function.
+
+## Theorem (evaluating and joining branches)
+
+If $f$ is defined by branches $f_i$ on intervals $I_i$ that partition its domain, then $f(x)=f_i(x)$ for the unique $i$ with $x\in I_i$. At a breakpoint $c$, $f$ is continuous there exactly when the one-sided limits $\lim_{x\to c^-}f_i(x)$ and $\lim_{x\to c^+}f_j(x)$ exist and are both equal to $f(c)$.
+
+## Proof
+
+Existence and uniqueness of $i$ follow from the intervals partitioning the domain, so the value is well defined. Continuity at $c$ is the definition $\lim_{x\to c}f(x)=f(c)$ read on the two sides, and the two-sided limit exists exactly when both one-sided limits agree with the value.
+
+## Worked example
+
+Let $f(x)=x^{2}$ for $x<1$ and $f(x)=2x-1$ for $x\ge 1$.
+
+**Step 1.** Evaluate inside the first branch: $f(0)=0^{2}=0$ and $f(0.5)=0.25$.
+
+**Step 2.** Evaluate at the breakpoint, which belongs to the second branch because of $\ge$: $f(1)=2-1=1$.
+
+**Step 3.** Evaluate beyond it: $f(3)=6-1=5$.
+
+**Step 4.** Test continuity at $1$: the left limit is $1^{2}=1$ and the right limit is $2-1=1$, and both equal $f(1)$, so $f$ is continuous at $1$.
+
+**Answer.** $f$ is continuous everywhere; at $x=1$ the two rules agree.
+
+**Check.** Replacing the second rule by $3x-2$ gives $f(1)=1$ but a left limit of $1$ and values approaching $1$ from the right, while $f(1.5)=2.5$ jumps away from the left branch value $2.25$; the jump shows which rule choice breaks continuity.
+
+### Common mistake
+
+Deciding the branch by the value rather than by the input. At $x=1$ the rule is the one whose interval contains $1$ under the stated inequality, not the one that happens to give the smaller output; and a piecewise function is not automatically continuous at a breakpoint just because both pieces are polynomials.

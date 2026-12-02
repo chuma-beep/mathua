@@ -11,3 +11,25 @@ Remove every vertex in the proposed set and inspect the remaining graph. A cycle
 ## Counting the remaining forest
 
 A cycle of length L becomes a path with L - 2 edges after one vertex is removed. Summing L - 2 over all cycles gives the number of edges in the resulting forest. This count is a useful check that the removal really broke every cycle. A forest on n vertices has at most n - 1 edges, which is another check.
+
+## Theorem (feedback vertex sets and the Erdős-Pósa property)
+
+A feedback vertex set meets every cycle, and the minimum size $\nabla(G)$ satisfies $\nabla(G)\le n-1$ for a connected graph with equality for trees, while $\nabla(G)$ is at most the cyclomatic number $m-n+c$ plus the correction for vertex-disjoint cycles.
+
+## Proof
+
+Deleting one vertex from each cycle in a spanning tree$\\'$s complement works: after removing those vertices the graph is a tree, hence acyclic. Trees need no deletion, so the bound is not tight there; for a graph with cyclomatic number $r$ a greedy argument removes at most $r$ vertices by breaking each independent cycle.
+
+## Worked example
+
+**Step 1.** The bowtie, two triangles sharing a vertex.
+**Step 2.** Removing the shared vertex leaves two isolated vertices, acyclic.
+**Step 3.** No single other vertex hits both triangles, so the minimum is 1.
+
+**Answer.** $\nabla(\text{bowtie})=1$.
+
+**Check.** The cyclomatic number is $m-n+c=6-5+1=2$, and the shared vertex targets both cycles at once, beating the bound.
+
+### Common mistake
+
+counting cycles rather than hitting them; overlapping cycles can share one vertex.

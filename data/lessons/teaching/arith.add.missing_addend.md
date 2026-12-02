@@ -1,5 +1,7 @@
 # Finding a Missing Addend
 
+A missing addend turns addition into a question with a gap: what must be added to one number to reach the total. Solving it uses subtraction, which is why the two operations belong together. This section builds the inverse link with small whole numbers first, then applies it to larger ones.
+
 ## The Addition Relationship
 
 An equation such as 7 plus what equals 12 hides one addend. The total and the other addend are known. Subtraction recovers the missing part because addition and subtraction are inverse operations.
@@ -17,3 +19,11 @@ Column subtraction with borrowing may be needed. Line up the place values, subtr
 Word problems rarely say plus what. Phrases such as how many more are needed or how many are still missing describe the same unknown addend.
 
 Identify the total and the known part before computing. If a shelf holds 40 books and 17 are on it, the number still to be placed is 40 minus 17, which is 23.
+
+### Common mistake: adding instead of subtracting to find the gap
+
+When the total is known and one addend is known, the missing value is the total minus the addend. Adding the two known numbers answers a different question and produces a value larger than the total, which is an easy check: a missing addend can never exceed the sum.
+
+## Worked example
+
+\(7 + \square = 15\). Subtract the known addend: \(15 - 7 = 8\). Check by adding back: \(7 + 8 = 15\). A missing addend is always the whole minus the part you know.

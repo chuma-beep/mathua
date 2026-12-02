@@ -149,3 +149,32 @@ Composition| \[\lim_{x \to x_0} \varphi(f(x)) = \varphi(L) \quad \varphi \text{ 
   * **University of Wisconsin, J. Robbin**. [Calculus: Lecture Notes](https://people.math.wisc.edu/~angenent/Free-Lecture-Notes/free221.pdf)
 
   * **University of California Davis, J. K. Hunter**. [Limits of Functions](https://www.math.ucdavis.edu/~hunter/m125a/intro_analysis_ch2.pdf)
+
+## Theorem (The algebra of limits)
+
+Let \(f\) and \(g\) have finite limits \(L\) and \(M\) at \(a\). Then
+\[
+\lim_{x\to a}(f+g)=L+M, \qquad \lim_{x\to a}(fg)=LM, \qquad
+\lim_{x\to a}\frac{f}{g}=\frac{L}{M} \ \ (M\neq 0).
+\]
+The quotient rule requires \(M \neq 0\); the other two require only that both limits exist and are finite.
+
+## Proof
+
+For the sum, given \(\varepsilon>0\) choose \(\delta_1,\delta_2\) so that \(|f(x)-L|<\varepsilon/2\) and \(|g(x)-M|<\varepsilon/2\) when \(0<|x-a|<\delta\). With \(\delta=\min(\delta_1,\delta_2)\) the triangle inequality gives
+\[
+|(f+g)(x)-(L+M)| \le |f(x)-L| + |g(x)-M| < \varepsilon .
+\]
+For the product, write
+\[
+f(x)g(x)-LM = (f(x)-L)g(x) + L(g(x)-M).
+\]
+Near \(a\), \(|g(x)| \le |M|+1\), so the first term is at most \((|M|+1)|f(x)-L|\) and the second at most \((|L|+1)|g(x)-M|\); choosing each error below \(\varepsilon/(2(|M|+|L|+2))\) makes the sum below \(\varepsilon\). For the quotient, \(1/g \to 1/M\) because
+\[
+\left|\frac{1}{g(x)}-\frac{1}{M}\right| = \frac{|g(x)-M|}{|g(x)||M|},
+\]
+and near \(a\) one has \(|g(x)| \ge |M|/2\) when \(M \neq 0\); the product rule then applies to \(f \cdot (1/g)\).
+
+### Common mistake
+
+The quotient law is not available when the denominator tends to zero, even if the numerator does too. Writing \(\lim f/g = (\lim f)/(\lim g) = 0/0\) is meaningless; the limit may be finite, infinite or absent, and it must be found by cancellation, a conjugate factor or another method. The product rule also needs both limits finite: \(\infty \cdot 0\) is an indeterminate form, not zero.

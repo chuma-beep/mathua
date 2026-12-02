@@ -25,3 +25,27 @@ A polynomial of degree \(n\) has \(n+1\) coefficients, so it needs \(n+1\) disti
 More nodes do not always mean a better approximation. High-degree interpolation on equally spaced nodes can oscillate.
 
 Barycentric interpolation is a way to evaluate the polynomial, not a cure for a bad node distribution.
+
+## Theorem (barycentric form is stable and updatable)
+
+With weights $w_i=1/\prod_{j\neq i}(x_i-x_j)$,
+$$p(x)=\frac{\sum_i\frac{w_i}{x-x_i}y_i}{\sum_i\frac{w_i}{x-x_i}},$$
+and adding a node costs $O(n)$ work.
+
+## Proof
+
+Multiply the Lagrange form by $\prod_j(x-x_j)/\prod_j(x-x_j)$: the $i$-th term becomes $y_iw_i\prod_{j\neq i}(x-x_j)$, which is $y_iw_i/(x-x_i)$ times the full product. The denominator is the same expression with every $y_i$ replaced by 1, so the quotient is the interpolant. A new node only rescales each old weight by $1/(x_i-x_{\text{new}})$, which is $O(n)$ arithmetic.
+
+## Worked example
+
+**Step 1.** Nodes $0,1,2$: weights $w_0=1/2$, $w_1=-1$, $w_2=1/2$.
+**Step 2.** At $x=0.5$: $w_0/(x)=1$, $w_1/(x-1)=-2$, $w_2/(x-2)=-1/3$.
+**Step 3.** With values $1,3,2$: numerator $1-6-2/3=-5.6667$, denominator $1-2-1/3=-1.3333$.
+
+**Answer.** $p(0.5)=4.25$, matching $-\frac32(0.25)+\frac72(0.5)+1=4.25$.
+
+**Check.** The two forms agree, which is the content of the identity.
+
+### Common mistake
+
+using the weights without normalising, which gives a polynomial scaled by the product and wrong at every point except the nodes.

@@ -27,3 +27,41 @@ In general, column \(j\) uses the divisor \(4^j-1\). The denominators grow quick
 A Romberg table is built row by row. Each row starts with a trapezoid estimate, then fills columns from left to right. The diagonal entry is the most accurate value in that row.
 
 The order matters. Compute \(R_{1,1}\) from the first two trapezoid values, then \(R_{2,1}\) from the next two, then \(R_{2,2}\) from those two extrapolations. A mistake in an early entry propagates through every entry to its right.
+
+## Worked example
+
+Apply Romberg extrapolation to $\int_0^1 e^x\,dx$.
+
+The first trapezoid values are
+
+$$T(1)=1.859141,\qquad T(1/2)=1.753931,\qquad T(1/4)=1.727222.$$
+
+The first extrapolation is
+
+$$R_{1,1}=T(1/2)+\frac{T(1/2)-T(1)}{3}=1.753931+\frac{-0.105210}{3}=1.718861.$$
+
+The second row begins with
+
+$$R_{2,1}=T(1/4)+\frac{T(1/4)-T(1/2)}{3}=1.727222+\frac{-0.026709}{3}=1.718319,$$
+
+and the diagonal is
+
+$$R_{2,2}=R_{2,1}+\frac{R_{2,1}-R_{1,1}}{15}=1.718319+\frac{-0.000542}{15}=1.718283.$$
+
+The exact value is $1.718282$, so two extrapolations already give five correct decimal places.
+
+## Derivation
+
+The Euler-Maclaurin formula for the trapezoid rule is
+
+$$T(h)=I+c_2h^2+c_4h^4+c_6h^6+\cdots$$
+
+for a smooth integrand, with coefficients independent of $h$. Replacing $h$ by $h/2$ gives the same expansion with each power divided by $4^j$. The combination
+
+$$\frac{4T(h/2)-T(h)}{3}=T(h/2)+\frac{T(h/2)-T(h)}{3}$$
+
+cancels the $h^2$ term and leaves an error of order $h^4$. Repeating the argument on the extrapolated values cancels successive powers, and the recursion is
+
+$$R_{k,j}=R_{k,j-1}+\frac{R_{k,j-1}-R_{k-1,j-1}}{4^{j-1}-1}.$$
+
+The denominator for the second column is $4^2-1=15$, and each later column removes one more even power of $h$.

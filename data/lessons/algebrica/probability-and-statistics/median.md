@@ -212,3 +212,25 @@ We now calculate the interquantile range between the third and the first quantil
 The interquantile range is 775 dollars.
 
 ##### This means that the central 50% of the employees have salaries that fall within a range of 775 dollars.
+
+## Worked example
+
+The ordered sample \(4, 9, 11, 15, 20, 23\) has an even count. Find the median, then move the largest value to 230 and find it again. Which summary moved more, the median or the mean?
+
+1. With six values the two central positions are the third and fourth, holding 11 and 15.
+2. The median is \((11+15)/2=13\).
+3. The mean is \((4+9+11+15+20+23)/6=82/6\approx13.67\).
+4. Replacing 23 by 230 leaves the median at 13, because the central pair is unchanged.
+5. The new mean is \(289/6\approx48.17\), so the mean moved by about 34.5 while the median did not move at all.
+
+## Derivation
+
+The median minimises the sum of absolute deviations. Write the ordered values as \(x_1\le\dots\le x_n\) and consider
+\[
+S(c)=\sum_{i=1}^{n}|x_i-c|.
+\]
+Away from the data points its slope is the number of observations below \(c\) minus the number above. For odd \(n=2m+1\), that slope is negative below \(x_{m+1}\) and positive above it, so the minimum is at \(x_{m+1}\). For even \(n=2m\), the slope is zero throughout the interval between \(x_m\) and \(x_{m+1}\), so every point of that interval minimises \(S\), and the midpoint is chosen by convention. The same argument shows the breakdown point is one half: moving fewer than half the observations to infinity cannot move the median past the remaining middle value, whereas a single observation can move the mean arbitrarily.
+
+### Common mistake
+
+The median is a value from the data, or a midpoint of two, not a position count. Reporting "the median is the 13th value" confuses the rank with the observation. For an even sample any value between the two central observations is a median in the minimisation sense, so a report should state that the midpoint convention was used.

@@ -226,3 +226,29 @@ For $a \geq 0,$ the same computation applied to a product yields the shifting ru
 $$\mathcal{L}\{H(t-a)f(t-a)\}(s) = e^{-as}F(s)$$
 
 Thus $H(t-a)f(t-a)$ is the input $f$ delayed by $a,$ and its Laplace transform is $e^{-as}F(s).$
+
+## Theorem (the Heaviside function switches a signal on)
+
+Define $H(x)=0$ for $x<0$ and $H(x)=1$ for $x\ge 0$. Then for any $a$ and any bounded $g$, the product $g(x)H(x-a)$ equals $0$ before $a$ and $g(x)$ from $a$ onward, and $H$ is discontinuous at $0$ with a jump of $1$.
+
+## Proof
+
+If $x<a$ then $x-a<0$ so $H(x-a)=0$ and the product vanishes. If $x\ge a$ then $H(x-a)=1$ and the product is $g(x)$. The one-sided limits at $0$ are $0$ from the left and $1$ from the right, so the jump is $1-0=1$ and no value at $0$ can make $H$ continuous.
+
+## Worked example
+
+**Step 1.** Take $f(x)=3H(x-2)$.
+
+**Step 2.** For $x<2$ the switch is off: $f(x)=0$.
+
+**Step 3.** For $x\ge 2$ the switch is on: $f(x)=3$.
+
+**Step 4.** Read the jump: at $x=2$ the value rises from $0$ to $3$.
+
+**Answer.** $f$ is $0$ on $(-\infty,2)$ and $3$ on $[2,\infty)$, with a jump of $3$ at $x=2$.
+
+**Check.** $f(1.9)=0$ and $f(2)=3$, matching the two branches.
+
+### Common mistake
+
+Treating the switch point as making the function continuous. A jump at $a$ is the whole purpose of the function; a value chosen at $a$ cannot remove it.

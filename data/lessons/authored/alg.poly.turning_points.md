@@ -25,3 +25,25 @@ The relationship also runs backward. If a polynomial has \(t\) turning points, i
 This is the least possible degree, not the exact degree. A quartic can have three turning points only if its derivative is a cubic with three real zeros, but the same quartic might be written with extra terms that do not add turns. Extras such as a y-intercept shift the graph without changing how many times it bends.
 
 To use the rule, count the turns and add one. That is the smallest degree that can produce the picture. To go the other way, read the degree and subtract one. That is the largest number of turns the polynomial can have.
+
+## Theorem (turning points are bounded by the degree)
+
+A polynomial of degree $n\ge1$ has at most $n-1$ turning points, because $p'$ has degree $n-1$ and turning points are zeros of $p'$.
+
+## Proof
+
+At a local extremum the derivative vanishes, so the number of turning points is at most the number of real zeros of $p'$, which is at most its degree $n-1$.
+
+## Worked example
+
+**Step 1.** $p(x)=x^3-3x$ has $p'(x)=3x^2-3$.
+**Step 2.** Zeros of $p'$ at $\pm1$, giving two turning points, the maximum allowed for degree 3.
+**Step 3.** $p(1)=-2$ and $p(-1)=2$.
+
+**Answer.** two turning points, at $x=\pm1$.
+
+**Check.** $p''=6x$ changes sign at both points, so they are genuine extrema.
+
+### Common mistake
+
+counting the endpoints of the graph or assuming $n$ turning points are needed.

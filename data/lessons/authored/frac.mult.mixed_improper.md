@@ -15,3 +15,10 @@ Compute \(2\frac{1}{2} \times 1\frac{1}{3}\). The factors become \(\frac{5}{2}\)
 Divide the product by the first factor: \(\frac{10}{3} \div \frac{5}{2} = \frac{10}{3} \times \frac{2}{5} = \frac{20}{15} = \frac{4}{3}\), which is \(1\frac{1}{3}\), the second factor. The check returns the other factor exactly, so the conversion and the multiplication were both correct.
 
 Improper form is the working form and the mixed form is the answer form.
+
+### Common mistake
+
+Convert a mixed number to an improper fraction before multiplying. For
+\(1\frac{1}{2}\times\frac{2}{3}\), write \(1\frac{1}{2}=\frac{3}{2}\), then
+\(\frac{3}{2}\times\frac{2}{3}=1\). Multiplying whole parts and fraction parts separately gives
+\(1\frac{1}{3}\), which counts a whole-number product that the fraction product never produces.

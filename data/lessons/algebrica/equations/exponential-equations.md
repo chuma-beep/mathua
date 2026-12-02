@@ -86,3 +86,27 @@ By the properties of [powers](<../powers>), we have:
 At this point, we have rewritten both sides as powers with the same base, so we can equate the exponents:
 
 \[\begin{align} &x + 3 = 1 - x\\\\[0.5em] &2x = 1 - 3\\\\[0.5em] &x = -1 \end{align} \]
+
+## Theorem (equal bases give equal exponents)
+
+For $a>0$, $a\neq1$, $a^u=a^v$ exactly when $u=v$; equations are solved by writing both sides as powers of one base.
+
+## Proof
+
+The function $x\mapsto a^x$ is strictly increasing for $a>1$ and strictly decreasing for $0<a<1$, hence injective; applying its inverse (a logarithm base $a$) to $a^u=a^v$ gives $u=v$. Conversely $u=v$ clearly makes the powers equal.
+
+## Worked example
+
+Solve $3^{2x-1}=27$.
+
+**Step 1.** $27=3^3$.
+
+**Step 2.** Equate exponents: $2x-1=3$, so $x=2$.
+
+**Answer.** $x=2$.
+
+**Check.** $3^{3}=27$.
+
+### Common mistake
+
+Taking logarithms of a sum, such as $\log(a^u+b)$, instead of a product.

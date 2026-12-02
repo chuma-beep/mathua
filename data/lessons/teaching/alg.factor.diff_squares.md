@@ -215,3 +215,26 @@ Describe two special patterns where it is possible to memorize a quick factoring
 
 ##
 
+## Theorem (difference of squares)
+
+$a^2-b^2=(a-b)(a+b)$ over any commutative ring, and the factors are coprime when $\gcd(a,b)=1$ in $\mathbb Z$.
+
+## Proof
+
+Expand the right side by distributivity: $(a-b)(a+b)=a^2+ab-ba-b^2=a^2-b^2$, since $ab=ba$. Conversely, any expression of the form $u^2-v^2$ is of this shape with $a=u$, $b=v$, so the identity is an exact factorisation, not an approximation.
+
+## Worked example
+
+Factor $4x^2-25$.
+
+**Step 1.** $4x^2=(2x)^2$ and $25=5^2$.
+
+**Step 2.** So $4x^2-25=(2x-5)(2x+5)$.
+
+**Answer.** $(2x-5)(2x+5)$.
+
+**Check.** Expanding gives $4x^2+10x-10x-25=4x^2-25$.
+
+### Common mistake
+
+Treating a sum of squares as factorable over the reals, which it is not.

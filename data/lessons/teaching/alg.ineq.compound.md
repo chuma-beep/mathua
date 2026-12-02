@@ -405,3 +405,28 @@ If you solve a compound inequality and your final simplification is "$x\gt7\text
 
 ##
 
+## Theorem (compound inequalities)
+
+A compound inequality joined by "and" is the intersection of the two solution sets, and one joined by "or" is their union. For $a<b$, the double inequality $a<x<b$ is exactly the intersection $x>a$ and $x<b$.
+
+## Proof
+
+A number satisfies "$P$ and $Q$" exactly when it lies in both solution sets, which is the definition of intersection; it satisfies "$P$ or $Q$" exactly when it lies in at least one, the definition of union. The double inequality is the intersection written on one line.
+
+## Worked example
+
+Solve $-1<2x+3\le7$.
+
+**Step 1.** Subtract 3 throughout: $-4<2x\le4$.
+
+**Step 2.** Divide by 2, which is positive, so the directions stay: $-2<x\le2$.
+
+**Step 3.** Solve $x<1$ or $x\ge4$ separately and note the union is disconnected.
+
+**Answer.** $(-2,2]$ for the first; $(-\infty,1)\cup[4,\infty)$ for the second.
+
+**Check.** $x=0$ satisfies both parts of the first; $x=5$ satisfies only the second's right branch.
+
+### Common mistake
+
+Reversing only one side of a double inequality when dividing by a negative number, which produces an empty or wrong interval.

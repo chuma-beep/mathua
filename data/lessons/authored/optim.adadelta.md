@@ -45,3 +45,25 @@ The adaptive step has three practical consequences. A coordinate with a long his
 The ratio measures the agreement between the recent gradient magnitude and the recent step magnitude. It does NOT measure curvature. A running average of squared gradients records how large the gradients have been, not how fast they change; on a linear objective the gradients are constant and the ratio still adapts. The curvature reading is a common error and the reason the update is sometimes described as a second-order method, which it is not.
 
 The accumulators can also be read as a memory of step size. Early in training both averages are small and the quotient is dominated by \(\varepsilon\), so the first steps are small; as the averages build the step settles to the scale that keeps gradient and update magnitudes comparable. Decaying \(\rho\) towards zero shortens that memory, and a very small \(\rho\) makes the method react sharply to the last gradient alone.
+
+## Worked example
+
+Run one Adadelta step with decay \(0.9\) on a gradient of \(2\), starting from zero accumulators.
+
+**Step 1. Gradient accumulator.** \(E_g=0.9(0)+0.1(4)=0.4\), so the root is \(0.632\).
+
+**Step 2. Parameter accumulator.** \(E_x=0\) at the first step, so its root is \(0\) and the update is \(0\cdot2/0.632=0\).
+
+**Step 3. Consequence.** The first step does nothing and the accumulators have to build before movement starts.
+
+**Answer.** Adadelta is slow to start, and the first few steps are near zero by construction.
+
+**Check.** On the second step the parameter accumulator is nonzero and the update becomes comparable to the root of the ratio, which is the dimensionally consistent step.
+
+## Derivation
+
+Adadelta divides the root-mean-square gradient by the root-mean-square of recent updates, which makes the step dimensionless. That removes the global learning rate, at the cost of a start-up phase while the update accumulator is still zero.
+
+### Common mistake
+
+Setting a large epsilon to avoid division by zero, then expecting the same behaviour. The epsilon then dominates the early steps and changes the effective rate.

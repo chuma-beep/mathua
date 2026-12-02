@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Converting a fraction to a decimal performs the division the fraction already names. The decimal either terminates, when the denominator has only factors 2 and 5, or repeats, and the repeating block can be marked with a bar.
+
 ## 5.3 Decimals and Fractions
 
 ### Learning Objectives
@@ -430,3 +432,7 @@ A circle has radius $\frac{5}{21}$ meters. Approximate its (a) circumference and
 ### Try It 5.78
 
 A circle has radius $\frac{10}{33}$ inches. Approximate its (a) circumference and (b) area.
+
+### Common mistake
+
+\(\frac{3}{8} = 0.375\) exactly, and \(\frac{1}{3} = 0.\overline{3}\) never terminates. Rounding to 0.38 and calling it exact, or writing a few digits and stopping, misrepresents a decimal that the division leaves open.

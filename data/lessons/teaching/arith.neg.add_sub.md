@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Adding a negative number moves left on the number line and subtracting a negative moves right, which is why the rules feel inverted. Reading the operation as a direction keeps the signs consistent. This section builds addition and subtraction of signed numbers from that picture.
+
 # Arithmetic with Negative Numbers
 
 There are special things to consider when adding, subtracting, multiplying, dividing, and raising to powers, when negative numbers are involved. This section reviews those arithmetic operations with negative numbers.
@@ -302,3 +304,7 @@ Be careful: here we are raising *positive*5 to the second power to get 25 and *t
 
 ##
 
+
+### Common mistake: adding the sizes and keeping the negative sign
+
+Minus five plus three is minus two, not minus eight. The two numbers pull in opposite directions, so their sizes are subtracted and the sign follows the larger pull. Only numbers with the same sign have their sizes added.

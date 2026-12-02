@@ -15,3 +15,9 @@ Compute \(\frac{3}{5} \times 0.25\). The decimal is \(\frac{1}{4}\), so the prod
 Divide the product by the decimal factor: \(0.15 \div 0.25 = 0.6\), which is \(\frac{3}{5}\). In fractions, \(\frac{3}{20} \div \frac{1}{4} = \frac{3}{20} \times 4 = \frac{12}{20} = \frac{3}{5}\). The decimal places also agree, since 0.15 has two places and the inputs have one and two.
 
 One form for both factors is the method and the division check restores the other factor.
+
+### Common mistake
+
+A decimal factor carries its place value into the product. The decimal \(0.25\) equals
+\(\frac{1}{4}\), not \(25\), so \(\frac{3}{5} \times 0.25 = \frac{3}{20} = 0.15\). Reading
+\(0.25\) as \(25\) gives \(15\), which is a hundred times too large.

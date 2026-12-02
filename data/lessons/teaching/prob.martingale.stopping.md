@@ -24,3 +24,50 @@ Optional stopping can fail when the stopping time is unbounded or the stopped va
 
 The practical lesson is to verify the conditions rather than apply the identity mechanically. Bounded stopping times and bounded increments are the simplest safe cases.
 
+## Theorem (Optional stopping)
+
+Let \((M_n)\) be a martingale with respect to a filtration \((\mathcal F_n)\)
+and let \(\tau\) be a stopping time. If \(\tau\) is bounded, or if \(\tau\) is
+almost surely finite with \(\mathbb{E}[\tau]<\infty\) and the increments of \(M\)
+are bounded, then
+\[
+\mathbb{E}[M_\tau]=\mathbb{E}[M_0].
+
+## Proof
+
+Assume first that \(\tau\le N\) for a deterministic \(N\). The stopped process
+\(M_{n\wedge\tau}\) is a martingale, because
+\[
+\mathbb{E}[M_{(n+1)\wedge\tau}\mid\mathcal F_n]
+=M_{n\wedge\tau}+\mathbf 1\{\tau>n\}\,\mathbb{E}[M_{n+1}-M_n\mid\mathcal F_n]
+=M_{n\wedge\tau}.
+\]
+Hence \(\mathbb{E}[M_{N\wedge\tau}]=\mathbb{E}[M_0]\), and \(M_{N\wedge\tau}=M_\tau\)
+because \(\tau\le N\). For unbounded \(\tau\), apply the result to \(\tau\wedge N\)
+and let \(N\to\infty\). Bounded increments together with \(\mathbb{E}[\tau]<\infty\)
+give dominated convergence for \(M_{\tau\wedge N}\to M_\tau\), so the identity
+passes to the limit.
+
+## Worked example
+
+A symmetric simple random walk starts at \(S_0=2\) and stops at the first time
+\(\tau\) that it reaches 0 or 5. Since \(S_n\) is a martingale and \(\tau\) has
+finite mean, optional stopping gives \(\mathbb{E}[S_\tau]=S_0=2\). If
+\(p=\Pr(S_\tau=5)\), then
+\[
+2=5p+0\cdot(1-p),
+\]
+so \(p=2/5\).
+
+**Answer.** \(\Pr(\text{hit }5\text{ before }0)=2/5=0.4\).
+
+**Check.** \(5p=2\) gives \(p=0.4\), and the two exit probabilities \(0.4+0.6=1\) sum
+correctly.
+
+### Common mistake
+
+Optional stopping does not apply to every stopping time. The identity
+\(\mathbb{E}[M_\tau]=\mathbb{E}[M_0]\) needs a bounded time or an integrability
+condition such as bounded increments with \(\mathbb{E}[\tau]<\infty\). A doubling
+strategy produces a martingale and a stopping time with \(\mathbb{E}[M_\tau]\ne M_0\)
+precisely because the required integrability fails.

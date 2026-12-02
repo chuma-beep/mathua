@@ -287,3 +287,20 @@ What is usually an acceptable way to type "the square root of $x$" if you have t
 
 **Exercise**
 
+## Theorem (evaluation is substitution)
+
+For a function defined by an expression, $f(a)$ is obtained by replacing every occurrence of the variable by $a$ and simplifying; $f(x)$ denotes the rule, $f(a)$ a number.
+
+## Worked example
+
+**Step 1.** Substitute $x=-2$: $f(-2)=2(-2)^2-3(-2)+1$.
+**Step 2.** Square first: $2\cdot4+6+1$.
+**Step 3.** Add: $8+6+1=15$.
+
+**Answer.** $f(-2)=15$.
+
+**Check.** Check against $x=1$: $2-3+1=0$, and $(1,0)$ lies on the parabola.
+
+### Common mistake
+
+Squaring the minus sign away incorrectly, writing $-4$ for $(-2)^2$, which shifts every value.

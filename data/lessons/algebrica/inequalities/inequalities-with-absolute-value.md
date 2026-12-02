@@ -237,3 +237,29 @@ The left inequality \(-(2x - 3) \leq x - 1\) simplifies to \(-2x + 3 \leq x - 1\
 The three critical values appearing in the graph reflect the three independent conditions derived during the solution: the threshold \(\frac{4}{3}\) from the left inequality, the threshold \(\frac{3}{2}\) from the positivity requirement on \(g(x)\), and the threshold 2 from the right inequality. Since each condition is more restrictive than the previous one, the effective solution is determined entirely by the rightmost bound.
 
 The solution is therefore the interval \([2, +\infty)\).
+
+## Theorem (absolute value inequalities)
+
+For $d>0$: $|u|<d$ is equivalent to $-d<u<d$, and $|u|>d$ to $u<-d$ or $u>d$. For $d\le0$, $|u|<d$ has no solution and $|u|>d$ holds for every $u$ except possibly where $|u|=d$.
+
+## Proof
+
+$|u|<d$ means the distance from $u$ to 0 is less than $d$, which is the interval $(-d,d)$; $|u|>d$ means the distance exceeds $d$, which is the two rays outside $[-d,d]$. Since $|u|\ge0$, a bound $d\le0$ cannot be met with a strict inequality.
+
+## Worked example
+
+Solve $|2x-1|\le5$.
+
+**Step 1.** Rewrite: $-5\le2x-1\le5$.
+
+**Step 2.** Add 1: $-4\le2x\le6$.
+
+**Step 3.** Halve: $-2\le x\le3$.
+
+**Answer.** $[-2,3]$.
+
+**Check.** At $x=3$: $|5|=5$, on the boundary; at $x=3.1$: $|5.2|>5$.
+
+### Common mistake
+
+Solving only $2x-1\le5$ and dropping the lower bound, which loses the left half of the interval.

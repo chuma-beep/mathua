@@ -15,3 +15,9 @@ Start from \(\frac{2}{3}\) and extend it to denominator 15. The multiplier is 5 
 Cross multiply adjacent terms: \(2 \times 15 = 30\) and \(3 \times 10 = 30\), then \(10 \times 30 = 300\) and \(15 \times 20 = 300\). Reducing each term by its multiplier returns \(\frac{2}{3}\), so the chain closes at the start. A term that fails one cross product is not on the chain, even if its denominator looks right.
 
 A chain is one value wearing several names and each name is a legal multiplication.
+
+### Common mistake
+
+Adding the same number to both parts leaves the chain. The step \(\frac{2}{3} \to \frac{3}{4}\)
+changes the value from about \(0.667\) to \(0.75\), while \(\frac{2}{3} = \frac{4}{6}\) holds.
+Only multiplication or division of both parts by the same nonzero number preserves the value.

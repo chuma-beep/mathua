@@ -37,3 +37,25 @@ P(A) + P(B) \le 1.
 If the sum exceeds one, the events must overlap somewhere, because the total probability cannot exceed one. If the sum equals one, the events can be disjoint and together exhaust the sample space. If the sum is below one, disjointness is possible and leaves room for outcomes outside both events.
 
 This inequality is a quick feasibility check. It does not prove that two particular events are disjoint, because it uses only the marginals. It proves whether disjointness is available at all. A positive answer means the model can place the events in separate regions, while a negative answer rules that arrangement out.
+
+## Worked example
+
+One fair die is rolled. Let $A = \{2,4,6\}$ be the event "even" and $B = \{3,6\}$ the event "a multiple of three". The intersection is $\{6\}$, so the events are not mutually exclusive: $P(A \cap B) = 1/6$.
+
+The union is $\{2,3,4,6\}$, with probability $4/6 = 2/3$, and the addition rule confirms it:
+
+$$P(A \cup B) = \frac{3}{6} + \frac{2}{6} - \frac{1}{6} = \frac{4}{6}.$$
+
+Now replace $B$ by $\{1,3,5\}$, the odd outcomes. The intersection is empty, so the events are disjoint and $P(A \cup B) = 3/6 + 3/6 = 1$.
+
+## Derivation of the feasibility bound
+
+For any two events, $A \cup B$ contains $A$, so monotonicity gives $P(A \cup B) \ge P(A)$, and similarly for $B$. The addition rule then yields
+
+$$P(A) + P(B) - P(A \cap B) \ge P(A),$$
+
+so $P(B) \ge P(A \cap B)$, which is already clear. A sharper consequence comes from $P(A \cup B) \le 1$:
+
+$$P(A) + P(B) - P(A \cap B) \le 1.$$
+
+If the events are disjoint, the intersection term is zero, and the inequality becomes $P(A) + P(B) \le 1$. So a sum of marginal probabilities above one proves that disjointness is impossible. A sum at most one only proves that disjointness is available; the actual events may still overlap.

@@ -160,3 +160,26 @@ What does it mean for a rate of change to be positive versus negative?
 
 ##
 
+## Worked example
+
+A two-way table records 60 commuters by mode and trip length:
+
+| mode | under 30 min | 30 min or more |
+|---|---:|---:|
+| bus | 14 | 11 |
+| rail | 12 | 23 |
+
+Read the bus cell for long trips as a share of its row and as a share of its column, and check the margins.
+
+1. The bus row totals \(14+11=25\) and the rail row \(12+23=35\), so there are 60 commuters.
+2. The long-trip column totals \(11+23=34\) and the short-trip column \(14+12=26\), again 60.
+3. The cell 11 is \(11/25=44\) percent of bus riders but \(11/34\approx32.4\) percent of long-trip commuters.
+4. Both percentages are correct and they answer different questions, so the denominator must be named with the number.
+
+## Derivation
+
+A table is a function from a pair of labels to a count, \(n_{ij}\) for row level \(i\) and column level \(j\). The margins are the sums \(n_{i\cdot}=\sum_j n_{ij}\) and \(n_{\cdot j}=\sum_i n_{ij}\), and the grand total satisfies \(\sum_i n_{i\cdot}=\sum_j n_{\cdot j}=\sum_{ij}n_{ij}\). A cell share is \(n_{ij}/n\), a row share is \(n_{ij}/n_{i\cdot}\) and a column share is \(n_{ij}/n_{\cdot j}\); these coincide only when the cell share equals the product of the margins, which is the condition of independence. Comparing a row share across rows and a column share across columns therefore tests different hypotheses, and mixing the two denominators is the commonest error in reading such a table.
+
+### Common mistake
+
+A large cell count is not evidence of association. Ten bus riders with long trips out of a hundred is a small share, while ten out of twelve is a large one; the count alone cannot distinguish them.

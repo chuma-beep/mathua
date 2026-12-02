@@ -145,3 +145,35 @@ The gamma distribution includes several important special cases, each obtained b
 \[f(x;\lambda)= \begin{cases} \lambda e^{-\lambda x} & x>0\\\\[0.4em] 0 & x \le 0 \end{cases} \]
 
 where \( \lambda \) is the rate parameter that determines how quickly the distribution decays. The exponential distribution is often used to model waiting times between successive events that occur independently and at a constant average rate, such as the time between arrivals in a [Poisson process](<../poisson-distribution/>).
+
+## Worked example
+
+A gamma variable has shape \(\alpha=3\) and scale \(\beta=2\). Write its density, compute the mean and variance, and find the probability that it exceeds 12 using \(P(\Gamma(3,2)>12)=0.062\) from a table.
+
+1. With the scale parameterisation,
+\[
+f(x)=\frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)}
+=\frac{x^2 e^{-x/2}}{8\cdot2}=\frac{x^2e^{-x/2}}{16},\qquad x>0,
+\]
+since \(\Gamma(3)=2\).
+2. The mean is \(\alpha\beta=6\) and the variance is \(\alpha\beta^2=12\), so the standard deviation is about \(3.46\).
+3. The value 12 is \(6+1.73\) standard deviations above the mean.
+4. About 6.2 percent of the distribution lies above 12, so such a wait is uncommon but not extreme.
+
+## Derivation
+
+Normalise the density by substituting \(t=x/\beta\), so \(dx=\beta\,dt\) and
+\[
+\int_0^\infty \frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)}dx
+=\frac{1}{\Gamma(\alpha)}\int_0^\infty t^{\alpha-1}e^{-t}dt=1,
+\]
+which is the definition of the gamma function. The mean follows from the same substitution:
+\[
+E[X]=\frac{1}{\Gamma(\alpha)}\int_0^\infty \beta t\cdot t^{\alpha-1}e^{-t}dt
+=\beta\frac{\Gamma(\alpha+1)}{\Gamma(\alpha)}=\alpha\beta.
+\]
+A second application gives \(E[X^2]=\beta^2\Gamma(\alpha+2)/\Gamma(\alpha)=\alpha(\alpha+1)\beta^2\), so the variance is \(\alpha\beta^2\). With a rate parameter \(\lambda=1/\beta\) the same results read \(\alpha/\lambda\) and \(\alpha/\lambda^2\); the two parameterisations describe one family, and mixing them is the usual source of a wrong factor.
+
+### Common mistake
+
+The shape and scale parameters are not interchangeable. Doubling \(\alpha\) changes the shape of the density, while doubling \(\beta\) only stretches the horizontal axis. Always state which parameterisation is in use.

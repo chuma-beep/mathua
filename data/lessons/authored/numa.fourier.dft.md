@@ -25,3 +25,25 @@ A direct evaluation of all \(N\) outputs costs \(N^2\) complex multiplications. 
 The DFT is the mathematical object. The FFT is an algorithm for computing it quickly.
 
 The saving matters most when \(N\) is large, which is why real-time signal processing depends on the FFT.
+
+## Theorem (the discrete Fourier transform is a unitary change of basis)
+
+For $x\in\mathbb C^N$, $X_k=\sum_{n=0}^{N-1}x_ne^{-2\pi ikn/N}$, and the inverse is $x_n=\frac1N\sum_kX_ke^{2\pi ikn/N}$; the map is unitary up to the factor $N$, so $\sum|X_k|^2=N\sum|x_n|^2$.
+
+## Proof
+
+Let $\omega=e^{-2\pi i/N}$ and $F_{kn}=\omega^{kn}$. Then $(F^{\mathsf T}F)_{mn}=\sum_k\omega^{km}\omega^{-kn}=\sum_k\omega^{k(m-n)}$, a geometric sum that is $N$ when $m=n$ and 0 otherwise because $\omega^{m-n}\neq1$. Hence $F^{\mathsf T}F=NI$ and the inverse formula follows; the norm identity is the same statement.
+
+## Worked example
+
+**Step 1.** $x=(1,0,1,0)$, $N=4$.
+**Step 2.** $X_k=1+(-1)^k$, giving $X=(2,0,2,0)$.
+**Step 3.** $\sum|X_k|^2=8$ and $N\sum|x_n|^2=4\cdot2=8$.
+
+**Answer.** $X=(2,0,2,0)$.
+
+**Check.** Inverting: $\frac14(2+2,0,2+2,0)=(1,0,1,0)$, recovering the signal.
+
+### Common mistake
+
+using the forward formula for the inverse, which reflects the spectrum and gives $x$ reversed.

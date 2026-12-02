@@ -15,3 +15,10 @@ Compare \(3\frac{2}{5}\) with \(3\frac{5}{8}\). The wholes are equal, so compare
 Cross multiplying the fractions confirms the first case, since \(2 \times 8 = 16\) is less than \(5 \times 5 = 25\). In decimals the four values are 3.4, 3.625, 4.125 and 3.875, so the order is \(3\frac{2}{5}\), then \(3\frac{5}{8}\), then \(3\frac{7}{8}\), then \(4\frac{1}{8}\).
 
 The whole part decides first and the fraction decides only a tie.
+
+### Common mistake
+
+The whole part decides before the fraction does. Comparing \(3\frac{7}{8}\) with
+\(4\frac{1}{8}\) by the fractions alone suggests the first is larger, because \(\frac{7}{8} >
+\frac{1}{8}\). The whole parts say otherwise: \(4\frac{1}{8}\) is larger, and no fractional
+part can outweigh a difference of one whole.

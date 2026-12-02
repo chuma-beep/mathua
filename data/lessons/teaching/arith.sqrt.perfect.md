@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+A perfect square is a whole number produced by multiplying a whole number by itself, and its square root is that number. Recognising them makes estimation and simplification quick. This section builds the list of perfect squares and connects it to the area of a square.
+
 # Absolute Value and Square Root
 
 In this section, we will learn the basics of *absolute value* and *square root*. These are actions you can *do* to a given number, often changing the number into something else.
@@ -117,3 +119,7 @@ If you are confronted with an expression like $\sqrt{-25}$, or any other square 
 
 ##
 
+
+### Common mistake: taking the root of the digits rather than the number
+
+The square root of 144 is 12, not 14 minus something or the root of one followed by the root of forty-four. The square root asks which number times itself gives the whole number. Check by squaring the answer before accepting it.

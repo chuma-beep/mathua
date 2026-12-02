@@ -28,3 +28,23 @@ Multiply $z_1=1+i$ by $z_2=1+i$ and track the angle:
 3. Check: $\arg(2i)=90$ degrees, matching the sum.
 
 So $\arg(z_1 z_2)=\arg(z_1)+\arg(z_2)$ modulo 360 degrees: moduli multiply while angles add.
+
+## Worked example
+
+Find $\arg(-3 + 3i)$ in $(-\pi, \pi]$.
+
+**Step 1.** The point is in the second quadrant, with reference angle $\arctan(|3|/|{-3}|) = \pi/4$.
+
+**Step 2.** In the second quadrant the argument is $\pi - \pi/4 = 3\pi/4$.
+
+**Step 3.** Check the equivalence class: $3\pi/4 \equiv 3\pi/4 - 2\pi = -5\pi/4$, both denoting the same direction.
+
+**Answer.** $\arg(-3 + 3i) = 3\pi/4$.
+
+**Check.** $\cos(3\pi/4) = -\sqrt2/2$ and $\sin(3\pi/4) = \sqrt2/2$; multiplying by $|z| = 3\sqrt2$ gives $-3$ and $3$, the original coordinates.
+
+## Derivation
+
+The argument is defined only modulo $2\pi$, since $(\cos\theta, \sin\theta)$ is $2\pi$-periodic. Choosing the branch $(-\pi, \pi]$ and writing $\arctan$ with quadrant corrections,
+$\arg(a + bi) = \operatorname{atan2}(b, a)$,
+which satisfies $\tan(\arg z) = b/a$ where $a \ne 0$ but also distinguishes the signs of $a$ and $b$. The principal value is discontinuous across the negative real axis, where the argument jumps from $\pi$ to $-\pi$; this jump is the origin of branch cuts in the complex logarithm.

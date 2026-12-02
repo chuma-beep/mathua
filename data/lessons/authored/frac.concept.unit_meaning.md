@@ -15,3 +15,10 @@ The fraction \(\frac{3}{4}\) equals \(\frac{1}{4} + \frac{1}{4} + \frac{1}{4}\) 
 Unit fractions are the building blocks for addition, subtraction and division of fractions. A sum such as \(\frac{2}{5} + \frac{1}{5}\) counts copies of \(\frac{1}{5}\) and a division such as \(3 \div \frac{1}{4}\) asks how many quarters fit in 3. The reciprocal of the whole number \(n\) is exactly \(\frac{1}{n}\).
 
 Counting copies of one unit fraction is the clearest way to see what a fraction measures.
+
+### Common mistake
+
+A larger denominator makes each part smaller. One eighth is less than one fifth, because
+cutting the same whole into eight shares gives thinner shares than cutting it into five.
+Learners often rank \(1/8\) above \(1/5\) because \(8 > 5\), but the denominator counts the
+pieces, and more pieces means less in each.

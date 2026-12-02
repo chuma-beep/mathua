@@ -103,3 +103,13 @@ Hence, by the comparison test, since the series \( \sum b_n \) converges, the se
   * Generalized harmonic series: A series of the form \( \sum_{n=1}^{\infty} \frac{1}{n^p} \), which converges if \( p > 1 \) and diverges if \( p \leq 1 \).
 
   * Necessary condition for convergence: For a series \( \sum a_k \) to converge, it is necessary that \( \lim_{k \to \infty} a_k = 0 \). However, this condition is not sufficient for convergence.
+
+## Derivation
+
+Let $0\le a_n\le b_n$. The partial sums $A_N=\sum_{n=1}^Na_n$ increase because the terms are nonnegative. If $\sum b_n$ converges with sum $B$, then
+
+$$A_N\le\sum_{n=1}^N b_n\le B,$$
+
+so the increasing sequence $A_N$ is bounded above and therefore converges. That proves the first half of the test. For the second half, if $\sum a_n$ diverges then $A_N\to\infty$, and since the partial sums of $\sum b_n$ dominate $A_N$, they also tend to infinity.
+
+The comparison is usually applied asymptotically. If $a_n\sim c\,b_n$ with $c>0$, then for large $n$ the terms satisfy $\frac c2b_n\le a_n\le2c\,b_n$, and either inequality is enough to transfer convergence or divergence. The benchmark family is $b_n=1/n^p$, whose series converges for $p>1$ and diverges for $p\le1$, as the integral test shows. Choosing the right power is a matter of comparing the dominant growth of the numerator and denominator.

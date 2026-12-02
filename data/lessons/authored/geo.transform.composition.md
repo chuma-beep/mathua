@@ -17,3 +17,15 @@ Check an inverse by composing it with the original transformation. The result sh
 A fixed point is unchanged by the transformation. Translations have no fixed points, while rotations and reflections can have fixed points or fixed lines. Coordinates make these properties easy to test.
 
 A composition of two translations is another translation. A composition of two reflections can be a translation or a rotation, depending on whether the mirror lines are parallel or intersecting.
+
+## Theorem (Composing transformations)
+
+Composition applies one transformation after another, and the order matters; two reflections in parallel lines give a translation, and in intersecting lines a rotation.
+
+## Derivation
+
+Reflecting twice across parallel lines moves each point by twice the distance between the lines, in the perpendicular direction. Reflecting twice across intersecting lines rotates by twice the angle between them. Non-commutativity follows because the two orders give different centres or directions.
+
+## Worked example
+
+Reflect across x = 0 then x = 2. What single transformation results? **Step 1.** Parallel lines 2 apart. **Step 2.** Twice the distance is 4. **Step 3.** The direction is perpendicular, along x. **Answer.** A translation by (4,0). **Check.** (1,0) reflects to (−1,0) then to (5,0), a shift of 4.

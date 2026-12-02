@@ -126,3 +126,35 @@ z^n - 1 = \prod_{d \mid n} \Phi_d(z)
 \]
 
 This identity allows one to compute cyclotomic polynomials recursively. A fundamental theorem in algebraic number theory asserts that \(\Phi_n(x)\) is irreducible over \(\mathbb{Q}\) for every positive integer \(n\): this is treated in detail in the dedicated entry on cyclotomic polynomials.
+
+## Theorem (The $n$-th roots of a complex number)
+
+Every nonzero $w=|w|e^{i\varphi}$ has exactly $n$ distinct $n$-th roots,
+$$z_k=|w|^{1/n}\exp\!\left(i\frac{\varphi+2\pi k}{n}\right),\qquad k=0,1,\dots,n-1,$$
+and they are the vertices of a regular $n$-gon centred at the origin; their sum is zero.
+
+## Proof
+
+Write $z=re^{i\theta}$. Then $z^n=w$ forces $r^n=|w|$ and $n\theta\equiv\varphi\pmod{2\pi}$, so $r=|w|^{1/n}$ and $\theta=(\varphi+2\pi k)/n$ modulo $2\pi$. The $n$ listed values of $\theta$ lie in $[0,2\pi)$ and are distinct, and any further $k$ repeats one of them, so there are exactly $n$ roots. Their arguments differ by $2\pi/n$ and their moduli agree, so they form a regular $n$-gon. Since the polynomial $z^n-w$ has the $n$ roots just found and its $z^{n-1}$ coefficient is zero, the sum of the roots is zero.
+
+## Worked example
+
+Solve $z^3=-8$.
+
+**Step 1.** Put the right side in polar form: $-8=8e^{i\pi}$.
+
+**Step 2.** Apply the formula with $|w|^{1/3}=2$ and $\varphi=\pi$:
+$$z_k=2\exp\!\left(i\frac{\pi+2\pi k}{3}\right),\quad k=0,1,2.$$
+
+**Step 3.** Compute the three arguments: $\pi/3$, $\pi$, $5\pi/3$, giving
+$$z_0=2\left(\tfrac12+\tfrac{\sqrt3}{2}i\right)=1+i\sqrt3,\qquad z_1=-2,\qquad z_2=1-i\sqrt3.$$
+
+**Step 4.** Check one root: $(1+i\sqrt3)^2=-2+2i\sqrt3$, and multiplying by $1+i\sqrt3$ gives $(-2+2i\sqrt3)(1+i\sqrt3)=-2-6+2i\sqrt3-6? $ Compute directly: $-2(1+i\sqrt3)+2i\sqrt3(1+i\sqrt3)=-2-2i\sqrt3+2i\sqrt3-6=-8$.
+
+**Answer.** $z\in\{1+i\sqrt3,\;-2,\;1-i\sqrt3\}$.
+
+**Check.** The three roots sum to $1-2+1+i(\sqrt3-\sqrt3)=0$ and they are equally spaced at angles $\pi/3$, $\pi$, $5\pi/3$, as the regular-triangle statement requires.
+
+### Common mistake
+
+Reporting only the principal root. $z^3=-8$ has three solutions over $\mathbb{C}$, and a calculator's principal cube root returns only $1+i\sqrt3$; the real root $-2$ is easy to overlook precisely because it is real.

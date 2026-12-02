@@ -52,3 +52,15 @@ The volume is $20\text{ ft}^3$.
 - Rectangular prism volume: $V = lwh = Bh$.
 - Think "squares in the floor, stacked so many layers high."
 - Volume units are cubic units.
+
+## Theorem (Volume of a rectangular prism)
+
+A rectangular prism with edge lengths l, w and h has volume V = lwh and surface area 2(lw + lh + wh).
+
+## Derivation
+
+The volume counts unit cubes along each edge, giving l·w·h. The surface has three pairs of congruent faces, whose areas sum to twice the three distinct products.
+
+## Worked example
+
+Find volume and surface area of a 3 by 4 by 5 box. **Step 1.** V = 60. **Step 2.** Faces 12, 15, 20. **Step 3.** Surface 2(47) = 94. **Answer.** 60 cubic units, 94 square units. **Check.** The box holds 60 unit cubes, and six faces with the listed areas sum to 94.

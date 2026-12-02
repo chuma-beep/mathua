@@ -89,3 +89,25 @@ The bound is what makes the stopping rule meaningful: to guarantee an objective 
 **When the method applies.** The standard guarantee needs \(f\) and the \(g_i\) convex and twice differentiable, a strictly feasible starting point and an attained minimiser of each barrier subproblem. Convexity is what makes each subproblem's local minimiser global and what makes the dual bound an optimality certificate. If the objective is unbounded below on the feasible set, the barrier objectives are unbounded too and the path does not exist. As \(\mu\) becomes very small the Hessian of the barrier becomes badly conditioned near active constraints, so the last iterations are the most delicate numerically; that is a conditioning fact, not a failure of the theory.
 
 A practical method therefore alternates two guarantees. The barrier keeps every iterate strictly feasible, so intermediate answers are at least admissible. The gap bound converts the current parameter into a certificate on objective accuracy. Neither statement says the iterates are close to the solution in norm, and neither survives dropping strict feasibility.
+
+## Worked example
+
+Approximate "minimise \(x\) subject to \(x\ge1\)" with the logarithmic barrier.
+
+**Step 1. Write the barrier objective.** \(x-\tfrac1t\ln(x-1)\) for \(x>1\).
+
+**Step 2. Differentiate.** \(1-\tfrac{1}{t(x-1)}=0\), so \(x=1+\tfrac1t\).
+
+**Step 3. Evaluate at two parameters.** At \(t=10\), \(x=1.1\) and the value is \(1.1-\tfrac{2.3026}{10}=0.870\). At \(t=100\), \(x=1.01\) and the value is \(1.01-\tfrac{4.605}{100}=0.964\).
+
+**Answer.** The barrier minimiser approaches the constrained solution from above, with a gap of \(1/t\).
+
+**Check.** The gap \(f_t-f^*=\tfrac1t+\tfrac1t\ln t\) at \(t=10\) is \(0.1+0.230=0.330\), and indeed \(1.1\) exceeds the value \(1\) by \(0.1\) while the barrier term subtracts \(0.230\).
+
+## Theorem
+
+For a convex problem with a strictly feasible point, the barrier minimiser exists for every \(t>0\), is strictly feasible, and its objective value exceeds the optimum by at most \(m/t\), where \(m\) is the number of inequality constraints.
+
+### Common mistake
+
+Starting the barrier method outside the feasible set. The logarithm is undefined there, so every iterate has to be strictly feasible from the first step.

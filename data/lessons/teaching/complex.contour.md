@@ -28,3 +28,35 @@ Bound $\oint_{|z|=1} z^2\,dz$ without computing it:
 3. Multiply: the integral is at most $M \cdot L=2\pi$ in modulus (it is exactly 0).
 
 So the ML estimate $|\oint_C f| \le M \cdot L$ gives a quick ceiling: supremum of $|f|$ times the length of the path.
+
+## Theorem (path independence from a primitive)
+
+If $f$ is continuous on a domain $\Omega$ and has a primitive $F$ there (that is $F' = f$), then for any piecewise smooth curve $\gamma$ from $z_0$ to $z_1$ in $\Omega$,
+$$\int_\gamma f(z)\,dz = F(z_1) - F(z_0).$$
+In particular the integral over a closed curve vanishes.
+
+## Proof
+
+Parametrise $\gamma$ by $z(t)$, $t \in [0,1]$. Then
+$$\frac{d}{dt}F(z(t)) = F'(z(t))\,z'(t) = f(z(t))\,z'(t),$$
+so by the fundamental theorem of calculus
+$$\int_\gamma f\,dz = \int_0^1 f(z(t))z'(t)\,dt = F(z(1)) - F(z(0)).$$
+A closed curve has $z(1) = z(0)$.
+
+## Worked example
+
+Compute $\displaystyle\int_\gamma z^2\,dz$ where $\gamma$ runs from $0$ to $1+i$.
+
+**Step 1.** A primitive is $F(z) = z^3/3$.
+
+**Step 2.** $(1+i)^2 = 2i$, so $(1+i)^3 = (1+i)\cdot 2i = -2 + 2i$.
+
+**Step 3.** The integral is $(-2+2i)/3 = -\tfrac23 + \tfrac23 i$.
+
+**Answer.** $-\tfrac{2}{3} + \tfrac{2}{3}i$.
+
+**Check.** Take the straight path $z(t) = t(1+i)$, $t\in[0,1]$: $\int_0^1 t^2(1+i)^2(1+i)\,dt = (1+i)^3/3$, the same value.
+
+### Common mistake
+
+Assuming every analytic-looking integrand has a primitive. $\bar z$ is continuous but $\oint_{|z|=1}\bar z\,dz = \int_0^{2\pi} e^{-i\theta} i e^{i\theta}d\theta = 2\pi i \ne 0$, so no primitive exists on the punctured plane.

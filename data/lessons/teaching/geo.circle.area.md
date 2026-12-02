@@ -53,3 +53,15 @@ Watch for this two-step pattern: when a problem gives a diameter, halve it befor
 - Circle area: $A = \pi r^2$.
 - Convert diameter to radius ($r = \frac{d}{2}$) before using the formula.
 - Area answers come in square units.
+
+## Theorem (Area of a disc)
+
+A disc of radius r has area A = πr².
+
+## Derivation
+
+Cut the disc into many thin sectors and rearrange them into a near-parallelogram whose base is half the circumference, πr, and whose height is r. The area is πr · r = πr².
+
+## Worked example
+
+Find the area of a circle of diameter 10. **Step 1.** Radius 5. **Step 2.** A = π·25. **Step 3.** 25π ≈ 78.54. **Answer.** 25π square units. **Check.** A circle of radius 5 sits inside a square of side 10 of area 100, and 78.54 is plausible.

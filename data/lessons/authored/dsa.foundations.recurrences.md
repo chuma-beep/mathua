@@ -17,3 +17,27 @@ When \(f(n) = \Theta(n^d)\), compare \(d\) with \(\log_b a\). If \(\log_b a < d\
 Draw one node per subproblem and write its combine cost beside it. The total work is the sum over levels. For \(T(n) = 2T(n/2) + n\) with \(n = 2^k\), every level costs \(n\) and there are \(k+1\) levels including the leaves, so \(T(n) = n(k+1) = \Theta(n \log n)\). The number of leaves is \(a^k\), which is why the leaf term decides the class when \(a\) is large. A recurrence whose recursive calls have unequal sizes needs a different argument, such as the substitution method or a careful tree bound.
 
 The learner should be able to write the recurrence from the algorithm, solve it by one of the three methods and state whether the bound is worst-case or expected.
+
+## Definition
+
+A divide-and-conquer recurrence expresses the cost on \(n\) items through the cost on smaller inputs, for example \(T(n) = aT(n/b) + f(n)\) with \(T(1) = 1\). The master theorem compares \(f(n)\) with \(n^{\log_b a}\): if \(f\) grows more slowly the leaves dominate, if the two match every level contributes equally and if \(f\) grows faster the root dominates, subject to a regularity condition in the third case.
+
+## Worked example
+
+Solve \(T(n) = 4T(n/2) + n\) with \(T(1) = 1\) for \(n = 2^k\). Unrolling gives level 0 cost \(n\), level 1 cost \(4(n/2) = 2n\), level 2 cost \(16(n/4) = 4n\), and in general level \(j\) costs \(2^j n\). There are \(k = \log_2 n\) levels above the leaves, and the leaves number \(4^k = n^2\) at cost 1 each. The total is
+
+\[
+T(n) = n(1 + 2 + 4 + \cdots + 2^{k-1}) + n^2 = n(2^k - 1) + n^2 = 2n^2 - n.
+\]
+
+So \(T(n) = \Theta(n^2)\). Checking with \(n = 4\): the formula gives 28, and the recurrence gives \(4T(2) + 4 = 4 \cdot 6 + 4 = 28\).
+
+## Derivation
+
+The unrolling is a geometric series, and its ratio decides the answer. Here the ratio is 2, so the bottom level is the largest and the total is dominated by the \(n^2\) leaves. In \(T(n) = 2T(n/2) + n\) the ratio is 1, every level costs \(n\), and the total is \(n\log_2 n + n\). In \(T(n) = T(n/2) + n\) the ratio is \(1/2\), the top level costs \(n\) and the sum is bounded by \(2n\).
+
+The master theorem is a shortcut for exactly this comparison. The critical exponent is \(\log_b a\): here \(\log_2 4 = 2\), \(f(n) = n\) grows more slowly than \(n^2\), so the leaves dominate and the class is \(\Theta(n^2)\). When the recurrence is not of the required form, for example when the subproblems have unequal sizes, unrolling or a recursion tree is still valid and the theorem is not.
+
+### Common mistake
+
+Adding the level costs and forgetting the leaves gives \(n(2^k - 1)\), which is \(\Theta(n^2)\) here but \(\Theta(n)\) when the leaf term is smaller. The leaves are not a rounding error; in the leaf-dominated case they are the answer.

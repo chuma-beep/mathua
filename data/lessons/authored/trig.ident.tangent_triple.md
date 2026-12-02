@@ -25,3 +25,29 @@ gives a negative result, so quadrant information passes through without extra ca
 this formula needs no case analysis, unlike the sine and cosine triple-angle forms.
 
 Check the denominator before trusting the formula.
+
+## Theorem (Tangent of a triple angle)
+
+$\tan 3\theta = \frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta}$ wherever the denominator is nonzero.
+
+## Proof
+
+Apply the addition formula to $2\theta + \theta$ and then the double-angle formula for tangent. Collecting terms over the common denominator gives the stated rational expression; the excluded values are those where $\tan 3\theta$ has a pole or a factor vanishes.
+
+## Worked example
+
+Compute $\tan 3\theta$ for $\tan\theta = 1/2$.
+
+**Step 1.** The numerator is $3/2 - 1/8 = 11/8$.
+
+**Step 2.** The denominator is $1 - 3/4 = 1/4$.
+
+**Step 3.** The quotient is $11/2$.
+
+**Answer.** $\tan 3\theta = 11/2$.
+
+**Check.** With $\theta \approx 26.57^\circ$, $3\theta \approx 79.7^\circ$ and $\tan 79.7^\circ \approx 5.5$, matching.
+
+### Counterexample
+
+A zero denominator signals an excluded angle, not an infinite tangent value to be trusted. At $\tan\theta = 1/\sqrt3$ the denominator $1 - 3\tan^2\theta$ vanishes, corresponding to $3\theta = \pi/2$ where the tangent does not exist. Returning a spurious value would place a finite slope where the graph has a vertical asymptote.

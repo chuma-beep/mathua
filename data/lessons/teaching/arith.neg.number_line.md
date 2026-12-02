@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Negative numbers are positions to the left of zero, not a separate kind of quantity. The number line makes the order visible: a number further left is smaller, however large its digits look. This section places negatives, compares them and prepares addition across zero.
+
 # Arithmetic with Negative Numbers
 
 There are special things to consider when adding, subtracting, multiplying, dividing, and raising to powers, when negative numbers are involved. This section reviews those arithmetic operations with negative numbers.
@@ -302,3 +304,7 @@ Be careful: here we are raising *positive*5 to the second power to get 25 and *t
 
 ##
 
+
+### Common mistake: reading a negative number by its digits
+
+Five is larger than two, so minus five looks larger than minus two, but on the line it sits further left and is smaller. Compare negatives by position, not by the numeral. The sign tells the direction from zero, and the distance tells the size.

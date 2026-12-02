@@ -1,3 +1,5 @@
+Successive percentage changes multiply their multipliers rather than adding the rates. Two changes of 10% give a factor 1.1 × 1.1 = 1.21, so the net change is 21%, not 20%.
+
 # Successive percentage changes
 
 ## Two increases
@@ -17,3 +19,21 @@ Equal percentage changes in opposite directions do not cancel. The decrease appl
 Multiply all the individual multipliers to get the net multiplier. Subtract 1 and multiply by 100 to express the result as a net percent change. A net multiplier below 1 is a net decrease.
 
 Check the sign and the size. A net multiplier of 0.96 means 96 percent remains, so the change is a 4 percent decrease. The order of multiplication does not change the net multiplier.
+
+## Worked example
+
+A price rises 10% and then 10% again from 100. Find the final price and the net change.
+
+**Step 1.** First 100 × 1.1 = 110.
+
+**Step 2.** Then 110 × 1.1 = 121.
+
+**Step 3.** The net change is 21%.
+
+**Answer.** The final price is 121, a 21% increase.
+
+**Check.** Adding the rates would predict 120, so the extra 1 comes from the second 10% applying to the already increased price.
+
+### Common mistake
+
+Adding successive percentages ignores that each rate applies to a new base. A 10% rise followed by a 10% fall nets −1%, not 0%, because 1.1 × 0.9 = 0.99. Multiply the multipliers and subtract one to get the true net change.

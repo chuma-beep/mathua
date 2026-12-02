@@ -105,3 +105,29 @@ The solution to the equation is: \[x= - \frac{3}{2}\]
   * Least Common Multiple (LCM): the smallest positive integer that is a multiple of two or more given integers or polynomials. Used to combine fractions in rational equations.
 
   * Irrational equation: an equation that features roots of variables, often represented using radical notation.
+
+## Theorem (clearing denominators respects the domain)
+
+For rational equations, multiplying by the least common denominator gives an equivalent equation provided no solution makes a denominator zero; candidates must be checked against the excluded values.
+
+## Proof
+
+On the intersection of the domains the denominators are nonzero, so multiplication by their product is an invertible operation and preserves the solution set. A candidate that makes some denominator zero lies outside the domain, and the multiplication step is not valid there, which is why such candidates are rejected rather than accepted.
+
+## Worked example
+
+Solve $\frac{1}{x-1}+\frac{1}{x+1}=1$.
+
+**Step 1.** The domain excludes $\pm1$; multiply by $(x-1)(x+1)$: $(x+1)+(x-1)=x^2-1$.
+
+**Step 2.** So $2x=x^2-1$, that is $x^2-2x-1=0$.
+
+**Step 3.** $x=1\pm\sqrt2$, both outside the excluded set.
+
+**Answer.** $x=1+\sqrt2$ or $x=1-\sqrt2$.
+
+**Check.** At $x=1+\sqrt2$ the left side is $1/\sqrt2+1/(2+\sqrt2)=0.7071+0.2929=1$.
+
+### Common mistake
+
+Clearing denominators and keeping every root, including ones that zero a denominator.

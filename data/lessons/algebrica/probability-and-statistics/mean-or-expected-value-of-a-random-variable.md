@@ -114,3 +114,25 @@ Substituting this result we obtain:
 Therefore, the mean lifetime of the light bulb is:
 
 \[\mu = \frac{50}{3} \approx 16.67 \text{ hours} \]
+
+## Derivation of linearity and the variance identity
+
+For a discrete variable,
+
+$$E[X] = \sum_x x\,p(x).$$
+
+Let $Y = aX + b$. Grouping the outcomes by the value of $X$,
+
+$$E[Y] = \sum_x (ax+b)p(x) = a\sum_x x p(x) + b\sum_x p(x) = aE[X] + b,$$
+
+since the probabilities sum to $1$. For two variables with joint pmf $p(x,y)$,
+
+$$E[X + Y] = \sum_x\sum_y (x+y)p(x,y) = \sum_x x\sum_y p(x,y) + \sum_y y\sum_x p(x,y) = E[X] + E[Y].$$
+
+The marginal sums $\sum_y p(x,y) = p_X(x)$ and $\sum_x p(x,y) = p_Y(y)$ make the last step work. No independence assumption is used: expectations always add, even for dependent variables.
+
+The variance identity follows from expanding around $\mu = E[X]$:
+
+$$\operatorname{Var}(X) = E[(X-\mu)^2] = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - \mu^2.$$
+
+Two consequences are worth stating. A constant has variance zero, and $\operatorname{Var}(aX+b) = a^2\operatorname{Var}(X)$: shifting does not change spread, while scaling multiplies the variance by the square of the factor. For continuous variables the same derivations run with sums replaced by integrals and pmfs by densities.

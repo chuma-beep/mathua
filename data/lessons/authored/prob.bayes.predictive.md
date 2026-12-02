@@ -50,3 +50,31 @@ The predictive mean is \(\mathbb{E}[y \mid D]\), and for a Bernoulli outcome it 
 The predictive differs from the posterior in what it describes. The posterior describes \(\theta\), an unobservable quantity, and its spread is parameter uncertainty. The predictive describes \(y\), an observable, and its spread includes observation noise. A narrow posterior with a noisy sampling model still yields a wide predictive.
 
 Two checks worth applying to any predictive answer. First, does it lie in the support of the observable? A probability outside \([0,1]\) or a count that is negative signals an averaging mistake. Second, does it shrink toward a degenerate law as data accumulate? Under a correct model with a fixed true parameter the posterior concentrates and the predictive converges to the sampling law at the true parameter. It does not collapse to a point, because observation uncertainty remains.
+
+## Theorem (The posterior predictive distribution)
+
+Given data \(x\) and a posterior \(\pi(\theta\mid x)\), the predictive density of a new observation \(X_{n+1}\) is
+\[
+p(x_{n+1}\mid x)=\int f(x_{n+1}\mid\theta)\,\pi(\theta\mid x)\,d\theta .
+\]
+For the Beta\((a,b)\) prior with \(s\) successes and \(f\) failures in \(n\) Bernoulli trials, this is the beta-binomial law, and in particular
+\[
+P(X_{n+1}=1\mid x)=\frac{a+s}{a+b+n}.
+\]
+
+## Proof
+
+The predictive density is the conditional density of \(X_{n+1}\) given \(x\) after integrating out the parameter, which is the law of total probability for densities:
+\[
+p(x_{n+1}\mid x)=\int f(x_{n+1}\mid\theta)\pi(\theta\mid x)\,d\theta .
+\]
+For the beta posterior, the one-step probability is
+\[
+\int_0^1\theta\,\frac{\theta^{a+s-1}(1-\theta)^{b+f-1}}{B(a+s,b+f)}\,d\theta
+=\frac{B(a+s+1,b+f)}{B(a+s,b+f)} .
+\]
+Using \(B(u+1,v)=B(u,v)\,u/(u+v)\) gives the ratio \((a+s)/(a+s+b+f)=(a+s)/(a+b+n)\).
+
+### Common mistake
+
+The predictive probability is not \(f(x_{n+1}\mid\hat\theta)\) with \(\hat\theta\) the posterior mean. That plug-in rule ignores posterior uncertainty. For the Beta\((2,2)\) prior with one success out of one trial, the posterior mean is \(3/5\), but the predictive probability of the next success is also \(3/5\) only because the numbers coincide here. With a Beta\((1,1)\) prior and zero successes in two trials the posterior mean is \(1/3\), while the predictive probability of success is \(1/5\).

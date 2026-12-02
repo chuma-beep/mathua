@@ -187,3 +187,29 @@ $$\log : (\mathbb{R}^{+}, \cdot) \to (\mathbb{R}, +)$$
 The identity $\log(xy) = \log(x) + \log(y)$ proves that the map is a homomorphism, and the exponential function is its inverse.
 
 > Isomorphism is not equality. Two isomorphic structures may have different underlying sets, and an isomorphism is a function between them. When only algebraic properties are under discussion, one often speaks of "the" cyclic group of order two. When the underlying sets or the chosen maps matter, as in homological algebra and arguments based on universal properties, an isomorphism class and a chosen representative are different data.
+
+## Theorem (Kernel and image)
+
+Let $\varphi : G \to H$ be a group homomorphism. Then $\ker\varphi$ is a normal subgroup of $G$, $\operatorname{im}\varphi$ is a subgroup of $H$, $\varphi$ is injective exactly when $\ker\varphi = \{e\}$, and $G/\ker\varphi \cong \operatorname{im}\varphi$.
+
+## Proof
+
+$\ker\varphi$ is a subgroup because $\varphi(e) = e$ and $\varphi(a b^{-1}) = \varphi(a)\varphi(b)^{-1}$. It is normal because $\varphi(g a g^{-1}) = \varphi(g)\varphi(a)\varphi(g)^{-1} = e$ whenever $\varphi(a) = e$. Injectivity: if $\ker\varphi = \{e\}$ and $\varphi(a) = \varphi(b)$ then $\varphi(ab^{-1}) = e$, so $ab^{-1} = e$. The first isomorphism theorem follows by mapping $g\ker\varphi \mapsto \varphi(g)$, which is well defined since $\varphi(gk) = \varphi(g)$ for $k \in \ker$, injective by the kernel computation, and onto the image.
+
+## Worked example
+
+Compute kernel, image and quotient for $\varphi : \mathbb{Z} \to \mathbb{Z}_6$ with $\varphi(n) = n \bmod 6$.
+
+**Step 1.** $\ker\varphi = 6\mathbb{Z}$.
+
+**Step 2.** $\operatorname{im}\varphi = \mathbb{Z}_6$.
+
+**Step 3.** $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}_6$.
+
+**Answer.** The first isomorphism theorem reads $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}_6$, which is the standard identification.
+
+**Check.** The map is onto and its kernel has index $6$, matching the order of the image, as the index formula requires.
+
+### Counterexample
+
+The image of a normal subgroup need not be normal unless the target map is onto. Let $G = S_3$, let $N = A_3$ (normal), and let $H = S_4$ with $\varphi$ the inclusion into the subgroup fixing $4$. Then $\varphi(N) = A_3$ is a subgroup of $S_4$ but not normal there, since conjugating a 3-cycle by a 4-cycle produces $(1\,4\,2)$, outside $A_3$. Normality is preserved under surjections, and the inclusion is not one.

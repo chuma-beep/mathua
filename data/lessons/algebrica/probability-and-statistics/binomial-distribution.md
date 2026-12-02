@@ -224,3 +224,34 @@ When the number of trials \( n \) is large and the probability of success \( p \
 \[P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!} \]
 
 ##### The binomial distribution thus serves as the foundation from which the Poisson model arises in the limit, offering a simplified representation of rare and independent events occurring over time or space.
+
+## Worked example
+
+A machine produces a defective part with probability \(0.05\), independently from part to part. In a batch of 20 parts, find the probability of exactly two defectives, the mean and the variance.
+
+1. With \(n=20\), \(p=0.05\) and \(q=0.95\),
+\[
+P(X=2)=\binom{20}{2}(0.05)^2(0.95)^{18}.
+\]
+2. The coefficient is \(190\), the powers are \(0.0025\) and about \(0.3972\), so
+\[
+P(X=2)\approx190\cdot0.0025\cdot0.3972\approx0.1887.
+\]
+3. The mean is \(np=1\) defective part.
+4. The variance is \(npq=20\cdot0.05\cdot0.95=0.95\), so the standard deviation is about \(0.975\).
+
+## Derivation
+
+Write \(X=\sum_{i=1}^{n}I_i\), where \(I_i\) is the indicator that trial \(i\) is a success. Each \(I_i\) is Bernoulli with mean \(p\) and variance \(p(1-p)\), and the trials are independent. Linearity of expectation needs no independence:
+\[
+E[X]=\sum_{i=1}^{n}E[I_i]=np.
+\]
+For the variance, independence makes the covariance terms vanish, so
+\[
+\operatorname{Var}(X)=\sum_{i=1}^{n}\operatorname{Var}(I_i)=np(1-p).
+\]
+The probability mass function follows by counting: a sequence with \(k\) successes and \(n-k\) failures has probability \(p^k(1-p)^{n-k}\), and there are \(\binom{n}{k}\) such sequences. Summing the mass function over \(k\) gives \((p+q)^n=1\) by the binomial theorem, which is the check that the distribution is normalised.
+
+### Common mistake
+
+The binomial model requires independent trials with the same \(p\). Sampling without replacement from a small population violates independence, and the correct model is then the hypergeometric distribution. Using \(np\) as the mean is still right in that case, but the variance is smaller by the finite population correction.

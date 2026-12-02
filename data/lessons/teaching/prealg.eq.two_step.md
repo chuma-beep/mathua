@@ -257,3 +257,7 @@ In this section there is a reminder to take care with negative numbers when doin
 Explain what is wrong with saying "I need to solve $3x+x-8$."
 
 ##
+
+### Common mistake
+
+Undo the operations in reverse order: the addition or subtraction first, then the multiplication. In 3x + 4 = 19, subtracting 4 first gives 3x = 15 and x = 5; dividing by 3 first gives x + 4/3 = 19/3 and invites fraction slips. Solving 3x + 4 by dividing everything by 3 is the common error.

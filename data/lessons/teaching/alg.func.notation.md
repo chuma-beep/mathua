@@ -287,3 +287,20 @@ What is usually an acceptable way to type "the square root of $x$" if you have t
 
 **Exercise**
 
+## Theorem (the difference quotient)
+
+For $f$ defined near $x$, the difference quotient is $\\dfrac{f(x+h)-f(x)}{h}$; for polynomials it is a polynomial in $h$ whose constant term is the derivative in the limit.
+
+## Worked example
+
+**Step 1.** $f(x+h)=(x+h)^2=x^2+2xh+h^2$.
+**Step 2.** Subtract $f(x)=x^2$: $2xh+h^2$.
+**Step 3.** Divide by $h$: $2x+h$.
+
+**Answer.** The difference quotient is $2x+h$, so it tends to $2x$.
+
+**Check.** At $x=1$, $h=0.1$: $2.1$, and $\frac{1.21-1}{0.1}=2.1$.
+
+### Common mistake
+
+Cancelling $h$ before subtracting, which loses the $2xh$ term and gives the wrong limit.

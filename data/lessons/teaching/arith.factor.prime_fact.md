@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Prime factorisation writes a number as a product of primes, and it is unique up to order, which is why it can be used as a fingerprint for a number. Factor trees and division ladders are two ways to find the same product. This section builds both and shows the exponent form.
+
 ## 2.4 Find Multiples and Factors
 
 ### Learning Objectives
@@ -586,3 +588,7 @@ Identify the number as prime or composite:
 ### Links To Literacy
 
 The Links to Literacy activities *One Hundred Hungry Ants*, *Spunky Monkeys on Parade* and *A Remainder of One* will provide you with another view of the topics covered in this section.
+
+### Common mistake: leaving a composite number in the factorisation
+
+A factor tree is finished only when every leaf is prime. Stopping at nine or fifteen leaves a composite in the product, so the factorisation is incomplete and any conclusion drawn from it is wrong. Continue until no number can be split further.

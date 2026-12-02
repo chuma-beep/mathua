@@ -105,3 +105,7 @@ How is the solution set to a linear inequality different from the solution set t
 If you want to check your solution set to a linear inequality, what exactly are you going to do?
 
 ##
+
+### Common mistake
+
+The reversal rule applies only to multiplication or division by a negative number, not to addition or subtraction. In −2x + 5 ≤ 11, subtracting 5 keeps the direction, and dividing by −2 reverses it, giving x ≥ −3. Applying the reversal at the wrong step flips the solution set.

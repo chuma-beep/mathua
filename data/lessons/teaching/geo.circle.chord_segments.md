@@ -25,3 +25,15 @@ Special Cases is one part of the larger picture. Read the statements below, draw
 - Identify the objects and labels used in special cases.
 - Apply the relationship to a numerical or coordinate example.
 - Check the answer against the geometry and the other sections.
+
+## Theorem (Intersecting chords theorem)
+
+If two chords intersect inside a circle, the products of their segments are equal: AE·EB = CE·ED.
+
+## Derivation
+
+Join the endpoints to form two triangles sharing the vertical angles at the intersection. Angles subtending the same arc are equal, so the triangles are similar. The similarity ratio gives AE/CE = ED/EB, whose cross multiplication is the claim.
+
+## Worked example
+
+Chords intersect with segments 3 and 8 on one, and 4 and x on the other. Find x. **Step 1.** 3·8 = 4·x. **Step 2.** 24 = 4x. **Step 3.** x = 6. **Answer.** x = 6. **Check.** Both products are 24.

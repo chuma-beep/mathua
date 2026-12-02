@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Not every division splits evenly, and the remainder is the part left over when whole groups no longer fit. This section makes the remainder explicit, because it is the idea behind modular arithmetic, long division and the check that a division was done correctly.
+
 ## 1.5 Divide Whole Numbers
 
 ### Learning Objectives
@@ -952,3 +954,7 @@ Marcus is setting out animal crackers for snacks at the preschool. He wants to p
 ### Try It 1.136
 
 Andrea is making bows for the girls in her dance class to wear at the recital. Each bow takes 4 feet of ribbon, and 36 feet of ribbon are on one spool. How many bows can Andrea make from one spool of ribbon?
+
+### Common mistake: a remainder as large as the divisor
+
+If the remainder is equal to or larger than the divisor, another whole group still fits and the quotient is too small. In $17 \div 5$ a remainder of seven means the answer should have been three with two left, because five more still fit. The remainder is always less than the divisor.

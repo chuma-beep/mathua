@@ -2,6 +2,8 @@
 
 A negative sign in a power can belong to the base or stand outside the power. Parentheses decide which.
 
+The brackets decide whether the minus sign is part of the base, and that changes the sign of the answer.
+
 ## Parentheses include the sign
 
 In \((-2)^3\), the parentheses make \(-2\) the base. The exponent applies to the whole negative number:
@@ -27,3 +29,11 @@ This expression is negative for every exponent, even or odd, because the minus s
 For a parenthesized negative base, count the factors. Two negative factors give a positive product, three give a negative product, and so on. For an unparenthesized expression, the sign is negative regardless of the exponent.
 
 Read the parentheses before calculating. Most errors in this topic come from treating \(-2^2\) as if it meant \((-2)^2\).
+
+## Worked example
+
+\((-3)^4 = (-3)(-3)(-3)(-3) = 81\), because four negative factors give a positive product. But \(-3^4 = -(3^4) = -81\), because the exponent applies to 3 and the minus is applied afterwards.
+
+### Common mistake
+
+Reading \(-3^4\) as \((-3)^4\). Without brackets the exponent binds to 3 only.

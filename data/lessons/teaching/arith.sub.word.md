@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Subtraction in a word problem appears as taking away, comparing two quantities or finding what is missing. Each reading needs the numbers placed in a particular order, so the operation follows the meaning rather than a keyword. This section practises all three readings.
+
 ## 1.3 Subtract Whole Numbers
 
 ### Learning Objectives
@@ -623,3 +625,7 @@ A television set is on sale for $\text{\$499}.$ Its regular price is $\text{\$64
 ### Try It 1.76
 
 A patio set is on sale for $\text{\$149}.$ Its regular price is $\text{\$285}.$ What is the difference between the regular price and the sale price?
+
+### Common mistake: subtracting the first number mentioned from the second
+
+The order of the numbers in the sentence is not the order of the subtraction. In a comparison question the answer is the difference, which is positive whichever number is larger, so the larger number is subtracted from or the smaller is taken from it. Decide which quantity is the whole before computing.

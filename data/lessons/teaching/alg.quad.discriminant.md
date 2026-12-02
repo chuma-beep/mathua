@@ -232,3 +232,24 @@ Given a quadratic equation, will the quadratic formula always lead you to two so
 
 ##
 
+## Theorem (the discriminant classifies the roots)
+
+For $ax^2+bx+c=0$ the discriminant is $\Delta=b^2-4ac$: two distinct real roots when $\Delta>0$, one repeated real root when $\Delta=0$, and a conjugate pair of non-real roots when $\Delta<0$.
+
+## Proof
+
+The quadratic formula is $x=\tfrac{-b\pm\sqrt{\Delta}}{2a}$. The square root is a positive real, zero, or purely imaginary according to the sign of $\Delta$, which gives the three cases; when $\Delta>0$ the two signs give distinct values because $\sqrt\Delta>0$.
+
+## Worked example
+
+**Step 1.** $2x^2-4x+5$: $\Delta=16-40=-24<0$.
+**Step 2.** So the roots are $\tfrac{4\pm i\sqrt{24}}{4}=1\pm i\tfrac{\sqrt6}{2}$.
+**Step 3.** The graph does not meet the $x$-axis.
+
+**Answer.** no real roots, the pair $1\pm i\tfrac{\sqrt6}{2}$.
+
+**Check.** The vertex value is $2(1)^2-4(1)+5=3>0$, consistent with a positive leading coefficient and no real roots.
+
+### Common mistake
+
+treating $\Delta<0$ as no solutions at all, ignoring the complex pair.

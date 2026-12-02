@@ -13,3 +13,29 @@ A sine greater than one half holds between thirty and one hundred fifty degrees 
 ## Extending and restricting
 
 On the whole line, each interval is repeated by whole periods, which produces infinitely many intervals and is usually written with an integer in the endpoints. On a stated interval, the repeated intervals are intersected with it, and only the pieces inside survive. The answer is written as a union of intervals, and the endpoints are open or closed according to whether the inequality is strict and whether the function is defined there.
+
+## Theorem (Inequalities from monotonicity and convexity)
+
+Inequalities such as $\sin x \le x$ for $x \ge 0$ and $\cos x \ge 1 - x^2/2$ are proved by monotonicity of a difference function, not by evaluating at sample points.
+
+## Proof
+
+For $\sin x \le x$, let $f(x) = x - \sin x$, so $f(0) = 0$ and $f'(x) = 1 - \cos x \ge 0$. Hence $f$ is nondecreasing on $[0,\infty)$ and nonnegative there. For the cosine bound, let $g(x) = \cos x - 1 + x^2/2$, with $g(0) = g'(0) = 0$ and $g''(x) = 1 - \cos x \ge 0$, so $g'$ increases from $0$ and $g$ increases from $0$.
+
+## Worked example
+
+Show $\sin x \ge x - x^3/6$ for $x \ge 0$.
+
+**Step 1.** Let $h(x) = \sin x - x + x^3/6$, so $h(0) = 0$.
+
+**Step 2.** $h'(x) = \cos x - 1 + x^2/2$, which is nonnegative by the previous bound.
+
+**Step 3.** Hence $h$ is nondecreasing and nonnegative.
+
+**Answer.** The inequality holds for all $x \ge 0$.
+
+**Check.** At $x = 1$ both sides are about $0.8415$ and $0.8333$, and the difference is positive as required.
+
+### Counterexample
+
+An inequality can hold on one side of the origin and fail on the other, so the domain matters. The statement $\sin x \le x$ is true for $x \ge 0$ but false for $x < 0$, where $x$ is negative and the sine is less negative than $x$ only near the ends of each period. The monotonicity proof used the sign of the derivative, which depends on the interval.

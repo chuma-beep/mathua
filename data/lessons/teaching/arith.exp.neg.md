@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+A negative exponent means a reciprocal, not a negative number. Moving the power across the fraction bar flips the sign of the exponent, which is why two to the minus three is one eighth and not minus eight. This section builds that rule from the pattern of dividing by the base.
+
 # Introduction to Exponent Rules
 
 In this section, we look at some properties of exponents that we can use when simplifying expressions that have multiplication and exponents.
@@ -187,3 +189,7 @@ The order of operations say that operations inside parentheses should get the hi
 
 ##
 
+
+### Common mistake: reading a negative exponent as a negative value
+
+Two to the minus three is one divided by two cubed, which is one eighth. It is positive, and it is smaller than one. The minus sign belongs to the exponent, not to the answer, and the base is never negated.

@@ -128,3 +128,29 @@ geometrically to a rotation: if \( z_1 = e^{i\alpha} \) and \( z_2 = e^{i\beta} 
 then \( z_1 z_2 = e^{i(\alpha+\beta)} \), which is the point obtained by rotating
 \( z_1 \) by the angle \( \beta \). This geometric interpretation underlies both
 De Moivre's theorem and the study of the roots of unity.
+
+## Theorem (Arc length and the unit circle)
+
+On the unit circle, an angle of $\theta$ radians subtends an arc of length $\theta$, and the sector has area $\theta/2$. For a circle of radius $r$ the arc length is $r\theta$ and the sector area is $\frac12 r^2\theta$.
+
+## Proof
+
+The full circle has circumference $2\pi$ and area $\pi$, corresponding to angle $2\pi$, so proportionality gives arc length $2\pi\cdot\frac{\theta}{2\pi} = \theta$ and area $\pi\cdot\frac{\theta}{2\pi} = \theta/2$. Scaling the circle by $r$ multiplies lengths by $r$ and areas by $r^2$, giving the general formulas.
+
+## Worked example
+
+Find the arc length and sector area for $r = 3$ and $\theta = 2\pi/3$.
+
+**Step 1.** Arc length $= 3\cdot 2\pi/3 = 2\pi$.
+
+**Step 2.** Area $= \frac12\cdot9\cdot2\pi/3 = 3\pi$.
+
+**Step 3.** The angle is one third of a full turn, and the arc is one third of the circumference $6\pi$, giving $2\pi$.
+
+**Answer.** Arc length $2\pi$, area $3\pi$.
+
+**Check.** The sector is a third of the disc of area $9\pi$, and $9\pi/3 = 3\pi$, matching.
+
+### Counterexample
+
+Degrees and radians are not interchangeable in these formulas. Using $\theta = 120$ instead of $2\pi/3$ would give arc length $360$ and area $540\pi$ for the same sector, absurd sizes. The radian measure is the dimensionless ratio of arc to radius, which is exactly why the formulas carry no conversion factor.

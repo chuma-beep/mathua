@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Dividing decimals is done by moving both decimal points the same number of places until the divisor is a whole number. The quotient is unchanged by this shift, and the decimal point in the answer sits directly above its position in the dividend.
+
 ## 5.2 Decimal Operations
 
 ### Learning Objectives
@@ -700,3 +702,21 @@ Lydia bought movie tickets for the family. She bought two adult tickets for $\te
 ### Links To Literacy
 
 The *Links to Literacy* activity "Alexander Who Used to be Rich Last Sunday" will provide you with another view of the topics covered in this section.
+
+## Worked example
+
+Divide 4.56 by 0.8.
+
+**Step 1.** Move both points one place: 45.6 ÷ 8.
+
+**Step 2.** Divide: 8 into 45 is 5 remainder 5, bring down 6 to make 56, and 8 goes 7 times.
+
+**Step 3.** The quotient is 5.7.
+
+**Answer.** 4.56 ÷ 0.8 = 5.7.
+
+**Check.** 5.7 × 0.8 = 4.56, recovering the dividend.
+
+### Common mistake
+
+Moving only one decimal point changes the answer by a power of ten. In 4.56 ÷ 0.8 shifting only the divisor gives 4.56 ÷ 8 = 0.57, exactly a tenth of the truth. Both numbers must be scaled by the same power, and the point in the quotient must be placed above the dividend's new position.

@@ -160,3 +160,47 @@ Binomial: repeated [Bernoulli experiments](<../bernoulli-distribution/>)
   * **Conceptual idea**  
 Hypergeometric: removing items alters future probabilities  
 Binomial: each draw leaves probabilities unchanged
+
+## Worked example
+
+A batch of 20 components contains 5 defective ones. A sample of 4 is drawn without replacement. Find the probability of exactly 1 defective, the mean and the variance, and compare the variance with the binomial value.
+
+1. The probability is
+\[
+P(X=1)=\frac{\binom{5}{1}\binom{15}{3}}{\binom{20}{4}}
+=\frac{5\cdot455}{4845}=\frac{2275}{4845}\approx0.4696.
+\]
+2. The mean is
+\[
+n\frac{K}{N}=4\cdot\frac{5}{20}=1.
+\]
+3. The variance is
+\[
+n\frac{K}{N}\left(1-\frac{K}{N}\right)\frac{N-n}{N-1}
+=4(0.25)(0.75)\frac{16}{19}\approx0.75\cdot0.8421\approx0.6316.
+\]
+4. The binomial variance with the same \(n\) and \(p\) would be \(0.75\), so sampling without replacement reduces the spread by the factor \(16/19\).
+
+## Derivation
+
+The count is \(X=\sum_{i=1}^{n}I_i\), where \(I_i\) indicates that draw \(i\) is defective. Each draw has marginal probability \(K/N\), so linearity gives
+\[
+E[X]=n\frac{K}{N}.
+\]
+The draws are not independent, so the variance is not the sum of the marginal variances: for \(i\neq j\),
+\[
+\operatorname{Cov}(I_i,I_j)=P(\text{both defective})-P(\text{defective})^2
+=\frac{K(K-1)}{N(N-1)}-\frac{K^2}{N^2}
+=-\frac{K(N-K)}{N^2(N-1)}.
+\]
+There are \(n(n-1)\) ordered pairs, so
+\[
+\operatorname{Var}(X)=n\frac{K}{N}\left(1-\frac{K}{N}\right)
++n(n-1)\left(-\frac{K(N-K)}{N^2(N-1)}\right)
+=n\frac{K}{N}\left(1-\frac{K}{N}\right)\frac{N-n}{N-1}.
+\]
+The factor \((N-n)/(N-1)\) is the finite population correction. It is below one whenever \(n>1\), because removing a defective reduces the chance that the next draw is defective, so the count varies less than independent sampling would predict. As \(N\to\infty\) with \(K/N\to p\) the correction tends to one and the binomial model is recovered.
+
+### Common mistake
+
+Sampling without replacement from a small batch is not binomial. The binomial variance overstates the spread because it ignores the negative dependence between draws.

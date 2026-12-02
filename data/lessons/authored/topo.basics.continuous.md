@@ -81,3 +81,13 @@ is a union of open sets.
 **Extreme values.** If \(K\) is nonempty and compact and \(f : K \to \mathbb{R}\) is continuous, then \(f(K) \subseteq \mathbb{R}\) is compact, hence closed and bounded, so \(f\) attains a maximum and a minimum on \(K\). This is the extreme value theorem, and it is a compactness statement rather than a continuity statement.
 
 The definitions above are equivalent in metric spaces but not in general: the \(\varepsilon\)-\(\delta\) form needs a metric on both sides, while the preimage form needs only a topology. The preimage form is the one that generalises, and the next concepts separate the two properties it preserves, compactness and connectedness.
+
+### Counterexample
+
+The pointwise limit of a sequence of continuous functions need not be continuous, so "continuous" is not closed under the limits one meets first. On \([0,1]\) define \(f_n(x) = x^n\). Each \(f_n\) is continuous. For \(0 \le x < 1\), \(x^n \to 0\); at \(x = 1\), \(x^n = 1\) for every \(n\). The pointwise limit is therefore
+\[
+f(x) = \begin{cases} 0 & 0 \le x < 1,\\ 1 & x = 1,\end{cases}
+\]
+which is not continuous at \(1\), because \(f^{-1}((1/2, 2)) = \{1\}\) is not open in \([0,1]\).
+
+**Check.** The failure is exactly a failure of uniform convergence: \(\sup_x \lvert f_n(x) - f(x)\rvert = 1\) for every \(n\), so the limit is not uniform, and the theorem that a uniform limit of continuous functions is continuous is not contradicted.

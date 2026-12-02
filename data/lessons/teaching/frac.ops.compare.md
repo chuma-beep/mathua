@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Comparing fractions asks which quantity is larger, and several routes reach the same answer: common denominators, cross multiplication or a shared decimal. The method matters less than keeping the comparison valid when the denominators differ.
+
 ## 4.1 Visualize Fractions
 
 ### Learning Objectives
@@ -647,3 +649,7 @@ Order each of the following pairs of numbers, using $<$ or $\text{>:}$
 2.  (b)$-2\frac{1}{4}\text{\;\;}-2$
 3.  (c)$- \frac{3}{5}\underset{\;\;}{\quad} - \frac{4}{5}$
 4.  (d)$-4\underset{\;\;}{\quad} - \frac{10}{3}$
+
+### Common mistake
+
+A larger denominator does not mean a larger fraction: \(\frac{3}{7} < \frac{4}{9}\) because \(3 \cdot 9 = 27\) is less than \(4 \cdot 7 = 28\), although 3 < 4 and 7 < 9. Compare cross products or a common denominator, not the individual numbers.

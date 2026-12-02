@@ -15,3 +15,9 @@ Compute \(\frac{7}{8} - 0.5\). The decimal is \(\frac{1}{2}\), so the fraction r
 Add the difference to the decimal: \(0.375 + 0.5 = 0.875\), which is \(\frac{7}{8}\). In fraction form, \(\frac{3}{8} + \frac{1}{2} = \frac{3}{8} + \frac{4}{8} = \frac{7}{8}\). For the second case, \(0.5 + 0.4 = 0.9\). The number of decimal places in the answer matches the longest input, which is three places for the first case.
 
 One form for both terms turns the subtraction into a single step.
+
+### Common mistake
+
+Align the decimal points, not the right-hand digits. For \(1.5-0.25\), pad
+\(1.5\) to \(1.50\) and subtract to get \(1.25\). Writing \(0.25\) under \(1.5\) flush right
+lines up the tenths with the hundredths and produces a digit string that is not a difference.

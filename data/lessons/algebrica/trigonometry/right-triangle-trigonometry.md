@@ -101,3 +101,28 @@ x = \frac{5}{\tan(30^\circ)}
 
 The tangent of \(30^\circ\) is equal to \(1/\sqrt{3}\), so the expression simplifies to \(x = 5\sqrt{3}\), which is approximately 8.66. The adjacent leg therefore measures about 8.66 units.
 
+## Theorem (Right-triangle ratios and the complementary angle)
+
+In a right triangle with angle $\theta$, opposite $o$, adjacent $a$ and hypotenuse $h$, $\sin\theta = o/h$, $\cos\theta = a/h$, $\tan\theta = o/a$. The other acute angle is $\pi/2 - \theta$, and its sine is $\cos\theta$.
+
+## Proof
+
+Place the triangle with the angle at the origin and hypotenuse along the ray, scaled so that $h = 1$. The vertex on the hypotenuse has coordinates $(\cos\theta, \sin\theta)$ by the unit-circle definition, and the distances are the projections, giving the ratios. The second angle satisfies $\theta + \phi = \pi/2$, and in the same triangle the side opposite $\phi$ is the side adjacent to $\theta$, giving $\sin\phi = a/h = \cos\theta$.
+
+## Worked example
+
+A right triangle has hypotenuse $13$ and one leg $5$. Find the angles.
+
+**Step 1.** The other leg is $\sqrt{169 - 25} = 12$.
+
+**Step 2.** If $\theta$ is opposite the side $5$, then $\sin\theta = 5/13$.
+
+**Step 3.** So $\theta = \arcsin(5/13) \approx 22.6^\circ$, and the other angle is $67.4^\circ$.
+
+**Answer.** The angles are approximately $22.6^\circ$ and $67.4^\circ$.
+
+**Check.** $\cos(22.6^\circ) \approx 0.923 = 12/13$, and $\sin(67.4^\circ) \approx 0.923$, confirming the complementary relation.
+
+### Counterexample
+
+The ratios require a right angle, and applying them to an oblique triangle is a category error. In a triangle with sides $3, 4, 5$ but with the angle $3$-$4$ obtuse, the ratio $3/5$ is not the sine of the opposite angle, because the altitude falls outside the triangle; the law of cosines is needed instead. The right-triangle definitions presuppose the right angle that the unit circle generalises.

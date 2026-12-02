@@ -83,3 +83,29 @@ Substituting back \( t = \tan x \), we obtain the solutions:
 The general solutions are:
 
 \[x_1 = \arctan(-1 + \sqrt{2}) + k\pi \quad k \in \mathbb{Z} \] \[x_2 = \arctan(-1 - \sqrt{2}) + k\pi \quad k \in \mathbb{Z} \]
+
+## Theorem (Homogeneous equations of degree two)
+
+An equation $a\sin^2\theta + b\sin\theta\cos\theta + c\cos^2\theta = 0$ is solved by dividing by $\cos^2\theta$ when $\cos\theta \ne 0$, giving a quadratic in $\tan\theta$, and by checking separately the case $\cos\theta = 0$.
+
+## Proof
+
+Where $\cos\theta \ne 0$, dividing by $\cos^2\theta$ is legitimate and produces $a\tan^2\theta + b\tan\theta + c = 0$, whose roots give $\tan\theta$ and hence angle families. Where $\cos\theta = 0$ the equation reduces to $a\sin^2\theta = 0$, which holds only if $a = 0$; so the excluded case must be checked rather than assumed empty.
+
+## Worked example
+
+Solve $\sin^2\theta - 3\sin\theta\cos\theta + 2\cos^2\theta = 0$.
+
+**Step 1.** Divide by $\cos^2\theta$: $\tan^2\theta - 3\tan\theta + 2 = 0$.
+
+**Step 2.** The roots are $\tan\theta = 1$ and $\tan\theta = 2$.
+
+**Step 3.** So $\theta = \pi/4 + k\pi$ or $\theta = \arctan 2 + k\pi$.
+
+**Answer.** $\theta \in \{\pi/4 + k\pi,\ \arctan 2 + k\pi\}$.
+
+**Check.** At $\theta = \pi/4$ the expression is $1/2 - 3/2 + 1 = 0$, and at $\arctan 2$ it is $4/5 - 6/5 + 2/5 = 0$, both satisfied.
+
+### Counterexample
+
+Dividing by $\cos^2\theta$ silently discards the case $\cos\theta = 0$, and that case can be a solution. For the equation $\sin^2\theta - \cos^2\theta = 0$ the division gives $\tan^2\theta = 1$, missing nothing because the equation is not satisfied at $\cos\theta = 0$; but for $\sin\theta\cos\theta = 0$ the division would lose every $\theta = \pi/2 + k\pi$. The excluded case must be checked, not assumed away.

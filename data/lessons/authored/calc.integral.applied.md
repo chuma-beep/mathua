@@ -27,3 +27,25 @@ Revolving \(y = f(x) \geq 0\) about the \(x\)-axis sweeps bands of radius \(f(x)
 \[S = 2\pi\int_{a}^{b} f(x)\sqrt{1+(f'(x))^{2}}\,dx\]
 
 The \(2\pi f(x)\) factor is the circumference; the square root corrects for slant. Revolving a semicircle of radius \(r\) recovers \(S = 4\pi r^{2}\).
+
+## Derivation
+
+### Centre of mass
+
+For point masses $m_i$ at positions $x_i$ on a line, the balance point is the weighted average
+
+$$\bar x=\frac{\sum m_ix_i}{\sum m_i}.$$
+
+For a rod with density $\rho(x)$, split it into pieces of mass $dm=\rho(x)dx$ at position $x$. The sums become integrals:
+
+$$\bar x=\frac{\int_a^b x\rho(x)\,dx}{\int_a^b\rho(x)\,dx}=\frac{1}{M}\int_a^b x\,dm.$$
+
+In the plane the same argument is applied to each coordinate separately, with $dm=\rho(x,y)\,dA$. The centre of mass is the point where a single force equal to the total weight would produce the same torque about every axis, which is exactly the statement that the first moments match.
+
+### Work
+
+For a constant force $F$ acting through a displacement $d$, the work is $Fd$. For a force that varies with position, split the path into short pieces of length $dx$ on which the force is nearly constant. The work on one piece is $F(x)dx$, and the total is the limit of the sum:
+
+$$W=\int_a^bF(x)\,dx.$$
+
+If the force is given as a function of the coordinate $y$ and the displacement is vertical, the same formula holds with $y$ as the variable. Pumping problems apply it with $F$ equal to the weight of a thin slice and $dx$ equal to the distance that slice is lifted.

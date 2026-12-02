@@ -321,3 +321,27 @@ $$
 and this is what our convention tells us to consider.
 
 Similarly, we will often be a bit sloppy about the distinction between a predicate and a statement. For example, we might write, _let \(P(n)\) be the _statement_ , “\(n\) is prime,”_ which is technically incorrect. It is implicit that we mean that we are defining \(P(n)\) to be a predicate, which for each \(n\) becomes the statement, \(n\) is prime.
+
+## Theorem (quantifier order)
+
+$\exists y\,\forall x\,P(x,y)$ implies $\forall x\,\exists y\,P(x,y)$, but not conversely.
+
+## Proof
+
+If $y_0$ witnesses the first statement, then for every $x$ the same $y_0$ witnesses $P(x,y_0)$, giving the second statement. For the failure of the converse, take $P(x,y)$ to mean $y>x$ on the reals. For every $x$ the choice $y=x+1$ gives $y>x$, so the second statement is true. But no single real $y$ exceeds every real $x$, so the first is false.
+
+## Worked example
+
+**Step 1.** Consider "every student has a favourite teacher".
+
+**Step 2.** In symbols, $\forall s\,\exists t\,F(s,t)$.
+
+**Step 3.** "There is a teacher liked by every student" is $\exists t\,\forall s\,F(s,t)$ and is much stronger.
+
+**Answer.** The first can hold with each student naming a different teacher.
+
+**Check.** One class where every student names themselves as favourite satisfies the first and fails the second.
+
+### Common mistake
+
+Swapping the quantifiers while reading a definition, which turns "for each $\epsilon$ there is a $\delta$" into a single $\delta$ that would have to work for all $\epsilon$.

@@ -15,3 +15,10 @@ How many quarters fit into \(2\frac{1}{2}\)? The total is \(\frac{5}{2}\) and di
 Multiply the count by the group size: \(10 \times \frac{1}{4} = \frac{10}{4} = \frac{5}{2}\), which is the original total. The whole number case checks as \(6 \times \frac{1}{2} = 3\). A quotient that is not a whole number means the total holds that many full groups plus part of another, which is still a legitimate answer.
 
 Measurement division answers how many groups and multiplication by the group size rebuilds the total.
+
+### Common mistake
+
+Measurement division counts groups, so the quotient need not be a whole number.
+Asking how many groups of \(\frac{3}{4}\) fit into \(2\) gives \(2 \div \frac{3}{4} = \frac{8}{3}\),
+which means two full groups and two thirds of another. Truncating to \(2\) discards a real part
+of the answer.

@@ -28,3 +28,27 @@ Find the rows where the biconditional is true:
 3. Grouping differently, the same table is $(p\to q)\land(q\to p)$: each implication kills one false row.
 
 So the biconditional is both a conjunction of implications and a disjunction of agreement minterms.
+
+## Theorem (De Morgan's laws for propositions)
+
+$\neg(p\wedge q)\equiv\neg p\vee\neg q$ and $\neg(p\vee q)\equiv\neg p\wedge\neg q$.
+
+## Proof
+
+Two propositions are equivalent when they have the same truth value on every assignment. Evaluate both sides on the four assignments of $p,q$: when both are true the left of the first law is false and the right is false; when exactly one is true, one negated literal is true so the right is true while the conjunction is false and its negation true; when both are false the right is true and the left is true. The second law follows by substituting $\neg p,\neg q$ into the first and cancelling the double negations.
+
+## Worked example
+
+**Step 1.** Negate "the file is open and saved".
+
+**Step 2.** The law gives "the file is not open or not saved".
+
+**Step 3.** Test the case open but unsaved: the original is false, and the negation is true because "not saved" holds.
+
+**Answer.** $\neg(\text{open}\wedge\text{saved})=\neg\text{open}\vee\neg\text{saved}$.
+
+**Check.** The only row where the negated conjunction is false is open and saved, exactly where the original is true.
+
+### Common mistake
+
+Writing "not open and not saved", which is false when the file is open but unsaved.

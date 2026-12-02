@@ -295,3 +295,23 @@ $$
 ### Checkpoint 4.4
 
 At what rate is the height of the water changing when the height of the water is $\frac{1}{4}\ \text{ft}?$
+
+## Theorem (The related-rates chain rule)
+
+Suppose two differentiable quantities \(u(t)\) and \(v(t)\) are linked by an equation \(F(u,v)=0\) that holds for all \(t\) in an interval. Then, wherever the partial derivatives exist,
+\[
+F_u(u,v)\,\frac{du}{dt} + F_v(u,v)\,\frac{dv}{dt} = 0 .
+\]
+In particular, if \(v = g(u)\) then \(dv/dt = g'(u)\,du/dt\).
+
+## Proof
+
+Differentiate the identity \(F(u(t),v(t))=0\) with respect to \(t\). The multivariate chain rule gives
+\[
+\frac{d}{dt}F(u(t),v(t)) = F_u(u,v)\,\frac{du}{dt} + F_v(u,v)\,\frac{dv}{dt}.
+\]
+The left side is the derivative of the constant \(0\), so it vanishes, which is the stated relation. When \(v=g(u)\) the function \(F(u,v)=v-g(u)\) has \(F_u=-g'(u)\) and \(F_v=1\), and the relation becomes \(dv/dt = g'(u)\,du/dt\).
+
+### Common mistake
+
+The usual mistake is to substitute a numerical value for a changing quantity before differentiating, which turns a derivative into zero. For example, writing the cone volume with \(h=5\) fixed and then differentiating in \(t\) loses the \(dh/dt\) term entirely. Freeze only quantities that the problem states are constant, and differentiate first.

@@ -17,3 +17,25 @@ The corrected gradient is unbiased because the two snapshot terms cancel in expe
 To check your understanding, subtract the sample snapshot gradient, draw one sample and cancel in expectation.
 
 A variance-reduced method buys a lower noise floor with memory for two vectors and one periodic full pass, which is a good trade when the sample count is large.
+
+## Worked example
+
+One SVRG epoch on two samples with gradients \(g_i(w)=w-x_i\), \(x=(1,5)\), snapshot \(\tilde w=3\).
+
+**Step 1. Snapshot gradient.** \(\nabla f(3)=\tfrac12(2)+\tfrac12(-2)=0\).
+
+**Step 2. First step.** Sample \(x=1\): the estimator is \((w-1)-(3-1)+0=w-3\). At \(w=3\) this is \(0\), so no step is taken on this sample.
+
+**Step 3. Second step.** Sample \(x=5\): the estimator is \((w-5)-(3-5)+0=w-3\), again zero at \(w=3\).
+
+**Answer.** At the snapshot the method sees no direction, because \(3\) already minimises the average.
+
+**Check.** Start at \(w=1\) instead: the snapshot gradient is still \(0\), and the estimator at \(w=1\) for sample 5 is \((1-5)-(-2)=-2\), which moves \(w\) upward.
+
+## Theorem
+
+SVRG converges linearly with a constant step for strongly convex smooth objectives, with the cost of one snapshot pass plus \(O(1)\) sample gradients per iteration. The variance of the estimator is proportional to the squared distance from the snapshot.
+
+### Common mistake
+
+Skipping the snapshot pass. Without the full gradient the correction has nothing to subtract, and the variance reduction disappears.

@@ -26,3 +26,29 @@ The period is still \(2\pi \approx 6.283\), so the peaks sit at \(t = 0\), \(t =
 damped; the ratio gives the decay rate.
 
 Measure the ratio between successive peaks, not the difference.
+
+## Theorem (Damped oscillation)
+
+A damped oscillator $m x'' + c x' + kx = 0$ with small damping has solutions $x(t) = Ae^{-ct/(2m)}\cos(\omega_d t + \phi)$ with $\omega_d = \sqrt{k/m - (c/(2m))^2}$, an oscillation inside a decaying exponential envelope.
+
+## Proof
+
+The characteristic equation has complex roots when $c^2 < 4mk$, with real part $-c/(2m)$ and imaginary part $\omega_d$. The general solution is the real part of a complex exponential, giving the cosine multiplied by the exponential decay. The amplitude falls by the factor $e^{-cT/(2m)}$ each period.
+
+## Worked example
+
+Take $m = 1$, $k = 4$, $c = 0.4$ and initial displacement $1$.
+
+**Step 1.** $\omega_d = \sqrt{4 - 0.04} \approx 1.99$.
+
+**Step 2.** The envelope is $e^{-0.2t}$.
+
+**Step 3.** After one period $T \approx 3.16$ s, the amplitude is about $e^{-0.632} \approx 0.53$.
+
+**Answer.** The amplitude halves in roughly one period.
+
+**Check.** The decay rate $c/(2m) = 0.2$ and $e^{-0.2\cdot3.16} = 0.53$, matching the estimate.
+
+### Counterexample
+
+Damping does not change the period of an undamped system by a small amount, but it does change it, and ignoring the correction drifts. The damped frequency $\omega_d$ is strictly below $\sqrt{k/m}$, so the period is slightly longer. A model that set $\omega_d = \sqrt{k/m}$ would predict peaks at the wrong times for a strongly damped system.

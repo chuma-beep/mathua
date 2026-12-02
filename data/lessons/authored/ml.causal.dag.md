@@ -39,3 +39,25 @@ P(Y \mid do(T = t)) = \sum_{z} P(Y \mid T = t, Z = z) P(Z = z).
 **Example.** Take \(C \to T\), \(C \to Y\), \(T \to M \to Y\) and \(T \to K \leftarrow Y\), so \(C\) is a confounder, \(M\) a mediator and \(K\) a collider. The only backdoor path is \(T \leftarrow C \to Y\). The set \(\{C\}\) blocks it and contains no descendant of \(T\), so it is valid. The sets \(\{M\}\), \(\{K\}\) and \(\{C, M\}\) are invalid: \(M\) and \(K\) are descendants of \(T\), and conditioning on \(K\) opens the collider path in addition. The empty set is invalid because the backdoor path stays open, which is why the raw comparison of \(T\) and \(Y\) is biased in this graph.
 
 Adjustment is a statement about the graph, not about the sample size. A large study that adjusts for a collider is more precisely wrong than a small one that does not.
+
+## Theorem (a DAG encodes conditional independences)
+
+A directed acyclic graph with a distribution satisfying the Markov property factorises as $p(x)=\prod_jp(x_j\mid\mathrm{pa}(x_j))$, and its d-separation criterion reads off conditional independences: $X$ and $Y$ are independent given $Z$ when every path between them is blocked by a collider not in $Z$ or by a non-collider in $Z$.
+
+## Proof
+
+The factorisation follows by ordering the variables topologically and applying the chain rule, dropping the conditioning on non-descendants because the Markov property says each variable is independent of its non-descendants given its parents. D-separation is then equivalent to the factorisation of the joint into terms that separate $X$ and $Y$ given $Z$, which is the content of the global Markov property.
+
+## Worked example
+
+**Step 1.** Graph $X\to Z\to Y$ with no other edges; condition on nothing.
+**Step 2.** The path through $Z$ is unblocked, so $X$ and $Y$ are dependent.
+**Step 3.** Conditioning on $Z$ blocks it, so $X\perp Y\mid Z$.
+
+**Answer.** $X$ and $Y$ marginally dependent, conditionally independent given $Z$.
+
+**Check.** The factorisation $p(x)p(z\mid x)p(y\mid z)$ shows that given $z$, the term for $y$ does not involve $x$, which is the conditional independence.
+
+### Common mistake
+
+conditioning on a collider and believing it removes confounding; conditioning on a common effect of $X$ and $Y$ creates dependence where there was none.

@@ -266,3 +266,6 @@ Whenever you combine like terms, which algebraic property of numbers are you usi
 
 ##
 
+### Common mistake
+
+The factor outside multiplies each term inside, and missing one is the usual slip. 4(x + 3) becomes 4x + 12, not 4x + 3; with a negative factor the signs also change, as in −2(x − 5) = −2x + 10. Multiply every term and watch the signs.

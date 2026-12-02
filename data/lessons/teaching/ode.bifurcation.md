@@ -23,3 +23,27 @@ So the pitchfork at $\mu = 0$ splits one stable equilibrium into an unstable one
 ## When the portrait changes
 
 Saddle-node creates or destroys pairs, transcritical ($x' = \mu x - x^2$) swaps stability between two equilibria that cross, pitchfork splits one into three, and Hopf births a limit cycle when a complex pair crosses the imaginary axis. In every case the test is the same: count equilibria and read flow signs on each side of the threshold.
+
+## Theorem (the saddle-node, transcritical and pitchfork normal forms)
+
+As a parameter passes a critical value, equilibria are created or destroyed according to the leading terms: $x'=\mu-x^2$ (saddle-node, two equilibria for $\mu>0$), $x'=\mu x-x^2$ (transcritical, exchange at $\mu=0$), and $x'=\mu x-x^3$ (supercritical pitchfork, one equilibrium for $\mu\le0$ and three for $\mu>0$).
+
+## Proof
+
+Each equation is solved explicitly or analysed by the sign of the right side. For $\mu-x^2$ the roots $\pm\sqrt\mu$ exist only for $\mu\ge0$ and merge at $\mu=0$ with $f_x=0$. For $\mu x-x^2$ the roots $0$ and $\mu$ cross at $\mu=0$, swapping stability because $f'=\mu-2x$ changes sign. For $\mu x-x^3$ the non-zero roots $\pm\sqrt\mu$ appear through a pitchfork and carry $f'=-2\mu<0$, while $x=0$ loses stability as $\mu$ becomes positive.
+
+## Worked example
+
+$x'=\mu x-x^3$ with $\mu=0.25$.
+
+**Step 1.** Equilibria $0,\pm0.5$.
+
+**Step 2.** $f'(0)=0.25>0$ unstable; $f'(\pm0.5)=-0.5<0$ stable.
+
+**Answer.** Two stable states at $\pm0.5$ with an unstable origin: bistability.
+
+**Check.** $x_0=0.4$ increases toward $0.5$ since $f(0.4)=0.1-0.064=0.036>0$; $x_0=-0.4$ decreases toward $-0.5$.
+
+### Common mistake
+
+Assuming symmetry guarantees a pitchfork. The subcritical form $x'=\mu x+x^3$ also looks odd but has an unstable branch below $\mu=0$ and no stable pair, which changes the physical prediction.

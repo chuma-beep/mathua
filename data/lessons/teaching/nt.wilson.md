@@ -45,3 +45,31 @@ Wilson gives a (slow) primality test and is used to prove that $a^{p-1}\equiv1$ 
 Two consequences are used elsewhere in this domain. The first is the congruence $(p-1)!\equiv-1\pmod p$ rewritten as $(p-2)!\equiv1\pmod p$, which turns a factorial into an inverse and appears when a binomial coefficient is reduced modulo a prime. The second is the generalisation: the pairing argument needs only that the elements being multiplied are exactly the units of the ring, so the product of the units modulo $n$ is $-1$ exactly when $n$ is 1, 2, 4, $p^k$ or $2p^k$ for an odd prime $p$, and is 1 for every other modulus, Gauss's theorem, of which Wilson's theorem is the case $n=p$.
 
 The reason the list is short is the number of self-inverse units. Each pair $\{a,a^{-1}\}$ contributes 1, so the product is the product of the self-inverse units, and those form a subgroup in which every element squares to 1. A group of that shape has 1, 2 or more elements, and its product is the unique element of order 2 only when there is exactly one; when there are none the product is 1, and when there are several they cancel in pairs. The moduli in the list are exactly the ones whose unit group has a single element of order 2.
+
+## Theorem (Wilson's theorem)
+
+An integer $n>1$ is prime if and only if $(n-1)!\equiv-1\pmod n$.
+
+## Proof
+
+Suppose $n=p$ is prime. In the group $(\mathbb Z/p)^\times$ pair each $a$ with its inverse $a^{-1}$; the pairs multiply to $1$, and the only elements equal to their own inverse satisfy $a^{2}=1$, that is $a=\pm1$. Hence $(p-1)!\equiv 1\cdot(-1)\cdot 1\cdots 1\equiv-1$.
+
+Conversely let $n$ be composite with $1<d<n$ and $d\mid n$. Then $d$ is one of the factors of $(n-1)!$, so $d\mid (n-1)!$, and if also $(n-1)!\equiv-1\pmod n$ then $d\mid (n-1)!+1$, forcing $d\mid 1$ — impossible. Hence $(n-1)!\not\equiv-1$.
+
+## Worked example
+
+Take $n=13$.
+
+**Step 1.** Compute $12!$. $12!=479001600$.
+
+**Step 2.** Divide by $13$: $13\cdot 36846277=479001601$.
+
+**Step 3.** So $12!=479001600\equiv -1\equiv 12\pmod{13}$.
+
+**Answer.** $12!\equiv-1\pmod{13}$, consistent with $13$ prime.
+
+**Check.** Pairing: $2\cdot7=14\equiv1$, $3\cdot9=27\equiv1$, $4\cdot10=40\equiv1$, $5\cdot8=40\equiv1$, $6\cdot11=66\equiv1$, leaving $1$ and $12\equiv-1$; the product is $-1$. For contrast $n=4$: $(4-1)!=6\equiv 2\pmod 4$, not $-1$.
+
+### Common mistake
+
+Using the theorem as a primality test in practice without noticing that $(n-1)!$ is enormous; and mispairing, for example pairing $a$ with $-a$ instead of with $a^{-1}$.

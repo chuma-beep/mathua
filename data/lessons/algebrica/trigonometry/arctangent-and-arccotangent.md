@@ -192,3 +192,29 @@ since the cotangent and tangent of the same angle are reciprocals of each other.
 \]
 
 which follows from the complementary relationship between tangent and cotangent: for any angle \( \theta \), one has \( \cot(\theta) = \tan\\!\left(\frac{\pi}{2} - \theta\right) \), so inverting both sides yields the identity directly.
+
+## Theorem (The arctangent addition formula)
+
+For $xy < 1$, $\arctan x + \arctan y = \arctan\frac{x+y}{1-xy}$, and for $xy > 1$ the sum differs by $\pi$ (or $-\pi$) to keep the value in $(-\pi/2,\pi/2)$.
+
+## Proof
+
+Take the tangent of the sum using the addition formula: $\tan(\alpha + \beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$ with $\alpha = \arctan x$, $\beta = \arctan y$. The result lies in the correct range only when the denominator is positive, which is $xy < 1$; otherwise the sum crosses $\pm\pi/2$ and the arctangent must be corrected by a full half-turn.
+
+## Worked example
+
+Compute $\arctan 1 + \arctan 2$.
+
+**Step 1.** Here $xy = 2 > 1$, so the correction is needed.
+
+**Step 2.** $\frac{1+2}{1-2} = -3$, and $\arctan(-3) \approx -1.249$.
+
+**Step 3.** The true sum is $\pi/4 + 1.107 \approx 1.893$, which is $-1.249 + \pi$.
+
+**Answer.** The sum is $\arctan(-3) + \pi \approx 1.893$.
+
+**Check.** The value lies in $(0,\pi)$ as the sum of two angles in $(0,\pi/2)$, and adding $\pi$ brings the principal value into that range.
+
+### Counterexample
+
+Using the formula without the correction gives a negative answer for a positive sum. For $x = y = 2$ the uncorrected value is $\arctan(-4/3) \approx -0.927$ while both arctangents are positive and their sum is $2.214$. The branch correction is not an edge case, and $xy > 1$ happens readily.

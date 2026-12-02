@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Division in a word problem answers either how many groups fit or how many belong in each group, and the two readings need different setups. This section separates sharing from grouping, so the division is chosen for the right reason rather than from a keyword.
+
 ## 1.5 Divide Whole Numbers
 
 ### Learning Objectives
@@ -952,3 +954,7 @@ Marcus is setting out animal crackers for snacks at the preschool. He wants to p
 ### Try It 1.136
 
 Andrea is making bows for the girls in her dance class to wear at the recital. Each bow takes 4 feet of ribbon, and 36 feet of ribbon are on one spool. How many bows can Andrea make from one spool of ribbon?
+
+### Common mistake: ignoring what the remainder means in context
+
+A remainder of two in a division about seats can mean two seats are needed, so the answer rounds up, or it can mean two items are left over, so the answer is the quotient. Read the question after computing: the remainder is part of the answer, not a detail to drop.

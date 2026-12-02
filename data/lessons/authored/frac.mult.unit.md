@@ -15,3 +15,9 @@ Compute \(\frac{3}{4} \times \frac{1}{5}\). Multiplying the denominators gives \
 Multiply the product by 5: \(\frac{3}{20} \times 5 = \frac{15}{20} = \frac{3}{4}\), which recovers the original fraction. For the second case, \(\frac{1}{6} \times 4 = \frac{4}{6} = \frac{2}{3}\). Division by \(n\) and multiplication by \(\frac{1}{n}\) are the same operation, so the check must return the start.
 
 A unit fraction multiplies by dividing and the denominator records the division.
+
+### Common mistake
+
+The product of two unit fractions is smaller than either factor:
+\(\frac{1}{3}\times\frac{1}{4}=\frac{1}{12}\), not \(\frac{1}{7}\). Multiplying denominators
+counts a finer partition; it does not add the denominators.

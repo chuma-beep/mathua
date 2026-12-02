@@ -17,3 +17,25 @@ The remaining variance is the original variance times one minus the squared corr
 To check your understanding, subtract the variate, use the covariance ratio and square the correlation.
 
 Control variates explain why snapshot gradients work. The snapshot is the control variate, its mean is the full gradient, and the correlation comes from evaluating the same sample at two nearby points.
+
+## Worked example
+
+Estimate \(\mathbb E[X]\) with \(X\) noisy and a control variate \(Y\) of known mean \(1\).
+
+**Step 1. Sample.** One draw gives \(X=3.2\) and \(Y=1.4\).
+
+**Step 2. Correct with the known mean.** The estimate is \(X-c(Y-\mathbb E[Y])\approx3.2-c(0.4)\).
+
+**Step 3. Choose \(c\).** The variance-minimising coefficient is \(\mathrm{Cov}(X,Y)/\mathrm{Var}(Y)\). If the correlation is \(0.8\) and the variances are equal, \(c=0.8\) and the variance falls by \(1-0.8^2=0.36\), a \(36\) percent reduction.
+
+**Answer.** The corrected estimate keeps the mean and loses variance in proportion to the squared correlation.
+
+**Check.** With zero correlation the optimal \(c\) is zero and nothing is gained, which matches the formula.
+
+## Theorem
+
+A control variate with known mean leaves the estimator unbiased for any coefficient and reduces variance by the squared correlation at the optimal coefficient. Several variates combine through a regression, and the estimator is then the residual of that regression.
+
+### Common mistake
+
+Using a large coefficient that does not match the covariance. An arbitrary \(c\) can increase variance without bound, so the coefficient must be estimated or known.

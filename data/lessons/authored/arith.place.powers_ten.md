@@ -2,6 +2,8 @@
 
 Multiplying or dividing by 10, 100 or 1000 moves every digit to a new place. The digits themselves do not change.
 
+Each power of ten moves the decimal point one place, so multiplying and dividing by ten is a movement, not a calculation.
+
 ## The place-value shift
 
 A power of ten is a one followed by zeros: 10, 100, 1000. Each zero corresponds to one place. Multiplying by 10 moves a digit one place to the left, so its value becomes ten times larger. Multiplying by 100 moves it two places, and so on.
@@ -27,3 +29,11 @@ For \(4200 \div 100\), the divisor has two zeros, so each digit moves two places
 \]
 
 Check a division by multiplying the result by the same power: \(42 \times 100 = 4200\). That check catches a shift in the wrong direction.
+
+## Worked example
+
+\(10^3 = 1{,}000\). Then \(6.2 \times 10^4 = 62{,}000\), because the point moves four places right. Conversely \(47 \div 10^2 = 0.47\), with the point two places left.
+
+### Common mistake
+
+Counting the exponent as the number of zeros to add, which fails as soon as a decimal is involved.

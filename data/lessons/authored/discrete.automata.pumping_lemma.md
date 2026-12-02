@@ -15,3 +15,31 @@ The second family asks for decomposition. Use the same object from a different a
 The third family asks for prove nonregular. This is the interpretation or synthesis step. Connect the calculation to the original definition, check the range or sign of the result and say what the answer means for the problem. If a second method is available, compare the two results before moving on.
 
 The three sections form one progression. The first fixes the definition, the second performs the computation and the third reads the result in context. Practice asks one family from each section, so a learner who can move through all three has understood the pumping lemma for regular languages, not just memorised a formula.
+
+## Theorem (pumping lemma for regular languages)
+
+If $L$ is regular, there is a number $p$ such that every word $w\in L$ with $|w|\ge p$ can be written $w=xyz$ with $|xy|\le p$, $|y|\ge1$ and $xy^kz\in L$ for every $k\ge0$.
+
+## Proof
+
+Let $M$ be a DFA for $L$ with $p$ states. A word of length at least $p$ has a run visiting $p+1$ states, so some state repeats, say after reading $x$ and again after reading $xy$ with $y$ non-empty. The segment $y$ is a loop, so it can be traversed any number of times, including zero, without changing the final state; and since the repeat happens within the first $p$ steps, $|xy|\le p$. Hence every $xy^kz$ ends in the same accepting state as $w$.
+
+## Worked example
+
+Show that $L=\{0^n1^n:n\ge0\}$ is not regular.
+
+**Step 1.** Suppose $L$ is regular with pumping length $p$, and take $w=0^p1^p\in L$.
+
+**Step 2.** The lemma gives $w=xyz$ with $|xy|\le p$ and $|y|\ge1$, so $y$ consists only of $0$s, say $y=0^t$ with $t\ge1$.
+
+**Step 3.** Pump with $k=2$: the word $xy^2z=0^{p+t}1^p$ has more $0$s than $1$s.
+
+**Step 4.** That word is not in $L$, contradicting the lemma.
+
+**Answer.** $L$ is not regular.
+
+**Check.** The argument uses only the three conclusions of the lemma, so it applies to every candidate automaton; no finite machine can match an unbounded count against another.
+
+### Common mistake
+
+Choosing a decomposition yourself proves nothing: the lemma says some decomposition exists and you must show every admissible one fails. A second slip is pumping a word where $|xy|\le p$ forces $y$ to straddle both letters, which cannot happen here and must be justified rather than assumed.

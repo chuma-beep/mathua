@@ -209,3 +209,25 @@ The numerator is negative on $(-\infty, 0),$ so the function decreases there. It
 Equations and inequalities containing irrational functions require care when a radical is removed by raising both sides to a power. For even $n,$ this operation is not reversible. Although $u = v$ implies $u^n = v^n,$ the converse holds only when $u$ and $v$ have the same sign. The transformed equation may therefore have solutions that do not satisfy the original equation.
 
 Before raising both sides to a power, one must record the domain and sign conditions. Each candidate must then be tested in the original equation. Detailed procedures are given in [irrational equations and irrational inequalities, while loss of roots describes the effects of non-equivalent transformations.
+
+## Theorem (square-root functions have restricted domains)
+
+$f(x)=\sqrt{x}$ is defined for $x\ge0$, is increasing, and has range $[0,\infty)$; its graph is the upper half of the parabola $y^2=x$.
+
+## Proof
+
+The square root of a negative real is not real, so the domain is $x\ge0$. For $0\le u<v$ we have $\sqrt v>\sqrt u$ because squaring preserves the order of nonnegative numbers; hence the range is all nonnegative reals, since $\sqrt{t^2}=t$ for $t\ge0$.
+
+## Worked example
+
+**Step 1.** $f(x)=\sqrt{2x-6}$ needs $2x-6\ge0$.
+**Step 2.** So the domain is $[3,\infty)$.
+**Step 3.** $f(3)=0$ and $f(5)=2$.
+
+**Answer.** domain $[3,\infty)$, range $[0,\infty)$.
+
+**Check.** $f(5)=\sqrt4=2$, and $f(3)=0$ is the left endpoint.
+
+### Common mistake
+
+writing the domain as $[0,\infty)$ because the parent function has that domain, ignoring the shift.

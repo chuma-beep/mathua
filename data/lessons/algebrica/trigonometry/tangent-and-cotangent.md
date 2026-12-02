@@ -179,3 +179,29 @@ dx = \frac{2\\,dt}{1+t^{2}}
 \]
 
 Any integral whose integrand is a rational function of \(\sin x\) and \(\cos x\) becomes an integral of a rational function in the single variable \(t\), which can be evaluated by partial fraction decomposition. The half-angle identity thus connects trigonometric integration with the integration of rational functions.
+
+## Theorem (Tangent and cotangent)
+
+For $\cos\theta \ne 0$, $\tan\theta = \sin\theta/\cos\theta$ has period $\pi$ and vertical asymptotes where $\cos\theta = 0$. For $\sin\theta \ne 0$, $\cot\theta = \cos\theta/\sin\theta = 1/\tan\theta$ has period $\pi$ and asymptotes where $\sin\theta = 0$. On the right triangle with opposite $o$, adjacent $a$, $\tan\theta = o/a$.
+
+## Proof
+
+Replacing $\theta$ by $\theta + \pi$ negates both $\sin$ and $\cos$, so the ratio is unchanged and the period divides $\pi$; it is exactly $\pi$ because $\tan$ is strictly increasing on $(-\pi/2, \pi/2)$ and takes all real values once. The asymptotes occur exactly where the denominator vanishes. The triangle ratio is the unit-circle definition scaled to a triangle similar to the one with hypotenuse $1$.
+
+## Worked example
+
+Compute $\tan(\pi/4)$ and $\cot(\pi/6)$.
+
+**Step 1.** $\sin(\pi/4) = \cos(\pi/4) = \sqrt2/2$, so $\tan(\pi/4) = 1$.
+
+**Step 2.** $\sin(\pi/6) = 1/2$ and $\cos(\pi/6) = \sqrt3/2$, so $\cot(\pi/6) = \sqrt3$.
+
+**Step 3.** Both are positive, consistent with the first quadrant.
+
+**Answer.** $\tan(\pi/4) = 1$ and $\cot(\pi/6) = \sqrt3$.
+
+**Check.** The triangle with legs $1,1$ has angle $\pi/4$ and ratio $1$, and the $30$-$60$-$90$ triangle has $\cot 30^\circ = \sqrt3$.
+
+### Counterexample
+
+Tangent is not defined at $\pi/2$, and treating it as a large finite value is wrong. As $\theta \to \pi/2^-$ the tangent tends to $+\infty$ while from the right it tends to $-\infty$, so no value exists at the point and the graph has a genuine asymptote. A formula that assumed $\tan(\pi/2) = 0$ from $\sin(\pi/2) = 1$ and $\cos(\pi/2) = 0$ would divide by zero.

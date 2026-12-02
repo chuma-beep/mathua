@@ -28,3 +28,29 @@ Read backwards, the addition formulas turn products into sums. The identity
 
 The formulas are worth memorising in pairs, since each has a companion. Check any hyperbolic
 identity against the circular one and watch the signs.
+
+## Theorem (Addition formulas and the Gudermannian link)
+
+The hyperbolic addition formulas preserve the plus sign in both numerator combinations, and the Gudermannian satisfies $\tan(\operatorname{gd} x) = \sinh x$ and $\sinh(\operatorname{gd}^{-1}\theta) = \tan\theta$.
+
+## Proof
+
+Expand the exponentials as in the circular case, with the absence of an imaginary unit removing the alternating signs. For the Gudermannian, the circle and hyperbola are linked by the substitution $\theta = \operatorname{gd} x$, under which $\sin\theta = \tanh x$ and $\cos\theta = \operatorname{sech} x$; differentiating these relations gives the stated correspondence between the two geometries.
+
+## Worked example
+
+Verify $\tanh(x+y)$ with $x$ and $y$ chosen from a $3$-$4$-$5$ hyperbolic triple.
+
+**Step 1.** Take $\sinh x = 3/4$, $\cosh x = 5/4$.
+
+**Step 2.** Then $\tanh x = 3/5$.
+
+**Step 3.** For $y = x$ the double-angle form gives $\tanh 2x = \frac{2\cdot3/5}{1 + 9/25} = \frac{6/5}{34/25} = \frac{15}{17}$.
+
+**Answer.** $\tanh 2x = 15/17 \approx 0.882$.
+
+**Check.** $\tanh 2x < 1$ as required, and the value is close to the asymptote, consistent with the angle being large.
+
+### Counterexample
+
+The circular double-angle formula for tangent has a minus in the denominator, while the hyperbolic one has a plus. Using the circular sign for the hyperbolic case gives $\frac{6/5}{1 - 9/25} = \frac{6/5}{16/25} = 1.875$, which exceeds the range $(-1,1)$ and is therefore impossible. The sign in the denominator enforces the range.

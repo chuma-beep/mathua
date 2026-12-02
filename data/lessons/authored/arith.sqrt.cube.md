@@ -1,5 +1,7 @@
 # Cube roots
 
+A cube root asks which number was multiplied by itself three times.
+
 A cube root reverses cubing. The cube root of a number is the value whose cube gives that number.
 
 ## The inverse of cubing
@@ -29,3 +31,7 @@ A negative number can have a real cube root, because a negative number cubed is 
 This is different from a square root, which has no real value for a negative radicand. The odd index is what allows the negative result.
 
 Check a cube root by cubing the answer. If the cube returns the radicand, the root is correct.
+
+### Common mistake
+
+Cubing the number when the question asks for its cube root. \(3^3 = 27\), so \(\sqrt[3]{27} = 3\), not 9.

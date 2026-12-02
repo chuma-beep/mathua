@@ -96,3 +96,31 @@ The [sample mean](<../sampling-distributions/>) represents the average value of 
 \[\overline{X} = \frac{1}{n} \sum_{i=1}^{n} X_i \]
 
 where \( \overline{X} \) is the sample mean, \( n \) is the sample size, and \( X_i \) represents the value of the \( I \)-th observation in the sample.
+
+## Worked example
+
+The observations \(4, 7, 9, 12, 18\) are recorded. Compute the mean, verify that the deviations sum to zero and find the value \(c\) that minimises the sum of squared deviations.
+
+1. The sum is \(4+7+9+12+18=50\) and there are five observations, so
+\[
+\bar{x}=\frac{50}{5}=10.
+\]
+2. The deviations are \(-6,-3,-1,2,8\), whose sum is \(0\).
+3. The squared deviations are \(36,9,1,4,64\), summing to \(114\).
+4. Shifting the centre to \(c=11\) gives squared deviations \(49,16,4,1,49\), summing to \(119\), which is larger. The minimum is at the mean.
+
+## Derivation
+
+The mean is the balance point of the data. Summing the deviations,
+\[
+\sum_{i=1}^{n}(x_i-\bar{x})=\sum x_i-n\bar{x}=n\bar{x}-n\bar{x}=0,
+\]
+because \(\bar{x}\) is defined as the sum divided by \(n\). For the minimisation, write
+\[
+S(c)=\sum (x_i-c)^2, \qquad S'(c)=-2\sum (x_i-c)=-2\left(\sum x_i-nc\right).
+\]
+Setting the derivative to zero gives \(c=\bar{x}\), and \(S''=2n>0\) confirms a minimum. Expanding \(S(c)=S(\bar{x})+n(c-\bar{x})^2\) shows the increase is exactly \(n\) times the squared shift, which is why the mean is the least-squares centre.
+
+### Common mistake
+
+The mean is not resistant. One very large observation pulls it toward the tail, so a mean above most of the data is possible. The median, which depends on position rather than magnitude, is the better summary when the distribution is skewed or contains outliers.

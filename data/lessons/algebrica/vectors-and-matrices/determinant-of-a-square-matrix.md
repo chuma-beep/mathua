@@ -183,3 +183,32 @@ The following are the fundamental properties of the determinant.
 - The determinant of the transpose equals the determinant of the original matrix: \( \\det(A^{\\mathrm{T}}) = \\det(A) \).
 - A square matrix \( A \) is invertible if and only if \( \\det(A) \\neq 0 \). When \( \\det(A) = 0 \), the matrix is called singular, as discussed in the entry on the inverse matrix.
 
+## Theorem (the 2x2 determinant is signed area)
+
+For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $\det A=ad-bc$, and $|\det A|$ is the area of the parallelogram spanned by the columns; the sign records whether the pair is positively oriented.
+
+## Proof
+
+The unit square has area 1 and is sent to the parallelogram with columns $(a,c)$ and $(b,d)$. Decompose it into the rectangle of area $ad$ plus the strip $bc$ with opposite orientation, so the signed area is $ad-bc$. Alternatively, the determinant is the unique alternating bilinear function normalised at the identity, and $ad-bc$ has those three properties.
+
+## Worked example
+
+Compute $\det\begin{pmatrix}3&1\\2&4\end{pmatrix}$ and interpret it.
+
+**Step 1.** $ad-bc=3\cdot4-1\cdot2=12-2=10$.
+
+**Step 2.** The columns $(3,2)$ and $(1,4)$ span a parallelogram of area 10.
+
+**Step 3.** The determinant is positive, so the pair is counterclockwise.
+
+**Answer.** $\det A=10$, area 10.
+
+**Check.** The cross product $3\cdot4-1\cdot2=10$ agrees, and $\det A^{\mathsf T}=3\cdot4-2\cdot1=10$.
+
+### Common mistake
+
+Computing $ad+bc$, or subtracting in the wrong order and reporting a negative area as negative size.
+
+## Theorem (cofactor expansion)
+
+For a $3\times3$ matrix, $\det A=\sum_j(-1)^{1+j}a_{1j}M_{1j}$ where $M_{1j}$ is the determinant of the matrix with row 1 and column $j$ deleted; the result does not depend on the row or column used.

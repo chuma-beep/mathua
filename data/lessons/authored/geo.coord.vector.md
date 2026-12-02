@@ -19,3 +19,15 @@ To check your understanding, subtract the coordinates, add the x components and 
 A vector is a displacement, so its components and its length are the only data it carries.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller coefficients and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem (Vectors in the plane)
+
+A vector (a,b) has magnitude √(a²+b²) and direction arctan(b/a) adjusted by quadrant; vectors add componentwise.
+
+## Derivation
+
+Components are displacements along the axes, so successive displacements add by adding components. The magnitude is the distance from the tail to the head and follows the distance formula.
+
+## Worked example
+
+Add (3,−1) and (−5,4). **Step 1.** Sum components: (3−5, −1+4). **Step 2.** That is (−2,3). **Step 3.** Magnitude √13. **Answer.** (−2,3). **Check.** The two vectors and their sum form a triangle, and (−2,3) closes it.

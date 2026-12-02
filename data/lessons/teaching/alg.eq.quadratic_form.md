@@ -11,3 +11,27 @@ The expression under the square root, b^2 - 4ac, is the discriminant. Computing 
 ## Reading the Solutions
 
 After substituting, simplify the square root and divide every term in the numerator by 2a. Leaving the answer as a single fraction avoids rounding errors and makes the structure visible. A double root means the parabola touches the axis at its vertex, and a negative discriminant means the parabola never meets the axis. Checking the solutions in the original equation catches sign slips that are easy to make in the substitution.
+
+## Theorem (the quadratic formula and the discriminant)
+
+For $a\neq0$ the solutions of $ax^2+bx+c=0$ are $x=\bigl(-b\pm\sqrt{b^2-4ac}\bigr)/(2a)$, real exactly when the discriminant $b^2-4ac\ge0$.
+
+## Proof
+
+Complete the square: $ax^2+bx+c=a\bigl(x+\tfrac{b}{2a}\bigr)^2+c-\tfrac{b^2}{4a}$. Setting the bracket to zero gives $\bigl(x+\tfrac{b}{2a}\bigr)^2=(b^2-4ac)/(4a^2)$, and taking roots yields the formula; a real square root exists iff the right side is nonnegative.
+
+## Worked example
+
+Solve $x^2-5x+6=0$.
+
+**Step 1.** $a=1$, $b=-5$, $c=6$, so the discriminant is $25-24=1$.
+
+**Step 2.** $x=(5\pm1)/2$, giving $3$ and $2$.
+
+**Answer.** $x=2$ or $x=3$.
+
+**Check.** Substituting 2 gives $4-10+6=0$ and 3 gives $9-15+6=0$.
+
+### Common mistake
+
+Computing $b^2+4ac$ or forgetting to divide the whole numerator by $2a$.

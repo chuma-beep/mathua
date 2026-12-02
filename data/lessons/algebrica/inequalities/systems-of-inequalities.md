@@ -84,3 +84,29 @@ There are also more complex systems of inequalities consisting of \( k \) inequa
 \[\begin{cases} f_1(x_1, x_2, \ldots x_m) \geq 0 \\\\[0.6em] f_2(x_1, x_2, \ldots x_m) \geq 0 \\\\[0.6em] \quad \quad \quad \vdots \\\\[0.6em] f_k(x_1, x_2, \ldots x_m) \geq 0 \end{cases} \]
 
 These systems require more advanced solution methods, such as graphical methods, sign analysis, linear programming, and various numerical techniques. Therefore, they will be covered in more detail in other sections.
+
+## Theorem (systems of inequalities)
+
+The solution set of a system is the intersection of the individual solution sets, a region in the plane whose boundary consists of the boundary lines of the constraints, and the region is convex when every constraint is linear.
+
+## Proof
+
+A point satisfies the system exactly when it satisfies each inequality, which is the definition of intersection. Each linear inequality has a half-plane as its solution set, and half-planes are convex; the intersection of convex sets is convex, so the feasible region of a linear system is convex.
+
+## Worked example
+
+Solve $x+y\le4$, $x\ge0$, $y\ge0$.
+
+**Step 1.** $x+y\le4$ is the half-plane below the line through $(4,0)$ and $(0,4)$.
+
+**Step 2.** $x\ge0$ and $y\ge0$ restrict to the first quadrant.
+
+**Step 3.** The region is the triangle with vertices $(0,0)$, $(4,0)$, $(0,4)$.
+
+**Answer.** That triangle, including its edges.
+
+**Check.** $(1,1)$ satisfies $2\le4$ and both nonnegativities, so it is inside; $(3,3)$ fails $6\le4$.
+
+### Common mistake
+
+Taking the union of the half-planes, which admits points violating one of the constraints.

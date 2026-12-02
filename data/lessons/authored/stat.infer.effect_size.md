@@ -49,3 +49,32 @@ The pooled value weights each group's variance by its degrees of freedom. When t
 A two-sample d uses the difference in group means in the numerator and the pooled standard deviation in the denominator. The result answers the same question as the one-sample version: how far apart are the groups, measured in the spread of the observations themselves?
 
 The pooled standard deviation should not be used when the groups have very different spreads or very different sizes. In that case a standardized difference based on one group, or a raw difference with both standard deviations reported, is more honest than a single pooled number.
+
+## Worked example
+
+Two groups of 10 observations have means 12 and 9, with standard deviations 3 and 2.5. Compute Cohen's \(d\), interpret the magnitude and recover the raw difference from \(d\).
+
+1. The pooled variance is
+\[
+s_p^2=\frac{9(9)+9(6.25)}{18}=\frac{81+56.25}{18}=7.625,
+\]
+so \(s_p\approx2.761\).
+2. The standardized difference is
+\[
+d=\frac{12-9}{2.761}\approx1.087.
+\]
+3. A value slightly above 1 is conventionally a large effect.
+4. Recovering the raw difference, \(d\,s_p=1.087\cdot2.761\approx3\), returns the original gap.
+
+## Derivation
+
+Cohen's \(d\) rescales a mean difference by the standard deviation of the observations, which makes it unitless. For two independent groups the pooled standard deviation weights each group's variance by its degrees of freedom, so
+\[
+s_p^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}.
+\]
+The standardized effect connects to the test statistic through
+\[
+t=\frac{\bar{x}_1-\bar{x}_2}{s_p\sqrt{1/n_1+1/n_2}}
+=d\sqrt{\frac{n_1n_2}{n_1+n_2}},
+\]
+so a fixed \(d\) becomes more significant as the sample grows. That identity is the reason a \(p\)-value cannot substitute for an effect size: significance mixes magnitude with sample size, while \(d\) isolates magnitude. The labels small, medium and large are conventions, not thresholds derived from any distribution.

@@ -174,3 +174,28 @@ Is there any difference between these three phrases, or do they all mean the sam
 
 ##
 
+## Theorem (modelling with a linear system)
+
+A word problem with two unknown quantities becomes a system when one equation encodes a total and another encodes a relationship; solving the system gives the quantities, which must then be checked against the units and the context.
+
+## Proof
+
+Naming the unknowns $x$ and $y$, each stated fact translates into one linear equation because totals and proportional relationships are linear in the unknowns. The solution of the system satisfies every stated fact by construction, and any additional constraints such as nonnegativity are checked afterwards.
+
+## Worked example
+
+Tickets cost $\$5$ for children and $\$9$ for adults. 200 tickets sold for $\$1400$. How many of each?
+
+**Step 1.** Let $c$ and $a$ be the counts: $c+a=200$.
+
+**Step 2.** Revenue: $5c+9a=1400$.
+
+**Step 3.** Substitute $c=200-a$: $1000-5a+9a=1400$, so $4a=400$ and $a=100$, $c=100$.
+
+**Answer.** 100 children and 100 adults.
+
+**Check.** $100+100=200$ tickets and $500+900=1400$ dollars.
+
+### Common mistake
+
+Mixing the units, such as adding a count to a dollar amount, which produces an equation with no meaning.

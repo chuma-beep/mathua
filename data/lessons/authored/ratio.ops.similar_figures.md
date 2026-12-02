@@ -1,3 +1,5 @@
+Similar figures have equal angles and proportional sides, with the scale factor relating corresponding lengths. Areas scale by the square of the factor and volumes by its cube, which is why doubling a side quadruples the area.
+
 # Ratios in similar figures
 
 ## Corresponding Sides
@@ -17,3 +19,21 @@ The answer is larger than 8, as it must be, because the other triangle is larger
 Perimeters add lengths, so they scale by the same factor as the sides. A small figure with perimeter 20 pairs with a large figure of perimeter 30 when the scale factor is 1.5.
 
 Areas do not follow that rule, because area counts square units and both dimensions grow. An area scales by the square of the factor, so a factor of 1.5 multiplies area by 2.25. Confusing the two is the commonest mistake with similar figures.
+
+## Worked example
+
+Two similar rectangles have widths 4 cm and 6 cm. The smaller has area 12 cm². Find the larger area.
+
+**Step 1.** The scale factor is 6/4 = 1.5.
+
+**Step 2.** Areas scale by 1.5² = 2.25.
+
+**Step 3.** The larger area is 12 × 2.25 = 27 cm².
+
+**Answer.** 27 cm².
+
+**Check.** The larger rectangle is 6 by 4.5, whose area is 27, matching.
+
+### Common mistake
+
+Areas scale with the square of the length factor, not linearly. Multiplying the area by 1.5 gives 18 cm², but the correct value is 27; the missing factor is the second dimension. Square for area, cube for volume.

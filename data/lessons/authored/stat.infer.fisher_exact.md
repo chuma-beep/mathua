@@ -15,3 +15,36 @@ The free cell cannot take every value from 0 to its row total, because the margi
 The p-value is a sum of hypergeometric probabilities rather than an approximation, so it is valid at any sample size, including 20 subjects. The probability of a table with top-left cell a is \(\binom{10}{a}\binom{10}{12-a}/\binom{20}{12}\). For a of 9 that is \(10 \times 120/125970\), about 0.0095.
 
 The test is exact because it enumerates rather than approximates; that is also why it is practical only while the margins stay small.
+
+## Worked example
+
+A trial has 8 treated and 8 control subjects, with 10 successes in total. The observed table has 6 successes among the treated and 4 among the controls. Compute the one-sided exact p-value for an association in that direction.
+
+1. With the margins fixed, the top-left cell \(a\) has the hypergeometric distribution
+\[
+P(a)=\frac{\binom{8}{a}\binom{8}{10-a}}{\binom{16}{10}}.
+\]
+2. The observed value is \(a=6\):
+\[
+P(6)=\frac{\binom{8}{6}\binom{8}{4}}{\binom{16}{10}}
+=\frac{28\cdot70}{8008}\approx0.2448.
+\]
+3. The more extreme values are \(a=7\) and \(a=8\):
+\[
+P(7)=\frac{8\cdot56}{8008}\approx0.0559,
+\qquad
+P(8)=\frac{1\cdot28}{8008}\approx0.0035.
+\]
+4. The one-sided p-value is the sum
+\[
+0.2448+0.0559+0.0035\approx0.3042.
+\]
+There is no evidence of an association in this direction.
+
+## Derivation
+
+Conditioning on both margins removes the nuisance parameters: given the row and column totals, the only random quantity is one cell, and under the null hypothesis of independence its distribution is hypergeometric. Enumerating every table at least as favourable to the alternative and summing their probabilities gives an exact p-value, valid at any sample size. The free cell is bounded below by \(\max(0,\,r+c-N)\) and above by \(\min(r,c)\), where \(r\) and \(c\) are its row and column totals and \(N\) the grand total, because the other cells cannot be negative. That is why the enumeration often has only a handful of terms. The test is conservative because the outcome is discrete, so the achievable significance levels are a discrete set rather than every value in \([0,1]\).
+
+### Common mistake
+
+The two-sided Fisher p-value is not always twice the one-sided value. The usual definition sums the probabilities of all tables whose probability is no greater than the observed one, which can include tables in the opposite direction.

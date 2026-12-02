@@ -99,3 +99,29 @@ c^2 = a^2 + b^2 - 2ab\cos\theta
 \]
 
 From this point of view the law of cosines is a reformulation of the identity that defines the inner product in terms of lengths and angles. The corrective term \(-2ab\cos\theta\) that distinguishes a generic triangle from a right one is nothing other than \(-2\\,\vec{u} \cdot \vec{v}\), and the Pythagorean case corresponds to the situation in which the two vectors are orthogonal, so that \(\vec{u} \cdot \vec{v} = 0\).
+
+## Theorem (Law of cosines)
+
+In a triangle with sides $a, b, c$ and angle $C$ between $a$ and $b$, $c^2 = a^2 + b^2 - 2ab\cos C$.
+
+## Proof
+
+Place $C$ at the origin, with $a$ along the $x$-axis and $b$ at angle $C$. The third vertex is $b(\cos C, \sin C)$, and the distance to the point $(a,0)$ is $c$. Squaring the distance gives $a^2 + b^2 - 2ab\cos C$ after using $\cos^2 + \sin^2 = 1$.
+
+## Worked example
+
+A triangle has $a = 7$, $b = 9$ and included angle $C = 60^\circ$. Find $c$.
+
+**Step 1.** $c^2 = 49 + 81 - 2\cdot7\cdot9\cdot\frac12$.
+
+**Step 2.** $c^2 = 130 - 63 = 67$.
+
+**Step 3.** $c = \sqrt{67} \approx 8.185$.
+
+**Answer.** The third side is about $8.19$ units.
+
+**Check.** With an included angle below $90^\circ$ the side is shorter than it would be at $90^\circ$ (where $c = \sqrt{130} \approx 11.4$), and $\sqrt{67}$ is indeed shorter.
+
+### Counterexample
+
+The law of cosines does not reduce to the Pythagorean theorem unless the angle is right, and using $c^2 = a^2 + b^2$ for an obtuse angle underestimates badly. At $C = 120^\circ$ the cross term is positive, giving $c^2 = a^2 + b^2 + ab$; for $a = b = 1$ this is $3$, so $c = \sqrt3$, not $\sqrt2$. The sign of the cosine encodes the obtuse case.

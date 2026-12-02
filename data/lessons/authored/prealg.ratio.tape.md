@@ -1,3 +1,5 @@
+A tape diagram represents a ratio with equal-length blocks, one block per part, so the visual shares match the ratio numbers. It turns a ratio problem into counting equal pieces.
+
 # Tape diagrams for ratios
 
 ## Reading a tape diagram
@@ -17,3 +19,21 @@ When the total and the number of units are known, divide the total by the number
 Sometimes one section of the tape is unknown. Add the known sections first, then subtract their sum from the total. The remainder is the value of the missing section. Finally, divide by the unit value if the question asks for the number of units.
 
 A second check is to rebuild the whole tape from the known and recovered sections. The rebuilt total must match the stated total. This catches an error in either the subtraction or the division.
+
+## Worked example
+
+Two lengths are in the ratio 3 : 4 and the longer is 28 cm. Use a tape diagram.
+
+**Step 1.** Draw 3 blocks and 4 blocks, the same block length for both.
+
+**Step 2.** Four blocks equal 28, so one block is 7 cm.
+
+**Step 3.** Three blocks equal 21 cm.
+
+**Answer.** The shorter length is 21 cm.
+
+**Check.** 21 : 28 = 3 : 4 after dividing by 7, matching the given ratio.
+
+### Common mistake
+
+The blocks must all be the same length, and the ratio numbers count blocks, not centimetres. Drawing 3 cm and 4 cm blocks represents the ratio only when the unit happens to be 1 cm. Scale from the known total or known part to find one block, then multiply.

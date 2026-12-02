@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Adding decimals means combining like place values, so the decimal points must line up before any digits are added. Zeros may be appended to the end of a number without changing its value, which makes the columns align.
+
 ## 5.2 Decimal Operations
 
 ### Learning Objectives
@@ -700,3 +702,21 @@ Lydia bought movie tickets for the family. She bought two adult tickets for $\te
 ### Links To Literacy
 
 The *Links to Literacy* activity "Alexander Who Used to be Rich Last Sunday" will provide you with another view of the topics covered in this section.
+
+## Worked example
+
+Add 12.4 + 0.375.
+
+**Step 1.** Line up the points, padding: 12.400 and 0.375.
+
+**Step 2.** Add by column from the right: 0+5=5, 0+7=7, 4+3=7, 12+0=12.
+
+**Step 3.** The point stays in its column.
+
+**Answer.** 12.775.
+
+**Check.** Estimate: 12.4 + 0.4 = 12.8, and 12.775 is just below, consistent.
+
+### Common mistake
+
+Right-aligning the numbers instead of aligning the points shifts every digit. 12.4 + 0.375 mistakenly written as 12.4 over 0.375 with digits flush right gives 0.499 or 12.409 depending on the slip. Align the decimal points, then pad with zeros.

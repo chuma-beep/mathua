@@ -207,3 +207,32 @@ A third application uses the Cauchy-Schwarz inequality directly. Given complex n
 \]
 
 This estimate compares the squared modulus of a sum of \( n \) terms with the sum of the squared moduli, weighted by the number of summands. Unlike the generalized triangle inequality, which involves the linear sum of moduli, the bound on the right depends on the quadratic average of the \( |z_k| \), and grows only as \( \sqrt{n} \) when the moduli remain uniformly bounded. This sharper behaviour is one of the reasons why Cauchy-Schwarz plays a central role in the analysis of orthogonal sums and in the convergence of Fourier expansions.
+
+## Theorem (the ML estimate)
+
+If $f$ is continuous on a contour $\gamma$ of length $L$ and $|f(z)|\le M$ on $\gamma$, then
+$$ \left|\oint_\gamma f(z)\,dz\right|\le ML. $$
+
+## Proof
+
+For a partition of $\gamma$ into chords with increments $\Delta z_j$, the triangle inequality gives
+$$ \left|\sum f(\zeta_j)\Delta z_j\right|\le\sum|f(\zeta_j)|\,|\Delta z_j|\le M\sum|\Delta z_j|. $$
+The last sum tends to the arc length $L$ as the partition is refined, and the integral is the limit of the Riemann sums, so the bound passes to the limit.
+
+## Worked example
+
+Bound $\oint_{|z|=2}\frac{e^z}{z}\,dz$.
+
+**Step 1.** On $|z|=2$ we have $|e^z|=e^{\operatorname{Re}z}\le e^{2}$, since $\operatorname{Re}z\le|z|=2$.
+
+**Step 2.** Also $|1/z|=1/2$ on the circle.
+
+**Step 3.** So $M=e^2/2$ and $L=2\pi\cdot2=4\pi$, giving the bound $ML=2\pi e^2\approx48.4$.
+
+**Answer.** The integral has modulus at most $2\pi e^2$.
+
+**Check.** The exact value is $2\pi i$ times the residue of $e^z/z$ at $0$, which is $2\pi i$ with modulus $2\pi\approx6.28$, comfortably below $48.4$; the estimate is valid but not sharp.
+
+### Common mistake
+
+The bound needs the maximum of $|f|$ on the contour, not at a convenient point or at the centre. Using $|e^z|\le1$ because $|e^{iy}|=1$ ignores the real part and gives $M=1/2$, hence $2\pi$, which is smaller than the true value $2\pi$ — an impossible bound that reveals the error.

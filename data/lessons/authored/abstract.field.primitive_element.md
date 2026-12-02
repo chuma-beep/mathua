@@ -19,3 +19,29 @@ To check your understanding, find a generator, count embeddings and check distin
 One element can generate the whole separable extension.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller numbers and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem (Primitive element theorem)
+
+Every finite separable extension $L/K$ is simple: there is $\alpha \in L$ with $L = K(\alpha)$.
+
+## Proof
+
+For $K$ infinite, write $L = K(\beta, \gamma)$ by induction on the number of generators and consider $\alpha = \beta + c\gamma$ for $c \in K$. The minimal polynomials of $\beta$ and $\gamma$ over $K$ have finitely many roots in a splitting field, and the bad values of $c$ are those for which $\beta + c\gamma$ coincides with a conjugate difference; since there are finitely many such $c$ and $K$ is infinite, a good $c$ exists, and then $K(\beta + c\gamma)$ contains both $\beta$ and $\gamma$. For finite $K$ the multiplicative group of $L$ is cyclic and a generator serves.
+
+## Worked example
+
+Find a primitive element for $\mathbb{Q}(\sqrt2, \sqrt3)$.
+
+**Step 1.** Try $\alpha = \sqrt2 + \sqrt3$.
+
+**Step 2.** Compute $\alpha^2 = 5 + 2\sqrt6$ and $\alpha^3 = 11\sqrt2 + 9\sqrt3$.
+
+**Step 3.** Then $\sqrt2 = (\alpha^3 - 9\alpha)/2$, so $\sqrt2 \in \mathbb{Q}(\alpha)$, and similarly $\sqrt3$.
+
+**Answer.** $\alpha = \sqrt2 + \sqrt3$ generates the extension, with minimal polynomial $x^4 - 10x^2 + 1$.
+
+**Check.** The degree of the minimal polynomial equals $4 = [\mathbb{Q}(\sqrt2,\sqrt3):\mathbb{Q}]$, confirming that $\alpha$ generates the whole field.
+
+### Counterexample
+
+Inseparability breaks the theorem, so separability is essential. Over $K = \mathbb{F}_p(t)$ take $L = K(\sqrt[p]{t}, \sqrt[p]{u})$ with $u$ another independent transcendental; the extension has degree $p^2$ but every element generates at most a degree-$p$ subextension, since all $p$-th powers lie in $K$. No single element generates $L$, and the failure is exactly the inseparability of $x^p - t$.

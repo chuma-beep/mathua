@@ -53,3 +53,7 @@ so \(\delta = \varepsilon^2\) works. It is not Lipschitz: at \(y = 0\), the rati
 The compactness hypothesis cannot be dropped. On \((0,1)\) the function \(1/x\) is continuous but not uniformly continuous, and the interval is not compact. On \(\mathbb{R}\) the function \(x^2\) is continuous but not uniformly continuous, and \(\mathbb{R}\) is not compact.
 
 Two consequences used later: a uniformly continuous function sends Cauchy sequences to Cauchy sequences, and a continuous function on a compact set attains its extrema.
+
+### Counterexample
+
+Continuity on a non-compact domain does not upgrade to uniform continuity. On $(0,1)$ the function $f(x) = 1/x$ is continuous, yet for $\varepsilon = 1$ no $\delta$ works: take $x = 1/n$ and $y = 1/(n+1)$, whose distance is $\frac{1}{n(n+1)} \to 0$ while $|f(x) - f(y)| = 1$. The same phenomenon appears on $\mathbb{R}$ with $f(x) = x^2$, where $x = n$ and $y = n + 1/n$ differ by $1/n$ and the values differ by $2 + 1/n^2$. In both cases the derivative is unbounded, and Heine–Cantor's theorem does not apply because the domain is not compact.

@@ -1,3 +1,4 @@
+The real numbers combine the rationals, which are ratios of integers, with the irrationals, which cannot be so written. Every point on the number line corresponds to exactly one real number, and the set is ordered and complete.
 
 # Real Numbers
 
@@ -122,3 +123,21 @@ The real number system is the unique complete ordered field. Any two complete or
 ## Intervals
 
 Among the subsets of \(\mathbb{R}\), intervals occupy a central role. An interval is a subset \(I \subseteq \mathbb{R}\) with the property that, whenever two points belong to it, every point lying between them also belongs to it. Intervals may be bounded, such as the open interval \((a, b)\) or the closed interval \([a, b]\), or unbounded, such as \([a, +\infty)\) or \((-\infty, b)\). The entire real line is itself an interval, denoted \((-\infty, +\infty)\).
+
+## Worked example
+
+Classify −7, 0.4 and √2.
+
+**Step 1.** −7 = −7/1, so it is rational.
+
+**Step 2.** 0.4 = 2/5, so rational.
+
+**Step 3.** √2 is not a ratio of integers, so irrational.
+
+**Answer.** Two rationals and one irrational, all real.
+
+**Check.** √2 ≈ 1.41421356, and its decimal neither terminates nor repeats, consistent with irrationality.
+
+### Common mistake
+
+Every integer is rational, because it can be written over 1. Calling −7 irrational or saying the rationals exclude negatives confuses the integers with something narrower. A rational is any ratio of two integers with nonzero denominator.

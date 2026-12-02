@@ -316,3 +316,6 @@ Each time you solve an algebra equation, there is something you should be in the
 
 ##
 
+### Common mistake
+
+Undoing a multiplication means dividing both sides by the same nonzero factor, not subtracting it. Solving 4x = 20 by subtracting 4 gives 16, which is not the solution; dividing gives 5. Check by substitution: 4 × 5 = 20.

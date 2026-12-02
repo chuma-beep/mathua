@@ -120,3 +120,30 @@ Substituting \( r = \sqrt{2} \) and \( \theta = \dfrac{\pi}{4} \) into the trigo
 The complex number \( 1 + i \) in its trigonometric form is:
 
 \[z = \sqrt{2} \left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4} \right)\]
+
+## Theorem (polar form and the multiplication rule)
+
+Every $z\ne0$ can be written $z=re^{i\theta}$ with $r=|z|>0$ and $\theta=\arg z$ determined up to $2\pi$. For $z_1=r_1e^{i\theta_1}$ and $z_2=r_2e^{i\theta_2}$,
+$$ z_1z_2=r_1r_2e^{i(\theta_1+\theta_2)},\qquad \frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(\theta_1-\theta_2)}. $$
+
+## Proof
+
+Write $z=x+iy$ with $r=\sqrt{x^2+y^2}$ and let $\theta$ be the angle of $(x,y)$ from the positive axis, so $x=r\cos\theta$ and $y=r\sin\theta$. Euler's formula gives $r(\cos\theta+i\sin\theta)=re^{i\theta}$. Multiplying two such expressions gives $r_1r_2e^{i\theta_1}e^{i\theta_2}=r_1r_2e^{i(\theta_1+\theta_2)}$ by the addition formula for the exponential, and dividing inverts the modulus and subtracts the arguments.
+
+## Worked example
+
+Multiply $z_1=1+i$ and $z_2=\sqrt3-i$.
+
+**Step 1.** $|z_1|=\sqrt2$ and $\arg z_1=\pi/4$, so $z_1=\sqrt2e^{i\pi/4}$.
+
+**Step 2.** $|z_2|=2$ and $\arg z_2=-\pi/6$, so $z_2=2e^{-i\pi/6}$.
+
+**Step 3.** Product: $|z_1z_2|=2\sqrt2$ and $\arg=\pi/4-\pi/6=\pi/12$.
+
+**Answer.** $z_1z_2=2\sqrt2\,e^{i\pi/12}\approx2.828(0.966+0.259i)\approx2.732+0.732i$.
+
+**Check.** Multiply in Cartesian form: $(1+i)(\sqrt3-i)=\sqrt3+1+i(\sqrt3-1)\approx2.732+0.732i$, matching. The modulus check is $(2\sqrt2)^2=8=2\cdot4$.
+
+### Common mistake
+
+Adding moduli or multiplying arguments are the two standard slips. Arguments add and moduli multiply; so $i\cdot i=-1$ has modulus $1\cdot1=1$ and argument $\pi/2+\pi/2=\pi$, giving $-1$, not $1$. Arguments are also only defined modulo $2\pi$, so saying $\arg(z_1z_2)$ "equals" the sum is imprecise until a branch is chosen.

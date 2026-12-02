@@ -192,3 +192,19 @@ For comparison, the unweighted average of the same function on the same interval
 $$\frac{1}{2} \int_0^2 x^2 \ dx = \frac{1}{2} \cdot \frac{8}{3} = \frac{4}{3}$$
 
 This value is attained where $c^2 = 4/3,$ that is, at $c = 2/\sqrt{3} \approx 1.155.$ With the weight $x,$ the right-hand part of the interval is weighted more heavily than the left-hand part, and $f$ is larger there, so the weighted average exceeds the unweighted average and the point where it is attained shifts to the right.
+
+## Derivation
+
+Let $f$ be continuous on $[a,b]$ and define the accumulation function
+
+$$F(x)=\int_a^x f(t)\,dt.$$
+
+By the fundamental theorem of calculus, $F$ is continuous on $[a,b]$ and differentiable on $(a,b)$ with $F'(x)=f(x)$. Apply Lagrange's mean value theorem to $F$: there is a point $c\in(a,b)$ such that
+
+$$F(b)-F(a)=F'(c)(b-a).$$
+
+Since $F(b)-F(a)=\int_a^b f$ and $F'(c)=f(c)$,
+
+$$\int_a^b f(x)\,dx=f(c)(b-a).$$
+
+This derivation shows why continuity is enough: it guarantees that $F$ is differentiable with derivative $f$, which is exactly the hypothesis Lagrange's theorem needs. The weighted form follows by applying the same argument to the function $G(x)=\int_a^x f(t)g(t)\,dt$ and comparing with $\int_a^x g$, or by the min-max argument given in the lesson.

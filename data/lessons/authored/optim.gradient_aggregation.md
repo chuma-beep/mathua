@@ -17,3 +17,25 @@ Aggregation spends the same sample budget as several single steps but produces o
 To check your understanding, average independent samples, account for correlation and spend one budget.
 
 Aggregation is the simplest variance reduction and the baseline against which snapshot and control-variate methods are measured.
+
+## Worked example
+
+Compare aggregating four sample gradients sequentially and in parallel.
+
+**Step 1. Sequential average.** Four gradients \(1,3,5,7\) average to \(4\), with variance \(\sigma^2/4\).
+
+**Step 2. Parallel average.** The same average is computed on four workers in one round, with the same variance and a quarter of the wall-clock time.
+
+**Step 3. Step size.** The step uses the average, so its noise is halved relative to a single sample.
+
+**Answer.** Aggregation reduces variance by the batch size regardless of the arrangement; the arrangement changes only the time.
+
+**Check.** Unequal batch sizes across workers bias the average unless the contributions are weighted by their sizes.
+
+## Theorem
+
+Averaging \(b\) independent gradients reduces variance by \(b\) and leaves the mean unchanged. Weighted averaging is required when batches differ in size, and the variance of the weighted average is the weighted sum of the individual variances.
+
+### Common mistake
+
+Averaging gradients computed at different parameters. Only gradients evaluated at the same point aggregate into an estimate of that point's gradient.

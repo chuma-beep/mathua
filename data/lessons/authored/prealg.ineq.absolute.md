@@ -1,3 +1,5 @@
+An absolute-value inequality such as |x| < 3 describes a distance from zero, so its solution is an interval centred at zero. The two directions must both be combined, which is where most errors occur.
+
 # Absolute value inequalities
 
 ## Distance From Zero
@@ -17,3 +19,21 @@ A greater-than sign points outward instead. The statement \\(|x - 3| > 2\\) give
 Count integers only after the interval is correct. For \\(|x - 3| < 2\\) the solution is \\(1 < x < 5\\). The integers inside are 2, 3 and 4.
 
 There are three of them. The endpoints 1 and 5 are excluded because the inequality is strict. Including either one would give four. Checking each candidate against the original absolute value is the safest way to confirm the count.
+
+## Worked example
+
+Solve |x − 2| ≤ 5.
+
+**Step 1.** The distance from x to 2 is at most 5.
+
+**Step 2.** So −5 ≤ x − 2 ≤ 5.
+
+**Step 3.** Add 2 throughout: −3 ≤ x ≤ 7.
+
+**Answer.** The solution is [−3, 7].
+
+**Check.** At x = 7 the distance is 5, included; at x = 8 it is 6, excluded.
+
+### Common mistake
+
+|x| < 3 is a single interval, but |x| > 3 is two rays, not an interval. Writing −3 < x < 3 for |x| > 3 inverts the meaning entirely, since the true solution is x < −3 or x > 3. Match the inequality direction to the shape of the solution.

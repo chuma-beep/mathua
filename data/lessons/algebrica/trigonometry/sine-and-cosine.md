@@ -208,3 +208,28 @@ plays an analogous role (it acts as an inner product). When this integral vanish
 
 > This property reveals that sine and cosine form a structurally independent system of oscillations. Because of this orthogonality, it becomes possible to isolate individual harmonic components inside a periodic function, an idea developed systematically in the theory of Fourier Series.
 
+## Theorem (The sine and cosine functions and their graphs)
+
+Define $\cos\theta$ and $\sin\theta$ as the $x$ and $y$ coordinates of the point on the unit circle at angle $\theta$ measured counterclockwise from $(1,0)$. Then $\sin^2\theta + \cos^2\theta = 1$, both functions are $2\pi$-periodic, $\sin$ is odd and $\cos$ is even, and their graphs are the standard waves with amplitude $1$ and period $2\pi$.
+
+## Proof
+
+The point $(\cos\theta, \sin\theta)$ lies on the unit circle $x^2 + y^2 = 1$, which gives the Pythagorean identity. Adding $2\pi$ to the angle returns to the same point, so both are $2\pi$-periodic. Reflecting across the $x$-axis changes $\theta$ to $-\theta$ and keeps the $x$-coordinate while negating the $y$-coordinate, giving $\cos(-\theta) = \cos\theta$ and $\sin(-\theta) = -\sin\theta$. The graphs follow by plotting the coordinates as the angle increases.
+
+## Worked example
+
+Evaluate the pair at $\theta = \pi/3$ and check the identity.
+
+**Step 1.** The point at $60^\circ$ on the unit circle is $(1/2, \sqrt3/2)$.
+
+**Step 2.** So $\cos(\pi/3) = 1/2$ and $\sin(\pi/3) = \sqrt3/2$.
+
+**Step 3.** Then $1/4 + 3/4 = 1$.
+
+**Answer.** The coordinates satisfy the identity exactly.
+
+**Check.** Both values lie in $[0,1]$ and the point has distance $\sqrt{1/4 + 3/4} = 1$ from the origin, as a point on the unit circle must.
+
+### Counterexample
+
+The identity $\sin(\alpha + \beta) = \sin\alpha + \sin\beta$ is false, and a single pair exposes it. At $\alpha = \beta = \pi/2$ the left side is $\sin\pi = 0$ while the right side is $1 + 1 = 2$. Sine is not additive, which is why the addition formula has a cross term $\sin\alpha\cos\beta + \cos\alpha\sin\beta$.

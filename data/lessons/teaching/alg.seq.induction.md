@@ -13,3 +13,29 @@ The induction step begins with an assumption, called the induction hypothesis, t
 ## Beyond the simple form
 
 Variants relax the two parts without changing the idea. Strong induction assumes the statement for every integer up to n rather than only n, which is needed when the next case depends on several earlier ones. Starting the base case later allows a statement to hold from some integer onwards rather than from one, and it is exactly what a statement false at the start requires.
+
+## Theorem (the principle of mathematical induction)
+
+If a statement $P(n)$ satisfies $P(1)$ and, for every $k\ge1$, $P(k)$ implies $P(k+1)$, then $P(n)$ holds for every positive integer $n$.
+
+## Proof
+
+Suppose some $n$ fails and let $m$ be the least such. Since $P(1)$ holds, $m>1$, so $m-1\ge1$ and $P(m-1)$ holds by minimality. The inductive step then gives $P(m)$, a contradiction. Hence no failure exists, which is the well-ordering of the positive integers.
+
+## Worked example
+
+Prove $\sum_{k=1}^n k^2=\dfrac{n(n+1)(2n+1)}6$.
+
+**Step 1.** Base: $n=1$ gives $1=1\cdot2\cdot3/6=1$.
+
+**Step 2.** Assume the formula at $n$; add $(n+1)^2$: $\frac{n(n+1)(2n+1)}6+(n+1)^2$.
+
+**Step 3.** Factor $(n+1)$: $\frac{(n+1)\bigl(n(2n+1)+6(n+1)\bigr)}6=\frac{(n+1)(n+2)(2n+3)}6$.
+
+**Answer.** The last expression is the formula at $n+1$, so induction closes.
+
+**Check.** At $n=2$ the formula gives $5$ and $1+4=5$.
+
+### Common mistake
+
+Using the statement to be proved inside the inductive step without saying so, or omitting the base case.

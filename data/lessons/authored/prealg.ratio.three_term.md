@@ -1,3 +1,5 @@
+A three-term ratio such as 2 : 3 : 5 compares three quantities at once, and the parts sum to the total number of shares. Each quantity is found by multiplying one share by its ratio number.
+
 # Three-term ratios
 
 ## Writing and reducing
@@ -11,3 +13,21 @@ When a ratio is given with a total, find the value of one part first. If the rat
 ## Checking the parts
 
 Add the scaled parts and compare the sum with the stated total. Then divide each part by the same factor and check that the reduced ratio matches the original. A common error is to divide only one term, which changes the comparison rather than simplifying it. Another check is to confirm that the largest share corresponds to the largest term in the ratio.
+
+## Worked example
+
+Divide 60 in the ratio 2 : 3 : 5.
+
+**Step 1.** The parts sum to 10 shares.
+
+**Step 2.** One share is 6.
+
+**Step 3.** The amounts are 12, 18 and 30.
+
+**Answer.** 12, 18 and 30.
+
+**Check.** They sum to 60 and divide to 2 : 3 : 5, as required.
+
+### Common mistake
+
+The divisor is the sum of the ratio numbers, not the largest one. Dividing 60 by 5 gives shares of 12 and amounts 24, 36, 60, which sum to 120. Add the parts first and divide the total by that sum.

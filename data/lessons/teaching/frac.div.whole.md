@@ -1,5 +1,9 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A whole number divided by a fraction asks how many copies of that fraction fill the whole.
+When the divisor is below 1, the answer is larger than the dividend, because each copy is smaller
+than one. Rewriting the whole over 1 makes the reciprocal rule apply without special cases.
+
 ## 4.2 Multiply and Divide Fractions
 
 ### Learning Objectives
@@ -701,3 +705,9 @@ Divide, and write the answer in simplified form: $\frac{7}{27} \div \frac{35}{36
 ### Try It 4.72
 
 Divide, and write the answer in simplified form: $\frac{5}{14} \div \frac{15}{28}.$
+
+### Common mistake
+
+Dividing by a fraction below 1 enlarges the result. \(3\div\frac{1}{4}=12\) because twelve
+quarters fill 3 wholes, not \(\frac{3}{4}\). The whole number becomes the numerator over 1 before the
+reciprocal is taken: \(3\div\frac{1}{4}=\frac{3}{1}\cdot\frac{4}{1}\).

@@ -220,3 +220,28 @@ Drawing a slope triangle can be helpful to think about slope. But what might hap
 
 ##
 
+## Theorem (slope between two points)
+
+For distinct points $(x_1,y_1)$ and $(x_2,y_2)$ with $x_1\neq x_2$, the slope of the line through them is $m=\dfrac{y_2-y_1}{x_2-x_1}$. A vertical line has undefined slope, and a horizontal line has slope 0.
+
+## Proof
+
+Slope measures vertical change per unit horizontal change. Similar triangles on the line give the same ratio for any two pairs of points, so the quotient is independent of the pair chosen and defines the line's steepness. When $x_1=x_2$ the denominator vanishes, so no finite ratio exists.
+
+## Worked example
+
+Find the slope through $(1,2)$ and $(4,11)$.
+
+**Step 1.** $y_2-y_1=11-2=9$.
+
+**Step 2.** $x_2-x_1=4-1=3$.
+
+**Step 3.** $m=9/3=3$.
+
+**Answer.** $m=3$.
+
+**Check.** From $(1,2)$, moving right 3 and up 9 returns to $(4,11)$, a rise of 3 per unit run.
+
+### Common mistake
+
+Subtracting in inconsistent order, such as $y_2-y_1$ over $x_1-x_2$, which flips the sign of the slope.

@@ -21,3 +21,25 @@ Substitute the input into \(y=ab^x\). Each step multiplies by \(b\), so a value 
 Do not add the growth factor repeatedly. Exponential change multiplies, it does not add a constant.
 
 Doubling populations and compound interest both follow this pattern. The growth factor is the multiplier per period, not the amount added.
+
+## Theorem (two points determine an exponential)
+
+Given $f(x)=Ca^x$ with two data points $(x_1,y_1)$, $(x_2,y_2)$, the base is $a=\left(y_2/y_1\right)^{1/(x_2-x_1)}$ and the constant is $C=y_1a^{-x_1}$.
+
+## Proof
+
+Divide the two equations: $y_2/y_1=a^{x_2-x_1}$, and taking the $(x_2-x_1)$-th root gives $a$. Substituting back into either equation gives $C$. Positivity of the $y_i$ is needed for the root, which is automatic for an exponential model.
+
+## Worked example
+
+**Step 1.** $(0,3)$ and $(2,12)$: $a^2=4$, so $a=2$.
+**Step 2.** $C=3\cdot2^0=3$.
+**Step 3.** $f(x)=3\cdot2^x$.
+
+**Answer.** $f(x)=3\cdot2^x$.
+
+**Check.** $f(2)=3\cdot4=12$, matching the second point.
+
+### Common mistake
+
+taking the square root and keeping the negative base, which is not allowed for a real exponential.

@@ -41,3 +41,19 @@ function it defines. Conversely, an infinitely differentiable function need
 not equal its Taylor series (the classic \(e^{-1/x^2}\) is flat at 0 but
 nonzero nearby), equality requires remainder estimates, not just existence
 of derivatives.
+
+## Derivation
+
+Consider $\sum a_n(x-c)^n$ and apply the ratio test to the absolute values:
+
+$$\left|\frac{a_{n+1}(x-c)^{n+1}}{a_n(x-c)^n}\right|=\left|\frac{a_{n+1}}{a_n}\right||x-c|\to L|x-c|.$$
+
+The series converges absolutely when $L|x-c|<1$, that is $|x-c|<1/L$, and diverges when $L|x-c|>1$. The radius of convergence is therefore
+
+$$R=\frac1L=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|$$
+
+when that limit exists. The root test gives the general form
+
+$$R=\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}},$$
+
+which applies even when the ratio limit fails. Inside the interval of convergence the series converges absolutely; outside it diverges. On any closed subinterval strictly inside, the convergence is uniform by the Weierstrass M-test, because $|a_n|r^n$ is summable for $r<R$. That uniformity is what allows term-by-term differentiation and integration.

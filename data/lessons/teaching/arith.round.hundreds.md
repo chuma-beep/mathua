@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Rounding to the nearest hundred replaces a number with the multiple of one hundred closest to it, which is useful when only the size of a quantity matters. The tens digit decides the direction. This section applies the rule and checks the result against the original.
+
 ## 1.1 Introduction to Whole Numbers
 
 ### Learning Objectives
@@ -546,3 +548,7 @@ Round to the nearest thousand: 63,921.
 ### Try It 1.20
 
 Round to the nearest thousand: 156,437.
+
+### Common mistake: looking at the wrong digit when rounding hundreds
+
+For rounding to hundreds the tens digit decides, not the ones digit. In 3,450 the tens digit is five, so the number rounds up to 3,500, and looking at the ones digit would leave it at 3,400. Identify the target place first, then read the digit immediately to its right.

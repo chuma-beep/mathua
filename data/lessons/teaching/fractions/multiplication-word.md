@@ -35,3 +35,11 @@ is fresh: \(\frac{4}{5} \cdot \frac{5}{6} = \frac{20}{30} = \frac{2}{3}\) of
 capacity is fresh water. Check: \(\frac{2}{3}\) is less than
 \(\frac{5}{6}\), and each factor is proper, so the product had to shrink, 
 the multiplication checks out.
+
+## Worked example
+
+A tank holds 48 litres and is \(\frac{3}{8}\) full. The amount of water is \(48 \times \frac{3}{8} = \frac{144}{8} = 18\) litres, since 48 divided by 8 is 6 and 3 groups of 6 make 18.
+
+### Common mistake
+
+Multiply by the fraction, do not divide by it: \(48 \times \frac{3}{8} = 18\), whereas \(48 \div \frac{3}{8} = 128\) answers how many three-eighths fit in 48, a different question. The word of signals multiplication.

@@ -178,3 +178,29 @@ Requires
 Enables
 
 The following concepts, [Cosine Function](https://algebrica.org/cosine-function/), [Vector Spaces](https://algebrica.org/vector-spaces/), [Vectors](https://algebrica.org/vectors/), are required as prerequisites for this entry.
+
+## Theorem (cosine similarity is a correlation)
+
+For nonzero $u,v$ the quantity $\cos\theta=\langle u,v\rangle/(\|u\|\|v\|)$ lies in $[-1,1]$, equals $1$ exactly when $u,v$ are positive multiples, $-1$ exactly when they are negative multiples, and $0$ exactly when they are orthogonal.
+
+## Proof
+
+By Cauchy–Schwarz, $|\langle u,v\rangle|\le\|u\|\|v\|$, so the quotient is bounded. Equality in Cauchy–Schwarz requires one vector to be a scalar multiple of the other, and the sign of the scalar gives the sign of the quotient; the definitions of the angle through the inner product then give the stated cases.
+
+## Worked example
+
+Compare $u=(1,2)$ and $v=(3,4)$.
+
+**Step 1.** $\langle u,v\rangle=3+8=11$.
+
+**Step 2.** $\|u\|=\sqrt5=2.2361$, $\|v\|=5$, so the denominator is $11.1803$.
+
+**Step 3.** The cosine is $0.98387$, giving $\theta=10.30^\circ$.
+
+**Answer.** Cosine similarity $0.9839$, angle $10.3^\circ$.
+
+**Check.** Comparing with $w=(2,4)=2u$ gives cosine exactly $1$, and with $(2,-1)$ gives $0$, both as the theorem requires.
+
+### Common mistake
+
+Applying it to vectors of different scale and reading a high cosine as numerical closeness. Cosine measures direction only; $(1,2)$ and $(1000,2000)$ have cosine $1$ despite being far apart.

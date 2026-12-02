@@ -15,3 +15,9 @@ Convert \(2\frac{1}{2}\). The improper fraction is \(\frac{5}{2}\) and multiplyi
 Write 175 percent over 100 and reduce: \(\frac{175}{100} = \frac{7}{4} = 1\frac{3}{4}\), which returns the mixed number. A useful second check takes the percent of a convenient whole: 175 percent of 4 is 7 and \(1\frac{3}{4} \times 4\) is also 7. A percent between 100 and 200 corresponds to a mixed number between 1 and 2.
 
 The percent of a mixed number is above 100 and the conversion back must restore the mixed form.
+
+### Common mistake
+
+A mixed number above \(1\) has a percent above \(100\). The value \(2\frac{1}{2}\) is
+\(250\) percent, not \(2.5\) percent and not \(205\) percent. The whole number \(2\) already
+contributes \(200\) percent, and the half adds another \(50\).

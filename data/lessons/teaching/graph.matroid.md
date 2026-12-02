@@ -17,3 +17,25 @@ The uniform matroid U_{r,n} declares every set of at most r elements independent
 For a connected graph on n vertices, the graphic matroid has rank n-1, the number of edges in a spanning tree. Every spanning tree is a basis, and every cycle is a circuit. Disconnected graphs have rank n minus the number of components.
 
 This dictionary lets graph algorithms be read as matroid algorithms. Kruskal's algorithm, for example, grows a maximum independent set by adding edges that do not create a circuit.
+
+## Theorem (graphic matroids and the greedy algorithm)
+
+The forests of a graph form a matroid: the independent sets are the acyclic edge sets, the circuits are the cycles, and the rank of an edge set is $n-c$ over its spanning subgraph. On any matroid the greedy algorithm finds a maximum-weight basis.
+
+## Proof
+
+The exchange axiom holds: if $A,B$ are forests with $|A|<|B|$, some edge of $B$ can be added to $A$ without creating a cycle, because $B$ spans more vertices within its components than $A$ does. For greedy, take the heaviest edge $e$; some maximum basis contains $e$, by the usual exchange argument, and induction on the contraction by $e$ completes the proof.
+
+## Worked example
+
+**Step 1.** Triangle with weights 5,4,3 on its edges.
+**Step 2.** Greedy takes 5 and 4, giving a basis of weight 9.
+**Step 3.** The third edge would close a cycle.
+
+**Answer.** Maximum spanning tree weight 9.
+
+**Check.** Rank of the triangle's edge set is $3-1=2$, so a basis has two edges, the two heaviest.
+
+### Common mistake
+
+applying greedy to a structure that is not a matroid, such as shortest paths, where the exchange axiom fails.

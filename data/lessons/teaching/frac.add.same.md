@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Two fractions with the same denominator are counts of the same unit fraction. Adding them adds the counts and keeps the unit, just as three apples plus two apples gives five apples. The denominator names the unit, so it does not change under addition.
+
 ## 4.4 Add and Subtract Fractions with Common Denominators
 
 ### Learning Objectives
@@ -330,3 +332,7 @@ Simplify: $\frac{2}{5} + \left( {- \frac{4}{5}} \right) - \frac{3}{5}.$
 ### Try It 4.124
 
 Simplify: $\frac{5}{9} + \left( {- \frac{4}{9}} \right) - \frac{7}{9}.$
+
+### Common mistake
+
+A common slip is to add the denominators as well as the numerators, writing \(\tfrac38+\tfrac28=\tfrac5{16}\). The denominator is the name of the part, not a number of parts. Since both fractions are measured in eighths, the total is five eighths.

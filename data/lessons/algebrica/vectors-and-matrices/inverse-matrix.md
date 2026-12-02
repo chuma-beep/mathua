@@ -230,3 +230,29 @@ A^{-1} = \\begin{pmatrix}
 \]
 
 A direct check confirms the result, since \( A \\cdot A^{-1} = I \).
+
+## Theorem (the identity is the multiplicative unit)
+
+For every $m\times n$ matrix $A$, $I_mA=AI_n=A$.
+
+## Proof
+
+$(I_mA)_{ij}=\sum_k\delta_{ik}a_{kj}=a_{ij}$ since only the $k=i$ term survives; the right multiplication is identical with $\delta_{kj}$. Hence both products reproduce $A$ entrywise.
+
+## Worked example
+
+Take $A=\begin{pmatrix}2&5\\1&3\end{pmatrix}$.
+
+**Step 1.** $I_2A$: each row of $I_2$ selects one row of $A$, giving $A$ again.
+
+**Step 2.** $AI_2$: each column of $I_2$ selects one column of $A$, again $A$.
+
+**Step 3.** Both equal $\begin{pmatrix}2&5\\1&3\end{pmatrix}$.
+
+**Answer.** $I_2A=AI_2=A$.
+
+**Check.** For a $2\times3$ matrix the identities must be $I_2A=A$ and $AI_3=A$; using $I_3$ on the left is not even conformable.
+
+### Common mistake
+
+Using a single identity for every shape. The sizes must match, $I_m$ on the left and $I_n$ on the right.

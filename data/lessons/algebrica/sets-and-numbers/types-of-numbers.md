@@ -1,3 +1,5 @@
+Number types nest: natural numbers are whole numbers, whole numbers include zero, integers add negatives, rationals add ratios and reals add the irrationals. Each set contains the previous one, so the classification is about the smallest set that fits.
+
 # Types of Numbers
 
 ![Venn diagram of number systems](svg/number-types-venn.svg)
@@ -131,3 +133,21 @@ z = a + bi
 where \(a\) and \(b\) are real numbers, called respectively the real part and the imaginary part of \(z\). When \(b = 0\) the number reduces to a real number, so \(\mathbb{R} \subset \mathbb{C}\). When \(a = 0\) and \(b \neq 0\) the number is called purely imaginary.
 
 The passage to \(\mathbb{C}\) makes it possible to take square roots of negative numbers and, more generally, to factor every polynomial completely: by the fundamental theorem of algebra, every non-constant polynomial with complex coefficients has at least one root in \(\mathbb{C}\). This closure property is not shared by \(\mathbb{R}\): the polynomial \(x^2 + 1\), for instance, has no real roots. A full treatment of complex numbers is given in the entry on complex numbers.
+
+## Worked example
+
+Classify 0, −5, 3/4 and π by the smallest set containing each.
+
+**Step 1.** 0 is a whole number, not a natural number under the counting convention.
+
+**Step 2.** −5 is an integer.
+
+**Step 3.** 3/4 is rational, and π is irrational, hence real.
+
+**Answer.** Whole, integer, rational and irrational respectively.
+
+**Check.** Each classification is the smallest set that contains the number, and each is also a member of every larger set.
+
+### Common mistake
+
+The sets are nested, so a number belongs to all larger sets too. Saying "3/4 is only rational and not real" is false, and saying "0 is not a whole number" contradicts the definition. Name the smallest set that fits and note the nesting.

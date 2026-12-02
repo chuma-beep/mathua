@@ -85,3 +85,30 @@ This means that for every second that passes, the car moves exactly 20 meters fo
   * Velocity describes how fast and in what direction an object moves.
   * Scalar velocity refers to the absolute value of velocity, representing only the speed of the object without considering the direction.
   * Vector velocity is the rate of change of position with respect to time, expressed as a vector tangent to the trajectory and oriented in the direction of motion.
+
+## Theorem (velocity and acceleration as derivatives)
+
+Let \(s(t)\) be the position of a particle on a line, differentiable in
+\(t\). Its instantaneous velocity is
+\[
+v(t)=s'(t)=\lim_{\Delta t\to 0}\frac{s(t+\Delta t)-s(t)}{\Delta t},
+\]
+and, when \(v\) is differentiable, its acceleration is
+\(a(t)=v'(t)=s''(t)\).
+
+## Proof
+
+The average velocity over \([t,t+\Delta t]\) is
+\(\bigl(s(t+\Delta t)-s(t)\bigr)/\Delta t\). The instantaneous velocity is
+defined as the limit of that quotient, which is \(s'(t)\) by the definition of
+the derivative. Differentiating \(v\) once more gives the instantaneous rate of
+change of velocity, that is, acceleration.
+
+### Common mistake
+
+Velocity and speed are not the same quantity. On a line, velocity carries
+a sign and speed is \(|v|\). A particle with \(v=-3\) is moving in the negative
+direction at speed \(3\). Also, the average velocity over an interval is not
+usually the instantaneous velocity at an endpoint; it equals the instantaneous
+velocity at some interior point only under the hypotheses of the mean value
+theorem.

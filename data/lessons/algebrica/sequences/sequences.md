@@ -95,3 +95,35 @@ This result guarantees that bounded monotonic sequences always converge, and the
   * Supremum: the least upper bound of a set of numbers.
 
   * Infimum: the greatest lower bound of a set of numbers.
+
+## Theorem (linearity of sigma notation)
+
+For constants $\alpha, \beta$ and sequences $(a_k), (b_k)$,
+
+$$\sum_{k=m}^{n}\bigl(\alpha a_k + \beta b_k\bigr) = \alpha\sum_{k=m}^{n} a_k + \beta\sum_{k=m}^{n} b_k,$$
+
+and the number of terms in $\sum_{k=m}^{n}$ is $n - m + 1$.
+
+## Proof
+
+Expand the left side term by term:
+
+$$\sum_{k=m}^{n}(\alpha a_k + \beta b_k) = (\alpha a_m + \beta b_m) + \cdots + (\alpha a_n + \beta b_n).$$
+
+Regrouping a finite sum of pairs is legitimate, so all the $\alpha a_k$ terms collect into $\alpha\sum a_k$ and all the $\beta b_k$ terms into $\beta\sum b_k$; the distributive law in the other direction gives the claim. Induction on the number of terms gives the same statement formally.
+
+## Worked example
+
+**Step 1.** Count the terms of $\sum_{k=3}^{7}(2k-1)$: there are $7 - 3 + 1 = 5$ terms.
+
+**Step 2.** Expand: $k=3,4,5,6,7$ gives $5, 7, 9, 11, 13$.
+
+**Step 3.** Sum: $5 + 7 + 9 + 11 + 13 = 45$. Using linearity, $2\sum_{k=3}^{7}k - 5 = 2(25) - 5 = 45$, since $\sum_{k=3}^{7} k = 3+4+5+6+7 = 25$.
+
+**Answer.** $45$.
+
+**Check.** The sequence is arithmetic with $d = 2$, so $S = \frac{5(5+13)}{2} = 45$, agreeing with the direct sum.
+
+### Common mistake
+
+Counting the range $3$ to $7$ as $7 - 3 = 4$ terms. The count is always $n - m + 1$; with four terms the sum would be $5+7+9+11 = 32$, which omits the final term.

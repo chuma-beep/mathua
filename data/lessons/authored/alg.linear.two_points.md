@@ -27,3 +27,29 @@ Either point gives the same \(b\). A useful check is to substitute the second po
 A finished answer should pass both points and show the slope read from the equation. Substitute both coordinates: the two sides must be equal. If the question asks only for the right-hand side, enter the expression and not the whole equation.
 
 The intercept is where the line crosses the \(y\)-axis, so it is the value of \(y\) at \(x=0\). That is exactly what \(b\) measures, and it is why the point \((0,b)\) is always on the line.
+
+## Theorem (the line through two points)
+
+The line through distinct $(x_1,y_1)$ and $(x_2,y_2)$ with $x_1\neq x_2$ has slope $m=(y_2-y_1)/(x_2-x_1)$ and equation $y-y_1=m(x-x_1)$. If $x_1=x_2$ the line is $x=x_1$.
+
+## Proof
+
+Every point on the line must have the same slope to $(x_1,y_1)$ as the second given point, which is the equation $m=(y-y_1)/(x-x_1)$ rewritten. Conversely any point satisfying it lies on the unique line through the two data, so the equation describes exactly that line.
+
+## Worked example
+
+Find the line through $(2,1)$ and $(5,7)$.
+
+**Step 1.** $m=(7-1)/(5-2)=6/3=2$.
+
+**Step 2.** Point-slope: $y-1=2(x-2)$.
+
+**Step 3.** Simplify: $y=2x-3$.
+
+**Answer.** $y=2x-3$.
+
+**Check.** At $x=5$: $10-3=7$, matching the second point.
+
+### Common mistake
+
+Computing the slope correctly but substituting the wrong point into the point-slope form, which shifts the line.

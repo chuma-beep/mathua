@@ -184,3 +184,29 @@ k \neq -4
 & x = \dfrac{2k - 1}{k + 4}\\;\in\\;\mathbb{R}
 \end{cases}
 \]
+
+## Theorem (solving a formula for a variable)
+
+To solve a literal equation for a chosen variable, isolate it using the same inverse operations as for a numerical equation, treating every other letter as a constant.
+
+## Proof
+
+Each step applies an operation and its inverse to both sides, which preserves the solution set for the chosen variable as long as the operation is invertible: adding a term, multiplying by a nonzero expression, or taking a root with the appropriate sign. The result expresses the variable as a function of the others.
+
+## Worked example
+
+Solve $P=2l+2w$ for $w$, then for $l$.
+
+**Step 1.** Subtract $2l$: $P-2l=2w$.
+
+**Step 2.** Divide by 2: $w=(P-2l)/2$.
+
+**Step 3.** For $l$, the same steps give $l=(P-2w)/2$.
+
+**Answer.** $w=\dfrac{P-2l}{2}$ and $l=\dfrac{P-2w}{2}$.
+
+**Check.** With $P=20$, $l=6$: $w=(20-12)/2=4$, and $2(6)+2(4)=20$.
+
+### Common mistake
+
+Dividing only one term by 2, writing $w=P/2-2l$ instead of dividing the whole difference.

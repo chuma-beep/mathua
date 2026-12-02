@@ -1,5 +1,7 @@
 # Partial products
 
+Partial products break a multiplication into place-value pieces, then add the pieces back together.
+
 Partial products split a two-digit factor into tens and ones. Multiplying each part by the other factor and adding the results gives the full product.
 
 ## Splitting the first factor
@@ -17,3 +19,7 @@ Add the two partial products to obtain the full product. The tens product contri
 The three sections form one chain. The first names the object, the second performs the computation and the third reads the result in context.
 
 Practice should be answered without a calculator first. Write the relation, substitute the published values and state the integer result. Then check the result against the defining identity or a second representation before moving to the next question.
+
+### Common mistake
+
+Leaving every partial product in the ones column. \(23 \times 14\) needs \(23 \times 4 = 92\) and \(23 \times 10 = 230\), not 92 twice.

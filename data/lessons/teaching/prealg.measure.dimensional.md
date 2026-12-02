@@ -1,3 +1,5 @@
+Dimensional analysis tracks the units through a calculation, so a wrong operation often shows up as a nonsensical unit. Multiplying quantities multiplies their units, and adding requires the same unit on both sides.
+
 # Dimensional Analysis
 
 ## Conversion Factors
@@ -24,3 +26,20 @@ A conversion that makes a large quantity smaller when the unit also became small
 
 Label every step with units; the cancellation pattern is the proof that the setup is correct.
 
+## Worked example
+
+A car travels 150 km in 2.5 h. Compute the speed with units.
+
+**Step 1.** Speed = distance/time = 150 km / 2.5 h.
+
+**Step 2.** The unit is km/h.
+
+**Step 3.** 150/2.5 = 60.
+
+**Answer.** 60 km/h.
+
+**Check.** 60 km/h × 2.5 h = 150 km, and hours cancel in the product.
+
+### Common mistake
+
+Only like units add; unlike units multiply or divide. Adding 150 km and 2.5 h gives 152.5 of nothing meaningful, which the units expose immediately. Keep the units attached to every number until the end.

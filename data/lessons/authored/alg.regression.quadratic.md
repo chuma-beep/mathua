@@ -25,3 +25,29 @@ Prediction substitutes a new input into the fitted equation. For a quadratic, th
 With \(y = 2x^2 - 3x + 1\), the prediction at \(x = 4\) is \(2 \times 16 - 3 \times 4 + 1 = 21\). The same equation gives 1 at \(x = 0\) and 0 at \(x = 1\).
 
 A prediction is only as good as the model. A parabola can fit a curved pattern well inside the data range and still mislead outside it, so extrapolation needs a reason beyond the coefficient values.
+
+## Theorem (fitting a quadratic exactly through three points)
+
+Three data points with distinct $x$-coordinates determine a unique quadratic $y=ax^2+bx+c$, found by solving the three linear equations obtained by substitution.
+
+## Proof
+
+Substituting each point gives a linear system in $(a,b,c)$ whose matrix is the Vandermonde matrix on the three $x$-values. Its determinant is $\prod_{i<j}(x_j-x_i)$, nonzero when the $x$-coordinates are distinct, so the system has a unique solution.
+
+## Worked example
+
+Fit $(-1,2)$, $(0,1)$, $(1,4)$.
+
+**Step 1.** Substituting: $a-b+c=2$, $c=1$, $a+b+c=4$.
+
+**Step 2.** With $c=1$: $a-b=1$ and $a+b=3$.
+
+**Step 3.** Adding gives $2a=4$, so $a=2$ and $b=1$.
+
+**Answer.** $y=2x^2+x+1$.
+
+**Check.** At $x=-1$: $2-1+1=2$; at $0$: $1$; at $1$: $2+1+1=4$.
+
+### Common mistake
+
+Using the least-squares formulas for a line on three points, which reports a best fit rather than the exact interpolant.

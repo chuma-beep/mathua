@@ -28,3 +28,17 @@ Invert the estimate to guess the \(n\)-th prime via \(p_n \approx n \log n\):
 3. The guess runs low by about 13 percent, typical first-order accuracy.
 
 So the same law reads backwards: counts give sizes, and sizes give counts.
+
+## Theorem (the prime number theorem)
+
+$\pi(x)\sim\dfrac{x}{\log x}$, equivalently $\psi(x)\sim x$, and $\mathrm{li}(x)=\int_2^x\dfrac{dt}{\log t}$ is the better approximation.
+
+## Proof
+
+Abel summation converts $\psi$ into $\pi$:
+$$\pi(x)=\frac{\psi(x)}{\log x}+\int_2^x\frac{\psi(t)}{t\log^2t}\,dt,$$
+so $\psi(x)\sim x$ implies $\pi(x)\sim x/\log x$ by splitting the integral at $x^{1-\varepsilon}$. The converse follows from the same identity applied backwards. That $\psi(x)\sim x$ is the content of the theorem, proved from the non-vanishing of $\zeta$ on $\Re s=1$ together with the explicit formula, whose zero sum is then $o(x)$. Integration by parts expands $\mathrm{li}(x)=x/\log x+x/\log^2x+\cdots$, which is why it tracks the counts far more closely.
+
+### Common mistake
+
+Using $x/\log x$ as an exact formula: it is asymptotic, and at $10^3$ it undercounts by 23 primes while $\mathrm{li}(x)$ is within 10.

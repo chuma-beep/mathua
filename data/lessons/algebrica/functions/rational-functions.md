@@ -92,3 +92,25 @@ Similarly, there is no single standard method for integrating rational functions
 
   * \( Q(x) \) is the quotient obtained from the division of \( N(x) \) by \( D(x) \).
   * \( R(x) \) is the remainder of the division.
+
+## Theorem (rational functions have vertical asymptotes at excluded zeros)
+
+For $f(x)=p(x)/q(x)$ in lowest terms, the domain excludes the real zeros of $q$; at each such zero the graph has a vertical asymptote, and the end behaviour is governed by the degrees of $p$ and $q$.
+
+## Proof
+
+Division by zero is undefined, so the zeros of $q$ are excluded. Near a simple zero $a$ of $q$, writing $q(x)=(x-a)s(x)$ with $s(a)\neq0$ shows $|f(x)|\to\infty$ as $x\to a$, which is a vertical asymptote. For large $|x|$ the ratio behaves like the ratio of leading terms, giving the horizontal or oblique asymptote.
+
+## Worked example
+
+**Step 1.** $f(x)=\dfrac{x+1}{x-2}$ has domain $x\neq2$.
+**Step 2.** Vertical asymptote $x=2$; the degrees are equal, so the horizontal asymptote is $y=1$.
+**Step 3.** $f(0)=-0.5$ and $f(4)=2.5$.
+
+**Answer.** vertical asymptote $x=2$, horizontal asymptote $y=1$.
+
+**Check.** For large $x$, $\dfrac{x+1}{x-2}\to1$, as the degree rule predicts.
+
+### Common mistake
+
+cancelling a factor that is also a zero of the numerator and calling it an asymptote; that is a hole.

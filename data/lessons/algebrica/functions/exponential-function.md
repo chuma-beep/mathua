@@ -209,3 +209,25 @@ Requires
 Enables
 
 The following concepts, [Functions](https://algebrica.org/functions/), are required as prerequisites for this entry.
+
+## Theorem (exponential functions grow by a constant factor)
+
+For $a>0$, $a\neq1$, the function $f(x)=a^x$ satisfies $f(x+y)=f(x)f(y)$, is strictly monotone (increasing for $a>1$, decreasing for $0<a<1$), and has range $(0,\infty)$.
+
+## Proof
+
+The functional identity follows from the exponent law $a^{x+y}=a^xa^y$. Strict monotonicity follows because for $h>0$, $a^{x+h}=a^x\,a^h$ and $a^h>1$ when $a>1$, $a^h<1$ when $a<1$. Positivity holds for all real $x$, and every positive value is attained because $a^x$ is continuous with the two limits $0$ and $\infty$.
+
+## Worked example
+
+**Step 1.** $2^3=8$ and $2^5=32$, so $2^{3+5}=8\cdot4$... check: $2^8=256=8\cdot32$.
+**Step 2.** $2^{-1}=0.5$, positive.
+**Step 3.** The range is $(0,\infty)$ and the graph passes through $(0,1)$ and $(1,2)$.
+
+**Answer.** $f(x)=2^x$ with $f(0)=1$, $f(3)=8$, range $(0,\infty)$.
+
+**Check.** $2^{x+y}=2^x2^y$ holds for $x=2$, $y=3$: $32=4\cdot8$.
+
+### Common mistake
+
+writing the range as $[0,\infty)$ or claiming the graph meets the $x$-axis.

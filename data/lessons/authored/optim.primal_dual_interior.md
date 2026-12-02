@@ -19,3 +19,25 @@ To check your understanding, evaluate the complementarity residual, count the un
 A primal-dual method is Newton's method on a perturbed KKT system, with the perturbation driven to zero.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller coefficients and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Worked example
+
+Solve the perturbed system for "minimise \(x\) subject to \(x-s=1\), \(s\ge0\)" at parameter \(\mu=1\).
+
+**Step 1. Write the conditions.** \(x-s=1\), the dual residual is satisfied with multiplier \(1\), and \(xs=\mu\).
+
+**Step 2. Eliminate \(s\).** \(s=x-1\), so \(x(x-1)=1\), giving \(x^2-x-1=0\).
+
+**Step 3. Take the positive root.** \(x=(1+\sqrt5)/2\approx1.618\) and \(s\approx0.618\).
+
+**Answer.** The point \((x,s,\lambda)=(1.618,0.618,1)\) satisfies all three conditions at \(\mu=1\).
+
+**Check.** \(xs=1.618\cdot0.618=1.000\), and \(x-s=1.000\), both to three decimals.
+
+## Theorem
+
+Primal-dual methods solve the perturbed KKT system with \(s_i\lambda_i=\mu\) in place of \(s_i\lambda_i=0\). As \(\mu\to0\) the iterates converge to a primal-dual optimal triple, with the duality gap equal to \(m\mu\).
+
+### Common mistake
+
+Driving only the primal residual to zero. The complementarity residual is the one that measures the gap, and a small primal residual alone proves nothing about optimality.

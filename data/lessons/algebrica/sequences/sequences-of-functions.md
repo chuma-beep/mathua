@@ -116,3 +116,46 @@ Therefore, for all \(n \geq N\) and for all \(x \in [0,1]\), we have:
 \[|f_n(x) - f(x)| < \varepsilon \]
 
 This confirms that the sequence of functions \(f_n(x) = \frac{x}{n}\) converges uniformly to the limit function \(f(x) = 0\) on the interval \([0,1]\).
+
+## Theorem (uniform limit of continuous functions)
+
+Let $f_n\to f$ uniformly on a set $E$, and let each $f_n$ be continuous at
+$x_0\in E$. Then $f$ is continuous at $x_0$.
+
+## Proof
+
+Let $\epsilon>0$. Uniform convergence gives $N$ such that
+$|f_n(t)-f(t)|<\epsilon/3$ for all $t\in E$ and all $n\ge N$. Fix such an
+$n$. Continuity of $f_n$ at $x_0$ gives $\delta>0$ with
+$|f_n(x)-f_n(x_0)|<\epsilon/3$ whenever $|x-x_0|<\delta$.
+
+Then for such $x$,
+$$ |f(x)-f(x_0)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(x_0)|+|f_n(x_0)-f(x_0)|
+   <\frac\epsilon3+\frac\epsilon3+\frac\epsilon3=\epsilon . $$
+So $f$ is continuous at $x_0$.
+
+## Worked example
+
+Show that $f_n(x)=x^n$ converges pointwise on $[0,1]$ but not uniformly.
+
+**Step 1.** For $0\le x<1$, $x^n\to0$. At $x=1$, $x^n=1$ for every $n$. So the
+pointwise limit is $f(x)=0$ for $x<1$ and $f(1)=1$.
+
+**Step 2.** $f$ is discontinuous at $1$, although every $f_n$ is continuous.
+By the theorem, the convergence cannot be uniform.
+
+**Step 3.** Confirm directly: $\sup_{[0,1]}|f_n-f|=1$ for every $n$, because
+$f_n(1)-f(1)=0$ but $f_n(x)\to1$ as $x\to1^-$, so the supremum of the error
+is $1$.
+
+**Answer.** Pointwise limit $f=\mathbf 1_{\{1\}}$; the sup-norm error is $1$
+for all $n$, so the convergence is not uniform.
+
+**Check.** For uniform convergence the sup error must go to $0$. It does not.
+
+### Common mistake
+
+Assuming that a pointwise limit of continuous functions is continuous. The
+theorem needs uniformity; $x^n$ is the standard witness that pointwise is not
+enough. A second error is checking convergence at finitely many points, which
+never detects a moving maximum.

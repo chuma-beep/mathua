@@ -24,3 +24,29 @@ angles \(3x\) are 30, 150, 390, 510, 750 and 870 degrees. Dividing by 3 gives 10
 three full turns inside one turn of \(x\). That is the pattern for every multiple angle.
 
 Count the solutions of the multiple angle first, then divide.
+
+## Theorem (Equations mixing different angles)
+
+An equation combining $\theta$ and $2\theta$ (or other multiples) is solved by expressing every term in a single angle through the multiple-angle identities, then solving the resulting equation in that angle.
+
+## Proof
+
+The double-angle identities express $\sin 2\theta$ and $\cos 2\theta$ in terms of $\sin\theta$ and $\cos\theta$, so substitution reduces the equation to one in a single angle. The reduction is an equality on the whole domain of the identities, so the solution set is preserved; the resulting equation is then solved by factoring or by the quadratic method.
+
+## Worked example
+
+Solve $\sin 2\theta = \sin\theta$ for $\theta \in [0, 2\pi)$.
+
+**Step 1.** Replace $\sin 2\theta$ by $2\sin\theta\cos\theta$.
+
+**Step 2.** Then $\sin\theta(2\cos\theta - 1) = 0$.
+
+**Step 3.** So $\sin\theta = 0$ gives $0, \pi$, and $\cos\theta = 1/2$ gives $\pi/3, 5\pi/3$.
+
+**Answer.** $\theta \in \{0, \pi/3, \pi, 5\pi/3\}$.
+
+**Check.** At $\theta = \pi/3$ both sides are $\sqrt3/2$, and at $\theta = \pi$ both are $0$, confirming.
+
+### Counterexample
+
+The equation is not solved by dividing by $\sin\theta$, because that factor vanishes at solutions. Dividing gives $2\cos\theta = 1$ and loses $\theta = 0$ and $\theta = \pi$. The mixed-angle reduction is correct, but the subsequent algebraic step must preserve the zeros of every factor.

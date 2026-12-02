@@ -78,3 +78,29 @@ In this case, \(n\) is even, and the number under the root is negative, so the e
 The solution to the equation is: \[\nexists x \in \mathbb{R}\]
 
 ##### Indeed, the examples presented are merely generic illustrations of easily solvable equations. In practice, it is possible to encounter instances where complex [polynomial equations](<../polynomial-equations/>) may be reduced to binomial equations, which, as demonstrated, can be resolved using straightforward methods
+
+## Theorem (equations with a squared binomial)
+
+The equation $(x+a)^2=k$ has real solutions exactly when $k\ge0$, namely $x=-a\pm\sqrt k$; when $k<0$ there is no real solution.
+
+## Proof
+
+A real square is nonnegative, so $k<0$ is impossible. For $k\ge0$, take square roots of both sides: $x+a=\pm\sqrt k$, since $u^2=k$ has the two solutions $u=\pm\sqrt k$ when $k>0$ and the single solution $u=0$ when $k=0$. Subtracting $a$ gives the stated values.
+
+## Worked example
+
+Solve $(x-3)^2=16$.
+
+**Step 1.** Take roots: $x-3=\pm4$.
+
+**Step 2.** So $x=7$ or $x=-1$.
+
+**Step 3.** Both are valid since the right side is positive.
+
+**Answer.** $x=7$ or $x=-1$.
+
+**Check.** $(7-3)^2=16$ and $(-1-3)^2=16$.
+
+### Common mistake
+
+Taking only the positive root, which loses one of the two solutions.

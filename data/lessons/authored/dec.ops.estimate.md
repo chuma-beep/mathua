@@ -1,3 +1,5 @@
+Estimating a decimal computation means rounding to convenient values and computing with those, giving a check on the exact answer's size. A good estimate lies within a small factor of the true value, and a large disagreement signals a misplaced decimal point.
+
 # Estimating with decimals
 
 ## Rounding decimals
@@ -17,3 +19,21 @@ Use the estimate to judge whether an exact answer is reasonable. An exact answer
 Compute the exact value after estimating and compare the two results. The difference shows how much the rounding changed the answer. A small difference is expected when the decimals are close to whole numbers.
 
 The comparison is a check on the arithmetic, not a reason to replace the exact answer with the estimate. Keep the exact value when the question asks for it.
+
+## Worked example
+
+Estimate 0.49 × 21.3.
+
+**Step 1.** Round to 0.5 and 20.
+
+**Step 2.** 0.5 × 20 = 10.
+
+**Step 3.** The exact product is 10.437, close to the estimate.
+
+**Answer.** The estimate is 10 and the true value about 10.4.
+
+**Check.** The ratio 10.437/10 = 1.04 is near 1, so no decimal slip occurred.
+
+### Common mistake
+
+Rounding both factors changes the product's scale, and the estimate is not the answer. Reporting 10 for 0.49 × 21.3 is off by four percent here, which is fine as a check and wrong as a result. Estimation checks magnitude; the exact computation supplies digits.

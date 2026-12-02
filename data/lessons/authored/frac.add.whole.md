@@ -15,3 +15,7 @@ Add 2 and \(\frac{3}{5}\). Converting 2 to fifths gives \(\frac{10}{5}\), so the
 Subtract the whole number from the sum: \(\frac{13}{5} - 2 = \frac{13}{5} - \frac{10}{5} = \frac{3}{5}\), which returns the original fraction. In decimal form the sum is 2.6 and \(2 + 0.6\) gives the same value. A sum whose fractional part is at least 1 signals a missed carry.
 
 The whole number joins the fraction only after it wears the same denominator.
+
+### Common mistake
+
+The whole number is not one more piece of the numerator. Writing $2 + \frac{3}{5}$ as $\frac{5}{5}$ treats the whole 2 as a single fifth and collapses the sum to 1. Each whole unit supplies five fifths, so 2 becomes $\frac{10}{5}$ and the sum is $\frac{13}{5}$. Convert the whole number over the fraction denominator before adding.

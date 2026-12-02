@@ -83,3 +83,17 @@ Then \(H^0 = \mathbb{Z}\), \(H^1 = \ker(\times 2) = 0\) and \(H^2 = \mathbb{Z}/2
 H^0 \cong \mathbb{Z}, \qquad H^1 \cong \mathbb{Z}^2, \qquad H^2 \cong \mathbb{Z}.
 \]
 The cup product \(a \smile b\) generates \(H^2\), so the ring is \(\mathbb{Z}[a,b]/(a^2, b^2)\) in the graded sense: exterior on two degree-one generators. The cell complex alone gives the groups, and the product needs the cup construction on cochains.
+
+### Counterexample
+
+Cohomology is not a relabelling of homology: passing to duals destroys torsion, so \(H^1\) can vanish while \(H_1\) does not. Take \(X = \mathbb{RP}^2\), whose integral homology is
+\[
+H_0 \cong \mathbb{Z}, \qquad H_1 \cong \mathbb{Z}/2, \qquad H_2 \cong 0.
+\]
+The universal coefficient theorem gives
+\[
+H^1(\mathbb{RP}^2;\mathbb{Z}) \cong \operatorname{Hom}(H_1, \mathbb{Z}) \oplus \operatorname{Ext}(H_0, \mathbb{Z}) \cong \operatorname{Hom}(\mathbb{Z}/2,\mathbb{Z}) \oplus 0 = 0,
+\]
+since every homomorphism out of a finite group into \(\mathbb{Z}\) is zero.
+
+**Check.** For a free group the two agree: on the torus \(H_1 \cong \mathbb{Z}^2\) and \(H^1 \cong \mathbb{Z}^2\). The discrepancy appears exactly where torsion does, and it is why the cup product and the Ext term are not optional decorations.

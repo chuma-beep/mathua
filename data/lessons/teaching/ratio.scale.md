@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A scale drawing preserves shape while changing size, with every length multiplied by the same factor. Map scales are usually written as a ratio, such as 1 : 50000, meaning one unit on the map represents 50000 of the same unit on the ground.
+
 ## 5.6 Ratios and Rate
 
 ### Learning Objectives
@@ -436,3 +438,21 @@ Translate the word phrase into an algebraic expression.
 Translate the word phrase into an algebraic expression.
 
 (a) $m$ miles per 9 hours (b) $x$ students to 8 buses (c) $y$ dollars for 40 hours
+
+## Worked example
+
+On a map with scale 1 : 50000, two towns are 4 cm apart. Find the real distance in kilometres.
+
+**Step 1.** 4 cm represents 4 × 50000 = 200000 cm.
+
+**Step 2.** Convert: 200000 cm = 2000 m.
+
+**Step 3.** That is 2 km.
+
+**Answer.** The towns are 2 km apart.
+
+**Check.** 2 km = 200000 cm, and dividing by the scale gives 4 cm, as measured.
+
+### Common mistake
+
+The scale applies to lengths, and areas scale by its square. A 1 : 50000 map shows areas at 1 : 2.5 × 10⁹, not 1 : 50000. Convert only lengths with the linear factor, and square it for area.

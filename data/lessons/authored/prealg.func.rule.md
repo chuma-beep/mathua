@@ -1,3 +1,5 @@
+A function rule turns each input into exactly one output, and it can be written as an equation, described in words or shown as a table. The defining property is uniqueness of the output, not the form of the description.
+
 # Writing a function rule from a table
 
 ## Rules From a Table
@@ -17,3 +19,21 @@ The gap between the test value and the table value is constant, which is why a s
 The correction is the output when the input is zero, so it is the starting value of the rule. With a multiplier of 2 and a correction of 3, the rule is \\(y = 2x + 3\\).
 
 Verify against a row that was not used to build the rule. At \\(x = 3\\) the rule gives \\(6 + 3 = 9\\), which matches the table. Two agreeing rows make an arithmetic slip unlikely. Every row must agree.
+
+## Worked example
+
+A function adds 5 and then doubles. Write its rule and find the output for 3.
+
+**Step 1.** Add 5: x + 5.
+
+**Step 2.** Double: 2(x + 5).
+
+**Step 3.** At x = 3 this is 2 × 8 = 16.
+
+**Answer.** f(x) = 2(x + 5) and f(3) = 16.
+
+**Check.** Undoing the rule from 16 gives 8 then 3, recovering the input.
+
+### Common mistake
+
+The order of the operations changes the rule. Doubling then adding 5 gives 2x + 5, which produces 11 at x = 3 instead of 16. Read the description as a sequence of operations and write the expression in that order.

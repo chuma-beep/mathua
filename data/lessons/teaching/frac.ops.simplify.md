@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A fraction is simplified when no factor above one divides both the numerator and the denominator. Dividing both by their greatest common factor reaches that form in one step, and the value never changes because the factor removed is one.
+
 ## 4.1 Visualize Fractions
 
 ### Learning Objectives
@@ -647,3 +649,7 @@ Order each of the following pairs of numbers, using $<$ or $\text{>:}$
 2.  (b)$-2\frac{1}{4}\text{\;\;}-2$
 3.  (c)$- \frac{3}{5}\underset{\;\;}{\quad} - \frac{4}{5}$
 4.  (d)$-4\underset{\;\;}{\quad} - \frac{10}{3}$
+
+### Common mistake
+
+Simplify by dividing, not subtracting: \(\frac{12}{18} = \frac{2}{3}\) after dividing both terms by 6, not \(\frac{10}{16}\) from subtracting 2 from each. Only a common factor may be removed, and subtracting is not division.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Division by a fraction asks how many copies of that fraction fit inside the dividend. Inverting the divisor and multiplying answers the question in one step, which is why \(\frac{3}{4} \div \frac{1}{8}\) counts eighths and gives 6.
+
 ## 4.2 Multiply and Divide Fractions
 
 ### Learning Objectives
@@ -701,3 +703,7 @@ Divide, and write the answer in simplified form: $\frac{7}{27} \div \frac{35}{36
 ### Try It 4.72
 
 Divide, and write the answer in simplified form: $\frac{5}{14} \div \frac{15}{28}.$
+
+### Common mistake
+
+Invert the divisor, not the dividend: \(\frac{3}{4} \div \frac{1}{8} = \frac{3}{4} \times \frac{8}{1} = 6\), not \(\frac{4}{3} \times \frac{1}{8}\). Dividing by a fraction below one enlarges the result, so 6 is the sanity check.

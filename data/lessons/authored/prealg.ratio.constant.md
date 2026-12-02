@@ -1,3 +1,5 @@
+Two quantities are in a proportional relationship when their ratio is constant, so one is a fixed multiple of the other. That constant is the unit rate and the slope of the graph through the origin.
+
 # The constant of proportionality
 
 ## Finding the constant
@@ -17,3 +19,21 @@ Keep the units attached to the constant. A constant of 3 dollars per item means 
 A table is proportional only when every pair has the same quotient. Check at least two rows, and check the row with the largest values because rounding errors are easier to see there.
 
 A graph of a proportional relationship is a straight line through the origin. A straight line that misses the origin is not proportional. The constant is the slope of that line.
+
+## Worked example
+
+A car uses 6 L per 100 km. Find the constant of proportionality between fuel and distance.
+
+**Step 1.** Write the ratio 6 L / 100 km.
+
+**Step 2.** Simplify to 0.06 L/km.
+
+**Step 3.** Fuel = 0.06 × distance.
+
+**Answer.** The constant is 0.06 L/km.
+
+**Check.** For 250 km the fuel is 15 L, and 15/250 = 0.06, consistent.
+
+### Common mistake
+
+The constant of proportionality depends on which quantity is on top. Distance per fuel is 100/6 ≈ 16.7 km/L, the reciprocal of 0.06 L/km. Both are correct statements about the same relationship, and mixing them changes every prediction.

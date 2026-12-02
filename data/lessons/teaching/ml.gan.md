@@ -23,3 +23,27 @@ So the target is precise: generator distribution equal to data, discriminator at
 ## When the generator collapses
 
 If $G$ discovers 2 of 10 data modes fool $D$ reliably, it may emit only those: mode collapse, with coverage 0.2 and no pressure to diversify. Wasserstein GANs replace the classifier loss with Earth mover distance for smoother gradients, change the game when the players stall.
+
+## Theorem (the GAN objective is a minimax game)
+
+With generator $G$ and discriminator $D$,
+$$\min_G\max_D\;E_{x\sim p_{\text{data}}}\log D(x)+E_{z}\log\bigl(1-D(G(z))\bigr),$$
+whose optimum has $D=1/2$ everywhere and $G$ matching the data distribution; for a fixed $G$ the optimal $D$ is $p_{\text{data}}/(p_{\text{data}}+p_g)$.
+
+## Proof
+
+For fixed $G$ the objective is $\int p_{\text{data}}\log D+p_g\log(1-D)$, maximised pointwise at $D=p_{\text{data}}/(p_{\text{data}}+p_g)$. Substituting back gives $2\,\mathrm{JSD}(p_{\text{data}}\|p_g)-\log4$, which is minimised exactly when the two distributions coincide. At that point $D=1/2$ everywhere.
+
+## Worked example
+
+**Step 1.** At a point where $p_{\text{data}}=0.8$ and $p_g=0.2$.
+**Step 2.** Optimal $D=0.8/1.0=0.8$.
+**Step 3.** Substituting gives $0.8\log0.8+0.2\log0.2=-0.5004$, against $-\log2=-0.6931$ at equality.
+
+**Answer.** $D=0.8$ at that point, with the objective $0.193$ above its minimum.
+
+**Check.** The gap to $-\log2$ is exactly twice the Jensen-Shannon divergence, which vanishes only when the distributions agree.
+
+### Common mistake
+
+training $D$ to optimality at every step in practice; the gradient to $G$ then vanishes and the generator stops improving.

@@ -234,3 +234,23 @@ If you multiplied out $(a+b+c)(d+e+f+g)$, how many terms would there be? (Try to
 
 ##
 
+## Theorem (multiplying monomials)
+
+$(ax^m)(bx^n)=abx^{m+n}$ and a monomial times a polynomial distributes term by term.
+
+## Proof
+
+The product of powers of the same base adds exponents by definition of $x^{m+n}$ as $m$ factors times $n$ factors; distributing over the sum then gives the polynomial case.
+
+## Worked example
+
+**Step 1.** $(-3x^2)(4x^5)=-12x^7$.
+**Step 2.** $2x^3(x^2-3x+4)=2x^5-6x^4+8x^3$.
+
+**Answer.** $-12x^7$ and $2x^5-6x^4+8x^3$.
+
+**Check.** At $x=1$: $2(1-3+4)=4$, matching $2-6+8=4$.
+
+### Common mistake
+
+multiplying the exponents instead of adding them.

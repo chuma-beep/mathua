@@ -15,3 +15,9 @@ Take \(q = \frac{7}{9}\). Multiplying by \(\frac{6}{5}\) gives \(\frac{42}{45} =
 Divide each product by its multiplier. For the first, \(\frac{14}{15} \div \frac{6}{5} = \frac{14}{15} \times \frac{5}{6} = \frac{70}{90} = \frac{7}{9}\). For the second, \(\frac{28}{45} \div \frac{4}{5} = \frac{28}{45} \times \frac{5}{4} = \frac{140}{180} = \frac{7}{9}\). Both checks return the starting value, so both predictions hold.
 
 The multiplier alone tells the direction and the division confirms it.
+
+### Common mistake
+
+A product of fractions is not always smaller than both factors. Multiplying by a
+factor above 1 enlarges: \(\frac{3}{4}\times 2=\frac{3}{2}\). Only a factor strictly between 0
+and 1 shrinks the other factor, so predict the direction from the size of the multiplier.

@@ -49,3 +49,29 @@ for each coin \(c\), with \(w(0)=1\) and the coin loop outside the amount loop. 
 The order of the loops carries the meaning. With the amount outside and the coins inside, the same multiset is counted once per ordering, so the result counts sequences of coins instead of ways. That is a legitimate count for a different question, and using it for "ways" silently multiplies the answer by the number of orderings.
 
 A last check on any dynamic program: the answer must be read from the entry that corresponds to the original instance, the transitions must stay inside the table, and every state must be reachable in the chosen order. A table that is filled in the wrong order can still produce plausible numbers, which is why the dependency order is part of the correctness argument rather than an implementation detail.
+
+## Theorem (dynamic programming is correct when subproblems nest)
+
+If a problem's optimal value satisfies a Bellman equation $V(s)=\min_{a}\{c(s,a)+V(s')\}$ over smaller states $s'$, and the table is filled in an order where every $s'$ is computed before $s$, then the computed table equals the true optimal value at every state.
+
+## Proof
+
+Induct on the size of the state. For the smallest states the recurrence has no successors and the base value is the answer. For a general state $s$, every $s'$ in the recurrence is strictly smaller, so by hypothesis the table already holds $V(s')$. Minimising $c(s,a)+V(s')$ over the legal actions therefore reproduces the true minimum, because the optimal completion of any first action is itself optimal for the successor state: if a cheaper completion existed for $s'$, replacing the tail would improve the solution through $s$, contradicting optimality. This is the principle of optimal substructure.
+
+## Worked example
+
+Edit distance from "kitten" to "sitting" with unit costs for insert, delete and substitute.
+
+**Step 1.** Base row $d(0,j)=j$ and base column $d(i,0)=i$.
+
+**Step 2.** Compare "k" with "s": $d(1,1)=1$ (substitute), and the rest of the first row of the table follows from $d(i,j)=\min\{d(i-1,j)+1,\ d(i,j-1)+1,\ d(i-1,j-1)+[a_i\ne b_j]\}$.
+
+**Step 3.** Filling the table row by row gives $d(6,7)$, with the diagonal matches "i","t","t" contributing no cost at positions 2, 4 and 5.
+
+**Answer.** The distance is $3$: substitute "k"$\to$"s", substitute "e"$\to$"i", insert "g".
+
+**Check.** Three operations are needed because a lower bound is available: "kitten" and "sitting" differ in length by one (so at least one insertion) and share only three positions in place, so at least two substitutions are required, giving $1+2=3$.
+
+### Common mistake
+
+Recursion without memoisation recomputes the same states exponentially often; the table is what turns an exponential search into a polynomial one. Filling the table in an order that reads a state before it is computed (for instance reading the current row while writing it) silently produces wrong answers.

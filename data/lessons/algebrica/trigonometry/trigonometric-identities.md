@@ -257,3 +257,29 @@ These identities are derived from Werner's formulas by the substitution:
 \]
 
 so that \(p = \alpha + \beta\) and \(q = \alpha - \beta\). Replacing these values in Werner's identities and multiplying both sides by two yields the prosthaphaeresis formulas. Their name derives from the Greek words for addition and subtraction, and reflects the historical role they played in pre-logarithmic astronomy, where they were used to convert multiplications into additions and thus simplify numerical computation.
+
+## Theorem (Identities follow from the unit-circle definitions)
+
+An identity in one angle holds for all angles for which both sides are defined. The elementary ones are $\sin^2\theta + \cos^2\theta = 1$, $\tan\theta = \sin\theta/\cos\theta$, and $1 + \tan^2\theta = \sec^2\theta$. Proving an identity means transforming one side into the other by valid substitutions, not by asserting equality at sample values.
+
+## Proof
+
+Each identity is a consequence of the definitions: the point $(\cos\theta,\sin\theta)$ lies on $x^2 + y^2 = 1$, giving the Pythagorean identity; the tangent is the ratio of the coordinates; dividing the Pythagorean identity by $\cos^2\theta$ gives the secant form. A valid chain of equivalences then establishes any derived identity for all admissible $\theta$.
+
+## Worked example
+
+Prove $\frac{1 - \cos^2\theta}{\sin\theta} = \sin\theta$ for $\sin\theta \ne 0$.
+
+**Step 1.** The numerator is $1 - \cos^2\theta = \sin^2\theta$ by the Pythagorean identity.
+
+**Step 2.** The quotient is $\sin^2\theta/\sin\theta$.
+
+**Step 3.** For $\sin\theta \ne 0$ this equals $\sin\theta$.
+
+**Answer.** The identity holds wherever the left side is defined.
+
+**Check.** At $\theta = \pi/2$ both sides are $1$, and at $\theta = \pi/6$ both are $1/2$.
+
+### Counterexample
+
+An identity proved by checking values is not proved at all, and the gap is real. The equation $\sin 2\theta = 2\sin\theta$ holds at $\theta = 0$ but fails at $\theta = \pi/4$, where the left side is $1$ and the right is $\sqrt2$. Sample checks can refute but never confirm, which is why the derivation must be symbolic.

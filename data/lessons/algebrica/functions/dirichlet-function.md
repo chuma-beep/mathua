@@ -95,3 +95,25 @@ Consequently, the Thomae function is Riemann integrable, with integral equal to 
   * **Princeton University, J. Shapiro**. [Lebesgue’s Theorem and the Dirichlet Function](https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf)
 
   * **UC Davis J. K. Hunter**. [The Riemann Integral](https://www.math.ucdavis.edu/~hunter/m125b/ch1.pdf)
+
+## Theorem (the Dirichlet function is nowhere continuous)
+
+The function $D(x)=1$ for rational $x$ and $0$ for irrational $x$ is defined everywhere but continuous nowhere, and it has no limit at any point.
+
+## Proof
+
+Between any two rationals there is an irrational and between any two irrationals a rational. Hence every interval contains points where $D=1$ and points where $D=0$, so any candidate limit $L$ is at distance at least $\tfrac12$ from one of the values on every small neighbourhood; no $\varepsilon<\tfrac12$ can be met, and continuity fails at every point.
+
+## Worked example
+
+**Step 1.** At $x=0$, rationals near 0 give $D=1$ and irrationals give $D=0$.
+**Step 2.** Take $\varepsilon=0.4$; every neighbourhood of 0 contains both values.
+**Step 3.** So no $\delta$ works and $D$ is discontinuous at 0, and similarly everywhere.
+
+**Answer.** $D$ is discontinuous at every real number.
+
+**Check.** The value $D(0)=1$ plays no role: continuity compares $D(x)$ with $D(0)$ for all nearby $x$, rational or not.
+
+### Common mistake
+
+concluding continuity from the fact that both rationals and irrationals are dense; density is exactly what destroys continuity.

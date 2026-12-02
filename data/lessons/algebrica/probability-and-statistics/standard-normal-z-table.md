@@ -115,3 +115,35 @@ From the standard normal table, we obtain
 \[P(Z < -1.25) = 0.1056 \]
 
 ##### This means that approximately 10.56% of all batteries are expected to last less than 6.5 hours.
+
+## Worked example
+
+Scores are normally distributed with mean 70 and standard deviation 3. Use the standard normal table with \(\Phi(1)=0.8413\) and \(\Phi(2)=0.9772\) to find the probability of a score below 76 and the probability of a score between 67 and 76.
+
+1. For 76,
+\[
+z=\frac{76-70}{3}=2,
+\]
+so \(P(X<76)=\Phi(2)=0.9772\).
+2. For 67,
+\[
+z=\frac{67-70}{3}=-1,
+\]
+so \(P(X<67)=\Phi(-1)=1-\Phi(1)=0.1587\).
+3. Therefore
+\[
+P(67<X<76)=0.9772-0.1587=0.8185.
+\]
+About 82 percent of scores fall in that range.
+
+## Derivation
+
+Standardisation is a change of origin and scale. If \(X\sim N(\mu,\sigma^2)\) and \(Z=(X-\mu)/\sigma\), then
+\[
+P(X\le x)=P\left(Z\le\frac{x-\mu}{\sigma}\right)=\Phi\left(\frac{x-\mu}{\sigma}\right),
+\]
+so one table for the standard normal serves every normal distribution. The table lists \(\Phi(z)=P(Z\le z)\), the area to the left. Symmetry gives \(\Phi(-z)=1-\Phi(z)\), and the total area is one, so an upper tail is \(1-\Phi(z)\). A probability between two values is the difference of two table entries, because the intervals nest. Standardisation also explains why \(z\)-scores are comparable across variables: a \(z\) of 2 says the same thing about relative position whatever the units.
+
+### Common mistake
+
+A \(z\)-score is not a probability. It is a number of standard deviations from the mean, and it must be converted through the table or the distribution function before it becomes a probability.

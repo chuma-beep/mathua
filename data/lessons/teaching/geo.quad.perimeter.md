@@ -47,3 +47,15 @@ Perimeter is a length, so it is measured in plain units: cm, m, inches, never sq
 - Perimeter = add up all the side lengths.
 - Shortcuts: rectangle $2l + 2w$, square $4s$, regular polygon $n \cdot s$.
 - Perimeter units are the same units as the sides (not squared).
+
+## Theorem (Perimeter of quadrilaterals)
+
+The perimeter of any quadrilateral is the sum of its four side lengths, with special forms for a rectangle 2(l + w) and a square 4s.
+
+## Derivation
+
+Perimeter counts the boundary once, so it is the total of the edge lengths regardless of shape. The special forms collect equal sides.
+
+## Worked example
+
+Find the perimeter of a rectangle 7 by 3 and of a rhombus of side 5. **Step 1.** Rectangle 2(7+3) = 20. **Step 2.** Rhombus 4·5 = 20. **Step 3.** Equal perimeters, different shapes. **Answer.** 20 each. **Check.** Both have four sides summing to 20.

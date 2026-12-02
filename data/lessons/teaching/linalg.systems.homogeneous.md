@@ -33,3 +33,29 @@ To solve a homogeneous system, reduce its augmented matrix to row echelon form. 
 Pivot columns correspond to basic variables. Nonpivot columns correspond to free variables. Express each basic variable in terms of the free variables, then write the solution as a linear combination of vectors.
 
 For the system above, the reduced matrix has one pivot and one free variable. The null space is the line spanned by \((-2,1)\).
+
+## Theorem (homogeneous solution sets are subspaces)
+
+The solution set of $Ax=0$ is a subspace of $\mathbb R^n$ of dimension $n-\mathrm{rank}(A)$; for $Ax=b$ with $b\ne0$ the solution set is a translate of that subspace and is not a subspace.
+
+## Proof
+
+If $Ax=0$ and $Ay=0$ then $A(x+y)=0$ and $A(cx)=0$, and $0$ is a solution, so the set is nonempty and closed under the operations: by the subspace test it is a subspace. Its dimension is the nullity $n-\mathrm{rank}(A)$ by rank–nullity. For $b\ne0$, if $x_p$ is one solution then every solution is $x_p+z$ with $Az=0$, and $0$ is not a solution, so the set is not a subspace.
+
+## Worked example
+
+Solve $x+2y+3z=0$.
+
+**Step 1.** One pivot and two free variables, so the null space has dimension $2$.
+
+**Step 2.** Basis: $y=1,z=0$ gives $(-2,1,0)$; $z=1,y=0$ gives $(-3,0,1)$.
+
+**Step 3.** The general solution is $s(-2,1,0)+t(-3,0,1)$.
+
+**Answer.** A plane through the origin with basis $(-2,1,0)$, $(-3,0,1)$.
+
+**Check.** Both basis vectors satisfy the equation, and they are independent, so they span the two-dimensional solution set.
+
+### Common mistake
+
+Describing the solutions of $x+2y+3z=6$ as a subspace. That set is an affine plane not through the origin, and it fails closure since $0$ is not a solution.

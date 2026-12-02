@@ -13,3 +13,29 @@ The sine and cosine never exceed one in absolute value, so their reciprocals nev
 ## Reading a graph back
 
 Given the graph of a sine, the graph of its cosecant is read by inverting the heights: a maximum of one becomes a minimum of one, a value of one half becomes two, and a zero becomes an asymptote. The curves of the reciprocal always meet the original where the original equals one or minus one, because those values are their own reciprocals. This pointwise reading is enough to sketch any reciprocal graph from the graph of its original.
+
+## Theorem (Graphs of the reciprocal trigonometric functions)
+
+The graph of $\csc x$ has vertical asymptotes where $\sin x = 0$, touches $\pm1$ where $|\sin x| = 1$, and lies outside $(-1,1)$. The graph of $\sec x$ is the same shape shifted by $\pi/2$, with asymptotes where $\cos x = 0$.
+
+## Proof
+
+Where the sine is small, its reciprocal is large in magnitude, giving the asymptotes at the zeros. Where the sine equals $\pm1$ the reciprocal equals $\pm1$, giving the extreme points that touch the lines $y = \pm1$. Between those, the reciprocal has magnitude greater than $1$, so the graph stays outside the strip.
+
+## Worked example
+
+Sketch $y = \csc x$ on $(0, 2\pi)$.
+
+**Step 1.** Asymptotes at $x = 0, \pi, 2\pi$.
+
+**Step 2.** The minimum on $(0,\pi)$ is $1$ at $x = \pi/2$.
+
+**Step 3.** On $(\pi,2\pi)$ the maximum is $-1$ at $x = 3\pi/2$.
+
+**Answer.** Two branches, each opening away from the axis, joined by asymptotes at multiples of $\pi$.
+
+**Check.** At $x = \pi/6$ the value is $2$, above the asymptote-side branch, consistent with the shape.
+
+### Counterexample
+
+The reciprocal graph is not the inverse graph, and mistaking the shapes is a common error. The graph of $\csc x$ has asymptotes and repeats every $2\pi$, while the graph of $\arcsin x$ is a bounded curve on $[-1,1]$ with no asymptotes. The notation invites the confusion, but the two constructions are entirely different.

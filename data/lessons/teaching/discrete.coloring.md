@@ -23,3 +23,31 @@ Order the vertices arbitrarily and color each with the first available color:
 3. Giving $v$ the first free color keeps the coloring valid at every step.
 
 So greedy coloring never needs more than $\Delta+1$ colors, and $\chi(G)\le\Delta+1$ for every graph $G$.
+
+## Theorem (greedy colouring uses at most Δ+1 colours)
+
+Every graph with maximum degree $\Delta$ can be properly coloured with at most $\Delta+1$ colours.
+
+## Proof
+
+Order the vertices arbitrarily and colour them one at a time, giving each vertex any colour not already used by its neighbours. When a vertex is coloured, at most $\Delta$ of its neighbours are already coloured, because its total degree is at most $\Delta$. With $\Delta+1$ colours available, at least one colour is therefore always free, so the procedure never gets stuck and produces a proper colouring.
+
+## Worked example
+
+Colour the 5-cycle $1-2-3-4-5-1$ and the wheel obtained by adding a centre joined to all five.
+
+**Step 1.** The 5-cycle has $\Delta=2$, so three colours suffice by the theorem. Colour 1 with A, 2 with B, 3 with A, 4 with B, and 5 must differ from 4 and 1, both B, so A works.
+
+**Step 2.** Parts $\{1,3,5\}$ and $\{2,4\}$ use only two colours, so $\chi(C_5)=2$? Test: edge $5-1$ joins two A vertices, so that colouring is invalid; retry with 5 getting C.
+
+**Step 3.** With colours A, B, A, B, C the cycle is properly coloured, so $\chi(C_5)\le3$; since an odd cycle is not bipartite, $\chi(C_5)=3$.
+
+**Step 4.** The wheel $W_5$ has $\Delta=5$, so the bound gives at most 6 colours; in fact the centre needs a fourth colour and the rim needs three, so $\chi(W_5)=4$.
+
+**Answer.** $\chi(C_5)=3$ and $\chi(W_5)=4$, both within $\Delta+1$.
+
+**Check.** For $W_5$, the rim is odd so it needs 3 colours, and the centre sees all of them, forcing a fourth; 4 is both a lower and an upper bound.
+
+### Common mistake
+
+$\Delta+1$ is a bound, not the answer: $K_{3,3}$ has $\Delta=3$ and $\chi=2$. A second mistake is assuming the bound is tight only for odd cycles and complete graphs; it is tight there, but the theorem only promises "at most".

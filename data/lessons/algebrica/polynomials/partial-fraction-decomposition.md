@@ -371,3 +371,32 @@ The numerator has degree three and the denominator degree two, so the function i
 The polynomial part is now separated from the proper rational part, and the partial fraction method applies to the latter after factoring \(x^{2} - 1 = (x - 1)(x + 1)\).
 
 > When the degree condition fails, the preliminary division is performed first; the partial fraction decomposition is then applied to the proper remainder, never to the original improper expression.
+
+## Theorem (decomposition into distinct linear factors)
+
+Let $N(x)/D(x)$ be a rational function with $\deg N<\deg D$ and $D(x)=c(x-r_1)\cdots(x-r_m)$ with the $r_i$ distinct. Then there are unique constants $A_1,\dots,A_m$ with
+$$ \frac{N(x)}{D(x)}=\sum_{i=1}^{m}\frac{A_i}{x-r_i}. $$
+
+## Proof
+
+Multiply both sides by $D(x)$: the claim is $N(x)=\sum_i A_i\prod_{j\neq i}(x-r_j)$, an identity between polynomials of degree below $m$. Putting $x=r_i$ kills every term except the $i$-th, so $A_i=N(r_i)\big/\prod_{j\neq i}(r_i-r_j)$ is forced; that formula exhibits $A_i$ and makes the identity hold at $m$ points, hence everywhere. Uniqueness is the same argument read backwards.
+
+## Worked example
+
+Decompose $\dfrac{5x-1}{(x-1)(x+2)}$.
+
+**Step 1.** Write $\dfrac{5x-1}{(x-1)(x+2)}=\dfrac{A}{x-1}+\dfrac{B}{x+2}$.
+
+**Step 2.** Cover up $x-1$ and set $x=1$: $A=\dfrac{5(1)-1}{1+2}=\dfrac{4}{3}$.
+
+**Step 3.** Cover up $x+2$ and set $x=-2$: $B=\dfrac{5(-2)-1}{-2-1}=\dfrac{-11}{-3}=\dfrac{11}{3}$.
+
+**Step 4.** Check at $x=0$: left side $\dfrac{-1}{(-1)(2)}=\dfrac12$; right side $\dfrac{4/3}{-1}+\dfrac{11/3}{2}=-\dfrac43+\dfrac{11}{6}=\dfrac36=\dfrac12$.
+
+**Answer.** $\dfrac{5x-1}{(x-1)(x+2)}=\dfrac{4/3}{x-1}+\dfrac{11/3}{x+2}$.
+
+**Check.** At $x=2$ both sides give $9/4$: left $\dfrac{9}{1\cdot4}=\dfrac94$; right $\dfrac{4/3}{1}+\dfrac{11/3}{4}=\dfrac43+\dfrac{11}{12}=\dfrac{16+11}{12}=\dfrac94$.
+
+### Common mistake
+
+Solving for $A$ and $B$ from one substitution point only, or leaving the $x+2$ denominator as $(x-2)$. Each factor is covered up with its *own* root, and the sign of the root matters.

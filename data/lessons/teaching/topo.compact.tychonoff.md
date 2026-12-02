@@ -24,3 +24,22 @@ It also implies the Banach-Alaoglu theorem in functional analysis, after transla
 
 The theorem is not constructive. It gives existence of cluster points without producing them. In concrete problems one usually combines it with a description of the compact set as a product of simpler compact sets.
 
+## Theorem
+
+**Theorem (Tychonoff).** Let \(\{X_\alpha\}_{\alpha \in A}\) be a family of compact spaces. Then the product \(\prod_{\alpha} X_\alpha\) with the product topology is compact, for arbitrary index sets \(A\). The statement is equivalent over ZF to the axiom of choice.
+
+## Proof
+
+The proof uses the Alexander subbase lemma: if every cover of a space by members of a subbase has a finite subcover, the space is compact. The product topology has as a subbase the cylinder sets \(\pi_\alpha^{-1}(U_\alpha)\) for open \(U_\alpha \subseteq X_\alpha\). Let \(\mathcal{S}\) be a cover of the product by subbase sets, and suppose it has no finite subcover. Then \(\mathcal{S}\) can be extended to a maximal family \(\mathcal{M} \supseteq \mathcal{S}\) with no finite subcover, by Zorn's lemma. For each \(\alpha\), the collection of open \(U\) with \(\pi_\alpha^{-1}(U) \in \mathcal{M}\) cannot cover \(X_\alpha\), since a finite subcover there would give a finite subcover of \(\mathcal{M}\). Pick \(x_\alpha\) outside that union, for each \(\alpha\). The point \(x = (x_\alpha)\) is not covered by \(\mathcal{M}\): if \(\pi_\alpha^{-1}(U) \in \mathcal{M}\) contained \(x\), then \(x_\alpha \in U\), contradicting the choice. That contradicts \(\mathcal{M}\) covering the product, so a finite subcover exists.
+
+## Worked example
+
+Let \(X = \{0,1\}^{\mathbb{N}}\) with the product topology, which is the Cantor set. Show compactness directly for sequences. Take a sequence \(x^{(n)} \in X\). Infinitely many \(n\) share the value of the first coordinate; pass to that subsequence. Within it, infinitely many share the second coordinate; pass to a further subsequence. Continuing, take the diagonal subsequence \(x^{(n_k)}\) whose \(k\)-th term lies in the \(k\)-th nested subsequence. Its coordinates stabilise one at a time, so it converges in the product topology.
+
+**Answer.** Every sequence has a convergent subsequence, matching compactness of \(\{0,1\}^{\mathbb{N}}\).
+
+**Check.** The diagonal trick works because a basic neighbourhood constrains only finitely many coordinates, and after finitely many thinning steps all of them are fixed.
+
+### Counterexample
+
+Compact does not imply sequentially compact in general, which is why the example above needed a special argument. The space \(\{0,1\}^{[0,1]}\) is compact by Tychonoff, but the sequence of characteristic functions of \(\{r\}\) for an enumeration \(r\) of \([0,1]\) has no convergent subsequence: convergence in the product topology would force the indicator functions to stabilise on every coordinate, and any subsequence still vanishes at infinitely many of its own coordinates. So sequences do not detect compactness for uncountable products.

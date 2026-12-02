@@ -19,3 +19,23 @@ The two one-sided estimates bracket the true value and the central estimate aver
 ## Error and step size
 
 The central difference has error of order $h^2$, while the one-sided differences have error of order $h$, so halving $h$ cuts the central error by about four and the one-sided error by about two. Too small an $h$ is also bad in floating point, because subtracting nearly equal numbers loses digits. The best step balances truncation error against roundoff rather than simply shrinking.
+
+## Theorem (Accuracy of finite differences)
+
+For \(f\) twice differentiable,
+\[
+\frac{f(x+h) - f(x)}{h} = f'(x) + \frac{h}{2}f''(\xi)
+\]
+for some \(\xi\) between \(x\) and \(x+h\), so the forward difference is first-order accurate. The central difference
+\[
+\frac{f(x+h) - f(x-h)}{2h} = f'(x) + \frac{h^{2}}{6}f^{\prime\prime\prime}(\eta)
+\]
+is second-order accurate when \(f\) is three times differentiable.
+
+## Proof
+
+Both statements are Taylor's theorem with remainder. Expanding \(f(x+h)\) about \(x\) and rearranging gives the forward form. Expanding both \(f(x+h)\) and \(f(x-h)\) and subtracting cancels the even-order terms, leaving the \(h^{2}\) remainder.
+
+### Common mistake
+
+First-order accuracy means halving \(h\) roughly halves the error; second-order accuracy means halving \(h\) quarters it, until rounding error from subtracting nearly equal values takes over at very small \(h\).

@@ -23,3 +23,31 @@ So a pure sine just fades in place, and general data is a sum of such fading mod
 ## Smoothing and the maximum principle
 
 Heat peaks cannot sit inside the rod: the maximum over space-time lives on the boundary (initial data or rod ends). Even jagged initial data is instantly smooth for $t > 0$, diffusion irons every corner.
+
+## Theorem (decay of heat modes)
+
+For $u_t=ku_{xx}$ on $(0,L)$ with Dirichlet boundary conditions, the solution with data $u_0$ is
+$$u(t,x)=\sum_{n\ge1}b_n e^{-k(n\pi/L)^2t}\sin\frac{n\pi x}{L},$$
+where $b_n$ are the sine coefficients of $u_0$, so every mode decays at its own exponential rate.
+
+## Proof
+
+Separating $u=T(t)X(x)$ gives $T'/(kT)=X''/X=-\lambda$; with the boundary conditions $\lambda=(n\pi/L)^2$ and $X=\sin(n\pi x/L)$. Each mode solves its own first-order equation, and the series converges uniformly for $t>0$ because the exponential factors dominate the bounded coefficients, so term-by-term differentiation is legitimate.
+
+## Worked example
+
+Solve $u_t=u_{xx}$ on $(0,\pi)$, zero at both ends, with $u(0,x)=\sin2x$.
+
+**Step 1.** The data are already a single eigenfunction, with $n=2$ and $b_2=1$.
+
+**Step 2.** The decay rate is $k(n\pi/L)^2=1\cdot4=4$.
+
+**Step 3.** Hence $u=e^{-4t}\sin2x$.
+
+**Answer.** $u(t,x)=e^{-4t}\sin2x$, decaying with time constant $\frac14$.
+
+**Check.** $u_t=-4e^{-4t}\sin2x$ and $u_{xx}=-4e^{-4t}\sin2x$ agree; the boundary values vanish for all $t$.
+
+### Common mistake
+
+Using $n\pi/L$ rather than its square as the decay rate, which makes the higher modes decay too slowly.

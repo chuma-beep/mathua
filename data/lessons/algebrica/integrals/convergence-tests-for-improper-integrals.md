@@ -185,3 +185,27 @@ $$\int_{-R}^R f(x) \ dx=0$$
 Thus the principal value is zero.
 
 If an ordinary improper integral over $\mathbb{R}$ converges, its principal value exists and agrees with the improper integral, because taking symmetric bounds is a special case of letting the two bounds tend to infinity independently. The converse, however, is false, as the preceding example shows.
+
+## Worked example
+
+Show that $\int_1^\infty \frac{\sin x}{x}\,dx$ converges but does not converge absolutely.
+
+Let $F(t)=\int_1^t \sin x\,dx=\cos 1-\cos t$. Then $|F(t)|\le 2$ for every $t$, and $g(x)=1/x$ decreases to zero. Dirichlet's test therefore gives convergence.
+
+For absolute convergence, use $|\sin x|\ge \sin^2 x$ and the identity $\sin^2 x=(1-\cos 2x)/2$:
+
+$$\int_1^T\frac{|\sin x|}{x}\,dx\ge \frac12\int_1^T\frac{dx}{x}-\frac12\int_1^T\frac{\cos 2x}{x}\,dx.$$
+
+The first term grows like $\tfrac12\ln T$, while the second converges by Dirichlet's test. The difference therefore tends to infinity, so the absolute integral diverges. The original integral converges conditionally.
+
+## Derivation
+
+The criterion behind the test is the Cauchy condition for a limit. Write $F(t)=\int_a^t f(x)\,dx$. The improper integral converges exactly when $F(t)$ has a finite limit as $t\to\infty$. By completeness of the real numbers, $F$ has a finite limit exactly when for every $\varepsilon>0$ there is $c$ such that
+
+$$|F(v)-F(u)|=\left|\int_u^v f(x)\,dx\right|<\varepsilon\qquad v>u>c.$$
+
+That is the Cauchy criterion stated in the lesson. Absolute convergence implies it because
+
+$$\left|\int_u^v f(x)\,dx\right|\le \int_u^v |f(x)|\,dx,$$
+
+and the right side is small for large $u$ once $|f|$ has a convergent integral. The converse fails, as the worked example shows: cancellation between positive and negative lobes can produce convergence without the absolute integral being finite.

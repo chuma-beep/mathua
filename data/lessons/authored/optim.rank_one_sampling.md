@@ -17,3 +17,23 @@ Variance depends on how unevenly the observations cover the matrix. Uniform samp
 To check your understanding, form an outer product, apply the sampled gradient and expect skew from coverage.
 
 Rank-one sampling shows how structure in the objective, not only in the sampler, controls the cost and the noise of a stochastic method.
+
+## Worked example
+
+Sample one row of a \(100\times100\) matrix factorisation objective.
+
+**Step 1. Full objective.** Sum of squared errors over ten thousand entries.
+
+**Step 2. Row sample.** One row holds a hundred entries, so the step costs a hundredth of a full pass, and the estimator is scaled by the number of rows.
+
+**Step 3. Variance.** Rows differ, so the estimator's variance depends on how representative the row is, which is what row weighting corrects.
+
+**Answer.** The sample gives an unbiased estimate of the full gradient at a hundredth of the cost, with variance controlled by the row norms.
+
+## Theorem
+
+Sampling a rank-one term with probability proportional to its squared norm minimises the variance of the resulting estimator. Uniform sampling is unbiased but can be arbitrarily worse when the terms differ in scale.
+
+### Common mistake
+
+Ignoring the scaling factor. A single sampled term must be multiplied by the number of terms to estimate the sum, and omitting the factor shrinks every step.

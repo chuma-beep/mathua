@@ -11,3 +11,21 @@ A systematic method is to find the inner domain first, then solve the inequality
 ## Outer Restrictions
 
 Composition is not commutative in general, and the two orders can have different domains. The notation (f o g)(x) means f(g(x)), not g(f(x)). When simplifying a composite expression, keep the domain restriction even if the simplified formula appears to be defined more widely, because the simplification can cancel a restriction that was present in the original composition.
+
+## Theorem (the domain of a composition)
+
+The domain of $f\\circ g$ is $\\{x\\in D_g: g(x)\\in D_f\\}$, a subset of $D_g$ determined by where the inner output is admissible.
+
+## Worked example
+
+**Step 1.** $D_g=\mathbb R$ since $g(x)=x-2$ is a polynomial.
+**Step 2.** Need $g(x)\in D_f$, that is $x-2\ge0$.
+**Step 3.** So $x\ge2$.
+
+**Answer.** Domain $[2,\infty)$, where $(f\circ g)(x)=\sqrt{x-2}$.
+
+**Check.** At $x=6$: $\sqrt4=2$; at $x=1$ the inner value $-1$ is outside $D_f$.
+
+### Common mistake
+
+Writing $\mathbb R$ because both formulas look defined, ignoring the restricted range of $g$.

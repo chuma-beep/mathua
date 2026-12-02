@@ -1,3 +1,5 @@
+Speed is distance per unit time, a rate whose unit follows from the quantities divided. Rearranging gives distance as speed times time and time as distance divided by speed.
+
 # Speed as a unit rate
 
 ## Distance From Rate and Time
@@ -17,3 +19,21 @@ Rearrange the rate relationship rather than memorising three formulas: distance 
 Average speed is total distance divided by total time. Covering 150 kilometres in 2.5 hours gives \\(150 \\div 2.5 = 60\\) kilometres per hour.
 
 Average speed is not the average of the speeds on each stretch, because time spent at a slow speed weighs more. Use the total distance and the total time whenever a journey has several parts.
+
+## Worked example
+
+A train travels 315 km in 3.5 hours. Find its average speed.
+
+**Step 1.** Speed = distance/time = 315/3.5.
+
+**Step 2.** That is 90.
+
+**Step 3.** The unit is km/h.
+
+**Answer.** 90 km/h.
+
+**Check.** 90 × 3.5 = 315, recovering the distance.
+
+### Common mistake
+
+Time divided by distance is the reciprocal rate, not the speed. Computing 3.5/315 ≈ 0.011 h/km gives hours per kilometre, a pace rather than a speed. Check the unit to catch an inverted division.

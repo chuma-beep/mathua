@@ -23,3 +23,25 @@ So vanilla RNNs remember recent steps and forget distant ones, the vanishing gra
 ## When gates are needed
 
 LSTMs fix the decay with input, forget, and output gates that let gradients flow unscaled down a cell state. Use gated cells (LSTM, GRU) for long-range dependencies; plain recurrence suffices only for short histories.
+
+## Theorem (recurrent networks share parameters across time)
+
+With $h_t=\phi(W_hh_{t-1}+W_xx_t+b)$, the same matrices are applied at every step, so the parameter count is independent of sequence length and the gradient through time is a product of Jacobians $\prod_t\partial h_t/\partial h_{t-1}$.
+
+## Proof
+
+Unrolling the recurrence shows that the output at step $T$ depends on $h_0$ through a composition of $T$ maps, so the chain rule gives the product of $T$ Jacobians. Each Jacobian contains $W_h$ multiplied by the derivative of the nonlinearity; when the singular values of $W_h$ are below one the product decays exponentially, and above one it grows, which is the vanishing and exploding gradient mechanism.
+
+## Worked example
+
+**Step 1.** Hidden size 64, input size 32, one layer.
+**Step 2.** Parameters $64\cdot64+64\cdot32+64=6208$, independent of the sequence length.
+**Step 3.** With $\|W_h\|_2=0.9$ and $T=100$, the gradient factor is $0.9^{100}=2.7\times10^{-5}$.
+
+**Answer.** 6208 parameters; gradient attenuated by $2.7\times10^{-5}$ over 100 steps.
+
+**Check.** At $\|W_h\|=1.1$ the factor becomes $1.1^{100}=1.4\times10^{4}$, the exploding case.
+
+### Common mistake
+
+truncating backpropagation through time and expecting the model to learn long-range dependencies; the truncation window is an upper bound on the dependency length it can see.

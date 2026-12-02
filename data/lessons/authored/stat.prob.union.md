@@ -15,3 +15,29 @@ The corrected rule is \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\). The subtracte
 In a survey of 200 households, 120 own a car, 70 own a bicycle and 40 own both. The union is \(120 + 70 - 40 = 150\) households, so a random household owns at least one of the two with probability \(150/200 = 0.75\). Without the subtraction the count would be 190, implying only 10 own neither, when the true count is 50.
 
 The rule is a statement about sets; drawing the two overlapping regions keeps the correction in the right place.
+
+## Derivation of inclusion and exclusion
+
+For two events, write $A \cup B$ as the disjoint union of $A \cap B^c$ and $B$. Then
+
+$$P(A \cup B) = P(A \cap B^c) + P(B) = P(A) - P(A \cap B) + P(B),$$
+
+which is the two-event rule.
+
+For three events, apply the two-event rule twice:
+
+$$P(A \cup B \cup C) = P(A \cup B) + P(C) - P((A \cup B) \cap C).$$
+
+Expand the last term by distributivity,
+
+$$(A \cup B) \cap C = (A \cap C) \cup (B \cap C),$$
+
+and apply the two-event rule to it:
+
+$$P((A \cup B) \cap C) = P(A \cap C) + P(B \cap C) - P(A \cap B \cap C).$$
+
+Substituting and expanding $P(A \cup B)$ gives
+
+$$P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C).$$
+
+The pattern alternates: add the singles, subtract the pairs, add the triples. Each outcome in exactly $m$ of the events is counted $\binom{m}{1} - \binom{m}{2} + \binom{m}{3} - \cdots = 1$ times, which is why the alternating sum is exact rather than a bound. Dropping the intersection terms leaves the union bound $P(A \cup B) \le P(A) + P(B)$, useful when the overlap is unknown.

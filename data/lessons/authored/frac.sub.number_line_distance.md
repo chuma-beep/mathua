@@ -15,3 +15,9 @@ Find the distance between \(\frac{1}{4}\) and \(\frac{5}{6}\). Over twelfths the
 Measure from zero to the first point and add the gap: \(\frac{3}{12} + \frac{7}{12} = \frac{10}{12} = \frac{5}{6}\), which is the second coordinate. For the crossing case, \(\frac{1}{2} + \frac{5}{4} = \frac{7}{4}\) and the point \(\frac{3}{4}\) sits at distance \(\frac{3}{4}\) from zero, so the signed difference is consistent.
 
 Distance is a positive length and the sign of the subtraction disappears inside the absolute value.
+
+### Common mistake
+
+Distance is the absolute difference, so order does not matter:
+\(\left|\frac{3}{4}-\frac{1}{8}\right|=\frac{5}{8}\). Subtracting the smaller from the larger is one
+way to get a positive distance, but it is not a requirement of the subtraction itself.

@@ -168,3 +168,26 @@ If a simplified polynomial has four terms, and you factor out its greatest commo
 
 ##
 
+## Theorem (the greatest common factor is factored out first)
+
+For a polynomial, factor out the monomial with the largest degree and the largest numerical divisor common to every term; the remaining polynomial has no such common factor.
+
+## Proof
+
+Write each term as the product of the common factor and a cofactor; distributivity then gives the factorisation. Maximality of the exponent comes from the minimum over terms, and maximality of the coefficient from the gcd of the coefficients, so no further monomial divides the result.
+
+## Worked example
+
+Factor $6x^3+9x^2$.
+
+**Step 1.** Coefficients 6 and 9 have gcd 3; the lowest power of $x$ is $x^2$.
+
+**Step 2.** $6x^3+9x^2=3x^2(2x+3)$.
+
+**Answer.** $3x^2(2x+3)$.
+
+**Check.** Expanding gives $6x^3+9x^2$ back.
+
+### Common mistake
+
+Factoring $x^3$ or a coefficient that does not divide every term.

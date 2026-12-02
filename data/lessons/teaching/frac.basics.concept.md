@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A fraction records a part of one whole. The denominator counts the equal pieces into which the whole is cut, and the numerator counts how many of those pieces are taken. The pieces must be equal, and the denominator cannot be zero because no whole can be cut into zero pieces. The same value can be written in many equivalent forms, and its position on the number line is that value.
+
 ## 4.1 Visualize Fractions
 
 ### Learning Objectives
@@ -647,3 +649,7 @@ Order each of the following pairs of numbers, using $<$ or $\text{>:}$
 2.  (b)$-2\frac{1}{4}\text{\;\;}-2$
 3.  (c)$- \frac{3}{5}\underset{\;\;}{\quad} - \frac{4}{5}$
 4.  (d)$-4\underset{\;\;}{\quad} - \frac{10}{3}$
+
+### Common mistake
+
+The size of a fraction is not decided by the size of its parts alone. A learner may read 1/8 as larger than 1/3 because 8 is larger than 3, but a denominator of 8 cuts the whole into smaller pieces, so 1/8 lies closer to zero than 1/3. Compare the two fractions on one number line, or rewrite them over a common denominator, before judging size.

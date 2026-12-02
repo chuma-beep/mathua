@@ -1,5 +1,7 @@
 # Powers
 
+An exponent records how many copies of a base are multiplied together. Powers let very large and very small numbers be written compactly, and their rules follow from counting factors rather than from a new arithmetic.
+
 
 ## Introduction to powers
 
@@ -148,3 +150,11 @@ This result establishes a profound connection between the exponential function a
 \[e^{i\pi} + 1 = 0\]
 
 This equation, known as Euler's identity, unites five fundamental mathematical constants in a single expression. A comprehensive discussion of complex exponents, including methods for computing powers and roots of complex numbers, is provided in the page complex numbers in exponential form.
+
+## Worked example
+
+\(2^3 = 2 \times 2 \times 2 = 8\). Multiplying powers of one base adds exponents: \(2^3 \times 2^2 = 2^5 = 32\). Dividing subtracts them: \(5^6 \div 5^2 = 5^4 = 625\). A power of a power multiplies them: \((2^3)^2 = 2^6 = 64\). A negative base with an odd exponent stays negative: \((-2)^3 = -8\).
+
+### Common mistake
+
+Multiplying the exponents when powers are multiplied. \(2^3 \times 2^2\) is \(2^5\), not \(2^6\).

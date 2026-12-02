@@ -319,3 +319,13 @@ We can summarise the choice of the criterion to use in the following points.
 An integral can fall under more than one entry of the list, and in that case the decision is best made on the length of the computations that each route involves. This is of course not immediate beforehand, but with a little experience it becomes reasonably easy to see which substitution is preferable.
 
 > Outside these families an elementary antiderivative does not exist in general. If $P$ is a polynomial of degree 3 or 4 with no multiple roots, the integral $\int \frac{dx}{\sqrt{P(x)}}$ is an elliptic integral. The mere presence of $\sqrt{P(x)}$ in the integrand is not enough to rule out an elementary antiderivative, because multiple roots or particular numerators can reduce the integral to elementary forms. Elliptic integrals appear, for example, in computing the length of an arc of an ellipse, and they are studied as special functions.
+
+## Derivation
+
+For an integrand that is rational in $x$ and in $\sqrt[n]{ax+b}$, set $t^n=ax+b$. Then
+
+$$x=\frac{t^n-b}{a},\qquad dx=\frac{n}{a}t^{n-1}\,dt,$$
+
+and every occurrence of the radical becomes $t$, while every occurrence of $x$ becomes a polynomial in $t$. The integrand is therefore a rational function of $t$, which partial fractions can integrate. When several roots of the same binomial appear, the exponent $m$ is chosen as the least common multiple of the indices, so each root becomes an integer power of $t$.
+
+For a quadratic radicand, completing the square reduces $\sqrt{ax^2+bx+c}$ to one of $\sqrt{u^2\pm a^2}$ or $\sqrt{a^2-u^2}$. The first two are handled by $u=a\sinh v$ or $u=a\tan v$, and the third by $u=a\sin v$. The trigonometric or hyperbolic substitution turns the surd into a rational expression in sine, cosine or hyperbolic functions, which is the same rationalisation strategy in a different coordinate. A general rational function of $x$ and a quadratic surd can also be treated by an Euler substitution, which solves for $x$ rationally in a parameter.

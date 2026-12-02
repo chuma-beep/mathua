@@ -1,3 +1,5 @@
+A repeating decimal comes from a fraction whose denominator has a prime factor other than 2 or 5. The repeating block is written with a bar, and the fraction can be recovered exactly rather than approximated.
+
 # Repeating decimals as fractions
 
 ## Why 0.333... Equals One Third
@@ -17,3 +19,21 @@ A repeated block of two digits needs a shift of two places. For 0.272727..., wri
 For 0.1666..., only the 6 repeats, so shift past the non-repeating digit first. Let \\(x = 0.1666...\\), then \\(10x = 1.666...\\) and \\(100x = 16.666...\\). Subtracting the two shifted forms gives \\(90x = 15\\), so \\(x = \\frac{15}{90} = \\frac{1}{6}\\).
 
 Check by dividing: 1 divided by 6 gives 0.1666... . The denominator always comes from the difference of the two powers of ten, which is 90 here.
+
+## Worked example
+
+Write 0.454545... as a fraction.
+
+**Step 1.** Let x = 0.4545...; the block has length 2, so multiply by 100: 100x = 45.4545...
+
+**Step 2.** Subtract: 100x - x = 45.4545... - 0.4545... = 45.
+
+**Step 3.** So 99x = 45 and x = 45/99 = 5/11.
+
+**Answer.** 0.4545... = 5/11.
+
+**Check.** 5/11 = 0.4545... by long division, since 11 goes into 50 four times with remainder 6, repeating.
+
+### Common mistake
+
+The multiplier in the subtraction is 10 to the power of the block length, not 10 flat. For a two-digit block the multiplier is 100, for three digits 1000; using 10 gives the wrong equation and a fraction that does not reproduce the decimal. Count the repeating digits first.

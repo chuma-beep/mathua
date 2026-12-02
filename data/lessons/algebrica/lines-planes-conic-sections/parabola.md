@@ -178,3 +178,29 @@ By substituting these values into the equation of the pencil of lines, we obtain
 Therefore, the equations of the two tangent lines are given by:
 
 \[\begin{align*} y &= \left(6 - 2\sqrt{11}\right)x + 6\sqrt{11} - 24 \\\\[0.5em] y &= \left(6 + 2\sqrt{11}\right)x - 6\sqrt{11} - 24 \end{align*} \]
+
+## Theorem (the parabola as a focus-directrix locus)
+
+A point $(x,y)$ is equidistant from the focus $(p,0)$ and the directrix $x=-p$ exactly when $y^2=4px$.
+
+## Proof
+
+The distance to the focus is $\sqrt{(x-p)^2+y^2}$ and the distance to the line $x=-p$ is $|x+p|$. Squaring the equality gives $(x-p)^2+y^2=(x+p)^2$, and the $x^2$ terms cancel, leaving $y^2=4px$. Every step is reversible for $x\ge -p$, which is the region the locus occupies.
+
+## Worked example
+
+Take $y^2=12x$, so $4p=12$ and $p=3$.
+
+**Step 1.** Focus: $(3,0)$. Directrix: $x=-3$.
+
+**Step 2.** Test the point $(3,6)$, which satisfies $36=12\cdot3$.
+
+**Step 3.** Distance to the focus: $\sqrt{0^2+6^2}=6$. Distance to the directrix: $|3+3|=6$.
+
+**Answer.** The two distances agree, as the theorem requires.
+
+**Check.** The vertex $(0,0)$ is $3$ from the focus and $3$ from the directrix, and a second point $(1/3,2)$ gives $\sqrt{(1/3-3)^2+4}=\sqrt{64/9+36/9}=10/3$ against $1/3+3=10/3$.
+
+### Common mistake
+
+Reading $p$ as the whole coefficient: in $y^2=12x$ the focus is $(3,0)$, not $(12,0)$, because the standard form is $4p$.

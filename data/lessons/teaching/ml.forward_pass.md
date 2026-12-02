@@ -23,3 +23,25 @@ So each layer is just affine map plus pointwise nonlinearity, repeated: the outp
 ## Before backpropagation
 
 The forward pass must finish before gradients exist: predictions feed the loss, the loss feeds the backward sweep. The order is always input, then forward pass, then loss, then backpropagation, then the gradient descent update, never reversed.
+
+## Theorem (a forward pass composes affine maps and nonlinearities)
+
+For an $L$-layer network with $a^0=x$, $z^l=W^la^{l-1}+b^l$ and $a^l=\phi(z^l)$, the output is $a^L$; the cost is $O(\sum_l n_ln_{l-1})$ multiply-adds, dominated by the widest layer.
+
+## Proof
+
+Each layer applies a matrix to the previous activation vector, which costs $n_ln_{l-1}$ products and additions, plus the bias. Composing the layers gives the stated total, and the largest product term dominates when the widths are similar. The nonlinearity is applied elementwise at negligible cost.
+
+## Worked example
+
+**Step 1.** Input 784, hidden 128, output 10.
+**Step 2.** First layer $784\cdot128=100{,}352$ weights; second $128\cdot10=1280$.
+**Step 3.** Total about $101{,}632$ multiply-adds per example.
+
+**Answer.** $1.02\times10^5$ multiply-adds per forward pass.
+
+**Check.** The first layer accounts for $99\%$ of the work, which is why the input layer dominates in fully connected networks.
+
+### Common mistake
+
+counting only the weights and forgetting the biases; they are negligible in count but must be added per unit.

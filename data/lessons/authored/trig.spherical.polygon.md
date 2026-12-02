@@ -24,3 +24,29 @@ has excess 120 degrees, because both of its angles count. Its area on the unit s
 \(4\pi(60/360) \approx 2.094\).
 
 Measure the excess in radians before multiplying by the square of the radius.
+
+## Theorem (Area of a spherical polygon)
+
+A spherical $n$-gon on a sphere of radius $R$ has area $R^2\left(\sum_{i=1}^{n} A_i - (n-2)\pi\right)$, where $A_i$ are its interior angles. The bracket is the spherical excess of the polygon.
+
+## Proof
+
+Triangulate the polygon from one vertex into $n-2$ spherical triangles. Each triangle has area $R^2(A+B+C-\pi)$ by the excess formula, and the sum of all the triangle angles equals the sum of the polygon's interior angles plus the angles at the interior diagonals, which cancel in pairs since each diagonal contributes a straight angle $\pi$ at each of its two sides. Adding the $n-2$ triangle excesses gives the stated expression.
+
+## Worked example
+
+A spherical quadrilateral on the unit sphere has angles $90^\circ$, $100^\circ$, $110^\circ$ and $120^\circ$. Find its area.
+
+**Step 1.** The angle sum is $420^\circ = 7\pi/3$.
+
+**Step 2.** For $n = 4$ the subtracted term is $(n-2)\pi = 2\pi$.
+
+**Step 3.** The excess is $7\pi/3 - 2\pi = \pi/3$.
+
+**Answer.** The area is $\pi/3 \approx 1.047$ square units.
+
+**Check.** The quadrilateral splits into two triangles, each with a positive excess, and their excesses sum to $\pi/3$, consistent with the formula.
+
+### Counterexample
+
+The formula fails for a polygon whose edges are not great-circle arcs, so convexity on the sphere is part of the setting. A quadrilateral bounded by small circles, such as a latitude rectangle near the pole, has area governed by the curvature of the boundary, not by the angle excess. The Gauss–Bonnet theorem with a geodesic curvature term is needed there, and the excess formula assumes geodesic edges.

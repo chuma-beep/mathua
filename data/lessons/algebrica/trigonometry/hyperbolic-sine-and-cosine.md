@@ -243,3 +243,28 @@ P(X_{P}, Y_{P}) = P(\cos\theta,\\, \sin\theta)
 
 > Both constructions follow the same basic idea: whether on a circle or on a hyperbola, a sector picks out a point on the curve. In the circular case this leads to the familiar sine and cosine, while in the hyperbolic case it gives the hyperbolic sine and cosine, which mirror the circular behaviour but within the geometry of the hyperbola.
 
+## Theorem (Hyperbolic sine and cosine)
+
+Define $\sinh x = (e^x - e^{-x})/2$ and $\cosh x = (e^x + e^{-x})/2$. Then $\cosh^2 x - \sinh^2 x = 1$, $\sinh$ is odd, $\cosh$ is even and both have derivative pairs $(\sinh)' = \cosh$ and $(\cosh)' = \sinh$.
+
+## Proof
+
+Expanding the squares gives $\frac{(e^{2x} + 2 + e^{-2x}) - (e^{2x} - 2 + e^{-2x})}{4} = 1$. The parity follows from swapping $x$ and $-x$. Differentiating the exponentials gives the derivative pair, with no sign change because the minus in the derivative of $e^{-x}$ combines with the minus in the definition of $\sinh$.
+
+## Worked example
+
+Evaluate $\sinh 1$ and $\cosh 1$ and check the identity.
+
+**Step 1.** $\sinh 1 \approx 1.1752$ and $\cosh 1 \approx 1.5431$.
+
+**Step 2.** Their squares are $1.3811$ and $2.3811$.
+
+**Step 3.** The difference is $1.0000$.
+
+**Answer.** $\cosh^2 1 - \sinh^2 1 = 1$.
+
+**Check.** The exact values are $(e - 1/e)/2$ and $(e + 1/e)/2$, whose squares differ by $(4\cdot e\cdot(1/e))/4 = 1$.
+
+### Counterexample
+
+The hyperbolic identity has a minus sign where the circular one has a plus, and copying the circular form gives a false equation. Writing $\cosh^2 x + \sinh^2 x = 1$ fails at $x = 1$, where the sum is $3.762$. The sign is the entire difference between the hyperbola and the circle.

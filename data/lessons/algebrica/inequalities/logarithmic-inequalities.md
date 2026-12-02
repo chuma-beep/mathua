@@ -119,3 +119,29 @@ Expanding and simplifying, we obtain \[x^2 - x - 1 > 0 \]
 The associated [quadratic equation](<../quadratic-equations>) has roots: \[x = \frac{1 \pm \sqrt{5}}{2} \]
 
 The inequality is satisfied outside the interval determined by these roots. Intersecting this result with the domain \((-1,2)\), we finally obtain the solution set: \[-1 < x < \frac{1-\sqrt{5}}{2}\]
+
+## Theorem (logarithmic inequalities)
+
+For base $b>1$, $\log_b u<\log_b v$ is equivalent to $0<u<v$. For $0<b<1$ the inequality reverses: it is equivalent to $0<v<u$.
+
+## Proof
+
+The logarithm base $b$ is the inverse of $x\mapsto b^x$, which is strictly increasing for $b>1$ and strictly decreasing for $0<b<1$. Applying the monotone inverse preserves or reverses the inequality accordingly, and both sides must be positive to be in the domain.
+
+## Worked example
+
+Solve $\log_2(x-1)<3$.
+
+**Step 1.** Domain: $x>1$.
+
+**Step 2.** The base 2 exceeds 1, so exponentiate preserving order: $x-1<2^3=8$.
+
+**Step 3.** Combined with the domain: $1<x<9$.
+
+**Answer.** $(1,9)$.
+
+**Check.** At $x=8$: $\log_2 7=2.807<3$; at $x=9$ the value is exactly 3, excluded.
+
+### Common mistake
+
+Forgetting the domain, which admits $x\le1$ where the logarithm is undefined.

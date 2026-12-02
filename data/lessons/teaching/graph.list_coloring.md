@@ -16,3 +16,31 @@ List coloring is a generalization of ordinary coloring: giving every vertex the 
 ## Choosability versus chromatic number
 
 The gap between $\chi$ and $\chi_\ell$ can be arbitrarily large: bipartite graphs can have arbitrarily high list chromatic number. The list version of Brooks' theorem says $\chi_\ell \le \Delta + 1$ for connected graphs that are not complete or odd cycles, matching the ordinary bound. List coloring is the right model when each item has its own set of allowed slots, as in channel assignment.
+
+## Theorem (characterisation of 2-choosable graphs)
+
+A graph is 2-choosable exactly when it is a forest, so $\chi_\ell(G)\le2$ if and only if $G$ has no cycle. For cycles, $\chi_\ell(C_{2m})=2$ and $\chi_\ell(C_{2m+1})=3$.
+
+## Proof
+
+A forest is 2-choosable by the leaf-removal argument. If $G$ contains a cycle, take an even cycle with lists of size 2 on alternate vertices and lists of size 3 on the others; every attempt to colour forces two adjacent vertices to share a colour, so $G$ is not 2-choosable. An odd cycle needs three colours by the same forcing argument, while an even cycle can be coloured alternately from any two-element lists once the pairing is chosen.
+
+## Worked example
+
+Show $C_4$ is 2-choosable on the lists $L_1=\{1,2\}$, $L_2=\{2,3\}$, $L_3=\{1,3\}$, $L_4=\{1,2\}$.
+
+**Step 1.** Set $c_1=1$.
+
+**Step 2.** $c_2=2$ avoids $c_1$ and lies in $L_2$.
+
+**Step 3.** $c_3=3$ avoids $c_2$ and lies in $L_3$.
+
+**Step 4.** $c_4=1$ differs from $c_3=3$ and from $c_1=1$ is not required because vertices 4 and 1 are not adjacent.
+
+**Answer.** The colouring $1,2,3,1$ is proper, so this instance is satisfiable.
+
+**Check.** Both endpoints of every edge differ: $1\ne2$, $2\ne3$, $3\ne1$, and the list membership holds at each vertex.
+
+### Common mistake
+
+Treating list colouring as ordinary colouring with per-vertex relabelling, which ignores that the lists differ globally.

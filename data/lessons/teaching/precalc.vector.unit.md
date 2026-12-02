@@ -23,3 +23,27 @@ The components are the cosine and sine of the direction angle.
 This form links vectors to polar coordinates.
 
 The pair (cos theta, sin theta) is the unit vector at angle theta. Reading a direction as an angle and as a pair of components therefore uses the same information in two forms. This connection is used later for polar coordinates and for resolving forces.
+
+## Theorem (normalising a vector)
+
+Every nonzero $\mathbf v$ has exactly one unit vector in its direction, $\mathbf u=\mathbf v/|\mathbf v|$.
+
+## Proof
+
+First, $|\mathbf v/|\mathbf v||=|\mathbf v|/|\mathbf v|=1$ because scaling a vector scales its magnitude. Second, if $\mathbf u$ is any unit vector with $\mathbf u=c\mathbf v$, then $1=|\mathbf u|=|c||\mathbf v|$ gives $|c|=1/|\mathbf v|$, and positive scaling is required to keep the direction, so $c=1/|\mathbf v|$.
+
+## Worked example
+
+Normalise $\mathbf v=(3,4)$.
+
+**Step 1.** Magnitude: $|\mathbf v|=\sqrt{9+16}=5$.
+
+**Step 2.** Divide: $\mathbf u=(3/5,\ 4/5)=(0.6,0.8)$.
+
+**Answer.** $\mathbf u=(0.6,0.8)$.
+
+**Check.** $0.6^2+0.8^2=0.36+0.64=1$, so the result has unit length.
+
+### Common mistake
+
+Dividing only one component leaves a vector that still points in a different direction; the scale factor is one number applied to all components.

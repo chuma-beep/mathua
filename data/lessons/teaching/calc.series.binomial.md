@@ -13,3 +13,31 @@ The binomial series converges for inputs strictly inside the unit interval, by t
 ## Where it is used
 
 The binomial series gives the expansions of square roots and other fractional powers, such as the square root of one plus the variable near zero, which is used to expand relativistic corrections and small-parameter physical formulas. The coefficients can also be read as ordinary binomial coefficients with a real top, using factorials replaced by the gamma function. The first few terms are the ones usually quoted, and the remainder is bounded by the next term when the series alternates.
+
+## Worked example
+
+Expand \((1+x)^{1/2}\). The coefficients are \(1\), \(1/2\), \((1/2)(-1/2)/2=-1/8\), \((1/2)(-1/2)(-3/2)/6=1/16\), and \((1/2)(-1/2)(-3/2)(-5/2)/24=-5/128\). At \(x=0.1\) the first five terms give
+\[
+1+0.05-0.00125+0.0000625-0.000003906=1.048808594.
+\]
+The true value is \(\sqrt{1.1}=1.048808848\), so five terms are correct to seven places. The coefficients shrink like \(k^{-3/2}\), which is why convergence is fast at a small input.
+
+## Derivation
+
+Assume \((1+x)^\alpha=\sum_{k\ge 0}c_kx^k\) converges near zero. Differentiate term by term and multiply by \(1+x\):
+\[
+(1+x)f'(x)=\alpha f(x).
+\]
+The coefficient of \(x^k\) on the left is \((k+1)c_{k+1}+kc_k\), and on the right it is \(\alpha c_k\), so
+\[
+(k+1)c_{k+1}=(\alpha-k)c_k,\qquad c_{k+1}=\frac{\alpha-k}{k+1}c_k.
+\]
+With \(c_0=1\) this gives
+\[
+c_k=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!},
+\]
+the generalised binomial coefficient. For the radius, the ratio of consecutive coefficients has size
+\[
+\left|\frac{c_{k+1}}{c_k}\right|=\frac{|\alpha-k|}{k+1}\to 1,
+\]
+so the series converges for \(|x|<1\) and diverges for \(|x|>1\), whatever the exponent. When \(\alpha\) is a nonnegative integer a factor \(\alpha-k\) vanishes, the series terminates and the radius statement is vacuous because the polynomial converges everywhere. The identity holds inside the radius because the coefficients satisfy the same first-order equation as \((1+x)^\alpha\) and both sides equal one at \(x=0\).

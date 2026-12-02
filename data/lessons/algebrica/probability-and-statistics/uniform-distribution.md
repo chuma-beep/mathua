@@ -170,3 +170,31 @@ Substituting the values we obtain:
 \[\mathrm{Var}(X) = \frac{(5.4 - 4.8)^{2}}{12} = \frac{0.6^{2}}{12} = \frac{0.36}{12} = 0.03 \]
 
 So the variance is 0.03.
+
+## Worked example
+
+A bus arrives uniformly at random in each 10-minute interval. Find the probability of waiting more than 7 minutes, the mean wait and the standard deviation.
+
+1. The wait \(X\) is uniform on \([0,10]\), with density \(1/10\).
+2. The probability of waiting more than 7 minutes is the length of \((7,10]\) times the density:
+\[
+P(X>7)=\frac{10-7}{10}=0.3.
+\]
+3. The mean is \((0+10)/2=5\) minutes.
+4. The variance is \((10-0)^2/12=100/12\approx8.33\), so the standard deviation is about \(2.89\) minutes.
+
+## Derivation
+
+The density is constant on \([a,b]\) and must integrate to one, so its value is \(1/(b-a)\). The mean is the midpoint:
+\[
+E[X]=\int_a^b \frac{x}{b-a}dx=\frac{1}{b-a}\cdot\frac{b^2-a^2}{2}=\frac{a+b}{2}.
+\]
+For the variance, centre at the midpoint and substitute \(u=x-(a+b)/2\), which runs from \(-h\) to \(h\) with \(h=(b-a)/2\):
+\[
+\operatorname{Var}(X)=\frac{1}{2h}\int_{-h}^{h}u^2du=\frac{1}{2h}\cdot\frac{2h^3}{3}=\frac{h^2}{3}=\frac{(b-a)^2}{12}.
+\]
+The uniform distribution is the \(\mathrm{Beta}(1,1)\) case, and it is the maximum-entropy distribution on a bounded interval, which is why it models a quantity about which nothing is known beyond its range.
+
+### Common mistake
+
+The density is not a probability. For a uniform variable on \([0,10]\) the density is \(0.1\), which is not the probability of any value; only an interval has a probability, equal to its length times the density.

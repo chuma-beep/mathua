@@ -19,3 +19,27 @@ Allowing zero parts is the ordinary stars and bars: non-negative solutions of \(
 ## Counting all of them
 
 Summing over \(k\) gives \(2^{n-1}\) compositions of \(n\) in total, since each of the \(n-1\) gaps is either cut or not. That is the fastest check on the formula: at \(n = 4\) the four values of \(k\) give \(1 + 3 + 3 + 1 = 8 = 2^3\).
+
+## Theorem (compositions into positive parts)
+
+The number of ways to write $n$ as an ordered sum of $k$ positive integers is $\binom{n-1}{k-1}$.
+
+## Proof
+
+A positive composition $x_1+\cdots+x_k=n$ becomes a non-negative solution $y_1+\cdots+y_k=n-k$ under $y_i=x_i-1$. By stars and bars the count is $\binom{(n-k)+k-1}{k-1}=\binom{n-1}{k-1}$.
+
+## Worked example
+
+**Step 1.** List the 3-part compositions of 8.
+
+**Step 2.** The count is $\binom{7}{2}=21$.
+
+**Step 3.** Examples: $(1,3,4)$ and $(6,1,1)$; both are ordered, so $(1,3,4)\ne(3,1,4)$.
+
+**Answer.** 21 compositions.
+
+**Check.** Summing over the first part: $\sum_{a=1}^{6}\binom{7-a}{1}=\sum_{a=1}^{6}(7-a)=6+5+4+3+2+1=21$.
+
+### Common mistake
+
+Treating parts as an unordered multiset, which counts partitions instead of compositions.

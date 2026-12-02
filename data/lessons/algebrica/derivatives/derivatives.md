@@ -250,3 +250,54 @@ The [vector](<../vectors/>) of all partial derivatives forms the gradient \( \na
   * **Northwestern University**. [Real Analysis – Lecture Notes](https://sites.math.northwestern.edu/scg479/courses/notes/lecture-notes-320-3.pdf)
 
   * **Penn State University**. [Calculus – Derivatives and Applications](https://www.math.psu.edu/lamy/misc/Calc_Notes.pdf)
+
+## Theorem (algebraic rules for derivatives)
+
+Let \(f\) and \(g\) be differentiable at \(x\). Then
+\((f+g)'(x)=f'(x)+g'(x)\), \((fg)'(x)=f'(x)g(x)+f(x)g'(x)\), and, when
+\(g(x)\neq 0\),
+\[
+\left(\frac{f}{g}\right)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^{2}}.
+\]
+If \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\),
+then
+\[
+(f\circ g)'(x)=f'(g(x))\,g'(x).
+\]
+
+## Proof
+
+Differentiability at \(x\) means
+\(f(x+h)=f(x)+f'(x)h+o(h)\) and \(g(x+h)=g(x)+g'(x)h+o(h)\) as \(h\to 0\).
+Multiplying the two expansions gives
+\[
+f(x+h)g(x+h)=f(x)g(x)+h\bigl(f'(x)g(x)+f(x)g'(x)\bigr)+o(h),
+\]
+because the \(h^{2}\) term and the products of the error terms are \(o(h)\).
+Dividing by \(h\) and letting \(h\to 0\) proves the product rule.
+
+For the reciprocal, write \(g(x+h)=g(x)+g'(x)h+o(h)\). Then
+\[
+\frac{1}{g(x+h)}-\frac{1}{g(x)}
+=\frac{g(x)-g(x+h)}{g(x+h)g(x)}
+=-\frac{g'(x)h+o(h)}{g(x+h)g(x)}.
+\]
+Since \(g\) is continuous at \(x\) and \(g(x)\neq 0\), the denominator tends to
+\(g(x)^{2}\), so the difference quotient tends to \(-g'(x)/g(x)^{2}\). The
+quotient rule follows by applying the product rule to \(f\cdot(1/g)\).
+
+For the chain rule, differentiability of \(f\) at \(g(x)\) gives
+\[
+f(g(x+h))-f(g(x))
+=\bigl(f'(g(x))+r(h)\bigr)\bigl(g(x+h)-g(x)\bigr),
+\]
+where \(r(h)\to 0\) as \(h\to 0\), because \(g(x+h)\to g(x)\) by continuity of
+\(g\). Divide by \(h\) and use \((g(x+h)-g(x))/h\to g'(x)\).
+
+### Common mistake
+
+The chain rule is not \((f\circ g)'=f'g'\). For \(f(u)=\sin u\) and
+\(g(x)=x^{2}\), the correct derivative is \(2x\cos(x^{2})\). The product
+\(f'(x)g'(x)\) would give \(2x\cos x\), which misses the inner factor.
+Differentiate from the outside in, and multiply by the derivative of what is
+inside.

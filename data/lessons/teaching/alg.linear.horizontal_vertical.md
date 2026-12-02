@@ -11,3 +11,29 @@ A vertical line has the same x-value at every point, so its equation is x = k. I
 ## Graphing and Testing
 
 To decide which form applies, compare the coordinates of two points. If the y-values are equal, the line is horizontal and the equation uses y. If the x-values are equal, the line is vertical and the equation uses x. If neither is equal, the line is neither horizontal nor vertical and can be written in slope-intercept or point-slope form. Mixing up the two constant equations is a common error, so checking one point in the equation is a fast way to confirm the choice.
+
+## Theorem (horizontal and vertical lines)
+
+The line $y=k$ is horizontal with slope 0, and $x=h$ is vertical with undefined slope. Neither can be written in slope-intercept form in the vertical case, and $x=h$ is not a function of $x$.
+
+## Proof
+
+$y=k$ has the same $y$-value at every point, so the rise between any two points is 0 and the slope is 0. $x=h$ has the same $x$-value everywhere, so the run is 0; slope would require division by zero. The vertical line fails the vertical line test, so it is not the graph of a function.
+
+## Worked example
+
+Write the lines through $(3,-2)$ parallel to the axes.
+
+**Step 1.** Horizontal: keep $y$ fixed, $y=-2$.
+
+**Step 2.** Vertical: keep $x$ fixed, $x=3$.
+
+**Step 3.** Check a second point on each: $(0,-2)$ and $(3,5)$.
+
+**Answer.** $y=-2$ and $x=3$.
+
+**Check.** $(0,-2)$ satisfies the first only, and $(3,5)$ the second only, as parallel-to-axis lines must.
+
+### Common mistake
+
+Writing $x=3$ as $y=3$, which is the perpendicular line through a different point.

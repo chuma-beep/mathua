@@ -70,3 +70,29 @@ In a hyperbola, the eccentricity is defined as the ratio between the focal dista
 ## A bridge between circular and hyperbolic trigonometry
 
 The equilateral hyperbola plays a central role in hyperbolic trigonometry. Just as the circular [sine and cosine](<../sine-and-cosine/>) are defined using the unit circle, the [hyperbolic sine and cosine](<../hyperbolic-sine-and-cosine/>) arise from the geometry of the hyperbola: \[x^{2} - y^{2} = 1 \] Here a hyperbolic sector determines a parameter \(x\), and the point \(P\)on the hyperbola associated with this sector has coordinates: \[P_{x} = \cosh(x) = \frac{e^{x} + e^{-x}}{2} \] \[P_{y} = \sinh(x) = \frac{e^{x} - e^{-x}}{2} \] This parallel between the circle and the hyperbola makes it clear that each curve gives rise to its own kind of trigonometric behaviour. The familiar circular functions have their hyperbolic counterparts, and the two settings fit together in a way that highlights the shared geometric idea behind both constructions.
+
+## Theorem (foci and the constant difference)
+
+For $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$, the foci are $(\pm c,0)$ with $c^2=a^2+b^2$, every point satisfies $|d_1-d_2|=2a$, and the asymptotes are $y=\pm\frac{b}{a}x$.
+
+## Proof
+
+The difference computation mirrors the ellipse: $d_1^2-d_2^2=-4cx$ and $d_1^2=(a-cx/a)^2$ now uses $b^2=c^2-a^2$, so $d_1=|a-cx/a|$ and $|d_1-d_2|=2a$ for $|x|\ge a$. Dividing $x^2/a^2-y^2/b^2=1$ by $x^2$ shows $y/x\to\pm b/a$ as $|x|\to\infty$.
+
+## Worked example
+
+$\frac{x^2}{9}-\frac{y^2}{16}=1$ gives $a=3$, $b=4$, $c=5$.
+
+**Step 1.** Foci $(\pm5,0)$; asymptotes $y=\pm\frac43x$.
+
+**Step 2.** Test the vertex $(3,0)$: distances $2$ and $8$, difference $6=2a$.
+
+**Step 3.** Test $(5,16/3)$: it satisfies $25/9-256/144=25/9-16/9=1$, and the distances are $\sqrt{0+256/9}=16/3$ and $\sqrt{100+256/9}=34/3$, whose difference is $18/3=6$.
+
+**Answer.** The difference is $6$ at both points.
+
+**Check.** The point $(5,0)$ is outside the curve and gives difference $10-0\neq6$, which is why only points on the branch qualify.
+
+### Common mistake
+
+Swapping the asymptote slope to $a/b$. The branches open along $x$, rise $b$ for every $a$ of run, so the slope is $b/a$.

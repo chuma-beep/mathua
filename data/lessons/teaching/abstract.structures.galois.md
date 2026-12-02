@@ -23,3 +23,29 @@ So the dictionary runs both ways: subgroups give fields with predictable degrees
 ## Solvability link
 
 A polynomial is solvable by radicals exactly when its Galois group is solvable: $x^3 - 2$ (group $S_3$, solvable) yes; generic quintics ($S_5$) no.
+
+## Theorem (The fundamental theorem of Galois theory)
+
+Let $L/K$ be a finite Galois extension with group $G$. The map $H \mapsto L^H$ is an inclusion-reversing bijection between subgroups of $G$ and intermediate fields, with $[L:L^H] = |H|$ and $[L^H:K] = [G:H]$. A subgroup is normal exactly when $L^H/K$ is Galois, and then $\operatorname{Gal}(L^H/K) \cong G/H$.
+
+## Proof
+
+The fixed field $L^H$ has $[L:L^H] = |H|$ by the Artin lemma, and the extension $L/L^H$ is Galois with group $H$. Conversely for an intermediate field $M$, the extension $L/M$ is Galois and its group has order $[L:M]$, equal to the index of the subgroup fixing $M$. Inclusions reverse because a larger group fixes fewer elements. Normality of $H$ is equivalent to $L^H$ being stable under $G$, which is equivalent to the extension $L^H/K$ being normal, hence Galois since $K$ is perfect in characteristic zero or by separability.
+
+## Worked example
+
+List the intermediate fields of $\mathbb{Q}(\sqrt2,\sqrt3)/\mathbb{Q}$.
+
+**Step 1.** $G \cong C_2\times C_2$ has three subgroups of order $2$.
+
+**Step 2.** Their fixed fields are $\mathbb{Q}(\sqrt3)$, $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt6)$.
+
+**Step 3.** Together with the top and bottom, these are all the intermediate fields.
+
+**Answer.** There are three quadratic intermediate fields, one per subgroup.
+
+**Check.** The degrees match: each fixed field has degree $[G:H] = 2$ over $\mathbb{Q}$, and the top field has degree $4$.
+
+### Counterexample
+
+The correspondence fails without normality of the big extension, which is why Galois is in the hypothesis. For $L = \mathbb{Q}(\sqrt[3]{2})$ over $\mathbb{Q}$ the group is trivial, so the correspondence would predict only $L$ and $\mathbb{Q}$ as intermediate fields, yet $L$ contains no proper intermediate field and the extension is not Galois, so the counting of degrees $[L:K] = 3$ against $|G| = 1$ already contradicts the theorem's conclusion. The map is not surjective onto intermediate fields in general.

@@ -15,3 +15,29 @@ Keeping the three apart is the practical skill. A proof of the converse proves s
 ## When to prove it instead
 
 Choose the contrapositive when the hypothesis is a negative or an absence ("\(x\) is not a perfect square") and the conclusion gives you something concrete to compute with. Choose contradiction only when you need to derive a statement and its negation from the assumption, as in the irrationality of \(\sqrt{2}\); the contrapositive is the sharper tool whenever it applies, because it derives a specific claim rather than an impossibility.
+
+## Theorem (a conditional is equivalent to its contrapositive)
+
+For propositions $P$ and $Q$, $(P\to Q)\equiv(\neg Q\to\neg P)$.
+
+## Proof
+
+Both sides are false in exactly one valuation, the one with $P$ true and $Q$ false. Directly: $P\to Q$ is $\neg P\vee Q$, and $\neg Q\to\neg P$ is $Q\vee\neg P$, the same disjunction by commutativity. Hence the two formulas have identical truth tables, so proving either proves the other.
+
+## Worked example
+
+Prove that if $n^2$ is even then $n$ is even.
+
+**Step 1.** State the contrapositive: if $n$ is odd then $n^2$ is odd.
+
+**Step 2.** Write $n = 2k+1$, so $n^2 = 4k^2+4k+1 = 2(2k^2+2k)+1$, which is odd.
+
+**Step 3.** Since the contrapositive is proved, the original implication holds.
+
+**Answer.** $n^2$ even forces $n$ even.
+
+**Check.** Try $n = 3$: $n^2 = 9$ is odd, consistent with the contrapositive; no odd $n$ produces an even square.
+
+### Common mistake
+
+Proving the converse instead. Showing that $n$ even implies $n^2$ even is true but does not establish the claim, because it says nothing about odd $n$.

@@ -310,3 +310,15 @@ Evaluating the integral we obtain:
     - _simplify the integrand first_
       expand, factor, use trigonometric identities, or split into partial fractions
     - _restart_
+
+## Derivation
+
+Let $F$ be an antiderivative of $f$ and let $g$ be differentiable. The chain rule gives
+
+$$\frac{d}{dx}F(g(x))=F'(g(x))g'(x)=f(g(x))g'(x).$$
+
+Integrating both sides over $[a,b]$ and applying the fundamental theorem of calculus,
+
+$$\int_a^b f(g(x))g'(x)\,dx=F(g(b))-F(g(a))=\int_{g(a)}^{g(b)}f(u)\,du.$$
+
+The rule is therefore the chain rule read backwards. In practice one sets $u=g(x)$ and $du=g'(x)dx$, changes the limits to $g(a)$ and $g(b)$, and integrates in $u$. The substitution must be one-to-one on the interval, or the interval must be split where $g'$ changes sign, because otherwise different $x$ values are mapped to the same $u$ and the limits no longer describe the same set. For an indefinite integral the answer is rewritten in $x$ using $u=g(x)$.

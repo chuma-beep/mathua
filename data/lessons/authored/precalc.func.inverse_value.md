@@ -47,3 +47,31 @@ Domain and range trade places across the pair, so the swap is worth stating sepa
 For \(f(x)=x^2\) with domain \([0,\infty)\), the range is \([0,\infty)\) and \(f^{-1}(y)=\sqrt{y}\) has the same interval as its domain, the symmetry is a coincidence of this example, not a rule. For \(f(x)=e^{x}\), the domain is \(\mathbb{R}\) and the range is \((0,\infty)\), so the inverse \(\ln y\) has domain \((0,\infty)\) and range \(\mathbb{R}\).
 
 One sufficient condition is worth carrying: a strictly increasing function is one-to-one, so it has an inverse on its range, and the same holds for strictly decreasing. That covers every example above without drawing a line. It does not cover every invertible function, \(f(x)=1/x\) is decreasing on each side of zero separately, so the horizontal line test remains the general statement.
+
+## Theorem (inverse values and graphs)
+
+A function has an inverse exactly when it is one-to-one. For such an $f$, $f^{-1}(y)=x$ precisely when $f(x)=y$, and the graph of $f^{-1}$ is the reflection of the graph of $f$ across the line $y=x$.
+
+## Proof
+
+If $f$ is one-to-one, each $y$ in the range has exactly one preimage, so assigning that preimage defines a function $f^{-1}$ with $f(x)=y\iff f^{-1}(y)=x$. Reflecting $(x,y)$ across $y=x$ gives $(y,x)$, and the set of reflected points is exactly the graph of $f^{-1}$ by that equivalence. If $f$ is not one-to-one, some $y$ has two preimages and the assignment fails.
+
+## Worked example
+
+Let $f(x)=\dfrac{x-3}{2}$ and compute $f^{-1}(4)$.
+
+**Step 1.** Solve $f(x)=4$: $\dfrac{x-3}{2}=4$.
+
+**Step 2.** Multiply by $2$: $x-3=8$.
+
+**Step 3.** Add $3$: $x=11$.
+
+**Step 4.** Verify: $f(11)=\dfrac{11-3}{2}=4$.
+
+**Answer.** $f^{-1}(4)=11$. In closed form $f^{-1}(y)=2y+3$.
+
+**Check.** $f^{-1}(f(5))=f^{-1}(1)=5$, so the two maps undo each other at a second point.
+
+### Common mistake
+
+Swapping $x$ and $y$ and then stopping. The swap gives $x=\dfrac{y-3}{2}$, which is still an equation to solve for $y$; only after solving does it describe $f^{-1}$.

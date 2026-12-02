@@ -1,3 +1,5 @@
+Density is mass per unit volume, a rate used to relate a material's mass to the space it occupies. Rearranging the formula gives mass as density times volume and volume as mass divided by density.
+
 # Density as a rate
 
 ## Mass From Density and Volume
@@ -17,3 +19,21 @@ The divisor must be the density, not the mass. Dividing density by mass gives a 
 Density comes from dividing mass by volume. A block of mass 810 grams and volume 300 cubic centimetres has density \\(810 \\div 300 = 2.7\\) grams per cubic centimetre, which identifies the material as aluminium.
 
 Compare the result with a table of known densities to judge plausibility. A density near 1 belongs to water. A metal near 2.7 is light, so an answer of 27 suggests the decimal point has shifted.
+
+## Worked example
+
+A block of volume 250 cm³ has mass 675 g. Find its density.
+
+**Step 1.** Density = mass/volume = 675/250.
+
+**Step 2.** That is 2.7 g/cm³.
+
+**Step 3.** The unit is grams per cubic centimetre.
+
+**Answer.** The density is 2.7 g/cm³.
+
+**Check.** 2.7 × 250 = 675, recovering the mass, and the value matches aluminium.
+
+### Common mistake
+
+Volume divided by mass gives the reciprocal, not the density. Computing 250/675 ≈ 0.37 gives cm³/g, a specific volume. Check the unit: density is mass per volume, so mass goes on top.

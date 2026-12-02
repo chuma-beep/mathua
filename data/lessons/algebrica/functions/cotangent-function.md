@@ -60,3 +60,29 @@ On its whole domain the cotangent is not injective, because the period $\pi$ mak
 $$\mathrm{arccot} : \mathbb{R} \to \left(0, \pi\right)$$
 
 On this restricted domain $\mathrm{arccot}(\cot(x)) = x,$ and $\cot(\mathrm{arccot}(y)) = y$ for every real $y.$
+
+## Theorem (Properties of the cotangent function)
+
+$\cot x = \cos x/\sin x$ is defined for $x \ne k\pi$, has period $\pi$, is odd and strictly decreasing on each interval $(k\pi, (k+1)\pi)$, with derivative $-\csc^2 x$.
+
+## Proof
+
+The quotient rule gives the derivative, and $\csc^2 x > 0$ makes it negative wherever defined, so the function decreases on each branch. Period and oddness follow from the corresponding properties of sine and cosine. Each branch maps onto $\mathbb{R}$ because the limits at the endpoints are $\pm\infty$ with opposite signs.
+
+## Worked example
+
+Evaluate $\cot(3\pi/4)$ and verify it is negative.
+
+**Step 1.** $\sin(3\pi/4) = \sqrt2/2$ and $\cos(3\pi/4) = -\sqrt2/2$.
+
+**Step 2.** The quotient is $-1$.
+
+**Step 3.** The angle is in the second quadrant, where the cotangent is negative.
+
+**Answer.** $\cot(3\pi/4) = -1$.
+
+**Check.** $\tan(3\pi/4) = -1$, and the cotangent is its reciprocal, also $-1$, as both are self-reciprocal at this angle.
+
+### Counterexample
+
+Cotangent is not the reciprocal of cosine, and the confusion changes values. At $\pi/4$ the cotangent is $1$ while $\sec(\pi/4) = \sqrt2$; the reciprocal of the cosine is the secant, and the reciprocal of the tangent is the cotangent. The naming is not a guide to the definition.

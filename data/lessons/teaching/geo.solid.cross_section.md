@@ -25,3 +25,15 @@ Counting Faces and Sections is one part of the larger picture. Read the statemen
 - Identify the objects and labels used in counting faces and sections.
 - Apply the relationship to a numerical or coordinate example.
 - Check the answer against the geometry and the other sections.
+
+## Theorem (Cross sections)
+
+The cross section of a solid by a plane is the intersection region; parallel cross sections of a prism or cylinder are congruent, of a pyramid or cone are similar, and of a sphere are circles.
+
+## Derivation
+
+A plane cutting a solid exposes its interior at that height. Parallel cuts of a prism repeat the base, while in a cone the cuts shrink in proportion to the distance from the apex.
+
+## Worked example
+
+A cone of height 12 and base radius 6 is cut halfway up. Find the cross-section radius. **Step 1.** Halfway means the ratio 6/12 = 1/2. **Step 2.** Radius 6·1/2 = 3. **Step 3.** The section is a circle. **Answer.** Radius 3. **Check.** The smaller cone above the cut is similar with scale 1/2 in every length.

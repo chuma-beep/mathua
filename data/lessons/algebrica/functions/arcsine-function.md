@@ -113,3 +113,29 @@ At $x = 1$ the series still converges, and its sum is the value of the function 
 $$\sum_{n=0}^{\infty} \frac{1}{4^n}\binom{2n}{n}\frac{1}{2n+1} = \frac{\pi}{2}$$
 
 The general term behaves like $\dfrac{1}{2\sqrt{\pi}n^{3/2}}$ as $n$ grows, so the series converges slowly at $x = 1$ and is inefficient for computing $\pi.$ When $|x|$ is well below 1, the powers of $x$ decay quickly, and a few terms give an accurate value of $\arcsin(x).$
+
+## Theorem (The arcsine)
+
+$\arcsin : [-1,1] \to [-\pi/2,\pi/2]$ is the inverse of the restriction of sine to $[-\pi/2,\pi/2]$. It is odd, strictly increasing, and its derivative is $1/\sqrt{1 - x^2}$ on $(-1,1)$.
+
+## Proof
+
+Sine is continuous and strictly increasing on $[-\pi/2,\pi/2]$, mapping onto $[-1,1]$, so it has an inverse there by the inverse function theorem. Oddness follows from the oddness of sine and the symmetry of the interval. The derivative is the reciprocal of the derivative of sine at the corresponding point, whose cosine is $\sqrt{1 - \sin^2} = \sqrt{1 - x^2}$ on the branch.
+
+## Worked example
+
+Differentiate $\arcsin(x/2)$ at $x = 1$.
+
+**Step 1.** The derivative is $\frac{1}{\sqrt{1 - (x/2)^2}}\cdot\frac12$.
+
+**Step 2.** At $x = 1$ this is $\frac{1}{\sqrt{1 - 1/4}}\cdot\frac12 = \frac{1}{\sqrt{3/4}}\cdot\frac12 = \frac{1}{\sqrt3}$.
+
+**Step 3.** Numerically about $0.577$.
+
+**Answer.** The derivative is $1/\sqrt3$.
+
+**Check.** The argument $1/2$ lies strictly inside $[-1,1]$, so the derivative exists, and the value is finite as the formula predicts.
+
+### Counterexample
+
+The derivative blows up at the endpoints, so the inverse is not differentiable there. At $x = 1$ the formula gives $1/\sqrt{1-1}$, which is infinite, and the graph of $\arcsin$ has a vertical tangent at the endpoint. Assuming differentiability on the closed interval gives a false derivative and breaks any Taylor expansion about the endpoint.

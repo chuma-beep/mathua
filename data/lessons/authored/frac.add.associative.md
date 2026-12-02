@@ -15,3 +15,7 @@ Add \(\frac{1}{3}\), \(\frac{2}{5}\) and \(\frac{2}{3}\). Group the thirds first
 Use the least common denominator, which is 15 for the first case. The addends become \(\frac{5}{15}\), \(\frac{6}{15}\) and \(\frac{10}{15}\), with numerator sum 21. So the total is \(\frac{21}{15} = \frac{7}{5} = 1\frac{2}{5}\), matching the grouped answer. The second case gives \(\frac{12}{28} + \frac{7}{28} + \frac{16}{28} = \frac{35}{28} = \frac{5}{4} = 1\frac{1}{4}\).
 
 Regrouping is legal because the sum ignores the order in which the parts are counted.
+
+### Common mistake
+
+The freedom to regroup belongs to addition alone. Subtraction is not associative, so $(\frac{1}{2} - \frac{1}{3}) + \frac{1}{6} = \frac{1}{3}$ while $\frac{1}{2} - (\frac{1}{3} + \frac{1}{6}) = 0$. Reorder and regroup only the addends of a sum, and convert any subtraction to addition of the opposite before moving terms.

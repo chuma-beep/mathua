@@ -414,3 +414,13 @@ Putting everything together, an antiderivative is:
     - _integrate the two pieces_
       the derivative part produces a logarithm
       the constant part is reduced by completing the square and yields an arctangent
+
+## Derivation
+
+A proper rational function $P(x)/Q(x)$ is decomposed by factoring $Q$ into linear and irreducible quadratic factors. For a distinct linear factor $x-a$, write the unknown term $A/(x-a)$. Multiplying the identity by $x-a$ and setting $x=a$ kills every other term and leaves
+
+$$A=\lim_{x\to a}(x-a)\frac{P(x)}{Q(x)}=\frac{P(a)}{Q'(a)},$$
+
+where the second equality uses $Q(a)=0$ and the definition of the derivative. This cover-up rule computes each coefficient without solving a system.
+
+For a repeated factor $(x-a)^k$, the decomposition includes $A_1/(x-a)+\dots+A_k/(x-a)^k$; multiplying by $(x-a)^k$ and differentiating $k-j$ times at $x=a$ isolates $A_j$. For an irreducible quadratic factor, the numerator is linear, and the term is integrated by completing the square or by splitting off the derivative of the quadratic. The decomposition is unique because the difference of two decompositions would be a rational function with zero principal parts at every pole, hence a polynomial that vanishes at infinity.

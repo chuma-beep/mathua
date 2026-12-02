@@ -257,3 +257,27 @@ In this section there is a reminder to take care with negative numbers when doin
 Explain what is wrong with saying "I need to solve $3x+x-8$."
 
 ##
+
+## Theorem (linear equations with variables on both sides are classified)
+
+After collecting like terms, $ax+b=cx+d$ is an identity when $a=c$ and $b=d$, a contradiction when $a=c$ and $b\neq d$, and otherwise has the unique solution $(d-b)/(a-c)$.
+
+## Proof
+
+Collecting gives $(a-c)x=d-b$. If $a\neq c$ division is allowed and gives one value. If $a=c$ the equation reduces to $b=d$, which is either true for all $x$ or false for all $x$; there is no third possibility because the left side does not depend on $x$ at all.
+
+## Worked example
+
+Classify $2(x+3)=2x+6$, then $2x+1=2x+3$.
+
+**Step 1.** The first expands to $2x+6=2x+6$, true for every $x$.
+
+**Step 2.** The second gives $1=3$, false for every $x$.
+
+**Answer.** The first is an identity; the second has no solution.
+
+**Check.** Substituting $x=100$ into the first gives $206=206$; into the second, $201=203$, false.
+
+### Common mistake
+
+Concluding "no solution" from cancelling variables in an identity, or a unique answer when the variables cancel.

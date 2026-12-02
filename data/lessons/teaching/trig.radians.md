@@ -726,3 +726,29 @@ $$
 ### Try It \#11
 
 A satellite is rotating around Earth at 0.25 radians per hour at an altitude of 242 km above Earth. If the radius of Earth is 6378 kilometers, find the linear speed of the satellite in kilometers per hour.
+
+## Theorem (Radian measure converts by $\pi$ radians $= 180^\circ$)
+
+One full turn is $2\pi$ radians, so degrees and radians convert by multiplying by $\pi/180$ or $180/\pi$. Radian measure makes the derivative formulas $\frac{d}{dx}\sin x = \cos x$ true without a constant factor.
+
+## Proof
+
+The radian measure of an angle is the arc length it subtends on the unit circle, and the full circumference is $2\pi$, so a full turn is $2\pi$ radians. The conversion factor follows from proportionality. For the derivative, the limit $\lim_{h\to0}\frac{\sin h}{h} = 1$ holds only in radian measure, because the arc length $h$ and the chord $\sin h$ are asymptotically equal; in degrees the same limit is $\pi/180$.
+
+## Worked example
+
+Convert $135^\circ$ to radians and $5\pi/4$ to degrees.
+
+**Step 1.** $135\cdot\pi/180 = 3\pi/4$.
+
+**Step 2.** $5\pi/4\cdot180/\pi = 225$.
+
+**Step 3.** Both angles lie in the second and third quadrants respectively, matching the sign of the coordinates.
+
+**Answer.** $135^\circ = 3\pi/4$ and $5\pi/4 = 225^\circ$.
+
+**Check.** $3/4$ of a half-turn is $135^\circ$, and $5/4$ of a half-turn exceeds a half-turn by $45^\circ$, giving $225^\circ$.
+
+### Counterexample
+
+Treating a radian value as degrees changes every trigonometric output. The expression $\sin(2)$ in radians is about $0.909$, whereas $\sin(2^\circ)$ is about $0.0349$. A calculator left in the wrong mode returns the second value, and any derivative or integral computed in degrees carries the spurious factor $\pi/180$.

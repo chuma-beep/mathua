@@ -81,3 +81,29 @@ The Maclaurin series of a function is its Taylor series centred at the origin, a
 $$\sin(x) = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots$$
 
 Only odd powers appear, in agreement with the sine being an odd function. Keeping the first term gives the approximation $\sin(x) \approx x$ for small $x,$ which recovers the limit $\dfrac{\sin(x)}{x} \to 1$ as $x \to 0.$
+
+## Theorem (Properties of the sine function)
+
+$\sin : \mathbb{R} \to [-1,1]$ is continuous, odd, $2\pi$-periodic, and its derivative is $\cos x$. It is strictly increasing on $[-\pi/2,\pi/2]$, where it has an inverse $\arcsin$.
+
+## Proof
+
+Continuity follows from the unit-circle definition, since small changes in angle move the point continuously. The derivative is the standard limit $\lim_{h\to0}\frac{\sin(x+h) - \sin x}{h} = \cos x$ from the addition formula. On $[-\pi/2,\pi/2]$ the cosine is positive, so the derivative is positive and the function is strictly increasing, hence injective there; monotonicity and the intermediate value theorem give the inverse.
+
+## Worked example
+
+Solve $\sin x = 0.6$ for $x \in [-\pi/2,\pi/2]$.
+
+**Step 1.** The inverse gives $x = \arcsin(0.6)$.
+
+**Step 2.** Numerically $x \approx 0.6435$ radians.
+
+**Step 3.** Check: $\sin(0.6435) = 0.6$.
+
+**Answer.** $x \approx 0.6435$, or about $36.87^\circ$.
+
+**Check.** The value lies in the interval and the sine there is increasing, so the solution is unique.
+
+### Counterexample
+
+Sine is not injective on its whole domain, so the inverse requires a restriction. Both $\pi/6$ and $5\pi/6$ have sine $1/2$, and a naive inverse would have to return both or neither. The principal branch is a choice, and reporting $\arcsin(1/2) = \pi/6$ as the only solution of the equation is incomplete.

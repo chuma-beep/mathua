@@ -70,3 +70,25 @@ Let \( f \) be continuous on a closed and bounded interval \( [a,b] \). By the W
 \[f(x_{\min}) = m \qquad f(x_{\max}) = M \]
 
 By the
+
+## Theorem (The extreme value theorem)
+
+If \(f\) is continuous on a closed bounded interval \([a,b]\), then \(f\) is bounded there and attains both a maximum and a minimum: there exist \(c,d\in[a,b]\) with
+\[
+f(c)=\max_{[a,b]} f, \qquad f(d)=\min_{[a,b]} f .
+\]
+Continuity alone, or a closed interval alone, is not enough.
+
+## Proof
+
+First show boundedness. If \(f\) were unbounded above, one could choose \(x_n\in[a,b]\) with \(f(x_n)>n\). By Bolzano-Weierstrass the sequence has a convergent subsequence \(x_{n_k}\to x\in[a,b]\). Continuity gives \(f(x_{n_k})\to f(x)\), which is finite, contradicting \(f(x_{n_k})>n_k\to\infty\). So \(f\) is bounded above; the same argument bounds it below.
+
+Let \(M=\sup_{[a,b]} f\), finite by the first part. Choose \(y_n\in[a,b]\) with \(f(y_n)>M-1/n\). Passing to a convergent subsequence \(y_{n_k}\to c\in[a,b]\) and using continuity,
+\[
+f(c)=\lim_k f(y_{n_k}) \ge \lim_k (M-1/n_k)=M.
+\]
+Since \(M\) is an upper bound, \(f(c)\le M\), hence \(f(c)=M\). The minimum follows by applying the result to \(-f\).
+
+### Common mistake
+
+All three hypotheses matter. On the open interval \((0,1)\), the continuous function \(1/x\) is unbounded, and \(x\) attains neither a maximum nor a minimum. On the unbounded closed set \([0,\infty)\), the continuous function \(x\) has no maximum. And on \([-1,1]\) the discontinuous function \(f(x)=x\) for \(x\neq 0\) with \(f(0)=1\) is bounded but attains no minimum.

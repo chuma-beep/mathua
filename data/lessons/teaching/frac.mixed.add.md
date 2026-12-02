@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A mixed number packs a whole count and a fraction part into one quantity, as in 2 and 3/4. Adding two mixed numbers means adding the whole parts together and the fraction parts together, then repairing any fraction that has grown past one whole.
+
 ## 4.6 Add and Subtract Mixed Numbers
 
 ### Learning Objectives
@@ -544,3 +546,7 @@ Subtract: $1\frac{3}{4} - 6\frac{7}{8}.$
 ### Try It 4.188
 
 Subtract: $10\frac{3}{7} - 22\frac{4}{9}.$
+
+### Common mistake
+
+The denominators name the size of the parts and do not add: \(2\frac{3}{4} + 1\frac{3}{4} = 3\frac{6}{4} = 4\frac{1}{2}\), not \(3\frac{6}{8}\). Add the fractions over the shared denominator, then carry a whole when the total reaches it.

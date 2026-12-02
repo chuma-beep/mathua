@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Multiplying a three-digit number by a one-digit number repeats the same column method on one more place, so the arithmetic is familiar and the bookkeeping is the risk. This section practises the longer carry chain until it is reliable.
+
 ## 1.4 Multiply Whole Numbers
 
 ### Learning Objectives
@@ -773,3 +775,7 @@ Zoila bought a rectangular rug. The rug is 8 feet long by 5 feet wide. What is t
 ### Try It 1.110
 
 Rene’s driveway is a rectangle 45 feet long by 20 feet wide. What is the area of the driveway?
+
+### Common mistake: carrying into the wrong place or dropping it
+
+A carry from the tens column belongs to the hundreds, and a carry from the ones belongs to the tens. Writing it above the wrong column changes its value by a factor of ten. Add each carry before multiplying the next digit, and check the final carry is written.

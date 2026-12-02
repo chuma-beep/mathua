@@ -15,3 +15,25 @@ For a quadratic objective the gradient is a linear system, so the stationary poi
 A direction is a descent direction at a point when its inner product with the gradient is negative. The negative gradient is always one, and so is any direction within ninety degrees of it. A step along a descent direction lowers the objective for a small enough step, which is the fact every line search relies on. A direction with a zero inner product is orthogonal to the gradient and needs a second-order argument.
 
 The first-order condition is the entry point to every smooth method. It identifies candidates, supplies the descent direction, and is the condition that algorithms monitor when they stop.
+
+## Worked example
+
+Find the stationary point of \(f(x,y)=x^2+2y^2-2x-8y+9\).
+
+**Step 1. Compute the gradient.** \(\partial f/\partial x=2x-2\) and \(\partial f/\partial y=4y-8\).
+
+**Step 2. Set both to zero.** \(x=1\) and \(y=2\).
+
+**Step 3. Evaluate.** \(f(1,2)=1+8-2-16+9=0\).
+
+**Answer.** The only stationary point is \((1,2)\), with value \(0\).
+
+**Check.** Complete the square: \(f=(x-1)^2+2(y-2)^2\), which is nonnegative and vanishes exactly at \((1,2)\), so this stationary point is the global minimum.
+
+## Theorem
+
+At an interior local minimum of a differentiable function, the gradient vanishes. The condition is necessary and not sufficient: \(f(x)=x^3\) has zero gradient at the origin, which is neither a minimum nor a maximum.
+
+### Common mistake
+
+Treating a zero gradient as proof of a minimum. It is a candidate, and the second-order test or the global picture decides which kind of candidate it is.

@@ -17,3 +17,15 @@ The converse is also true, and it is how a right angle is constructed with a com
 Two inscribed angles that subtend the same arc are equal, since each is half the same central angle. Points on the same circular arc therefore *see* a chord at the same angle, which is the fact behind the inscribed-angle definition of a circle.
 
 The theorem is also the reason a cyclic quadrilateral has opposite angles summing to 180: opposite angles see the two complementary arcs, and half of each pair of arcs adds to half of 360.
+
+## Theorem (Inscribed angle theorem)
+
+An inscribed angle is half the central angle subtending the same arc, and inscribed angles subtending the same arc are equal.
+
+## Derivation
+
+Draw the diameter through the vertex. Each half of the figure forms an isosceles triangle with two radii, so its base angles are equal. The exterior angle of that triangle equals twice the base angle, giving the factor of one half; the general case adds or subtracts two such halves.
+
+## Worked example
+
+An arc measures 110°. Find an inscribed angle subtending it. **Step 1.** The inscribed angle is half the arc. **Step 2.** 110/2 = 55°. **Step 3.** The central angle would be 110°. **Answer.** 55°. **Check.** 55 × 2 = 110, matching the arc measure.

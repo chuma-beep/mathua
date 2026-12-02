@@ -13,3 +13,15 @@ The series of sine of the index divided by the index converges by Dirichlet's te
 ## Abel's test and the family
 
 Abel's test is the companion result for a monotone factor that decreases to a positive limit rather than to zero. Subtracting that limit leaves a factor tending to zero, and since the partial sums of the first factor stay bounded by adding a constant, Dirichlet's test applies to the remainder. The two tests, together with the alternating-series test, form the family of cancellation tests, and choosing between them is a matter of whether the shrinking factor tends to zero or to a positive number.
+
+## Derivation
+
+The proof rests on summation by parts. Let $A_k=\sum_{j=1}^ka_j$ and $A_0=0$. Then $a_j=A_j-A_{j-1}$, and
+
+$$\sum_{j=m}^na_jb_j=\sum_{j=m}^n(A_j-A_{j-1})b_j=A_nb_n-A_{m-1}b_m-\sum_{j=m}^{n-1}A_j(b_{j+1}-b_j).$$
+
+If $|A_j|\le K$ and $b_j$ decreases to zero, the first two terms are bounded by $2K\max(|b_n|,|b_m|)$, and the sum is bounded by $K\sum|b_{j+1}-b_j|=K(b_m-b_n)$ because the differences have a fixed sign. Hence
+
+$$\left|\sum_{j=m}^na_jb_j\right|\le3Kb_m,$$
+
+which tends to zero as $m\to\infty$. The Cauchy criterion for series then gives convergence. The same estimate proves Dirichlet's test for improper integrals, with the second mean value theorem replacing summation by parts.

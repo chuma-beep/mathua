@@ -49,3 +49,15 @@ No. A parallelogram needs *both* pairs of opposite sides parallel, which forces 
 - Quadrilateral: four sides; interior angles total $360^\circ$.
 - Trapezoid → parallelogram → rectangle/rhombus → square is the nesting order.
 - A square is simultaneously a rectangle, a rhombus, and a parallelogram.
+
+## Theorem (Types of quadrilaterals)
+
+A quadrilateral is a parallelogram when both pairs of opposite sides are parallel, a rectangle when its angles are right, a rhombus when its sides are equal, a square when both, a trapezoid when exactly one pair of sides is parallel, and a kite when two pairs of adjacent sides are equal.
+
+## Derivation
+
+Each definition adds a condition to the previous, which makes the families nested. A square satisfies every definition, so it is a special case of each.
+
+## Worked example
+
+Classify a quadrilateral with four equal sides and one right angle. **Step 1.** Four equal sides: rhombus. **Step 2.** A right angle forces all angles right in a rhombus. **Step 3.** So it is a square. **Answer.** A square. **Check.** A rhombus with one right angle has opposite angles equal and adjacent supplementary, so all are 90°.

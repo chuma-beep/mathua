@@ -62,3 +62,30 @@ Substituting the observed values we obtain:
 Hence, the harmonic mean rate of production is approximately:
 
 \[M_{-1} \approx 10.3 \text{ units per minute} \]
+
+## Worked example
+
+A car covers 60 km at 30 km/h and a further 60 km at 60 km/h. Find the average speed for the whole trip and check it against the harmonic mean of the two speeds.
+
+1. The first leg takes \(60/30=2\) hours, the second \(60/60=1\) hour.
+2. The total distance is 120 km and the total time is 3 hours, so the average speed is
+\[
+\frac{120}{3}=40\ \text{km/h}.
+\]
+3. The harmonic mean of the two speeds is
+\[
+\frac{2}{\frac{1}{30}+\frac{1}{60}}=\frac{2}{\frac{3}{60}}=40\ \text{km/h},
+\]
+which agrees.
+
+## Derivation
+
+Average speed is total distance divided by total time, not the mean of the speeds. With equal distances \(d\) at speeds \(v_1\) and \(v_2\), the times are \(d/v_1\) and \(d/v_2\), so
+\[
+\bar{v}=\frac{2d}{\frac{d}{v_1}+\frac{d}{v_2}}=\frac{2}{\frac{1}{v_1}+\frac{1}{v_2}}.
+\]
+The distance cancels, leaving the harmonic mean. The same algebra applies whenever a fixed total is divided into parts at different rates: a fixed budget spent at different unit prices, or a fixed amount of work done at different productivities. In each case the quantity that adds is the reciprocal, so the reciprocal of the average is the average of the reciprocals.
+
+### Common mistake
+
+The harmonic mean is not appropriate when the distances differ. If the car spends equal times rather than equal distances at each speed, the average is the arithmetic mean. Applying the harmonic mean to equal times, or the arithmetic mean to equal distances, gives the wrong answer.

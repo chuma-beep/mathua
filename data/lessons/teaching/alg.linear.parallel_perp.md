@@ -175,3 +175,29 @@ If you make a table of $x$- and $y$-values for a horizontal line what special th
 If you know two points on one line, and you know two points on a second line, what could you do to determine whether or not the two lines are perpendicular?
 
 ##
+
+## Theorem (parallel and perpendicular slopes)
+
+Two nonvertical lines are parallel exactly when their slopes are equal. They are perpendicular exactly when their slopes satisfy $m_1m_2=-1$, that is $m_2=-1/m_1$.
+
+## Proof
+
+Parallel lines have the same direction, so the same rise-to-run ratio. For perpendicularity, rotate a direction vector $(1,m_1)$ by $90^\circ$ to get $(-m_1,1)$, whose slope is $1/(-m_1)=-1/m_1$; the product of the slopes is then $-1$. Conversely $m_1m_2=-1$ makes the direction vectors orthogonal, since $(1,m_1)\cdot(1,m_2)=1+m_1m_2=0$.
+
+## Worked example
+
+Find the line through $(2,5)$ perpendicular to $y=\tfrac23x+1$.
+
+**Step 1.** The given slope is $\tfrac23$.
+
+**Step 2.** Perpendicular slope: $-3/2$.
+
+**Step 3.** Point-slope: $y-5=-\tfrac32(x-2)$, so $y=-\tfrac32x+8$.
+
+**Answer.** $y=-\tfrac32x+8$.
+
+**Check.** The product of slopes is $\tfrac23\cdot(-\tfrac32)=-1$, and at $x=2$ the value is 5.
+
+### Common mistake
+
+Using the negative reciprocal of the intercept instead of the slope, or forgetting the sign reversal.

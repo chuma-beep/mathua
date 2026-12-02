@@ -15,3 +15,9 @@ Start from 12. Multiplying by \(\frac{3}{4}\) gives 9, which is smaller, because
 Divide each product by the starting value. The ratios are \(\frac{9}{12} = \frac{3}{4}\), \(\frac{15}{12} = \frac{5}{4}\) and \(\frac{12}{12} = 1\), each matching its multiplier. The direction of each change is confirmed by the ratio and the ratio is the scaling factor by definition.
 
 A product can be predicted from the multiplier alone, before any arithmetic.
+
+### Common mistake
+
+Scaling by \(\frac{k}{b}\) multiplies by \(k\) and divides by \(b\); it does not
+add \(k\) or subtract \(b\). A scale factor between 0 and 1 shrinks a positive quantity, a factor
+above 1 grows it, and the direction reverses only for a negative factor.

@@ -23,3 +23,27 @@ So congruence mod 3 is an equivalence relation with classes $[0],[1],[2]$, and m
 ## Counting partitions with Bell numbers
 
 Equivalent elements clump into blocks: each block is one class, blocks never overlap, and every element sits in exactly one. On $\{1,2,3\}$ the partitions are $\{123\}$, three of type $\{12|3\}$, and $\{1|2|3\}$: 5 total. So the number of equivalence relations on a 3-element set is the Bell number $B_3=5$, and $B_n$ counts them for $n$ generally.
+
+## Theorem (characterisation of equivalence relations)
+
+A relation $R$ on a set $A$ is an equivalence relation exactly when it is reflexive, symmetric and transitive.
+
+## Proof
+
+If $R$ is an equivalence relation, the three classes of its defining property hold by definition. Conversely, given the three properties, define $[a]=\{b: aRb\}$. Reflexivity gives $a\in[a]$, so classes are non-empty. If $c\in[a]\cap[b]$ then $aRc$ and $bRc$, so by symmetry $cRb$ and by transitivity $aRb$; then any $d\in[b]$ satisfies $bRd$, hence $aRd$ by transitivity, so $[b]\subseteq[a]$, and symmetrically $[a]\subseteq[b]$. Classes are therefore disjoint or equal, and they cover $A$.
+
+## Worked example
+
+**Step 1.** On $A=\{1,2,3,4\}$ define $aRb$ iff $a-b$ is even.
+
+**Step 2.** $1R3$ because $1-3=-2$; $2R4$ because $-2$.
+
+**Step 3.** The classes are $\{1,3\}$ and $\{2,4\}$.
+
+**Answer.** $R$ is an equivalence relation with two classes.
+
+**Check.** Reflexive since $0$ is even, symmetric since $-(a-b)$ is even when $a-b$ is, transitive since the sum of two even differences is even.
+
+### Common mistake
+
+Checking symmetry and transitivity but forgetting reflexivity, as in $aRb$ iff $ab>0$ on the integers, where 0 is related to nothing.

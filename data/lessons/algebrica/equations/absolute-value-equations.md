@@ -119,3 +119,27 @@ Both solutions are acceptable because they are different from \( -1 \).
 The solution to the equation is:
 
 \[x=-4 \quad x=0 \quad x= 2 \]
+
+## Theorem (absolute value equations split into two cases)
+
+For $a\ge0$, $|u|=a$ exactly when $u=a$ or $u=-a$; for $a<0$ there is no solution.
+
+## Proof
+
+By definition $|u|=u$ when $u\ge0$ and $|u|=-u$ when $u<0$. If $a\ge0$ the equation holds in the first case exactly when $u=a$ and in the second exactly when $-u=a$, that is $u=-a$. If $a<0$ neither case can produce the negative value $a$.
+
+## Worked example
+
+Solve $|2x-5|=7$.
+
+**Step 1.** Case $2x-5=7$ gives $x=6$.
+
+**Step 2.** Case $2x-5=-7$ gives $x=-1$.
+
+**Answer.** $x=6$ or $x=-1$.
+
+**Check.** $|12-5|=7$ and $|-2-5|=7$.
+
+### Common mistake
+
+Solving only the positive case, which loses the second branch.

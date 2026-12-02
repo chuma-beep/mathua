@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Expressions with brackets and powers need the full order of operations, because a misplaced step changes the value by a large amount. The brackets exist to override the default order, not to decorate it. This section works through expressions that use every level.
+
 # Order of Operations
 
 When you write something down, it's important that the people who read it will understand what you actually meant. But language can be ambiguous. If we say in English, "two times three squared", do we mean that:
@@ -10,6 +12,8 @@ When you write something down, it's important that the people who read it will u
 So it makes a difference, and the English phrase "two times three squared" is arguably ambiguous.
 
 English is allowed to be ambiguous. But math needs to be unambiguous and mean the same thing for everyone who reads it. So for this reason, there are some rules that we've all agreed to that control what a math expression really means. These rules are called the "order of operations", which we review here.
+
+The full order is brackets, exponents, multiplication and division, then addition and subtraction, all applied left to right within a level.
 
 ## Grouping Symbols
 
@@ -192,3 +196,11 @@ You might notice in  the exercise  that $-4^3$ and $(-4)^3$ each have the same r
 
 ##
 
+
+### Common mistake: evaluating a power after multiplying
+
+In two plus three squared, the power applies to three alone and the answer is eleven, not twenty-five. A power binds to the value it is written against, so it is evaluated before multiplication and before addition. Read the expression level by level before computing.
+
+## Worked example
+
+\(4 + 2 \times (9 - 5)^2\). Brackets: \(9 - 5 = 4\). Exponent: \(4^2 = 16\). Multiply: \(2 \times 16 = 32\). Add: \(4 + 32 = 36\).

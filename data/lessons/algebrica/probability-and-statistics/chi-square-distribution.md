@@ -136,3 +136,24 @@ At this point, the observed value of the chi-square statistic must be compared w
 \[0.215 \le \chi^{2} \le 7.815 \]
 
 Because the observed value 1.542 falls inside this range, the sample does not exhibit unusual variability relative to what would be expected if the true standard deviation were indeed 0.8 PSI. In other words, the dispersion observed in the four tested sensors is entirely compatible with the manufacturer’s claim.
+
+## Worked example
+
+A statistic is the sum of the squares of four independent standard normal variables. Find its mean, variance and density, and compute the probability that it exceeds 9.49 from a table value \(P(\chi^2_4>9.49)\approx0.05\).
+
+1. With \(k=4\) degrees of freedom, the mean is \(k=4\) and the variance is \(2k=8\).
+2. The density is
+\[
+f(x)=\frac{x^{k/2-1}e^{-x/2}}{2^{k/2}\Gamma(k/2)}
+=\frac{x\,e^{-x/2}}{4\Gamma(2)}=\frac{x\,e^{-x/2}}{4},\qquad x>0.
+\]
+3. A value of 9.49 lies in the upper 5 percent tail, so an observed statistic that large is unusual under the model.
+4. The standard deviation is \(\sqrt{8}\approx2.83\), so 9.49 is about 1.94 standard deviations above the mean.
+
+## Derivation
+
+Let \(Z_1,\dots,Z_k\) be independent standard normal and \(X=\sum Z_i^2\). The density of \(Z_i^2\) is
+\[
+g(z)=\frac{1}{\sqrt{2\pi z}}e^{-z/2},\qquad z>0,
+\]
+which is the \(\Gamma(1/2,2)\) density. A sum of independent gamma variables with the same scale adds their shape parameters, so \(X\) is \(\Gamma(k/2,2)\), whose density is the chi-square density above. Reading the mean and variance from the gamma form gives \(k\) and \(2k\). The chi-square distribution is therefore the distribution of a sum of squared errors, which is why it appears in goodness-of-fit statistics, in the sampling distribution of the sample variance and in likelihood-ratio tests.

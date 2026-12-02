@@ -15,3 +15,10 @@ Compare \(\frac{5}{9}\) with \(\frac{6}{11}\) using \(\frac{1}{2}\). The first e
 Subtract the two fractions over the common denominator 99: \(\frac{55}{99} - \frac{54}{99} = \frac{1}{99}\), a positive difference, so \(\frac{5}{9}\) is larger. Cross multiplication agrees, because \(5 \times 11 = 55\) exceeds \(9 \times 6 = 54\) by exactly 1.
 
 A benchmark turns a comparison into two short distances from a value you already know.
+
+### Common mistake
+
+Equal distances from a benchmark do not make fractions equal when they lie on opposite sides.
+The fractions \(\frac{2}{5}\) and \(\frac{3}{5}\) are each \(\frac{1}{10}\) from \(\frac{1}{2}\),
+yet \(\frac{2}{5} < \frac{3}{5}\). Use the side of the benchmark first, and distances only
+between fractions on the same side.

@@ -17,3 +17,29 @@ The same counting shows that a map $\mathbb{R}^2 \to \mathbb{R}^3$ cannot be sur
 ## The square-matrix shortcut
 
 When the domain and codomain have the same finite dimension $n$, injective, surjective and invertible are equivalent. A trivial kernel gives rank $n$, and a map of rank $n$ from an $n$-dimensional space hits everything. For a square matrix this is also the statement that the determinant is nonzero, and the inverse is represented by the inverse matrix.
+
+## Theorem (invertibility criteria)
+
+For a square $A$ the following are equivalent: $A$ is invertible; $\det A\neq0$; $\ker A=\{0\}$; the columns are linearly independent; the rows are linearly independent; $0$ is not an eigenvalue; $Ax=b$ has a unique solution for every $b$.
+
+## Proof
+
+If $\ker A=\{0\}$ then the columns are independent (a dependence is a nonzero kernel vector) and there are $n$ of them in $\mathbb R^n$, so they span and $Ax=b$ is always solvable with $x=A^{-1}b$. Conversely a nontrivial kernel vector obstructs injectivity and hence invertibility. The determinant is the product of eigenvalues, so $\det A\neq0$ exactly when no eigenvalue vanishes, and the row statement follows by applying the column result to $A^{\mathsf T}$.
+
+## Worked example
+
+Compare two matrices.
+
+**Step 1.** $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ has $\det=4-4=0$; the second column is twice the first, so the kernel contains $(2,-1)$.
+
+**Step 2.** $B=\begin{pmatrix}1&2\\0&3\end{pmatrix}$ has $\det=3\neq0$, so it is invertible with $B^{-1}=\tfrac13\begin{pmatrix}3&-2\\0&1\end{pmatrix}$.
+
+**Step 3.** $B$'s eigenvalues $1,3$ are both nonzero, consistent with the criterion.
+
+**Answer.** $A$ is singular, $B$ invertible.
+
+**Check.** $BB^{-1}=\tfrac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$, while $A(2,-1)^{\mathsf T}=(0,0)^{\mathsf T}$.
+
+### Common mistake
+
+Checking only that the determinant is small. A tiny but nonzero determinant means invertible and ill-conditioned, not singular; the condition number is the right measure of trouble.

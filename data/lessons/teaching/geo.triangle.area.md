@@ -47,3 +47,25 @@ Base and height are lengths, so area comes out in square units: if the lengths a
 - The height must be perpendicular to the chosen base.
 - Any side can be the base; pair it with its own height.
 - Area units are always square units.
+
+## Theorem (Area of a triangle)
+
+The area of a triangle is half the product of a base and the corresponding height, A = ½bh.
+
+## Derivation
+
+Two congruent copies of the triangle form a parallelogram with the same base and height, whose area is bh. The parallelogram is cut along a diagonal into two congruent triangles, so each has half the area. The height is perpendicular to the chosen base, which is why the angle of the sides does not enter.
+
+## Worked example
+
+A triangle has base 14 cm and height 9 cm. Find its area.
+
+**Step 1.** Multiply base by height: 126.
+
+**Step 2.** Halve: 63.
+
+**Step 3.** The unit is square centimetres.
+
+**Answer.** 63 cm².
+
+**Check.** Doubling the triangle gives a parallelogram of area 126 cm², matching base times height.

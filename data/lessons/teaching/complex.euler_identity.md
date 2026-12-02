@@ -28,3 +28,32 @@ Evaluate $e^{2i\pi}$:
 3. Recombine: $e^{2i\pi}=1+0i=1$.
 
 So a full turn returns to 1: $e^{i\theta}$ is $2\pi$-periodic, parametrizing the unit circle exactly once per period.
+
+## Theorem (Euler's formula)
+
+For every real $\theta$,
+$$ e^{i\theta}=\cos\theta+i\sin\theta. $$
+
+## Proof
+
+Define $E(\theta)=e^{i\theta}$ as the sum of the absolutely convergent series $\sum_{n\ge0}(i\theta)^n/n!$. Separate even and odd terms: $i^{2k}=(-1)^k$ and $i^{2k+1}=(-1)^k i$, so
+$$ E(\theta)=\sum_{k\ge0}\frac{(-1)^k\theta^{2k}}{(2k)!}+i\sum_{k\ge0}\frac{(-1)^k\theta^{2k+1}}{(2k+1)!}=\cos\theta+i\sin\theta, $$
+using the Taylor series of cosine and sine, which converge for all real $\theta$.
+
+## Worked example
+
+Evaluate $e^{i\pi}$.
+
+**Step 1.** $\cos\pi=-1$ and $\sin\pi=0$.
+
+**Step 2.** Euler's formula gives $e^{i\pi}=-1+0i$.
+
+**Step 3.** Rearranged, $e^{i\pi}+1=0$, linking $e$, $i$, $\pi$, $1$ and $0$.
+
+**Answer.** $e^{i\pi}=-1$.
+
+**Check.** Take modulus: $|e^{i\pi}|=\sqrt{\cos^2\pi+\sin^2\pi}=1$, matching $|e^{i\theta}|=1$ for real $\theta$. Take the argument: $\arg e^{i\pi}=\pi$, which is the point $-1$ on the unit circle.
+
+### Common mistake
+
+Euler's formula is about a real exponent multiplied by $i$; writing $e^{i\theta}=\cos\theta+i\sin\theta$ with $\theta$ complex is a different statement and needs the complex definitions of sine and cosine. A frequent error is to treat $e^{i\theta}$ as a real number: it is a point on the unit circle, so $e^{i\pi/2}=i$ has no real value at all.

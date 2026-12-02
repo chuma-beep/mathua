@@ -144,3 +144,23 @@ The quantity \(\Delta = b^2 - 4ac\) is the discriminant.
 The roots of a polynomial are precisely the solutions to the corresponding polynomial equation \(p(x) = 0\), and the methods outlined above apply directly to both settings.
 
 An important application of polynomial roots occurs in partial fraction decomposition, where a rational function \(P(x)/Q(x)\) is expressed as a sum of simpler terms. The structure of these terms is determined by the roots and multiplicities of the denominator \(Q(x)\). Simple roots of \(Q(x)\) correspond to distinct linear factors, whereas repeated roots result in sequences of terms with increasing order.
+
+## Theorem (roots of a factored polynomial)
+
+If $p(x)=a(x-r_1)\cdots(x-r_n)$ then the roots are exactly $r_1,\dots,r_n$ counting multiplicity, and the constant term is $a(-1)^nr_1\cdots r_n$.
+
+## Proof
+
+A product vanishes exactly when a factor does, so the roots are the $r_i$; expanding the product and evaluating the constant term gives the stated product formula, which is the $n$-th degree case of Vieta.
+
+## Worked example
+
+**Step 3.** Expanding gives $2x^2+6x-8$, whose constant is $-8$, matching $a(-1)^n r_1r_2=2\cdot1\cdot(-4)=-8$.
+
+**Answer.** roots 1 and $-4$, constant term $-8$.
+
+**Check.** $p(1)=0$ and $p(-4)=0$, and the expanded constant is $-8$.
+
+### Common mistake
+
+forgetting the leading factor when reading roots off a factored form, or losing the sign of a negative root.

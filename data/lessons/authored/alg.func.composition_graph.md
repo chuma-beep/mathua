@@ -25,3 +25,21 @@ The composition \((f \circ f)(x)\) applies the same rule twice. First compute \(
 For \(f(x) = 2x + 1\), \(f(3) = 7\) and \(f(7) = 15\), so \((f \circ f)(3) = 15\). The general rule is \((f \circ f)(x) = 2(2x+1)+1 = 4x+3\), which gives 15 at \(x = 3\).
 
 Graph reading makes the repeated step visible. Start at the input on the horizontal axis, move to the graph of \(f\), and use the height as the next input. Repeating the move is composition with itself.
+
+## Theorem (graphs of compositions read right to left)
+
+A point $(a,b)$ on the graph of $g$ and $(b,c)$ on the graph of $f$ give the point $(a,c)$ on the graph of $f\\circ g$; the composition follows the arrows in the direction of the inner function first.
+
+## Worked example
+
+**Step 1.** From $g$: $(1,3)$ and $(2,5)$.
+**Step 2.** From $f$: $(3,0)$ and $(5,1)$.
+**Step 3.** Chain them: $(1,0)$ and $(2,1)$ lie on $f\circ g$.
+
+**Answer.** $(1,0)$ and $(2,1)$ are on the graph of $f\circ g$.
+
+**Check.** Checking: $f(g(1))=f(3)=0$ and $f(g(2))=f(5)=1$.
+
+### Common mistake
+
+Reading left to right as $g\circ f$, which would use $(b,a)$ instead.

@@ -13,3 +13,26 @@ For the square function on the interval from nought to one, the endpoint values 
 ## Why it is the default
 
 Simpson's rule is exact for cubics and has an error proportional to the fourth power of the width times the fourth derivative. That is two orders better than the trapezoid rule for the same number of samples, at almost no extra cost. It is the standard rule whenever the integrand is smooth and the sample points can be chosen.
+
+## Theorem (Simpson's rule is fourth order)
+
+For three equally spaced points with $h=(b-a)/2$,
+$$\int_a^bf\approx\frac h3\bigl(f(a)+4f(c)+f(b)\bigr),\qquad\text{error}=-\frac{h^5}{90}f^{(4)}(\xi).$$
+
+## Proof
+
+Fit the quadratic through the three points and integrate it exactly. The quadratic's integral equals the stated combination, since the Lagrange weights integrate to $h/3$, $4h/3$, $h/3$. The error term follows from the Hermite-type remainder for the quadratic interpolant after an integration by parts, or by applying the Peano kernel theorem with the kernel $(t-a)(t-c)(t-b)$ integrated, which gives the constant $1/90$.
+
+## Worked example
+
+**Step 1.** Approximate $\int_0^1e^x\,dx$ with $h=0.5$ and the points $0,0.5,1$.
+**Step 2.** $S=\frac{0.5}{3}(1+4\cdot1.64872+2.71828)=\frac{0.5}{3}(10.31317)$.
+**Step 3.** $S=1.71886$, against $1.71828$.
+
+**Answer.** $S=1.71886$, error $5.8\times10^{-4}$.
+
+**Check.** The trapezoid with the same points erred by $3.6\times10^{-2}$, about 60 times more, consistent with two extra orders.
+
+### Common mistake
+
+applying the rule to an odd number of subintervals; Simpson needs an even count, otherwise the last interval has no partner.

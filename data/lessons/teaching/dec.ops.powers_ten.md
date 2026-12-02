@@ -1,3 +1,5 @@
+Multiplying or dividing by a power of ten shifts the decimal point, because each factor of ten moves every digit one place. The digits never change; only the position of the point does, and the direction follows from whether the number grows or shrinks.
+
 # Decimals and Powers of Ten
 
 ## Multiplying
@@ -24,3 +26,20 @@ The number of places moved equals the exponent when multiplying. Keep that count
 
 Powers of ten are the reason metric conversions are simple: each prefix step is a factor of ten.
 
+## Worked example
+
+Compute 3.47 × 100 and 3.47 ÷ 1000.
+
+**Step 1.** Multiplying by 100 moves the point two places right: 347.
+
+**Step 2.** Dividing by 1000 moves it three places left, padding with zeros: 0.00347.
+
+**Step 3.** The digits 3, 4, 7 are preserved in order.
+
+**Answer.** 347 and 0.00347.
+
+**Check.** 0.00347 × 1000 = 3.47 by moving the point back three places, recovering the start.
+
+### Common mistake
+
+The point moves, the digits do not. Writing 3.47 × 100 = 300.47 by "adding two zeros" inserts digits into the number instead of shifting the point. Count the zeros in the power of ten and move the point that many places, padding with zeros only when the point runs out of digits.

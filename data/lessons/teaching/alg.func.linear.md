@@ -168,3 +168,24 @@ Explain how to use the vertical line test.
 
 ##
 
+## Theorem (linear functions have constant rate of change)
+
+A linear function $f(x)=mx+b$ satisfies $\dfrac{f(x_2)-f(x_1)}{x_2-x_1}=m$ for every pair $x_1\neq x_2$; its graph is a line of slope $m$ with intercept $b$.
+
+## Proof
+
+Compute the quotient: $\dfrac{(mx_2+b)-(mx_1+b)}{x_2-x_1}=\dfrac{m(x_2-x_1)}{x_2-x_1}=m$. The constancy of the quotient is exactly the statement that equal horizontal steps produce equal vertical steps, which is the defining property of a line.
+
+## Worked example
+
+**Step 1.** $f(x)=-2x+7$.
+**Step 2.** Between $x=1$ and $x=4$: $\dfrac{(-8+7)-(-2+7)}{3}=\dfrac{-1-5}{3}=-2$.
+**Step 3.** The $y$-intercept is 7 and the $x$-intercept is $3.5$.
+
+**Answer.** slope $-2$, intercepts $(0,7)$ and $(3.5,0)$.
+
+**Check.** Any two points give the same quotient, here $-2$, confirming linearity.
+
+### Common mistake
+
+computing the slope as rise over run with the coordinates reversed, which flips the sign.

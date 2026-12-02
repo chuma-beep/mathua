@@ -28,3 +28,29 @@ A pair solves the system only if it satisfies *every* equation, checking one
 is not enough. For \((3, 2)\): \(3 + 2(2) = 7\) and \(3(3) - 2 = 7\), so the
 pair checks out in both. If a check fails, the substitution or the arithmetic
 slipped; rework the same steps rather than starting over.
+
+## Theorem (the substitution method)
+
+If one equation gives a variable explicitly, substituting that expression into the other equation reduces the system to one equation in one unknown; each solution of the reduced equation yields one solution of the system.
+
+## Proof
+
+On the solution set the two equations hold simultaneously, so replacing the variable by its equal expression preserves the truth of the second equation. Conversely, any value satisfying the reduced equation, together with the value given by the first equation, satisfies both, because the first equation is met by construction.
+
+## Worked example
+
+Solve $y=2x-1$ and $3x+2y=12$.
+
+**Step 1.** Substitute: $3x+2(2x-1)=12$.
+
+**Step 2.** Expand: $7x-2=12$, so $x=2$.
+
+**Step 3.** Then $y=3$.
+
+**Answer.** $(2,3)$.
+
+**Check.** $3(2)+2(3)=12$, and $y=4-1=3$.
+
+### Common mistake
+
+Substituting into the same equation that supplied the expression, which produces an identity and no information.

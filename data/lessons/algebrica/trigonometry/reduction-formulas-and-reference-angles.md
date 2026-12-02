@@ -200,3 +200,29 @@ This perspective has concrete consequences in several directions. In the solutio
 \]
 
 from which each identity on this page can be recovered by choosing \( \beta \) equal to \( \pi/2 \), \( \pi \), \( 3\pi/2 \) or \( 2\pi \). What appears here as a catalogue of individual cases is therefore a finite specialization of a single continuous structure, and this is the viewpoint that analytic trigonometry adopts systematically.
+
+## Theorem (Reference angles and the sign pattern)
+
+For any angle $\theta$, write it as $\theta = k\cdot\frac{\pi}{2} \pm \alpha$ with $0 \le \alpha \le \pi/2$. Then the trigonometric functions of $\theta$ equal those of $\alpha$ up to a sign, determined by the quadrant: $\sin$ and $\csc$ are positive in quadrants I and II, $\cos$ and $\sec$ in I and IV, and $\tan$ and $\cot$ in I and III.
+
+## Proof
+
+Each quadrant is reached from the first by reflection in an axis or through the origin, which changes the coordinates of the unit-circle point by signs only. Reflection in the $y$-axis negates $x$, reflection in the $x$-axis negates $y$, and the half-turn negates both, giving exactly the stated sign pattern. The magnitude of each coordinate is that of the reference point in the first quadrant.
+
+## Worked example
+
+Evaluate $\sin(5\pi/6)$ and $\cos(5\pi/6)$.
+
+**Step 1.** $5\pi/6 = \pi - \pi/6$, so the reference angle is $\pi/6$.
+
+**Step 2.** Quadrant II has $\sin > 0$ and $\cos < 0$.
+
+**Step 3.** Hence $\sin(5\pi/6) = 1/2$ and $\cos(5\pi/6) = -\sqrt3/2$.
+
+**Answer.** The values are $1/2$ and $-\sqrt3/2$.
+
+**Check.** The point $(-\sqrt3/2, 1/2)$ lies on the unit circle and is at angle $150^\circ$, confirming both signs.
+
+### Counterexample
+
+The reference angle alone does not determine the function value, so dropping the sign is a standard error. Both $\pi/6$ and $5\pi/6$ have reference angle $\pi/6$, yet $\cos(\pi/6) = \sqrt3/2$ while $\cos(5\pi/6) = -\sqrt3/2$. The quadrant is part of the data, and a computation that returns $\sqrt3/2$ for the second angle is wrong by sign.

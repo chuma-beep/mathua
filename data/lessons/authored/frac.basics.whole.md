@@ -15,3 +15,10 @@ To write 5 with denominator 3, multiply both parts of \(\frac{5}{1}\) by 3 and o
 Sums and differences of a whole number and a fraction need one denominator and writing the whole number as a fraction supplies it. Writing 2 as \(\frac{10}{5}\) lets it join \(\frac{3}{5}\) in one sum. The rewrite also places whole numbers among the fractions rather than beside them, so one set of rules covers both.
 
 A whole number is a fraction whose denominator divides its numerator exactly.
+
+### Common mistake
+
+Every whole number can be written as a fraction, but writing it does not change its size.
+The whole number \(5\) equals \(15/3\), not \(5/5\), and not \(5/3\). The test is whether
+the denominator divides the numerator exactly: \(6/2 = 3\) is a whole number, \(7/2 = 3.5\)
+is not.

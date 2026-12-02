@@ -146,3 +146,25 @@ For the LCM, the least common multiple of the coefficients is \(\text{lcm}(12, 8
 \[\text{lcm}(12x^3y^2,\\, 8x^2y^4) = 24x^3y^4\]
 
 A variable that appears in only one of the monomials is included in the LCM with its full exponent, but is excluded from the GCD.
+
+## Theorem (monomials and their degree)
+
+A monomial $ax^k$ has degree $k$; constants have degree 0 and the zero polynomial is left undefined, and the degree of a product of monomials is the sum of degrees.
+
+## Proof
+
+The degree counts the exponent of the variable factor, which is $k$ by inspection; in a product the exponents add, as shown in the previous result.
+
+## Worked example
+
+**Step 1.** $7x^5$ has degree 5.
+**Step 2.** $-4$ has degree 0.
+**Step 3.** $7x^5\cdot(-4)=-28x^5$, degree $5+0=5$.
+
+**Answer.** degrees 5, 0 and 5.
+
+**Check.** The product has the same degree as the nonconstant factor, as predicted.
+
+### Common mistake
+
+treating a constant factor as raising the degree, or calling the zero polynomial degree 0.

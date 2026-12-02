@@ -125,3 +125,33 @@ Therefore, the series converges and its sum is: \[\frac{15}{2} \]
   * Comparison tests: methods used to determine the convergence or divergence of a series by comparing it to a known convergent or divergent series, such as a geometric series.
 
   * Oscillation: the behavior of a sequence of partial sums that fluctuates without settling on a specific value.
+
+## Theorem (geometric series)
+
+For $a\neq0$ and $|r|<1$, $\displaystyle\sum_{k=0}^{\infty}ar^k=\frac{a}{1-r}$, and for $|r|\ge1$ the series diverges.
+
+## Proof
+
+The partial sum is $S_n=a\dfrac{1-r^{n+1}}{1-r}$ for $r\neq1$, obtained by multiplying $S_n$ by $r$ and subtracting. If $|r|<1$ then $r^{n+1}\to0$, so $S_n\to a/(1-r)$. If $|r|>1$ the terms $ar^k$ do not tend to $0$; if $r=1$ the partial sums are $(n+1)a$; if $r=-1$ they alternate between $a$ and $0$. In each divergent case the term test or the partial sums rule it out.
+
+## Worked example
+
+Sum $3+1.5+0.75+\cdots$.
+
+**Step 1.** Identify $a=3$ and $r=\dfrac{1.5}{3}=\dfrac12$.
+
+**Step 2.** Since $|r|<1$, the sum is $\dfrac{3}{1-\frac12}=6$.
+
+**Step 3.** Partial sums: $S_1=3$, $S_2=4.5$, $S_3=5.25$, $S_4=5.625$, approaching $6$.
+
+**Answer.** The sum is $6$.
+
+**Check.** The general partial sum formula gives $S_n=3\dfrac{1-(1/2)^n}{1/2}=6\left(1-2^{-n}\right)$, which is $6-6\cdot2^{-n}$, and $6\cdot2^{-n}\to0$.
+
+### Common mistake
+
+Applying the formula when $|r|\ge1$, for instance summing $2+4+8+\cdots$ to $\frac{2}{1-2}=-2$. A negative "sum" of positive terms signals a misused formula.
+
+## Theorem (the repeating-decimal series and divergence)
+
+For $|r|\ge1$ the geometric series $\sum ar^k$ diverges. Every eventually periodic decimal is a geometric series, so for example $0.\overline{9}=1$.

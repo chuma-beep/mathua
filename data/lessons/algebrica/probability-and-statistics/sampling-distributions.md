@@ -174,3 +174,21 @@ Using the [standard normal Z table](<../standard-normal-z-table/>), we find that
 \[P(Z < -1.25) = 0.1056 \]
 
 ##### This means there is approximately a 10.56% probability that the sample of 25 machines will have an average lifespan shorter than 4,950 hours.
+
+## Derivation of the standard error
+
+Let $X_1, \dots, X_n$ be independent observations with common mean $\mu$ and variance $\sigma^2$. The sample mean is a linear combination with weights $1/n$, so
+
+$$E[\bar{X}] = \frac{1}{n} \sum_{i=1}^{n} \mu = \mu,$$
+
+and independence makes the variances add:
+
+$$\operatorname{Var}(\bar{X}) = \frac{1}{n^2} \sum_{i=1}^{n} \operatorname{Var}(X_i) = \frac{\sigma^2}{n}.$$
+
+The standard error is therefore $\sigma/\sqrt{n}$, estimated by $s/\sqrt{n}$ when $\sigma$ is unknown. This is the exact variance of the sampling distribution for any distribution with finite variance. It shows the two ways to reduce spread: a smaller population variance or a larger sample. Quadrupling the sample halves the standard error, because of the square root.
+
+When the sample is drawn without replacement from a finite population of size $N$, the draws are negatively correlated and the variance shrinks by the finite population correction:
+
+$$\operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n} \cdot \frac{N - n}{N - 1}.$$
+
+The correction is close to $1$ when $N$ is much larger than $n$, which is why it is usually omitted for large populations. The central limit theorem adds the shape: for large $n$ the standardised mean $(\bar{X} - \mu)/(\sigma/\sqrt{n})$ is approximately standard normal, so the same standard error serves for normal-theory intervals even when the data are not normal.

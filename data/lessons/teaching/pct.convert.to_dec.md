@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Converting a percentage to a decimal divides by 100, moving the point two places left. This is the form used in calculations, because multiplication by a decimal performs the percentage operation directly.
+
 ## 6.1 Understand Percent
 
 ### Learning Objectives
@@ -531,3 +533,21 @@ According to the U.S. Census Bureau, about $\frac{1}{9}$ of United States housin
 Convert the fraction to a percent:
 
 According to the U.S. Census Bureau, about $\frac{1}{6}$ of Colorado residents speak a language other than English at home.
+
+## Worked example
+
+Convert 7.5% to a decimal and use it to find 7.5% of 240.
+
+**Step 1.** 7.5% = 0.075.
+
+**Step 2.** Multiply: 0.075 × 240 = 18.
+
+**Step 3.** Check by benchmarks: 10% of 240 is 24, so 7.5% is three quarters of that.
+
+**Answer.** 7.5% = 0.075, and 7.5% of 240 is 18.
+
+**Check.** 18/240 = 0.075 = 7.5%, confirming both directions.
+
+### Common mistake
+
+Percentages below 10% need the extra zero. Writing 7.5% as 0.75 makes it ten times too large and every product ten times wrong; the decimal for 7.5% is 0.075, not 0.75. Move the point two places left and count carefully with small percentages.

@@ -15,3 +15,10 @@ Convert \(-2\frac{3}{4}\). The positive mixed number is \(\frac{11}{4}\), so the
 Write the improper fraction as a decimal: \(-\frac{11}{4} = -2.75\), which matches \(-2\frac{3}{4}\) on the number line. Dividing 11 by 4 gives 2.75, so the magnitude is right and the sign is attached once. The second case checks as \(-\frac{3}{2} = -1.5\).
 
 The sign belongs to the whole mixed number and the fraction part never flips it.
+
+### Common mistake
+
+The minus sign applies to the whole mixed number, so the fraction part is added to the whole
+before the sign. For \(-2\frac{3}{4}\) the magnitude is \(2 + \frac{3}{4} = \frac{11}{4}\), and
+the value is \(-\frac{11}{4}\). Subtracting instead gives \(-\frac{5}{4}\), which is only
+negative one and a quarter.

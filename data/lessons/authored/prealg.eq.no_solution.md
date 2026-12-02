@@ -1,3 +1,5 @@
+Some equations have no solution because the variable cancels and leaves a false statement, while others are identities true for every value. The distinction comes from what remains after simplifying, not from the size of the numbers.
+
 # Equations with no solution or infinitely many solutions
 
 ## One Solution
@@ -17,3 +19,21 @@ No number can make a false statement true, so the equation has no solution. Spot
 Other equations reduce to a true statement that mentions no variable. For \\(3(x + 2) = 3x + 6\\), distributing gives \\(3x + 6 = 3x + 6\\). Subtracting \\(3x\\) leaves \\(6 = 6\\), which holds always.
 
 Every number is a solution, so the equation is an identity. The two sides are the same expression written differently, which is why no single value can be singled out. Distinguishing this case from the previous one is simply a matter of whether the leftover statement is true or false.
+
+## Worked example
+
+Solve 2(x + 3) = 2x + 5.
+
+**Step 1.** Distribute: 2x + 6 = 2x + 5.
+
+**Step 2.** Subtract 2x: 6 = 5.
+
+**Step 3.** The statement is false, so no x satisfies it.
+
+**Answer.** There is no solution.
+
+**Check.** Replacing x by 0 gives 6 = 5, and by 10 gives 26 = 25, both false.
+
+### Common mistake
+
+A false statement after simplification means no solution, not x = 0. Reading 6 = 5 and concluding the solution is zero confuses "no value works" with "zero works". If the variable disappears and the remaining statement is true, every number solves the equation.

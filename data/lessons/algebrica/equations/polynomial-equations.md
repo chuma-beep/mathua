@@ -187,3 +187,29 @@ x_{k+1} = x_k - \frac{p(x_k)}{p'(x_k)}
 \]
 
 Starting from an initial estimate \(x_0\) sufficiently close to a simple root, the sequence \((x_k)\) converges quadratically to that root, meaning that the number of correct decimal digits roughly doubles with each iteration. Other methods, such as the bisection method and Brent's method, sacrifice speed for guaranteed convergence and are preferred when robustness is a priority.
+
+## Theorem (the zero product property solves factored polynomials)
+
+If $p(x)=(x-r_1)^{m_1}\cdots(x-r_k)^{m_k}q(x)$ with $q$ never zero at the $r_i$, then $p(x)=0$ exactly at the $r_i$, and the multiplicity $m_i$ is the number of factors of that root.
+
+## Proof
+
+A product of field elements is zero only when one factor is zero. Each linear factor $x-r_i$ vanishes exactly at $r_i$, while $q$ contributes no additional zeros by hypothesis, so the zero set is the set of distinct $r_i$; the multiplicity records how many factors vanish there and hence the order of contact with the axis.
+
+## Worked example
+
+Solve $x^3-6x^2+11x-6=0$.
+
+**Step 1.** Test $x=1$: $1-6+11-6=0$, so $x-1$ is a factor.
+
+**Step 2.** Divide: $x^3-6x^2+11x-6=(x-1)(x^2-5x+6)$.
+
+**Step 3.** Factor the quadratic: $(x-2)(x-3)$.
+
+**Answer.** $x=1,2,3$.
+
+**Check.** Each of 1, 2, 3 makes a factor zero, and a cubic has at most three roots.
+
+### Common mistake
+
+Reading multiplicities as distinct roots, or claiming a repeated root is two solutions.

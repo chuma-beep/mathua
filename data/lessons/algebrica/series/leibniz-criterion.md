@@ -109,3 +109,21 @@ converges.
   * Infinitesimal sequence: a sequence whose limit as the index approaches infinity is zero.
 
   * Sum of a series: the finite limit that the partial sums of a convergent series approach. Partial Sum: The sum of the first n terms of an infinite series.
+
+## Derivation
+
+Let $a_n$ decrease to zero and consider $S_N=\sum_{n=1}^N(-1)^{n+1}a_n$. Pair the terms:
+
+$$S_{2n}=(a_1-a_2)+(a_3-a_4)+\dots+(a_{2n-1}-a_{2n}).$$
+
+Each bracket is nonnegative because $a_n$ decreases, so the even partial sums increase. In the other pairing,
+
+$$S_{2n+1}=a_1-(a_2-a_3)-\dots-(a_{2n}-a_{2n+1}),$$
+
+each bracket is nonnegative and $S_{2n+1}\le a_1$, so the odd partial sums decrease and are bounded below. Moreover
+
+$$S_{2n+1}-S_{2n}=a_{2n+1}\to0,$$
+
+so the two subsequences converge to the same limit $S$. The even sums increase to $S$ and the odd sums decrease to $S$, which proves convergence. The error after $N$ terms is bounded by the first omitted term, because the true sum lies between consecutive partial sums and their distance is $a_{N+1}$:
+
+$$|S-S_N|\le a_{N+1}.$$

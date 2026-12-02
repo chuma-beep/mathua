@@ -19,3 +19,15 @@ In a tessellation the angles around a vertex sum to 360 degrees. Divide 360 by t
 Only a few regular polygons tile the plane by themselves. The division must produce an integer, and that integer is the number of polygons around each vertex.
 
 A final check is to restate the answer in the units and context of the original question. If the result is plausible and the units match, the calculation is ready.
+
+## Theorem (Tessellations)
+
+A regular polygon tiles the plane alone exactly when its interior angle divides 360°, which holds for triangles, squares and regular hexagons only.
+
+## Derivation
+
+At each vertex the angles of the meeting polygons must sum to 360°. For k congruent regular n-gons, k(n−2)·180/n = 360, whose integer solutions are the three cases named. Other polygons can tile only in combinations.
+
+## Worked example
+
+Can regular octagons tile the plane alone? **Step 1.** Interior angle 135°. **Step 2.** 360/135 is not an integer. **Step 3.** Three octagons give 405°, too much. **Answer.** No, though octagons with squares do tile. **Check.** The truncated square tiling uses 135 + 135 + 90 = 360 at each vertex.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+The times tables are facts recalled from memory, and fluency with them is what frees attention for the method in longer multiplication. This section organises the facts by pattern, so fewer of them need to be memorised individually.
+
 ## 1.4 Multiply Whole Numbers
 
 ### Learning Objectives
@@ -773,3 +775,7 @@ Zoila bought a rectangular rug. The rug is 8 feet long by 5 feet wide. What is t
 ### Try It 1.110
 
 Rene’s driveway is a rectangle 45 feet long by 20 feet wide. What is the area of the driveway?
+
+### Common mistake: memorising facts without the zero and one cases
+
+Zero times any number is zero, and one times any number leaves it unchanged. Learners who drill only the harder facts often stumble on these under pressure, and the same gap appears when multiplying by ten. Learn the pattern, not just the products.

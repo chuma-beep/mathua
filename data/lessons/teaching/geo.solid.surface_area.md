@@ -57,3 +57,15 @@ The surface area is $24\text{ m}^2$.
 - Surface area = total area of every face.
 - Rectangular prism: $SA = 2(lw + lh + wh)$; cube: $SA = 6s^2$.
 - Answers come in square units.
+
+## Theorem (Surface areas of solids)
+
+Total surface area adds every face: prisms add two bases to the lateral area, cylinders add two discs to 2πrh, pyramids and cones add the base to the lateral area, and a sphere has only its curved surface.
+
+## Derivation
+
+Each solid's surface consists of flat or curved pieces whose areas are known separately, and the total is their sum. A solid with no flat faces, such as a sphere, has only the curved part.
+
+## Worked example
+
+Find the total surface area of a cylinder with radius 2 and height 7. **Step 1.** Lateral 2π·2·7 = 28π. **Step 2.** Two discs 8π. **Step 3.** Total 36π. **Answer.** 36π square units. **Check.** The lateral area dominates because the height exceeds the radius, as the numbers show.

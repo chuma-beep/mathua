@@ -31,3 +31,25 @@ The sample mean of the values \(f(x_i)\) has standard error
 where \(s\) is the sample standard deviation. This quantity measures the typical distance between the estimate and the true integral.
 
 The formula explains the slow convergence. To gain one more decimal digit of accuracy, the sample size must grow by a factor of about one hundred.
+
+## Worked example
+
+Estimate $\int_0^1 e^x\,dx$ with four uniform samples at $0.1,0.35,0.6,0.9$.
+
+The values are $1.105170$, $1.419068$, $1.822119$ and $2.459603$, whose sum is $6.805960$. The sample-mean estimate is
+
+$$\frac{1-0}{4}(6.805960)=1.701490.$$
+
+The true value is $e-1=1.718282$, so the error is $-0.016792$. Four samples give roughly two correct digits, which is the accuracy this sample size should deliver.
+
+## Derivation
+
+Let $U$ be uniform on $[a,b]$ and $Y=f(U)$. Then
+
+$$E[Y]=\int_a^b f(x)\frac{dx}{b-a},$$
+
+so $(b-a)E[Y]=\int_a^b f$. For independent samples $Y_i=f(U_i)$, linearity of expectation gives
+
+$$E\left[\frac{b-a}{N}\sum_{i=1}^N Y_i\right]=\int_a^b f(x)\,dx,$$
+
+which is unbiasedness. Independence gives the variance of the average as $\sigma^2/N$, where $\sigma^2=\operatorname{Var}(f(U))$, so the standard error is $\sigma/\sqrt N$. Estimating $\sigma$ by the sample standard deviation $s$ gives $s/\sqrt N$. The central limit theorem makes the error approximately normal with that scale, and Chebyshev alone guarantees that the error exceeds $k\sigma/\sqrt N$ with probability at most $1/k^2$. Halving the standard error therefore needs four times the samples, whatever the dimension.

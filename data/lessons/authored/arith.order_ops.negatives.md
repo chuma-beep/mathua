@@ -1,5 +1,7 @@
 # Order of operations with negatives and brackets
 
+A negative term keeps its sign through the expression, so the operation applied to it decides the result.
+
 Order of operations with negatives and brackets combines sign rules with the bracket rule.
 
 ## The idea
@@ -15,3 +17,11 @@ Evaluate the bracketed group first and apply the sign rules to every product. Wo
 Recomputing with the sign rules should reproduce the same value. A useful final step is to compare the answer with the original quantities and with any obvious bound. If the result is a count or a length, it should be nonnegative. If it is a fraction or a sine, it should lie in its usual range. Record the answer in the form the question requests.
 
 The three sections form one chain. The first names the object, the second performs the computation and the third checks the result. Practice asks one family from each section, so the three moves stay connected.
+
+## Worked example
+
+\(-4 + 2 \times 5\). Multiply first: \(2 \times 5 = 10\). Then add: \(-4 + 10 = 6\). The negative belongs to the 4 only, not to the product.
+
+### Common mistake
+
+Applying the minus to the whole expression, so \(-(4 + 10) = -14\) instead of 6.

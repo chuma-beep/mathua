@@ -103,3 +103,36 @@ At \(x = 1\), the second derivative becomes zero, which shows that the function 
 \[f(1)=13−3⋅12+2⋅1=0\]
 
 ##### This confirms the effectiveness of the second derivative in describing changes in curvature and detecting inflection points.
+
+## Theorem (the second derivative test for convexity)
+
+Let \(f\) be twice differentiable on an interval \(I\). If \(f''(x)\ge0\)
+for every \(x\in I\), then \(f\) is convex on \(I\). If \(f''(x)\le0\) on
+\(I\), then \(f\) is concave on \(I\).
+
+## Proof
+
+Fix \(a<b\) in \(I\) and put \(c=(a+b)/2\). Taylor's formula with Peano
+remainder at \(c\) gives, for \(h\) with \(c+h\in I\),
+\[
+f(c+h)=f(c)+f'(c)h+\tfrac12 f''(\xi)h^{2}
+\]
+for some \(\xi\) between \(c\) and \(c+h\), by the Lagrange form of the
+remainder. Applying this at \(h=(b-a)/2\) and at \(h=-(b-a)/2\), then adding
+the two equations, cancels the linear terms:
+\[
+f(a)+f(b)=2f(c)+\tfrac12\left(f''(\xi_{1})+f''(\xi_{2})\right)
+\left(\frac{b-a}{2}\right)^{2}.
+\]
+Since both second derivatives are at least \(0\),
+\(f(c)\le\bigl(f(a)+f(b)\bigr)/2\), which is the midpoint form of convexity.
+Midpoint convexity together with continuity gives the full chord inequality:
+repeated bisection proves it for dyadic weights, and continuity extends it to
+all weights in \([0,1]\). Reversing the sign gives concavity.
+
+### Common mistake
+
+\(f''\ge0\) is sufficient, not necessary. The function \(f(x)=x^{4}\) is
+convex on the whole line, yet \(f''(0)=0\). Convexity also does not mean
+increasing: \(f(x)=x^{2}\) is convex and decreases on \((-\infty,0)\). The
+second derivative controls the bending of the graph, not its direction.

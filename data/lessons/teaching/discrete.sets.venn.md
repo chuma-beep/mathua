@@ -349,3 +349,27 @@ Notice that the shaded regions above could also be arrived at in another way. We
 $$
 (B \cap C) \cup (C \cap \bar A) = C \cap \bar{\left((A\cap C)\cap \bar B\right)}\text{.}
 $$
+
+## Theorem (Venn regions and inclusion–exclusion)
+
+Three sets partition a Venn diagram into eight regions, and the sum of the region counts equals $|A|+|B|+|C|$ with the intersections counted as often as the region lies inside a set.
+
+## Proof
+
+Each region is identified by which of $A,B,C$ contain it, giving $2^3=8$ regions. Summing $|A|,|B|,|C|$ adds 1 for each region inside exactly one set, 2 for each region inside exactly two, and 3 for the central region. Inclusion–exclusion subtracts the pairs, removing the excess, and adds the centre back.
+
+## Worked example
+
+**Step 1.** $|A|=20$, $|B|=15$, $|C|=12$; pairwise intersections $6,4,5$; triple intersection 2.
+
+**Step 2.** $|A\cup B\cup C|=20+15+12-6-4-5+2=34$.
+
+**Step 3.** The region in $A$ and $B$ but not $C$ has $6-2=4$ elements; only $A$ has $20-4-3-2=11$.
+
+**Answer.** The union has 34 elements and the eight regions are $11,3,5,4,1,3,2,5$.
+
+**Check.** The regions sum to $11+3+5+4+1+3+2+5=34$.
+
+### Common mistake
+
+Reading a pairwise label as the region outside the third set, which double counts the centre.

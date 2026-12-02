@@ -19,3 +19,29 @@ The subtraction is exact because the two sets partition the universe: every stri
 The same rule applies to sets in a set problem: "how many subsets contain at least one of these two elements" is easier as the total minus the subsets containing neither. The count is \(2^n - 2^{n-2}\) when the two elements are distinct.
 
 Deciding which side to count is a judgement, and the test is which side has fewer constraints. The complement usually wins when the wanted property is an existence claim and the unwanted one is an absence.
+
+## Theorem (complement principle)
+
+If a set $U$ of $n$ objects is partitioned by a property $P$ and its negation, then the number satisfying $P$ is $n$ minus the number failing $P$.
+
+## Proof
+
+The subsets $A=\{x:P(x)\}$ and $A^c$ are disjoint and cover $U$, so the sum rule gives $|A|+|A^c|=|U|=n$. Rearranging gives the claim.
+
+## Worked example
+
+How many integers from 1 to 100 are divisible by neither 2 nor 3?
+
+**Step 1.** Multiples of 2: 50. Multiples of 3: 33. Multiples of 6: 16.
+
+**Step 2.** Divisible by 2 or 3: $50+33-16=67$.
+
+**Step 3.** Neither: $100-67=33$.
+
+**Answer.** 33 integers.
+
+**Check.** Counting the six residue classes mod 6 that survive leaves $1$ and $5$ in each block of 6: $16$ full blocks give 32, plus $97$ in the last block, total 33. Agrees.
+
+### Common mistake
+
+Subtracting the two counts without adding back the overlap, which double-counts multiples of 6.

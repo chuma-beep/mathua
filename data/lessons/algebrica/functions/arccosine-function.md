@@ -115,3 +115,29 @@ At $x = 1$ the general term is asymptotic to $\dfrac{1}{2\sqrt{\pi}n^{3/2}},$ so
 $$\sum_{n=0}^{\infty} \frac{1}{4^n}\binom{2n}{n}\frac{1}{2n+1} = \frac{\pi}{2}$$
 
 The asymptotic estimate also shows that the series converges slowly at $x = 1.$ When $|x|$ is well below 1, the powers of $x$ decay quickly, and a few terms give an accurate value of $\arccos(x).$
+
+## Theorem (The arccosine)
+
+$\arccos : [-1,1] \to [0,\pi]$ is the inverse of the restriction of cosine to $[0,\pi]$. It satisfies $\arccos x + \arcsin x = \pi/2$ and has derivative $-1/\sqrt{1 - x^2}$ on $(-1,1)$.
+
+## Proof
+
+Cosine decreases strictly from $1$ to $-1$ on $[0,\pi]$, so the inverse exists with the stated range. The complementarity identity follows because $\cos(\pi/2 - t) = \sin t$, so $\pi/2 - \arcsin x$ lies in $[0,\pi]$ and has cosine $x$. The derivative is the reciprocal of the derivative of cosine, which is $-\sin$, evaluated at the point with sine $\sqrt{1-x^2}$.
+
+## Worked example
+
+Evaluate $\arccos(-1/2)$ and use the identity.
+
+**Step 1.** The angle in $[0,\pi]$ with cosine $-1/2$ is $2\pi/3$.
+
+**Step 2.** $\arcsin(-1/2) = -\pi/6$.
+
+**Step 3.** The sum is $2\pi/3 - \pi/6 = \pi/2$.
+
+**Answer.** $\arccos(-1/2) = 2\pi/3$, and the identity holds.
+
+**Check.** $2\pi/3 \approx 2.094$ lies in $[0,\pi]$ and has cosine $1/2$ negated, as required.
+
+### Counterexample
+
+The identity $\arccos x = \pi/2 - \arcsin x$ fails outside $[-1,1]$ because neither side is defined there. It is also not valid if the arcsine branch is changed, since another branch would break the range condition on arccos. Branch choices are part of the theorem, and a formula that ignores them produces angles outside the stated ranges.

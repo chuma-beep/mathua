@@ -142,3 +142,28 @@ Can the solution set to the inequality $h(x)\gt k(x)$ be the empty set (, the in
 
 ##
 
+## Theorem (graphing a linear inequality in two variables)
+
+The graph of $Ax+By<C$ is one open half-plane bounded by the line $Ax+By=C$, dashed because the line is excluded; with $\le$ or $\ge$ the line is solid and included. Which side to shade is decided by testing one point off the line.
+
+## Proof
+
+The line divides the plane into two connected open regions, and the continuous function $Ax+By-C$ cannot change sign within a region without vanishing, which would put the point on the line. So each region has a constant sign, and one test point determines it for the whole region.
+
+## Worked example
+
+Graph $2x-y<3$.
+
+**Step 1.** Boundary line $2x-y=3$, dashed; it passes through $(0,-3)$ and $(1.5,0)$.
+
+**Step 2.** Test the origin: $0-0=0<3$, true.
+
+**Step 3.** Shade the side containing the origin.
+
+**Answer.** The open half-plane above the line, the origin's side.
+
+**Check.** $(0,0)$ is shaded and satisfies the inequality; $(2,0)$ gives $4<3$, false, and is on the other side.
+
+### Common mistake
+
+Shading by the sign of the $y$-coefficient instead of testing a point, which fails when the line has a positive slope.

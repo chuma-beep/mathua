@@ -13,3 +13,29 @@ The proof assumes a countable cover by nowhere dense sets and builds nested clos
 ## Consequences
 
 The theorem shows that the reals cannot be a countable union of nowhere dense sets, and it proves the existence of functions that are continuous nowhere, since the functions continuous at some point form a meagre set while the whole space of functions is complete. It is also the standard tool for proving that the pointwise limit of continuous functions has a point of continuity, and for showing that various sets defined by generic behaviour are dense. Each use converts the impossibility of a meagre cover into a positive existence result.
+
+## Theorem (Baire category theorem)
+
+A complete metric space is not the union of countably many nowhere dense sets.
+
+## Proof
+
+Let $F_n$ be closed with empty interior and suppose $X = \bigcup_n F_n$. Build nested closed balls $B(x_n, r_n)$ with $r_n < 1/n$ and $B(x_n, r_n) \cap F_n = \emptyset$: given $B(x_{n-1}, r_{n-1})$, its interior is nonempty and $F_n$ has empty interior, so choose $x_n$ in the interior outside $F_n$ and $r_n$ small enough that the ball misses $F_n$ and lies inside the previous one. The balls are nested with radii to zero, so by completeness their intersection contains a point $x$. Since $x \in B(x_n, r_n)$ and that ball misses $F_n$, we have $x \notin F_n$ for every $n$, contradicting the assumed cover.
+
+## Worked example
+
+Use Baire to show $\mathbb{R}$ is uncountable.
+
+**Step 1.** If $\mathbb{R} = \{x_1, x_2, \ldots\}$, each singleton $\{x_n\}$ is closed with empty interior.
+
+**Step 2.** That would express $\mathbb{R}$ as a countable union of nowhere dense sets.
+
+**Step 3.** Baire's theorem forbids this, so no such enumeration exists.
+
+**Answer.** $\mathbb{R}$ is uncountable, with a proof independent of the diagonal argument.
+
+**Check.** Single points are nowhere dense because their closure is themselves and their interior is empty, which is exactly the hypothesis the theorem needs.
+
+### Counterexample
+
+Completeness is essential, and the rationals show it. $\mathbb{Q}$ is a countable union of singletons $\{q_n\}$, each closed in $\mathbb{Q}$ with empty interior, so $\mathbb{Q}$ is meagre in itself. The same cover exists in $\mathbb{R}$ but does not cover it, which is the whole content of the theorem.

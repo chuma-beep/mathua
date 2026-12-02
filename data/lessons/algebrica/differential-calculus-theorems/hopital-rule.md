@@ -123,3 +123,11 @@ The resulting expression is now an indeterminate form of type \(\dfrac{\infty}{\
   * **University of British Columbia (Feldman, Rechnitzer, Yeager)**. [L’Hôpital’s Rule](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_4_7.html)
 
   * **MAA Convergence, (D. E. Otero, Xavier University)**. [L’Hôpital’s Rule](https://old.maa.org/press/periodicals/convergence/l-h-pital-s-rule-a-mini-primary-source-project-for-calculus-1-students)
+
+## Theorem (L'Hopital's rule)
+
+Let \(f\) and \(g\) be differentiable on a punctured neighbourhood of \(a\), with \(g'(x)\neq 0\) there. Suppose that either \(f(x)\to 0\) and \(g(x)\to 0\), or \(|f(x)|\to\infty\) and \(|g(x)|\to\infty\), as \(x\to a\). If
+\[
+\lim_{x\to a}\frac{f'(x)}{g'(x)}=L
+\]
+exists, finite or infinite, then \(\lim_{x\to a} f(x)/g(x)=L\) as well.

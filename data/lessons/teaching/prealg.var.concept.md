@@ -250,3 +250,6 @@ What should you watch out for when substituting in a negative number for a varia
 
 ##
 
+### Common mistake
+
+A variable stands for a number, so it obeys arithmetic like one. Writing 3x + 2x as 5x² comes from treating the letters as if they were added as exponents; the correct sum is 5x. Combine coefficients, leave the variable part unchanged.

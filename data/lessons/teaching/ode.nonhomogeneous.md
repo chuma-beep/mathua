@@ -48,3 +48,27 @@ For any $r(x)$, given two linearly independent solutions $y_1, y_2$ of the homog
 $$y_p = -y_1 \int \frac{y_2 r}{W} dx + y_2 \int \frac{y_1 r}{W} dx$$
 
 where $W = y_1y_2' - y_2y_1'$ is the Wronskian.
+
+## Theorem (particular plus homogeneous)
+
+If $y_p$ solves $y''+py'+qy=f$ and $y_1,y_2$ are a fundamental set for the homogeneous equation, then every solution is $y_p+C_1y_1+C_2y_2$. For $f=Pe^{\lambda x}$ with $P$ a polynomial, a particular solution has the form $x^{m}Q e^{\lambda x}$, where $m$ is the multiplicity of $\lambda$ as a characteristic root and $\deg Q=\deg P$.
+
+## Proof
+
+If $y$ and $y_p$ both solve the inhomogeneous equation, their difference solves the homogeneous one, hence lies in the span of $y_1,y_2$. For the ansatz, applying the operator to $x^mQe^{\lambda x}$ lowers the power of $x$ by one at each application unless $\lambda$ is a root; the rescaling by $x^m$ with $m$ equal to the root multiplicity is exactly what restores a nonzero coefficient on the highest power, so the coefficient comparison is solvable.
+
+## Worked example
+
+Solve $y''-3y'+2y=e^{3x}$.
+
+**Step 1.** Roots $1,2$; $3$ is not a root, so try $y_p=Ae^{3x}$.
+
+**Step 2.** Then $9A-9A+2A=2A=1$, so $A=\tfrac12$.
+
+**Answer.** $y=\tfrac12e^{3x}+C_1e^{x}+C_2e^{2x}$.
+
+**Check.** $\tfrac92e^{3x}-3\cdot\tfrac32e^{3x}+2\cdot\tfrac12e^{3x}=e^{3x}(\tfrac92-\tfrac92+1)=e^{3x}$.
+
+### Common mistake
+
+Guessing $Ae^{3x}$ when $3$ is a root. Then the coefficients cancel and no $A$ solves it; the ansatz must be multiplied by $x$.

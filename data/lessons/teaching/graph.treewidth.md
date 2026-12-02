@@ -13,3 +13,25 @@ Take the six edges of $C_6$ as the six bags and join consecutive bags in a path.
 ## Bounded treewidth and algorithms
 
 Many problems that are hard on an arbitrary graph become easy on a graph of bounded treewidth by dynamic programming over the decomposition: graph coloring, independent set and Hamiltonian path are all decidable in time linear in $n$ for fixed width. Complete graphs are the other extreme, since $K_n$ needs one bag holding all $n$ vertices and has treewidth $n - 1$. An $r$-by-$c$ grid has treewidth $\min(r,c)$, so large grids have large treewidth even though every vertex has degree at most four.
+
+## Theorem (treewidth and tree decompositions)
+
+A tree decomposition has bags $X_i$ covering every vertex, containing both endpoints of every edge in some bag, and satisfying the running-intersection property; the treewidth is one less than the minimum bag size. Trees have treewidth 1, $K_n$ has $n-1$, and graphs of treewidth $k$ are $k$-degenerate.
+
+## Proof
+
+Trees admit decompositions with bags equal to edges, of size 2. A clique needs all its vertices in one bag because every pair must be covered, and the intersection property forces the whole clique into a single bag, giving $n-1$. For degeneracy, take a leaf bag and remove a vertex appearing only there; it has at most $k$ neighbours in the bag, so the graph is $k$-degenerate.
+
+## Worked example
+
+**Step 1.** $C_4$ has a decomposition with bags $\{1,2\},\{2,3\},\{3,4\},\{4,1\}$ arranged in a tree.
+**Step 2.** A star-shaped decomposition with a central bag $\{1,3\}$ works.
+**Step 3.** Treewidth 2, the bag size minus one.
+
+**Answer.** $\mathrm{tw}(C_4)=2$.
+
+**Check.** The central bag $\{1,3\}$ contains the non-adjacent pair and each edge lies in a bag with one of them, so all conditions hold with maximum bag size 3.
+
+### Common mistake
+
+using the number of bags instead of the bag size; a decomposition with many small bags can have small treewidth.

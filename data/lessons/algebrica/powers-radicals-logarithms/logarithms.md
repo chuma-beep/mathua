@@ -281,3 +281,33 @@ The left-hand side is the arithmetic mean of \(\ln x_1, \ldots, \ln x_n\), which
 Since \(\ln\) is strictly increasing, this is equivalent to \(M_g \leq M_a\), which is the AM-GM inequality. Equality holds if and only if all arguments are equal, that is, \(x_1 = x_2 = \cdots = x_n\).
 
 > This proof makes explicit the structural role of the logarithm: by mapping the multiplicative structure of \(M_g\) into the additive structure of \(M_a\), it reduces the inequality between two different types of mean to a single analytic property of \(\ln\).
+
+## Theorem (logarithms are inverse to exponentials)
+
+For $b>0$, $b\neq1$, $\log_b x$ is defined for $x>0$ by $b^{\log_b x}=x$; it is the inverse of $b^x$, so $\log_b(b^x)=x$ for all real $x$.
+
+## Proof
+
+The exponential $b^x$ is strictly monotone with range $(0,\infty)$, hence bijective onto that range; every strictly monotone bijection has an inverse, and the inverse is by definition $\log_b$. The two identities are the defining equations of an inverse pair.
+
+## Worked example
+
+**Step 1.** $\log_2 8=3$ because $2^3=8$.
+**Step 2.** $\log_{10}0.01=-2$ because $10^{-2}=0.01$.
+**Step 3.** $\log_5 1=0$ because $5^0=1$.
+
+**Answer.** $3$, $-2$ and $0$.
+
+**Check.** $2^{3}=8$, $10^{-2}=0.01$, $5^0=1$, each confirming the definition.
+
+### Common mistake
+
+taking the logarithm of a negative number, which is undefined over the reals.
+
+## Theorem (the logarithm laws)
+
+For positive $x,y$ and base $b>0$, $b\neq1$: $\log_b(xy)=\log_bx+\log_by$, $\log_b(x/y)=\log_bx-\log_by$, and $\log_b(x^p)=p\log_bx$.
+
+## Theorem (evaluating logarithms exactly)
+
+Exact values come from writing the argument as a power of the base; $\log_b b=1$, $\log_b1=0$, and $\log_b(b^k)=k$.

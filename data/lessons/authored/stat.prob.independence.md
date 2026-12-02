@@ -37,3 +37,19 @@ P(A \text{ and } B) = P(A) + P(B) - P(A \text{ or } B).
 Once the intersection is known, the product rule decides independence. This route is common when the data arrive as a union, for example when a survey reports the share of people who own a car, the share who own a bicycle and the share who own at least one of the two.
 
 The subtraction must be done exactly. A union larger than the sum of the two marginals would make the intersection negative, which is impossible. A union equal to the sum means the events are disjoint, and disjoint events with positive probabilities are never independent. That connection between disjointness and dependence is worth remembering, because the two words are often confused.
+
+## Derivation and a cautionary example
+
+Events $A$ and $B$ are independent when
+
+$$P(A \cap B) = P(A)P(B).$$
+
+If $P(B) > 0$, dividing both sides by $P(B)$ gives $P(A \mid B) = P(A)$: learning that $B$ occurred does not change the probability of $A$. The product form is the definition because it also covers events of probability zero, where the conditional form is undefined.
+
+For more than two events, mutual independence requires the product rule for every subcollection, not only for the full collection. Pairwise independence is strictly weaker. A counterexample: flip two fair coins and set
+
+$$A = \{\text{first coin heads}\}, \quad B = \{\text{second coin heads}\}, \quad C = \{\text{the coins match}\}.$$
+
+Each event has probability $1/2$, and each pair has intersection probability $1/4$, so all three pairs are independent. But $A \cap B$ forces both coins to show heads, which makes them match, so $P(A \cap B \cap C) = 1/4$. The product of the three probabilities is $1/8$, so the triple is not mutually independent.
+
+The practical rule: independence is an assumption about the mechanism, not something a single probability table can confer. When a model says repeated trials are independent, it claims that the conditional probability of each outcome given the past equals its unconditional probability.

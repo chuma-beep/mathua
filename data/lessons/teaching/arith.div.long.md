@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Long division is the written method for totals too large to divide from memory. It repeats one cycle, divide, multiply, subtract and bring down, until no digit remains. This section makes each step explicit, because the method is easy to memorise wrongly and hard to repair later.
+
 ## 1.5 Divide Whole Numbers
 
 ### Learning Objectives
@@ -952,3 +954,7 @@ Marcus is setting out animal crackers for snacks at the preschool. He wants to p
 ### Try It 1.136
 
 Andrea is making bows for the girls in her dance class to wear at the recital. Each bow takes 4 feet of ribbon, and 36 feet of ribbon are on one spool. How many bows can Andrea make from one spool of ribbon?
+
+### Common mistake: forgetting to bring down the next digit
+
+The next digit of the dividend must be brought down after a subtraction, or the quotient loses a place and becomes ten times too small. Finish every cycle before starting the next, and compare the number of digits in the answer with a quick estimate.

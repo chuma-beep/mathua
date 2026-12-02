@@ -23,3 +23,25 @@ So the transformer's power and price share one source: all-pairs comparison, qua
 ## When attention is too expensive
 
 At $n = 100000$ the $n\times n$ matrix is infeasible, long documents and genomes need sparse, linear, or recurrent alternatives. The decoder's causal mask adds a further constraint: generation attends only to past tokens, staying autoregressive.
+
+## Theorem (self-attention mixes positions in one step)
+
+Attention computes $\mathrm{softmax}(QK^{\mathsf T}/\sqrt{d_k})V$; each output is a weighted average of all value vectors with weights from the query-key similarities, the $\sqrt{d_k}$ keeps the logits at unit scale, and the cost is $O(n^2d)$ for a sequence of length $n$.
+
+## Proof
+
+The dot products $q^{\mathsf T}k$ have variance $d_k$ under independent unit-variance entries, so dividing by $\sqrt{d_k}$ normalises them and prevents the softmax from saturating. The softmax makes the weights positive and sum to one, hence a convex combination of the values. Forming all $n^2$ similarities costs $n^2d_k$ products, which is the quadratic term.
+
+## Worked example
+
+**Step 1.** $n=512$, $d=64$: the attention matrix has $512^2=262{,}144$ entries.
+**Step 2.** Computing it costs about $n^2d=1.7\times10^7$ multiply-adds per head.
+**Step 3.** Doubling the sequence length quadruples that cost.
+
+**Answer.** $1.7\times10^7$ multiply-adds per head, quadratic in the length.
+
+**Check.** With 8 heads the total is $1.3\times10^8$, still linear in the head count but quadratic in $n$.
+
+### Common mistake
+
+omitting the $1/\sqrt{d_k}$ scaling and using a large head dimension; the softmax then saturates and the gradients vanish.

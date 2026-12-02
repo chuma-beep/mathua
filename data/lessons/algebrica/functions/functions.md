@@ -283,3 +283,31 @@ but it is defined only for those values of \( x \in X \) where \( g(x) \neq 0 \)
 The composition of two functions, written \( (g \circ f)(x) = g(f(x)) \), is another fundamental operation and is treated in detail on the dedicated page on [composite functions](<../composite-functions/>).
 
 Concept
+
+## Theorem (domains under arithmetic)
+
+If $f$ and $g$ have domains $D_f$ and $D_g$, then $f+g$, $f-g$ and $fg$ have domain $D_f\cap D_g$, and $f/g$ has domain $\{x\in D_f\cap D_g : g(x)\neq 0\}$.
+
+## Proof
+
+Each expression is computed by evaluating $f(x)$ and $g(x)$ and then applying an arithmetic operation, so $x$ must lie in both domains. Division additionally requires a nonzero denominator, and the removed points are exactly the zeros of $g$ inside the common domain.
+
+## Worked example
+
+Let $f(x)=\sqrt{x}$ and $g(x)=\dfrac{1}{x-2}$.
+
+**Step 1.** Domains: $D_f=[0,\infty)$ from the square root, and $D_g=\mathbb{R}\setminus\{2\}$ from the denominator.
+
+**Step 2.** Intersect: $D_f\cap D_g=[0,2)\cup(2,\infty)$.
+
+**Step 3.** Evaluate at a legal point, $x=4$: $f(4)=2$ and $g(4)=1/2$, so $(f+g)(4)=5/2$ and $(fg)(4)=1$.
+
+**Step 4.** Test the excluded point: at $x=2$ the value of $g$ does not exist, so neither $f+g$ nor $fg$ is defined there.
+
+**Answer.** $f+g$, $f-g$ and $fg$ have domain $[0,2)\cup(2,\infty)$; $f/g$ has the same domain but also needs $f(x)\neq 0$, which removes $x=0$ and leaves $(0,2)\cup(2,\infty)$.
+
+**Check.** The point $x=0$ is legal for $f+g$ but not for $f/g$: $f(0)=0$ makes the quotient zero, which is a genuine difference between the two domains.
+
+### Common mistake
+
+Taking the union of the domains because the expression "uses both functions". The combined function is defined only where every ingredient is defined, so the domain shrinks, never grows.

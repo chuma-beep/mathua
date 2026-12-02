@@ -198,3 +198,31 @@ In the given example, we obtain the following graph:
 ![](/diagrams/algebrica/graph-functions-2.png)
 
 In conclusion, studying the graph of a function requires a structured approach that involves identifying key properties such as domain, symmetry, intercepts, sign analysis, asymptotes, monotonicity, concavity, and critical points. Following these steps systematically ensures a precise and thorough understanding of the function’s behavior.
+
+## Theorem (transformations act on the coordinates)
+
+For $g(x)=a\,f\bigl(b(x-h)\bigr)+k$ with $a\neq 0$ and $b\neq 0$, every point $(x,y)$ on the graph of $f$ corresponds to the point $(x/b+h,\ ay+k)$ on the graph of $g$. So $|a|$ scales heights, $1/|b|$ scales widths, $a<0$ reflects across the $x$-axis, $b<0$ reflects across the $y$-axis, $h$ shifts right and $k$ shifts up.
+
+## Proof
+
+Write $x=b(x'-h)$ with $x'=x/b+h$. Then $g(x')=a f(b(x'-h))+k=a f(x)+k=ay+k$, so the image of $(x,y)$ is exactly $(x',ay+k)$. Setting $a=1,b=1,h=0,k=0$ recovers $f$, and each parameter acts on one coordinate only, which is why the shifts are read off after the scaling and not before it.
+
+## Worked example
+
+Let $f(x)=\sqrt{x}$ and $g(x)=-2\sqrt{x-3}+1$.
+
+**Step 1.** Start from $y=\sqrt{x}$ and apply the inside shift $x\mapsto x-3$: the domain moves to $x\ge 3$.
+
+**Step 2.** Scale by $a=-2$: heights double and the graph flips below the axis, so $\sqrt{x-3}\ge 0$ becomes $-2\sqrt{x-3}\le 0$.
+
+**Step 3.** Add $k=1$: every height rises by one, so the range is $(-\infty,1]$.
+
+**Step 4.** Check three points: $g(3)=-2\cdot 0+1=1$, $g(4)=-2+1=-1$, $g(7)=-4+1=-3$.
+
+**Answer.** Domain $[3,\infty)$, range $(-\infty,1]$, and the graph is the square root curve flipped, stretched by $2$ and moved right $3$ and up $1$.
+
+**Check.** The starting points of $\sqrt{x}$ were $(0,0)$ and $(1,1)$; the transformation sends them to $(3,1)$ and $(4,-1)$, which are exactly the values computed.
+
+### Common mistake
+
+Reading the shift from the order of operations instead of the form $b(x-h)$. In $g(x)=-2\sqrt{2x-6}+1$ the inside shift is $x-3$, not $x-6$, because $2x-6=2(x-3)$; the horizontal stretch is $1/2$, so the graph is compressed, not shifted by six.

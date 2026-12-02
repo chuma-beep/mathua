@@ -1,3 +1,5 @@
+Equations with fractional coefficients are cleared by multiplying both sides by a common denominator. This removes the fractions in one step and avoids arithmetic errors in the middle of the solution.
+
 # Equations with Fractional Coefficients
 
 ## The Fractional Coefficient
@@ -24,3 +26,20 @@ A fractional answer is acceptable. Reduce it and, when a decimal is requested, g
 
 If the check fails, look for a sign error or a term that was not multiplied by the common denominator.
 
+## Worked example
+
+Solve x/3 + x/4 = 7.
+
+**Step 1.** Multiply by 12: 4x + 3x = 84.
+
+**Step 2.** Combine: 7x = 84.
+
+**Step 3.** Divide: x = 12.
+
+**Answer.** x = 12.
+
+**Check.** 12/3 + 12/4 = 4 + 3 = 7, as required.
+
+### Common mistake
+
+Multiplying by the denominator clears only the fraction it belongs to; the multiplier must be applied to every term. Multiplying x/3 + x/4 = 7 by 3 gives x + 3x/4 = 21, still fractional and easily mishandled. Use a common denominator of all the fractions.

@@ -127,3 +127,42 @@ In other words, regardless of the original distribution of the random variables 
   * **University of Oxford**. [Statistics Lecture Notes – Normal Distribution](https://www.stats.ox.ac.uk/~reinert/time/notesht10short.pdf)
 
   * **NIST/SEMATECH**. [Engineering Statistics Handbook – Normal Distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm)
+
+## Worked example
+
+A measurement is normally distributed with mean 10 and variance 4. Find the probability of a value between 8 and 12, and the probability of a value above 13, using \(\Phi(1)\approx0.8413\) and \(\Phi(1.5)\approx0.9332\).
+
+1. The standard deviation is \(\sigma=2\).
+2. For \(X=8\) and \(X=12\),
+\[
+z=\frac{8-10}{2}=-1,\qquad z=\frac{12-10}{2}=1.
+\]
+3. Hence
+\[
+P(8<X<12)=\Phi(1)-\Phi(-1)=0.8413-0.1587=0.6826.
+\]
+4. For \(X=13\),
+\[
+z=\frac{13-10}{2}=1.5,
+\]
+so
+\[
+P(X>13)=1-\Phi(1.5)=1-0.9332=0.0668.
+\]
+About 6.7 percent of measurements exceed 13.
+
+## Derivation
+
+The density is
+\[
+\varphi(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+\]
+The constant is fixed by the Gaussian integral. With \(I=\int_{-\infty}^{\infty}e^{-t^2/2}dt\), squaring and passing to polar coordinates gives
+\[
+I^2=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta=2\pi,
+\]
+so \(I=\sqrt{2\pi}\). Substituting \(t=(x-\mu)/\sigma\) then shows that the density integrates to one. Standardisation \(Z=(X-\mu)/\sigma\) preserves the shape and moves the centre to 0 with unit scale, which is why every normal probability reduces to a standard normal one. The density is symmetric about \(\mu\), so \(\Phi(-z)=1-\Phi(z)\), and its inflection points at \(\mu\pm\sigma\) mark where the curve changes from concave to convex.
+
+### Common mistake
+
+A normal distribution is determined by its mean and variance, so two parameters describe it completely. A histogram that is skewed or has two peaks is not normal, however well its mean and variance are estimated.

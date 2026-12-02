@@ -207,3 +207,15 @@ The choice of method for determining the volume of a solid of revolution depends
 When a region naturally described in terms of \(x\) is rotated about a vertical axis, or a region naturally described in terms of \(y\) is rotated about a horizontal axis, the washer method requires the boundary curves to be rewritten in terms of the other variable.
 
 Finally, when the cross sections perpendicular to the axis are not annuli, the washer formula does not apply. In that case, one must use the general cross-section method, which requires only the area \(A(x)\) of each section.
+
+## Derivation
+
+Rotate the region between an outer curve $R(x)$ and an inner curve $r(x)$ about the $x$-axis, with $R(x)\ge r(x)\ge0$. A slice at $x$ of thickness $dx$ is a washer: a disk of radius $R(x)$ with a concentric hole of radius $r(x)$. Its volume is
+
+$$dV=\pi R(x)^2dx-\pi r(x)^2dx=\pi\big(R(x)^2-r(x)^2\big)dx.$$
+
+Summing over slices and passing to the limit gives
+
+$$V=\pi\int_a^b\big(R(x)^2-r(x)^2\big)\,dx.$$
+
+The formula is the difference of two disk volumes, not the disk of the difference of radii: $\pi(R-r)^2$ would be the volume swept by the gap between the curves, which is a different solid. When the inner radius is zero the washer reduces to a disk. When the axis of rotation is a line $y=k$, the two radii become $|R(x)-k|$ and $|r(x)-k|$, and the squares remove the absolute values.

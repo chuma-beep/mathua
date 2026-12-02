@@ -41,3 +41,25 @@ P(N_1 = n_1, \dots, N_k = n_k) = \frac{n!}{n_1! \cdots n_k!} p_1^{n_1} \cdots p_
 Each sequence with the stated counts has probability \(p_1^{n_1} \cdots p_k^{n_k}\), and the coefficient counts how many such sequences exist. When the categories are equally likely, each sequence has probability \((1/k)^n\), so the count probability is the coefficient divided by \(k^n\).
 
 With three equally likely categories and counts 2, 1 and 0 in three trials, the coefficient is \(3!/(2!1!0!) = 3\), and the probability is \(3/27 = 1/9\). Keeping the answer as a fraction shows the exact value before any decimal approximation.
+
+## Worked example
+
+Eight independent trials each land in one of three categories with probabilities \(0.5\), \(0.3\) and \(0.2\). Find the probability of the count vector \((4,3,1)\) and the expected count in each category.
+
+1. The multinomial coefficient is
+\[
+\frac{8!}{4!\,3!\,1!}=\frac{40320}{24\cdot6}=280.
+\]
+2. The probability of one sequence with those counts is
+\[
+(0.5)^4(0.3)^3(0.2)^1=0.0625\cdot0.027\cdot0.2=0.0003375.
+\]
+3. Multiplying,
+\[
+P(4,3,1)=280\cdot0.0003375=0.0945.
+\]
+4. The expected counts are \(8(0.5)=4\), \(8(0.3)=2.4\) and \(8(0.2)=1.6\), which sum to 8.
+
+## Derivation
+
+Every sequence with \(n_1\) outcomes in category 1, \(n_2\) in category 2 and so on has the same probability \(p_1^{n_1}\cdots p_k^{n_k}\), because the trials are independent and the order does not enter the product. The number of such sequences is the multinomial coefficient, which counts the \(n!\) orderings of the trials and divides by the \(n_i!\) orderings within each category, since those do not change the sequence of categories. Multiplying the two gives the mass function. Summing it over all count vectors with total \(n\) gives \((p_1+\cdots+p_k)^n=1\) by the multinomial theorem, which is the normalisation check. Each marginal count \(N_i\) is binomial with parameters \(n\) and \(p_i\), because a trial either lands in category \(i\) or does not, so \(E[N_i]=np_i\) and \(\operatorname{Var}(N_i)=np_i(1-p_i)\).

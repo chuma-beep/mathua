@@ -87,3 +87,27 @@ with the tolerances scaled by the sizes of \(Ax\), \(Bz\) and \(c\) so the test 
 Convergence is not automatic. A sufficient condition is that \(f\) and \(g\) are convex, closed and proper, and that the constraint matrix has full column rank in the relevant blocks, so each subproblem has a unique solution. Without convexity, or with a rank deficiency that allows the objective to drift along the null space, the iterates can diverge or cycle; the algorithm is a method for a class of problems, not a general solver.
 
 **Penalty trade-off.** Raising \(\rho\) punishes constraint violations more strongly and can reduce the primal residual quickly, but it also makes the quadratic term dominate the \(x\)-update, so that subproblem becomes ill-conditioned and the dual residual falls slowly. Neither a very small nor a very large fixed \(\rho\) is good. Practical implementations monitor \(r\) and \(s\) and rescale \(\rho\) — for instance multiplying it by a constant when one residual is much larger than the other, and dividing \(u\) by the same factor to keep the scaled form consistent.
+
+## Worked example
+
+Run two ADMM iterations on \(\min\tfrac12(x-3)^2+|x|\) with \(\rho=1\), starting from \(z=0\), \(u=0\).
+
+**Step 1. First \(x\)-update.** \(x=(3+\rho(z-u))/(1+\rho)=1.5\).
+
+**Step 2. First \(z\)-update.** \(z=\mathrm{soft}(x+u,1/\rho)=\mathrm{soft}(1.5,1)=0.5\).
+
+**Step 3. First dual update.** \(u=u+x-z=1.0\).
+
+**Step 4. Second iteration.** \(x=(3+0.5-1)/2=1.25\), \(z=\mathrm{soft}(2.25,1)=1.25\), \(u=1.0\).
+
+**Answer.** The iterates move towards \(x=2\), the true minimiser.
+
+**Check.** At \(x=2\) the subgradient condition \(x-3+\partial|x|\ni0\) holds because \(2-3+1=0\).
+
+## Derivation
+
+ADMM minimises the augmented Lagrangian \(\tfrac12(x-3)^2+|z|+u(x-z)+\tfrac{\rho}{2}(x-z)^2\) by alternating exact minimisation in \(x\), a proximal step in \(z\), and a dual ascent in \(u\). The quadratic term keeps the subproblems strictly convex even when the original problem is not.
+
+### Common mistake
+
+Choosing a huge penalty to force agreement quickly. The \(x\) and \(z\) iterates then agree but the dual variable converges slowly, and the total iteration count rises.

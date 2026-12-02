@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A word problem describes a situation in fractions and asks for a total or a difference. Translate each phrase into a fraction with its unit, decide whether the quantities are being joined or compared, then compute. Naming the unit before adding prevents the error of mixing wholes with parts.
+
 ## 4.5 Add and Subtract Fractions with Different Denominators
 
 ### Learning Objectives
@@ -840,3 +842,7 @@ Evaluate: $\frac{a + b}{c}$ when $a = -8,b = -7,\text{and}\ c = 6.$
 ### Try It 4.160
 
 Evaluate: $\frac{x + y}{z}$ when $x = 9,y = -18,\text{and}\ z = -6.$
+
+### Common mistake
+
+A frequent error is to add numerators and denominators when the fractions describe the same whole, for example writing \(\tfrac14+\tfrac14=\tfrac28\). The two quarters make one half, not two eighths. In a word problem, restate the answer in the unit the question uses and check that it is sensible in the situation.

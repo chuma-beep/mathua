@@ -287,3 +287,28 @@ What is usually an acceptable way to type "the square root of $x$" if you have t
 
 **Exercise**
 
+## Theorem (sum of an arithmetic series)
+
+For an arithmetic sequence with first term $a$ and common difference $d$, the sum of the first $n$ terms is $S_n=\dfrac n2\bigl(2a+(n-1)d\bigr)=\dfrac n2(a_1+a_n)$.
+
+## Proof
+
+Pair the first term with the last, the second with the second-last, and so on. Each pair sums to $a_1+a_n$ because the terms increase by $d$ from the left and decrease by $d$ from the right, and there are $n/2$ pairs when $n$ is even; when $n$ is odd the middle term is half of a pair, and the same formula results. Hence $S_n=n(a_1+a_n)/2$.
+
+## Worked example
+
+Sum $3+7+11+\cdots+43$.
+
+**Step 1.** $a=3$, $d=4$, and $a_n=43$ gives $3+4(n-1)=43$, so $n=11$.
+
+**Step 2.** $S_{11}=\frac{11}{2}(3+43)=\frac{11}{2}(46)$.
+
+**Step 3.** $S_{11}=253$.
+
+**Answer.** $253$.
+
+**Check.** The middle term is 23, and $11\cdot23=253$, consistent with the average-term formula.
+
+### Common mistake
+
+Using $n$ instead of $n-1$ in the last-term formula, which misplaces the count by one term.

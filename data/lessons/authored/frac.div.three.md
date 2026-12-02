@@ -15,3 +15,10 @@ Compute \(\frac{3}{4} \div \frac{2}{3} \div \frac{5}{6}\). The first division gi
 Multiply the quotient by the second divisor and then by the first. For the first case, \(\frac{27}{20} \times \frac{5}{6} = \frac{135}{120} = \frac{9}{8}\), then \(\frac{9}{8} \times \frac{2}{3} = \frac{18}{24} = \frac{3}{4}\), which is the dividend. The second case returns 1 times \(\frac{3}{4}\) times \(\frac{10}{9}\), which simplifies back to \(\frac{5}{6}\).
 
 Each divisor is undone in reverse order and the dividend returns.
+
+### Common mistake
+
+Division is not associative, so the two orders differ. Computing
+\(\frac{3}{4} \div \frac{2}{3} \div \frac{5}{6}\) from the left gives \(\frac{27}{20}\), while
+grouping the last two divisors first gives \(\frac{3}{4} \div \left(\frac{2}{3} \div \frac{5}{6}\right)
+= \frac{3}{4} \div \frac{4}{5} = \frac{15}{16}\). Work from the left unless brackets say otherwise.

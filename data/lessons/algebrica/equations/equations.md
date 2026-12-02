@@ -105,3 +105,29 @@ Trigonometric equations are equations that involve periodic trigonometric functi
 ## Systems of equations
 
 A system of equations arises when multiple equations must be satisfied simultaneously by the same set of unknowns. Such a system consists of two or more equations involving the same variables, and a solution is any assignment of values to those variables that satisfies all equations concurrently. Systems may be classified as linear or nonlinear based on the form of their equations. Analysing these systems often requires advanced techniques beyond those used for single equations, including substitution, elimination, or matrix methods for linear systems.
+
+## Theorem (multi-step linear equations)
+
+An equation is solved by clearing grouping symbols, collecting variable terms on one side and constants on the other, then dividing by the coefficient, with each step reversible.
+
+## Proof
+
+Distribution rewrites products of sums as sums, which is an identity. Adding or subtracting the same expression from both sides preserves equality, as does multiplying or dividing by a nonzero constant. After the final division the variable stands alone, so the remaining number is the unique solution.
+
+## Worked example
+
+Solve $3(2x-4)+5=2x+9$.
+
+**Step 1.** Distribute: $6x-12+5=2x+9$, that is $6x-7=2x+9$.
+
+**Step 2.** Subtract $2x$ and add 7: $4x=16$.
+
+**Step 3.** Divide: $x=4$.
+
+**Answer.** $x=4$.
+
+**Check.** Left: $3(8-4)+5=17$; right: $8+9=17$.
+
+### Common mistake
+
+Distributing the 3 over only the first term inside the parentheses, which drops $-12$.

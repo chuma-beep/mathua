@@ -15,3 +15,7 @@ Add \(2\frac{3}{4}\) and \(1\frac{5}{6}\). The fractions become \(\frac{9}{12}\)
 Convert both mixed numbers to improper fractions: \(\frac{11}{4}\) and \(\frac{11}{6}\). Over twelfths they are \(\frac{33}{12}\) and \(\frac{22}{12}\), summing to \(\frac{55}{12}\), which is \(4\frac{7}{12}\). The decimal check is \(2.75 + 1.833 = 4.583\) and \(4 + \frac{7}{12}\) is about 4.583.
 
 A carry is the only difference between the mixed method and the improper method, so the two must agree.
+
+### Common mistake
+
+A carry is triggered by the fractional total reaching 1, not by one numerator exceeding one denominator. Adding $2\frac{3}{4}$ and $1\frac{5}{6}$ gives $\frac{19}{12}$ in the fraction column, and that whole 1 must move to the whole column, giving $4\frac{7}{12}$. Leaving $3\frac{19}{12}$ keeps a fractional part above 1 and is not standard mixed form.

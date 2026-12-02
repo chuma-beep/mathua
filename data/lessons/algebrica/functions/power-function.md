@@ -242,3 +242,25 @@ Since $f$ is continuous, these limits and the intermediate value theorem show th
 $$f^{-1}(x) = x^{3/5}$$
 
 Since $x^{5/3}/x = x^{2/3}$ tends to $+\infty$ as $x \to \pm\infty,$ the graph has no oblique asymptote. The endpoint limits above also rule out horizontal asymptotes.
+
+## Theorem (power functions and their parity)
+
+A power function $f(x)=x^n$ with integer $n$ is even for even $n$ and odd for odd $n$; for even $n$ it is decreasing on $(-\infty,0)$ and increasing on $(0,\infty)$, for odd $n$ it increases everywhere.
+
+## Proof
+
+For even $n$, $(-x)^n=x^n$; for odd $n$, $(-x)^n=-x^n$. The monotonicity follows because $x^n$ is strictly increasing on $x\ge0$ for $n\ge1$ and, for even $n$, symmetric about the origin's vertical axis; for odd $n$ the two halves join with the same sign of slope.
+
+## Worked example
+
+**Step 1.** $x^4$: even, so $f(-2)=16=f(2)$.
+**Step 2.** $x^3$: odd, so $f(-2)=-8=-f(2)$.
+**Step 3.** Both pass through $(0,0)$ and $(1,1)$.
+
+**Answer.** $x^4$ even and $x^3$ odd, both through $(1,1)$.
+
+**Check.** At $x=-1$: $(-1)^4=1$ and $(-1)^3=-1$, as predicted.
+
+### Common mistake
+
+treating $x^2$ as odd because its graph looks tilted near the origin.

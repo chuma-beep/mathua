@@ -198,3 +198,15 @@ Canonical form| \( \rho \ge 0,\ \theta \in [0, 2\pi) \)| \( \rho \ge 0,\ \theta 
   * **University of South Carolina**. [Polar Coordinates](https://people.math.sc.edu/josephcf/Teaching/142/Files/Lecture%20Notes/Chapter11/11.3.pdf)
 
   * **Purdue University**. [Polar Coordinates and Integration](https://www.math.purdue.edu/~neptamin/324Au17/Notes/15.4/15.4.pdf)
+
+## Theorem (Polar coordinates)
+
+A point with polar coordinates (r,θ) has Cartesian (r cosθ, r sinθ); conversely r = √(x²+y²) and θ is the point's angle.
+
+## Derivation
+
+The definitions are the components of a vector of length r at angle θ. Negative r is allowed and points in the opposite direction, which is why polar representations are not unique.
+
+## Worked example
+
+Convert (−3, 3√3) to polar. **Step 1.** r = √(9+27) = 6. **Step 2.** Reference angle arctan(√3) = π/3, second quadrant so 2π/3. **Step 3.** The point is (6, 2π/3). **Answer.** r = 6, θ = 2π/3. **Check.** 6cos(2π/3) = −3 and 6sin(2π/3) = 3√3.

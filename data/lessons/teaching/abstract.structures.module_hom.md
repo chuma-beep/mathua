@@ -19,3 +19,29 @@ As $Z$-modules these are abelian groups, and a homomorphism is fixed by the imag
 3. So there are exactly two $Z$-module homomorphisms from $Z_2$ to $Z_4$.
 
 The count is the size of the annihilator of 2 in $Z_4$, which is the subgroup $\{0, 2\}$.
+
+## Theorem (The module isomorphism theorems)
+
+For an $R$-module homomorphism $\varphi : M \to N$, $\ker\varphi$ and $\operatorname{im}\varphi$ are submodules, and $M/\ker\varphi \cong \operatorname{im}\varphi$. For submodules $A, B \subseteq M$, $(A + B)/B \cong A/(A \cap B)$.
+
+## Proof
+
+The kernel is closed under addition and scalar multiplication because $\varphi$ is linear, and the image likewise. The map $m + \ker\varphi \mapsto \varphi(m)$ is well defined, additive, scalar-linear, injective with zero kernel and onto the image. The second isomorphism is the map $a + (A\cap B) \mapsto a + B$, which is well defined, surjective onto $(A+B)/B$ and has kernel $A \cap B$.
+
+## Worked example
+
+Apply the second theorem to $A = 2\mathbb{Z}$ and $B = 3\mathbb{Z}$ inside $\mathbb{Z}$.
+
+**Step 1.** $A + B = \mathbb{Z}$ since $\gcd(2,3) = 1$.
+
+**Step 2.** $A \cap B = 6\mathbb{Z}$.
+
+**Step 3.** Then $\mathbb{Z}/3\mathbb{Z} \cong 2\mathbb{Z}/6\mathbb{Z}$.
+
+**Answer.** Both sides have order $3$, and the map is multiplication by $2$ followed by reduction.
+
+**Check.** The image of $2\mathbb{Z}$ in $\mathbb{Z}/3\mathbb{Z}$ is all of it, and the kernel is $6\mathbb{Z}$, matching the isomorphism.
+
+### Counterexample
+
+The isomorphism theorems can fail for modules with a one-sided structure that breaks additivity, so linearity is essential. A map that is additive but not scalar-linear can have a kernel that is not a submodule: on $\mathbb{Z}[x]$ as a $\mathbb{Z}$-module, the map $f \mapsto f(1)$ is $\mathbb{Z}$-linear with kernel $(x-1)$, but a map that ignores the scalar action may produce a kernel closed under addition only. The theorem is about module maps, and dropping the scalar condition removes the conclusion.

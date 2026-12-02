@@ -1,3 +1,5 @@
+Area units are squared, so a linear conversion factor is applied twice. One metre is 100 centimetres, but one square metre is 10000 square centimetres, which is the single most common conversion error.
+
 # Converting square units
 
 ## Square Feet and Square Yards
@@ -17,3 +19,21 @@ The linear factor of 100 becomes 10,000 for area. The same squaring applies to a
 One foot is 12 inches, so one square foot is \\(12 \\times 12 = 144\\) square inches. A panel of 288 square inches is therefore \\(288 \\div 144 = 2\\) square feet.
 
 Large factors make estimating worthwhile. A rectangle near 12 inches by 12 inches is about one square foot, so a result far from that scale signals a conversion factor applied only once instead of squared.
+
+## Worked example
+
+Convert 3 m² to cm².
+
+**Step 1.** 1 m = 100 cm.
+
+**Step 2.** Square the factor: 1 m² = 10000 cm².
+
+**Step 3.** 3 m² = 30000 cm².
+
+**Answer.** 30000 cm².
+
+**Check.** 30000 cm² ÷ 10000 = 3 m², recovering the start.
+
+### Common mistake
+
+The linear factor is squared for area and cubed for volume. Converting 3 m² using 100 gives 300 cm², which is a hundred times too small. Square the factor for area and cube it for volume.

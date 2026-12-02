@@ -256,3 +256,27 @@ $$
 $$
 
 Are these logically equivalent?
+
+## Theorem (functional completeness of negation and conjunction)
+
+Every Boolean function of $n$ variables can be written using only $\neg$ and $\wedge$.
+
+## Proof
+
+Let $f$ have value 1 on the assignments $a^{(1)},\dots,a^{(m)}$. For each such assignment form the conjunction $c_j$ of the literals that are true there, using $p_i$ when $a^{(j)}_i=1$ and $\neg p_i$ otherwise. Then $c_j$ is true exactly at $a^{(j)}$. The disjunction $c_1\vee\cdots\vee c_m$ is true exactly on those assignments, so $f$ equals it; and $x\vee y$ rewrites as $\neg(\neg x\wedge\neg y)$.
+
+## Worked example
+
+**Step 1.** Express $p\to q$ with $\neg$ and $\wedge$.
+
+**Step 2.** $p\to q\equiv\neg p\vee q\equiv\neg(p\wedge\neg q)$.
+
+**Step 3.** Check the false row: $p=1$, $q=0$ gives $p\wedge\neg q=1$, so the negation is 0, matching $1\to0$.
+
+**Answer.** $p\to q\equiv\neg(p\wedge\neg q)$.
+
+**Check.** The other three rows give $p\wedge\neg q=0$, so the expression is 1 as required.
+
+### Common mistake
+
+Believing $\{\wedge,\vee\}$ suffices; they are monotone, so they cannot express negation.

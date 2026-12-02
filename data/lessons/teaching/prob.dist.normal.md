@@ -28,3 +28,28 @@ For any normal distribution, about 68 percent of the probability lies within one
 
 A value more than three standard deviations from the mean is unusual under the model. That does not by itself prove an error or an outlier, because unusual values do occur, but it is a reason to inspect the observation and the model.
 
+## Theorem (the normal distribution and standardisation)
+
+$X\sim N(\mu,\sigma^2)$ has density $\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$; then $Z=(X-\mu)/\sigma$ is standard normal, and $P(X\le x)=\Phi\bigl((x-\mu)/\sigma\bigr)$.
+
+## Proof
+
+Substituting $z=(x-\mu)/\sigma$ in the density integral gives $\int_{-\infty}^{(x-\mu)/\sigma}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}dz$, because $dx=\sigma dz$ and the factors of $\sigma$ cancel. The normalisation follows from the Gaussian integral $\int e^{-z^2/2}dz=\sqrt{2\pi}$, and the mean and variance of the standard case are 0 and 1 by symmetry and integration by parts.
+
+## Worked example
+
+Scores are $N(70,100)$. Find $P(X\le85)$ and the value exceeded by 10% of scores.
+
+**Step 1.** $z=(85-70)/10=1.5$, and $\Phi(1.5)=0.9332$.
+
+**Step 2.** The 90th percentile has $z=1.2816$.
+
+**Step 3.** $x=70+10\cdot1.2816=82.82$.
+
+**Answer.** $P(X\le85)=0.9332$ and the 90th percentile is 82.82.
+
+**Check.** $\Phi(1.5)=0.9332$ and $1-\Phi(1.2816)=0.1$, so 10% of scores exceed 82.82.
+
+### Common mistake
+
+using the variance in place of the standard deviation when standardising, which would divide by 100 instead of 10 and give $z=0.15$.

@@ -27,3 +27,31 @@ For the sine profile the value at time zero is \(\sin x\), as required. The peak
 A plucked string behaves differently, because its corner splits into two travelling corners.
 
 The two descriptions agree everywhere. The choice between them is one of convenience.
+
+## Theorem (d'Alembert's formula)
+
+For $u_{tt}=c^2u_{xx}$ on $\mathbb{R}$ with $u(x,0)=f(x)$ and $u_t(x,0)=g(x)$,
+
+$$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\,ds .$$
+
+## Proof
+
+Factor the operator: $\partial_t^2-c^2\partial_x^2=(\partial_t-c\partial_x)(\partial_t+c\partial_x)$. In characteristic coordinates $\xi=x-ct$, $\eta=x+ct$ the equation becomes $u_{\xi\eta}=0$, whose general solution is $u=P(\xi)+Q(\eta)$. Imposing the two initial conditions gives $P'+Q'=f'/2+g/(2c)$ type relations; integrating yields the stated formula.
+
+## Worked example
+
+Solve $u_{tt}=u_{xx}$ with $u(x,0)=\sin x$ and $u_t(x,0)=0$.
+
+**Step 1.** Here $c=1$, $f=\sin$, $g=0$, so the integral term vanishes.
+
+**Step 2.** $u(x,t)=\tfrac12\left[\sin(x-t)+\sin(x+t)\right]$.
+
+**Step 3.** Use $\sin A+\sin B=2\sin\frac{A+B}{2}\cos\frac{A-B}{2}$ to get $u=\sin x\cos t$.
+
+**Answer.** $u(x,t)=\sin x\cos t$.
+
+**Check.** $u_{tt}=-\sin x\cos t$ and $u_{xx}=-\sin x\cos t$, so the equation holds; $u(x,0)=\sin x$ and $u_t(x,0)=0$ hold as required.
+
+### Common mistake
+
+Reading the formula as "the initial shape translates". Two copies travel in opposite directions and their sum is what you see; a pulse that starts at one place splits into two halves moving apart, neither being the original pulse.

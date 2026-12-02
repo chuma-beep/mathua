@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Multiplication is repeated addition of equal groups, and the array picture shows why the order does not change the product. This section builds that meaning from rows and columns, so the times table is understood rather than recited.
+
 ## 1.4 Multiply Whole Numbers
 
 ### Learning Objectives
@@ -773,3 +775,7 @@ Zoila bought a rectangular rug. The rug is 8 feet long by 5 feet wide. What is t
 ### Try It 1.110
 
 Rene’s driveway is a rectangle 45 feet long by 20 feet wide. What is the area of the driveway?
+
+### Common mistake: confusing multiplication with addition
+
+Three times four is twelve, not seven. Reading the sign as "and" turns a product into a sum, and the error grows quickly: five times six is thirty, not eleven. Say the meaning as equal groups before computing.

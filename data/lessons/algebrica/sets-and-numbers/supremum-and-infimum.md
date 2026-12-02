@@ -50,3 +50,7 @@ The same idea gives a sequential characterisation, which is how suprema are comp
 A function can be read the same way. Let \(f(x) = x/(1+x)\) on \((0,\infty)\). It is increasing, because \(f'(x) = 1/(1+x)^2 > 0\), and \(f(x) < 1\) for every \(x > 0\), while \(f(x) \to 1\) as \(x \to \infty\). So the range \(f((0,\infty)) = (0,1)\) has supremum \(1\), not attained, and infimum \(0\), also not attained. The sequence \(x_n = n\) gives \(f(x_n) \to 1\), which is the sequential characterisation applied to the range.
 
 Infima are the mirror image: reverse every inequality and replace "least upper" by "greatest lower". Thus \(\inf\{\, 1/n : n \ge 1 \,\} = 0\), and the dual \(\varepsilon\)-condition reads: for every \(\varepsilon > 0\) there is \(a \in A\) with \(a < i + \varepsilon\).
+
+### Counterexample
+
+In $\mathbb{Q}$ the completeness axiom fails, and the failure is exactly the missing supremum. Let $S = \{q \in \mathbb{Q} : q \ge 0,\ q^2 < 2\}$. It is nonempty and has rational upper bounds, for instance $2$, since $2^2 = 4 > 2$. If a least rational upper bound $s$ existed, then $s^2 = 2$ by the usual argument: $s^2 < 2$ would make $s + \varepsilon$ still in $S$ for small rational $\varepsilon$, and $s^2 > 2$ would make some smaller rational an upper bound. No rational squares to $2$, so the least upper bound does not exist in $\mathbb{Q}$, although it does in $\mathbb{R}$, where it is $\sqrt2$. The same set shows that a bounded set need not have a rational supremum and that completeness is a property of the field, not of the set.

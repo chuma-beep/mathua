@@ -85,3 +85,15 @@ The same reasoning applies to rotation about any line parallel to a coordinate a
 \[\int_a^b \pi\big(f(x) - c\big)^2 \ dx\]
 
 The structure of the formula remains essentially the same as in \((3)\) and \((4),\) but the radius is measured from the actual axis of rotation.
+
+## Derivation
+
+Rotate the graph of $y=f(x)$ about the $x$-axis and slice the solid perpendicular to the axis. A slice at $x$ of thickness $\Delta x$ is approximately a disk of radius $f(x)$, so its volume is
+
+$$\Delta V\approx\pi f(x)^2\,\Delta x.$$
+
+Summing over a partition and letting the mesh shrink gives
+
+$$V=\pi\int_a^b f(x)^2\,dx.$$
+
+The approximation is controlled because the slice differs from a true disk by a rim whose volume is of order $\Delta x^2$; the sum of these errors tends to zero. The formula requires that the region touches the axis, so that each slice is a full disk. When the region is separated from the axis by a gap, the slice is a washer and the volume is the difference of the outer and inner disks. When the rotation is about a line $y=k$, the radius is $|f(x)-k|$ and the square removes the sign.

@@ -23,3 +23,32 @@ The same number comes from counting what to exclude. From \(n!\) permutations, s
 \[!n = n!\sum_{k=0}^{n} \frac{(-1)^k}{k!}.\]
 
 The two descriptions agree, and the sum shows something the recurrence hides: for \(n \ge 1\) the value of \(!n\) is the nearest whole number to \(n!/e\). That is why the ratio \(!n/n!\) tends to \(1/e \approx 0.3679\) as \(n\) grows.
+
+## Theorem (derangement formula)
+
+The number of permutations of $n$ objects with no fixed point is
+$$D_n=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}.$$
+
+## Proof
+
+Let $A_i$ be the set of permutations fixing $i$. By inclusion–exclusion over the $n$ sets $A_i$,
+$$D_n=\sum_{j=0}^{n}(-1)^j\binom{n}{j}(n-j)!=n!\sum_{j=0}^{n}\frac{(-1)^j}{j!},$$
+because choosing $j$ indices to fix leaves $(n-j)!$ permutations of the rest, and there are $\binom{n}{j}$ ways to choose them.
+
+## Worked example
+
+Count the derangements of four objects.
+
+**Step 1.** Write the alternating sum $\frac{1}{0!}-\frac{1}{1!}+\frac{1}{2!}-\frac{1}{3!}+\frac{1}{4!}$.
+
+**Step 2.** Evaluate: $1-1+\frac12-\frac16+\frac{1}{24}=\frac{9}{24}$.
+
+**Step 3.** Multiply by $4!=24$: $24\cdot\frac{9}{24}=9$.
+
+**Answer.** $D_4=9$ derangements.
+
+**Check.** Of the 24 permutations of four objects, 9 have no fixed point, 8 fix exactly one, 6 fix exactly two, 0 fix exactly three, and 1 fixes all four: $9+8+6+0+1=24$.
+
+### Common mistake
+
+Rounding $n!/e$ down instead of taking the nearest integer. For $n=4$, $24/e\approx8.83$; the true count is 9, and $D_4=9$ is the nearest integer, whereas truncation gives 8.

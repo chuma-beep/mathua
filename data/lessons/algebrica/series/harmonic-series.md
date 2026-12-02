@@ -115,3 +115,21 @@ with \( \alpha = \frac{1}{2} \). This is known as a logarithmically modified har
 Since \( \alpha = \frac{1}{2} < 1 \), the series diverges.
 
 We conclude that the series diverges by comparison with a divergent harmonic series modified by a logarithmic term.
+
+## Derivation
+
+Group the terms of the harmonic series into blocks whose lengths double:
+
+$$H_{2^n}=1+\frac12+\left(\frac13+\frac14\right)+\left(\frac15+\dots+\frac18\right)+\dots+\left(\frac1{2^{n-1}+1}+\dots+\frac1{2^n}\right).$$
+
+Each block from $\frac1{2^{k-1}+1}$ to $\frac1{2^k}$ contains $2^{k-1}$ terms, each at least $1/2^k$, so its sum is at least $1/2$. Therefore
+
+$$H_{2^n}\ge1+\frac n2,$$
+
+which tends to infinity, and the series diverges. The same grouping shows the divergence is logarithmic: the partial sums grow like $\ln n$.
+
+For the sharper comparison, the decreasing function $1/x$ satisfies
+
+$$\int_k^{k+1}\frac{dx}{x}\le\frac1k\le\int_{k-1}^k\frac{dx}{x}.$$
+
+Summing from $k=1$ to $n$ gives $\ln(n+1)\le H_n\le1+\ln n$, which pins the growth between two logarithms and gives $H_n-\ln n\to\gamma\approx0.5772$, the Euler constant.

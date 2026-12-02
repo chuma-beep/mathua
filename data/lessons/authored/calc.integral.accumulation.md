@@ -25,3 +25,31 @@ To find \(x\) with \(F(x)=V\), first compute the antiderivative, then solve the 
 Check that the solution lies in the domain of the integrand and beyond the starting point.
 
 A second solution may lie on the other side of the starting point, where the accumulated change is negative.
+
+## Theorem (The accumulation function)
+
+Let \(f\) be continuous on an interval containing \(a\) and define \(A(x)=\int_a^x f(t)\,dt\). Then \(A\) is differentiable and \(A'(x)=f(x)\).
+
+## Proof
+
+For \(h \neq 0\),
+\[
+\frac{A(x+h)-A(x)}{h} = \frac{1}{h}\int_x^{x+h} f(t)\,dt.
+\]
+By the mean value theorem for integrals this equals \(f(c_h)\) for some \(c_h\) between \(x\) and \(x+h\). As \(h \to 0\), \(c_h \to x\), and continuity of \(f\) gives \(f(c_h) \to f(x)\).
+
+## Worked example
+
+Let \(f(t)=t^2\) and \(a=0\). Then
+\[
+A(x)=\int_0^x t^2\,dt = \frac{x^3}{3}, \qquad A'(x)=x^2.
+\]
+At \(x=2\) the accumulation grows at rate \(4\) per unit of \(x\).
+
+**Answer.** \(A(x)=x^3/3\) and \(A'(2)=4\).
+
+**Check.** Differentiating \(x^3/3\) returns \(x^2\), and \(A(2)=8/3\).
+
+### Common mistake
+
+The lower limit \(a\) shifts \(A\) by a constant and does not change \(A'\). A common error is to differentiate the upper limit only and forget that the integrand is evaluated there: the derivative is \(f(x)\), not \(f'(x)\).

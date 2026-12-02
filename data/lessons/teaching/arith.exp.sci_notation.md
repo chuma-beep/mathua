@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Scientific notation writes a number as a value between one and ten multiplied by a power of ten, which keeps very large and very small quantities readable. The exponent records how far the decimal point moved. This section converts in both directions and compares numbers written this way.
+
 # Scientific Notation
 
 Scientific notation writes very large or very small numbers as a product of a number between 1 and 10 and a power of 10. This lesson covers converting in both directions; multiplying and dividing in scientific notation lives under Operations with scientific notation.
@@ -260,3 +262,7 @@ Convert to decimal form: $1.2\  \times \ 10^{-4}.$
 ### Try It 10.154
 
 Convert to decimal form: $7.5\  \times \ 10^{-2}.$
+
+### Common mistake: counting digits instead of places moved
+
+The exponent is the number of places the decimal point moves, not the count of digits in the number. In scientific notation the value before the power of ten must be at least one and less than ten, which is the check that catches a misplaced exponent.

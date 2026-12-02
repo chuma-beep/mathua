@@ -50,3 +50,29 @@ All four statements are consequences of the division algorithm and were proved a
 One caution: the minimal polynomial depends on the base field. The element \(\sqrt{2}\) has minimal polynomial \(x^2 - 2\) over \(\mathbb{Q}\), but over \(\mathbb{Q}(\sqrt{2})\) it already lies in the field and its minimal polynomial is \(x - \sqrt{2}\), of degree 1. A degree computed over one field says nothing about a larger one, which is why the definition always names the base.
 
 For a transcendental element the dictionary collapses: there is no minimal polynomial, the powers \(1, \alpha, \alpha^2, \ldots\) are independent over \(F\), and \(F(\alpha)\) is isomorphic to the rational function field \(F(x)\). The algebraic case is the one where a single polynomial captures the whole extension, and that is the case the rest of the subject builds on.
+
+## Theorem (Algebraic elements form a field)
+
+Let $K \subseteq L$ be a field extension. The set of elements of $L$ algebraic over $K$ is a subfield of $L$, and $[K(\alpha):K]$ is finite exactly when $\alpha$ is algebraic over $K$.
+
+## Proof
+
+If $\alpha, \beta$ are algebraic, then $K(\alpha,\beta)$ is a finite extension of $K$ because each is contained in a finite extension and the tower $K \subseteq K(\alpha) \subseteq K(\alpha,\beta)$ has finite degrees. Every element of a finite extension is algebraic, so $\alpha \pm \beta$, $\alpha\beta$ and $\alpha/\beta$ for $\beta \ne 0$ are algebraic, and they lie in $K(\alpha,\beta) \subseteq$ the algebraic elements. If $\alpha$ is algebraic with minimal polynomial of degree $n$, then $1, \alpha, \ldots, \alpha^{n-1}$ span $K(\alpha)$; conversely finiteness forces a linear dependence among the powers, giving a polynomial relation.
+
+## Worked example
+
+Show $\sqrt2 + \sqrt3$ is algebraic over $\mathbb{Q}$ and find its minimal polynomial.
+
+**Step 1.** $(\sqrt2 + \sqrt3)^2 = 5 + 2\sqrt6$.
+
+**Step 2.** Then $x^2 - 5 = 2\sqrt6$, so $(x^2 - 5)^2 = 24$.
+
+**Step 3.** Expanding gives $x^4 - 10x^2 + 1 = 0$.
+
+**Answer.** The minimal polynomial is $x^4 - 10x^2 + 1$, of degree $4 = [\mathbb{Q}(\sqrt2,\sqrt3):\mathbb{Q}]$.
+
+**Check.** The polynomial is irreducible since the extension has degree $4$ and the element generates it, matching the degree exactly.
+
+### Counterexample
+
+The algebraic elements need not be a field in a non-commutative setting, and the proof uses commutativity implicitly. More sharply, a transcendental element generates a purely transcendental extension of infinite degree: $\pi$ has no polynomial over $\mathbb{Q}$ vanishing at it, so $\mathbb{Q}(\pi) \cong \mathbb{Q}(x)$ and is infinite-dimensional. Not every element of an extension is algebraic, and the transcendental case is genuinely different.

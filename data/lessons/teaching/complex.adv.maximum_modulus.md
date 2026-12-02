@@ -24,3 +24,33 @@ The principle also gives uniqueness for boundary value problems. If two analytic
 
 Numerically, the principle warns against searching for a maximum modulus in the interior. Evaluate on the boundary, or use the structure of the function to identify candidate boundary points. For a disc, parametrize the boundary circle and reduce the problem to a trigonometric optimization, which is often simpler than a two-variable search.
 
+## Theorem (Maximum modulus)
+
+Let $f$ be analytic on a domain containing the closed disc $\overline{D(a,r)}$. Then
+$$\max_{|z-a|\le r}|f(z)| = \max_{|z-a| = r}|f(z)|.$$
+If equality holds at an interior point, $f$ is constant on the domain.
+
+## Proof
+
+Suppose $|f|$ attains a maximum $M$ at an interior point $z_0$. For small $\rho$ the mean value property gives
+$$f(z_0) = \frac{1}{2\pi}\int_0^{2\pi} f(z_0+\rho e^{i\theta})\,d\theta .$$
+If every value on that circle had modulus $< M$, the integral's modulus would be strictly less than $M$, contradicting $|f(z_0)| = M$. So on every small circle around $z_0$ there is a point where $|f| = M$. Those points accumulate at $z_0$, so by continuity $|f| \equiv M$ on a neighbourhood, and an open set where $|f|$ is constant forces $f$ constant by the open mapping theorem. Hence no interior maximum unless $f$ is constant, and the maximum over the closed disc is attained on the boundary, which is compact.
+
+## Worked example
+
+**Step 1.** Take $f(z) = z^2 - 2z$ on the unit disc and compute $|f|$ on the boundary. With $z = e^{i\theta}$,
+$$|f(e^{i\theta})| = |e^{i\theta}|\,|e^{i\theta} - 2| = \sqrt{5 - 4\cos\theta}.$$
+
+**Step 2.** This is largest when $\cos\theta = -1$, giving $\sqrt{9} = 3$ at $z = -1$, and smallest at $\theta = 0$, giving $1$ at $z = 1$.
+
+**Step 3.** Check an interior point: $f(1/2) = 1/4 - 1 = -3/4$, so $|f| = 0.75 < 3$.
+
+**Step 4.** Note $f(1) = -1$ has $|f| = 1$, which equals the boundary minimum but is interior; the theorem constrains the maximum, not the minimum. In fact $f$ has a zero at $z = 0$, so the minimum modulus inside is $0$.
+
+**Answer.** $\max_{|z|\le 1}|f| = 3$, attained only at $z = -1$; $\min_{|z|\le1}|f| = 0$, attained at $z=0$.
+
+**Check.** The zeros of $f$ are $z=0$ and $z=2$; only $z=0$ lies in the disc, and a zero is the interior minimum, consistent with the boundary maximum being strictly larger.
+
+### Common mistake
+
+Reporting the maximum of $|f|$ at the critical point of $f$ itself. The maximum of the modulus is a boundary phenomenon; $f'(z) = 2z-2$ vanishes at $z=1$, where $|f| = 1$ is the boundary minimum.

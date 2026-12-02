@@ -15,3 +15,9 @@ Compute \(\frac{3}{8} - \frac{5}{8}\). The numerators differ by 2 and the larger
 Add the difference back to the subtrahend: \(-\frac{1}{4} + \frac{5}{8} = -\frac{2}{8} + \frac{5}{8} = \frac{3}{8}\), which is the minuend. For the second case, \(-\frac{5}{12} + \frac{9}{12} = \frac{4}{12} = \frac{1}{3}\). A negative result always sits left of zero, so a number line check confirms the sign.
 
 The sign belongs to the fraction as a whole, not to the numerator alone.
+
+### Common mistake
+
+A difference can be negative. For \(\frac{1}{4}-\frac{3}{4}=-\frac{1}{2}\) the sign
+belongs to the result, not to one term, and no borrowing across zero is needed. Rewriting the
+answer as \(\frac{1}{2}\) silently reverses the order of subtraction.

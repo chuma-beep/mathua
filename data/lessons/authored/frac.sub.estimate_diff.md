@@ -15,3 +15,10 @@ Estimate \(\frac{7}{8} - \frac{5}{12}\). The first fraction rounds to 1 and the 
 Bracket the answer. Replacing the subtrahend by \(\frac{1}{2}\) gives the lower bound \(\frac{7}{8} - \frac{1}{2} = \frac{3}{8}\) and replacing it by \(\frac{1}{3}\) gives an upper bound near \(\frac{13}{24}\). The exact value \(\frac{11}{24}\) lies between \(\frac{9}{24}\) and \(\frac{13}{24}\), so the estimate is credible.
 
 A difference estimate is useful when it comes with a bracket.
+
+### Common mistake
+
+An estimate is not the difference. Round to convenient benchmarks, subtract
+them, and report the result as approximate: \(\frac{5}{6}-\frac{2}{5}\) is near \(1-\frac{1}{2}
+=\frac{1}{2}\), while the exact difference is \(\frac{13}{30}\approx 0.433\). Writing \(1/2\) as the
+answer drops the rounding error the estimate was meant to expose.

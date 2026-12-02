@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Division is the inverse of multiplication, which is why a division fact and a multiplication fact can check each other. Understanding that link turns division from a separate set of rules into the same table read backwards, and it is what makes later work with fractions and algebra possible.
+
 ## 1.5 Divide Whole Numbers
 
 ### Learning Objectives
@@ -952,3 +954,7 @@ Marcus is setting out animal crackers for snacks at the preschool. He wants to p
 ### Try It 1.136
 
 Andrea is making bows for the girls in her dance class to wear at the recital. Each bow takes 4 feet of ribbon, and 36 feet of ribbon are on one spool. How many bows can Andrea make from one spool of ribbon?
+
+### Common mistake: assuming division always makes a number smaller
+
+Dividing by a number greater than one does shrink the total, but dividing by one leaves it unchanged and dividing by a fraction larger. Treating division as "make it smaller" produces nonsense in algebra. Ask how many groups fit, not whether the result looks small.

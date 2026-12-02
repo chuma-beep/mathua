@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Subtracting decimals requires the same column alignment as addition, with the points in one vertical line. Borrowing works exactly as with whole numbers, crossing the decimal point when necessary without special treatment.
+
 ## 5.2 Decimal Operations
 
 ### Learning Objectives
@@ -700,3 +702,21 @@ Lydia bought movie tickets for the family. She bought two adult tickets for $\te
 ### Links To Literacy
 
 The *Links to Literacy* activity "Alexander Who Used to be Rich Last Sunday" will provide you with another view of the topics covered in this section.
+
+## Worked example
+
+Subtract 3.6 − 0.875.
+
+**Step 1.** Pad and align: 3.600 and 0.875.
+
+**Step 2.** Subtract from the right: 0−5 requires borrowing, giving 5 with a borrow.
+
+**Step 3.** Continue: 9−7=2, 5−8 requires borrowing to give 7, then 2−0=2.
+
+**Answer.** 2.725.
+
+**Check.** 2.725 + 0.875 = 3.600, recovering the larger number.
+
+### Common mistake
+
+Borrowing continues across the decimal point, so the point is not a barrier. In 3.6 − 0.875, borrowing one tenth from the 6 and continuing to the hundredths is valid; treating the fractional part as a separate subtraction gives 3.6 − 0.8 = 2.8 and 0.000 − 0.075, which has the wrong sign. Keep the single place-value chain.

@@ -129,3 +129,15 @@ Substituting \( x = 1 \) into one of the original equations, we find:
 So, the two lines intersect at the point:
 
 \((x=1, y=3)\)
+
+## Theorem (Equations of lines)
+
+A line has equation y = mx + b in slope-intercept form, or Ax + By = C in general form, with vertical lines x = k having undefined slope.
+
+## Derivation
+
+Solving y = mx + b for the intercept gives b as the y-value at x = 0. Two points determine m and then b, so one line passes through them and no other.
+
+## Worked example
+
+Find the equation of the line through (2,3) with slope −1. **Step 1.** y = −x + b. **Step 2.** Substitute: 3 = −2 + b, so b = 5. **Step 3.** y = −x + 5. **Answer.** y = −x + 5. **Check.** At x = 2, y = 3, and at x = 0, y = 5.

@@ -47,3 +47,42 @@ Hence, the quadratic mean temperature is approximately:
 \[M_2 = 2.56 \text{ °C} \]
 
 ##### This result shows that, even though the temperature fluctuates above and below zero, the quadratic mean captures the overall intensity of these variations.
+
+## Worked example
+
+The deviations of a signal from zero are \(-3\) and \(4\). Compare the root mean square with the arithmetic mean and with the standard deviation of the two values.
+
+1. The arithmetic mean is
+\[
+\frac{-3+4}{2}=0.5.
+\]
+2. The mean of the squares is
+\[
+\frac{9+16}{2}=12.5,
+\]
+so the root mean square is
+\[
+\sqrt{12.5}\approx 3.54.
+\]
+3. The variance is the mean of the squared deviations from \(0.5\):
+\[
+\frac{(-3.5)^2+(3.5)^2}{2}=12.25,
+\]
+whose square root is \(3.5\). The identity \(3.54^2=12.5=12.25+0.25\) checks out.
+
+## Derivation
+
+Let \(x_1,\dots,x_n\) have mean \(\bar{x}\). Expanding each square around the mean,
+\[
+\frac{1}{n}\sum x_i^2=\frac{1}{n}\sum\bigl((x_i-\bar{x})+\bar{x}\bigr)^2
+=\frac{1}{n}\sum (x_i-\bar{x})^2+2\bar{x}\cdot\frac{1}{n}\sum(x_i-\bar{x})+\bar{x}^2.
+\]
+The cross term vanishes because the deviations sum to zero, so
+\[
+\mathrm{RMS}^2=\sigma^2+\bar{x}^2.
+\]
+The root mean square therefore combines two sources of size, the spread around the mean and the displacement of the mean from zero. When the mean is zero the two coincide.
+
+### Common mistake
+
+Squaring removes the sign, so positive and negative values cannot cancel. Reporting the arithmetic mean of signed deviations as an average magnitude understates the size whenever the values straddle zero, as the example shows: the mean is \(0.5\) while the typical magnitude is \(3.5\).

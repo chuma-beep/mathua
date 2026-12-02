@@ -547,5 +547,28 @@ so \(k = 6 + 13j\text{.}\) Now go back and figure out \(x\text{:}\)
 
 Of course you could do this switching back and forth between congruences and Diophantine equations as many times as you like. If you _only_ used this technique, you would essentially replicate the Euclidean algorithm, a more standard way to solve Diophantine equations.
 
+## Theorem (local-global for conics, and its failure for cubics)
 
+**Hasse–Minkowski.** A quadratic form over $\mathbb Q$ represents zero non-trivially if and only if it does so over $\mathbb R$ and over $\mathbb Q_p$ for every prime $p$.
 
+**Failure in degree three.** The Hasse principle fails for cubic forms: the equation
+$$3x^3+4y^3+5z^3=0$$
+has a nontrivial solution over $\mathbb R$ and over every $\mathbb Q_p$, yet no nontrivial rational solution.
+
+## Worked example
+
+Two classical computations.
+
+**Step 1 (descent on a conic).** For $x^2-2y^2=1$ the point $(3,2)$ gives $9-8=1$. Parametrise by lines through $(1,0)$: $y=t(x-1)$ substituted into $x^2-2y^2=1$ gives
+$$x=\frac{1+2t^2}{1-2t^2},\qquad y=\frac{2t}{1-2t^2},$$
+so $t=1$ returns $(x,y)=(-3,-2)$ and $t=\tfrac12$ returns $\left(\tfrac{3}{?}\right)$ after simplification, generating infinitely many solutions.
+
+**Step 2 (modular obstruction).** For $x^2+y^2=3z^2$ with $z\ne0$, reduce mod 4: squares are $0$ or $1$, so $x^2+y^2\in\{0,1,2\}$ while $3z^2\in\{0,3\}$. The only compatible value is $0$, forcing $x,y,z$ all even; dividing by 2 gives a smaller solution, contradicting minimality.
+
+**Answer.** $x^2-2y^2=1$ has infinitely many rational points via the parametrisation, while $x^2+y^2=3z^2$ has none with $z\ne0$.
+
+**Check.** For $t=1$ the formula gives $\left(-3,-2\right)$, and $9-2\cdot4=1$; for the obstruction, $x=y=z=0$ is the only mod-4 solution class, matching the descent.
+
+### Common mistake
+
+Assuming the Hasse principle for every Diophantine equation. It is a theorem for quadratic forms and false already for cubics, so a local-global argument proves nothing unless the degree or the geometry is known.

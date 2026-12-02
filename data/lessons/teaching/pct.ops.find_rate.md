@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Finding what percentage one number is of another divides the part by the base and converts to a percentage. The base is the number after the word of, which is what distinguishes this from finding a part.
+
 ## 6.2 Solve General Applications of Percent
 
 ### Learning Objectives
@@ -360,3 +362,21 @@ The population of one city was about 672,000 in 2010. The population of the city
 ### Try It 6.48
 
 Last year Sheila's salary was $\text{\$42,000}.$ Because of furlough days, this year her salary was $\text{\$37,800}.$ Find the percent decrease. (Round to the nearest tenth of a percent.)
+
+## Worked example
+
+What percentage of 250 is 40?
+
+**Step 1.** The base is 250 and the part is 40.
+
+**Step 2.** The ratio is 40/250 = 0.16.
+
+**Step 3.** Convert: 16%.
+
+**Answer.** 40 is 16% of 250.
+
+**Check.** 0.16 × 250 = 40, recovering the part.
+
+### Common mistake
+
+Dividing the wrong way gives the reciprocal rate. Computing 250/40 = 6.25 and reporting 625% answers "250 is what percentage of 40", not the question asked. The part goes on top and the base underneath, and identifying the base is the step that decides the answer.

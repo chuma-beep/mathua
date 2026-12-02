@@ -24,3 +24,28 @@ The logarithm illustrates the phenomenon. Continuing the principal logarithm aro
 
 Uniqueness also underlies the standard method of proving identities. To show two analytic expressions are equal, prove they agree on a set with an accumulation point, such as an interval of real numbers. Polynomial identities, trigonometric identities and series identities can all be established this way.
 
+## Theorem (identity theorem)
+
+Let $f$ be analytic on a domain $U$. If the zero set of $f$ has an accumulation point in $U$, then $f\equiv0$ on $U$.
+
+## Proof
+
+Let $Z$ be the zero set. It is closed in $U$ by continuity. Take $z_0\in Z$ and expand $f$ in a power series about $z_0$. If not all coefficients vanish, let $a_m$ be the first non-zero one; then $f(z)=(z-z_0)^m g(z)$ with $g(z_0)=a_m\ne0$, and by continuity $g\ne0$ on a small disc, so $z_0$ is an isolated zero. Since $z_0$ is an accumulation point of zeros, that is impossible; hence every coefficient vanishes and $f=0$ on a disc around $z_0$. The set where all derivatives vanish is open by the same argument and closed by continuity, so it is all of the connected set $U$.
+
+## Worked example
+
+Find every entire $f$ with $f(1/n)=1/n^2$ for all $n\ge1$.
+
+**Step 1.** The function $g(z)=z^2$ is entire and satisfies $g(1/n)=1/n^2$.
+
+**Step 2.** The difference $h=f-g$ is entire and vanishes at $1/n$ for every $n$.
+
+**Step 3.** The points $1/n$ accumulate at $0\in\mathbb{C}$, which lies in the domain of $h$, so the identity theorem gives $h\equiv0$.
+
+**Answer.** $f(z)=z^2$ is the only entire solution.
+
+**Check.** Any other candidate, say $f(z)=z^2+z\sin(\pi/z)$ (not entire at $0$), fails to be entire; and $f(z)=z^2$ satisfies every prescribed value exactly.
+
+### Common mistake
+
+The accumulation point must lie inside the domain. On the punctured plane $\mathbb{C}\setminus\{0\}$ the function $f(z)=\sin(\pi/z)$ is analytic and vanishes at $z=1/n$, whose only accumulation point is $0$, which is not in the domain; so $f$ is not identically zero and the theorem is not violated. Forgetting the domain condition turns a correct theorem into a false one.

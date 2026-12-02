@@ -26,3 +26,29 @@ is \(s = \pi r \theta / 180\), where the fraction \(\pi/180\) is exactly the con
 to radians.
 
 So the formula does not change; the unit does. Working in radians keeps the conversion factor at 1 and leaves \(s = r\theta\) free to be read off directly.
+
+## Theorem (Arc length in radians and degrees)
+
+For a circle of radius $r$ and central angle $\theta$ in radians, the arc length is $s = r\theta$. In degrees the formula is $s = \frac{\pi r\theta}{180}$.
+
+## Proof
+
+The full circumference $2\pi r$ corresponds to angle $2\pi$, so proportionality gives $s = 2\pi r\cdot\frac{\theta}{2\pi} = r\theta$. The degree form follows by substituting $\theta_{\mathrm{rad}} = \pi\theta_{\mathrm{deg}}/180$.
+
+## Worked example
+
+Find the arc length on a circle of radius $7$ cm subtended by $72^\circ$.
+
+**Step 1.** Convert: $72^\circ = 72\pi/180 = 2\pi/5$ radians.
+
+**Step 2.** $s = 7\cdot2\pi/5 = 14\pi/5$ cm.
+
+**Step 3.** Numerically about $8.80$ cm.
+
+**Answer.** The arc length is $14\pi/5 \approx 8.80$ cm.
+
+**Check.** The arc is one fifth of the circle, and $2\pi\cdot7/5 = 14\pi/5$, matching the proportion.
+
+### Counterexample
+
+Using the chord length formula instead of the arc formula understates the distance. For a central angle of $\pi/2$ on a unit circle the arc is $\pi/2 \approx 1.571$ while the chord is $\sqrt2 \approx 1.414$. The two agree only in the limit of small angles, and confusing them corrupts any measurement along a curve.

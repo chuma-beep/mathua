@@ -278,3 +278,37 @@ Matrix multiplication satisfies the following properties, for matrices of compat
 
 
 To every square matrix of order \( n \) one associates a real number called the determinant of the matrix, denoted \( \\det(A) \). The determinant encodes fundamental information about the matrix, including whether it is invertible, as discussed in the entry on the inverse matrix.
+
+## Theorem (matrices are linear maps)
+
+An $m\times n$ matrix $A$ defines a map $T_A:\mathbb R^n\to\mathbb R^m$ by $x\mapsto Ax$, and $T_A$ is linear; conversely every linear map between these spaces arises from a unique matrix, its columns being the images of the standard basis.
+
+## Proof
+
+Linearity follows from distributivity of matrix–vector multiplication: $A(x+y)=Ax+Ay$ and $A(cx)=cAx$. For the converse, let $T$ be linear and let $a_j=T(e_j)$; then for $x=\sum x_je_j$, linearity gives $T(x)=\sum x_jT(e_j)=Ax$ with $A=[a_1\,\cdots\,a_n]$. Uniqueness holds because $T(e_j)$ determines column $j$.
+
+## Worked example
+
+Let $A=\begin{pmatrix}2&-1\\0&3\end{pmatrix}$ and $x=(4,1)$.
+
+**Step 1.** First coordinate: $2(4)+(-1)(1)=7$.
+
+**Step 2.** Second coordinate: $0(4)+3(1)=3$.
+
+**Step 3.** Linearity check with $y=(1,1)$: $Ay=(1,3)$, and $A(x+y)=A(5,2)=(8,6)=(7,3)+(1,3)$.
+
+**Answer.** $Ax=(7,3)$.
+
+**Check.** The columns $(2,0)$ and $(-1,3)$ give $4(2,0)+1(-1,3)=(7,3)$, the same result.
+
+### Common mistake
+
+Multiplying entrywise. The product of matrices is not the array of entrywise products; that object is the Hadamard product and is a different operation.
+
+## Theorem (associativity and non-commutativity)
+
+Matrix multiplication is associative, $(AB)C=A(BC)$, and distributive, but it is not commutative in general.
+
+## Theorem (matrix addition is componentwise)
+
+For $A,B$ of the same shape, $(A+B)_{ij}=a_{ij}+b_{ij}$, and this operation makes the set of $m\times n$ matrices a vector space of dimension $mn$.

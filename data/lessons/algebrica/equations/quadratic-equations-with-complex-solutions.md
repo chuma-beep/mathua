@@ -81,3 +81,25 @@ Since \(\Delta < 0\), the equation admits no real solutions. Writing \(\sqrt{-44
 The solution is:
 
 \[x_1 = \frac{1 + \sqrt{11}\, i}{3} \qquad x_2 = \frac{1 - \sqrt{11}\, i}{3}\]
+
+## Theorem (complex roots of real quadratics are conjugates)
+
+When $\Delta<0$ the roots are $\tfrac{-b}{2a}\pm i\tfrac{\sqrt{|\Delta|}}{2a}$, a conjugate pair, and the quadratic factors as $a\left(x-r\right)\left(x-\bar r\right)$ with $r\bar r=c/a$.
+
+## Proof
+
+The formula gives $\sqrt{\Delta}=i\sqrt{|\Delta|}$ for negative $\Delta$, so the two roots differ only in the sign of the imaginary part. The product $r\bar r=\left(\tfrac{-b}{2a}\right)^2+\left(\tfrac{\sqrt{|\Delta|}}{2a}\right)^2=\tfrac{b^2+|\Delta|}{4a^2}=\tfrac{4ac}{4a^2}=\tfrac ca$.
+
+## Worked example
+
+**Step 1.** $x^2+2x+5$: $\Delta=4-20=-16$.
+**Step 2.** Roots $\tfrac{-2\pm4i}{2}=-1\pm2i$.
+**Step 3.** The vertex is at $(-1,4)$ above the axis.
+
+**Answer.** roots $-1+2i$ and $-1-2i$.
+
+**Check.** Sum $-2=-b/a$ and product $5=c/a$, as Vieta requires even for complex roots.
+
+### Common mistake
+
+writing the conjugate pair as $-1\pm 4i$, forgetting to divide the imaginary part by $2a$.

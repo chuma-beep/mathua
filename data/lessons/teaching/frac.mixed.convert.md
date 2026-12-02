@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Conversion turns a mixed number into a single fraction and back again. Multiply the whole part by the denominator, add the numerator, and place the total over the same denominator; the reverse direction uses division with a remainder.
+
 ## 4.3 Multiply and Divide Mixed Numbers and Complex Fractions
 
 ### Learning Objectives
@@ -420,3 +422,7 @@ Simplify: $\frac{8(-2) + 4(-3)}{-5(2) + 3}.$
 ### Try It 4.102
 
 Simplify: $\frac{7(-1) + 9(-3)}{-5(3)-2}.$
+
+### Common mistake
+
+Multiply before adding: \(3\frac{2}{5} = \frac{3 \cdot 5 + 2}{5} = \frac{17}{5}\), not \(\frac{6}{5}\) from multiplying the whole by the numerator. Forgetting the fraction part entirely gives \(\frac{15}{5}\), which is only 3.

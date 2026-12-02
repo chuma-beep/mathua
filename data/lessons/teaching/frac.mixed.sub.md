@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Subtracting mixed numbers combines two operations and one repair. Subtract the whole parts and the fraction parts separately, and when the upper fraction is too small, borrow one whole and rewrite it as a fraction with the same denominator.
+
 ## 4.6 Add and Subtract Mixed Numbers
 
 ### Learning Objectives
@@ -544,3 +546,7 @@ Subtract: $1\frac{3}{4} - 6\frac{7}{8}.$
 ### Try It 4.188
 
 Subtract: $10\frac{3}{7} - 22\frac{4}{9}.$
+
+### Common mistake
+
+\(5\frac{1}{4} - 2\frac{3}{4} = 4\frac{5}{4} - 2\frac{3}{4} = 2\frac{1}{2}\), not \(3\frac{1}{2}\). Subtracting the whole numbers without borrowing ignores that \(\frac{1}{4}\) is smaller than \(\frac{3}{4}\), so one whole must first become \(\frac{4}{4}\).

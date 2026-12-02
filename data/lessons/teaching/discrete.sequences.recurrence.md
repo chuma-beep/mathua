@@ -170,5 +170,28 @@ Although we will not consider examples more complicated than these, this charact
 
 However, the characteristic root technique is only useful for solving recurrence relations in a particular form: \(a_n\) is given as a linear combination of some number of previous terms. These recurrence relations are called linear homogeneous recurrence relations with constant coefficients. The “homogeneous” refers to the fact that there is no additional term in the recurrence relation other than a multiple of \(a_j\) terms. For example, \(a_n = 2a_{n-1} + 1\) is _non-homogeneous_ because of the additional constant 1. There are general methods of solving such things, but we will not consider them here, other than through the use of telescoping or iteration described above.
 
+## Theorem (unrolling a first-order recurrence)
 
+If $T(n) = T(n-1) + f(n)$ for $n \ge 1$ and $T(0) = c$, then $T(n) = c + \sum_{k=1}^n f(k)$.
 
+## Proof
+
+Iterate the recurrence: $T(n) = T(n-1) + f(n) = T(n-2) + f(n-1) + f(n) = \cdots = T(0) + f(1) + \cdots + f(n)$. Formally this is induction on $n$: the case $n = 0$ is the initial condition, and if the formula holds at $n-1$ then adding $f(n)$ gives it at $n$. The unrolled sum is a closed form whenever $f$ has one, which is the usual next step.
+
+## Worked example
+
+Solve $T(n) = T(n-1) + n$ with $T(1) = 1$.
+
+**Step 1.** Unroll: $T(n) = T(1) + 2 + 3 + \cdots + n$.
+
+**Step 2.** Add the missing $1$: $T(n) = 1 + 2 + \cdots + n$.
+
+**Step 3.** Use the arithmetic sum: $T(n) = \frac{n(n+1)}{2}$.
+
+**Answer.** $T(n) = \frac{n(n+1)}{2}$.
+
+**Check.** $T(4) = 10$ by the formula, and unrolling gives $1 + 2 + 3 + 4 = 10$.
+
+### Common mistake
+
+Unrolling to the base case but keeping the wrong endpoint, for example writing $T(n) = T(1) + (n-1)n$ for this recurrence. The added terms run from $2$ to $n$, not as a single product; the check at $n = 4$ exposes it immediately.

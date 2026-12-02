@@ -28,3 +28,17 @@ Locate the pole and the two zero families:
 3. The remaining zeros are conjectured onto the line \(\Re(s) = 1/2\): the Riemann hypothesis.
 
 So one pole, predictable trivial zeros, and one famous open line: the anatomy of \(\zeta\) in three facts.
+
+## Theorem (absolute convergence of the zeta series)
+
+For $\Re s=\sigma>1$ the series $\zeta(s)=\sum_{n\ge1}n^{-s}$ converges absolutely, and it diverges at $s=1$.
+
+## Proof
+
+Since $|n^{-s}|=n^{-\sigma}$ and $t\mapsto t^{-\sigma}$ decreases, the comparison
+$$\sum_{n\le N}n^{-\sigma}\le 1+\int_1^{N}t^{-\sigma}\,dt=1+\frac{N^{1-\sigma}-1}{1-\sigma}$$
+bounds every partial sum by $1+1/(\sigma-1)$, so the series converges absolutely and uniformly on $\sigma\ge\sigma_0>1$. At $s=1$ the sum is the harmonic series, and grouping in blocks $2^{k}\le n<2^{k+1}$ gives at least $2^{k}\cdot2^{-(k+1)}=\tfrac12$ per block, so the partial sums grow without bound.
+
+### Common mistake
+
+Treating $\zeta(1)$ as a finite number because the terms $1/n$ look small: the harmonic series diverges, only logarithmically.

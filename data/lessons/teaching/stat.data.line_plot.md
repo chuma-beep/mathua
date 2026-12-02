@@ -160,3 +160,30 @@ What does it mean for a rate of change to be positive versus negative?
 
 ##
 
+## Worked example
+
+A line plot passes through the points \((1,4)\) and \((5,20)\). Find the rate of change, predict the value at \(x=3\) and check the prediction against the plotted line.
+
+1. The change in the vertical variable is \(20-4=16\) and the change in the horizontal variable is \(5-1=4\).
+2. The rate of change is
+\[
+\frac{16}{4}=4
+\]
+units of \(y\) per unit of \(x\).
+3. The point halfway in \(x\) should be halfway in \(y\):
+\[
+y=4+4\,(3-1)=12.
+\]
+4. 12 is also the midpoint of 4 and 20, which confirms that the line is straight.
+
+## Derivation
+
+For a straight line the rate of change is constant, so any two distinct points give the same quotient:
+\[
+\frac{y_2-y_1}{x_2-x_1}=\frac{y_3-y_1}{x_3-x_1}
+\]
+whenever the three points are collinear. Rearranging gives the point-slope form \(y=y_1+m(x-x_1)\), which is the equation used for the prediction. The units of the slope are units of \(y\) per unit of \(x\), and that quotient is what makes the number interpretable: a slope of 4 dollars per year is a different claim from 4 dollars per month. A line plot makes the constancy visible, because equal horizontal steps produce equal vertical steps.
+
+### Common mistake
+
+Connecting points with straight segments does not prove the underlying relation is linear. Between two observations the true value may curve, and the segment is only an interpolation. Reading a slope from points that are far apart reduces the effect of rounding, while two nearby points can turn a small reading error into a large slope error.

@@ -34,3 +34,11 @@ A recipe needs \(\frac{3}{4}\) cup of sugar and you have already added
 cup still to add. Check: \(\frac{5}{12}\) is less than
 \(\frac{3}{4}\), and \(\frac{1}{3} + \frac{5}{12} = \frac{9}{12} = \frac{3}{4}\)
 recovers the recipe, so the subtraction checks out.
+
+## Worked example
+
+A tank holds \(\frac{5}{6}\) of its capacity and \(\frac{1}{3}\) is drained. The remainder is \(\frac{5}{6} - \frac{1}{3} = \frac{5}{6} - \frac{2}{6} = \frac{3}{6} = \frac{1}{2}\) of the tank, which is less than the starting amount, as a remainder must be.
+
+### Common mistake
+
+The words how much is left signal subtraction, not addition: \(\frac{5}{6} - \frac{1}{3} = \frac{1}{2}\), whereas adding gives \(\frac{7}{6}\), more than the tank holds. The leftover must also be smaller than the amount started with.

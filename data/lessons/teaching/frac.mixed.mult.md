@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+To multiply mixed numbers, first rewrite each factor as an improper fraction, because the rule for products of fractions applies only to single fractions. Multiply numerators and denominators, cancel early and convert back when the context asks for a mixed answer.
+
 ## 4.3 Multiply and Divide Mixed Numbers and Complex Fractions
 
 ### Learning Objectives
@@ -420,3 +422,7 @@ Simplify: $\frac{8(-2) + 4(-3)}{-5(2) + 3}.$
 ### Try It 4.102
 
 Simplify: $\frac{7(-1) + 9(-3)}{-5(3)-2}.$
+
+### Common mistake
+
+\(1\frac{1}{2} \times 1\frac{1}{2} = \frac{3}{2} \times \frac{3}{2} = \frac{9}{4} = 2\frac{1}{4}\), not \(1\frac{1}{4}\) from multiplying the wholes and the fractions separately. The whole part is not a separate term to copy across.

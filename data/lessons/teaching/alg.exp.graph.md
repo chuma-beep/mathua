@@ -13,3 +13,25 @@ The defining feature of an exponential is that equal steps in the input multiply
 ## Why it grows faster than any power
 
 An exponential eventually overtakes any polynomial, however high its degree, because the repeated multiplication compounds while the power grows only through a fixed number of factors. This is why compound interest, population growth and radioactive decay are modelled exponentially: the change over a step is proportional to the amount present, so the factor repeats. The same fact makes the exponential the natural home of the number whose rate of growth equals its value.
+
+## Theorem (graphs of exponentials and their asymptote)
+
+The graph of $y=a^x$ passes through $(0,1)$ and $(1,a)$, lies entirely above the $x$-axis, and has the $x$-axis as a horizontal asymptote; transformations shift the asymptote with the graph.
+
+## Proof
+
+Positivity gives the upper half-plane, and the limits $a^x\to0$ as $x\to-\infty$ (for $a>1$) and $a^x\to\infty$ as $x\to\infty$ give the asymptote and the unbounded growth. Shifting by $k$ moves every point up by $k$, so the asymptote becomes $y=k$.
+
+## Worked example
+
+**Step 1.** $y=3^x-2$ is $3^x$ shifted down 2.
+**Step 2.** The asymptote is $y=-2$.
+**Step 3.** The $y$-intercept is $3^0-2=-1$ and the graph crosses the axis where $3^x=2$.
+
+**Answer.** asymptote $y=-2$, intercept $(0,-1)$, zero at $x=\log_3 2\approx0.631$.
+
+**Check.** $3^{0.631}=2.000$, so $y=0$ there, and for large negative $x$, $y\to-2$.
+
+### Common mistake
+
+keeping the asymptote at $y=0$ after a vertical shift.

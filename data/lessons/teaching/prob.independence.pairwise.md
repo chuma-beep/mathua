@@ -13,3 +13,29 @@ Throw two fair coins. Let $A$ be the first coin heads, $B$ the second heads, and
 ## Independence and disjointness
 
 Two disjoint events with positive probability are dependent, because one occurring rules out the other. Independence and disjointness are easy to confuse and mean almost opposite things: disjoint events cannot both happen, while independent events carry no information about each other. A model that silently assumes one where it meant the other is wrong about the shape of its data.
+
+## Theorem (pairwise independence is weaker than mutual independence)
+
+Events are pairwise independent when $P(A_i\cap A_j)=P(A_i)P(A_j)$ for every pair, and mutually independent when every subcollection factorises. Mutual independence implies pairwise independence but not conversely.
+
+## Proof
+
+For a subcollection of size two, the factorisation over the whole subcollection is exactly the pairwise condition, so mutual independence implies pairwise. The converse fails by example: two independent fair coin flips $A,B$ and their sum modulo two $C$ have every pair independent but $P(A\cap B\cap C)=0$ against $P(A)P(B)P(C)=1/8$.
+
+## Worked example
+
+With $A$ first coin heads, $B$ second coin heads, $C$ the two coins differing, check the three pairs and the triple.
+
+**Step 1.** $P(A\cap B)=1/4=P(A)P(B)$.
+
+**Step 2.** $P(A\cap C)=1/4=P(A)P(C)$ and $P(B\cap C)=1/4$.
+
+**Step 3.** $A\cap B\cap C$ is impossible, so $0\ne1/8$.
+
+**Answer.** Pairwise independent but not mutually independent.
+
+**Check.** $P(C)=1/2$ and $C$ is determined by $A$ and $B$, which is exactly why the triple factorisation fails while each pair works.
+
+### Common mistake
+
+inferring mutual independence from pairwise checks, which is the error the example exposes.

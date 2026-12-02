@@ -187,3 +187,15 @@ This is a typical integral solved by substitution, setting \(u=x^2,\) from which
 \[\pi\int_0^{\pi}\sin(u) \ du\]
 
 The computation is immediate and gives \(2\pi.\) Here the shell method made the variable \(x\) appear in the formula, and that factor is what made the substitution possible. Had we used the washer method instead, we would have had to invert \(\sin(x^2)\) (which has no elementary inverse), and we would have been left bogged down in the computation with no way out.
+
+## Derivation
+
+Rotate a region about a vertical axis and consider a thin vertical strip at distance $r$ from the axis, of width $dr$ and height $h(r)$. When the strip rotates it sweeps a cylindrical shell of thickness $dr$. The volume of the shell is the difference between the outer and inner cylinders:
+
+$$\pi(r+dr)^2h-\pi r^2h=2\pi rh\,dr+\pi h(dr)^2.$$
+
+The second term is of order $dr^2$, so the shell volume is $2\pi rh\,dr$ to first order. Summing over strips and letting the mesh shrink gives
+
+$$V=2\pi\int r\,h(r)\,dr.$$
+
+The radius is the distance from the axis to the strip and the height is the length of the strip parallel to the axis. For a region between $y=f(x)$ and $y=g(x)$ rotated about the $y$-axis, $r=x$ and $h=f(x)-g(x)$, so $V=2\pi\int x(f(x)-g(x))dx$. The shell method and the washer method compute the same volume; the choice between them is a choice of slicing direction.

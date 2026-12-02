@@ -31,3 +31,29 @@ Writing \(W_{n}\) for the integral of \(\sin^{n}x\) from 0 to \(\pi/2\), the red
 factor is close to 1.
 
 The parity of the exponent decides which reduction to use.
+
+## Theorem (Integrals of powers of sine and cosine)
+
+For odd $n$, $\int \sin^n x\,dx$ is evaluated by substituting $u = \cos x$ and reducing to a polynomial. For even $n$, the power-reduction formulas lower the degree. In particular $\int_0^{\pi/2}\sin^2 x\,dx = \pi/4$ and $\int_0^{\pi/2}\sin^4 x\,dx = 3\pi/16$.
+
+## Proof
+
+When $n$ is odd, write $\sin^n x = \sin x(1 - \cos^2 x)^{(n-1)/2}$, and the substitution turns the integral into a polynomial in $\cos x$. When $n$ is even, apply $\sin^2 x = (1 - \cos 2x)/2$ repeatedly. The definite values follow by integrating the reduced expressions over $[0,\pi/2]$ and using $\int_0^{\pi/2}\cos(2kx)\,dx = 0$ for $k \ge 1$.
+
+## Worked example
+
+Compute $\int_0^{\pi/2}\sin^4 x\,dx$.
+
+**Step 1.** $\sin^4 x = \left(\frac{1 - \cos 2x}{2}\right)^2 = \frac14 - \frac12\cos 2x + \frac14\cos^2 2x$.
+
+**Step 2.** Replace $\cos^2 2x$ by $\frac{1 + \cos 4x}{2}$.
+
+**Step 3.** Integrating over $[0,\pi/2]$ kills the cosine terms and gives $\frac14\cdot\frac{\pi}{2} + \frac18\cdot\frac{\pi}{2} = \frac{\pi}{8} + \frac{\pi}{16} = \frac{3\pi}{16}$.
+
+**Answer.** The integral is $3\pi/16 \approx 0.589$.
+
+**Check.** The integrand is at most $1$ on an interval of length $\pi/2 \approx 1.571$, and $0.589$ is a plausible fraction of that area.
+
+### Counterexample
+
+The substitution for odd powers does not apply to even ones, and forcing it produces a non-polynomial remainder. For $\sin^2 x$ the substitution $u = \cos x$ leaves $\int -\sqrt{1-u^2}\,du$, which is no simpler. The even case needs the reduction formula, and applying the odd-case method is a dead end rather than a mistake in arithmetic.

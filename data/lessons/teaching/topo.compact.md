@@ -32,3 +32,23 @@ Sort four sets with the two-check test:
 4. [0, 1] union [2, 3]: a finite union of compact sets, closed and bounded, so compact.
 
 So openness fails closedness, unboundedness fails boundedness, and finite unions of compact sets stay compact.
+
+## Theorem
+
+**Theorem.** Let \(f : X \to Y\) be continuous with \(X\) compact. Then \(f(X)\) is compact. In \(\mathbb{R}^n\), a subset is compact if and only if it is closed and bounded (Heine-Borel).
+
+## Proof
+
+Let \(\{V_\alpha\}\) be an open cover of \(f(X)\). Then \(\{f^{-1}(V_\alpha)\}\) is an open cover of \(X\), since each \(f^{-1}(V_\alpha)\) is open by continuity and every \(x\) lies in some \(f^{-1}(V_\alpha)\) because \(f(x) \in f(X)\). Compactness of \(X\) gives finitely many indices \(\alpha_1, \dots, \alpha_k\) with \(X = \bigcup_{i} f^{-1}(V_{\alpha_i})\). Applying \(f\) gives \(f(X) \subseteq \bigcup_i V_{\alpha_i}\), so the finite subcollection covers \(f(X)\). For Heine-Borel, boundedness follows because the cover by balls of radius \(n\) about the origin has a finite subcover, and closedness follows because a compact subset of a Hausdorff space is closed; the converse direction subdivides a closed box into \(2^n\) closed subboxes and uses the nested intersection property.
+
+## Worked example
+
+Show \((0,1)\) is not compact. Let \(U_n = (1/n, 1)\) for \(n \ge 2\). Each \(U_n\) is open in \(\mathbb{R}\), and they cover \((0,1)\): given \(x \in (0,1)\), choose \(n > 1/x\), so \(x > 1/n\). Suppose finitely many \(U_{n_1}, \dots, U_{n_k}\) covered \((0,1)\), and let \(N = \max_i n_i\). Then \(1/(2N) \in (0,1)\) but \(1/(2N) < 1/N \le 1/n_i\) for every \(i\), so \(1/(2N) \notin U_{n_i}\) for all \(i\).
+
+**Answer.** No finite subcover exists, so \((0,1)\) is not compact, while \([0,1]\) is closed and bounded hence compact.
+
+**Check.** The missing point is exactly \(0\): the cover creeps towards it and never reaches it, which is the standard way openness-to-the-boundary defeats compactness.
+
+### Counterexample
+
+Closed and bounded is not enough outside \(\mathbb{R}^n\), and even inside a metric space the ambient space matters. In the subspace \(\mathbb{Q} \subseteq \mathbb{R}\), the set \(K = [0,1] \cap \mathbb{Q}\) is closed in \(\mathbb{Q}\) (it is the intersection of a closed set with \(\mathbb{Q}\)) and bounded, yet it is not compact: pick a sequence \(q_n \in K\) with \(q_n \to \sqrt{2}/2\), which is irrational. Any subsequence also converges to \(\sqrt{2}/2\) in \(\mathbb{R}\), and a subsequence converging in \(\mathbb{Q}\) would have a rational limit, so no subsequence converges in \(K\). Heine-Borel is a theorem about \(\mathbb{R}^n\), not about closed bounded sets in general.

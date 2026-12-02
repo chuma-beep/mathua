@@ -17,3 +17,15 @@ That is the inscribed-angle theorem applied twice, which is why the two concepts
 A rectangle is cyclic, and its opposite angles are both right angles, so they sum to 180 trivially. An isosceles trapezoid is cyclic as well, which is another way to characterise it.
 
 A parallelogram that is not a rectangle is not cyclic, because its opposite angles are equal rather than supplementary; only when they are both right angles do the two conditions agree.
+
+## Theorem (Cyclic quadrilaterals)
+
+A quadrilateral is cyclic exactly when opposite angles are supplementary.
+
+## Derivation
+
+If the quadrilateral is cyclic, the two opposite angles subtend the two arcs that together make the full circle, so their measures sum to half of 360°, that is 180°. Conversely, a quadrilateral whose opposite angles sum to 180° has the fourth vertex on the circumcircle of the triangle formed by the other three.
+
+## Worked example
+
+A cyclic quadrilateral has angles 85° and 95° opposite. Verify. **Step 1.** Sum 180°. **Step 2.** The other pair must also sum to 180°. **Step 3.** So the remaining angles are x and 180° − x. **Answer.** Consistent with cyclicity. **Check.** All four sum to 360°, as any quadrilateral's angles do.

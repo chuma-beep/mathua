@@ -1,3 +1,5 @@
+In a relationship between two quantities, the independent variable is the input you choose and the dependent variable is the output determined by it. The graph places the independent variable on the horizontal axis.
+
 # Independent and dependent variables
 
 ## Input and Output
@@ -17,3 +19,21 @@ Ask which quantity can be set without waiting for the other. A van booked for 4 
 A rule such as \\(y = 12x\\) states the output in terms of the input. Here \\(x\\) is the input and \\(y\\) is the output. Substituting 7.5 hours gives \\(y = 12 \\times 7.5 = 90\\) dollars.
 
 Reading a rule backwards is a different task. It needs solving rather than substituting. A pay of 90 dollars corresponds to \\(x = 7.5\\) hours, which requires dividing rather than multiplying.
+
+## Worked example
+
+A plant grows 1.5 cm per week from 12 cm. Identify the variables.
+
+**Step 1.** The number of weeks is chosen, so it is independent.
+
+**Step 2.** The height depends on the weeks, so it is dependent.
+
+**Step 3.** The rule is h = 12 + 1.5w.
+
+**Answer.** Independent: weeks; dependent: height.
+
+**Check.** At w = 4 the height is 18 cm, and the height cannot be chosen freely once the week is fixed.
+
+### Common mistake
+
+The dependent variable is the one measured as a result, not the one that appears second in the sentence. If a graph plots cost against quantity, quantity is independent and cost dependent regardless of the wording order. Decide which quantity is controlled.

@@ -15,3 +15,31 @@ Subtract the parallel component from v to get the perpendicular component. The d
 Add the two components and recover v. Then dot the perpendicular component with u. A nonzero dot product means the decomposition has an arithmetic error.
 
 Practice connects the three sections: state the relation, carry out the computation and interpret the result. A second method is a useful check when one is available.
+
+## Theorem (projection and perpendicular part)
+
+For $\mathbf b\neq\mathbf 0$,
+$$\mathbf a=\operatorname{proj}_{\mathbf b}\mathbf a+\bigl(\mathbf a-\operatorname{proj}_{\mathbf b}\mathbf a\bigr),\qquad \operatorname{proj}_{\mathbf b}\mathbf a=\frac{\mathbf a\cdot\mathbf b}{\mathbf b\cdot\mathbf b}\,\mathbf b,$$
+and the second summand is orthogonal to $\mathbf b$.
+
+## Proof
+
+The projection is a multiple $c\mathbf b$ chosen so the remainder is orthogonal: $(\mathbf a-c\mathbf b)\cdot\mathbf b=0$ gives $c=(\mathbf a\cdot\mathbf b)/(\mathbf b\cdot\mathbf b)$. The decomposition is then an identity.
+
+## Worked example
+
+Take $\mathbf a=(3,4)$ and $\mathbf b=(1,0)$.
+
+**Step 1.** Dot: $\mathbf a\cdot\mathbf b=3$ and $\mathbf b\cdot\mathbf b=1$.
+
+**Step 2.** Projection: $3(1,0)=(3,0)$.
+
+**Step 3.** Remainder: $(3,4)-(3,0)=(0,4)$.
+
+**Answer.** $\operatorname{proj}_{\mathbf b}\mathbf a=(3,0)$ and the perpendicular part is $(0,4)$.
+
+**Check.** $(0,4)\cdot(1,0)=0$, and the two pieces add back to $(3,4)$.
+
+### Common mistake
+
+Dividing by $|\mathbf b|$ instead of $\mathbf b\cdot\mathbf b$ gives $3(1,0)/1$ here only by accident; for $\mathbf b=(2,0)$ it would double the answer.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A ratio compares two quantities by division, saying how many times one contains the other. It can be written with a colon, as a fraction or in words, and its meaning depends on keeping the order of the quantities fixed.
+
 ## 5.6 Ratios and Rate
 
 ### Learning Objectives
@@ -436,3 +438,21 @@ Translate the word phrase into an algebraic expression.
 Translate the word phrase into an algebraic expression.
 
 (a) $m$ miles per 9 hours (b) $x$ students to 8 buses (c) $y$ dollars for 40 hours
+
+## Worked example
+
+A class has 12 girls and 18 boys. Write the ratio of girls to boys and simplify.
+
+**Step 1.** Write 12 : 18.
+
+**Step 2.** Divide both by 6: 2 : 3.
+
+**Step 3.** The order matters: boys to girls is 3 : 2.
+
+**Answer.** Girls to boys is 2 : 3.
+
+**Check.** 12/18 = 2/3, matching the simplified ratio.
+
+### Common mistake
+
+A ratio is ordered, so 2 : 3 and 3 : 2 describe different comparisons. Writing the boys-to-girls ratio as 2 : 3 after computing girls to boys reverses the meaning. Name the quantities in the order used.

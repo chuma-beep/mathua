@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Order of operations decides which part of an expression is computed first, and negative numbers make that decision visible because the sign can belong to the base or to the whole power. This section applies the standard order to expressions that include signed values.
+
 # Arithmetic with Negative Numbers
 
 There are special things to consider when adding, subtracting, multiplying, dividing, and raising to powers, when negative numbers are involved. This section reviews those arithmetic operations with negative numbers.
@@ -302,3 +304,7 @@ Be careful: here we are raising *positive*5 to the second power to get 25 and *t
 
 ##
 
+
+### Common mistake: squaring the sign along with the number
+
+Minus three squared means the negative of three squared, which is minus nine, while minus three in brackets squared is nine. The exponent applies to what it is written against. Read the brackets before applying a power to a negative number.

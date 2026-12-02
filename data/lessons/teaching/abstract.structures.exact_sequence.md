@@ -23,3 +23,29 @@ So short exact sequences turn $B$ into $|A|$ copies of $C$, counting does the re
 ## Splitting
 
 If the sequence splits, $B \cong A \oplus C$: the extension is trivial. Non-split extensions (like $Z_4$ over $0 \to Z_2 \to Z_4 \to Z_2 \to 0$) are where the theory bites.
+
+## Theorem (Exactness and the snake lemma)
+
+A sequence $\cdots \to M_{n+1} \xrightarrow{f} M_n \xrightarrow{g} M_{n-1} \to \cdots$ is exact at $M_n$ when $\ker g = \operatorname{im} f$. For a commutative diagram with exact rows, the snake lemma produces a connecting homomorphism $\ker \gamma \to \operatorname{coker}\alpha$ whose kernel and cokernel fit into a long exact sequence.
+
+## Proof
+
+The connecting map is defined by lifting $x \in \ker\gamma$ to $y$ in the middle row, pushing to $z$ in the second row, and taking its class modulo the image of the first row; exactness of the rows shows the class is independent of the lift. Exactness of the resulting six-term sequence is checked by diagram chasing at each spot, using that the rows are exact to produce preimages and that the maps commute to compare them.
+
+## Worked example
+
+Use exactness to identify a quotient.
+
+**Step 1.** The sequence $0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$ is exact.
+
+**Step 2.** Exactness at the middle says the image of multiplication by $2$ is the kernel of the reduction.
+
+**Step 3.** Exactness at the right says the reduction is onto.
+
+**Answer.** $\mathbb{Z}/2 \cong \mathbb{Z}/2\mathbb{Z}$, recovered from the exact sequence.
+
+**Check.** Both maps have the right kernels and images, so exactness holds at all three spots, and the identification follows from the first isomorphism theorem.
+
+### Counterexample
+
+A sequence can be exact at every spot except one, and a single failure breaks the conclusions. The sequence $0 \to \mathbb{Z} \xrightarrow{4} \mathbb{Z} \xrightarrow{2} \mathbb{Z}/2 \to 0$ fails exactness in the middle, since the image of multiplication by $4$ is $4\mathbb{Z}$ while the kernel of reduction mod $2$ is $2\mathbb{Z}$; the cokernel of the first map has order $4$ but the kernel of the second has order $2$. Partial exactness is not enough for the isomorphism theorems.

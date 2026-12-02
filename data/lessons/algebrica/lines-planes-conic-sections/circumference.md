@@ -229,3 +229,29 @@ Requires
 Enables
 
 The following concepts, [Quadratic Equations](https://algebrica.org/quadratic-equations/), are required as prerequisites for this entry.
+
+## Theorem (equation of a circle)
+
+The circle with centre $(h,k)$ and radius $r>0$ is $(x-h)^2+(y-k)^2=r^2$; expanding gives $x^2+y^2-2hx-2ky+h^2+k^2-r^2=0$.
+
+## Proof
+
+A point $(x,y)$ lies on the circle exactly when its distance to the centre equals $r$. The distance formula gives $\sqrt{(x-h)^2+(y-k)^2}=r$, and squaring both sides, legitimate because both are nonnegative, gives the equation.
+
+## Worked example
+
+Find the centre and radius of $x^2+y^2-6x+4y-12=0$.
+
+**Step 1.** Group: $(x^2-6x)+(y^2+4y)=12$.
+
+**Step 2.** Complete the squares: $(x-3)^2-9+(y+2)^2-4=12$.
+
+**Step 3.** So $(x-3)^2+(y+2)^2=25$.
+
+**Answer.** Centre $(3,-2)$, radius 5.
+
+**Check.** The point $(8,-2)$ satisfies $25+0=25$; its distance to $(3,-2)$ is 5.
+
+### Common mistake
+
+Reading the centre as $(6,-4)$ from the general form; completing the square halves those coefficients.

@@ -44,3 +44,11 @@ One-fourth of $360^\circ$ is $\frac{360^\circ}{4} = 90^\circ$. The angle is a ri
 - Angles are measured in degrees ($^\circ$); a full turn is $360^\circ$.
 - A protractor measures angles by aligning its center with the vertex and its zero mark with one side.
 - $m\angle$ notation records an angle's measure.
+
+## Theorem (Angle measure)
+
+Angles are measured in degrees, with a full turn equal to 360°, or in radians, with a full turn equal to 2π. The two are related by 180° = π radians.
+
+## Derivation
+
+One degree is defined as 1/360 of a full rotation, so a right angle is 90° and a straight angle 180°. Radian measure is arc length over radius on the unit circle, and the circumference 2π gives the conversion factor. Both scales are proportional, so conversion is a single multiplication.

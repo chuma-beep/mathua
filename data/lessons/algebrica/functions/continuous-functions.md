@@ -170,3 +170,19 @@ In this context, \( \delta \) depends solely on \( \varepsilon \) and is indepen
 For example, the function \( f(x) = x^2 \) is continuous on \( \mathbb{R} \), but it is not uniformly continuous on \( \mathbb{R} \) because no single \( \delta \) can regulate its growth across the entire real line.
 
 Concept
+
+## Theorem (Continuity at a point)
+
+A function \(f\) is continuous at \(a\) when \(a\) is in the domain of \(f\) and
+\[
+\lim_{x\to a} f(x) = f(a).
+\]
+Equivalently, for every \(\varepsilon>0\) there is \(\delta>0\) such that \(|f(x)-f(a)|<\varepsilon\) whenever \(|x-a|<\delta\). Sums, products, quotients with nonzero denominator and compositions of continuous functions are continuous wherever they are defined.
+
+## Proof
+
+The two formulations are the same statement: \(\lim_{x\to a}f(x)=f(a)\) means that \(f(x)\) can be made arbitrarily close to \(f(a)\) by taking \(x\) close to \(a\), which is the epsilon-delta condition. For a composition \(g\circ f\) at \(a\), given \(\varepsilon>0\) choose \(\eta>0\) with \(|g(y)-g(f(a))|<\varepsilon\) when \(|y-f(a)|<\eta\), then choose \(\delta>0\) with \(|f(x)-f(a)|<\eta\) when \(|x-a|<\delta\); chaining the two inequalities gives \(|g(f(x))-g(f(a))|<\varepsilon\). The algebraic cases follow from the algebra of limits.
+
+### Common mistake
+
+Continuity is a pointwise property, not a property of a formula. The function \(f(x)=1/x\) is continuous at every point of its domain, yet it is not continuous on any interval containing zero, because zero is not in the domain. A second error is to test only the limit: \(\lim_{x\to 1} f(x)\) may exist while \(f(1)\) is defined differently, and then \(f\) is not continuous at 1.

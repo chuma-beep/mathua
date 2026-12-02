@@ -11,3 +11,29 @@ To build the equation from two points, first compute the slope as the change in 
 ## Converting Forms
 
 Converting to slope-intercept form means distributing m and adding y1 to both sides, which exposes the y-intercept. Converting to standard form means clearing fractions and moving both variables to one side. Each form displays different information: point-slope shows a point and a direction, slope-intercept shows the intercept and slope, and standard form is convenient for systems. Being able to move between them is more useful than memorising one as the only correct answer.
+
+## Theorem (point-slope form)
+
+The line with slope $m$ through $(x_1,y_1)$ is $y-y_1=m(x-x_1)$.
+
+## Proof
+
+A point $(x,y)$ lies on the line exactly when the slope from $(x_1,y_1)$ to it equals $m$, that is $(y-y_1)/(x-x_1)=m$ for $x\neq x_1$. Multiplying by $x-x_1$ gives the stated form, which also holds at $x=x_1$ by continuity.
+
+## Worked example
+
+Write the line with slope $-3$ through $(4,-2)$, then convert to slope-intercept form.
+
+**Step 1.** $y-(-2)=-3(x-4)$.
+
+**Step 2.** Expand: $y+2=-3x+12$.
+
+**Step 3.** Solve for $y$: $y=-3x+10$.
+
+**Answer.** $y=-3x+10$.
+
+**Check.** At $x=4$: $-12+10=-2$, the given point.
+
+### Common mistake
+
+Writing $y+y_1=m(x+x_1)$, which uses the wrong signs and moves the line to a different point.

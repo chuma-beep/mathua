@@ -15,3 +15,21 @@ Kruskal sorts all edges by weight and adds an edge when its endpoints are in dif
 The cycle property is the dual statement: the heaviest edge on a cycle is not needed by any minimum spanning tree, provided the weights are distinct. Together the two properties justify every greedy choice and explain why the algorithms can commit to an edge without looking ahead. If weights tie, several minimum spanning trees may exist and "the" tree is not unique, but the total weight is. The correctness argument is about the weight, not about a particular tree.
 
 The learner should be able to identify a safe edge, trace Kruskal's edge order, compute a total weight and present the exchange argument that justifies the greedy choice.
+
+## Definition
+
+A minimum spanning tree of a connected weighted graph is a spanning tree whose total edge weight is as small as possible. For a cut, the set of edges with one endpoint on each side, the cut property states that a minimum-weight edge crossing the cut belongs to some minimum spanning tree.
+
+## Worked example
+
+Take four vertices \(A, B, C, D\) with edges \(AB = 1\), \(BC = 2\), \(CD = 3\), \(AC = 4\) and \(BD = 5\). Kruskal sorts the edges and adds each one that does not close a cycle: \(AB\) joins \(A\) and \(B\), \(BC\) joins \(C\) to that component, \(CD\) joins \(D\). The next edge \(AC\) would close the cycle \(A-B-C-A\) and is rejected, and \(BD\) would close \(B-C-D-B\) and is rejected. The tree has weight \(1 + 2 + 3 = 6\) and three edges, which is correct for four vertices.
+
+## Derivation
+
+The cut property is proved by an exchange argument. Let \(e = \{u, v\}\) be a minimum-weight edge across a cut \((S, V \setminus S)\), and let \(T\) be a minimum spanning tree that does not contain \(e\). Adding \(e\) to \(T\) creates exactly one cycle, and that cycle crosses the cut an even number of times, so it contains another crossing edge \(e'\). The tree \(T' = T - e' + e\) is spanning, and its weight is at most that of \(T\) because \(e\) is minimum across the cut. Since \(T\) was minimum, \(T'\) is minimum too and contains \(e\).
+
+Kruskal applies the property to the cut between the vertices already joined and the rest. Prim applies it to the cut between the growing tree and the untouched vertices. Both are correct for the same reason, and neither needs to compare trees directly.
+
+### Common mistake
+
+The exchange argument needs \(e'\) to exist on the cycle and to cross the same cut. If the cut is chosen after the tree, or if \(e\) is merely a light edge somewhere in the graph, the swap can increase the weight, and the greedy choice is no longer justified.

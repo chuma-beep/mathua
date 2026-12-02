@@ -167,3 +167,19 @@ Requires
 Enables
 
 The following concepts, [Continuous Functions](https://algebrica.org/continuous-functions/), [Derivatives](https://algebrica.org/derivatives/), [Functions](https://algebrica.org/functions/), [Riemann Integrability Criteria](https://algebrica.org/riemann-integrability-criteria/), are required as prerequisites for this entry.
+
+## Derivation
+
+A small piece of the graph between $x$ and $x+\Delta x$ is almost straight. Its horizontal run is $\Delta x$ and its vertical rise is approximately $f'(x)\Delta x$, so by Pythagoras the length of the piece is
+
+$$\Delta s\approx\sqrt{(\Delta x)^2+(f'(x)\Delta x)^2}=\sqrt{1+f'(x)^2}\,\Delta x.$$
+
+Summing over a partition $a=x_0<\dots<x_n=b$ gives
+
+$$L\approx\sum_{i=1}^n\sqrt{1+f'(\xi_i)^2}\,\Delta x_i,$$
+
+which is a Riemann sum for $\sqrt{1+f'^2}$. When $f'$ is continuous the sums converge to
+
+$$L=\int_a^b\sqrt{1+f'(x)^2}\,dx.$$
+
+The approximation is exact in the limit: the difference between the chord and the arc over one subinterval is $o(\Delta x)$ uniformly, because the tangent direction varies continuously. A curve given parametrically uses the same argument with the speed replacing the slope factor.

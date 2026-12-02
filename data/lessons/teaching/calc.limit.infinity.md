@@ -885,3 +885,15 @@ From this table, we conclude that $f$ is concave down everywhere. Combining all 
 ### Checkpoint 4.30
 
 Consider the function $f(x) = 5 - x^{2\text{/}3}.$ Determine the point on the graph where a cusp is located. Determine the end behavior of $f.$
+
+## Theorem (Limits at infinity)
+
+One writes \(\lim_{x\to+\infty} f(x)=L\) when for every \(\varepsilon>0\) there is \(M\) such that \(|f(x)-L|<\varepsilon\) for all \(x>M\). The definition as \(x\to-\infty\) replaces \(x>M\) by \(x<M\). Limits at infinity obey the same sum, product and quotient laws as finite limits, and \(\lim_{x\to+\infty}1/x^{p}=0\) for every \(p>0\).
+
+## Proof
+
+The definition says that the graph eventually stays inside every horizontal strip of half-width \(\varepsilon\) around \(L\). For \(1/x^{p}\), given \(\varepsilon>0\) take \(M=\varepsilon^{-1/p}\); then \(x>M\) gives \(0<1/x^{p}<\varepsilon\). The algebraic laws transfer because the same epsilon-delta proofs work with the condition \(x>M\) in place of \(0<|x-a|<\delta\); only the choice of the final threshold changes, taking the maximum of the finitely many thresholds involved.
+
+### Common mistake
+
+Infinity is not a real number, so expressions such as \(\infty-\infty\) or \(\infty/\infty\) cannot be evaluated by ordinary arithmetic. A second error is to conclude that a function has a limit at infinity because it is bounded: \(\sin x\) is bounded but has no limit as \(x\to\infty\). Boundedness controls size, not convergence.

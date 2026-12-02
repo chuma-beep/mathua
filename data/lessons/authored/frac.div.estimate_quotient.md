@@ -15,3 +15,10 @@ Estimate \(\frac{7}{8} \div \frac{1}{4}\). The dividend rounds to 1 and the divi
 Bracket the first quotient. The lower bound uses \(\frac{3}{4} \div \frac{1}{2} = 1.5\) and the upper bound uses \(1 \div \frac{1}{4} = 4\). The exact value 3.5 lies between them, so the estimate is credible. A bracket that excludes the exact value signals a rounding error.
 
 An estimate of a quotient is only useful when its bracket contains the answer.
+
+### Common mistake
+
+Division by a fraction below \(1\) enlarges the dividend, so the estimate can exceed it.
+Estimating \(\frac{7}{8} \div \frac{1}{4}\) as less than \(1\) because "division makes smaller"
+is wrong; the answer is \(3.5\). Only a divisor above \(1\) makes a quotient smaller than the
+dividend.

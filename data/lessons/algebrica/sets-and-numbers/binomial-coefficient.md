@@ -254,3 +254,32 @@ b(x; n, p) = \binom{n}{x} p^{x} q^{n - x}
 \]
 
 This expression combines the binomial coefficient, which counts the number of ways \( x \) successes can be arranged across \( n \) trials, and the factor \( p^x q^{n-x} \), which measures the probability of any one such arrangement. Fixing \( n \) and \( p \), and letting \( x \) vary from 0 to \( n \), gives the full distribution, with each outcome weighted by the number of ways it can occur.
+
+## Theorem (the binomial coefficient counts subsets)
+
+For integers $0\le k\le n$ the number of $k$-element subsets of an $n$-element set is
+$$\binom{n}{k}=\frac{n!}{k!\,(n-k)!}.$$
+
+## Proof
+
+List the $k$-element subsets by first choosing an ordered sequence of $k$ distinct elements: there are $n(n-1)\cdots(n-k+1)=n!/(n-k)!$ such sequences. Every $k$-element subset arises from exactly $k!$ sequences, one per ordering of its elements. Dividing the count of sequences by the size of each class gives the stated formula.
+
+## Worked example
+
+**Step 1.** Count the 3-element subsets of $\{1,\dots,10\}$.
+
+**Step 2.** Ordered selections: $10\cdot 9\cdot 8=720$.
+
+**Step 3.** Each subset appears $3!=6$ times, so the number of subsets is $720/6=120$.
+
+**Answer.** $\binom{10}{3}=120$.
+
+**Check.** The formula gives $10!/(3!\,7!)=3628800/(6\cdot 5040)=120$.
+
+### Common mistake
+
+Using ordered selections and stopping there reports 720, which counts each committee once per seating order.
+
+## Theorem (Pascal's rule)
+
+For $1\le k\le n$, $\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$.

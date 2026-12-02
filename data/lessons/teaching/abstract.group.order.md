@@ -39,3 +39,29 @@ In $\mathbb Z$ under addition, $-1$ never returns to 0: $n \cdot (-1) = 0$ only 
 What infinite order means precisely is that the powers $g^{0}, g^{\pm1}, g^{\pm2}, \dots$ are all distinct, so the map $k\mapsto g^{k}$ is an injection from $\mathbb{Z}$ into $G$, and $\langle g\rangle$ is isomorphic to $\mathbb{Z}$. An element of finite order makes the same map periodic instead, with period its order. A group in which every element has finite order is called torsion; one with no element of infinite order is torsion-free; and a group can have both kinds of element without contradiction, as $\mathbb{Z}\times\mathbb{Z}_2$ does.
 
 The distinction matters for the study of order because the two cases behave differently under every operation. A finite-order element can be inverted by a single power: if $\operatorname{ord}(g)=n$ then $g^{-1}=g^{n-1}$. An infinite-order element has no such expression, which is why the inverse is written as a symbol rather than computed in $\mathbb{Z}$ and in free groups. And a homomorphism can collapse an infinite-order element to a finite-order one but never the reverse: the order of $\varphi(g)$ divides the order of $g$ whenever the latter is finite.
+
+## Theorem (Order of an element divides the order of the group)
+
+Let $G$ be a finite group and $g \in G$. Then the order of $g$ divides $|G|$.
+
+## Proof
+
+The cyclic subgroup $\langle g\rangle$ has order equal to the order of $g$, and by Lagrange's theorem the order of a subgroup divides the order of the group. Alternatively, the cosets of $\langle g\rangle$ partition $G$ into blocks of size $\operatorname{ord}(g)$, so $|G| = \operatorname{ord}(g)\cdot[G:\langle g\rangle]$.
+
+## Worked example
+
+Show that a group of order $15$ has an element of order $3$ and one of order $5$.
+
+**Step 1.** By Cauchy's theorem, applied to the primes $3$ and $5$ dividing $15$, such elements exist.
+
+**Step 2.** An element of order $3$ generates a subgroup of index $5$.
+
+**Step 3.** The orders available are $1, 3, 5, 15$ by the divisor theorem.
+
+**Answer.** Elements of orders $3$ and $5$ exist, and no element has order $2$, $4$ or $6$.
+
+**Check.** The divisors of $15$ are exactly $1, 3, 5, 15$, so the conclusion is a constraint the order already forces, independently of the group's structure.
+
+### Counterexample
+
+The converse fails: a divisor of $|G|$ need not occur as an element order. The alternating group $A_4$ has order $12$, and $6$ divides $12$, yet $A_4$ has no element of order $6$: a 3-cycle $(123)$ and a double transposition $(12)(34)$ generate a subgroup of order $12$ but no element combines them into a 6-cycle, because a 6-cycle would be odd. Cauchy's theorem guarantees primes, not composite divisors.

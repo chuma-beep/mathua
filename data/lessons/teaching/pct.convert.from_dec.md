@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Converting a decimal to a percentage multiplies by 100, which moves the decimal point two places right. The number's size grows by a factor of one hundred while its value as a proportion stays the same.
+
 ## 6.1 Understand Percent
 
 ### Learning Objectives
@@ -531,3 +533,21 @@ According to the U.S. Census Bureau, about $\frac{1}{9}$ of United States housin
 Convert the fraction to a percent:
 
 According to the U.S. Census Bureau, about $\frac{1}{6}$ of Colorado residents speak a language other than English at home.
+
+## Worked example
+
+Convert 0.0625 to a percentage.
+
+**Step 1.** Move the point two places right: 6.25.
+
+**Step 2.** Attach the percent sign: 6.25%.
+
+**Step 3.** Check against the fraction: 0.0625 = 1/16, and 1/16 of 100 is 6.25.
+
+**Answer.** 0.0625 = 6.25%.
+
+**Check.** 6.25% as a decimal is 6.25/100 = 0.0625, recovering the start.
+
+### Common mistake
+
+The point moves two places, not one. Converting 0.35 to 3.5% instead of 35% understates by a factor of ten, because one place right multiplies by ten rather than one hundred. Count two places and pad with zeros when the digits run out, as in 0.005 becoming 0.5%.

@@ -154,3 +154,23 @@ and within this interval we must additionally select only those values of \(x\) 
 
 In conclusion, the domain of the function is given by all real values \(x\) such that:  
 \[x \in \left(-\frac{5}{2},\, \frac{5}{2}\right) \]
+
+## Theorem (domain from denominators and roots)
+
+A function given by an expression has as its domain the largest set of reals for which every operation is defined: denominators must be nonzero and even roots must have nonnegative radicands.
+
+## Worked example
+
+**Step 1.** Require the radicand nonnegative: $x-3\ge0$, so $x\ge3$.
+**Step 2.** Require the denominator nonzero: $x-5
+e0$, so $x
+e5$.
+**Step 3.** Intersect the two conditions.
+
+**Answer.** $[3,5)\cup(5,\infty)$.
+
+**Check.** At $x=3$ the numerator is 0 and the denominator is $-2$, so $f(3)=0$; at $x=5$ the expression is undefined.
+
+### Common mistake
+
+Reporting $[3,\infty)$ and forgetting that the denominator also excludes a point.

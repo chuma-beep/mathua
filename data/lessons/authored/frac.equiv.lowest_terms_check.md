@@ -15,3 +15,9 @@ Take \(\frac{35}{40}\). Both parts divide by 5, giving \(\frac{7}{8}\) and 7 and
 To test a pair, try the primes up to the square root of the smaller number. For 15 and 28 the square root of 15 is below 4, so testing 2 and 3 is enough and neither divides both. For a reduced fraction, cross multiplication against the original confirms the value is preserved: \(35 \times 8 = 280\) and \(40 \times 7 = 280\).
 
 Lowest terms is a statement about shared factors and one division by the greatest one settles it.
+
+### Common mistake
+
+Neither part being prime does not prevent lowest terms. The fraction \(\frac{15}{28}\) has a
+composite numerator and a composite denominator, yet \(15\) and \(28\) share no factor, so it is
+already reduced. Test the shared factors directly; primality of the parts is irrelevant.

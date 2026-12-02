@@ -15,3 +15,9 @@ Watch the divisor shrink. Five divided by \(\frac{1}{100}\) is 500 and five divi
 Multiply a proposed quotient by zero and compare with the dividend. Any number times zero is zero, which never equals 5, so no proposed quotient survives the check. For \(\frac{0}{0}\), the same check returns zero for every proposal, so it cannot choose among them.
 
 The check fails for every candidate, which is why the quotient is undefined rather than merely unknown.
+
+### Common mistake
+
+The rule \(a/a = 1\) requires \(a \ne 0\), so it does not make \(\frac{0}{0}\) equal to \(1\).
+Here every number \(q\) satisfies \(0 \times q = 0\), so the quotient has many candidates rather
+than one. A unique answer is part of what a quotient means, and this expression has none.

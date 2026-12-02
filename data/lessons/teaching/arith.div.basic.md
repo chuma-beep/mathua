@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Division answers a sharing question: how many groups of one number fit inside another, or how much each person gets when a total is split evenly. This section builds that meaning before it introduces the written method, so the symbol is not learned as a trick.
+
 ## 1.5 Divide Whole Numbers
 
 ### Learning Objectives
@@ -952,3 +954,7 @@ Marcus is setting out animal crackers for snacks at the preschool. He wants to p
 ### Try It 1.136
 
 Andrea is making bows for the girls in her dance class to wear at the recital. Each bow takes 4 feet of ribbon, and 36 feet of ribbon are on one spool. How many bows can Andrea make from one spool of ribbon?
+
+### Common mistake: swapping the dividend and the divisor
+
+In $12 \div 3$ the twelve is the total and the three is the size of each group, so the answer is four groups. Reading it as three divided by twelve gives a fraction and a different question. The number before the sign is always what is being shared.

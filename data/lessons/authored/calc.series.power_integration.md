@@ -37,3 +37,30 @@ term-by-term integration produces
 \sum_{n=0}^{\infty}\frac{x^{2n+1}}{2n+1}=\operatorname{artanh}x.
 \]
 The coefficient of \(x^{2k+1}\) is \(1/(2k+1)\). Only odd powers appear, and each coefficient is the reciprocal of the exponent.
+
+## Worked example
+
+Integrate the geometric series term by term:
+\[
+\int_0^x\frac{dt}{1-t}=\sum_{n\ge 0}\int_0^xt^n\,dt=\sum_{n\ge 0}\frac{x^{n+1}}{n+1}.
+\]
+The left side is \(-\ln(1-x)\), so
+\[
+-\ln(1-x)=x+\frac{x^2}{2}+\frac{x^3}{3}+\cdots
+\]
+for \(|x|<1\). At \(x=1/2\) the series is \(0.5+0.125+0.041667+0.015625+0.00625+\cdots\), whose first four terms total \(0.682292\) and whose limit is \(\ln 2=0.693147\). Integrating added one power to every term and divided each coefficient by the new exponent; it did not change the radius, which is still one.
+
+## Derivation
+
+Let \(f(t)=\sum a_nt^n\) converge for \(|t|<R\) and fix \(x\) with \(|x|<R\). Choose \(r\) with \(|x|<r<R\). The series converges uniformly on \(|t|\le r\), so the partial sums \(f_N(t)=\sum_{n\le N}a_nt^n\) converge uniformly to \(f\) there. Uniform convergence on a compact interval permits interchange of limit and integral:
+\[
+\int_0^xf(t)\,dt=\lim_{N\to\infty}\int_0^xf_N(t)\,dt
+=\lim_{N\to\infty}\sum_{n\le N}\frac{a_n}{n+1}x^{n+1}
+=\sum_{n\ge 0}\frac{a_n}{n+1}x^{n+1}.
+\]
+The radius of the integrated series is unchanged, because
+\[
+\limsup_{n\to\infty}\left|\frac{a_n}{n+1}\right|^{1/n}
+=\limsup_{n\to\infty}|a_n|^{1/n}
+\]
+using \((n+1)^{-1/n}\to 1\). Differentiating the result recovers \(f\) by the fundamental theorem of calculus, since the integrated series is differentiable inside the radius and its derivative is the original series. Endpoint behaviour can change in either direction, because the factor \(n+1\) may turn a conditionally convergent endpoint into an absolutely convergent one.

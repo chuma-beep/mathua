@@ -98,3 +98,14 @@ How does math notation like $(-1,4)$ potentially mean two very different things,
 
 **Exercise**
 
+## Theorem (Distance formula)
+
+The distance between (x₁, y₁) and (x₂, y₂) is √((x₂−x₁)² + (y₂−y₁)²).
+
+## Derivation
+
+The horizontal and vertical differences are the legs of a right triangle whose hypotenuse is the segment, so the Pythagorean theorem gives the formula.
+
+## Worked example
+
+Find the distance between (1,2) and (4,6). **Step 1.** Differences 3 and 4. **Step 2.** √(9+16) = 5. **Step 3.** The unit is the axis unit. **Answer.** 5. **Check.** 3-4-5 is a Pythagorean triple.

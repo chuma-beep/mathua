@@ -60,3 +60,29 @@ On its whole domain the tangent is not injective, because the period $\pi$ makes
 $$\arctan : \mathbb{R} \to \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$$
 
 On this restricted domain $\arctan(\tan(x)) = x,$ and $\tan(\arctan(y)) = y$ for every real $y.$
+
+## Theorem (Properties of the tangent function)
+
+$\tan$ has period $\pi$, is odd, strictly increasing on each interval $(-\pi/2 + k\pi, \pi/2 + k\pi)$, takes every real value once on each such interval, and its derivative is $\sec^2 x \ge 1$.
+
+## Proof
+
+The period and oddness follow from those of sine and cosine. The derivative is $\frac{\cos^2 x + \sin^2 x}{\cos^2 x} = \sec^2 x > 0$, so the function is strictly increasing wherever it is defined. As $x \to \pm\pi/2$ the values tend to $\pm\infty$, so by the intermediate value theorem every real value is attained, and monotonicity makes it unique on the branch.
+
+## Worked example
+
+Solve $\tan x = -2$ for $x \in (-\pi/2,\pi/2)$.
+
+**Step 1.** $x = \arctan(-2)$.
+
+**Step 2.** Numerically $x \approx -1.1071$ radians.
+
+**Step 3.** That is about $-63.43^\circ$.
+
+**Answer.** $x \approx -1.1071$ radians.
+
+**Check.** $\tan(-1.1071) = -2$, and the value lies in the branch, consistent with the range of $\arctan$.
+
+### Counterexample
+
+Tangent is not defined at odd multiples of $\pi/2$, so "solving" there is meaningless. A computation evaluating $\tan(\pi/2)$ from $\sin/\cos$ divides by zero; the graph has a vertical asymptote, and the two one-sided limits diverge with opposite signs. Treating the asymptote as a large finite value distorts any continuity argument.

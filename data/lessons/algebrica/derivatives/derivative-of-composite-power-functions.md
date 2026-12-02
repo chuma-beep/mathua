@@ -67,3 +67,30 @@ Therefore, the derivative of \( y = x^2 \) is equal to:
 
 
 ##### The proposed functions are designed to help you consolidate your understanding of composite function derivatives. Try solving them independently before checking the solutions provided.
+
+## Theorem (the power rule for a composite base)
+
+Let \(u\) be differentiable at \(x\) and let \(n\) be a real constant.
+Where \(u(x)>0\), or where \(n\) is an integer and \(u(x)\neq 0\) for negative
+\(n\),
+\[
+\frac{d}{dx}\bigl(u(x)\bigr)^{n}
+=n\bigl(u(x)\bigr)^{n-1}u'(x).
+\]
+
+## Proof
+
+Write \(F(u)=u^{n}\) and apply the chain rule to \(F(u(x))\). On the range
+of \(u\), \(F'(u)=nu^{n-1}\): for positive \(u\) this is the standard power
+rule for real exponents, and for integer \(n\) it follows by induction from the
+product rule. The chain rule then gives
+\[
+\frac{d}{dx}F(u(x))=F'(u(x))\,u'(x)=n\bigl(u(x)\bigr)^{n-1}u'(x).
+\]
+
+### Common mistake
+
+The inner derivative is the part most often dropped. For
+\(y=(3x+1)^{5}\), the answer is \(5(3x+1)^{4}\cdot 3=15(3x+1)^{4}\), not
+\(5(3x+1)^{4}\). The exponent applies to the whole base, so the base must be
+differentiated as well.

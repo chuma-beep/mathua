@@ -19,3 +19,29 @@ The field $F_9$ has $9 = 3^2$ elements.
 3. So the characteristic is 3, while the order of the field is 9.
 
 Order and characteristic are different invariants: every finite field has order $p^n$ and characteristic $p$, and the exponent $n$ does not appear in the characteristic.
+
+## Theorem (The prime subfield)
+
+Every field has characteristic $0$ or a prime $p$. In characteristic $p$, $(x + y)^p = x^p + y^p$ and the Frobenius map $x \mapsto x^p$ is an injective endomorphism.
+
+## Proof
+
+The characteristic is the kernel of $\mathbb{Z} \to K$, an ideal, hence $0$ or $p\mathbb{Z}$; if $p$ were composite, say $p = ab$, then $ab\cdot1 = 0$ with both factors nonzero in a field of characteristic $p$, impossible for a domain. For the binomial expansion, all intermediate binomial coefficients $\binom{p}{k}$ are divisible by $p$ for $1 \le k \le p-1$, since $p$ divides the numerator and not the denominator, so they vanish in $K$. Injectivity follows because a field has no zero divisors and $x^p = 0$ implies $x = 0$.
+
+## Worked example
+
+Compute in $\mathbb{F}_3$: expand $(a + b)^3$.
+
+**Step 1.** $\binom{3}{1} = 3 \equiv 0$ and $\binom{3}{2} = 3 \equiv 0$.
+
+**Step 2.** So $(a+b)^3 = a^3 + b^3$.
+
+**Step 3.** Check with $a = 1, b = 1$: $(2)^3 = 8 \equiv 2$ and $1 + 1 = 2$.
+
+**Answer.** $(a+b)^3 = a^3 + b^3$ in characteristic $3$.
+
+**Check.** Both sides give $2$ at $a = b = 1$, confirming the collapse of the middle terms.
+
+### Counterexample
+
+The freshman's dream fails in characteristic zero, and applying it there is a standard error. In $\mathbb{Q}$ take $a = b = 1$: $(1+1)^2 = 4$ while $1^2 + 1^2 = 2$. The binomial coefficient $\binom{2}{1} = 2$ is nonzero, so the cross term survives, and the identity is specific to characteristic $p$.

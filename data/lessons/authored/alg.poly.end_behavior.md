@@ -24,3 +24,25 @@ There are only four answers:
 - odd degree, negative leading coefficient: up on the left, down on the right.
 
 Classify the degree as even or odd, then read the sign. The lower-order terms are irrelevant to the answer, which is why the question can give a complicated polynomial and still have a short answer.
+
+## Theorem (end behaviour from the leading term)
+
+As $|x|\to\infty$ a polynomial behaves like its leading term $a_nx^n$: for even $n$ both ends go the same way (up if $a_n>0$), for odd $n$ they go opposite ways.
+
+## Proof
+
+Factor out $x^n$: $p(x)=x^n(a_n+a_{n-1}/x+\cdots+a_0/x^n)$, and the bracket tends to $a_n$, so the sign and growth are those of $a_nx^n$ for large $|x|$.
+
+## Worked example
+
+**Step 1.** $p(x)=-2x^3+5x$: odd degree, negative leading coefficient.
+**Step 2.** As $x\to\infty$, $p\to-\infty$; as $x\to-\infty$, $p\to+\infty$.
+**Step 3.** Numerically $p(10)=-1950$ and $p(-10)=1950$.
+
+**Answer.** down on the right, up on the left.
+
+**Check.** The computed values match the sign rule for odd degree with negative leading coefficient.
+
+### Common mistake
+
+deciding end behaviour from the constant term or from a factor rather than the leading term.

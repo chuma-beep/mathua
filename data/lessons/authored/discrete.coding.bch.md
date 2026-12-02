@@ -19,3 +19,29 @@ To check your understanding, shift a codeword, count consecutive roots and evalu
 BCH codes turn an algebraic root pattern into a distance guarantee. The designed distance is often met exactly for small lengths.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller coefficients and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem (BCH bound)
+
+Let $\alpha$ be a primitive $n$-th root of unity in some extension field and let the cyclic code have generator polynomial $g$ whose roots include $\alpha^{b},\alpha^{b+1},\dots,\alpha^{b+\delta-2}$ for $\delta-1$ consecutive powers. Then every nonzero codeword has weight at least $\delta$.
+
+## Proof
+
+Suppose a codeword $c$ has weight $w<\delta$ with nonzero entries in positions $i_1,\dots,i_w$. Since $c$ is a multiple of $g$, it vanishes at each of the $\delta-1$ consecutive powers, giving the system $\sum_{j=1}^{w}c_{i_j}\alpha^{i_j(b+t)}=0$ for $t=0,\dots,\delta-2$. Dividing the $t$-th equation by $\alpha^{i_1(b+t)}$ and subtracting consecutive equations reduces the system to a Vandermonde matrix in the distinct values $\alpha^{i_j}$ multiplied by $\delta-1$ unknowns. A Vandermonde matrix with distinct nodes is invertible, so all $c_{i_j}$ vanish, contradicting nonzero weight. Hence $w\ge\delta$.
+
+## Worked example
+
+Take $q=16$ with $\alpha$ a primitive element, $n=15$, and the narrow-sense BCH code with designed distance $\delta=5$, whose generator has roots $\alpha,\alpha^2,\alpha^3,\alpha^4$.
+
+**Step 1.** The roots are $\alpha,\alpha^2,\alpha^3,\alpha^4$. Over $\mathbb F_2$ each root contributes its whole cyclotomic coset: the coset of 1 is $\{1,2,4,8\}$ and the coset of 3 is $\{3,6,12,9\}$.
+
+**Step 2.** Each of these two cosets has four elements, so each corresponding minimal polynomial has degree 4 and $\deg g=4+4=8$.
+
+**Step 3.** The dimension is $k=15-8=7$, so the code is $[15,7,d]$ with $d\ge5$ by the bound.
+
+**Answer.** The narrow-sense binary BCH code with $\delta=5$ has parameters $[15,7,5]$: it encodes 7 bits into 15 and corrects $t=2$ errors.
+
+**Check.** The code has $2^7=128$ codewords out of $2^{15}=32768$ words, and the Hamming code on the same length, with $\delta=3$, has dimension $15-4=11$ and minimum distance 3, so demanding the extra two consecutive roots costs exactly four information bits.
+
+### Common mistake
+
+The BCH bound is a guarantee $d\ge\delta$ for a *designed* distance, not the exact distance; the true minimum distance can be larger, and computing it requires more than counting consecutive roots.

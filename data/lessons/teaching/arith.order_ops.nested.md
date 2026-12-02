@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Nested brackets are evaluated from the inside out, because the inner value is what the outer operation acts on. Working inward keeps the structure of the expression intact. This section practises expressions with brackets inside brackets, including those containing powers.
+
 # Order of Operations
 
 When you write something down, it's important that the people who read it will understand what you actually meant. But language can be ambiguous. If we say in English, "two times three squared", do we mean that:
@@ -10,6 +12,8 @@ When you write something down, it's important that the people who read it will u
 So it makes a difference, and the English phrase "two times three squared" is arguably ambiguous.
 
 English is allowed to be ambiguous. But math needs to be unambiguous and mean the same thing for everyone who reads it. So for this reason, there are some rules that we've all agreed to that control what a math expression really means. These rules are called the "order of operations", which we review here.
+
+Nested brackets are worked from the inside out, because the inner value is what the outer bracket receives.
 
 ## Grouping Symbols
 
@@ -192,3 +196,11 @@ You might notice in  the exercise  that $-4^3$ and $(-4)^3$ each have the same r
 
 ##
 
+
+### Common mistake: evaluating the outer bracket first
+
+When brackets are nested, the innermost pair is computed first. Starting at the outside applies operation to values that have not been simplified and gives a different answer. Mark the innermost pair, compute it, then rewrite the expression before continuing.
+
+## Worked example
+
+\(2 \times (3 + 4 \times (5 - 2))\). Inner bracket: \(5 - 2 = 3\). Multiply inside: \(4 \times 3 = 12\). Outer bracket: \(3 + 12 = 15\). Finally \(2 \times 15 = 30\).

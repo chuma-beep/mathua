@@ -24,3 +24,34 @@ Failures of normality usually involve a large product or a topology with too man
 
 When a proof needs normality, check the hypothesis explicitly. Compact Hausdorff is enough, metric is enough, and a closed subspace of a normal space is enough. Do not assume that an open subspace or an arbitrary quotient preserves the property.
 
+## Theorem
+
+**Theorem.** Every metric space is normal: if $A,B$ are disjoint closed sets, there are disjoint open $U \supseteq A$, $V \supseteq B$.
+
+## Proof
+
+Define $f(x) = d(x,A) = \inf\{d(x,a) : a \in A\}$ and similarly $g(x)=d(x,B)$. Both are continuous, since $|d(x,A)-d(y,A)| \le d(x,y)$. For a closed set $A$, $d(x,A)=0$ iff $x \in A$.
+
+Now $A$ and $B$ are disjoint and closed, so no point has $f(x)=g(x)=0$. Set
+$$ U = \{x : f(x) < g(x)\}, \qquad V = \{x : g(x) < f(x)\}. $$
+Both are open because $f-g$ is continuous. If $a \in A$ then $f(a)=0$ and $g(a)>0$ (as $a \notin B$), so $a \in U$; symmetrically $B \subseteq V$. And $U \cap V = \emptyset$ since no point can satisfy both strict inequalities. $\square$
+
+The same distance functions give Urysohn's lemma directly in metric spaces: $x \mapsto f(x)/(f(x)+g(x))$ is continuous, $0$ on $A$, $1$ on $B$.
+
+## Worked example
+
+Separate $A=\{(0,0)\}$ and $B=\{(x,y) : x \ge 1\}$ in $\mathbb{R}^2$.
+
+**Step 1.** $f(x,y) = \sqrt{x^2+y^2}$ and $g(x,y) = \max(0,\,1-x)$.
+
+**Step 2.** $U=\{f<g\}$ contains the origin and $V=\{g<f\}$ contains the half-plane $x\ge 1$.
+
+**Step 3.** The point $(0.5,0)$ has $f=0.5$ and $g=0.5$, so it lies in neither; the sets are separated by the circle of radius $1/2$ and the line $x=1/2$.
+
+**Answer.** $U$ and $V$ are disjoint open neighbourhoods, with a gap between them.
+
+**Check.** Any point with $f=g$ is on the bisector of the two closed sets, which is exactly the gap the construction leaves.
+
+### Counterexample
+
+The Sorgenfrey line (basis $[a,b)$) is normal, but its square, the Sorgenfrey plane, is not. The antidiagonal $L=\{(x,-x)\}$ is closed and discrete in the subspace topology, and the sets $A=\{(x,-x) : x \in \mathbb{Q}\}$ and $B=\{(x,-x) : x \notin \mathbb{Q}\}$ are disjoint closed subsets of the plane with no disjoint open neighbourhoods, because any basic rectangle meeting one meets the other. So normality is not productive, which is why the metrization theorems ask for a countable base rather than for separation axioms alone.

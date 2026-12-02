@@ -119,3 +119,31 @@ The residue classes modulo \(n\) can be added and multiplied in a way that is co
 \]
 
 yields two well-defined operations on \(\mathbb{Z}/n\mathbb{Z}\), thanks to the compatibility of congruence with addition and multiplication. Under these operations \(\mathbb{Z}/n\mathbb{Z}\) becomes a finite commutative ring, and when \(n\) is prime it becomes a field. The modulo operator is therefore not only a computational device but also the arithmetic foundation on which an entire family of finite algebraic structures is built.
+
+## Theorem (congruence is an equivalence relation compatible with arithmetic)
+
+For a modulus $m\ge 1$, $a\equiv b\pmod m$ means $m\mid(a-b)$. This relation is reflexive, symmetric and transitive, and if $a\equiv b$ and $c\equiv d$ then $a+c\equiv b+d$ and $ac\equiv bd\pmod m$.
+
+## Proof
+
+Reflexivity: $m\mid 0$. Symmetry: $m\mid(a-b)$ implies $m\mid(b-a)$. Transitivity: $m\mid(a-b)$ and $m\mid(b-c)$ give $m\mid(a-c)$ by adding. For products, $ac-bd = a(c-d)+d(a-b)$, and both terms are multiples of $m$.
+
+## Worked example
+
+**Step 1.** $38\equiv 2\pmod{12}$ because $38-2=36=3\cdot 12$.
+
+**Step 2.** Multiply: $38\cdot 7 = 266$ and $2\cdot 7 = 14$, and $266-14 = 252 = 21\cdot 12$, so $266\equiv 14\equiv 2\pmod{12}$.
+
+**Step 3.** Reduce the second factor first: $14\equiv 2$, so $38\cdot 7\equiv 2\cdot 2 = 4\pmod{12}$; and indeed $266 = 22\cdot 12+2$, consistent with $2\cdot 7 = 14\equiv 2$.
+
+**Answer.** $38\cdot 7\equiv 2\pmod{12}$.
+
+**Check.** Direct division gives remainder 2 both ways.
+
+### Common mistake
+
+Cancelling a factor without checking coprimality with $m$: $4\cdot 3\equiv 1\cdot 3\pmod 6$ but $4\not\equiv 1\pmod 6$, because $\gcd(3,6)\neq 1$.
+
+## Theorem (complete residue systems)
+
+Every integer is congruent modulo $m$ to exactly one of $0,1,\dots,m-1$, so arithmetic modulo $m$ can be done on that finite set with the results reduced into range.

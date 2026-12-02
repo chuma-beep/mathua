@@ -1,3 +1,5 @@
+Ordering operations in decimals follows the same hierarchy as whole numbers: grouping symbols, then exponentiation, then multiplication and division, then addition and subtraction, left to right within a level. The decimal points change the arithmetic, not the precedence.
+
 # Ordering decimals
 
 ## Comparing Decimals Digit by Digit
@@ -17,3 +19,21 @@ The ordered list is 0.07, 0.7 and 0.75. Check each neighboring pair, because a s
 Negative decimals follow the same rule with one reversal: the value farther from zero is smaller. Compare -0.3 and -0.8. The point -0.8 is farther left, so it is the smaller number.
 
 Order -0.8, -0.3 and 0.05 by placing them on the line. The two negatives sit left of zero with -0.8 leftmost. The value 0.05 sits just right of zero. A negative decimal is always less than a positive one.
+
+## Worked example
+
+Evaluate 2 + 3 × 0.5².
+
+**Step 1.** Square first: 0.5² = 0.25.
+
+**Step 2.** Multiply: 3 × 0.25 = 0.75.
+
+**Step 3.** Add: 2 + 0.75 = 2.75.
+
+**Answer.** 2.75.
+
+**Check.** Evaluating left to right instead would give (2+3)×0.25 = 1.25, which differs, so the order mattered.
+
+### Common mistake
+
+Multiplications happen before additions, even when the addition appears first. Reading 2 + 3 × 0.5 as (2 + 3) × 0.5 gives 2.5, but the correct value is 3.5 for that expression without the exponent. Work through the hierarchy rather than left to right.

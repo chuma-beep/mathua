@@ -1,5 +1,7 @@
 # Absolute value
 
+The absolute value of a number is its distance from zero on the number line, so it is never negative. Distance ignores direction, which is why \(|-5| = |5| = 5\).
+
 ![Absolute value as distance from zero](svg/number-line-absolute-value.svg)
 
 ## Definition
@@ -185,3 +187,7 @@ The absolute value is not merely a convenient notation for removing signs. It is
 The absolute value \( |\cdot| \) satisfies all three. The first condition holds by definition, since \( |x| = 0 \) if and only if \( x = 0 \). The second follows directly from the multiplicative property \( |x \cdot y| = |x| \cdot |y| \), applied with \( y = \lambda \). The third is precisely the triangle inequality proved above.
 
 > This observation places the absolute value within a broader mathematical structure and clarifies why its properties, in particular the triangle inequality, are not isolated facts but rather specific instances of general principles that reappear throughout analysis and linear algebra.
+
+### Common mistake
+
+Writing a negative absolute value. Distance cannot be negative, so \(|-5|\) is 5, not \(-5\).

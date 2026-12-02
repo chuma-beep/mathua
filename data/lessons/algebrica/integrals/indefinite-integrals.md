@@ -157,3 +157,19 @@ Below is a summary of the most common basic integrals, useful in calculus and fo
 + \[\int \frac{dx}{\sqrt{1 - x^2}} = \arcsin x + c\]
 
 > These identities hold on any interval where the integrand is defined and continuous.
+
+## Theorem (Antiderivatives differ by a constant)
+
+Let \(F\) and \(G\) be differentiable on an interval \(I\) with \(F'(x)=G'(x)\) for every \(x \in I\). Then \(G(x)=F(x)+C\) for some constant \(C\). Consequently the indefinite integral of \(f\) on an interval is the family \(F(x)+C\), and two antiderivatives of the same function differ by a constant.
+
+## Proof
+
+Set \(H = G - F\). Then \(H' = G' - F' = 0\) on the interval. Pick any \(a \in I\). By the mean value theorem, for \(x \neq a\) there is \(c\) between \(a\) and \(x\) with
+\[
+H(x) - H(a) = H'(c)\,(x-a) = 0 .
+\]
+Hence \(H(x)=H(a)\) for every \(x \in I\), so \(H\) is constant. That constant is the \(C\) in the statement. The interval hypothesis matters: on a disconnected domain the constant may differ on each component.
+
+### Common mistake
+
+Dropping the \(+C\) is not a cosmetic omission: it turns a family of curves into one curve and makes initial-value problems unsolvable. A subtler error is to use one constant across a domain with a gap, such as \(1/x\) on \((-\infty,0)\cup(0,\infty)\), where the two branches may carry different constants.

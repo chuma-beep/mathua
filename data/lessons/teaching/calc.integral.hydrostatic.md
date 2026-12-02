@@ -15,3 +15,15 @@ At depth $y$ the pressure is $\rho g y$. A thin horizontal strip of height $dy$ 
 ## Why the integral appears
 
 The pressure is not constant over the plate, so multiplying the total area by one pressure would be wrong. The integral weights each strip by its depth, which is why a deeper plate feels more force even when its area is unchanged. The same formula with a variable width handles triangles, semicircles and any other vertical shape.
+
+## Derivation
+
+At depth $h$ below the surface a fluid exerts pressure $p=\rho g h$ in every direction. Consider a horizontal strip of a vertical plate at depth $h$, of height $dh$ and width $w(h)$. Its area is $w(h)\,dh$, so the force on it is
+
+$$dF=p\,dA=\rho g h\,w(h)\,dh.$$
+
+The total force is the sum over strips, and because pressure and width are continuous functions of depth, the Riemann sums converge to
+
+$$F=\rho g\int_0^H h\,w(h)\,dh.$$
+
+The depth is measured from the free surface, not from the bottom of the plate, and that choice fixes the coordinate in the integral. If the plate is described by $x$ running along its width and $y$ vertically, then $h$ is a linear function of $y$ and $w$ is the horizontal extent at that height. The same argument gives the hydrostatic moment about an axis by weighting each strip with its depth or its horizontal position, which is how the centre of pressure is computed.

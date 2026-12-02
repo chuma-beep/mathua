@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Multiplying by ten, five and two follows patterns that can be seen in the digits, which makes these facts the easiest to recall and the most useful for mental arithmetic. This section connects the pattern to the meaning, so it survives when the numbers grow.
+
 ## 1.4 Multiply Whole Numbers
 
 ### Learning Objectives
@@ -773,3 +775,7 @@ Zoila bought a rectangular rug. The rug is 8 feet long by 5 feet wide. What is t
 ### Try It 1.110
 
 Rene’s driveway is a rectangle 45 feet long by 20 feet wide. What is the area of the driveway?
+
+### Common mistake: expecting every multiple of five to end in zero
+
+Five times an even number ends in zero, but five times an odd number ends in five, so five times seven is thirty-five. The rule is that a multiple of five ends in zero or five, and a multiple of ten ends in zero. Check the parity of the other factor before predicting.

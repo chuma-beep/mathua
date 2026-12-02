@@ -133,3 +133,29 @@ which fail to be intervals precisely because they can be separated into two disj
 
 
 > The two intervals occupy separate, non-overlapping portions of the real line and cannot be joined into a single connected piece, which confirms that their union is not an interval.
+
+## Theorem (interval notation)
+
+The set $\{x:a<x<b\}$ is $(a,b)$; including an endpoint replaces the round bracket with a square one, so $\{x:a\le x\le b\}=[a,b]$. Sets unbounded above or below use $\infty$ with a round bracket always, as in $[a,\infty)$.
+
+## Proof
+
+An interval is determined by its endpoints and by whether each endpoint belongs to the set. The four combinations of inclusion give the four bracket patterns, and a bracket at $\pm\infty$ is never square because no real number equals $\infty$.
+
+## Worked example
+
+Write $\{x:-2<x\le5\}$ and $\{x:x\ge1\}$ in interval notation.
+
+**Step 1.** At $-2$ the inequality is strict, so the bracket is round.
+
+**Step 2.** At 5 it is weak, so the bracket is square: $(-2,5]$.
+
+**Step 3.** For $x\ge1$ the lower end is included and the upper is unbounded: $[1,\infty)$.
+
+**Answer.** $(-2,5]$ and $[1,\infty)$.
+
+**Check.** Test $x=5$: it satisfies the first set, matching the square bracket; $x=-2$ does not, matching the round one.
+
+### Common mistake
+
+Writing $[1,\infty]$ or $(a,b]$ when the endpoint is excluded, which changes the set by a single point.

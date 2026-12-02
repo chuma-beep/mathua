@@ -23,3 +23,27 @@ So non-strict $dV/dt \le 0$ buys stability only; strict negativity buys converge
 ## Stability without solving
 
 LaSalle extends the method to $dV/dt \le 0$ via invariant sets, and the converse holds too: every asymptotically stable equilibrium owns some Lyapunov function. Energy-like decay certifies stability.
+
+## Theorem (Lyapunov's direct method)
+
+Let $0$ be an equilibrium and $V$ a $C^1$ function with $V(0)=0$, $V>0$ nearby. If $\dot V\le0$ then $0$ is stable; if $\dot V<0$ off the equilibrium then $0$ is asymptotically stable; if $\dot V>0$ somewhere arbitrarily near $0$ then $0$ is unstable.
+
+## Proof
+
+For $\varepsilon>0$ choose $c>0$ with $\{V\le c\}\subset B_\varepsilon$; this is possible because $V$ is continuous with an isolated zero. Trajectories starting in that sublevel set never leave it since $\dot V\le0$, giving stability. Strict decrease plus compactness of the sublevel set forces $\omega$-limits into $\{V=0\}$... more precisely into the largest invariant subset of $\{\dot V=0\}$, which is the origin under the strict condition.
+
+## Worked example
+
+$x'=-x^3$, $V=x^2/2$.
+
+**Step 1.** $\dot V=x(-x^3)=-x^4\le0$, with equality only at $x=0$.
+
+**Step 2.** The set $\{V\le c\}$ is an interval that solutions cannot leave.
+
+**Answer.** The origin is globally asymptotically stable, and the decay is algebraic, like $t^{-1/2}$.
+
+**Check.** Solving, $x^{-2}=x_0^{-2}+2t$, so $x\to0$ but no exponential rate.
+
+### Common mistake
+
+Concluding asymptotic stability from $\dot V\le0$ alone. For $x'=0$, $y'=0$ with $V=x^2$, $\dot V=0$ everywhere and the origin is merely stable, not attracting.

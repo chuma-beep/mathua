@@ -23,3 +23,25 @@ So linear threshold units compose into multilayer networks: one hidden layer of 
 ## When the step is not enough
 
 The step activation has zero gradient almost everywhere, so it cannot be trained by gradient descent. Sigmoid or ReLU replacements keep the same weighted-sum front end but pass a usable derivative backward, the perceptron idea survives, the threshold does not.
+
+## Theorem (the perceptron converges on separable data)
+
+Updating $w\leftarrow w+yx$ only on mistakes, the perceptron makes at most $(R/\gamma)^2$ mistakes on data with $\|x\|\le R$ and margin $\gamma=\min_i y_iw^{*\mathsf T}x_i/\|w^*\|$; it need not converge when the data are not separable.
+
+## Proof
+
+Track $\|w\|^2$ and $w^{\mathsf T}w^*$. On each mistake $w^{\mathsf T}w^*$ increases by $y\,x^{\mathsf T}w^*\ge\gamma\|w^*\|$, while $\|w\|^2$ grows by at most $R^2$ plus a cross term bounded using the mistake condition. Combining the two bounds gives a finite mistake count proportional to $(R/\gamma)^2$.
+
+## Worked example
+
+**Step 1.** Points $(1,1)$ with $y=+1$ and $(-1,-1)$ with $y=-1$, start $w=0$.
+**Step 2.** First point: $w^{\mathsf T}x=0$, mistake, $w=(1,1)$.
+**Step 3.** Second point: $w^{\mathsf T}x=-2<0$, correct, no update.
+
+**Answer.** $w=(1,1)$ after one update, separating both points.
+
+**Check.** Both points satisfy $y\,w^{\mathsf T}x>0$: $2>0$ and $2>0$, so the algorithm stops.
+
+### Common mistake
+
+running the perceptron on overlapping classes and expecting convergence; the weights then cycle indefinitely.

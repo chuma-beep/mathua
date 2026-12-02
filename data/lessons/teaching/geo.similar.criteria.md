@@ -25,3 +25,15 @@ Using Similarity is one part of the larger picture. Read the statements below, d
 - Identify the objects and labels used in using similarity.
 - Apply the relationship to a numerical or coordinate example.
 - Check the answer against the geometry and the other sections.
+
+## Theorem (Similarity criteria)
+
+Two triangles are similar when two pairs of angles are equal (AA), when the ratios of all three corresponding sides are equal (SSS), or when two side ratios and the included angle are equal (SAS).
+
+## Derivation
+
+AA fixes the third angle, so the triangles share shape and differ only by scale. SSS and SAS force the corresponding angle by the law of cosines, so the angle condition follows from the lengths.
+
+## Worked example
+
+Are triangles with sides 4, 6, 8 and 6, 9, 12 similar? **Step 1.** Ratios 6/4 = 1.5, 9/6 = 1.5, 12/8 = 1.5. **Step 2.** All three ratios agree. **Step 3.** SSS gives similarity. **Answer.** Yes, similar with ratio 1.5. **Check.** The areas are in ratio 2.25, as the square of the side ratio requires.

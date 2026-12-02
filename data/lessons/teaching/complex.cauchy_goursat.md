@@ -28,3 +28,34 @@ Sketch why only analyticity is needed, for a triangle $T$:
 3. Linearize at $z_0$: analyticity makes $f$ nearly linear there, and linear functions integrate to 0 over triangles, squeezing the integral to 0.
 
 So Goursat's subdivision removes the continuity-of-$f'$ assumption: analyticity plus shrinking geometry already forces the integral to vanish, which then yields local antiderivatives and infinite differentiability.
+
+## Theorem (Cauchy–Goursat)
+
+Let $f$ be analytic on a simply connected domain $\Omega$ and let $\gamma$ be a closed piecewise smooth curve in $\Omega$. Then
+$$\oint_\gamma f(z)\,dz = 0 .$$
+
+## Proof
+
+Write $f = u + iv$ and $dz = dx + i\,dy$, so
+$$f\,dz = (u\,dx - v\,dy) + i\,(v\,dx + u\,dy).$$
+On a curve bounding a region $D \subset \Omega$, Green's theorem gives
+$$\oint_\gamma f\,dz = -\iint_D (v_x + u_y)\,dA + i\iint_D (u_x - v_y)\,dA .$$
+The Cauchy–Riemann equations $u_x = v_y$ and $u_y = -v_x$ make both integrands vanish. Goursat's contribution removes the hypothesis that $f'$ is continuous: subdivide the interior into $4^n$ triangles, note that the integral over the union is the sum, and show the total is $O(4^{-n})$ by the differentiability estimate $f(z) - f(a) - f'(a)(z-a) = o(|z-a|)$. Letting $n \to \infty$ gives $0$.
+
+## Worked example
+
+Compute $\displaystyle\oint_{|z|=1} \frac{e^{z^2}}{z-3}\,dz$.
+
+**Step 1.** The integrand is $e^{z^2}/(z-3)$. The numerator is entire and the denominator vanishes only at $z = 3$.
+
+**Step 2.** The disc $|z| \le 1$ lies at distance $2$ from $z=3$, so the integrand is analytic on a neighbourhood of the closed disc.
+
+**Step 3.** By Cauchy–Goursat the integral over the closed curve is $0$.
+
+**Answer.** $0$.
+
+**Check.** The ML bound gives only $|\oint| \le 2\pi \cdot \max_{|z|=1}|e^{z^2}|/2 \le \pi e$, which is consistent with but does not prove $0$; the theorem, not the estimate, is what closes the argument.
+
+### Common mistake
+
+Applying the theorem to $1/z$ on $|z| = 1$. The function is analytic on the punctured plane but not at $0$, which lies inside the curve, so the hypothesis fails and indeed $\oint dz/z = 2\pi i \ne 0$.

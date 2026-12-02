@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A composite number can be built by multiplying smaller whole numbers, so it has more than two factors. Recognising composites is the other half of recognising primes, and it is the step that makes factoring and simplifying fractions possible.
+
 ## 2.4 Find Multiples and Factors
 
 ### Learning Objectives
@@ -586,3 +588,7 @@ Identify the number as prime or composite:
 ### Links To Literacy
 
 The Links to Literacy activities *One Hundred Hungry Ants*, *Spunky Monkeys on Parade* and *A Remainder of One* will provide you with another view of the topics covered in this section.
+
+### Common mistake: calling a prime composite because it looks odd or large
+
+Whether a number is composite depends on its factors, not its size or its last digit. Seven and eleven are prime despite looking unusual, and nine is composite because three times three makes it. Test small divisors before deciding.

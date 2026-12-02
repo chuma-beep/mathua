@@ -19,3 +19,25 @@ Continuity at the boundary requires both one-sided pieces to arrive at the same 
 A piecewise graph can model a parking fee that changes after the first hour, a tax bracket, or a shipping rate that drops above a weight. The break is part of the model, not an error in the drawing.
 
 To evaluate, find the input on the horizontal axis, move vertically to the piece that owns that input, and read the height. To work backward, find the height and collect every input whose piece reaches it. A piecewise function can therefore have several inputs with the same output.
+
+## Theorem (piecewise graphs are drawn branch by branch)
+
+To graph a piecewise function, draw each branch only on the interval where its condition holds, using a filled dot where the endpoint is included and an open dot where it is excluded.
+
+## Proof
+
+Each branch is an ordinary function restricted to a subset of the domain, so its graph is the part of that function's graph lying over the specified interval. The endpoint convention follows from the strict or non-strict inequality in the condition, and a filled dot must lie on the branch that actually attains the value.
+
+## Worked example
+
+**Step 1.** $f(x)=x+1$ for $x<1$ and $x^2$ for $x\ge1$.
+**Step 2.** Left branch ends at the open point $(1,2)$.
+**Step 3.** Right branch starts at the filled point $(1,1)$.
+
+**Answer.** a jump at $x=1$: the left limit is 2, the value is 1, the right limit is 1.
+
+**Check.** Only the right branch attains $x=1$, and $f(1)=1$; the left limit 2 is not attained.
+
+### Common mistake
+
+drawing both branches through the join, which hides the jump or invents a value.

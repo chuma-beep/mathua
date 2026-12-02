@@ -15,3 +15,30 @@ Perpendicular components do not interfere: the horizontal part of the resultant 
 ## Components in general
 
 For vectors at arbitrary angles, resolve each into horizontal and vertical components first, add the components separately, then recompute magnitude and direction. The same procedure handles forces, velocities and displacements. The resultant is zero exactly when the component sums are both zero, which is the condition for equilibrium.
+
+## Theorem (magnitude of a sum)
+
+If two vectors of lengths $p$ and $q$ meet at angle $\theta$, the resultant has length
+$$|\mathbf p+\mathbf q|=\sqrt{p^2+q^2+2pq\cos\theta}.$$
+
+## Proof
+
+Expand $|\mathbf p+\mathbf q|^2=|\mathbf p|^2+2\mathbf p\cdot\mathbf q+|\mathbf q|^2$ and replace the dot product by $pq\cos\theta$.
+
+## Worked example
+
+Add $5$ and $3$ at $60^\circ$.
+
+**Step 1.** Squares: $25$ and $9$.
+
+**Step 2.** Cross term: $2(5)(3)(0.5)=15$.
+
+**Step 3.** Sum and root: $\sqrt{49}=7$.
+
+**Answer.** The resultant is $7$.
+
+**Check.** It lies between $|5-3|=2$ and $5+3=8$, as any sum of these lengths must.
+
+### Common mistake
+
+Adding $5+3=8$ assumes the vectors point the same way; at $60^\circ$ the resultant is strictly shorter.

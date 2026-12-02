@@ -17,3 +17,7 @@ A second case is \(\frac{11}{12} + \frac{7}{8}\). Both round up to 1, so the est
 Bracket the sum with one fraction rounded down and the other rounded up. For the first case, \(\frac{1}{2} + \frac{1}{2} = 1\) is a lower bracket and \(1 + \frac{1}{2} = 1.5\) is an upper bracket and 1.069 sits between them.
 
 An estimate is trustworthy when its error direction is known.
+
+### Common mistake
+
+An estimate is not a bound unless the rounding direction of every term is known. Rounding $\frac{11}{12}$ and $\frac{7}{8}$ up to 1 gives 2, but that total lies above the true sum of about 1.79. Rounding $\frac{5}{8}$ and $\frac{4}{9}$ to $\frac{1}{2}$ gives 1, which lies below the true 1.069. State which terms moved up and which moved down before trusting the direction of the error.

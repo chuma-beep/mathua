@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+The least common multiple is the smallest number that both of two numbers divide exactly, and it is what makes denominators match when fractions are added. The product of two numbers is a common multiple but usually not the least one. This section separates the two ideas.
+
 ## 2.5 Prime Factorization and the Least Common Multiple
 
 ### Learning Objectives
@@ -434,3 +436,7 @@ Find the LCM using the prime factors method: 55,88
 ### Try It 2.108
 
 Find the LCM using the prime factors method: 60,72
+
+### Common mistake: using the product as the least common multiple
+
+Multiplying the two numbers always gives a common multiple, but it is the least one only when the numbers share no factor. Four and six have twelve as their least common multiple, not twenty-four. Listing multiples or using prime factors finds the smallest, which keeps later arithmetic smaller.

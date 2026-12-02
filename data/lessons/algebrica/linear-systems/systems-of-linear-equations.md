@@ -83,3 +83,31 @@ We now compute the values of \( x_1 \), \( x_2 \), and \( x_3 \) from the matrix
 Therefore, the solutions of the system are:
 
 \[x_1 = \dfrac{1}{2} \quad\quad x_2 = 2 \quad\quad x_3 = \dfrac{3}{2} \]
+
+## Theorem (substitution for a line and a conic)
+
+The intersection points of $y=mx+b$ with a conic satisfy a single quadratic in $x$ after substitution, so there are at most two intersection points, and the discriminant decides whether there are two, one (tangency) or none.
+
+## Proof
+
+Substituting $y=mx+b$ into the conic's equation of degree two produces a polynomial of degree at most two in $x$. A real quadratic has at most two real roots, counted by the discriminant $\Delta=b^2-4ac$; each root gives exactly one $y$ through the line, so the number of real solutions is two, one or zero.
+
+## Worked example
+
+Solve $y=x+1$ and $y=x^2-1$.
+
+**Step 1.** Substitute: $x+1=x^2-1$.
+
+**Step 2.** Rearrange: $x^2-x-2=0$.
+
+**Step 3.** Factor: $(x-2)(x+1)=0$, so $x=2$ or $x=-1$.
+
+**Step 4.** $y=x+1$ gives $y=3$ and $y=0$.
+
+**Answer.** The solutions are $(2,3)$ and $(-1,0)$.
+
+**Check.** Both points satisfy the parabola: $2^2-1=3$ and $(-1)^2-1=0$.
+
+### Common mistake
+
+Solving only for $x$ and reporting $(2,0)$ or dropping the second pair. Each $x$ needs its own $y$ from the line, and both coordinates must satisfy both equations.

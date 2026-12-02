@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Two-digit addition is where place value starts to do the work. The answer is right only when each column is added to its own kind, ones to ones and tens to tens. This section moves from blocks to the written column and introduces carrying.
+
 ## 1.2 Add Whole Numbers
 
 ### Learning Objectives
@@ -29,6 +31,10 @@ To describe addition, we can use symbols and words.
 | Operation | Notation | Expression | Read as         | Result                     |
 |-----------|----------|------------|-----------------|----------------------------|
 | Addition  | $+$    | $3 + 4$  | three plus four | the sum of 3 and 4 |
+
+### Common mistake: adding across place values
+
+A common error is to add the ones digit of one number to the tens digit of the other, or to write a two-digit sum under a single column. Lining up the columns first, then working right to left, prevents both, because the position of a digit is what says how much it is worth.
 
 ### Example 1.11
 

@@ -385,3 +385,25 @@ A bowl of Halloween candy contains 5 chocolate candies and 3 lemon candies. Tany
 ### Try It 5.114
 
 Dan has 2 pairs of black socks and 6 pairs of blue socks. He will choose one pair at random to wear tomorrow. (a) Find the probability Dan will choose a pair of black socks (b) Convert the fraction to a decimal.
+
+## Worked example
+
+Four independent rolls of a fair die: what is the probability of at least one six?
+
+The direct route splits into one six, two sixes, three sixes and four sixes, and those cases are disjoint, so their probabilities add. The complement is simpler. "No six" has probability $(5/6)^4 = 625/1296$ on all four rolls, so
+
+$$P(\text{at least one six}) = 1 - \frac{625}{1296} = \frac{671}{1296} \approx 0.518.$$
+
+The complement rule turns a union of four cases into one product. That is the usual reason to reach for it: "at least one" is awkward directly and easy through its negation.
+
+## Derivation
+
+For any event $A$, the event and its complement are disjoint and together fill the sample space:
+
+$$A \cap A^c = \varnothing, \qquad A \cup A^c = S.$$
+
+Additivity on disjoint events and normalisation give
+
+$$P(A) + P(A^c) = P(A \cup A^c) = P(S) = 1,$$
+
+so $P(A^c) = 1 - P(A)$. The identity holds for every event, and it is exact, not an approximation. It also explains why probabilities of complementary events must sum to one: if a forecast says a $70\%$ chance of rain, the implied chance of no rain is $30\%$, and the two statements carry the same information.

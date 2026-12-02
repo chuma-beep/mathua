@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Any fraction with a denominator built from factors of 2 and 5 has a terminating decimal, because such a fraction can be rewritten over a power of ten. The conversion is exact, not an approximation, and the number of decimal places equals the power needed.
+
 ## 5.3 Decimals and Fractions
 
 ### Learning Objectives
@@ -430,3 +432,21 @@ A circle has radius $\frac{5}{21}$ meters. Approximate its (a) circumference and
 ### Try It 5.78
 
 A circle has radius $\frac{10}{33}$ inches. Approximate its (a) circumference and (b) area.
+
+## Worked example
+
+Convert 3/8 to a decimal.
+
+**Step 1.** 8 = 2³, so multiply numerator and denominator by 5³ = 125.
+
+**Step 2.** 3/8 = 375/1000.
+
+**Step 3.** Write as a decimal with three places: 0.375.
+
+**Answer.** 3/8 = 0.375.
+
+**Check.** 0.375·8 = 3.000, confirming the value, and the denominator's only prime factor is 2.
+
+### Common mistake
+
+Not every fraction terminates, so dividing and rounding is not a conversion. 1/3 becomes 0.333... forever, unlike 3/8; the rule is that the denominator must have no prime factors other than 2 and 5. Rounding a non-terminating decimal and calling it exact changes the value.

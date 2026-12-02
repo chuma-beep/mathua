@@ -19,3 +19,27 @@ The word *disjoint* carries the work. If the two sets of outcomes overlapped, ad
 Most problems need both, and the order is what makes the working readable. To count the 4-character codes that begin with a letter and end with a digit: 26 choices for each of the first three characters and 10 for the last, so the product rule gives \(26^3 \times 10 = 175{,}760\).
 
 When a problem splits into cases that cannot both happen, count each case with the product rule and add the results with the sum rule.
+
+## Theorem (product and sum rules)
+
+If a choice is made in $k$ ordered stages with $n_i$ options at stage $i$, the number of outcomes is $n_1n_2\cdots n_k$. If instead the outcomes split into disjoint classes of sizes $m_1,\dots,m_r$, the total is $m_1+\cdots+m_r$.
+
+## Proof
+
+Induct on $k$. For $k=1$ the count is $n_1$. For the step, each of the $n_1\cdots n_k$ partial outcomes extends in $n_{k+1}$ ways, and the extensions are distinct, giving the product. The sum rule is the definition of cardinality for a disjoint union.
+
+## Worked example
+
+A cafe offers 4 mains, 3 sides and 5 drinks. How many distinct meals with one of each?
+
+**Step 1.** Main: 4 choices. Side: 3. Drink: 5.
+
+**Step 2.** $4\cdot3\cdot5=60$.
+
+**Answer.** 60 meals.
+
+**Check.** Listing by main gives 4 groups of $3\cdot5=15$, and $4\cdot15=60$ agrees.
+
+### Common mistake
+
+Multiplying when the choices are not independent, or adding when they are sequential. "Either soup or salad, then a main" is a sum followed by a product: $(2)(6)=12$, not $2+6$.

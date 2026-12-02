@@ -13,3 +13,17 @@ A variable taking zero and one with probability one half each has transform one 
 ## Second moment and variance
 
 The second derivative gives the second moment directly, and the variance is the second moment minus the square of the first. Because the transform always exists, these moments can be read whenever the derivatives exist, even when the moment generating function does not converge. The only price is the imaginary unit, which disappears in the final real answer.
+
+## Theorem (moments from derivatives at zero)
+
+If $E|X|^n<\infty$, then $\varphi$ is $n$ times differentiable and
+$$\varphi^{(k)}(0)=i^kE[X^k],\qquad k=0,1,\dots,n.$$
+In particular $\varphi'(0)=iE[X]$ and $\varphi''(0)=-E[X^2]$.
+
+## Proof
+
+Differentiating $e^{itX}$ with respect to $t$ brings down a factor $iX$ each time, so the $k$-th derivative of the integrand is $(iX)^ke^{itX}$, whose modulus is $|X|^k$. The moment hypothesis makes that integrand integrable, so dominated convergence licenses differentiating under the expectation and setting $t=0$ gives $i^kE[X^k]$.
+
+### Common mistake
+
+treating $\varphi'(0)$ as the mean. It equals $i$ times the mean, and $\varphi''(0)$ is minus the second moment; the imaginary unit must be divided out before comparing with real moments.

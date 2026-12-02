@@ -17,3 +17,15 @@ A vertical line has a run of zero and no slope at all, which is why its equation
 A positive slope rises to the right, a negative one falls, and a slope of zero is horizontal. The steeper the line, the larger the slope's magnitude, and two lines are parallel exactly when their slopes are equal.
 
 The slope is also the rate of change when the axes carry quantities other than position: a slope of 60 on a distance-time graph means 60 units of distance per unit of time.
+
+## Theorem (Slope)
+
+The slope through (x₁,y₁) and (x₂,y₂) is m = (y₂−y₁)/(x₂−x₁), the rise over the run.
+
+## Derivation
+
+Slope measures vertical change per unit horizontal change, so it is the ratio of the differences. A vertical line has no finite slope because the run is zero.
+
+## Worked example
+
+Find the slope through (2,1) and (5,7). **Step 1.** Rise 6, run 3. **Step 2.** m = 6/3 = 2. **Step 3.** The line rises two units per unit right. **Answer.** 2. **Check.** Moving from (5,7) by (1,2) gives (6,9), which lies on the same line.

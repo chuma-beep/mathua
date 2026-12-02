@@ -15,3 +15,9 @@ Complete \(\frac{3}{5} = \frac{x}{20}\). The denominator grows from 5 to 20 by a
 Cross multiply the completed equality. For the first case, \(3 \times 20 = 60\) and \(5 \times 12 = 60\), so the parts agree. For the second, \(7 \times 24 = 168\) and \(8 \times 21 = 168\). Reducing each completed fraction returns the original, which is the same check seen from the other side.
 
 The missing number is the one that keeps both cross products equal.
+
+### Common mistake
+
+The scale factor is a ratio, not a difference. Growing the denominator of \(\frac{3}{5}\) to
+\(20\) multiplies it by \(4\), so the numerator becomes \(12\). Adding the difference \(15\) to
+the numerator gives \(18\), and \(\frac{18}{20}\) is not equal to \(\frac{3}{5}\).

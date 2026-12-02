@@ -212,3 +212,31 @@ Requires
 Enables
 
 The following concepts, [Functions](https://algebrica.org/functions/), [Limits](https://algebrica.org/limits/), are required as prerequisites for this entry.
+
+## Theorem (The little-o calculus)
+
+One writes \(f(x)=o(g(x))\) as \(x\to a\) when \(f(x)/g(x)\to 0\). The relation is additive and multiplicative:
+\[
+o(g)+o(g)=o(g), \qquad o(g)\,o(h)=o(gh), \qquad f=o(g),\ g=o(h) \implies f=o(h).
+\]
+It is also compatible with composition when the inner function tends to the required point.
+
+## Proof
+
+Write \(f_1,f_2=o(g)\). Then
+\[
+\frac{f_1(x)+f_2(x)}{g(x)} = \frac{f_1(x)}{g(x)} + \frac{f_2(x)}{g(x)} \to 0+0=0,
+\]
+so the sum is \(o(g)\). For the product, \(f=o(g)\) and \(k=o(h)\) give
+\[
+\frac{f(x)k(x)}{g(x)h(x)} = \frac{f(x)}{g(x)}\cdot\frac{k(x)}{h(x)} \to 0,
+\]
+so \(fk=o(gh)\). Transitivity follows from
+\[
+\frac{f(x)}{h(x)} = \frac{f(x)}{g(x)}\cdot\frac{g(x)}{h(x)} \to 0.
+\]
+Each identity is a statement about a limit of a quotient, so it is proved by the algebra of limits.
+
+### Common mistake
+
+The notation \(f=o(g)\) is a one-way relation, not an equality of functions: it is false to "divide by \(o(g)\)" or to treat \(o(g)\) as a particular function. The same symbol can denote different functions in one expression, as in \(o(x)+o(x)=o(x)\), where the two terms need not be equal. A common error is to keep only the leading term in a sum where the small terms do not combine, for instance writing \(x^2+o(x^2)=o(x)\) instead of \(x^2+o(x^2)=O(x^2)\).

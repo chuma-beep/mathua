@@ -17,3 +17,27 @@ The degree sequence is necessary but not sufficient: two graphs can share it and
 ## Invariants and non-invariants
 
 A quantity preserved by every isomorphism is an invariant. Vertex count, edge count, degree multiset, number of connected components and diameter are invariants. The drawing, the labels and the edge ordering are not. To prove two graphs isomorphic, exhibit the bijection; to prove them non-isomorphic, find one invariant they disagree on.
+
+## Theorem (isomorphism invariants do not characterise graphs)
+
+An isomorphism is a bijection of vertex sets preserving adjacency. Isomorphic graphs share the degree sequence, the number of cycles of each length, the number of components, and the adjacency spectrum; equal degree sequences do not imply isomorphism.
+
+## Proof
+
+A bijection preserving adjacency maps edges to edges and non-edges to non-edges, so it carries every structural count to the same count; the adjacency matrices are then related by a simultaneous permutation of rows and columns, which preserves the characteristic polynomial and hence the spectrum. The converse fails by the example below.
+
+## Worked example
+
+**Step 1.** Take $G=C_6$ and $H=K_3\cup K_3$.
+
+**Step 2.** Both are 2-regular on six vertices, so both have degree sequence $(2,2,2,2,2,2)$ and six edges.
+
+**Step 3.** $G$ is connected, $H$ has two components, so no bijection can preserve adjacency.
+
+**Answer.** $C_6\not\cong K_3\cup K_3$ despite identical degree sequences.
+
+**Check.** The spectrum of $C_6$ is $\{2,1,1,-1,-1,-2\}$ while that of $2K_3$ is $\{2,2,-1,-1,-1,-1\}$, a second invariant separating them.
+
+### Common mistake
+
+deciding isomorphism from the degree sequence alone, which this pair refutes.

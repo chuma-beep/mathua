@@ -23,3 +23,25 @@ So $\lambda$ dials capacity: too small overfits, too large underfits, and the va
 ## When penalties hurt
 
 With abundant clean data the penalty biases a good fit: shrinking already-correct weights adds error for no variance gain. Regularize where data is scarce or noisy, not where the training set already pins the function down.
+
+## Theorem (the L2 penalty shrinks coefficients smoothly)
+
+Adding $\lambda\|w\|^2$ to the loss gives the ridge problem, whose solution for linear regression is $\hat w=(X^{\mathsf T}X+\lambda I)^{-1}X^{\mathsf T}y$; the penalty shrinks every coefficient toward zero without setting any exactly to zero.
+
+## Proof
+
+The gradient of $\lambda\|w\|^2$ is $2\lambda w$, so the normal equations gain the term $2\lambda w$ and become $(X^{\mathsf T}X+\lambda I)w=X^{\mathsf T}y$. The added $\lambda I$ makes the matrix positive definite even when $X$ has dependent columns, which is why ridge is used for collinear data; the shrinkage is $1/(1+\lambda)$ along each singular direction, so no coefficient vanishes.
+
+## Worked example
+
+**Step 1.** $X^{\mathsf T}X=\mathrm{diag}(4,0.01)$, $X^{\mathsf T}y=(8,0.01)$, $\lambda=0.01$.
+**Step 2.** Unpenalised coefficients $(2,1)$; penalised $(8/4.01,\,0.01/0.02)=(1.995,0.5)$.
+**Step 3.** The small-variance direction shrinks by half.
+
+**Answer.** $(1.995,\,0.5)$ against $(2,\,1)$.
+
+**Check.** The shrinkage is strongest where the data carry least information, which is the direction most affected by noise.
+
+### Common mistake
+
+penalising the intercept; the intercept encodes the mean of the target and shrinking it biases every prediction.

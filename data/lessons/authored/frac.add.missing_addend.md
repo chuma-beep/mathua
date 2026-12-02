@@ -15,3 +15,7 @@ Solve \(x + \frac{3}{8} = \frac{7}{8}\). Subtracting gives \(x = \frac{7}{8} - \
 Add the found addend back to the known one. For the first case, \(\frac{1}{2} + \frac{3}{8} = \frac{4}{8} + \frac{3}{8} = \frac{7}{8}\), which is the stated total. For the second, \(\frac{1}{3} + \frac{2}{5} = \frac{5}{15} + \frac{6}{15} = \frac{11}{15}\). Writing the check over a different common denominator gives the same value and catches a reduction error.
 
 The unknown addend is the gap between the known part and the total.
+
+### Common mistake
+
+The unknown is found by subtracting the known addend from the total, not the total from the known addend. From $x + \frac{3}{8} = \frac{7}{8}$ the answer is $\frac{7}{8} - \frac{3}{8} = \frac{1}{2}$. Reversing the order gives $\frac{3}{8} - \frac{7}{8} = -\frac{1}{2}$, which does not satisfy the equation. Substitute the result back to settle the order.

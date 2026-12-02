@@ -1,5 +1,7 @@
 # Temperature change
 
+Temperature gives negative numbers a physical meaning: below zero is colder than zero, not a smaller amount.
+
 Temperature change adds a rise or a fall to a starting reading.
 
 ## The idea
@@ -15,3 +17,11 @@ Add a positive change and subtract a negative one on the number line. Work one s
 The final reading should move in the direction of the change from the starting value. A useful final step is to compare the answer with the original quantities and with any obvious bound. If the result is a count or a length, it should be nonnegative. If it is a fraction or a sine, it should lie in its usual range. Record the answer in the form the question requests.
 
 The three sections form one chain. The first names the object, the second performs the computation and the third checks the result. Practice asks one family from each section, so the three moves stay connected.
+
+## Worked example
+
+At \(-5\) degrees the temperature rises 9 degrees. The new reading is \(-5 + 9 = 4\) degrees. If it then falls 6 degrees, it is \(4 - 6 = -2\) degrees, which is below zero again.
+
+### Common mistake
+
+Adding the rise to the size of the negative number, giving 14 instead of 4.

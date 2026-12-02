@@ -97,3 +97,25 @@ Consequently, the central area between \(-t_{0.99}\) and \(t_{0.99}\) equals:
 \[1 - 0.02 = 0.98 \]
 
 This illustrates how single-tail critical values allow you to determine both the tail probability and the corresponding central probability under the \(t\) distribution.
+
+## Worked example
+
+A \(t\) statistic with 10 degrees of freedom is used for a two-sided test at the 5 percent level. Find the critical value from \(t_{10,0.975}\approx2.228\), and compare it with the normal value 1.96.
+
+1. The rejection region is \(|T|>2.228\).
+2. The normal critical value for the same level is 1.96.
+3. The \(t\) critical value is about 14 percent larger, so a test based on 10 observations demands stronger evidence before it rejects.
+4. With 30 degrees of freedom the critical value falls to about 2.042, and with 120 to about 1.980, approaching 1.96.
+
+## Derivation
+
+The \(t\) variable is defined by
+\[
+T=\frac{Z}{\sqrt{V/k}},
+\]
+where \(Z\) is standard normal and \(V\) is chi-square with \(k\) degrees of freedom, independent of \(Z\). Dividing by an estimated scale adds variability, so the density has heavier tails than the normal. Its form is
+\[
+f(t)=\frac{\Gamma\left(\frac{k+1}{2}\right)}{\sqrt{k\pi}\,\Gamma\left(\frac{k}{2}\right)}
+\left(1+\frac{t^2}{k}\right)^{-\frac{k+1}{2}}.
+\]
+The tails decay like \(|t|^{-(k+1)}\), so for \(k=1\) the decay is \(|t|^{-2}\) and the distribution is Cauchy, with no mean; for \(k=2\) the mean exists but the variance does not; for \(k>2\) the variance is \(k/(k-2)\), which exceeds 1 and falls toward 1 as \(k\) grows. As \(k\to\infty\) the factor \(\sqrt{V/k}\) concentrates at 1 and the density converges to the standard normal, which is why the critical values approach 1.96.

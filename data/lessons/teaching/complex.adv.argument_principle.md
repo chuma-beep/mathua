@@ -24,3 +24,30 @@ The usual application counts zeros of a complicated polynomial by comparing it w
 
 Rouche is also useful for locating zeros in a region. Choose a comparison function whose zeros are known and verify the strict inequality on the boundary. The conclusion is local to the region, so different regions can be handled separately. The strict inequality is essential; equality on the contour allows the count to change.
 
+## Theorem (argument principle)
+
+Let $f$ be meromorphic on a domain containing the closed disc bounded by a simple closed contour $\gamma$, with no zeros or poles on $\gamma$. Then
+$$ \frac{1}{2\pi i}\oint_\gamma \frac{f'(z)}{f(z)}\,dz = N - P, $$
+where $N$ and $P$ count zeros and poles inside $\gamma$ with multiplicity.
+
+## Proof
+
+Near a zero of order $m$, write $f=(z-z_0)^m h$ with $h$ non-zero and analytic. Then $f'/f=m/(z-z_0)+h'/h$, where $h'/h$ is analytic, so the residue of $f'/f$ there is $m$. Near a pole of order $k$, $f=(z-z_0)^{-k}h$ gives $f'/f=-k/(z-z_0)+h'/h$ and residue $-k$. Everywhere else $f'/f$ is analytic. The residue theorem sums the residues, giving $N-P$.
+
+## Worked example
+
+Take $f(z)=z^3(z-1)$ and $\gamma$ the circle $|z|=2$ traversed once.
+
+**Step 1.** Zeros inside: $z=0$ of order $3$ and $z=1$ of order $1$, so $N=3+1=4$.
+
+**Step 2.** Poles: none, so $P=0$.
+
+**Step 3.** Therefore $\frac{1}{2\pi i}\oint_\gamma f'/f\,dz=4$.
+
+**Answer.** The winding number of $f\circ\gamma$ about $0$ is $4$, and the integral equals $8\pi i$.
+
+**Check.** On $|z|=2$ the term $z^3$ dominates and contributes winding $3$; the factor $z-1$ has one zero inside and contributes $1$; the sum is $4$, matching.
+
+### Common mistake
+
+Zeros and poles outside the contour do not count, and a zero on the contour makes the integral improper. For $f(z)=z-1$ integrated over $|z|=1$ the formula needs no zeros inside and predicts $0$; applying it as if $z=1$ counted would give $1$, which is wrong because $z=1$ lies on the contour where $f$ vanishes.

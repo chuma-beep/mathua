@@ -19,3 +19,15 @@ To check your understanding, square the radius, invert a line and preserve the a
 Inversion is governed by the product of radial distances.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller coefficients and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem (Circle inversion)
+
+Inversion in a circle of centre O and radius r sends P to P′ on ray OP with OP·OP′ = r². It maps circles through O to lines not through O, and other circles to circles.
+
+## Derivation
+
+The defining relation makes the map an involution and preserves angles. A circle through the centre becomes a line because points near O are sent far away, and the limiting image is a line; the general circle case follows by the same power relation applied to both intersection points.
+
+## Worked example
+
+Invert the point (4,0) in the circle of radius 2 centred at the origin. **Step 1.** OP = 4 and OP·OP′ = 4. **Step 2.** OP′ = 1. **Step 3.** The image is (1,0). **Answer.** (1,0). **Check.** Inverting again: 1 × 4 = 4, recovering the original point.

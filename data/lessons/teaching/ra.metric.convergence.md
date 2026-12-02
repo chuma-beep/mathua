@@ -13,3 +13,29 @@ A sequence is Cauchy when its own terms eventually get and stay arbitrarily clos
 ## Subsequences and boundedness
 
 A convergent sequence is bounded, since its tail lies in one ball and only finitely many terms lie outside it. Every subsequence of a convergent sequence converges to the same limit, because the indices of a subsequence eventually exceed any threshold. These transfer properties make the metric-space theory coincide with the theory on the line wherever only the metric is used, and they are the reasons the abstract definitions were chosen to look the way they do.
+
+## Theorem (Limits in a metric space are unique)
+
+In a metric space $(X,d)$ a sequence has at most one limit.
+
+## Proof
+
+Suppose $x_n \to L$ and $x_n \to M$ with $L \ne M$, and put $r = d(L,M) > 0$. Choose $N_1$ with $d(x_n, L) < r/2$ for $n \ge N_1$ and $N_2$ with $d(x_n, M) < r/2$ for $n \ge N_2$. For $n \ge \max(N_1, N_2)$, the triangle inequality gives $r = d(L,M) \le d(L,x_n) + d(x_n,M) < r$, a contradiction.
+
+## Worked example
+
+Show $x_n = (1/n, 1/n^2)$ converges in $\mathbb{R}^2$ with the Euclidean metric.
+
+**Step 1.** Compute $d(x_n, 0) = \sqrt{1/n^2 + 1/n^4} = \frac{1}{n}\sqrt{1 + 1/n^2}$.
+
+**Step 2.** Since $\sqrt{1 + 1/n^2} \le \sqrt{2}$, $d(x_n,0) \le \sqrt2/n \to 0$.
+
+**Step 3.** So $x_n \to (0,0)$.
+
+**Answer.** The limit is $(0,0)$.
+
+**Check.** At $n = 100$ the distance is $\sqrt{10^{-4} + 10^{-8}} = 0.0100005$, matching the bound $\sqrt2/100 = 0.01414$.
+
+### Counterexample
+
+Uniqueness uses the positive-definiteness axiom. With a pseudometric, where $d(x,y) = 0$ is allowed for distinct points, limits stop being unique: on $\mathbb{R}$ define $d(x,y) = 0$ always. Then every sequence converges to every point, since all distances are zero, and the proof above collapses at $r = 0$.

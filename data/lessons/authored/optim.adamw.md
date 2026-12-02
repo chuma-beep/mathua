@@ -49,3 +49,23 @@ Take a one-step example with \(\eta = 0.1\), \(\lambda = 0.1\), \(\varepsilon = 
 So the statement that decoupled decay is always stronger is false: the comparison reverses with the size of the second-moment estimate. What AdamW guarantees is that the decay does not depend on the gradient scale, which is why a large-gradient coordinate is not protected from decay and a small-gradient coordinate is not over-penalised.
 
 Two practical consequences follow from the factors. First, the effective decay in Adam depends on the same quantity that sets the step size, so tuning \(\lambda\) changes the balance between coordinates rather than applying one shrinkage. Second, because \(\eta\) multiplies both the adaptive step and the decay in AdamW, halving the step size halves the decay as well; schedules that change \(\eta\) therefore change the regularisation, which is not true of a fixed \(L_2\) coefficient in a classical method.
+
+## Worked example
+
+Compare decay applied inside Adam and decoupled with \(w=1\), \(\eta=0.1\), decay \(0.01\), and a gradient of \(0\).
+
+**Step 1. Inside Adam.** The decay adds \(0.01\) to the gradient, and the adaptive denominator divides it, so the shrinkage becomes about \(0.1\) per step, far more than \(0.01\).
+
+**Step 2. Decoupled.** The weight is multiplied by \(1-\eta\lambda=0.999\), so the shrinkage is \(0.1\) percent per step.
+
+**Answer.** The decoupled version applies exactly the shrinkage the coefficient names.
+
+**Check.** With a large gradient the adaptive denominator almost cancels the decay in the coupled version, which is why the two regimes differ by gradient magnitude.
+
+## Derivation
+
+Decoupled decay multiplies the weight by \(1-\eta\lambda\) before the adaptive step, which is a proximal step on the quadratic penalty. The coupled form adds \(\lambda w\) to the gradient, and that term is then divided by the second-moment estimate, so the effective decay depends on the gradient scale.
+
+### Common mistake
+
+Tuning the coupled weight decay as if it were a penalty coefficient. Its effect depends on the adaptive denominator, so the same value is not comparable across runs.

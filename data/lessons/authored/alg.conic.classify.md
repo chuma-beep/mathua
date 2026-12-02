@@ -26,3 +26,29 @@ The four cases are therefore:
 - two squared variables, opposite signs: hyperbola.
 
 Read the equation in that order. The classification does not require completing the square or finding a center.
+
+## Theorem (classifying a conic from its equation)
+
+For $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$, the discriminant $\Delta=B^2-4AC$ determines the type: $\Delta<0$ gives an ellipse (or circle when $A=C$ and $B=0$), $\Delta=0$ a parabola, and $\Delta>0$ a hyperbola, with degenerate cases when the equation factors.
+
+## Proof
+
+The quadratic part $Ax^2+Bxy+Cy^2$ is the restriction of a quadratic form whose matrix has determinant $AC-B^2/4$, so its sign pattern is fixed by $\Delta$. Rotating coordinates diagonalises that form, turning the equation into $\lambda_1u^2+\lambda_2v^2+$linear$+F=0$; both $\lambda$ of the same sign give an ellipse, one zero a parabola, and opposite signs a hyperbola. The linear terms only translate the centre.
+
+## Worked example
+
+Classify $4x^2+9y^2-16x+18y-11=0$.
+
+**Step 1.** $A=4$, $B=0$, $C=9$, so $\Delta=-144<0$: ellipse.
+
+**Step 2.** Complete squares: $4(x-2)^2+9(y+1)^2=11+16+9=36$.
+
+**Step 3.** Divide: $\frac{(x-2)^2}{9}+\frac{(y+1)^2}{4}=1$.
+
+**Answer.** An ellipse centred at $(2,-1)$ with semi-axes 3 and 2.
+
+**Check.** Setting $y=-1$ gives $x-2=\pm3$, and setting $x=2$ gives $y+1=\pm2$, matching the axes.
+
+### Common mistake
+
+Using $B^2-4AC$ with $B$ taken as the full cross coefficient when the equation is written with $2Bxy$; then the discriminant is $4(B^2-AC)$.

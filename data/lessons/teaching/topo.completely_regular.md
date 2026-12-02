@@ -31,3 +31,31 @@ Place a Tychonoff $X$ inside a compact Hausdorff space:
 3. The map is an embedding, and its closure is compact Hausdorff.
 
 So Tychonoff spaces are exactly the subspaces of compact Hausdorff spaces: complete regularity is the embeddability condition.
+
+## Theorem
+
+**Theorem.** A space $X$ is completely regular (Tychonoff) if for every closed $F$ and every $x \notin F$ there is continuous $f : X \to [0,1]$ with $f(x)=0$ and $f|_{F}=1$. Every normal space is completely regular, and every completely regular space is regular.
+
+## Proof
+
+If $X$ is normal, apply Urysohn's lemma to the disjoint closed sets $\{x\}$ and $F$; this needs $\{x\}$ closed, which holds in a normal space because normality is stated for $T_1$ spaces here.
+
+For the second implication, given closed $F$ and $x \notin F$, take $f$ as in the definition and let $U = f^{-1}([0,1/2))$, $V=f^{-1}((1/2,1])$. These are disjoint open sets containing $x$ and $F$ respectively, which is regularity. $\square$
+
+## Worked example
+
+Separate a point from a closed set in a metric space explicitly.
+
+**Step 1.** Let $X=\mathbb{R}$, $F=\{0\}\cup[1,\infty)$ and $x=1/2$.
+
+**Step 2.** Set $f(t) = \min(1,\,2|t-1/2|)$.
+
+**Step 3.** Then $f(1/2)=0$; on $F$, $|t-1/2| \ge 1/2$ so $f=1$.
+
+**Answer.** $f$ is continuous, vanishes at $x$ and equals $1$ on $F$.
+
+**Check.** The level set $f^{-1}([0,1/2)) = (1/4,3/4)$ is an open neighbourhood of $x$ missing $F$, matching the regularity step of the proof.
+
+### Counterexample
+
+Completely regular does not imply normal. The Sorgenfrey plane is a product of two completely regular spaces, hence completely regular, but as shown in the normality lesson it is not normal. So the separation hierarchy is strict: normal $\Rightarrow$ completely regular $\Rightarrow$ regular, and none of the arrows reverses.

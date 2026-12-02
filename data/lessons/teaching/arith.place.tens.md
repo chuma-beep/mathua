@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+The tens place says how many groups of ten a number contains, which is what makes fourteen different from forty-one. Place value is the idea the whole of arithmetic rests on. This section reads, writes and builds two-digit numbers from tens and ones.
+
 ## 1.1 Introduction to Whole Numbers
 
 ### Learning Objectives
@@ -546,3 +548,7 @@ Round to the nearest thousand: 63,921.
 ### Try It 1.20
 
 Round to the nearest thousand: 156,437.
+
+### Common mistake: reading a two-digit number as the sum of its digits
+
+Thirty-four is three tens and four ones, which is thirty plus four, not three plus four. The digit in the tens place is worth ten times its face value. Expand the number before comparing or computing with it.

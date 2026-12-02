@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Multiplication in a word problem means equal groups, repeated rows or a rate applied over time. The numbers must be identified as the size of a group and the number of groups before the product means anything. This section practises that reading, including the cases where the groups are not obvious.
+
 ## 1.4 Multiply Whole Numbers
 
 ### Learning Objectives
@@ -773,3 +775,7 @@ Zoila bought a rectangular rug. The rug is 8 feet long by 5 feet wide. What is t
 ### Try It 1.110
 
 Rene’s driveway is a rectangle 45 feet long by 20 feet wide. What is the area of the driveway?
+
+### Common mistake: multiplying numbers that measure different things
+
+An equal-groups product needs a group size and a group count, or a rate and a duration. Multiplying two counts that describe unrelated quantities produces a number with no meaning. Name what each factor measures before computing, and check that the product answers the question asked.

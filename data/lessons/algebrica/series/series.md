@@ -122,3 +122,31 @@ This series is convergent.
   * Sum of the series: the finite limit of the sequence of partial sums for a convergent series.
 
   * General term \( a_n \) or \( a_k \): the formula or expression that defines each term of a sequence or series.
+
+## Theorem (arithmetic series diverge)
+
+For $a\neq0$ the arithmetic series $\displaystyle\sum_{k=1}^{n}\left(a+(k-1)d\right)$ has partial sum
+$$ S_n=\frac{n}{2}\left(2a+(n-1)d\right), $$
+which grows like $\frac{d}{2}n^2$ when $d\neq0$ (and like $na$ when $d=0$); in every case with $a\neq0$ or $d\neq0$ the infinite series diverges.
+
+## Proof
+
+Pair the $k$-th term with the $(n+1-k)$-th: each pair sums to $2a+(n-1)d$, and there are $n/2$ pairs, giving the formula. The quadratic growth follows by expanding, so $S_n\to\infty$ for $d>0$ (and $-\infty$ for $d<0$); for $d=0$ the partial sums are $na\to\pm\infty$.
+
+## Worked example
+
+Sum $1+2+\cdots+100$ and decide whether the infinite series converges.
+
+**Step 1.** $a=1$, $d=1$, $n=100$.
+
+**Step 2.** $S_{100}=\dfrac{100}{2}\left(2+99\right)=50\cdot101=5050$.
+
+**Step 3.** Growth: $S_n=\dfrac{n(n+1)}{2}$, which is unbounded, so the infinite series diverges.
+
+**Answer.** The finite sum is $5050$; the infinite series diverges.
+
+**Check.** The same via Gauss pairing: $50$ pairs each summing to $101$, total $5050$.
+
+### Common mistake
+
+Concluding convergence because the terms go to zero. Here $a_k=k\to\infty$ is not even needed: even $a_k=1/k$ diverges, and vanishing terms are necessary but not sufficient.

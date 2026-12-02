@@ -33,3 +33,29 @@ triangle has opposite 3 and hypotenuse 5, giving \(\cos\alpha = 4/5\), and the s
 Then \(\sin(\alpha + \beta) = 3/5 \cdot 12/13 + 4/5 \cdot 5/13 = 36/65 + 20/65 = 56/65\). With both
 angles acute every ratio is positive, so no sign needs repairing and the answer is the fraction as
 it comes.
+
+## Theorem (Sum and difference formulas)
+
+$\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$ and $\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$, with signs crossed, and $\tan(\alpha \pm \beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}$.
+
+## Proof
+
+Rotate the unit circle by $\beta$ and compare coordinates, or use the distance formula on the unit circle: the chord between the points at angles $\alpha$ and $\beta$ has length depending on $\alpha - \beta$, and expanding the squared distance gives the cosine formula. The sine formula follows from the cosine one using $\sin x = \cos(\pi/2 - x)$. The tangent formula is the quotient of the two.
+
+## Worked example
+
+Compute $\sin 75^\circ$ using $75^\circ = 45^\circ + 30^\circ$.
+
+**Step 1.** $\sin 45^\circ\cos 30^\circ = (\sqrt2/2)(\sqrt3/2) = \sqrt6/4$.
+
+**Step 2.** $\cos 45^\circ\sin 30^\circ = (\sqrt2/2)(1/2) = \sqrt2/4$.
+
+**Step 3.** The sum is $(\sqrt6 + \sqrt2)/4 \approx 0.9659$.
+
+**Answer.** $\sin 75^\circ = (\sqrt6 + \sqrt2)/4$.
+
+**Check.** The value is just below $1$, as expected for an angle near $90^\circ$, and the exact form squares to $(8 + 4\sqrt3)/16 = (2+\sqrt3)/4$, consistent with $\sin^2 75^\circ = (1 + \cos 150^\circ)/2$.
+
+### Counterexample
+
+The signs in the cosine formula are crossed, and treating them as matching reverses the difference case. For $\cos(\alpha - \beta)$ the formula has a plus sign: $\cos 15^\circ = \cos(45^\circ - 30^\circ) = (\sqrt6 + \sqrt2)/4 \approx 0.966$, positive and large. Using the minus sign would give about $0.259$, which is $\sin 15^\circ$ instead.

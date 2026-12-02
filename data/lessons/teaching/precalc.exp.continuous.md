@@ -15,3 +15,33 @@ Compounding more often raises the effective rate, but the increases shrink: mont
 ## Why e appears
 
 The limit $\lim_{n\to\infty}(1+r/n)^n = e^r$ is the definition of the exponential in disguise. For the same nominal rate, continuous compounding gives the largest amount, so annual compounding is a lower bound and continuous compounding is the upper bound. In practice the difference is small for modest rates, but it is the clean formula for growth at every instant.
+
+## Theorem (continuous compounding)
+
+A principal $P$ at nominal annual rate $r$ compounded continuously grows to $A(t)=Pe^{rt}$, and the effective annual rate is $e^{r}-1$.
+
+## Proof
+
+The balance after $n$ periods per year is $P(1+r/n)^{nt}$. Taking logarithms, $nt\ln(1+r/n)\to rt$ because $\ln(1+u)/u\to1$ with $u=r/n$. Exponentiating gives $Pe^{rt}$, and setting $t=1$, $P=1$ gives the effective rate.
+
+## Worked example
+
+$P=500$, $r=0.04$, $t=7$.
+
+**Step 1.** $rt=0.28$.
+
+**Step 2.** $e^{0.28}=1.323130$.
+
+**Step 3.** $A=500\cdot1.323130=661.56$.
+
+**Answer.** 661.56 after seven years; effective rate $e^{0.04}-1=4.0811$ percent.
+
+**Check.** Annual compounding gives $500(1.04)^{7}=657.97$, smaller, as the limit must be the largest of the compounding schemes.
+
+### Common mistake
+
+Using $(1+r)^{t}$ for continuous growth; that is annual compounding, and it understates the balance by 3.59 here.
+
+## Theorem (continuous growth has constant relative rate)
+
+If $A=Pe^{rt}$ then $A'/A=r$ at every time, so the doubling time is $\ln2/r$ regardless of $P$.

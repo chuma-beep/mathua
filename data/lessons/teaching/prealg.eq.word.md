@@ -174,3 +174,6 @@ Is there any difference between these three phrases, or do they all mean the sam
 
 ##
 
+### Common mistake
+
+The equation must model the situation, not the order of the words. "Five less than three times a number is 16" becomes 3n − 5 = 16, not 5 − 3n = 16; reversing the subtraction changes the meaning. Define the variable, translate each phrase, then check with a value.

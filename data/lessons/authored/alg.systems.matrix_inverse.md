@@ -27,3 +27,29 @@ The two coordinates are obtained from the same inverse matrix. Once the determin
 For the same system, \(y = (2 \times 20 - 3 \times 8)/5 = 16/5\). Substituting both values into either original equation confirms the pair.
 
 The inverse method is most useful when several systems share the same coefficient matrix. The inverse is computed once, and each new right-hand side costs only a matrix product.
+
+## Theorem (solving with an inverse matrix)
+
+If $A$ is invertible then the unique solution of $A\mathbf x=\mathbf b$ is $\mathbf x=A^{-1}\mathbf b$, and for $2\times2$ matrices $A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.
+
+## Proof
+
+Multiplying both sides on the left by $A^{-1}$ gives $\mathbf x=A^{-1}A\mathbf x=A^{-1}\mathbf b$, and this value satisfies the system because $A(A^{-1}\mathbf b)=\mathbf b$. The $2\times2$ formula is verified by direct multiplication, which yields $(ad-bc)I$ divided by $ad-bc$.
+
+## Worked example
+
+Solve $\begin{cases}4x+3y=10\\2x+5y=12\end{cases}$ by inversion.
+
+**Step 1.** $\det=20-6=14$.
+
+**Step 2.** $A^{-1}=\frac1{14}\begin{pmatrix}5&-3\\-2&4\end{pmatrix}$.
+
+**Step 3.** $\mathbf x=\frac1{14}(50-36,\,-20+48)=\frac1{14}(14,28)=(1,2)$.
+
+**Answer.** $x=1$, $y=2$.
+
+**Check.** $4+6=10$ and $2+10=12$.
+
+### Common mistake
+
+Multiplying on the right, $\mathbf bA^{-1}$, which is not even conformable for a column vector.

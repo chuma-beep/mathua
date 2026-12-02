@@ -127,3 +127,31 @@ This is exactly the right-hand side of the formula with \( n = k+1 \). By the pr
   * **University of California, Berkeley, P. Vojta**. [Three Types of Induction](https://math.berkeley.edu/~vojta/115/ho2.pdf)
 
   * **McGill University, J. Labute**. [Axioms for Set Theory](https://www.math.mcgill.ca/labute/courses/240f05/Sets.pdf)
+
+## Theorem (principle of induction)
+
+If a statement $P(n)$ satisfies (i) $P(1)$ is true and (ii) $P(n)\Rightarrow P(n+1)$ for every $n\ge1$, then $P(n)$ is true for every positive integer $n$.
+
+## Proof
+
+Suppose some $n$ fails and let $n_0$ be the least failure, which exists by well-ordering. Then $n_0\neq1$ by (i), so $n_0-1\ge1$ and $P(n_0-1)$ holds, contradicting (ii). Hence no failure exists.
+
+## Worked example
+
+Prove $\sum_{k=1}^{n}k=\dfrac{n(n+1)}{2}$ by induction.
+
+**Step 1 (base).** $n=1$: left side $1$, right side $\dfrac{1\cdot2}{2}=1$.
+
+**Step 2 (hypothesis).** Assume $\sum_{k=1}^{n}k=\dfrac{n(n+1)}{2}$.
+
+**Step 3 (step).** Then $\sum_{k=1}^{n+1}k=\dfrac{n(n+1)}{2}+(n+1)=(n+1)\left(\dfrac{n}{2}+1\right)=\dfrac{(n+1)(n+2)}{2}$.
+
+**Step 4.** This is the formula at $n+1$, so by induction it holds for all $n\ge1$.
+
+**Answer.** The identity is proved.
+
+**Check.** At $n=5$ the formula gives $15$, matching $1+2+3+4+5$.
+
+### Common mistake
+
+Using the conclusion inside the step, for instance replacing $\sum_{k=1}^{n+1}k$ by $\frac{(n+1)(n+2)}{2}$ "by the hypothesis". The hypothesis covers $n$, not $n+1$; only the added term may be split off.

@@ -25,3 +25,28 @@ Aitken acceleration is useful for linearly convergent fixed-point iteration. It 
 It can amplify noise when differences are tiny or when the error is not geometric. Check the sequence before trusting the estimate.
 
 If the acceleration produces a value far outside the range of the iterates, suspect a near-zero denominator.
+
+## Theorem (Aitken extrapolation accelerates linear convergence)
+
+For a sequence converging linearly with ratio $\lambda$, Aitken's $\Delta^2$ process
+$$\hat x_k=x_k-\frac{(x_{k+1}-x_k)^2}{x_{k+2}-2x_{k+1}+x_k}$$
+removes the leading geometric error and leaves $O(\lambda^2)$ relative error per application.
+
+## Proof
+
+Model $x_k=x^*+C\lambda^k$. Then the differences are $C\lambda^k(\lambda-1)$ and $C\lambda^k(\lambda-1)^2$, so the quotient is $C\lambda^k$ and subtracting it leaves $x^*$ exactly for a pure geometric error. For a sequence with additional terms the residual is $O(\lambda^{2k})$ relative.
+
+## Worked example
+
+Accelerate the sequence $x_k=1+2^{-k}$ from $x_0=1.5$, $x_1=1.25$, $x_2=1.125$.
+**Step 1.** First differences are $-0.25$ and $-0.125$, so the second difference is $0.125$.
+**Step 2.** The correction is $(-0.25)^2/0.125=0.0625/0.125=0.5$.
+**Step 3.** Then $\hat x_0=1.5-0.5=1.0$.
+
+**Answer.** $\hat x_0=1$, the exact limit, in one extrapolation.
+
+**Check.** The three terms satisfy $x_{k+1}-1=0.5(x_k-1)$ with ratio $\lambda=0.5$, which is the model the formula assumes; without that ratio the extrapolation has no reason to be exact.
+
+### Common mistake
+
+Applying Aitken to a sequence that is not linearly convergent, where the model $C\lambda^k$ does not hold and the correction can make the estimate worse.

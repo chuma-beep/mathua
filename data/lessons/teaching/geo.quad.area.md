@@ -52,3 +52,15 @@ Lengths multiply to make square units: two lengths in inches give an area in $\t
 - Rectangle: $A = lw$; square: $A = s^2$.
 - Parallelogram: $A = bh$, with $h$ perpendicular to the base.
 - Area is always expressed in square units.
+
+## Theorem (Areas of quadrilaterals)
+
+Parallelogram area is base × height, trapezoid area is ½(b₁ + b₂)h, and kite area is ½ d₁ d₂.
+
+## Derivation
+
+A parallelogram shears into a rectangle of the same base and height. A trapezoid splits into a rectangle and two triangles, or two copies form a parallelogram of base b₁ + b₂. A kite splits into four right triangles whose combined area is half the diagonal product.
+
+## Worked example
+
+Find the area of a trapezoid with parallel sides 6 and 10 and height 4. **Step 1.** Average the parallels: 8. **Step 2.** Multiply by height: 32. **Step 3.** Units are square. **Answer.** 32 square units. **Check.** Splitting into a 6×4 rectangle and two triangles of total area 8 gives 32.

@@ -15,3 +15,19 @@ The centroid travels a circular path of circumference $2\pi d$, and the swept vo
 ## The conditions that make it valid
 
 The axis must lie outside the region, in the same plane, and must not cut it; otherwise the revolution self-intersects and the product no longer counts distinct volume. The centroid distance is measured perpendicular to the axis. The theorem is a shortcut, not a replacement for the disk or shell method, and the two must agree whenever both apply.
+
+## Derivation
+
+Take a plane arc of length $L$ lying on one side of an axis and rotate it about that axis. A short piece of the arc of length $ds$ at distance $r$ from the axis sweeps a narrow band. The band is a frustum of a cone whose two radii are nearly equal, and its area is
+
+$$dS=2\pi r\,ds.$$
+
+Summing over the arc gives $S=2\pi\int r\,ds$. By the definition of the centroid, $\int r\,ds=\bar r L$, where $\bar r$ is the distance of the centroid from the axis. Hence
+
+$$S=2\pi\bar r L.$$
+
+The same slicing argument applied to a plane region of area $A$ gives the volume theorem. A thin strip of the region parallel to the axis, of area $dA$ at distance $r$, sweeps a torus-like shell of volume $2\pi r\,dA$, so
+
+$$V=2\pi\int r\,dA=2\pi\bar r A.$$
+
+Both theorems require that the axis does not cut the arc or the region, since a piece crossing the axis would sweep overlapping surfaces or signed volumes.

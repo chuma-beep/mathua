@@ -25,3 +25,29 @@ root is 1. The angles are then 45 and 225 degrees. Neither makes a denominator v
 original equation.
 
 Record the excluded angles beside the solution set itself.
+
+## Theorem (Equations in reciprocal functions)
+
+An equation in $\sec$, $\csc$ or $\cot$ is converted to one in $\cos$, $\sin$ or $\tan$ by the reciprocal identities, with the proviso that the reciprocal's denominator must not vanish. Solutions must be checked against the original domain.
+
+## Proof
+
+Each reciprocal function is defined by a quotient of the basic functions, so substituting turns the equation into a rational equation in sine and cosine. Multiplying through by the denominator is valid only where it is nonzero, and any resulting solution making it zero is extraneous. The remaining solutions are exactly those of the original.
+
+## Worked example
+
+Solve $\sec\theta = 2$ for $\theta \in [0, 2\pi)$.
+
+**Step 1.** Convert: $\cos\theta = 1/2$.
+
+**Step 2.** The solutions are $\pi/3$ and $5\pi/3$.
+
+**Step 3.** Neither makes the cosine zero, so both are admissible.
+
+**Answer.** $\theta \in \{\pi/3, 5\pi/3\}$.
+
+**Check.** $\sec(\pi/3) = 2$ and $\sec(5\pi/3) = 2$, and both points are in the interval.
+
+### Counterexample
+
+Clearing denominators can introduce solutions where the original is undefined. Solving $\cot\theta = 0$ by writing $\cos\theta = 0$ gives $\theta = \pi/2$ and $3\pi/2$, which are indeed solutions; but solving $\csc\theta = \sin\theta$ by multiplying by $\sin\theta$ gives $\sin^2\theta = 1$, whose solutions include $\theta = \pi/2$, where $\csc$ is defined, and also points where the multiplication was invalid unless checked. Domain checking is the safeguard.

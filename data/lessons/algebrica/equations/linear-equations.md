@@ -258,3 +258,29 @@ a(k)\\, x + b(k) = c(k)
 whose behaviour varies with the value assigned to \(k\). Reducing the equation to standard form yields \(a(k)\\, x = c(k) - b(k)\), and the three regimes already encountered in the discussion of the one-variable case appear here in their natural setting. For values of \(k\) such that \(a(k) \neq 0\) the equation is determinate and admits the unique solution \(x = (c(k) - b(k)) / a(k)\). For values such that \(a(k) = 0\) and \(c(k) - b(k) = 0\) the equation becomes the identity \(0 = 0\), satisfied by every real \(x\). For values such that \(a(k) = 0\) and \(c(k) - b(k) \neq 0\) the equation is impossible and admits no solution.
 
 > Studying a parametric equation amounts to identifying the values of \(k\) that mark the transitions between these three regimes. The points at which \(a(k)\) vanishes are the critical ones, since they are precisely those at which the equation may lose its determinate character and degenerate into an identity or a contradiction.
+
+## Theorem (slope-intercept form)
+
+A nonvertical line is $y=mx+b$ with slope $m$ and $y$-intercept $(0,b)$; every such equation is a line, and every nonvertical line has exactly one such form.
+
+## Proof
+
+Setting $x=0$ gives $y=b$, so the intercept is $(0,b)$. Two points on the graph have slope $\frac{(mx_2+b)-(mx_1+b)}{x_2-x_1}=m$, so the steepness is $m$ everywhere. Given a line, its slope and intercept determine $m$ and $b$ uniquely.
+
+## Worked example
+
+Graph $y=\tfrac23x-1$ and read off two points.
+
+**Step 1.** Intercept $(0,-1)$.
+
+**Step 2.** Slope $\tfrac23$ means up 2 for every 3 right: from the intercept, $(3,1)$.
+
+**Step 3.** A third check point: $(6,3)$.
+
+**Answer.** Line through $(0,-1)$ and $(3,1)$.
+
+**Check.** At $x=3$: $2-1=1$; at $x=6$: $4-1=3$.
+
+### Common mistake
+
+Reading the slope as $\tfrac32$ and stepping up 3 for 2 across, which tilts the line too steeply.

@@ -99,3 +99,29 @@ The row echelon form has 2 nonzero rows, confirming \( r(A) = 2 \).
 - \( r(AB) \\leq \\min(r(A),\\, r(B)) \).
 
 > The rank appears in the Rouché-Capelli theorem, which characterizes the compatibility of a system of linear equations \( A\\mathbf{x} = \\mathbf{b} \): the system is consistent if and only if \( r(A) = r(A|\\mathbf{b}) \), where \( A|\\mathbf{b} \) denotes the augmented matrix. When consistent, the solution space has dimension \( n - r(A) \).
+
+## Theorem (rank equals the number of pivots)
+
+For $A\in\mathbb F^{m\times n}$, the rank is the dimension of the column space, equal to the number of pivots in any row-echelon form, and $\operatorname{rank}A+\dim\ker A=n$.
+
+## Proof
+
+Row operations preserve the row space and do not change which linear relations hold among the columns, so the pivot columns of the echelon form are a basis of the column space: they are independent by the staircase shape and they span because every other column is a combination of them. The rank-nullity statement follows by counting free variables, which equals $n-\operatorname{rank}$.
+
+## Worked example
+
+Find the rank of $A=\begin{pmatrix}1&2&3\\2&4&6\\1&1&1\end{pmatrix}$.
+
+**Step 1.** $R_2-2R_1=0$ and $R_3-R_1=(0,-1,-2)$.
+
+**Step 2.** Two nonzero rows remain, with pivots in columns 1 and 2.
+
+**Step 3.** Rank $2$, nullity $3-2=1$.
+
+**Answer.** $\operatorname{rank}A=2$, with $\ker A=\operatorname{span}(1,2,-1)$.
+
+**Check.** $A(1,-2,1)=(1-4+3,\ 2-8+6,\ 1-2+1)=(0,0,0)$, so $(1,-2,1)$ lies in the kernel, and the nullity is one.
+
+### Common mistake
+
+Counting nonzero entries or nonzero rows of $A$ itself; only the echelon form shows the pivots.

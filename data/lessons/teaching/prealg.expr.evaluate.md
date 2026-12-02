@@ -250,3 +250,6 @@ What should you watch out for when substituting in a negative number for a varia
 
 ##
 
+### Common mistake
+
+Substitute with parentheses, then follow the order of operations. Evaluating 3x + 2 at x = −4 without brackets gives 3 − 4 + 2 = 1, but the correct value is 3(−4) + 2 = −10. A negative substitution changes the sign of the product, and skipping the bracket hides it.

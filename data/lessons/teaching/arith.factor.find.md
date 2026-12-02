@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Finding the factors of a number means listing every whole number that divides it exactly. A systematic method matters more than speed, because a missed pair is a missed factor and the later use, simplifying or factoring, inherits the error. This section builds the pair-by-pair search.
+
 ## 2.4 Find Multiples and Factors
 
 ### Learning Objectives
@@ -586,3 +588,7 @@ Identify the number as prime or composite:
 ### Links To Literacy
 
 The Links to Literacy activities *One Hundred Hungry Ants*, *Spunky Monkeys on Parade* and *A Remainder of One* will provide you with another view of the topics covered in this section.
+
+### Common mistake: stopping before the factor pairs meet
+
+Factor pairs run from the outside in, so the search can stop once the two factors pass the square root. Stopping earlier misses the larger partners, while continuing past the meeting point only repeats pairs already found. Check each pair against the number itself before moving on.

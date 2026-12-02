@@ -27,3 +27,44 @@ where \(\overline{AB} = \Delta x\) and \(\tan(\alpha) = f'(x)\). The equality \(
 \[\begin{align} \overline{BC} &= \overline{AB} \cdot \tan(\alpha) \tag{5} \\\\[0.5em] &= \Delta x \cdot f'(x) \\\\[0.5em] &= \mathrm{d}y \end{align} \]
 
 In other words, the differential \( dy \) is the change in the ordinate of the tangent line to the curve when moving from point A with abscissa \( x \) to point B with abscissa \( x + \Delta x \).
+
+## Theorem (differentiability implies continuity and linear approximation)
+
+If \(f\) is differentiable at \(a\) with derivative \(f'(a)\), then \(f\)
+is continuous at \(a\), and
+\[
+f(a+h)=f(a)+f'(a)h+o(h)\qquad (h\to 0).
+\]
+
+## Proof
+
+By definition of the derivative,
+\[
+\frac{f(a+h)-f(a)}{h}\longrightarrow f'(a).
+\]
+Hence \(f(a+h)-f(a)=h\left(f'(a)+r(h)\right)\) with \(r(h)\to 0\). Letting
+\(h\to 0\) gives \(f(a+h)-f(a)\to 0\), so \(f\) is continuous at \(a\). The
+same identity rearranges to
+\(f(a+h)=f(a)+f'(a)h+h\,r(h)\), and \(h\,r(h)=o(h)\).
+
+## Worked example
+
+Use the linear approximation of \(f(x)=x^{2}\) at \(a=3\) to estimate
+\(f(3.02)\).
+
+Here \(f'(x)=2x\), so \(f'(3)=6\) and
+\[
+f(3.02)\approx f(3)+f'(3)(0.02)=9+6(0.02)=9.12.
+\]
+
+**Answer.** \(9.12\).
+
+**Check.** The exact value is \(3.02^{2}=9.1204\), so the error is \(0.0004\). That
+agrees with the second-order term \(\tfrac12 f''(3)h^{2}=h^{2}=0.0004\).
+
+### Common mistake
+
+The differential \(dy=f'(x)\,dx\) is the linear part of the change, not
+the exact change. For \(x^{2}\) at \(3\) with \(dx=0.02\) it returns \(0.12\),
+while the true change is \(0.1204\). The gap is second order in \(dx\), so it
+shrinks faster than \(dx\) but does not vanish.

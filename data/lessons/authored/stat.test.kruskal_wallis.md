@@ -37,3 +37,33 @@ degrees of freedom. The degrees of freedom depend on the number of groups, not o
 A significant result says that at least one group differs from the others. It does not say which group, and it does not say how large the difference is. A post-hoc comparison is needed to locate the difference, and an effect-size measure is needed to describe its size.
 
 The test is a rank-based analogue of one-way ANOVA, so the same design logic applies. The groups must be independent, and the observations within each group should be exchangeable under the null. If the data are paired or repeated, a different rank test is required.
+
+## Worked example
+
+Three groups of three give $A: 1,4,7$, $B: 2,5,8$ and $C: 3,6,9$. Pooling and ranking from $1$ to $9$ gives group rank sums
+
+$$R_A = 1+4+7 = 12, \qquad R_B = 2+5+8 = 15, \qquad R_C = 3+6+9 = 18.$$
+
+With $N = 9$ and $k = 3$,
+
+$$H = \frac{12}{9\cdot 10}\left(\frac{12^2}{3} + \frac{15^2}{3} + \frac{18^2}{3}\right) - 3(10) = \frac{12}{90}(231) - 30 = 30.8 - 30 = 0.8.$$
+
+On $2$ degrees of freedom, $H = 0.8$ is small and gives no evidence against the null. The groups are perfectly interleaved, so their ranks are about as even as possible.
+
+## Derivation
+
+Under the null hypothesis all $N$ observations come from the same distribution, so every assignment of ranks to groups is equally likely. The expected rank sum for group $i$ is
+
+$$E[R_i] = \frac{n_i(N+1)}{2},$$
+
+and the variance is $n_i(N+1)(N-n_i)/12$. The statistic standardises the squared deviations of the observed rank sums from their expectations and adds them with weights chosen to simplify:
+
+$$H = \frac{12}{N(N+1)}\sum_{i=1}^{k}\frac{R_i^2}{n_i} - 3(N+1).$$
+
+The subtraction is just the expected value under the null, and the multiplier puts the result on the chi-square scale. For large $n_i$, $H$ is approximately chi-square with $k - 1$ degrees of freedom, because the $k$ standardised rank sums satisfy one linear constraint, their total is fixed at $N(N+1)/2$.
+
+Ties reduce the variance of the ranks, so the uncorrected $H$ is slightly too large. Dividing by
+
+$$1 - \frac{\sum_t (t^3 - t)}{N^3 - N},$$
+
+where $t$ runs over the sizes of tied groups, restores the correct scale. The test compares distributions in the sense of stochastic ordering; a significant result does not identify which group differs.

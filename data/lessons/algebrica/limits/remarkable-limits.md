@@ -171,3 +171,57 @@ corresponds to the definition of the derivative of \(f\) at the origin. Classica
 | \[\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n\] | \[e\] |
 | \[\lim_{x\to 0}(1+ax)^{1/x}\] | \[e^a\] |
 | \[\lim_{x \to 0} \frac{(1+x)^\alpha - 1}{x}\] | \[\alpha\] |
+
+## Theorem (the sine limit and the cosine limit)
+
+\[
+\lim_{x\to 0}\frac{\sin x}{x}=1,
+\qquad
+\lim_{x\to 0}\frac{1-\cos x}{x^{2}}=\frac12.
+\]
+
+## Proof
+
+Work in radians and take \(0<|x|<\pi/2\). Comparing the areas of the
+triangle with vertices \((0,0)\), \((\cos x,\sin x)\), \((1,0)\), the circular
+sector of angle \(x\), and the triangle with vertices \((0,0)\), \((1,0)\),
+\((1,\tan x)\) gives
+\[
+\tfrac12\sin x<\tfrac12 x<\tfrac12\tan x.
+\]
+Dividing by \(\tfrac12\sin x>0\) yields
+\[
+1<\frac{x}{\sin x}<\frac{1}{\cos x},
+\]
+so \(\cos x<\dfrac{\sin x}{x}<1\). Since \(\cos x\to 1\) as \(x\to 0\), the
+squeeze theorem gives the first limit.
+
+For the second, multiply by the conjugate:
+\[
+\frac{1-\cos x}{x^{2}}
+=\frac{1-\cos^{2}x}{x^{2}(1+\cos x)}
+=\left(\frac{\sin x}{x}\right)^{2}\frac{1}{1+\cos x}.
+\]
+The first factor tends to \(1\) and the second to \(1/2\).
+
+## Worked example
+
+Evaluate \(\displaystyle\lim_{x\to 0}\frac{\sin(3x)}{x}\).
+
+Put \(u=3x\). Then \(x=u/3\) and
+\[
+\frac{\sin(3x)}{x}=\frac{\sin u}{u/3}=3\,\frac{\sin u}{u}.
+\]
+As \(x\to 0\), also \(u\to 0\), so the limit is \(3\cdot 1=3\).
+
+**Answer.** \(3\).
+
+**Check.** At \(x=0.001\), \(\sin(0.003)/0.001\approx 2.9999955\), which is within
+\(5\times 10^{-6}\) of \(3\).
+
+### Common mistake
+
+\(\sin x/x\) does not tend to \(0\) because \(\sin x\) tends to \(0\). The
+numerator and denominator vanish together, and their ratio tends to \(1\). The
+value \(1\) also depends on measuring angles in radians; in degrees the same
+quotient tends to \(\pi/180\).

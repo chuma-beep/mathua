@@ -114,3 +114,29 @@ Therefore, the equation of the ellipse passing through the points mentioned abov
   * Vertices: the four points where an ellipse intersects the coordinate axes.
 
   * Eccentricity \(e\): the ratio of the focal distance \( 2c \) to the length of the major axis \( 2a \), \( e = c/a \). It is a measure of how stretched the ellipse is, with \( 0 \leq e < 1 \).
+
+## Theorem (foci and the constant sum)
+
+For $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with $a>b>0$, the foci are $(\pm c,0)$ where $c^2=a^2-b^2$, and every point of the ellipse satisfies $d_1+d_2=2a$.
+
+## Proof
+
+For $P=(x,y)$ on the ellipse, $d_1^2-d_2^2=(x-c)^2-(x+c)^2=-4cx$. Also $y^2=b^2(1-x^2/a^2)$, so $d_1^2=(x-c)^2+b^2-b^2x^2/a^2 = (a-cx/a)^2$ using $b^2=a^2-c^2$. Hence $d_1=a-cx/a$ and similarly $d_2=a+cx/a$, and the sum is $2a$.
+
+## Worked example
+
+$\frac{x^2}{25}+\frac{y^2}{9}=1$ gives $a=5$, $b=3$, $c=\sqrt{25-9}=4$.
+
+**Step 1.** Foci $(\pm4,0)$; vertices $(\pm5,0)$; covertices $(0,\pm3)$.
+
+**Step 2.** Test $P=(0,3)$: distance to $(4,0)$ is $\sqrt{16+9}=5$, to $(-4,0)$ is $5$.
+
+**Step 3.** Sum $=10=2a$.
+
+**Answer.** The defining sum is $10$.
+
+**Check.** $P=(5,0)$ gives $1+9=10$, and $P=(3,2.4)$ satisfies $9/25+5.76/9=0.36+0.64=1$ and gives distances $2.6$ and $7.4$.
+
+### Common mistake
+
+Writing $c^2=a^2+b^2$. For an ellipse the foci lie inside, so $c<a$ and $c^2=a^2-b^2$; the plus sign belongs to the hyperbola.

@@ -15,3 +15,7 @@ Add \(\frac{2}{3}\) and \(\frac{2}{5}\). The denominator sum is 8 and the produc
 Convert to fifteenths: \(\frac{2}{3} = \frac{10}{15}\) and \(\frac{2}{5} = \frac{6}{15}\), whose sum is \(\frac{16}{15}\). The check confirms both the total and the regrouping. A frequent error is to add the denominators and keep the numerator, which would give \(\frac{2}{8}\) for the first case, a value far below 1 and clearly wrong since both addends exceed \(\frac{1}{3}\).
 
 The numerator is shared, so it factors out and only the denominators combine.
+
+### Common mistake
+
+The denominator formula needs a shared numerator. Applying $\frac{a(b+c)}{bc}$ to $\frac{2}{3} + \frac{3}{5}$ with $a = 5$ gives $\frac{40}{15}$, which is far too large. With different numerators, write a common denominator: $\frac{10}{15} + \frac{9}{15} = \frac{19}{15}$. Factor a numerator out only when it is genuinely common to every addend.

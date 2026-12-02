@@ -75,3 +75,29 @@ Cancelling the factor \((x-2)\) from both the numerator and denominator yields \
 \[x(x - 3) = 2(x - 3)\]
 
 Cancelling \((x - 3)\) from both sides results in \(x = 2\). However, \(x = 3\) also satisfies the original equation, as both sides equal zero when \(x = 3\), but this solution is lost through cancellation. Thus, the equation has two solutions, \(x_1 = 2\) and \(x_2 = 3\), while the incorrect simplification retains only one.
+
+## Theorem (operations that are not one-to-one can add solutions)
+
+An equation transformed by squaring, clearing denominators or exponentiating has a solution set containing the original; any operation whose reverse is not unique may add candidates that fail the original.
+
+## Proof
+
+A one-to-one map preserves solution sets exactly. Squaring is two-to-one on signed inputs, clearing denominators is undefined where the denominator vanishes, and exponentiating loses the distinction between $u$ and $u+2\pi i$ in the complex setting; in each case the transformed equation is satisfied by extra values, so the original set is only a subset and must be recovered by substitution.
+
+## Worked example
+
+Solve $\sqrt{2x+1}=x-1$.
+
+**Step 1.** Require $x\ge1$; square: $2x+1=x^2-2x+1$.
+
+**Step 2.** So $x^2-4x=0$, giving $x=0$ or $x=4$.
+
+**Step 3.** $x=0$ fails the original ($1\neq-1$), so it is extraneous.
+
+**Answer.** $x=4$.
+
+**Check.** $\sqrt{9}=3$ and $4-1=3$.
+
+### Common mistake
+
+Reporting every root of the squared equation without substitution.

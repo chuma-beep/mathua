@@ -15,3 +15,9 @@ Take a rectangle 12 cm wide and 5 cm high, with area 60 cm squared. Four vertica
 Area models, number line intervals and fair sharing all depend on equal parts. On a number line the interval from 0 to 1 must be divided into equal lengths or the tick marks do not represent unit fractions. In sharing, each recipient must receive the same amount, which is the same requirement stated with objects.
 
 Equal parts are what make a denominator a count of equal shares.
+
+### Common mistake
+
+Equal counts are not equal parts. A strip cut into four pieces of widths \(1\), \(2\), \(4\)
+and \(5\) cm has four pieces, but none of them is a quarter of the strip. The denominator
+counts equal shares of the whole, so the pieces must match in size, not merely in number.

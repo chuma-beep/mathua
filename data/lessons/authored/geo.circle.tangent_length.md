@@ -17,3 +17,15 @@ The same triangle answers the converse question: a segment of a given length is 
 The two tangent segments drawn from a single external point are equal in length, because the two right triangles share the hypotenuse and one leg, so they are congruent. That symmetry is used to measure an inaccessible radius and to construct a circle from tangents.
 
 It also means a problem asking for the distance from the point to the point of contact can be answered from either side.
+
+## Theorem (Tangent length)
+
+A tangent from an external point is perpendicular to the radius at the point of contact, so its length is √(d² − r²).
+
+## Derivation
+
+The radius to the tangent point is perpendicular to the tangent, giving a right triangle with the centre, the external point and the contact point. The hypotenuse is d, one leg is r, and the other is the tangent length.
+
+## Worked example
+
+A point is 13 cm from the centre of a circle of radius 5. Find the tangent length. **Step 1.** √(169 − 25) = √144. **Step 2.** That is 12. **Step 3.** Two tangents of equal length exist. **Answer.** 12 cm each. **Check.** 5-12-13 is a Pythagorean triple.

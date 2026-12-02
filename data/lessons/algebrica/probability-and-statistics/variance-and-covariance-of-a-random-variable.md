@@ -146,3 +146,37 @@ The variance of \(Y\) is: \[\mathrm{Var}(Y) = E[Y^2] - [E[Y]]^2 = 18.2 - (4.0)^2
 The correlation coefficient is obtained as: \[\begin{align} \rho_{XY} &= \frac{\mathrm{Cov}(X, Y)}{\sqrt{\mathrm{Var}(X)} \sqrt{\mathrm{Var}(Y)}} \\\\[6pt] &= \frac{1.5}{\sqrt{1.05}\sqrt{2.2}} \\\\[6pt] &= \frac{1.5}{1.075 \times 1.483} = \frac{1.5}{1.594} \approx 0.94 \end{align} \]
 
 The correlation between \(X\) and \(Y\) is approximately 0.94. This value indicates a very strong positive linear relationship: when \(X\) increases, \(Y\) tends to increase almost proportionally, though not in a perfectly exact way.
+
+## Worked example
+
+A pair of random variables takes the values \((1,2)\), \((2,4)\) and \((3,8)\), each with probability \(1/3\). Compute the covariance and confirm the identity \(\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]\).
+
+1. The means are
+\[
+E[X]=\frac{1+2+3}{3}=2, \qquad E[Y]=\frac{2+4+8}{3}=\frac{14}{3}.
+\]
+2. The product mean is
+\[
+E[XY]=\frac{1\cdot 2+2\cdot 4+3\cdot 8}{3}=\frac{2+8+24}{3}=\frac{34}{3}.
+\]
+3. The identity gives
+\[
+\operatorname{Cov}(X,Y)=\frac{34}{3}-2\cdot\frac{14}{3}=\frac{34-28}{3}=2.
+\]
+4. Directly, the centred products are \((1-2)(2-14/3)=2/3\), \((0)(-2/3)=0\) and \((1)(10/3)=10/3\), whose average is \(2\), in agreement.
+
+## Derivation
+
+Start from the definition and expand the product:
+\[
+\operatorname{Cov}(X,Y)=E\bigl[(X-E[X])(Y-E[Y])\bigr].
+\]
+Multiplying out,
+\[
+(X-E[X])(Y-E[Y])=XY-XE[Y]-YE[X]+E[X]E[Y].
+\]
+Taking expectations and using linearity, with \(E[X]\) and \(E[Y]\) constants,
+\[
+E[XY]-E[X]E[Y]-E[Y]E[X]+E[X]E[Y]=E[XY]-E[X]E[Y].
+\]
+The two middle terms combine and cancel one copy of the product of means, leaving the short form. The same expansion shows bilinearity: \(\operatorname{Cov}(X,Y+Z)=\operatorname{Cov}(X,Y)+\operatorname{Cov}(X,Z)\), because expectation is linear in each argument. The covariance is positive when the two variables tend to lie on the same side of their means, negative when they tend to lie on opposite sides, and zero when those tendencies balance.

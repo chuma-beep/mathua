@@ -21,3 +21,15 @@ Rounding is the mistake to avoid: a distance of \(\sqrt{53}\) is not 7.28, it is
 The same construction gives distance in any number of dimensions, and it is the definition of distance in the coordinate model rather than a theorem about space. A vector's length is the distance from its tail to its head, so the formula is also how a vector's magnitude is computed.
 
 That is why the formula and the Pythagorean theorem are the same fact in two languages, and why neither is really about triangles.
+
+## Theorem (Distance in space)
+
+The distance between (x₁,y₁,z₁) and (x₂,y₂,z₂) is √((Δx)² + (Δy)² + (Δz)²).
+
+## Derivation
+
+Apply the Pythagorean theorem twice: first to the horizontal displacement, then to that and the vertical. The result is the space diagonal of the box with those differences as edges.
+
+## Worked example
+
+Find the distance between (1,2,3) and (4,6,3). **Step 1.** Differences 3, 4, 0. **Step 2.** √(9+16) = 5. **Step 3.** The points share a z-coordinate, so the problem is planar. **Answer.** 5. **Check.** 3-4-5 forms a right triangle in the plane z = 3.

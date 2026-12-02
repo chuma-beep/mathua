@@ -112,3 +112,37 @@ Let us consider, for example, the geometric progression shown in the figure:
 Expanding the sequence, we observe that the common ratio is \( r = -2 \), which satisfies \( r \leq -1 \). As a result, the sequence displays an irregular oscillatory behavior, alternating the sign of each term while the absolute values grow exponentially.
 
 ![](/diagrams/algebrica/geometri-sequence-3-2.png)
+
+## Theorem (sum of a finite geometric sequence)
+
+Let $(a_n)$ be geometric with ratio $r \ne 1$, so $a_n = a_1 r^{n-1}$. Then
+
+$$S_n = a_1\frac{1 - r^{n}}{1 - r}.$$
+
+When $r = 1$ every term equals $a_1$ and $S_n = n a_1$.
+
+## Proof
+
+Multiply $S_n = a_1 + a_1r + \cdots + a_1r^{n-1}$ by $r$:
+
+$$rS_n = a_1r + a_1r^2 + \cdots + a_1r^{n}.$$
+
+Subtracting the first line from the second, every interior power cancels:
+
+$$rS_n - S_n = a_1 r^{n} - a_1, \qquad\text{so}\qquad S_n(r-1) = a_1(r^n - 1).$$
+
+Dividing by $r-1 \ne 0$ and multiplying numerator and denominator by $-1$ gives $S_n = a_1\frac{1-r^n}{1-r}$.
+
+## Worked example
+
+**Step 1.** Identify the data: $a_1 = 2$, $r = 3$ (each term triples), and $n = 6$ terms $2, 6, 18, 54, 162, 486$.
+
+**Step 2.** Use the formula: $S_6 = 2\cdot\frac{1 - 3^6}{1 - 3} = 2\cdot\frac{1 - 729}{-2} = 2\cdot 364 = 728$.
+
+**Answer.** $S_6 = 728$.
+
+**Check.** Add directly: $2 + 6 + 18 + 54 + 162 + 486 = 728$. Also $a_6 = 2\cdot 3^5 = 486$, which matches the listed last term.
+
+### Common mistake
+
+Using the formula when $r = 1$, which divides by zero. For $5, 5, 5, 5$ the formula is undefined and the sum is $n a_1 = 20$. A second slip is measuring the exponent from the wrong place: with $n$ terms the highest power is $r^{n-1}$, not $r^{n}$.

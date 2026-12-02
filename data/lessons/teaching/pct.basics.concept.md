@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A percentage is a ratio out of one hundred, so 37% means 37 per 100 and equals the fraction 37/100 and the decimal 0.37. The word describes a comparison to a base, which is why the base must always be identified.
+
 ## 6.1 Understand Percent
 
 ### Learning Objectives
@@ -531,3 +533,21 @@ According to the U.S. Census Bureau, about $\frac{1}{9}$ of United States housin
 Convert the fraction to a percent:
 
 According to the U.S. Census Bureau, about $\frac{1}{6}$ of Colorado residents speak a language other than English at home.
+
+## Worked example
+
+Express 37 out of 50 as a percentage.
+
+**Step 1.** Write the ratio 37/50.
+
+**Step 2.** Scale to a denominator of 100: multiply both parts by 2.
+
+**Step 3.** 74/100 = 74%.
+
+**Answer.** 37 is 74% of 50.
+
+**Check.** 0.74 × 50 = 37, recovering the original count.
+
+### Common mistake
+
+A percentage is not the count itself. Saying "37 is 37%" confuses the part with the ratio; 37 out of 50 is 74%, and 37% of 50 is 18.5. The percentage is always relative to a base, and without the base it means nothing.

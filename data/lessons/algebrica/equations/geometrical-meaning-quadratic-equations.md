@@ -36,3 +36,25 @@ Graphically, a generic \(y = ax^2 + bx + c\) parabola with its axis parallel to 
   * When \( b = 0 \) and \( c \neq 0 \) the equation becomes \(y = ax^2 + c\). The parabola has its vertex at \( V(0, c) \), and its axis of symmetry is the y-axis.
 
   * When Case: \( c = 0 \) and \( b \neq 0 \) the equation becomes \(y = ax^2 + bx\). The parabola has its vertex at: \[V \left( -\frac{b}{2a}, -\frac{b^2}{4a} \right) \] The parabola always passes through the origin ( 0, 0 ).
+
+## Theorem (quadratic functions are symmetric about the vertex)
+
+For $f(x)=ax^2+bx+c$ with $a\neq0$, the graph is a parabola with axis $x=-\tfrac{b}{2a}$ and vertex $\left(-\tfrac{b}{2a},f\left(-\tfrac{b}{2a}\right)\right)$; $f$ is even about that axis.
+
+## Proof
+
+Write $f$ in vertex form $a(x-h)^2+k$ with $h=-\tfrac{b}{2a}$ as shown by completing the square. Then $f(h+t)=a t^2+k=f(h-t)$, so the graph is mirror-symmetric about $x=h$, and the sign of $a$ decides whether the vertex is a minimum or a maximum.
+
+## Worked example
+
+**Step 1.** $f(x)=x^2-4x+1$ has axis $x=2$.
+**Step 2.** $f(2)=4-8+1=-3$.
+**Step 3.** $f(0)=1$ and $f(4)=1$ confirm the symmetry.
+
+**Answer.** vertex $(2,-3)$, axis $x=2$, range $[-3,\infty)$.
+
+**Check.** The symmetric pair $(0,1)$ and $(4,1)$ both satisfy the equation.
+
+### Common mistake
+
+placing the axis at $x=\tfrac{b}{2a}$ with the wrong sign.

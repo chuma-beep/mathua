@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A percentage increase multiplies the original by one plus the rate, so the new value is the original together with the added part. The multiplier form avoids computing the increase separately and is the cleanest for repeated steps.
+
 ## 6.2 Solve General Applications of Percent
 
 ### Learning Objectives
@@ -360,3 +362,21 @@ The population of one city was about 672,000 in 2010. The population of the city
 ### Try It 6.48
 
 Last year Sheila's salary was $\text{\$42,000}.$ Because of furlough days, this year her salary was $\text{\$37,800}.$ Find the percent decrease. (Round to the nearest tenth of a percent.)
+
+## Worked example
+
+Increase 45 by 12%.
+
+**Step 1.** The multiplier is 1 + 0.12 = 1.12.
+
+**Step 2.** 45 × 1.12 = 50.4.
+
+**Step 3.** Check the increase: 12% of 45 is 5.4, and 45 + 5.4 = 50.4.
+
+**Answer.** The increased value is 50.4.
+
+**Check.** (50.4 − 45)/45 = 0.12, confirming the rate.
+
+### Common mistake
+
+Adding the percentage of the wrong base is the classic error in chains. A 10% rise then a 10% fall does not return to the start, because the fall applies to the larger value; the multipliers 1.1 × 0.9 = 0.99 leave a 1% net decrease. Track the base at each step.

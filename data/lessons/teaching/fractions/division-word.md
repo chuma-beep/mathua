@@ -36,3 +36,21 @@ How many \(\frac{3}{8}\)-liter bottles fill a \(\frac{3}{4}\)-liter jug?
 \(\frac{3}{4} \div \frac{3}{8} = \frac{3}{4} \cdot \frac{8}{3} =
 \frac{24}{12} = 2\) bottles. Check: 2 bottles at \(\frac{3}{8}\) liter each is
 \(\frac{6}{8} = \frac{3}{4}\) liter, the division checks out.
+
+## Worked example
+
+A ribbon \(\frac{7}{8}\) metre long is cut into pieces of length \(\frac{1}{4}\) metre. How
+many whole pieces are obtained?
+
+1. This is measurement division: how many \(\frac{1}{4}\) fit into \(\frac{7}{8}\).
+2. \(\frac{7}{8}\div\frac{1}{4}=\frac{7}{8}\cdot\frac{4}{1}\).
+3. Cancel 4 with 8: \(\frac{7}{2}=3\frac{1}{2}\).
+4. Three whole pieces fit, with half a piece length left over.
+
+The answer to "how many whole pieces" is 3.
+
+### Common mistake
+
+Dividing by \(\frac{1}{4}\) multiplies by 4, so \(\frac{7}{8}\div\frac{1}{4}=\frac{7}{2}\),
+not \(\frac{7}{32}\). The quotient \(3\frac{1}{2}\) also answers a different question from "how many
+whole pieces"; the half is a length of ribbon, not a finished piece.

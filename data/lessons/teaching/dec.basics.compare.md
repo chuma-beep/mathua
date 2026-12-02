@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Comparing decimals means comparing the size of each number, not the length of its written form. Place value decides the answer: line up the decimal points and read from the largest place to the smallest, adding zeros where a number stops.
+
 ## 5.1 Decimals
 
 ### Learning Objectives
@@ -747,3 +749,21 @@ Round 6.582 to the nearest (a) hundredth (b) tenth (c) whole number.
 ### Try It 5.20
 
 Round 15.2175 to the nearest (a) thousandth (b) hundredth (c) tenth.
+
+## Worked example
+
+Order 0.6, 0.58 and 0.605 from least to greatest.
+
+**Step 1.** Write each with three decimal places: 0.600, 0.580, 0.605.
+
+**Step 2.** Compare the tenths: 5, 6, 6, so 0.580 is smallest.
+
+**Step 3.** Compare the hundredths of the remaining two: 0.600 has 0, 0.605 has 0; compare thousandths: 0 and 5.
+
+**Answer.** 0.58 < 0.6 < 0.605.
+
+**Check.** Convert to fractions over 1000: 580, 600 and 605 thousandths, in that order.
+
+### Common mistake
+
+Longer is not larger. Many learners read 0.58 as bigger than 0.6 because "58 is more than 6", but 0.58 is 58 hundredths while 0.6 is 60 hundredths. Align the decimal points or pad with zeros before comparing, and the trap disappears.

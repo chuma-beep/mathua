@@ -1,3 +1,5 @@
+Substituting a negative value requires brackets around the value so that products and powers take the correct sign. Without them, the subtraction signs collapse and the expression is evaluated as though the value were positive.
+
 # Evaluating expressions at negative values
 
 ## Substituting a Negative Value
@@ -17,3 +19,21 @@ Evaluate \\(x^2 - 2x\\) at \\(x = -3\\). The first term is \\((-3)^2 = 9\\). The
 A minus sign before a product applies to the whole product. Evaluate \\(10 - 4x\\) at \\(x = -2\\). The product is \\(4(-2) = -8\\), so the expression becomes \\(10 - (-8)\\), which equals 18.
 
 Do the multiplication first and only then subtract. Combining the signs early often turns a gain into a loss. The error is invisible once the intermediate step is skipped. Write the substitution line before simplifying.
+
+## Worked example
+
+Evaluate x² − 4x for x = −3.
+
+**Step 1.** Write (−3)² − 4(−3).
+
+**Step 2.** Square: 9; product: −4 × −3 = 12.
+
+**Step 3.** Add: 9 + 12 = 21.
+
+**Answer.** The value is 21.
+
+**Check.** Substituting without brackets gives −9 + 12 = 3, which is not the expression's value; the bracket matters.
+
+### Common mistake
+
+A negative squared is positive only with brackets. (−3)² = 9 while −3² = −9, and the two differ by 18. Put the substituted value in parentheses before applying any power or product.

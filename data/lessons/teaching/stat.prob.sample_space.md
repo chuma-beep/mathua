@@ -385,3 +385,23 @@ A bowl of Halloween candy contains 5 chocolate candies and 3 lemon candies. Tany
 ### Try It 5.114
 
 Dan has 2 pairs of black socks and 6 pairs of blue socks. He will choose one pair at random to wear tomorrow. (a) Find the probability Dan will choose a pair of black socks (b) Convert the fraction to a decimal.
+
+## Worked example
+
+Two fair dice are rolled. The sample space is the set of ordered pairs
+
+$$S = \{(i,j) : i,j \in \{1,2,3,4,5,6\}\}, \qquad |S| = 36.$$
+
+The event "sum is seven" is $\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\}$, six outcomes, so its probability is $6/36 = 1/6$. The event "sum is at least ten" is $\{(4,6),(5,5),(5,6),(6,4),(6,5),(6,6)\}$, also six outcomes, so it also has probability $1/6$. The two events are disjoint.
+
+Listing the pairs as ordered is what makes the outcomes equally likely. Treating $(1,6)$ and $(6,1)$ as one outcome would give eleven sums with unequal probabilities, and counting them as equally likely would be wrong.
+
+## Derivation
+
+An event is a subset of the sample space, and probability is a function on subsets that is additive over disjoint unions. For a finite sample space with equally likely outcomes, the probability of an event is its size divided by the size of the space, as the counting derivation shows.
+
+When a random process has stages, the sample space is the Cartesian product of the stage spaces:
+
+$$S = S_1 \times S_2 \times \cdots \times S_k, \qquad |S| = |S_1|\,|S_2|\cdots|S_k|.$$
+
+The product rule for sizes is the multiplication principle again. Independence of the stages is a separate claim about probabilities, not about the shape of the space: the product space exists whether or not the stages influence each other, but the probability of a product event factorises only under independence.

@@ -79,3 +79,21 @@ We have:
 
 
 These expressions are not equal and this proves that function composition is not commutative.
+
+## Theorem (composition applies the inner function first)
+
+$(f\\circ g)(x)=f(g(x))$: evaluate $g$ at $x$, then $f$ at that output. Composition is not commutative in general.
+
+## Worked example
+
+**Step 1.** $g(x)=x+1$.
+**Step 2.** Apply $f$: $(x+1)^2$.
+**Step 3.** Expand if useful: $x^2+2x+1$.
+
+**Answer.** $(f\circ g)(x)=x^2+2x+1$, while $(g\circ f)(x)=x^2+1$.
+
+**Check.** At $x=2$: $f(g(2))=9$ and $g(f(2))=5$, confirming the orders differ.
+
+### Common mistake
+
+Reading $f\circ g$ as the product $fg$ instead of the composition.

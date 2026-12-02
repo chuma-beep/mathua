@@ -31,3 +31,25 @@ A width cannot be negative. The product of the roots is negative because the con
 That positive root is the width. The negative root is a solution of the algebra but not of the geometry, and the explanation should say so rather than leave it unexplained.
 
 Check the answer by rebuilding the length and multiplying: the area must be the number stated in the question.
+
+## Theorem (translating a word problem into a quadratic)
+
+A quantity described by a product or an area often leads to a quadratic; after solving, only roots that satisfy the physical constraints (positive lengths, whole numbers, a stated range) are kept.
+
+## Proof
+
+The translation step produces an equation $ax^2+bx+c=0$ whose solutions are the only numerical candidates. The model imposes extra conditions such as $x>0$, and each candidate must be tested against them; discarding candidates that violate the model is part of the solution, not an optional tidy-up.
+
+## Worked example
+
+**Step 1.** A rectangle has length 3 more than its width and area 40: $w(w+3)=40$.
+**Step 2.** $w^2+3w-40=0$, so $w=\tfrac{-3\pm\sqrt{169}}{2}=5$ or $-8$.
+**Step 3.** Width must be positive, so $w=5$ and the length is 8.
+
+**Answer.** width 5, length 8.
+
+**Check.** $5\cdot8=40$ and $8-5=3$.
+
+### Common mistake
+
+keeping the negative root, which would give a negative width.

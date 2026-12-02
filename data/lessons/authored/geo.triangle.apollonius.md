@@ -19,3 +19,17 @@ An isosceles triangle gives a right triangle when the median is drawn to the bas
 Use this special case as a check. If the general formula does not reduce to the Pythagorean relation for an isosceles triangle, the substitution is wrong.
 
 A final check is to restate the answer in the units and context of the original question. If the result is plausible and the units match, the calculation is ready.
+
+## Worked example
+
+In a triangle with sides b = 7, c = 9 and median m to side a, find m when a = 8.
+
+**Step 1.** Apollonius gives m² = (2b² + 2c² − a²)/4.
+
+**Step 2.** m² = (98 + 162 − 64)/4 = 196/4 = 49.
+
+**Step 3.** m = 7.
+
+**Answer.** The median is 7.
+
+**Check.** Substituting back, 4·49 = 196 and 2·49 + 2·81 − 64 = 98 + 162 − 64 = 196, consistent.

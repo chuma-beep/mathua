@@ -13,3 +13,25 @@ At $p = c/n$ the behaviour depends on the constant $c$. When $c < 1$ every compo
 ## Connectivity and isolated vertices
 
 The threshold for $G(n,p)$ to be connected is $p = (\log n)/n$, later than the giant-component threshold. The reason is the last small obstruction: isolated vertices. Just below $(\log n)/n$ the expected number of isolated vertices is still large, so the graph is disconnected with high probability, and just above it the graph becomes connected. Many thresholds are explained by the disappearance of a specific small forbidden configuration.
+
+## Theorem (the Erdos-Renyi threshold)
+
+In $G(n,p)$ the property of containing a triangle has threshold $p=n^{-1}$: if $p\ll n^{-1}$ then asymptotically almost surely there is no triangle, and if $p\gg n^{-1}$ there is one. The general principle is that a fixed subgraph $H$ appears a.a.s. when $n^{1/m(H)}p\to\infty$, where $m(H)=\max_{H'\subseteq H}e(H')/v(H')$.
+
+## Proof
+
+Let $X$ be the number of triangles. Then $\mathbb E X=\binom n3p^3\sim n^3p^3/6$, which tends to 0 when $p\ll n^{-1}$, and then Markov gives $\Pr(X\ge1)\to0$. When $p\gg n^{-1}$ the expectation tends to infinity, and the second moment computation $\mathrm{Var}(X)=o((\mathbb E X)^2)$ holds in that range, so Chebyshev gives $\Pr(X>0)\to1$.
+
+## Worked example
+
+**Step 1.** $n=1000$, $p=10^{-4}$: $\mathbb E X\approx10^9\cdot10^{-12}/6=1.67\times10^{-4}$.
+**Step 2.** $p=10^{-2}$: $\mathbb E X\approx1.67\times10^{2}=167$.
+**Step 3.** The threshold $n^{-1}=10^{-3}$ separates the two regimes.
+
+**Answer.** Triangles are essentially absent far below $10^{-3}$ and abundant far above.
+
+**Check.** At $p=10^{-3}$ the expectation is $10^9\cdot10^{-9}/6=0.167$, the critical window where the count is of order one.
+
+### Common mistake
+
+applying the threshold to a graph whose extremal subgraph has a larger average degree; a $K_4$ has threshold $n^{-2/3}$, not $n^{-1}$.

@@ -46,3 +46,15 @@ Imagine wrapping a string around the circle once, then unrolling it flat: the st
 - Circumference: the distance around a circle.
 - $C = \pi d = 2\pi r$, with $\pi \approx 3.14159$.
 - The ratio $\frac{C}{d} = \pi$ is identical for all circles.
+
+## Theorem (Circumference)
+
+A circle of radius r has circumference C = 2πr, and of diameter d, C = πd.
+
+## Derivation
+
+The ratio of circumference to diameter is the same for every circle, and that constant is π. Measuring C/d for any circle gives the same value, so C = πd = 2πr.
+
+## Worked example
+
+Find the circumference of a circle of radius 7 cm. **Step 1.** C = 2π(7). **Step 2.** That is 14π. **Step 3.** Numerically 43.98 cm. **Answer.** 14π ≈ 43.98 cm. **Check.** The diameter is 14, and π × 14 = 43.98, matching.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+The thousands place begins a new group of three digits, which is why the same digits can mean very different amounts depending on where the comma falls. This section builds four-digit numbers from thousands, hundreds, tens and ones and compares them with three-digit numbers.
+
 ## 1.1 Introduction to Whole Numbers
 
 ### Learning Objectives
@@ -546,3 +548,7 @@ Round to the nearest thousand: 63,921.
 ### Try It 1.20
 
 Round to the nearest thousand: 156,437.
+
+### Common mistake: assuming a four-digit number is always much larger than any three-digit one
+
+A four-digit number is larger than any three-digit number, but only just when it starts with one, such as 1,000 against 999. Comparing by digits ignores how close the values can be. Compare place by place from the left when the counts differ.

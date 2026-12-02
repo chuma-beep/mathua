@@ -178,3 +178,28 @@ Explain the two basic steps to graphing a line when you have the equation in slo
 
 ##
 
+## Theorem (graphing from slope-intercept form)
+
+To graph $y=mx+b$: plot $(0,b)$, then move right 1 and up $m$ (or use the equivalent fraction $m=p/q$ to move $q$ right and $p$ up), and draw the line through the two points.
+
+## Proof
+
+The point $(1,b+m)$ satisfies the equation, so the segment from $(0,b)$ to it has the required slope. Repeating the step produces further lattice points on the same line, and two distinct points determine the line uniquely, so the drawn line is the graph.
+
+## Worked example
+
+Graph $y=-\tfrac34x+2$.
+
+**Step 1.** Intercept $(0,2)$.
+
+**Step 2.** Move 4 right and 3 down: $(4,-1)$.
+
+**Step 3.** A further point: $(8,-4)$.
+
+**Answer.** Line through $(0,2)$, $(4,-1)$, $(8,-4)$.
+
+**Check.** Slope $(-1-2)/(4-0)=-3/4$, matching the coefficient.
+
+### Common mistake
+
+Stepping up when the slope is negative, which produces a line of the opposite tilt.

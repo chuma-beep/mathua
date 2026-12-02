@@ -29,3 +29,30 @@ For the alternating harmonic series, \(a_n=1/(n+1)\). Its forward differences ar
 c_k=\frac{1}{(k+1)2^{k+1}}.
 \]
 The first coefficients are \(1/2\), \(1/8\) and \(1/24\). They decrease rapidly. The transformed series is a practical way to compute the sum, which is \(\ln 2\).
+
+## Worked example
+
+Apply the transformation to the alternating harmonic series, \(a_n=1/(n+1)\). The forward differences at zero are
+\[
+a_0=1,\quad \Delta a_0=\frac12,\quad \Delta^2a_0=\frac13,\quad \Delta^3a_0=\frac14,
+\]
+and in general \(\Delta^ka_0=1/(k+1)\), because \(a_n=1/(n+1)\) has the finite differences of the sequence \(1,1/2,1/3,\dots\). The transform reads
+\[
+\sum_{n\ge 0}\frac{(-1)^n}{n+1}=\sum_{k\ge 0}\frac{1}{(k+1)2^{k+1}}
+=\sum_{m\ge 1}\frac{1}{m2^m}=\ln 2.
+\]
+The transformed series converges geometrically, with ratio one half, while the original converges only like \(1/n\). Four transformed terms give \(0.5+0.125+0.041667+0.015625=0.682292\), within \(0.011\) of \(\ln 2\).
+
+## Derivation
+
+Write the difference operator \(\Delta a_n=a_n-a_{n+1}\), so \(\Delta^ka_0=\sum_{j=0}^{k}(-1)^j\binom{k}{j}a_j\). Then
+\[
+\sum_{k\ge 0}\frac{\Delta^ka_0}{2^{k+1}}
+=\sum_{k\ge 0}\frac{1}{2^{k+1}}\sum_{j=0}^{k}(-1)^j\binom{k}{j}a_j
+=\sum_{j\ge 0}(-1)^ja_j\sum_{k\ge j}\binom{k}{j}\frac{1}{2^{k+1}}.
+\]
+The inner sum is evaluated by the negative binomial identity
+\[
+\sum_{k\ge j}\binom{k}{j}x^k=\frac{x^j}{(1-x)^{j+1}},
+\]
+which at \(x=1/2\) gives \(2\). Including the factor \(1/2\) outside the inner sum, the coefficient of \((-1)^ja_j\) is \(1\), so the transformed series equals the original. The manipulation is valid when the original series converges, and the transformed series often converges faster because its terms carry \(2^{-k}\). For a geometric sequence \(a_n=r^n\) the differences are \(\Delta^ka_0=(1-r)^k\), and the transform is a geometric series with ratio \((1-r)/2\), which converges faster than the original whenever \(r>0\).

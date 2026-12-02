@@ -41,3 +41,27 @@ Three or more congruences are handled by the same construction with more terms, 
 ## Why It Is Used
 
 CRT turns one computation modulo a large number into several computations modulo small ones, because arithmetic in each small modulus is independent and can be done in parallel. The classical application is to compute a value modulo $M$ from its residues modulo the factors of $M$; the reconstruction step is the formula above. It is also the standard way to prove that $\mathbb{Z}/M\mathbb{Z}\cong\mathbb{Z}/m_1\mathbb{Z}\times\mathbb{Z}/m_2\mathbb{Z}$ as rings when $M=m_1m_2$ with coprime factors, and that statement is the reason the residues can be combined at all.
+
+## Theorem (Chinese remainder theorem)
+
+If $m_1,\dots,m_k$ are pairwise coprime and $a_1,\dots,a_k$ are any integers, the system $x\equiv a_i\pmod{m_i}$ has a solution, and that solution is unique modulo $M=m_1\cdots m_k$.
+
+## Proof
+
+Existence: for each $i$ set $M_i=M/m_i$ and let $y_i$ satisfy $M_iy_i\equiv 1\pmod{m_i}$, which exists by Bezout because $\gcd(M_i,m_i)=1$. Then $x=\sum_i a_iM_iy_i$ satisfies $x\equiv a_iM_iy_i\equiv a_i$ modulo $m_i$, since every other term carries a factor $m_i$. Uniqueness: two solutions differ by a multiple of every $m_i$, and pairwise coprimality makes that difference a multiple of $M$.
+
+## Worked example
+
+**Step 1.** Solve $x\equiv 2\pmod 3$, $x\equiv 3\pmod 5$, $x\equiv 2\pmod 7$ with $M=105$.
+
+**Step 2.** $M_1=35$ with $35\equiv 2\pmod 3$, so $y_1=2$; $M_2=21\equiv 1\pmod 5$, so $y_2=1$; $M_3=15\equiv 1\pmod 7$, so $y_3=1$.
+
+**Step 3.** $x = 2\cdot 35\cdot 2 + 3\cdot 21 + 2\cdot 15 = 140+63+30 = 233\equiv 23\pmod{105}$.
+
+**Answer.** $x\equiv 23\pmod{105}$.
+
+**Check.** $23 = 7\cdot 3+2$, $23 = 4\cdot 5+3$, $23 = 3\cdot 7+2$: all three congruences hold.
+
+### Common mistake
+
+Using moduli that are not pairwise coprime and expecting a solution: $x\equiv 1\pmod 4$, $x\equiv 2\pmod 6$ has none, since a solution would be odd and even at once.

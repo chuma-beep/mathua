@@ -15,3 +15,10 @@ Share \(\frac{3}{4}\) among 3 people. Each share is \(\frac{3}{4} \div 3 = \frac
 Multiply one share by the number of recipients: \(3 \times \frac{1}{4} = \frac{3}{4}\), which restores the amount. For the second case, \(4 \times \frac{1}{6} = \frac{4}{6} = \frac{2}{3}\). A share larger than the amount would contradict the division, so the direction of the check matters.
 
 Sharing division asks for the size of one share and multiplication by the number of shares rebuilds the whole.
+
+### Common mistake
+
+Sharing among \(n\) people divides the amount; it does not multiply it. For \(\frac{3}{4}\)
+shared among \(3\) the share is \(\frac{3}{4} \times \frac{1}{3} = \frac{1}{4}\), not
+\(\frac{3}{4} \times 3 = \frac{9}{4}\). Multiplying by the number of shares runs the problem
+backwards.

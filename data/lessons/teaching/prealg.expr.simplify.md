@@ -1,3 +1,5 @@
+Simplifying an expression means writing it with the fewest terms without changing its value for any variable. The steps are removing parentheses by distribution and combining like terms, and each step is reversible.
+
 # Simplifying Algebraic Expressions
 
 ## Like Terms
@@ -24,3 +26,20 @@ Simplification does not change the value of the expression for any input. Test o
 
 Write the result with the variable terms first and the constant last, following the usual convention.
 
+## Worked example
+
+Simplify 2(3x + 4) − 3(x − 1).
+
+**Step 1.** Distribute: 6x + 8 − 3x + 3.
+
+**Step 2.** Combine x terms: 3x.
+
+**Step 3.** Combine constants: 11.
+
+**Answer.** 3x + 11.
+
+**Check.** At x = 2: original 2·10 − 3·1 = 17, simplified 6 + 11 = 17.
+
+### Common mistake
+
+The minus sign before a parenthesis distributes to every term inside, changing all their signs. Writing −3(x − 1) as −3x − 3 is the most frequent error; it should be −3x + 3. Distribute the sign together with the number.

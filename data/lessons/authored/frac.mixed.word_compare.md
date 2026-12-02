@@ -15,3 +15,9 @@ Two ropes measure \(3\frac{2}{3}\) metres and \(3\frac{3}{4}\) metres. The whole
 Add the difference back to the shorter quantity: \(3\frac{2}{3} + \frac{1}{12} = 3\frac{8}{12} + \frac{1}{12} = 3\frac{9}{12} = 3\frac{3}{4}\), which is the longer rope. For the weights, \(2\frac{5}{8} + \frac{1}{24} = 2\frac{15}{24} + \frac{1}{24} = 2\frac{16}{24} = 2\frac{2}{3}\).
 
 The whole parts settle most cases and the difference states the gap in the same unit.
+
+### Common mistake
+
+Numbers can only be compared in the same unit. The lengths \(2\frac{1}{2}\) feet and \(30\)
+inches are equal, although \(2.5\) is smaller than \(30\) as a bare number. Convert one
+quantity to the other unit before comparing, or the digits answer a different question.

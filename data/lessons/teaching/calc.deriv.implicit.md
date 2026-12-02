@@ -228,3 +228,33 @@ The slope of the tangent line is $\frac{dy}{dx}\left| {}_{({3,\frac{8}{5}})} \ri
 ### Checkpoint 3.49
 
 Find an equation of the line tangent to the hyperbola $x^{2} - y^{2} = 16$ at the point $\left( {5,3} \right).$
+
+## Theorem (implicit differentiation)
+
+Let \(F\) be continuously differentiable near \((a,b)\), with
+\(F(a,b)=0\) and \(F_{y}(a,b)\neq 0\). Then the equation \(F(x,y)=0\) defines
+\(y\) as a continuously differentiable function \(y(x)\) near \(a\), with
+\(y(a)=b\), and
+\[
+\frac{dy}{dx}=-\frac{F_{x}(x,y)}{F_{y}(x,y)}.
+\]
+
+## Proof
+
+Differentiate the identity \(F(x,y(x))=0\) with respect to \(x\). The
+multivariable chain rule gives
+\[
+F_{x}(x,y(x))+F_{y}(x,y(x))\,y'(x)=0.
+\]
+Since \(F_{y}(a,b)\neq 0\), continuity of \(F_{y}\) keeps it nonzero near
+\((a,b)\), so the equation can be solved for
+\(y'(x)=-F_{x}/F_{y}\). The existence and differentiability of \(y(x)\) is the
+implicit function theorem; the formula is what the chain rule yields once that
+theorem is granted.
+
+### Common mistake
+
+The common mistake is to differentiate \(y\) as a constant. For
+\(x^{2}+y^{2}=25\), differentiating gives \(2x+2y\,y'=0\), not \(2x+2y=0\),
+because \(y\) depends on \(x\). Hence \(y'=-x/y\). The second derivative needs
+another differentiation of that formula, with \(y'\) substituted again.

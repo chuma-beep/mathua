@@ -241,3 +241,28 @@ What is not immediately apparent from standard form, that *is* immediately appar
 
 ##
 
+## Theorem (standard form)
+
+The equation $Ax+By=C$ with $A,B$ not both zero is a line with slope $-A/B$ when $B\neq0$, $x$-intercept $C/A$ when $A\neq0$, and $y$-intercept $C/B$ when $B\neq0$; if $B=0$ it is the vertical line $x=C/A$.
+
+## Proof
+
+Solving for $y$ when $B\neq0$ gives $y=(-A/B)x+C/B$, which is slope-intercept form, so the slope and intercepts follow. When $B=0$ the equation reduces to $Ax=C$, a vertical line because $y$ does not appear.
+
+## Worked example
+
+Find the intercepts and slope of $3x+4y=12$.
+
+**Step 1.** $y=0$ gives $x=4$: the $x$-intercept.
+
+**Step 2.** $x=0$ gives $y=3$: the $y$-intercept.
+
+**Step 3.** Slope $=-3/4$.
+
+**Answer.** Intercepts $(4,0)$ and $(0,3)$, slope $-0.75$.
+
+**Check.** From $(4,0)$ to $(0,3)$ the rise is 3 and run $-4$, giving slope $-0.75$.
+
+### Common mistake
+
+Reading the slope as $A/B$ rather than $-A/B$, which reports the wrong sign.

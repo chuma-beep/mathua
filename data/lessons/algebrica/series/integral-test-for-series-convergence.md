@@ -110,3 +110,21 @@ Since the integral diverges, the integral test tells us that the series also div
   * Limit of a sequence: the value that the terms of a sequence approach as the index tends to infinity.
 
   * Additivity of integrals: the property that the definite integral over a compound interval is the sum of the definite integrals over the disjoint subintervals that make up the compound interval.
+
+## Derivation
+
+Let $f$ be positive, continuous and decreasing on $[1,\infty)$, and put $a_k=f(k)$. On the interval $[k,k+1]$ the function is at most $f(k)$ and at least $f(k+1)$, so
+
+$$f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k).$$
+
+Summing from $k=1$ to $n$,
+
+$$\sum_{k=2}^{n+1}a_k\le\int_1^{n+1}f(x)\,dx\le\sum_{k=1}^n a_k.$$
+
+The middle integral is squeezed between two partial sums. If the integral converges, the left inequality bounds the partial sums of the series above, and since the terms are positive the partial sums increase to a finite limit, so the series converges. If the integral diverges, the right inequality shows the partial sums exceed the growing integral, so the series diverges.
+
+The same inequalities give the remainder bound
+
+$$\int_{N+1}^\infty f(x)\,dx\le\sum_{k=N+1}^\infty a_k\le\int_N^\infty f(x)\,dx,$$
+
+which is how the integral test estimates a tail without summing it.

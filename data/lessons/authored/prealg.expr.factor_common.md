@@ -1,3 +1,5 @@
+Factoring a common factor reverses distribution: find the greatest expression that divides every term and write the expression as that factor times a sum. The recovered sum, multiplied out, must give the original expression.
+
 # Factoring out a common factor
 
 ## Finding the Greatest Common Factor
@@ -17,3 +19,21 @@ If a term equals the factor itself, its place inside the bracket is 1, not 0. Th
 Distribution reverses factoring, so it is the check. Multiply the outside factor by each inside term and confirm the original expression returns. For \\(6(2x + 3)\\), the product is \\(12x + 18\\), which matches.
 
 A second example: \\(8x - 20\\) factors as \\(4(2x - 5)\\). Distributing gives \\(8x - 20\\). When the check fails, the usual cause is a sign, because the negative term needs a negative inside the bracket.
+
+## Worked example
+
+Factor 12x + 18.
+
+**Step 1.** The greatest common factor of 12 and 18 is 6.
+
+**Step 2.** Write each term as 6 times something: 6(2x) + 6(3).
+
+**Step 3.** Factor out: 6(2x + 3).
+
+**Answer.** 12x + 18 = 6(2x + 3).
+
+**Check.** 6(2x + 3) = 12x + 18, recovering the original.
+
+### Common mistake
+
+The common factor must divide every term, and what remains inside the parentheses is the quotient. Factoring 12x + 18 as 6(2x + 18) leaves the second term unchanged, and multiplying back gives 12x + 108. Divide each term by the factor.

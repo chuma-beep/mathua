@@ -1,3 +1,5 @@
+The real numbers obey commutative, associative and distributive laws, which justify rearranging expressions. Additive inverses and the zero product property are the tools used to solve equations.
+
 # Properties of Real Numbers
 
 
@@ -197,3 +199,21 @@ a \cdot \frac{1}{a} = 1
 \]
 
 The number \( \dfrac{1}{a} \) is called the multiplicative inverse (or reciprocal) of \( a \). It is defined only for \( a \neq 0 \), since no real number multiplied by 0 can produce the multiplicative identity 1. As in the additive case, the multiplicative inverse is unique. If a number \( b \) satisfies \(a \cdot b = 1\) then necessarily \( b = \dfrac{1}{a} \).
+
+## Worked example
+
+Use properties to simplify 7 + (3 + x).
+
+**Step 1.** Associativity regroups: (7 + 3) + x.
+
+**Step 2.** Add: 10 + x.
+
+**Step 3.** Commutativity could also write x + 10.
+
+**Answer.** 10 + x.
+
+**Check.** At x = 2 both forms give 12, confirming the rearrangement.
+
+### Common mistake
+
+Subtraction and division are not associative or commutative, so the laws do not apply to them directly. Rearranging 7 − (3 − x) as (7 − 3) − x changes the value; rewrite subtraction as adding the opposite first.

@@ -13,3 +13,25 @@ Once the candidates are listed, each is tested by substitution or by synthetic d
 ## Why the theorem works
 
 Writing a rational root in lowest terms and substituting it into the polynomial, then multiplying through by the denominator's highest power, shows that the numerator must divide the constant term and the denominator must divide the leading coefficient. The argument is a divisibility count, not a computation, and it is why the theorem is a search tool rather than a solution method. For a monic polynomial the divisibility condition collapses to the integer divisors of the constant.
+
+## Theorem (the rational root theorem)
+
+If $p(x)=a_nx^n+\cdots+a_0$ has integer coefficients and $p/s$ in lowest terms is a root, then $p\mid a_0$ and $s\mid a_n$.
+
+## Proof
+
+Substituting and multiplying by $s^n$ gives $a_np^n+\cdots+a_0s^n=0$. Reducing modulo $s$ leaves $a_np^n\equiv0$, and since $\gcd(p,s)=1$ we get $s\mid a_n$; reducing modulo $p$ similarly gives $p\mid a_0$.
+
+## Worked example
+
+**Step 1.** $p(x)=2x^3-3x^2-8x+12$.
+**Step 2.** Candidates: $\pm1,\pm2,\pm3,\pm4,\pm6,\pm12$ over $1,2$.
+**Step 3.** $p(2)=16-12-16+12=0$, and division gives $(x-2)(2x-3)(x+2)$.
+
+**Answer.** roots $2$, $3/2$, $-2$.
+
+**Check.** Sum of roots $=3/2=3/2$ matches $-(-3)/2$; product $=-6$ matches $-12/2$.
+
+### Common mistake
+
+testing only integer divisors of the constant term and omitting those of the leading coefficient.

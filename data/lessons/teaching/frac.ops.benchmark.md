@@ -1,5 +1,10 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A benchmark is a familiar fraction, usually one half, one quarter or one whole, used to
+locate an unfamiliar fraction without exact arithmetic. Comparing a fraction with a benchmark turns
+a calculation into a position on the number line. This section shows how to choose a benchmark, how
+to justify the comparison and how much confidence the resulting estimate supports.
+
 ## 4.1 Visualize Fractions
 
 ### Learning Objectives
@@ -647,3 +652,9 @@ Order each of the following pairs of numbers, using $<$ or $\text{>:}$
 2.  (b)$-2\frac{1}{4}\text{\;\;}-2$
 3.  (c)$- \frac{3}{5}\underset{\;\;}{\quad} - \frac{4}{5}$
 4.  (d)$-4\underset{\;\;}{\quad} - \frac{10}{3}$
+
+### Common mistake
+
+A benchmark comparison is not an equality. \(\frac{7}{12}\) lies above \(\frac{1}{2}\)
+because \(7>6\), and that is all the benchmark establishes. It does not make the fraction equal to
+\(\frac{5}{8}\) or to any other particular value on that side of the mark.

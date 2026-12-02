@@ -316,3 +316,6 @@ Each time you solve an algebra equation, there is something you should be in the
 
 ##
 
+### Common mistake
+
+Undoing an addition means subtracting the same number from both sides, and the operation must match the one in the equation. In x + 7 = 12, subtracting 7 is correct; dividing by 7 or "moving" the 7 with a sign change without writing the operation is how sign errors appear. Write each operation on its own line, on both sides.

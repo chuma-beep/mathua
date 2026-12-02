@@ -51,3 +51,27 @@ If $\gcd(a,m)=1$, Bézout gives $ax+my=1$, so $ax \equiv 1 \pmod{m}$ and $x$ is 
 That reduction is the reason the extended algorithm is the standard way to invert an element modulo a prime, and why the inverse exists exactly when the gcd is 1: if $d>1$ then every combination $ax+my$ is a multiple of $d$, so no such combination can equal 1.
 
 The same identity is the engine behind the Chinese remainder theorem's construction. There, $m_1$ and $m_2$ are coprime, Bézout produces $u$ and $v$ with $um_1+vm_2=1$, and the pair $(um_1,\,vm_2)$ is the idempotent decomposition of 1 that the reconstruction formula uses.
+
+## Theorem (Bezout's identity)
+
+There exist integers $x,y$ with $ax+by=\gcd(a,b)$. In particular $a$ and $b$ are coprime precisely when $ax+by=1$ has a solution.
+
+## Proof
+
+Run the Euclidean algorithm and back-substitute: if $r_{i+1}=r_{i-1}-q_ir_i$ and $r_{i-1},r_i$ are already integer combinations of $a$ and $b$, then so is $r_{i+1}$. Induction down the chain exhibits the final gcd as a combination. Conversely any common divisor of $a$ and $b$ divides $ax+by$, so a combination equal to 1 forces the gcd to be 1.
+
+## Worked example
+
+**Step 1.** From the divisions above, $21 = 462-3\cdot 147$.
+
+**Step 2.** Substitute $147 = 1071-2\cdot 462$, giving $21 = 462-3(1071-2\cdot 462) = 7\cdot 462-3\cdot 1071$.
+
+**Step 3.** Check the coefficients: $7\cdot 462 = 3234$ and $3\cdot 1071 = 3213$, and $3234-3213 = 21$.
+
+**Answer.** $21 = (-3)\cdot 1071 + 7\cdot 462$.
+
+**Check.** $\gcd(1071,462)=21$ divides both coefficients' combination, as the theorem requires.
+
+### Common mistake
+
+Assuming the coefficients from one run of the algorithm are unique. Adding $t\,b/g$ to $x$ and subtracting $t\,a/g$ from $y$ gives another pair for every integer $t$.

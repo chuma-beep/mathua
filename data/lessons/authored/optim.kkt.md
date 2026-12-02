@@ -15,3 +15,27 @@ Assume an active set, set the inactive multipliers to zero, solve the stationari
 A candidate that satisfies stationarity and feasibility but not the multiplier signs is not a KKT point. The missing condition is almost always dual feasibility or complementary slackness. Naming which one fails is more useful than reporting a generic failure.
 
 KKT is the standard optimality certificate for constrained problems. It unifies equality and inequality constraints and gives the multipliers that sensitivity analysis reads.
+
+## Worked example
+
+Solve "minimise \(x^2+y^2\) subject to \(x+y\ge2\)" by the KKT conditions.
+
+**Step 1. Write the Lagrangian.** \(L=x^2+y^2+\lambda(2-x-y)\) with \(\lambda\ge0\).
+
+**Step 2. Stationarity.** \(2x=\lambda\) and \(2y=\lambda\), so \(x=y\).
+
+**Step 3. Complementary slackness.** If \(\lambda=0\) then \(x=y=0\), which violates \(x+y\ge2\). So \(\lambda>0\) and the constraint is tight: \(2x=2\), giving \(x=y=1\).
+
+**Step 4. Recover the multiplier.** \(\lambda=2\).
+
+**Answer.** The minimum is \(2\) at \((1,1)\) with multiplier \(2\).
+
+**Check.** The projection of the unconstrained minimiser \((0,0)\) onto the line \(x+y=2\) is \((1,1)\), and \(\lambda=2\) is twice the distance, as the multiplier rule predicts.
+
+## Theorem
+
+For a convex problem with differentiable data satisfying a constraint qualification, the KKT conditions are necessary and sufficient for optimality. Sufficiency does not need the qualification: any KKT point of a convex problem is a global minimiser.
+
+### Common mistake
+
+Dropping the sign condition on the multipliers. For "at least" constraints written as \(2-x-y\le0\) the multiplier is nonnegative; writing the constraint the other way flips the sign and the stationarity equations then fail.

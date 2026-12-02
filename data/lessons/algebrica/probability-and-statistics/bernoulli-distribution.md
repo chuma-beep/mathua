@@ -120,3 +120,26 @@ Parameters| \( p \)| \( n, p \)
 Support| \( {0,1} \)| \( {0, \dots, n} \)  
 Mean| \( p \)| \( np \)  
 Variance| \( p(1-p) \)| \( np(1-p) \)
+
+## Worked example
+
+A quality check passes with probability \(0.92\). Model one check as a Bernoulli variable, find its mean and variance, and interpret the variance as the spread of the pass indicator.
+
+1. Let \(X=1\) for a pass and \(X=0\) for a failure, with \(P(X=1)=0.92\).
+2. The mean is
+\[
+E[X]=1(0.92)+0(0.08)=0.92.
+\]
+3. Since \(X^2=X\), the second moment is also \(0.92\), so
+\[
+\operatorname{Var}(X)=E[X^2]-(E[X])^2=0.92-0.92^2=0.92(0.08)=0.0736.
+\]
+4. The standard deviation is about \(0.271\), so a single check typically sits about 0.27 away from the pass rate, which is most of the distance to either possible value.
+
+## Derivation
+
+Because \(X\) takes only 0 and 1, \(X^2=X\) and therefore \(E[X^2]=E[X]=p\). Substituting into the variance identity,
+\[
+\operatorname{Var}(X)=E[X^2]-(E[X])^2=p-p^2=p(1-p).
+\]
+The function \(p(1-p)\) is a downward parabola with maximum \(1/4\) at \(p=1/2\) and zeros at \(p=0\) and \(p=1\). That matches intuition: a fair coin is the least predictable case, while a certain outcome has no spread at all. The Bernoulli variable is the building block of every count in the binomial model, where a sum of \(n\) independent copies has mean \(np\) and variance \(np(1-p)\).

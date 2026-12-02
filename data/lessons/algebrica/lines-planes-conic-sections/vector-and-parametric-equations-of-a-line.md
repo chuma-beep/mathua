@@ -89,3 +89,31 @@ The parametric form takes that same rule and writes it out in terms of coordinat
 \[\begin{cases} x = x_0 + kt \\\\[0.5em] y = y_0 + ht \end{cases} \quad t \in \mathbb{R} \]
 
 Both forms describe the same set of points. The vector form is compact and geometric; the parametric form is explicit and ready to calculate with. Use whichever makes more sense for the problem you’re solving, they’re mathematically identical.
+
+## Theorem (a parametric line is a line)
+
+The equations $x=x_0+at$, $y=y_0+bt$ with $(a,b)\neq(0,0)$ describe the line through $(x_0,y_0)$ with direction $(a,b)$, and every point on that line arises from exactly one $t$.
+
+## Proof
+
+If $a\neq0$, eliminate $t=(x-x_0)/a$ to get $y=y_0+\frac{b}{a}(x-x_0)$, a line. Conversely, a point on that line satisfies the parametric equations with that $t$. Uniqueness follows because $a\neq0$ determines $t$ from $x$; the case $a=0$ is handled by solving for $t$ from $y$.
+
+## Worked example
+
+Take $x=2+3t$, $y=-1+t$.
+
+**Step 1.** Solve for $t$: $t=(x-2)/3$.
+
+**Step 2.** Substitute: $y=-1+(x-2)/3=(x-5)/3$.
+
+**Answer.** The line is $y=(x-5)/3$, through $(2,-1)$ with direction $(3,1)$.
+
+**Check.** At $t=0$ the point is $(2,-1)$, and $y=(-3)/3=-1$ confirms it.
+
+### Common mistake
+
+Dropping the parameter without solving for it produces a relation in $x$ and $y$ that need not describe the same set of points.
+
+## Theorem (eliminating the parameter describes the path)
+
+If $x=f(t)$, $y=g(t)$ on an interval $I$, then every graph point satisfies the eliminated relation obtained by removing $t$, and the direction of travel is the direction in which $(f(t),g(t))$ moves as $t$ increases.

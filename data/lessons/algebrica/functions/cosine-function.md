@@ -64,3 +64,29 @@ The Maclaurin series of a function is its Taylor series centred at the origin, a
 $$\cos(x) = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots$$
 
 Only even powers appear, in agreement with the cosine being an even function. Keeping the first two terms gives the approximation $\cos(x) \approx 1 - \dfrac{x^2}{2}$ for small $x.$ The difference $1 - \cos(x)$ is then close to $\dfrac{x^2}{2},$ which recovers the limit $\dfrac{1 - \cos(x)}{x} \to 0$ as $x \to 0.$
+
+## Theorem (Properties of the cosine function)
+
+$\cos : \mathbb{R} \to [-1,1]$ is continuous, even, $2\pi$-periodic, and its derivative is $-\sin x$. It is strictly decreasing on $[0,\pi]$, where it has an inverse $\arccos$ with range $[0,\pi]$.
+
+## Proof
+
+The unit-circle point at $-\theta$ is the reflection of the point at $\theta$, so the $x$-coordinate is unchanged and the function is even. Differentiating the identity $\cos x = \sin(x + \pi/2)$ gives the derivative. On $[0,\pi]$ the sine is nonnegative, so the derivative is nonpositive and strictly negative except at the endpoints, making the function strictly decreasing and invertible.
+
+## Worked example
+
+Solve $\cos x = -0.3$ for $x$ in $[0,\pi]$.
+
+**Step 1.** $x = \arccos(-0.3)$.
+
+**Step 2.** Numerically $x \approx 1.8755$ radians.
+
+**Step 3.** That is about $107.46^\circ$.
+
+**Answer.** $x \approx 1.8755$ radians.
+
+**Check.** $\cos(1.8755) = -0.3$ and the value lies in the second quadrant, consistent with the range of $\arccos$.
+
+### Counterexample
+
+The range of $\arccos$ is $[0,\pi]$, not $[-\pi/2,\pi/2]$, and using the wrong range loses solutions. The equation $\cos x = 0.5$ has solutions $\pm\pi/3$ plus periods; the principal value $\arccos(0.5) = \pi/3$ is only one of them, and restricting to $[-\pi/2,\pi/2]$ would wrongly exclude $-\pi/3$.

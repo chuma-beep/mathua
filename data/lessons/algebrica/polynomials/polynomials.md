@@ -255,3 +255,25 @@ Polynomial functions possess several notable analytical properties.
 + Their domain is the entire real line \(\mathbb{R}\), and they are continuous and smooth at every point, with no discontinuities, singularities, cusps, or corners.
 + As a consequence of their global regularity, polynomial functions do not admit asymptotes of any kind.
 + Regarding symmetry, an odd polynomial function has an inflection point at the origin \((0,0)\), while an even polynomial function attains a local maximum or minimum at \(x = 0\).
+
+## Theorem (degree and leading coefficient)
+
+A polynomial $a_nx^n+\cdots+a_0$ with $a_n\neq0$ has degree $n$ and leading coefficient $a_n$; adding or multiplying polynomials gives a polynomial, with degrees adding under multiplication.
+
+## Proof
+
+Both statements follow because sums and products of terms $a_ix^i$ are again of that shape: addition cannot raise the top exponent, while in a product the top term is $a_nb_mx^{n+m}$ with $a_nb_m\neq0$, so the degree is exactly $n+m$.
+
+## Worked example
+
+**Step 1.** $p(x)=3x^4-x+2$ has degree 4, leading coefficient 3.
+**Step 2.** $q(x)=x^2+1$ has degree 2.
+**Step 3.** $p\cdot q$ has degree $4+2=6$, leading coefficient 3.
+
+**Answer.** degree 6, leading coefficient 3.
+
+**Check.** Expanding $3x^6+3x^4-x^3-x+2x^2+2$ confirms the top term $3x^6$.
+
+### Common mistake
+
+reading the degree from the number of terms or from the constant term rather than the highest nonzero exponent.

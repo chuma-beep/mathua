@@ -348,3 +348,29 @@ the expression is called a conical combination, and the set of all such combinat
 If both conditions are imposed simultaneously, that is, nonnegative coefficients summing to one, the expression is called a convex combination. The set of all convex combinations of a finite collection of vectors is a convex polytope, the simplest example being the segment joining two points or the triangle determined by three.
 
 > Vector subspaces are the smallest of these structures: every linear combination is in particular affine, conical, and convex, so a subspace is automatically all three. The converse does not hold, and this is what makes these notions more general.
+
+## Theorem (componentwise operations)
+
+For $\mathbf u=(u_1,u_2)$, $\mathbf v=(v_1,v_2)$ and scalar $c$,
+$$\mathbf u+\mathbf v=(u_1+v_1,\ u_2+v_2),\qquad c\mathbf u=(cu_1,\ cu_2),$$
+and these operations are commutative, associative and distributive, because each component is an ordinary real number.
+
+## Proof
+
+Each identity is proved component by component. For example, $\mathbf u+\mathbf v=(u_1+v_1,u_2+v_2)=(v_1+u_1,v_2+u_2)=\mathbf v+\mathbf u$ since real addition commutes. The distributive law $c(\mathbf u+\mathbf v)=(c\mathbf u+c\mathbf v)$ holds because $c(u_i+v_i)=cu_i+cv_i$ in each coordinate.
+
+## Worked example
+
+Let $\mathbf u=(1,2)$ and $\mathbf w=(-3,5)$.
+
+**Step 1.** Add componentwise: $\mathbf u+\mathbf w=(1-3,\ 2+5)=(-2,7)$.
+
+**Step 2.** Scale twice and subtract: $2\mathbf u=(2,4)$, so $2\mathbf u-\mathbf w=(2,4)-(-3,5)=(2+3,\ 4-5)=(5,-1)$.
+
+**Answer.** $\mathbf u+\mathbf w=(-2,7)$ and $2\mathbf u-\mathbf w=(5,-1)$.
+
+**Check.** In the first result the first coordinate is negative and the second positive, which matches one leftward and seven upward.
+
+### Common mistake
+
+Combining the $x$ entry of one vector with the $y$ entry of the other is not addition. Only matching components combine.

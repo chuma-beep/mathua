@@ -95,3 +95,21 @@ Graphically, its behavior is as follows:
 ![](/diagrams/algebrica/increasing-decreasing-functions-2.png)
 
 Therefore, the function is increasing in the interval \((-1,0) \cup (1,+\infty)\) and decreasing in the interval \((-\infty, -1) \cup (0,1)\).
+
+## Theorem (monotonicity from the difference quotient)
+
+$f$ is increasing on an interval when $\\dfrac{f(x_2)-f(x_1)}{x_2-x_1}>0$ for every pair with $x_2>x_1$ in it.
+
+## Worked example
+
+**Step 1.** For $f(x)=x^2-4x$: $f(x_2)-f(x_1)=(x_2-x_1)(x_1+x_2-4)$.
+**Step 2.** With $x_2>x_1\ge2$ the factor $x_1+x_2-4\ge0$.
+**Step 3.** So the quotient is nonnegative, and positive when $x_1+x_2>4$.
+
+**Answer.** $f$ increases on $[2,\infty)$ and decreases on $(-\infty,2]$.
+
+**Check.** At $x_1=2$, $x_2=3$: $f(3)-f(2)=-3-(-4)=1>0$.
+
+### Common mistake
+
+Judging from two sample points instead of all pairs, or missing the turning point at 2.

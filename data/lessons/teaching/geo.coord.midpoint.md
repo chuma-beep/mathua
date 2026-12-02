@@ -98,3 +98,14 @@ How does math notation like $(-1,4)$ potentially mean two very different things,
 
 **Exercise**
 
+## Theorem (Midpoint formula)
+
+The midpoint of a segment with endpoints (x₁,y₁) and (x₂,y₂) is ((x₁+x₂)/2, (y₁+y₂)/2).
+
+## Derivation
+
+Averaging the coordinates puts the point halfway along each axis projection, and the midpoint of a segment has projections at the midpoints of the projections. Hence each coordinate is the average.
+
+## Worked example
+
+Find the midpoint of (−2,5) and (6,1). **Step 1.** Average x: 2. **Step 2.** Average y: 3. **Step 3.** The distances to both endpoints are equal. **Answer.** (2,3). **Check.** Each coordinate is halfway, and the distance to each endpoint is √20.

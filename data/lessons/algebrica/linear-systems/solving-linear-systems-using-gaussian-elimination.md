@@ -92,3 +92,33 @@ From equation 1: \[x + y + z = 6 \Rightarrow x = 6 - y - z = 6 - 4 - 2 = 0 \]
 The solution is
 
 \[x = 0 \quad y = 4 \quad z = 2 \]
+
+## Theorem (the elimination method)
+
+Adding a multiple of one equation to another preserves the solution set, so a suitable multiple can cancel a variable and leave one equation in one unknown.
+
+## Proof
+
+Adding $c$ times an equation to another is the operation $(E_2+cE_1)$, which holds exactly when both $E_1$ and $E_2$ hold; it is reversible by subtracting $cE_1$. Hence the system after elimination has the same solutions, and once one variable is known the other follows by substitution.
+
+## Worked example
+
+Solve $2x+3y=12$ and $4x-3y=6$.
+
+**Step 1.** Add the equations: $6x=18$.
+
+**Step 2.** $x=3$.
+
+**Step 3.** Substitute: $6+3y=12$, so $y=2$.
+
+**Answer.** $(3,2)$.
+
+**Check.** $2(3)+3(2)=12$ and $4(3)-3(2)=6$.
+
+### Common mistake
+
+Adding the equations without scaling first, which cancels nothing when the coefficients are not already opposite.
+
+## Theorem (Gaussian elimination)
+
+Row operations reduce the augmented matrix to row-echelon form, from which back-substitution gives the solution; a row of zeros with a nonzero constant signals inconsistency, and a column without a pivot signals a free variable.

@@ -254,3 +254,21 @@ Bijections extend the comparison of sizes beyond finite sets. Two sets are equip
 A map between algebraic structures is a function between the underlying sets, so the definitions above apply without change. For groups and vector spaces, an injective homomorphism is a monomorphism, a surjective homomorphism is an epimorphism, and a bijective homomorphism is an isomorphism.
 
 For a linear map $T \colon V \to W$ between vector spaces, injectivity is determined by the kernel. Linearity gives $T(\mathbf{u}) - T(\mathbf{v}) = T(\mathbf{u} - \mathbf{v}),$ so the equation $T(\mathbf{u}) = T(\mathbf{v})$ reduces to $T(\mathbf{u} - \mathbf{v}) = \mathbf{0}.$ The kernel is the fibre over $\mathbf{0},$ and $T$ is injective exactly when it contains only the zero vector. When $V$ and $W$ are finite-dimensional with $\dim V = \dim W,$ the rank-nullity theorem shows that injectivity and surjectivity are equivalent, in analogy with functions between finite sets of equal cardinality.
+
+## Theorem (strict monotonicity implies injectivity)
+
+If $f$ is strictly increasing on an interval, then $x_1<x_2$ gives $f(x_1)<f(x_2)$, so $f(x_1)=f(x_2)$ forces $x_1=x_2$ and $f$ is one-to-one there; the converse fails.
+
+## Worked example
+
+**Step 1.** Let $f(x)=x^3+x$ and suppose $x_2>x_1$.
+**Step 2.** Then $f(x_2)-f(x_1)=(x_2-x_1)(x_2^2+x_1x_2+x_1^2+1)>0$ because the quadratic factor is positive.
+**Step 3.** Strict increase gives injectivity.
+
+**Answer.** $x^3+x$ is injective on $\mathbb R$.
+
+**Check.** Check the factor: for $x_1=-1$, $x_2=0$, the factor is $0+0+1+1=2>0$, matching $f(0)-f(-1)=2$.
+
+### Common mistake
+
+Concluding injectivity from a graph that only looks flat somewhere, without a sign computation.

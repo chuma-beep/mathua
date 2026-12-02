@@ -191,3 +191,36 @@ The [sample variance](<../sampling-distributions/>) describes how the data in a 
 \[S^2 = \frac{1}{n - 1} \sum_{i=1}^{n} (X_i - \overline{X})^2 \]
 
 where \( S^2 \) is the sample variance, \( \overline{X} \) is the sample mean, and \( n \) is the sample size.
+
+## Worked example
+
+The values \(2, 4, 6, 8\) have mean \(5\). Compute the variance from the definition and from the identity \(\sigma^2=E[X^2]-(E[X])^2\), and check that both agree.
+
+1. From the definition,
+\[
+\sigma^2=\frac{(2-5)^2+(4-5)^2+(6-5)^2+(8-5)^2}{4}
+=\frac{9+1+1+9}{4}=5.
+\]
+2. The mean of the squares is
+\[
+\frac{4+16+36+64}{4}=30,
+\]
+and the square of the mean is \(25\), so the identity gives \(30-25=5\).
+3. Both routes agree.
+
+## Derivation
+
+Expand the squared deviation around the mean:
+\[
+E\bigl[(X-\mu)^2\bigr]=E\bigl[X^2-2\mu X+\mu^2\bigr]
+=E[X^2]-2\mu E[X]+\mu^2.
+\]
+Since \(E[X]=\mu\), the last two terms are \(-2\mu^2+\mu^2=-\mu^2\), so
+\[
+\sigma^2=E[X^2]-\mu^2.
+\]
+The identity separates the second moment, which is easy to accumulate from data, from the square of the first moment. It also shows that the variance is the second central moment and that it is nonnegative, because \(E[X^2]\ge (E[X])^2\) by Jensen's inequality applied to the convex function \(t^2\).
+
+### Common mistake
+
+The two forms are not interchangeable when the mean is large and the spread is small: subtracting two nearly equal large numbers loses precision. Centring the data first, as in the definition, is numerically safer. A second error is to average the squared deviations without squaring, which produces zero for any data set and describes nothing.

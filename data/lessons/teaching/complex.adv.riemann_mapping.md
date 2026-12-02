@@ -24,3 +24,36 @@ Boundary behaviour matters for applications because boundary values determine ha
 
 The theorem is also a warning about invariants. Angles, harmonicity and analytic structure are preserved, but distances and areas are not. A conformal map can distort lengths dramatically near the boundary. Quantitative control of that distortion is the subject of distortion theorems and quasiconformal mapping.
 
+## Theorem (Riemann mapping)
+
+Every simply connected proper domain $D \subsetneq \mathbb{C}$ is conformally equivalent to the unit disc: there is a bijective analytic $\varphi : D \to \mathbb{D}$ whose inverse is analytic.
+
+## Proof sketch
+
+Normalise a point $z_0 \in D$. The family
+$$\mathcal{F} = \{ f : D \to \mathbb{D} \text{ analytic, injective}, f(z_0) = 0 \}$$
+is nonempty, because $D$ omits some point $a$ and a branch of $\sqrt{z-a}$ separates points of $D$, after which a Möbius map sends $z_0$ to $0$.
+
+Montel's theorem gives normal compactness of $\mathcal{F}$, since the family is uniformly bounded by $1$, and the limit of injective maps is injective or constant; it is not constant because $|f'(z_0)|$ is bounded below on a normalised subfamily. Choose $f \in \mathcal{F}$ maximising $|f'(z_0)|$.
+
+If $f$ were not surjective, pick $w_0 \in \mathbb{D}\setminus f(D)$ and form a square root of the disc automorphism vanishing at $w_0$; composing produces a member of $\mathcal{F}$ with strictly larger derivative at $z_0$, contradicting maximality. Hence $f$ is surjective, and an injective surjective analytic map has analytic inverse by the open mapping theorem.
+
+## Worked example
+
+**Step 1.** Take the right half-plane $D = \{\operatorname{Re} z > 0\}$ and the Möbius map
+$$\varphi(z) = \frac{z-1}{z+1}.$$
+
+**Step 2.** Check the boundary: $z = 0 \mapsto -1$ and $z = \infty \mapsto 1$, both on the unit circle. At $z = 2$, $\varphi(2) = 1/3$, inside the disc. At $z = 1$, $\varphi(1) = 0$.
+
+**Step 3.** Verify a purely imaginary boundary point: $z = i$ gives
+$$\varphi(i) = \frac{i-1}{i+1}\cdot\frac{1-i}{1-i} = \frac{2i}{2} = i, \qquad |\varphi(i)| = 1 .$$
+
+**Step 4.** Compute the inverse: solving $w = (z-1)/(z+1)$ gives $z = (1+w)/(1-w)$, which is analytic on the disc because $w \ne 1$ there.
+
+**Answer.** $\varphi(z) = (z-1)/(z+1)$ is the conformal map from the right half-plane onto the unit disc, with $\varphi(1) = 0$, $\varphi(i) = i$ and inverse $w \mapsto (1+w)/(1-w)$.
+
+**Check.** The map is a bijection of the extended real boundary: $0 \mapsto -1$, $1 \mapsto 0$, $\infty \mapsto 1$, and each point is taken exactly once, which matches a half-plane mapping bijectively to a disc.
+
+### Common mistake
+
+Forgetting the properness hypothesis. The theorem is about $D \subsetneq \mathbb{C}$; the whole plane is simply connected but no analytic bijection $\mathbb{C} \to \mathbb{D}$ exists, by Liouville applied to the inverse.

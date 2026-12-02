@@ -84,3 +84,29 @@ For \( x = -\sqrt{\dfrac{1}{3}} \): \[3\left(-\sqrt{\frac{1}{3}}\right)^4-7\left
 All solutions satisfy the original equation.
 
 The solution to the equation is: \[x = \pm \sqrt{2} \quad \text{and} \quad \pm \sqrt{\frac{1}{3}}\]
+
+## Theorem (equations in quadratic form)
+
+An equation $au^2+bu+c=0$ where $u$ is an expression in $x$ is solved by the quadratic formula for $u$, then each value of $u$ is solved for $x$; substitution can introduce candidates only through the definition of $u$.
+
+## Proof
+
+Treating $u$ as the unknown, the quadratic formula gives its possible values, and every solution of the original must give one of them. Conversely each value of $u$ that satisfies the quadratic, together with each $x$ that produces it, satisfies the original equation, since the equation depends on $x$ only through $u$.
+
+## Worked example
+
+Solve $x^4-5x^2+4=0$.
+
+**Step 1.** Let $u=x^2$: $u^2-5u+4=0$.
+
+**Step 2.** Factor: $(u-1)(u-4)=0$, so $u=1$ or $u=4$.
+
+**Step 3.** Then $x=\pm1$ or $x=\pm2$.
+
+**Answer.** $x=\pm1,\pm2$.
+
+**Check.** At $x=2$: $16-20+4=0$; at $x=1$: $1-5+4=0$.
+
+### Common mistake
+
+Stopping after finding $u$, which reports the values of $x^2$ rather than of $x$.

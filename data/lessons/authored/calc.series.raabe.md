@@ -31,3 +31,31 @@ A shift in the denominator changes the limit by the size of the shift. For \(a_n
 The first factor contributes \(p/n\) to the expansion and the second contributes \(1/n\). Hence \(L=p+1\).
 
 For a numerator that grows like \((n+1)^q\), the numerator contributes \(q/n\) with the opposite sign, so \(L=p-q\). The test therefore reads the difference between the growth rates of the numerator and the denominator.
+
+## Worked example
+
+Take \(a_n=1/n^2\). Then
+\[
+\frac{a_{n+1}}{a_n}=\frac{n^2}{(n+1)^2},\qquad
+n\left(1-\frac{a_{n+1}}{a_n}\right)
+=n\cdot\frac{(n+1)^2-n^2}{(n+1)^2}
+=\frac{2n^2+n}{(n+1)^2}\to2.
+\]
+The Raabe limit is \(2>1\), so the series converges, in agreement with the p-series test. For \(a_n=1/n\) the same computation gives
+\[
+n\left(1-\frac{n}{n+1}\right)=\frac{n}{n+1}\to1,
+\]
+and the test is silent at exactly the harmonic series, which diverges. The limit is the exponent of the comparison power in disguise.
+
+## Derivation
+
+Suppose
+\[
+\frac{a_{n+1}}{a_n}=1-\frac{L}{n}+O\left(\frac1{n^2}\right).
+\]
+For the comparison sequence \(n^{-L}\),
+\[
+\frac{(n+1)^{-L}}{n^{-L}}=\left(1+\frac1n\right)^{-L}
+=1-\frac{L}{n}+O\left(\frac1{n^2}\right).
+\]
+The two ratios differ by \(O(1/n^2)\), which is summable, so the infinite product of ratios converges to a positive finite limit and \(a_n\sim Cn^{-L}\). Therefore \(\sum a_n\) converges exactly when \(\sum n^{-L}\) does, that is when \(L>1\). At \(L=1\) the comparison is the harmonic series and the test cannot decide: \(1/(n\ln n)\) has Raabe limit one and diverges, while \(1/(n(\ln n)^2)\) also has limit one and converges. Bertrand's test resolves that boundary by reading the next, logarithmic correction, which is why Raabe is not the end of the chain.

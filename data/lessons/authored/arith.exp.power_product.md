@@ -2,6 +2,8 @@
 
 A product raised to a power applies that power to every factor. The rule is often written \((ab)^n = a^n b^n\).
 
+Multiplying powers of the same base adds the exponents, because the factors are simply counted together.
+
 ## Raise each factor
 
 For \((3x)^2\), the base of the power is the product \(3x\). Squaring the product means multiplying it by itself:
@@ -29,3 +31,11 @@ The exponent does not add to itself. \((4x)^3\) is not \(4x^3\) and not \(12x^3\
 Replace the variable with 1. The expression \((4x)^3\) becomes \(4^3 = 64\), and the simplified form \(64x^3\) becomes 64. The two agree.
 
 Try another value, such as \(x = 2\). The original is \(8^3 = 512\), and the simplified form is \(64 \times 8 = 512\). Agreement at two values is a quick check that the coefficient and exponent were handled together.
+
+## Worked example
+
+\(2^3 \times 2^4 = (2 \times 2 \times 2)(2 \times 2 \times 2 \times 2) = 2^7 = 128\). The exponents add: \(3 + 4 = 7\).
+
+### Common mistake
+
+Multiplying the exponents instead of adding them, so \(2^3 \times 2^4\) becomes \(2^{12}\).

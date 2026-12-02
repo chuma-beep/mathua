@@ -25,3 +25,15 @@ The lateral surface area of a circular frustum is pi (R + r) l, where l is the s
 The slant height satisfies l^2 = h^2 + (R - r)^2. This is the Pythagorean theorem applied to the right triangle formed by the height, the radial difference and the slant. Many textbook problems choose radii and heights that form a Pythagorean triple, which keeps the slant height an integer. Recognising triples such as 3-4-5 or 5-12-13 saves time and reduces rounding.
 
 Surface area scales differently from volume. Doubling every length multiplies areas by four and volumes by eight. That distinction matters when comparing a model with a full-size object, or when estimating how much paint and how much material a container needs. The frustum formulas make the scaling visible because each term contains either two lengths or three.
+
+## Theorem (Frustum of a cone)
+
+A frustum with radii R and r and height h has volume ⅓πh(R² + Rr + r²).
+
+## Derivation
+
+The frustum is the difference between a large cone and a similar small one removed from the top. Expressing both heights through similarity and subtracting gives the three-term expression.
+
+## Worked example
+
+Find the volume of a frustum with R = 6, r = 3 and h = 4. **Step 1.** R² + Rr + r² = 36 + 18 + 9 = 63. **Step 2.** V = ⅓π·4·63 = 84π. **Step 3.** Numerically 263.9. **Answer.** 84π cubic units. **Check.** The value lies between the volumes of cylinders of radii 3 and 6 with the same height, 36π and 144π.

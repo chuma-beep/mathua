@@ -25,3 +25,31 @@ The prefix sums have a compact identity: \(F_1 + F_2 + \cdots + F_n = F_{n+2} - 
 The identity can be proved by induction. Adding the next term to a prefix sum shifts the right side by exactly that term, because \(F_{n+3} - F_{n+2} = F_{n+1}\).
 
 Binet's formula expresses the same sequence with powers of the golden ratio. It is useful for estimates and for proving identities, while the recurrence remains the cleanest route to an exact term.
+
+## Theorem (the Fibonacci recurrence and Binet's formula)
+
+With $F_1=F_2=1$ and $F_{n}=F_{n-1}+F_{n-2}$,
+$$F_n=\frac{\varphi^n-\psi^n}{\sqrt5},\qquad \varphi=\frac{1+\sqrt5}{2},\ \psi=\frac{1-\sqrt5}{2}.$$
+The ratio $F_{n+1}/F_n$ tends to $\varphi\approx1.6180$, and $\sum_{k=1}^nF_k=F_{n+2}-1$.
+
+## Proof
+
+Both $\varphi$ and $\psi$ satisfy $x^2=x+1$, so each sequence $x^n$ obeys the recurrence. A linear combination also obeys it, and choosing coefficients to match $F_1=F_2=1$ gives Binet's formula; since the recurrence with two initial values has a unique solution, the formula holds for all $n$. Dividing consecutive terms and using $|\psi/\varphi|<1$ gives the limit $\varphi$. The sum identity follows by telescoping $F_k=F_{k+2}-F_{k+1}$.
+
+## Worked example
+
+Compute $F_7$ and check the sum identity.
+
+**Step 1.** $1,1,2,3,5,8,13$, so $F_7=13$.
+
+**Step 2.** $\varphi^7=29.0344$, $\psi^7=-0.0344$, difference $29.0689$.
+
+**Step 3.** Divide by $\sqrt5=2.2361$: $13.0000$.
+
+**Answer.** $F_7=13$; $\sum_{k=1}^7F_k=33=F_9-1=34-1$.
+
+**Check.** The sum $1+1+2+3+5+8+13=33$, matching.
+
+### Common mistake
+
+Starting the recurrence at $F_0=0$ while indexing $F_1=1$ in a formula, which shifts every value by one place.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A discount subtracts a percentage of the original price, so the sale price is the original multiplied by one minus the rate. The discount is always a fraction of the marked price, not of the sale price.
+
 ## 6.3 Solve Sales Tax, Commission, and Discount Applications
 
 ### Learning Objectives
@@ -449,3 +451,21 @@ Jim's music store bought a guitar at wholesale price $\text{\$1,200}.$ Jim marke
 ### Try It 6.64
 
 The Auto Resale Store bought Pablo's Toyota for $\text{\$8,500}.$ They marked the price up $\text{35\%}.$ Find the (a) amount of mark-up and (b) the list price.
+
+## Worked example
+
+A jacket marked 64 is discounted 25%. Find the sale price.
+
+**Step 1.** The multiplier is 1 − 0.25 = 0.75.
+
+**Step 2.** 64 × 0.75 = 48.
+
+**Step 3.** The discount amount is 16, and 64 − 16 = 48.
+
+**Answer.** The sale price is 48.
+
+**Check.** 16/64 = 0.25, confirming the discount rate.
+
+### Common mistake
+
+The discount is a percentage of the original, not of the sale price. Adding the discount back with the same rate on the sale price gives 48 × 1.25 = 60, not the original 64, because the two rates apply to different bases. To reverse a discount, divide by the multiplier rather than adding the percentage back.

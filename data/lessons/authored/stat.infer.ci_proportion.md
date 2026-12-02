@@ -41,3 +41,35 @@ With the poll above, the interval runs from 0.451 to 0.549. The correct interpre
 The interval is not a prediction about the next sample. A new poll of the same size has its own sampling error, and the spread of new poll results is wider than the confidence interval for the mean. That distinction between a confidence interval and a prediction interval is the same one that appears in regression.
 
 When the interval includes 0.5, a claim that the population is evenly split is compatible with the data. When it lies entirely above or below 0.5, the data point to a side. The width of the interval says how strong that evidence is, so the endpoints are more informative than a yes or no conclusion.
+
+## Worked example
+
+A poll of 400 voters finds 220 in favour of a measure. Construct the 95 percent confidence interval for the population proportion and state whether the data are compatible with an even split.
+
+1. The sample proportion is \(\hat{p}=220/400=0.55\).
+2. The standard error is
+\[
+SE=\sqrt{\frac{0.55\cdot0.45}{400}}=\sqrt{\frac{0.2475}{400}}\approx0.02487.
+\]
+3. The 95 percent margin is
+\[
+1.96\cdot0.02487\approx0.04875.
+\]
+4. The interval is \(0.55\pm0.04875\), from about \(0.5013\) to \(0.5988\).
+5. The interval lies entirely above 0.5, so an even split is not compatible with these data at the 5 percent level.
+
+## Derivation
+
+The sample proportion is a mean of Bernoulli variables, so the central limit theorem gives
+\[
+\frac{\hat{p}-p}{\sqrt{p(1-p)/n}}\xrightarrow{d}N(0,1).
+\]
+Replacing the unknown \(p\) in the denominator by \(\hat{p}\) gives the estimated standard error, and the interval
+\[
+\hat{p}\pm z^*\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\]
+covers \(p\) with probability close to the nominal level when \(n\hat{p}\) and \(n(1-\hat{p})\) are both at least about ten. The Wald interval above is the simplest version. Near 0 or 1 it behaves poorly, because the normal approximation degrades and the interval can extend outside \([0,1]\); the Wilson score interval, which solves the quadratic in \(p\), is better behaved and is the default in much software.
+
+### Common mistake
+
+The interval is not the range of plausible values for the next poll. A new poll has its own sampling error, and the spread of repeated poll results is wider than the confidence interval for the proportion.

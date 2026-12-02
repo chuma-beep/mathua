@@ -179,3 +179,15 @@ In closing we add a few remarks that provide some orientation on the use of what
 + In the second row of the table the condition \(a\geq0\) allows \(x\) to be used as the radius. If the graph crosses the \(y\)-axis, the radius is \(|x|\) and two distinct points generate the same circle only when they have the same ordinate and opposite abscissae. For a parametric curve as well, one has to check that the surface is not traversed more than once.
 + The method of parallel cross sections returns the exact volume, but the lateral walls of the approximating cylinders form a stepped surface whose area does not in general converge to the area of \(\Sigma.\) The volume of a solid of revolution and the area of its surface require two distinct constructions.
 + When the integral in \((5)\) has no elementary antiderivative, the value is determined numerically.
+
+## Derivation
+
+Rotate the graph of $y=f(x)\ge0$ about the $x$-axis. A short piece of the curve of length $ds$ at distance $f(x)$ from the axis sweeps a band. The band is a frustum with radii $f(x)$ and $f(x+dx)$, and its area is the average circumference times the slant length:
+
+$$dS=\pi\big(f(x)+f(x+dx)\big)ds\approx2\pi f(x)\,ds.$$
+
+Since $ds=\sqrt{1+f'(x)^2}\,dx$,
+
+$$S=\int_a^b2\pi f(x)\sqrt{1+f'(x)^2}\,dx.$$
+
+The approximation is first order in $dx$ because the two radii differ by $f'(x)dx$, and the average differs from $f(x)$ by half that, which multiplies $ds$ to give a term of order $dx^2$. The formula measures the area of the surface, not the area under the curve; omitting the factor $\sqrt{1+f'^2}$ would give the area of the projection onto the cylinder, which is smaller whenever the curve is not horizontal.

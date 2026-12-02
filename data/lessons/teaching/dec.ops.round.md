@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Rounding replaces a decimal by a nearby value with fewer places, chosen by looking at the first digit that will be dropped. If that digit is five or more the last kept digit increases by one; otherwise it stays, and the result is an approximation with a stated precision.
+
 ## 5.1 Decimals
 
 ### Learning Objectives
@@ -747,3 +749,21 @@ Round 6.582 to the nearest (a) hundredth (b) tenth (c) whole number.
 ### Try It 5.20
 
 Round 15.2175 to the nearest (a) thousandth (b) hundredth (c) tenth.
+
+## Worked example
+
+Round 5.6472 to two decimal places.
+
+**Step 1.** Keep 5.64 and look at the next digit, 7.
+
+**Step 2.** Since 7 ≥ 5, increase the hundredths digit from 4 to 5.
+
+**Step 3.** Drop the remaining digits.
+
+**Answer.** 5.65, to two decimal places.
+
+**Check.** 5.6472 is closer to 5.65 (difference 0.0028) than to 5.64 (difference 0.0072), confirming the choice.
+
+### Common mistake
+
+Only the first dropped digit decides, not the whole tail, and rounding happens once. Rounding 4.4496 to one decimal place gives 4.4, not 4.5, because the first dropped digit is 4; rounding the tail first to 4.45 and then to 4.5 applies the rule twice. Look at one digit only.

@@ -165,3 +165,38 @@ simplifies considerably. When \( \alpha = 1 \), we have \( \Gamma(1) = 1 \) and 
 which is exactly the exponential distribution with scale parameter \( \beta \). If we switch to the rate parametrization by setting \( \lambda = 1/\beta \), the same expression becomes \[G(x;\lambda)=\lambda\, e^{-\lambda x} \quad x>0 \]
 
 This shows that the exponential distribution is simply the gamma distribution with shape equal to one.
+
+## Worked example
+
+The waiting time between arrivals at a help desk is exponential with rate \(\lambda=0.25\) per minute. Find the mean wait, the probability of waiting more than 8 minutes, and the conditional probability of waiting another 8 minutes given that 8 minutes have already passed.
+
+1. The mean is \(1/\lambda=4\) minutes.
+2. The survival function is \(S(t)=e^{-\lambda t}\), so
+\[
+P(T>8)=e^{-0.25\cdot8}=e^{-2}\approx0.1353.
+\]
+3. Given \(T>8\), the memoryless property gives
+\[
+P(T>16\mid T>8)=P(T>8)=e^{-2}\approx0.1353.
+\]
+4. The wait already endured does not change the distribution of the remaining wait.
+
+## Derivation
+
+The survival function follows from integrating the density:
+\[
+P(T>t)=\int_t^\infty \lambda e^{-\lambda s}\,ds=e^{-\lambda t}.
+\]
+The conditional probability is then
+\[
+P(T>s+t\mid T>s)=\frac{P(T>s+t)}{P(T>s)}=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t},
+\]
+which depends on \(t\) but not on \(s\). That is the memoryless property, and among continuous distributions it characterises the exponential law. The mean is
+\[
+E[T]=\int_0^\infty t\lambda e^{-\lambda t}dt=\frac{1}{\lambda},
+\]
+by integration by parts, and the variance is \(1/\lambda^2\). The exponential is the \(\Gamma(1,\lambda)\) special case of the gamma family, and a sum of independent exponential variables with the same rate is gamma distributed.
+
+### Common mistake
+
+The memoryless property does not say that a long wait makes a short one more likely. It says the remaining wait has the same distribution as a fresh wait, so an arrival that is overdue is not "due". This is the opposite of wear-out, and it is why the exponential model is wrong for components that degrade with age.

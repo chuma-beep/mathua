@@ -137,3 +137,29 @@ This estimate guarantees an absolute error below $10^{-6}$ when the sum contains
 $$\frac{\pi}{4} = 4\arctan\left(\frac{1}{5}\right) - \arctan\left(\frac{1}{239}\right)$$
 
 The successive powers in the two series have ratios $1/25$ and $1/239^2,$ so truncating each series after ten terms gives an approximation to $\pi$ with error less than $1.6 \cdot 10^{-15}.$
+
+## Theorem (The arctangent)
+
+$\arctan : \mathbb{R} \to (-\pi/2,\pi/2)$ is the inverse of tangent restricted to that interval. It is odd, strictly increasing, has derivative $1/(1+x^2)$, and $\arctan x \to \pm\pi/2$ as $x \to \pm\infty$.
+
+## Proof
+
+Tangent increases strictly on the branch and takes every real value, so the inverse exists with the stated range. Oddness follows from the oddness of tangent and symmetry of the branch. The derivative is the reciprocal of $\sec^2$ evaluated at the point, and $\sec^2\arctan x = 1 + \tan^2\arctan x = 1 + x^2$. The limits follow from the asymptotes of tangent.
+
+## Worked example
+
+Differentiate $\arctan(3x)$ at $x = 1$.
+
+**Step 1.** The derivative is $\frac{3}{1 + 9x^2}$.
+
+**Step 2.** At $x = 1$ this is $3/10$.
+
+**Step 3.** Numerically $0.3$.
+
+**Answer.** The derivative is $0.3$.
+
+**Check.** The difference quotient near $x = 1$ gives about $0.3$, consistent with the formula and with the bounded derivative.
+
+### Counterexample
+
+Arctangent is not periodic, and the general solution of $\tan x = c$ needs the period added back. The equation $\tan x = 1$ has $x = \pi/4$ as the principal solution, but also $\pi/4 + k\pi$; reporting only the arctangent value misses every other solution. The inverse function returns one representative, and periodicity supplied separately gives the rest.

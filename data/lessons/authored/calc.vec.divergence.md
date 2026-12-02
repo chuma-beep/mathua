@@ -51,3 +51,32 @@ whose trace \(P_{x}+Q_{y}\) is the divergence and whose off-diagonal antisymmetr
 Helmholtz's theorem is the statement that this much data determines the field: on a suitable region a field is fixed by its divergence, its curl and its behaviour at the boundary. Electrostatics and magnetostatics are that theorem applied twice. \(\operatorname{div}\mathbf{E}=\rho/\varepsilon_{0}\) makes the charge the source of the electric field, \(\nabla\times\mathbf{E}=0\) says the electrostatic field is irrotational, and the magnetic field reverses the pattern: it is divergence-free, and its curl is the current.
 
 The mixed example worth remembering is the field of a point charge, \(\mathbf{F}=\mathbf{r}/r^{3}\). It is curl-free everywhere and divergence-free everywhere except the origin, yet its flux through any closed surface around the origin is the same positive number. The divergence integrates to a nonzero total while vanishing at every point it is defined, which is the finite version of the delta function, and it is why the integral theorems are stated with the point removed.
+
+## Theorem (divergence is the trace of the derivative)
+
+For a $C^1$ field $F=(P,Q,R)$ the divergence $\nabla\cdot F=P_x+Q_y+R_z$ equals the trace of the Jacobian matrix $DF(p)$, and it is the limiting outward flux per unit volume:
+$$\lim_{V\to\{p\}}\frac{1}{\operatorname{vol}(V)}\iint_{\partial V}F\cdot n\,dS=(\nabla\cdot F)(p).$$
+
+## Proof
+
+The Jacobian is $DF=\begin{pmatrix}P_x&P_y&P_z\\Q_x&Q_y&Q_z\\R_x&R_y&R_z\end{pmatrix}$, whose trace is $P_x+Q_y+R_z$. For a small cube of side $h$ centred at $p$, the flux through the pair of faces normal to the $x$-axis is $h^2\big(P(p+\tfrac h2 e_1)-P(p-\tfrac h2 e_1)\big)=h^3P_x(p)+o(h^3)$ by the mean value theorem, and the other two pairs give $h^3Q_y$ and $h^3R_z$. Dividing by the volume $h^3$ and letting $h\to0$ proves the limit.
+
+## Worked example
+
+Let $F(x,y,z)=(x^2,\;xy,\;z)$ and $p=(2,1,3)$.
+
+**Step 1.** $P_x=2x$, so at $p$ it is $4$.
+
+**Step 2.** $Q_y=x$, so at $p$ it is $2$.
+
+**Step 3.** $R_z=1$.
+
+**Step 4.** Sum: $4+2+1=7$.
+
+**Answer.** $\nabla\cdot F(2,1,3)=7$, the flux density leaving a small ball there.
+
+**Check.** A cube of side $0.1$ has volume $10^{-3}$, so the net flux should be near $0.007$. Each face pair contributes $(\text{face area})\times(\text{change across the side})$, that is $0.01\times0.1\times\partial_iF_i$: the $x$ pair gives $0.004$, the $y$ pair $0.002$ and the $z$ pair $0.001$, totalling $0.007$.
+
+### Common mistake
+
+Reading divergence as a vector. It is a scalar; the gradient is the vector.

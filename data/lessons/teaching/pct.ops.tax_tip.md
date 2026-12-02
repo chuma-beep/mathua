@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Sales tax and tips are percentages of a base amount, so the total is the base multiplied by one plus the rate. Splitting a bill divides the total after the tax and tip are computed, not the other way round.
+
 ## 6.3 Solve Sales Tax, Commission, and Discount Applications
 
 ### Learning Objectives
@@ -449,3 +451,21 @@ Jim's music store bought a guitar at wholesale price $\text{\$1,200}.$ Jim marke
 ### Try It 6.64
 
 The Auto Resale Store bought Pablo's Toyota for $\text{\$8,500}.$ They marked the price up $\text{35\%}.$ Find the (a) amount of mark-up and (b) the list price.
+
+## Worked example
+
+A meal costs 48, with 8% tax and a 15% tip on the pre-tax amount. Find the total.
+
+**Step 1.** Tax 0.08 × 48 = 3.84.
+
+**Step 2.** Tip 0.15 × 48 = 7.2.
+
+**Step 3.** Total 48 + 3.84 + 7.2 = 59.04.
+
+**Answer.** The total is 59.04.
+
+**Check.** The combined multiplier on the meal is 1 + 0.08 + 0.15 = 1.23, and 48 × 1.23 = 59.04.
+
+### Common mistake
+
+A tip calculated on the post-tax total is larger than one on the pre-tax total, and mixing conventions changes the answer. Adding the rates as if they compounded (1.08 × 1.15) gives 59.62, which charges a tip on the tax. Decide the base and apply each rate to it.

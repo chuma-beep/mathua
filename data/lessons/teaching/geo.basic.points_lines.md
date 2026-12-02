@@ -36,3 +36,11 @@ Extending segment $\overline{AB}$ past $B$ in one direction gives ray $\overrigh
 - A point is a location; a line is a straight path extending forever in both directions; a plane is a flat surface extending forever in two dimensions.
 - A ray has one endpoint; a segment has two.
 - Two points determine a line; three noncollinear points determine a plane.
+
+## Theorem (Incidence axioms for points and lines)
+
+Through any two distinct points there is exactly one line; two distinct lines meet in at most one point; and a line contains infinitely many points.
+
+## Derivation
+
+The first statement defines a line as determined by two points. If two distinct lines met in two points, they would both be the line through those points, contradicting distinctness. Between any two points on a line lies a third, and extension beyond either end gives infinitely many.

@@ -27,3 +27,25 @@ The vertex is \((h,k)\), and because the leading coefficient is positive it is t
 Expand \((x-h)^2+k\) and compare coefficients. The \(x\)-coefficient must be \(-2h\), and the constant must be \(h^2+k\). If either fails, the sign of \(h\) or the adjustment to \(k\) is wrong.
 
 The pair is entered as \(h\) first and \(k\) second, in that order, separated by a comma. The vertex itself is a point, but the question asks for the two numbers.
+
+## Theorem (vertex form reads the maximum or minimum directly)
+
+The form $y=a(x-h)^2+k$ has vertex $(h,k)$; it opens upward when $a>0$ with minimum $k$, and downward when $a<0$ with maximum $k$.
+
+## Proof
+
+Since $(x-h)^2\ge0$ with equality only at $x=h$, the term $a(x-h)^2$ is nonnegative or nonpositive according to the sign of $a$; hence $k$ is the extreme value, attained only at $h$.
+
+## Worked example
+
+**Step 1.** Convert $y=2x^2-8x+3$: factor 2 from the first two terms, $2(x^2-4x)+3$.
+**Step 2.** Complete: $2(x-2)^2-8+3=2(x-2)^2-5$.
+**Step 3.** Vertex $(2,-5)$, minimum $-5$.
+
+**Answer.** $y=2(x-2)^2-5$ with minimum $-5$ at $x=2$.
+
+**Check.** At $x=2$: $2(4)-16+3=-5$.
+
+### Common mistake
+
+reading the vertex as $(h,-k)$ or forgetting that the $k$ absorbs the completed-square correction.

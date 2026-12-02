@@ -25,3 +25,31 @@ Any function can be split into an even part and an odd part. On a symmetric inte
 This decomposition explains why many Fourier coefficients vanish. It also gives a quick check on a complicated integral before any antiderivative is attempted.
 
 Test the integrand for symmetry first, then compute only the surviving part. State the symmetry you used in the explanation.
+
+## Theorem (Integrals over symmetric intervals)
+
+If \(f\) is even, \(f(-x)=f(x)\), then \(\int_{-a}^{a} f=2\int_0^a f\). If \(f\) is odd, \(f(-x)=-f(x)\), then \(\int_{-a}^{a} f=0\).
+
+## Proof
+
+Split \(\int_{-a}^{a} f=\int_{-a}^0 f+\int_0^a f\) and substitute \(u=-x\) in the first piece, so \(dx=-du\) and
+\[
+\int_{-a}^{0} f(x)\,dx=\int_0^a f(-u)\,du.
+\]
+For even \(f\) this equals \(\int_0^a f\), doubling it; for odd \(f\) it equals \(-\int_0^a f\), cancelling it.
+
+## Worked example
+
+Compute \(\int_{-2}^{2}(x^3+x^2)\,dx\). The interval is symmetric. The term \(x^3\) is odd, so its integral is zero. The term \(x^2\) is even, so
+\[
+\int_{-2}^{2} x^2\,dx = 2\int_0^2 x^2\,dx = 2\cdot\frac83 = \frac{16}{3}.
+\]
+The total is \(16/3\).
+
+**Answer.** \(16/3\).
+
+**Check.** An antiderivative is \(x^4/4+x^3/3\); at \(2\) it is \(4+8/3\), at \(-2\) it is \(4-8/3\), and the difference is \(16/3\).
+
+### Common mistake
+
+Symmetry applies only to a symmetric interval. Also, an even integrand doubles rather than vanishes: \(\int_{-1}^{1}|x|\,dx=1\), not \(0\). A function need not be even or odd, in which case neither shortcut applies.

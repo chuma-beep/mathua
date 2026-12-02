@@ -27,3 +27,29 @@ The first cohomology group is one dimensional. The punctured plane has the same 
 Its integral around the unit circle is \(2\pi\), so no exact form can match it. Exact forms integrate to zero around closed loops.
 
 The circle and the punctured plane are homotopy equivalent, which is why their groups agree.
+
+## Theorem (de Rham cohomology computes the real cohomology)
+
+For a smooth manifold $M$, the $k$-th de Rham cohomology $H^k_{dR}(M) = \{\text{closed } k\text{-forms}\}/\{\text{exact } k\text{-forms}\}$ is canonically isomorphic to the singular cohomology $H^k(M;\mathbb{R})$. Consequently $\dim H^k_{dR}(M)$ is the $k$-th Betti number, and the wedge product corresponds to the cup product.
+
+## Proof
+
+The proof is the de Rham theorem. One direction integrates forms over smooth singular chains, producing a pairing $H^k_{dR}(M)\otimes H_k(M;\mathbb{R})\to\mathbb{R}$ that is well defined by Stokes: changing a form by an exact one changes the integral by a boundary term, and changing a chain by a boundary changes it by a closed-form integral over a boundary. Smooth approximation of continuous chains plus the Poincaré lemma on contractible charts show the pairing is perfect. Naturality of the construction gives the isomorphism, and multiplicativity of the integral under products gives the cup-product statement.
+
+## Worked example
+
+Compute $H^1_{dR}(S^1)$.
+
+**Step 1.** Closed $1$-forms on the circle are $f(\theta)\, d\theta$ with $d(f\, d\theta) = 0$ automatically, since there is no $2$-form.
+
+**Step 2.** Exact forms are $dg = g'(\theta)\, d\theta$ where $g$ is a smooth $2\pi$-periodic function, so their integral over the circle is zero.
+
+**Step 3.** The functional $\omega \mapsto \oint \omega$ therefore vanishes on exact forms and does not vanish on $d\theta$, where it equals $2\pi$.
+
+**Answer.** $H^1_{dR}(S^1) \cong \mathbb{R}$, spanned by the class of $d\theta$.
+
+**Check.** $H^0_{dR}(S^1) \cong \mathbb{R}$ as well (locally constant functions on a connected manifold), so the Betti numbers are $(1,1)$, matching $\chi(S^1) = 0$.
+
+### Common mistake
+
+Treating $d\theta$ as a globally defined exact form. It is not: $\theta$ is not a single-valued function on the circle, which is exactly why its class is nonzero.

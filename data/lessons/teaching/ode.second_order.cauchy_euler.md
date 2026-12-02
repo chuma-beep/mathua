@@ -15,3 +15,29 @@ Each derivative of $x^m$ lowers the power by one and multiplies by the old expon
 ## Why the substitution works
 
 The equation is invariant under the scaling $x \mapsto cx$, which is why power functions are the natural solutions. The three root cases mirror the constant-coefficient equation, with $\ln x$ replacing $x$ in the repeated-root and oscillatory cases. The equation is singular at $x = 0$, so solutions live on an interval that avoids the origin.
+
+## Theorem (Euler equations become constant-coefficient)
+
+For $x^2y''+axy'+by=0$ with $x>0$, the substitution $x=e^{t}$ gives $\ddot y+(a-1)\dot y+by=0$ with derivatives in $t$, so the solutions are $x^{r}$ for the indicial roots $r^2+(a-1)r+b=0$, with $x^{r}\ln x$ in the repeated case and $x^{\alpha}\cos(\beta\ln x)$, $x^{\alpha}\sin(\beta\ln x)$ in the complex case.
+
+## Proof
+
+With $x=e^{t}$, $dy/dx=e^{-t}\dot y$ and $d^2y/dx^2=e^{-2t}(\ddot y-\dot y)$, so $x^2y''= \ddot y-\dot y$ and $axy'=a\dot y$; the equation becomes constant-coefficient in $t$. Its characteristic roots are the indicial roots, and translating each $e^{rt}$ back with $t=\ln x$ gives $x^{r}$.
+
+## Worked example
+
+Solve $x^2y''-2xy'+2y=0$ for $x>0$.
+
+**Step 1.** Indicial equation $r(r-1)-2r+2=r^2-3r+2=0$ gives $r=1,2$.
+
+**Step 2.** General solution $y=C_1x+C_2x^2$.
+
+**Step 3.** Take $C_1=3$, $C_2=-1$: $y=3x-x^2$.
+
+**Answer.** $y=C_1x+C_2x^2$.
+
+**Check.** $y'=C_1+2C_2x$, $y''=2C_2$; then $x^2(2C_2)-2x(C_1+2C_2x)+2(C_1x+C_2x^2)=2C_2x^2-2C_1x-4C_2x^2+2C_1x+2C_2x^2=0$.
+
+### Common mistake
+
+Applying the constant-coefficient recipe with $r^2+ar+b$ instead of $r^2+(a-1)r+b$. The shift by one comes from $x^2y''$ contributing $\ddot y-\dot y$.

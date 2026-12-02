@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A prime number has exactly two factors, one and itself, which makes it the building block every other whole number is multiplied from. This section defines the property, separates primes from the numbers around them and prepares prime factorisation.
+
 ## 2.4 Find Multiples and Factors
 
 ### Learning Objectives
@@ -586,3 +588,7 @@ Identify the number as prime or composite:
 ### Links To Literacy
 
 The Links to Literacy activities *One Hundred Hungry Ants*, *Spunky Monkeys on Parade* and *A Remainder of One* will provide you with another view of the topics covered in this section.
+
+### Common mistake: counting one as prime
+
+One has only one factor, itself, so it fails the definition of exactly two. Calling it prime breaks the uniqueness of prime factorisation, which is why every statement of the theorem excludes it. Two is the only even prime, and it is prime because its only factors are one and two.

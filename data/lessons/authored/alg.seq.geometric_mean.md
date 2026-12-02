@@ -25,3 +25,29 @@ Each mean is the first term multiplied by a power of the ratio. The \(j\)-th mea
 With first term 3 and ratio 3, the second mean is \(3 \times 3^{2} = 27\). The exponent counts the number of multiplicative steps from the first term, not the number of means already written.
 
 A check is to multiply the ratio through the list and confirm that the last step lands on the final endpoint. If the final term is not reached, the root or the exponent was taken with the wrong count.
+
+## Theorem (geometric means)
+
+Three positive numbers $a,b,c$ are consecutive terms of a geometric sequence exactly when $b^2=ac$, that is $b=\sqrt{ac}$; the geometric mean of $n$ positive numbers is the $n$-th root of their product.
+
+## Proof
+
+Consecutive geometric terms satisfy $b/a=c/b$, which cross multiplies to $b^2=ac$. With positive terms the positive root is the geometric mean. For $n$ numbers, requiring a constant ratio forces each term to be the $n$-th root of the product, so that root is the mean.
+
+## Worked example
+
+Insert one geometric mean between 4 and 25.
+
+**Step 1.** Need $b^2=4\cdot25=100$.
+
+**Step 2.** $b=\pm10$ over the reals, but positivity requires $b=10$.
+
+**Step 3.** The sequence is $4,10,25$ with ratio $2.5$.
+
+**Answer.** 10.
+
+**Check.** $10/4=2.5$ and $25/10=2.5$, so the ratios agree.
+
+### Common mistake
+
+Using the arithmetic mean 14.5, which does not preserve a constant ratio.

@@ -173,3 +173,33 @@ The determinant of \(A\) satisfies:
 \]
 
 Both identities follow from the structure of the characteristic polynomial. The second has the following consequence: a matrix is singular if and only if zero is one of its eigenvalues. Together, these two relations offer a quick consistency check when eigenvalues are computed by hand, without requiring any additional verification.
+
+## Theorem (eigenvalues and the characteristic polynomial)
+
+A nonzero $v$ with $Av=\lambda v$ exists exactly when $\det(A-\lambda I)=0$. That polynomial in $\lambda$ has degree $n$, so a complex matrix has $n$ eigenvalues counted with multiplicity.
+
+## Proof
+
+$Av=\lambda v$ with $v\neq0$ means $(A-\lambda I)v=0$ has a nontrivial solution, which happens exactly when the matrix $A-\lambda I$ is singular, that is $\det(A-\lambda I)=0$. Expanding the determinant along a row gives a polynomial of degree $n$ whose leading term is $(-\lambda)^n$, and the fundamental theorem of algebra supplies $n$ complex roots.
+
+## Worked example
+
+Find the eigenvalues of $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+
+**Step 1.** $A-\lambda I=\begin{pmatrix}2-\lambda&1\\1&2-\lambda\end{pmatrix}$.
+
+**Step 2.** The determinant is $(2-\lambda)^2-1=\lambda^2-4\lambda+3$.
+
+**Step 3.** Factoring, $(\lambda-1)(\lambda-3)=0$.
+
+**Answer.** Eigenvalues $1$ and $3$.
+
+**Check.** For $\lambda=3$, $A-3I=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}$ kills $(1,1)$; for $\lambda=1$ it kills $(1,-1)$. Both checks hold.
+
+### Common mistake
+
+Solving $Av=\lambda v$ for $\lambda$ by dividing by $v$, or forgetting that $v=0$ is excluded and therefore gives no eigenvalue.
+
+## Theorem (computing eigenpairs)
+
+For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the characteristic polynomial is $\lambda^2-(a+d)\lambda+(ad-bc)$, and an eigenvector for $\lambda$ is any nonzero solution of $(A-\lambda I)v=0$, found by the cross-pattern $(b,\lambda-a)$ or $(\lambda-d,c)$.

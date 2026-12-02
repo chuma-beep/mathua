@@ -104,3 +104,25 @@ In summary, the two results we obtain are:
 
   * 95% confidence interval for the mean \((11.212,\; 12.388)\).
   * Required sample size for an error of \( \delta = 0.20 \) is \(n = 217\).
+
+## Worked example
+
+A 95 percent confidence interval for a mean is reported as \((12.4, 18.6)\). Explain what the 95 percent refers to, and state what would change if the confidence level were raised to 99 percent with the same data.
+
+1. The interval is built from a procedure that, over repeated samples, produces intervals covering the true mean in 95 percent of cases.
+2. The particular interval either contains the mean or does not; the probability statement belongs to the procedure before the sample is drawn.
+3. Raising the level to 99 percent requires a larger critical value, so the interval becomes wider, here roughly from 11.2 to 19.8.
+4. The estimate is unchanged; only the claimed coverage and the width change.
+
+## Derivation
+
+Let the interval be \(\bar{X}\pm z^*\sigma/\sqrt{n}\) with \(z^*\) chosen so that \(P(|Z|\le z^*)=1-\alpha\). Then
+\[
+P\left(\bar{X}-z^*\frac{\sigma}{\sqrt{n}}\le\mu\le\bar{X}+z^*\frac{\sigma}{\sqrt{n}}\right)
+=P(|Z|\le z^*)=1-\alpha,
+\]
+because standardising the inequalities gives exactly the event \(|Z|\le z^*\). The interval is the set of hypothesised values \(\mu_0\) that a two-sided test at level \(\alpha\) would not reject, so confidence intervals and tests are two views of one calculation. A 99 percent interval uses a larger \(z^*\), trades precision for coverage and is therefore wider; a larger sample narrows it because the standard error falls with \(\sqrt{n}\).
+
+### Common mistake
+
+A 95 percent interval does not mean that 95 percent of the data lie inside it, and it does not mean that the true mean has a 95 percent chance of being inside this particular interval. The first is a tolerance statement and the second a Bayesian one; a frequentist interval makes a statement about the procedure.

@@ -1,3 +1,5 @@
+Place value is the system that gives each digit in a decimal a size determined by its position. Moving one place left multiplies the digit's value by ten, and moving one place right divides it by ten, continuing without end past the decimal point.
+
 # Decimal Place Value
 
 ## Places to the Right
@@ -24,3 +26,20 @@ When writing from words, count the places named by the final word and fill any g
 
 Aligning decimal points makes addition, subtraction and comparison reliable.
 
+## Worked example
+
+Name the place and value of the digit 7 in 3.472.
+
+**Step 1.** Read right from the point: tenths (4), hundredths (7), thousandths (2).
+
+**Step 2.** The 7 is in the hundredths place.
+
+**Step 3.** Its value is 7 hundredths, that is 0.07.
+
+**Answer.** The digit 7 is worth 0.07.
+
+**Check.** 3.472 = 3 + 0.4 + 0.07 + 0.002, and the 7 contributes 0.07 as stated.
+
+### Common mistake
+
+The first digit after the point is tenths, not ones. Writing 3.472 as "three and four hundred seventy-two thousandths" is correct, but calling the 4 the ones digit or the 7 the tenths digit shifts every value by a factor of ten. Count places from the point outward, starting at tenths.

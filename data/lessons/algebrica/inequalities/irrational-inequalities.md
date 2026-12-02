@@ -219,3 +219,29 @@ A further level of complexity arises when radicals are nested, as in inequalitie
 \[\sqrt{a + \sqrt{f(x)}} \leq g(x)\]
 
 In such cases the procedure described above must be applied iteratively: one first isolates the outer radical and squares, then addresses the inner radical by repeating the same analysis. At each step the domain conditions accumulate, and the intersection of all of them must be carried through to the final solution. The same monotonicity considerations apply at every level of nesting.
+
+## Theorem (radical inequalities)
+
+For $\sqrt{u}\le v$: the solution requires $u\ge0$ and $v\ge0$, and then is equivalent to $u\le v^2$. For $\sqrt{u}\ge v$: if $v\le0$ every point of the domain works, and if $v>0$ it is equivalent to $u\ge v^2$.
+
+## Proof
+
+On the domain the square root is nonnegative and squaring is increasing there, so $\sqrt u\le v$ with $v\ge0$ is equivalent to $u\le v^2$; $v<0$ makes it impossible. For the reverse direction, a nonnegative left side always exceeds a negative right side, and for $v\ge0$ squaring is again reversible on nonnegative quantities.
+
+## Worked example
+
+Solve $\sqrt{x+3}<x-1$.
+
+**Step 1.** Need $x+3\ge0$ and $x-1>0$, so $x>1$.
+
+**Step 2.** Square: $x+3<x^2-2x+1$, that is $x^2-3x-2>0$.
+
+**Step 3.** Roots $(3\pm\sqrt{17})/2$, namely $-0.5616$ and $3.5616$; with $x>1$ the solution is $x>3.5616$.
+
+**Answer.** $x>\dfrac{3+\sqrt{17}}{2}\approx3.5616$.
+
+**Check.** At $x=4$: $\sqrt7=2.6458<3$, true; at $x=2$: $\sqrt5=2.236<1$, false.
+
+### Common mistake
+
+Squaring without the condition $x-1>0$, which admits points where the right side is negative and the inequality is false.

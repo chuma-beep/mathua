@@ -1,5 +1,7 @@
 # Radicals
 
+A radical asks for the number that was raised to a power to give the value underneath. A square root undoes squaring, and simplifying a radical pulls perfect squares out of the radicand.
+
 
 ## Definition of radicals
 
@@ -276,3 +278,7 @@ AD = \sqrt{a}
 This completes the construction: the segment \(AD\) has length exactly equal to \(\sqrt{a}\).
 
 ![Geometric construction of √a: extend a segment by 1 unit, draw a semicircle, and obtain √a from the perpendicular segment.](/diagrams/algebrica/radicals-2.svg)
+
+### Common mistake
+
+Simplifying \(\sqrt{a+b}\) as \(\sqrt a + \sqrt b\). The product rule does not extend to sums: \(\sqrt{9+16} = 5\), not \(3+4\).

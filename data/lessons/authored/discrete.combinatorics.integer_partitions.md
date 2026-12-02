@@ -13,3 +13,36 @@ Unlike compositions there is no elementary formula, and the values are tabulated
 ## Counting by largest part
 
 Many partition questions are answered by rewriting them in terms of a fixed largest part. The number of partitions of \(n\) into at most \(k\) parts equals the number into parts of size at most \(k\), because the diagram of one can be transposed into the other -- a bijection rather than a coincidence.
+
+## Theorem (partition generating function)
+
+The number $p(n)$ of ways to write $n$ as an unordered sum of positive integers is the coefficient of $x^n$ in
+$$\prod_{k\ge 1}\frac{1}{1-x^k}.$$
+
+## Proof
+
+A partition using $m_k$ copies of the part $k$ contributes $k m_k$ to the total, and the factor $\frac{1}{1-x^k}=1+x^k+x^{2k}+\cdots$ records the choice $m_k\ge 0$. Multiplying the factors, the coefficient of $x^n$ counts exactly the tuples $(m_1,m_2,\dots)$ with $\sum k m_k=n$, which is a partition of $n$. Every partition gives one such tuple and conversely, so the correspondence is a bijection.
+
+## Worked example
+
+List the partitions of 6 and count them.
+
+**Step 1.** Partitions with largest part 6: $6$.
+
+**Step 2.** Largest part 5: $5+1$.
+
+**Step 3.** Largest part 4: $4+2$, $4+1+1$.
+
+**Step 4.** Largest part 3: $3+3$, $3+2+1$, $3+1+1+1$.
+
+**Step 5.** Largest part 2: $2+2+2$, $2+2+1+1$, $2+1+1+1+1$.
+
+**Step 6.** Largest part 1: $1+1+1+1+1+1$.
+
+**Answer.** $p(6)=11$.
+
+**Check.** The sequence runs $p(0),\dots,p(6)=1,1,2,3,5,7,11$, the same values as the coefficient extraction from $\prod(1-x^k)^{-1}$ truncated at $x^6$.
+
+### Common mistake
+
+Counting compositions instead of partitions, which treats $3+2+1$ and $1+2+3$ as different. That over-counts: there are 32 compositions of 6 but only 11 partitions.

@@ -217,3 +217,15 @@ $$\int_0^{\pi/2}\sin^5x \ dx=\frac{4}{5}\cdot\frac{2}{3}=\frac{8}{15}$$
 The change of variable $u=\pi/2-x$ interchanges sine and cosine and maps the interval to itself, so the two definite integrals coincide for every $n.$ Applying $(5)$ over the same interval yields the same sequence of values.
 
 > The integrals in $(9)$ are called Wallis integrals. Their monotonicity, asymptotic behaviour, and the associated infinite product are properties of the sequence rather than of the integration technique, so they are treated separately.
+
+## Derivation
+
+A reduction formula comes from one integration by parts that lowers an exponent. For $I_n=\int x^n e^{-x}dx$, take $u=x^n$ and $dv=e^{-x}dx$. Then $du=nx^{n-1}dx$ and $v=-e^{-x}$, so
+
+$$I_n=-x^n e^{-x}+n\int x^{n-1}e^{-x}dx=-x^n e^{-x}+nI_{n-1}.$$
+
+The formula expresses $I_n$ through $I_{n-1}$, so repeated application reaches $I_0=\int e^{-x}dx=-e^{-x}+C$. The same pattern applies to powers of sine and cosine: integrating $\sin^n x$ by parts with $u=\sin^{n-1}x$ and $dv=\sin x\,dx$ gives
+
+$$W_n=\frac{n-1}{n}W_{n-2},$$
+
+which lowers the exponent by two. For a general integrand $f(x)g^{(n)}(x)$, repeated parts move derivatives from one factor to the other and produce a finite sum when one factor is a polynomial. The boundary terms must be evaluated at both limits at every step, and they often vanish at the endpoints of a definite integral.

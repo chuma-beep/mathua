@@ -159,3 +159,29 @@ $$(\mathbf{v}_1, \ldots, \mathbf{v}_s) + (\mathbf{w}_1, \ldots, \mathbf{w}_s) = 
 Its dimension is the sum of the dimensions of the factors.
 
 The internal direct sum, treated above, concerns subspaces $A_1, \ldots, A_s$ of one space $V.$ The formula $(\mathbf{a}_1, \ldots, \mathbf{a}_s) \mapsto \mathbf{a}_1 + \cdots + \mathbf{a}_s$ defines a linear map from the external direct sum of the $A_i$ to $V.$ Its image is $A_1 + \cdots + A_s,$ and it is injective exactly when the zero vector has only the trivial decomposition. Thus the sum of the $A_i$ is direct precisely when this map is an isomorphism from the external direct sum onto $A_1 + \cdots + A_s.$
+
+## Theorem (the subspace test)
+
+A nonempty subset $W\subseteq V$ is a subspace if and only if it is closed under addition and scalar multiplication.
+
+## Proof
+
+If $W$ is a subspace the two closures hold by definition. Conversely, take $w\in W$; then $0=0\cdot w\in W$, and $-w=(-1)w\in W$, so the additive axioms hold inside $W$; the remaining axioms are inherited from $V$ because they are identities that hold for all vectors of $V$, hence for all vectors of $W$.
+
+## Worked example
+
+Show $W=\{(x,y,z):x+y+z=0\}$ is a subspace of $\mathbb R^3$.
+
+**Step 1.** $W$ is nonempty: $(0,0,0)\in W$.
+
+**Step 2.** If $u,v\in W$ then $(u+v)$ has coordinate sum $(u_1+v_1)+(u_2+v_2)+(u_3+v_3)=0+0=0$, so $u+v\in W$.
+
+**Step 3.** $(cu)$ has sum $c(u_1+u_2+u_3)=0$, so $cu\in W$.
+
+**Answer.** $W$ is a subspace, the plane through the origin with normal $(1,1,1)$.
+
+**Check.** $u=(1,-2,1)$ and $v=(2,0,-2)$ both satisfy the equation; $u+v=(3,-2,-1)$ sums to $0$, and $3u=(3,-6,3)$ sums to $0$.
+
+### Common mistake
+
+Testing the affine set $x+y+z=1$. It is nonempty and closed under no scalar multiple other than $c=1$, so it is not a subspace but a translate of one.

@@ -282,3 +282,29 @@ Requires
 Enables
 
 The following concepts, [Sine and Cosine](https://algebrica.org/sine-and-cosine/), [Trigonometric Equations](https://algebrica.org/trigonometric-equations/), [Unit Circle](https://algebrica.org/unit-circle/), are required as prerequisites for this entry.
+
+## Theorem (Solving basic trigonometric inequalities)
+
+On an interval, $\sin\theta \ge c$ is solved by finding the angles where equality holds and taking the intervals between them where the sine lies above the level. The solution set is a union of intervals bounded by the equality points, shifted by the period.
+
+## Proof
+
+The sine is continuous, so the set where it exceeds $c$ is open, and its boundary lies in the level set $\sin\theta = c$. Between consecutive crossings the sign of $\sin\theta - c$ is constant, so testing one interior point determines the interval. Periodicity repeats the pattern.
+
+## Worked example
+
+Solve $\sin\theta \ge 1/2$ for $\theta \in [0, 2\pi]$.
+
+**Step 1.** Equality at $\pi/6$ and $5\pi/6$.
+
+**Step 2.** At $\pi/2$ the sine is $1 > 1/2$, so the interval between the crossings qualifies.
+
+**Step 3.** The solution is $[\pi/6, 5\pi/6]$.
+
+**Answer.** $\theta \in [\pi/6, 5\pi/6]$ plus $2k\pi$.
+
+**Check.** At $\theta = 0$ the sine is $0 < 1/2$, outside the interval, and at $\pi/2$ inside, consistent.
+
+### Counterexample
+
+The inequality is not solved by taking the inverse sine and stopping. $\arcsin(1/2) = \pi/6$ marks one boundary, but the solution is an interval, not a point; reporting $\theta = \pi/6$ as the answer confuses an equation with an inequality. The level crossings delimit a region, and the interior test decides which side.

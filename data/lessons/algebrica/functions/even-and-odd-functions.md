@@ -88,3 +88,21 @@ Therefore, the zero function is the unique case that satisfies both properties.
   * The product of two odd functions is an even function.
   * The derivative of an odd function is an even function.
   * The product of an even function and an odd function is an odd function.
+
+## Theorem (even and odd tests)
+
+$f$ is even when $f(-x)=f(x)$ for all $x$ in the domain and odd when $f(-x)=-f(x)$; most functions are neither.
+
+## Worked example
+
+**Step 1.** For $x^4-3x^2$: $(-x)^4-3(-x)^2=x^4-3x^2$, so even.
+**Step 2.** For $x^3+x$: $-x^3-x=-(x^3+x)$, so odd.
+**Step 3.** For $x^2+x$: $x^2-x$ differs from both, so neither.
+
+**Answer.** $x^4-3x^2$ even, $x^3+x$ odd, $x^2+x$ neither.
+
+**Check.** At $x=2$: $16-12=4$ and $f(-2)=4$; $8+2=10$ and $f(-2)=-10$.
+
+### Common mistake
+
+Testing a single value such as $x=0$, where every function satisfies both relations.

@@ -15,3 +15,10 @@ Compute \(4 \times \frac{3}{8}\). The factor 4 and the denominator 8 share 4, so
 Add the fraction four times: \(\frac{3}{8} + \frac{3}{8} + \frac{3}{8} + \frac{3}{8} = \frac{12}{8} = \frac{3}{2}\). Divide the product by 4: \(\frac{3}{2} \div 4 = \frac{3}{8}\), which returns the original fraction. Both checks confirm the cancellation was legal.
 
 Cancelling first is the same arithmetic, performed while the numbers are still small.
+
+### Common mistake
+
+Cancel only a common factor between a numerator and a denominator in the same
+product. Write a whole number as a fraction over 1 first: \(4\times\frac{3}{4}=\frac{4}{1}\times
+\frac{3}{4}=3\). Cancelling the 4 against a denominator in a sum, as in \(\frac{3}{4}+\frac{3}{4}\),
+is not allowed because there is no product.

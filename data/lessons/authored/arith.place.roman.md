@@ -2,6 +2,8 @@
 
 Roman numerals use seven symbols. Add the symbols from left to right, and subtract when a smaller value is written before a larger one.
 
+Roman numerals add values written largest first, and subtract a smaller value that sits before a larger one.
+
 ## The idea
 
 Each symbol has a fixed value.
@@ -42,3 +44,11 @@ To write a number as a numeral, take the largest symbol value that fits, subtrac
 ## Reading the result
 
 Read from left to right. A smaller symbol before a larger one subtracts, and a smaller symbol after a larger one adds. Recompute the total from the table to check the answer. The numerals in this course run from 1 to 399, so a result outside that range is a sign that a pair or a repeated symbol was misread.
+
+## Worked example
+
+\(\mathrm{XLII} = 40 + 2 = 42\), because X before L subtracts 10 from 50. \(1{,}984 = \mathrm{MCMLXXXIV}\): 1000, then 900, 80 and 4. A numeral may not repeat a subtractive pair.
+
+### Common mistake
+
+Adding every symbol regardless of position, so XL becomes 60 instead of 40.

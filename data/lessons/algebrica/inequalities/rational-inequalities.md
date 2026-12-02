@@ -145,3 +145,29 @@ A common error in this type of problem is to multiply both sides of the original
   * **Florida State University, P. Kirby**. [Solving Polynomial and Rational Inequalities](https://www.math.fsu.edu/~pkirby/mac1140/5_4Inequalities.pdf)
   * **Stitz-Zeager Open Mathematics, C. Stitz, J. Zeager**. [Rational Inequalities and Applications](https://stitz-zeager.com/szprecalc08262010.pdf)
   * **Lamar University, P. Dawkins**. [Rational Inequalities](https://tutorial.math.lamar.edu/classes/alg/SolveRationalInequalities.aspx)
+
+## Theorem (solving rational inequalities by sign chart)
+
+For $\dfrac{p(x)}{q(x)}$ with $p,q$ factored, the sign can change only at zeros of $p$ or $q$. Mark those critical points on a number line, test one point in each interval, and include a critical point in the solution only if it comes from the numerator and the inequality is weak.
+
+## Proof
+
+On an interval containing no zero of $p$ or $q$, neither factor changes sign, so the quotient keeps one sign throughout. Zeros of $q$ are excluded from the domain, so they can never be included; zeros of $p$ make the quotient zero, which satisfies a weak inequality but not a strict one.
+
+## Worked example
+
+Solve $\dfrac{x-1}{x+2}\ge0$.
+
+**Step 1.** Critical points $1$ (numerator) and $-2$ (denominator, excluded).
+
+**Step 2.** Test $x=-3$: $(-4)/(-1)=4>0$; $x=0$: $-1/2<0$; $x=2$: $1/4>0$.
+
+**Step 3.** So the quotient is nonnegative on $(-\infty,-2)\cup[1,\infty)$, with $-2$ excluded.
+
+**Answer.** $(-\infty,-2)\cup[1,\infty)$.
+
+**Check.** At $x=1$: $0/3=0\ge0$; at $x=-2$ the expression is undefined.
+
+### Common mistake
+
+Including the denominator's zero because the numerator's is included, which admits a point outside the domain.

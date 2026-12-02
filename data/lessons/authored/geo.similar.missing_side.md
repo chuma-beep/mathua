@@ -19,3 +19,15 @@ The answer should be checked for plausibility: if the factor is greater than 1 t
 ## Choosing the corresponding sides
 
 Sides correspond when they lie between the same two angles, which the angle markings or the order of the vertices in the names identifies. Writing the similarity statement with the vertices in corresponding order, \(ABC\) similar to \(DEF\), makes the pairing unambiguous, which is why that order is part of the notation rather than decoration.
+
+## Theorem (Finding a missing side in similar figures)
+
+Corresponding sides of similar figures are proportional, so the missing length follows from a proportion between two known corresponding pairs.
+
+## Derivation
+
+Similarity gives equal angles and proportional sides, so any two corresponding pairs have the same ratio. Solving the proportion yields the unknown.
+
+## Worked example
+
+Two similar triangles have corresponding sides 6 and 9, and another side 8. Find its corresponding side. **Step 1.** Ratio 9/6 = 1.5. **Step 2.** 8 × 1.5 = 12. **Step 3.** The sides correspond in the same order. **Answer.** 12. **Check.** 8/12 = 2/3 = 6/9, matching the similarity ratio.

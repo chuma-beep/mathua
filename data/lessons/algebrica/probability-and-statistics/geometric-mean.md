@@ -112,3 +112,36 @@ We now calculate the weighted geometric mean, taking into account the growth fac
 ##### In this case, the exponent \( \tfrac{1}{10} \) is obtained as the reciprocal of the sum of all weights.Since the weights assigned to each month are \( w_i = {3, 1, 2, 1, 3} \), their total is \( \sum w_i = 10 \).
 
 Therefore, after applying the chosen weights, Tesla’s weighted average monthly return for the first five months of 2025 was approximately \(6.30\%\) slightly higher than the unweighted value due to the greater influence of months with positive performance.
+
+## Worked example
+
+An investment rises 20 percent in one year and falls 20 percent in the next. Find the constant annual rate that would produce the same final value, and compare it with the arithmetic mean of the two yearly factors.
+
+1. The yearly factors are \(1.20\) and \(0.80\).
+2. Their product is \(0.96\), so after two years the investment is worth 96 percent of its starting value.
+3. The geometric mean factor is
+\[
+\sqrt{1.20\cdot 0.80}=\sqrt{0.96}\approx 0.9798.
+\]
+4. The equivalent constant rate is therefore about \(-2.02\) percent per year.
+5. The arithmetic mean of the factors is \((1.20+0.80)/2=1.00\), which would suggest no change at all and is wrong.
+
+## Derivation
+
+Let the yearly factors be \(r_1,\dots,r_n\), so the final value is \(W_0\prod r_i\). A constant factor \(g\) producing the same final value must satisfy
+\[
+g^n=\prod_{i=1}^{n} r_i,
+\]
+and therefore
+\[
+g=\left(\prod_{i=1}^{n} r_i\right)^{1/n}.
+\]
+Taking logarithms turns the product into a sum,
+\[
+\log g=\frac{1}{n}\sum_{i=1}^{n}\log r_i,
+\]
+so the logarithm of the geometric mean is the arithmetic mean of the logarithms. This is why the geometric mean is the natural average for multiplicative quantities: it averages in the scale where compounding is additive. The identity holds for positive factors only, since a negative or zero factor has no real logarithm and the product could change sign.
+
+### Common mistake
+
+The arithmetic mean of factors answers a different question, the value of a single period whose gain equals the sum of the observed gains. It does not compound, so it overstates the long-run growth whenever the factors vary. Averaging percentage changes directly is worse still: \(+20\%\) and \(-20\%\) average to zero, yet the investment lost 4 percent.

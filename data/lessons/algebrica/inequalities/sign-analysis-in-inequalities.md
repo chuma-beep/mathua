@@ -68,3 +68,29 @@ In fact, when the inequality is of the form \( ax^2 + bx + c \ge 0 \) or \( ax^2
 \[\begin{align} &x \leq x_1 \lor x \geq x_2 &&\text{for} \quad ax^2+bx+c \geq 0 \\\ &x < x_1 \lor x > x_2 &&\text{for} \quad ax^2+bx+c > 0 \end{align} \]
 
 If a function \( f(x) \) is [continuous](<../continuous-functions/>) on an interval \([a,b]\) and \( f(a) \) and \( f(b) \) have opposite signs, then by the
+
+## Theorem (the sign chart method)
+
+For a product or quotient of linear factors, list the zeros with their multiplicities in increasing order. The sign on the rightmost interval equals the sign of the product of leading coefficients; crossing a zero of odd multiplicity flips the sign, and crossing one of even multiplicity does not.
+
+## Proof
+
+On the rightmost interval every factor is positive, so the sign is that of the coefficient product. Moving left across a zero $r$ of multiplicity $m$ multiplies the value by $(-1)^m$, since exactly one factor, namely $(x-r)^m$, changes sign and it does so $m$ times. Hence the sign flips exactly when $m$ is odd.
+
+## Worked example
+
+Analyse the sign of $f(x)=x(x-2)^2(x+1)$.
+
+**Step 1.** Zeros $-1$ (odd), $0$ (odd), $2$ (even); coefficient product positive.
+
+**Step 2.** Rightmost interval $x>2$: positive. Crossing 2 does not flip, so $(0,2)$ is positive. Crossing 0 flips, so $(-1,0)$ is negative. Crossing $-1$ flips, so $x<-1$ is positive.
+
+**Step 3.** $f$ is negative exactly on $(-1,0)$.
+
+**Answer.** Negative on $(-1,0)$, positive elsewhere except the zeros.
+
+**Check.** At $x=-0.5$: $(-0.5)(6.25)(0.5)=-1.5625<0$, matching the chart.
+
+### Common mistake
+
+Flipping the sign at every zero, which is wrong at a double root such as $x=2$ here.

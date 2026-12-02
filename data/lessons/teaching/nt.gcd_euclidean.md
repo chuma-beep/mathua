@@ -36,3 +36,27 @@ Any common divisor of $a$ and $b$ also divides $r = a - bq$, so $\gcd(a,b) = \gc
 **Practice:**
 - $\gcd(1071, 462)$
 - $\gcd(123, 45)$
+
+## Theorem (the Euclidean algorithm)
+
+For integers $a>b>0$, let $r_0=a$, $r_1=b$, and $r_{i+1}$ be the remainder of $r_{i-1}$ on division by $r_i$. Then the last nonzero remainder is $\gcd(a,b)$.
+
+## Proof
+
+Each step satisfies $\gcd(r_{i-1},r_i)=\gcd(r_i,r_{i+1})$, because any common divisor of $r_{i-1}$ and $r_i$ divides $r_{i-1}-q_ir_i=r_{i+1}$, and conversely any common divisor of $r_i$ and $r_{i+1}$ divides $r_{i-1}=q_ir_i+r_{i+1}$. The remainders strictly decrease and stay non-negative, so the process stops; at the last step one remainder is zero, and $\gcd(r,0)=r$. By the equalities along the way that final $r$ is $\gcd(a,b)$.
+
+## Worked example
+
+**Step 1.** $1071 = 2\cdot 462 + 147$.
+
+**Step 2.** $462 = 3\cdot 147 + 21$.
+
+**Step 3.** $147 = 7\cdot 21 + 0$, so the last nonzero remainder is 21.
+
+**Answer.** $\gcd(1071,462)=21$.
+
+**Check.** $1071 = 3\cdot 7\cdot 51 = 3\cdot 7\cdot 3\cdot 17$ and $462 = 2\cdot 3\cdot 7\cdot 11$; the shared part is $3\cdot 7=21$.
+
+### Common mistake
+
+Stopping at the first remainder instead of running until the remainder is zero, which reports 147 or 21 depending on where the loop is cut.

@@ -55,3 +55,29 @@ A zero pivot does not mean the matrix is singular. For $A = [[0,1],[1,0]]$ the f
 Partial pivoting does more than avoid the zero: it keeps the multipliers at most 1 in absolute value, by choosing the largest available entry in the column as the pivot. That bound is what controls the error. Without it, a small pivot produces a large multiplier, and the subtraction that follows cancels most of the significant digits of the rows it touches. The classical illustration is $A=\begin{pmatrix}10^{-20}&1\\1&1\end{pmatrix}$: eliminating without a swap multiplies by $10^{20}$ and destroys the second row in double precision, while swapping first keeps every multiplier at 1.
 
 The residual risk is growth: partial pivoting bounds the multipliers but not the size of the entries that elimination creates, and the growth factor is what a worst-case error bound depends on. In practice it is small for almost every matrix, which is why partial pivoting rather than full pivoting is the default in every numerical library; full pivoting searches both rows and columns and is reserved for matrices known to be adversarial.
+
+## Theorem (LU with partial pivoting)
+
+For every invertible $A$ there is a permutation $P$, a unit lower-triangular $L$ and an upper-triangular $U$ with $PA=LU$. The multipliers in $L$ are the ratios used when eliminating, $l_{ik}=a_{ik}^{(k)}/a_{kk}^{(k)}$.
+
+## Proof
+
+Gaussian elimination with row exchanges produces, at step $k$, the operation $A\mapsto E_kA$ where $E_k$ subtracts multiples of the pivot row. Each $E_k$ is unit lower triangular, so $E_m\cdots E_1A=U$ with $E_m\cdots E_1$ unit lower triangular and its inverse $L$ also unit lower triangular (the inverse of a unit triangular matrix keeps the unit diagonal and the same support). Collecting the row exchanges into $P$ gives $PA=LU$.
+
+## Worked example
+
+Factor $A=\begin{pmatrix}2&1\\4&3\end{pmatrix}$.
+
+**Step 1.** Multilier $l_{21}=4/2=2$; subtract 2 times row 1: new row 2 is $(0,1)$.
+
+**Step 2.** $U=\begin{pmatrix}2&1\\0&1\end{pmatrix}$ and $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$.
+
+**Step 3.** $LU=\begin{pmatrix}2&1\\4&3\end{pmatrix}=A$.
+
+**Answer.** $A=LU$ with no pivoting needed.
+
+**Check.** The product has $(LU)_{11}=2$, $(LU)_{12}=1$, $(LU)_{21}=2\cdot2+1\cdot0=4$ and $(LU)_{22}=2\cdot1+1\cdot1=3$, matching $A$ entry by entry.
+
+### Common mistake
+
+Storing the multipliers with the wrong sign, so that $L$ satisfies $L^{-1}A=U$ instead of $A=LU$; the entries are the positive ratios when the pivot row is subtracted.

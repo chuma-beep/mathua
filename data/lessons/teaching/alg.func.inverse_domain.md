@@ -13,3 +13,21 @@ An inverse can only exist when the original is one-to-one, so that each output c
 ## Reading a graph
 
 On a graph the inverse is the mirror image across the diagonal line where the coordinates are equal. A horizontal line that cuts the original twice would make the inverse assign two different inputs to one output, so a function is one-to-one exactly when no horizontal line cuts it more than once. The domain and range swap is visible in the picture as the exchange of the two axes.
+
+## Theorem (domain and range swap under inversion)
+
+For a one-to-one $f$ with domain $D$ and range $R$, the inverse has domain $R$ and range $D$.
+
+## Worked example
+
+**Step 1.** Restrict $f(x)=x^2$ to $x\ge0$ so it is one-to-one.
+**Step 2.** Its range is $[0,\infty)$.
+**Step 3.** The inverse is $f^{-1}(x)=\sqrt x$ with domain $[0,\infty)$ and range $[0,\infty)$; without the restriction the inverse would be a relation, not a function.
+
+**Answer.** Domain and range both $[0,\infty)$ for the restricted square and its root.
+
+**Check.** At $x=9$: $f(3)=9$ and $f^{-1}(9)=3$, inside both stated sets.
+
+### Common mistake
+
+Assuming the inverse of $x^2$ is a function on all of $\mathbb R$.

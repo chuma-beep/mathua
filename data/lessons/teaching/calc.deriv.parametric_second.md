@@ -19,3 +19,34 @@ At a point with $x' = 2$, $y' = 3$, $x'' = 2$ and $y'' = 6$, the value is $(12 -
 ## Concavity from the second derivative
 
 A positive second derivative means the curve is concave up with respect to $x$, a negative one concave down, provided $x'$ is nonzero. Where $x' = 0$ the curve has a vertical tangent and the formula does not apply; the concavity must be read from the geometry instead. The sign of the denominator matters too, because $(x')^3$ keeps the sign of $x'$.
+
+## Theorem (Second derivative of a parametric curve)
+
+Let \(x(t)\) and \(y(t)\) be twice differentiable with \(x'(t) \neq 0\). Then
+\[
+\frac{dy}{dx} = \frac{y'(t)}{x'(t)}, \qquad
+\frac{d^2y}{dx^2} = \frac{x'(t)\,y''(t) - y'(t)\,x''(t)}{x'(t)^3} .
+\]
+The second formula differentiates the first with respect to \(x\), not with respect to \(t\).
+
+## Proof
+
+The first derivative is the chain rule in the form \(dy/dx = (dy/dt)/(dx/dt)\). To differentiate it with respect to \(x\), apply the chain rule again with \(t\) as the intermediate variable:
+\[
+\frac{d^2y}{dx^2}
+= \frac{1}{x'(t)} \frac{d}{dt}\!\left(\frac{y'(t)}{x'(t)}\right).
+\]
+The quotient rule gives
+\[
+\frac{d}{dt}\!\left(\frac{y'}{x'}\right)
+= \frac{y'' x' - y' x''}{(x')^2}.
+\]
+Multiplying by \(1/x'\) produces
+\[
+\frac{d^2y}{dx^2} = \frac{y'' x' - y' x''}{(x')^3},
+\]
+which is the stated formula. The extra factor \(1/x'\) is exactly what a direct second derivative with respect to \(t\) would omit.
+
+### Common mistake
+
+The common failure is to report \(y''(t)/x''(t)\) as \(d^2y/dx^2\). That is not a derivative with respect to \(x\) at all, and it is undefined when \(x''=0\) even though the curve is perfectly smooth. A second failure is to forget the \(1/x'(t)\) factor after differentiating \(y'/x'\) in \(t\), which understates or overstates the curvature by that factor.

@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Subtraction names the difference left when one quantity is removed from another. With fractions, the parts must be the same size before they can be counted, so a common denominator comes before the subtraction.
+
 ## 4.5 Add and Subtract Fractions with Different Denominators
 
 ### Learning Objectives
@@ -840,3 +842,7 @@ Evaluate: $\frac{a + b}{c}$ when $a = -8,b = -7,\text{and}\ c = 6.$
 ### Try It 4.160
 
 Evaluate: $\frac{x + y}{z}$ when $x = 9,y = -18,\text{and}\ z = -6.$
+
+### Common mistake
+
+\(\frac{3}{4} - \frac{1}{3} = \frac{9}{12} - \frac{4}{12} = \frac{5}{12}\), not \(\frac{2}{1}\) from subtracting numerators and denominators separately. The parts must first share a size, then only the counts are subtracted.

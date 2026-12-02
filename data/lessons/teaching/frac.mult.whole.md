@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A whole number can always be written over denominator one, which lets the fraction multiplication rule apply unchanged. Writing 8 as \(\frac{8}{1}\) makes the product \(\frac{3}{4} \times \frac{8}{1} = \frac{24}{4}\), and cancelling stays legal across the single product.
+
 ## 4.2 Multiply and Divide Fractions
 
 ### Learning Objectives
@@ -701,3 +703,7 @@ Divide, and write the answer in simplified form: $\frac{7}{27} \div \frac{35}{36
 ### Try It 4.72
 
 Divide, and write the answer in simplified form: $\frac{5}{14} \div \frac{15}{28}.$
+
+### Common mistake
+
+A whole number multiplies the numerator, not the denominator: \(\frac{3}{4} \times 8 = \frac{24}{4} = 6\), not \(\frac{3}{32}\). Write the whole over 1 first so the numerator and denominator roles stay visible.

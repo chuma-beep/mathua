@@ -137,3 +137,27 @@ As an illustration of how the recursive definitions interact with the algebraic 
 Since \(S(S(S(2)))\) is, by definition, the natural number obtained from 2 by applying the successor function three times, the final value coincides with the natural number 5.
 
 The result of the computation is \(2 + 3 = 5\).
+
+## Theorem (the totient formula and its divisor sum)
+
+For $n=p_1^{a_1}\cdots p_r^{a_r}$, $\varphi(n)=n\prod_{i=1}^{r}\left(1-\frac1{p_i}\right)$, and $\sum_{d\mid n}\varphi(d)=n$.
+
+## Proof
+
+Among $1,\dots,n$, the numbers not coprime to $n$ are those divisible by some $p_i$. Inclusion–exclusion gives $\varphi(n)=n-\sum n/p_i+\sum n/(p_ip_j)-\cdots=n\prod(1-1/p_i)$. For the divisor sum, classify the numbers $1,\dots,n$ by $g=\gcd(m,n)$; writing $m=gd$ with $d\le n/g$ and $\gcd(d,n/g)=1$ gives exactly $\varphi(n/g)$ numbers for each divisor $g$, so $\sum_{d\mid n}\varphi(d)=n$.
+
+## Worked example
+
+**Step 1.** $360=2^3\cdot3^2\cdot5$.
+
+**Step 2.** Product form: $\varphi(360)=360\left(1-\tfrac12\right)\left(1-\tfrac13\right)\left(1-\tfrac15\right)=360\cdot\tfrac12\cdot\tfrac23\cdot\tfrac45$.
+
+**Step 3.** Multiply: $360\cdot\tfrac{1\cdot2\cdot4}{2\cdot3\cdot5}=360\cdot\tfrac{8}{30}$.
+
+**Answer.** $\varphi(360)=96$.
+
+**Check.** The divisor sum for $n=12$: $\varphi(1)+\varphi(2)+\varphi(3)+\varphi(4)+\varphi(6)+\varphi(12)=1+1+2+2+2+4=12$.
+
+### Common mistake
+
+Multiplying the fractions but forgetting to multiply back by $n$, which gives $8/30$. The totient of 360 is 96, an integer well below 360 but far above 1.

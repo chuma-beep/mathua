@@ -39,3 +39,29 @@ and
 \prod_i \frac{1}{r_i} = \frac{a_4}{a_0}.
 \]
 The product formula has no extra sign because the degree is even. These two identities let you answer questions about reciprocal roots without factoring the polynomial.
+
+## Theorem (reciprocal polynomials)
+
+If $p(x)=a_nx^n+\cdots+a_0$ with $a_0\neq0$, the polynomial $x^np(1/x)=a_0x^n+\cdots+a_n$ has roots equal to the reciprocals of the roots of $p$, counted with multiplicity.
+
+## Proof
+
+Let $r\neq0$ be a root of $p$. Then $p(1/(1/r))=p(r)=0$, so multiplying by $(1/r)^n$, which is nonzero, gives $(1/r)^np(1/(1/r))=0$; the left side is the reciprocal polynomial evaluated at $1/r$. The correspondence is a bijection on nonzero roots, and multiplicities agree because the transformation is invertible.
+
+## Worked example
+
+Take $p(x)=x^2-5x+6$ with roots $2$ and $3$.
+
+**Step 1.** Reverse the coefficients: $6x^2-5x+1$.
+
+**Step 2.** Its roots are $(5\pm1)/12$, namely $1/2$ and $1/3$.
+
+**Step 3.** These are the reciprocals of $2$ and $3$.
+
+**Answer.** $6x^2-5x+1$ with roots $1/2$ and $1/3$.
+
+**Check.** $6(1/4)-5/2+1=1.5-2.5+1=0$.
+
+### Common mistake
+
+Reversing the coefficients but forgetting that a zero constant term makes the reciprocal polynomial have lower degree, losing a root at infinity.

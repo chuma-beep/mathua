@@ -109,3 +109,7 @@ Conversely, on open intervals or unbounded [domains](<../determining-the-domain-
   * **UC Davis J. Hunter**. [Differentiable Functions](https://www.math.ucdavis.edu/~hunter/m125a/intro_analysis_ch4.pdf)
 
   * **MIT J. Starr**. [Critical Points and Extrema](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2005/e623940ed32c0dc3f942b64b9db07485_lecture_9.pdf)
+
+## Theorem (Fermat theorem for interior extrema)
+
+If \(f\) has a local maximum or minimum at an interior point \(c\) of its domain and \(f'(c)\) exists, then \(f'(c) = 0\).

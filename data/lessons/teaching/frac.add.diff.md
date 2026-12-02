@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A fraction records part of a whole, and adding two fractions asks for the total of two such parts. When the denominators differ the parts have different sizes, so the first step is to rewrite both fractions over a common denominator. The numerator then counts parts of that one size, and the sum can be read directly.
+
 ## 4.5 Add and Subtract Fractions with Different Denominators
 
 ### Learning Objectives
@@ -840,3 +842,7 @@ Evaluate: $\frac{a + b}{c}$ when $a = -8,b = -7,\text{and}\ c = 6.$
 ### Try It 4.160
 
 Evaluate: $\frac{x + y}{z}$ when $x = 9,y = -18,\text{and}\ z = -6.$
+
+### Common mistake
+
+Adding the denominators is the error to watch for. The sum \(\tfrac12+\tfrac13\) is not \(\tfrac25\); the correct value is \(\tfrac56\), which is close to one, while \(\tfrac25\) is less than either fraction's distance from zero in the wrong direction. Denominators name the unit and are never added.

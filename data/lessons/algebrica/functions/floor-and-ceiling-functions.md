@@ -379,3 +379,28 @@ $$
 For $n = 750$ and $p = 5$ the representation is $11000_5,$ whose digit sum is 2, and the formula returns $(750-2)/4 = 187,$ the same value as the sum of floors above.
 
 > The book, Discrete Structures by Andreas Klappenecker and Hyunyoung Lee is recommended for a detailed treatment of floor and ceiling functions. The book is listed in the bibliography.
+
+## Theorem (floor and ceiling are adjoint step functions)
+
+For real $x$, $\lfloor x\rfloor$ is the greatest integer $\le x$ and $\lceil x\rceil$ the least integer $\ge x$. They satisfy
+$$\lfloor x\rfloor\le x<\lfloor x\rfloor+1,\qquad \lceil x\rceil-1<x\le\lceil x\rceil,\qquad \lceil x\rceil=-\lfloor -x\rfloor .$$
+
+## Proof
+
+Let $n=\lfloor x\rfloor$. By definition $n\le x$ and no integer larger than $n$ is $\le x$, so $n+1>x$. The ceiling statement is the mirror image: $m=\lceil x\rceil$ satisfies $m\ge x$ and $m-1<x$. For the identity, $-\lfloor -x\rfloor$ is the least integer $\ge x$ because negating reverses the order, so it equals $\lceil x\rceil$.
+
+## Worked example
+
+**Step 1.** Evaluate the floor: $\lfloor 2.7\rfloor=2$, since $2\le 2.7<3$.
+
+**Step 2.** Evaluate the ceiling: $\lceil -2.7\rceil=-2$, since $-3<-2.7\le -2$.
+
+**Step 3.** Cross-check with the identity: $-\lfloor 2.7\rfloor=-2$, which agrees.
+
+**Answer.** $\lfloor 2.7\rfloor=2$ and $\lceil -2.7\rceil=-2$.
+
+**Check.** Both results lie within one unit of the input, as the inequalities require.
+
+### Common mistake
+
+Rounding toward zero for negative numbers and calling it the floor. The floor of $-2.7$ is $-3$, not $-2$; floor always moves down, ceiling always moves up.

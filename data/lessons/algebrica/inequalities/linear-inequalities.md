@@ -173,3 +173,33 @@ The complete solution is obtained by taking the union of the two partial solutio
   * **Harvard University**. [Appendix H: Interpreting and Working with Inequalities](https://abel.math.harvard.edu/archive/xb_spring_03/icearchive1/webAPPH.pdf)
 
   * **University of Houston**. [Interval Notation and Linear Inequalities](https://online.math.uh.edu/Math1300-unpaid/ch1/s17/1300_Ch1_Section7.pdf)
+
+## Theorem (solving a linear inequality)
+
+Adding or subtracting the same quantity from both sides preserves the inequality; multiplying or dividing by a positive number preserves it, and by a negative number reverses it.
+
+## Proof
+
+If $u<v$ then $u+c<v+c$ because addition is order preserving. For $c>0$, multiplying by $c$ scales both distances from zero and preserves order. For $c<0$, $u<v$ implies $cu>cv$: subtracting gives $c(v-u)<0$ since $c<0$ and $v-u>0$. Division is multiplication by the reciprocal, whose sign matches that of the divisor.
+
+## Worked example
+
+Solve $3-4x\ge11$.
+
+**Step 1.** Subtract 3: $-4x\ge8$.
+
+**Step 2.** Divide by $-4$, reversing: $x\le-2$.
+
+**Step 3.** Check the endpoint: at $x=-2$, $3+8=11$, on the boundary.
+
+**Answer.** $x\le-2$, that is $(-\infty,-2]$.
+
+**Check.** At $x=-3$: $3+12=15\ge11$, satisfied; at $x=0$: $3\ge11$ is false.
+
+### Common mistake
+
+Dividing by a negative without flipping the sign, which reports the complement of the true solution set.
+
+## Theorem (translating comparison phrases)
+
+"At least" means $\ge$, "at most" means $\le$, "more than" means $>$, "fewer than" means $<$, and "no more than" means $\le$. A word problem is solved by naming the unknown, writing one inequality from the phrase, then solving it.

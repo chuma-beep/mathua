@@ -204,3 +204,33 @@ Dividing $f$ by this area gives a function with unit integral:
 $$\frac{2}{5\sqrt{2\pi}}f(x) = \frac{2}{\sqrt{2\pi}}e^{-2(x-3)^{2}}$$
 
 This function is the density of a normal distribution with mean 3, standard deviation $\dfrac{1}{2},$ and variance $\dfrac{1}{4}.$
+
+## Worked example
+
+The function \(f(x)=3e^{-(x-2)^2/8}\) is a Gaussian. Find its maximum, its centre, its width parameter, its full width at half maximum and its total area.
+
+1. Comparing with \(ae^{-(x-b)^2/(2c^2)}\), the maximum is \(a=3\), the centre is \(b=2\) and \(2c^2=8\), so \(c=2\).
+2. The maximum value 3 occurs at \(x=2\).
+3. The half-maximum is \(1.5\), reached where
+\[
+e^{-(x-2)^2/8}=\frac12,
+\]
+that is \((x-2)^2=8\ln2\), so \(x=2\pm2\sqrt{2\ln2}\approx2\pm2.355\).
+4. The full width at half maximum is about \(4.71\).
+5. The total area is
+\[
+a c\sqrt{2\pi}=3\cdot2\cdot\sqrt{2\pi}\approx15.04.
+\]
+
+## Derivation
+
+The Gaussian integral follows from squaring and using polar coordinates:
+\[
+\left(\int_{-\infty}^{\infty}e^{-t^2/2}dt\right)^2
+=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta=2\pi,
+\]
+so the inner integral is \(\sqrt{2\pi}\). Substituting \(t=(x-b)/c\) scales the result by \(c\), giving
+\[
+\int_{-\infty}^{\infty}ae^{-(x-b)^2/(2c^2)}dx=ac\sqrt{2\pi}.
+\]
+Setting \(a=1/(c\sqrt{2\pi})\) makes the area one and produces the normal density. The width at half maximum comes from solving \(e^{-(x-b)^2/(2c^2)}=1/2\), which gives a half-width \(c\sqrt{2\ln2}\) and a full width \(2c\sqrt{2\ln2}\approx2.355c\). The parameter \(c\) is therefore the standard deviation of the corresponding normal density, and the inflection points sit at \(b\pm c\).

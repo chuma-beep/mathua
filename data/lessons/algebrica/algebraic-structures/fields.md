@@ -99,4 +99,28 @@ Since \(F\) is a field, its only ideals are \(\\{0\\}\) and \(F\) itself, and th
 
 > A function is injective, or one-to-one, if distinct elements of the domain are mapped to distinct elements of the codomain: \(\\varphi(a) = \\varphi(b)\) implies \(a = b\). A function is bijective if it is both injective and surjective, meaning it is one-to-one and every element of the codomain is the image of at least one element of the domain.
 
+## Theorem (A field is a simple module over itself, and fields are domains)
 
+A commutative ring $R$ is a field if and only if its only ideals are $(0)$ and $R$. Consequently the regular module $R$ is simple exactly when $R$ is a field.
+
+## Proof
+
+If $R$ is a field and $I \ne 0$ an ideal, take $0 \ne a \in I$; then $a$ is a unit, so $1 = a^{-1}a \in I$ and $I = R$. Conversely if the only ideals are the two, take $0 \ne a$; the ideal $(a)$ is nonzero, hence all of $R$, so $1 = ra$ for some $r$ and $a$ is a unit. So every nonzero element is invertible. Simplicity of $R$ as a module over itself means the only submodules, that is ideals, are $0$ and $R$.
+
+## Worked example
+
+Determine the simple modules over a field $k$.
+
+**Step 1.** Submodules of a $k$-vector space are subspaces.
+
+**Step 2.** A space has no proper nonzero subspace exactly when its dimension is $1$.
+
+**Step 3.** So the simple modules are the one-dimensional spaces.
+
+**Answer.** Every simple $k$-module is isomorphic to $k$ itself.
+
+**Check.** A one-dimensional space has exactly two subspaces, $0$ and the whole space, matching the definition of simplicity.
+
+### Counterexample
+
+A ring with exactly two ideals can still fail to be a field if it is not commutative or lacks an identity, so the commutative-with-identity setting is doing work. The ring of $2\times 2$ matrices over a field has exactly two two-sided ideals, $(0)$ and the whole ring, since it is simple as a ring, yet it is not a division ring: a nonzero matrix can be singular. Left ideals abound, and simplicity as a ring is not the same as being a field.

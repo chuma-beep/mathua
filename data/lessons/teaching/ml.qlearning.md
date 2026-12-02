@@ -23,3 +23,25 @@ So policy and learning decouple: behave epsilon-greedy, evaluate as if fully gre
 ## When the max bites back
 
 The $\max$ in the target is optimistic: noisy overestimates get selected and propagate, causing overestimation bias. Double Q-learning separates selection from evaluation with two estimators, keep the single estimator only where noise is low.
+
+## Theorem (Q-learning is off-policy and converges under visitation)
+
+The update $Q(s,a)\leftarrow Q(s,a)+\alpha\bigl[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\bigr]$ targets the Bellman optimality operator; with a learning rate satisfying the Robbins-Monro conditions and every state-action pair visited infinitely often, $Q\to Q^*$ almost surely.
+
+## Proof
+
+The target uses the maximum over actions at the next state, which is a sample of the Bellman optimality operator applied to the current estimate; the update is stochastic approximation of that operator's fixed point. The contraction property of the operator bounds the error, and the step-size conditions make the noise average out while the estimate keeps moving, which gives the almost-sure convergence.
+
+## Worked example
+
+**Step 1.** $\gamma=0.9$, $r=1$, current $Q=2$, $\max Q(s',\cdot)=5$, $\alpha=0.5$.
+**Step 2.** Target $1+0.9(5)=5.5$.
+**Step 3.** Update $2+0.5(3.5)=3.75$.
+
+**Answer.** $Q$ moves from 2 to 3.75 on this update.
+
+**Check.** Repeating with the same transition drives $Q$ to the fixed point $5.5$, which solves $Q=1+0.9(5)$ given the next-state value.
+
+### Common mistake
+
+using the maximum over actions in an on-policy setting without correcting for the behaviour policy; the target is then biased unless the data are exploratory enough.

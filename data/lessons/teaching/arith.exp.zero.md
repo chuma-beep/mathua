@@ -1,5 +1,7 @@
 > Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
 
+Any nonzero number raised to the power zero equals one, which follows from dividing a power by itself. The rule is not an arbitrary convention, and it keeps the laws of exponents consistent. This section derives it and applies it inside expressions.
+
 # Introduction to Exponent Rules
 
 In this section, we look at some properties of exponents that we can use when simplifying expressions that have multiplication and exponents.
@@ -187,3 +189,7 @@ The order of operations say that operations inside parentheses should get the hi
 
 ##
 
+
+### Common mistake: assuming zero to the power zero is one
+
+Zero to the power zero is undefined in this course, while any nonzero base to the power zero is one. Applying the rule to a zero base hides that exception. Check the base before using the shortcut, and treat zero as a separate case.

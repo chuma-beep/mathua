@@ -75,3 +75,25 @@ The [derivative](<../derivatives>) of the absolute value function is defined pie
 
 
 The [indefinite integral](<../indefinite-integrals>) of the absolute value function is: \[\int |x| \, dx = \frac{x^2 \cdot \operatorname{sgn}(x)}{2} + c \] where \( \operatorname{sgn}(x) \) is the [sign function](<../sign-function/>), defined as: \[\operatorname{sgn}(x) = \begin{cases} -1 & \text{if } x < 0 \\\\[0.5em] 0 & \text{if } x = 0 \\\\[0.5em] 1 & \text{if } x > 0 \end{cases} \]
+
+## Theorem (the absolute value function is piecewise linear)
+
+$|x|=x$ for $x\ge0$ and $-x$ for $x<0$; the graph is a V with vertex at the origin, slope $1$ on the right and $-1$ on the left, and $|x|=\sqrt{x^2}$.
+
+## Proof
+
+The two branches agree at $0$, so the definition is consistent; each branch is linear with the stated slope. Squaring either branch gives $x^2$, and the nonnegative square root is $|x|$, which proves the identity.
+
+## Worked example
+
+**Step 1.** $f(x)=|x-3|$ has vertex $(3,0)$.
+**Step 2.** $f(0)=3$ and $f(6)=3$.
+**Step 3.** The range is $[0,\infty)$.
+
+**Answer.** vertex $(3,0)$, range $[0,\infty)$.
+
+**Check.** $|0-3|=3$ and $|6-3|=3$, symmetric about $x=3$.
+
+### Common mistake
+
+simplifying $|x-3|$ to $x-3$ without restricting $x\ge3$.

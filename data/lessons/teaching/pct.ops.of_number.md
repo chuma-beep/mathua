@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Finding a percentage of a number multiplies the number by the decimal or fraction form of the percentage. The result is a part of the whole, so its size relative to the base is exactly the percentage.
+
 ## 6.2 Solve General Applications of Percent
 
 ### Learning Objectives
@@ -360,3 +362,21 @@ The population of one city was about 672,000 in 2010. The population of the city
 ### Try It 6.48
 
 Last year Sheila's salary was $\text{\$42,000}.$ Because of furlough days, this year her salary was $\text{\$37,800}.$ Find the percent decrease. (Round to the nearest tenth of a percent.)
+
+## Worked example
+
+Find 15% of 80.
+
+**Step 1.** 15% = 0.15.
+
+**Step 2.** 0.15 × 80 = 12.
+
+**Step 3.** Check with 10% + 5%: 8 + 4 = 12.
+
+**Answer.** 15% of 80 is 12.
+
+**Check.** 12/80 = 0.15, confirming the percentage.
+
+### Common mistake
+
+"Of" means multiply, not divide. Dividing 80 by 15 gives 5.33, which is the number whose 15% would be 80, not 15% of 80. The base times the rate gives the part, and reversing the operation answers a different question.

@@ -19,3 +19,15 @@ A point lies on the sphere when its distance from the center equals the radius. 
 Squared distance avoids square roots and keeps the arithmetic exact. Compare the squared distance directly with the squared radius.
 
 A final check is to restate the answer in the units and context of the original question. If the result is plausible and the units match, the calculation is ready.
+
+## Theorem (Equation of a sphere)
+
+The sphere with centre (h,k,l) and radius r has equation (x−h)² + (y−k)² + (z−l)² = r².
+
+## Derivation
+
+The equation states a constant distance r from the centre in three dimensions. Expanding and completing squares recovers the centre and radius from the general form.
+
+## Worked example
+
+Find the centre and radius of x² + y² + z² − 2x + 6y = 6. **Step 1.** Complete: (x−1)² + (y+3)² + z² = 6 + 1 + 9. **Step 2.** That is 16. **Step 3.** Centre (1,−3,0), radius 4. **Answer.** (1,−3,0) with r = 4. **Check.** The point (5,−3,0) satisfies the equation and is 4 from the centre.

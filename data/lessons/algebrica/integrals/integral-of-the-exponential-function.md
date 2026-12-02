@@ -409,3 +409,19 @@ The presence of the coefficient \( a = 2 \) in the exponent does not change the 
   - `ELSE`
     - _check for non-elementary forms_
       integrals such as \( \int e^{x^2} \, dx \) or \( \int \frac{e^x}{x} \, dx \) cannot be expressed in closed form using elementary functions; they are written in terms of special functions such as the error function \( \mathrm{erf}(x) \) or the exponential integral \( \mathrm{Ei}(x) \)
+
+## Derivation
+
+The exponential function is characterised by $e^{ax}$ being its own derivative up to the constant $a$. Therefore
+
+$$\frac{d}{dx}\left(\frac{e^{ax}}{a}\right)=e^{ax},$$
+
+so $\int e^{ax}dx=e^{ax}/a+C$ for $a\ne0$. For a general base $b>0$ with $b\ne1$, write $b^x=e^{x\ln b}$ and apply the same rule with $a=\ln b$:
+
+$$\int b^x\,dx=\frac{b^x}{\ln b}+C.$$
+
+The logarithmic derivative of the answer returns $b^x$. For a linear exponent, substitute $u=ax+b$ and $du=a\,dx$, which produces the factor $1/a$. Integration by parts handles the polynomial multiples: with $u=x$ and $dv=e^{ax}dx$,
+
+$$\int x e^{ax}\,dx=\frac{x e^{ax}}{a}-\frac{e^{ax}}{a^2}+C.$$
+
+Repeating the parts reduces the degree of the polynomial one step at a time, which is the standard reduction for $\int x^n e^{ax}dx$.

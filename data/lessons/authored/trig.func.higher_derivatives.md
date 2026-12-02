@@ -25,3 +25,29 @@ remainder 3 and the third derivative is \(-\cos x\). Cosine starts at 1 instead,
 derivative at 0 is -1.
 
 The remainder on division by 4 selects the function; the value at zero settles the sign.
+
+## Theorem (The derivative cycle)
+
+The derivatives of sine and cosine repeat with period four: $\sin^{(4k)} = \sin$, $\sin^{(4k+1)} = \cos$, $\sin^{(4k+2)} = -\sin$, $\sin^{(4k+3)} = -\cos$, and the same cycle for cosine shifted by one.
+
+## Proof
+
+Differentiating twice gives $\sin'' = -\sin$, so the fourth derivative returns to sine. Induction on $k$ then produces the four cases. The cosine cycle follows from $\cos x = \sin(x + \pi/2)$ and the chain rule.
+
+## Worked example
+
+Find the $102$-nd derivative of $\sin x$.
+
+**Step 1.** Divide $102$ by $4$: the remainder is $2$.
+
+**Step 2.** The $102$-nd derivative is $-\sin x$.
+
+**Step 3.** At $x = 0$ this is $0$.
+
+**Answer.** The $102$-nd derivative is $-\sin x$.
+
+**Check.** The pattern at $n = 2$ gives $-\sin$, and $102 \equiv 2 \pmod 4$, consistent.
+
+### Counterexample
+
+The cycle belongs to the exact functions, and a shifted argument changes the answer. For $\sin(3x)$ the derivatives carry a factor $3^n$ by the chain rule, so the $102$-nd derivative is $3^{102}(-\sin 3x)$, not $-\sin 3x$. Omitting the inner derivative is the standard error in repeated differentiation.

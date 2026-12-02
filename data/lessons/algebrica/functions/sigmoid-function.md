@@ -131,3 +131,25 @@ Applying the derivative formula, the value of \(\sigma'(2)\) is the following:
 \[\sigma'(2) = \sigma(2),\bigl(1 - \sigma(2)\bigr) \approx 0.8808 \cdot 0.1192 \approx 0.1050 \]
 
 The value of the derivative of the sigmoid function at \(x = 2\) is therefore approximately 0.1050, confirming both the formula and the fact that the function grows very slowly in that region, having already approached saturation.
+
+## Theorem (the logistic function is bounded and monotone)
+
+The logistic function $\sigma(x)=\dfrac{1}{1+e^{-x}}$ is strictly increasing, has range $(0,1)$, satisfies $\sigma(0)=\tfrac12$ and $\sigma(-x)=1-\sigma(x)$, and its derivative is $\sigma(x)(1-\sigma(x))$.
+
+## Proof
+
+The denominator is positive and increasing in $x$ because $e^{-x}$ decreases, so $\sigma$ increases; as $x\to\infty$ the exponential vanishes and $\sigma\to1$, while as $x\to-\infty$ it diverges and $\sigma\to0$, never attaining either end. The symmetry follows by multiplying numerator and denominator by $e^{x}$; differentiating the quotient gives $\sigma(1-\sigma)$.
+
+## Worked example
+
+**Step 1.** $\sigma(0)=\dfrac{1}{1+1}=0.5$.
+**Step 2.** $\sigma(2)=\dfrac{1}{1+e^{-2}}=\dfrac{1}{1.1353}=0.8808$.
+**Step 3.** $\sigma(-2)=0.1192=1-0.8808$.
+
+**Answer.** $\sigma(2)=0.8808$ and $\sigma(-2)=0.1192$.
+
+**Check.** The derivative at $0$ is $0.5\cdot0.5=0.25$, the maximum slope, consistent with the inflection at the centre.
+
+### Common mistake
+
+describing the range as $[0,1]$, which wrongly includes the unattained endpoints.

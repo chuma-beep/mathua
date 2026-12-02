@@ -34,3 +34,19 @@ Two jugs hold \(\frac{4}{5}\) and \(\frac{7}{8}\) liter. In fortieths that is
 \(\frac{32}{40}\) against \(\frac{35}{40}\), so the second jug holds more.
 Check: \(\frac{7}{8} - \frac{4}{5} = \frac{35-32}{40} = \frac{3}{40} > 0\),
 so the comparison checks out.
+
+## Worked example
+
+Lena ran \(\frac{5}{6}\) mile and Tariq ran \(\frac{7}{8}\) mile. Who ran farther, and by
+how much?
+
+1. Common denominator 24: \(\frac{5}{6}=\frac{20}{24}\) and \(\frac{7}{8}=\frac{21}{24}\).
+2. Since \(21>20\), Tariq ran farther.
+3. The difference is \(\frac{21}{24}-\frac{20}{24}=\frac{1}{24}\) mile.
+
+### Common mistake
+
+The larger numerator does not by itself name the larger fraction when the denominators
+differ: \(\frac{5}{6}\) has the smaller numerator but a larger denominator, and it is smaller than
+\(\frac{7}{8}\). Also, "how much more" asks for a difference; answering only "Tariq" leaves half the
+question unanswered.

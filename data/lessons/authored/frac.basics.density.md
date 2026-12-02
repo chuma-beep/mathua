@@ -15,3 +15,10 @@ Between \(\frac{1}{4}\) and \(\frac{1}{2}\) the midpoint is \(\frac{1}{2}(\frac{
 Density explains why a ruler marked every \(\frac{1}{8}\) inch still leaves room for lengths in between. It also explains why the next fraction after \(\frac{1}{2}\) has no answer, unlike the whole numbers, where 3 is followed by 4. Rounding to a fixed grid therefore always discards information.
 
 Because no fraction is smallest, every measurement is an approximation to a chosen precision.
+
+### Common mistake
+
+Density is a property of the whole set of fractions, not of one fixed grid. Between \(1/4\)
+and \(1/2\) there is no fraction with denominator \(4\), yet \(3/8\) lies between them.
+The claim is that some fraction lies between any two distinct fractions, and the witness may
+need a denominator larger than either one.

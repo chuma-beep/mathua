@@ -13,3 +13,29 @@ The cosine of three times an angle is four times the cube of the cosine minus th
 ## Why the polynomials matter
 
 These formulas are the reason the trigonometric functions of a rational multiple of a turn are algebraic numbers, and they are the historical route to the cubic equation that governs the trisection of an angle. A triple angle set equal to a known value becomes a cubic in the single-angle function, and the three roots are the three angles that share that triple. The same polynomials appear when a signal is passed through a device that cubes it, because the output contains the third harmonic with exactly these coefficients.
+
+## Theorem (Triple-angle formulas)
+
+$\sin 3\theta = 3\sin\theta - 4\sin^3\theta$ and $\cos 3\theta = 4\cos^3\theta - 3\cos\theta$.
+
+## Proof
+
+Write $3\theta = 2\theta + \theta$ and apply the addition formulas together with the double-angle identities. For sine, $\sin(2\theta + \theta) = \sin 2\theta\cos\theta + \cos 2\theta\sin\theta = 2\sin\theta\cos^2\theta + (1 - 2\sin^2\theta)\sin\theta$, and replacing $\cos^2$ by $1 - \sin^2$ gives the stated form. The cosine computation is analogous.
+
+## Worked example
+
+Compute $\sin 3\theta$ for $\sin\theta = 1/2$.
+
+**Step 1.** $\sin^3\theta = 1/8$.
+
+**Step 2.** The formula gives $3/2 - 4/8 = 3/2 - 1/2 = 1$.
+
+**Step 3.** Since $\theta = \pi/6$, $3\theta = \pi/2$ with sine $1$.
+
+**Answer.** $\sin 3\theta = 1$, as expected.
+
+**Check.** The direct value at $\pi/2$ is $1$, matching the formula, which also shows the identity without needing the angle.
+
+### Counterexample
+
+The triple-angle formula is not three times the single-angle value, and the cubic term matters. For $\sin\theta = 1$, the formula gives $3 - 4 = -1$, while $3\sin\theta = 3$; indeed $\sin(3\pi/2) = -1$. The sign flip at this point is exactly the extra cubic term, and ignoring it inverts the answer.

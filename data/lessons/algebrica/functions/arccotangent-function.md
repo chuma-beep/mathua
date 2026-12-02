@@ -124,3 +124,29 @@ $$\mathrm{arccot}(x) = \frac{1}{x} - \frac{1}{3x^3} + \frac{1}{5x^5} - \frac{1}{
 For $x \geq 1,$ this series converges, and the alternating-series error bound for a fixed truncation decreases as $x$ increases. For $x \leq -1,$ the relation $\mathrm{arccot}(-x) = \pi - \mathrm{arccot}(x)$ gives the corresponding expansion:
 
 $$\mathrm{arccot}(x) = \pi + \frac{1}{x} - \frac{1}{3x^3} + \frac{1}{5x^5} - \frac{1}{7x^7} + \cdots \quad (x \leq -1)$$
+
+## Theorem (The arccotangent)
+
+$\arccot : \mathbb{R} \to (0,\pi)$ is the inverse of cotangent restricted to $(0,\pi)$. It is strictly decreasing, has derivative $-1/(1+x^2)$, and satisfies $\arctan x + \arccot x = \pi/2$ for $x > 0$.
+
+## Proof
+
+Cotangent decreases strictly from $+\infty$ to $-\infty$ on $(0,\pi)$, so the inverse exists with that range. The derivative follows from the reciprocal relation with tangent on the same branch. For $x > 0$ both angles lie in $(0,\pi/2)$, where the complementarity holds by the right-triangle relation between opposite and adjacent sides.
+
+## Worked example
+
+Evaluate $\arccot(-1)$ and check the sign convention.
+
+**Step 1.** The angle in $(0,\pi)$ with cotangent $-1$ is $3\pi/4$.
+
+**Step 2.** Its tangent is $-1$, and the sum with $\arctan(-1) = -\pi/4$ is $\pi/2$.
+
+**Step 3.** The identity holds here despite $x < 0$, as the ranges still align.
+
+**Answer.** $\arccot(-1) = 3\pi/4$.
+
+**Check.** $\cot(3\pi/4) = -1$, and the value lies in $(0,\pi)$, consistent with the branch.
+
+### Counterexample
+
+Conventions for arccotangent differ, and the identity can fail under another choice. Some texts define $\arccot x = \arctan(1/x)$ with range $(-\pi/2,\pi/2]$, which gives $\arccot(-1) = -\pi/4$ instead of $3\pi/4$. Then $\arctan x + \arccot x$ is not always $\pi/2$, and a formula imported across conventions is wrong for negative inputs.

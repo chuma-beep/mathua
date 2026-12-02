@@ -152,3 +152,15 @@ As \(x\) approaches 0, the argument \(1/x\) grows without bound, causing the fun
   * **Harvard University O. Knill**. [Introduction to Functions and Calculus – Continuity](https://people.math.harvard.edu/~knill/teaching/math1a_2012/handouts/14-continuity.pdf)
 
   * **UC Berkeley A. Vizeff**. [Lecture 5: Continuity and Discontinuities](https://math.berkeley.edu/~avizeff/calculus-I-F22/lecture-5.pdf)
+
+## Theorem (Classifying discontinuities)
+
+Let \(f\) be defined on a punctured neighbourhood of \(a\). If the two one-sided limits \(L^-=\lim_{x\to a^-}f(x)\) and \(L^+=\lim_{x\to a^+}f(x)\) exist and are finite, then the discontinuity at \(a\) is removable when \(L^-=L^+\) and \(f(a)\) differs from that common value or is missing, and a jump when \(L^-\neq L^+\). If a one-sided limit is infinite the discontinuity is infinite; if a one-sided limit fails to exist for oscillation, it is essential.
+
+## Proof
+
+The classification is a case split on the pair \((L^-,L^+)\). When both exist and agree, defining or redefining \(f(a)\) to be the common value makes the function continuous, so the discontinuity can be removed. When they differ, no value at \(a\) can make both one-sided limits agree with \(f(a)\), so the gap is a genuine jump. When a one-sided limit is infinite, \(f\) is unbounded near \(a\) on that side and no finite redefinition helps. When a one-sided limit does not exist, every candidate value is missed infinitely often, which is the oscillatory case. These cases are exhaustive for the one-sided limit behaviour described.
+
+### Common mistake
+
+A point outside the domain is not automatically a discontinuity. The function \(f(x)=\sqrt{x}\) is continuous at every point of \([0,\infty)\), and the absence of values for \(x<0\) is a domain restriction, not a discontinuity at 0. Conversely, a hole in a graph is removable only when the two-sided limit exists; calling every hole "removable" ignores jumps and oscillations.

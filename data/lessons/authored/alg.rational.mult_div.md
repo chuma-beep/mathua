@@ -29,3 +29,29 @@ Every denominator in the original problem must be nonzero, and so must the numer
 Collect the excluded values before writing the simplified answer. If the original expression required \(x\ne -3\) and \(x\ne 2\), the answer requires both, even when neither factor appears in the final expression.
 
 The simplified result is checked by evaluating the original and the answer at a few allowed values. They must agree wherever both are defined.
+
+## Theorem (multiplying and dividing rational expressions)
+
+$\dfrac{p}{q}\cdot\dfrac{r}{s}=\dfrac{pr}{qs}$ and $\dfrac{p}{q}\div\dfrac{r}{s}=\dfrac{p}{q}\cdot\dfrac{s}{r}=\dfrac{ps}{qr}$ for $q,s,r\neq0$, with the combined domain excluding every zero denominator.
+
+## Proof
+
+The product rule is the usual fraction multiplication. Division by $r/s$ means multiplication by its reciprocal, since $(r/s)(s/r)=1$; multiplying by the reciprocal of a nonzero number gives the same result as dividing by it.
+
+## Worked example
+
+Simplify $\dfrac{x^2-1}{x^2-4}\cdot\dfrac{x+2}{x+1}$.
+
+**Step 1.** Factor: $\frac{(x-1)(x+1)}{(x-2)(x+2)}\cdot\frac{x+2}{x+1}$.
+
+**Step 2.** Cancel $x+1$ and $x+2$.
+
+**Step 3.** The result is $\frac{x-1}{x-2}$ with $x\neq-2,-1,2$.
+
+**Answer.** $\dfrac{x-1}{x-2}$.
+
+**Check.** At $x=3$: original $\frac{8}{5}\cdot\frac{5}{4}=2$ and simplified $\frac{2}{1}=2$.
+
+### Common mistake
+
+Inverting the wrong fraction when dividing, or forgetting to exclude the zeros of the cancelled factors.

@@ -347,3 +347,27 @@ converges by integration by parts, while:
 \[\int_1^{+\infty} \frac{|\sin x|}{x}\\,dx\] 
 
 diverges. An integral that converges but fails to converge absolutely is said to converge conditionally.
+
+## Derivation
+
+The definition of an improper integral is a limit of proper integrals. For an infinite upper limit,
+
+$$\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^b f(x)\,dx,$$
+
+and for a singularity at the left endpoint,
+
+$$\int_a^b f(x)\,dx=\lim_{t\to a^+}\int_t^b f(x)\,dx.$$
+
+The integral converges when the limit exists and is finite. This definition is forced by the fundamental theorem of calculus: the antiderivative cannot be evaluated at an infinite endpoint, so the endpoint is approached by finite values and the limit is taken afterwards.
+
+For the power family,
+
+$$\int_1^b x^{-p}\,dx=\frac{b^{1-p}-1}{1-p}\quad(p\ne1),\qquad \int_1^b\frac{dx}{x}=\ln b.$$
+
+As $b\to\infty$, the first expression tends to $1/(p-1)$ when $p>1$ and grows without bound when $p<1$; the logarithm diverges at $p=1$. Hence $\int_1^\infty x^{-p}dx$ converges exactly for $p>1$. Near zero the substitution $x=1/u$ reverses the inequality, so $\int_0^1x^{-p}dx$ converges exactly for $p<1$. Comparison tests follow from monotonicity of the integral in its integrand: a nonnegative function dominated by an integrable one has a bounded increasing accumulation function, hence a finite limit.
+
+Absolute convergence is a stronger condition. If $\int|f|$ converges, then
+
+$$\left|\int_u^v f\right|\le\int_u^v|f|\le\int_u^\infty|f|\to0,$$
+
+so the Cauchy criterion holds for $f$ and $\int f$ converges. The converse is false: $\int_1^\infty\sin x/x\,dx$ converges by Dirichlet's test, while the integral of $|\sin x|/x$ diverges because $|\sin x|\ge\sin^2x$ and $\int_1^T\sin^2x/x\,dx$ grows like $\tfrac12\ln T$.

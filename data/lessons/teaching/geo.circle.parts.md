@@ -48,3 +48,15 @@ An arc is named by its endpoints. A **semicircle** is an arc of exactly half the
 - Radius runs center → circle; diameter runs across through the center; $d = 2r$.
 - A chord connects any two points on the circle; the diameter is the longest chord.
 - Arcs are pieces of the circle itself.
+
+## Theorem (Parts of a circle)
+
+A circle's parts are the centre, radius, diameter, chord, secant, tangent, arc and sector, and the radius relates them: diameter = 2r, tangent perpendicular to the radius, chord bisected by the perpendicular from the centre.
+
+## Derivation
+
+Each definition fixes a relationship to the centre. The diameter is the longest chord because it passes through the centre, and the perpendicular from the centre bisects any chord by symmetry of the two radii.
+
+## Worked example
+
+A circle has radius 4. Give its diameter and the longest chord. **Step 1.** Diameter 8. **Step 2.** Longest chord is the diameter. **Step 3.** So 8. **Answer.** 8 units. **Check.** Any chord shorter than the diameter subtends a smaller central angle.

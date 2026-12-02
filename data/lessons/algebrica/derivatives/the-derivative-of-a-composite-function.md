@@ -128,3 +128,11 @@ The result is:
   * **Harvard University, O. Knill**. [Chain Rule](https://people.math.harvard.edu/~knill/teaching/math1a2020/handouts/lecture10.pdf)
   * **MIT OpenCourseWare, G. Strang**. [Derivatives by the Chain Rule](https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch04.pdf)
   * **University of Toronto, J. Campesato**. [Differentiability and the Chain Rule](https://www.math.toronto.edu/campesat/ens/1920/1114.pdf)
+
+## Theorem (the chain rule for a composite function)
+
+Let \(g\) be differentiable at \(x\) and let \(f\) be differentiable at
+\(g(x)\). Then \(f\circ g\) is differentiable at \(x\), and
+\[
+(f\circ g)'(x)=f'(g(x))\,g'(x).
+\]

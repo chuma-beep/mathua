@@ -19,3 +19,27 @@ To check your understanding, count negative eigenvalues, count the critical poin
 Critical points carry an index that matches the homology.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller values and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem
+
+**Theorem.** Let $f \colon U \to \mathbb{R}$ be smooth on an open $U \subset \mathbb{R}^n$ and let $p$ be a critical point with nondegenerate Hessian, $\det H_f(p) \ne 0$. Then $p$ is an isolated critical point.
+
+## Proof
+
+Nondegeneracy means the Hessian is an invertible symmetric matrix, so the map $x \mapsto \nabla f(x)$ has invertible derivative $H_f(p)$ at $p$. The inverse function theorem then gives a neighbourhood of $p$ on which $\nabla f$ is a bijection onto a neighbourhood of $\nabla f(p) = 0$, hence $\nabla f(x) \ne 0$ for $x \ne p$ near $p$. Isolatedness follows.
+
+## Worked example
+
+$f(x,y) = x^2 - y^2$ at the origin.
+
+**Step 1.** $\nabla f = (2x, -2y)$ vanishes only at $(0,0)$.
+
+**Step 2.** $H_f = \operatorname{diag}(2, -2)$ has determinant $-4 \ne 0$.
+
+**Answer.** The origin is a nondegenerate saddle and is the only critical point of $f$.
+
+**Check.** Along $y = 0$ the function is $x^2$, increasing away from $0$; along $x = 0$ it is $-y^2$, decreasing away; the two behaviours confirm a saddle, not an extremum.
+
+### Counterexample
+
+For $f(x,y) = x^2 y^2$ the gradient is $(2xy^2, 2x^2y)$, which vanishes on both coordinate axes, an entire cross of critical points. The Hessian at the origin is the zero matrix, so the critical point is degenerate and the theorem says nothing; degeneracy genuinely permits a non-isolated critical set. The function is nonnegative with a flat minimum along both axes.

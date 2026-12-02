@@ -13,3 +13,25 @@ Suppose the diagonal entry is tiny while a lower entry is large. Without a swap 
 ## The guarantee and its limits
 
 Partial pivoting keeps the multipliers bounded by one, which in most practical cases keeps the error growth modest, though matrices can be constructed to defeat it. Complete pivoting, which searches the whole remaining submatrix, gives a stronger guarantee at more bookkeeping cost. A zero pivot column signals a singular matrix and needs a different treatment, such as least squares.
+
+## Theorem (partial pivoting bounds the multipliers)
+
+Choosing the largest-magnitude entry in the current column as the pivot guarantees $|l_{ik}|\le1$ and bounds the growth factor by $2^{n-1}$; without it a tiny pivot can produce multipliers of size $10^{20}$ and destroy the answer.
+
+## Proof
+
+The multiplier is the ratio of an entry to the pivot, and the pivot is the maximum modulus in that column, so the ratio is at most one. Bounding each new entry by twice the previous maximum gives the $2^{n-1}$ growth bound by induction. The backward-error bound of elimination is proportional to the growth factor, so keeping it small keeps the computed solution near an exact solution of a nearby problem.
+
+## Worked example
+
+**Step 1.** $A=\begin{pmatrix}10^{-20}&1\\1&1\end{pmatrix}$, no pivoting.
+**Step 2.** The multiplier is $10^{20}$ and the updated $(2,2)$ entry is $1-10^{20}$, which rounds to $-10^{20}$, losing the original $1$.
+**Step 3.** The computed solution is $x=(0,1)$ instead of $(-1,1)$.
+
+**Answer.** growth factor $10^{20}$ without pivoting against $1$ with it.
+
+**Check.** With partial pivoting the rows are swapped first, the multiplier is $10^{-20}$, and the answer is recovered to full precision.
+
+### Common mistake
+
+pivoting only when an entry is exactly zero; near-zero pivots are the dangerous case and they are not zero.

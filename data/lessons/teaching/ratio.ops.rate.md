@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+A rate compares quantities with different units, such as kilometres per hour or price per kilogram. The word per signals the division, and the unit of the rate is the quotient of the two units.
+
 ## 5.6 Ratios and Rate
 
 ### Learning Objectives
@@ -436,3 +438,21 @@ Translate the word phrase into an algebraic expression.
 Translate the word phrase into an algebraic expression.
 
 (a) $m$ miles per 9 hours (b) $x$ students to 8 buses (c) $y$ dollars for 40 hours
+
+## Worked example
+
+A car travels 240 km in 3 hours. Find the rate and its unit.
+
+**Step 1.** Divide distance by time: 240/3.
+
+**Step 2.** The unit is km/h.
+
+**Step 3.** The value is 80.
+
+**Answer.** 80 km/h.
+
+**Check.** 80 km/h × 3 h = 240 km, recovering the distance.
+
+### Common mistake
+
+A rate's unit is the quotient, and inverting the division changes it. Computing 3/240 gives 0.0125 h/km, a valid but different rate. Decide which quantity is per which before dividing.

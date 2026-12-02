@@ -15,3 +15,9 @@ Order \(\frac{3}{5}\), 0.58, \(\frac{7}{12}\) and 0.62. Dividing gives \(\frac{3
 Check the close pair exactly. The difference is \(\frac{7}{12} - \frac{58}{100} = \frac{700}{1200} - \frac{696}{1200} = \frac{4}{1200}\), which is positive, so \(\frac{7}{12}\) is indeed above 0.58. The value 0.62 exceeds 0.6 by 0.02, so its place at the top is secure. A repeating decimal such as 0.5833 is finite in print but not in value, so rounding must not reverse a close comparison.
 
 One form for every entry is the whole method and an exact check protects the close pairs.
+
+### Common mistake
+
+Rounding too early can manufacture a tie. To two places \(\frac{7}{12}\) prints as \(0.58\), but
+it is larger than \(0.58\) by \(\frac{7}{12} - \frac{58}{100} = \frac{1}{300}\). Keep an extra
+place for a close pair, or compare the pair exactly as fractions, before fixing the order.

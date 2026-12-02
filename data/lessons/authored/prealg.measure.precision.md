@@ -1,3 +1,5 @@
+Precision describes how fine the measurement scale is, while accuracy describes closeness to the true value. A result cannot be more precise than its least precise input, which is why answers are rounded to the coarsest measurement used.
+
 # Precision and significant digits
 
 ## Significant digits
@@ -17,3 +19,21 @@ Write trailing zeros when they are significant. A measurement of 2.0 has two sig
 Measurements can be compared by subtracting them after they are expressed in the same unit. The result should be reported with a precision that matches the least precise input.
 
 Do not add digits that the measurement does not support. A difference cannot be more precise than the measurements used to compute it.
+
+## Worked example
+
+Add 12.3 cm and 4.56 cm, reporting to the appropriate precision.
+
+**Step 1.** The first measurement is precise to a tenth of a centimetre.
+
+**Step 2.** The second is precise to a hundredth, but the sum cannot be finer than the tenth.
+
+**Step 3.** The unrounded sum is 16.86, reported as 16.9.
+
+**Answer.** 16.9 cm.
+
+**Check.** Reporting 16.86 claims a hundredth-of-a-centimetre precision the first measurement does not support.
+
+### Common mistake
+
+More decimal places do not mean more precision. A calculator showing 16.86 cm for inputs measured to the nearest tenth produces a false precision, and quoting all digits misleads about the measurement's quality. Report to the coarsest place among the inputs.

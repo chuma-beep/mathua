@@ -25,3 +25,25 @@ Applications is one part of the larger picture. Read the statements below, draw 
 - Identify the objects and labels used in applications.
 - Apply the relationship to a numerical or coordinate example.
 - Check the answer against the geometry and the other sections.
+
+## Theorem (Converse of the Pythagorean theorem)
+
+If a² + b² = c² for the side lengths of a triangle, the angle opposite c is a right angle.
+
+## Derivation
+
+Construct a right triangle with legs a and b; its hypotenuse is c by the theorem. The given triangle has the same three side lengths, so by side-side-side it is congruent to the constructed one, and its angle opposite c is right. The classification into acute, right and obtuse follows by comparing c² with a² + b².
+
+## Worked example
+
+Is a triangle with sides 8, 15 and 17 right-angled?
+
+**Step 1.** Compare 17² = 289 with 8² + 15² = 64 + 225 = 289.
+
+**Step 2.** They are equal.
+
+**Step 3.** So the angle opposite 17 is right.
+
+**Answer.** Yes, right-angled.
+
+**Check.** 8-15-17 is a Pythagorean triple, and 17 is the longest side, hence the hypotenuse.

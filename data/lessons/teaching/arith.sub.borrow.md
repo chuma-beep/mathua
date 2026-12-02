@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Subtraction with borrowing regroups one ten as ten ones so a column can be subtracted, mirroring the carrying used in addition. The method is the same exchange seen from the other direction. This section builds it from blocks and then writes it in columns.
+
 ## 1.3 Subtract Whole Numbers
 
 ### Learning Objectives
@@ -623,3 +625,7 @@ A television set is on sale for $\text{\$499}.$ Its regular price is $\text{\$64
 ### Try It 1.76
 
 A patio set is on sale for $\text{\$149}.$ Its regular price is $\text{\$285}.$ What is the difference between the regular price and the sale price?
+
+### Common mistake: subtracting the smaller digit from the larger in every column
+
+When the top digit is smaller, the column must borrow from the left rather than reverse the subtraction. Doing four minus seven as seven minus four gives a digit that is wrong by a fixed amount in every affected column. Regroup first, then subtract in the written order.

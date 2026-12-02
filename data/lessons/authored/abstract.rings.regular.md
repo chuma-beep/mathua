@@ -19,3 +19,29 @@ To check your understanding, find the dimension, minimise the generating set and
 Regularity compares two dimensions that coincide only at smooth points.
 
 Each section above supplies the reasoning for one practice family, so work a numeric instance of each before moving on. Write the first step of every instance down before you compute the final value, because the grader checks the number but the method is what the next concept assumes. If an instance refuses to settle, redraw it with smaller numbers and check the sign of every term; the arithmetic in these families is exact, so a mismatch means a sign or an order of operations, not an approximation.
+
+## Theorem (Regular local rings are domains)
+
+A Noetherian local ring $(R, \mathfrak{m})$ is regular if $\dim R = \dim_{\kappa} \mathfrak{m}/\mathfrak{m}^2$, where $\kappa = R/\mathfrak{m}$. Every regular local ring is an integral domain, and its completion is a power series ring over $\kappa$.
+
+## Proof
+
+The inequality $\dim R \le \dim_\kappa \mathfrak{m}/\mathfrak{m}^2$ is the fundamental bound from Krull's height theorem. Equality means a minimal generating set of $\mathfrak{m}$ has as many elements as the dimension, giving a system of parameters that generates; the associated graded ring is then a polynomial ring, which is a domain, and this forces the ring itself to be a domain because the associated graded of a local ring detects zero divisors. The completion statement follows by choosing the parameters as a regular sequence and identifying the limit with $\kappa[[x_1,\ldots,x_d]]$.
+
+## Worked example
+
+Check that $k[x,y]_{(x,y)}$ is regular.
+
+**Step 1.** The maximal ideal is $(x,y)$ and $\mathfrak{m}/\mathfrak{m}^2$ has basis the images of $x$ and $y$, so its dimension is $2$.
+
+**Step 2.** The Krull dimension is $2$.
+
+**Step 3.** The two agree.
+
+**Answer.** The local ring is regular of dimension $2$, and its completion is $k[[x,y]]$.
+
+**Check.** The ring is a localisation of a polynomial ring, hence a domain, as regularity predicts, and the parameters $x, y$ form a regular sequence.
+
+### Counterexample
+
+Regularity is strictly stronger than being a domain, so the converse fails. The ring $k[x,y]/(y^2 - x^3)$ is a domain, but at the maximal ideal $(x,y)$ the quotient $\mathfrak{m}/\mathfrak{m}^2$ has dimension $2$ while the ring has dimension $1$, so it is not regular. The curve has a cusp at the origin, and the singularity is detected by the excess dimension.

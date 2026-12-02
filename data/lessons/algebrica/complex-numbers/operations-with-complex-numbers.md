@@ -199,3 +199,21 @@ z_1 \cdot z_2 = r_1 r_2 \bigl(\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \thet
 \]
 
 Multiplication therefore scales the moduli and adds the arguments, while division divides the moduli and subtracts the arguments. This geometric structure is entirely hidden in the algebraic form \( a + bi \), and becomes visible only in the trigonometric and exponential representations of complex numbers.
+
+## Worked example
+
+Compute $(7 - 3i) - (2 + 5i) + (-1 + i)$.
+
+**Step 1.** Subtract componentwise: $(7 - 2) + (-3 - 5)i = 5 - 8i$.
+
+**Step 2.** Add the third term: $(5 - 1) + (-8 + 1)i = 4 - 7i$.
+
+**Step 3.** Nothing needs reducing, since the result is already in $a + bi$ form.
+
+**Answer.** $4 - 7i$.
+
+**Check.** Compute the real parts separately: $7 - 2 - 1 = 4$; imaginary parts: $-3 - 5 + 1 = -7$. Both agree.
+
+## Derivation
+
+Addition is defined by $(a + bi) + (c + di) = (a + c) + (b + d)i$. Since $1$ and $i$ are fixed, every coefficient comparison is a computation in $\mathbb{R}$, so the operation is commutative, associative, has identity $0 + 0i$, and every $z$ has an inverse $-z$. Identifying $a + bi$ with the pair $(a, b)$ makes addition exactly vector addition in $\mathbb{R}^2$, which is the geometric reading: complex addition is translation.

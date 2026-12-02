@@ -15,3 +15,10 @@ Compare \(\frac{3}{8}\) with \(\frac{7}{20}\). The first is \(3 \times 12.5 = 37
 Convert 37.5 percent back: \(\frac{37.5}{100} = \frac{375}{1000} = \frac{3}{8}\), which returns the original fraction. For 35 percent, \(\frac{35}{100} = \frac{7}{20}\). A percent that does not reduce to the starting fraction signals an arithmetic slip and a value above 100 percent signals a fraction above 1. A percent above 100 corresponds to an improper fraction and a percent below 1 to a fraction below one hundredth.
 
 The benchmarks are worth memorising because they convert a comparison into one subtraction.
+
+### Common mistake
+
+Scaling a fraction to a percent scales the numerator, not the denominator.
+\(\frac{1}{8} = 12.5\) percent, so \(\frac{3}{8} = 37.5\) percent. Multiplying the denominator
+by \(8\) and reporting \(3\) percent, or multiplying the numerator by \(8\) and reporting
+\(24\) percent, both lose the denominator of \(100\).

@@ -25,3 +25,21 @@ A line of slope 1 has the form \(f(x) = x + c\). Its inverse is \(f^{-1}(x) = x 
 If the line passes through \((a, b)\), then \(b = a + c\), so \(c = b - a\). The inverse is \(f^{-1}(x) = x - (b - a)\), and its y-intercept is \(a - b\).
 
 The reflection picture confirms the result. The original line crosses the y-axis at \(b\), and the reflected line crosses the y-axis at the reflected intercept. For a line of slope 1 the two intercepts are opposites once the shift is taken into account.
+
+## Theorem (inverse graphs are reflections)
+
+If $f$ is one-to-one then $(a,b)$ on the graph of $f$ corresponds to $(b,a)$ on the graph of $f^{-1}$, so the two graphs are mirror images in the line $y=x$.
+
+## Worked example
+
+**Step 1.** Take $f(x)=2x+1$ with points $(0,1)$ and $(2,5)$.
+**Step 2.** Swap coordinates: $(1,0)$ and $(5,2)$.
+**Step 3.** Verify with $f^{-1}(x)=(x-1)/2$.
+
+**Answer.** The inverse graph passes through $(1,0)$ and $(5,2)$.
+
+**Check.** $f^{-1}(5)=2$ and $f(2)=5$, so the swapped points satisfy the definition.
+
+### Common mistake
+
+Drawing the reflection in the $x$-axis, which is the graph of $-f$ instead.

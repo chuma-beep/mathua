@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Subtracting a two-digit number from another uses the same column method as addition, with regrouping when a digit on top is smaller. Lining up the values is what keeps the place values separate. This section moves from the model to the written method.
+
 ## 1.3 Subtract Whole Numbers
 
 ### Learning Objectives
@@ -623,3 +625,7 @@ A television set is on sale for $\text{\$499}.$ Its regular price is $\text{\$64
 ### Try It 1.76
 
 A patio set is on sale for $\text{\$149}.$ Its regular price is $\text{\$285}.$ What is the difference between the regular price and the sale price?
+
+### Common mistake: subtracting the digits without tracking place value
+
+In 63 minus 28 the ones column cannot be done directly, so one ten is regrouped into ten ones and the subtraction becomes 13 minus 8. Subtracting 3 from 8 instead reverses the operation and changes the answer by a fixed amount. Regroup before subtracting.

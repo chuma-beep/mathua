@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Word problems ask the same addition in the language of a situation, and the numbers must be found before the sum can be computed. This section translates phrases into expressions, then solves them, because a learner who can only add symbols stalls at the first sentence.
+
 ## 1.2 Add Whole Numbers
 
 ### Learning Objectives
@@ -780,3 +782,7 @@ Find the perimeter of each figure. All lengths are in inches.
 ### Try It 1.50
 
 Find the perimeter of each figure. All lengths are in inches.
+
+### Common mistake: adding every number in the problem
+
+Words like total, more and altogether suggest addition, but a problem can mention a number that is not an addend, such as a price already paid or a count that is being compared. Decide what is being asked before choosing the operation, and read the whole sentence rather than the key word.

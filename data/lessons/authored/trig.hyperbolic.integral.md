@@ -27,3 +27,29 @@ A scaled argument brings a reciprocal factor. For \(\cosh 3x\) the antiderivativ
 
 Sketch the integrand to check the signs, then differentiate the answer to check the factor in
 front of it.
+
+## Theorem (Integrals of the hyperbolic functions)
+
+$\int\sinh x\,dx = \cosh x + C$, $\int\cosh x\,dx = \sinh x + C$, and $\int\operatorname{sech}^2 x\,dx = \tanh x + C$. Consequently $\int_0^a\cosh x\,dx = \sinh a$.
+
+## Proof
+
+Each is the reverse of a derivative identity. The definite form follows by evaluating the antiderivative at the limits, using $\sinh 0 = 0$. No constant factors appear because the hyperbolic derivatives are self-consistent without the sign changes of the circular case.
+
+## Worked example
+
+Compute $\int_0^2\sinh x\,dx$.
+
+**Step 1.** The antiderivative is $\cosh x$.
+
+**Step 2.** Evaluate: $\cosh 2 - \cosh 0 = 3.7622 - 1 = 2.7622$.
+
+**Step 3.** The integrand is positive on $(0,2)$, so the result is positive.
+
+**Answer.** The integral is $\cosh 2 - 1 \approx 2.762$.
+
+**Check.** $\cosh 2 = (e^2 + e^{-2})/2 \approx 3.7622$, and subtracting $1$ gives $2.7622$, consistent with the numerical area under the curve.
+
+### Counterexample
+
+The circular integral of cosine is sine, but the hyperbolic integral of cosine is sinh with no sign flip, and inserting one corrupts the answer. For the circular case $\int_0^{\pi/2}\cos x\,dx = 1$; the hyperbolic analogue over the same interval is $\sinh(\pi/2) \approx 2.301$, not a value involving a minus. The sign difference is structural, not arithmetic.

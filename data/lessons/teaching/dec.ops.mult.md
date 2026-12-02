@@ -1,5 +1,7 @@
 > Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
 
+Multiplying decimals ignores the points at first: multiply the digits as whole numbers, then place the decimal point so that the answer has as many decimal places as the two factors together. The rule follows from counting powers of ten in the factors.
+
 ## 5.2 Decimal Operations
 
 ### Learning Objectives
@@ -700,3 +702,21 @@ Lydia bought movie tickets for the family. She bought two adult tickets for $\te
 ### Links To Literacy
 
 The *Links to Literacy* activity "Alexander Who Used to be Rich Last Sunday" will provide you with another view of the topics covered in this section.
+
+## Worked example
+
+Multiply 1.2 × 0.35.
+
+**Step 1.** Multiply as whole numbers: 12 × 35 = 420.
+
+**Step 2.** The factors have 1 + 2 = 3 decimal places.
+
+**Step 3.** Place the point three from the right: 0.420.
+
+**Answer.** 1.2 × 0.35 = 0.42.
+
+**Check.** 1.2 × 0.35 should be a bit over a third of 1.2, around 0.42, matching.
+
+### Common mistake
+
+The number of decimal places in the product is the sum of the factors' places, not the larger of the two. Multiplying 1.2 × 0.35 and writing 4.20 gives a value ten times too large. Count the places in both factors and add them.

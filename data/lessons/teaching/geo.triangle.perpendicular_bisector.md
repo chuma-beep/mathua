@@ -25,3 +25,15 @@ The Circumcentre is one part of the larger picture. Read the statements below, d
 - Identify the objects and labels used in the circumcentre.
 - Apply the relationship to a numerical or coordinate example.
 - Check the answer against the geometry and the other sections.
+
+## Theorem (Perpendicular bisector)
+
+The perpendicular bisector of a segment is the locus of points equidistant from its endpoints, and the three perpendicular bisectors of a triangle meet at the circumcenter.
+
+## Derivation
+
+Reflecting the segment across its midpoint maps each endpoint to the other, so any point on the perpendicular bisector is equidistant, and conversely an equidistant point lies on that line. The three bisectors share the circumcenter by that equidistance.
+
+## Worked example
+
+A triangle has vertices (0,0), (6,0) and (0,8). Find the circumcenter. **Step 1.** The hypotenuse joins (6,0) and (0,8). **Step 2.** Its midpoint is (3,4). **Step 3.** For a right triangle this is the circumcenter. **Answer.** (3,4). **Check.** Distances to all vertices are 5, so the perpendicular bisectors meet there.

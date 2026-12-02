@@ -25,3 +25,15 @@ Recovering a Count is one part of the larger picture. Read the statements below,
 - Identify the objects and labels used in recovering a count.
 - Apply the relationship to a numerical or coordinate example.
 - Check the answer against the geometry and the other sections.
+
+## Theorem (Euler's polyhedron formula)
+
+For a convex polyhedron, V − E + F = 2, where V, E and F count vertices, edges and faces.
+
+## Derivation
+
+Build the polyhedron by adding faces one at a time; each addition keeps V − E + F constant, and the first face contributes 1. The final value is 2 for every convex polyhedron, independent of the shape.
+
+## Worked example
+
+Check the formula for a cube. **Step 1.** V = 8, E = 12, F = 6. **Step 2.** 8 − 12 + 6 = 2. **Step 3.** The value matches. **Answer.** 2. **Check.** A tetrahedron gives 4 − 6 + 4 = 2, and an octahedron 6 − 12 + 8 = 2.

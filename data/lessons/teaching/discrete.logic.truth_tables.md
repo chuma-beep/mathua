@@ -256,3 +256,25 @@ $$
 $$
 
 Are these logically equivalent?
+
+## Theorem (truth tables decide tautologies)
+
+A propositional formula is a tautology exactly when its truth table has value 1 in every row; with $n$ variables the table has $2^n$ rows.
+
+## Proof
+
+The truth table lists every assignment of the $n$ variables exactly once, because each variable is independently true or false, giving $2^n$ rows. The semantics of the connectives fixes the formula's value on each row, so the formula takes value 1 everywhere exactly when it is true under every assignment, which is the definition of a tautology.
+
+## Worked example
+
+**Step 1.** Build the table for $(p\vee q)\to(p\wedge q)$.
+
+**Step 2.** Rows $(1,1)$ gives $1\to1=1$; $(1,0)$ gives $1\to0=0$; $(0,1)$ gives $1\to0=0$; $(0,0)$ gives $0\to0=1$.
+
+**Answer.** The formula is true exactly when $p$ and $q$ agree, so it is equivalent to $p\leftrightarrow q$ and is not a tautology.
+
+**Check.** Two of the four rows are true, matching the two assignments where $p=q$.
+
+### Common mistake
+
+Stopping the table at the rows where the hypothesis is true, which cannot detect a tautology.

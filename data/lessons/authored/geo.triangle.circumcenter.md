@@ -19,3 +19,24 @@ The circumradius can be found from the distance between the circumcenter and any
 Check that the radius reaches all three vertices. A radius that reaches only two vertices means the center is not the circumcenter.
 
 A final check is to restate the answer in the units and context of the original question. If the result is plausible and the units match, the calculation is ready.
+
+## Worked example
+
+Find the circumcenter of the right triangle with vertices (0,0), (6,0) and (0,8).
+
+**Step 1.** For a right triangle the circumcenter is the midpoint of the hypotenuse.
+
+**Step 2.** The hypotenuse joins (6,0) and (0,8), with midpoint (3,4).
+
+**Step 3.** The circumradius is half the hypotenuse, 5.
+
+**Answer.** Circumcenter (3,4), radius 5.
+
+**Check.** Distances to all three vertices are 5, so the circle passes through each.
+## Theorem (Circumcentre)
+
+The perpendicular bisectors of the sides of a triangle are concurrent at the circumcentre, equidistant from all three vertices, and the distance is the circumradius R = abc/(4K) for side lengths a, b, c and area K.
+
+## Derivation
+
+A point on the perpendicular bisector of a side is equidistant from its endpoints, so a point on two bisectors is equidistant from all three vertices; that point lies on the third bisector by the same equidistance. The radius formula follows from the law of sines, since a/sin A = 2R and K = ½bc sin A.

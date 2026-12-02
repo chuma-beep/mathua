@@ -25,3 +25,27 @@ When the second derivative is given, integrate once to obtain the first derivati
 Two initial conditions are therefore needed, typically the value of the function and the value of its derivative at the same input. Use the derivative condition first.
 
 This pattern is the simplest differential equation. The same idea extends to higher derivatives, where one condition is needed for each integration.
+
+## Theorem (Recovering a function from its rate)
+
+If \(y'=f\) on an interval and \(y(x_0)=y_0\), then
+\[
+y(x)=y_0+\int_{x_0}^{x} f(t)\,dt.
+\]
+This is the unique solution with that initial value.
+
+## Proof
+
+The displayed function has derivative \(f\) by the fundamental theorem, and it equals \(y_0\) at \(x=x_0\). If \(y_1\) and \(y_2\) are two solutions, then \((y_1-y_2)'=0\), so by the mean value theorem \(y_1-y_2\) is constant; the shared initial value makes the constant zero.
+
+## Worked example
+
+Solve \(y'=3x^2\) with \(y(1)=4\). Every antiderivative is \(x^3+C\). The condition gives \(1+C=4\), so \(C=3\) and \(y=x^3+3\).
+
+**Answer.** \(y=x^3+3\).
+
+**Check.** Differentiating gives \(3x^2\), and \(y(1)=1+3=4\).
+
+### Common mistake
+
+The constant \(C\) is not free once an initial value is given. A common error is to write \(y=x^3+C\) and then substitute \(x=1\) into \(x^3\) alone, obtaining \(C=4\) instead of \(C=3\).
