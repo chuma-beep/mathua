@@ -51,6 +51,7 @@ DOCS = [
     "docs/content-expansion.md",
     "docs/diagram-style.md",
     "docs/efficacy.md",
+    "docs/engineering-log-2026-12.md",
     "docs/figure-reclaim.md",
     "docs/glossary-provenance.md",
     "docs/lesson-media.md",
@@ -313,6 +314,37 @@ def check_corpus_figures(rep: Report) -> None:
                 if n != facts[key] and not historical.search(sent[m.end():m.end() + 40]):
                     rep.error(f"{doc}:{line_no}", "corpus-count",
                               f'"{m.group(0)}" but the corpus has {facts[key]} {key}')
+
+
+def check_domain_count(rep: Report) -> None:
+    """A quoted domain count must match the domain files the graph is built from.
+
+    `DOMAIN_ORDER` in the web app is derived from these files, so the file count is the owner.
+    """
+    n = len([f for f in (ROOT / "data/concepts").glob("*.json")
+             if f.name != "enrichment.json"])
+    # "N domains" needs corpus scope, because a doc may legitimately say a course covers one
+    # domain. "N domain cards" always describes the overview, so it is always a count of all.
+    bare = re.compile(r"([0-9][0-9,]*)\s+domains?\b", re.I)
+    cards = re.compile(r"([0-9][0-9,]*)\s+domain cards?\b", re.I)
+    scope = re.compile(r"\b(?:across|corpus|whole|all|total|graph|catalogue|catalog)\b", re.I)
+    # A doc may quote the domain count the corpus had when it measured something, the same
+    # allowance check_corpus_figures makes for concept counts.
+    historical = re.compile(r"\bthen held\b|\bat the time\b", re.I)
+    for doc in DOCS:
+        p = ROOT / doc
+        if not p.is_file():
+            continue
+        for line_no, sent in prose_sentences(read(doc)):
+            found = [(m.group(1), m.group(0), m) for m in cards.finditer(sent)]
+            if scope.search(sent):
+                found += [(m.group(1), m.group(0), m) for m in bare.finditer(sent)]
+            for raw, quote, m in found:
+                if historical.search(sent[m.end():m.end() + 60]):
+                    continue
+                if int(raw.replace(",", "")) != n:
+                    rep.error(f"{doc}:{line_no}", "domain-count",
+                              f'"{quote}" but the corpus has {n} domains')
 
 
 def check_generator_registries(rep: Report) -> None:
@@ -1310,6 +1342,7 @@ def main() -> int:
     check_xp_gate(rep)
     check_kp_rule(rep)
     check_corpus_figures(rep)
+    check_domain_count(rep)
     check_generator_registries(rep)
     check_course_reach(rep)
     check_media_candidates(rep)
@@ -1340,7 +1373,7 @@ def main() -> int:
               file=sys.stderr)
         return 1
     print("OK: docs agree with the code and the corpus "
-          "(XP gate, KP rule, corpus counts, course reach, media candidates, figure "
+          "(XP gate, KP rule, corpus counts, domain counts, course reach, media candidates, figure "
           "dispositions, thin lessons, target table, "
           "ADR refs, links, spelling, tables, "
           "roles, daily goal, removed XP terms, grading timeout, diagnostic bounds, "

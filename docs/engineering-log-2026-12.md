@@ -10,7 +10,7 @@ The session covered four workstreams.
 
 1. Closed the academic depth campaign.
 2. Restored the missing lesson figures and reviewed every new drawing.
-3. Fixed two documentation defects and canonicalised lesson image paths.
+3. Fixed two documentation defects and canonicalized lesson image paths.
 4. Fixed the diagnostic step-down, the concept graph's unreadable All view and the
    recommendation path that depends on both.
 
@@ -49,7 +49,7 @@ write, not by the writer's own success message.
 
 ### Result
 
-The campaign closed on 2026-12-02: **3030 concepts across 26 domains and 9090 knowledge
+The campaign closed on 2026-12-02: **3030 concepts across 25 domains and 9090 knowledge
 points score `strong`**, with no concept left on the rubric. Verification:
 
 - `python3 scripts/audit_depth.py --quiet` regenerated the baseline.
@@ -85,11 +85,11 @@ These are recorded in `docs/audit/depth-campaign-progress.md` and remain true:
 - A rich shared file can hide a sparse topic. The band verdict is per concept, but the file
   may serve a narrower idea than some of its ids.
 - Five statistics concepts (`stat.prob.basic`, `stat.prob.complement`, `stat.prob.compound`,
-  `stat.prob.counting`, `stat.prob.sample_space`) map to five byte-identical copies of
-  OpenStax Prealgebra 5.5, which covers mean, median, mode and a basic probability definition
-  but not sample spaces, complements, compound events or counting rules. Concept-specific
-  sections now carry the missing content, but the duplicate source mapping is still in
-  `data/lessons/lessons.json`.
+  `stat.prob.counting`, `stat.prob.sample_space`) map to five copies of OpenStax Prealgebra
+  5.5 that share their first 388 lines. That section covers mean, median, mode and a basic
+  probability definition but not sample spaces, complements, compound events or counting
+  rules. Concept-specific sections now carry the missing content, but the duplicate source
+  mapping is still in `data/lessons/lessons.json`.
 - In calculus II, several concept ids share one source file, so presence is measured
   file-wide. Each concept gained a worked example and a derivation on its topic, but the
   section count is not one per concept id.
@@ -122,7 +122,7 @@ a real object, which is why the rainbow and the water wheel are images.
 
 ### Review process
 
-Every asset was rendered at 2x with `rsvg-convert` and assembled into twelve labelled contact
+Every asset was rendered at 2x with `rsvg-convert` and assembled into twelve labeled contact
 sheets, grouped by lesson and captioned with the filename. The sheets were reviewed one by
 one, because a label collision or a clipped edge is invisible in the source coordinates and
 obvious in a render.
@@ -138,22 +138,25 @@ Twenty-two SVGs changed. The defect classes were consistent:
 - Flow return labels sitting on the return arc.
 - Brick labels overflowing their bricks.
 - Distributive products crossing internal grid lines, moved into the panel captions.
-- A ray labelled at its arrowhead, corrected by putting the point on the shaft.
+- A ray labeled at its arrowhead, corrected by putting the point on the shaft.
 - Zero labels touching the horizontal axis.
-- Period-change panels with no equations, now labelled `y = sin x`, `y = sin 2x` and
+- Period-change panels with no equations, now labeled `y = sin x`, `y = sin 2x` and
   `y = sin(x/2)`.
 - Reference angles too small to read, rebuilt as a 2x2 grid at a legible font.
-- The Ferris wheel drawn with the centre at 7 ft when the lesson says 4 ft. It was redrawn at
-  25 px/ft with the centre 4 ft off the ground, radius 3 ft and P at the lowest point.
+- The Ferris wheel drawn with the center at 7 ft when the lesson says 4 ft. It was redrawn at
+  25 px/ft with the center 4 ft off the ground, radius 3 ft and P at the lowest point.
 
-Three suspected errors were checked and found correct, so no change was made: the negative
-amplitude graph is `-4 sin x`, the -135 degree arc sweeps clockwise below the axis, and the
-140/-220 coterminal pair is drawn correctly.
+Three suspected errors were checked and found correct, so no change was made:
 
-Three style choices were accepted rather than changed: period ticks read `0.5π` and `1.5π`
-instead of `π/2` and `3π/2`, stacked period panels carry no per-panel equations because the
-lesson prose gives the order, and exercise graphs carry no equation because the exercise asks
-the reader to find it.
+- The negative amplitude graph is `-4 sin x`.
+- The -135 degree arc sweeps clockwise below the axis.
+- The 140/-220 coterminal pair is drawn correctly.
+
+Three style choices were accepted rather than changed:
+
+- Period ticks read `0.5π` and `1.5π` instead of `π/2` and `3π/2`.
+- Stacked period panels carry no per-panel equations because the lesson prose gives the order.
+- Exercise graphs carry no equation because the exercise asks the reader to find it.
 
 ### Audit state
 
@@ -217,14 +220,14 @@ broken references in 36 Algebrica lesson files. They used relative paths such as
 `svg/complex-plane.svg` or a bare `quadratic-equations.svg`, which resolve under the app root
 and 404.
 
-The renderer already normalises relative images through `resolveLessonImageUrl`, so the
+The renderer already normalizes relative images through `resolveLessonImageUrl`, so the
 in-app view was mostly unaffected, but the markdown was wrong for every other consumer. All 47
 were rewritten to `/diagrams/algebrica/<basename>`. The assets were not moved or renamed.
 After the rewrite, all 489 unique lesson image URLs return 200.
 
 One docs image was a real 404: `docs/efficacy.md` embeds
 `../figures/output/efficacy-overview.svg`, which resolved to `/docs/figures/`. `DocsMarkdown`
-now normalises `../figures/output/` to `/figures/`, and the figure loads from
+now normalizes `../figures/output/` to `/figures/`, and the figure loads from
 `/figures/efficacy-overview.svg`.
 
 ### Commit
@@ -243,7 +246,7 @@ step down to easier material, so the run never found the learner's true level. A
 trace reproduced it: continuity, complex-fraction limits, revenue optimization, total
 distance, sliding ladder, Stolz-Cesaro, inverse-function continuity, cylinder optimization,
 shadow length, periodic integrals, absolute-value derivatives, floor integrals. Every concept
-was visited once, none twice, and the run never descended.
+was visited once and none twice. The run never descended.
 
 ### Root cause
 
@@ -296,7 +299,7 @@ Alternatives rejected:
 After restarting the API, a twelve-admit Calculus I run descended continuity → continuity
 types → concept of a limit → functions: domain and range → slope-intercept form → plotting
 points → negative numbers. Once the root cluster was settled, selection moved to another
-branch, which is the intended behaviour.
+branch, which is the intended behavior.
 
 ### Commit
 
@@ -326,7 +329,7 @@ tall narrow strip, and fitView shrank it further.
 Four changes, in order of the learner's path:
 
 1. **All becomes a domain overview.** With no domain, goal or focus, the page renders a grid
-   of 26 domain cards with concept counts and, when signed in, learned counts. Clicking a card
+   of 25 domain cards with concept counts and, when signed in, learned counts. Clicking a card
    applies that domain filter. This is the legible answer to "show me everything": one card
    per subject, not 3030 labels.
 2. **A subset is laid out as a subset.** A domain, concept focus or goal path re-runs dagre
@@ -340,7 +343,7 @@ Four changes, in order of the learner's path:
 
 ### Why not clustering inside the canvas
 
-Compound nodes would keep the All view as a graph, but a 26-cluster graph on a 12,270px canvas
+Compound nodes would keep the All view as a graph, but a 25-cluster graph on a 12,270px canvas
 still needs a fit-to-view decision, and the clusters would overlap edges that cross domains.
 The card grid gives every domain a readable name, a count and a target size, and it costs one
 click to open the map. The flow remains the right view for a domain, a goal path or a focus,
@@ -348,11 +351,11 @@ where the node count is bounded by the mounted set.
 
 ### Verification
 
-- `/graph` shows 26 domain cards and 0 flow nodes. Clicking Calculus I opens
+- `/graph` shows 25 domain cards and 0 flow nodes. Clicking Calculus I opens
   `?domain=calc1` with 276 mounted nodes.
 - At 1440px the viewport transform is `scale(0.55)`, and 65 nodes are rendered in the DOM at
   once because React Flow virtualises the rest. Labels such as "Cauchy's convergen…" and
-  "The mean value th…" are legible; the map opens centred and clips at the edges because the
+  "The mean value th…" are legible; the map opens centered and clips at the edges because the
   graph cannot fit at 0.55, which is the intended trade.
 - `npx tsc --noEmit` passes.
 
@@ -371,7 +374,8 @@ than inspected.
 ### Test
 
 A guest Arithmetic diagnostic was run to completion with every question admitted: 45
-questions, 0 correct.
+questions, 0 correct. This was a manual observation in a running app, so it can be repeated
+by hand but not from a test in the repository.
 
 ### Result
 
@@ -393,7 +397,7 @@ concepts, which is the most likely reason the recommendation looked wrong.
 
 A guest diagnostic is saved to the browser, but the graph only fetches `getProgress` and
 `getScores` when the learner is signed in. A guest therefore sees the domain overview without
-any diagnostic colouring. This is not fixed. It needs a decision: either show browser-local
+any diagnostic coloring. This is not fixed. It needs a decision: either show browser-local
 progress in the guest graph, or state plainly on the results screen that the graph needs an
 account.
 
@@ -409,22 +413,74 @@ account.
 | `go test ./internal/diagnostic -count=1` | pass, 0.509s |
 | `npx tsc --noEmit` (web/next-app) | pass |
 | `git diff --check` | pass |
-| `/graph` overview | 26 cards, 0 flow nodes |
+| `/graph` overview | 25 cards, 0 flow nodes |
 | `/graph?domain=calc1` | 276 mounted, 65 rendered, scale 0.55 |
-| Guest diagnostic, 45 admits | results and next step rendered |
+| Guest diagnostic, 45 admits | manual run, results and next step rendered |
 
 ---
 
 ## 8. Open items
 
+### Product and content
+
 - The guest graph does not show a guest diagnostic's progress. Section 6 records the gap.
-- Five statistics probability concepts still share byte-identical OpenStax sources, even
-  though their lesson sections now carry concept-specific content.
+- Five statistics probability concepts still share the first 388 lines of one OpenStax
+  source, even though their lesson sections now carry concept-specific content.
 - The Plus platform is built and dark. Its launch checklist still needs production restore
   proof, staging deploy and rollback proof, a production migration dry run, live Paddle
   credentials with merchant approval and payout confirmation, legal, tax and refund approval,
   and a manual screen-reader and WCAG review. The Google OAuth client is not registered.
 - Nothing has been pushed. The branch is local.
+
+### Security and correctness findings
+
+A read-only audit followed this log and found defects in code the sessions above touched.
+They are listed here so the record is complete. Section 10 records where the log above is
+wrong about them.
+
+Critical:
+
+- `ValidateToken` does not check the token audience, so a notification unsubscribe link,
+  signed with the same secret for 30 days, works as a session token.
+
+High, authentication and authorization:
+
+- OAuth login auto-links an identity to an existing account on an unverified email claim.
+  Google, Microsoft and Facebook all set `EmailVerified` without reading `email_verified`,
+  `xms_edov` or `verified`.
+- `handleOAuthLogin` stores an unvalidated `?return=` and `handleOAuthCallback` redirects to
+  it before checking `state`. `frontendRedirect` accepts a protocol-relative `//host` path.
+- The session JWT is handed to the browser in `/login?token=`, and `/login` establishes any
+  token it finds in the query string. There is no token revocation on password change.
+- Web Push delivery accepts any `https://` subscription URL and uses `http.DefaultClient`,
+  so a subscription can point at an internal address.
+- Accepting an admin invitation does not require a verified email.
+
+High, billing:
+
+- Guest accounts can complete checkout and then fail every Plus request.
+- The billing webhook reads, decides and writes outside one locked transaction, and the
+  subscription table has no unique `(provider, provider_customer_id)`.
+- Six Paddle event-mapping bugs: an adjustment's status is ignored, `chargeback_reverse` is
+  read as a chargeback, a scheduled cancellation is recorded as a renewal, grace is reset
+  indefinitely, `subscription.created` forces non-active states active, and a paid invoice
+  copies the previous period end. The webhook also never validates the price id.
+- `aiQuotaKey` keys guest tokens per subject, so minting guests bypasses the per-user AI
+  quota and drains the global daily cap.
+
+High, diagnostic and graph:
+
+- An admission settles `doneSet` but leaves confidence at 0.5, so the supplemental probe can
+  re-ask it and the report files it under insufficient evidence.
+- `ApplyGoalResults` marks failed and admitted concepts placement-seeded, which unlocks their
+  successors.
+- Setting a goal mounts all 3030 nodes, and `/graph?concept=` is swallowed by the domain
+  overview.
+
+Medium: CSP is report-only on Cloudflare and absent in single-binary mode, the Worker is
+reachable on `workers.dev`, several sensitive routes have no rate limit, SQLite lock upgrades
+can fail immediately, the container runs as root, CI uses mutable action tags, and OneDrive
+paths are not validated.
 
 ---
 
@@ -438,3 +494,40 @@ account.
 
 The depth campaign's lesson changes and the figure additions landed in earlier local commits
 on the same branch. They were not amended or rebased during this session.
+
+---
+
+## 10. Post-audit corrections
+
+The audit was read against the code, not against this document. Three statements in the
+sections above describe an intended state rather than the state that shipped. The code has not
+changed yet; the entries stay here until the fixes land.
+
+### Section 4: an admission settles the concept but not its confidence
+
+`recordTimed` sets `doneSet[conceptID] = true` on an admission, which is what steps the run
+down. It leaves `confidence[conceptID]` at 0.5. `supplementalDiagnostic` deletes the done flag
+when confidence is below 0.7 to fill a short run, so an admitted concept can be asked again,
+and `DiagnosticReport` puts a one-probe admission in `InsufficientEvidenceByDomain` rather than
+`GapsByDomain`. The fix is to record an admission as high-confidence evidence of a gap or to
+track admissions separately.
+
+### Section 5: the 0.55 floor is not on every fit command
+
+`FIT_VIEW_OPTIONS` with `minZoom: 0.55` is passed to `<ReactFlow>` and to the `0` keyboard
+shortcut. The on-screen `<Controls>` component is rendered without `fitViewOptions`, so its Fit
+button still fits the whole mounted set and can return to roughly 0.15.
+
+### Section 3: the scroll-spy still highlights the last heading on a short page
+
+`useActiveHeading` treats `atBottom` as true when the document is shorter than the viewport,
+which holds at `scrollY === 0` on such a page, so the last section is highlighted on mount. The
+rule should require `scrollY > 0`.
+
+### Numbers corrected in this revision
+
+- The domain count is 25, not 26. `DOMAIN_ORDER` lists 25 and the concept data has 25 domain
+  files, so `/graph` renders 25 cards.
+- The five `stat.prob.*` lessons share a 388-line prefix, not a byte-identical body. They
+  diverge after the OpenStax 5.5 mean, median and mode material.
+- The guest diagnostic in section 6 was a manual run in a running app, not a repository test.
