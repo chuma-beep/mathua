@@ -56,7 +56,7 @@ function extractText(children: React.ReactNode): string {
 }
 
 export default function DocsMarkdown({ body, className = '' }: { body: string; className?: string }) {
-  const { theme, mounted } = useTheme()
+  const { theme } = useTheme()
   const variant = theme === 'dark' ? 'dark' : 'light'
 
   return (

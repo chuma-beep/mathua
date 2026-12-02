@@ -33,7 +33,12 @@ export function useActiveHeading(ids: string[]): string {
       }
       // A short final section can sit below the offset even when the page is scrolled to the
       // end; the reader is looking at it, so highlight it.
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      // Only once the page has actually moved. At scrollY 0 a document shorter
+      // than the viewport satisfies the height test, which highlighted the last
+      // heading on mount.
+      const atBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
       if (atBottom) current = list[list.length - 1]
       setActive(current)
     }

@@ -399,7 +399,7 @@
   "notes": [
     "Verdicts are structural. They record which named instructional parts exist.",
     "No verdict claims a theorem is true or a proof is valid.",
-    "Word count is descriptive only and never enters a verdict.",
+    "Word count is descriptive only and never enters a verdict, except the foundations introduction length.",
     "A human review entry overrides an automated verdict when one is recorded."
   ],
   "practice_unmapped_domains": [

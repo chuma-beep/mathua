@@ -570,6 +570,13 @@ func (s *Server) handleAdminInvitationAccept(w http.ResponseWriter, r *http.Requ
 			writeError(w, "account not found", 403)
 			return
 		}
+		if !st.EmailVerified {
+			// A profile email can be set without proof. Without this check an
+			// intercepted invitation could be claimed by registering its address
+			// and never verifying it.
+			writeError(w, "verify the invited email address first", 403)
+			return
+		}
 		if !strings.EqualFold(strings.TrimSpace(st.Email), inv.Email) {
 			writeError(w, "this invitation was issued to a different address", 403)
 			return

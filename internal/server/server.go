@@ -2022,6 +2022,32 @@ func (s *Server) handleGoalPlan(w http.ResponseWriter, r *http.Request) {
 		readiness = float64(correct) / float64(total)
 	}
 
+	// The same concept can be probed more than once, and the results view takes
+	// weak_areas[domain][0] as the next step. Deduplicate and order by the DAG so
+	// that entry is the earliest gap, not whichever probe happened first.
+	rank := make(map[string]int)
+	for i, c := range s.eng.GetDAG().Order() {
+		rank[c.ID] = i
+	}
+	for domain, items := range weakByDomain {
+		seen := make(map[string]bool, len(items))
+		kept := items[:0]
+		for _, item := range items {
+			id, _ := item["id"].(string)
+			if id == "" || seen[id] {
+				continue
+			}
+			seen[id] = true
+			kept = append(kept, item)
+		}
+		sort.SliceStable(kept, func(i, j int) bool {
+			a, _ := kept[i]["id"].(string)
+			b, _ := kept[j]["id"].(string)
+			return rank[a] < rank[b]
+		})
+		weakByDomain[domain] = kept
+	}
+
 	writeJSON(w, map[string]interface{}{
 		"readiness":               readiness,
 		"total_tested":            total,

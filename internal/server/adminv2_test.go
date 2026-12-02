@@ -278,12 +278,25 @@ func createInvite(t *testing.T, e *adminEnv, email, role, token string) (int, st
 	return rec.Code, out.Token, out.ID
 }
 
+// verifyInvitedEmail gives the accepting learner the invited address and marks
+// it verified. An invitation is only claimable by a proven mailbox.
+func verifyInvitedEmail(t *testing.T, e *adminEnv, email string) {
+	t.Helper()
+	if err := e.store.SetEmail(e.studentID, email); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.store.SetEmailVerified(e.studentID, true); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestInvitationCreateAndAcceptGrantsRole(t *testing.T) {
 	e := newAdminEnv(t)
 	code, raw, _ := createInvite(t, e, "ada@example.com", "moderator", e.adminTok)
 	if code != 200 || raw == "" {
 		t.Fatalf("create invitation: %d token=%q", code, raw)
 	}
+	verifyInvitedEmail(t, e, "ada@example.com")
 	// The invited learner accepts with their own token.
 	rec := e.do(t, "POST", "/api/admin/invitations/accept", e.studentTok, `{"token":"`+raw+`"}`)
 	if rec.Code != 200 {
@@ -298,9 +311,23 @@ func TestInvitationCreateAndAcceptGrantsRole(t *testing.T) {
 	}
 }
 
+func TestInvitationRequiresVerifiedEmail(t *testing.T) {
+	e := newAdminEnv(t)
+	_, raw, _ := createInvite(t, e, "ada@example.com", "moderator", e.adminTok)
+	if err := e.store.SetEmail(e.studentID, "ada@example.com"); err != nil {
+		t.Fatal(err)
+	}
+	// The address matches but has never been proven.
+	rec := e.do(t, "POST", "/api/admin/invitations/accept", e.studentTok, `{"token":"`+raw+`"}`)
+	if rec.Code != 403 {
+		t.Fatalf("unverified email: got %d (%s), want 403", rec.Code, rec.Body.String())
+	}
+}
+
 func TestInvitationCannotBeReused(t *testing.T) {
 	e := newAdminEnv(t)
 	_, raw, _ := createInvite(t, e, "ada@example.com", "moderator", e.adminTok)
+	verifyInvitedEmail(t, e, "ada@example.com")
 	if rec := e.do(t, "POST", "/api/admin/invitations/accept", e.studentTok, `{"token":"`+raw+`"}`); rec.Code != 200 {
 		t.Fatalf("first accept: %d", rec.Code)
 	}

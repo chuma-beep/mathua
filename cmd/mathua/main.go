@@ -969,12 +969,23 @@ func main() {
 
 // nextStaticFS wraps http.FileServer to support Next.js static exports
 // where routes like /session map to session.html files.
+// contentSecurityPolicy is the same policy Cloudflare sends in _headers. It is
+// report-only for now: the export still contains inline bootstrap script, so an
+// enforcing header would break the app before the report window has shown what
+// else needs an allowance. The Go binary served without these headers at all,
+// so a single-binary deployment had no CSP, HSTS or permissions policy.
+const contentSecurityPolicy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://accounts.google.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'"
+
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("X-XSS-Protection", "0")
+		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+		w.Header().Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
+		w.Header().Set("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
+		w.Header().Set("Content-Security-Policy-Report-Only", contentSecurityPolicy)
 		next.ServeHTTP(w, r)
 	})
 }

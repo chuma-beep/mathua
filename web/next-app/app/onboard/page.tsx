@@ -411,10 +411,13 @@ export default function OnboardPage() {
         // The last answer is still a graded answer. Keep its proof score and
         // statement feedback on screen while the plan loads instead of
         // replacing the card with a bare progress line.
-        if (data.score !== undefined || data.grading_feedback) {
+        // An admission carries no score and no feedback, but it is still the
+        // last answer of the run. Without a result the results view stayed on
+        // "Preparing results..." and offered no recovery if the plan failed.
+        if (data.score !== undefined || data.grading_feedback || dontKnow) {
           setLastResult({
             correct,
-            feedback: data.feedback || (correct ? 'Correct!' : 'Not quite.'),
+            feedback: data.feedback || (dontKnow ? 'Marked as not known yet.' : correct ? 'Correct!' : 'Not quite.'),
             score: data.score,
             gradingFeedback: data.grading_feedback,
           })

@@ -8,8 +8,10 @@ whether the domain has a generator package. It never decides that a theorem is
 true, a proof is valid or an explanation is clear.
 
 Word count and keyword frequency are recorded as descriptive corpus facts and
-are deliberately absent from every classification rule. A long lesson with no
-proof is a long lesson with no proof.
+are deliberately absent from every classification rule, with one documented
+exception: a foundations lesson must open with an introduction of at least 30
+words, because a bare definition with no orientation is the failure mode that
+band exists to catch. A long lesson with no proof is a long lesson with no proof.
 
 Three bands, because a rubric that applies proof criteria to arithmetic is
 wrong and a rubric that lets real analysis pass on a summary is worse:
@@ -174,7 +176,9 @@ def analyse(text: str, kps: list | None) -> dict:
     head_norm = {norm(h) for h in heads}
     kp_aligned = all(norm(s) in head_norm for s in kp_sections if s)
     subgoals = sum(len(kp.get("subgoals") or []) for kp in kp_rows if isinstance(kp, dict))
-    has["practice"] = len(kp_rows) == 3 and subgoals >= 6
+    # Practice must also be the lesson's own: a shard whose sections do not
+    # resolve is a stale mapping, not evidence that practice exists.
+    has["practice"] = kp_aligned and len(kp_rows) == 3 and subgoals >= 6
     return {
         "headings": heads,
         "presence": has,
@@ -192,8 +196,9 @@ def classify(band: str, dims: dict, has_text: bool) -> str:
     the user's, and collapsing the two made the first baseline claim that 68
     percent of concepts had no content when almost all had a lesson.
 
-    No word count and no keyword frequency takes part. The inputs are the
-    presence of named instructional structures and KP integrity.
+    No word count and no keyword frequency takes part, except the foundations
+    introduction length (see the module docstring). The inputs are the presence
+    of named instructional structures, KP integrity and section alignment.
     """
     if not has_text:
         return "missing"
@@ -433,7 +438,7 @@ def main() -> int:
         "notes": [
             "Verdicts are structural. They record which named instructional parts exist.",
             "No verdict claims a theorem is true or a proof is valid.",
-            "Word count is descriptive only and never enters a verdict.",
+            "Word count is descriptive only and never enters a verdict, except the foundations introduction length.",
             "A human review entry overrides an automated verdict when one is recorded.",
         ],
     }

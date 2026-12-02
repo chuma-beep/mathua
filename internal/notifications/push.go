@@ -1,9 +1,13 @@
 package notifications
 
 import (
+	"context"
 	"fmt"
+	"net"
+	"net/http"
 	"os"
 	"strings"
+	"time"
 
 	webpush "github.com/SherClockHolmes/webpush-go"
 	"github.com/chuma-beep/mathua/internal/storage"
@@ -70,13 +74,67 @@ func NewWebPushSender(opts WebPushOptions) (*WebPushSender, error) {
 	if ttl <= 0 {
 		ttl = PushTTL
 	}
+	client := opts.Client
+	if client == nil {
+		client = newPushHTTPClient()
+	}
 	return &WebPushSender{
 		publicKey:  strings.TrimSpace(opts.PublicKey),
 		privateKey: strings.TrimSpace(opts.PrivateKey),
 		subject:    subject,
 		ttl:        ttl,
-		client:     opts.Client,
+		client:     client,
 	}, nil
+}
+
+// newPushHTTPClient is the client a push delivery uses when the caller does not
+// supply one. A push endpoint is a URL the account holder chose, so delivery is
+// an outbound request to an attacker-influenced address. The dialer refuses
+// anything that is not a public address and redirects are not followed, so a
+// subscription cannot make the server fetch a loopback, private or metadata
+// endpoint.
+func newPushHTTPClient() *http.Client {
+	dialer := &net.Dialer{Timeout: 10 * time.Second}
+	dial := func(ctx context.Context, network, address string) (net.Conn, error) {
+		host, _, err := net.SplitHostPort(address)
+		if err != nil {
+			return nil, err
+		}
+		ips, err := net.DefaultResolver.LookupIPAddr(ctx, host)
+		if err != nil {
+			return nil, err
+		}
+		for _, resolved := range ips {
+			if !publicPushIP(resolved.IP) {
+				return nil, fmt.Errorf("web push: refusing non-public endpoint %q", host)
+			}
+		}
+		return dialer.DialContext(ctx, network, address)
+	}
+	return &http.Client{
+		Timeout: 15 * time.Second,
+		Transport: &http.Transport{
+			Proxy:                 http.ProxyFromEnvironment,
+			DialContext:           dial,
+			TLSHandshakeTimeout:   10 * time.Second,
+			ResponseHeaderTimeout: 10 * time.Second,
+		},
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+}
+
+func publicPushIP(ip net.IP) bool {
+	if ip == nil || ip.IsLoopback() || ip.IsPrivate() || ip.IsUnspecified() ||
+		ip.IsMulticast() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() {
+		return false
+	}
+	// 100.64.0.0/10 is carrier-grade NAT, which is not reachable from outside.
+	if v4 := ip.To4(); v4 != nil && v4[0] == 100 && v4[1] >= 64 && v4[1] <= 127 {
+		return false
+	}
+	return true
 }
 
 // Send posts one payload to one endpoint. A 404 or 410 means the subscription

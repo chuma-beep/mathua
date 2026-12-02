@@ -305,8 +305,14 @@ func (g *graphDrive) Download(ctx context.Context, accessToken, fileID string) (
 // that points anywhere else would turn a page request into an arbitrary fetch.
 func (g *graphDrive) safeNextLink(raw string) (*url.URL, error) {
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "https" || u.Host != "graph.microsoft.com" || !strings.HasPrefix(u.Path, "/v1.0/me/drive") {
+	if err != nil || u.Scheme != "https" || u.Host != "graph.microsoft.com" || u.User != nil ||
+		!strings.HasPrefix(u.Path, "/v1.0/me/drive") {
 		return nil, ErrDriveQuery
+	}
+	for _, segment := range strings.Split(u.Path, "/") {
+		if segment == ".." {
+			return nil, ErrDriveQuery
+		}
 	}
 	return u, nil
 }
@@ -375,7 +381,22 @@ func decodeGraphID(encoded string) (string, error) {
 	if err != nil || len(raw) == 0 || len(raw) > 300 {
 		return "", ErrDriveQuery
 	}
-	return string(raw), nil
+	id := string(raw)
+	// The id becomes one path segment. A decoded slash, query marker or dot-dot
+	// would let a caller choose a different Graph path, so only a conservative
+	// id alphabet is accepted.
+	if strings.Contains(id, "..") {
+		return "", ErrDriveQuery
+	}
+	for _, r := range id {
+		switch {
+		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9':
+		case r == '!' || r == '-' || r == '_' || r == '=' || r == '+' || r == '.':
+		default:
+			return "", ErrDriveQuery
+		}
+	}
+	return id, nil
 }
 
 func wantMime(allowed []string, mimeType string) bool {
