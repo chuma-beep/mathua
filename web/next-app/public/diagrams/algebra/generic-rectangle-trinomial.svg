@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="340" viewBox="0 0 560 340" role="img" aria-labelledby="t d">
+<title id="t">Each term of x plus 5 multiplied by each term of x squared minus 4x plus 6</title>
+<desc id="d">A two by three rectangle with x and 5 along the height and x squared, minus 4x and 6 along the base, holding the six products.</desc>
+<path d="M120.0 110.0 L120.0 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M233.3 110.0 L233.3 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M346.7 110.0 L346.7 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M120.0 110.0 L460.0 110.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M120.0 185.0 L460.0 185.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<rect x="120.0" y="110.0" width="340.0" height="150.0" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="176.7" y="98.0" fill="#333333" font-size="12" text-anchor="middle">x²</text>
+<text x="290.0" y="98.0" fill="#333333" font-size="12" text-anchor="middle">−4x</text>
+<text x="403.3" y="98.0" fill="#333333" font-size="12" text-anchor="middle">6</text>
+<text x="106.0" y="152.5" fill="#333333" font-size="13" text-anchor="end">x</text>
+<text x="106.0" y="227.5" fill="#333333" font-size="13" text-anchor="end">5</text>
+<text x="176.7" y="152.5" fill="#333333" font-size="15" text-anchor="middle">x³</text>
+<text x="290.0" y="152.5" fill="#333333" font-size="15" text-anchor="middle">−4x²</text>
+<text x="403.3" y="152.5" fill="#333333" font-size="15" text-anchor="middle">6x</text>
+<text x="176.7" y="227.5" fill="#333333" font-size="15" text-anchor="middle">5x²</text>
+<text x="290.0" y="227.5" fill="#333333" font-size="15" text-anchor="middle">−20x</text>
+<text x="403.3" y="227.5" fill="#333333" font-size="15" text-anchor="middle">30</text>
+</svg>

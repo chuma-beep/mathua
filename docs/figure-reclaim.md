@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-81 paragraphs across 37 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+74 paragraphs across 36 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
 and 51 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -1414,6 +1414,12 @@ triangle lesson had. The first caption became a Markdown table of the two interc
 graph `intercepts-standard-form.svg`, which draws the line through `(-3, 0)` and `(0, 2)` with its
 slope triangle. The audit moves from 83 to 81 and the `strong` tier from 31 to 29, so every row left
 in that tier is a false positive and no redraw work remains outside the one photograph.
+
+**The generic rectangles, 2026-12-02.** Seven area-model diagrams landed in `alg.poly.mult_mono`:
+the monomial rectangle for `2x(3x+4)`, the four cells of `(x+2)(x+3)` tagged F, O, I and L, the
+empty and filled grids for that product, the same pair for `(2x-3y)(4x-5y)`, and the two by three
+grid for `(x+5)(x^2-4x+6)`. They are `generic-rectangle-*.svg` under
+`public/diagrams/algebra/`. The likely tier moves from 51 to 44 and the orphan total from 81 to 74.
 
 ## 8. Order of work
 

@@ -155,55 +155,6 @@
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
-      "lesson": "teaching/alg.poly.mult_mono.md",
-      "line": 53,
-      "text": "A Generic Rectangle Modeling $2x(3x+4)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.poly.mult_mono.md",
-      "line": 101,
-      "text": "Using  Method to multiply $(x+2)(x+3)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.poly.mult_mono.md",
-      "line": 107,
-      "text": "Setting up Generic Rectangles to Multiply $(x+2)(x+3)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.poly.mult_mono.md",
-      "line": 111,
-      "text": "Using Generic Rectangles to Multiply $(x+2)(x+3)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.poly.mult_mono.md",
-      "line": 147,
-      "text": "Setting up Generic Rectangles to Multiply $(2x-3y)(4x-5y)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.poly.mult_mono.md",
-      "line": 151,
-      "text": "Using Generic Rectangles to Multiply $(2x-3y)(4x-5y)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.poly.mult_mono.md",
-      "line": 215,
-      "text": "Multiply Each Term by Each Term",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/alg.seq.sum_arith.md",
       "line": 11,
       "text": "Values of $\\sqrt{x}$",
@@ -769,8 +720,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 449,
-    "shipped": 777,
+    "referenced": 456,
+    "shipped": 784,
     "unreferenced_content": 308,
     "candidates": [
       {

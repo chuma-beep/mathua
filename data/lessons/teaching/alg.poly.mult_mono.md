@@ -50,7 +50,7 @@ In the second line of work above, we recognize that $(w+4)w$ is the same as $w(w
 
 The distributive property can be understood visually with a *generic rectangle*.
 
-*A Generic Rectangle Modeling $2x(3x+4)$*
+![A generic rectangle of height 2x split into 3x and 4, with areas 6x squared and 8x.](/diagrams/algebra/generic-rectangle-monomial.svg)
 
 The big rectangle consists of two smaller rectangles. The big rectangle's area is $2x(3x+4)$, and the sum of those two smaller rectangles is $2x\cdot3x+2x\cdot4$. Since the sum of the areas of those two smaller rectangles is the same as the bigger rectangle's area, we have:
 
@@ -98,17 +98,17 @@ $$
 
 
 
-*Using  Method to multiply $(x+2)(x+3)$*
+![A two by two rectangle holding the four products of x plus 2 and x plus 3, tagged F, I, O and L.](/diagrams/algebra/generic-rectangle-foil.svg)
 
 ### Multiplying Binomials Using Generic Rectangles
 
 We could approach this same example using the generic rectangle method. To use generic rectangles, we treat $x+2$ as the base of a rectangle, broken up into $x$ and 2. Similarly we treat $x+3$ as the height, broken up into $x$ and 3. Their product, $(x+2)(x+3)$, represents the large rectangle's area.
 
-*Setting up Generic Rectangles to Multiply $(x+2)(x+3)$*
+![An empty two by two rectangle with x and 2 along the base and x and 3 along the height.](/diagrams/algebra/generic-rectangle-binomial-setup.svg)
 
 The big rectangle consists of four smaller rectangles. We can find each small rectangle's area in the next diagram with the area formula for a rectangle: $\text{area}=\text{base}\cdot\text{height}$.
 
-*Using Generic Rectangles to Multiply $(x+2)(x+3)$*
+![The same rectangle filled with x squared, 2x, 3x and 6.](/diagrams/algebra/generic-rectangle-binomial.svg)
 
 To finish finding this product, we add together the areas of the four smaller rectangles:
 
@@ -144,11 +144,11 @@ Multiply $(2x-3y)(4x-5y)$ using generic rectangles.
 
 We begin by drawing four rectangles and marking their bases and heights with terms in the given binomials:
 
-*Setting up Generic Rectangles to Multiply $(2x-3y)(4x-5y)$*
+![An empty two by two rectangle with 2x and minus 3y along the base and 4x and minus 5y along the height.](/diagrams/algebra/generic-rectangle-two-variable-setup.svg)
 
 Next, we calculate each inner rectangle's area by multiplying its base with its height:
 
-*Using Generic Rectangles to Multiply $(2x-3y)(4x-5y)$*
+![The same rectangle filled with 8x squared, minus 10xy, minus 12xy and 15y squared.](/diagrams/algebra/generic-rectangle-two-variable.svg)
 
 Finally, we add up all the inner rectangle areas to find the product:
 
@@ -212,7 +212,7 @@ Multiply $\left( x+5 \right)\left( x^2-4x+6 \right)$.
 
 We can approach this product using either distribution or generic rectangles. We can't use the  method because there will be more than four pieces. However it can still be helpful to draw arrows for the six pairs of products that will occur.
 
-*Multiply Each Term by Each Term*
+![A two by three rectangle holding the six products of x plus 5 and x squared minus 4x plus 6.](/diagrams/algebra/generic-rectangle-trinomial.svg)
 
 We begin by distributing over $\left(x^2-4x+6 \right)$, then perform a second step of distributing, and then combine like terms.
 

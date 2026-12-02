@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="340" viewBox="0 0 520 340" role="img" aria-labelledby="t d">
+<title id="t">Setting up a generic rectangle for 2x minus 3y and 4x minus 5y</title>
+<desc id="d">An empty two by two rectangle with 2x and minus 3y along the base and 4x and minus 5y along the height.</desc>
+<path d="M120.0 110.0 L120.0 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M290.0 110.0 L290.0 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M120.0 110.0 L460.0 110.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M120.0 185.0 L460.0 185.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<rect x="120.0" y="110.0" width="340.0" height="150.0" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="205.0" y="98.0" fill="#333333" font-size="12" text-anchor="middle">2x</text>
+<text x="375.0" y="98.0" fill="#333333" font-size="12" text-anchor="middle">−3y</text>
+<text x="106.0" y="152.5" fill="#333333" font-size="12" text-anchor="end">4x</text>
+<text x="106.0" y="227.5" fill="#333333" font-size="12" text-anchor="end">−5y</text>
+</svg>

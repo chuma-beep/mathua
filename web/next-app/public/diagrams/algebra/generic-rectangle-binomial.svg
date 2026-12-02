@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="340" viewBox="0 0 520 340" role="img" aria-labelledby="t d">
+<title id="t">Filling the generic rectangle for x plus 2 and x plus 3</title>
+<desc id="d">The same two by two rectangle, now with x squared, 2x, 3x and 6 in its cells.</desc>
+<path d="M120.0 110.0 L120.0 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M290.0 110.0 L290.0 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M120.0 110.0 L460.0 110.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M120.0 185.0 L460.0 185.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<rect x="120.0" y="110.0" width="340.0" height="150.0" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="205.0" y="98.0" fill="#333333" font-size="13" text-anchor="middle">x</text>
+<text x="375.0" y="98.0" fill="#333333" font-size="13" text-anchor="middle">2</text>
+<text x="106.0" y="152.5" fill="#333333" font-size="13" text-anchor="end">x</text>
+<text x="106.0" y="227.5" fill="#333333" font-size="13" text-anchor="end">3</text>
+<text x="205.0" y="152.5" fill="#333333" font-size="16" text-anchor="middle">x²</text>
+<text x="375.0" y="152.5" fill="#333333" font-size="16" text-anchor="middle">2x</text>
+<text x="205.0" y="227.5" fill="#333333" font-size="16" text-anchor="middle">3x</text>
+<text x="375.0" y="227.5" fill="#333333" font-size="16" text-anchor="middle">6</text>
+</svg>

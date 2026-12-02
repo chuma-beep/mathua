@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330" role="img" aria-labelledby="t d">
+<title id="t">A generic rectangle for 2x times the quantity 3x plus 4</title>
+<desc id="d">A rectangle of height 2x split into a wide part 3x and a narrow part 4, with areas 6x squared and 8x.</desc>
+<path d="M120.0 110.0 L120.0 250.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M390.0 110.0 L390.0 250.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M120.0 110.0 L480.0 110.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<rect x="120.0" y="110.0" width="360.0" height="140.0" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="255.0" y="98.0" fill="#333333" font-size="13" text-anchor="middle">3x</text>
+<text x="435.0" y="98.0" fill="#333333" font-size="13" text-anchor="middle">4</text>
+<text x="106.0" y="185.0" fill="#333333" font-size="13" text-anchor="end">2x</text>
+<text x="255.0" y="185.0" fill="#333333" font-size="16" text-anchor="middle">6x²</text>
+<text x="435.0" y="185.0" fill="#333333" font-size="16" text-anchor="middle">8x</text>
+</svg>
