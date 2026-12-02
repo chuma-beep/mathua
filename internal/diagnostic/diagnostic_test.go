@@ -755,6 +755,9 @@ func TestEngine_RecordDontKnow(t *testing.T) {
 	if len(s.Attempts) != 1 || s.Attempts[0].Correct {
 		t.Errorf("expected 1 incorrect attempt recorded, got %+v", s.Attempts)
 	}
+	if !s.doneSet[cid] {
+		t.Errorf("an admission must settle %q so the run can step down", cid)
+	}
 }
 
 func TestEngine_FrontierEstimate_And_KnowledgeConfidence(t *testing.T) {

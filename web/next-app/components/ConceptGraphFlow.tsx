@@ -285,7 +285,11 @@ const edgeTypes = { flowedge: FlowEdge }
 // Stable object identities: React Flow re-renders on new prop references, so
 // these must not be recreated per render (see React Flow performance guide).
 const DEFAULT_EDGE_OPTIONS = { type: 'flowedge' as const }
-const FIT_VIEW_OPTIONS = { padding: 0.15, maxZoom: 1 }
+// minZoom keeps a subset framed at a readable label size. Fitting all of a
+// domain's 276 nodes shrank them to ~0.15, so the map opened as unreadable
+// dashes; at 0.55 the learner sees legible nodes and pans. Manual zoom-out to
+// the canvas minZoom (0.03) is still available.
+const FIT_VIEW_OPTIONS = { padding: 0.15, minZoom: 0.55, maxZoom: 1 }
 const MINIMAP_STYLE = { background: 'var(--surface-elevated)' }
 const CONTROLS_STYLE = {
   background: 'var(--surface-elevated)',
@@ -797,7 +801,7 @@ function GraphInner({
           break
         case '0':
           e.preventDefault()
-          fitView({ padding: 0.15, maxZoom: 1, duration: 300 })
+          fitView({ ...FIT_VIEW_OPTIONS, duration: 300 })
           break
         case 'ArrowLeft':
         case 'ArrowRight':
@@ -903,10 +907,14 @@ function GraphInner({
   // the full view in the page's selection handler.
   const browseConcepts = trimToGoal ? concepts : layoutConcepts
 
-  const layout = useMemo(
-    () => precomputedLayout(layoutConcepts.map(c => c.id)) ?? layoutWithDagre(layoutConcepts),
-    [layoutConcepts]
-  )
+  // The precomputed positions lay the whole curriculum in one coordinate
+  // space: each domain occupies one column, so slicing a single domain out
+  // of that map leaves a tall strip hundreds of pixels wide. Re-run dagre
+  // for any subset (domain focus, concept focus, goal path) so the view
+  // frames a compact layered graph instead. The full map keeps the
+  // precomputed coordinates; the All view now renders the domain overview
+  // rather than this component.
+  const subsetLayout = Boolean(focusDomain || focusId || (goalIds && trimToGoal))
 
   // Mounted set: a goal mounts only its prerequisite cone, a concept focus mounts
   // its prerequisite cone plus its direct unlocks, and a domain focus mounts that
@@ -947,6 +955,18 @@ function GraphInner({
     }
     return ids
   }, [goalIds, focusIds, focusDomain, concepts, conceptById, dependentsMap, effectiveSelected, trimToGoal])
+
+  // Lay out only what is mounted. A domain subset used to hand all 3030
+  // concepts to dagre, which stacked about 170,000px of nodes and drove
+  // fitView's zoom to nothing. The full map keeps its precomputed positions;
+  // a subset re-runs dagre over its mounted set alone.
+  const layout = useMemo(() => {
+    if (!subsetLayout) {
+      return precomputedLayout(layoutConcepts.map(c => c.id)) ?? layoutWithDagre(layoutConcepts)
+    }
+    const subset = mountedIds ? layoutConcepts.filter(c => mountedIds.has(c.id)) : layoutConcepts
+    return layoutWithDagre(subset)
+  }, [layoutConcepts, mountedIds, subsetLayout])
 
   const onPathSet = useMemo(() => {
     if (!onPathNodes && !goalIds) return null

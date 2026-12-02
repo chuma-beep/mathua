@@ -54,3 +54,30 @@ func TestMissDescendsToTheNearestPrerequisite(t *testing.T) {
 		t.Fatalf("after a miss on c05 the next question = %q, want the nearest prerequisite c04 (not the easiest concept)", cid)
 	}
 }
+
+// An admission is terminal for placement. The learner has already said they
+// do not know c05, so the run descends to its prerequisite at once instead of
+// spending a second probe on it, which is what a learner sees as "it never
+// steps down".
+func TestDontKnowDescendsImmediately(t *testing.T) {
+	d := chainDAG(t, 6)
+	eng := NewEngine(d, chainRegistry(t, 6))
+	s := eng.StartWithPathFocus(pathOf(t, d), []string{"c05"})
+
+	_, cid, err := eng.NextQuestion(s)
+	if err != nil || cid != "c05" {
+		t.Fatalf("first question = %q err=%v, want the focused concept c05", cid, err)
+	}
+	eng.RecordDontKnow(s, cid, 5.0, 10.0)
+	if !s.doneSet[cid] {
+		t.Fatalf("an admission must settle %q", cid)
+	}
+
+	_, cid, err = eng.NextQuestion(s)
+	if err != nil {
+		t.Fatalf("after the admission: %v", err)
+	}
+	if cid != "c04" {
+		t.Fatalf("after an admission on c05 the next question = %q, want the nearest prerequisite c04", cid)
+	}
+}

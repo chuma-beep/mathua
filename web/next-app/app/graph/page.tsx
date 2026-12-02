@@ -319,6 +319,22 @@ function GraphContent() {
     return DOMAIN_ORDER.filter(d => set.has(d))
   }, [concepts])
 
+  // The ALL filter used to mount all 3030 nodes and 5612 edges at once. Fit to a
+  // 12,270 x 8,820 px layout that is a wall of unreadable labels, so the page now
+  // opens on a domain overview and mounts the flow only for a domain, goal or focus.
+  const showDomainOverview = !activeDomain && !focusId && !goalId && !goalPathOnly
+  const domainCards = useMemo(() => domains.map(d => {
+    let total = 0
+    let learned = 0
+    for (const c of concepts) {
+      if (c.domain !== d) continue
+      total++
+      const status = conceptStatuses[c.id]
+      if (status === 'mastered' || status === 'decaying') learned++
+    }
+    return { id: d, total, learned }
+  }), [domains, concepts, conceptStatuses])
+
   const onPathNodes = useMemo(() => {
     if (!activeDomain) return undefined
     // Single pass (replaces filter().map()).
@@ -596,6 +612,33 @@ function GraphContent() {
             </button>
           </div>
         )}
+        {showDomainOverview ? (
+          <div>
+            <p className="mb-3 text-sm text-mathua-secondary">
+              Choose a domain to open its concept map.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {domainCards.map(d => (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => setDomainFilter(d.id)}
+                  className="border border-mathua-border bg-mathua-surface px-4 py-4 text-left transition-colors hover:border-mathua-blue"
+                >
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                    {d.total} concepts
+                  </span>
+                  <span className="mt-1 block text-base text-mathua-primary">{domainLabel(d.id)}</span>
+                  {loggedIn && (
+                    <span className="mt-2 block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                      {d.learned} learned
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
         <ConceptGraphFlow
           concepts={concepts.length > 0 ? concepts : fallbackConcepts}
           conceptStatuses={conceptStatuses}
@@ -613,6 +656,7 @@ function GraphContent() {
           onFocus={handleFocus}
           onClearFocus={handleClearFocus}
         />
+        )}
       </div>
 
     </div>

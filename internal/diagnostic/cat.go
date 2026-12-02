@@ -945,9 +945,11 @@ func (e *Engine) RecordAnswerTimed(s *Session, conceptID string, correct bool, e
 }
 
 // RecordDontKnow records an admitted unknown as negative evidence through
-// the standard incorrect path (belief drop, negative propagation, normal
-// 2-probe settle). An admit is never "fast": speed bonuses apply to correct
-// answers only. Like skip, it carries no XP; unlike skip, it counts.
+// the standard incorrect path (belief drop, negative propagation). The
+// concept settles at once: an admission is terminal for placement, and
+// leaving it open blocks the prerequisite descent in NextQuestion. An admit
+// is never "fast": speed bonuses apply to correct answers only. Like skip,
+// it carries no XP; unlike skip, it counts.
 func (e *Engine) RecordDontKnow(s *Session, conceptID string, elapsed, timeThresh float64) {
 	e.recordTimed(s, conceptID, false, elapsed, timeThresh, true)
 }
@@ -1035,6 +1037,14 @@ func (e *Engine) recordTimed(s *Session, conceptID string, correct bool, elapsed
 	// Settle concepts at 2 probes; low-confidence ones are revisited by
 	// supplementalDiagnostic (up to maxSupplementalProbes extra each).
 	s.doneSet[conceptID] = s.totalCount[conceptID] >= 2
+	// An admission is terminal. Re-asking a concept the learner has already
+	// disclaimed burns a question, and an unsettled last attempt stops
+	// prerequisiteGapLocked from stepping down to the foundations the
+	// placement run exists to find. Graded misses keep the 2-probe rule so a
+	// slip gets its second chance.
+	if dontKnow {
+		s.doneSet[conceptID] = true
+	}
 
 	if s.shouldStop() {
 		s.State = StateDone
