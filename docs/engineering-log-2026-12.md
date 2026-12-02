@@ -1,0 +1,440 @@
+# Engineering log, December 2026
+
+This document records the work completed in the December 2026 session and the reasoning
+behind each decision. It is an engineering record, not a release note: every section names
+the symptom, the decision, the evidence and the commit. Numbers are quoted from the owner
+that produces them, so the depth counts come from the audit script and the corpus, not from
+this page.
+
+The session covered four workstreams.
+
+1. Closed the academic depth campaign.
+2. Restored the missing lesson figures and reviewed every new drawing.
+3. Fixed two documentation defects and canonicalised lesson image paths.
+4. Fixed the diagnostic step-down, the concept graph's unreadable All view and the
+   recommendation path that depends on both.
+
+Nothing has been pushed. All commits are local on `feat/academic-depth-m1`.
+
+---
+
+## 1. Academic depth campaign: closed
+
+### Goal
+
+Every concept in the corpus should reach the top `strong` verdict under the depth rubric,
+without padding lessons with irrelevant material. A concept is remediable if a mathematically
+appropriate dimension can be added: a definition with assumptions, a worked example with
+intermediate reasoning, a derivation, a theorem with hypotheses, a proof covering cases,
+realistic misconceptions or applications.
+
+### Method
+
+`scripts/audit_depth.py` assigns a band from the domain's structure, then checks the lesson
+text for the dimensions that band needs.
+
+- Foundations need a worked example, an introduction of at least 30 words, aligned practice
+  and a named misconception.
+- Procedural domains need a worked example, practice and either a derivation or a theorem.
+- Proof domains need a theorem, a proof, a worked example and a counterexample.
+
+A theorem alone does not lift a procedural lesson: the worked example is mandatory, because a
+statement without a computation does not teach the procedure. Concepts that share a lesson
+file are lifted once, in the shared file, and a dedicated lesson is created only where sharing
+is unsuitable.
+
+The rule that a file changing is not evidence came from two silent failures earlier in the
+campaign. Every batch is verified by a probe over `data/concepts/<domain>.json` after the
+write, not by the writer's own success message.
+
+### Result
+
+The campaign closed on 2026-12-02: **3030 concepts across 26 domains and 9090 knowledge
+points score `strong`**, with no concept left on the rubric. Verification:
+
+- `python3 scripts/audit_depth.py --quiet` regenerated the baseline.
+- `python3 scripts/audit_depth.py --check` confirmed the baseline was current.
+- `python3 scripts/audit_lessons.py` reported 3030 concepts, 3030 lesson entries, 2929
+  sources, 3030 knowledge-point files, 9090 KPs and 0 issues.
+- `go test ./internal/lessons -count=1` passed.
+- `git diff --check` was clean.
+
+The campaign changed lesson prose only. It added no figure, no interactive and no new lesson
+file.
+
+### Defects found and fixed while lifting lessons
+
+The rubric measures structure, so the prose was read as well. Examples of real defects caught:
+
+- A statistics box-plot example used the wrong lower quartile.
+- A range example computed variance from the wrong denominator.
+- A hypergeometric variance example had a factor error.
+- A calculus II claim that a convergent series can be regrouped to a different sum was
+  corrected to a statement about rearrangement.
+- A data structures lower-bound example stated an average of 2.5 where the correct value was
+  8/3.
+- An AVL node sequence and three clause commas were tightened.
+
+### Honest limits
+
+These are recorded in `docs/audit/depth-campaign-progress.md` and remain true:
+
+- Several arithmetic lessons are the same OpenStax section copied onto different concept ids.
+  The introductions and examples now differ, but the bodies overlap.
+- The base-five arithmetic lesson is superseded by open community PR 481.
+- A rich shared file can hide a sparse topic. The band verdict is per concept, but the file
+  may serve a narrower idea than some of its ids.
+- Five statistics concepts (`stat.prob.basic`, `stat.prob.complement`, `stat.prob.compound`,
+  `stat.prob.counting`, `stat.prob.sample_space`) map to five byte-identical copies of
+  OpenStax Prealgebra 5.5, which covers mean, median, mode and a basic probability definition
+  but not sample spaces, complements, compound events or counting rules. Concept-specific
+  sections now carry the missing content, but the duplicate source mapping is still in
+  `data/lessons/lessons.json`.
+- In calculus II, several concept ids share one source file, so presence is measured
+  file-wide. Each concept gained a worked example and a derivation on its topic, but the
+  section count is not one per concept id.
+
+---
+
+## 2. Figure restoration and visual review
+
+### Problem
+
+Lessons referred to diagrams that did not exist, and some figure captions had no image at
+all. The corpus had text such as "the figure shows" with nothing to show.
+
+### Decision
+
+Draw the figures from the lesson's own numbers rather than reusing generic stock. One asset
+per caption, referenced from the lesson that needs it. Hand-authored SVG was chosen because
+the drawings are diagrams of specific worked examples: axes, intercepts, rays, triangles and
+graphs whose labels must match the text. A photograph is used only where the lesson describes
+a real object, which is why the rainbow and the water wheel are images.
+
+### Inventory
+
+86 new assets were added:
+
+- 36 algebra figures (slope, lines, polynomials, inequalities, equations, grids).
+- 1 geometry figure.
+- 24 angles and radians figures, including one photograph.
+- 25 sine and cosine figures, including one photograph.
+
+### Review process
+
+Every asset was rendered at 2x with `rsvg-convert` and assembled into twelve labelled contact
+sheets, grouped by lesson and captioned with the filename. The sheets were reviewed one by
+one, because a label collision or a clipped edge is invisible in the source coordinates and
+obvious in a render.
+
+### Defects fixed
+
+Twenty-two SVGs changed. The defect classes were consistent:
+
+- Labels sitting on the line they named (gas tank, race, tree height, parallel trees, standard
+  form, inequalities).
+- Labels clipped at a panel edge (Cleo's `rise 8`, the cosine `(0, 1)`).
+- FOIL circles straddling cell borders.
+- Flow return labels sitting on the return arc.
+- Brick labels overflowing their bricks.
+- Distributive products crossing internal grid lines, moved into the panel captions.
+- A ray labelled at its arrowhead, corrected by putting the point on the shaft.
+- Zero labels touching the horizontal axis.
+- Period-change panels with no equations, now labelled `y = sin x`, `y = sin 2x` and
+  `y = sin(x/2)`.
+- Reference angles too small to read, rebuilt as a 2x2 grid at a legible font.
+- The Ferris wheel drawn with the centre at 7 ft when the lesson says 4 ft. It was redrawn at
+  25 px/ft with the centre 4 ft off the ground, radius 3 ft and P at the lowest point.
+
+Three suspected errors were checked and found correct, so no change was made: the negative
+amplitude graph is `-4 sin x`, the -135 degree arc sweeps clockwise below the axis, and the
+140/-220 coterminal pair is drawn correctly.
+
+Three style choices were accepted rather than changed: period ticks read `0.5π` and `1.5π`
+instead of `π/2` and `3π/2`, stacked period panels carry no per-panel equations because the
+lesson prose gives the order, and exercise graphs carry no equation because the exercise asks
+the reader to find it.
+
+### Audit state
+
+After the review, `data/lessons/figure-audit.json` reports 29 orphan caption candidates, 34
+promising prose passages and 5 unreferenced diagrams. All 29 orphan candidates are `Solution`
+labels in geometry lessons, not captions, so they need no artwork. There are no certain and no
+likely figure debts left.
+
+### Commit
+
+`98c6aa67` "fix: tidy the diagram labels and correct the Ferris wheel", 22 SVGs.
+
+A standalone gallery was served from a temporary directory on port 3001 for review. It
+symlinked the real `public/diagrams` and was not committed, because it is a review aid, not a
+product surface.
+
+---
+
+## 3. Documentation fixes
+
+### Table clipping
+
+The Learning Capability Map table in `docs/system-design.md` was clipped. The cause was
+`min-width: max-content` on the table inside a 792px column: the table measured 1172px and
+spilled past the content column.
+
+The decision was to let the table fill its column and wrap long cells rather than give it a
+horizontal scrollbar. `.docs-table-wrap table` now uses `width: 100%; min-width: 100%` and
+cells use `overflow-wrap: anywhere`, so package paths break inside a cell.
+
+Measured at 1280px: wrapper 792, table 792, last cell right edge 1166, no horizontal scroll.
+At 390px: 358/358/358 and all 24 rows present.
+
+### "On this page" highlight
+
+Two independent faults kept the highlight on the wrong heading.
+
+1. `useActiveHeading` used an IntersectionObserver with a band from 20% to 30% of the
+   viewport. A heading scrolled to the 104px header offset sits above that band, so clicking
+   a TOC entry never made its heading intersect. The callback then did nothing and the old
+   highlight stayed.
+2. `scrollToHeading` used smooth scrolling. The docs page grows by about 3132px as diagrams
+   above the target lay out, and a smooth animation keeps its old pixel destination. Scroll
+   anchoring corrects an instant jump but not an animated one, so a long jump could land
+   3236px below the heading.
+
+The decision was to make the scroll position the single source of truth. `useActiveHeading`
+now uses a rAF-throttled scroll and resize handler that picks the last heading whose top is at
+or above 120px, forces the final heading at the bottom of the page and runs once on mount.
+`scrollToHeading` keeps smooth motion for short jumps and scrolls instantly when the distance
+exceeds two viewport heights, so layout growth cannot leave the landing off target.
+
+Verified on `/docs/system-design` at 1440px: initial highlight section 1, a long jump to
+section 22 lands with the heading at 104px and highlights section 22, a short upward jump
+highlights section 2, the bottom highlights Summary and the top returns to section 1.
+
+### Lesson image paths
+
+A probe of 660 image references in `data/lessons/**/*.md` against the running app found 47
+broken references in 36 Algebrica lesson files. They used relative paths such as
+`svg/complex-plane.svg` or a bare `quadratic-equations.svg`, which resolve under the app root
+and 404.
+
+The renderer already normalises relative images through `resolveLessonImageUrl`, so the
+in-app view was mostly unaffected, but the markdown was wrong for every other consumer. All 47
+were rewritten to `/diagrams/algebrica/<basename>`. The assets were not moved or renamed.
+After the rewrite, all 489 unique lesson image URLs return 200.
+
+One docs image was a real 404: `docs/efficacy.md` embeds
+`../figures/output/efficacy-overview.svg`, which resolved to `/docs/figures/`. `DocsMarkdown`
+now normalises `../figures/output/` to `/figures/`, and the figure loads from
+`/figures/efficacy-overview.svg`.
+
+### Commit
+
+`6da1bf88` "fix: keep docs tables whole and track the active section", 39 files: the 36 lesson
+files plus `DocsMarkdown.tsx`, `TableOfContents.tsx` and `useActiveHeading.ts`.
+
+---
+
+## 4. Diagnostic: an admission now settles
+
+### Symptom
+
+Reported by the user: answering "I don't know" or failing a question in Calculus I did not
+step down to easier material, so the run never found the learner's true level. A twelve-admit
+trace reproduced it: continuity, complex-fraction limits, revenue optimization, total
+distance, sliding ladder, Stolz-Cesaro, inverse-function continuity, cylinder optimization,
+shadow length, periodic integrals, absolute-value derivatives, floor integrals. Every concept
+was visited once, none twice, and the run never descended.
+
+### Root cause
+
+`internal/diagnostic/cat.go`:
+
+- `recordTimed` sets `doneSet[conceptID] = totalCount >= 2`. A first admission leaves the
+  concept unsettled.
+- `NextQuestion` calls `prerequisiteGapLocked` first, but that returns "" unless the last
+  concept is settled. With an unsettled last attempt, selection falls through to
+  `pickByInfoGain`, which picks the highest-information concept anywhere in the compressed
+  cover, not a prerequisite.
+
+The two-probe rule is right for a graded miss: a slip deserves a second chance. It is wrong
+for an admission: the learner has already said they do not know the concept, so re-asking
+wastes a question and blocks the descent the placement run exists to perform.
+
+### Decision
+
+An admission settles the concept immediately. Graded misses keep the two-probe rule.
+
+```go
+s.doneSet[conceptID] = s.totalCount[conceptID] >= 2
+// An admission is terminal. Re-asking a concept the learner has already
+// disclaimed burns a question, and an unsettled last attempt stops
+// prerequisiteGapLocked from stepping down to the foundations the
+// placement run exists to find. Graded misses keep the 2-probe rule so a
+// slip gets its second chance.
+if dontKnow {
+    s.doneSet[conceptID] = true
+}
+```
+
+Alternatives rejected:
+
+- Re-ask the admitted concept until two probes accumulate. This preserves the old settle rule
+  but burns a question on a concept the learner has explicitly disclaimed.
+- Descend without settling. The concept would remain eligible for information-gain selection,
+  so the gap could reappear later and the run would not honour "advance past" the admission.
+
+### Tests
+
+- New `TestDontKnowDescendsImmediately` in `internal/diagnostic/gap_test.go`: a six-concept
+  chain, focus on `c05`, admit, assert `doneSet[c05]` and assert the next question is `c04`,
+  the nearest prerequisite.
+- `TestEngine_RecordDontKnow` now also asserts `doneSet[cid]`.
+- `TestMissDescendsToTheNearestPrerequisite` still pins the two-probe rule for graded misses.
+
+### Verification
+
+After restarting the API, a twelve-admit Calculus I run descended continuity → continuity
+types → concept of a limit → functions: domain and range → slope-intercept form → plotting
+points → negative numbers. Once the root cluster was settled, selection moved to another
+branch, which is the intended behaviour.
+
+### Commit
+
+`ee7ba15e`, part 1.
+
+---
+
+## 5. Concept graph readability
+
+### Symptom
+
+The All view rendered every concept at once: **3030 nodes and 5612 edges** on a precomputed
+coordinate grid of **12,270 x 8,820 px**. `fitView` reduced the whole graph to roughly 0.15
+zoom, so the page opened as a wall of unreadable dashes. A learner could not see their graph
+at all.
+
+### Root cause
+
+`ConceptGraphFlow` mounts all nodes when there is no goal, concept focus or domain focus.
+Commit `3b77a4f7` had already established that a focused domain should mount only that domain
+plus one hop, because the full set is too large. The All chip bypassed that protection. The
+per-domain subset also looked wrong: it sliced one column out of the global layout, which is a
+tall narrow strip, and fitView shrank it further.
+
+### Decision
+
+Four changes, in order of the learner's path:
+
+1. **All becomes a domain overview.** With no domain, goal or focus, the page renders a grid
+   of 26 domain cards with concept counts and, when signed in, learned counts. Clicking a card
+   applies that domain filter. This is the legible answer to "show me everything": one card
+   per subject, not 3030 labels.
+2. **A subset is laid out as a subset.** A domain, concept focus or goal path re-runs dagre
+   over the mounted set instead of slicing the global positions. The domain view now lays out
+   276 nodes rather than 3030.
+3. **Fit view has a readability floor.** `FIT_VIEW_OPTIONS` now includes `minZoom: 0.55`, so
+   fitView refuses to shrink below a scale where labels can be read. The user pans a large map
+   and can still zoom out manually to the canvas minimum of 0.03.
+4. **The keyboard fit command uses the same options.** The `0` shortcut previously carried its
+   own copy of the options, which would have bypassed the floor.
+
+### Why not clustering inside the canvas
+
+Compound nodes would keep the All view as a graph, but a 26-cluster graph on a 12,270px canvas
+still needs a fit-to-view decision, and the clusters would overlap edges that cross domains.
+The card grid gives every domain a readable name, a count and a target size, and it costs one
+click to open the map. The flow remains the right view for a domain, a goal path or a focus,
+where the node count is bounded by the mounted set.
+
+### Verification
+
+- `/graph` shows 26 domain cards and 0 flow nodes. Clicking Calculus I opens
+  `?domain=calc1` with 276 mounted nodes.
+- At 1440px the viewport transform is `scale(0.55)`, and 65 nodes are rendered in the DOM at
+  once because React Flow virtualises the rest. Labels such as "Cauchy's convergen…" and
+  "The mean value th…" are legible; the map opens centred and clips at the edges because the
+  graph cannot fit at 0.55, which is the intended trade.
+- `npx tsc --noEmit` passes.
+
+### Commit
+
+`ee7ba15e`, part 2.
+
+---
+
+## 6. Recommendation system check
+
+The user reported that the recommendation system seemed broken and connected it to the graph.
+The diagnostic fix changes the input to that system, so the whole path was exercised rather
+than inspected.
+
+### Test
+
+A guest Arithmetic diagnostic was run to completion with every question admitted: 45
+questions, 0 correct.
+
+### Result
+
+The results screen showed:
+
+- "This was a guest run. The plan is saved to this browser, but it is not attached to an
+  account yet."
+- 0% diagnostic score, 0/45 correct.
+- "Arithmetic — 45 to review · 0 strong".
+- A next step: "Learn Single-digit addition →".
+- "Start practicing →" and "Every question you've answered →".
+
+The panel is not empty and it names a next concept. With every answer admitted, reviewing the
+45 probed concepts and starting at single-digit addition is coherent, so the reported failure
+was not reproduced on this path. Before the admission fix, the same run produced no settled
+concepts, which is the most likely reason the recommendation looked wrong.
+
+### Remaining gap
+
+A guest diagnostic is saved to the browser, but the graph only fetches `getProgress` and
+`getScores` when the learner is signed in. A guest therefore sees the domain overview without
+any diagnostic colouring. This is not fixed. It needs a decision: either show browser-local
+progress in the guest graph, or state plainly on the results screen that the graph needs an
+account.
+
+---
+
+## 7. Verification ledger
+
+| Check | Result |
+| --- | --- |
+| `python3 scripts/audit_depth.py --check` | current |
+| `python3 scripts/audit_lessons.py` | 3030 concepts, 3030 entries, 2929 sources, 9090 KPs, 0 issues |
+| `go test ./internal/lessons -count=1` | pass |
+| `go test ./internal/diagnostic -count=1` | pass, 0.509s |
+| `npx tsc --noEmit` (web/next-app) | pass |
+| `git diff --check` | pass |
+| `/graph` overview | 26 cards, 0 flow nodes |
+| `/graph?domain=calc1` | 276 mounted, 65 rendered, scale 0.55 |
+| Guest diagnostic, 45 admits | results and next step rendered |
+
+---
+
+## 8. Open items
+
+- The guest graph does not show a guest diagnostic's progress. Section 6 records the gap.
+- Five statistics probability concepts still share byte-identical OpenStax sources, even
+  though their lesson sections now carry concept-specific content.
+- The Plus platform is built and dark. Its launch checklist still needs production restore
+  proof, staging deploy and rollback proof, a production migration dry run, live Paddle
+  credentials with merchant approval and payout confirmation, legal, tax and refund approval,
+  and a manual screen-reader and WCAG review. The Google OAuth client is not registered.
+- Nothing has been pushed. The branch is local.
+
+---
+
+## 9. Commit ledger
+
+| Commit | Subject | Scope |
+| --- | --- | --- |
+| `98c6aa67` | fix: tidy the diagram labels and correct the Ferris wheel | 22 lesson SVGs |
+| `6da1bf88` | fix: keep docs tables whole and track the active section | 36 lesson files, 3 docs components |
+| `ee7ba15e` | fix: settle an admission at once and make the graph readable | diagnostic engine, 2 tests, graph page, flow component |
+
+The depth campaign's lesson changes and the figure additions landed in earlier local commits
+on the same branch. They were not amended or rebased during this session.
