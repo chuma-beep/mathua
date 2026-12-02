@@ -22,20 +22,6 @@
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
-      "lesson": "teaching/arith.sci_notation.ops.md",
-      "line": 28,
-      "text": "Whole Number Powers of 10",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/arith.sci_notation.ops.md",
-      "line": 86,
-      "text": "Negative Integer Powers of 10",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/arith.sqrt.perfect.md",
       "line": 17,
       "text": "$\\abs{2}$ and $\\abs{-2}$",
@@ -344,6 +330,12 @@
       "line": 128,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168467446629\" data-label=\"\" data-summary=\"The figure shows two factor trees with the number 84 at the top. In the first tree two branches are splitti"
+    },
+    {
+      "lesson": "teaching/arith.sci_notation.ops.md",
+      "line": 94,
+      "phrase": "the table above",
+      "context": "Scientific notation can also be useful when working with numbers smaller than 1. As the table above shows, we can represent thousands, millions, billions, trillions, etc., with positive integer expone"
     },
     {
       "lesson": "teaching/calc.deriv.convex_jensen.md",

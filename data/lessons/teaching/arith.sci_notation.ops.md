@@ -23,9 +23,19 @@ When presented in this format, trying to comprehend the value of these numbers c
 
 In science, government, business, and many other disciplines, it's not uncommon to deal with very large numbers like these. When numbers get this large, it can be hard to discern when a number has eleven digits and when it has twelve.
 
-We have descriptive language for all numbers based on the place value of the different digits: ones, tens, thousands, ten thousands, etc. We tend to rely upon this language more when we start dealing with larger numbers. Here's a chart for some of the most common numbers we see and use in the world around us:
+We have descriptive language for all numbers based on the place value of the different digits: ones, tens, thousands, ten thousands, etc. We tend to rely upon this language more when we start dealing with larger numbers. Here is a table for some of the most common numbers we see and use in the world around us:
 
-*Whole Number Powers of 10*
+| Power of ten | Value | Name |
+|---|---|---|
+| $10^0$ | 1 | one |
+| $10^1$ | 10 | ten |
+| $10^2$ | 100 | hundred |
+| $10^3$ | 1,000 | thousand |
+| $10^4$ | 10,000 | ten thousand |
+| $10^5$ | 100,000 | hundred thousand |
+| $10^6$ | 1,000,000 | million |
+| $10^9$ | 1,000,000,000 | billion |
+| $10^{12}$ | 1,000,000,000,000 | trillion |
 
 Each number above has a corresponding power of ten and this power of ten will be important as we start to work with the content in this section. This descriptive language also covers even larger numbers: trillion, quadrillion, quintillion, sextillion, septillion, and so on. There's also corresponding language to describe very small numbers, such as thousandth, millionth, billionth, trillionth, etc.
 
@@ -81,9 +91,16 @@ Note that roughly 2.6*million* seconds is one month, while roughly 2.5*billion* 
 
 ## Scientific Notation for Small Numbers
 
-Scientific notation can also be useful when working with numbers smaller than 1. As we saw in  Figure , we can represent thousands, millions, billions, trillions, etc., with positive integer exponents on 10. We can similarly represent numbers smaller than 1 (which are written as tenths, hundredths, thousandths, millionths, billionths, trillionths, etc.), with *negative* integer exponents on 10. This relationship is outlined in  Figure .
+Scientific notation can also be useful when working with numbers smaller than 1. As the table above shows, we can represent thousands, millions, billions, trillions, etc., with positive integer exponents on 10. We can similarly represent numbers smaller than 1 (which are written as tenths, hundredths, thousandths, millionths, billionths, trillionths, etc.), with *negative* integer exponents on 10. This relationship is outlined in the table below.
 
-*Negative Integer Powers of 10*
+| Power of ten | Value | Name |
+|---|---|---|
+| $10^{-1}$ | 0.1 | tenth |
+| $10^{-2}$ | 0.01 | hundredth |
+| $10^{-3}$ | 0.001 | thousandth |
+| $10^{-6}$ | 0.000001 | millionth |
+| $10^{-9}$ | 0.000000001 | billionth |
+| $10^{-12}$ | 0.000000000001 | trillionth |
 
 To see how this works with a digit other than 1, let's look at 0.005. When we state 0.005 as a number, we say "5 thousandths." Thus $0.005=5\times \frac{1}{1000}$. The fraction $\frac{1}{1000}$ can be written as $\frac{1}{10^3}$, which we know is equivalent to $10^{-3}$. Using negative exponents, we can then rewrite 0.005 as $5\times10^{-3}$. This is the scientific notation for 0.005.
 

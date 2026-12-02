@@ -8,8 +8,8 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-43 paragraphs across 28 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
-and 16 `likely`. Every one sits
+41 paragraphs across 27 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+and 11 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
 drops the image, so that it needed no judgement, held 49 rows again, every one of them restored by
@@ -1457,6 +1457,11 @@ at 2 feet every 3 years from starting heights of 2 and 5 feet, and the perpendic
 `y=2x` and `y=-x/2` with slope triangles and a right-angle marker. They are `parallel-*.svg`
 under `public/diagrams/algebra/`. The orphan total moves from 46 to 43 and the likely tier from
 16 to 13.
+
+**The powers of ten, 2026-12-02.** The two captions in `arith.sci_notation.ops` were charts of
+place value rather than pictures, so they became Markdown tables of the power, its value and its
+name, and the two references to a figure became "the table above" and "the table below". The
+orphan total moves from 43 to 41 and the lesson count from 28 to 27.
 
 ## 8. Order of work
 
