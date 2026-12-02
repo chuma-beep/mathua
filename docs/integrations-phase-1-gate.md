@@ -80,6 +80,14 @@ the current week from `new Date()`. One generator test fails intermittently unde
 parallel load and passes on rerun. Neither file is touched by the integrations
 work, and neither should be reported as a pass.
 
+Later fix, 2026-12-02: both are repaired. `monthsAvailable` now requires the
+earliest anchor to predate the current week, so a Monday that falls in the
+previous month no longer opens an empty Month tab, and the day-snap test
+addresses its calendar cell by ISO date. `ra.deriv.cantor_function` now asks a
+different question for each of its three sections, and the shipping contract
+passes the seed its comment claims, so the comparison is deterministic. The
+leaderboard and generator suites are green.
+
 ## What was built
 
 - A read-only Drive v3 adapter with a structured query instead of a raw `q`
