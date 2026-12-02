@@ -130,8 +130,20 @@ func getJWTSecret() []byte {
 
 type Claims struct {
 	StudentID string `json:"sub"`
+	// Purpose is empty on a session token. It exists so a token minted for a
+	// narrower job can be rejected by ValidateToken rather than trusted for
+	// everything the subject is allowed to do.
+	Purpose string `json:"purpose,omitempty"`
 	jwt.RegisteredClaims
 }
+
+const (
+	// SessionAudience scopes a bearer token to session use. ValidateToken
+	// requires it, so a token minted for another purpose with the same secret
+	// cannot authenticate a request.
+	SessionAudience = "session"
+	sessionIssuer   = "mathua"
+)
 
 type AuthService struct {
 	repo storage.Repository
@@ -442,12 +454,20 @@ func (a *AuthService) ValidateToken(tokenStr string) (string, error) {
 			return nil, jwt.ErrSignatureInvalid
 		}
 		return getJWTSecret(), nil
-	})
+	},
+		jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}),
+		jwt.WithIssuer(sessionIssuer),
+		jwt.WithAudience(SessionAudience))
 	if err != nil {
 		return "", err
 	}
 	if !tok.Valid {
 		return "", jwt.ErrSignatureInvalid
+	}
+	// A session token never carries a purpose. Rejecting a non-empty one keeps
+	// any future narrow-purpose token from becoming a session by accident.
+	if claims.Purpose != "" {
+		return "", jwt.ErrTokenInvalidClaims
 	}
 	if claims.StudentID == "" {
 		return "", jwt.ErrTokenRequiredClaimMissing
@@ -459,6 +479,8 @@ func generateToken(studentID string) (string, error) {
 	claims := &Claims{
 		StudentID: studentID,
 		RegisteredClaims: jwt.RegisteredClaims{
+			Issuer:    sessionIssuer,
+			Audience:  jwt.ClaimStrings{SessionAudience},
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(30 * 24 * time.Hour)),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),
 		},

@@ -1,6 +1,8 @@
 package auth
 
 import (
+	"crypto/hmac"
+	"crypto/sha256"
 	"errors"
 	"strings"
 	"time"
@@ -16,6 +18,18 @@ const (
 	notificationUnsubscribePurpose  = "notification_unsubscribe"
 	notificationUnsubscribeTTL      = 30 * 24 * time.Hour
 )
+
+// unsubscribeLabel separates the unsubscribe signing key from the session key.
+// The audience check in ValidateToken is the primary defence; the separate key
+// means a token minted here does not verify under the session key at all.
+const unsubscribeLabel = "mathua/notification-unsubscribe/v1"
+
+// unsubscribeKey derives a purpose-specific HMAC key from the session secret.
+func unsubscribeKey() []byte {
+	mac := hmac.New(sha256.New, getJWTSecret())
+	mac.Write([]byte(unsubscribeLabel))
+	return mac.Sum(nil)
+}
 
 type notificationUnsubscribeClaims struct {
 	Purpose string `json:"purpose"`
@@ -42,7 +56,7 @@ func NotificationUnsubscribeToken(studentID string) (string, error) {
 			ExpiresAt: jwt.NewNumericDate(now.Add(notificationUnsubscribeTTL)),
 		},
 	}
-	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString(getJWTSecret())
+	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString(unsubscribeKey())
 }
 
 // ParseNotificationUnsubscribeToken verifies the signature, issuer, audience,
@@ -57,7 +71,7 @@ func ParseNotificationUnsubscribeToken(raw string) (string, error) {
 		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok || t.Method.Alg() != jwt.SigningMethodHS256.Alg() {
 			return nil, errors.New("unexpected signing method")
 		}
-		return getJWTSecret(), nil
+		return unsubscribeKey(), nil
 	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}),
 		jwt.WithIssuer(notificationUnsubscribeIssuer),
 		jwt.WithAudience(NotificationUnsubscribeAudience))

@@ -267,3 +267,43 @@ func TestAuth_VerifyEmail_WhitespaceAndTrimming(t *testing.T) {
 		t.Errorf("expected student ID %q, got %q", st.ID, verifiedID)
 	}
 }
+
+func TestAuth_ValidateTokenRequiresSessionAudience(t *testing.T) {
+	svc := newTestService(t)
+	now := time.Now()
+
+	// A well-signed token for another audience must not authenticate.
+	foreign := &Claims{
+		StudentID: "student-123",
+		RegisteredClaims: jwt.RegisteredClaims{
+			Issuer:    sessionIssuer,
+			Audience:  jwt.ClaimStrings{NotificationUnsubscribeAudience},
+			ExpiresAt: jwt.NewNumericDate(now.Add(time.Hour)),
+		},
+	}
+	raw, err := jwt.NewWithClaims(jwt.SigningMethodHS256, foreign).SignedString(getJWTSecret())
+	if err != nil {
+		t.Fatalf("sign: %v", err)
+	}
+	if _, err := svc.ValidateToken(raw); err == nil {
+		t.Error("accepted a token with a foreign audience")
+	}
+
+	// A session-audience token that declares a purpose is not a session token.
+	purposed := &Claims{
+		StudentID: "student-123",
+		Purpose:   "notification_unsubscribe",
+		RegisteredClaims: jwt.RegisteredClaims{
+			Issuer:    sessionIssuer,
+			Audience:  jwt.ClaimStrings{SessionAudience},
+			ExpiresAt: jwt.NewNumericDate(now.Add(time.Hour)),
+		},
+	}
+	raw, err = jwt.NewWithClaims(jwt.SigningMethodHS256, purposed).SignedString(getJWTSecret())
+	if err != nil {
+		t.Fatalf("sign: %v", err)
+	}
+	if _, err := svc.ValidateToken(raw); err == nil {
+		t.Error("accepted a session-audience token carrying a purpose")
+	}
+}

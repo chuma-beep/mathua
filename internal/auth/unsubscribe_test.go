@@ -65,7 +65,7 @@ func TestNotificationUnsubscribeTokenRejectsWrongAudienceAndPurpose(t *testing.T
 			ExpiresAt: jwt.NewNumericDate(now.Add(time.Hour)),
 		},
 	})
-	raw, err := forged.SignedString(getJWTSecret())
+	raw, err := forged.SignedString(unsubscribeKey())
 	if err != nil {
 		t.Fatalf("sign: %v", err)
 	}
@@ -83,7 +83,7 @@ func TestNotificationUnsubscribeTokenRejectsWrongAudienceAndPurpose(t *testing.T
 			ExpiresAt: jwt.NewNumericDate(now.Add(time.Hour)),
 		},
 	})
-	raw, err = wrongAudience.SignedString(getJWTSecret())
+	raw, err = wrongAudience.SignedString(unsubscribeKey())
 	if err != nil {
 		t.Fatalf("sign: %v", err)
 	}
@@ -104,11 +104,34 @@ func TestNotificationUnsubscribeTokenRejectsExpired(t *testing.T) {
 			ExpiresAt: jwt.NewNumericDate(now.Add(24 * time.Hour)),
 		},
 	}
-	raw, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString(getJWTSecret())
+	raw, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString(unsubscribeKey())
 	if err != nil {
 		t.Fatalf("sign: %v", err)
 	}
 	if _, err := ParseNotificationUnsubscribeToken(raw); err == nil {
 		t.Error("accepted an expired token")
+	}
+}
+
+// The direction the original tests missed: an unsubscribe link must not work as
+// a session token.
+func TestNotificationUnsubscribeTokenIsNotASessionToken(t *testing.T) {
+	raw, err := NotificationUnsubscribeToken("stu_123")
+	if err != nil {
+		t.Fatalf("mint: %v", err)
+	}
+	svc := newTestService(t)
+	if _, err := svc.ValidateToken(raw); err == nil {
+		t.Fatal("unsubscribe token validated as a session token")
+	}
+}
+
+func TestSessionTokenIsNotAnUnsubscribeLink(t *testing.T) {
+	raw, err := generateToken("stu_123")
+	if err != nil {
+		t.Fatalf("mint: %v", err)
+	}
+	if _, err := ParseNotificationUnsubscribeToken(raw); err == nil {
+		t.Fatal("session token parsed as an unsubscribe link")
 	}
 }
