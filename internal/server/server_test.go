@@ -1435,6 +1435,9 @@ func TestGuestToken_ClaimAdoptsProgress(t *testing.T) {
 	if refused := postGuest(t, mux, `{"student_id":"`+ghost+`"}`, ""); refused.Code != 401 {
 		t.Fatalf("bare existing guest id: expected 401, got %d: %s", refused.Code, refused.Body.String())
 	}
+	if _, err := store.ClaimGuestStudent("guest_someone_else", "Other"); err != nil {
+		t.Fatalf("seed other guest row: %v", err)
+	}
 	other, err := auth.IssueGuestToken("guest_someone_else")
 	if err != nil {
 		t.Fatalf("issue other token: %v", err)
@@ -1497,6 +1500,9 @@ func TestSignupAdoptsGuestProgress(t *testing.T) {
 	body := `{"name":"Ada","username":"ada_guest","password":"Engine!n1","email":"ada-guest@example.com","student_id":"` + guest.ID + `"}`
 	if rec := signup(body, ""); rec.Code != 401 {
 		t.Fatalf("bare guest id on signup: expected 401, got %d: %s", rec.Code, rec.Body.String())
+	}
+	if _, err := store.ClaimGuestStudent("guest_someone_else", "Other"); err != nil {
+		t.Fatalf("seed other guest row: %v", err)
 	}
 	other, err := auth.IssueGuestToken("guest_someone_else")
 	if err != nil {
@@ -1897,6 +1903,15 @@ func TestAccountDelete(t *testing.T) {
 	if rec := del(pwToken, `{"phrase":"delete my account","password":"Wrong!n9"}`); rec.Code != 401 {
 		t.Fatalf("wrong password: expected 401, got %d: %s", rec.Code, rec.Body.String())
 	}
+	// Wrong method → 405, checked while the session still verifies.
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("POST", "/api/account", bytes.NewReader([]byte(`{}`)))
+	req.Header.Set("Authorization", "Bearer "+pwToken)
+	mux.ServeHTTP(rec, req)
+	if rec.Code != 405 {
+		t.Fatalf("method: expected 405, got %d", rec.Code)
+	}
+
 	// Correct → 200, rows gone, address reusable.
 	if rec := del(pwToken, `{"phrase":"delete my account","password":"Engine!n1"}`); rec.Code != 200 {
 		t.Fatalf("delete: expected 200, got %d: %s", rec.Code, rec.Body.String())
@@ -1907,17 +1922,9 @@ func TestAccountDelete(t *testing.T) {
 	if p, _ := store.GetAllProgress(pwSt.ID); len(p) != 0 {
 		t.Errorf("progress survives: %d", len(p))
 	}
-	// Retry → 404 (row already gone).
-	if rec := del(pwToken, `{"phrase":"delete my account","password":"Engine!n1"}`); rec.Code != 404 {
-		t.Fatalf("retry: expected 404, got %d: %s", rec.Code, rec.Body.String())
-	}
-	// Wrong method → 405 (token still verifies; the row is gone).
-	rec := httptest.NewRecorder()
-	req := httptest.NewRequest("POST", "/api/account", bytes.NewReader([]byte(`{}`)))
-	req.Header.Set("Authorization", "Bearer "+pwToken)
-	mux.ServeHTTP(rec, req)
-	if rec.Code != 405 {
-		t.Fatalf("method: expected 405, got %d", rec.Code)
+	// Retry → 401: the session died with the account.
+	if rec := del(pwToken, `{"phrase":"delete my account","password":"Engine!n1"}`); rec.Code != 401 {
+		t.Fatalf("retry: expected 401, got %d: %s", rec.Code, rec.Body.String())
 	}
 
 	// OAuth-only account: phrase alone suffices.

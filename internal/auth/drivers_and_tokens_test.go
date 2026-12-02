@@ -48,6 +48,9 @@ func TestGuestToken_ValidationAndExpiry(t *testing.T) {
 	}
 
 	// Valid guest student ID mints valid token
+	if _, err := svc.repo.ClaimGuestStudent("guest_abcdef123456", "Guest"); err != nil {
+		t.Fatalf("seed guest row: %v", err)
+	}
 	tok, err := IssueGuestToken("guest_abcdef123456")
 	if err != nil {
 		t.Fatalf("issue guest token: %v", err)

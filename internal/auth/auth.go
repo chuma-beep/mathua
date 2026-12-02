@@ -130,6 +130,10 @@ func getJWTSecret() []byte {
 
 type Claims struct {
 	StudentID string `json:"sub"`
+	// Version is the student's token generation at issue time. ValidateToken
+	// compares it to the stored value, so a password change can revoke tokens
+	// that have not expired.
+	Version int `json:"ver,omitempty"`
 	// Purpose is empty on a session token. It exists so a token minted for a
 	// narrower job can be rejected by ValidateToken rather than trusted for
 	// everything the subject is allowed to do.
@@ -248,7 +252,7 @@ func (a *AuthService) signup(name, username, password, guestID string) (string, 
 	if err != nil {
 		return "", nil, err
 	}
-	token, err := generateToken(st.ID)
+	token, err := a.issueToken(st.ID)
 	if err != nil {
 		return "", nil, err
 	}
@@ -278,7 +282,7 @@ func (a *AuthService) Login(username, password string) (string, *storage.Student
 	if err := bcrypt.CompareHashAndPassword([]byte(st.PasswordHash), []byte(password)); err != nil {
 		return "", nil, nil
 	}
-	token, err := generateToken(st.ID)
+	token, err := a.issueToken(st.ID)
 	if err != nil {
 		return "", nil, err
 	}
@@ -333,7 +337,7 @@ func (a *AuthService) LoginOrCreateOAuth(p OAuthProfile) (string, *storage.Stude
 			}
 			st.EmailVerified = true
 		}
-		tok, err := generateToken(st.ID)
+		tok, err := a.issueToken(st.ID)
 		if err != nil {
 			return "", nil, err
 		}
@@ -356,7 +360,7 @@ func (a *AuthService) LoginOrCreateOAuth(p OAuthProfile) (string, *storage.Stude
 				_ = a.repo.SetAvatarURL(st.ID, p.AvatarURL)
 				st.AvatarURL = p.AvatarURL
 			}
-			tok, err := generateToken(st.ID)
+			tok, err := a.issueToken(st.ID)
 			if err != nil {
 				return "", nil, err
 			}
@@ -385,7 +389,7 @@ func (a *AuthService) LoginOrCreateOAuth(p OAuthProfile) (string, *storage.Stude
 	if u := a.EnsureUsername(st.ID); u != "" {
 		st.Username = u
 	}
-	tok, err := generateToken(st.ID)
+	tok, err := a.issueToken(st.ID)
 	if err != nil {
 		return "", nil, err
 	}
@@ -473,12 +477,19 @@ func (a *AuthService) ValidateToken(tokenStr string) (string, error) {
 	if claims.StudentID == "" {
 		return "", jwt.ErrTokenRequiredClaimMissing
 	}
+	// A token minted before a password change carries an older generation and
+	// stops working here, without waiting for the 30-day expiry.
+	version, err := a.repo.TokenVersion(claims.StudentID)
+	if err != nil || version != claims.Version {
+		return "", jwt.ErrTokenInvalidClaims
+	}
 	return claims.StudentID, nil
 }
 
-func generateToken(studentID string) (string, error) {
+func generateToken(studentID string, version int) (string, error) {
 	claims := &Claims{
 		StudentID: studentID,
+		Version:   version,
 		RegisteredClaims: jwt.RegisteredClaims{
 			Issuer:    sessionIssuer,
 			Audience:  jwt.ClaimStrings{SessionAudience},
@@ -490,23 +501,33 @@ func generateToken(studentID string) (string, error) {
 	return token.SignedString(getJWTSecret())
 }
 
-// IssueSessionToken mints the 30-day bearer token for a student. Package-level
-// so a handler that has already proved the student's identity, an OAuth callback
-// or a redeemed one-time code, does not need an AuthService method just to sign.
-func IssueSessionToken(studentID string) (string, error) {
+// issueToken stamps the student's current token generation into a fresh token.
+func (a *AuthService) issueToken(studentID string) (string, error) {
+	version, err := a.repo.TokenVersion(studentID)
+	if err != nil {
+		return "", err
+	}
+	return generateToken(studentID, version)
+}
+
+// IssueSessionToken mints the 30-day bearer token for a student. It reads the
+// student's token generation so a password change can invalidate older tokens.
+func (a *AuthService) IssueSessionToken(studentID string) (string, error) {
 	if strings.TrimSpace(studentID) == "" {
 		return "", errors.New("student_id is required")
 	}
-	return generateToken(studentID)
+	return a.issueToken(studentID)
 }
 
 // IssueGuestToken mints a bearer token for a guest student row. It carries
 // no guest marker, ownership is uniform: the token proves the caller owns
-// the student ID, registered or not. Package-level (not a method) so the
-// guest handler works even when the AuthService is unwired (dev/test);
-// the secret machinery is process-global either way.
+// the student ID, registered or not. Guest rows never bump their token
+// generation, so version 0 is the correct stamp.
 func IssueGuestToken(studentID string) (string, error) {
-	return IssueSessionToken(studentID)
+	if strings.TrimSpace(studentID) == "" {
+		return "", errors.New("student_id is required")
+	}
+	return generateToken(studentID, 0)
 }
 
 func generateSecret() []byte {

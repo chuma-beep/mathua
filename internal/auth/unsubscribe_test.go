@@ -127,7 +127,7 @@ func TestNotificationUnsubscribeTokenIsNotASessionToken(t *testing.T) {
 }
 
 func TestSessionTokenIsNotAnUnsubscribeLink(t *testing.T) {
-	raw, err := generateToken("stu_123")
+	raw, err := generateToken("stu_123", 0)
 	if err != nil {
 		t.Fatalf("mint: %v", err)
 	}

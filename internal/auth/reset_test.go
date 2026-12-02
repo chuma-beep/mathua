@@ -42,7 +42,7 @@ func TestChangePassword_EdgeCases(t *testing.T) {
 	svc := newTestService(t)
 
 	// Non-existent student
-	if err := svc.ChangePassword("nonexistent-id", "Current123!", "NewPass123!"); err == nil {
+	if _, err := svc.ChangePassword("nonexistent-id", "Current123!", "NewPass123!"); err == nil {
 		t.Fatal("expected error for non-existent student, got nil")
 	}
 
@@ -51,7 +51,7 @@ func TestChangePassword_EdgeCases(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create student: %v", err)
 	}
-	if err := svc.ChangePassword(st.ID, "Old!", "NewPass123!"); err == nil || err.Error() != "no password set, use password reset instead" {
+	if _, err := svc.ChangePassword(st.ID, "Old!", "NewPass123!"); err == nil || err.Error() != "no password set, use password reset instead" {
 		t.Fatalf("expected 'no password set, use password reset instead', got: %v", err)
 	}
 }

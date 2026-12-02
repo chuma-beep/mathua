@@ -5779,7 +5779,7 @@ func (s *Server) handleSessionExchange(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "login link is invalid or expired", 401)
 		return
 	}
-	token, err := auth.IssueSessionToken(studentID)
+	token, err := s.auth.IssueSessionToken(studentID)
 	if err != nil {
 		writeError(w, "could not start session", 500)
 		return
@@ -5876,11 +5876,12 @@ func (s *Server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "invalid request", 400)
 		return
 	}
-	if err := s.auth.ChangePassword(studentID, req.CurrentPassword, req.NewPassword); err != nil {
+	token, err := s.auth.ChangePassword(studentID, req.CurrentPassword, req.NewPassword)
+	if err != nil {
 		writeError(w, err.Error(), 400)
 		return
 	}
-	writeJSON(w, map[string]interface{}{"ok": true})
+	writeJSON(w, map[string]interface{}{"ok": true, "token": token})
 }
 
 // PUT /api/profile, update display name and/or recovery email.

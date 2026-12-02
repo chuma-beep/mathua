@@ -1,5 +1,5 @@
 import { API_BASE } from './apiBase'
-import { getAuthHeaders, authedFetch } from './auth'
+import { getAuthHeaders, authedFetch, setToken } from './auth'
 import { z } from 'zod'
 
 export { API_BASE }
@@ -1662,6 +1662,10 @@ export async function changePassword(currentPassword: string, newPassword: strin
 		body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
 	})
 	if (!res.ok) await throwWithResponse(res, `Change password failed: ${res.status}`)
+	// The change bumped the token generation, so the old token is now dead.
+	// Trade the response's fresh token in before the next request.
+	const data = (await res.json()) as { token?: string }
+	if (typeof data.token === 'string' && data.token) setToken(data.token)
 }
 
 export const OAUTH_PROVIDERS = ['google', 'github', 'facebook', 'microsoft', 'discord', 'apple'] as const

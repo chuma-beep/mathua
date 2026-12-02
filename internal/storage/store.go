@@ -1155,6 +1155,10 @@ type Repository interface {
 	UpdateStudentName(studentID, name string) error
 	SetEmail(studentID, email string) error
 	SetEmailVerified(studentID string, verified bool) error
+	// TokenVersion is the generation a session token must match. Bumping it
+	// invalidates every token issued before the bump.
+	TokenVersion(studentID string) (int, error)
+	BumpTokenVersion(studentID string) error
 	SetPasswordHash(studentID, hash string) error
 	CreatePasswordReset(tokenHash, studentID string, expiresAt time.Time) error
 	ConsumePasswordReset(tokenHash string) (studentID string, ok bool, err error)

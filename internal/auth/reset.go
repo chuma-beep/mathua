@@ -116,11 +116,17 @@ func (a *AuthService) CompletePasswordReset(token, newPassword string) (string, 
 	if err := a.repo.SetPasswordHash(studentID, string(hash)); err != nil {
 		return "", nil, err
 	}
+	// Revoke every token issued under the old password before minting one for
+	// this session. Otherwise a stolen token survives the reset it was meant to
+	// defend against.
+	if err := a.repo.BumpTokenVersion(studentID); err != nil {
+		return "", nil, err
+	}
 	st, err := a.repo.GetStudent(studentID)
 	if err != nil || st == nil {
 		return "", nil, fmt.Errorf("load student: %w", err)
 	}
-	tok, err := generateToken(st.ID)
+	tok, err := a.issueToken(st.ID)
 	if err != nil {
 		return "", nil, err
 	}
@@ -149,23 +155,31 @@ func (a *AuthService) CheckPassword(studentID, password string) error {
 
 // ChangePassword verifies the current password before setting the new one
 // (logged-in flow, no email involved).
-func (a *AuthService) ChangePassword(studentID, currentPassword, newPassword string) error {
+func (a *AuthService) ChangePassword(studentID, currentPassword, newPassword string) (string, error) {
 	st, err := a.repo.GetStudent(studentID)
 	if err != nil || st == nil {
-		return fmt.Errorf("load student: %w", err)
+		return "", fmt.Errorf("load student: %w", err)
 	}
 	if st.PasswordHash == "" {
-		return errors.New("no password set, use password reset instead")
+		return "", errors.New("no password set, use password reset instead")
 	}
 	if err := bcrypt.CompareHashAndPassword([]byte(st.PasswordHash), []byte(currentPassword)); err != nil {
-		return errors.New("current password is incorrect")
+		return "", errors.New("current password is incorrect")
 	}
 	if err := ValidatePassword(newPassword); err != nil {
-		return err
+		return "", err
 	}
 	hash, err := bcrypt.GenerateFromPassword([]byte(newPassword), bcrypt.DefaultCost)
 	if err != nil {
-		return err
+		return "", err
 	}
-	return a.repo.SetPasswordHash(studentID, string(hash))
+	if err := a.repo.SetPasswordHash(studentID, string(hash)); err != nil {
+		return "", err
+	}
+	// Changing the password revokes sessions on every other device. The caller
+	// gets a token stamped with the new generation so this device stays signed in.
+	if err := a.repo.BumpTokenVersion(studentID); err != nil {
+		return "", err
+	}
+	return a.issueToken(studentID)
 }

@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS students (
     google_id            TEXT NOT NULL DEFAULT '',
     avatar_url           TEXT NOT NULL DEFAULT '',
     email_verified       INTEGER NOT NULL DEFAULT 0,
+    token_version        INTEGER NOT NULL DEFAULT 0,
     country              TEXT NOT NULL DEFAULT '',
     country_at           TEXT NOT NULL DEFAULT '',
     device               TEXT NOT NULL DEFAULT '',

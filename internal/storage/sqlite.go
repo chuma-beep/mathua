@@ -147,6 +147,7 @@ func authMigrate(db *sql.DB) error {
 		"ALTER TABLE students ADD COLUMN google_id TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE students ADD COLUMN avatar_url TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE students ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 0",
+		"ALTER TABLE students ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0",
 		// Coarse location from the Cloudflare edge. Country only, never a city
 		// or a coordinate, and never alongside a stored IP address.
 		"ALTER TABLE students ADD COLUMN country TEXT NOT NULL DEFAULT ''",
@@ -662,6 +663,21 @@ func (s *SQLiteStore) SetEmailVerified(studentID string, verified bool) error {
 	_, err := s.db.Exec("UPDATE students SET email_verified = ? WHERE id = ?", v, studentID)
 	if err != nil {
 		return fmt.Errorf("set email verified: %w", err)
+	}
+	return nil
+}
+
+func (s *SQLiteStore) TokenVersion(studentID string) (int, error) {
+	var v int
+	if err := s.db.QueryRow("SELECT token_version FROM students WHERE id = ?", studentID).Scan(&v); err != nil {
+		return 0, err
+	}
+	return v, nil
+}
+
+func (s *SQLiteStore) BumpTokenVersion(studentID string) error {
+	if _, err := s.db.Exec("UPDATE students SET token_version = token_version + 1 WHERE id = ?", studentID); err != nil {
+		return fmt.Errorf("bump token version: %w", err)
 	}
 	return nil
 }

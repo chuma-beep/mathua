@@ -197,18 +197,27 @@ func TestPasswordReset_RequestSilent(t *testing.T) {
 
 func TestChangePassword(t *testing.T) {
 	svc := newTestService(t)
-	_, st, err := svc.Signup("Cid", "cid", "Engine!n1")
+	oldTok, st, err := svc.Signup("Cid", "cid", "Engine!n1")
 	if err != nil {
 		t.Fatalf("signup: %v", err)
 	}
-	if err := svc.ChangePassword(st.ID, "Wrong!n9", "N3w!passw"); err == nil {
+	if _, err := svc.ChangePassword(st.ID, "Wrong!n9", "N3w!passw"); err == nil {
 		t.Error("expected wrong-current rejected")
 	}
-	if err := svc.ChangePassword(st.ID, "Engine!n1", "weak"); err == nil {
+	if _, err := svc.ChangePassword(st.ID, "Engine!n1", "weak"); err == nil {
 		t.Error("expected weak-new rejected")
 	}
-	if err := svc.ChangePassword(st.ID, "Engine!n1", "N3w!passw"); err != nil {
+	newTok, err := svc.ChangePassword(st.ID, "Engine!n1", "N3w!passw")
+	if err != nil {
 		t.Fatalf("change: %v", err)
+	}
+	// The pre-change token is revoked, and the returned one carries the new
+	// generation so this device stays signed in.
+	if _, err := svc.ValidateToken(oldTok); err == nil {
+		t.Error("a token issued before the password change still validates")
+	}
+	if _, err := svc.ValidateToken(newTok); err != nil {
+		t.Errorf("the token returned by the change does not validate: %v", err)
 	}
 	if _, _, err := svc.Login("cid", "N3w!passw"); err != nil {
 		t.Errorf("login with changed password: %v", err)
@@ -225,6 +234,9 @@ func TestIssueAndValidateToken(t *testing.T) {
 
 	// Valid token issuance and validation
 	sid := "guest_student_xyz_123"
+	if _, err := svc.repo.ClaimGuestStudent(sid, "Guest"); err != nil {
+		t.Fatalf("seed guest row: %v", err)
+	}
 	tok, err := IssueGuestToken(sid)
 	if err != nil || tok == "" {
 		t.Fatalf("issue guest token: %v", err)
