@@ -159,20 +159,28 @@ func w6bCn(n int) string {
 	return strconv.Itoa(n)
 }
 
-// w6bCantor asks for the numerator of C(m/3^k) over 2^k, for a ternary
-// endpoint whose digits are 0 and 2 only. On the Cantor set those digits map
-// to the binary digits 0 and 1, so the value is the binary number they spell.
+// w6bCantor covers the three sections of the cantor_function concept:
+// evaluating the staircase at a ternary endpoint, the flat removed intervals
+// where C is constant, and the singular behaviour on the measure-zero Cantor
+// set. Each section asks a different quantity, so a concept change cannot be
+// served by the same question three times.
 func w6bCantor(kp int) generator.Problem {
-	f := map[string]string{}
-	var k int
 	switch kp {
 	case 1:
-		k = w6bRR(2, 4)
+		return w6bCantorEndpoint(kp)
 	case 2:
-		k = w6bRR(3, 5)
+		return w6bCantorFlat(kp)
 	default:
-		k = w6bRR(4, 6)
+		return w6bCantorSingular(kp)
 	}
+}
+
+// w6bCantorEndpoint asks for the numerator of C(m/3^k) over 2^k, for a ternary
+// endpoint whose digits are 0 and 2 only. On the Cantor set those digits map
+// to the binary digits 0 and 1, so the value is the binary number they spell.
+func w6bCantorEndpoint(kp int) generator.Problem {
+	f := map[string]string{}
+	k := w6bRR(2, 4)
 	digits := make([]int, k)
 	bits := make([]int, k)
 	m, a := 0, 0
@@ -194,6 +202,52 @@ func w6bCantor(kp int) generator.Problem {
 	q := fmt.Sprintf("Let \\(C\\) be the Cantor function. The ternary endpoint \\(x=%d/%d\\) has ternary digits 0.%s. If \\(C(x)=A/%d\\), what is \\(A\\)? (enter a number)", m, den3, w6bDigits(digits), den2)
 	ex := fmt.Sprintf("On the Cantor set a ternary digit 0 becomes the binary digit 0, and a ternary digit 2 becomes the binary digit 1. The digits %s give the binary digits %s, so \\(C(%d/%d)=%d/%d\\). The numerator is %d.", w6bDigits(digits), w6bDigits(bits), m, den3, a, den2, a)
 	return w6bR(kp, q, strconv.Itoa(a), ex, f)
+}
+
+// w6bCantorFlat asks for the value C takes on one of the open middle thirds
+// removed from [0,1]. C is constant there, and the constant is the binary
+// number spelled by the ternary prefix the interval follows.
+func w6bCantorFlat(kp int) generator.Problem {
+	f := map[string]string{}
+	j := w6bRR(1, 4)
+	digits := make([]int, j)
+	bits := make([]int, j)
+	m, a := 0, 0
+	for i := 0; i < j; i++ {
+		d := 2 * w6bRR(0, 1)
+		digits[i] = d
+		bits[i] = d / 2
+		m = m*3 + d
+		a = a*2 + d/2
+	}
+	den := w6bPow(3, j+1)
+	den2 := w6bPow(2, j)
+	left, right := 3*m+1, 3*m+2
+	w6bI(f, "j", j)
+	w6bI(f, "m", m)
+	w6bI(f, "left_numerator", left)
+	w6bI(f, "right_numerator", right)
+	w6bI(f, "denominator", den)
+	w6bI(f, "binary_denominator", den2)
+	f["ternary_digits"] = w6bJoin(digits)
+	f["binary_digits"] = w6bJoin(bits)
+	q := fmt.Sprintf("When the Cantor set is built, the open interval \\((%d/%d,%d/%d)\\) is one of the middle thirds removed from \\([0,1]\\). The Cantor function is constant on that interval, and its value there is \\(A/%d\\). What is \\(A\\)? (enter a number)", left, den, right, den, den2)
+	ex := fmt.Sprintf("The interval follows the ternary endpoint 0.%s. On the Cantor set those digits become the binary digits %s, so \\(C\\) has already reached \\(%d/%d\\) at the endpoint and stays there across the removed interval. The numerator is %d.", w6bDigits(digits), w6bDigits(bits), a, den2, a)
+	return w6bR(kp, q, strconv.Itoa(a), ex, f)
+}
+
+// w6bCantorSingular asks how many closed intervals remain after a stage of the
+// construction. The set on which C rises is the intersection of those stages,
+// so its measure is zero, which is what makes C singular.
+func w6bCantorSingular(kp int) generator.Problem {
+	f := map[string]string{}
+	k := w6bRR(2, 12)
+	n := w6bPow(2, k)
+	w6bI(f, "k", k)
+	w6bI(f, "intervals", n)
+	q := fmt.Sprintf("The Cantor function is constant on every removed middle third and rises only on the Cantor set, which has measure zero. After %d stages of the construction the remaining set is a union of \\(N\\) closed intervals. What is \\(N\\)? (enter a number)", k)
+	ex := fmt.Sprintf("Each stage replaces every remaining interval with two, so after %d stages there are \\(2^{%d}=%d\\) closed intervals. Their intersection is the Cantor set, and it is on that measure-zero set that \\(C\\) does all of its rising.", k, k, n)
+	return w6bR(kp, q, strconv.Itoa(n), ex, f)
 }
 
 func w6bOuterMeasure(kp int) generator.Problem {

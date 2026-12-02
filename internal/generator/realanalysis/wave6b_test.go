@@ -101,6 +101,9 @@ func w6bTestReal(t *testing.T, kind string, kp int, p generator.Problem) int {
 	t.Helper()
 	switch kind {
 	case "cantor_function":
+		if kp == 3 {
+			return w6bPow(2, w6bTestInt(t, p, "k"))
+		}
 		a := 0
 		for _, d := range w6bTestInts(t, p, "ternary_digits") {
 			a = a*2 + d/2

@@ -50,8 +50,13 @@ func TestConceptShippingContract(t *testing.T) {
 		}
 		first := make([]string, 0, 3)
 		for ordinal := 1; ordinal <= 3; ordinal++ {
+			// The same seed for every ordinal is the point of the check: two
+			// sections that differ only by a larger random draw are not
+			// aligned. Without the seed the comparison is random and can pass
+			// or fail on a rerun.
 			problems, err := reg.BatchGenerateContext(cid, 3, generator.GeneratorContext{
 				Difficulty: 0.5,
+				Seed:       4242,
 				KPOrdinal:  ordinal,
 			})
 			if err != nil || len(problems) == 0 {
