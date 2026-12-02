@@ -220,13 +220,17 @@ describe('ConceptGraphFlow domain focus', () => {
     expect(labels.some(l => l.startsWith('Gamma One'))).toBe(false)
   })
 
-  it('keeps a selected concept visible even outside the focused domain', () => {
-    const { container } = render(
-      <ConceptGraphFlow concepts={many} focusDomain="domA" selectedId="c1" />
+  it('does not remount the map when a selection changes', () => {
+    // Selection is dimming, not mounting. Adding the selected concept here made
+    // every click re-run dagre over the whole view.
+    const { container, rerender } = render(
+      <ConceptGraphFlow concepts={many} focusDomain="domA" selectedId="a1" />
     )
-    const labels = renderedLabels(container)
-    expect(labels.some(l => l.startsWith('Gamma One'))).toBe(true)
-    expect(labels.some(l => l.startsWith('Beta Two'))).toBe(false)
+    const before = renderedLabels(container).sort()
+    rerender(<ConceptGraphFlow concepts={many} focusDomain="domA" selectedId="c1" />)
+    const after = renderedLabels(container).sort()
+    expect(after).toEqual(before)
+    expect(after.some(l => l.startsWith('Gamma One'))).toBe(false)
   })
 })
 
@@ -257,6 +261,7 @@ describe('ConceptGraphFlow keyboard controls', () => {
     expect(reactFlowMocks.fitView).toHaveBeenCalledWith({
       padding: 0.15,
       maxZoom: 1,
+      minZoom: 0.55,
       duration: 300,
     })
   })

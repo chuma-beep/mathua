@@ -942,19 +942,11 @@ function GraphInner({
         if (conceptById.has(d)) ids.add(d)
       }
     }
-    // A deep-linked or selected concept must stay visible even when it falls
-    // outside the focused domain, along with its direct context.
-    if (effectiveSelected) {
-      ids.add(effectiveSelected)
-      for (const p of conceptById.get(effectiveSelected)?.prerequisites ?? []) {
-        if (conceptById.has(p)) ids.add(p)
-      }
-      for (const d of dependentsMap.get(effectiveSelected) ?? []) {
-        if (conceptById.has(d)) ids.add(d)
-      }
-    }
+    // Selection is applied as dimming by the neighbourhood set below, never as a
+    // change to the mounted set: adding the selection here made every click
+    // re-run dagre over the whole view synchronously.
     return ids
-  }, [goalIds, focusIds, focusDomain, concepts, conceptById, dependentsMap, effectiveSelected, trimToGoal])
+  }, [goalIds, focusIds, focusDomain, concepts, conceptById, dependentsMap, trimToGoal])
 
   // Lay out only what is mounted. A domain subset used to hand all 3030
   // concepts to dagre, which stacked about 170,000px of nodes and drove
@@ -1202,7 +1194,7 @@ function GraphInner({
             size={1}
             color={theme === 'dark' ? '#2a2a30' : '#d4d4d8'}
           />
-          <Controls showInteractive={false} style={CONTROLS_STYLE} />
+          <Controls showInteractive={false} style={CONTROLS_STYLE} fitViewOptions={FIT_VIEW_OPTIONS} />
           <MiniMap
             pannable
             zoomable

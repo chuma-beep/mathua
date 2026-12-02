@@ -93,8 +93,12 @@ function GraphContent() {
   const [scores, setScores] = useState<Scores | null>(null)
   const [graphError, setGraphError] = useState(false)
   const [goalId, setGoalId] = useState<string | null>(goalParam)
-  const [focusId, setFocusId] = useState<string | null>(focusParam)
-  const [goalPathOnly, setGoalPathOnly] = useState(false)
+  // ?concept= is a deep link to one concept, so it starts in focus view: the
+  // domain overview must not swallow the link the learner was sent.
+  const [focusId, setFocusId] = useState<string | null>(focusParam ?? conceptParam)
+  // A goal trims the map to its prerequisite cone by default. Mounting all
+  // 3030 nodes was the old behaviour and it was unreadable.
+  const [goalPathOnly, setGoalPathOnly] = useState(true)
   const [mobilePanel, setMobilePanel] = useState<'browse' | 'goal'>('browse')
   const [goalPickerOpen, setGoalPickerOpen] = useState(false)
   const [pendingLocalGoal, setPendingLocalGoal] = useState<string | null>(null)
@@ -180,7 +184,8 @@ function GraphContent() {
   }, [mounted, loggedIn, goalParam, focusParam])
 
   useEffect(() => {
-    if (!loggedIn) return
+    // Guest progress is authorised by the API too (`guest_` ids), so a guest
+    // diagnostic colours the map instead of being silently dropped.
     const user = getUserInfo()
     if (!user) return
     const id = user.student_id
@@ -198,6 +203,29 @@ function GraphContent() {
   useEffect(() => {
     setSelectedId(conceptParam)
   }, [conceptParam])
+
+  // Back and forward move the URL without remounting the page. Sync the focus
+  // and domain state when the parameters actually change, not on first render,
+  // so a concept deep link initialised above is not immediately cleared.
+  const lastFocusParam = useRef(focusParam)
+  useEffect(() => {
+    if (focusParam === lastFocusParam.current) return
+    lastFocusParam.current = focusParam
+    setFocusId(focusParam)
+  }, [focusParam])
+
+  const lastDomainParam = useRef(domainParam)
+  useEffect(() => {
+    if (domainParam === lastDomainParam.current) return
+    lastDomainParam.current = domainParam
+    if (!domainParam) {
+      setActiveDomain(null)
+      return
+    }
+    if (DOMAIN_ORDER.includes(domainParam as (typeof DOMAIN_ORDER)[number])) {
+      setActiveDomain(domainParam)
+    }
+  }, [domainParam])
 
   const concepts = useMemo(() => graphData
     ? graphData.nodes.map((n) => ({
@@ -255,7 +283,9 @@ function GraphContent() {
   const handleSetGoal = useCallback(async (id: string) => {
     setGoalId(id)
     setFocusId(null)
-    setGoalPathOnly(false)
+    // Keep the path trim on: a goal defaults to its prerequisite cone. The
+    // learner can still choose Full graph explicitly.
+    setGoalPathOnly(true)
     setActiveDomain(null)
     setPendingLocalGoal(null)
     writeLocalGoal(id)
@@ -315,9 +345,9 @@ function GraphContent() {
 
   const domains = useMemo(() => {
     const set = new Set<string>()
-    for (const c of concepts) set.add(c.domain)
+    for (const c of statusSource) set.add(c.domain)
     return DOMAIN_ORDER.filter(d => set.has(d))
-  }, [concepts])
+  }, [statusSource])
 
   // The ALL filter used to mount all 3030 nodes and 5612 edges at once. Fit to a
   // 12,270 x 8,820 px layout that is a wall of unreadable labels, so the page now
@@ -326,14 +356,14 @@ function GraphContent() {
   const domainCards = useMemo(() => domains.map(d => {
     let total = 0
     let learned = 0
-    for (const c of concepts) {
+    for (const c of statusSource) {
       if (c.domain !== d) continue
       total++
       const status = conceptStatuses[c.id]
       if (status === 'mastered' || status === 'decaying') learned++
     }
     return { id: d, total, learned }
-  }), [domains, concepts, conceptStatuses])
+  }), [domains, statusSource, conceptStatuses])
 
   const onPathNodes = useMemo(() => {
     if (!activeDomain) return undefined
@@ -364,6 +394,11 @@ function GraphContent() {
     // concept, so the graph would render empty with no indication of why.
     if (activeDomain && !DOMAIN_ORDER.includes(activeDomain as (typeof DOMAIN_ORDER)[number])) {
       setActiveDomain(null)
+    }
+    // A concept deep link is a focus, not a domain filter. Set it once so the
+    // overview does not render over the concept the learner asked for.
+    if (conceptParam && !focusParam && !goalParam) {
+      if (conceptById.has(conceptParam)) setFocusId(conceptParam)
     }
     if (!conceptParam || !activeDomain) return
     const c = conceptById.get(conceptParam)
