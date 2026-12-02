@@ -34,6 +34,7 @@ corresponding parameters added: for \(i\ne j\),
 \[
 (X_1,\dots,X_i+X_j,\dots)\sim
 \mathrm{Dirichlet}(\alpha_1,\dots,\alpha_i+\alpha_j,\dots).
+\]
 
 ## Proof
 

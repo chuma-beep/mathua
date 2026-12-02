@@ -28,6 +28,7 @@ Equivalently, with gain \(K=\Sigma H^{T}(H\Sigma H^{T}+R)^{-1}\),
 \[
 \mu^{\prime}=\mu+K(y-H\mu),\qquad
 \Sigma^{\prime}=(I-KH)\Sigma.
+\]
 
 ## Proof
 

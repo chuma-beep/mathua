@@ -23,6 +23,7 @@ Let \(X_1,\dots,X_n\) be independent with \(a_i\le X_i\le b_i\), let
 \[
 \Pr(|S-\mathbb{E}[S]|\ge t)
 \le 2\exp\left(-\frac{2t^2}{\sum_{i=1}^n (b_i-a_i)^2}\right).
+\]
 
 ## Proof
 

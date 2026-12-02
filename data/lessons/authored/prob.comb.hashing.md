@@ -32,6 +32,7 @@ probability at most \(1/n\), then the expected number of keys found in the bucke
 a given key, including the key itself, is at most
 \[
 1+\frac{m-1}{n}.
+\]
 
 ## Proof
 

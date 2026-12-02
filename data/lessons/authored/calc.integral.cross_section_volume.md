@@ -54,8 +54,7 @@ $$ V=\int_0^4\frac{9}{16}y^2dy=\frac{9}{16}\cdot\frac{64}{3}=12 . $$
 
 **Answer.** $V=12$ cubic units.
 
-**Check.** The pyramid formula gives $\frac13(\text{base area})(\text{height})
-=\frac13\cdot9\cdot4=12$.
+**Check.** The pyramid formula gives $\frac13(\text{base area})(\text{height}) =\frac13\cdot9\cdot4=12$.
 
 ### Common mistake
 

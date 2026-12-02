@@ -30,6 +30,7 @@ F(x_1,\dots,x_d)=C(F_1(x_1),\dots,F_d(x_d)).
 If the marginals are continuous, \(C\) is unique and is given by
 \[
 C(u_1,\dots,u_d)=F(F_1^{-1}(u_1),\dots,F_d^{-1}(u_d)).
+\]
 
 ## Proof
 
@@ -60,6 +61,7 @@ bivariate normal with correlation \(\rho\),
 With \(\rho=0.5\), \(\arcsin(0.5)=\pi/6\), so
 \[
 C(0.5,0.5)=\frac14+\frac{\pi/6}{2\pi}=\frac14+\frac1{12}=\frac13.
+\]
 
 **Answer.** \(C(0.5,0.5)=1/3\approx0.3333\).
 

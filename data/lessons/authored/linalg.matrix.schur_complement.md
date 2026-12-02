@@ -24,7 +24,7 @@ If $M$ is symmetric positive definite then so are $A$ and $S$.
 
 ## Proof
 
-Factor $M=\begin{pmatrix}I&0\\CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&0\\0&S\end{pmatrix}\begin{pmatrix}I&A^{-1}B\\0&I\end{pmatrix}$, verified by block multiplication using $D=CA^{-1}B+S$. The determinants of the first and third factors are 1 (unit triangular blocks), so taking determinants gives $\det M=\det A\det S$. For positivity, $x^{\mathsf T}Ax>0$ follows from testing vectors with zero second block, and $y^{\mathsf T}Sy>0$ from testing vectors with second block $y$ and first block $-A^{-1}By$.
+Factor $M=\begin{pmatrix}I&0\\ CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&0\\0&S\end{pmatrix}\begin{pmatrix}I&A^{-1}B\\0&I\end{pmatrix}$, verified by block multiplication using $D=CA^{-1}B+S$. The determinants of the first and third factors are 1 (unit triangular blocks), so taking determinants gives $\det M=\det A\det S$. For positivity, $x^{\mathsf T}Ax>0$ follows from testing vectors with zero second block, and $y^{\mathsf T}Sy>0$ from testing vectors with second block $y$ and first block $-A^{-1}By$.
 
 ## Worked example
 

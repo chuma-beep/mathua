@@ -19,6 +19,7 @@ The optional stopping theorem says that stopping a martingale at a suitable rand
 Let \((M_n)\) be a martingale with respect to a filtration \((\mathcal{F}_n)\), and let \(\varphi\) be convex with \(E|\varphi(M_n)|<\infty\) for every \(n\). Then \((\varphi(M_n))\) is a submartingale:
 \[
 E\left[\varphi(M_{n+1})\mid\mathcal{F}_n\right]\ge\varphi(M_n).
+\]
 
 ## Proof
 

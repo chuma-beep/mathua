@@ -20,5 +20,4 @@ Each divisor is undone in reverse order and the dividend returns.
 
 Division is not associative, so the two orders differ. Computing
 \(\frac{3}{4} \div \frac{2}{3} \div \frac{5}{6}\) from the left gives \(\frac{27}{20}\), while
-grouping the last two divisors first gives \(\frac{3}{4} \div \left(\frac{2}{3} \div \frac{5}{6}\right)
-= \frac{3}{4} \div \frac{4}{5} = \frac{15}{16}\). Work from the left unless brackets say otherwise.
+grouping the last two divisors first gives \(\frac{3}{4} \div \left(\frac{2}{3} \div \frac{5}{6}\right) = \frac{3}{4} \div \frac{4}{5} = \frac{15}{16}\). Work from the left unless brackets say otherwise.

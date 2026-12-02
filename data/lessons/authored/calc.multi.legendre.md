@@ -57,8 +57,7 @@ $\int_{-1}^{1}x\cdot\frac{3x^2-1}{2}\,dx=\frac12\int_{-1}^{1}(3x^3-x)\,dx$.
 
 **Answer.** $\int_{-1}^{1}P_1P_2\,dx=0$, as orthogonality requires.
 
-**Check.** The norm of $P_2$ is $\frac{2}{5}$: $\int_{-1}^{1}\frac{(3x^2-1)^2}{4}dx
-=\frac14\int_{-1}^{1}(9x^4-6x^2+1)dx=\frac14\big(\frac{18}{5}-4+2\big)=\frac{2}{5}$. Yes.
+**Check.** The norm of $P_2$ is $\frac{2}{5}$: $\int_{-1}^{1}\frac{(3x^2-1)^2}{4}dx =\frac14\int_{-1}^{1}(9x^4-6x^2+1)dx=\frac14\big(\frac{18}{5}-4+2\big)=\frac{2}{5}$. Yes.
 
 ### Common mistake
 

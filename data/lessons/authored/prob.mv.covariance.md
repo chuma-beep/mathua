@@ -31,6 +31,7 @@ is symmetric and positive semidefinite: \(a^{\mathsf T}\Sigma a\ge0\) for every
 is almost surely constant. For a matrix \(A\) and vector \(b\),
 \[
 \operatorname{Cov}(AX+b)=A\Sigma A^{\mathsf T}.
+\]
 
 ## Proof
 
@@ -47,6 +48,7 @@ matrix. The transformation rule follows from
 \[
 \mathbb{E}[(AX+b-A\mu-b)(AX+b-A\mu-b)^{\mathsf T}]
 =A\,\mathbb{E}[(X-\mu)(X-\mu)^{\mathsf T}]\,A^{\mathsf T}.
+\]
 
 ## Worked example
 

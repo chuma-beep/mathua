@@ -34,4 +34,4 @@ For each edge $uv$, the sets of neighbours of $u$ and $v$ are disjoint, since a 
 
 ### Common mistake
 
-forgetting the floor; for odd $n$ the bound is $\lfloor n^2/4floor$ and the bipartition must be unbalanced.
+forgetting the floor; for odd $n$ the bound is $\lfloor n^2/4\rfloor$ and the bipartition must be unbalanced.

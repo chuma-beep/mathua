@@ -40,4 +40,4 @@ The recursion is an exponential moving average with mean lag $1/(1-\rho)$, so $v
 
 ### Common mistake
 
-omitting $arepsilon$; a coordinate whose gradient has been exactly zero gives $v=0$ and a division by zero.
+omitting $\varepsilon$; a coordinate whose gradient has been exactly zero gives $v=0$ and a division by zero.

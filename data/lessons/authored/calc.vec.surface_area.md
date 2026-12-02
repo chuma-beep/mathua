@@ -45,8 +45,7 @@ $r_\phi=R\sin\theta(-\sin\phi,\cos\phi,0)$.
 **Step 3.** $|r_\theta\times r_\phi|=R^2\sin\theta$, since the cross product has magnitude
 $R^2\sin\theta$ and points radially.
 
-**Step 4.** $A=\int_0^{2\pi}\int_0^{\pi}R^2\sin\theta\,d\theta\,d\phi
-=2\pi R^2\cdot2$.
+**Step 4.** $A=\int_0^{2\pi}\int_0^{\pi}R^2\sin\theta\,d\theta\,d\phi =2\pi R^2\cdot2$.
 
 **Answer.** $A=4\pi R^2$.
 

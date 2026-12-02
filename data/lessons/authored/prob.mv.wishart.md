@@ -29,6 +29,7 @@ W=\sum_{a=1}^{n}X_aX_a^{T}.
 Then \(E[W]=n\Sigma\), and for the entries \(w_{ij}\),
 \[
 \operatorname{Cov}(w_{ij},w_{kl})=n\left(\sigma_{ik}\sigma_{jl}+\sigma_{il}\sigma_{jk}\right).
+\]
 
 ## Proof
 

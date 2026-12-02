@@ -40,4 +40,4 @@ The right singular vectors are the eigenvectors of $A^{\mathsf T}A$, and the lef
 
 ### Common mistake
 
-forming $A^{\mathsf T}A$ explicitly for a badly conditioned matrix; the singular values below $\sqrt{arepsilon}\sigma_1$ are then lost.
+forming $A^{\mathsf T}A$ explicitly for a badly conditioned matrix; the singular values below $\sqrt{\varepsilon}\sigma_1$ are then lost.

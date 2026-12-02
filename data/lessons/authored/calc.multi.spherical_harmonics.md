@@ -50,14 +50,12 @@ $Y_{10}=\sqrt{\frac{3}{4\pi}}\cos\theta$.
 **Step 2.** Integrate over the sphere with $dS=\sin\theta\,d\theta\,d\phi$:
 $\int|Y_{10}|^2dS=\frac{3}{4\pi}\int_0^{2\pi}d\phi\int_0^{\pi}\cos^2\theta\sin\theta\,d\theta$.
 
-**Step 3.** $\int_0^{\pi}\cos^2\theta\sin\theta\,d\theta=\big[-\frac{\cos^3\theta}{3}\big]_0^{\pi}
-=\frac23$.
+**Step 3.** $\int_0^{\pi}\cos^2\theta\sin\theta\,d\theta=\big[-\frac{\cos^3\theta}{3}\big]_0^{\pi} =\frac23$.
 
 **Answer.** $\frac{3}{4\pi}\cdot2\pi\cdot\frac23=1$, so $Y_{10}$ is a unit vector in $L^2(S^2)$.
 
 **Check.** The eigenvalue: $\Delta_{S^2}\cos\theta=-2\cos\theta$, consistent with $-l(l+1)=-2$.
-Directly, $\frac{1}{\sin\theta}\frac{d}{d\theta}\big(\sin\theta\frac{d}{d\theta}\cos\theta\big)
-=\frac{1}{\sin\theta}(-\sin\theta\cos\theta)=-\cos\theta$ times 2. Yes.
+Directly, $\frac{1}{\sin\theta}\frac{d}{d\theta}\big(\sin\theta\frac{d}{d\theta}\cos\theta\big) =\frac{1}{\sin\theta}(-\sin\theta\cos\theta)=-\cos\theta$ times 2. Yes.
 
 ### Common mistake
 

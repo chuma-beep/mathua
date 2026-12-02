@@ -42,4 +42,4 @@ At a fixed point of the velocity recursion $v=\beta v+g$ gives $v=g/(1-\beta)$, 
 
 ### Common mistake
 
-using momentum with a large step size and then observing divergence; the effective rate is $\eta/(1-eta)$, so $\eta$ must be reduced by that factor.
+using momentum with a large step size and then observing divergence; the effective rate is $\eta/(1-\beta)$, so $\eta$ must be reduced by that factor.

@@ -46,8 +46,7 @@ Solve $-u''=1$ on $(0,1)$ with zero boundary values in the weak sense.
 **Step 1.** Guess $u=\frac{x(1-x)}{2}$, which satisfies $u(0)=u(1)=0$ and $u''=-1$.
 
 **Step 2.** Verify the identity: $u'=\frac{1-2x}{2}$, so
-$\int_0^1u'\varphi'=\frac12\int_0^1\varphi'-\int_0^1x\varphi'
-=\frac12\big[\varphi\big]_0^1-\Big(\big[x\varphi\big]_0^1-\int_0^1\varphi\Big)$.
+$\int_0^1u'\varphi'=\frac12\int_0^1\varphi'-\int_0^1x\varphi' =\frac12\big[\varphi\big]_0^1-\Big(\big[x\varphi\big]_0^1-\int_0^1\varphi\Big)$.
 
 **Step 3.** Boundary terms vanish because $\varphi(0)=\varphi(1)=0$ (test functions in
 $H^1_0$), leaving $\int_0^1\varphi$, which is $\int_0^1f\varphi$ with $f=1$.

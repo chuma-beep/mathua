@@ -19,6 +19,5 @@ The whole part decides first and the fraction decides only a tie.
 ### Common mistake
 
 The whole part decides before the fraction does. Comparing \(3\frac{7}{8}\) with
-\(4\frac{1}{8}\) by the fractions alone suggests the first is larger, because \(\frac{7}{8} >
-\frac{1}{8}\). The whole parts say otherwise: \(4\frac{1}{8}\) is larger, and no fractional
+\(4\frac{1}{8}\) by the fractions alone suggests the first is larger, because \(\frac{7}{8} > \frac{1}{8}\). The whole parts say otherwise: \(4\frac{1}{8}\) is larger, and no fractional
 part can outweigh a difference of one whole.

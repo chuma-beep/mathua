@@ -11,13 +11,11 @@ add and subtract, and the final answer usually goes back to mixed form.
 ## Word Problems
 
 Three curtains need \(2\frac{1}{2}\) yards each. Convert first:
-\(2\frac{1}{2} = \frac{5}{2}\), then \(3 \cdot \frac{5}{2} = \frac{15}{2} =
-7\frac{1}{2}\) yards. Converting before multiplying keeps the whole part
+\(2\frac{1}{2} = \frac{5}{2}\), then \(3 \cdot \frac{5}{2} = \frac{15}{2} = 7\frac{1}{2}\) yards. Converting before multiplying keeps the whole part
 from being multiplied twice.
 
 A \(9\frac{3}{4}\) liter tank drains in equal \(\frac{1}{2}\) liter portions:
-\(9\frac{3}{4} = \frac{39}{4}\), then \(\frac{39}{4} \div \frac{1}{2} =
-\frac{39}{4} \cdot \frac{2}{1} = \frac{78}{4} = 19\frac{1}{2}\) portions.
+\(9\frac{3}{4} = \frac{39}{4}\), then \(\frac{39}{4} \div \frac{1}{2} = \frac{39}{4} \cdot \frac{2}{1} = \frac{78}{4} = 19\frac{1}{2}\) portions.
 Division runs on the improper form; the mixed answer reads naturally.
 
 ## Strategy
@@ -34,9 +32,7 @@ problems should land near a whole-number estimate (about 3 × \(2\frac{1}{2}\)
 
 Paint covers \(10\frac{1}{2}\) square meters per liter and you have
 \(2\frac{1}{4}\) liters: \(10\frac{1}{2} = \frac{21}{2}\) and
-\(2\frac{1}{4} = \frac{9}{4}\), so \(\frac{21}{2} \cdot \frac{9}{4} =
-\frac{189}{8} = 23\frac{5}{8}\) square meters. Check: roughly \(10 \times 2 =
-20\), and \(23\frac{5}{8}\) is close, the multiplication checks out.
+\(2\frac{1}{4} = \frac{9}{4}\), so \(\frac{21}{2} \cdot \frac{9}{4} = \frac{189}{8} = 23\frac{5}{8}\) square meters. Check: roughly \(10 \times 2 = 20\), and \(23\frac{5}{8}\) is close, the multiplication checks out.
 
 ## Worked example
 

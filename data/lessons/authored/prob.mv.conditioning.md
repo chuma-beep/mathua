@@ -32,6 +32,7 @@ and suppose \(\Sigma_{22}\) is invertible. Then
 \[
 X_1\mid X_2=x_2\;\sim\;N\!\left(\mu_1+\Sigma_{12}\Sigma_{22}^{-1}(x_2-\mu_2),\;
 \Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}\right).
+\]
 
 ## Proof
 
@@ -70,6 +71,7 @@ and condition on \(X_2=1\). Then
 \((2/3)\cdot1=0.6667\), and the conditional variance is
 \[
 4-\frac{2\cdot2}{3}=4-\frac43=\frac83=2.6667.
+\]
 
 **Answer.** Mean \(0.6667\) and variance \(2.6667\).
 

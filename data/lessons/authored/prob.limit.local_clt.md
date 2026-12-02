@@ -25,8 +25,7 @@ variance \(\sigma^2\), and a common lattice span 1. Then for \(S_n=\sum_{i=1}^n 
 =\frac{1}{\sigma\sqrt n}\,\varphi\!\left(\frac{k-n\mu}{\sigma\sqrt n}\right)+o\!\left(\frac{1}{\sqrt n}\right)
 \]
 uniformly in \(k\), where \(\varphi\) is the standard normal density. In particular
-\(\Pr(S_n=k)\approx \frac{1}{\sigma\sqrt{2\pi n}}
-\exp\left(-\frac{(k-n\mu)^2}{2n\sigma^2}\right).
+\(\Pr(S_n=k)\approx \frac{1}{\sigma\sqrt{2\pi n}} \exp\left(-\frac{(k-n\mu)^2}{2n\sigma^2}\right).\)
 
 ## Proof
 

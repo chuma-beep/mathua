@@ -45,12 +45,10 @@ Compute the Christoffel symbols of the plane in polar coordinates, $g=dr^2+r^2d\
 $g^{rr}=1$, $g^{\theta\theta}=r^{-2}$.
 
 **Step 2.** Use the formula with $(i,j)=(\theta,\theta)$, $k=r$:
-$\Gamma^r_{\theta\theta}=\frac12g^{rr}\big(0+0-\partial_rg_{\theta\theta}\big)
-=\frac12(-2r)=-r$.
+$\Gamma^r_{\theta\theta}=\frac12g^{rr}\big(0+0-\partial_rg_{\theta\theta}\big) =\frac12(-2r)=-r$.
 
 **Step 3.** With $(i,j)=(r,\theta)$, $k=\theta$:
-$\Gamma^\theta_{r\theta}=\frac12g^{\theta\theta}\partial_rg_{\theta\theta}
-=\frac12r^{-2}(2r)=\frac1r$; by symmetry $\Gamma^\theta_{\theta r}=\frac1r$.
+$\Gamma^\theta_{r\theta}=\frac12g^{\theta\theta}\partial_rg_{\theta\theta} =\frac12r^{-2}(2r)=\frac1r$; by symmetry $\Gamma^\theta_{\theta r}=\frac1r$.
 
 **Answer.** $\Gamma^r_{\theta\theta}=-r$ and $\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=1/r$;
 all other symbols vanish.

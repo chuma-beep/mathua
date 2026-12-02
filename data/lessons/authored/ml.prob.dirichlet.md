@@ -40,4 +40,4 @@ Multiplying the Dirichlet density by the categorical likelihood $\prod_k\theta_k
 
 ### Common mistake
 
-using a uniform prior with $lpha=0$; the density is then improper and the posterior can be improper for some data.
+using a uniform prior with $\alpha=0$; the density is then improper and the posterior can be improper for some data.

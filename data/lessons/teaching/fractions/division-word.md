@@ -11,13 +11,11 @@ identify the total and the size of one group.
 ## Word Problems
 
 A recipe needs \(\frac{3}{4}\) cup of sugar and each cookie uses
-\(\frac{1}{8}\) cup. Servings: \(\frac{3}{4} \div \frac{1}{8} =
-\frac{3}{4} \cdot \frac{8}{1} = \frac{24}{4} = 6\) cookies. Dividing by
+\(\frac{1}{8}\) cup. Servings: \(\frac{3}{4} \div \frac{1}{8} = \frac{3}{4} \cdot \frac{8}{1} = \frac{24}{4} = 6\) cookies. Dividing by
 \(\frac{1}{8}\) means counting eighth-cups, and inverting turns it into a
 multiplication.
 
-A runner logs 4 miles in laps of \(\frac{2}{3}\) mile: \(4 \div \frac{2}{3} =
-\frac{4}{1} \cdot \frac{3}{2} = \frac{12}{2} = 6\) laps. A whole number is a
+A runner logs 4 miles in laps of \(\frac{2}{3}\) mile: \(4 \div \frac{2}{3} = \frac{4}{1} \cdot \frac{3}{2} = \frac{12}{2} = 6\) laps. A whole number is a
 fraction over 1, so it divides the same way.
 
 ## Strategy
@@ -33,8 +31,7 @@ groups than you started with.
 ## Practice
 
 How many \(\frac{3}{8}\)-liter bottles fill a \(\frac{3}{4}\)-liter jug?
-\(\frac{3}{4} \div \frac{3}{8} = \frac{3}{4} \cdot \frac{8}{3} =
-\frac{24}{12} = 2\) bottles. Check: 2 bottles at \(\frac{3}{8}\) liter each is
+\(\frac{3}{4} \div \frac{3}{8} = \frac{3}{4} \cdot \frac{8}{3} = \frac{24}{12} = 2\) bottles. Check: 2 bottles at \(\frac{3}{8}\) liter each is
 \(\frac{6}{8} = \frac{3}{4}\) liter, the division checks out.
 
 ## Worked example

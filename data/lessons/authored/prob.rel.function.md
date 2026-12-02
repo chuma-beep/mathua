@@ -27,6 +27,7 @@ Let a coherent system have minimal path sets \(P_1,\dots,P_m\), where a path set
 \max_{1\le j\le m}\prod_{i\in P_j}R_i
 \;\le\;R_{\text{sys}}\;\le\;
 \sum_{j=1}^{m}\prod_{i\in P_j}R_i .
+\]
 
 ## Proof
 

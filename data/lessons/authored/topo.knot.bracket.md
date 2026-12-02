@@ -30,7 +30,7 @@ is invariant under all three Reidemeister moves and hence is a knot invariant.
 ## Proof
 
 *RII.* Sliding one strand over another adds two crossings of opposite type. Applying the skein
-axiom $\langle \text{crossing}\rangle = A\langle \text{$A$-smoothing}\rangle + A^{-1}\langle \text{$B$-smoothing}\rangle$
+axiom $\langle \text{crossing}\rangle = A\langle \text{A-smoothing}\rangle + A^{-1}\langle \text{B-smoothing}\rangle$
 twice, the two terms that leave the diagram unchanged pair off, and the remaining terms combine to
 $\delta = -A^2 - A^{-2}$ times the original; the two crossings cancel exactly.
 

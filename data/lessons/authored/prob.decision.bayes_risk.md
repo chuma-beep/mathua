@@ -24,6 +24,7 @@ when \(\eta(x)\ge1/2\), and its risk is
 \[
 R^{*}=\mathbb{E}\left[\min(\eta(X),1-\eta(X))\right]
 =\frac12\left(1-\mathbb{E}|2\eta(X)-1|\right).
+\]
 
 ## Proof
 

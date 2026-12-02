@@ -34,4 +34,4 @@ The iteration is $x_{k+1}=Tx_k+c$ with $T=D^{-1}(L+U)$, so the error satisfies $
 
 ### Common mistake
 
-running Jacobi on a matrix that is not diagonally dominant; $A=egin{pmatrix}1&2\2&1\end{pmatrix}$ has $ho=2$ and diverges.
+running Jacobi on a matrix that is not diagonally dominant; $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$ has $\rho=2$ and diverges.

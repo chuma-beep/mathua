@@ -11,8 +11,7 @@ work is spotting the word *of* and deciding what it applies to.
 ## Word Problems
 
 A garden is \(\frac{3}{4}\) of an acre and \(\frac{2}{3}\) of it is planted
-with tomatoes. Planted area: \(\frac{2}{3} \cdot \frac{3}{4} =
-\frac{6}{12} = \frac{1}{2}\) acre. The word *of* signals multiplication, and
+with tomatoes. Planted area: \(\frac{2}{3} \cdot \frac{3}{4} = \frac{6}{12} = \frac{1}{2}\) acre. The word *of* signals multiplication, and
 the answer simplifies by dividing top and bottom by 6.
 
 A recipe calls for \(\frac{1}{2}\) cup of flour and you triple it:

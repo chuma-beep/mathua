@@ -127,7 +127,7 @@ $$\mathrm{arccot}(x) = \pi + \frac{1}{x} - \frac{1}{3x^3} + \frac{1}{5x^5} - \fr
 
 ## Theorem (The arccotangent)
 
-$\arccot : \mathbb{R} \to (0,\pi)$ is the inverse of cotangent restricted to $(0,\pi)$. It is strictly decreasing, has derivative $-1/(1+x^2)$, and satisfies $\arctan x + \arccot x = \pi/2$ for $x > 0$.
+$\operatorname{arccot} : \mathbb{R} \to (0,\pi)$ is the inverse of cotangent restricted to $(0,\pi)$. It is strictly decreasing, has derivative $-1/(1+x^2)$, and satisfies $\arctan x + \operatorname{arccot} x = \pi/2$ for $x > 0$.
 
 ## Proof
 
@@ -135,7 +135,7 @@ Cotangent decreases strictly from $+\infty$ to $-\infty$ on $(0,\pi)$, so the in
 
 ## Worked example
 
-Evaluate $\arccot(-1)$ and check the sign convention.
+Evaluate $\operatorname{arccot}(-1)$ and check the sign convention.
 
 **Step 1.** The angle in $(0,\pi)$ with cotangent $-1$ is $3\pi/4$.
 
@@ -143,10 +143,10 @@ Evaluate $\arccot(-1)$ and check the sign convention.
 
 **Step 3.** The identity holds here despite $x < 0$, as the ranges still align.
 
-**Answer.** $\arccot(-1) = 3\pi/4$.
+**Answer.** $\operatorname{arccot}(-1) = 3\pi/4$.
 
 **Check.** $\cot(3\pi/4) = -1$, and the value lies in $(0,\pi)$, consistent with the branch.
 
 ### Counterexample
 
-Conventions for arccotangent differ, and the identity can fail under another choice. Some texts define $\arccot x = \arctan(1/x)$ with range $(-\pi/2,\pi/2]$, which gives $\arccot(-1) = -\pi/4$ instead of $3\pi/4$. Then $\arctan x + \arccot x$ is not always $\pi/2$, and a formula imported across conventions is wrong for negative inputs.
+Conventions for arccotangent differ, and the identity can fail under another choice. Some texts define $\operatorname{arccot} x = \arctan(1/x)$ with range $(-\pi/2,\pi/2]$, which gives $\operatorname{arccot}(-1) = -\pi/4$ instead of $3\pi/4$. Then $\arctan x + \operatorname{arccot} x$ is not always $\pi/2$, and a formula imported across conventions is wrong for negative inputs.

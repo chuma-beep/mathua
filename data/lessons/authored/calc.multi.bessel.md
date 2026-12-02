@@ -38,15 +38,13 @@ Substitute $y=\sum a_kx^{k+\rho}$; the indicial equation gives $\rho=\pm n$. For
 recurrence is $a_k=-\frac{a_{k-2}}{k(k+2n)}$, which produces the displayed series. The ratio of
 successive terms tends to zero, so the series converges everywhere. For orthogonality put the
 equation in Sturm–Liouville form $(xy')'+ \big(x-\frac{n^2}{x}\big)y=0$ and repeat the
-self-adjoint subtraction used for Legendre, leaving the boundary term $x(J_n(\alpha x)J_n'(\beta
-x)-\dots)$ and hence weight $x$.
+self-adjoint subtraction used for Legendre, leaving the boundary term $x(J_n(\alpha x)J_n'(\beta x)-\dots)$ and hence weight $x$.
 
 ## Worked example
 
 Compute $J_0$ to three terms and evaluate at $x=1$.
 
-**Step 1.** $J_0(x)=\sum_k\frac{(-1)^k}{(k!)^2}\big(\frac{x}{2}\big)^{2k}
-=1-\frac{x^2}{4}+\frac{x^4}{64}-\cdots$.
+**Step 1.** $J_0(x)=\sum_k\frac{(-1)^k}{(k!)^2}\big(\frac{x}{2}\big)^{2k} =1-\frac{x^2}{4}+\frac{x^4}{64}-\cdots$.
 
 **Step 2.** At $x=1$: $1-0.25+0.015625=0.765625$.
 

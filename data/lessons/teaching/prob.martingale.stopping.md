@@ -32,6 +32,7 @@ almost surely finite with \(\mathbb{E}[\tau]<\infty\) and the increments of \(M\
 are bounded, then
 \[
 \mathbb{E}[M_\tau]=\mathbb{E}[M_0].
+\]
 
 ## Proof
 

@@ -44,17 +44,14 @@ with nonzero pairing.
 
 Show that $u(x)=|x|$ on $(-1,1)$ has weak derivative $v(x)=\operatorname{sign}x$.
 
-**Step 1.** Compute $\int_{-1}^{1}|x|\varphi'(x)dx
-=\int_{-1}^{0}(-x)\varphi'dx+\int_0^{1}x\varphi'dx$.
+**Step 1.** Compute $\int_{-1}^{1}|x|\varphi'(x)dx =\int_{-1}^{0}(-x)\varphi'dx+\int_0^{1}x\varphi'dx$.
 
 **Step 2.** Integrate by parts on each half, using that $\varphi$ vanishes at $\pm1$ but not at
 $0$:
-$\int_{-1}^{0}(-x)\varphi'=\big[-x\varphi\big]_{-1}^{0}+\int_{-1}^{0}\varphi
-=0+\int_{-1}^{0}\varphi$, and similarly
+$\int_{-1}^{0}(-x)\varphi'=\big[-x\varphi\big]_{-1}^{0}+\int_{-1}^{0}\varphi =0+\int_{-1}^{0}\varphi$, and similarly
 $\int_0^{1}x\varphi'=-\int_0^{1}\varphi$.
 
-**Step 3.** Sum: $\int_{-1}^{1}|x|\varphi'=\int_{-1}^{0}\varphi-\int_0^1\varphi
-=-\int_{-1}^{1}\operatorname{sign}(x)\varphi$.
+**Step 3.** Sum: $\int_{-1}^{1}|x|\varphi'=\int_{-1}^{0}\varphi-\int_0^1\varphi =-\int_{-1}^{1}\operatorname{sign}(x)\varphi$.
 
 **Answer.** $v=\operatorname{sign}x$ is the weak derivative, despite $u$ having no classical
 derivative at $0$.

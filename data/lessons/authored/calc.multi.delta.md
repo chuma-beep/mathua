@@ -35,8 +35,7 @@ $\langle\delta',\varphi\rangle=-\varphi'(0)$.
 ## Proof (derivation)
 
 Take a mollifier $\rho_\varepsilon$ with $\int\rho_\varepsilon=1$ and support in
-$|x|<\varepsilon$. For continuous $\varphi$, $|\int\rho_\varepsilon\varphi-\varphi(0)|\le
-\sup_{|x|<\varepsilon}|\varphi(x)-\varphi(0)|\to0$, so the mollifiers converge to $\delta$. For the
+$|x|<\varepsilon$. For continuous $\varphi$, $|\int\rho_\varepsilon\varphi-\varphi(0)|\le \sup_{|x|<\varepsilon}|\varphi(x)-\varphi(0)|\to0$, so the mollifiers converge to $\delta$. For the
 scaling, integrate against a test function and substitute $y=ax$: with $a>0$
 $\int\delta(ax)\varphi(x)dx=\frac1a\varphi(0)$; with $a<0$ the substitution flips the limits and
 adds a sign, giving $\frac{1}{|a|}$ in both cases. Integration by parts in the definition of the

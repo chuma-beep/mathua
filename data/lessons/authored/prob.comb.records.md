@@ -46,6 +46,7 @@ gives independence of all of them. Then
 \[
 \operatorname{Var}(R_n)=\sum_{k=1}^n \frac1k\left(1-\frac1k\right)
 = H_n-H_n^{(2)}.
+\]
 
 ## Worked example
 

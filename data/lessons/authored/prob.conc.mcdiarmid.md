@@ -26,6 +26,7 @@ whenever \(x\) and \(x'\) differ only in coordinate \(i\). Then for every \(t>0\
 \[
 \Pr(|f(X)-\mathbb{E}[f(X)]|\ge t)
 \le 2\exp\left(-\frac{2t^2}{\sum_{i=1}^n c_i^2}\right).
+\]
 
 ## Proof
 
@@ -42,6 +43,7 @@ difference sequence. Its increments are bounded by \(c_i\), so
 \[
 \Pr(|Z_n-Z_0|\ge t)
 \le 2\exp\left(-\frac{2t^2}{\sum_i c_i^2}\right).
+\]
 
 ## Worked example
 
@@ -51,6 +53,7 @@ indicators and therefore changes \(f\) by at most 1, so each \(c_i=1\) and
 \(\sum_i c_i^2=1000\). With \(t=50\),
 \[
 2\exp\left(-\frac{2\cdot 50^2}{1000}\right) = 2e^{-5} = 2\cdot0.006738 = 0.013476.
+\]
 
 **Answer.** \(\Pr(|f-\mathbb{E}f|\ge50)\le0.0135\).
 

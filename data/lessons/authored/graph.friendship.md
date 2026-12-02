@@ -29,7 +29,7 @@ Let $A$ be the adjacency matrix. The hypothesis says $A^2=J+D-I$ where $D$ is di
 ## Worked example
 
 **Step 1.** A single triangle has $n=3$, and each pair of vertices shares the third.
-**Step 2.** A windmill of two triangles sharing a hub: a hub and a leaf share the leaf$\'$s triangle partner, and two leaves in the same triangle share the hub.
+**Step 2.** A windmill of two triangles sharing a hub: a hub and a leaf share the leaf's triangle partner, and two leaves in the same triangle share the hub.
 **Step 3.** Two leaves from different triangles share only the hub.
 
 **Answer.** Every pair has exactly one common neighbour, so the windmill satisfies the hypothesis for each $k$.

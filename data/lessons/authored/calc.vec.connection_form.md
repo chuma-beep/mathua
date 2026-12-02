@@ -51,8 +51,7 @@ $de^\phi+\omega^\phi{}_\theta\wedge e^\theta=0$; antisymmetry gives
 $\omega^\theta{}_\phi=-\cos\theta\,d\phi$.
 
 **Step 3.** $d\omega^\theta{}_\phi=\sin\theta\,d\theta\wedge d\phi$, and the wedge product term
-vanishes because there is a single connection form. So $\Omega^\theta{}_\phi
-=\sin\theta\,d\theta\wedge d\phi$.
+vanishes because there is a single connection form. So $\Omega^\theta{}_\phi =\sin\theta\,d\theta\wedge d\phi$.
 
 **Step 4.** But $e^\theta\wedge e^\phi=\sin\theta\,d\theta\wedge d\phi$, hence
 $\Omega^\theta{}_\phi=e^\theta\wedge e^\phi$ and therefore $K=1$.

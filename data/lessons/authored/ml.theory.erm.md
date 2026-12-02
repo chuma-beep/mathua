@@ -40,4 +40,4 @@ Let $h^*$ minimise the true risk. Then $R(\hat h)\le\hat R_n(\hat h)+\varepsilon
 
 ### Common mistake
 
-bounding the ERM risk by the empirical risk plus $arepsilon$ only once; that misses the comparison with the best hypothesis.
+bounding the ERM risk by the empirical risk plus $\varepsilon$ only once; that misses the comparison with the best hypothesis.

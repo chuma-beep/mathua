@@ -44,4 +44,4 @@ The error satisfies $e_k=T^ke_0$, and for any $\varepsilon>0$ there is a norm wi
 
 ### Common mistake
 
-using $ho$ itself as the error after one step; the error after $k$ steps is $ho^k$, which decays geometrically.
+using $\rho$ itself as the error after one step; the error after $k$ steps is $\rho^k$, which decays geometrically.

@@ -46,4 +46,4 @@ Taylor expansion gives $f(x+h)-f(x)=hf'+\frac{h^2}{2}f''+\cdots$, so dividing by
 
 ### Common mistake
 
-shrinking $h$ indefinitely; below about $10^{-5}$ in double precision the rounding term $arepsilon/h$ dominates and the estimate gets worse.
+shrinking $h$ indefinitely; below about $10^{-5}$ in double precision the rounding term $\varepsilon/h$ dominates and the estimate gets worse.
