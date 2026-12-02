@@ -500,12 +500,12 @@ func (s *Server) reserveAIUsage(w http.ResponseWriter, r *http.Request) bool {
 // aiQuotaKey is the identity a daily AI budget is spent against.
 //
 // An authenticated registered caller is keyed by student id. A guest token and
-// an anonymous caller are keyed by IP, not by the id they present: guest ids are
-// minted freely by POST /api/auth/guest, so an id-based guest cap is bypassed by
-// asking for a new guest token. Keying guests by subject let one address drain
-// the global daily cap in minutes.
+// an anonymous caller are keyed by IP: guest rows are created freely by POST
+// /api/auth/guest and carry ordinary UUIDs, so neither the subject nor a prefix
+// identifies one. Keying guests by subject let one address mint guests and drain
+// the global daily cap.
 func (s *Server) aiQuotaKey(r *http.Request) string {
-	if sid, _ := r.Context().Value(authStudentKey{}).(string); sid != "" && !strings.HasPrefix(sid, "guest_") {
+	if sid, _ := r.Context().Value(authStudentKey{}).(string); sid != "" && s.registeredAccount(sid) {
 		return "u:" + sid
 	}
 	return "ip:" + clientIP(r, s.ipHeader)

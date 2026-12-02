@@ -2,6 +2,7 @@ package server
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -650,5 +651,33 @@ func TestAIAssistantHistoryIsBoundedToRecentTurns(t *testing.T) {
 	}
 	if replayed != maxAssistantHistory {
 		t.Errorf("replayed %d turns, want %d", replayed, maxAssistantHistory)
+	}
+}
+
+// A guest row carries an ordinary UUID, so a subject-prefix check cannot tell it
+// apart from a registered account. The quota must ask the database.
+func TestAIQuotaKeyGuestIsKeyedByIP(t *testing.T) {
+	s, _, _ := aiTestServer(t, 5)
+	st, err := s.repo.CreateStudent("Guest")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.HasPrefix(st.ID, "guest_") {
+		t.Fatalf("fixture assumption broken: guest id %q has a guest_ prefix", st.ID)
+	}
+	req := httptest.NewRequest("POST", "/api/ai/assistant", nil)
+	req.Header.Set("Fly-Client-IP", "203.0.113.9")
+	req = req.WithContext(context.WithValue(req.Context(), authStudentKey{}, st.ID))
+
+	if got := s.aiQuotaKey(req); got != "ip:203.0.113.9" {
+		t.Errorf("guest quota key = %q, want ip:203.0.113.9", got)
+	}
+	// Give the row a durable credential: now it is an account and gets its own
+	// budget.
+	if err := s.repo.SetEmail(st.ID, "account@example.com"); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.aiQuotaKey(req); got != "u:"+st.ID {
+		t.Errorf("registered quota key = %q, want u:%s", got, st.ID)
 	}
 }
