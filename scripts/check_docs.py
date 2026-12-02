@@ -817,14 +817,20 @@ def check_table_count(rep: Report) -> None:
         rep.error("internal/storage/migrate.go", "tables",
                   "no CREATE TABLE found; this checker cannot verify the docs")
         return
-    pat = re.compile(r"\b(five|six|seven|eight|\d+)\s+(?:core\s+)?tables?\b", re.I)
+    # The separator may be a space or a hyphen: "74 tables" and "the 74-table
+    # count" are the same claim, and the hyphenated form is how a stale 66 sat
+    # next to a correct 74 without this check noticing.
+    pat = re.compile(r"\b(five|six|seven|eight|\d+)\s*(?:-\s*|\s+)(?:core\s+)?tables?\b", re.I)
     words = {"five": 5, "six": 6, "seven": 7, "eight": 8}
     for doc in DOCS:
         for line_no, sent in sentences(read(doc)):
             for m in pat.finditer(sent):
-                got = words.get(m.group(1).lower(), None)
+                token = m.group(1).lower()
+                got = words.get(token)
+                if got is None and token.isdigit():
+                    got = int(token)
                 if got is None:
-                    got = int(m.group(1))
+                    continue
                 if got != len(tables):
                     rep.error(f"{doc}:{line_no}", "tables",
                               f'"{m.group(0)}" but the migration creates {len(tables)}')
