@@ -279,7 +279,7 @@
       "generator": "probability",
       "kps": 360,
       "kps_aligned": 120,
-      "median_words": 425,
+      "median_words": 426,
       "proof_gap": 0,
       "verdicts": {
         "strong": 120
