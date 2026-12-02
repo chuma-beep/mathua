@@ -552,7 +552,7 @@ that covers them all.
 | `43e00fb0` | fix: give the probability lessons their own bodies and knowledge points | five concept-specific lessons and aligned KP shards, no shared OpenStax prefix |
 | `c3eba353` | fix: close the remaining SSRF, invite and docs edge cases | push dialer refuses non-public addresses, invite requires a verified email, OneDrive ids validated, CSP/HSTS in single-binary mode, weak areas deduplicated and topologically ordered |
 
-### Behaviour changes an operator must know
+### Behavior changes an operator must know
 
 - **Every existing session token is now invalid.** The audience claim did not exist before, so
   clients sign in once after this deploy. There is no grace release.
