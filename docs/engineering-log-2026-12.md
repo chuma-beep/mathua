@@ -461,7 +461,7 @@ High, billing:
   subscription table has no unique `(provider, provider_customer_id)`.
 - Six Paddle event-mapping bugs: an adjustment's status is ignored, `chargeback_reverse` is
   read as a chargeback, a scheduled cancellation is recorded as a renewal, grace is reset
-  indefinitely, `subscription.created` forces non-active states active, and a paid invoice
+  indefinitely, `subscription.created` forces non-active states active and a paid invoice
   copies the previous period end. The webhook also never validates the price id.
 - `aiQuotaKey` keys guest tokens per subject, so minting guests bypasses the per-user AI
   quota and drains the global daily cap.
@@ -477,7 +477,7 @@ High, diagnostic and graph:
 
 Medium: CSP is report-only on Cloudflare and absent in single-binary mode, the Worker is
 reachable on `workers.dev`, several sensitive routes have no rate limit, SQLite lock upgrades
-can fail immediately, the container runs as root, CI uses mutable action tags, and OneDrive
+can fail immediately, the container runs as root, CI uses mutable action tags and OneDrive
 paths are not validated.
 
 ---
@@ -540,8 +540,8 @@ that covers them all.
 
 | Commit | Subject | What changed |
 | --- | --- | --- |
-| `02ed7cc5` | docs: correct the engineering log against the audit | 25 domains not 26, three Oxford commas, the 388-line statistics prefix, and section 10 recording the three overstatements |
-| `7f1441dd` | fix: scope session tokens to a session audience | `ValidateToken` requires `aud: session`, rejects a non-empty purpose, and unsubscribe tokens use a derived key |
+| `02ed7cc5` | docs: correct the engineering log against the audit | 25 domains not 26, three Oxford commas, the 388-line statistics prefix and section 10 recording the three overstatements |
+| `7f1441dd` | fix: scope session tokens to a session audience | `ValidateToken` requires `aud: session`, rejects a non-empty purpose and unsubscribe tokens use a derived key |
 | `19467ab3` | fix: hand OAuth logins to the browser as a one-time code | `/login?code=` trades a 90-second single-use code for the token by POST; `frontendRedirect` emits no token |
 | `11cd7dcf` | fix: require a verified email before linking an OAuth identity | provider verification is read from `email_verified`, `xms_edov` and `verified`; an unverified row no longer merges; `return` is validated before any redirect |
 | `223c1d84` | fix: revoke session tokens when the password changes | `students.token_version` is stamped into the token and compared on every request |
@@ -566,14 +566,42 @@ that covers them all.
 - **SQLite write transactions begin with a write lock.** Concurrent reads still interleave, but
   a write that started as a read no longer fails with `SQLITE_BUSY` after the upgrade.
 
+### Ops tail and the Settings section
+
+Four later commits closed what the ten above left open, and the fixes came from running the
+code rather than reading it.
+
+- `b8223776` restores the domain overview and loads guest progress. Defaulting `goalPathOnly`
+  to true had also switched off the overview, so `/graph` opened on the full map again. The
+  condition is now `!activeDomain && !focusId && !goalId`. The guest effect had never fetched
+  anything, because `getUserInfo()` is null for a guest and `getGuestId()` only reads; it now
+  uses `ensureGuestId()` and re-runs on the `auth-changed` event when the guest token arrives.
+- `f9b8120c` keys a guest's AI budget by address. A guest row is an ordinary UUID, not a
+  `guest_` prefix, so the prefix test never matched and every guest received a per-subject
+  budget. `aiQuotaKey` now asks `registeredAccount`, with a test that covers a guest row and
+  the same row after `SetEmail`.
+- `c0ebb028` pins every input the scheduled jobs run. The three workflows use commit SHAs with
+  version comments, the Fly installer is downloaded from a release and checked against
+  `FLYCTL_SHA256`, and `figures/requirements.txt` plus hashed font URLs replace the unpinned
+  installs. The efficacy PNG reproduced byte for byte under the pinned set; the PDF's render
+  was pixel-identical, so it was regenerated once and the first scheduled run is a no-op.
+  `contents: write` stays, because the job exists to commit the refreshed figure.
+- `1eb2707b` shows the resolved plan in Settings. It reads `/api/billing/status` and displays
+  plan, status, access date, paid-through date, cancel date and the server message. It starts
+  no checkout, because checkout belongs on the page that explains Plus. A free account's
+  `unknown` status is shown as "No subscription" rather than left as a word that reads like a
+  data fault.
+
+The container was also built and run to prove the non-root path: PID 1 is `mathua` at uid 999,
+`/app` is not writable by the app user, and a fresh root-owned Docker volume is chowned and
+written by the server as `mathua`.
+
 ### Deliberately not done
 
-- Settings still has no subscription section and there is no Paddle customer portal. Both are
-  product surfaces that need the provider to be live.
+- There is still no Paddle customer portal. It needs a live provider, so the Settings section
+  links to `/upgrade` instead.
 - CSP remains report-only on Cloudflare and in the Go binary. The export still carries inline
   bootstrap script, and the report window has not been read.
-- CI actions are still pinned by major tag rather than SHA, and the Fly installer is still
-  downloaded without a checksum. That needs the resolved commit hashes, not a guess.
 - Duplicate heading slugs are still generated by two implementations (`docsToc.ts` and
   `DocsMarkdown.tsx`). They agree on today's headings; unifying them is a refactor, not a fix.
 
