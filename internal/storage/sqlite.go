@@ -119,6 +119,10 @@ func (s *SQLiteStore) Migrate() error {
 
 func authMigrate(db *sql.DB) error {
 	migrations := []string{
+		"ALTER TABLE integration_documents ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
+		"ALTER TABLE integration_documents ADD COLUMN previous_id TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE integration_documents ADD COLUMN superseded_by TEXT NOT NULL DEFAULT ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_integration_documents_revision ON integration_documents(student_id, provider, external_id, revision)",
 		"ALTER TABLE students ADD COLUMN username TEXT",
 		"ALTER TABLE students ADD COLUMN password_hash TEXT",
 		"ALTER TABLE students ADD COLUMN course_id TEXT",
@@ -216,6 +220,19 @@ func authMigrate(db *sql.DB) error {
 		"ALTER TABLE timed_quiz_items ADD COLUMN xp_reason_code TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE timed_quiz_items ADD COLUMN xp_source TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE effort_signals ADD COLUMN review_run_id TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE reasoning_attempts ADD COLUMN attempt_key TEXT NOT NULL DEFAULT ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_reasoning_attempts_key ON reasoning_attempts(student_id, attempt_key) WHERE attempt_key != ''",
+		"ALTER TABLE course_topics ADD COLUMN parent TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE course_topics ADD COLUMN level INTEGER NOT NULL DEFAULT 0",
+		"ALTER TABLE entitlements ADD COLUMN grace_until INTEGER NOT NULL DEFAULT 0",
+		"ALTER TABLE course_plans ADD COLUMN idempotency_key TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE course_plans ADD COLUMN diagnostic_session_id TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE course_plan_items ADD COLUMN part INTEGER NOT NULL DEFAULT 1",
+		"ALTER TABLE course_plan_items ADD COLUMN parts INTEGER NOT NULL DEFAULT 1",
+		"ALTER TABLE course_plan_items ADD COLUMN unscheduled_reason TEXT NOT NULL DEFAULT ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_plans_key ON course_plans(student_id, map_id, idempotency_key) WHERE idempotency_key != ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_plans_revision_new ON course_plans(map_id, revision) WHERE idempotency_key != ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_mapper_diagnostics_session ON course_mapper_diagnostics(map_id, session_id)",
 	}
 	for _, m := range migrations {
 		if _, err := db.Exec(m); err != nil {
@@ -1598,6 +1615,7 @@ func (s *SQLiteStore) ResetProgress(studentID string) error {
 // docs for the exact scope). One transaction, child tables first, explicit
 // deletes rather than cascade reliance.
 func (s *SQLiteStore) DeleteAccount(studentID string) error {
+	now := time.Now().UTC().UnixNano()
 	tx, err := s.db.Begin()
 	if err != nil {
 		return fmt.Errorf("begin account delete: %w", err)
@@ -1652,6 +1670,11 @@ func (s *SQLiteStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM friend_blocks WHERE blocker_id = ? OR blocked_id = ?", []interface{}{studentID, studentID}},
 		{"DELETE FROM product_events WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM entitlements WHERE student_id = ?", []interface{}{studentID}},
+		// Contributor status is evidence, not learner progress. Keep the record for
+		// audit, detach it from the deleted account and revoke it so a future GitHub
+		// login cannot inherit it automatically.
+		{"INSERT INTO contributor_audit (contributor_id, action, actor, reason, detail, created_at) SELECT id, 'revoke', 'account_deletion', 'Mathua account deleted', '', ? FROM contributors WHERE student_id = ?", []interface{}{now, studentID}},
+		{"UPDATE contributors SET student_id = '', status = 'revoked', revoked_at = ?, revoked_by = 'account_deletion', revocation_reason = 'Mathua account deleted', updated_at = ? WHERE student_id = ?", []interface{}{now, now, studentID}},
 		{"DELETE FROM students WHERE id = ?", []interface{}{studentID}},
 	}
 	for _, st := range stmts {

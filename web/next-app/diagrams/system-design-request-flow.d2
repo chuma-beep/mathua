@@ -18,7 +18,7 @@ Grader: Grader Router\nNumeric / SymPy / Choice / etc
 
 Mastery: mastery.Machine.Next()\nStatus Transition
 
-SM2: scheduler.ComputeSM2()\nSpaced Repetition
+FSRS: scheduler.ReviewDue()\nFSRS-6 scheduling
 
 Upsert: repo.UpsertProgress()\nON CONFLICT UPSERT
 
@@ -40,8 +40,8 @@ Handler -> Engine: SubmitStudyAnswer()
 Engine -> Grade: Route to grader
 Grade -> Grader: Grade expected vs answer
 Grader -> Mastery: result + metrics
-Mastery -> SM2: Quality score (0-5)
-SM2 -> Upsert: Save progress + SM-2 state
+Mastery -> FSRS: Grade 1-4
+FSRS -> Upsert: Save progress + FSRS-6 state
 Upsert -> Weakness: If >0.3 propagate
 Weakness -> Attempt: Record attempt
 Attempt -> XP: Compute and add XP

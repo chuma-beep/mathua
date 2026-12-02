@@ -53,11 +53,13 @@ export default function ProofInput({
   order,
   onChange,
   disabled = false,
+  allowAside = true,
 }: {
   proof: ProofItem
   order: string[]
   onChange: (order: string[]) => void
   disabled?: boolean
+  allowAside?: boolean
 }) {
   if (proof.kind === 'proof_order') {
     return (
@@ -66,6 +68,7 @@ export default function ProofInput({
         order={order}
         onChange={onChange}
         disabled={disabled}
+        allowAside={allowAside}
       />
     )
   }

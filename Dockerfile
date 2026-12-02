@@ -41,7 +41,7 @@ RUN CGO_ENABLED=1 go build -o /mathua ./cmd/mathua
 FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libsqlite3-0 ca-certificates curl tar python3 python3-venv && rm -rf /var/lib/apt/lists/*
+    libsqlite3-0 ca-certificates curl tar python3 python3-venv poppler-utils && rm -rf /var/lib/apt/lists/*
 
 # Litestream streams the SQLite WAL to S3-compatible storage. The binary is
 # pinned by version and checksum so a release swap cannot change what

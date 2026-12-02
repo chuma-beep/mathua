@@ -1,0 +1,457 @@
+// Package paddle is the Paddle Billing adapter. It owns only the provider
+// details: creating a hosted checkout, verifying a webhook signature and
+// translating a Paddle event into the provider-neutral billing.Event. The
+// subscription state machine and all entitlement decisions stay in
+// internal/billing.
+package paddle
+
+import (
+	"bytes"
+	"context"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/chuma-beep/mathua/internal/billing"
+)
+
+const (
+	// SandboxBaseURL is the only API host this build calls. A live key must not
+	// be used until the owner and Paddle both approve production activation.
+	SandboxBaseURL = "https://sandbox-api.paddle.com"
+	// SignatureTolerance is Paddle's documented replay window.
+	SignatureTolerance = 5 * time.Second
+	// CheckoutTimeout bounds one provider request. Checkout creation is a user
+	// action, not a background job, and a slow provider must not hold a request
+	// open indefinitely.
+	CheckoutTimeout = 10 * time.Second
+)
+
+// Config is the environment-supplied adapter configuration. No secret has a
+// default and no price id is invented.
+type Config struct {
+	APIKey        string
+	WebhookSecret string
+	Environment   string
+	MonthlyPrice  string
+	AnnualPrice   string
+	BaseURL       string
+	HTTPClient    *http.Client
+}
+
+// Client is a configured Paddle adapter. A nil or incomplete Client is closed:
+// checkout and webhook verification both fail rather than guessing.
+type Client struct {
+	apiKey        string
+	webhookSecret string
+	environment   string
+	monthlyPrice  string
+	annualPrice   string
+	baseURL       string
+	http          *http.Client
+}
+
+// New returns a client. Environment must be "sandbox"; any other non-empty
+// value is treated as closed in this build. An empty BaseURL uses the sandbox
+// host, which tests override with an httptest server.
+func New(cfg Config) *Client {
+	env := strings.ToLower(strings.TrimSpace(cfg.Environment))
+	if env == "" {
+		env = "sandbox"
+	}
+	base := strings.TrimSpace(cfg.BaseURL)
+	if base == "" {
+		base = SandboxBaseURL
+	}
+	httpClient := cfg.HTTPClient
+	if httpClient == nil {
+		httpClient = &http.Client{Timeout: CheckoutTimeout}
+	}
+	return &Client{
+		apiKey:        strings.TrimSpace(cfg.APIKey),
+		webhookSecret: strings.TrimSpace(cfg.WebhookSecret),
+		environment:   env,
+		monthlyPrice:  strings.TrimSpace(cfg.MonthlyPrice),
+		annualPrice:   strings.TrimSpace(cfg.AnnualPrice),
+		baseURL:       strings.TrimRight(base, "/"),
+		http:          httpClient,
+	}
+}
+
+// Configured reports whether the adapter can create a sandbox checkout. It does
+// not mean checkout is enabled for learners; that is a separate owner gate.
+func (c *Client) Configured() bool {
+	return c != nil && c.environment == "sandbox" && c.apiKey != "" && c.webhookSecret != "" &&
+		strings.HasPrefix(c.monthlyPrice, "pri_") && strings.HasPrefix(c.annualPrice, "pri_")
+}
+
+// WebhookReady reports whether this build may verify a Paddle webhook. It is
+// separate from Configured because a webhook must be verifiable even before
+// checkout is approved, but it still requires the sandbox environment: this
+// release must not silently process live payment events.
+func (c *Client) WebhookReady() bool {
+	return c != nil && c.environment == "sandbox" && c.webhookSecret != ""
+}
+
+// PriceID maps the plan name the browser chose to the configured Paddle price.
+// An unknown plan is refused; the browser cannot send a price.
+func (c *Client) PriceID(plan string) string {
+	switch strings.ToLower(strings.TrimSpace(plan)) {
+	case "monthly", "month", "monthly_usd":
+		return c.monthlyPrice
+	case "annual", "year", "annual_usd":
+		return c.annualPrice
+	default:
+		return ""
+	}
+}
+
+// Checkout is the minimal result a browser needs. The URL is Paddle-hosted; no
+// card data reaches Mathua.
+type Checkout struct {
+	TransactionID string
+	URL           string
+}
+
+type checkoutRequest struct {
+	Items      []checkoutItem    `json:"items"`
+	CustomData map[string]string `json:"custom_data,omitempty"`
+}
+
+type checkoutItem struct {
+	PriceID  string `json:"price_id"`
+	Quantity int    `json:"quantity"`
+}
+
+type checkoutResponse struct {
+	Data struct {
+		ID       string `json:"id"`
+		Checkout struct {
+			URL string `json:"url"`
+		} `json:"checkout"`
+	} `json:"data"`
+}
+
+// CreateCheckout creates a Paddle transaction in sandbox and returns its hosted
+// checkout URL. The student id is carried in custom_data so the webhook can
+// bind the subscription to the Mathua account. A client-supplied price, amount
+// or entitlement is never accepted.
+func (c *Client) CreateCheckout(ctx context.Context, studentID, plan string) (Checkout, error) {
+	if !c.Configured() {
+		return Checkout{}, errors.New("paddle: checkout is not configured")
+	}
+	studentID = strings.TrimSpace(studentID)
+	if studentID == "" {
+		return Checkout{}, errors.New("paddle: student id is required")
+	}
+	priceID := c.PriceID(plan)
+	if priceID == "" {
+		return Checkout{}, errors.New("paddle: unknown plan")
+	}
+	body, err := json.Marshal(checkoutRequest{
+		Items:      []checkoutItem{{PriceID: priceID, Quantity: 1}},
+		CustomData: map[string]string{"student_id": studentID},
+	})
+	if err != nil {
+		return Checkout{}, err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+"/transactions", bytes.NewReader(body))
+	if err != nil {
+		return Checkout{}, err
+	}
+	req.Header.Set("Authorization", "Bearer "+c.apiKey)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Paddle-Version", "1")
+	res, err := c.http.Do(req)
+	if err != nil {
+		return Checkout{}, fmt.Errorf("paddle: create transaction: %w", err)
+	}
+	defer res.Body.Close()
+	raw, _ := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+	if res.StatusCode < 200 || res.StatusCode >= 300 {
+		return Checkout{}, fmt.Errorf("paddle: create transaction: status %d", res.StatusCode)
+	}
+	var out checkoutResponse
+	if err := json.Unmarshal(raw, &out); err != nil {
+		return Checkout{}, fmt.Errorf("paddle: decode transaction: %w", err)
+	}
+	if out.Data.ID == "" || out.Data.Checkout.URL == "" {
+		return Checkout{}, errors.New("paddle: transaction has no checkout url")
+	}
+	if !strings.HasPrefix(out.Data.Checkout.URL, "https://") {
+		return Checkout{}, errors.New("paddle: checkout url is not https")
+	}
+	return Checkout{TransactionID: out.Data.ID, URL: out.Data.Checkout.URL}, nil
+}
+
+// VerifyWebhook checks the Paddle-Signature header against the exact body. The
+// header may carry several h1 values during secret rotation, so one match is
+// enough. The timestamp is bounded to reject a replay.
+func (c *Client) VerifyWebhook(raw []byte, header string, now time.Time) error {
+	if c == nil || c.webhookSecret == "" {
+		return errors.New("paddle: webhook secret is not configured")
+	}
+	ts, signatures, err := parseSignatureHeader(header)
+	if err != nil {
+		return err
+	}
+	if now.IsZero() {
+		now = time.Now()
+	}
+	signedAt := time.Unix(ts, 0)
+	if now.Sub(signedAt) > SignatureTolerance || signedAt.Sub(now) > SignatureTolerance {
+		return errors.New("paddle: webhook timestamp is outside tolerance")
+	}
+	mac := hmac.New(sha256.New, []byte(c.webhookSecret))
+	mac.Write([]byte(strconv.FormatInt(ts, 10)))
+	mac.Write([]byte(":"))
+	mac.Write(raw)
+	want := mac.Sum(nil)
+	for _, sig := range signatures {
+		got, err := hex.DecodeString(strings.TrimSpace(sig))
+		if err == nil && hmac.Equal(got, want) {
+			return nil
+		}
+	}
+	return errors.New("paddle: invalid webhook signature")
+}
+
+func parseSignatureHeader(header string) (int64, []string, error) {
+	header = strings.TrimSpace(header)
+	if header == "" {
+		return 0, nil, errors.New("paddle: missing signature header")
+	}
+	var ts int64
+	var signatures []string
+	for _, part := range strings.Split(header, ";") {
+		key, value, ok := strings.Cut(strings.TrimSpace(part), "=")
+		if !ok {
+			continue
+		}
+		switch strings.TrimSpace(key) {
+		case "ts":
+			n, err := strconv.ParseInt(strings.TrimSpace(value), 10, 64)
+			if err != nil || n <= 0 {
+				return 0, nil, errors.New("paddle: invalid signature timestamp")
+			}
+			ts = n
+		case "h1":
+			// Paddle may put several candidate signatures in one header during
+			// secret rotation, either as repeated h1 fields or comma-separated.
+			for _, candidate := range strings.Split(value, ",") {
+				if v := strings.TrimSpace(candidate); v != "" {
+					signatures = append(signatures, v)
+				}
+			}
+		}
+	}
+	if ts == 0 || len(signatures) == 0 {
+		return 0, nil, errors.New("paddle: malformed signature header")
+	}
+	return ts, signatures, nil
+}
+
+type paddleEvent struct {
+	EventID    string          `json:"event_id"`
+	EventType  string          `json:"event_type"`
+	OccurredAt string          `json:"occurred_at"`
+	Data       json.RawMessage `json:"data"`
+}
+
+type paddleSubscription struct {
+	ID                   string            `json:"id"`
+	Status               string            `json:"status"`
+	CustomerID           string            `json:"customer_id"`
+	CurrencyCode         string            `json:"currency_code"`
+	CreatedAt            string            `json:"created_at"`
+	UpdatedAt            string            `json:"updated_at"`
+	StartedAt            string            `json:"started_at"`
+	NextBilledAt         string            `json:"next_billed_at"`
+	CanceledAt           string            `json:"canceled_at"`
+	CustomData           map[string]string `json:"custom_data"`
+	CurrentBillingPeriod struct {
+		StartsAt string `json:"starts_at"`
+		EndsAt   string `json:"ends_at"`
+	} `json:"current_billing_period"`
+	ScheduledChange *struct {
+		Action      string `json:"action"`
+		EffectiveAt string `json:"effective_at"`
+		ResumeAt    string `json:"resume_at"`
+	} `json:"scheduled_change"`
+	Items []struct {
+		Price struct {
+			ID        string `json:"id"`
+			ProductID string `json:"product_id"`
+		} `json:"price"`
+		TrialDates *struct {
+			StartsAt string `json:"starts_at"`
+			EndsAt   string `json:"ends_at"`
+		} `json:"trial_dates"`
+	} `json:"items"`
+}
+
+type paddleTransaction struct {
+	ID             string            `json:"id"`
+	Status         string            `json:"status"`
+	CustomerID     string            `json:"customer_id"`
+	SubscriptionID string            `json:"subscription_id"`
+	CustomData     map[string]string `json:"custom_data"`
+	CreatedAt      string            `json:"created_at"`
+	UpdatedAt      string            `json:"updated_at"`
+	BilledAt       string            `json:"billed_at"`
+	Items          []struct {
+		Price struct {
+			ID string `json:"id"`
+		} `json:"price"`
+	} `json:"items"`
+}
+
+// ParseEvent translates one verified Paddle payload. It deliberately does not
+// accept a full provider payload into billing.Event: only the fields the state
+// machine needs are copied.
+func ParseEvent(raw []byte) (billing.Event, error) {
+	var payload paddleEvent
+	if err := json.Unmarshal(raw, &payload); err != nil {
+		return billing.Event{}, fmt.Errorf("paddle: decode event: %w", err)
+	}
+	if strings.TrimSpace(payload.EventID) == "" || strings.TrimSpace(payload.EventType) == "" {
+		return billing.Event{}, errors.New("paddle: event id and type are required")
+	}
+	occurred := parseTime(payload.OccurredAt, time.Now().UTC())
+	event := billing.Event{
+		ID:         payload.EventID,
+		Provider:   "paddle",
+		Type:       billing.EventType(payload.EventType),
+		OccurredAt: occurred,
+	}
+	switch {
+	case strings.HasPrefix(payload.EventType, "subscription."):
+		var sub paddleSubscription
+		if err := json.Unmarshal(payload.Data, &sub); err != nil {
+			return billing.Event{}, fmt.Errorf("paddle: decode subscription: %w", err)
+		}
+		event.SubscriptionID = sub.ID
+		event.CustomerID = sub.CustomerID
+		event.StudentID = sub.CustomData["student_id"]
+		event.CurrentPeriodEnd = parseTime(sub.CurrentBillingPeriod.EndsAt, time.Time{})
+		event.TrialEndsAt = parseTime(sub.NextBilledAt, time.Time{})
+		if len(sub.Items) > 0 {
+			event.PriceID = sub.Items[0].Price.ID
+			if sub.Items[0].TrialDates != nil {
+				event.TrialEndsAt = parseTime(sub.Items[0].TrialDates.EndsAt, event.TrialEndsAt)
+			}
+		}
+		if sub.ScheduledChange != nil && sub.ScheduledChange.Action == "cancel" {
+			event.CancelAt = parseTime(sub.ScheduledChange.EffectiveAt, time.Time{})
+		}
+		event.Type = subscriptionEventType(payload.EventType, sub.Status)
+	case strings.HasPrefix(payload.EventType, "transaction."):
+		var tx paddleTransaction
+		if err := json.Unmarshal(payload.Data, &tx); err != nil {
+			return billing.Event{}, fmt.Errorf("paddle: decode transaction: %w", err)
+		}
+		event.SubscriptionID = tx.SubscriptionID
+		event.CustomerID = tx.CustomerID
+		event.StudentID = tx.CustomData["student_id"]
+		if len(tx.Items) > 0 {
+			event.PriceID = tx.Items[0].Price.ID
+		}
+		event.Type = transactionEventType(payload.EventType)
+	case strings.HasPrefix(payload.EventType, "adjustment."):
+		var adj struct {
+			Action         string            `json:"action"`
+			Status         string            `json:"status"`
+			CustomerID     string            `json:"customer_id"`
+			SubscriptionID string            `json:"subscription_id"`
+			CustomData     map[string]string `json:"custom_data"`
+		}
+		if err := json.Unmarshal(payload.Data, &adj); err != nil {
+			return billing.Event{}, fmt.Errorf("paddle: decode adjustment: %w", err)
+		}
+		event.CustomerID = adj.CustomerID
+		event.SubscriptionID = adj.SubscriptionID
+		event.StudentID = adj.CustomData["student_id"]
+		event.Type = adjustmentEventType(payload.EventType, adj.Action)
+	}
+	return event, nil
+}
+
+func subscriptionEventType(name, status string) billing.EventType {
+	switch name {
+	case "subscription.trialing":
+		return billing.EventTrialStarted
+	case "subscription.canceled":
+		return billing.EventSubscriptionCancel
+	case "subscription.past_due":
+		return billing.EventPaymentFailed
+	case "subscription.paused":
+		return billing.EventSubscriptionExpired
+	case "subscription.resumed":
+		return billing.EventSubscriptionReact
+	case "subscription.activated":
+		return billing.EventSubscriptionActive
+	case "subscription.created":
+		if strings.EqualFold(status, "trialing") {
+			return billing.EventTrialStarted
+		}
+		return billing.EventSubscriptionActive
+	case "subscription.updated":
+		switch strings.ToLower(status) {
+		case "trialing":
+			return billing.EventTrialStarted
+		case "active":
+			return billing.EventSubscriptionRenewed
+		case "canceled":
+			return billing.EventSubscriptionCancel
+		case "past_due":
+			return billing.EventPaymentFailed
+		case "paused":
+			return billing.EventSubscriptionExpired
+		}
+	}
+	return billing.EventType(name)
+}
+
+func transactionEventType(name string) billing.EventType {
+	switch name {
+	case "transaction.completed", "transaction.paid":
+		return billing.EventInvoicePaid
+	case "transaction.payment_failed", "transaction.past_due":
+		return billing.EventPaymentFailed
+	}
+	return billing.EventType(name)
+}
+
+func adjustmentEventType(name, action string) billing.EventType {
+	action = strings.ToLower(strings.TrimSpace(action))
+	switch {
+	case strings.Contains(action, "chargeback"):
+		return billing.EventChargebackOpened
+	case strings.Contains(action, "refund"):
+		return billing.EventRefundIssued
+	}
+	// A credit or other adjustment is recorded as a provider event and ignored
+	// by the state machine rather than guessed into a refund.
+	return billing.EventType(name)
+}
+
+func parseTime(value string, fallback time.Time) time.Time {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return fallback
+	}
+	for _, layout := range []string{time.RFC3339Nano, time.RFC3339, "2006-01-02"} {
+		if t, err := time.Parse(layout, value); err == nil {
+			return t.UTC()
+		}
+	}
+	return fallback
+}

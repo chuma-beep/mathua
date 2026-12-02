@@ -37,7 +37,7 @@ const CONTRIBUTOR: Account = { id: 's-ada', name: 'Ada', email: 'ada@example.com
 const ALL_PERMISSIONS = [
   'admin.access', 'reports.read', 'reports.moderate', 'users.read',
   'admins.read', 'admins.manage', 'roles.grant_owner', 'audit.read',
-  'content.read', 'content.manage',
+  'content.read', 'content.manage', 'contributors.read', 'contributors.manage',
 ]
 
 interface Stub {
@@ -259,7 +259,7 @@ test.describe('administrator management', () => {
     // one link called Reports. The assertion belongs to the admin nav, so it is
     // scoped there rather than matched against every link on the page.
     const adminNav = page.getByRole('navigation', { name: 'Admin sections' })
-    for (const label of ['Overview', 'Reports', 'Users', 'Contributors', 'Content', 'Audit Log']) {
+    for (const label of ['Overview', 'Reports', 'Users', 'Team', 'Plus access', 'Content', 'Audit Log']) {
       await expect(adminNav.getByRole('link', { name: label, exact: true })).toBeVisible()
     }
   })

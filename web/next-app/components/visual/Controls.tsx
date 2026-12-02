@@ -211,7 +211,7 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
       <label htmlFor={id} className="font-mono text-xs text-mathua-secondary">
         {label}
       </label>
-      <Switch id={id} checked={checked} onCheckedChange={onChange} className="min-h-0" />
+      <Switch id={id} aria-label={label} checked={checked} onCheckedChange={onChange} className="min-h-0" />
     </div>
   )
 }

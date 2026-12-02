@@ -77,11 +77,15 @@ export function scoreLabel(view: LeaderboardView, final = false): string {
 
 // monthsAvailable hides the Month tab until at least one past month exists.
 // An empty second tab on a site launched last week reads as a broken feature.
+// The earliest anchor must also predate this week. A Monday that falls in the
+// previous month, as the first week of a month often does, is still this
+// week's data and does not make that month an archive.
 export function monthsAvailable(earliest: string | undefined, now = new Date()): boolean {
   if (!earliest) return false
   const first = parsePeriodKey(earliest)
-  if (!first) return false
-  return monthStartKey(first) < monthStartKey(now)
+  const thisWeek = parsePeriodKey(weekStartKey(now))
+  if (!first || !thisWeek) return false
+  return first < thisWeek && monthStartKey(first) < monthStartKey(now)
 }
 
 export function todayKey(now = new Date()): string {

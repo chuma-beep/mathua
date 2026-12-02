@@ -1,4 +1,4 @@
-# Mathua SM-2 Algorithm & Mastery State Machine
+# Mathua FSRS-6 Review & Mastery State Machine
 
 direction: right
 
@@ -6,16 +6,11 @@ direction: right
 # internal/mastery/machine.go advances one rung when HighestRung(evidence) >= requiredRung.
 States: Mastery States {
   UNSEEN: UNSEEN\nInitial State
-
   LEARNING: LEARNING\nfirst correct answer
-
   PRACTICING: PRACTICING\nconsistent across attempts
-
   MASTERED: MASTERED\nevidence >= 0.6 over 6+ attempts
-
   DECAYING: DECAYING\n14+ days no review
     style.stroke-dash: 3
-
   style: {
     border-radius: 8
   }
@@ -26,7 +21,6 @@ Transitions: Transitions {
   T2: 14+ days idle to decay from MASTERED
   T3: review correct to restore to MASTERED
   T4: a miss lowers evidence but never un-learns
-
   style: {
     font-size: 10
   }
@@ -41,24 +35,24 @@ UNSEEN -> UNSEEN: T4
 LEARNING -> LEARNING: T4
 PRACTICING -> PRACTICING: T4
 
-# SM-2 Algorithm
-SM2: SM-2 Spaced Repetition {
-  Input: Quality score (0-5)
+# FSRS-6 review state. SM-2 is only the migration seed.
+FSRS: FSRS-6 Spaced Repetition {
+  Input: Grade (Again, Hard, Good, Easy)
 
-  "quality >= 3": rep++, ef adjust, interval grows
-  "quality  < 3": rep=0, interval=1, ef unchanged
-
-  Interval: 1 day, then 6 days, then prev x ef
-  Scaled: every interval x per-topic learning speed (0.5-2.0)
-  Schedule: next_review = now + interval days
+  State: stability S, difficulty D, last review
+  "Again": lapse; stability recalculated from the failure
+  "Hard/Good/Easy": stability grows from D and current retrievability
+  Target: retrievability 0.90 at the next review
+  Schedule: next_review = the day R falls to 0.90
+  Seed: legacy sm2_* fields supply the first state only
 }
 
-# Quality mapping
-Quality: Quality Mapping {
-  "Q5": streakMet AND ratio <= 0.5 to 5
-  "Q4": streakMet AND ratio <= 1.0 to 4
-  "Q3": streakMet AND ratio  > 1.0 to 3
-  "Q0": streak NOT met to 0
+# Grade mapping
+Quality: FSRS Grade Mapping {
+  "Again": a miss or a failed recall
+  "Hard": correct with serious effort
+  "Good": correct at the expected effort
+  "Easy": correct and fluent
 }
 
 # Scoring formula. Speed and streak are not rewarded; see internal/xp/policy.go.
@@ -68,9 +62,8 @@ Scoring: XP Scoring {
   "XP": int(base x multiplier); no time or streak multiplier
 }
 
-# Links
-Quality -> SM2: quality to SM2
-SM2 -> States: schedule to mastery
+Quality -> FSRS: grade to FSRS
+FSRS -> States: due date to mastery
 Quality -> Scoring: metrics to XP
 
 nodes: {

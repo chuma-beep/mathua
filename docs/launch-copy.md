@@ -8,7 +8,7 @@ Copy for the launch week. Keep the claims to what the product does today. Do not
 
 **One line:** Mathua is an open-source adaptive math learning engine with a checked prerequisite graph, generated problems and spaced review.
 
-**One paragraph:** Mathua teaches mathematics as a graph of 3,015 atomic concepts across 24 domains. New material stays locked until its prerequisites are mastered, mastery is judged on evidence from the last six attempts, and FSRS-6 brings mastered material back before it decays. It is written in Go with a Next.js frontend, runs on SQLite or Postgres and is MIT licensed.
+**One paragraph:** Mathua teaches mathematics as a graph of 3,030 atomic concepts across 25 domains. New material stays locked until its prerequisites are mastered, mastery is judged on evidence from the last six attempts, and FSRS-6 brings mastered material back before it decays. It is written in Go with a Next.js frontend, runs on SQLite or Postgres and is MIT licensed.
 
 ## Show HN
 
@@ -20,7 +20,7 @@ Show HN: Mathua – open-source adaptive math learning engine
 
 Hi HN,
 
-Mathua is an open-source adaptive math learning engine. It covers 3,015 concepts from arithmetic through real analysis and optimization, and it refuses to show new material until the prerequisites are actually mastered.
+Mathua is an open-source adaptive math learning engine. It covers 3,030 concepts from arithmetic through real analysis and optimization, and it refuses to show new material until the prerequisites are actually mastered.
 
 The parts I think are interesting:
 
@@ -41,7 +41,7 @@ I built an open-source math app that will not let you move on until you have act
 
 **Body**
 
-Most math apps let you click Next. Mathua does not. It treats mathematics as a graph of 3,015 concepts, and new material stays locked until the prerequisite is mastered.
+Most math apps let you click Next. Mathua does not. It treats mathematics as a graph of 3,030 concepts, and new material stays locked until the prerequisite is mastered.
 
 A few things that make it different:
 
@@ -82,7 +82,7 @@ I would appreciate a review of the storage and scheduler design and any advice o
 
 Most math apps let you click Next. Mathua does not.
 
-It is an open-source adaptive math engine with a checked prerequisite graph. It covers 3,015 concepts across 24 domains, and new material stays locked until the prerequisite is mastered.
+It is an open-source adaptive math engine with a checked prerequisite graph. It covers 3,030 concepts across 25 domains, and new material stays locked until the prerequisite is mastered.
 
 mathua.com
 
@@ -110,7 +110,7 @@ Hosted at mathua.com. Repository: github.com/chuma-beep/mathua
 
 I have spent the last months building Mathua, an open-source adaptive mathematics learning engine.
 
-It covers 3,015 concepts across 24 domains, from arithmetic through real analysis and optimization. Instead of a video library with a quiz button, it enforces a checked prerequisite graph, judges mastery on evidence from the last six attempts and schedules review with FSRS-6.
+It covers 3,030 concepts across 25 domains, from arithmetic through real analysis and optimization. Instead of a video library with a quiz button, it enforces a checked prerequisite graph, judges mastery on evidence from the last six attempts and schedules review with FSRS-6.
 
 The part I am most interested in is the measurement: what should mastery cost, and how do you keep a learner moving without letting them skip the foundation?
 
@@ -120,7 +120,7 @@ I would welcome feedback from teachers, tutors and maintainers.
 
 ## Discord
 
-Mathua now has 3,015 concepts across 24 domains, a new Optimization domain with 200 concepts and in-app reminders for reviews, study days, milestones and inactivity.
+Mathua now has 3,030 concepts across 25 domains, a new Optimization domain with 200 concepts and in-app reminders for reviews, study days, milestones and inactivity.
 
 The hosted site is at mathua.com. If you find a question that is wrong, use the report button. If you want to help, the repository has good first issues.
 
@@ -140,7 +140,7 @@ Every question is generated on demand from a parameterised Go function. The gene
 
 **Is it free?**
 
-There is no paywall on the hosted site today. The code is MIT licensed, so self-hosting is free.
+The free learning loop has no paywall. Mathua Plus adds Reasoning Lab, Readiness and Retention and Course Mapper; billing is not open in this build. The code is MIT licensed, so self-hosting the free loop is free.
 
 **Can I self-host it?**
 

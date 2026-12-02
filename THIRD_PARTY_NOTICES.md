@@ -119,45 +119,24 @@ Profile avatars are served by [DiceBear](https://www.dicebear.com). Individual a
 styles carry their own licences; see their
 [license overview](https://www.dicebear.com/licenses/).
 
-### Footer artwork, UNRESOLVED, do not ship without settling this
+### Footer artwork, removed on 2026-11-28
 
-The nine prints in `web/next-app/public/footer/` are shipped to every visitor: three
-desktop landscapes and six phone portraits, drawn full-bleed behind the footer.
+Nine prints were previously shipped in `web/next-app/public/footer/`: three desktop
+landscapes and six phone portraits. Their provenance and licence were never
+established. The harbour print and the six portraits came from image search with no
+recorded source, author or licence. The two coastal engravings added on 2026-10-18 had
+a recorded Pinterest source but no author and no licence. Nothing in the repository
+established a right to redistribute any of them, and `public/` is served to every
+visitor.
 
-**Their provenance and licence are not established.** The harbour print and the six
-portraits were collected from image search without a recorded source, author, or
-licence. The two coastal engravings added on 2026-10-18 have a recorded source -- the
-Pinterest pins below -- but still no author and no licence. Nothing in the repository
-establishes a right to redistribute any of them. This entry is here because the
-obligation is real and unsatisfied, not because it is settled.
+They have been removed from the repository and the footer no longer references them.
+The footer is now a theme-token panel in `components/Footer.tsx`; it ships no
+photograph and makes no image request. The old `test/footerArt.test.tsx` contract was
+deleted with the images because it guarded dimensions of files that no longer exist.
 
-The two added prints:
-
-| File | Source | Original |
-| --- | --- | --- |
-| `coastal-temple.jpg` | [Pinterest pin 774900679681807221](https://www.pinterest.com/pin/774900679681807221/), pinned from <https://justabhinozblog.wordpress.com> | 1672x941, cropped to 2.6:1 |
-| `coastal-villa.jpg` | [Pinterest pin 774900679681807215](https://www.pinterest.com/pin/774900679681807215/), pinned from <https://justabhinozblog.wordpress.com> | 1672x941, cropped to 2.6:1 |
-
-Both pins are titled as aesthetic blue-and-white laptop wallpapers. Neither names an
-author or a licence, and the pinner's blog is the only attribution the platform gives --
-it is the person who pinned the image, not necessarily the person who made it. The
-2.6:1 crop is the footer's, not the original's: the desktop slot holds one ratio so the
-footer's height does not change between visits.
-
-What follows from that, stated plainly:
-
-- The files are **not** covered by Mathua's MIT licence. A licence covers what the
-  licensor may give; nothing here establishes that anyone did.
-- Redistributing them is the risk. Mathua publishes this repository and deploys the
-  static site from it, so the prints leave the machine.
-- Replacing them is the clean fix. The footer's contract is only that each file
-  exists, declares the real dimensions, and carries a tone, `test/footerArt.test.tsx`
-  holds that contract, and it names no particular picture. Dropping in known-provenance
-  artwork needs no code change.
-
-To resolve this: record the author, source URL and licence for each print below, or
-replace the set. Until one of those happens, treat every print in that directory as
-unlicensed.
+If the owner later supplies artwork with a recorded author/source/licence, it may be
+added back, but that is a new provenance decision, not a restoration of this set. The
+owner has a copy of the removed files outside the repository for recovery.
 
 ### OpenStax, CC BY-NC-SA 4.0
 

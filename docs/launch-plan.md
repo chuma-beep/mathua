@@ -2,7 +2,7 @@
 
 Status: draft, 2026-11-14.
 
-The product is ready to show. The catalogue holds 3,015 concepts across 24 domains and 29 courses. Every concept has a lesson and three knowledge points. The hosted site at mathua.com runs on a Cloudflare Worker with a guarded Fly API origin.
+The product is ready to show. The catalogue holds 3,030 concepts across 25 domains and 30 courses. Every concept has a lesson and three knowledge points. The hosted site at mathua.com runs on a Cloudflare Worker with a guarded Fly API origin.
 
 The goal of this plan is not a single spike of traffic. It is a repeatable path from "someone sees Mathua" to "someone learns with Mathua and tells another person".
 
@@ -32,7 +32,7 @@ Three proof points carry the message:
 
 1. **The graph is enforced.** New material stays locked until its prerequisites are mastered. The graph is checked for cycles and orphans at build time.
 2. **Mastery is evidence, not a streak.** The engine reads the last six attempts and scores accuracy, difficulty, variety and time.
-3. **The catalogue is broad and deep.** 3,015 concepts, 24 domains and 9,045 knowledge points, from arithmetic through real analysis and optimization.
+3. **The catalogue is broad and deep.** 3,030 concepts, 25 domains and 9,090 knowledge points, from arithmetic through real analysis and optimization.
 
 ## Phase 1: conversion
 
@@ -73,7 +73,7 @@ Candidate posts:
 
 1. **Why a checked prerequisite graph beats a recommendation feed.** The graph, the eligibility gate and the review exception.
 2. **What mastery should cost.** The evidence model, the six-attempt window and the measurements behind the 0.6 threshold.
-3. **Generating 3,015 concepts worth of problems.** The generator contract, the diversity floor and the tests that keep answers honest.
+3. **Generating 3,030 concepts worth of problems.** The generator contract, the diversity floor and the tests that keep answers honest.
 4. **One binary, two databases, one origin.** SQLite, Postgres, the Worker proxy and the edge guard.
 5. **What eight hours of login downtime taught us.** The build-time environment leak, the asset routing bug and the browser-level monitor that now catches both.
 

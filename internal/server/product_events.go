@@ -16,6 +16,19 @@ const (
 	productEventFirstMastery        = "first_mastery"
 	productEventReturnReview        = "return_review"
 	productEventLearningProgression = "learning_progression"
+
+	productEventPlusOverviewViewed     = "plus_overview_viewed"
+	productEventUpgradeCTAClicked      = "upgrade_cta_clicked"
+	productEventCheckoutCompleted      = "checkout_completed"
+	productEventTrialStarted           = "trial_started"
+	productEventTrialConverted         = "trial_converted"
+	productEventSubscriptionRenewed    = "subscription_renewed"
+	productEventSubscriptionCanceled   = "subscription_canceled"
+	productEventPaymentFailed          = "payment_failed"
+	productEventRefundIssued           = "refund_issued"
+	productEventChargebackOpened       = "chargeback_opened"
+	productEventPlusCapabilityDenied   = "plus_capability_denied"
+	productEventPlusCapabilityAccessed = "plus_capability_accessed"
 )
 
 // productEventStore returns the analytics surface when the repository offers

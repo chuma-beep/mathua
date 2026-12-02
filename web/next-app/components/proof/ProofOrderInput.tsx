@@ -28,11 +28,13 @@ export default function ProofOrderInput({
   order,
   onChange,
   disabled = false,
+  allowAside = true,
 }: {
   steps: ProofStep[]
   order: string[]
   onChange: (order: string[]) => void
   disabled?: boolean
+  allowAside?: boolean
 }) {
   const hintID = useId()
   const [announcement, setAnnouncement] = useState('')
@@ -111,8 +113,8 @@ export default function ProofOrderInput({
   return (
     <div>
       <p id={hintID} className="font-mono text-[11px] text-mathua-secondary">
-        Use Move up and Move down to put the statements in the order the proof needs, and set
-        aside any statement the proof does not use.
+        Use Move up and Move down to put the statements in the order the proof needs
+        {allowAside ? ', and set aside any statement the proof does not use' : ''}.
       </p>
       <ol aria-describedby={hintID} className="mt-2 space-y-2">
         {list.map((step, i) => (
@@ -147,21 +149,23 @@ export default function ProofOrderInput({
               >
                 Down
               </button>
-              <button
-                ref={controlRef('aside', step.id)}
-                type="button"
-                onClick={() => setAside(step.id)}
-                disabled={disabled}
-                aria-label={`Set aside step ${i + 1}: ${step.statement}`}
-                className={`${buttonClass} flex-1 sm:flex-none`}
-              >
-                Set aside
-              </button>
+              {allowAside && (
+                <button
+                  ref={controlRef('aside', step.id)}
+                  type="button"
+                  onClick={() => setAside(step.id)}
+                  disabled={disabled}
+                  aria-label={`Set aside step ${i + 1}: ${step.statement}`}
+                  className={`${buttonClass} flex-1 sm:flex-none`}
+                >
+                  Set aside
+                </button>
+              )}
             </div>
           </li>
         ))}
       </ol>
-      {omitted.length > 0 && (
+      {allowAside && omitted.length > 0 && (
         <div className="mt-3">
           <p className="font-mono text-[11px] text-mathua-secondary">Set aside</p>
           <ul className="mt-1 space-y-1">

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { LeaderboardBoard, MyLeague } from '../lib/api'
 import { weekStartKey } from '../lib/leaderboard-period'
@@ -123,17 +123,18 @@ describe('leaderboard periods', () => {
 
   it('snaps a picked day to that week Monday', async () => {
     const today = new Date()
-    const selectedMonday = new Date(`${currentWeek().start}T00:00:00Z`).getUTCDate()
-    const day = today.getDate() === selectedMonday ? today.getDate() - 1 : today.getDate()
-    const expected = weekStartKey(new Date(today.getFullYear(), today.getMonth(), day))
+    // Address the cell by its ISO date. A day number can appear twice when the
+    // displayed month shows the neighbouring month's days as outside days.
+    // Yesterday is always enabled and always rendered in the grid.
+    const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1)
+    const iso = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`
+    const expected = weekStartKey(day)
     render(<LeaderboardPage />)
     await screen.findByRole('table')
 
     fireEvent.click(screen.getByRole('button', { name: 'Choose a week' }))
     const grid = await screen.findByRole('grid')
-    const dayButton = within(grid)
-      .getAllByRole('button')
-      .find((button) => button.textContent?.trim() === String(day))
+    const dayButton = grid.querySelector(`[data-day="${iso}"] button`)
     expect(dayButton).toBeTruthy()
     fireEvent.click(dayButton as HTMLButtonElement)
 

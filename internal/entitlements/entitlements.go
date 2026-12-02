@@ -22,9 +22,8 @@ const (
 	// PlanFree is the default. It keeps the complete learning loop: the
 	// diagnostic, practice, mastery, XP, review, quizzes and history.
 	PlanFree Plan = "free"
-	// PlanPremium is the paid tier. No premium capability is wired to a route
-	// yet; the tier exists so the resolver and its enforcement seam can be
-	// tested before anything is sold.
+	// PlanPremium is the paid tier. Its capabilities are declared in one place
+	// below; Course Mapper is the first one enforced on production routes.
 	PlanPremium Plan = "premium"
 )
 
@@ -36,17 +35,24 @@ type Status string
 const (
 	StatusActive   Status = "active"
 	StatusTrialing Status = "trialing"
-	// StatusPastDue grants nothing. A failed payment is a reason to keep the
-	// learner's data and learning loop, not a reason to keep premium features.
-	StatusPastDue  Status = "past_due"
+	// StatusPastDue keeps access only for an explicit grace window. A failed
+	// payment is a reason to keep the learner's data and learning loop, not a
+	// reason to grant premium features indefinitely.
+	StatusPastDue Status = "past_due"
+	// StatusCanceled keeps access until ValidUntil, which is the paid-through
+	// date. After that date the resolver returns Free.
 	StatusCanceled Status = "canceled"
 	StatusExpired  Status = "expired"
 	StatusUnknown  Status = "unknown"
+	// StatusContributor is a non-billing grant. It is not a subscription
+	// lifecycle state and never comes from a provider.
+	StatusContributor Status = "contributor"
 )
 
 // Capability is one feature the server may enforce. Existing learning features
-// are Free capabilities. Premium capabilities are seams with no route attached
-// until a later workstream ships one.
+// are Free capabilities. Premium capabilities are declared here and enforced
+// only on the routes that need them; an unused capability is a declared seam,
+// not a claim that a route exists.
 type Capability string
 
 const (
@@ -59,10 +65,19 @@ const (
 	CapabilityQuiz         Capability = "quiz"
 	CapabilityHistory      Capability = "history"
 
-	// Premium seams. No handler requires these yet.
+	// Premium seams that predate the product capability vocabulary.
 	CapabilityAdvancedAnalytics Capability = "advanced_analytics"
 	CapabilityUnlimitedPractice Capability = "unlimited_practice"
 	CapabilityExport            Capability = "export"
+
+	// The three product capabilities of Mathua Plus. Course Mapper is enforced
+	// on its routes in this package. Reasoning Lab and Readiness & Retention are
+	// declared here so the product capability set has one vocabulary; their
+	// existing surfaces keep their current access until a separate product
+	// decision changes it.
+	CapabilityReasoningLab       Capability = "reasoning_lab"
+	CapabilityReadinessRetention Capability = "readiness_retention"
+	CapabilityCourseMapper       Capability = "course_mapper"
 )
 
 // capabilityOrder is the stable order the API and tests see. A map iteration
@@ -79,31 +94,39 @@ var capabilityOrder = []Capability{
 	CapabilityAdvancedAnalytics,
 	CapabilityUnlimitedPractice,
 	CapabilityExport,
+	CapabilityReasoningLab,
+	CapabilityReadinessRetention,
+	CapabilityCourseMapper,
 }
 
 // minimumPlan is the single place a capability's tier is declared. Adding a
 // premium feature means adding it here once; no handler should compare plan
 // strings or carry its own isPremium check.
 var minimumPlan = map[Capability]Plan{
-	CapabilityCoreLearning:      PlanFree,
-	CapabilityDiagnostic:        PlanFree,
-	CapabilityPractice:          PlanFree,
-	CapabilityMastery:           PlanFree,
-	CapabilityReview:            PlanFree,
-	CapabilityQuiz:              PlanFree,
-	CapabilityHistory:           PlanFree,
-	CapabilityAdvancedAnalytics: PlanPremium,
-	CapabilityUnlimitedPractice: PlanPremium,
-	CapabilityExport:            PlanPremium,
+	CapabilityCoreLearning:       PlanFree,
+	CapabilityDiagnostic:         PlanFree,
+	CapabilityPractice:           PlanFree,
+	CapabilityMastery:            PlanFree,
+	CapabilityReview:             PlanFree,
+	CapabilityQuiz:               PlanFree,
+	CapabilityHistory:            PlanFree,
+	CapabilityAdvancedAnalytics:  PlanPremium,
+	CapabilityUnlimitedPractice:  PlanPremium,
+	CapabilityExport:             PlanPremium,
+	CapabilityReasoningLab:       PlanPremium,
+	CapabilityReadinessRetention: PlanPremium,
+	CapabilityCourseMapper:       PlanPremium,
 }
 
 // State is the server-side plan snapshot. ValidUntil is the end of the paid
 // period; a zero value is not a lifetime grant, it is missing state and
-// therefore resolves to Free.
+// therefore resolves to Free. GraceUntil is the end of an explicit past-due
+// grace window and is read only for StatusPastDue.
 type State struct {
 	Plan       Plan
 	Status     Status
 	ValidUntil time.Time
+	GraceUntil time.Time
 }
 
 // Entitlement is the resolved answer a handler or the client may use. It is a
@@ -113,6 +136,8 @@ type Entitlement struct {
 	Plan         Plan         `json:"plan"`
 	Status       Status       `json:"status"`
 	Premium      bool         `json:"premium"`
+	Contributor  bool         `json:"contributor"`
+	AccessSource string       `json:"access_source"`
 	Capabilities []Capability `json:"capabilities"`
 }
 
@@ -179,9 +204,11 @@ func NewResolverWithClock(now func() time.Time) *Resolver {
 }
 
 // Resolve is total and fail-closed. Anonymous (nil), missing, malformed,
-// expired, canceled, past-due and unknown states all produce Free. A premium
-// plan also requires an explicit future ValidUntil, because an open-ended paid
-// grant is more likely to be a bug than a lifetime purchase.
+// expired and unknown states all produce Free. A premium plan needs a future
+// date appropriate to its status: ValidUntil for active, trialing and canceled
+// rows (a canceled subscription keeps access to the paid-through date), and
+// GraceUntil for a past-due row. An open-ended paid grant is more likely to be
+// a bug than a lifetime purchase.
 func (r *Resolver) Resolve(state *State) Entitlement {
 	if state == nil {
 		return entitlementFor(PlanFree, StatusUnknown)
@@ -189,9 +216,15 @@ func (r *Resolver) Resolve(state *State) Entitlement {
 	plan := ParsePlan(string(state.Plan))
 	status := ParseStatus(string(state.Status))
 	if plan == PlanPremium {
-		if status != StatusActive && status != StatusTrialing {
-			plan = PlanFree
-		} else if state.ValidUntil.IsZero() || !r.now().Before(state.ValidUntil.UTC()) {
+		now := r.now()
+		granted := false
+		switch status {
+		case StatusActive, StatusTrialing, StatusCanceled:
+			granted = !state.ValidUntil.IsZero() && now.Before(state.ValidUntil.UTC())
+		case StatusPastDue:
+			granted = !state.GraceUntil.IsZero() && now.Before(state.GraceUntil.UTC())
+		}
+		if !granted {
 			plan = PlanFree
 		}
 	}
@@ -205,10 +238,38 @@ func entitlementFor(plan Plan, status Status) Entitlement {
 			caps = append(caps, cap)
 		}
 	}
+	source := "free"
+	if plan == PlanPremium {
+		source = "subscription"
+		if status == StatusTrialing {
+			source = "trial"
+		}
+	}
 	return Entitlement{
 		Plan:         plan,
 		Status:       status,
 		Premium:      plan == PlanPremium,
+		AccessSource: source,
+		Capabilities: caps,
+	}
+}
+
+// ContributorGrant is the entitlement of an approved contributor. It is not a
+// stored plan and not a fake subscription: it carries every premium
+// capability, including capabilities added after this code was written,
+// because the capability list is read from the same declaration the resolver
+// uses.
+func ContributorGrant() Entitlement {
+	caps := make([]Capability, 0, len(capabilityOrder))
+	for _, cap := range capabilityOrder {
+		caps = append(caps, cap)
+	}
+	return Entitlement{
+		Plan:         PlanPremium,
+		Status:       StatusContributor,
+		Premium:      true,
+		Contributor:  true,
+		AccessSource: "contributor",
 		Capabilities: caps,
 	}
 }

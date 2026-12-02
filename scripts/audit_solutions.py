@@ -17,6 +17,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CONCEPTS = os.path.join(ROOT, "data", "concepts")
 SOLUTIONS = os.path.join(ROOT, "data", "lessons", "solutions")
+COVERAGE_TEST = os.path.join(ROOT, "internal", "generator", "solutions_coverage_test.go")
 LEARNER_DOMAINS = {
     "arithmetic", "fractions", "prealgebra",
     "algebra", "geometry", "trigonometry",
@@ -31,8 +32,25 @@ def authored() -> set[str]:
     }
 
 
+def generator_explained() -> set[str]:
+    """Concept ids the coverage gate accepts without a JSON schema.
+
+    The Go test owns the reasons. This reads the same map so the human report
+    counts an explicit exemption instead of calling it missing. A schema and an
+    exemption are different states; neither is silently treated as the other.
+    """
+    text = open(COVERAGE_TEST, encoding="utf-8").read()
+    start = text.find("var generatorExplained = map[string]string{")
+    if start == -1:
+        return set()
+    end = text.find("\n}", start)
+    block = text[start:end]
+    return set(__import__("re").findall(r'^\s*"([^"]+)":\s*"', block, __import__("re").M))
+
+
 def main() -> int:
     have = authored()
+    explained = generator_explained()
     by_domain: dict[str, list[str]] = {}
     known: set[str] = set()
     for name in sorted(os.listdir(CONCEPTS)):
@@ -53,10 +71,12 @@ def main() -> int:
 
     total = sum(len(v) for v in by_domain.values())
     done = sum(1 for v in by_domain.values() for c in v if c in have)
+    exempt = sum(1 for v in by_domain.values() for c in v if c in explained and c not in have)
     for dom in sorted(by_domain):
         cs = by_domain[dom]
         n = sum(1 for c in cs if c in have)
-        print(f"note: solutions: {dom:14} {n:3}/{len(cs):<3} authored")
+        e = sum(1 for c in cs if c in explained and c not in have)
+        print(f"note: solutions: {dom:14} {n:3}/{len(cs):<3} authored, {e:3} generator-explained")
 
     # Every shipped schema must name a concept that exists, or it is dead
     # content that will never be served. "Exists" is the corpus, not the six
@@ -73,7 +93,14 @@ def main() -> int:
             print(f"  {c}", file=sys.stderr)
         return 1
 
-    print(f"OK: {done} of {total} learner-domain concepts have an authored schema")
+    unaccounted = total - done - exempt
+    if unaccounted:
+        print(f"error: {unaccounted} learner-domain concepts have no schema and no reasoned exemption", file=sys.stderr)
+        return 1
+    print(
+        f"OK: {done} of {total} learner-domain concepts have an authored schema, "
+        f"{exempt} have a reasoned generator-explained exemption, 0 unaccounted"
+    )
     return 0
 
 

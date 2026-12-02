@@ -24,6 +24,17 @@ describe('navigation order', () => {
     expect(desktopLinks(false)[0].href).toBe('/learn')
   })
 
+  it('offers the Reasoning Lab to a signed-in learner', () => {
+    expect(desktopLinks(true).map(l => l.href)).toContain('/reasoning')
+    expect(desktopLinks(false).map(l => l.href)).not.toContain('/reasoning')
+    expect(TAB_HREFS.has('/reasoning')).toBe(false)
+  })
+
+  it('offers Courses only to a signed-in learner', () => {
+    expect(desktopLinks(true).map(l => l.href)).toContain('/course-mapper')
+    expect(desktopLinks(false).map(l => l.href)).not.toContain('/course-mapper')
+  })
+
   it('shows Review beside Learn for a signed-in learner', () => {
     // Review grades, awards XP and reschedules memory: it is a Learn sub-mode
     // and had no navigation entry at all, reachable only from Profile.

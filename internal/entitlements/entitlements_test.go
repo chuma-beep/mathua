@@ -78,8 +78,7 @@ func TestResolveInvalidOrUnavailableStateIsFree(t *testing.T) {
 		{name: "unknown plan", state: &State{Plan: Plan("platinum"), Status: StatusActive, ValidUntil: now.Add(time.Hour)}},
 		{name: "premium missing status", state: &State{Plan: PlanPremium, ValidUntil: now.Add(time.Hour)}},
 		{name: "premium unknown status", state: &State{Plan: PlanPremium, Status: Status("mystery"), ValidUntil: now.Add(time.Hour)}},
-		{name: "premium past_due", state: &State{Plan: PlanPremium, Status: StatusPastDue, ValidUntil: now.Add(time.Hour)}},
-		{name: "premium canceled", state: &State{Plan: PlanPremium, Status: StatusCanceled, ValidUntil: now.Add(time.Hour)}},
+		{name: "premium past_due without grace", state: &State{Plan: PlanPremium, Status: StatusPastDue, ValidUntil: now.Add(time.Hour)}},
 		{name: "premium expired status", state: &State{Plan: PlanPremium, Status: StatusExpired, ValidUntil: now.Add(time.Hour)}},
 		{name: "premium no valid_until", state: &State{Plan: PlanPremium, Status: StatusActive}},
 		{name: "premium expired", state: &State{Plan: PlanPremium, Status: StatusActive, ValidUntil: now.Add(-time.Second)}},
@@ -101,11 +100,54 @@ func TestResolveInvalidOrUnavailableStateIsFree(t *testing.T) {
 	}
 }
 
+func TestResolveGraceAndPaidThrough(t *testing.T) {
+	now := time.Date(2026, 11, 27, 12, 0, 0, 0, time.UTC)
+	resolver := NewResolverWithClock(fixedClock(now))
+
+	pastDue := resolver.Resolve(&State{
+		Plan:       PlanPremium,
+		Status:     StatusPastDue,
+		ValidUntil: now.Add(-time.Hour),
+		GraceUntil: now.Add(time.Hour),
+	})
+	if !pastDue.Premium || !pastDue.Allows(CapabilityCourseMapper) {
+		t.Fatal("past_due inside the grace period lost Plus")
+	}
+
+	afterGrace := resolver.Resolve(&State{
+		Plan:       PlanPremium,
+		Status:     StatusPastDue,
+		ValidUntil: now.Add(-time.Hour),
+		GraceUntil: now.Add(-time.Second),
+	})
+	if afterGrace.Premium {
+		t.Fatal("past_due after the grace period kept Plus")
+	}
+
+	canceled := resolver.Resolve(&State{
+		Plan:       PlanPremium,
+		Status:     StatusCanceled,
+		ValidUntil: now.Add(24 * time.Hour),
+	})
+	if !canceled.Premium {
+		t.Fatal("canceled before the paid-through date lost Plus")
+	}
+
+	paidThrough := resolver.Resolve(&State{
+		Plan:       PlanPremium,
+		Status:     StatusCanceled,
+		ValidUntil: now,
+	})
+	if paidThrough.Premium {
+		t.Fatal("canceled at the paid-through date kept Plus")
+	}
+}
+
 func TestResolveActivePremium(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, time.UTC)
 	resolver := NewResolverWithClock(fixedClock(now))
 
-	for _, status := range []Status{StatusActive, StatusTrialing} {
+	for _, status := range []Status{StatusActive, StatusTrialing, StatusCanceled} {
 		t.Run(string(status), func(t *testing.T) {
 			e := resolver.Resolve(&State{
 				Plan:       PlanPremium,
@@ -115,7 +157,14 @@ func TestResolveActivePremium(t *testing.T) {
 			if e.Plan != PlanPremium || !e.Premium {
 				t.Fatalf("plan = %q premium=%v, want premium", e.Plan, e.Premium)
 			}
-			for _, cap := range []Capability{CapabilityAdvancedAnalytics, CapabilityUnlimitedPractice, CapabilityExport} {
+			for _, cap := range []Capability{
+				CapabilityAdvancedAnalytics,
+				CapabilityUnlimitedPractice,
+				CapabilityExport,
+				CapabilityReasoningLab,
+				CapabilityReadinessRetention,
+				CapabilityCourseMapper,
+			} {
 				if !e.Allows(cap) {
 					t.Errorf("premium does not allow %q", cap)
 				}

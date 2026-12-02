@@ -7,15 +7,20 @@ import {
   Bell,
   BookOpen,
   ChartNoAxesColumn,
+  Check,
   ChevronDown,
+  Compass,
   ChevronsLeft,
   ChevronsRight,
   FileText,
+  Folder,
   Handshake,
   House,
   Layers,
+  Lightbulb,
   LogOut,
   Mail,
+  MessagesSquare,
   Network,
   Pencil,
   Play,
@@ -65,6 +70,11 @@ interface SidebarNavItem {
 
 const NAV_ITEMS: SidebarNavItem[] = [
   { label: 'Learn', href: '/learn', icon: Play },
+  { label: 'Reasoning', href: '/reasoning', icon: Lightbulb },
+  { label: 'Courses', href: '/course-mapper', icon: Compass },
+  { label: 'Documents', href: '/documents', icon: Folder },
+  { label: 'Assistant', href: '/agent', icon: MessagesSquare },
+  { label: 'Approvals', href: '/approvals', icon: Check },
   { label: 'Graph', href: '/graph', icon: Network },
   { label: 'Domains', href: '/domains', icon: Layers },
   { label: 'Leaderboard', href: '/leaderboard', icon: Trophy },
@@ -141,6 +151,7 @@ export function AppSidebar({
   adminReports = 0,
 }: AppSidebarProps) {
   const pathname = usePathname()
+  const isGuest = !studentId || studentId.startsWith('guest')
   // Contact is one control, not two destinations: the page and the Discord
   // server answer different needs, so the choice belongs after the click.
   const [contactOpen, setContactOpen] = useState(false)
@@ -156,6 +167,8 @@ export function AppSidebar({
   // through a ref rather than hover, because a touch device never fires hover.
   const { mounted, toggleTheme } = useTheme()
   const sunMoonRef = useRef<IconHandle>(null)
+  // The Reasoning Lab records attempts against an account, so a guest must not
+  // be offered the link. The API rejects guest tokens with 403.
 
   function handleThemeToggle(): void {
     const reduced =
@@ -222,6 +235,9 @@ export function AppSidebar({
               {NAV_ITEMS
                 .filter((item) => showLeaderboards || item.href !== '/leaderboard')
                 .filter((item) => showFriends || item.href !== '/friends')
+                // Defer the guest filter until after hydration so the server
+                // and first client render agree; otherwise the list shifts.
+                .filter((item) => !(mounted && isGuest) || item.href !== '/reasoning')
                 .map((item) => {
                   const active = pathname === item.href || pathname.startsWith(item.href + '/')
                   const Icon = item.icon
@@ -357,15 +373,15 @@ export function AppSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <ProfileMenu
-              name={name}
-              studentId={studentId}
-              username={username}
-              level={level}
-              streak={streak}
-              avatarUrl={avatarUrl}
-              avatarPreset={avatarPreset}
-              isAdmin={isAdmin}
-              adminReports={adminReports}
+              name={mounted ? name : 'Guest'}
+              studentId={mounted ? studentId : 'guest'}
+              username={mounted ? username : 'guest'}
+              level={mounted ? level : '1'}
+              streak={mounted ? streak : 0}
+              avatarUrl={mounted ? avatarUrl : undefined}
+              avatarPreset={mounted ? avatarPreset : undefined}
+              isAdmin={mounted ? isAdmin : false}
+              adminReports={mounted ? adminReports : 0}
             />
           </SidebarMenuItem>
           {mounted && (

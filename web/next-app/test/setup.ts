@@ -47,6 +47,32 @@ if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
   })
 }
 
+// jsdom has no ResizeObserver. React Flow mounts one when the Course Mapper
+// graph renders, and without this the page tests crash after commit.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  class NoopResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  Object.defineProperty(globalThis, 'ResizeObserver', {
+    value: NoopResizeObserver,
+    configurable: true,
+  })
+}
+
+// React Flow measures transforms with DOMMatrixReadOnly, which jsdom omits.
+if (typeof globalThis.DOMMatrixReadOnly === 'undefined') {
+  class NoopDOMMatrixReadOnly {
+    m22 = 1
+    constructor(_transform?: string) {}
+  }
+  Object.defineProperty(globalThis, 'DOMMatrixReadOnly', {
+    value: NoopDOMMatrixReadOnly,
+    configurable: true,
+  })
+}
+
 // jsdom has no IntersectionObserver, the landing's reveal-on-scroll sections and
 // the CountUp component both need one. A no-op that reports intersecting keeps
 // the content rendered rather than invisible, which is what a test wants.

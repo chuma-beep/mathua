@@ -105,3 +105,16 @@ tier at the current size.
 Unset the Litestream secrets to stop replication. The entrypoint then starts the
 API directly. The R2 bucket keeps the existing generations until you delete
 them.
+
+
+## Verification status (2026-11-28)
+
+A snapshot listing is not a successful restore. The drill on 2026-11-28
+restored a 743,809,024-byte snapshot, but WAL replay stalled before completion
+and no `PRAGMA integrity_check` or application query ran. The production restore
+remains unproven.
+
+Use `scripts/verify-litestream-restore.sh <config> <database>` to restore into
+an isolated temporary directory. The script requires the integrity check and
+application row counts to pass before it prints PASS. Do not describe a restore
+as verified from a snapshot listing, a file size or a copied database alone.

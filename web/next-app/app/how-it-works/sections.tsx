@@ -149,15 +149,14 @@ export function SpacedRepetitionSection() {
       <h2 style={h2Style}>Spaced Repetition</h2>
       <p style={bodyStyle}>
         When a concept reaches MASTERED, Mathua immediately schedules its next review using a
-        simplified SM-2 algorithm.
+        simplified FSRS-6 scheduler.
       </p>
       <pre style={codeBlockStyle}>
-{`first review:   1 day
-second review:  3 days
-third review:  interval × ease_factor
-ease_factor: starts at 2.5
-decreases by 0.2 on each failed review
-minimum value: 1.3`}
+{`first review: due when recall falls below 0.90
+stability: days until recall falls to 0.90
+after a successful recall: stability grows, difficulty eases
+after a lapse: stability drops, difficulty rises
+next due: computed from stability and the 0.90 target retention`}
       </pre>
       <p style={bodyStyle}>
         Reviews are never presented as a separate &quot;review mode.&quot; They are woven into every

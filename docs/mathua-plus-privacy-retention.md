@@ -1,0 +1,85 @@
+# Mathua Plus privacy and retention
+
+Status: implemented controls plus a retention proposal. Not a legal opinion and
+not a claim of GDPR, NDPR or other compliance.
+
+## Data classes
+
+| Data | Where | Purpose | Current deletion |
+|---|---|---|---|
+| Uploaded PDF/DOCX | `course_documents.original` | extraction for this learner | document delete, account delete |
+| Extracted JSON | `course_documents.extracted_json` | review and mapping | document delete, account delete |
+| Course map and topics | `course_maps`, `course_topics` | review, diagnostic, plan | map delete, document delete, account delete |
+| Diagnostic result | `course_mapper_diagnostics` | scope and plan | document delete, account delete |
+| Plan and revisions | `course_plans`, items, revisions | schedule and history | map delete, account delete |
+| Learner corrections | `course_topics` | preserve the learner's review | map/document/account delete |
+| Contributor record | `contributors`, `contributor_audit` | access evidence and audit | account deletion detaches and revokes; record kept for audit |
+| Billing subscription | `billing_subscriptions` | entitlement source and paid-through date | account delete removes |
+| Billing events | `billing_events` | idempotency and audit | account delete does not delete provider event history yet |
+| Product events | `product_events` | first-party product analytics | account delete removes |
+| Session and auth | existing tables | sign-in and security | existing account delete |
+
+## Implemented controls
+
+- Every Course Mapper query filters by the authenticated student id.
+- A row owned by another learner returns 404.
+- No route serves an uploaded document by public URL.
+- Course Mapper responses send `Cache-Control: private, no-store` and
+  `Pragma: no-cache`.
+- Document deletion cascades to map, topics, plan, items, revisions and
+  diagnostic references.
+- Map deletion removes the map and derived rows while keeping the uploaded
+  document.
+- Account deletion removes learning data and entitlement/subscription rows. It
+  detaches and revokes a contributor record instead of deleting the audit
+  evidence.
+- Uploaded text is not written to application logs or product events.
+- No OCR service receives an uploaded document. The optional Course Mapper
+  AI match assistant is off unless the operator enables AI. When a learner
+  presses **Ask AI for a better match**, it sends only the selected line, its
+  section heading, the course title and a shortlist of candidate concept
+  labels. It does not send the uploaded file, the learner id or the full
+  extraction.
+
+## Retention proposal
+
+These periods are proposals for owner and counsel approval. They are not
+implemented as an automatic job in this build.
+
+| Data | Proposed retention | Reason |
+|---|---|---|
+| Original document | 90 days after last access, or until deleted | long enough for a term, short enough to limit exposure |
+| Extracted JSON | same as the document | derived from the same content |
+| Map, topics, plan, revisions | until the learner deletes the course or account | the plan is useful across a term |
+| Diagnostic result | until map deletion or account deletion | bound to the map |
+| Billing subscription | 7 years after account closure or as tax law requires | financial record |
+| Billing events | 7 years, or provider/audit requirement | dispute and reconciliation |
+| Contributor record and audit | life of the programme plus 7 years | evidence of a grant and revocation |
+| Product events | 24 months | product reporting, not learner history |
+| Application logs | 30 days | incident response, no document content |
+
+No automatic deletion job is enabled. A future job must be idempotent, must not
+delete an active plan, and must write an audit outcome. A failed run must not
+delete partial data.
+
+## Open policy questions
+
+- Does keeping billing event history after account deletion conflict with the
+  deletion promise? A tax or dispute obligation may require it; counsel must
+  decide.
+- Does keeping contributor identity after account deletion require a separate
+  notice and a lawful basis?
+- Should a learner be able to export extracted text before deletion?
+- Which retention period applies to a deleted document that is still referenced
+  by an active plan? The current implementation deletes the plan with the map.
+- Are uploaded documents education records under FERPA if a school later uses
+  Mathua? That is a separate institutional question.
+
+## Operations
+
+- Backups must be encrypted and access-controlled. A restore test is required
+  before launch.
+- Support must never ask for a full card number or a password.
+- Incident response must preserve `billing_events` and `contributor_audit`
+  while limiting access to uploaded documents.
+- Secret rotation is documented in `docs/mathua-paddle-integration.md`.

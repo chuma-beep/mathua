@@ -95,6 +95,11 @@ export default function DocsMarkdown({ body, className = '' }: { body: string; c
             return <img src={base} alt={alt || name || 'diagram'} loading="lazy" className="max-w-full h-auto my-6 mx-auto" />
           },
           code: ({ children }) => <code className="docs-code">{children}</code>,
+          table: ({ children }) => (
+            <div className="docs-table-wrap" tabIndex={0} role="region" aria-label="Table, scroll horizontally if needed">
+              <table>{children}</table>
+            </div>
+          ),
           h1: ({ children, node: _n, ...props }) => { void _n; return <h1 id={headingId(extractText(children))} {...props}>{children}</h1> },
           h2: ({ children, node: _n, ...props }) => { void _n; return <h2 id={headingId(extractText(children))} {...props}>{children}</h2> },
           h3: ({ children, node: _n, ...props }) => { void _n; return <h3 id={headingId(extractText(children))} {...props}>{children}</h3> },
@@ -121,7 +126,13 @@ export default function DocsMarkdown({ body, className = '' }: { body: string; c
         .docs-prose pre .docs-code { background: none; padding: 0; font-size: 0.8rem; line-height: 1.6; }
         .docs-prose blockquote { border-left: 2px solid var(--accent-blue); padding-left: 1.5rem; font-style: italic; color: var(--text-muted); margin: 1.5rem 0; }
         .docs-prose blockquote p { margin-bottom: 0.5rem; }
-        .docs-prose table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; }
+        .docs-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; margin: 1rem 0; }
+        .docs-table-wrap:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+        .docs-prose .docs-table-wrap table { display: table; width: 100%; min-width: max-content; border-collapse: collapse; margin: 0; font-size: 0.875rem; }
+        @media (max-width: 640px) {
+          .docs-prose th, .docs-prose td { padding: 0.45rem 0.55rem; }
+          .docs-prose .docs-table-wrap table { font-size: 0.82rem; }
+        }
         .docs-prose th, .docs-prose td { border: 0.5px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
         .docs-prose th { font-weight: 600; background: var(--code-bg); color: var(--text-primary); }
         .docs-prose hr { border: 0; border-top: 0.5px solid var(--border); margin: 2rem 0; }

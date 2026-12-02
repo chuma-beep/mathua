@@ -73,6 +73,11 @@ describe('AppSidebar', () => {
     expect(screen.queryByText('Review Now')).toBeNull()
   })
 
+  it('does not offer Reasoning to a guest', () => {
+    renderSidebar({ name: 'Guest', studentId: 'guest_123', username: undefined })
+    expect(screen.queryByText('Reasoning')).toBeNull()
+  })
+
   it('places Notifications below the Resources group', () => {
     renderSidebar()
     const resources = screen.getByRole('button', { name: 'Resources' })

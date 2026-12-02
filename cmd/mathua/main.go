@@ -19,10 +19,19 @@ import (
 	"time"
 
 	"github.com/chuma-beep/mathua/internal/ai"
+	"github.com/chuma-beep/mathua/internal/approvals"
+	"github.com/chuma-beep/mathua/internal/audit"
 	"github.com/chuma-beep/mathua/internal/auth"
+	"github.com/chuma-beep/mathua/internal/blobs"
 	"github.com/chuma-beep/mathua/internal/concepts"
+	"github.com/chuma-beep/mathua/internal/credentials"
+	"github.com/chuma-beep/mathua/internal/documents"
 	"github.com/chuma-beep/mathua/internal/engine"
+	"github.com/chuma-beep/mathua/internal/extractions"
 	"github.com/chuma-beep/mathua/internal/generator/all"
+	"github.com/chuma-beep/mathua/internal/integrations"
+	"github.com/chuma-beep/mathua/internal/integrations/oauth"
+	"github.com/chuma-beep/mathua/internal/jobs"
 	"github.com/chuma-beep/mathua/internal/lessons"
 	"github.com/chuma-beep/mathua/internal/mailer"
 	"github.com/chuma-beep/mathua/internal/notifications"
@@ -225,6 +234,275 @@ func resolveAccountabilityConfig() xppolicy.Config {
 		cfg.Performance.Disabled = true
 	}
 	return xppolicy.NormalizeConfig(cfg)
+}
+
+// integrationOption builds the optional integration manager. The feature is
+// dark unless MATHUA_INTEGRATIONS_ENABLED is truthy; enabling it without a
+// readable key directory, key version or storage adapter is a startup error,
+// not a silent half-on state.
+func integrationOption(repo storage.Repository) (server.Option, bool, error) {
+	enabled := strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_INTEGRATIONS_ENABLED")), "1") ||
+		strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_INTEGRATIONS_ENABLED")), "true") ||
+		strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_INTEGRATIONS_ENABLED")), "on")
+	if !enabled {
+		return nil, false, nil
+	}
+	keyDir := strings.TrimSpace(os.Getenv("MATHUA_CREDENTIAL_KEY_DIR"))
+	if keyDir == "" {
+		return nil, false, errors.New("MATHUA_CREDENTIAL_KEY_DIR is required when integrations are enabled")
+	}
+	version, err := strconv.Atoi(strings.TrimSpace(os.Getenv("MATHUA_CREDENTIAL_KEY_VERSION")))
+	if err != nil || version <= 0 {
+		return nil, false, errors.New("MATHUA_CREDENTIAL_KEY_VERSION must be a positive integer")
+	}
+	ring, err := credentials.NewFileKeyring(keyDir, version)
+	if err != nil {
+		return nil, false, fmt.Errorf("credential keyring: %w", err)
+	}
+	creditStore, ok := repo.(interface{ Credentials() credentials.Store })
+	if !ok {
+		return nil, false, errors.New("storage does not provide credential storage")
+	}
+	stateStore, ok := repo.(interface{ OAuthStates() oauth.StateStore })
+	if !ok {
+		return nil, false, errors.New("storage does not provide OAuth state storage")
+	}
+	auditStore, ok := repo.(interface{ AuditEvents() audit.Store })
+	if !ok {
+		return nil, false, errors.New("storage does not provide audit storage")
+	}
+	recorder, err := audit.NewRecorder(auditStore.AuditEvents())
+	if err != nil {
+		return nil, false, fmt.Errorf("audit recorder: %w", err)
+	}
+	vault, err := credentials.NewVault(ring, creditStore.Credentials())
+	if err != nil {
+		return nil, false, fmt.Errorf("credential vault: %w", err)
+	}
+	var providers []integrations.Provider
+	googleID := strings.TrimSpace(os.Getenv("INTEGRATIONS_GOOGLE_CLIENT_ID"))
+	googleSecret := strings.TrimSpace(os.Getenv("INTEGRATIONS_GOOGLE_CLIENT_SECRET"))
+	googleRedirect := strings.TrimSpace(os.Getenv("INTEGRATIONS_GOOGLE_REDIRECT_URL"))
+	if googleID != "" || googleSecret != "" || googleRedirect != "" {
+		if googleID == "" || googleSecret == "" || googleRedirect == "" {
+			return nil, false, errors.New("Google integration needs INTEGRATIONS_GOOGLE_CLIENT_ID, INTEGRATIONS_GOOGLE_CLIENT_SECRET and INTEGRATIONS_GOOGLE_REDIRECT_URL")
+		}
+		google, err := integrations.NewGoogleProvider(integrations.GoogleConfig{
+			ClientID:     googleID,
+			ClientSecret: googleSecret,
+			RedirectURL:  googleRedirect,
+		})
+		if err != nil {
+			return nil, false, fmt.Errorf("Google integration: %w", err)
+		}
+		providers = append(providers, google)
+	}
+	oneDriveID := strings.TrimSpace(os.Getenv("INTEGRATIONS_ONEDRIVE_CLIENT_ID"))
+	oneDriveSecret := strings.TrimSpace(os.Getenv("INTEGRATIONS_ONEDRIVE_CLIENT_SECRET"))
+	oneDriveRedirect := strings.TrimSpace(os.Getenv("INTEGRATIONS_ONEDRIVE_REDIRECT_URL"))
+	if oneDriveID != "" || oneDriveSecret != "" || oneDriveRedirect != "" {
+		if oneDriveID == "" || oneDriveSecret == "" || oneDriveRedirect == "" {
+			return nil, false, errors.New("OneDrive integration needs INTEGRATIONS_ONEDRIVE_CLIENT_ID, INTEGRATIONS_ONEDRIVE_CLIENT_SECRET and INTEGRATIONS_ONEDRIVE_REDIRECT_URL")
+		}
+		oneDrive, err := integrations.NewOneDriveProvider(integrations.OneDriveConfig{
+			ClientID:     oneDriveID,
+			ClientSecret: oneDriveSecret,
+			RedirectURL:  oneDriveRedirect,
+		})
+		if err != nil {
+			return nil, false, fmt.Errorf("OneDrive integration: %w", err)
+		}
+		providers = append(providers, oneDrive)
+	}
+	classroomID := strings.TrimSpace(os.Getenv("INTEGRATIONS_CLASSROOM_CLIENT_ID"))
+	classroomSecret := strings.TrimSpace(os.Getenv("INTEGRATIONS_CLASSROOM_CLIENT_SECRET"))
+	classroomRedirect := strings.TrimSpace(os.Getenv("INTEGRATIONS_CLASSROOM_REDIRECT_URL"))
+	if classroomID != "" || classroomSecret != "" || classroomRedirect != "" {
+		if classroomID == "" || classroomSecret == "" || classroomRedirect == "" {
+			return nil, false, errors.New("Classroom integration needs INTEGRATIONS_CLASSROOM_CLIENT_ID, INTEGRATIONS_CLASSROOM_CLIENT_SECRET and INTEGRATIONS_CLASSROOM_REDIRECT_URL")
+		}
+		classroom, err := integrations.NewClassroomProvider(integrations.ClassroomConfig{
+			ClientID:     classroomID,
+			ClientSecret: classroomSecret,
+			RedirectURL:  classroomRedirect,
+		})
+		if err != nil {
+			return nil, false, fmt.Errorf("Classroom integration: %w", err)
+		}
+		providers = append(providers, classroom)
+	}
+	canvasBase := strings.TrimSpace(os.Getenv("INTEGRATIONS_CANVAS_BASE_URL"))
+	canvasID := strings.TrimSpace(os.Getenv("INTEGRATIONS_CANVAS_CLIENT_ID"))
+	canvasSecret := strings.TrimSpace(os.Getenv("INTEGRATIONS_CANVAS_CLIENT_SECRET"))
+	canvasRedirect := strings.TrimSpace(os.Getenv("INTEGRATIONS_CANVAS_REDIRECT_URL"))
+	if canvasBase != "" || canvasID != "" || canvasSecret != "" || canvasRedirect != "" {
+		if canvasBase == "" || canvasID == "" || canvasSecret == "" || canvasRedirect == "" {
+			return nil, false, errors.New("Canvas integration needs INTEGRATIONS_CANVAS_BASE_URL, INTEGRATIONS_CANVAS_CLIENT_ID, INTEGRATIONS_CANVAS_CLIENT_SECRET and INTEGRATIONS_CANVAS_REDIRECT_URL")
+		}
+		canvas, err := integrations.NewCanvasProvider(integrations.CanvasConfig{
+			BaseURL:      canvasBase,
+			ClientID:     canvasID,
+			ClientSecret: canvasSecret,
+			RedirectURL:  canvasRedirect,
+		})
+		if err != nil {
+			return nil, false, fmt.Errorf("Canvas integration: %w", err)
+		}
+		providers = append(providers, canvas)
+	}
+	manager, err := integrations.NewManager(providers, stateStore.OAuthStates(), vault)
+	if err != nil {
+		return nil, false, fmt.Errorf("integration manager: %w", err)
+	}
+	// A renewal is security-relevant whether it succeeds or not: a failed one is
+	// how a revoked grant surfaces, and a successful one proves the stored
+	// refresh path still works. Neither the token nor the provider response is
+	// recorded, only the provider and a reason.
+	manager.SetRefreshObserver(func(ctx context.Context, provider, studentID, _ string, refreshErr error) {
+		event := audit.Event{
+			StudentID:  studentID,
+			Action:     "integration.refresh",
+			TargetType: "integration",
+			TargetID:   provider,
+			Outcome:    "ok",
+		}
+		if refreshErr != nil {
+			event.Outcome = "failed"
+			reason := "provider_failed"
+			if errors.Is(refreshErr, integrations.ErrReconnectRequired) {
+				reason = "reconnect_required"
+			}
+			event.Metadata = map[string]string{"reason": reason}
+		}
+		if err := recorder.Record(ctx, event); err != nil {
+			log.Printf("audit: integration.refresh: %v", err)
+		}
+	})
+	// The kill switch is a file, not a flag: an operator pauses provider access
+	// on a running process by creating the file and resumes by removing it. A
+	// stat failure counts as engaged, because a switch that cannot be read is
+	// not evidence that egress is safe.
+	killSwitch := integrations.NewKillSwitch(strings.TrimSpace(os.Getenv("MATHUA_INTEGRATIONS_KILL_SWITCH_FILE")))
+	if strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_INTEGRATIONS_KILL")), "1") ||
+		strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_INTEGRATIONS_KILL")), "true") {
+		if killSwitch == nil {
+			killSwitch = integrations.NewKillSwitch(os.DevNull)
+		}
+		killSwitch.Force(true)
+		fmt.Println("integrations paused: MATHUA_INTEGRATIONS_KILL is set")
+	}
+	if engaged, _ := killSwitch.Engaged(); engaged {
+		fmt.Println("integrations paused: the kill switch is engaged")
+	}
+	integrationsOption := server.WithIntegrations(manager, true)
+	killSwitchOption := server.WithIntegrationKillSwitch(killSwitch)
+	return func(s *server.Server) {
+		integrationsOption(s)
+		killSwitchOption(s)
+		server.WithAudit(recorder)(s)
+	}, true, nil
+}
+
+// documentsOption builds the optional imported-document library. The bytes live
+// behind the blobs boundary: a local directory for development or an
+// S3-compatible bucket for production. Both being configured, or neither of the
+// required S3 values being present, is a startup error rather than a silent
+// choice, because an import written to the wrong store is not recoverable by
+// configuration.
+func documentsOption(repo storage.Repository) (server.Option, bool, error) {
+	dir := strings.TrimSpace(os.Getenv("MATHUA_BLOB_DIR"))
+	s3Endpoint := strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_ENDPOINT"))
+	s3Bucket := strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_BUCKET"))
+	s3Region := strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_REGION"))
+	s3Access := strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_ACCESS_KEY"))
+	s3Secret := strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_SECRET_KEY"))
+	s3Configured := s3Endpoint != "" || s3Bucket != "" || s3Region != "" || s3Access != "" || s3Secret != ""
+	if dir == "" && !s3Configured {
+		return nil, false, nil
+	}
+	if dir != "" && s3Configured {
+		return nil, false, errors.New("set MATHUA_BLOB_DIR or the MATHUA_BLOB_S3_* values, not both")
+	}
+	var store blobs.Store
+	var err error
+	maxSize := int64(0)
+	if raw := strings.TrimSpace(os.Getenv("MATHUA_BLOB_MAX_MB")); raw != "" {
+		mb, convErr := strconv.Atoi(raw)
+		if convErr != nil || mb <= 0 || mb > 512 {
+			return nil, false, errors.New("MATHUA_BLOB_MAX_MB must be between 1 and 512")
+		}
+		maxSize = int64(mb) << 20
+	}
+	limits := blobs.Limits{MaxSize: maxSize}
+	if dir != "" {
+		store, err = blobs.NewLocalStore(dir, limits)
+		if err != nil {
+			return nil, false, fmt.Errorf("local blob store: %w", err)
+		}
+	} else {
+		if s3Endpoint == "" || s3Bucket == "" || s3Region == "" || s3Access == "" || s3Secret == "" {
+			return nil, false, errors.New("MATHUA_BLOB_S3_ENDPOINT, _BUCKET, _REGION, _ACCESS_KEY and _SECRET_KEY are all required")
+		}
+		pathStyle := strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_PATH_STYLE")), "1") ||
+			strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_PATH_STYLE")), "true")
+		store, err = blobs.NewS3Store(blobs.S3Config{
+			Endpoint:  s3Endpoint,
+			Region:    s3Region,
+			Bucket:    s3Bucket,
+			AccessKey: s3Access,
+			SecretKey: s3Secret,
+			Prefix:    strings.TrimSpace(os.Getenv("MATHUA_BLOB_S3_PREFIX")),
+			PathStyle: pathStyle,
+		}, limits)
+		if err != nil {
+			return nil, false, fmt.Errorf("s3 blob store: %w", err)
+		}
+	}
+	documentStore, ok := repo.(interface{ Documents() documents.Store })
+	if !ok {
+		return nil, false, errors.New("storage does not provide document storage")
+	}
+	service, err := documents.NewService(store, documentStore.Documents(), documents.Limits{MaxSize: maxSize})
+	if err != nil {
+		return nil, false, fmt.Errorf("document library: %w", err)
+	}
+	// Extraction is attached with the library: a document whose bytes cannot be
+	// turned into citable text is still a stored record, but the route that
+	// reads it is dark unless both halves are present.
+	extractionStore, ok := repo.(interface{ Extractions() extractions.Store })
+	if !ok {
+		return nil, false, errors.New("storage does not provide extraction storage")
+	}
+	extractionService, err := extractions.NewService(service, extractionStore.Extractions())
+	if err != nil {
+		return nil, false, fmt.Errorf("extraction service: %w", err)
+	}
+	documentsOption := server.WithDocuments(service)
+	return func(s *server.Server) {
+		documentsOption(s)
+		server.WithExtractions(extractionService)(s)
+	}, true, nil
+}
+
+// approvalsOption builds the approved-writes service. It is attached only when
+// integrations are enabled, and every write it can run has a deterministic
+// executor registered here; no model path can reach those executors.
+func approvalsOption(repo storage.Repository) (server.Option, error) {
+	storeProvider, ok := repo.(interface{ Approvals() approvals.Store })
+	if !ok {
+		return nil, errors.New("storage does not provide approval storage")
+	}
+	courseProvider, ok := repo.(interface {
+		CourseMapper() storage.CourseMapperStore
+	})
+	if !ok {
+		return nil, errors.New("storage does not provide course mapper storage")
+	}
+	service, err := approvals.NewService(storeProvider.Approvals(), server.CourseTopicExecutors(courseProvider.CourseMapper()))
+	if err != nil {
+		return nil, fmt.Errorf("approval service: %w", err)
+	}
+	return server.WithApprovals(service), nil
 }
 
 func main() {
@@ -433,15 +711,86 @@ func main() {
 	if pushConfigured {
 		fmt.Println("browser push enabled: VAPID key pair loaded")
 	}
-	srv := server.New(eng, repo, authSvc, server.WithAI(aiChain, aiQuota, server.AILimits{
+	opts := []server.Option{server.WithAI(aiChain, aiQuota, server.AILimits{
 		AssistantMaxTokens: aiSettings.AssistantMaxTokens,
 		GoalMaxTokens:      aiSettings.GoalMaxTokens,
-	}), server.WithFriends(friendsEnabled), server.WithPushPublicKey(pushOpts.PublicKey))
+	}), server.WithFriends(friendsEnabled), server.WithPushPublicKey(pushOpts.PublicKey)}
+	integrationOpt, integrationsEnabled, err := integrationOption(repo)
+	if err != nil {
+		log.Fatalf("integrations configuration: %v", err)
+	}
+	if integrationsEnabled {
+		opts = append(opts, integrationOpt)
+		fmt.Println("integrations enabled: encrypted credentials and OAuth state are live")
+	}
+	documentsOpt, documentsEnabled, err := documentsOption(repo)
+	if err != nil {
+		log.Fatalf("document library configuration: %v", err)
+	}
+	if documentsEnabled {
+		opts = append(opts, documentsOpt)
+		fmt.Println("document library enabled: imported files live outside the database")
+	}
+	if integrationsEnabled {
+		approvalOpt, err := approvalsOption(repo)
+		if err != nil {
+			log.Fatalf("approval configuration: %v", err)
+		}
+		opts = append(opts, approvalOpt)
+		fmt.Println("approvals enabled: a learner decision is the only way a proposed change is applied")
+	}
+	// Background extraction is optional. The worker shares the durable queue
+	// with any other replica, so a web-only process can opt out with
+	// MATHUA_JOBS_DISABLED=1 and the inline extraction route still works. When
+	// no queue is attached the browser is told background work is unavailable
+	// rather than waiting on a job that nothing drains.
+	var jobQueue jobs.Store
+	jobsDisabled := strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_JOBS_DISABLED")), "1") ||
+		strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_JOBS_DISABLED")), "true")
+	if documentsEnabled && !jobsDisabled {
+		if adapter, ok := repo.(interface{ Jobs() jobs.Store }); ok {
+			jobQueue = adapter.Jobs()
+			opts = append(opts, server.WithJobQueue(jobQueue, true))
+			fmt.Println("background jobs enabled: extraction runs outside the request")
+		} else {
+			fmt.Println("background jobs unavailable: storage has no queue adapter")
+		}
+	}
+	srv := server.New(eng, repo, authSvc, opts...)
 	mux := http.NewServeMux()
 	srv.Register(mux)
 	if info, err := os.Stat("web/next-app/out"); err == nil && info.IsDir() {
 		mux.Handle("/", nextStaticFS("web/next-app/out"))
 		fmt.Println("serving static frontend from web/next-app/out")
+	}
+	var jobWorkerCancel context.CancelFunc
+	var jobWorkerWG sync.WaitGroup
+	if jobQueue != nil {
+		if handlers := srv.JobHandlers(); len(handlers) > 0 {
+			hostname, _ := os.Hostname()
+			if hostname == "" {
+				hostname = "mathua"
+			}
+			worker, err := jobs.NewWorker(jobQueue, jobs.WorkerOptions{
+				WorkerID:   fmt.Sprintf("%s-%d", hostname, os.Getpid()),
+				Handlers:   handlers,
+				Lease:      2 * time.Minute,
+				JobTimeout: 90 * time.Second,
+			})
+			if err != nil {
+				log.Fatalf("job worker: %v", err)
+			}
+			var workerCtx context.Context
+			workerCtx, jobWorkerCancel = context.WithCancel(context.Background())
+			jobWorkerWG.Add(1)
+			go func() {
+				defer jobWorkerWG.Done()
+				if err := worker.Run(workerCtx); err != nil && workerCtx.Err() == nil {
+					log.Printf("jobs: worker stopped: %v", err)
+				}
+			}()
+			fmt.Printf("job worker started: %s\n", fmt.Sprintf("%s-%d", hostname, os.Getpid()))
+		}
 	}
 	httpSrv := &http.Server{
 		Addr:         fmt.Sprintf(":%d", *port),
@@ -609,6 +958,10 @@ func main() {
 	if notifyCancel != nil {
 		notifyCancel()
 		notifyWG.Wait()
+	}
+	if jobWorkerCancel != nil {
+		jobWorkerCancel()
+		jobWorkerWG.Wait()
 	}
 	eng.Close()
 	fmt.Println("server stopped")

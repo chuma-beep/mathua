@@ -20,9 +20,9 @@ The web server exposes a REST API through Go's standard `net/http` package. No e
 ### Core Engine, Five modules
 
 - **DAG Loader**, Loads `data/concepts/*.json` plus `enrichment.json`, then validates no cycles and no orphans.
-- **Scheduler (SM-2)**, Selects the next concept using priority scoring: recency, mastery, decay bonuses. Enforces prerequisite gating and 70/30 new/review balance.
+- **Scheduler (FSRS-6)**, Selects the next concept using priority scoring: recency, mastery, decay bonuses. Enforces prerequisite gating and due-review-first selection balance.
 - **Generators**, Every problem is generated on demand by a parameterised Go function. No static question bank.
-- **Mastery & Spaced Repetition**, Tracks mastery via streak and response time. Simplified SM-2 algorithm schedules reviews.
+- **Mastery & Spaced Repetition**, Tracks mastery via streak and response time. Simplified FSRS-6 algorithm schedules reviews.
 - **Scoring**, Two scores: lifetime topic score (permanent) and weekly score (resets every Monday).
 
 ### Grading, eleven types, eight Go graders + SymPy

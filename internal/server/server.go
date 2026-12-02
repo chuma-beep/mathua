@@ -23,13 +23,20 @@ import (
 
 	"github.com/chuma-beep/mathua/internal/admin"
 	"github.com/chuma-beep/mathua/internal/ai"
+	"github.com/chuma-beep/mathua/internal/approvals"
+	"github.com/chuma-beep/mathua/internal/audit"
 	"github.com/chuma-beep/mathua/internal/auth"
+	"github.com/chuma-beep/mathua/internal/billing/paddle"
 	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/diagnostic"
+	"github.com/chuma-beep/mathua/internal/documents"
 	"github.com/chuma-beep/mathua/internal/engine"
 	"github.com/chuma-beep/mathua/internal/entitlements"
+	"github.com/chuma-beep/mathua/internal/extractions"
 	"github.com/chuma-beep/mathua/internal/generator"
 	"github.com/chuma-beep/mathua/internal/grader"
+	"github.com/chuma-beep/mathua/internal/integrations"
+	"github.com/chuma-beep/mathua/internal/jobs"
 	"github.com/chuma-beep/mathua/internal/leaderboard"
 	"github.com/chuma-beep/mathua/internal/lessons"
 	"github.com/chuma-beep/mathua/internal/mastery"
@@ -225,6 +232,47 @@ type Server struct {
 	// Handlers never compare plan strings; they ask this resolver, directly or
 	// through requireCapability.
 	entitlementResolver *entitlements.Resolver
+	// billingSecret verifies provider webhooks. Empty keeps billing dark: the
+	// webhook answers 503 and no checkout path exists. billingProvider names
+	// the adapter independently from the entitlement resolver.
+	billingSecret   string
+	billingProvider string
+	// paddle is the Paddle sandbox adapter. It is nil unless the environment
+	// supplies credentials and both price ids. Checkout also needs an explicit
+	// owner flag, so a configured sandbox cannot accidentally sell.
+	paddle                 *paddle.Client
+	billingCheckoutEnabled bool
+	// integrations is optional and dark by default. When it is nil, or the
+	// explicit flag is false, every /api/integrations route answers 404. The
+	// manager never returns a token to a handler; only connection metadata.
+	integrations        *integrations.Manager
+	integrationsEnabled bool
+	// audit is optional. Integration actions record a small, content-free
+	// event when it is present; a nil recorder leaves the action unchanged.
+	audit *audit.Recorder
+	// documents is optional. When it is nil the library routes answer 404 and
+	// the import action is refused; no partial import path exists.
+	documents *documents.Service
+	// extractions is optional and depends on the library. When it is nil the
+	// extraction routes answer 404; imported bytes are still readable records.
+	extractions *extractions.Service
+	// approvals is optional. When it is nil the approval routes answer 404 and
+	// no proposal can be created or decided. A proposal is inert until the
+	// learner approves it; the service never decides anything itself.
+	approvals *approvals.Service
+	// jobQueue is optional and is the durable queue the background extraction
+	// route writes to. The worker that drains it runs in the process that owns
+	// jobsEnabled; a web-only replica serves the same routes over a shared
+	// table, so the inline extraction path never depends on this.
+	jobQueue    jobs.Store
+	jobsEnabled bool
+	// killSwitch is the runtime pause for provider access. It is nil when the
+	// deployment has no switch file, which reads as "not paused" everywhere.
+	killSwitch *integrations.KillSwitch
+	// killMu guards the audit de-duplication, so one engagement records one
+	// event rather than one per refused request.
+	killMu           sync.Mutex
+	killSwitchLogged bool
 }
 
 // AILimits are the per-request token budgets the AI handlers apply.
@@ -252,11 +300,93 @@ func WithAI(chain *ai.Chain, quota *ai.Quota, limits AILimits) Option {
 	}
 }
 
+// WithIntegrations attaches the integration manager. The feature stays dark
+// unless enabled is true; a nil manager is always dark. OAuth tokens live in the
+// credential vault, never in the manager or the response.
+func WithIntegrations(manager *integrations.Manager, enabled bool) Option {
+	return func(s *Server) {
+		s.integrations = manager
+		s.integrationsEnabled = enabled && manager != nil
+	}
+}
+
+// WithAudit attaches the append-only audit recorder. A nil recorder is valid
+// and leaves every action working; audit is an observer, not a dependency.
+func WithAudit(recorder *audit.Recorder) Option {
+	return func(s *Server) {
+		s.audit = recorder
+	}
+}
+
+// WithDocuments attaches the imported-document library. A nil service leaves
+// the library dark: the routes answer 404 and nothing can be imported.
+func WithDocuments(service *documents.Service) Option {
+	return func(s *Server) {
+		s.documents = service
+	}
+}
+
+// WithExtractions attaches the versioned extractor. A nil service leaves the
+// extraction routes dark rather than half-working.
+// WithIntegrationKillSwitch attaches the runtime pause. Nil is valid and means
+// the deployment has no switch; provider access is then limited only by the
+// enable flag.
+func WithIntegrationKillSwitch(sw *integrations.KillSwitch) Option {
+	return func(s *Server) {
+		s.killSwitch = sw
+	}
+}
+
+// WithJobQueue attaches the durable queue and states whether a worker is
+// running for it. The route reports 503 when it is absent, so a browser can
+// fall back to the inline action instead of waiting on a job nobody drains.
+func WithJobQueue(queue jobs.Store, enabled bool) Option {
+	return func(s *Server) {
+		s.jobQueue = queue
+		s.jobsEnabled = enabled && queue != nil
+	}
+}
+
+func WithExtractions(service *extractions.Service) Option {
+	return func(s *Server) {
+		s.extractions = service
+	}
+}
+
+// WithApprovals attaches the approved-writes service. A nil service leaves the
+// approval routes dark. The service holds the executors; no handler can apply a
+// change without a learner decision.
+func WithApprovals(service *approvals.Service) Option {
+	return func(s *Server) {
+		s.approvals = service
+	}
+}
+
 // WithFriends exposes the friends API. It is default-off and wired from
 // MATHUA_FRIENDS so that shipping the storage layer does not ship the surface.
 func WithFriends(enabled bool) Option {
 	return func(s *Server) {
 		s.friendsEnabled = enabled
+	}
+}
+
+// WithBilling configures the provider-neutral webhook seam. It is used by tests
+// and by deployments that have an approved merchant account. An empty secret
+// leaves billing dark and is the default.
+func WithBilling(provider, secret string) Option {
+	return func(s *Server) {
+		s.billingProvider = strings.TrimSpace(provider)
+		s.billingSecret = strings.TrimSpace(secret)
+	}
+}
+
+// WithPaddle attaches the Paddle adapter and the explicit checkout switch.
+// Checkout stays closed unless both the adapter is configured and the owner
+// flag is set. Tests use this to exercise sandbox creation without env vars.
+func WithPaddle(client *paddle.Client, checkoutEnabled bool) Option {
+	return func(s *Server) {
+		s.paddle = client
+		s.billingCheckoutEnabled = checkoutEnabled
 	}
 }
 
@@ -269,29 +399,59 @@ func WithPushPublicKey(key string) Option {
 	}
 }
 
+func envBool(name string) bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv(name))) {
+	case "1", "true", "yes", "on":
+		return true
+	default:
+		return false
+	}
+}
+
+// paddleFromEnv builds the sandbox adapter only when credentials or prices are
+// present. A partial configuration is not silently treated as enabled; it
+// simply leaves the adapter unconfigured.
+func paddleFromEnv() *paddle.Client {
+	cfg := paddle.Config{
+		APIKey:        strings.TrimSpace(os.Getenv("PADDLE_API_KEY")),
+		WebhookSecret: strings.TrimSpace(os.Getenv("PADDLE_WEBHOOK_SECRET")),
+		Environment:   strings.TrimSpace(os.Getenv("PADDLE_ENVIRONMENT")),
+		MonthlyPrice:  strings.TrimSpace(os.Getenv("PADDLE_PRICE_MONTHLY")),
+		AnnualPrice:   strings.TrimSpace(os.Getenv("PADDLE_PRICE_ANNUAL")),
+	}
+	if cfg.APIKey == "" && cfg.WebhookSecret == "" && cfg.MonthlyPrice == "" && cfg.AnnualPrice == "" {
+		return nil
+	}
+	return paddle.New(cfg)
+}
+
 func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, opts ...Option) *Server {
 	trustedHeader := resolveTrustedIPHeader()
 	s := &Server{
-		eng:                  eng,
-		repo:                 repo,
-		auth:                 auth,
-		diagSessions:         make(map[string]*diagnostic.Session),
-		diagCreated:          make(map[string]time.Time),
-		quizSessions:         make(map[string]*quiz.Session),
-		quizCreated:          make(map[string]time.Time),
-		labProofs:            newLabProofStore(),
-		analyticsCache:       newAdminAnalyticsCache(),
-		presence:             newPresenceTracker(time.Now),
-		turnstileSecret:      strings.TrimSpace(os.Getenv("TURNSTILE_SECRET")),
-		turnstileURL:         turnstileSiteverifyURL,
-		turnstileClient:      &http.Client{Timeout: 5 * time.Second},
-		authLimiter:          newRateLimiter(5, 10, time.Minute, trustedHeader),
-		writeLimiter:         newRateLimiter(20, 20, 3*time.Second, trustedHeader),
-		shareLimiter:         newRateLimiter(10, 10, 6*time.Second, trustedHeader),
-		aiAssistantMaxTokens: ai.DefaultAssistantMaxTokens,
-		aiGoalMaxTokens:      ai.DefaultGoalMaxTokens,
-		ipHeader:             trustedHeader,
-		entitlementResolver:  entitlements.NewResolver(),
+		eng:                    eng,
+		repo:                   repo,
+		auth:                   auth,
+		diagSessions:           make(map[string]*diagnostic.Session),
+		diagCreated:            make(map[string]time.Time),
+		quizSessions:           make(map[string]*quiz.Session),
+		quizCreated:            make(map[string]time.Time),
+		labProofs:              newLabProofStore(),
+		analyticsCache:         newAdminAnalyticsCache(),
+		presence:               newPresenceTracker(time.Now),
+		turnstileSecret:        strings.TrimSpace(os.Getenv("TURNSTILE_SECRET")),
+		turnstileURL:           turnstileSiteverifyURL,
+		turnstileClient:        &http.Client{Timeout: 5 * time.Second},
+		authLimiter:            newRateLimiter(5, 10, time.Minute, trustedHeader),
+		writeLimiter:           newRateLimiter(20, 20, 3*time.Second, trustedHeader),
+		shareLimiter:           newRateLimiter(10, 10, 6*time.Second, trustedHeader),
+		aiAssistantMaxTokens:   ai.DefaultAssistantMaxTokens,
+		aiGoalMaxTokens:        ai.DefaultGoalMaxTokens,
+		ipHeader:               trustedHeader,
+		entitlementResolver:    entitlements.NewResolver(),
+		billingSecret:          strings.TrimSpace(os.Getenv("MATHUA_BILLING_WEBHOOK_SECRET")),
+		billingProvider:        strings.TrimSpace(os.Getenv("MATHUA_BILLING_PROVIDER")),
+		paddle:                 paddleFromEnv(),
+		billingCheckoutEnabled: envBool("MATHUA_BILLING_CHECKOUT_ENABLED"),
 	}
 	// MATHUA_LOADTEST=1 relaxes rate limits so load generators measure the
 	// app and database instead of the limiter. Local/staging use only,
@@ -545,6 +705,13 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// Alias: older frontend bundles validate against /api/me (same handler).
 	mux.HandleFunc("/api/me", logRequest(cors(s.handleMe)))
 	mux.HandleFunc("/api/profile", logRequest(cors(s.authMiddleware(s.handleProfileUpdate))))
+	mux.HandleFunc("/api/documents", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentsList)))))
+	mux.HandleFunc("/api/agent/ask", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleAgentAsk)))))
+	mux.HandleFunc("/api/approvals", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsList)))))
+	mux.HandleFunc("/api/approvals/", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsRoute)))))
+	mux.HandleFunc("/api/documents/", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentRoute)))))
+	mux.HandleFunc("/api/integrations", logRequest(cors(s.authMiddleware(s.handleIntegrationsList))))
+	mux.HandleFunc("/api/integrations/", logRequest(cors(s.optionalAuthMiddleware(s.handleIntegrationsRoute))))
 
 	mux.HandleFunc("/api/progress/", logRequest(cors(s.optionalAuthMiddleware(s.handleProgress))))
 	mux.HandleFunc("/api/scores/", logRequest(cors(s.optionalAuthMiddleware(s.handleScores))))
@@ -569,6 +736,22 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/attempts", logRequest(cors(s.authMiddleware(s.handleAttempts))))
 	mux.HandleFunc("/api/learner/reports", logRequest(cors(s.authMiddleware(s.handleLearnerReport))))
 	mux.HandleFunc("/api/learner/reports/history", logRequest(cors(s.authMiddleware(s.handleLearnerReportHistory))))
+	mux.HandleFunc("/api/reasoning/exercises", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityReasoningLab, s.handleReasoningExercises)))))
+	mux.HandleFunc("/api/reasoning/attempts", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.requireCapability(entitlements.CapabilityReasoningLab, s.handleReasoningAttempts))))))
+	// Course Mapper is a Plus capability. Every operation below, including the
+	// read of an uploaded document, is behind the authenticated learner and the
+	// course_mapper entitlement, so a client cannot reach a premium path by
+	// hiding a button. Free users still keep the complete ordinary learning loop.
+	// Billing is provider-neutral and dark until a secret is configured. The
+	// webhook is the only unauthenticated route and it verifies an HMAC over the
+	// exact body before it writes anything.
+	mux.HandleFunc("/api/billing/status", logRequest(cors(s.authMiddleware(s.handleBillingStatus))))
+	mux.HandleFunc("/api/billing/events", logRequest(cors(s.authMiddleware(s.handleBillingEvents))))
+	mux.HandleFunc("/api/billing/checkout", logRequest(cors(s.authMiddleware(s.handleBillingCheckout))))
+	mux.HandleFunc("/api/billing/webhook", logRequest(cors(s.handleBillingWebhook)))
+	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))
+	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport)))))
+	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))
 	mux.HandleFunc("/api/goal", logRequest(cors(s.authMiddleware(s.handleGoal))))
 	mux.HandleFunc("/api/goal/diagnostic", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticStart)))))
 	mux.HandleFunc("/api/goal/diagnostic/answer", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleGoalDiagnosticAnswer))))))
@@ -681,6 +864,11 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/admin/invitations/accept", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAdminInvitationAccept)))))
 	mux.HandleFunc("/api/admin/invitations", logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminInvitations))))
 	mux.HandleFunc("/api/admin/invitations/", logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminInvitationRevoke))))
+	// Contributor registry. Read and manage are separate grants; the handler
+	// re-checks manage for approval, revocation and restoration.
+	mux.HandleFunc("/api/admin/contributors", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContributorsRead, s.handleAdminContributors)))))
+	mux.HandleFunc("/api/admin/contributors/", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContributorsRead, s.handleAdminContributor)))))
+	mux.HandleFunc("/api/admin/billing", logRequest(cors(s.requirePermission(admin.Access, s.handleAdminBilling))))
 	mux.HandleFunc("/api/admin/audit", logRequest(cors(s.requirePermission(admin.AuditRead, s.handleAdminAudit))))
 	mux.HandleFunc("/api/admin/content", logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminContent))))
 	// Announcements are content. Reading uses content.read; creating and
@@ -816,6 +1004,13 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	// none of them cross this boundary.
 	cfg["ai_enabled"] = s.aiChain != nil && s.aiChain.Enabled()
 	cfg["friends_enabled"] = s.friendsEnabled
+	cfg["integrations_enabled"] = s.integrationsEnabled && s.integrations != nil
+	cfg["documents_enabled"] = s.documents != nil
+	cfg["extractions_enabled"] = s.extractions != nil
+	cfg["agent_enabled"] = s.agentEnabled()
+	cfg["approvals_enabled"] = s.approvals != nil
+	cfg["course_import_enabled"] = s.documents != nil && s.extractions != nil && s.courseMapperStore() != nil
+	cfg["jobs_enabled"] = s.jobsEnabled && s.jobQueue != nil
 	if v := os.Getenv("GOOGLE_CLIENT_ID"); v != "" {
 		cfg["google_client_id"] = v
 	} else if v := os.Getenv("GOOGLE_OAUTH_CLIENT_ID"); v != "" {
@@ -5008,6 +5203,17 @@ func decodeJSON(w http.ResponseWriter, r *http.Request, v interface{}) error {
 
 func writeJSON(w http.ResponseWriter, v interface{}) {
 	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(v); err != nil {
+		log.Printf("warning: failed to encode JSON response: %v", err)
+	}
+}
+
+// writeJSONWithStatus sets the status before the body. It exists because a
+// handler that writes a status after writeJSON would send 200 with an encoded
+// error body.
+func writeJSONWithStatus(w http.ResponseWriter, v interface{}, status int) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
 	if err := json.NewEncoder(w).Encode(v); err != nil {
 		log.Printf("warning: failed to encode JSON response: %v", err)
 	}

@@ -139,8 +139,8 @@ func TestPermissionsList(t *testing.T) {
 		wantCount int
 		hasGrant  bool
 	}{
-		{storage.RoleOwner, 10, true},
-		{storage.RoleAdmin, 9, false},
+		{storage.RoleOwner, 12, true},
+		{storage.RoleAdmin, 11, false},
 		{storage.RoleModerator, 4, false},
 		{storage.RoleStudent, 0, false},
 	}

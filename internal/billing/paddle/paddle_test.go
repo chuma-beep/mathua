@@ -1,0 +1,139 @@
+package paddle
+
+import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/chuma-beep/mathua/internal/billing"
+)
+
+func testClient() *Client {
+	return New(Config{
+		APIKey:        "pdl_sdbx_test",
+		WebhookSecret: "secret",
+		Environment:   "sandbox",
+		MonthlyPrice:  "pri_monthly",
+		AnnualPrice:   "pri_annual",
+	})
+}
+
+func TestConfiguredRequiresSandboxCredentialsAndPrices(t *testing.T) {
+	c := testClient()
+	if !c.Configured() || !c.WebhookReady() {
+		t.Fatal("complete sandbox config is not configured")
+	}
+	if c.PriceID("monthly") != "pri_monthly" || c.PriceID("annual") != "pri_annual" {
+		t.Fatalf("price mapping: %q %q", c.PriceID("monthly"), c.PriceID("annual"))
+	}
+	if c.PriceID("lifetime") != "" {
+		t.Fatal("unknown plan returned a price")
+	}
+	live := New(Config{
+		APIKey: "x", WebhookSecret: "y", Environment: "live",
+		MonthlyPrice: "pri_m", AnnualPrice: "pri_a",
+	})
+	if live.Configured() {
+		t.Fatal("live environment was treated as configured")
+	}
+}
+
+func TestCreateCheckoutUsesServerPriceNotClientPrice(t *testing.T) {
+	var got map[string]any
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/transactions" {
+			t.Errorf("path = %s", r.URL.Path)
+		}
+		_ = json.NewDecoder(r.Body).Decode(&got)
+		_, _ = w.Write([]byte(`{"data":{"id":"txn_01","checkout":{"url":"https://sandbox-checkout.paddle.com/txn_01"}}}`))
+	}))
+	defer ts.Close()
+	c := New(Config{
+		APIKey: "pdl_sdbx_test", WebhookSecret: "secret", Environment: "sandbox",
+		MonthlyPrice: "pri_monthly", AnnualPrice: "pri_annual", BaseURL: ts.URL,
+	})
+	session, err := c.CreateCheckout(t.Context(), "stu_1", "monthly")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if session.TransactionID != "txn_01" || !strings.HasPrefix(session.URL, "https://") {
+		t.Fatalf("session = %+v", session)
+	}
+	items, _ := got["items"].([]any)
+	if len(items) != 1 || items[0].(map[string]any)["price_id"] != "pri_monthly" {
+		t.Fatalf("items = %+v", got["items"])
+	}
+	custom, _ := got["custom_data"].(map[string]any)
+	if custom["student_id"] != "stu_1" {
+		t.Fatalf("custom_data = %+v", got["custom_data"])
+	}
+}
+
+func TestVerifyWebhookRejectsBadSignatureAndStaleTimestamp(t *testing.T) {
+	c := testClient()
+	body := []byte(`{"event_id":"evt_1","event_type":"subscription.created","data":{}}`)
+	now := time.Unix(1700000000, 0).UTC()
+	header := signForTest("secret", body, now)
+	if err := c.VerifyWebhook(body, header, now); err != nil {
+		t.Fatalf("valid signature: %v", err)
+	}
+	if err := c.VerifyWebhook(body, signForTest("wrong", body, now), now); err == nil {
+		t.Fatal("wrong secret accepted")
+	}
+	if err := c.VerifyWebhook(body, header, now.Add(10*time.Second)); err == nil {
+		t.Fatal("stale timestamp accepted")
+	}
+	if err := c.VerifyWebhook(body, "ts=1;h1=zz", now); err == nil {
+		t.Fatal("malformed header accepted")
+	}
+}
+
+func TestParseEventMapsSubscriptionTrialAndCancellation(t *testing.T) {
+	periodEnd := time.Now().UTC().Add(30 * 24 * time.Hour).Format(time.RFC3339)
+	raw := []byte(`{
+		"event_id":"evt_1","event_type":"subscription.created","occurred_at":"2026-11-28T10:00:00Z",
+		"data":{"id":"sub_1","status":"trialing","customer_id":"ctm_1",
+			"custom_data":{"student_id":"stu_1"},
+			"current_billing_period":{"starts_at":"2026-11-28T10:00:00Z","ends_at":"` + periodEnd + `"},
+			"items":[{"price":{"id":"pri_monthly","product_id":"pro_1"},"trial_dates":{"starts_at":"2026-11-28T10:00:00Z","ends_at":"2026-12-05T10:00:00Z"}}]}
+	}`)
+	event, err := ParseEvent(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if event.Provider != "paddle" || event.StudentID != "stu_1" || event.Type != billing.EventTrialStarted {
+		t.Fatalf("event = %+v", event)
+	}
+	if event.TrialEndsAt.IsZero() || event.CurrentPeriodEnd.IsZero() {
+		t.Fatalf("trial or period missing: %+v", event)
+	}
+
+	cancel := []byte(`{
+		"event_id":"evt_2","event_type":"subscription.canceled","occurred_at":"2026-12-01T10:00:00Z",
+		"data":{"id":"sub_1","status":"canceled","customer_id":"ctm_1",
+			"scheduled_change":{"action":"cancel","effective_at":"2026-12-28T10:00:00Z"}}
+	}`)
+	event, err = ParseEvent(cancel)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if event.Type != billing.EventSubscriptionCancel || event.CancelAt.IsZero() {
+		t.Fatalf("cancel event = %+v", event)
+	}
+}
+
+func TestParseEventMapsTransactionAndAdjustment(t *testing.T) {
+	tx := []byte(`{"event_id":"evt_tx","event_type":"transaction.completed","data":{"id":"txn_1","subscription_id":"sub_1","customer_id":"ctm_1","custom_data":{"student_id":"stu_1"},"items":[{"price":{"id":"pri_monthly"}}]}}`)
+	event, err := ParseEvent(tx)
+	if err != nil || event.Type != billing.EventInvoicePaid || event.SubscriptionID != "sub_1" {
+		t.Fatalf("transaction event = %+v %v", event, err)
+	}
+	adj := []byte(`{"event_id":"evt_adj","event_type":"adjustment.created","data":{"action":"refund","customer_id":"ctm_1","subscription_id":"sub_1","custom_data":{"student_id":"stu_1"}}}`)
+	event, err = ParseEvent(adj)
+	if err != nil || event.Type != billing.EventRefundIssued || event.SubscriptionID != "sub_1" {
+		t.Fatalf("adjustment event = %+v %v", event, err)
+	}
+}

@@ -1187,6 +1187,19 @@ export default function SettingsPage() {
               </div>
 
               <div className="border-t border-mathua-border pt-6 min-w-0">
+                <span className="font-mono text-sm text-mathua-primary">Connected apps and files</span>
+                <p className="text-mathua-muted text-xs mt-1">
+                  Connect Google Drive so Mathua can read only the files you choose. Importing stays a separate step.
+                </p>
+                <Link
+                  href="/settings/integrations"
+                  className="mt-3 inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
+                >
+                  Manage connected apps
+                </Link>
+              </div>
+
+              <div className="border-t border-mathua-border pt-6 min-w-0">
                 <span className="font-mono text-sm text-mathua-primary">Share with parent / teacher</span>
                 <p className="text-mathua-muted text-xs mt-1">
                   Generate a read-only link to this student&apos;s progress, activity and weak spots.

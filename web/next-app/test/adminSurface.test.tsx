@@ -23,7 +23,7 @@ vi.mock('../lib/api', async (importOriginal) => ({
 const ALL_PERMISSIONS = [
   'admin.access', 'reports.read', 'reports.moderate', 'users.read',
   'admins.read', 'admins.manage', 'roles.grant_owner', 'audit.read',
-  'content.read', 'content.manage',
+  'content.read', 'content.manage', 'contributors.read', 'contributors.manage',
 ]
 const access = {
   permissions: [...ALL_PERMISSIONS] as string[],
@@ -115,7 +115,7 @@ describe('the client offers administration without enforcing it', () => {
   it('offers the admin nav sections to a full staff member', async () => {
     render(<AdminUsersPage />)
     const nav = await screen.findByRole('navigation', { name: 'Admin sections' })
-    for (const label of ['Overview', 'Reports', 'Users', 'Contributors', 'Content', 'Audit Log']) {
+    for (const label of ['Overview', 'Reports', 'Users', 'Team', 'Plus access', 'Content', 'Audit Log']) {
       expect(within(nav).getByRole('link', { name: label })).toBeTruthy()
     }
   })

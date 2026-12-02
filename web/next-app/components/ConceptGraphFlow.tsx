@@ -43,8 +43,12 @@ interface ConceptGraphFlowProps {
   conceptProgress?: Record<string, number>
   theme?: 'dark' | 'light'
   onPathNodes?: string[]
+  /** Concepts shown as context, not as part of the host course. */
+  contextIds?: string[]
   selectedId?: string | null
   onSelectionChange?: (id: string | null) => void
+  /** Open the lesson without leaving the host surface. */
+  onLearn?: (id: string) => void
   /** When set, mount only this domain plus its one-hop neighbourhood. */
   focusDomain?: string | null
   /** When set, mount only this concept and its prerequisite closure. */
@@ -99,6 +103,8 @@ type ConceptNodeData = {
   status: GraphStatus
   progress?: number
   onPath: boolean
+  /** Prerequisite context rather than a concept named by the syllabus. */
+  context: boolean
   dimmed: boolean
   selected: boolean
   isGoal: boolean
@@ -118,7 +124,7 @@ const ConceptNode = memo(function ConceptNode({ id, data }: NodeProps<ConceptFlo
         : ''
   const progressPct =
     typeof data.progress === 'number' ? Math.round(data.progress * 100) : null
-  const ariaLabel = `${data.label}, ${data.domain.replace(/_/g, ' ')} domain, ${STATUS_LABELS[data.status] ?? data.status}${data.isGoal ? ', your goal' : ''}${progressPct !== null ? `, ${progressPct}% toward mastery` : ''}`
+  const ariaLabel = `${data.label}, ${data.domain.replace(/_/g, ' ')} domain, ${STATUS_LABELS[data.status] ?? data.status}${data.context ? ', prerequisite context' : ''}${data.isGoal ? ', your goal' : ''}${progressPct !== null ? `, ${progressPct}% toward mastery` : ''}`
   return (
     <div
       className={`concept-node${pulseClass}`}
@@ -126,6 +132,7 @@ const ConceptNode = memo(function ConceptNode({ id, data }: NodeProps<ConceptFlo
       tabIndex={0}
       aria-label={ariaLabel}
       aria-pressed={data.selected}
+      data-context={data.context ? 'true' : undefined}
       onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
@@ -137,7 +144,7 @@ const ConceptNode = memo(function ConceptNode({ id, data }: NodeProps<ConceptFlo
         width: 180,
         height: 40,
         position: 'relative' as const,
-        opacity: data.dimmed ? 0.22 : 1,
+        opacity: data.dimmed ? 0.22 : data.context ? 0.58 : 1,
         transition: 'opacity 150ms ease',
         fontFamily: "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
         fontSize: 11,
@@ -161,7 +168,9 @@ const ConceptNode = memo(function ConceptNode({ id, data }: NodeProps<ConceptFlo
               ? `1.5px solid ${statusColor}`
               : data.onPath
                 ? '1px solid var(--accent-teal)'
-                : '1px solid var(--border)',
+                : data.context
+                  ? '1px dashed var(--border-strong)'
+                  : '1px solid var(--border)',
           boxShadow: data.isFocus ? `0 0 0 1px ${statusColor}` : undefined,
           overflow: 'hidden',
         }}
@@ -685,8 +694,10 @@ function GraphInner({
   conceptProgress,
   theme = 'dark',
   onPathNodes,
+  contextIds,
   selectedId,
   onSelectionChange,
+  onLearn,
   focusDomain = null,
   goalId = null,
   trimToGoal = false,
@@ -944,6 +955,8 @@ function GraphInner({
     return ids
   }, [onPathNodes, goalIds])
 
+  const contextSet = useMemo(() => (contextIds ? new Set(contextIds) : null), [contextIds])
+
   // Reuse previous node/edge objects when their rendered fields are unchanged,
   // so selecting a concept only re-renders the nodes/edges that actually
   // change (React Flow skips identical references).
@@ -967,13 +980,14 @@ function GraphInner({
         status: conceptStatuses?.[c.id] ?? 'unseen',
         progress: conceptProgress?.[c.id],
         onPath: onPathSet?.has(c.id) ?? false,
+        context: contextSet?.has(c.id) ?? false,
         dimmed: !inNeighborhood,
         selected: c.id === effectiveSelected,
         isGoal: c.id === goalId,
         isFocus: c.id === focusId,
         onSelect: select,
       }
-      const key = `${position.x},${position.y}|${data.status}|${data.progress ?? ''}|${data.onPath ? 1 : 0}|${data.dimmed ? 1 : 0}|${data.selected ? 1 : 0}|${data.isGoal ? 1 : 0}|${data.isFocus ? 1 : 0}`
+      const key = `${position.x},${position.y}|${data.status}|${data.progress ?? ''}|${data.onPath ? 1 : 0}|${data.context ? 1 : 0}|${data.dimmed ? 1 : 0}|${data.selected ? 1 : 0}|${data.isGoal ? 1 : 0}|${data.isFocus ? 1 : 0}`
       const prev = cache.get(c.id)
       const node: ConceptFlowNode =
         prev && prev.key === key
@@ -984,7 +998,7 @@ function GraphInner({
     }
     prevNodesRef.current = next
     return out
-  }, [concepts, conceptStatuses, conceptProgress, mountedIds, onPathSet, neighborhood, effectiveSelected, layout, select, goalId, focusId])
+  }, [concepts, conceptStatuses, conceptProgress, mountedIds, onPathSet, contextSet, neighborhood, effectiveSelected, layout, select, goalId, focusId])
 
   const knownIds = useMemo(() => new Set(concepts.map(c => c.id)), [concepts])
 
@@ -1220,12 +1234,22 @@ function GraphInner({
             {selectedStatus && (
               <span className="text-[11px] shrink-0" style={{ color: STATUS_COLORS[selectedStatus] }}>● {STATUS_LABELS[selectedStatus]}</span>
             )}
-            <a
-              href={selectedLearned ? '/review' : `/learn?concept=${encodeURIComponent(selected.id)}`}
-              className="text-[12px] font-mono text-[#60a5fa] bg-transparent border border-mathua-blue rounded-none px-3 py-1.5 min-h-[36px] sm:min-h-[36px] w-full sm:w-auto sm:ml-auto shrink-0 inline-flex items-center justify-center hover:bg-mathua-blue-faint transition-colors no-underline"
-            >
-              {selectedLearned ? 'Check this →' : 'Learn this →'}
-            </a>
+            {onLearn ? (
+              <button
+                type="button"
+                onClick={() => onLearn(selected.id)}
+                className="text-[12px] font-mono text-[#60a5fa] bg-transparent border border-mathua-blue rounded-none px-3 py-1.5 min-h-[36px] sm:min-h-[36px] w-full sm:w-auto sm:ml-auto shrink-0 inline-flex items-center justify-center hover:bg-mathua-blue-faint transition-colors"
+              >
+                {selectedLearned ? 'Review here →' : 'Learn here →'}
+              </button>
+            ) : (
+              <a
+                href={selectedLearned ? '/review' : `/learn?concept=${encodeURIComponent(selected.id)}`}
+                className="text-[12px] font-mono text-[#60a5fa] bg-transparent border border-mathua-blue rounded-none px-3 py-1.5 min-h-[36px] sm:min-h-[36px] w-full sm:w-auto sm:ml-auto shrink-0 inline-flex items-center justify-center hover:bg-mathua-blue-faint transition-colors no-underline"
+              >
+                {selectedLearned ? 'Check this →' : 'Learn this →'}
+              </a>
+            )}
           </div>
           {(onSetGoal || onFocus) && (
             <div className="flex flex-wrap gap-2 mt-2.5">

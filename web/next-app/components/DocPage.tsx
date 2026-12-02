@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import SectionHeader from './SectionHeader'
 import DocsMarkdown from './DocsMarkdown'
+import type { ReactNode } from 'react'
 import TableOfContents from './TableOfContents'
 import { TOC_MIN_HEADINGS } from '../lib/docsToc'
 import docs from '../content/docs.generated.json'
@@ -25,7 +26,7 @@ type DocEntry = {
   headings: { id: string; text: string; level: number }[]
 }
 
-export default function DocPage({ slug, label = 'Documentation' }: { slug: string; label?: string }) {
+export default function DocPage({ slug, label = 'Documentation', children }: { slug: string; label?: string; children?: ReactNode }) {
   const doc = (docs as Record<string, DocEntry>)[slug]
   if (!doc) return null
 
@@ -34,7 +35,7 @@ export default function DocPage({ slug, label = 'Documentation' }: { slug: strin
   const showToc = doc.headings.length >= TOC_MIN_HEADINGS
 
   return (
-    <div className="max-w-container mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-hidden min-w-0">
+    <div className="max-w-container mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-clip min-w-0">
       <Link
         href="/docs"
         className="inline-block mt-8"
@@ -42,7 +43,7 @@ export default function DocPage({ slug, label = 'Documentation' }: { slug: strin
       >
         ← Docs
       </Link>
-      <section className="pt-8 min-w-0 overflow-hidden">
+      <section className="pt-8 min-w-0 overflow-x-clip">
         <SectionHeader label={label} title={doc.title} />
         <p style={{
           fontFamily: "var(--font-space-grotesk), 'Space Grotesk', serif",
@@ -61,6 +62,7 @@ export default function DocPage({ slug, label = 'Documentation' }: { slug: strin
         {showToc && <TableOfContents headings={doc.headings} />}
         <div className="flex-1 min-w-0">
           <DocsMarkdown body={doc.body} />
+          {children}
 
           <p style={{ marginTop: '2.5rem', fontFamily: monoFont, fontSize: '12px', color: 'var(--text-muted)' }}>
             Source:{' '}

@@ -128,8 +128,8 @@ func parseDigits(s string) (*big.Int, bool) {
 	if s == "" {
 		return nil, false
 	}
-	for i := 0; i < len(s); i++ {
-		if s[i] < '0' || s[i] > '9' {
+	for _, r := range s {
+		if r < '0' || r > '9' {
 			return nil, false
 		}
 	}

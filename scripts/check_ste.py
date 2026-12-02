@@ -51,6 +51,7 @@ STE_DOCS = [
     "CONTRIBUTING.md",
     "docs/mobile-device-checklist.md",
     "docs/architecture.md",
+    "docs/integrations-incident-runbook.md",
 ]
 
 # README is only partly procedural, so only its instructional sections are checked. The list is

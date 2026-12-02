@@ -3,6 +3,7 @@ package dsa
 import (
 	"fmt"
 	"math/rand"
+	"strings"
 
 	"github.com/chuma-beep/mathua/internal/generator"
 )
@@ -103,23 +104,23 @@ func arrayInvariantProblem(kp int) generator.Problem {
 }
 
 func joinLines(lines []string) string {
-	out := ""
-	for _, line := range lines {
-		if out != "" {
-			out += "\n"
+	var out strings.Builder
+	for i, line := range lines {
+		if i > 0 {
+			out.WriteByte('\n')
 		}
-		out += line
+		out.WriteString(line)
 	}
-	return out
+	return out.String()
 }
 
 func joinStrings(values []string, sep string) string {
-	out := ""
-	for _, v := range values {
-		if out != "" {
-			out += sep
+	var out strings.Builder
+	for i, v := range values {
+		if i > 0 {
+			out.WriteString(sep)
 		}
-		out += v
+		out.WriteString(v)
 	}
-	return out
+	return out.String()
 }

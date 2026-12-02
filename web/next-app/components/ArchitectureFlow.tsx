@@ -109,7 +109,7 @@ const layers: LayerDef[] = [
     id: 'engine', label: 'Core Engine',
     items: [
       { id: 'dag', label: 'DAG\nLoader' },
-      { id: 'sched', label: 'Scheduler\nSM-2' },
+      { id: 'sched', label: 'Scheduler\nFSRS-6 + 70/30' },
       { id: 'gen', label: 'Generators' },
       { id: 'grade', label: 'Graders' },
       { id: 'score', label: 'Scoring' },
@@ -133,8 +133,8 @@ const layers: LayerDef[] = [
   {
     id: 'storage', label: 'Storage',
     items: [
-      { id: 'sqlite', label: 'SQLite' },
-      { id: 'pg', label: 'PostgreSQL\nweb' },
+      { id: 'sqlite', label: 'SQLite + Litestream' },
+      { id: 'pg', label: 'PostgreSQL\nsupported' },
     ],
   },
 ]

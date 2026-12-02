@@ -229,6 +229,8 @@ describe('Header mobile nav menu', () => {
     expect(items.map(i => i.textContent)).toEqual([
       'Glossary',
       'Contact',
+      'Reasoning',
+      'Courses',
       'Notifications',
       'Reports',
       'Profile',
@@ -238,6 +240,8 @@ describe('Header mobile nav menu', () => {
     expect(items.map(i => i.getAttribute('href'))).toEqual([
       '/glossary',
       '/contact',
+      '/reasoning',
+      '/course-mapper',
       '/my-reports',
       '/reports',
       '/profile',

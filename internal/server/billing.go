@@ -1,0 +1,526 @@
+package server
+
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/chuma-beep/mathua/internal/billing"
+	"github.com/chuma-beep/mathua/internal/billing/paddle"
+	"github.com/chuma-beep/mathua/internal/storage"
+)
+
+// billingWebhookMaxBytes bounds one provider callback. A webhook carries
+// identifiers and timestamps, not documents, so a few kilobytes is generous.
+const billingWebhookMaxBytes = 64 << 10
+
+// billingStatus is the provider-neutral answer the settings and upgrade pages
+// render. It deliberately separates the subscription record from the resolved
+// entitlement: a canceled subscription can still carry access until the
+// paid-through date, and the UI must be able to say both things.
+type billingStatus struct {
+	Configured          bool   `json:"configured"`
+	CheckoutAvailable   bool   `json:"checkout_available"`
+	PricesApproved      bool   `json:"prices_approved"`
+	Provider            string `json:"provider"`
+	Plan                string `json:"plan"`
+	Status              string `json:"status"`
+	Source              string `json:"source"`
+	ValidUntil          string `json:"valid_until,omitempty"`
+	TrialEndsAt         string `json:"trial_ends_at,omitempty"`
+	CurrentPeriodEnd    string `json:"current_period_end,omitempty"`
+	CancelAt            string `json:"cancel_at,omitempty"`
+	CanceledAt          string `json:"canceled_at,omitempty"`
+	GraceUntil          string `json:"grace_until,omitempty"`
+	ProviderCustomerID  string `json:"provider_customer_id,omitempty"`
+	ProviderProductName string `json:"provider_product_name,omitempty"`
+	Message             string `json:"message"`
+}
+
+func (s *Server) billingStore() (storage.BillingStore, bool) {
+	store, ok := s.repo.(storage.BillingStore)
+	return store, ok
+}
+
+// billingConfigured reports whether a webhook secret exists. It does not mean
+// a merchant account has been approved or that checkout is open. Those are
+// separate external gates and the status payload says so independently.
+func (s *Server) billingConfigured() bool {
+	return strings.TrimSpace(s.billingSecret) != ""
+}
+
+func (s *Server) billingProviderName() string {
+	if name := strings.TrimSpace(s.billingProvider); name != "" {
+		return name
+	}
+	return "manual"
+}
+
+// handleBillingStatus returns the caller's own billing state. It is a read:
+// no subscription can be created, changed or cancelled here.
+func (s *Server) handleBillingStatus(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	studentID, _ := r.Context().Value(authStudentKey{}).(string)
+	if studentID == "" {
+		writeError(w, "sign in to see subscription status", http.StatusUnauthorized)
+		return
+	}
+	s.recordProductEvent(studentID, productEventPlusOverviewViewed,
+		opaqueEventKey("plus-overview", time.Now().UTC().Format("2006-01-02")), "", "settings", 0)
+
+	ent := s.entitlementForStudent(studentID)
+	status := billingStatus{
+		Configured: s.billingConfigured(),
+		Provider:   s.billingProviderName(),
+		Plan:       string(ent.Plan),
+		Status:     string(ent.Status),
+		Message:    "Billing is not open yet. No payment can be taken from this page.",
+	}
+	if s.paddle != nil && (s.paddle.WebhookReady() || s.paddle.Configured()) {
+		status.Provider = "paddle"
+		status.Configured = s.paddle.Configured()
+		status.CheckoutAvailable = s.paddle.Configured() && s.billingCheckoutEnabled
+		// The owner flag opens sandbox checkout. It is not approval of a final
+		// price, so the client is told prices are still proposed.
+		status.PricesApproved = false
+		switch {
+		case status.CheckoutAvailable:
+			status.Message = "Paddle sandbox checkout is enabled for testing. No live payment is taken."
+		case s.paddle.Configured():
+			status.Message = "Paddle sandbox is configured. Checkout is closed until the owner enables it."
+		default:
+			status.Message = "Paddle is not fully configured. No checkout can be created."
+		}
+	}
+	if store, ok := s.repo.(storage.EntitlementStore); ok {
+		if rec, err := store.GetEntitlement(studentID); err == nil && rec != nil {
+			status.Source = rec.Source
+			status.ValidUntil = formatBillingTime(rec.ValidUntil)
+		}
+	}
+	if store, ok := s.billingStore(); ok {
+		if sub, err := store.GetBillingSubscription(studentID); err == nil && sub != nil {
+			status.TrialEndsAt = formatBillingTime(sub.TrialEndsAt)
+			status.CurrentPeriodEnd = formatBillingTime(sub.CurrentPeriodEnd)
+			status.CancelAt = formatBillingTime(sub.CancelAt)
+			status.CanceledAt = formatBillingTime(sub.CanceledAt)
+			status.GraceUntil = formatBillingTime(sub.GraceUntil)
+			status.ProviderCustomerID = sub.ProviderCustomerID
+			if sub.Provider != "" {
+				status.Provider = sub.Provider
+			}
+		}
+	}
+	if ent.Premium {
+		status.Message = "Mathua Plus is active. Manage or cancel through the provider once billing opens."
+	}
+	writeJSON(w, status)
+}
+
+// handleBillingEvents returns the caller's own billing audit trail. Provider
+// payloads are not echoed; only the event name, time and processing outcome.
+func (s *Server) handleBillingEvents(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	studentID, _ := r.Context().Value(authStudentKey{}).(string)
+	if studentID == "" {
+		writeError(w, "sign in to see billing history", http.StatusUnauthorized)
+		return
+	}
+	store, ok := s.billingStore()
+	if !ok {
+		writeJSON(w, map[string]any{"events": []any{}})
+		return
+	}
+	events, err := store.ListBillingEvents(studentID, 50)
+	if err != nil {
+		writeError(w, "could not read billing history", http.StatusInternalServerError)
+		return
+	}
+	out := make([]map[string]any, 0, len(events))
+	for _, e := range events {
+		out = append(out, map[string]any{
+			"event_id":    e.EventID,
+			"event":       e.EventType,
+			"occurred_at": formatBillingTime(e.OccurredAt),
+			"outcome":     e.Outcome,
+		})
+	}
+	writeJSON(w, map[string]any{"events": out})
+}
+
+// handleBillingCheckout is intentionally closed. A button that returns a fake
+// success would be worse than no button: it would tell a learner they paid when
+// no payment happened. The endpoint records the click as interest, performs no
+// write to the subscription, and answers 503.
+func (s *Server) handleBillingCheckout(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	studentID, _ := r.Context().Value(authStudentKey{}).(string)
+	if studentID == "" {
+		writeError(w, "sign in before upgrading", http.StatusUnauthorized)
+		return
+	}
+	s.recordProductEvent(studentID, productEventUpgradeCTAClicked,
+		opaqueEventKey("upgrade-cta", time.Now().UTC().Format("2006-01-02")), "", "upgrade", 0)
+	if s.paddle == nil || !s.billingCheckoutEnabled || !s.paddle.Configured() {
+		writeError(w, "billing is not open; no payment was taken", http.StatusServiceUnavailable)
+		return
+	}
+	var req struct {
+		Plan string `json:"plan"`
+	}
+	_ = decodeJSON(w, r, &req)
+	plan := strings.ToLower(strings.TrimSpace(req.Plan))
+	if plan == "" {
+		plan = "monthly"
+	}
+	if s.paddle.PriceID(plan) == "" {
+		writeError(w, "choose monthly or annual billing", http.StatusBadRequest)
+		return
+	}
+	checkout, err := s.paddle.CreateCheckout(r.Context(), studentID, plan)
+	if err != nil {
+		writeError(w, "could not create the sandbox checkout", http.StatusBadGateway)
+		return
+	}
+	writeJSON(w, map[string]any{
+		"checkout_url":   checkout.URL,
+		"transaction_id": checkout.TransactionID,
+		"environment":    "sandbox",
+	})
+}
+
+// handleBillingWebhook verifies and applies one provider event. The signature
+// covers the exact bytes received, so a body cannot be altered after signing.
+// Processing is idempotent in storage by (provider, event_id).
+func (s *Server) handleBillingWebhook(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, billingWebhookMaxBytes)
+	body, err := io.ReadAll(r.Body)
+	if err != nil || len(body) == 0 {
+		writeError(w, "could not read the webhook body", http.StatusBadRequest)
+		return
+	}
+	now := time.Now().UTC()
+
+	// Paddle sends Paddle-Signature over the exact bytes. A request with that
+	// header is never downgraded to the manual verifier: a provider event must
+	// not become valid by removing its signature.
+	if s.paddle != nil && s.paddle.WebhookReady() && r.Header.Get("Paddle-Signature") != "" {
+		if err := s.paddle.VerifyWebhook(body, r.Header.Get("Paddle-Signature"), now); err != nil {
+			writeError(w, "invalid webhook signature", http.StatusUnauthorized)
+			return
+		}
+		event, err := paddle.ParseEvent(body)
+		if err != nil {
+			writeError(w, "malformed paddle webhook", http.StatusBadRequest)
+			return
+		}
+		s.applyVerifiedBillingEvent(w, event, "paddle", now)
+		return
+	}
+
+	if !s.billingConfigured() {
+		writeError(w, "billing webhook is not configured", http.StatusServiceUnavailable)
+		return
+	}
+	if !validBillingSignature(s.billingSecret, body, r.Header.Get("X-Mathua-Signature")) {
+		writeError(w, "invalid webhook signature", http.StatusUnauthorized)
+		return
+	}
+	var payload struct {
+		ID               string `json:"id"`
+		Type             string `json:"type"`
+		StudentID        string `json:"student_id"`
+		SubscriptionID   string `json:"subscription_id"`
+		CustomerID       string `json:"customer_id"`
+		PriceID          string `json:"price_id"`
+		OccurredAt       string `json:"occurred_at"`
+		CurrentPeriodEnd string `json:"current_period_end"`
+		TrialEndsAt      string `json:"trial_ends_at"`
+		CancelAt         string `json:"cancel_at"`
+		GraceUntil       string `json:"grace_until"`
+	}
+	if err := json.Unmarshal(body, &payload); err != nil {
+		writeError(w, "malformed webhook payload", http.StatusBadRequest)
+		return
+	}
+	if strings.TrimSpace(payload.ID) == "" || strings.TrimSpace(payload.StudentID) == "" {
+		writeError(w, "webhook needs an event id and a student id", http.StatusBadRequest)
+		return
+	}
+	event := billing.Event{
+		ID:               payload.ID,
+		Type:             billing.EventType(payload.Type),
+		StudentID:        payload.StudentID,
+		SubscriptionID:   payload.SubscriptionID,
+		CustomerID:       payload.CustomerID,
+		PriceID:          payload.PriceID,
+		OccurredAt:       parseBillingTime(payload.OccurredAt, now),
+		CurrentPeriodEnd: parseBillingTime(payload.CurrentPeriodEnd, time.Time{}),
+		TrialEndsAt:      parseBillingTime(payload.TrialEndsAt, time.Time{}),
+		CancelAt:         parseBillingTime(payload.CancelAt, time.Time{}),
+		GraceUntil:       parseBillingTime(payload.GraceUntil, time.Time{}),
+	}
+	s.applyVerifiedBillingEvent(w, event, s.billingProviderName(), now)
+}
+
+// applyVerifiedBillingEvent resolves the learner, enforces provider ownership
+// and applies one already-authenticated event. It is shared by the manual
+// test adapter and Paddle so idempotency and entitlement writes have one path.
+func (s *Server) applyVerifiedBillingEvent(w http.ResponseWriter, event billing.Event, provider string, now time.Time) {
+	store, ok := s.billingStore()
+	if !ok {
+		writeError(w, "billing storage is not available", http.StatusServiceUnavailable)
+		return
+	}
+	studentID := strings.TrimSpace(event.StudentID)
+	if studentID == "" && event.SubscriptionID != "" {
+		if existing, err := store.GetBillingSubscriptionByProvider(provider, event.SubscriptionID); err == nil && existing != nil {
+			studentID = existing.StudentID
+		}
+	}
+	if studentID == "" && event.CustomerID != "" {
+		if id, err := store.GetBillingStudentByCustomer(provider, event.CustomerID); err == nil {
+			studentID = id
+		}
+	}
+	if studentID == "" {
+		// A renewal without custom_data still carries the subscription id. If
+		// neither identifies a learner, ignore the event rather than guessing.
+		writeJSON(w, map[string]any{"ok": true, "outcome": "ignored"})
+		return
+	}
+	event.StudentID = studentID
+
+	// A provider subscription or customer belongs to exactly one Mathua
+	// account. A conflicting event is refused before any state is written.
+	if event.SubscriptionID != "" {
+		if existing, err := store.GetBillingSubscriptionByProvider(provider, event.SubscriptionID); err != nil {
+			writeError(w, "could not read the provider subscription", http.StatusInternalServerError)
+			return
+		} else if existing != nil && existing.StudentID != studentID {
+			writeError(w, "provider subscription belongs to another account", http.StatusConflict)
+			return
+		}
+	}
+	if event.CustomerID != "" {
+		if existing, err := store.GetBillingStudentByCustomer(provider, event.CustomerID); err != nil {
+			writeError(w, "could not read the provider customer", http.StatusInternalServerError)
+			return
+		} else if existing != "" && existing != studentID {
+			writeError(w, "provider customer belongs to another account", http.StatusConflict)
+			return
+		}
+	}
+
+	prev, err := store.GetBillingSubscription(studentID)
+	if err != nil {
+		writeError(w, "could not read the subscription", http.StatusInternalServerError)
+		return
+	}
+	var previous billing.Subscription
+	if prev != nil {
+		previous = billing.Subscription{
+			StudentID:              prev.StudentID,
+			Provider:               prev.Provider,
+			ProviderCustomerID:     prev.ProviderCustomerID,
+			ProviderSubscriptionID: prev.ProviderSubscriptionID,
+			PriceID:                prev.PriceID,
+			Status:                 prev.Status,
+			CurrentPeriodEnd:       prev.CurrentPeriodEnd,
+			TrialEndsAt:            prev.TrialEndsAt,
+			CancelAt:               prev.CancelAt,
+			CanceledAt:             prev.CanceledAt,
+			GraceUntil:             prev.GraceUntil,
+			LastEventAt:            prev.LastEventAt,
+			UpdatedAt:              prev.UpdatedAt,
+		}
+	}
+	// Transaction events often arrive before the subscription event and carry
+	// no billing period. The subscription event is the one that grants access,
+	// so an activation-shaped event with no period is ignored, not widened to a
+	// lifetime grant. A known period from the stored subscription is reused.
+	if (billingNeedsPeriod(event.Type) || event.Type == billing.EventSubscriptionCancel) && event.CurrentPeriodEnd.IsZero() && prev != nil {
+		event.CurrentPeriodEnd = prev.CurrentPeriodEnd
+	}
+	if billingNeedsPeriod(event.Type) && event.CurrentPeriodEnd.IsZero() {
+		writeJSON(w, map[string]any{"ok": true, "outcome": "ignored"})
+		return
+	}
+
+	decision, applyErr := billing.Apply(&previous, event, now)
+	if applyErr == billing.ErrUnknownEvent {
+		writeJSON(w, map[string]any{"ok": true, "outcome": "ignored"})
+		return
+	}
+	if applyErr != nil {
+		writeError(w, applyErr.Error(), http.StatusBadRequest)
+		return
+	}
+
+	sub := decision.Subscription
+	subRecord := storage.BillingSubscriptionRecord{
+		StudentID:              sub.StudentID,
+		Provider:               sub.Provider,
+		ProviderCustomerID:     sub.ProviderCustomerID,
+		ProviderSubscriptionID: sub.ProviderSubscriptionID,
+		PriceID:                sub.PriceID,
+		Status:                 sub.Status,
+		CurrentPeriodEnd:       sub.CurrentPeriodEnd,
+		TrialEndsAt:            sub.TrialEndsAt,
+		CancelAt:               sub.CancelAt,
+		CanceledAt:             sub.CanceledAt,
+		GraceUntil:             sub.GraceUntil,
+		LastEventAt:            sub.LastEventAt,
+		UpdatedAt:              now,
+	}
+	eventRecord := storage.BillingEventRecord{
+		Provider:               provider,
+		EventID:                event.ID,
+		EventType:              string(event.Type),
+		StudentID:              event.StudentID,
+		ProviderSubscriptionID: event.SubscriptionID,
+		OccurredAt:             event.OccurredAt,
+		ReceivedAt:             now,
+	}
+	entRecord := storage.EntitlementRecord{
+		StudentID:  event.StudentID,
+		Plan:       decision.State.Plan,
+		Status:     decision.State.Status,
+		Source:     "billing:" + provider,
+		ValidUntil: decision.State.ValidUntil,
+		GraceUntil: decision.State.GraceUntil,
+		UpdatedAt:  now,
+	}
+	applied, outcome, err := store.ApplyBillingEvent(subRecord, eventRecord, entRecord)
+	if err != nil {
+		writeError(w, "could not apply the billing event", http.StatusInternalServerError)
+		return
+	}
+	if applied {
+		s.emitBillingProductEvent(event)
+	}
+	writeJSON(w, map[string]any{"ok": true, "outcome": outcome})
+}
+
+// billingNeedsPeriod lists the event types that grant or extend access and
+// therefore must carry a paid-through date.
+func billingNeedsPeriod(t billing.EventType) bool {
+	switch t {
+	case billing.EventTrialConverted, billing.EventSubscriptionActive,
+		billing.EventSubscriptionRenewed, billing.EventSubscriptionReact,
+		billing.EventInvoicePaid:
+		return true
+	default:
+		return false
+	}
+}
+
+// emitBillingProductEvent records a commercial event only after the verified
+// state transition committed. A duplicate event is never counted twice because
+// the provider event id is the dedup key.
+func (s *Server) emitBillingProductEvent(event billing.Event) {
+	name := ""
+	switch event.Type {
+	case billing.EventSubscriptionActive, billing.EventInvoicePaid:
+		name = productEventCheckoutCompleted
+	case billing.EventTrialStarted:
+		name = productEventTrialStarted
+	case billing.EventTrialConverted:
+		name = productEventTrialConverted
+	case billing.EventSubscriptionRenewed:
+		name = productEventSubscriptionRenewed
+	case billing.EventSubscriptionCancel:
+		name = productEventSubscriptionCanceled
+	case billing.EventPaymentFailed:
+		name = productEventPaymentFailed
+	case billing.EventRefundIssued:
+		name = productEventRefundIssued
+	case billing.EventChargebackOpened:
+		name = productEventChargebackOpened
+	default:
+		return
+	}
+	s.recordProductEvent(event.StudentID, name, opaqueEventKey("billing", event.ID), "", "billing", 0)
+}
+
+func validBillingSignature(secret string, body []byte, header string) bool {
+	header = strings.TrimSpace(header)
+	if header == "" || secret == "" {
+		return false
+	}
+	if strings.HasPrefix(header, "sha256=") {
+		header = strings.TrimPrefix(header, "sha256=")
+	}
+	got, err := hex.DecodeString(header)
+	if err != nil {
+		return false
+	}
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write(body)
+	return hmac.Equal(got, mac.Sum(nil))
+}
+
+func parseBillingTime(value string, fallback time.Time) time.Time {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return fallback
+	}
+	for _, layout := range []string{time.RFC3339Nano, time.RFC3339, "2006-01-02"} {
+		if t, err := time.Parse(layout, value); err == nil {
+			return t.UTC()
+		}
+	}
+	return fallback
+}
+
+func formatBillingTime(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return t.UTC().Format(time.RFC3339)
+}
+
+// GET /api/admin/billing?days=30. Counts only, no learner identity and no
+// uploaded content; the admin boundary is the same one every staff route uses.
+func (s *Server) handleAdminBilling(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	store, ok := s.repo.(storage.BillingSummaryStore)
+	if !ok {
+		writeError(w, "billing summary unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	days := 30
+	if raw := r.URL.Query().Get("days"); raw != "" {
+		if n, err := strconv.Atoi(raw); err == nil && n > 0 && n <= 365 {
+			days = n
+		}
+	}
+	summary, err := store.BillingSummary(time.Now().UTC().AddDate(0, 0, -days))
+	if err != nil {
+		writeError(w, "could not read billing summary", http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, summary)
+}

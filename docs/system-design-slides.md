@@ -38,11 +38,11 @@ A single Go binary, a web delivery mode, one engine core.
 
 ![width:1000](diagrams/system-design-data-model-dark.svg)
 
-54 tables. Five carry the learning loop: `students`, `concept_progress`, `sessions`, `attempts`, `questions`.
+74 tables. Five carry the learning loop: `students`, `concept_progress`, `sessions`, `attempts`, `questions`.
 
 ---
 
-## 4. SM-2 Spaced Repetition
+## 4. FSRS-6 Spaced Repetition
 
 ![width:1000](diagrams/system-design-sm2-mastery-dark.svg)
 
@@ -50,7 +50,7 @@ Mastery states: UNSEEN -> LEARNING -> PRACTICING -> MASTERED -> DECAYING
 
 ---
 
-## 5. SM-2 Algorithm Detail
+## 5. FSRS-6 Algorithm Detail
 
 ```
 quality >= 3 (success):
@@ -169,7 +169,7 @@ priority = 0.5 * daysSinceLastSeen
 
 Decaying concepts (14+ days idle) get +5 bonus.
 
-**70/30 balance**: 70% new material, 30% spaced repetition reviews.
+**70/30 balance**: roughly 70% new or practising material and 30% spaced reviews; FSRS-6 decides the due date from stability and the 0.90 target retention.
 
 ---
 
@@ -271,7 +271,7 @@ Same schema, same interface. Transparent swap via `DATABASE_URL`.
                              |
                     +--------+---------+
                     |   Core Engine    |
-                    |  DAG + SM-2 + Gen|
+                    |  DAG + FSRS-6 + Gen|
                     +--------+---------+
                              |
                     +--------+---------+
@@ -291,3 +291,12 @@ One language, two databases, one UI, one engine.
 ## Questions?
 
 mathua.app | github.com/chuma-beep/mathua
+
+
+---
+
+## Learning capability detail
+
+The learning system is documented in `system-design.md` sections 14-21:
+diagnostic, mastery, FSRS-6 review and the 70/30 scheduler, XP and goals, study
+plans, quizzes, repair/FIRe and Course Mapper, Reasoning Lab and readiness.

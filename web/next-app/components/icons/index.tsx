@@ -36,11 +36,13 @@ import {
   EllipsisIcon,
   EllipsisVerticalIcon,
   FileTextIcon,
+  FolderIcon,
   GithubIcon,
   GlobeIcon,
   HandshakeIcon,
   HouseIcon,
   LayersIcon,
+  LightbulbIcon,
   LogOutIcon,
   MailIcon,
   NetworkIcon,
@@ -137,10 +139,12 @@ export const ChevronsLeft = wrap(ChevronsLeftIcon as never)
 export const ChevronsRight = wrap(ChevronsRightIcon as never)
 export const Compass = wrap(CompassAnimatedIcon as never)
 export const FileText = wrap(FileTextIcon as never)
+export const Folder = wrap(FolderIcon as never)
 export const Github = wrap(GithubIcon as never)
 export const Handshake = wrap(HandshakeIcon as never)
 export const House = wrap(HouseIcon as never)
 export const Layers = wrap(LayersIcon as never)
+export const Lightbulb = wrap(LightbulbIcon as never)
 export const LogOut = wrap(LogOutIcon as never)
 export const Network = wrap(NetworkIcon as never)
 export const Pause = wrap(PauseIcon as never)
@@ -215,6 +219,7 @@ export const ICON_NAMES = [
   'Handshake',
   'House',
   'Layers',
+  'Lightbulb',
   'LogOut',
   'Network',
   'Pause',

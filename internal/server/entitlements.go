@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/storage"
@@ -23,6 +24,17 @@ func (s *Server) entitlementForStudent(studentID string) entitlements.Entitlemen
 	if studentID == "" {
 		return resolver.Resolve(nil)
 	}
+	// A contributor grant is computed from the registry, never stored in the
+	// subscription row. A billing webhook therefore cannot cancel it, and a
+	// revoked contributor falls back to whatever paid state remains.
+	if contributors, ok := s.repo.(storage.ContributorStore); ok {
+		record, err := contributors.GetApprovedContributorByStudent(studentID)
+		if err != nil {
+			log.Printf("warning: contributor lookup for %s: %v", studentID, err)
+		} else if record != nil && s.registeredAccount(studentID) {
+			return entitlements.ContributorGrant()
+		}
+	}
 	store, ok := s.repo.(storage.EntitlementStore)
 	if !ok {
 		return resolver.Resolve(nil)
@@ -35,36 +47,40 @@ func (s *Server) entitlementForStudent(studentID string) entitlements.Entitlemen
 	if record == nil {
 		return resolver.Resolve(nil)
 	}
-	// A paid plan belongs to an account, not to a disposable guest row. The
-	// guest id can be claimed with a bearer token, and a share report used to
-	// expose it; resolving a guest to Free keeps a premium entitlement from
-	// travelling with an id that was never proven to belong to the caller.
-	// This fails closed: a missing row or an unreadable identity list is Free.
-	student, err := s.repo.GetStudent(studentID)
-	if err != nil {
-		log.Printf("warning: entitlement identity lookup for %s: %v", studentID, err)
-		return resolver.Resolve(nil)
-	}
-	if student == nil {
-		return resolver.Resolve(nil)
-	}
-	identities, err := s.repo.ListIdentities(studentID)
-	if err != nil {
-		log.Printf("warning: entitlement identity list for %s: %v", studentID, err)
-		return resolver.Resolve(nil)
-	}
-	registered := strings.TrimSpace(student.PasswordHash) != "" ||
-		strings.TrimSpace(student.Email) != "" ||
-		strings.TrimSpace(student.GoogleID) != "" ||
-		len(identities) > 0
-	if !registered {
+	if !s.registeredAccount(studentID) {
 		return resolver.Resolve(nil)
 	}
 	return resolver.Resolve(&entitlements.State{
 		Plan:       entitlements.ParsePlan(record.Plan),
 		Status:     entitlements.ParseStatus(record.Status),
 		ValidUntil: record.ValidUntil,
+		GraceUntil: record.GraceUntil,
 	})
+}
+
+// registeredAccount reports whether the learner has a durable credential or a
+// linked provider. A paid plan and a contributor grant both belong to an
+// account, not to a disposable guest row whose id can be claimed. Every
+// failure path is false, so an unreadable account is Free.
+func (s *Server) registeredAccount(studentID string) bool {
+	student, err := s.repo.GetStudent(studentID)
+	if err != nil || student == nil {
+		if err != nil {
+			log.Printf("warning: entitlement identity lookup for %s: %v", studentID, err)
+		}
+		return false
+	}
+	if strings.TrimSpace(student.PasswordHash) != "" ||
+		strings.TrimSpace(student.Email) != "" ||
+		strings.TrimSpace(student.GoogleID) != "" {
+		return true
+	}
+	identities, err := s.repo.ListIdentities(studentID)
+	if err != nil {
+		log.Printf("warning: entitlement identity list for %s: %v", studentID, err)
+		return false
+	}
+	return len(identities) > 0
 }
 
 // entitlementForRequest resolves the caller. Anonymous requests are Free.
@@ -81,9 +97,18 @@ func (s *Server) entitlementForRequest(r *http.Request) entitlements.Entitlement
 // needs is Free by construction, and the resolver's tests pin that.
 func (s *Server) requireCapability(cap entitlements.Capability, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		studentID, _ := r.Context().Value(authStudentKey{}).(string)
 		if !s.entitlementForRequest(r).Allows(cap) {
+			if studentID != "" {
+				s.recordProductEvent(studentID, productEventPlusCapabilityDenied,
+					opaqueEventKey("plus-denied", string(cap)+":"+time.Now().UTC().Format("2006-01-02")), "", string(cap), 0)
+			}
 			writeError(w, "capability not available on this plan", http.StatusForbidden)
 			return
+		}
+		if studentID != "" {
+			s.recordProductEvent(studentID, productEventPlusCapabilityAccessed,
+				opaqueEventKey("plus-access", string(cap)+":"+time.Now().UTC().Format("2006-01-02")), "", string(cap), 0)
 		}
 		next(w, r)
 	}
@@ -99,4 +124,12 @@ func (s *Server) handleEntitlements(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, s.entitlementForRequest(r))
+}
+
+// courseLibraryAllowed reports whether the caller may use the document
+// library, extraction and assistant. They are part of the Course Mapper
+// capability because they only serve course material: a library nobody can map
+// is storage without a purpose.
+func (s *Server) courseLibraryAllowed(r *http.Request) bool {
+	return s.entitlementForRequest(r).Allows(entitlements.CapabilityCourseMapper)
 }

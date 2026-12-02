@@ -10,8 +10,6 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       <Header links={[
         { label: 'Domains', href: '/domains' },
         { label: 'Docs', href: '/docs' },
-        { label: 'Architecture', href: '/docs/architecture' },
-        { label: 'Contributing', href: '/docs/contributing' },
         { label: 'Note', href: '/note' },
       ]} />
       <main>{children}</main>

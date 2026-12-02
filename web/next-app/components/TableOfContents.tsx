@@ -5,20 +5,36 @@ import { useActiveHeading } from '../hooks/useActiveHeading'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet'
 import { Layers } from './icons'
 
-// The table of contents, in one place for the docs pages and app/how-it-works.
+// A documentation table of contents.
 //
-// Desktop: a sticky sidebar that stays beside the reader. Mobile: a floating button that opens
-// the contents in a bottom sheet. The mobile form used to be a full-width horizontal bar pinned
-// under the header (`fixed top-[57px] z-[99]`), which sat beneath an 80px header, overlapped it,
-// and asked a reader to scroll nine labels sideways on a phone. A sheet gives each entry a full
-// row and a real tap target.
+// Desktop: a sticky rail with no scrollbar of its own. The list is short by
+// construction, and a second scroll container inside the page is the thing that
+// made the old version feel wrong. Mobile and tablet: a sheet, because a
+// 220px rail leaves too little room for the prose below 1280px.
+//
+// The active item is marked with aria-current and a rule, not colour alone. A
+// click scrolls with the fixed header's height subtracted, then focuses the
+// heading so a keyboard or screen-reader reader lands on the section rather
+// than at the top of the document.
+
+const mono = "var(--font-jetbrains-mono), 'JetBrains Mono', monospace"
+const HEADER_OFFSET = 104
 
 export interface TocItem {
   id: string
   text: string
 }
 
-const mono = "var(--font-jetbrains-mono), 'JetBrains Mono', monospace"
+function scrollToHeading(id: string) {
+  const target = document.getElementById(id)
+  if (!target) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const top = target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
+  window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+  target.focus({ preventScroll: true })
+  window.history.replaceState(null, '', `#${id}`)
+}
 
 export default function TableOfContents({
   headings,
@@ -32,84 +48,90 @@ export default function TableOfContents({
 
   if (headings.length === 0) return null
 
-  // Close the sheet first, then move. `scrollIntoView` rather than a bare hash link because a
-  // Radix dialog holds focus while open and returns it on close, which fights the browser's own
-  // hash jump.
-  const jump = (id: string) => {
-    setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   return (
     <>
       <nav
-        aria-label="Table of contents"
-        className="hidden lg:block w-[220px] flex-shrink-0 sticky top-[100px] h-fit max-h-[calc(100vh-130px)] overflow-y-auto"
+        aria-label={label}
+        className="hidden xl:block w-[220px] shrink-0 self-start sticky top-24"
       >
-        <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: 'var(--text-muted)' }}>
+        <p
+          className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em]"
+          style={{ color: 'var(--text-muted)', fontFamily: mono }}
+        >
           {label}
-        </div>
-        {headings.map(h => {
-          const isActive = active === h.id
-          return (
-            <a
-              key={h.id}
-              href={`#${h.id}`}
-              className="block py-1.5 pr-2 text-[12px] leading-snug transition-colors"
-              style={{
-                fontFamily: mono,
-                color: isActive ? 'var(--accent-blue)' : 'var(--text-muted)',
-                borderLeft: isActive ? '2px solid var(--accent-blue)' : '2px solid transparent',
-                paddingLeft: '0.75rem',
-                textDecoration: 'none',
-              }}
-            >
-              {h.text}
-            </a>
-          )
-        })}
+        </p>
+        <ul className="border-l border-mathua-border">
+          {headings.map(heading => {
+            const isActive = active === heading.id
+            return (
+              <li key={heading.id}>
+                <a
+                  href={`#${heading.id}`}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={event => {
+                    event.preventDefault()
+                    scrollToHeading(heading.id)
+                  }}
+                  className={`-ml-px block border-l-2 py-1.5 pl-3 font-mono text-[12px] leading-5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue ${
+                    isActive
+                      ? 'border-mathua-blue text-mathua-blue'
+                      : 'border-transparent text-mathua-muted hover:border-mathua-border hover:text-mathua-primary'
+                  }`}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
       </nav>
 
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger asChild>
-          <button
-            type="button"
-            aria-label="Table of contents"
-            className="lg:hidden fixed right-4 z-40 flex items-center gap-2 border border-mathua-border bg-mathua-surface px-3 font-mono text-[11px] text-mathua-secondary min-h-[44px]"
-            // Clear the bottom tab bar, which is itself fixed at the safe-area bottom,
-            // and clear the assistant trigger above it: both float in this corner, and
-            // stacking them here is cheaper than teaching either component about the
-            // other. 136px is the trigger's 80px offset plus its 44px height plus a
-            // 12px gap.
-            style={{ bottom: 'calc(136px + env(safe-area-inset-bottom))' }}
-          >
-            <Layers size={16} />
-            Contents
-          </button>
+        <SheetTrigger
+          aria-label={`${label}: open contents`}
+          className="xl:hidden fixed right-4 z-40 inline-flex min-h-[44px] items-center gap-2 border border-mathua-border bg-mathua-surface px-3 font-mono text-[11px] text-mathua-primary shadow-sm"
+          style={{ bottom: 'calc(136px + env(safe-area-inset-bottom))' }}
+        >
+          <Layers size={16} aria-hidden="true" />
+          Contents
         </SheetTrigger>
-        {/* A card at the bottom-right, not a full-width bar: nine entries used to fill the whole
-            width and read as a page takeover. The card is 240px wide, so a strip of the page
-            stays visible and every label sits on one line, and each row keeps a 44px tap
-            target. */}
         <SheetContent
           side="bottom"
-          className="inset-x-auto right-3 bottom-3 w-[min(15rem,calc(100vw-1.5rem))] max-h-[60vh] overflow-y-auto rounded-xl border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-lg"
+          className="right-3 bottom-3 left-auto w-[min(17rem,calc(100vw-1.5rem))] max-h-[60vh] overflow-y-auto rounded-none border border-mathua-border bg-mathua-surface p-0"
         >
-          <SheetTitle style={{ fontFamily: mono, fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
-            {label}
-          </SheetTitle>
-          <nav aria-label="Table of contents" className="mt-1 flex flex-col">
-            {headings.map(h => (
-              <button
-                key={h.id}
-                type="button"
-                onClick={() => jump(h.id)}
-                className="min-h-[44px] border-b border-mathua-border py-1.5 text-left font-mono text-[12px] leading-tight"
-                style={{ color: active === h.id ? 'var(--accent-blue)' : 'var(--text-secondary)' }}
-              >
-                {h.text}
-              </button>
-            ))}
+          <div className="sticky top-0 border-b border-mathua-border bg-mathua-surface px-4 py-3">
+            <SheetTitle
+              className="font-mono text-[10px] uppercase tracking-[0.2em]"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              {label}
+            </SheetTitle>
+          </div>
+          <nav aria-label={label} className="p-2">
+            <ul>
+              {headings.map(heading => {
+                const isActive = active === heading.id
+                return (
+                  <li key={heading.id}>
+                    <button
+                      type="button"
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={() => {
+                        setOpen(false)
+                        scrollToHeading(heading.id)
+                      }}
+                      className={`flex min-h-[44px] w-full items-center border-l-2 px-3 text-left font-mono text-[12px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue ${
+                        isActive
+                          ? 'border-mathua-blue text-mathua-blue'
+                          : 'border-transparent text-mathua-primary hover:text-mathua-blue'
+                      }`}
+                    >
+                      {heading.text}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
           </nav>
         </SheetContent>
       </Sheet>

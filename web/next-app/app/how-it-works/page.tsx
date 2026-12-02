@@ -21,7 +21,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <Header links={[{ label: 'Learn', href: '/learn' }, { label: 'Docs', href: '/docs' }, { label: 'Note', href: '/note' }]} />
-      <div className="min-h-screen w-full max-w-full min-w-0 overflow-x-hidden">
+      <div className="min-h-screen w-full max-w-full min-w-0 overflow-x-clip">
       <div className="flex max-w-[960px] mx-auto p-4 sm:p-[32px_24px] gap-4 sm:gap-10 max-lg:flex-col max-lg:pb-[calc(80px+env(safe-area-inset-bottom))] min-w-0">
         {/* The table of contents is the shared component the docs pages use. It replaced an
             inline sidebar whose mobile form was a fixed horizontal bar under the header that

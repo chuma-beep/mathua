@@ -22,6 +22,8 @@ const EntitlementSchema = z.object({
   plan: z.string(),
   status: z.string(),
   premium: z.boolean(),
+  contributor: z.boolean().optional(),
+  access_source: z.string().optional(),
   capabilities: z.array(z.string()),
 })
 
@@ -602,12 +604,501 @@ export interface ConfigRes {
 	 * and the navigation must not offer a page that cannot load.
 	 */
 	friends_enabled?: boolean
+	/**
+	 * Whether the integrations surface is exposed. The backend keeps it dark
+	 * unless the operator enables it; a false value means no provider is
+	 * configured and the settings link must not promise a page that cannot load.
+	 */
+	integrations_enabled?: boolean
+	/**
+	 * Whether the read-only document assistant is exposed. True only when a
+	 * model chain and the document library are both configured; the page hides
+	 * its form otherwise rather than offering a control that cannot work.
+	 */
+	agent_enabled?: boolean
+	/**
+	 * Whether the pending-change surface is exposed. Approvals carry the only
+	 * path to an applied write; a false value means no proposal can be decided.
+	 */
+	approvals_enabled?: boolean
+	/**
+	 * Whether the document library is exposed. The backend keeps it dark
+	 * unless an object store is configured, so a false value means nothing can
+	 * be imported or stored on this deployment.
+	 */
+	documents_enabled?: boolean
+	/**
+	 * Whether extracted text is available. Extraction needs the document
+	 * library, so this is only true when documents are also enabled.
+	 */
+	extractions_enabled?: boolean
+	/**
+	 * Whether a background worker is draining the durable queue. When this is
+	 * false the library offers only the inline read, because a queued run would
+	 * sit until somebody started one.
+	 */
+	jobs_enabled?: boolean
 }
 
 export async function getConfig(): Promise<ConfigRes | null> {
 	const res = await authedFetch(`${API_BASE}/api/config`)
 	if (!res.ok) return null
 	return res.json()
+}
+
+export interface IntegrationProvider {
+  name: string
+  label: string
+  scopes: string[]
+  /** `files` for a document source, `courses` for a class list, absent otherwise. */
+  kind?: string
+  configured: boolean
+}
+
+export interface IntegrationConnection {
+  provider: string
+  external_account_id: string
+  scopes: string[]
+  expires_at?: string
+  updated_at: string
+}
+
+export interface IntegrationsResponse {
+  enabled: boolean
+  /** True while the deployment has paused provider access at runtime. */
+  paused: boolean
+  providers: IntegrationProvider[]
+  connections: IntegrationConnection[]
+}
+
+/** List the provider catalog and this learner's connected accounts. */
+export async function listIntegrations(): Promise<IntegrationsResponse> {
+  const res = await authedFetch(`${API_BASE}/api/integrations`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load connected apps')
+  const data = (await res.json()) as Partial<IntegrationsResponse>
+  return {
+    enabled: data.enabled === true,
+    paused: data.paused === true,
+    providers: Array.isArray(data.providers) ? data.providers : [],
+    connections: Array.isArray(data.connections) ? data.connections : [],
+  }
+}
+
+/** Start a server-side OAuth flow. The response is the provider URL to visit. */
+export async function startIntegration(provider: string, returnTo: string): Promise<{ url: string }> {
+  const res = await authedFetch(`${API_BASE}/api/integrations/${encodeURIComponent(provider)}/start`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ return_to: returnTo }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not start the connection')
+  const data = (await res.json()) as { url?: string }
+  if (!data.url) throw new Error('The connection did not return a sign-in address')
+  return { url: data.url }
+}
+
+export interface IntegrationDocument {
+  id: string
+  name: string
+  provider: string
+  external_id: string
+  content_type: string
+  size: number
+  sha256: string
+  state: string
+  extraction_version?: string
+  created_at: string
+  updated_at: string
+}
+
+/**
+ * Copy one selected provider file into the learner's library. The server
+ * downloads it through the stored grant, so the browser never receives the
+ * bytes or a token. Repeating the call with the same file and bytes returns
+ * the existing document rather than creating a second one.
+ */
+export async function importIntegrationFile(
+  provider: string,
+  input: { account?: string; fileID: string; name?: string },
+): Promise<IntegrationDocument> {
+  const res = await authedFetch(`${API_BASE}/api/integrations/${encodeURIComponent(provider)}/import`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ account: input.account, file_id: input.fileID, name: input.name }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not import the file')
+  return (await res.json()) as IntegrationDocument
+}
+
+export interface IntegrationBatchResult {
+  imported: IntegrationDocument[]
+  failed: { file_id: string; error: string }[]
+}
+
+/**
+ * Copy several selected provider files in one request. Each file keeps its own
+ * digest and idempotency, and a failure on one file does not discard the files
+ * that already succeeded, so the response carries both lists.
+ */
+export async function importIntegrationFiles(
+  provider: string,
+  input: { account?: string; files: { fileID: string; name?: string }[] },
+): Promise<IntegrationBatchResult> {
+  const res = await authedFetch(`${API_BASE}/api/integrations/${encodeURIComponent(provider)}/import-batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      account: input.account,
+      files: input.files.map(file => ({ file_id: file.fileID, name: file.name })),
+    }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not import the files')
+  const data = (await res.json()) as Partial<IntegrationBatchResult>
+  return {
+    imported: Array.isArray(data.imported) ? data.imported : [],
+    failed: Array.isArray(data.failed) ? data.failed : [],
+  }
+}
+
+/** List the learner's imported documents. No bytes are included. */
+export async function listDocuments(): Promise<IntegrationDocument[]> {
+  const res = await authedFetch(`${API_BASE}/api/documents`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load your library')
+  const data = (await res.json()) as { documents?: IntegrationDocument[] }
+  return Array.isArray(data.documents) ? data.documents : []
+}
+
+/** Remove one imported document and its stored bytes. */
+export async function deleteDocument(id: string): Promise<void> {
+  const res = await authedFetch(`${API_BASE}/api/documents/${encodeURIComponent(id)}`, { method: 'DELETE' })
+  if (!res.ok) await throwWithResponse(res, 'Could not delete the document')
+}
+
+/**
+ * One citable page. `number` is the PDF page and is 0 when the format does not
+ * paginate; `ordinal` always orders the pages inside a version.
+ */
+export interface ExtractionPage {
+  number: number
+  ordinal: number
+  heading?: string
+  text: string
+  sha256: string
+}
+
+/** One recorded extraction version. A version is immutable once written. */
+export interface DocumentExtraction {
+  id: string
+  document_id: string
+  version: number
+  algorithm: string
+  content_type: string
+  page_count: number
+  sha256: string
+  created_at: string
+  pages: ExtractionPage[]
+}
+
+/** Record a new extraction version for an imported document. */
+export async function extractDocument(documentID: string): Promise<DocumentExtraction> {
+  const res = await authedFetch(`${API_BASE}/api/documents/${encodeURIComponent(documentID)}/extract`, {
+    method: 'POST',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not read the text of that document')
+  return (await res.json()) as DocumentExtraction
+}
+
+/** Read a recorded extraction version. The newest is returned when version is omitted. */
+export async function getDocumentExtraction(
+  documentID: string,
+  version?: number,
+): Promise<DocumentExtraction | null> {
+  const query = version ? `?version=${version}` : ''
+  const res = await authedFetch(`${API_BASE}/api/documents/${encodeURIComponent(documentID)}/extraction${query}`, {
+    cache: 'no-store',
+  })
+  if (res.status === 404) return null
+  if (!res.ok) await throwWithResponse(res, 'Could not read the extraction')
+  return (await res.json()) as DocumentExtraction
+}
+
+/** The state of one queued extraction run. It carries no payload or token. */
+export interface ExtractionJobStatus {
+  job_id: string
+  status: string
+  attempts: number
+  last_error?: string
+}
+
+/**
+ * Queue an extraction instead of waiting for it inside the request. The inline
+ * extractDocument path stays available, so a deployment without a worker is
+ * not left without a way to read a document.
+ */
+export async function enqueueDocumentExtraction(documentID: string): Promise<ExtractionJobStatus> {
+  const res = await authedFetch(
+    `${API_BASE}/api/documents/${encodeURIComponent(documentID)}/extraction-job`,
+    { method: 'POST' },
+  )
+  if (!res.ok) await throwWithResponse(res, 'Could not start the background read')
+  return (await res.json()) as ExtractionJobStatus
+}
+
+/** Report the newest queued run for a document, or null when there is none. */
+export async function getDocumentExtractionJob(documentID: string): Promise<ExtractionJobStatus | null> {
+  const res = await authedFetch(
+    `${API_BASE}/api/documents/${encodeURIComponent(documentID)}/extraction-job`,
+    { cache: 'no-store' },
+  )
+  if (res.status === 404) return null
+  if (!res.ok) await throwWithResponse(res, 'Could not read the background job')
+  return (await res.json()) as ExtractionJobStatus
+}
+
+/**
+ * One passage the server read while answering. `page` is the PDF page and is 0
+ * when the format does not paginate; `ordinal` orders the passage inside the
+ * extraction version. The server collects these, never the model.
+ */
+export interface AgentCitation {
+  document_id: string
+  document_name: string
+  extraction_version: number
+  page: number
+  ordinal: number
+  heading?: string
+  sha256: string
+}
+
+/** One answer from the read-only document assistant. */
+export interface AgentAnswer {
+  answer: string
+  citations: AgentCitation[]
+  truncated: boolean
+  tool_calls: number
+  provider?: string
+}
+
+/**
+ * Ask the document assistant a question. The assistant can only read what the
+ * learner already imported and read; it holds no tool that writes a plan, a
+ * concept or an edge, so an answer is always advisory.
+ */
+
+export interface CourseMapImport {
+  mapId: string
+  created: boolean
+}
+
+/**
+ * Build a course map from a document already in the library. The server uses
+ * the recorded extraction, so the file is not parsed again, and it refuses to
+ * replace a map the learner may already have edited. A refusal is not an
+ * error: it reports the existing map and `created: false`.
+ */
+export async function importCourseMap(documentID: string): Promise<CourseMapImport> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/import`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ document_id: documentID }),
+  })
+  if (res.status === 409) {
+    const data = (await res.json().catch(() => null)) as { map_id?: string } | null
+    if (data?.map_id) return { mapId: data.map_id, created: false }
+  }
+  if (!res.ok) await throwWithResponse(res, 'Could not build a course map from this file')
+  const data = (await res.json()) as { id?: string }
+  if (!data.id) throw new Error('The course map did not return an id')
+  return { mapId: data.id, created: true }
+}
+
+export async function askAgent(question: string): Promise<AgentAnswer> {
+  const res = await authedFetch(`${API_BASE}/api/agent/ask`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'The assistant could not answer')
+  const data = (await res.json()) as Partial<AgentAnswer>
+  return {
+    answer: typeof data.answer === 'string' ? data.answer : '',
+    citations: Array.isArray(data.citations) ? data.citations : [],
+    truncated: data.truncated === true,
+    tool_calls: typeof data.tool_calls === 'number' ? data.tool_calls : 0,
+    provider: data.provider,
+  }
+}
+
+export interface ApprovalChange {
+  field: string
+  before: string
+  after: string
+}
+
+export interface ApprovalProposal {
+  id: string
+  kind: string
+  target_type: string
+  target_id: string
+  summary: string
+  changes: ApprovalChange[]
+  status: string
+  proposed_by: string
+  created_at: string
+  expires_at: string
+  decided_at?: string
+}
+
+/** Pending changes waiting for a learner decision. Never contains a payload. */
+export async function listApprovals(): Promise<ApprovalProposal[]> {
+  const res = await authedFetch(`${API_BASE}/api/approvals`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load pending changes')
+  const data = (await res.json()) as { proposals?: ApprovalProposal[] }
+  return Array.isArray(data.proposals) ? data.proposals : []
+}
+
+/** Apply or discard one proposal. Only the learner can decide. */
+export async function decideApproval(id: string, decision: 'approve' | 'reject'): Promise<ApprovalProposal> {
+  const res = await authedFetch(`${API_BASE}/api/approvals/${encodeURIComponent(id)}/${decision}`, {
+    method: 'POST',
+  })
+  if (!res.ok) await throwWithResponse(res, decision === 'approve' ? 'The change could not be applied' : 'The change could not be rejected')
+  const data = (await res.json()) as { proposal?: ApprovalProposal }
+  if (!data.proposal) throw new Error('The decision did not return a proposal')
+  return data.proposal
+}
+
+/** Remove one connected external account. The operation is idempotent. */
+export async function disconnectIntegration(provider: string, externalAccountID: string): Promise<void> {
+  const res = await authedFetch(`${API_BASE}/api/integrations/${encodeURIComponent(provider)}/disconnect`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ external_account_id: externalAccountID }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not disconnect the account')
+}
+
+export interface IntegrationFile {
+  /** Set by the client from the provider it was listed under. */
+  provider?: string
+  id: string
+  name: string
+  mime_type: string
+  size?: number
+  modified_time?: string
+  web_view_link?: string
+}
+
+export interface IntegrationFilesResponse {
+  files: IntegrationFile[]
+  next_page_token?: string
+}
+
+/**
+ * List the files one connected account can see. This is a metadata read: it
+ * returns names, types and dates, never content and never a token, and it never
+ * imports anything by itself.
+ */
+export async function listIntegrationFiles(
+  provider: string,
+  options: { account?: string; name?: string; mime?: string[]; pageToken?: string; pageSize?: number } = {},
+): Promise<IntegrationFilesResponse> {
+  const params = new URLSearchParams()
+  if (options.account) params.set('account', options.account)
+  if (options.name) params.set('name', options.name)
+  for (const mime of options.mime ?? []) params.append('mime', mime)
+  if (options.pageToken) params.set('page_token', options.pageToken)
+  if (options.pageSize) params.set('page_size', String(options.pageSize))
+  const suffix = params.toString()
+  const res = await authedFetch(
+    `${API_BASE}/api/integrations/${encodeURIComponent(provider)}/files${suffix ? `?${suffix}` : ''}`,
+    { cache: 'no-store' },
+  )
+  if (!res.ok) await throwWithResponse(res, 'Could not read the files')
+  const data = (await res.json()) as Partial<IntegrationFilesResponse>
+  return {
+    files: Array.isArray(data.files) ? data.files : [],
+    next_page_token: data.next_page_token || undefined,
+  }
+}
+
+/**
+ * One class in a read-only course provider. It carries no roster and no grade.
+ */
+export interface IntegrationCourse {
+  id: string
+  name: string
+  section?: string
+  room?: string
+  state?: string
+  alternate_link?: string
+}
+
+/**
+ * One published title in a class. The description is truncated by the server,
+ * and no submission or grade is ever read.
+ */
+export interface IntegrationCoursework {
+  id: string
+  course_id: string
+  title: string
+  description?: string
+  work_type?: string
+  state?: string
+  due_date?: string
+  alternate_link?: string
+}
+
+export interface IntegrationCoursesResponse {
+  courses: IntegrationCourse[]
+  next_page_token?: string
+}
+
+export interface IntegrationCourseworkResponse {
+  coursework: IntegrationCoursework[]
+  next_page_token?: string
+}
+
+/** List the active classes this connected account can see. */
+export async function listIntegrationCourses(
+  provider: string,
+  options: { account?: string; pageToken?: string } = {},
+): Promise<IntegrationCoursesResponse> {
+  const params = new URLSearchParams()
+  if (options.account) params.set('account', options.account)
+  if (options.pageToken) params.set('page_token', options.pageToken)
+  const suffix = params.toString()
+  const res = await authedFetch(
+    `${API_BASE}/api/integrations/${encodeURIComponent(provider)}/courses${suffix ? `?${suffix}` : ''}`,
+    { cache: 'no-store' },
+  )
+  if (!res.ok) await throwWithResponse(res, 'Could not read the classes')
+  const data = (await res.json()) as Partial<IntegrationCoursesResponse>
+  return {
+    courses: Array.isArray(data.courses) ? data.courses : [],
+    next_page_token: data.next_page_token || undefined,
+  }
+}
+
+/** List the published titles in one class. */
+export async function listIntegrationCoursework(
+  provider: string,
+  options: { course: string; account?: string; pageToken?: string },
+): Promise<IntegrationCourseworkResponse> {
+  const params = new URLSearchParams()
+  params.set('course', options.course)
+  if (options.account) params.set('account', options.account)
+  if (options.pageToken) params.set('page_token', options.pageToken)
+  const res = await authedFetch(
+    `${API_BASE}/api/integrations/${encodeURIComponent(provider)}/coursework?${params.toString()}`,
+    { cache: 'no-store' },
+  )
+  if (!res.ok) await throwWithResponse(res, 'Could not read the class work')
+  const data = (await res.json()) as Partial<IntegrationCourseworkResponse>
+  return {
+    coursework: Array.isArray(data.coursework) ? data.coursework : [],
+    next_page_token: data.next_page_token || undefined,
+  }
 }
 
 /**
@@ -619,6 +1110,8 @@ export interface Entitlement {
   plan: string
   status: string
   premium: boolean
+  contributor?: boolean
+  access_source?: string
   capabilities: string[]
 }
 
@@ -626,6 +1119,67 @@ export async function getEntitlements(): Promise<Entitlement> {
   const res = await authedFetch(`${API_BASE}/api/entitlements`, { cache: 'no-store' })
   if (!res.ok) throw new Error(`Entitlements fetch failed: ${res.status}`)
   return validateResponse(EntitlementSchema, await res.json(), 'getEntitlements') as Entitlement
+}
+
+export interface BillingStatus {
+  configured: boolean
+  checkout_available: boolean
+  prices_approved: boolean
+  provider: string
+  plan: string
+  status: string
+  source: string
+  access_source?: string
+  contributor?: boolean
+  valid_until?: string
+  trial_ends_at?: string
+  current_period_end?: string
+  cancel_at?: string
+  canceled_at?: string
+  grace_until?: string
+  provider_customer_id?: string
+  provider_product_name?: string
+  message: string
+}
+
+/** Server-side subscription and contributor state. Read-only by design. */
+export async function getBillingStatus(): Promise<BillingStatus> {
+  const res = await authedFetch(`${API_BASE}/api/billing/status`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load billing status')
+  return (await res.json()) as BillingStatus
+}
+
+export interface BillingEvent {
+  event: string
+  occurred_at: string
+  outcome: string
+}
+
+export async function listBillingEvents(): Promise<BillingEvent[]> {
+  const res = await authedFetch(`${API_BASE}/api/billing/events`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load billing history')
+  const data = (await res.json()) as { events?: BillingEvent[] }
+  return data.events ?? []
+}
+
+export interface CheckoutSession {
+  checkout_url: string
+  transaction_id: string
+  environment: 'sandbox'
+}
+
+/**
+ * Creates a Paddle sandbox transaction when the server has checkout enabled.
+ * Otherwise the route answers 503 and no payment is taken.
+ */
+export async function requestCheckout(plan: 'monthly' | 'annual'): Promise<CheckoutSession> {
+  const res = await authedFetch(`${API_BASE}/api/billing/checkout`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ plan }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Billing is not open')
+  return (await res.json()) as CheckoutSession
 }
 
 export async function googleOneTap(idToken: string): Promise<AuthRes> {
@@ -718,6 +1272,8 @@ export interface GoalDiagAnswerRes {
   score?: number
   /** The proof grader's statement-level feedback, when there is one. */
   grading_feedback?: string
+  /** Present when done; the existing diagnostic report. */
+  report?: GoalPlanRes
 }
 
 export interface GoalPlanRes {
@@ -1338,6 +1894,92 @@ export function proofAssumptionSubmission(selected: string[]): string {
 		selected,
 	}
 	return JSON.stringify(submission)
+}
+
+// The Reasoning Lab is a standalone catalogue. It maps to canonical DSA
+// concepts but is not a study session: an answer here awards no XP and moves no
+// mastery. Public exercises carry no roles, verdicts or dependency edges.
+export type ReasoningKind = 'assumption_identification' | 'counterexample_selection' | 'proof_order'
+
+export interface ReasoningOrigin {
+	source_title: string
+	source_url?: string
+	note: string
+}
+
+export interface ReasoningOption {
+	id: string
+	text: string
+}
+
+export interface ReasoningStep {
+	id: string
+	text: string
+}
+
+export interface ReasoningExercise {
+	id: string
+	kind: ReasoningKind
+	title: string
+	concept_id: string
+	concept_label: string
+	kp_ordinal: number
+	kp_label: string
+	prompt: string
+	origin: ReasoningOrigin
+	options?: ReasoningOption[]
+	steps?: ReasoningStep[]
+}
+
+export interface ReasoningAttemptRes {
+	attempt_id: number
+	exercise_id: string
+	kind: ReasoningKind
+	concept_id: string
+	correct: boolean
+	score: number
+	feedback: string
+	created_at: string
+}
+
+export interface ReasoningSummaryRes {
+	concept_id: string
+	attempts: number
+	best_score: number
+	last_attempt: string
+}
+
+export interface ReasoningHistoryRes {
+	attempts: ReasoningAttemptRes[]
+	summary: ReasoningSummaryRes[]
+}
+
+export async function listReasoningExercises(): Promise<ReasoningExercise[]> {
+	const res = await authedFetch(`${API_BASE}/api/reasoning/exercises`)
+	if (!res.ok) await throwWithResponse(res, 'Could not load reasoning exercises')
+	const data = (await res.json()) as { exercises?: ReasoningExercise[] }
+	return data.exercises ?? []
+}
+
+export async function listReasoningAttempts(): Promise<ReasoningHistoryRes> {
+	const res = await authedFetch(`${API_BASE}/api/reasoning/attempts`)
+	if (!res.ok) await throwWithResponse(res, 'Could not load reasoning history')
+	const data = (await res.json()) as { attempts?: ReasoningAttemptRes[]; summary?: ReasoningSummaryRes[] }
+	return { attempts: data.attempts ?? [], summary: data.summary ?? [] }
+}
+
+export async function submitReasoningAttempt(
+	exerciseId: string,
+	submission: ProofSubmission,
+	attemptKey?: string,
+): Promise<ReasoningAttemptRes> {
+	const res = await authedFetch(`${API_BASE}/api/reasoning/attempts`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ exercise_id: exerciseId, attempt_key: attemptKey, submission }),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not submit the reasoning attempt')
+	return (await res.json()) as ReasoningAttemptRes
 }
 
 export interface PracticeQuestion {
@@ -3693,4 +4335,428 @@ export async function getLearnerReportHistory(params: { limit?: number; offset?:
   })
   if (!res.ok) throw new Error(`Report history fetch failed: ${res.status}`)
   return res.json()
+}
+
+// Course Mapper (Mathua Plus). The server enforces the course_mapper
+// entitlement on every route, including reads; these helpers only describe the
+// wire shape and never attempt to bypass a 403.
+
+export type CourseFieldStatus = 'explicit' | 'inferred' | 'missing'
+export type CourseConfidence = 'high' | 'medium' | 'low' | 'unmatched'
+export type CourseTopicStatus = 'suggested' | 'confirmed' | 'rejected' | 'unmatched'
+
+export interface CourseField {
+  value: string
+  status: CourseFieldStatus
+  source?: string
+}
+
+export interface CourseAssessmentItem {
+  name: string
+  weight?: string
+  date?: string
+  status: CourseFieldStatus
+  source?: string
+}
+
+export interface CourseScheduleItem {
+  week?: string
+  topic: string
+  date?: string
+  source?: string
+}
+
+export interface CourseMeta {
+  institution: CourseField
+  department: CourseField
+  course_code: CourseField
+  title: CourseField
+  instructor?: CourseField
+  description: CourseField
+  semester: CourseField
+  exam_date: CourseField
+  objectives: CourseField[]
+  assessment: CourseField[]
+  assessment_items?: CourseAssessmentItem[]
+  prerequisites?: CourseField[]
+  textbooks: CourseField[]
+  references: CourseField[]
+  schedule?: CourseScheduleItem[]
+  daily_minutes: number
+}
+
+export interface CourseDocument {
+  id: string
+  filename: string
+  content_type: string
+  size_bytes: number
+  sha256: string
+  page_count: number
+  status: string
+  error: string
+  created_at: string
+  updated_at: string
+}
+
+export interface CourseTopic {
+  id: string
+  original_name: string
+  name: string
+  source_location: string
+  parent?: string
+  level?: number
+  concept_id?: string
+  concept_label?: string
+  kp_ordinals?: number[]
+  confidence: CourseConfidence
+  rationale: string
+  status: CourseTopicStatus
+  student_confirmed: boolean
+  direct_prerequisites?: string[]
+  transitive_prerequisites?: string[]
+  supporting?: string[]
+}
+
+export interface CourseMap {
+  id: string
+  document_id: string
+  meta: CourseMeta
+  topics: CourseTopic[]
+  status: string
+  daily_minutes?: number
+  created_at: string
+  updated_at: string
+  confirmed_at?: string
+  warnings?: string[]
+  diagnostics?: string[]
+  needs_ocr?: boolean
+}
+
+export interface CourseMapperList {
+  documents: CourseDocument[]
+  limits?: { max_bytes: number; max_pages: number }
+  maps: Array<{
+    id: string
+    document_id: string
+    status: string
+    daily_minutes: number
+    created_at: string
+    updated_at: string
+    confirmed_at?: string
+  }>
+}
+
+export type CoursePlanKind = 'learn' | 'practice' | 'review'
+
+export interface CoursePlanItem {
+  id: string
+  plan_id: string
+  concept_id: string
+  topic_id?: string
+  title: string
+  kind: CoursePlanKind
+  prerequisite_status: string
+  mastery_status: string
+  minutes: number
+  target_date?: string
+  position: number
+  part?: number
+  parts?: number
+  unscheduled_reason?: string
+  completed_at?: string
+  href: string
+}
+
+export interface CoursePlanSummary {
+  total_items: number
+  completed_items: number
+  learn_items: number
+  practice_items: number
+  review_items: number
+  blocked_items: number
+  unscheduled_items?: number
+  in_progress_items?: number
+  estimated_minutes: number
+}
+
+export type CoursePlanFeasibilityStatus = 'feasible' | 'feasible_with_warnings' | 'infeasible' | 'no_deadline'
+
+export interface CoursePlanFeasibility {
+  status: CoursePlanFeasibilityStatus
+  reason: string
+  available_study_days: number
+  capacity_minutes: number
+  required_minutes: number
+  scheduled_minutes: number
+  unscheduled_minutes: number
+  warnings?: string[]
+}
+
+export interface CoursePlan {
+  id: string
+  map_id: string
+  revision: number
+  exam_date?: string
+  daily_minutes: number
+  items: CoursePlanItem[]
+  summary: CoursePlanSummary
+  feasibility?: CoursePlanFeasibility
+  idempotency_key?: string
+  created_at: string
+  updated_at: string
+}
+
+export interface CourseDiagnosticSummary {
+  completed_at?: string
+  report?: unknown
+}
+
+export interface CourseReadiness {
+  level: string
+  coverage_percent: number
+  mastery_percent: number
+  retention_percent: number
+  unmatched_topics: number
+  evidence: string
+  evidence_sufficient: boolean
+}
+
+export interface CourseDashboard {
+  map: CourseMap
+  plan?: CoursePlan
+  readiness: CourseReadiness
+  unmatched: CourseTopic[]
+  weak_prerequisites: Array<{ id: string; label: string; status: string }>
+  due_reviews: number
+  diagnostic?: CourseDiagnosticSummary
+}
+
+export async function listCourseMapper(): Promise<CourseMapperList> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper`, {
+    headers: { ...getAuthHeaders() },
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not load Course Mapper')
+  return res.json()
+}
+
+export async function uploadCourseDocument(file: File): Promise<{ document: CourseDocument; map: CourseMap }> {
+  const form = new FormData()
+  form.append('document', file)
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/documents`, {
+    method: 'POST',
+    body: form,
+    timeoutMs: 60000,
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not upload the course document')
+  return res.json()
+}
+
+export async function getCourseDocument(id: string): Promise<{ document: CourseDocument; map?: CourseMap }> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/documents/${encodeURIComponent(id)}`, {
+    headers: { ...getAuthHeaders() },
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not load the course document')
+  return res.json()
+}
+
+export async function deleteCourseDocument(id: string): Promise<void> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/documents/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not delete the course document')
+}
+
+export async function retryCourseDocument(id: string): Promise<{ document: CourseDocument; map: CourseMap }> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/documents/${encodeURIComponent(id)}/retry`, {
+    method: 'POST',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not retry the extraction')
+  return res.json()
+}
+
+export async function getCourseMap(id: string): Promise<CourseMap> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(id)}`, {
+    headers: { ...getAuthHeaders() },
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not load the course map')
+  return res.json()
+}
+
+export async function updateCourseMap(
+  id: string,
+  patch: { meta?: CourseMeta; daily_minutes?: number; topics: CourseTopic[] },
+): Promise<CourseMap> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify(patch),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not save the course map')
+  return res.json()
+}
+
+export async function confirmCourseMap(id: string): Promise<CourseMap> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(id)}/confirm`, {
+    method: 'POST',
+    headers: { ...getAuthHeaders() },
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not confirm the course map')
+  return res.json()
+}
+
+export interface CourseSuggestion {
+  concept_id: string
+  concept_label: string
+  reason: string
+}
+
+export interface CourseSuggestionResponse {
+  suggestions: CourseSuggestion[]
+  used_ai: boolean
+  reason?: 'disabled' | 'no_candidates' | 'failed' | 'no_match' | 'already_placed'
+}
+
+export async function suggestCourseTopic(mapId: string, topicId: string): Promise<CourseSuggestionResponse> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/suggest`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify({ topic_id: topicId }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not ask for a match suggestion')
+  return res.json()
+}
+
+export async function startCourseMapperDiagnostic(mapId: string): Promise<GoalDiagStartRes & { map_id: string }> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/diagnostic`, {
+    method: 'POST',
+    headers: { ...getAuthHeaders() },
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not start the course diagnostic')
+  return res.json()
+}
+
+export async function buildCourseMapperPlan(
+  mapId: string,
+  opts: { daily_minutes?: number; exam_date?: string; session_id?: string; reason?: string; idempotency_key?: string; today?: string } = {},
+): Promise<CoursePlan> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/plan`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify(opts),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not build the study plan')
+  return res.json()
+}
+
+export async function getCourseMapperPlan(mapId: string, today?: string): Promise<CoursePlan> {
+  const q = today ? `?today=${encodeURIComponent(today)}` : ''
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/plan${q}`, {
+    headers: { ...getAuthHeaders() },
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not load the study plan')
+  return res.json()
+}
+
+export async function getCourseMapperDashboard(mapId: string, today?: string): Promise<CourseDashboard> {
+  const qs = today ? `?today=${encodeURIComponent(today)}` : ''
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/dashboard${qs}`, {
+    headers: { ...getAuthHeaders() },
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not load the course dashboard')
+  return res.json()
+}
+
+export async function getCourseMapperRevisions(mapId: string): Promise<{ revisions: Array<{ id: string; plan_id: string; revision: number; reason: string; created_at: string }> }> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/revisions`, {
+    headers: { ...getAuthHeaders() },
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not load plan revisions')
+  return res.json()
+}
+
+export interface AdminContributor {
+  id: string
+  github_id: string
+  github_username: string
+  student_id: string
+  status: 'approved' | 'revoked'
+  approved_at?: string
+  approved_by: string
+  approval_source: string
+  approval_reason: string
+  revoked_at?: string
+  revoked_by: string
+  revocation_reason: string
+  created_at?: string
+  updated_at?: string
+}
+
+export interface AdminContributorAudit {
+  id: number
+  contributor_id: string
+  action: string
+  actor: string
+  reason: string
+  detail: string
+  created_at?: string
+}
+
+export async function listAdminContributors(query = '', status = ''): Promise<{ contributors: AdminContributor[]; total: number }> {
+  const params = new URLSearchParams()
+  if (query) params.set('q', query)
+  if (status) params.set('status', status)
+  const res = await authedFetch(`${API_BASE}/api/admin/contributors?${params.toString()}`)
+  if (!res.ok) await throwWithResponse(res, 'Could not load contributors')
+  return (await res.json()) as { contributors: AdminContributor[]; total: number }
+}
+
+export async function approveAdminContributor(input: {
+  github_id: string
+  github_username?: string
+  student_id?: string
+  reason: string
+}): Promise<AdminContributor> {
+  const res = await authedFetch(`${API_BASE}/api/admin/contributors`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not approve contributor')
+  const data = (await res.json()) as { contributor: AdminContributor }
+  return data.contributor
+}
+
+export async function revokeAdminContributor(id: string, reason: string): Promise<AdminContributor> {
+  const res = await authedFetch(`${API_BASE}/api/admin/contributors/${id}/revoke`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reason }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not revoke contributor')
+  const data = (await res.json()) as { contributor: AdminContributor }
+  return data.contributor
+}
+
+export async function restoreAdminContributor(id: string, reason: string): Promise<AdminContributor> {
+  const res = await authedFetch(`${API_BASE}/api/admin/contributors/${id}/restore`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reason }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not restore contributor')
+  const data = (await res.json()) as { contributor: AdminContributor }
+  return data.contributor
+}
+
+export async function getAdminContributorAudit(id: string): Promise<AdminContributorAudit[]> {
+  const res = await authedFetch(`${API_BASE}/api/admin/contributors/${id}/audit`)
+  if (!res.ok) await throwWithResponse(res, 'Could not load contributor audit')
+  const data = (await res.json()) as { audit?: AdminContributorAudit[] }
+  return data.audit ?? []
 }

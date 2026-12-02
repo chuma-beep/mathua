@@ -589,6 +589,22 @@ footer .link-underline:hover {
   color: var(--footer-ink);
 }
 
+/* The footer no longer ships a photograph. These are the token defaults the
+   scrim and ink use without a tone attribute. */
+.footer {
+  --footer-scrim: var(--surface);
+  --footer-ink: var(--text-primary);
+  --footer-ink-muted: var(--text-secondary);
+  --footer-rule: var(--border);
+}
+
+.footer-art-owned {
+  background:
+    radial-gradient(120% 90% at 12% 10%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 58%),
+    radial-gradient(90% 80% at 88% 90%, color-mix(in srgb, var(--text-primary) 7%, transparent) 0%, transparent 62%),
+    linear-gradient(150deg, var(--surface), color-mix(in srgb, var(--surface) 78%, var(--accent) 22%));
+}
+
 /* A pale print: dark text. The footer becomes a bright band, which is the point --
    it reads as its own world rather than as chrome.
 

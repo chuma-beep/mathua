@@ -54,6 +54,12 @@ const (
 	// moderator needs to judge a report; management is admin work.
 	ContentRead   Permission = "content.read"
 	ContentManage Permission = "content.manage"
+
+	// ContributorsRead is the contributor registry; ContributorsManage is
+	// approval and revocation. They are separate because viewing contribution
+	// evidence and granting a permanent Plus entitlement are different powers.
+	ContributorsRead   Permission = "contributors.read"
+	ContributorsManage Permission = "contributors.manage"
 )
 
 // permissionsByRole is the whole model. A role absent from the map holds nothing, which is the
@@ -63,11 +69,13 @@ var permissionsByRole = map[storage.Role]map[Permission]bool{
 		Access: true, ReportsRead: true, ReportsModerate: true,
 		UsersRead: true, AdminsRead: true, AdminsManage: true, RolesGrantOwner: true,
 		AuditRead: true, ContentRead: true, ContentManage: true,
+		ContributorsRead: true, ContributorsManage: true,
 	},
 	storage.RoleAdmin: {
 		Access: true, ReportsRead: true, ReportsModerate: true,
 		UsersRead: true, AdminsRead: true, AdminsManage: true,
 		AuditRead: true, ContentRead: true, ContentManage: true,
+		ContributorsRead: true, ContributorsManage: true,
 	},
 	storage.RoleModerator: {
 		Access: true, ReportsRead: true, ReportsModerate: true, ContentRead: true,
@@ -85,6 +93,7 @@ func Permissions(role storage.Role) []Permission {
 	order := []Permission{
 		Access, ReportsRead, ReportsModerate, UsersRead,
 		AdminsRead, AdminsManage, RolesGrantOwner, AuditRead, ContentRead, ContentManage,
+		ContributorsRead, ContributorsManage,
 	}
 	out := make([]Permission, 0, len(order))
 	for _, p := range order {

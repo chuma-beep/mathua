@@ -49,6 +49,14 @@ export const DISPLAY_LINKS: NavLink[] = [
 ]
 
 export const LOGGED_IN_LINKS: NavLink[] = [
+  // The Reasoning Lab answers questions but is not a study session: it awards no XP and moves
+  // no mastery. It is auth-only because its attempts belong to an account.
+  { label: 'Reasoning', href: '/reasoning' },
+  // Course Mapper is a Mathua Plus surface. The link is shown to a signed-in
+  // learner because an account is required to upload a private document; the
+  // page explains the capability when the plan does not include it, and the
+  // server refuses every route without course_mapper.
+  { label: 'Courses', href: '/course-mapper' },
   // Updates on the learner's own moderation reports, distinct from /reports,
   // which is the learning-progress report. The label names the updates rather
   // than the reports so the two destinations cannot be mistaken for each other.

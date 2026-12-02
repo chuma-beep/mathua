@@ -124,6 +124,10 @@ for procedure. The overview that remained, the five-layer stack and the diagnost
 descriptive and stays in the STE tier. `check_ste.py --mode descriptive docs/administration.md`
 reports a violation, which is the expected result for a document in this tier.
 
+`docs/integrations-incident-runbook.md` was added to the STE tier on 2026-12-01. It is a procedure
+an operator follows under pressure, so it obeys the same rules as the checklist and `check_ste.py`
+lists it.
+
 ---
 
 ## 7. A documented number and the constant it describes are one fact

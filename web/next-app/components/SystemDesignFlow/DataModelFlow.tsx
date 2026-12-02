@@ -24,7 +24,7 @@ const tableDetails = {
     columns: ['id TEXT PK', 'name TEXT', 'username TEXT', 'password_hash TEXT', 'course_id TEXT', 'xp_total INTEGER', 'xp_today INTEGER', 'settings TEXT (JSON)'],
   },
   concept_progress: {
-    desc: 'Per-concept student state with SM-2 spaced repetition.',
+    desc: 'Per-concept student state with FSRS-6 review scheduling; sm2_* columns are legacy seed fields.',
     columns: ['student_id TEXT PK FK', 'concept_id TEXT PK', 'status TEXT', 'streak INTEGER', 'sm2_repetitions INTEGER', 'sm2_interval INTEGER', 'sm2_efactor REAL', 'next_review_due TEXT', 'weakness_score REAL'],
   },
   sessions: {

@@ -466,7 +466,7 @@ test('double-clicking Check Answer fires exactly one POST', async ({ page }) => 
 test('the assistant trigger does not cover the contents button', async ({ page }) => {
   await page.goto('/how-it-works')
 
-  const contents = page.getByRole('button', { name: 'Table of contents' })
+  const contents = page.getByRole('button', { name: /open contents/i })
   const assistant = page.getByRole('button', { name: 'Open assistant' })
   await expect(contents).toBeVisible()
   await expect(assistant).toBeVisible()
@@ -486,7 +486,7 @@ test('the assistant trigger does not cover the contents button', async ({ page }
 // is 62% of a Pixel 7 and 75% of a 320px phone, and every label sits on one line.
 test('the contents sheet stays a card with the page visible beside it', async ({ page }) => {
   await page.goto('/how-it-works')
-  await page.getByRole('button', { name: 'Table of contents' }).click()
+  await page.getByRole('button', { name: /open contents/i }).click()
 
   const sheet = page.locator('[role=dialog]')
   await expect(sheet).toBeVisible()

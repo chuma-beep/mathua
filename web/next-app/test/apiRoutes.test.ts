@@ -86,6 +86,13 @@ describe('every API route has a caller', () => {
       ['/api/admin/fire/activate', 'owner-only activation endpoint; see docs/fire-activation.md'],
       ['/api/admin/fire/deactivate', 'owner-only deactivation endpoint; see docs/fire-activation.md'],
       ['/api/admin/accountability', 'operator policy and metrics endpoint; no learner page calls it'],
+      // A payment provider calls this, not the browser.
+      ['/api/billing/webhook', 'provider webhook; authenticated by HMAC, not a browser fetch'],
+      // The contributor registry and commercial summary are operator
+      // surfaces. They are documented admin APIs, not learner pages.
+      ['/api/admin/contributors', 'operator contributor registry; see docs/mathua-contributor-program.md'],
+      ['/api/admin/contributors/', 'operator contributor detail, revoke, restore and audit'],
+      ['/api/admin/billing', 'operator commercial counts; no learner page calls it'],
     ])
 
     const orphans = routes.filter(r => {

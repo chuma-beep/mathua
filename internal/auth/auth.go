@@ -282,6 +282,9 @@ type OAuthProfile struct {
 	EmailVerified bool // provider-attested (e.g. GitHub verified flag, Google)
 	Name          string
 	AvatarURL     string
+	// Username is the provider's display handle when it has one. GitHub's
+	// login can change, so it is display data, never an identity key.
+	Username string
 }
 
 // LoginOrCreateOAuth is the provider-agnostic login core:

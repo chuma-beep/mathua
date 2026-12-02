@@ -21,6 +21,7 @@ type EntitlementRecord struct {
 	Status     string
 	Source     string
 	ValidUntil time.Time
+	GraceUntil time.Time
 	UpdatedAt  time.Time
 	Revision   int64
 }
@@ -94,6 +95,7 @@ func normalizedEntitlement(record EntitlementRecord) EntitlementRecord {
 	}
 	record.Source = strings.TrimSpace(record.Source)
 	record.ValidUntil = record.ValidUntil.UTC()
+	record.GraceUntil = record.GraceUntil.UTC()
 	record.UpdatedAt = record.UpdatedAt.UTC()
 	if record.UpdatedAt.IsZero() {
 		record.UpdatedAt = time.Now().UTC()
@@ -105,14 +107,15 @@ func (a entitlementAccess) get(studentID string) (*EntitlementRecord, error) {
 	var (
 		out        EntitlementRecord
 		validUntil int64
+		graceUntil int64
 		updatedAt  int64
 	)
 	err := a.db.QueryRowContext(context.Background(), a.rebind(`
-		SELECT student_id, plan, status, source, valid_until, updated_at, revision
+		SELECT student_id, plan, status, source, valid_until, grace_until, updated_at, revision
 		FROM entitlements WHERE student_id = ?
 	`), studentID).Scan(
 		&out.StudentID, &out.Plan, &out.Status, &out.Source,
-		&validUntil, &updatedAt, &out.Revision,
+		&validUntil, &graceUntil, &updatedAt, &out.Revision,
 	)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
@@ -123,6 +126,9 @@ func (a entitlementAccess) get(studentID string) (*EntitlementRecord, error) {
 	if validUntil != 0 {
 		out.ValidUntil = time.Unix(0, validUntil).UTC()
 	}
+	if graceUntil != 0 {
+		out.GraceUntil = time.Unix(0, graceUntil).UTC()
+	}
 	out.UpdatedAt = time.Unix(0, updatedAt).UTC()
 	return &out, nil
 }
@@ -132,9 +138,12 @@ func (a entitlementAccess) set(record EntitlementRecord) (EntitlementRecord, err
 	if record.StudentID == "" {
 		return EntitlementRecord{}, fmt.Errorf("entitlement: student_id is required")
 	}
-	var validUntil int64
+	var validUntil, graceUntil int64
 	if !record.ValidUntil.IsZero() {
 		validUntil = record.ValidUntil.UnixNano()
+	}
+	if !record.GraceUntil.IsZero() {
+		graceUntil = record.GraceUntil.UnixNano()
 	}
 
 	var (
@@ -142,22 +151,24 @@ func (a entitlementAccess) set(record EntitlementRecord) (EntitlementRecord, err
 		updatedAt int64
 	)
 	err := a.db.QueryRowContext(context.Background(), a.rebind(`
-		INSERT INTO entitlements (student_id, plan, status, source, valid_until, updated_at, revision)
-		VALUES (?, ?, ?, ?, ?, ?, 1)
+		INSERT INTO entitlements (student_id, plan, status, source, valid_until, grace_until, updated_at, revision)
+		VALUES (?, ?, ?, ?, ?, ?, ?, 1)
 		ON CONFLICT(student_id) DO UPDATE SET
 			plan = excluded.plan,
 			status = excluded.status,
 			source = excluded.source,
 			valid_until = excluded.valid_until,
+			grace_until = excluded.grace_until,
 			updated_at = excluded.updated_at,
 			revision = entitlements.revision + 1
 		WHERE entitlements.plan <> excluded.plan
 		   OR entitlements.status <> excluded.status
 		   OR entitlements.source <> excluded.source
 		   OR entitlements.valid_until <> excluded.valid_until
+		   OR entitlements.grace_until <> excluded.grace_until
 		RETURNING revision, updated_at
 	`), record.StudentID, record.Plan, record.Status, record.Source,
-		validUntil, record.UpdatedAt.UnixNano()).Scan(&revision, &updatedAt)
+		validUntil, graceUntil, record.UpdatedAt.UnixNano()).Scan(&revision, &updatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		// The write was an exact repeat. Return the stored row rather than the
 		// caller's clock so a retry cannot make an unchanged grant look new.

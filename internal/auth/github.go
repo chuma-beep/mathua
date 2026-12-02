@@ -106,5 +106,6 @@ func ExchangeGithubCode(ctx context.Context, code, redirectURI string) (OAuthPro
 	return OAuthProfile{
 		Provider: "github", ProviderID: fmt.Sprintf("%d", u.ID),
 		Email: email, EmailVerified: verified, Name: name, AvatarURL: u.AvatarURL,
+		Username: u.Login,
 	}, nil
 }

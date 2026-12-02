@@ -110,8 +110,43 @@ export default function PrivacyPage() {
           the browser and goes when you clear site data.
         </p>
         <p style={textStyle}>
+          A contributor record is handled differently. It is evidence that a
+          person contributed, not learner progress, so deleting the Mathua
+          account detaches the record from the account and revokes contributor
+          access. The record keeps the GitHub numeric account id, the approval
+          and revocation history, and the audit entries. It does not keep the
+          uploaded document or learning history. This prevents the same GitHub
+          identity from silently inheriting contributor access through a new
+          account.
+        </p>
+        <p style={textStyle}>
           If you cannot sign in, open an issue in the repository and name the
           account to remove. That reaches the same queue as a report.
+        </p>
+
+        <h2 style={h2Style}>Course Mapper documents</h2>
+        <p style={textStyle}>
+          Course Mapper stores the PDF or DOCX you upload, the extracted text and
+          structure, the topic map, your corrections, any diagnostic result and
+          the generated plan. The document is private to your account. It is not
+          published, not given a public URL, not added to the shared curriculum
+          and not used as a training corpus. Every query is scoped to the
+          authenticated learner. You can delete the document at any time and
+          the map, topics, plans, revisions and diagnostic references go with
+          it. There is no automatic expiry in this build; retention is manual
+          deletion or account deletion.
+        </p>
+
+        <h2 style={h2Style}>Billing and contributor recognition</h2>
+        <p style={textStyle}>
+          Billing is not open in this build. No card is charged and no checkout is
+          created. If billing is enabled later, Mathua will store the provider
+          customer and subscription identifiers, the plan status, the current
+          period and an audit row for each verified webhook. It will not store
+          card numbers. A contributor record stores the GitHub numeric account
+          id, the current username, the linked Mathua account, the approval and
+          revocation decision and an audit trail. The registry is not public and
+          is readable only by authorized administrators.
         </p>
 
         <h2 style={h2Style}>The contact box</h2>

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/chuma-beep/mathua/internal/auth"
+	"github.com/chuma-beep/mathua/internal/storage"
 )
 
 func oauthProviderFromLoginPath(p string) (string, bool) {
@@ -177,6 +178,7 @@ func (s *Server) handleOAuthCallback(w http.ResponseWriter, r *http.Request) {
 			fail("link_taken")
 			return
 		}
+		s.linkContributorIdentity(studentID, profile)
 		u := ret
 		sep := "?"
 		if strings.Contains(u, "?") {
@@ -191,6 +193,7 @@ func (s *Server) handleOAuthCallback(w http.ResponseWriter, r *http.Request) {
 		fail(provider + "_failed")
 		return
 	}
+	s.linkContributorIdentity(st.ID, profile)
 	u := frontendRedirect(os.Getenv("FRONTEND_URL"), ret, token, st.Name, st.ID)
 	http.Redirect(w, r, u, http.StatusFound)
 }
@@ -343,4 +346,22 @@ func (s *Server) handleGoogleConnect(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, map[string]interface{}{"ok": true})
+}
+
+// linkContributorIdentity links an approved contributor record to the account
+// that just proved control of the GitHub identity. GitHub's numeric account id
+// is the key; the username is only refreshed. A record linked to another
+// learner is never transferred, and a link conflict is logged rather than
+// failing the login, because losing a normal account would be worse.
+func (s *Server) linkContributorIdentity(studentID string, profile auth.OAuthProfile) {
+	if profile.Provider != "github" {
+		return
+	}
+	store, ok := s.repo.(storage.ContributorStore)
+	if !ok {
+		return
+	}
+	if _, err := store.LinkContributor(studentID, profile.ProviderID, profile.Username); err != nil && !errors.Is(err, storage.ErrContributorLinked) {
+		log.Printf("contributor link for %s: %v", studentID, err)
+	}
 }

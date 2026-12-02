@@ -2,11 +2,11 @@
 
 import FlowDiagram, { type FlowNodeDef, type FlowEdgeDef } from './FlowDiagram'
 
-// The diagram named "SM-2 & Mastery" had only a pre-rendered SVG. This replaces it with two
+// The diagram named "FSRS-6 & Mastery" had only a pre-rendered SVG. This replaces it with two
 // React Flow panels so the section's most-consulted figure is interactive like the rest.
 //
 // Both panels follow the code: the ladder is internal/mastery/machine.go (Advances one rung on
-// evidence, never on a streak), and the interval branch is internal/scheduler/sm2.go.
+// evidence, never on a streak), and the interval branch is internal/scheduler.
 const stateNodes: FlowNodeDef[] = [
   { id: 'unseen', label: 'UNSEEN' },
   { id: 'learning', label: 'LEARNING' },
@@ -24,18 +24,18 @@ const stateEdges: FlowEdgeDef[] = [
 ]
 
 const sm2Nodes: FlowNodeDef[] = [
-  { id: 'quality', label: 'Grade review\nquality 0-5' },
-  { id: 'grow', label: 'Ease factor up\nrepetitions + 1' },
-  { id: 'reset', label: 'Reset\nrepetitions to 0', variant: 'error' },
-  { id: 'interval', label: 'Interval: 1 day, then 6 days,\nthen previous × ease\n× learning speed' },
-  { id: 'schedule', label: 'Schedule next review', variant: 'terminal' },
+  { id: 'quality', label: 'Grade recall\n1-4' },
+  { id: 'grow', label: 'Update stability\nand difficulty' },
+  { id: 'reset', label: 'Lapse\nstability drops', variant: 'error' },
+  { id: 'interval', label: 'Next due from stability\nand 0.90 target retention' },
+  { id: 'schedule', label: 'Scheduler selects\nFSRS-6 due reviews', variant: 'terminal' },
 ]
 
 const sm2Edges: FlowEdgeDef[] = [
-  { id: 's1', source: 'quality', target: 'grow', label: '3 or more', color: 'green' },
-  { id: 's2', source: 'quality', target: 'reset', label: 'below 3', color: 'red' },
+  { id: 's1', source: 'quality', target: 'grow', label: 'recalled', color: 'green' },
+  { id: 's2', source: 'quality', target: 'reset', label: 'lapsed', color: 'red' },
   { id: 's3', source: 'grow', target: 'interval', color: 'green', animated: true },
-  { id: 's4', source: 'reset', target: 'interval', label: 'interval 1', color: 'red' },
+  { id: 's4', source: 'reset', target: 'interval', label: 'short interval', color: 'red' },
   { id: 's5', source: 'interval', target: 'schedule', color: 'blue', animated: true },
 ]
 

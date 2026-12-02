@@ -7,6 +7,7 @@ import ChromeToggle from '@/components/ChromeToggle'
 import AssistantDock from '@/components/AssistantDock'
 import NotificationToasts from '@/components/notifications/NotificationToasts'
 import ScrollToTopOnNavigate from '@/components/ScrollToTopOnNavigate'
+import SkipLink from '@/components/SkipLink'
 import { SITE_URL } from '@/lib/site'
 // MathLive's own stylesheet for the <math-field> rendering (MathML). Loaded here,
 // not in the lazily-loaded component, so the chunk has no CSS side-effect.
@@ -96,6 +97,7 @@ export default function RootLayout({
         <link rel="preload" href="/_next/static/media/KaTeX_Main-BoldItalic.14r2naom8mrec.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body className={`${jetbrainsMono.variable} ${spaceGrotesk.variable}`}>
+        <SkipLink />
         <Script
           src="/js/theme-init.js"
           strategy="beforeInteractive"

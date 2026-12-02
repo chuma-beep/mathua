@@ -559,6 +559,7 @@ CREATE TABLE IF NOT EXISTS entitlements (
     status      TEXT NOT NULL DEFAULT 'unknown',
     source      TEXT NOT NULL DEFAULT '',
     valid_until BIGINT NOT NULL DEFAULT 0,
+    grace_until BIGINT NOT NULL DEFAULT 0,
     updated_at  BIGINT NOT NULL,
     revision    BIGINT NOT NULL DEFAULT 1,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
@@ -566,6 +567,83 @@ CREATE TABLE IF NOT EXISTS entitlements (
 
 CREATE INDEX IF NOT EXISTS idx_entitlements_plan_status
     ON entitlements(plan, status);
+
+CREATE TABLE IF NOT EXISTS billing_subscriptions (
+    student_id               TEXT PRIMARY KEY,
+    provider                 TEXT NOT NULL DEFAULT '',
+    provider_customer_id     TEXT NOT NULL DEFAULT '',
+    provider_subscription_id TEXT NOT NULL DEFAULT '',
+    price_id                 TEXT NOT NULL DEFAULT '',
+    status                   TEXT NOT NULL DEFAULT 'unknown',
+    current_period_end       BIGINT NOT NULL DEFAULT 0,
+    trial_ends_at            BIGINT NOT NULL DEFAULT 0,
+    cancel_at                BIGINT NOT NULL DEFAULT 0,
+    canceled_at              BIGINT NOT NULL DEFAULT 0,
+    grace_until              BIGINT NOT NULL DEFAULT 0,
+    last_event_at            BIGINT NOT NULL DEFAULT 0,
+    updated_at               BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_billing_subscription_provider
+    ON billing_subscriptions(provider, provider_subscription_id)
+    WHERE provider_subscription_id != '';
+
+CREATE TABLE IF NOT EXISTS billing_events (
+    id                       BIGSERIAL PRIMARY KEY,
+    provider                 TEXT NOT NULL,
+    event_id                 TEXT NOT NULL,
+    event_type               TEXT NOT NULL,
+    student_id               TEXT NOT NULL DEFAULT '',
+    provider_subscription_id TEXT NOT NULL DEFAULT '',
+    occurred_at              BIGINT NOT NULL,
+    received_at              BIGINT NOT NULL,
+    outcome                  TEXT NOT NULL DEFAULT 'received',
+    detail                   TEXT NOT NULL DEFAULT '',
+    UNIQUE(provider, event_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_billing_events_student_time
+    ON billing_events(student_id, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_billing_events_type_time
+    ON billing_events(event_type, occurred_at);
+
+-- Contributor registry; see the SQLite schema comment for why student_id is not
+-- a foreign key and why github_id is the identity key.
+CREATE TABLE IF NOT EXISTS contributors (
+    id                TEXT PRIMARY KEY,
+    github_id         TEXT NOT NULL UNIQUE,
+    github_username   TEXT NOT NULL DEFAULT '',
+    student_id        TEXT NOT NULL DEFAULT '',
+    status            TEXT NOT NULL DEFAULT 'approved',
+    approved_at       BIGINT NOT NULL DEFAULT 0,
+    approved_by       TEXT NOT NULL DEFAULT '',
+    approval_source   TEXT NOT NULL DEFAULT '',
+    approval_reason   TEXT NOT NULL DEFAULT '',
+    revoked_at        BIGINT NOT NULL DEFAULT 0,
+    revoked_by        TEXT NOT NULL DEFAULT '',
+    revocation_reason TEXT NOT NULL DEFAULT '',
+    created_at        BIGINT NOT NULL,
+    updated_at        BIGINT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_contributors_student ON contributors(student_id);
+CREATE INDEX IF NOT EXISTS idx_contributors_status ON contributors(status);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_student_unique
+    ON contributors(student_id) WHERE student_id != '';
+
+CREATE TABLE IF NOT EXISTS contributor_audit (
+    id             BIGSERIAL PRIMARY KEY,
+    contributor_id TEXT NOT NULL,
+    action         TEXT NOT NULL,
+    actor          TEXT NOT NULL DEFAULT '',
+    reason         TEXT NOT NULL DEFAULT '',
+    detail         TEXT NOT NULL DEFAULT '',
+    created_at     BIGINT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_contributor_audit_record
+    ON contributor_audit(contributor_id, created_at);
 
 -- First-party product analytics; the column list deliberately excludes any
 -- answer, expected-answer, question or free-form property field.
@@ -591,6 +669,333 @@ CREATE INDEX IF NOT EXISTS idx_product_events_student_time
     ON product_events(student_id, occurred_at);
 CREATE INDEX IF NOT EXISTS idx_product_events_name_time
     ON product_events(event_name, occurred_at);
+
+-- Reasoning Lab attempts. See the SQLite schema for why these rows are not
+-- learning evidence and why the submission is the only answer-shaped value
+-- stored here.
+CREATE TABLE IF NOT EXISTS reasoning_attempts (
+    id          BIGSERIAL PRIMARY KEY,
+    student_id  TEXT NOT NULL,
+    exercise_id TEXT NOT NULL,
+    kind        TEXT NOT NULL,
+    concept_id  TEXT NOT NULL,
+    submission  TEXT NOT NULL,
+    attempt_key TEXT NOT NULL DEFAULT '',
+    score       INTEGER NOT NULL,
+    correct     BOOLEAN NOT NULL,
+    feedback    TEXT NOT NULL,
+    created_at  BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_reasoning_attempts_student_time
+    ON reasoning_attempts(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_reasoning_attempts_key
+    ON reasoning_attempts(student_id, attempt_key) WHERE attempt_key != '';
+
+-- Course Mapper. See the SQLite schema for the privacy and ownership rules.
+CREATE TABLE IF NOT EXISTS course_documents (
+    id             TEXT PRIMARY KEY,
+    student_id     TEXT NOT NULL,
+    filename       TEXT NOT NULL,
+    content_type   TEXT NOT NULL,
+    size_bytes     BIGINT NOT NULL,
+    sha256         TEXT NOT NULL,
+    page_count     INTEGER NOT NULL DEFAULT 0,
+    status         TEXT NOT NULL,
+    error          TEXT NOT NULL DEFAULT '',
+    original       BYTEA NOT NULL,
+    extracted_json TEXT NOT NULL DEFAULT '',
+    created_at     BIGINT NOT NULL,
+    updated_at     BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_course_documents_student_time
+    ON course_documents(student_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS course_maps (
+    id            TEXT PRIMARY KEY,
+    student_id    TEXT NOT NULL,
+    document_id   TEXT NOT NULL,
+    meta_json     TEXT NOT NULL,
+    daily_minutes INTEGER NOT NULL DEFAULT 30,
+    status        TEXT NOT NULL,
+    created_at    BIGINT NOT NULL,
+    updated_at    BIGINT NOT NULL,
+    confirmed_at  BIGINT,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (document_id) REFERENCES course_documents(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_course_maps_student_time
+    ON course_maps(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_course_maps_document
+    ON course_maps(document_id);
+
+CREATE TABLE IF NOT EXISTS course_topics (
+    id                 TEXT PRIMARY KEY,
+    map_id             TEXT NOT NULL,
+    ordinal            INTEGER NOT NULL,
+    original_name      TEXT NOT NULL,
+    name               TEXT NOT NULL,
+    source_location    TEXT NOT NULL DEFAULT '',
+    parent             TEXT NOT NULL DEFAULT '',
+    level              INTEGER NOT NULL DEFAULT 0,
+    concept_id         TEXT NOT NULL DEFAULT '',
+    concept_label      TEXT NOT NULL DEFAULT '',
+    kp_ordinals        TEXT NOT NULL DEFAULT '[]',
+    confidence         TEXT NOT NULL,
+    rationale          TEXT NOT NULL DEFAULT '',
+    status             TEXT NOT NULL,
+    student_confirmed  INTEGER NOT NULL DEFAULT 0,
+    direct_prereqs     TEXT NOT NULL DEFAULT '[]',
+    transitive_prereqs TEXT NOT NULL DEFAULT '[]',
+    supporting         TEXT NOT NULL DEFAULT '[]',
+    created_at         BIGINT NOT NULL,
+    updated_at         BIGINT NOT NULL,
+    FOREIGN KEY (map_id) REFERENCES course_maps(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_course_topics_map
+    ON course_topics(map_id, ordinal);
+
+CREATE TABLE IF NOT EXISTS course_plans (
+    id            TEXT PRIMARY KEY,
+    map_id        TEXT NOT NULL,
+    student_id      TEXT NOT NULL,
+    revision        INTEGER NOT NULL,
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    diagnostic_session_id TEXT NOT NULL DEFAULT '',
+    exam_date       TEXT NOT NULL DEFAULT '',
+    daily_minutes   INTEGER NOT NULL,
+    summary_json    TEXT NOT NULL,
+    created_at    BIGINT NOT NULL,
+    updated_at    BIGINT NOT NULL,
+    FOREIGN KEY (map_id) REFERENCES course_maps(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_course_plans_map_revision
+    ON course_plans(map_id, revision DESC);
+-- The partial idempotency and revision indexes are created by authMigrate
+-- after the column migration. Creating them here would fail on a database
+-- that still has the pre-remediation course_plans schema.
+
+CREATE TABLE IF NOT EXISTS course_plan_items (
+    id                  TEXT PRIMARY KEY,
+    plan_id             TEXT NOT NULL,
+    concept_id          TEXT NOT NULL,
+    topic_id            TEXT NOT NULL DEFAULT '',
+    title               TEXT NOT NULL,
+    kind                TEXT NOT NULL,
+    prerequisite_status TEXT NOT NULL DEFAULT '',
+    mastery_status      TEXT NOT NULL DEFAULT '',
+    minutes             INTEGER NOT NULL DEFAULT 0,
+    target_date         TEXT NOT NULL DEFAULT '',
+    position            INTEGER NOT NULL,
+    completed_at        BIGINT,
+    href                TEXT NOT NULL DEFAULT '',
+    FOREIGN KEY (plan_id) REFERENCES course_plans(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_course_plan_items_plan
+    ON course_plan_items(plan_id, position);
+
+CREATE TABLE IF NOT EXISTS course_plan_revisions (
+    id            TEXT PRIMARY KEY,
+    plan_id       TEXT NOT NULL,
+    revision      INTEGER NOT NULL,
+    reason        TEXT NOT NULL DEFAULT '',
+    snapshot_json TEXT NOT NULL,
+    created_at    BIGINT NOT NULL,
+    FOREIGN KEY (plan_id) REFERENCES course_plans(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_course_plan_revisions_plan
+    ON course_plan_revisions(plan_id, revision DESC);
+
+CREATE TABLE IF NOT EXISTS course_mapper_diagnostics (
+    id           TEXT PRIMARY KEY,
+    map_id       TEXT NOT NULL,
+    student_id   TEXT NOT NULL,
+    session_id   TEXT NOT NULL,
+    status       TEXT NOT NULL,
+    report_json  TEXT NOT NULL DEFAULT '',
+    created_at   BIGINT NOT NULL,
+    completed_at BIGINT,
+    FOREIGN KEY (map_id) REFERENCES course_maps(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_course_mapper_diagnostics_map
+    ON course_mapper_diagnostics(map_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_course_mapper_diagnostics_session
+    ON course_mapper_diagnostics(map_id, session_id);
+
+-- OAuth credentials are ciphertext only. The key material lives in a KMS or
+-- secret manager, never in this table, so a database backup cannot decrypt a
+-- token by itself.
+CREATE TABLE IF NOT EXISTS integration_credentials (
+    id                  TEXT PRIMARY KEY,
+    student_id          TEXT NOT NULL,
+    provider            TEXT NOT NULL,
+    external_account_id TEXT NOT NULL,
+    key_version         INTEGER NOT NULL,
+    nonce               BYTEA NOT NULL,
+    ciphertext          BYTEA NOT NULL,
+    scopes              TEXT NOT NULL DEFAULT '[]',
+    expires_at          BIGINT NOT NULL DEFAULT 0,
+    created_at          BIGINT NOT NULL,
+    updated_at          BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    UNIQUE(student_id, provider, external_account_id)
+);
+CREATE INDEX IF NOT EXISTS idx_integration_credentials_student
+    ON integration_credentials(student_id, provider);
+
+-- One-time OAuth state. The browser carries the raw state; this table stores
+-- only its SHA-256 hash, so a database leak does not reveal a usable state.
+-- The PKCE verifier is server-side and is deleted when the callback consumes
+-- the row.
+CREATE TABLE IF NOT EXISTS integration_oauth_states (
+    state_hash   TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL,
+    provider     TEXT NOT NULL,
+    verifier     TEXT NOT NULL DEFAULT '',
+    redirect_url TEXT NOT NULL,
+    return_to    TEXT NOT NULL DEFAULT '',
+    created_at   BIGINT NOT NULL,
+    expires_at   BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_integration_oauth_states_expiry
+    ON integration_oauth_states(expires_at);
+
+-- Append-only audit trail. The table has no update path in the application.
+-- Metadata is a small JSON object and must never contain a token, code or state.
+CREATE TABLE IF NOT EXISTS audit_events (
+    id          TEXT PRIMARY KEY,
+    student_id  TEXT NOT NULL,
+    action      TEXT NOT NULL,
+    target_type TEXT NOT NULL DEFAULT '',
+    target_id   TEXT NOT NULL DEFAULT '',
+    outcome     TEXT NOT NULL,
+    metadata    TEXT NOT NULL DEFAULT '{}',
+    created_at  BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_audit_events_student
+    ON audit_events(student_id, created_at DESC);
+
+-- Durable background work. A worker holds one row under a lease; a failed
+-- attempt returns it to the queue with a backoff, and the last attempt moves it
+-- to the dead letter state instead of spinning forever.
+CREATE TABLE IF NOT EXISTS background_jobs (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    kind            TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    payload         BYTEA NOT NULL,
+    status          TEXT NOT NULL,
+    attempts        INTEGER NOT NULL DEFAULT 0,
+    max_attempts    INTEGER NOT NULL DEFAULT 5,
+    run_after       BIGINT NOT NULL,
+    lease_until     BIGINT NOT NULL DEFAULT 0,
+    worker          TEXT NOT NULL DEFAULT '',
+    last_error      TEXT NOT NULL DEFAULT '',
+    created_at      BIGINT NOT NULL,
+    updated_at      BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_background_jobs_ready
+    ON background_jobs(status, run_after, created_at);
+CREATE INDEX IF NOT EXISTS idx_background_jobs_student
+    ON background_jobs(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_background_jobs_idempotency
+    ON background_jobs(student_id, kind, idempotency_key) WHERE idempotency_key <> '';
+
+-- Approved writes. See the SQLite schema for the rule: a proposal is inert
+-- until the learner approves it, and only a registered executor can then act.
+CREATE TABLE IF NOT EXISTS integration_approvals (
+    id           TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL,
+    kind         TEXT NOT NULL,
+    target_type  TEXT NOT NULL,
+    target_id    TEXT NOT NULL,
+    summary      TEXT NOT NULL,
+    changes_json TEXT NOT NULL DEFAULT '[]',
+    payload      BYTEA NOT NULL,
+    status       TEXT NOT NULL,
+    proposed_by  TEXT NOT NULL,
+    created_at   BIGINT NOT NULL,
+    expires_at   BIGINT NOT NULL,
+    decided_at   BIGINT NOT NULL DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_integration_approvals_student
+    ON integration_approvals(student_id, status, created_at DESC);
+
+-- Imported documents. The bytes live behind the blobs boundary, never in this
+-- table; the row carries the source identity, digest and extraction version so
+-- a re-import of the same bytes is idempotent and can never overwrite a
+-- learner's corrections in a later extraction.
+CREATE TABLE IF NOT EXISTS integration_documents (
+    id                 TEXT PRIMARY KEY,
+    student_id         TEXT NOT NULL,
+    provider           TEXT NOT NULL,
+    external_id        TEXT NOT NULL,
+    name               TEXT NOT NULL,
+    content_type       TEXT NOT NULL,
+    size_bytes         BIGINT NOT NULL,
+    sha256             TEXT NOT NULL,
+    state              TEXT NOT NULL,
+    source_modified_at BIGINT NOT NULL DEFAULT 0,
+    extraction_version TEXT NOT NULL DEFAULT '',
+    revision           INTEGER NOT NULL DEFAULT 1,
+    previous_id        TEXT NOT NULL DEFAULT '',
+    superseded_by      TEXT NOT NULL DEFAULT '',
+    created_at         BIGINT NOT NULL,
+    updated_at         BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    UNIQUE(student_id, provider, external_id, sha256)
+);
+CREATE INDEX IF NOT EXISTS idx_integration_documents_student
+    ON integration_documents(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_integration_documents_revision
+    ON integration_documents(student_id, provider, external_id, revision);
+
+-- Extraction versions. A row is written once and never updated, so a learner
+-- correction or a confirmed Course Map edge can cite the version it was made
+-- against. Re-extracting adds the next version; it never edits an earlier one.
+CREATE TABLE IF NOT EXISTS integration_extractions (
+    id           TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL,
+    document_id  TEXT NOT NULL,
+    version      INTEGER NOT NULL,
+    algorithm    TEXT NOT NULL,
+    content_type TEXT NOT NULL,
+    page_count   INTEGER NOT NULL DEFAULT 0,
+    sha256       TEXT NOT NULL,
+    created_at   BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (document_id) REFERENCES integration_documents(id) ON DELETE CASCADE,
+    UNIQUE(document_id, version)
+);
+CREATE INDEX IF NOT EXISTS idx_integration_extractions_document
+    ON integration_extractions(student_id, document_id, version DESC);
+
+-- One citable page. student_id is repeated here so a page read is owner-scoped
+-- by its own predicate rather than by trusting a join. page_number is the PDF
+-- page and is 0 when the format does not paginate; ordinal is always 1-based and
+-- orders the pages within a version.
+CREATE TABLE IF NOT EXISTS integration_extraction_pages (
+    extraction_id TEXT NOT NULL,
+    student_id    TEXT NOT NULL,
+    ordinal       INTEGER NOT NULL,
+    page_number   INTEGER NOT NULL DEFAULT 0,
+    heading       TEXT NOT NULL DEFAULT '',
+    text          TEXT NOT NULL,
+    sha256        TEXT NOT NULL,
+    PRIMARY KEY (extraction_id, ordinal),
+    FOREIGN KEY (extraction_id) REFERENCES integration_extractions(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_integration_extraction_pages_student
+    ON integration_extraction_pages(student_id, extraction_id, ordinal);
 
 -- Targeted remedial queue: 2-miss halt remedial prerequisites survive Fly.io restarts.
 CREATE TABLE IF NOT EXISTS student_remedial_queue (
@@ -818,6 +1223,9 @@ func rebindDollars(query string) string {
 
 func pgAuthMigrate(db *sql.DB) error {
 	migrations := []string{
+		"ALTER TABLE integration_documents ADD COLUMN IF NOT EXISTS revision INTEGER NOT NULL DEFAULT 1",
+		"ALTER TABLE integration_documents ADD COLUMN IF NOT EXISTS previous_id TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE integration_documents ADD COLUMN IF NOT EXISTS superseded_by TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS username TEXT",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS password_hash TEXT",
 		// REAL is four bytes in Postgres and eight in SQLite, so 1.4 came back as
@@ -903,6 +1311,19 @@ func pgAuthMigrate(db *sql.DB) error {
 		"ALTER TABLE timed_quiz_items ADD COLUMN IF NOT EXISTS xp_reason_code TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE timed_quiz_items ADD COLUMN IF NOT EXISTS xp_source TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE effort_signals ADD COLUMN IF NOT EXISTS review_run_id TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE reasoning_attempts ADD COLUMN IF NOT EXISTS attempt_key TEXT NOT NULL DEFAULT ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_reasoning_attempts_key ON reasoning_attempts(student_id, attempt_key) WHERE attempt_key != ''",
+		"ALTER TABLE course_topics ADD COLUMN IF NOT EXISTS parent TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE course_topics ADD COLUMN IF NOT EXISTS level INTEGER NOT NULL DEFAULT 0",
+		"ALTER TABLE entitlements ADD COLUMN IF NOT EXISTS grace_until BIGINT NOT NULL DEFAULT 0",
+		"ALTER TABLE course_plans ADD COLUMN IF NOT EXISTS idempotency_key TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE course_plans ADD COLUMN IF NOT EXISTS diagnostic_session_id TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE course_plan_items ADD COLUMN IF NOT EXISTS part INTEGER NOT NULL DEFAULT 1",
+		"ALTER TABLE course_plan_items ADD COLUMN IF NOT EXISTS parts INTEGER NOT NULL DEFAULT 1",
+		"ALTER TABLE course_plan_items ADD COLUMN IF NOT EXISTS unscheduled_reason TEXT NOT NULL DEFAULT ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_plans_key ON course_plans(student_id, map_id, idempotency_key) WHERE idempotency_key != ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_plans_revision_new ON course_plans(map_id, revision) WHERE idempotency_key != ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_mapper_diagnostics_session ON course_mapper_diagnostics(map_id, session_id)",
 		`CREATE TABLE IF NOT EXISTS avatar_images (
 			student_id TEXT PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
 			content_type TEXT NOT NULL,
@@ -2299,6 +2720,11 @@ func (s *PostgresStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM friend_blocks WHERE blocker_id = $1 OR blocked_id = $1", []interface{}{studentID}},
 		{"DELETE FROM product_events WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM entitlements WHERE student_id = $1", []interface{}{studentID}},
+		// Contributor status is evidence, not learner progress. Keep the record for
+		// audit, detach it from the deleted account and revoke it so a future GitHub
+		// login cannot inherit it automatically.
+		{"INSERT INTO contributor_audit (contributor_id, action, actor, reason, detail, created_at) SELECT id, 'revoke', 'account_deletion', 'Mathua account deleted', '', $1 FROM contributors WHERE student_id = $2", []interface{}{time.Now().UTC().UnixNano(), studentID}},
+		{"UPDATE contributors SET student_id = '', status = 'revoked', revoked_at = $1, revoked_by = 'account_deletion', revocation_reason = 'Mathua account deleted', updated_at = $1 WHERE student_id = $2", []interface{}{time.Now().UTC().UnixNano(), studentID}},
 		{"DELETE FROM students WHERE id = $1", []interface{}{studentID}},
 	}
 	for _, st := range stmts {
