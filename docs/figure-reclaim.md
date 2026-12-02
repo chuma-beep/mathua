@@ -8,11 +8,11 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-131 paragraphs across 38 lessons read as a caption whose image was dropped: 49 `certain`, 31 `strong`
+125 paragraphs across 38 lessons read as a caption whose image was dropped: 43 `certain`, 31 `strong`
 and 51 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
-drops the image, so that it needed no judgement, holds 49 rows again, every one of them restored by
+drops the image, so that it needed no judgement, held 49 rows again, every one of them restored by
 the Precalculus 2e re-ingest of 2026-10-17, and section 3 records that against the batches that had
 emptied it. The rest is counted by weaker evidence: `strong` describes a picture or
 is duplicated in its lesson, and `likely` is the teaching corpus, where a standalone italic paragraph
@@ -53,7 +53,7 @@ Every caption that opened with an auto-numbered label had landed by 2026-10-16. 
 119 rows over 49 distinct figures when the fetch batches began, and it went 119 to 72 to 41 to 8 to
 5 to 0, one batch at a time, which section 7 records.
 
-It holds 49 rows again, and they returned in one movement rather than one batch. Re-ingesting
+It held 49 rows again, and they returned in one movement rather than one batch; six have since landed. Re-ingesting
 `trig.period` and `trig.radians` from OpenStax Precalculus 2e restored the two sections' figure
 captions along with their text: 25 in §6.1 Graphs of the Sine and Cosine Functions and 24 in §5.1
 Angles. They are all 49 of section 1's `certain` rows; the 31 `strong` and 71 `likely` rows beside
@@ -74,7 +74,7 @@ forty-nine, and forty-seven of them are redraws.
 
 | Disposition | Figures | Action |
 | --- | --- | --- |
-| schematic, redraw | 47 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
+| schematic, redraw | 41 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
 | illustration, fetch | 1 | Fetch the OpenStax original into `web/next-app/public/diagrams/<book>/` and put it on the dialect's greys. The license is CC BY-NC-SA 4.0 and the credit line is already in the lesson header. |
 | unidentified | 0 | Empty since 2026-10-16: every bare caption was classified by opening its upstream section and looking at the image, and each of the seventeen is a `schematic, redraw` or an `illustration, fetch` now. |
 | photo, third-party credit | 1 | Fetch under the credit line the caption already carries, which names a photographer or agency (`credit: modification of work by Steve Jurvetson, Wikimedia Commons` and similar); a photograph cannot be redrawn as a line figure, so a replacement was never the alternative. The five rows it held were fetched by 2026-10-16, and section 6 records the open question that keeps the new row unlanded. |
@@ -224,7 +224,7 @@ restored their figure captions as well, which is the 49 `certain` rows section 3
 
 ## 6. The figures
 
-**The table holds forty-nine rows, and they are the ones the 2026-10-17 re-ingest restored.** It has
+**The table holds forty-three rows, and they are the ones the 2026-10-17 re-ingest restored. Six of the forty-nine, Figures 10 to 15 of §5.1, landed on 2026-12-02 and are recorded in section 7.** It has
 one row per figure with a disposition, the `schematic, redraw`, `illustration, fetch`,
 `unidentified` and `photo, third-party credit` captions section 4 defines and every row that stood
 in it before had landed, so each of those now lives in section 7's record of its batch instead.
@@ -283,12 +283,6 @@ which is the form to give a reader who wants the upstream image.
 | Figure 7 | Quadrantal angles are angles in standard position whose terminal… | Precalculus 2e | §5.1 | 1 | schematic, redraw |
 | Figure 8 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
 | Figure 9 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 10 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 11 | The angle t sweeps out a measure of one radian. Note that the… | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 12 | (a) In an angle of 1 radian, the arc length s equals the radius… | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 13 | A 45° angle contains one-eighth of the circumference of a circle… | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 14 | Commonly encountered angles measured in degrees | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 15 | Commonly encountered angles measured in radians | Precalculus 2e | §5.1 | 1 | schematic, redraw |
 | Figure 16 | An angle of 140° and an angle of –220° are coterminal angles. | Precalculus 2e | §5.1 | 1 | schematic, redraw |
 | Figure 17 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
 | Figure 18 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
@@ -1427,21 +1421,21 @@ reason is a content decision rather than an ingestion accident: the record in se
 sections were replaced rather than repaired, and section 3 says why their captions are work and not a
 judgement. The row count also rises because the two lessons are longer than the mangled pair, so
 `docs/lesson-media.md`'s per-lesson line numbers and its lesson count move with it. Section 6 assigns
-each of the forty-nine its disposition: forty-seven are `schematic, redraw`, the water wheel is
+each of the forty-nine its disposition at the time: forty-seven are `schematic, redraw`, the water wheel is
 `illustration, fetch`, and the chapter's rainbow photograph is the one `photo, third-party credit`,
 which waits on where a credit line renders rather than on the fetch.
 
 ## 8. Order of work
 
 **Every item below was done as of 2026-10-16 and is owed again since 2026-10-17**, and the list stays
-because it is the order the 49 rows section 3 records will follow, in the same sequence the four
+because it is the order the 43 rows section 6 records will follow, in the same sequence the four
 earlier batches took. It is three tiers now rather than four: the `unidentified` tier used to lead
 here as its own step, and section 4 records that it was emptied on 2026-10-16, so those seventeen
 figures sit inside items 1 and 2 by their new dispositions.
 
 1. **The schematics.** Highest value and no license question: they are redrawn as Mathua's own
-   work, in the dialect the style doc fixes, and they land under `source: local`. This is forty-seven
-   of the forty-nine.
+   work, in the dialect the style doc fixes, and they land under `source: local`. This is forty-one
+   of the forty-three.
 2. **The illustrations.** Fetch, put on the dialect's greys (section 2) and credit. This is the §5.1
    water wheel.
 3. **The photos.** Decide per figure between a licensed fetch and a replacement, because a

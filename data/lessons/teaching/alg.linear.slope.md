@@ -50,7 +50,7 @@ where $y$ is a dollar amount. Notice that the slope, $20\,\frac{\text{dollars}}{
 
 We can also examine Yara's savings using a table.
 
-| Weeks after starting, x | Savings, y ($) |
+| Weeks after starting, x | Savings, y (dollars) |
 |---|---|
 | 0 | 50 |
 | 1 | 70 |

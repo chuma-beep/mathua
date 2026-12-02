@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440" role="img" aria-labelledby="title desc">
+  <title id="title">Common angles in degrees</title>
+  <desc id="desc">A circle labelled with the commonly encountered angles in degrees: 0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315 and 330.</desc>
+<circle cx="220" cy="220" r="160" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M30 220 L410 220" stroke="#BABABA" stroke-width="1"/>
+  <path d="M220 30 L220 410" stroke="#BABABA" stroke-width="1"/>
+  <path d="M380.0 220.0 L388.0 220.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="406.0" y="224.0" fill="#636363" font-size="11" text-anchor="middle">0°</text>
+  <path d="M358.6 140.0 L365.5 136.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="381.1" y="131.0" fill="#636363" font-size="11" text-anchor="middle">30°</text>
+  <path d="M333.1 106.9 L338.8 101.2" stroke="#BABABA" stroke-width="1"/>
+  <text x="351.5" y="92.5" fill="#636363" font-size="11" text-anchor="middle">45°</text>
+  <path d="M300.0 81.4 L304.0 74.5" stroke="#BABABA" stroke-width="1"/>
+  <text x="313.0" y="62.9" fill="#636363" font-size="11" text-anchor="middle">60°</text>
+  <path d="M220.0 60.0 L220.0 52.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="220.0" y="38.0" fill="#636363" font-size="11" text-anchor="middle">90°</text>
+  <path d="M140.0 81.4 L136.0 74.5" stroke="#BABABA" stroke-width="1"/>
+  <text x="127.0" y="62.9" fill="#636363" font-size="11" text-anchor="middle">120°</text>
+  <path d="M106.9 106.9 L101.2 101.2" stroke="#BABABA" stroke-width="1"/>
+  <text x="88.5" y="92.5" fill="#636363" font-size="11" text-anchor="middle">135°</text>
+  <path d="M81.4 140.0 L74.5 136.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="58.9" y="131.0" fill="#636363" font-size="11" text-anchor="middle">150°</text>
+  <path d="M60.0 220.0 L52.0 220.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="34.0" y="224.0" fill="#636363" font-size="11" text-anchor="middle">180°</text>
+  <path d="M81.4 300.0 L74.5 304.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="58.9" y="317.0" fill="#636363" font-size="11" text-anchor="middle">210°</text>
+  <path d="M106.9 333.1 L101.2 338.8" stroke="#BABABA" stroke-width="1"/>
+  <text x="88.5" y="355.5" fill="#636363" font-size="11" text-anchor="middle">225°</text>
+  <path d="M140.0 358.6 L136.0 365.5" stroke="#BABABA" stroke-width="1"/>
+  <text x="127.0" y="385.1" fill="#636363" font-size="11" text-anchor="middle">240°</text>
+  <path d="M220.0 380.0 L220.0 388.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="220.0" y="410.0" fill="#636363" font-size="11" text-anchor="middle">270°</text>
+  <path d="M300.0 358.6 L304.0 365.5" stroke="#BABABA" stroke-width="1"/>
+  <text x="313.0" y="385.1" fill="#636363" font-size="11" text-anchor="middle">300°</text>
+  <path d="M333.1 333.1 L338.8 338.8" stroke="#BABABA" stroke-width="1"/>
+  <text x="351.5" y="355.5" fill="#636363" font-size="11" text-anchor="middle">315°</text>
+  <path d="M358.6 300.0 L365.5 304.0" stroke="#BABABA" stroke-width="1"/>
+  <text x="381.1" y="317.0" fill="#636363" font-size="11" text-anchor="middle">330°</text></svg>

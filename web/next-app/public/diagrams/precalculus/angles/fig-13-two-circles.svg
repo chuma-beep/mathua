@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="285" viewBox="0 0 560 285" role="img" aria-labelledby="title desc">
+  <title id="title">A 45 degree angle on two circles</title>
+  <desc id="desc">Two circles of different radii, each with a 45 degree central angle. The smaller arc is pi over 2 and the larger is 3 pi over 4, and both angles measure pi over 4 radians.</desc>
+<circle cx="160" cy="150" r="60" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M160 150 L220.0 150.0" stroke="#333333" stroke-width="1.5"/>
+  <path d="M160 150 L202.4 107.6" stroke="#333333" stroke-width="1.5"/>
+  <path d="M160 150 L220.0 150.0 A60 60 0 0 0 202.4 107.6 Z" fill="#E6E6E6" fill-opacity="0.7" stroke="none"/>
+  <path d="M220.0 150.0 A60 60 0 0 0 202.4 107.6" stroke="#333333" stroke-width="2.5" fill="none"/>
+  <text x="234" y="150" fill="#636363" font-size="12" text-anchor="start">r = 2</text>
+  <text x="172" y="118" fill="#636363" font-size="12" text-anchor="start">45°</text>
+  <text x="160" y="268" fill="#636363" font-size="12" text-anchor="middle">arc = π/2</text>
+  <circle cx="400" cy="150" r="90" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M400 150 L490.0 150.0" stroke="#333333" stroke-width="1.5"/>
+  <path d="M400 150 L463.6 86.4" stroke="#333333" stroke-width="1.5"/>
+  <path d="M400 150 L490.0 150.0 A90 90 0 0 0 463.6 86.4 Z" fill="#E6E6E6" fill-opacity="0.7" stroke="none"/>
+  <path d="M490.0 150.0 A90 90 0 0 0 463.6 86.4" stroke="#333333" stroke-width="2.5" fill="none"/>
+  <text x="504" y="150" fill="#636363" font-size="12" text-anchor="start">r = 3</text>
+  <text x="412" y="118" fill="#636363" font-size="12" text-anchor="start">45°</text>
+  <text x="400" y="268" fill="#636363" font-size="12" text-anchor="middle">arc = 3π/4</text></svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="265" viewBox="0 0 770 265" role="img" aria-labelledby="title desc">
+  <title id="title">Arc length in radians</title>
+  <desc id="desc">Three circles. In the first the arc length s equals the radius r, in the second s equals 2r, and in the third a full revolution is about 6.28 radii.</desc>
+<circle cx="130" cy="130" r="80" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M130 130 L210 130" stroke="#333333" stroke-width="1.5"/>
+  <path d="M210.0 130.0 A80 80 0 0 0 173.2 62.7" stroke="#333333" stroke-width="2.5" fill="none"/>
+  <text x="176" y="86" fill="#636363" font-size="12" text-anchor="middle">s</text>
+  <text x="130" y="248" fill="#636363" font-size="12" text-anchor="middle">(a) s = r</text>
+  <circle cx="380" cy="130" r="80" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M380 130 L460 130" stroke="#333333" stroke-width="1.5"/>
+  <path d="M460.0 130.0 A80 80 0 0 0 346.7 57.3" stroke="#333333" stroke-width="2.5" fill="none"/>
+  <text x="426" y="86" fill="#636363" font-size="12" text-anchor="middle">s</text>
+  <text x="380" y="248" fill="#636363" font-size="12" text-anchor="middle">(b) s = 2r</text>
+  <circle cx="630" cy="130" r="80" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <path d="M630 130 L710 130" stroke="#333333" stroke-width="1.5"/>
+  <path d="M710.0 130.0 A80 80 0 1 0 710.0 130.1" stroke="#333333" stroke-width="2.5" fill="none"/>
+  <text x="630" y="95" fill="#636363" font-size="12" text-anchor="middle">full revolution</text>
+  <text x="630" y="248" fill="#636363" font-size="12" text-anchor="middle">(c) 2π ≈ 6.28</text></svg>

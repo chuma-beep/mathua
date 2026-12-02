@@ -116,7 +116,7 @@ Dividing a circle into 360 parts is an arbitrary choice, although it creates the
 
 The circumference of a circle is $C = 2\pi r.$ If we divide both sides of this equation by $r,$ we create the ratio of the circumference to the radius, which is always $2\pi$ regardless of the length of the radius. So the circumference of any circle is $2\pi \approx 6.28$ times the length of the radius. That means that if we took a string as long as the radius and used it to measure consecutive lengths around the circumference, there would be room for six full string-lengths and a little more than a quarter of a seventh, as shown in Figure 10.
 
-*Figure 10*
+![Six radius lengths laid end to end around a circle, with a short remainder: the circumference is a little more than six radii.](/diagrams/precalculus/angles/fig-10-radians-around-circle.svg)
 
 This brings us to our new angle measure. One radian is the measure of a central angle of a circle that intercepts an arc equal in length to the radius of that circle. A central angle is an angle formed at the center of a circle by two radii. Because the total circumference equals $2\pi$ times the radius, a full circular rotation is $2\pi$ radians. So
 
@@ -133,7 +133,7 @@ $$
 
 See Figure 11. Note that when an angle is described without a specific unit, it refers to radian measure. For example, an angle measure of 3 indicates 3 radians. In fact, radian measure is dimensionless, since it is the quotient of a length (circumference) divided by a length (radius) and the length units cancel out.
 
-*Figure 11 The angle $t$ sweeps out a measure of one radian. Note that the length of the intercepted arc is the same as the length of the radius of the circle.*
+![A circle with a central angle t. The intercepted arc is highlighted, and its length equals the radius r.](/diagrams/precalculus/angles/fig-11-one-radian.svg)
 
 #### Relating Arc Lengths to Radius
 
@@ -150,11 +150,11 @@ $$
 
 If $s = r,$ then $\theta = \frac{r}{r} = \text{~1~radian}\text{.}$
 
-*Figure 12 (a) In an angle of 1 radian, the arc length $s$ equals the radius $r.$ (b) An angle of 2 radians has an arc length $s = 2r.$ (c) A full revolution is $2\pi$ or about 6.28 radians.*
+![Three circles. In the first the arc length s equals the radius r, in the second s equals 2r, and in the third a full revolution is about 6.28 radii.](/diagrams/precalculus/angles/fig-12-arc-lengths.svg)
 
 To elaborate on this idea, consider two circles, one with radius 2 and the other with radius 3. Recall the circumference of a circle is $C = 2\pi r,$ where $r$ is the radius. The smaller circle then has circumference $2\pi(2) = 4\pi$ and the larger has circumference $2\pi(3) = 6\pi.$ Now we draw a 45° angle on the two circles, as in Figure 13.
 
-*Figure 13 A 45° angle contains one-eighth of the circumference of a circle, regardless of the radius.*
+![Two circles of different radii, each with a 45 degree central angle. The smaller arc is pi over 2 and the larger is 3 pi over 4.](/diagrams/precalculus/angles/fig-13-two-circles.svg)
 
 Notice what happens if we find the ratio of the arc length divided by the radius of the circle.
 
@@ -197,11 +197,11 @@ $$
 
 In addition to knowing the measurements in degrees and radians of a quarter revolution, a half revolution, and a full revolution, there are other frequently encountered angles in one revolution of a circle with which we should be familiar. It is common to encounter multiples of 30, 45, 60, and 90 degrees. These values are shown in Figure 14. Memorizing these angles will be very useful as we study the properties associated with angles.
 
-*Figure 14 Commonly encountered angles measured in degrees*
+![A circle labelled with the commonly encountered angles in degrees, from 0 through 90 to 330.](/diagrams/precalculus/angles/fig-14-degrees.svg)
 
 Now, we can list the corresponding radian values for the common measures of a circle corresponding to those listed in Figure 14, which are shown in Figure 15. Be sure you can verify each of these measures.
 
-*Figure 15 Commonly encountered angles measured in radians*
+![The same circle labelled with the equivalent angles in radians, from 0 through pi over 2 to eleven pi over 6.](/diagrams/precalculus/angles/fig-15-radians.svg)
 
 ### Example 2
 

@@ -485,14 +485,14 @@
     },
     {
       "lesson": "teaching/geo.triangle.types.md",
-      "line": 34,
+      "line": 36,
       "text": "Solution",
       "confidence": "strong",
       "reason": "duplicated 2x in this lesson"
     },
     {
       "lesson": "teaching/geo.triangle.types.md",
-      "line": 46,
+      "line": 48,
       "text": "Solution",
       "confidence": "strong",
       "reason": "duplicated 2x in this lesson"
@@ -814,48 +814,6 @@
     },
     {
       "lesson": "teaching/trig.radians.md",
-      "line": 119,
-      "text": "Figure 10",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 136,
-      "text": "Figure 11 The angle $t$ sweeps out a measure of one radian. Note that the length of the intercepted arc is the same as the length of the radius of the circle.",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 153,
-      "text": "Figure 12 (a) In an angle of 1 radian, the arc length $s$ equals the radius $r.$ (b) An angle of 2 radians has an arc length $s = 2r.$ (c) A full revolution is $2\\pi$ or about 6.28 radians.",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 157,
-      "text": "Figure 13 A 45\u00b0 angle contains one-eighth of the circumference of a circle, regardless of the radius.",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 200,
-      "text": "Figure 14 Commonly encountered angles measured in degrees",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 204,
-      "text": "Figure 15 Commonly encountered angles measured in radians",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
       "line": 353,
       "text": "Figure 16 An angle of 140\u00b0 and an angle of \u2013220\u00b0 are coterminal angles.",
       "confidence": "certain",
@@ -1125,8 +1083,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 399,
-    "shipped": 727,
+    "referenced": 406,
+    "shipped": 734,
     "unreferenced_content": 308,
     "candidates": [
       {
@@ -6188,18 +6146,6 @@
         ]
       },
       {
-        "lesson": "teaching/geo.triangle.types.md",
-        "figures_referenced": false,
-        "exact_stem_match": [],
-        "topic_word_match": [
-          "/diagrams/algebrica/right-triangle-trigonometry-1.svg",
-          "/diagrams/algebrica/right-triangle-trigonometry-2.svg",
-          "/diagrams/algebrica/right-triangle-trigonometry-3.svg",
-          "/diagrams/algebrica/right-triangle-trigonometry-4.svg",
-          "/diagrams/algebrica/right-triangle-trigonometry-5.svg"
-        ]
-      },
-      {
         "lesson": "teaching/linalg.quadratic.definite.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -8237,6 +8183,18 @@
           "/diagrams/arithmetic/mult-triple.svg",
           "/diagrams/arithmetic/mult-word.svg",
           "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "teaching/geo.triangle.types.md",
+        "figures_referenced": true,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/right-triangle-trigonometry-1.svg",
+          "/diagrams/algebrica/right-triangle-trigonometry-2.svg",
+          "/diagrams/algebrica/right-triangle-trigonometry-3.svg",
+          "/diagrams/algebrica/right-triangle-trigonometry-4.svg",
+          "/diagrams/algebrica/right-triangle-trigonometry-5.svg"
         ]
       }
     ],
