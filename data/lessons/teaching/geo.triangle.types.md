@@ -23,6 +23,8 @@ Tick marks on a drawing indicate which sides are equal.
 
 A triangle can never contain two right angles or two obtuse angles, because the three angles always total $180^\circ$. Every triangle gets exactly one name from each table, so "isosceles right triangle" describes both a side property and an angle property.
 
+![Six triangles in two rows. The top row shows an acute triangle, a right triangle with its right angle marked, and an obtuse triangle. The bottom row shows an equilateral triangle, an isosceles triangle and a scalene triangle.](/diagrams/geometry/triangle-types.svg)
+
 In a right triangle, the side opposite the right angle, the longest side, is called the **hypotenuse**, and the other two sides are the **legs**.
 
 ## Example
