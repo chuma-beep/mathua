@@ -2,7 +2,7 @@
 
 The absolute value of a number is its distance from zero on the number line, so it is never negative. Distance ignores direction, which is why \(|-5| = |5| = 5\).
 
-![Absolute value as distance from zero](svg/number-line-absolute-value.svg)
+![Absolute value as distance from zero](/diagrams/algebrica/number-line-absolute-value.svg)
 
 ## Definition
 

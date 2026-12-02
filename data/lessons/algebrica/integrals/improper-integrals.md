@@ -47,7 +47,7 @@ is defined as the limit:
 
 provided that this limit exists and is finite. In other words, we integrate up to a finite upper bound \(b\) and then let \(b\) grow without bound.
 
-![Img. 1](svg/improper-integrals-1.svg)
+![Img. 1](/diagrams/algebrica/improper-integrals-1.svg)
 
 
 + If the limit exists and is finite, the integral is said to converge: the area under the curve accumulates to a well-defined value despite the unbounded domain.
@@ -242,7 +242,7 @@ The most immediate tool is the direct comparison test. Suppose \(0 \le f(x) \le 
 + If \(\int_a^{+\infty} g(x)\\,dx\) converges, so does \(\int_a^{+\infty} f(x)\\,dx\).
 + If \(\int_a^{+\infty} f(x)\\,dx\) diverges, so does \(\int_a^{+\infty} g(x)\\,dx\).
 
-![Img. 2](svg/improper-integrals-2.svg)
+![Img. 2](/diagrams/algebrica/improper-integrals-2.svg)
 
 > The reasoning is simple: if a larger function accumulates only a finite area, a smaller one certainly cannot do worse; conversely, if a smaller function already forces the area to grow without bound, a larger one has no hope of staying finite.
 

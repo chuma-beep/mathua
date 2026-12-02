@@ -1,6 +1,6 @@
 # Hyperbolic Tangent and Cotangent
 
-![Hyperbolic functions graph](svg/hyperbolic-functions.svg)
+![Hyperbolic functions graph](/diagrams/algebrica/hyperbolic-functions.svg)
 
 ## Introduction
 

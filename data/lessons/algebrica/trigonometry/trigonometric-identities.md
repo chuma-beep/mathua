@@ -1,6 +1,6 @@
 # Trigonometric Identities
 
-![Unit circle with labeled angles](svg/unit-circle-labeled.svg)
+![Unit circle with labeled angles](/diagrams/algebrica/unit-circle-labeled.svg)
 
 ## Introduction
 

@@ -1,6 +1,6 @@
 ## Binomial Theorem
 
-![Pascal's triangle](svg/pascals-triangle.svg)
+![Pascal's triangle](/diagrams/algebrica/pascals-triangle.svg)
 
 ## Statement
 

@@ -1,6 +1,6 @@
 # Complex Numbers in Exponential Form
 
-![Complex plane representation](svg/complex-plane.svg)
+![Complex plane representation](/diagrams/algebrica/complex-plane.svg)
 
 ## Introduction
 

@@ -1,6 +1,6 @@
 # Arctangent and Arccotangent
 
-![Inverse trig function graphs](svg/inverse-trig-graphs.svg)
+![Inverse trig function graphs](/diagrams/algebrica/inverse-trig-graphs.svg)
 
 ## Arctangent definition
 

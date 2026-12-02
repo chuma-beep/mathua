@@ -30,7 +30,12 @@ function scrollToHeading(id: string) {
   if (!target) return
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const top = target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
-  window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
+  // Long jumps land instantly. A smooth scroll across thousands of pixels keeps a fixed pixel
+  // destination while lazy diagrams above it finish laying out, so the heading drifts away from
+  // the viewport and the highlight settles on a neighbour. Scroll anchoring corrects an instant
+  // jump, not an animated one.
+  const behavior = reduced || Math.abs(top - window.scrollY) > window.innerHeight * 2 ? 'auto' : 'smooth'
+  window.scrollTo({ top, behavior })
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
   target.focus({ preventScroll: true })
   window.history.replaceState(null, '', `#${id}`)

@@ -1,7 +1,7 @@
 
 # Intervals
 
-![Number line with interval notation](svg/number-line-intervals.svg)
+![Number line with interval notation](/diagrams/algebrica/number-line-intervals.svg)
 
 ## Definition
 

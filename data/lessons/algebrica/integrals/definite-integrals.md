@@ -9,7 +9,7 @@ Consider a function \( f(x) \) defined on a closed interval \( [a, b] \). The de
 
 When \( f(x) \) is continuous on \( [a, b] \), this region is called a curvilinear trapezoid: a planar figure bounded above by the graph of \( f(x) \), below by the x-axis, and laterally by the vertical lines \( x = a \) and \( x = b \).
 
-![Img. 1](svg/definite-integrals-1.svg)
+![Img. 1](/diagrams/algebrica/definite-integrals-1.svg)
 
 Its area cannot be determined by the standard formulas of elementary geometry, since one of its sides is a curve rather than a straight segment.
 
@@ -21,7 +21,7 @@ The area of the curvilinear trapezoid can be approximated by dividing the interv
 
 Over each subinterval, the region is approximated by a rectangle, and the sum of the areas of these rectangles provides an estimate of the total area.
 
-![Img. 2](svg/definite-integrals-2.svg)
+![Img. 2](/diagrams/algebrica/definite-integrals-2.svg)
 
 Denoting by \( m_i \) and \( M_i \) respectively the minimum and maximum values of \( f(x) \) on the \( i \)-th subinterval, the lower and upper sums are defined as:
 
@@ -29,7 +29,7 @@ Denoting by \( m_i \) and \( M_i \) respectively the minimum and maximum values 
 
 The lower sum \( s_n^{-} \) approximates the area from below, the upper sum \( s_n^{+} \) from above.
 
-![Img. 3](svg/definite-integrals-3.svg)
+![Img. 3](/diagrams/algebrica/definite-integrals-3.svg)
 
 As the width \( \Delta x \) tends to zero, both sums converge to the same limit. A bounded function \( f(x) \) on \( [a, b] \) is said to be integrable if:
 
@@ -169,7 +169,7 @@ The area of the region bounded by the graph of \( f(x) = x + \sin x \) and the x
 
 The interpretation of the definite integral as an area holds when \( f(x) \geq 0 \) throughout \( [a, b] \). When \( f(x) \) changes sign within the interval, the integral assigns a negative value to the portions of the region lying below the x-axis, so the result is an oriented area rather than a geometric one.
 
-![Img. 4](svg/definite-integrals-4.svg)
+![Img. 4](/diagrams/algebrica/definite-integrals-4.svg)
 
 The interval \( [a, b] \) must be divided into subintervals over which \( f(x) \) maintains constant sign. If \( f(x) > 0 \) on \( [a, c] \) and \( f(x) < 0 \) on \( [c, b] \), the integral over each subinterval is computed separately and the results combined algebraically:
 
@@ -179,13 +179,13 @@ For an even function, symmetry about the y-axis implies that the contributions f
 
 \[\int_{-a}^{a} f(x) \\, dx = 2\int_{0}^{a} f(x) \\, dx\]
 
-![Img. 5](svg/definite-integrals-5.svg)
+![Img. 5](/diagrams/algebrica/definite-integrals-5.svg)
 
 For an odd function, symmetry about the origin implies that the contributions from \( [-a, 0] \) and \( [0, a] \) are equal in magnitude but opposite in sign, so:
 
 \[\int_{-a}^{a} f(x) \\, dx = 0\]
 
-![Img. 6](svg/definite-integrals-6.svg)
+![Img. 6](/diagrams/algebrica/definite-integrals-6.svg)
 
 In both cases, the geometric area enclosed between the graph of \( f(x) \) and the x-axis over \( [-a, a] \) is obtained by integrating the absolute value of the function. For an even function this coincides with the oriented integral:
 

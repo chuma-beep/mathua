@@ -92,7 +92,7 @@ Due to the structure of the set \( \mathbb{C} \) as a Cartesian product, complex
 
 can be represented as the point \( (x, y) \) in the plane, which is known as the Gaussian plane (or complex plane).
 
-![Complex plane](svg/complex-plane.svg)
+![Complex plane](/diagrams/algebrica/complex-plane.svg)
 
 A purely imaginary number is represented by the ordered pair \( i = (0,1) \).
 

@@ -69,7 +69,7 @@ F(x) = \int_a^x f(t)\\,dt
 
 as accumulated signed area. The derivative \( F'(x) \) represents the instantaneous rate at which this area grows. If \( f(x) > 0 \), the area increases and if \( f(x) < 0 \), it decreases.
 
-![IMG. 1](svg/fundamental-theorem-of-calculus-1.svg)
+![IMG. 1](/diagrams/algebrica/fundamental-theorem-of-calculus-1.svg)
 
 > As \(x\) moves to the right, the accumulated area evolves continuously, increasing where \(f(t)\) is positive and decreasing where \(f(t)\) is negative, so the local behavior of the curve determines how \(F(x)\) changes.
 

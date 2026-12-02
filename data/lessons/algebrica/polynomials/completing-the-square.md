@@ -1,6 +1,6 @@
 ## Completing the square
 
-![Visual representation of completing the square](svg/completing-square.svg)
+![Visual representation of completing the square](/diagrams/algebrica/completing-square.svg)
 
 ## Introduction
 

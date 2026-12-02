@@ -11,7 +11,7 @@ Two directed segments that have the same length and the same direction are consi
 
 It is standard to denote vectors using boldface letters such as \(\mathbf{v}\), or alternatively with an arrow notation \(\vec{v}\). The zero vector, denoted \(\mathbf{0}\), has zero magnitude and no defined direction; it plays the role of the additive identity in vector arithmetic.
 
-![Vector arrow in plane](svg/vector-arrow.svg)
+![Vector arrow in plane](/diagrams/algebrica/vector-arrow.svg)
 
 ## Components and coordinate representation
 

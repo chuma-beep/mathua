@@ -84,7 +84,10 @@ export default function DocsMarkdown({ body, className = '' }: { body: string; c
             return <a href={target}>{children}</a>
           },
           img: ({ src, alt }) => {
-            const url = typeof src === 'string' ? src : ''
+            const raw = typeof src === 'string' ? src : ''
+            // The efficacy doc points at the repository render path; the site publishes the
+            // same file under /figures. Normalise before the diagram lookup.
+            const url = raw.replace(/^(?:\.\.\/)+figures\/output\//, '/figures/')
             const name = diagramName(url)
             const Diagram = name ? DIAGRAMS[name] : undefined
             if (Diagram) return <Diagram />
@@ -92,7 +95,7 @@ export default function DocsMarkdown({ body, className = '' }: { body: string; c
             // server render, where the theme is not yet known.
             const base = name ? `/diagrams/${name}-${variant}.svg` : url
             // eslint-disable-next-line @next/next/no-img-element
-            return <img src={base} alt={alt || name || 'diagram'} loading="lazy" className="max-w-full h-auto my-6 mx-auto" />
+            return <img src={base} alt={alt || name || 'diagram'} className="max-w-full h-auto my-6 mx-auto" />
           },
           code: ({ children }) => <code className="docs-code">{children}</code>,
           table: ({ children }) => (
@@ -128,12 +131,12 @@ export default function DocsMarkdown({ body, className = '' }: { body: string; c
         .docs-prose blockquote p { margin-bottom: 0.5rem; }
         .docs-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; margin: 1rem 0; }
         .docs-table-wrap:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
-        .docs-prose .docs-table-wrap table { display: table; width: 100%; min-width: max-content; border-collapse: collapse; margin: 0; font-size: 0.875rem; }
+        .docs-prose .docs-table-wrap table { display: table; width: 100%; min-width: 100%; border-collapse: collapse; margin: 0; font-size: 0.875rem; }
         @media (max-width: 640px) {
           .docs-prose th, .docs-prose td { padding: 0.45rem 0.55rem; }
           .docs-prose .docs-table-wrap table { font-size: 0.82rem; }
         }
-        .docs-prose th, .docs-prose td { border: 0.5px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+        .docs-prose th, .docs-prose td { border: 0.5px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
         .docs-prose th { font-weight: 600; background: var(--code-bg); color: var(--text-primary); }
         .docs-prose hr { border: 0; border-top: 0.5px solid var(--border); margin: 2rem 0; }
         .docs-prose img { border: 0.5px solid var(--border); }

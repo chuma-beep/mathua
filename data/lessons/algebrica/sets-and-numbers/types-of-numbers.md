@@ -2,7 +2,7 @@ Number types nest: natural numbers are whole numbers, whole numbers include zero
 
 # Types of Numbers
 
-![Venn diagram of number systems](svg/number-types-venn.svg)
+![Venn diagram of number systems](/diagrams/algebrica/number-types-venn.svg)
 
 ## Introduction
 

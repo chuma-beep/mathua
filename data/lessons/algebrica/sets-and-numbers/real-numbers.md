@@ -2,7 +2,7 @@ The real numbers combine the rationals, which are ratios of integers, with the i
 
 # Real Numbers
 
-![Number line representation of real numbers](svg/number-line-real.svg)
+![Number line representation of real numbers](/diagrams/algebrica/number-line-real.svg)
 
 ## Field and order structure
 

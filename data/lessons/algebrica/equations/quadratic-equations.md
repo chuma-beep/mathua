@@ -1,6 +1,6 @@
 # Quadratic Equations
 
-![Graph of a quadratic equation](svg/quadratic-equations.svg)
+![Graph of a quadratic equation](/diagrams/algebrica/quadratic-equations.svg)
 
 ## Introduction
 
@@ -26,7 +26,7 @@ Setting \(n = 1\) recovers the standard quadratic form \(ax^2 + bx + c = 0.\) Fo
 
 The equation \(y = ax^2 + bx + c\), with \(a \neq 0\), represents a parabola in the plane defined by the variables \(x\) and \(y\).
 
-![Img. 1](quadratic-equations.svg)
+![Img. 1](/diagrams/algebrica/quadratic-equations.svg)
 
 When the coefficient \(a > 0\) the parabola opens upward and the vertex is a minimum of the function. When \(a < 0\) it opens downward and the vertex is a maximum.
 

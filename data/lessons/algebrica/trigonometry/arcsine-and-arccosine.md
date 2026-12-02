@@ -17,7 +17,7 @@ In formal terms, the definition of the arcsine is the following:
 
 The restriction of \(\theta\) to the interval \(\left[-\pi/2, \pi/2 \right]\) is necessary because the sine function is not injective on its full domain. Without this restriction, the inverse would not be well-defined.
 
-![Inverse trigonometric function graphs](svg/inverse-trig-graphs.svg)
+![Inverse trigonometric function graphs](/diagrams/algebrica/inverse-trig-graphs.svg)
 
 ## Example
 

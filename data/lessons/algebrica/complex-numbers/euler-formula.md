@@ -25,7 +25,7 @@ $$e^{i\theta} = \cos\theta + i\sin\theta$$
 
 The left-hand side is the complex exponential evaluated at the imaginary argument $i\theta$. The right-hand side is a complex number whose real part is $\cos\theta$ and whose imaginary part is $\sin\theta$. The identity describes how the exponential function restricted to the imaginary axis parametrises the [unit circle](../unit-circle/) in the complex plane.
 
-![IMG. 1](svg/euler-formula-1.svg)
+![IMG. 1](/diagrams/algebrica/euler-formula-1.svg)
 
 **Definition 2.** An immediate consequence concerns the modulus of $e^{i\theta}$. Computing directly from its algebraic form we obtain:
 
