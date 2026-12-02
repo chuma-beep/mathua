@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" viewBox="0 0 300 340" role="img" aria-labelledby="title desc">
+  <title id="title">A spring</title>
+  <desc id="desc">A coiled spring hanging from a support, with its length labelled y.</desc>
+<path d="M60 40 L200 40" stroke="#333333" stroke-width="6"/>
+  <path d="M60 300 L200 300" stroke="#333333" stroke-width="6"/>
+  <path d="M130 46 L164 72 L96 96 L164 120 L96 144 L164 168 L96 192 L164 216 L96 240 L164 264 L130 294" fill="none" stroke="#333333" stroke-width="2"/>
+  <path d="M232 40 L232 300" stroke="#BABABA" stroke-width="1"/>
+  <path d="M226 40 L238 40 M226 300 L238 300" stroke="#BABABA" stroke-width="1"/>
+  <text x="246" y="174" fill="#636363" font-size="13">y</text></svg>

@@ -5,8 +5,8 @@ a report, because the remaining decisions are per instance.
 
 ## A. Orphan caption candidates
 
-107 paragraphs across 38 lessons look like a figure caption whose image
-was dropped while its text was kept: **25 certain**, **31 strong**, **51 likely**.
+83 paragraphs across 37 lessons look like a figure caption whose image
+was dropped while its text was kept: **1 certain**, **31 strong**, **51 likely**.
 
 `certain` opens with an auto-numbered `Figure 3.2` / `Table 1.4` label, which PreTeXt
 generates for a figure or table and which survives ingestion, no judgement needed.

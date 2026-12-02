@@ -28,11 +28,11 @@ Table 1
 
 Plotting the points from the table and continuing along the *x*-axis gives the shape of the sine function. See Figure 2.
 
-*Figure 2 The sine function*
+![One period of the sine curve from 0 to 2 pi, with a maximum at pi over 2 and a minimum at 3 pi over 2.](/diagrams/precalculus/period/fig-2-sine.svg)
 
 Notice how the sine values are positive between 0 and $\pi,$ which correspond to the values of the sine function in quadrants I and II on the unit circle, and the sine values are negative between $\pi$ and $2\pi,$ which correspond to the values of the sine function in quadrants III and IV on the unit circle. See Figure 3.
 
-*Figure 3 Plotting values of the sine function*
+![A unit circle beside one period of the sine curve, with the same five angles marked.](/diagrams/precalculus/period/fig-3-plotting-sine.svg)
 
 Now let’s take a similar look at the cosine function. Again, we can create a table of values and use them to sketch a graph. Table 2 lists some of the values for the cosine function on a unit circle.
 
@@ -45,21 +45,21 @@ Table 2
 
 As with the sine function, we can plots points to create a graph of the cosine function as in Figure 4.
 
-*Figure 4 The cosine function*
+![One period of the cosine curve from 0 to 2 pi, with maxima at 0 and 2 pi and a minimum at pi.](/diagrams/precalculus/period/fig-4-cosine.svg)
 
 Because we can evaluate the sine and cosine of any real number, both of these functions are defined for all real numbers. By thinking of the sine and cosine values as coordinates of points on a unit circle, it becomes clear that the range of both functions must be the interval $\left\lbrack {- 1,1} \right\rbrack.$
 
 In both graphs, the shape of the graph repeats after $2\pi,$ which means the functions are periodic with a period of $2\pi.$ A periodic function is a function for which a specific horizontal shift, *P*, results in a function equal to the original function: $f\left( {x + P} \right) = f(x)$ for all values of $x$ in the domain of $f.$ When this occurs, we call the smallest such horizontal shift with $P > 0$ the period of the function. Figure 5 shows several periods of the sine and cosine functions.
 
-*Figure 5*
+![The sine and cosine curves side by side; each repeats every 2 pi.](/diagrams/precalculus/period/fig-5-period-both.svg)
 
 Looking again at the sine and cosine functions on a domain centered at the *y*-axis helps reveal symmetries. As we can see in Figure 6, the sine function is symmetric about the origin. Recall from The Other Trigonometric Functions that we determined from the unit circle that the sine function is an odd function because $\sin(-x) = -\sin\; x.$ Now we can clearly see this property from the graph.
 
-*Figure 6 Odd symmetry of the sine function*
+![The sine curve about the origin: the value at pi over 2 is 1 and at minus pi over 2 is minus 1.](/diagrams/precalculus/period/fig-6-odd.svg)
 
 Figure 7 shows that the cosine function is symmetric about the *y*-axis. Again, we determined that the cosine function is an even function. Now we can see from the graph that $\cos(-x) = \cos\; x.$
 
-*Figure 7 Even symmetry of the cosine function*
+![The cosine curve mirrored about the y-axis: the values at pi over 3 and minus pi over 3 are equal.](/diagrams/precalculus/period/fig-7-even.svg)
 
 ### Characteristics of Sine and Cosine Functions
 
@@ -88,7 +88,7 @@ Looking at the forms of sinusoidal functions, we can see that they are transform
 
 In the general formula, $B$ is related to the period by $P = \frac{2\pi}{|B|}.$ If $|B| > 1,$ then the period is less than $2\pi$ and the function undergoes a horizontal compression, whereas if $|B| < 1,$ then the period is greater than $2\pi$ and the function undergoes a horizontal stretch. For example, $f(x) = \sin\left( x\text{),} \right.$ $B = 1,$ so the period is $2\pi,$ which we knew. If $f(x) = \sin\left( {2x} \right),$ then $B = 2,$ so the period is $\pi$ and the graph is compressed. If $f(x) = \sin\left( \frac{x}{2} \right),$ then $B = \frac{1}{2},$ so the period is $4\pi$ and the graph is stretched. Notice in Figure 8 how the period is indirectly related to $|B|.$
 
-*Figure 8*
+![Three stacked graphs: sine over one period, sine of 2x over two periods, and sine of x over 2 for half a period.](/diagrams/precalculus/period/fig-8-period-change.svg)
 
 ### Period of Sinusoidal Functions
 
@@ -141,7 +141,7 @@ $$
 
 If $|A| < 1,$ the function is compressed. Figure 9 compares several sine functions with different amplitudes.
 
-*Figure 9*
+![Four stacked sine curves with amplitudes 1, 2, 3 and 4.](/diagrams/precalculus/period/fig-9-amplitude.svg)
 
 ### Amplitude of Sinusoidal Functions
 
@@ -173,7 +173,7 @@ In the given function, $A = -4,$ so the amplitude is $|A| = |-4| = 4.$ The funct
 
 The negative value of $A$ results in a reflection across the *x*-axis of the sine function, as shown in Figure 10.
 
-*Figure 10*
+![The graph of minus 4 sine x, with maxima 4 and minima minus 4.](/diagrams/precalculus/period/fig-10-negative-amplitude.svg)
 
 ### Try It \#2
 
@@ -193,15 +193,15 @@ $$
 
 The value $\frac{C}{B}$ for a sinusoidal function is called the **phase shift**, or the horizontal displacement of the basic sine or cosine function. If $C > 0,$ the graph shifts to the right. If $C < 0,$ the graph shifts to the left. The greater the value of $|C|,$ the more the graph is shifted. Figure 11 shows that the graph of $f(x) = \sin\left( {x - \pi} \right)$ shifts to the right by $\pi$ units, which is more than we see in the graph of $f(x) = \sin\left( {x - \frac{\pi}{4}} \right),$ which shifts to the right by $\frac{\pi}{4}$ units.
 
-*Figure 11*
+![Three stacked graphs: sine x, sine of x minus pi over 4, and sine of x minus pi.](/diagrams/precalculus/period/fig-11-phase-shift.svg)
 
 While $C$ relates to the horizontal shift, $D$ indicates the vertical shift from the midline in the general formula for a sinusoidal function. See Figure 12. The function $y = \cos(x) + D$ has its midline at $y = D.$
 
-*Figure 12*
+![A sine curve raised by 1, with a dashed midline at y equals D.](/diagrams/precalculus/period/fig-12-midline.svg)
 
 Any value of $D$ other than zero shifts the graph up or down. Figure 13 compares $f(x) = \sin\;(x)$ with $f(x) = \sin\;(x) + 2,$ which is shifted 2 units up on a graph.
 
-*Figure 13*
+![Two stacked graphs: sine x, and sine x plus 2 shifted up by 2.](/diagrams/precalculus/period/fig-13-vertical-shift.svg)
 
 ### Variations of Sine and Cosine Functions
 
@@ -284,7 +284,7 @@ Finally, $D = 1,$ so the midline is $y = 1.$
 
 Inspecting the graph, we can determine that the period is $\pi,$ the midline is $y = 1,$ and the amplitude is 3. See Figure 14.
 
-*Figure 14*
+![The graph of 3 sine 2x plus 1, with amplitude 3, period pi and midline y equals 1.](/diagrams/precalculus/period/fig-14-combined.svg)
 
 ### Try It \#5
 
@@ -296,7 +296,7 @@ Determine the midline, amplitude, period, and phase shift of the function $y = \
 
 Determine the formula for the cosine function in Figure 15.
 
-*Figure 15*
+![The graph of minus 0.5 cosine x plus 0.5, with range from 0 to 1.](/diagrams/precalculus/period/fig-15-reflected-cosine.svg)
 
 #### Solution
 
@@ -327,7 +327,7 @@ $$
 
 Determine the formula for the sine function in Figure 16.
 
-*Figure 16*
+![The graph of sine x plus 2, with range from 1 to 3.](/diagrams/precalculus/period/fig-16-sine-plus-two.svg)
 
 ### Example 7
 
@@ -335,7 +335,7 @@ Determine the formula for the sine function in Figure 16.
 
 Determine the equation for the sinusoidal function in Figure 17.
 
-*Figure 17*
+![The graph of 3 cosine of pi over 3 x minus pi over 3, minus 2; amplitude 3, period 6, range minus 5 to 1.](/diagrams/precalculus/period/fig-17-cos-transform.svg)
 
 #### Solution
 
@@ -370,7 +370,7 @@ Again, these functions are equivalent, so both yield the same graph.
 
 Write a formula for the function graphed in Figure 18.
 
-*Figure 18*
+![The graph of 4 sine of pi over 5 x minus pi over 5, plus 4; amplitude 4, period 10, range 0 to 8.](/diagrams/precalculus/period/fig-18-sin-transform.svg)
 
 ### Graphing Variations of *y* = sin *x* and *y* = cos *x*
 
@@ -425,7 +425,7 @@ Let’s begin by comparing the equation to the form $y = A\sin(Bx).$
 
 The quarter points include the minimum at $x = 1$ and the maximum at $x = 3.$ A local minimum will occur 2 units below the midline, at $x = 1,$ and a local maximum will occur at 2 units above the midline, at $x = 3.$ Figure 19 shows the graph of the function.
 
-*Figure 19*
+![The graph of minus 2 sine of pi over 2 x, with amplitude 2 and period 4.](/diagrams/precalculus/period/fig-19-negative-sine.svg)
 
 ### Try It \#8
 
@@ -469,7 +469,7 @@ Sketch a graph of $f(x) = 3\sin\left( {\frac{\pi}{4}x - \frac{\pi}{4}} \right).$
 
 - *Step 5.* Figure 20 shows the graph of the function.
 
-  *Figure 20 A horizontally compressed, vertically stretched, and horizontally shifted sinusoid*
+![The graph of 3 sine of pi over 4 x minus pi over 4; amplitude 3, period 8, shifted 1 to the right.](/diagrams/precalculus/period/fig-20-phase-shift.svg)
 
 ### Try It \#9
 
@@ -499,7 +499,7 @@ Since $A$ is negative, the graph of the cosine function has been reflected about
 
 Figure 21 shows one cycle of the graph of the function.
 
-*Figure 21*
+![The graph of minus 2 cosine of pi over 2 x plus pi, plus 3; amplitude 2, period 4, midline y equals 3.](/diagrams/precalculus/period/fig-21-cos-phase.svg)
 
 ### Using Transformations of Sine and Cosine Functions
 
@@ -515,7 +515,7 @@ A point rotates around a circle of radius 3 centered at the origin. Sketch a gra
 
 Recall that, for a point on a circle of radius *r*, the *y*-coordinate of the point is $y = r\;\sin(x),$ so in this case, we get the equation $y(x) = 3\;\sin(x).$ The constant 3 causes a vertical stretch of the *y*-values of the function by a factor of 3, which we can see in the graph in Figure 22.
 
-*Figure 22*
+![The graph of 3 sine x, with amplitude 3, period 2 pi and range minus 3 to 3.](/diagrams/precalculus/period/fig-22-three-sine.svg)
 
 #### Analysis
 
@@ -531,13 +531,13 @@ What is the amplitude of the function $f(x) = 7\cos(x)?$ Sketch a graph of this 
 
 A circle with radius 3 ft is mounted with its center 4 ft off the ground. The point closest to the ground is labeled *P*, as shown in Figure 23. Sketch a graph of the height above the ground of the point $P$ as the circle is rotated; then find a function that gives the height in terms of the angle of rotation.
 
-*Figure 23*
+![A circle of radius 3 feet whose centre is lifted 4 feet above the ground, with a point P on the rim.](/diagrams/precalculus/period/fig-23-ferris-wheel.svg)
 
 #### Solution
 
 Sketching the height, we note that it will start 1 ft above the ground, then increase up to 7 ft above the ground, and continue to oscillate 3 ft above and below the center value of 4 ft, as shown in Figure 24.
 
-*Figure 24*
+![The graph of minus 3 cosine x plus 4, with amplitude 3, period 2 pi and midline y equals 4.](/diagrams/precalculus/period/fig-24-cos-plus-four.svg)
 
 Although we could use a transformation of either the sine or cosine function, we start by looking for characteristics that would make one function easier to use than the other. Let’s use a cosine function because it starts at the highest or lowest value, while a sine function starts at the middle value. A standard cosine starts at the highest value, and this graph starts at the lowest value, so we need to incorporate a vertical reflection.
 
@@ -553,7 +553,7 @@ $$
 
 A weight is attached to a spring that is then hung from a board, as shown in Figure 25. As the spring oscillates up and down, the position $y$ of the weight relative to the board ranges from $-1$ in. (at time $x = 0)$ to $-7$ in. (at time $x = \pi)$ below the board. Assume the position of $y$ is given as a sinusoidal function of $x.$ Sketch a graph of the function, and then find a cosine function that gives the position $y$ in terms of $x.$
 
-*Figure 25*
+![A coiled spring hanging from a support, with its length labelled y.](/diagrams/precalculus/period/fig-25-spring.svg)
 
 ### Example 13
 

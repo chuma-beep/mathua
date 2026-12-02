@@ -530,7 +530,7 @@ func TestOrphanCaptionsDoNotGrow(t *testing.T) {
 	if _, err := os.Stat(root); err != nil {
 		t.Skipf("lesson corpus not present: %v", err)
 	}
-	const known = 107
+	const known = 83
 
 	var files, total int
 	var worst []string

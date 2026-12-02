@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-107 paragraphs across 38 lessons read as a caption whose image was dropped: 25 `certain`, 31 `strong`
+83 paragraphs across 37 lessons read as a caption whose image was dropped: 1 `certain`, 31 `strong`
 and 51 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -68,13 +68,13 @@ was reclaimed rather than left standing. Both lessons cite figures by number thr
 is closed off as well. What they needed first was the disposition step section 4 describes: open the
 upstream section and read the figure's `alt` text, because the caption is the wrong text to classify
 from, that is the correction the first fetch batch forced. That step is done. Section 6 lists all
-twenty-five that remain, and twenty-four of them are redraws.
+one that remains, the photograph, and none of them is a redraw.
 
 ## 4. Dispositions
 
 | Disposition | Figures | Action |
 | --- | --- | --- |
-| schematic, redraw | 24 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
+| schematic, redraw | 0 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
 | illustration, fetch | 0 | Fetch the OpenStax original into `web/next-app/public/diagrams/<book>/` and put it on the dialect's greys. The license is CC BY-NC-SA 4.0 and the credit line is already in the lesson header. |
 | unidentified | 0 | Empty since 2026-10-16: every bare caption was classified by opening its upstream section and looking at the image, and each of the seventeen is a `schematic, redraw` or an `illustration, fetch` now. |
 | photo, third-party credit | 1 | Fetch under the credit line the caption already carries, which names a photographer or agency (`credit: modification of work by Steve Jurvetson, Wikimedia Commons` and similar); a photograph cannot be redrawn as a line figure, so a replacement was never the alternative. The five rows it held were fetched by 2026-10-16, and section 6 records the open question that keeps the new row unlanded. |
@@ -224,7 +224,7 @@ restored their figure captions as well, which is the 49 `certain` rows section 3
 
 ## 6. The figures
 
-**The table holds twenty-five rows, and they are the ones the 2026-10-17 re-ingest restored. Twenty-four of the forty-nine, Figures 1 to 24 of §5.1, landed on 2026-12-02 and are recorded in section 7.** It has
+**The table holds one row, and it is the one the 2026-10-17 re-ingest restored. Every redraw has landed: Figures 1 to 24 of §5.1 and Figures 2 to 25 of §6.1 on 2026-12-02, recorded in section 7.** It has
 one row per figure with a disposition, the `schematic, redraw`, `illustration, fetch`,
 `unidentified` and `photo, third-party credit` captions section 4 defines and every row that stood
 in it before had landed, so each of those now lives in section 7's record of its batch instead.
@@ -232,8 +232,8 @@ in it before had landed, so each of those now lives in section 7's record of its
 every lesson that cites it gains the image; the caption is the text as repaired in section 5,
 truncated, so it is what the figure carries now.
 
-The twenty-five are the `certain` rows section 3 records: the captions the Precalculus 2e re-ingest
-restored, all in §6.1 Graphs of the Sine and Cosine Functions.
+The row is the one `certain` caption section 3 records that is still open: the rainbow photograph in
+§6.1 Graphs of the Sine and Cosine Functions.
 Each disposition was assigned from upstream rather than from the caption, which is the correction
 section 4 records: both sections were opened and every figure's `alt` attribute read in full, and the
 five whose alt named a photograph or an illustration rather than a graph, the rainbow, the lifted
@@ -250,32 +250,8 @@ which is the form to give a reader who wants the upstream image.
 | Figure | Caption (repaired) | Book | Section | Lessons | Disposition |
 | --- | --- | --- | --- | --- | --- |
 | Figure 1 | Light can be separated into colors because of its wavelike properties. (credit: "wonderferret"/ Flickr) | Precalculus 2e | §6.1 | 1 | photo, third-party credit |
-| Figure 2 | The sine function | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 3 | Plotting values of the sine function | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 4 | The cosine function | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 5 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 6 | Odd symmetry of the sine function | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 7 | Even symmetry of the cosine function | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 8 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 9 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 10 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 11 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 12 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 13 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 14 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 15 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 16 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 17 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 18 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 19 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 20 | A horizontally compressed, vertically stretched, and horizontally… | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 21 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 22 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 23 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 24 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 25 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
 
-**The tally is twenty-four redraws and one third-party photograph, and no `unidentified`
+**The tally is no redraws, no fetches and one third-party photograph, and no `unidentified`
 row.** Three of the calls are worth recording, because a later reader will meet them again:
 
 * **§5.1 Figure 24, the water wheel, is the one `illustration, fetch` of the batch** even though it is
@@ -294,9 +270,8 @@ row.** Three of the calls are worth recording, because a later reader will meet 
   the placement question is answered. The row is fetch-ready and placement-blocked, and it blocks
   nothing else.
 
-Section 8's order applies to what is left as it did to the last four batches: the twenty-four
-schematics are one batch and come first, the water wheel is a fetch, and the photograph waits on the
-open question.
+Section 8's order applies to what is left as it did to the last four batches: the photograph waits on
+the open question about where its credit renders.
 
 ## 7. Progress
 
@@ -1425,17 +1400,24 @@ and the one §5.1 row left in section 6. It was fetched the same day, which take
 fetch row to zero; the lesson now has a picture for every figure its prose cites, and the water wheel is
 the only asset in the set that is not Mathua's own drawing.
 
+**The sine and cosine figures, 2026-12-02.** Figures 2 to 25 of §6.1 landed in `trig.graph.period`,
+the 24 redrawn graphs: the sine and cosine curves, the unit-circle correspondence, odd and even
+symmetry, period and amplitude changes, phase shifts, midlines, the transformed sinusoids, the
+Ferris wheel and the spring. The certain tier moves from 25 to 1, leaving only the rainbow
+photograph, still placement-blocked. The redraw row empties, the audit moves by twenty-four, to 83, and the
+shipped count moves by the same twenty-four.
+
 ## 8. Order of work
 
 **Every item below was done as of 2026-10-16 and is owed again since 2026-10-17**, and the list stays
-because it is the order the 25 rows section 6 records will follow, in the same sequence the four
+because it is the order the rows section 6 records followed, in the same sequence the four
 earlier batches took. It is three tiers now rather than four: the `unidentified` tier used to lead
 here as its own step, and section 4 records that it was emptied on 2026-10-16, so those seventeen
 figures sit inside items 1 and 2 by their new dispositions.
 
 1. **The schematics.** Highest value and no license question: they are redrawn as Mathua's own
-   work, in the dialect the style doc fixes, and they land under `source: local`. This is twenty-four
-   of the twenty-five.
+   work, in the dialect the style doc fixes, and they land under `source: local`. Nothing is left in
+   this tier: the last twenty-four, all of §6.1, landed on 2026-12-02.
 2. **The illustrations.** Fetch, put on the dialect's greys (section 2) and credit. None is left:
    the §5.1 water wheel landed on 2026-12-02.
 3. **The photos.** Decide per figure between a licensed fetch and a replacement, because a
