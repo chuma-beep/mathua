@@ -206,9 +206,9 @@ $$
 \begin{aligned}2x-3y&=0 \\ -3y&=0\subtractright{2x} \\ -3y&=-2x \\ y&=\divideunder{-2x}{-3} \\ y&=\frac{2}{3}x\end{aligned}
 $$
 
-So the line's slope is $\frac{2}{3}$, and we can graph the line using slope triangles and the intercept at $(0,0)$, as in  the figure .
+So the line's slope is $\frac{2}{3}$, and we can graph the line using slope triangles and the intercept at $(0,0)$, as in the figure below.
 
-*Graphing $2x-3y=0 $ with Slope Triangles*
+![The line y equals two thirds x through the origin with a dashed slope triangle of run 3 and rise 2.](/diagrams/algebra/standard-form-slope-triangles.svg)
 
 If $C=0$ in a  standard form equation , it's convenient to graph it by first converting the equation to  slope-intercept form .
 

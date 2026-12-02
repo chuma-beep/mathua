@@ -27,7 +27,7 @@ A **plane** is a perfectly flat surface that extends forever in two dimensions. 
 
 Draw segment $\overline{AB}$, then extend it past $B$ forever. Describe what you drew.
 
-*Solution*
+**Solution**
 
 Extending segment $\overline{AB}$ past $B$ in one direction gives ray $\overrightarrow{AB}$. Extending it past both $A$ and $B$ gives the full line $\overleftrightarrow{AB}$.
 

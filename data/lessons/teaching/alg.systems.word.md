@@ -42,7 +42,7 @@ $$
 
 Thinking in this manner, we can grow the table to show this pattern and extend it to when $m$ months have passed, even without a value in mind for $m$.
 
-*Amount in Savings Account*
+![A line starting at 500 dollars and rising 150 dollars a month, passing (3, 950) and reaching the 1700 dollar target after eight months.](/diagrams/algebra/savings-growth.svg)
 
 We want there to be $$\$1700$$ at the end, so apparently we want:
 

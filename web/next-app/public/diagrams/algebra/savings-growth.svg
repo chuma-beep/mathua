@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="380" viewBox="0 0 590 380" role="img" aria-labelledby="t d">
+<title id="t">Savings account growing by 150 dollars a month</title>
+<desc id="d">A line starting at 500 dollars and rising 150 dollars each month, passing (3, 950) and reaching the 1700 dollar target after eight months.</desc>
+<defs><clipPath id="p"><rect x="80" y="40" width="420" height="300"/></clipPath></defs>
+<path d="M80.0 40.0 L80.0 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M126.7 40.0 L126.7 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M173.3 40.0 L173.3 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M220.0 40.0 L220.0 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M266.7 40.0 L266.7 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M313.3 40.0 L313.3 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M360.0 40.0 L360.0 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M406.7 40.0 L406.7 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M453.3 40.0 L453.3 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M80.0 340.0 L500.0 340.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M80.0 265.0 L500.0 265.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M80.0 190.0 L500.0 190.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M80.0 115.0 L500.0 115.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M80.0 40.0 L500.0 40.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M80.0 340.0 L500.0 340.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M80.0 40.0 L80.0 340.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<rect x="80" y="40" width="420" height="300" fill="none" stroke="#BABABA" stroke-width="1"/>
+<text x="80.0" y="356.0" fill="#636363" font-size="10" text-anchor="middle">0</text>
+<text x="126.7" y="356.0" fill="#636363" font-size="10" text-anchor="middle">1</text>
+<text x="173.3" y="356.0" fill="#636363" font-size="10" text-anchor="middle">2</text>
+<text x="220.0" y="356.0" fill="#636363" font-size="10" text-anchor="middle">3</text>
+<text x="266.7" y="356.0" fill="#636363" font-size="10" text-anchor="middle">4</text>
+<text x="313.3" y="356.0" fill="#636363" font-size="10" text-anchor="middle">5</text>
+<text x="360.0" y="356.0" fill="#636363" font-size="10" text-anchor="middle">6</text>
+<text x="406.7" y="356.0" fill="#636363" font-size="10" text-anchor="middle">7</text>
+<text x="453.3" y="356.0" fill="#636363" font-size="10" text-anchor="middle">8</text>
+<text x="72.0" y="344.0" fill="#636363" font-size="10" text-anchor="end">0</text>
+<text x="72.0" y="269.0" fill="#636363" font-size="10" text-anchor="end">500</text>
+<text x="72.0" y="194.0" fill="#636363" font-size="10" text-anchor="end">1000</text>
+<text x="72.0" y="119.0" fill="#636363" font-size="10" text-anchor="end">1500</text>
+<text x="72.0" y="44.0" fill="#636363" font-size="10" text-anchor="end">2000</text>
+<text x="510.0" y="344.0" fill="#636363" font-size="11" text-anchor="start">months</text>
+<text x="72.0" y="32.0" fill="#636363" font-size="11" text-anchor="end">dollars</text>
+<g clip-path="url(#p)"><path d="M80.0 265.0 L81.8 264.2 L83.5 263.3 L85.2 262.5 L87.0 261.6 L88.8 260.8 L90.5 259.9 L92.2 259.1 L94.0 258.2 L95.8 257.4 L97.5 256.6 L99.2 255.7 L101.0 254.9 L102.8 254.0 L104.5 253.2 L106.2 252.3 L108.0 251.5 L109.8 250.7 L111.5 249.8 L113.2 249.0 L115.0 248.1 L116.8 247.3 L118.5 246.4 L120.2 245.6 L122.0 244.8 L123.8 243.9 L125.5 243.1 L127.2 242.2 L129.0 241.4 L130.8 240.5 L132.5 239.7 L134.2 238.8 L136.0 238.0 L137.8 237.2 L139.5 236.3 L141.2 235.5 L143.0 234.6 L144.8 233.8 L146.5 232.9 L148.2 232.1 L150.0 231.2 L151.8 230.4 L153.5 229.6 L155.2 228.7 L157.0 227.9 L158.8 227.0 L160.5 226.2 L162.2 225.3 L164.0 224.5 L165.8 223.7 L167.5 222.8 L169.2 222.0 L171.0 221.1 L172.8 220.3 L174.5 219.4 L176.2 218.6 L178.0 217.8 L179.8 216.9 L181.5 216.1 L183.2 215.2 L185.0 214.4 L186.8 213.5 L188.5 212.7 L190.2 211.8 L192.0 211.0 L193.8 210.2 L195.5 209.3 L197.2 208.5 L199.0 207.6 L200.8 206.8 L202.5 205.9 L204.2 205.1 L206.0 204.2 L207.8 203.4 L209.5 202.6 L211.2 201.7 L213.0 200.9 L214.8 200.0 L216.5 199.2 L218.2 198.3 L220.0 197.5 L221.8 196.7 L223.5 195.8 L225.2 195.0 L227.0 194.1 L228.8 193.3 L230.5 192.4 L232.3 191.6 L234.0 190.7 L235.8 189.9 L237.5 189.1 L239.2 188.2 L241.0 187.4 L242.7 186.5 L244.5 185.7 L246.2 184.8 L248.0 184.0 L249.8 183.2 L251.5 182.3 L253.2 181.5 L255.0 180.6 L256.8 179.8 L258.5 178.9 L260.2 178.1 L262.0 177.2 L263.8 176.4 L265.5 175.6 L267.2 174.7 L269.0 173.9 L270.8 173.0 L272.5 172.2 L274.2 171.3 L276.0 170.5 L277.8 169.7 L279.5 168.8 L281.2 168.0 L283.0 167.1 L284.8 166.3 L286.5 165.4 L288.2 164.6 L290.0 163.8 L291.8 162.9 L293.5 162.1 L295.2 161.2 L297.0 160.4 L298.8 159.5 L300.5 158.7 L302.2 157.8 L304.0 157.0 L305.8 156.2 L307.5 155.3 L309.2 154.5 L311.0 153.6 L312.8 152.8 L314.5 151.9 L316.2 151.1 L318.0 150.2 L319.8 149.4 L321.5 148.6 L323.2 147.7 L325.0 146.9 L326.8 146.0 L328.5 145.2 L330.2 144.3 L332.0 143.5 L333.8 142.7 L335.5 141.8 L337.2 141.0 L339.0 140.1 L340.8 139.3 L342.5 138.4 L344.2 137.6 L346.0 136.8 L347.8 135.9 L349.5 135.1 L351.2 134.2 L353.0 133.4 L354.8 132.5 L356.5 131.7 L358.3 130.8 L360.0 130.0 L361.8 129.2 L363.5 128.3 L365.2 127.5 L367.0 126.6 L368.8 125.8 L370.5 124.9 L372.2 124.1 L374.0 123.3 L375.8 122.4 L377.5 121.6 L379.2 120.7 L381.0 119.9 L382.8 119.0 L384.5 118.2 L386.2 117.3 L388.0 116.5 L389.8 115.7 L391.5 114.8 L393.2 114.0 L395.0 113.1 L396.8 112.3 L398.5 111.4 L400.2 110.6 L402.0 109.8 L403.8 108.9 L405.5 108.1 L407.2 107.2 L409.0 106.4 L410.8 105.5 L412.5 104.7 L414.2 103.8 L416.0 103.0 L417.8 102.2 L419.5 101.3 L421.2 100.5 L423.0 99.6 L424.8 98.8 L426.5 97.9 L428.2 97.1 L430.0 96.2 L431.7 95.4 L433.5 94.6 L435.2 93.7 L437.0 92.9 L438.8 92.0 L440.5 91.2 L442.2 90.3 L444.0 89.5 L445.8 88.7 L447.5 87.8 L449.2 87.0 L451.0 86.1 L452.8 85.3 L454.5 84.4 L456.2 83.6 L458.0 82.8 L459.7 81.9 L461.5 81.1 L463.3 80.2 L465.0 79.4 L466.8 78.5 L468.5 77.7 L470.2 76.8 L472.0 76.0 L473.8 75.2 L475.5 74.3 L477.2 73.5 L479.0 72.6 L480.8 71.8 L482.5 70.9 L484.2 70.1 L486.0 69.2 L487.8 68.4 L489.5 67.6 L491.2 66.7 L493.0 65.9 L494.8 65.0 L496.5 64.2 L498.2 63.3 L500.0 62.5" stroke="#333333" stroke-width="2.2" fill="none"/></g>
+<circle cx="220.0" cy="197.5" r="3.5" fill="#333333" stroke="none" stroke-width="0"/>
+<text x="230.0" y="217.5" fill="#636363" font-size="11" text-anchor="start">(3, 950)</text>
+<circle cx="453.3" cy="85.0" r="3.5" fill="#333333" stroke="none" stroke-width="0"/>
+<text x="445.3" y="73.0" fill="#636363" font-size="11" text-anchor="end">target 1700</text>
+<text x="182.7" y="137.5" fill="#636363" font-size="11" text-anchor="start">500 + 150m</text>
+</svg>

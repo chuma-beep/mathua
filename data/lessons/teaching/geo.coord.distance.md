@@ -6,7 +6,7 @@ When we visualize a relationship between two variables, we use the *Cartesian co
 
 The Cartesian coordinate system gives a numerical location for every point in a plane. It gives every point in a plane its own "address" in relation to a starting point and some agreed upon directions. We will use a street grid as an analogy. Here is a map with Carl's home at the center. The map also shows some nearby businesses. Assume each unit in the grid represents one city block.
 
-*Carl's neighborhood*
+![A coordinate grid with one unit per city block, Carl's home at the origin, the restaurant at (2, 3) and the pet shop at (-2, -4).](/diagrams/algebra/carls-neighborhood.svg)
 
 If Carl has an out-of-town guest who asks him how to get to the restaurant, Carl could say: "First go 2 blocks east (to the right on the map), then go 3 blocks north (up on the map)."
 

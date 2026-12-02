@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400" role="img" aria-labelledby="t d">
+<title id="t">Graphing 2x minus 3y equals 0 with slope triangles</title>
+<desc id="d">The line y equals two thirds x through the origin, marked at (3, 2) and (6, 4), with a dashed slope triangle of run 3 and rise 2.</desc>
+<defs><clipPath id="p"><rect x="70" y="40" width="380" height="330"/></clipPath></defs>
+<path d="M117.5 40.0 L117.5 370.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M165.0 40.0 L165.0 370.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M212.5 40.0 L212.5 370.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M260.0 40.0 L260.0 370.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M307.5 40.0 L307.5 370.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M355.0 40.0 L355.0 370.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M402.5 40.0 L402.5 370.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M70.0 315.0 L450.0 315.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M70.0 260.0 L450.0 260.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M70.0 205.0 L450.0 205.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M70.0 150.0 L450.0 150.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M70.0 95.0 L450.0 95.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M70.0 315.0 L450.0 315.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M117.5 40.0 L117.5 370.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<rect x="70" y="40" width="380" height="330" fill="none" stroke="#BABABA" stroke-width="1"/>
+<text x="117.5" y="386.0" fill="#636363" font-size="10" text-anchor="middle">0</text>
+<text x="165.0" y="386.0" fill="#636363" font-size="10" text-anchor="middle">1</text>
+<text x="212.5" y="386.0" fill="#636363" font-size="10" text-anchor="middle">2</text>
+<text x="260.0" y="386.0" fill="#636363" font-size="10" text-anchor="middle">3</text>
+<text x="307.5" y="386.0" fill="#636363" font-size="10" text-anchor="middle">4</text>
+<text x="355.0" y="386.0" fill="#636363" font-size="10" text-anchor="middle">5</text>
+<text x="402.5" y="386.0" fill="#636363" font-size="10" text-anchor="middle">6</text>
+<text x="62.0" y="319.0" fill="#636363" font-size="10" text-anchor="end">0</text>
+<text x="62.0" y="264.0" fill="#636363" font-size="10" text-anchor="end">1</text>
+<text x="62.0" y="209.0" fill="#636363" font-size="10" text-anchor="end">2</text>
+<text x="62.0" y="154.0" fill="#636363" font-size="10" text-anchor="end">3</text>
+<text x="62.0" y="99.0" fill="#636363" font-size="10" text-anchor="end">4</text>
+<text x="460.0" y="319.0" fill="#636363" font-size="11" text-anchor="start">x</text>
+<text x="109.5" y="32.0" fill="#636363" font-size="11" text-anchor="end">y</text>
+<g clip-path="url(#p)"><path d="M70.0 351.7 L71.6 350.4 L73.2 349.2 L74.8 348.0 L76.3 346.8 L77.9 345.6 L79.5 344.3 L81.1 343.1 L82.7 341.9 L84.2 340.7 L85.8 339.4 L87.4 338.2 L89.0 337.0 L90.6 335.8 L92.2 334.6 L93.8 333.3 L95.3 332.1 L96.9 330.9 L98.5 329.7 L100.1 328.4 L101.7 327.2 L103.2 326.0 L104.8 324.8 L106.4 323.6 L108.0 322.3 L109.6 321.1 L111.2 319.9 L112.8 318.7 L114.3 317.4 L115.9 316.2 L117.5 315.0 L119.1 313.8 L120.7 312.6 L122.2 311.3 L123.8 310.1 L125.4 308.9 L127.0 307.7 L128.6 306.4 L130.2 305.2 L131.8 304.0 L133.3 302.8 L134.9 301.6 L136.5 300.3 L138.1 299.1 L139.7 297.9 L141.2 296.7 L142.8 295.4 L144.4 294.2 L146.0 293.0 L147.6 291.8 L149.2 290.6 L150.8 289.3 L152.3 288.1 L153.9 286.9 L155.5 285.7 L157.1 284.4 L158.7 283.2 L160.2 282.0 L161.8 280.8 L163.4 279.6 L165.0 278.3 L166.6 277.1 L168.2 275.9 L169.8 274.7 L171.3 273.4 L172.9 272.2 L174.5 271.0 L176.1 269.8 L177.7 268.6 L179.2 267.3 L180.8 266.1 L182.4 264.9 L184.0 263.7 L185.6 262.4 L187.2 261.2 L188.8 260.0 L190.3 258.8 L191.9 257.6 L193.5 256.3 L195.1 255.1 L196.7 253.9 L198.2 252.7 L199.8 251.4 L201.4 250.2 L203.0 249.0 L204.6 247.8 L206.2 246.6 L207.8 245.3 L209.3 244.1 L210.9 242.9 L212.5 241.7 L214.1 240.4 L215.7 239.2 L217.2 238.0 L218.8 236.8 L220.4 235.6 L222.0 234.3 L223.6 233.1 L225.2 231.9 L226.8 230.7 L228.3 229.4 L229.9 228.2 L231.5 227.0 L233.1 225.8 L234.7 224.6 L236.2 223.3 L237.8 222.1 L239.4 220.9 L241.0 219.7 L242.6 218.4 L244.2 217.2 L245.8 216.0 L247.3 214.8 L248.9 213.6 L250.5 212.3 L252.1 211.1 L253.7 209.9 L255.2 208.7 L256.8 207.4 L258.4 206.2 L260.0 205.0 L261.6 203.8 L263.2 202.6 L264.8 201.3 L266.3 200.1 L267.9 198.9 L269.5 197.7 L271.1 196.4 L272.7 195.2 L274.2 194.0 L275.8 192.8 L277.4 191.6 L279.0 190.3 L280.6 189.1 L282.2 187.9 L283.8 186.7 L285.3 185.4 L286.9 184.2 L288.5 183.0 L290.1 181.8 L291.7 180.6 L293.2 179.3 L294.8 178.1 L296.4 176.9 L298.0 175.7 L299.6 174.4 L301.2 173.2 L302.8 172.0 L304.3 170.8 L305.9 169.6 L307.5 168.3 L309.1 167.1 L310.7 165.9 L312.2 164.7 L313.8 163.4 L315.4 162.2 L317.0 161.0 L318.6 159.8 L320.2 158.6 L321.8 157.3 L323.3 156.1 L324.9 154.9 L326.5 153.7 L328.1 152.4 L329.7 151.2 L331.2 150.0 L332.8 148.8 L334.4 147.6 L336.0 146.3 L337.6 145.1 L339.2 143.9 L340.8 142.7 L342.3 141.4 L343.9 140.2 L345.5 139.0 L347.1 137.8 L348.7 136.6 L350.2 135.3 L351.8 134.1 L353.4 132.9 L355.0 131.7 L356.6 130.4 L358.2 129.2 L359.8 128.0 L361.3 126.8 L362.9 125.6 L364.5 124.3 L366.1 123.1 L367.7 121.9 L369.2 120.7 L370.8 119.4 L372.4 118.2 L374.0 117.0 L375.6 115.8 L377.2 114.6 L378.8 113.3 L380.3 112.1 L381.9 110.9 L383.5 109.7 L385.1 108.4 L386.7 107.2 L388.2 106.0 L389.8 104.8 L391.4 103.6 L393.0 102.3 L394.6 101.1 L396.2 99.9 L397.8 98.7 L399.3 97.4 L400.9 96.2 L402.5 95.0 L404.1 93.8 L405.7 92.6 L407.2 91.3 L408.8 90.1 L410.4 88.9 L412.0 87.7 L413.6 86.4 L415.2 85.2 L416.8 84.0 L418.3 82.8 L419.9 81.6 L421.5 80.3 L423.1 79.1 L424.7 77.9 L426.2 76.7 L427.8 75.4 L429.4 74.2 L431.0 73.0 L432.6 71.8 L434.2 70.6 L435.8 69.3 L437.3 68.1 L438.9 66.9 L440.5 65.7 L442.1 64.4 L443.7 63.2 L445.2 62.0 L446.8 60.8 L448.4 59.6 L450.0 58.3" stroke="#333333" stroke-width="2.2" fill="none"/></g>
+<circle cx="117.5" cy="315.0" r="3.5" fill="#333333" stroke="none" stroke-width="0"/>
+<circle cx="260.0" cy="205.0" r="3.5" fill="#333333" stroke="none" stroke-width="0"/>
+<circle cx="402.5" cy="95.0" r="3.5" fill="#333333" stroke="none" stroke-width="0"/>
+<text x="410.5" y="113.0" fill="#636363" font-size="11" text-anchor="start">(6, 4)</text>
+<text x="266.0" y="221.0" fill="#636363" font-size="11" text-anchor="start">(3, 2)</text>
+<path d="M260.0 205.0 L402.5 205.0" stroke="#636363" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+<path d="M402.5 205.0 L402.5 95.0" stroke="#636363" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+<text x="331.2" y="221.0" fill="#636363" font-size="10" text-anchor="middle">run 3</text>
+<text x="412.5" y="150.0" fill="#636363" font-size="10" text-anchor="start">rise 2</text>
+<text x="174.5" y="298.5" fill="#636363" font-size="11" text-anchor="start">y = 2x/3</text>
+</svg>

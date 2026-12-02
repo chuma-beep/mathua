@@ -66,7 +66,7 @@ Match each description of a number on the left with a number on the right.
 
 To find the area of a rectangle, multiply the length by the width. Does the result change if we multiply the width by the length?
 
-*Horizontal and Vertical Rectangles*
+![Two rectangles of twelve unit squares, one three wide and four tall, the other four wide and three tall.](/diagrams/algebra/distributive-rectangles.svg)
 
 We can see that $3\cdot4=4\cdot3$. If we write the length of a rectangle as $\ell$ and the width as $w$, we can write $\ell w=w\ell$. The fact that we can reverse the order of multiplication is known as the *commutative property of multiplication*. There is a similar property for addition, which you can see in the equation $1+2=2+1$. It's called the *commutative property of addition*.  However, subtraction and division do not have the commutative property, because for example $2-1\ne1-2$ and $\frac{4}{2}\ne\frac{2}{4}$.
 

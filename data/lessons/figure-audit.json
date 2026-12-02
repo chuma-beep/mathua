@@ -1,20 +1,6 @@
 {
   "orphan_caption_candidates": [
     {
-      "lesson": "teaching/alg.linear.standard_form.md",
-      "line": 211,
-      "text": "Graphing $2x-3y=0 $ with Slope Triangles",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.systems.word.md",
-      "line": 45,
-      "text": "Amount in Savings Account",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/geo.basic.angle_measure.md",
       "line": 30,
       "text": "Solution",
@@ -48,13 +34,6 @@
       "text": "Solution",
       "confidence": "strong",
       "reason": "duplicated 2x in this lesson"
-    },
-    {
-      "lesson": "teaching/geo.basic.points_lines.md",
-      "line": 30,
-      "text": "Solution",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/geo.basic.vertical.md",
@@ -111,27 +90,6 @@
       "text": "Solution",
       "confidence": "strong",
       "reason": "duplicated 2x in this lesson"
-    },
-    {
-      "lesson": "teaching/geo.coord.distance.md",
-      "line": 9,
-      "text": "Carl's neighborhood",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/geo.coord.midpoint.md",
-      "line": 9,
-      "text": "Carl's neighborhood",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/geo.coord.plot.md",
-      "line": 9,
-      "text": "Carl's neighborhood",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/geo.quad.area.md",
@@ -244,20 +202,6 @@
       "text": "Solution",
       "confidence": "strong",
       "reason": "duplicated 2x in this lesson"
-    },
-    {
-      "lesson": "teaching/prealg.eq.word.md",
-      "line": 45,
-      "text": "Amount in Savings Account",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/prealg.expr.distribute.md",
-      "line": 69,
-      "text": "Horizontal and Vertical Rectangles",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/trig.period.md",
@@ -474,8 +418,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 479,
-    "shipped": 807,
+    "referenced": 483,
+    "shipped": 811,
     "unreferenced_content": 308,
     "candidates": [
       {
@@ -4533,14 +4477,6 @@
         ]
       },
       {
-        "lesson": "teaching/alg.systems.word.md",
-        "figures_referenced": false,
-        "exact_stem_match": [],
-        "topic_word_match": [
-          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
-        ]
-      },
-      {
         "lesson": "teaching/arith.factor.divisibility.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -7338,6 +7274,14 @@
         "exact_stem_match": [],
         "topic_word_match": [
           "/diagrams/algebrica/linear-equations-1.svg",
+          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
+        ]
+      },
+      {
+        "lesson": "teaching/alg.systems.word.md",
+        "figures_referenced": true,
+        "exact_stem_match": [],
+        "topic_word_match": [
           "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
         ]
       },

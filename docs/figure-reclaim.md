@@ -8,8 +8,8 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-38 paragraphs across 24 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
-and 8 `likely`. Every one sits
+30 paragraphs across 16 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+and 0 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
 drops the image, so that it needed no judgement, held 49 rows again, every one of them restored by
@@ -1469,6 +1469,15 @@ zero; `inequality-flip.svg` in `prealg.ineq.one_step`, showing 2 < 4 above and -
 multiplying both sides by -1; and `sat-score-interval.svg` in `alg.ineq.compound`, shading the
 closed interval from 400 to 1600. The orphan total moves from 41 to 38 and the lesson count from
 27 to 24.
+
+**The last likely figures, 2026-12-02.** The remaining eight rows land together. Carl's
+neighborhood grid serves the distance, midpoint and plotting lessons, with the home at the
+origin, the restaurant at `(2,3)` and the pet shop at `(-2,-4)`. The savings graph draws
+`500 + 150m` with the target at 1700 for the two word-problem lessons, the two twelve-square
+rectangles show `3 · 4 = 4 · 3`, and the standard-form line gains its slope triangles. The
+false-positive `*Solution*` in the points-and-lines lesson becomes bold text. The likely tier
+empties, 8 to 0, and the orphan total falls from 38 to 30; the 29 strong rows are all the
+same `Solution` false positive.
 
 ## 8. Order of work
 
