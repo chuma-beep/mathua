@@ -1255,6 +1255,7 @@ func pgAuthMigrate(db *sql.DB) error {
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS avatar_url TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS email_verified INTEGER NOT NULL DEFAULT 0",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 0",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_billing_provider_customer ON billing_subscriptions(provider, provider_customer_id) WHERE provider_customer_id <> ''",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS country TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS country_at TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS device TEXT NOT NULL DEFAULT ''",
@@ -1842,8 +1843,16 @@ func consumeSingleUseTokenPG(db *sql.DB, table, tokenHash string) (string, bool,
 	if err != nil || used != 0 || time.Now().UTC().After(exp) {
 		return "", false, nil
 	}
-	if _, err := tx.Exec("UPDATE "+table+" SET used = 1 WHERE token_hash = $1", tokenHash); err != nil {
+	res, err := tx.Exec("UPDATE "+table+" SET used = 1 WHERE token_hash = $1 AND used = 0", tokenHash)
+	if err != nil {
 		return "", false, fmt.Errorf("burn token: %w", err)
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return "", false, fmt.Errorf("burn token rows: %w", err)
+	}
+	if n == 0 {
+		return "", false, nil
 	}
 	if err := tx.Commit(); err != nil {
 		return "", false, fmt.Errorf("commit token: %w", err)
@@ -2732,7 +2741,7 @@ func (s *PostgresStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM notifications WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM notification_scan_state WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM notification_preferences WHERE student_id = $1", []interface{}{studentID}},
-		{"DELETE FROM ai_usage WHERE usage_key = $1", []interface{}{studentID}},
+		{"DELETE FROM ai_usage WHERE usage_key = $1 OR usage_key = $2", []interface{}{"u:" + studentID, studentID}},
 		{"DELETE FROM friendships WHERE student_a = $1 OR student_b = $1", []interface{}{studentID}},
 		{"DELETE FROM friend_blocks WHERE blocker_id = $1 OR blocked_id = $1", []interface{}{studentID}},
 		{"DELETE FROM product_events WHERE student_id = $1", []interface{}{studentID}},

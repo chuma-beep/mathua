@@ -54,6 +54,10 @@ type BillingStore interface {
 	// ApplyBillingEvent returns whether the event changed state and the
 	// recorded outcome ("applied", "duplicate" or "stale").
 	ApplyBillingEvent(sub BillingSubscriptionRecord, event BillingEventRecord, ent EntitlementRecord) (bool, string, error)
+	// ApplyVerifiedBillingEvent resolves the learner, enforces provider
+	// ownership, reads the stored subscription and applies the caller's
+	// decision in one locked transaction.
+	ApplyVerifiedBillingEvent(provider, studentID, subscriptionID, customerID string, event BillingEventRecord, decide func(studentID string, prev *BillingSubscriptionRecord) (BillingDecision, error)) (bool, string, error)
 	ListBillingEvents(studentID string, limit int) ([]BillingEventRecord, error)
 }
 
@@ -61,16 +65,20 @@ var _ BillingStore = (*SQLiteStore)(nil)
 var _ BillingStore = (*PostgresStore)(nil)
 
 func (s *SQLiteStore) billing() billingAccess {
+	// SQLite has no FOR UPDATE. The driver's BEGIN IMMEDIATE (set in the DSN)
+	// takes the write lock at transaction start, which is the equivalent.
 	return billingAccess{db: s.db, rebind: func(q string) string { return q }}
 }
 
 func (s *PostgresStore) billing() billingAccess {
-	return billingAccess{db: s.db, rebind: rebindDollars}
+	return billingAccess{db: s.db, rebind: rebindDollars, forUpdate: " FOR UPDATE"}
 }
 
 type billingAccess struct {
 	db     *sql.DB
 	rebind func(string) string
+	// forUpdate appends a row lock to the subscription read; empty on SQLite.
+	forUpdate string
 }
 
 func (a billingAccess) getSubscription(studentID string) (*BillingSubscriptionRecord, error) {
@@ -223,6 +231,230 @@ func (a billingAccess) apply(sub BillingSubscriptionRecord, event BillingEventRe
 	return true, "applied", nil
 }
 
+// BillingDecision is what the caller decides once the stored subscription has
+// been read inside the transaction that will write it.
+type BillingDecision struct {
+	Subscription BillingSubscriptionRecord
+	Entitlement  EntitlementRecord
+	// Outcome "ignored" writes nothing and records the event as ignored. Any
+	// other value is treated as an applied transition.
+	Outcome string
+}
+
+// ErrBillingConflict marks an event whose provider subscription or customer
+// already belongs to another account.
+var ErrBillingConflict = errors.New("billing: provider identity belongs to another account")
+
+// applyVerified runs resolution, ownership, the stored-state read, the caller's
+// decision and the three writes in one transaction. The old shape read the
+// subscription in the handler, computed a transition from it and wrote later,
+// so two concurrent events could both decide against the same previous row and
+// the later write won. decide is called with the row locked for the duration.
+func (a billingAccess) applyVerified(provider, studentID, subscriptionID, customerID string, event BillingEventRecord, decide func(studentID string, prev *BillingSubscriptionRecord) (BillingDecision, error)) (bool, string, error) {
+	ctx := context.Background()
+	provider = strings.TrimSpace(provider)
+	studentID = strings.TrimSpace(studentID)
+	subscriptionID = strings.TrimSpace(subscriptionID)
+	customerID = strings.TrimSpace(customerID)
+	if provider == "" || strings.TrimSpace(event.EventID) == "" {
+		return false, "", errors.New("billing: provider and event id are required")
+	}
+
+	tx, err := a.db.BeginTx(ctx, nil)
+	if err != nil {
+		return false, "", fmt.Errorf("billing: begin: %w", err)
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	// Resolve the learner inside the transaction: the ids may name a row that
+	// another webhook wrote a moment ago.
+	if studentID == "" && subscriptionID != "" {
+		studentID, err = a.studentForSubscriptionTx(ctx, tx, provider, subscriptionID)
+		if err != nil {
+			return false, "", err
+		}
+	}
+	if studentID == "" && customerID != "" {
+		studentID, err = a.studentForCustomerTx(ctx, tx, provider, customerID)
+		if err != nil {
+			return false, "", err
+		}
+	}
+	if studentID == "" {
+		if err := tx.Commit(); err != nil {
+			return false, "", fmt.Errorf("billing: commit ignored: %w", err)
+		}
+		return false, "ignored", nil
+	}
+
+	// Ownership is re-checked here, not only in the handler, so the gap between
+	// the handler's read and this write cannot be used to attach a provider
+	// identity to a second account.
+	if subscriptionID != "" {
+		owner, err := a.studentForSubscriptionTx(ctx, tx, provider, subscriptionID)
+		if err != nil {
+			return false, "", err
+		}
+		if owner != "" && owner != studentID {
+			return false, "conflict", ErrBillingConflict
+		}
+	}
+	if customerID != "" {
+		owner, err := a.studentForCustomerTx(ctx, tx, provider, customerID)
+		if err != nil {
+			return false, "", err
+		}
+		if owner != "" && owner != studentID {
+			return false, "conflict", ErrBillingConflict
+		}
+	}
+
+	event.Provider = provider
+	event.StudentID = studentID
+	event.EventID = strings.TrimSpace(event.EventID)
+	event.EventType = strings.TrimSpace(event.EventType)
+	if event.ReceivedAt.IsZero() {
+		event.ReceivedAt = time.Now().UTC()
+	}
+	if event.OccurredAt.IsZero() {
+		event.OccurredAt = event.ReceivedAt
+	}
+
+	result, err := tx.ExecContext(ctx, a.rebind(`
+		INSERT INTO billing_events
+			(provider, event_id, event_type, student_id, provider_subscription_id, occurred_at, received_at, outcome, detail)
+		VALUES (?, ?, ?, ?, ?, ?, ?, 'received', '')
+		ON CONFLICT(provider, event_id) DO NOTHING
+	`), event.Provider, event.EventID, event.EventType, event.StudentID, event.ProviderSubscriptionID,
+		event.OccurredAt.UnixNano(), event.ReceivedAt.UnixNano())
+	if err != nil {
+		return false, "", fmt.Errorf("billing: record event: %w", err)
+	}
+	inserted, err := result.RowsAffected()
+	if err != nil {
+		return false, "", fmt.Errorf("billing: event rows affected: %w", err)
+	}
+	if inserted == 0 {
+		if err := tx.Commit(); err != nil {
+			return false, "", fmt.Errorf("billing: commit duplicate: %w", err)
+		}
+		return false, "duplicate", nil
+	}
+
+	prev, err := a.getSubscriptionTx(ctx, tx, studentID)
+	if err != nil {
+		return false, "", err
+	}
+	if prev != nil && !prev.LastEventAt.IsZero() && event.OccurredAt.Before(prev.LastEventAt) {
+		if err := markBillingEvent(ctx, tx, a.rebind, event.Provider, event.EventID, "stale", "event is older than the stored subscription"); err != nil {
+			return false, "", err
+		}
+		if err := tx.Commit(); err != nil {
+			return false, "", fmt.Errorf("billing: commit stale: %w", err)
+		}
+		return false, "stale", nil
+	}
+
+	decision, err := decide(studentID, prev)
+	if err != nil {
+		return false, "", err
+	}
+	if strings.EqualFold(decision.Outcome, "ignored") {
+		if err := markBillingEvent(ctx, tx, a.rebind, event.Provider, event.EventID, "ignored", "event carries no entitlement change"); err != nil {
+			return false, "", err
+		}
+		if err := tx.Commit(); err != nil {
+			return false, "", fmt.Errorf("billing: commit ignored: %w", err)
+		}
+		return false, "ignored", nil
+	}
+
+	if err := a.upsertSubscription(tx, decision.Subscription); err != nil {
+		return false, "", err
+	}
+	if err := a.upsertEntitlement(tx, decision.Entitlement); err != nil {
+		return false, "", err
+	}
+	if err := markBillingEvent(ctx, tx, a.rebind, event.Provider, event.EventID, "applied", ""); err != nil {
+		return false, "", err
+	}
+	if err := tx.Commit(); err != nil {
+		return false, "", fmt.Errorf("billing: commit applied: %w", err)
+	}
+	return true, "applied", nil
+}
+
+func markBillingEvent(ctx context.Context, tx *sql.Tx, rebind func(string) string, provider, eventID, outcome, detail string) error {
+	if _, err := tx.ExecContext(ctx, rebind(`
+		UPDATE billing_events SET outcome = ?, detail = ?
+		WHERE provider = ? AND event_id = ?
+	`), outcome, detail, provider, eventID); err != nil {
+		return fmt.Errorf("billing: mark %s: %w", outcome, err)
+	}
+	return nil
+}
+
+func (a billingAccess) studentForSubscriptionTx(ctx context.Context, tx *sql.Tx, provider, subscriptionID string) (string, error) {
+	var studentID string
+	err := tx.QueryRowContext(ctx, a.rebind(`
+		SELECT student_id FROM billing_subscriptions
+		WHERE provider = ? AND provider_subscription_id = ?
+	`), provider, subscriptionID).Scan(&studentID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", nil
+	}
+	if err != nil {
+		return "", fmt.Errorf("billing: read provider subscription: %w", err)
+	}
+	return studentID, nil
+}
+
+func (a billingAccess) studentForCustomerTx(ctx context.Context, tx *sql.Tx, provider, customerID string) (string, error) {
+	var studentID string
+	err := tx.QueryRowContext(ctx, a.rebind(`
+		SELECT student_id FROM billing_subscriptions
+		WHERE provider = ? AND provider_customer_id = ?
+	`), provider, customerID).Scan(&studentID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", nil
+	}
+	if err != nil {
+		return "", fmt.Errorf("billing: read provider customer: %w", err)
+	}
+	return studentID, nil
+}
+
+// getSubscriptionTx is getSubscription inside the caller's transaction, with a
+// row lock on Postgres. SQLite takes its write lock at BEGIN IMMEDIATE.
+func (a billingAccess) getSubscriptionTx(ctx context.Context, tx *sql.Tx, studentID string) (*BillingSubscriptionRecord, error) {
+	var (
+		out                                              BillingSubscriptionRecord
+		periodEnd, trialEnd, cancelAt, canceledAt, grace int64
+		lastEvent, updated                               int64
+	)
+	err := tx.QueryRowContext(ctx, a.rebind(`
+		SELECT student_id, provider, provider_customer_id, provider_subscription_id, price_id, status,
+		       current_period_end, trial_ends_at, cancel_at, canceled_at, grace_until, last_event_at, updated_at
+		FROM billing_subscriptions WHERE student_id = ?`+a.forUpdate), studentID).Scan(
+		&out.StudentID, &out.Provider, &out.ProviderCustomerID, &out.ProviderSubscriptionID, &out.PriceID, &out.Status,
+		&periodEnd, &trialEnd, &cancelAt, &canceledAt, &grace, &lastEvent, &updated,
+	)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("billing: read subscription: %w", err)
+	}
+	out.CurrentPeriodEnd = billingTime(periodEnd)
+	out.TrialEndsAt = billingTime(trialEnd)
+	out.CancelAt = billingTime(cancelAt)
+	out.CanceledAt = billingTime(canceledAt)
+	out.GraceUntil = billingTime(grace)
+	out.LastEventAt = billingTime(lastEvent)
+	out.UpdatedAt = billingTime(updated)
+	return &out, nil
+}
+
 func (a billingAccess) upsertSubscription(tx *sql.Tx, sub BillingSubscriptionRecord) error {
 	if sub.UpdatedAt.IsZero() {
 		sub.UpdatedAt = time.Now().UTC()
@@ -339,6 +571,10 @@ func (s *SQLiteStore) ApplyBillingEvent(sub BillingSubscriptionRecord, event Bil
 	return s.billing().apply(sub, event, ent)
 }
 
+func (s *SQLiteStore) ApplyVerifiedBillingEvent(provider, studentID, subscriptionID, customerID string, event BillingEventRecord, decide func(studentID string, prev *BillingSubscriptionRecord) (BillingDecision, error)) (bool, string, error) {
+	return s.billing().applyVerified(provider, studentID, subscriptionID, customerID, event, decide)
+}
+
 func (s *SQLiteStore) ListBillingEvents(studentID string, limit int) ([]BillingEventRecord, error) {
 	return s.billing().listEvents(studentID, limit)
 }
@@ -349,6 +585,10 @@ func (s *PostgresStore) GetBillingSubscription(studentID string) (*BillingSubscr
 
 func (s *PostgresStore) ApplyBillingEvent(sub BillingSubscriptionRecord, event BillingEventRecord, ent EntitlementRecord) (bool, string, error) {
 	return s.billing().apply(sub, event, ent)
+}
+
+func (s *PostgresStore) ApplyVerifiedBillingEvent(provider, studentID, subscriptionID, customerID string, event BillingEventRecord, decide func(studentID string, prev *BillingSubscriptionRecord) (BillingDecision, error)) (bool, string, error) {
+	return s.billing().applyVerified(provider, studentID, subscriptionID, customerID, event, decide)
 }
 
 func (s *PostgresStore) ListBillingEvents(studentID string, limit int) ([]BillingEventRecord, error) {

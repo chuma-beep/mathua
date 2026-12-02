@@ -35,6 +35,13 @@ const (
 	EventPaymentFailed       EventType = "invoice.payment_failed"
 	EventRefundIssued        EventType = "refund.issued"
 	EventChargebackOpened    EventType = "chargeback.opened"
+	// EventChargebackReversed is the merchant winning the dispute. Access is
+	// restored for the paid period that was never actually refunded.
+	EventChargebackReversed EventType = "chargeback.reversed"
+	// EventSubscriptionCancelScheduled is an active subscription with a
+	// cancellation queued for the end of the period. It is distinct from a
+	// finished cancellation: access continues and CancelAt is shown in the UI.
+	EventSubscriptionCancelScheduled EventType = "subscription.cancel_scheduled"
 )
 
 // Event is the verified, minimal fact a webhook delivers. It carries no card
@@ -183,12 +190,34 @@ func Apply(prev *Subscription, event Event, now time.Time) (Decision, error) {
 		state.ValidUntil = event.OccurredAt.UTC()
 	case EventPaymentFailed:
 		sub.Status = "past_due"
-		if sub.GraceUntil.IsZero() || !sub.GraceUntil.After(now) {
+		// Set the window once. Resetting it when it had expired turned the
+		// 72-hour grace period into an indefinite one on every retry.
+		if sub.GraceUntil.IsZero() {
 			sub.GraceUntil = now.Add(GracePeriod).UTC()
 		}
 		state.Status = "past_due"
 		state.ValidUntil = sub.CurrentPeriodEnd
 		state.GraceUntil = sub.GraceUntil
+	case EventSubscriptionCancelScheduled:
+		if sub.CurrentPeriodEnd.IsZero() {
+			return Decision{}, errors.New("billing: cancel_scheduled needs current_period_end")
+		}
+		sub.Status = "active"
+		sub.CanceledAt = time.Time{}
+		if sub.CancelAt.IsZero() {
+			sub.CancelAt = sub.CurrentPeriodEnd.UTC()
+		}
+		state.Status = "active"
+		state.ValidUntil = sub.CurrentPeriodEnd
+	case EventChargebackReversed:
+		// The money was never returned, so the paid period stands.
+		if sub.CurrentPeriodEnd.IsZero() {
+			return Decision{Outcome: "ignored", Subscription: sub}, nil
+		}
+		sub.Status = "active"
+		sub.GraceUntil = time.Time{}
+		state.Status = "active"
+		state.ValidUntil = sub.CurrentPeriodEnd
 	case EventRefundIssued, EventChargebackOpened:
 		// A refund or an opened chargeback revokes Plus immediately. Keeping
 		// access after the money has been returned would make the paid feature

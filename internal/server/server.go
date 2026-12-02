@@ -3389,6 +3389,18 @@ func (s *Server) handleAccountDelete(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	// A live subscription outlives the account row. Deleting the identity would
+	// leave the learner billed, and the next renewal webhook would reference a
+	// student id that no longer exists. Cancel first.
+	if store, ok := s.billingStore(); ok {
+		if sub, err := store.GetBillingSubscription(studentID); err == nil && sub != nil {
+			switch sub.Status {
+			case "active", "trialing", "past_due":
+				writeError(w, "cancel your subscription before deleting the account", http.StatusConflict)
+				return
+			}
+		}
+	}
 	if err := s.eng.DeleteAccount(studentID, req.Phrase); err != nil {
 		if errors.Is(err, engine.ErrDeletePhraseMismatch) {
 			writeError(w, "confirmation phrase does not match", 400)

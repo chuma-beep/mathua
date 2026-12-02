@@ -5,7 +5,9 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"io"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -13,6 +15,7 @@ import (
 
 	"github.com/chuma-beep/mathua/internal/billing"
 	"github.com/chuma-beep/mathua/internal/billing/paddle"
+	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
 
@@ -174,6 +177,19 @@ func (s *Server) handleBillingCheckout(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "sign in before upgrading", http.StatusUnauthorized)
 		return
 	}
+	// A guest id is disposable and can be re-claimed, so a purchase made under
+	// one would be tied to a row the buyer cannot keep. Checkout requires a
+	// registered account before any provider call.
+	if !s.registeredAccount(studentID) {
+		writeError(w, "create an account before upgrading", http.StatusForbidden)
+		return
+	}
+	// An account that already has Plus (paid or contributor) must not be sold a
+	// second subscription.
+	if ent := s.entitlementForStudent(studentID); ent.Plan != entitlements.PlanFree {
+		writeError(w, "this account already has Plus", http.StatusConflict)
+		return
+	}
 	s.recordProductEvent(studentID, productEventUpgradeCTAClicked,
 		opaqueEventKey("upgrade-cta", time.Now().UTC().Format("2006-01-02")), "", "upgrade", 0)
 	if s.paddle == nil || !s.billingCheckoutEnabled || !s.paddle.Configured() {
@@ -237,6 +253,13 @@ func (s *Server) handleBillingWebhook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// When the provider verifier is configured, the legacy X-Mathua-Signature
+	// path must be off: its HMAC can be replayed, and leaving it live on the
+	// same endpoint defeats the provider signature.
+	if s.paddle != nil && s.paddle.WebhookReady() {
+		writeError(w, "billing webhook requires a provider signature", http.StatusUnauthorized)
+		return
+	}
 	if !s.billingConfigured() {
 		writeError(w, "billing webhook is not configured", http.StatusServiceUnavailable)
 		return
@@ -291,127 +314,103 @@ func (s *Server) applyVerifiedBillingEvent(w http.ResponseWriter, event billing.
 		writeError(w, "billing storage is not available", http.StatusServiceUnavailable)
 		return
 	}
-	studentID := strings.TrimSpace(event.StudentID)
-	if studentID == "" && event.SubscriptionID != "" {
-		if existing, err := store.GetBillingSubscriptionByProvider(provider, event.SubscriptionID); err == nil && existing != nil {
-			studentID = existing.StudentID
-		}
-	}
-	if studentID == "" && event.CustomerID != "" {
-		if id, err := store.GetBillingStudentByCustomer(provider, event.CustomerID); err == nil {
-			studentID = id
-		}
-	}
-	if studentID == "" {
-		// A renewal without custom_data still carries the subscription id. If
-		// neither identifies a learner, ignore the event rather than guessing.
-		writeJSON(w, map[string]any{"ok": true, "outcome": "ignored"})
-		return
-	}
-	event.StudentID = studentID
-
-	// A provider subscription or customer belongs to exactly one Mathua
-	// account. A conflicting event is refused before any state is written.
-	if event.SubscriptionID != "" {
-		if existing, err := store.GetBillingSubscriptionByProvider(provider, event.SubscriptionID); err != nil {
-			writeError(w, "could not read the provider subscription", http.StatusInternalServerError)
-			return
-		} else if existing != nil && existing.StudentID != studentID {
-			writeError(w, "provider subscription belongs to another account", http.StatusConflict)
+	// A verified webhook for a price this deployment does not sell is not a
+	// subscription change here, whatever the provider says.
+	if event.PriceID != "" && s.paddle != nil {
+		if event.PriceID != s.paddle.PriceID("monthly") && event.PriceID != s.paddle.PriceID("annual") {
+			log.Printf("billing: ignoring event %s for an unknown price %s", event.ID, event.PriceID)
+			writeJSON(w, map[string]any{"ok": true, "outcome": "ignored"})
 			return
 		}
-	}
-	if event.CustomerID != "" {
-		if existing, err := store.GetBillingStudentByCustomer(provider, event.CustomerID); err != nil {
-			writeError(w, "could not read the provider customer", http.StatusInternalServerError)
-			return
-		} else if existing != "" && existing != studentID {
-			writeError(w, "provider customer belongs to another account", http.StatusConflict)
-			return
-		}
-	}
-
-	prev, err := store.GetBillingSubscription(studentID)
-	if err != nil {
-		writeError(w, "could not read the subscription", http.StatusInternalServerError)
-		return
-	}
-	var previous billing.Subscription
-	if prev != nil {
-		previous = billing.Subscription{
-			StudentID:              prev.StudentID,
-			Provider:               prev.Provider,
-			ProviderCustomerID:     prev.ProviderCustomerID,
-			ProviderSubscriptionID: prev.ProviderSubscriptionID,
-			PriceID:                prev.PriceID,
-			Status:                 prev.Status,
-			CurrentPeriodEnd:       prev.CurrentPeriodEnd,
-			TrialEndsAt:            prev.TrialEndsAt,
-			CancelAt:               prev.CancelAt,
-			CanceledAt:             prev.CanceledAt,
-			GraceUntil:             prev.GraceUntil,
-			LastEventAt:            prev.LastEventAt,
-			UpdatedAt:              prev.UpdatedAt,
-		}
-	}
-	// Transaction events often arrive before the subscription event and carry
-	// no billing period. The subscription event is the one that grants access,
-	// so an activation-shaped event with no period is ignored, not widened to a
-	// lifetime grant. A known period from the stored subscription is reused.
-	if (billingNeedsPeriod(event.Type) || event.Type == billing.EventSubscriptionCancel) && event.CurrentPeriodEnd.IsZero() && prev != nil {
-		event.CurrentPeriodEnd = prev.CurrentPeriodEnd
-	}
-	if billingNeedsPeriod(event.Type) && event.CurrentPeriodEnd.IsZero() {
-		writeJSON(w, map[string]any{"ok": true, "outcome": "ignored"})
-		return
-	}
-
-	decision, applyErr := billing.Apply(&previous, event, now)
-	if applyErr == billing.ErrUnknownEvent {
-		writeJSON(w, map[string]any{"ok": true, "outcome": "ignored"})
-		return
-	}
-	if applyErr != nil {
-		writeError(w, applyErr.Error(), http.StatusBadRequest)
-		return
-	}
-
-	sub := decision.Subscription
-	subRecord := storage.BillingSubscriptionRecord{
-		StudentID:              sub.StudentID,
-		Provider:               sub.Provider,
-		ProviderCustomerID:     sub.ProviderCustomerID,
-		ProviderSubscriptionID: sub.ProviderSubscriptionID,
-		PriceID:                sub.PriceID,
-		Status:                 sub.Status,
-		CurrentPeriodEnd:       sub.CurrentPeriodEnd,
-		TrialEndsAt:            sub.TrialEndsAt,
-		CancelAt:               sub.CancelAt,
-		CanceledAt:             sub.CanceledAt,
-		GraceUntil:             sub.GraceUntil,
-		LastEventAt:            sub.LastEventAt,
-		UpdatedAt:              now,
 	}
 	eventRecord := storage.BillingEventRecord{
 		Provider:               provider,
 		EventID:                event.ID,
 		EventType:              string(event.Type),
-		StudentID:              event.StudentID,
 		ProviderSubscriptionID: event.SubscriptionID,
 		OccurredAt:             event.OccurredAt,
 		ReceivedAt:             now,
 	}
-	entRecord := storage.EntitlementRecord{
-		StudentID:  event.StudentID,
-		Plan:       decision.State.Plan,
-		Status:     decision.State.Status,
-		Source:     "billing:" + provider,
-		ValidUntil: decision.State.ValidUntil,
-		GraceUntil: decision.State.GraceUntil,
-		UpdatedAt:  now,
-	}
-	applied, outcome, err := store.ApplyBillingEvent(subRecord, eventRecord, entRecord)
+	// The stored subscription is read inside this transaction and locked for the
+	// write, so two webhooks cannot both decide against the same previous row.
+	applied, outcome, err := store.ApplyVerifiedBillingEvent(
+		provider, event.StudentID, event.SubscriptionID, event.CustomerID, eventRecord,
+		func(studentID string, prev *storage.BillingSubscriptionRecord) (storage.BillingDecision, error) {
+			event.StudentID = studentID
+			var previous billing.Subscription
+			if prev != nil {
+				previous = billing.Subscription{
+					StudentID:              prev.StudentID,
+					Provider:               prev.Provider,
+					ProviderCustomerID:     prev.ProviderCustomerID,
+					ProviderSubscriptionID: prev.ProviderSubscriptionID,
+					PriceID:                prev.PriceID,
+					Status:                 prev.Status,
+					CurrentPeriodEnd:       prev.CurrentPeriodEnd,
+					TrialEndsAt:            prev.TrialEndsAt,
+					CancelAt:               prev.CancelAt,
+					CanceledAt:             prev.CanceledAt,
+					GraceUntil:             prev.GraceUntil,
+					LastEventAt:            prev.LastEventAt,
+					UpdatedAt:              prev.UpdatedAt,
+				}
+			}
+			// Transaction events often arrive before the subscription event and
+			// carry no billing period. The subscription event is the one that
+			// grants access, so an activation-shaped event with no period is
+			// ignored, not widened to a lifetime grant. A known period from the
+			// stored subscription is reused.
+			// Reuse a known period only while the subscription is paying. A
+			// canceled or past-due row's old period must not be copied onto a
+			// paid invoice: that silently reactivates a dead subscription.
+			reusable := prev != nil && (prev.Status == "active" || prev.Status == "trialing")
+			if (billingNeedsPeriod(event.Type) || event.Type == billing.EventSubscriptionCancel) && event.CurrentPeriodEnd.IsZero() && reusable {
+				event.CurrentPeriodEnd = prev.CurrentPeriodEnd
+			}
+			if billingNeedsPeriod(event.Type) && event.CurrentPeriodEnd.IsZero() {
+				return storage.BillingDecision{Outcome: "ignored"}, nil
+			}
+			decision, applyErr := billing.Apply(&previous, event, now)
+			if applyErr == billing.ErrUnknownEvent {
+				return storage.BillingDecision{Outcome: "ignored"}, nil
+			}
+			if applyErr != nil {
+				return storage.BillingDecision{}, applyErr
+			}
+			sub := decision.Subscription
+			return storage.BillingDecision{
+				Subscription: storage.BillingSubscriptionRecord{
+					StudentID:              sub.StudentID,
+					Provider:               sub.Provider,
+					ProviderCustomerID:     sub.ProviderCustomerID,
+					ProviderSubscriptionID: sub.ProviderSubscriptionID,
+					PriceID:                sub.PriceID,
+					Status:                 sub.Status,
+					CurrentPeriodEnd:       sub.CurrentPeriodEnd,
+					TrialEndsAt:            sub.TrialEndsAt,
+					CancelAt:               sub.CancelAt,
+					CanceledAt:             sub.CanceledAt,
+					GraceUntil:             sub.GraceUntil,
+					LastEventAt:            sub.LastEventAt,
+					UpdatedAt:              now,
+				},
+				Entitlement: storage.EntitlementRecord{
+					StudentID:  studentID,
+					Plan:       decision.State.Plan,
+					Status:     decision.State.Status,
+					Source:     "billing:" + provider,
+					ValidUntil: decision.State.ValidUntil,
+					GraceUntil: decision.State.GraceUntil,
+					UpdatedAt:  now,
+				},
+				Outcome: "applied",
+			}, nil
+		})
 	if err != nil {
+		if errors.Is(err, storage.ErrBillingConflict) {
+			writeError(w, "provider identity belongs to another account", http.StatusConflict)
+			return
+		}
 		writeError(w, "could not apply the billing event", http.StatusInternalServerError)
 		return
 	}
@@ -427,7 +426,7 @@ func billingNeedsPeriod(t billing.EventType) bool {
 	switch t {
 	case billing.EventTrialConverted, billing.EventSubscriptionActive,
 		billing.EventSubscriptionRenewed, billing.EventSubscriptionReact,
-		billing.EventInvoicePaid:
+		billing.EventInvoicePaid, billing.EventSubscriptionCancelScheduled:
 		return true
 	default:
 		return false

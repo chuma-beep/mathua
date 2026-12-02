@@ -45,7 +45,12 @@ func NewSQLiteStore(path string) (*SQLiteStore, error) {
 		if strings.Contains(path, "?") {
 			sep = "&"
 		}
-		dsn = path + sep + "_foreign_keys=on&_busy_timeout=5000"
+		// _txlock=immediate makes every Begin take the write lock instead of
+		// upgrading a read lock mid-transaction, which is the SQLITE_BUSY path
+		// busy_timeout cannot wait out. The two pragmas are per connection, so
+		// they belong in the DSN: a one-shot Exec applies to whichever pooled
+		// connection it lands on and leaves the other seven at their defaults.
+		dsn = path + sep + "_foreign_keys=on&_busy_timeout=5000&_txlock=immediate&_synchronous=NORMAL&_cache_size=-32768"
 	}
 	db, err := sql.Open("sqlite3", dsn)
 	if err != nil {
@@ -62,21 +67,9 @@ func NewSQLiteStore(path string) (*SQLiteStore, error) {
 	if _, err := db.Exec("PRAGMA journal_mode=WAL"); err != nil {
 		return nil, fmt.Errorf("enable WAL: %w", err)
 	}
-	// 32 MB of page cache, held in the process rather than left to the kernel.
-	// The database is 368 MB (2026-10-23) so most reads miss either way, but an
-	// explicit cache makes the resident cost predictable instead of letting the
-	// go runtime and SQLite compete for the last few megabytes.
-	if _, err := db.Exec("PRAGMA cache_size=-32768"); err != nil {
-		return nil, fmt.Errorf("set cache size: %w", err)
-	}
-	// WAL with synchronous=NORMAL means a commit does not fsync a volume whose
-	// measured throughput is 20 MB/s. The cost is the last few transactions if
-	// the host loses power; the database is not corrupted, and a learner's
-	// unsaved answer is already retried by the client. The default (FULL) makes
-	// every graded answer wait for the disk.
-	if _, err := db.Exec("PRAGMA synchronous=NORMAL"); err != nil {
-		return nil, fmt.Errorf("set synchronous: %w", err)
-	}
+	// 32 MB of page cache and synchronous=NORMAL are set per connection in the
+	// DSN above; a one-shot Exec here applied to only one of the eight pooled
+	// connections, so seven ran with SQLite's defaults.
 	// Fix 7 (revised): small pool instead of a single connection. WAL
 	// allows one writer plus concurrent readers; concurrent writers
 	// serialize inside SQLite and ride the 5s busy_timeout above. A pool
@@ -148,6 +141,9 @@ func authMigrate(db *sql.DB) error {
 		"ALTER TABLE students ADD COLUMN avatar_url TEXT NOT NULL DEFAULT ''",
 		"ALTER TABLE students ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 0",
 		"ALTER TABLE students ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0",
+		// A provider customer belongs to one account. Without this, two webhook
+		// deliveries racing on the same customer could bind it twice.
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_billing_provider_customer ON billing_subscriptions(provider, provider_customer_id) WHERE provider_customer_id <> ''",
 		// Coarse location from the Cloudflare edge. Country only, never a city
 		// or a coordinate, and never alongside a stored IP address.
 		"ALTER TABLE students ADD COLUMN country TEXT NOT NULL DEFAULT ''",
@@ -782,8 +778,18 @@ func consumeSingleUseToken(db *sql.DB, table, tokenHash string) (string, bool, e
 	if err != nil || used != 0 || time.Now().UTC().After(exp) {
 		return "", false, nil
 	}
-	if _, err := tx.Exec("UPDATE "+table+" SET used = 1 WHERE token_hash = ?", tokenHash); err != nil {
+	// Conditional on used = 0 so two concurrent redemptions cannot both pass the
+	// read above and both be told they burned the token.
+	res, err := tx.Exec("UPDATE "+table+" SET used = 1 WHERE token_hash = ? AND used = 0", tokenHash)
+	if err != nil {
 		return "", false, fmt.Errorf("burn token: %w", err)
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return "", false, fmt.Errorf("burn token rows: %w", err)
+	}
+	if n == 0 {
+		return "", false, nil
 	}
 	if err := tx.Commit(); err != nil {
 		return "", false, fmt.Errorf("commit token: %w", err)
@@ -1681,7 +1687,7 @@ func (s *SQLiteStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM notifications WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM notification_scan_state WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM notification_preferences WHERE student_id = ?", []interface{}{studentID}},
-		{"DELETE FROM ai_usage WHERE usage_key = ?", []interface{}{studentID}},
+		{"DELETE FROM ai_usage WHERE usage_key = ? OR usage_key = ?", []interface{}{"u:" + studentID, studentID}},
 		{"DELETE FROM friendships WHERE student_a = ? OR student_b = ?", []interface{}{studentID, studentID}},
 		{"DELETE FROM friend_blocks WHERE blocker_id = ? OR blocked_id = ?", []interface{}{studentID, studentID}},
 		{"DELETE FROM product_events WHERE student_id = ?", []interface{}{studentID}},

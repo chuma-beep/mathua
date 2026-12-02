@@ -169,3 +169,101 @@ func TestApplyPreservesProviderIdentityAcrossEvents(t *testing.T) {
 		t.Fatalf("provider ids were lost: %+v", decision.Subscription)
 	}
 }
+
+// A retry after the grace window has passed must not silently grant a second
+// 72 hours. That turned a bounded courtesy into indefinite access.
+func TestApplyPaymentFailureDoesNotResetAnExpiredGrace(t *testing.T) {
+	now := time.Date(2026, 11, 28, 10, 0, 0, 0, time.UTC)
+	periodEnd := now.Add(10 * 24 * time.Hour)
+	active := baseEvent(EventSubscriptionActive, now)
+	active.CurrentPeriodEnd = periodEnd
+	decision, err := Apply(nil, active, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	failed := baseEvent(EventPaymentFailed, now.Add(time.Hour))
+	decision, err = Apply(&decision.Subscription, failed, now.Add(time.Hour))
+	if err != nil {
+		t.Fatal(err)
+	}
+	firstGrace := decision.State.GraceUntil
+
+	late := eventWithID(failed, "evt_retry")
+	late.OccurredAt = now.Add(10 * 24 * time.Hour)
+	decision, err = Apply(&decision.Subscription, late, now.Add(10*24*time.Hour))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !decision.State.GraceUntil.Equal(firstGrace) {
+		t.Fatalf("grace moved from %s to %s on retry", firstGrace, decision.State.GraceUntil)
+	}
+}
+
+// A scheduled cancellation is not a cancellation yet: access continues to the
+// paid-through date and the pending cancel date is shown rather than wiped.
+func TestApplyScheduledCancellationKeepsAccess(t *testing.T) {
+	now := time.Date(2026, 11, 28, 10, 0, 0, 0, time.UTC)
+	periodEnd := now.Add(30 * 24 * time.Hour)
+	active := baseEvent(EventSubscriptionActive, now)
+	active.CurrentPeriodEnd = periodEnd
+	decision, err := Apply(nil, active, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	scheduled := baseEvent(EventSubscriptionCancelScheduled, now.Add(time.Hour))
+	scheduled.CancelAt = periodEnd
+	decision, err = Apply(&decision.Subscription, scheduled, now.Add(time.Hour))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if decision.State.Status != "active" {
+		t.Fatalf("status %q, want active", decision.State.Status)
+	}
+	if !decision.State.ValidUntil.Equal(periodEnd) {
+		t.Fatalf("valid until %s, want %s", decision.State.ValidUntil, periodEnd)
+	}
+	if !decision.Subscription.CancelAt.Equal(periodEnd) {
+		t.Fatalf("cancel_at %s, want %s", decision.Subscription.CancelAt, periodEnd)
+	}
+}
+
+// The merchant winning a chargeback means the money was never returned, so the
+// paid period is restored.
+func TestApplyChargebackReversedRestoresAccess(t *testing.T) {
+	now := time.Date(2026, 11, 28, 10, 0, 0, 0, time.UTC)
+	periodEnd := now.Add(30 * 24 * time.Hour)
+	active := baseEvent(EventSubscriptionActive, now)
+	active.CurrentPeriodEnd = periodEnd
+	decision, err := Apply(nil, active, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	opened := baseEvent(EventChargebackOpened, now.Add(time.Hour))
+	decision, err = Apply(&decision.Subscription, opened, now.Add(time.Hour))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if decision.State.Status != "expired" {
+		t.Fatalf("chargeback status %q, want expired", decision.State.Status)
+	}
+
+	reversed := baseEvent(EventChargebackReversed, now.Add(2*time.Hour))
+	decision, err = Apply(&decision.Subscription, reversed, now.Add(2*time.Hour))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if decision.State.Status != "active" {
+		t.Fatalf("reversed status %q, want active", decision.State.Status)
+	}
+	if !decision.State.ValidUntil.Equal(periodEnd) {
+		t.Fatalf("reversed valid until %s, want %s", decision.State.ValidUntil, periodEnd)
+	}
+}
+
+func eventWithID(e Event, id string) Event {
+	e.ID = id
+	return e
+}

@@ -83,7 +83,7 @@ func TestVerifyWebhookRejectsBadSignatureAndStaleTimestamp(t *testing.T) {
 	if err := c.VerifyWebhook(body, signForTest("wrong", body, now), now); err == nil {
 		t.Fatal("wrong secret accepted")
 	}
-	if err := c.VerifyWebhook(body, header, now.Add(10*time.Second)); err == nil {
+	if err := c.VerifyWebhook(body, header, now.Add(2*time.Minute)); err == nil {
 		t.Fatal("stale timestamp accepted")
 	}
 	if err := c.VerifyWebhook(body, "ts=1;h1=zz", now); err == nil {
@@ -131,9 +131,71 @@ func TestParseEventMapsTransactionAndAdjustment(t *testing.T) {
 	if err != nil || event.Type != billing.EventInvoicePaid || event.SubscriptionID != "sub_1" {
 		t.Fatalf("transaction event = %+v %v", event, err)
 	}
-	adj := []byte(`{"event_id":"evt_adj","event_type":"adjustment.created","data":{"action":"refund","customer_id":"ctm_1","subscription_id":"sub_1","custom_data":{"student_id":"stu_1"}}}`)
+	adj := []byte(`{"event_id":"evt_adj","event_type":"adjustment.created","data":{"action":"refund","status":"approved","customer_id":"ctm_1","subscription_id":"sub_1","custom_data":{"student_id":"stu_1"}}}`)
 	event, err = ParseEvent(adj)
 	if err != nil || event.Type != billing.EventRefundIssued || event.SubscriptionID != "sub_1" {
 		t.Fatalf("adjustment event = %+v %v", event, err)
+	}
+	// A pending or rejected adjustment is not money that moved.
+	pending := []byte(`{"event_id":"evt_pending","event_type":"adjustment.created","data":{"action":"refund","status":"pending","customer_id":"ctm_1","subscription_id":"sub_1"}}`)
+	event, err = ParseEvent(pending)
+	if err != nil || event.Type == billing.EventRefundIssued {
+		t.Fatalf("pending adjustment must not revoke access: %+v %v", event, err)
+	}
+	// A reversed chargeback is the merchant winning, not a new chargeback.
+	reversed := []byte(`{"event_id":"evt_rev","event_type":"adjustment.created","data":{"action":"chargeback_reverse","status":"approved","customer_id":"ctm_1","subscription_id":"sub_1"}}`)
+	event, err = ParseEvent(reversed)
+	if err != nil || event.Type != billing.EventChargebackReversed {
+		t.Fatalf("chargeback_reverse = %+v %v", event, err)
+	}
+}
+
+// A created subscription must carry the status the provider sent. Forcing every
+// non-trial state to active granted access to paused and canceled subscriptions.
+func TestParseEventMapsCreatedStatus(t *testing.T) {
+	cases := map[string]billing.EventType{
+		"active":   billing.EventSubscriptionActive,
+		"trialing": billing.EventTrialStarted,
+		"paused":   billing.EventSubscriptionExpired,
+		"canceled": billing.EventSubscriptionCancel,
+		"past_due": billing.EventPaymentFailed,
+	}
+	for status, want := range cases {
+		raw := `{"event_id":"evt_` + status + `","event_type":"subscription.created","data":{"id":"sub_1","status":"` + status + `","customer_id":"ctm_1"}}`
+		event, err := ParseEvent([]byte(raw))
+		if err != nil {
+			t.Fatalf("%s: %v", status, err)
+		}
+		if event.Type != want {
+			t.Errorf("status %s mapped to %s, want %s", status, event.Type, want)
+		}
+	}
+}
+
+// An active subscription with a queued cancellation is not a renewal: reading it
+// as one wiped the pending cancel date the settings page needs to show.
+func TestParseEventMapsScheduledCancellation(t *testing.T) {
+	raw := []byte(`{"event_id":"evt_sched","event_type":"subscription.updated","data":{"id":"sub_1","status":"active","customer_id":"ctm_1","current_billing_period":{"ends_at":"2026-12-28T10:00:00Z"},"scheduled_change":{"action":"cancel","effective_at":"2026-12-28T10:00:00Z"}}}`)
+	event, err := ParseEvent(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if event.Type != billing.EventSubscriptionCancelScheduled {
+		t.Fatalf("event type %s, want %s", event.Type, billing.EventSubscriptionCancelScheduled)
+	}
+	if event.CancelAt.IsZero() {
+		t.Fatal("scheduled cancellation lost its effective date")
+	}
+}
+
+// NextBilledAt is the next charge, not the end of a trial.
+func TestParseEventDoesNotTreatNextBillingAsATrial(t *testing.T) {
+	raw := []byte(`{"event_id":"evt_no_trial","event_type":"subscription.updated","data":{"id":"sub_1","status":"active","customer_id":"ctm_1","next_billed_at":"2027-01-28T10:00:00Z","current_billing_period":{"ends_at":"2026-12-28T10:00:00Z"},"items":[{"price":{"id":"pri_monthly"}}]}}`)
+	event, err := ParseEvent(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !event.TrialEndsAt.IsZero() {
+		t.Fatalf("trial end invented from the next charge: %s", event.TrialEndsAt)
 	}
 }

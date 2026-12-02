@@ -27,8 +27,10 @@ const (
 	// SandboxBaseURL is the only API host this build calls. A live key must not
 	// be used until the owner and Paddle both approve production activation.
 	SandboxBaseURL = "https://sandbox-api.paddle.com"
-	// SignatureTolerance is Paddle's documented replay window.
-	SignatureTolerance = 5 * time.Second
+	// SignatureTolerance bounds replay. Paddle signs the delivery time, and a
+	// busy queue or a clock behind by a few seconds must not reject a real
+	// event; five seconds was tighter than the delivery path.
+	SignatureTolerance = 60 * time.Second
 	// CheckoutTimeout bounds one provider request. Checkout creation is a user
 	// action, not a background job, and a slow provider must not hold a request
 	// open indefinitely.
@@ -342,17 +344,19 @@ func ParseEvent(raw []byte) (billing.Event, error) {
 		event.CustomerID = sub.CustomerID
 		event.StudentID = sub.CustomData["student_id"]
 		event.CurrentPeriodEnd = parseTime(sub.CurrentBillingPeriod.EndsAt, time.Time{})
-		event.TrialEndsAt = parseTime(sub.NextBilledAt, time.Time{})
+		// NextBilledAt is the next charge, not the end of a trial. Using it as a
+		// fallback stamped a paying subscriber's trial end into the future.
 		if len(sub.Items) > 0 {
 			event.PriceID = sub.Items[0].Price.ID
 			if sub.Items[0].TrialDates != nil {
-				event.TrialEndsAt = parseTime(sub.Items[0].TrialDates.EndsAt, event.TrialEndsAt)
+				event.TrialEndsAt = parseTime(sub.Items[0].TrialDates.EndsAt, time.Time{})
 			}
 		}
 		if sub.ScheduledChange != nil && sub.ScheduledChange.Action == "cancel" {
 			event.CancelAt = parseTime(sub.ScheduledChange.EffectiveAt, time.Time{})
 		}
-		event.Type = subscriptionEventType(payload.EventType, sub.Status)
+		scheduledCancel := sub.ScheduledChange != nil && strings.EqualFold(sub.ScheduledChange.Action, "cancel")
+		event.Type = subscriptionEventType(payload.EventType, sub.Status, scheduledCancel)
 	case strings.HasPrefix(payload.EventType, "transaction."):
 		var tx paddleTransaction
 		if err := json.Unmarshal(payload.Data, &tx); err != nil {
@@ -379,12 +383,12 @@ func ParseEvent(raw []byte) (billing.Event, error) {
 		event.CustomerID = adj.CustomerID
 		event.SubscriptionID = adj.SubscriptionID
 		event.StudentID = adj.CustomData["student_id"]
-		event.Type = adjustmentEventType(payload.EventType, adj.Action)
+		event.Type = adjustmentEventType(payload.EventType, adj.Action, adj.Status)
 	}
 	return event, nil
 }
 
-func subscriptionEventType(name, status string) billing.EventType {
+func subscriptionEventType(name, status string, scheduledCancel bool) billing.EventType {
 	switch name {
 	case "subscription.trialing":
 		return billing.EventTrialStarted
@@ -399,15 +403,30 @@ func subscriptionEventType(name, status string) billing.EventType {
 	case "subscription.activated":
 		return billing.EventSubscriptionActive
 	case "subscription.created":
-		if strings.EqualFold(status, "trialing") {
+		// A created subscription carries whatever status the provider says.
+		// Forcing every non-trial state to "active" granted access to paused
+		// and canceled subscriptions.
+		switch strings.ToLower(status) {
+		case "trialing":
 			return billing.EventTrialStarted
+		case "active":
+			return billing.EventSubscriptionActive
+		case "canceled":
+			return billing.EventSubscriptionCancel
+		case "past_due":
+			return billing.EventPaymentFailed
+		case "paused":
+			return billing.EventSubscriptionExpired
 		}
-		return billing.EventSubscriptionActive
+		return billing.EventType(name)
 	case "subscription.updated":
 		switch strings.ToLower(status) {
 		case "trialing":
 			return billing.EventTrialStarted
 		case "active":
+			if scheduledCancel {
+				return billing.EventSubscriptionCancelScheduled
+			}
 			return billing.EventSubscriptionRenewed
 		case "canceled":
 			return billing.EventSubscriptionCancel
@@ -430,9 +449,19 @@ func transactionEventType(name string) billing.EventType {
 	return billing.EventType(name)
 }
 
-func adjustmentEventType(name, action string) billing.EventType {
+func adjustmentEventType(name, action, status string) billing.EventType {
 	action = strings.ToLower(strings.TrimSpace(action))
+	status = strings.ToLower(strings.TrimSpace(status))
+	// A pending or rejected adjustment is not money that moved. Only an
+	// approved one may revoke access.
+	if status != "approved" {
+		return billing.EventType(name)
+	}
+	// "chargeback_reverse" is the merchant winning the dispute; substring
+	// matching on "chargeback" read it as a new chargeback and revoked access.
 	switch {
+	case strings.Contains(action, "chargeback_reverse"):
+		return billing.EventChargebackReversed
 	case strings.Contains(action, "chargeback"):
 		return billing.EventChargebackOpened
 	case strings.Contains(action, "refund"):
