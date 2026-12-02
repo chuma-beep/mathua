@@ -8,8 +8,8 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-55 paragraphs across 32 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
-and 25 `likely`. Every one sits
+46 paragraphs across 29 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+and 16 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
 drops the image, so that it needed no judgement, held 49 rows again, every one of them restored by
@@ -1441,6 +1441,14 @@ for `2x=6`. They are `mystery-add.svg`, `mystery-multiply.svg`, `balance-add.svg
 `balance-multiply.svg` under `public/diagrams/algebra/`. The two lesson files share one body, so
 the likely tier moves from 33 to 25 and the orphan total from 63 to 55; the lesson count drops
 from 34 to 32 because both files lose their last caption.
+
+**The function diagrams, 2026-12-02.** The three lessons `alg.func.evaluate`, `alg.func.notation` and
+`alg.seq.sum_arith` share one body and three dropped captions. The first caption became a Markdown
+table of square roots, the second a sentence that reads `sqrt(49)` as 7, and the third a line graph
+of the United States unemployment rate from 2000 to 2012, `unemployment-rate.svg` under
+`public/diagrams/algebra/`. Only the graph is a picture; the values of a square root are a table.
+The likely tier moves from 25 to 16 and the orphan total from 55 to 46; the lesson count drops from
+32 to 29 because each file loses its last caption.
 
 ## 8. Order of work
 

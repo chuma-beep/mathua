@@ -1,48 +1,6 @@
 {
   "orphan_caption_candidates": [
     {
-      "lesson": "teaching/alg.func.evaluate.md",
-      "line": 11,
-      "text": "Values of $\\sqrt{x}$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.func.evaluate.md",
-      "line": 33,
-      "text": "Values of $\\operatorname{sqrt}(x)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.func.evaluate.md",
-      "line": 195,
-      "text": "Unemployment in the United States",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.func.notation.md",
-      "line": 11,
-      "text": "Values of $\\sqrt{x}$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.func.notation.md",
-      "line": 33,
-      "text": "Values of $\\operatorname{sqrt}(x)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.func.notation.md",
-      "line": 195,
-      "text": "Unemployment in the United States",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/alg.ineq.compound.md",
       "line": 7,
       "text": "Possible SAT Scores",
@@ -74,27 +32,6 @@
       "lesson": "teaching/alg.linear.standard_form.md",
       "line": 211,
       "text": "Graphing $2x-3y=0 $ with Slope Triangles",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.seq.sum_arith.md",
-      "line": 11,
-      "text": "Values of $\\sqrt{x}$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.seq.sum_arith.md",
-      "line": 33,
-      "text": "Values of $\\operatorname{sqrt}(x)$",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.seq.sum_arith.md",
-      "line": 195,
-      "text": "Unemployment in the United States",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
@@ -587,8 +524,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 471,
-    "shipped": 799,
+    "referenced": 472,
+    "shipped": 800,
     "unreferenced_content": 308,
     "candidates": [
       {

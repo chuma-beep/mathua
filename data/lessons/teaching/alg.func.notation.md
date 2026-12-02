@@ -6,9 +6,11 @@ In this section, we will introduce a topic that will be essential for continued 
 
 ## Informal Definition of a Function
 
-We are familiar with the $\sqrt{\phantom{x}}$ symbol. This symbol is used to turn numbers into their square roots. Sometimes it's simple to do this on paper or in our heads, and sometimes it helps to have a calculator. We can see some calculations in  Figure .
+We are familiar with the $\sqrt{\phantom{x}}$ symbol. This symbol is used to turn numbers into their square roots. Sometimes it's simple to do this on paper or in our heads, and sometimes it helps to have a calculator. We can see some calculations in the table below.
 
-*Values of $\sqrt{x}$*
+| $x$ | 0 | 1 | 4 | 9 | 16 | 25 | 36 | 49 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $\sqrt{x}$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 
 The $\sqrt{\phantom{x}}$ symbol represents a *process*; it's a way for us to turn numbers into other numbers. This idea of having a process for turning numbers into other numbers is the fundamental topic of this chapter.
 
@@ -28,9 +30,8 @@ In each of these examples, some process is used for turning one number into anot
 - If you look up the Kelly Blue Book value of a Honda Odyssey based on how old it is, you are using a function.
 - If you use the expected guest count for a party to determine how many pizzas you should order, you are using a function.
 
-The $\sqrt{\phantom{x}}$ function is consistent; for example, every time you evaluate $\sqrt{9}$, you always get 3. One interesting fact is that $\sqrt{\phantom{x}}$ is not found on most keyboards, and yet computers can still find square roots. Computer technicians write $\operatorname{sqrt}(\phantom{x})$ when they want to compute a square root, as we see in  Figure .
+The $\sqrt{\phantom{x}}$ function is consistent; for example, every time you evaluate $\sqrt{9}$, you always get 3. One interesting fact is that $\sqrt{\phantom{x}}$ is not found on most keyboards, and yet computers can still find square roots. Computer technicians write $\operatorname{sqrt}(\phantom{x})$ when they want to compute a square root, as in `sqrt(49)`, which is 7.
 
-*Values of $\operatorname{sqrt}(x)$*
 
 The parentheses in $\operatorname{sqrt}\highlight{(\phantom{x})}$ are very important. To see why, try to put yourself in the "mind" of a computer. The computer will recognize `sqrt` and know that it needs to compute a square root but without parentheses it will think that it needs to compute `sqrt4` and then put a `9` on the end, which would produce a final result of 29. This is probably not what was intended. And so the purpose of the parentheses in `sqrt(49)` is to  be deliberately clear.
 
@@ -190,11 +191,11 @@ In  Figure  we have a graph of a function $f$. If we wish to find $f(1)$, we rec
 
 Unemployment Rates
 
-Suppose that $u$ is the unemployment function of time. That is, $u(t)$ is the unemployment rate in the United States in year $t$. The graph of the equation $y=u(t)$ is given in  Figure  ().
+Suppose that $u$ is the unemployment function of time. That is, $u(t)$ is the unemployment rate in the United States in year $t$. The graph of the equation $y=u(t)$ is given below.
 
-*Unemployment in the United States*
+![Line graph of the United States unemployment rate from 2000 to 2012, rising from about 4 percent to a peak of 9.6 percent in 2010.](/diagrams/algebra/unemployment-rate.svg)
 
-What was the unemployment in 2008? It is a straightforward matter to use  Figure  to find that unemployment was almost $6\%$ in 2008. Asking this question is exactly the same thing as asking to find $u(2008)$. That is, we have one question that can either be asked in an everyday-English way or which can be asked in a terse, mathematical notation-heavy way:
+What was the unemployment in 2008? It is a straightforward matter to use the graph to find that unemployment was almost $6\%$ in 2008. Asking this question is exactly the same thing as asking to find $u(2008)$. That is, we have one question that can either be asked in an everyday-English way or which can be asked in a terse, mathematical notation-heavy way:
 
 "What was unemployment in 2008?"
 
