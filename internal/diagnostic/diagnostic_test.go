@@ -806,3 +806,44 @@ func TestProgress_BarIsFullWheneverDone(t *testing.T) {
 		t.Fatalf("bar ends at %d/%d instead of full: %+v", p.Answered, p.ProbeBudget, p)
 	}
 }
+
+// An admission is a first-probe answer that already says "I do not know". It
+// must count as a settled gap, not as an unmeasured concept that gets asked
+// again and filed under insufficient evidence.
+func TestEngine_AdmissionSettlesAsGap(t *testing.T) {
+	e := NewEngine(testDAG(t), mustRegistry(t))
+	s := e.Start()
+	c := s.order[0]
+
+	e.RecordDontKnow(s, c.ID, 5, 60)
+
+	if !s.doneSet[c.ID] {
+		t.Error("admission did not settle the concept")
+	}
+	if s.confidence[c.ID] != 1.0 {
+		t.Errorf("admission confidence = %v, want 1.0", s.confidence[c.ID])
+	}
+	rep := e.Report(s)
+	if !domainHas(rep.GapsByDomain, c.Domain, c.Label) {
+		t.Errorf("admission was not reported as a gap: %v", rep.GapsByDomain)
+	}
+	if domainHas(rep.InsufficientEvidenceByDomain, c.Domain, c.Label) {
+		t.Errorf("admission was reported as insufficient evidence: %v", rep.InsufficientEvidenceByDomain)
+	}
+}
+
+// The supplemental probe exists to fill gaps in a short run. It must never
+// spend one of its extra questions re-asking a concept the learner disclaimed.
+func TestEngine_SupplementalDiagnosticSkipsAdmissions(t *testing.T) {
+	e := NewEngine(testDAG(t), mustRegistry(t))
+	s := e.Start()
+	for _, c := range s.order {
+		e.RecordDontKnow(s, c.ID, 5, 60)
+	}
+	s.Lock()
+	next := e.supplementalDiagnostic(s)
+	s.Unlock()
+	if next != "" {
+		t.Errorf("supplemental probe re-asked admitted concept %q", next)
+	}
+}

@@ -1044,6 +1044,11 @@ func (e *Engine) recordTimed(s *Session, conceptID string, correct bool, elapsed
 	// slip gets its second chance.
 	if dontKnow {
 		s.doneSet[conceptID] = true
+		// An admission is also high-confidence evidence of a gap, not an
+		// unmeasured one. Leaving it at 0.5 let the supplemental probe delete
+		// the settled flag and ask the concept again, and it filed the concept
+		// under insufficient evidence instead of the learner's gaps.
+		s.confidence[conceptID] = 1.0
 	}
 
 	if s.shouldStop() {

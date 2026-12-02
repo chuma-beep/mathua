@@ -3401,8 +3401,12 @@ func (e *Engine) ApplyGoalResults(studentID string, session *diagnostic.Session)
 	session.Unlock()
 	batch := make([]*storage.ConceptProgress, 0, len(attempts))
 	attempted := make(map[string]bool, len(attempts))
+	passed := make(map[string]bool, len(attempts))
 	for _, att := range attempts {
 		attempted[att.ConceptID] = true
+		if att.Correct {
+			passed[att.ConceptID] = true
+		}
 	}
 	now := time.Now().UTC()
 	for _, att := range attempts {
@@ -3436,13 +3440,15 @@ func (e *Engine) ApplyGoalResults(studentID string, session *diagnostic.Session)
 		}
 		existing.Status = status
 		existing.WeaknessScore = weakness
-		// Placement is reachability, not evidence: the row records that the
-		// diagnostic established this concept as the learner's frontier, so its
-		// successors may be started. It is never MASTERED here, never counts as
+		// Placement is reachability, not evidence: a correct answer records that
+		// the diagnostic established this concept as the learner's frontier, so
+		// its successors may be started. A miss or an admission is the opposite
+		// claim: the concept is a gap, so its successors stay locked and the
+		// learner is sent back to it. It is never MASTERED here, never counts as
 		// mastery, and never affects XP, the quiz gate or review (ADR-008,
 		// ADR-050). LastAttempted is stamped so the concept is a resumable
 		// candidate rather than an untouched one.
-		existing.PlacementSeeded = true
+		existing.PlacementSeeded = att.Correct
 		existing.LastAttempted = &now
 		batch = append(batch, existing)
 	}
@@ -3455,8 +3461,16 @@ func (e *Engine) ApplyGoalResults(studentID string, session *diagnostic.Session)
 	// being told a prerequisite they need is unavailable.
 	//
 	// This is still reachability, never evidence. The rows stay UNSEEN, carry no
-	// LastAttempted, and never count as mastery, XP or review.
-	for _, cid := range e.prerequisiteClosure(attempted) {
+	// LastAttempted, and never count as mastery, XP or review. Only ancestors of
+	// a concept the learner answered correctly are seeded: descending from a
+	// missed concept would place the learner past the gap the miss found.
+	for _, cid := range e.prerequisiteClosure(passed) {
+		// An ancestor that was itself probed already has a row from its own
+		// attempt, and a miss there must stay a gap rather than be overwritten
+		// as placement.
+		if attempted[cid] {
+			continue
+		}
 		existing, err := e.repo.GetProgress(studentID, cid)
 		if err != nil {
 			return fmt.Errorf("load prerequisite progress %s: %w", cid, err)

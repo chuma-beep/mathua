@@ -147,3 +147,42 @@ func TestApplyGoalResults_LeavesOtherDomainsAlone(t *testing.T) {
 		t.Errorf("an unassessed domain was disturbed: %+v", other)
 	}
 }
+
+// A placement seed says "the learner has cleared this concept". Only a correct
+// answer can support that; a miss or an admission must leave the concept as a
+// gap so its dependents stay locked.
+func TestApplyGoalResults_OnlyAPassIsPlacement(t *testing.T) {
+	for _, correct := range []bool{false, true} {
+		e := testEngine(t)
+		st, err := e.CreateStudent("rediag_placement")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var target string
+		for _, c := range e.dag.Order() {
+			if len(e.dag.DependentsOf(c.ID)) > 0 {
+				target = c.ID
+				break
+			}
+		}
+		if target == "" {
+			t.Skip("fixture has no concept with a dependent")
+		}
+		err = e.ApplyGoalResults(st.ID, diagSession(
+			diagnostic.Attempt{ConceptID: target, Correct: correct, Timestamp: time.Now().UTC()},
+		))
+		if err != nil {
+			t.Fatalf("apply: %v", err)
+		}
+		p, err := e.repo.GetProgress(st.ID, target)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p == nil {
+			t.Fatal("attempted concept has no progress row")
+		}
+		if p.PlacementSeeded != correct {
+			t.Errorf("correct=%v: PlacementSeeded=%v", correct, p.PlacementSeeded)
+		}
+	}
+}
