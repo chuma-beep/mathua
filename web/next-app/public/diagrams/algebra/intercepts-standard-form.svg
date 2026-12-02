@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="400" viewBox="0 0 460 400" role="img" aria-labelledby="t d">
+<title id="t">Graph of 2x minus 3y equals minus 6 using its intercepts</title>
+<desc id="d">The line through the x-intercept minus 3, 0 and the y-intercept 0, 2, with a dashed slope triangle showing a run of 3 and a rise of 2.</desc>
+  <path d="M25.0 280.0 L450.0 280.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+  <path d="M250.0 390.0 L250.0 100.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+  <path d="M50.0 284.0 L50.0 276.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="50.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">-4</text>
+  <path d="M150.0 284.0 L150.0 276.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="150.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">-2</text>
+  <path d="M200.0 284.0 L200.0 276.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="200.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">-1</text>
+  <path d="M300.0 284.0 L300.0 276.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="300.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">1</text>
+  <path d="M350.0 284.0 L350.0 276.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="350.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">2</text>
+  <path d="M400.0 284.0 L400.0 276.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="400.0" y="296.0" fill="#636363" font-size="11" text-anchor="middle">3</text>
+  <path d="M246.0 380.0 L254.0 380.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="240.0" y="384.0" fill="#636363" font-size="11" text-anchor="end">-2</text>
+  <path d="M246.0 330.0 L254.0 330.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="240.0" y="334.0" fill="#636363" font-size="11" text-anchor="end">-1</text>
+  <path d="M246.0 230.0 L254.0 230.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="240.0" y="234.0" fill="#636363" font-size="11" text-anchor="end">1</text>
+  <path d="M246.0 130.0 L254.0 130.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+  <text x="240.0" y="134.0" fill="#636363" font-size="11" text-anchor="end">3</text>
+  <text x="456.0" y="284.0" fill="#636363" font-size="12">x</text>
+  <text x="258.0" y="94.0" fill="#636363" font-size="12">y</text>
+  <path d="M20.0 333.4 L420.0 66.6" stroke="#333333" stroke-width="2" fill="none"/>
+  <path d="M100.0 280.0 L250.0 280.0" stroke="#BABABA" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+  <path d="M250.0 280.0 L250.0 180.0" stroke="#BABABA" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+  <text x="175.0" y="340.0" fill="#636363" font-size="12" text-anchor="middle">run = 3</text>
+  <text x="258.0" y="230.0" fill="#636363" font-size="12">rise = 2</text>
+  <circle cx="100.0" cy="280.0" r="3.5" fill="#333333"/>
+  <circle cx="250.0" cy="180.0" r="3.5" fill="#333333"/>
+  <text x="100.0" y="322.0" fill="#333333" font-size="12" text-anchor="middle">(−3, 0)</text>
+  <text x="260.0" y="204.0" fill="#333333" font-size="12">(0, 2)</text>
+</svg>

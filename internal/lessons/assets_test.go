@@ -517,12 +517,14 @@ func TestContinuationByteIsNeverAnOpeningBracket(t *testing.T) {
 // Volume 1 drawings removed 33 more, to 112, and three fetched Calculus photographs removed 3
 // more, to 109, and two fetched Prealgebra photographs removed 5 more, to 104. The Precalculus 2e
 // re-ingest of 2026-10-17 then restored 49 cited captions with the two trigonometry sections, to
-// 153. Twenty-three of those landed on 2026-12-02, to 108. The audit's tiers -- 26 `certain`,
-// 31 `strong`, 51 `likely` on 2026-12-02 -- are the measurement, and this ceiling is only a ratchet on it, so it
-// moves down with each batch. It moved up once, by a deliberate re-ingest, and the sentence you are
-// reading is the record of that single movement.
+// 153. By 2026-12-02 the audit stood at 81: the Precalculus 2e figures restored by that re-ingest,
+// the slope and triangle figures, and the two intercept captions in the standard-form lesson had
+// all landed. The audit's tiers -- 1 `certain`, 29 `strong`, 51 `likely` on 2026-12-02 -- are the
+// measurement, and this ceiling is only a ratchet on it, so it moves down with each batch. It moved
+// up once, by a deliberate re-ingest, and the sentence you are reading is the record of that single
+// movement.
 //
-// This is a ceiling on a known, explained remainder, not an assertion that 108 is correct.
+// This is a ceiling on a known, explained remainder, not an assertion that 81 is correct.
 // The audit is the tool for that judgement, see docs/lesson-media.md and it is a report,
 // because the remaining cases are per instance.
 func TestOrphanCaptionsDoNotGrow(t *testing.T) {
@@ -530,7 +532,7 @@ func TestOrphanCaptionsDoNotGrow(t *testing.T) {
 	if _, err := os.Stat(root); err != nil {
 		t.Skipf("lesson corpus not present: %v", err)
 	}
-	const known = 83
+	const known = 81
 
 	var files, total int
 	var worst []string

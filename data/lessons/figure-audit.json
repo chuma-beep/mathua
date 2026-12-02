@@ -149,21 +149,7 @@
     },
     {
       "lesson": "teaching/alg.linear.standard_form.md",
-      "line": 109,
-      "text": "Intercepts of $2x-3y=-6$",
-      "confidence": "strong",
-      "reason": "duplicated 2x in this lesson"
-    },
-    {
-      "lesson": "teaching/alg.linear.standard_form.md",
-      "line": 129,
-      "text": "Intercepts of $2x-3y=-6$",
-      "confidence": "strong",
-      "reason": "duplicated 2x in this lesson"
-    },
-    {
-      "lesson": "teaching/alg.linear.standard_form.md",
-      "line": 208,
+      "line": 211,
       "text": "Graphing $2x-3y=0 $ with Slope Triangles",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
@@ -783,8 +769,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 448,
-    "shipped": 776,
+    "referenced": 449,
+    "shipped": 777,
     "unreferenced_content": 308,
     "candidates": [
       {
@@ -4819,15 +4805,6 @@
         ]
       },
       {
-        "lesson": "teaching/alg.linear.standard_form.md",
-        "figures_referenced": false,
-        "exact_stem_match": [],
-        "topic_word_match": [
-          "/diagrams/algebrica/linear-equations-1.svg",
-          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
-        ]
-      },
-      {
         "lesson": "teaching/alg.systems.matrices.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -7652,6 +7629,15 @@
       },
       {
         "lesson": "teaching/alg.linear.slope.md",
+        "figures_referenced": true,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/linear-equations-1.svg",
+          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
+        ]
+      },
+      {
+        "lesson": "teaching/alg.linear.standard_form.md",
         "figures_referenced": true,
         "exact_stem_match": [],
         "topic_word_match": [

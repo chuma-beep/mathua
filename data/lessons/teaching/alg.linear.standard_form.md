@@ -104,9 +104,12 @@ If a line is in standard form, it may be easiest to graph it using its two inter
 
 Graph $2x-3y=-6$ using its intercepts. And then use the intercepts to calculate the line's slope.
 
-To graph a line by its $x$-intercept and $y$-intercept, it might help to first set up a table like in  the figure :
+To graph a line by its $x$-intercept and $y$-intercept, it might help to first set up a table like this one:
 
-*Intercepts of $2x-3y=-6$*
+|  | $x$ | $y$ |
+| --- | --- | --- |
+| $x$-intercept | $-3$ | $0$ |
+| $y$-intercept | $0$ | $2$ |
 
 A table like this might help you stay focused on searching for *two* points. As To find an $x$-intercept, $y$ must be 0. This is why we put 0 in the $y$-value cell of the $x$-intercept row. Similarly, a line's $y$-intercept has $x=0$, and we put 0 into the $x$-value cell of the $y$-intercept row.
 
@@ -126,7 +129,7 @@ $$
 
 So the line's $y$-intercept is $(0,2)$.
 
-*Intercepts of $2x-3y=-6$*
+![The line 2x minus 3y equals minus 6 through the points (minus 3, 0) and (0, 2), with a dashed slope triangle showing a run of 3 and a rise of 2.](/diagrams/algebra/intercepts-standard-form.svg)
 
 With both intercepts' coordinates, we can graph the line:
 There is a slope triangle from the $x$-intercept to the origin up to the $y$-intercept. It tells us that the slope is

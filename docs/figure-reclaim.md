@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-83 paragraphs across 37 lessons read as a caption whose image was dropped: 1 `certain`, 31 `strong`
+81 paragraphs across 37 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
 and 51 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -56,7 +56,7 @@ Every caption that opened with an auto-numbered label had landed by 2026-10-16. 
 It held 49 rows again, and they returned in one movement rather than one batch; six have since landed. Re-ingesting
 `trig.period` and `trig.radians` from OpenStax Precalculus 2e restored the two sections' figure
 captions along with their text: 25 in §6.1 Graphs of the Sine and Cosine Functions and 24 in §5.1
-Angles. They are all 49 of section 1's `certain` rows; the 31 `strong` and 71 `likely` rows beside
+Angles. They are all 49 of section 1's `certain` rows; the 29 `strong` and 71 `likely` rows beside
 them are the ones no batch has touched. The retired hand-rolled converter had dropped these lessons'
 captions, so the committed pair never carried them and the tier could be and was, driven to zero
 without the loss showing.
@@ -1351,7 +1351,7 @@ after it, so its alt is the caption's own words, where 6.4's is upstream's `data
 caption is a credit and nothing else.
 
 **That empties the `certain` tier, and with it sections 3 and 6.** The audit's report named no
-certain tier at all through that day: the 104 rows that remained were 31 `strong` and 71 `likely`, and
+certain tier at all through that day: the 104 rows that remained were 29 `strong` and 71 `likely`, and
 nothing else. The table in section 6 was empty that day, because a disposition was only ever
 assigned to a certain caption, and section 3 recorded a tier that was gone rather than a count of
 work left. What remained was a different kind of task, a `strong` or `likely` candidate is matched
@@ -1406,6 +1406,14 @@ symmetry, period and amplitude changes, phase shifts, midlines, the transformed 
 Ferris wheel and the spring. The certain tier moves from 25 to 1, leaving only the rainbow
 photograph, still placement-blocked. The redraw row empties, the audit moves by twenty-four, to 83, and the
 shipped count moves by the same twenty-four.
+
+**The standard-form intercepts, 2026-12-02.** The two `Intercepts of $2x-3y=-6$` captions in
+`alg.linear.standard_form` were the only genuine `strong` candidates in the corpus. The other
+twenty-nine rows in that tier are the word `Solution`, a false positive of the same shape the
+triangle lesson had. The first caption became a Markdown table of the two intercepts, the second the
+graph `intercepts-standard-form.svg`, which draws the line through `(-3, 0)` and `(0, 2)` with its
+slope triangle. The audit moves from 83 to 81 and the `strong` tier from 31 to 29, so every row left
+in that tier is a false positive and no redraw work remains outside the one photograph.
 
 ## 8. Order of work
 
