@@ -18,11 +18,11 @@ A golfer swings to hit a ball over a sand trap and onto the green. An airline pi
 
 Properly defining an angle first requires that we define a ray. A ray consists of one point on a line and all points extending in one direction from that point. The first point is called the endpoint of the ray. We can refer to a specific ray by stating its endpoint and any other point on it. The ray in Figure 1 can be named as ray EF, or in symbol form $\overset{\rightarrow}{EF}.$
 
-*Figure 1*
+![A ray that begins at endpoint E, passes through point F and continues with an arrow.](/diagrams/precalculus/angles/fig-1-ray.svg)
 
 An angle is the union of two rays having a common endpoint. The endpoint is called the vertex of the angle, and the two rays are the sides of the angle. The angle in Figure 2 is formed from $\overset{\rightarrow}{ED}$ and $\overset{\rightarrow}{EF}.$ Angles can be named using a point on each ray and the vertex, such as angle *DEF*, or in symbol form $\text{∠}DEF.$
 
-*Figure 2*
+![Two rays ED and EF that share endpoint E, forming angle DEF.](/diagrams/precalculus/angles/fig-2-angle-def.svg)
 
 Greek letters are often used as variables for the measure of an angle. Table 1 is a list of Greek letters commonly used to represent angles, and a sample angle is shown in Figure 3.
 
@@ -33,27 +33,27 @@ Greek letters are often used as variables for the measure of an angle. Table 1 i
 
 Table 1
 
-*Figure 3 Angle theta, shown as $\angle\theta$*
+![An angle with two rays and the angle measure marked theta.](/diagrams/precalculus/angles/fig-3-theta.svg)
 
 Angle creation is a dynamic process. We start with two rays lying on top of one another. We leave one fixed in place, and rotate the other. The fixed ray is the initial side**,** and the rotated ray is the terminal side. In order to identify the different sides, we indicate the rotation with a small arc and arrow close to the vertex as in Figure 4.
 
-*Figure 4*
+![An angle with its initial side, its terminal side and its vertex labelled, and an arrow showing the rotation.](/diagrams/precalculus/angles/fig-4-sides.svg)
 
 As we discussed at the beginning of the section, there are many applications for angles, but in order to use them correctly, we must be able to measure them. The measure of an angle is the amount of rotation from the initial side to the terminal side. Probably the most familiar unit of angle measurement is the degree. One degree is $\frac{1}{360}$ of a circular rotation, so a complete circular rotation contains 360 degrees. An angle measured in degrees should always include the unit “degrees” after the number, or include the degree symbol °. For example, 90 degrees = 90°.
 
 To formalize our work, we will begin by drawing angles on an *x*-*y* coordinate plane. Angles can occur in any position on the coordinate plane, but for the purpose of comparison, the convention is to illustrate them in the same position whenever possible. An angle is in standard position if its vertex is located at the origin, and its initial side extends along the positive *x*-axis. See Figure 5.
 
-*Figure 5*
+![An angle in standard position, with its vertex at the origin and its initial side along the positive x axis.](/diagrams/precalculus/angles/fig-5-standard-position.svg)
 
 If the angle is measured in a counterclockwise direction from the initial side to the terminal side, the angle is said to be a positive angle. If the angle is measured in a clockwise direction, the angle is said to be a negative angle.
 
 Drawing an angle in standard position always starts the same way, draw the initial side along the positive *x*-axis. To place the terminal side of the angle, we must calculate the fraction of a full rotation the angle represents. We do that by dividing the angle measure in degrees by 360°. For example, to draw a 90° angle, we calculate that $\frac{90{^\circ}}{360{^\circ}} = \frac{1}{4}.$ So, the terminal side will be one-fourth of the way around the circle, moving counterclockwise from the positive *x*-axis. To draw a 360° angle, we calculate that $\frac{360{^\circ}}{360{^\circ}} = 1.$ So the terminal side will be 1 complete rotation around the circle, moving counterclockwise from the positive *x*-axis. In this case, the initial side and the terminal side overlap. See Figure 6.
 
-*Figure 6*
+![A 90 degree angle and a 360 degree angle, each with its initial and terminal sides labelled.](/diagrams/precalculus/angles/fig-6-90-360.svg)
 
 Since we define an angle in standard position by its initial side, we have a special type of angle whose terminal side lies on an axis, a **quadrantal angle**. This type of angle can have a measure of 0°, 90°, 180°, 270° or 360°. See Figure 7.
 
-*Figure 7 Quadrantal angles are angles in standard position whose terminal side lies along an axis. Examples are shown.*
+![Four angles of 0, 90, 180 and 270 degrees, whose terminal sides lie along the axes.](/diagrams/precalculus/angles/fig-7-quadrantal.svg)
 
 ### Quadrantal Angles
 
@@ -89,7 +89,7 @@ Quadrantal angles are angles in standard position whose terminal side lies on an
 
     One-twelfth equals one-third of a quarter, so by dividing a quarter rotation into thirds, we can sketch a line at 30° as in Figure 8.
 
-    *Figure 8*
+    ![An angle of 30 degrees in standard position.](/diagrams/precalculus/angles/fig-8-30-degrees.svg)
 
 2.  (b) Divide the angle measure by 360°.
     ``` math
@@ -104,7 +104,7 @@ Quadrantal angles are angles in standard position whose terminal side lies on an
 
     Negative three-eighths is one and one-half times a quarter, so we place a line by moving clockwise one full quarter and one-half of another quarter, as in Figure 9.
 
-    *Figure 9*
+    ![An angle of negative 135 degrees, drawn clockwise into the third quadrant.](/diagrams/precalculus/angles/fig-9-negative-135.svg)
 
 ### Try It \#1
 
@@ -350,13 +350,13 @@ Converting between degrees and radians can make working with angles easier in so
 
 It is possible for more than one angle to have the same terminal side. Look at Figure 16. The angle of 140° is a positive angle, measured counterclockwise. The angle of –220° is a negative angle, measured clockwise. But both angles have the same terminal side. If two angles in standard position have the same terminal side, they are coterminal angles. Every angle greater than 360° or less than 0° is coterminal with an angle between 0° and 360°, and it is often more convenient to find the coterminal angle within the range of 0° to 360° than to work with an angle that is outside that range.
 
-*Figure 16 An angle of 140° and an angle of –220° are coterminal angles.*
+![A 140 degree angle and a negative 220 degree angle, coterminal.](/diagrams/precalculus/angles/fig-16-coterminal-140.svg)
 
 Any angle has infinitely many coterminal angles because each time we add 360° to that angle or subtract 360° from it, the resulting value has a terminal side in the same location. For example, 100° and 460° are coterminal for this reason, as is −260°. Recognizing that any angle has infinitely many coterminal angles explains the repetitive shape in the graphs of trigonometric functions.
 
 An angle’s reference angle is the measure of the smallest, positive, acute angle $t'$ formed by the terminal side of the angle $t$ and the horizontal axis. Thus positive reference angles have terminal sides that lie in the first quadrant and can be used as models for angles in other quadrants. See Figure 17 for examples of reference angles for angles in different quadrants.
 
-*Figure 17*
+![The angle t in quadrant one, pi minus t in quadrant two, t minus pi in quadrant three and two pi minus t in quadrant four.](/diagrams/precalculus/angles/fig-17-reference-angles.svg)
 
 ### Coterminal and Reference Angles
 
@@ -384,7 +384,7 @@ An angle with measure 800° is coterminal with an angle with measure 800 − 360
 
 The angle $\theta = 80{^\circ}$ is coterminal with 800°. To put it another way, 800° equals 80° plus two full rotations, as shown in Figure 18.
 
-*Figure 18*
+![An 80 degree angle and an 800 degree angle, which is two full turns plus 80 degrees.](/diagrams/precalculus/angles/fig-18-coterminal-800.svg)
 
 ### Try It \#5
 
@@ -416,7 +416,7 @@ $$
 
 We can then show the angle on a circle, as in Figure 19.
 
-*Figure 19*
+![A 315 degree angle and a negative 45 degree angle, coterminal.](/diagrams/precalculus/angles/fig-19-coterminal-315.svg)
 
 ### Try It \#6
 
@@ -462,7 +462,7 @@ $$
 
 The angle $\frac{3\pi}{4}$ is coterminal with $\frac{19\pi}{4},$ as shown in Figure 20.
 
-*Figure 20*
+![A three pi over four angle and a nineteen pi over four angle, which is two full turns plus three pi over four.](/diagrams/precalculus/angles/fig-20-coterminal-19pi4.svg)
 
 ### Try It \#7
 
@@ -480,7 +480,7 @@ $$
 s = r\theta
 $$
 
-*Figure 21*
+![A circle with radius r, central angle theta and intercepted arc s.](/diagrams/precalculus/angles/fig-21-arc-length.svg)
 
 ### How To
 
@@ -552,7 +552,7 @@ $$
 
 See Figure 22.
 
-*Figure 22 The area of the sector equals half the square of the radius times the central angle measured in radians.*
+![A shaded sector of a circle with radius r and central angle theta.](/diagrams/precalculus/angles/fig-22-sector-area.svg)
 
 ### How To
 
@@ -567,7 +567,7 @@ See Figure 22.
 
 An automatic lawn sprinkler sprays a distance of 20 feet while rotating 30 degrees, as shown in Figure 23. What is the area of the sector of grass the sprinkler waters?
 
-*Figure 23 The sprinkler sprays 20 ft within an arc of 30°.*
+![A sprinkler at the vertex of a 30 degree angle whose sides are 20 feet long.](/diagrams/precalculus/angles/fig-23-sprinkler.svg)
 
 #### Solution
 
@@ -669,7 +669,9 @@ Water wheels have been used for thousands of years to transfer the power of flow
 
 A water wheel, shown in Figure 24, completes 1 rotation every 5 seconds. Find the angular speed in radians per second.
 
-*Figure 24*
+![An illustration of a Roman water wheel, turned by a stream, with buckets around its rim.](/diagrams/precalculus/angles/fig-24-water-wheel.png)
+
+*Figure 24 (credit: OpenStax, CC BY-NC-SA 4.0)*
 
 #### Solution
 

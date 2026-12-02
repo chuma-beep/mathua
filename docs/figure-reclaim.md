@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-125 paragraphs across 38 lessons read as a caption whose image was dropped: 43 `certain`, 31 `strong`
+107 paragraphs across 38 lessons read as a caption whose image was dropped: 25 `certain`, 31 `strong`
 and 51 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -61,21 +61,21 @@ them are the ones no batch has touched. The retired hand-rolled converter had dr
 captions, so the committed pair never carried them and the tier could be and was, driven to zero
 without the loss showing.
 
-These 49 are work rather than a judgement, because a caption the lesson's prose cites by number is
+These 26 that remain are work rather than a judgement, because a caption the lesson's prose cites by number is
 one that section 4 assigns a disposition to and section 6 lists, and every such caption before them
 was reclaimed rather than left standing. Both lessons cite figures by number throughout, and
 `scripts/prune_orphan_captions.py` keeps a caption in a lesson that cites a figure, so pruning them
 is closed off as well. What they needed first was the disposition step section 4 describes: open the
 upstream section and read the figure's `alt` text, because the caption is the wrong text to classify
 from, that is the correction the first fetch batch forced. That step is done. Section 6 lists all
-forty-nine, and forty-seven of them are redraws.
+twenty-five that remain, and twenty-four of them are redraws.
 
 ## 4. Dispositions
 
 | Disposition | Figures | Action |
 | --- | --- | --- |
-| schematic, redraw | 41 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
-| illustration, fetch | 1 | Fetch the OpenStax original into `web/next-app/public/diagrams/<book>/` and put it on the dialect's greys. The license is CC BY-NC-SA 4.0 and the credit line is already in the lesson header. |
+| schematic, redraw | 24 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
+| illustration, fetch | 0 | Fetch the OpenStax original into `web/next-app/public/diagrams/<book>/` and put it on the dialect's greys. The license is CC BY-NC-SA 4.0 and the credit line is already in the lesson header. |
 | unidentified | 0 | Empty since 2026-10-16: every bare caption was classified by opening its upstream section and looking at the image, and each of the seventeen is a `schematic, redraw` or an `illustration, fetch` now. |
 | photo, third-party credit | 1 | Fetch under the credit line the caption already carries, which names a photographer or agency (`credit: modification of work by Steve Jurvetson, Wikimedia Commons` and similar); a photograph cannot be redrawn as a line figure, so a replacement was never the alternative. The five rows it held were fetched by 2026-10-16, and section 6 records the open question that keeps the new row unlanded. |
 
@@ -224,7 +224,7 @@ restored their figure captions as well, which is the 49 `certain` rows section 3
 
 ## 6. The figures
 
-**The table holds forty-three rows, and they are the ones the 2026-10-17 re-ingest restored. Six of the forty-nine, Figures 10 to 15 of §5.1, landed on 2026-12-02 and are recorded in section 7.** It has
+**The table holds twenty-five rows, and they are the ones the 2026-10-17 re-ingest restored. Twenty-four of the forty-nine, Figures 1 to 24 of §5.1, landed on 2026-12-02 and are recorded in section 7.** It has
 one row per figure with a disposition, the `schematic, redraw`, `illustration, fetch`,
 `unidentified` and `photo, third-party credit` captions section 4 defines and every row that stood
 in it before had landed, so each of those now lives in section 7's record of its batch instead.
@@ -232,8 +232,8 @@ in it before had landed, so each of those now lives in section 7's record of its
 every lesson that cites it gains the image; the caption is the text as repaired in section 5,
 truncated, so it is what the figure carries now.
 
-The forty-nine are the `certain` rows section 3 records: the captions the Precalculus 2e re-ingest
-restored, twenty-five in §6.1 Graphs of the Sine and Cosine Functions and twenty-four in §5.1 Angles.
+The twenty-five are the `certain` rows section 3 records: the captions the Precalculus 2e re-ingest
+restored, all in §6.1 Graphs of the Sine and Cosine Functions.
 Each disposition was assigned from upstream rather than from the caption, which is the correction
 section 4 records: both sections were opened and every figure's `alt` attribute read in full, and the
 five whose alt named a photograph or an illustration rather than a graph, the rainbow, the lifted
@@ -274,33 +274,16 @@ which is the form to give a reader who wants the upstream image.
 | Figure 23 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
 | Figure 24 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
 | Figure 25 | (none) | Precalculus 2e | §6.1 | 1 | schematic, redraw |
-| Figure 1 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 2 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 3 | Angle theta, shown as ∠θ | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 4 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 5 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 6 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 7 | Quadrantal angles are angles in standard position whose terminal… | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 8 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 9 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 16 | An angle of 140° and an angle of –220° are coterminal angles. | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 17 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 18 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 19 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 20 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 21 | (none) | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 22 | The area of the sector equals half the square of the radius times… | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 23 | The sprinkler sprays 20 ft within an arc of 30°. | Precalculus 2e | §5.1 | 1 | schematic, redraw |
-| Figure 24 | (none) | Precalculus 2e | §5.1 | 1 | illustration, fetch |
 
-**The tally is forty-seven redraws, one fetch and one third-party photograph, and no `unidentified`
+**The tally is twenty-four redraws and one third-party photograph, and no `unidentified`
 row.** Three of the calls are worth recording, because a later reader will meet them again:
 
-* **§5.1 Figure 24, the water wheel, is `illustration, fetch`** even though it is a drawing and not a
-  photograph, because its content is a specific object rather than a relation: the prose calls it *the
+* **§5.1 Figure 24, the water wheel, is the one `illustration, fetch` of the batch** even though it is
+  a drawing and not a photograph, because its content is a specific object rather than a relation: the prose calls it *the
   design of the 3rd century Roman water wheel in Hierapolis*, which the caption does not describe and
   a redraw would have to invent. Section 4's line is that a redraw needs content fully determined by
-  its caption, and this one is not determined by anything but the picture.
+  its caption, and this one is not determined by anything but the picture. It was fetched on 2026-12-02
+  and now sits in the lesson with the credit line the header already carries.
 * **§6.1 Figure 25, the spring, is `schematic, redraw`** for the reason the water wheel is not: the
   render is shaded and pictorial, but what it carries is one measured length, `y`, and the exercise
   states the setup in prose, a weight on a spring hung from a board. A coil between two boards with a
@@ -311,7 +294,7 @@ row.** Three of the calls are worth recording, because a later reader will meet 
   the placement question is answered. The row is fetch-ready and placement-blocked, and it blocks
   nothing else.
 
-Section 8's order applies to what is left as it did to the last four batches: the forty-seven
+Section 8's order applies to what is left as it did to the last four batches: the twenty-four
 schematics are one batch and come first, the water wheel is a fetch, and the photograph waits on the
 open question.
 
@@ -1425,19 +1408,36 @@ each of the forty-nine its disposition at the time: forty-seven are `schematic, 
 `illustration, fetch`, and the chapter's rainbow photograph is the one `photo, third-party credit`,
 which waits on where a credit line renders rather than on the fetch.
 
+**The radian core, 2026-12-02.** Figures 10 to 15 of §5.1 landed first, the six that carry the
+degree-to-radian argument: the six radii around the circumference, the arc equal to the radius, the
+one-, two- and full-revolution comparison, the 45° angle on two circles, and the two circles labeled
+in degrees and in radians. They are `fig-10-radians-around-circle.svg` through `fig-15-radians.svg`
+under `public/diagrams/precalculus/angles/`. The certain tier moves from 49 to 43 and the redraw row
+from 47 to 41.
+
+**The rest of the radian lesson, 2026-12-02.** Figures 1 to 9 and 16 to 23 followed in the same
+sitting: the ray, the angle, the sides, standard position, the 90° and 360° pair, the four quadrantal
+angles, the 30° and −135° examples, the coterminal pairs at 140° and −220°, 80° and 800°, 315° and
+−45°, and 3π/4 and 19π/4, the reference angle in each quadrant, the arc length, the sector area and
+the sprinkler. They are `fig-1-ray.svg` through `fig-23-sprinkler.svg` in the same directory. The
+certain tier falls from 43 to 26, and the water wheel, Figure 24, is the lesson's last certain caption
+and the one §5.1 row left in section 6. It was fetched the same day, which takes the tier to 25 and the
+fetch row to zero; the lesson now has a picture for every figure its prose cites, and the water wheel is
+the only asset in the set that is not Mathua's own drawing.
+
 ## 8. Order of work
 
 **Every item below was done as of 2026-10-16 and is owed again since 2026-10-17**, and the list stays
-because it is the order the 43 rows section 6 records will follow, in the same sequence the four
+because it is the order the 25 rows section 6 records will follow, in the same sequence the four
 earlier batches took. It is three tiers now rather than four: the `unidentified` tier used to lead
 here as its own step, and section 4 records that it was emptied on 2026-10-16, so those seventeen
 figures sit inside items 1 and 2 by their new dispositions.
 
 1. **The schematics.** Highest value and no license question: they are redrawn as Mathua's own
-   work, in the dialect the style doc fixes, and they land under `source: local`. This is forty-one
-   of the forty-three.
-2. **The illustrations.** Fetch, put on the dialect's greys (section 2) and credit. This is the §5.1
-   water wheel.
+   work, in the dialect the style doc fixes, and they land under `source: local`. This is twenty-four
+   of the twenty-five.
+2. **The illustrations.** Fetch, put on the dialect's greys (section 2) and credit. None is left:
+   the §5.1 water wheel landed on 2026-12-02.
 3. **The photos.** Decide per figure between a licensed fetch and a replacement, because a
    photograph cannot be redrawn as a line figure. All five of the last batch were fetched, which
    section 7 records, so a licensed fetch was both possible and faithful every time; the credit line

@@ -748,132 +748,6 @@
       "text": "Figure 25",
       "confidence": "certain",
       "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 21,
-      "text": "Figure 1",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 25,
-      "text": "Figure 2",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 36,
-      "text": "Figure 3 Angle theta, shown as $\\angle\\theta$",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 40,
-      "text": "Figure 4",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 46,
-      "text": "Figure 5",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 52,
-      "text": "Figure 6",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 56,
-      "text": "Figure 7 Quadrantal angles are angles in standard position whose terminal side lies along an axis. Examples are shown.",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 92,
-      "text": "Figure 8",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 107,
-      "text": "Figure 9",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 353,
-      "text": "Figure 16 An angle of 140\u00b0 and an angle of \u2013220\u00b0 are coterminal angles.",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 359,
-      "text": "Figure 17",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 387,
-      "text": "Figure 18",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 419,
-      "text": "Figure 19",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 465,
-      "text": "Figure 20",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 483,
-      "text": "Figure 21",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 555,
-      "text": "Figure 22 The area of the sector equals half the square of the radius times the central angle measured in radians.",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 570,
-      "text": "Figure 23 The sprinkler sprays 20 ft within an arc of 30\u00b0.",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
-    },
-    {
-      "lesson": "teaching/trig.radians.md",
-      "line": 672,
-      "text": "Figure 24",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
     }
   ],
   "figure_promising_prose": [
@@ -1070,12 +944,6 @@
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168469699712\" data-label=\"\" data-summary=\"The figure shows the steps to finding the cross products of the proportion 17.5 is to 37.5 as 7 is to 15. T"
     },
     {
-      "lesson": "teaching/trig.radians.md",
-      "line": 664,
-      "phrase": "The image below",
-      "context": "Water wheels have been used for thousands of years to transfer the power of flowing water to other devices. The image below depicts the design of the the 3rd century Roman water wheel in Hierapolis, a"
-    },
-    {
       "lesson": "authored/ml.causal.dag.md",
       "line": 23,
       "phrase": "the graph above",
@@ -1083,8 +951,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 406,
-    "shipped": 734,
+    "referenced": 424,
+    "shipped": 752,
     "unreferenced_content": 308,
     "candidates": [
       {
