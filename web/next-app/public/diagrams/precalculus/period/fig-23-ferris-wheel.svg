@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="350" viewBox="0 0 330 350" role="img" aria-labelledby="title desc">
   <title id="title">A Ferris wheel</title>
-  <desc id="desc">A circle of radius 3 feet whose centre is lifted 4 feet above the ground, with a point P on the rim.</desc>
-<path d="M30 330 L300 330" stroke="#333333" stroke-width="1.5"/>
-  <path d="M165 330 L165 230" stroke="#333333" stroke-width="1.5"/>
-  <path d="M120 330 L165 250 L210 330" fill="none" stroke="#BABABA" stroke-width="1"/>
-  <circle cx="165" cy="160" r="70" fill="none" stroke="#333333" stroke-width="1.5"/>
-  <circle cx="165" cy="160" r="3" fill="#333333"/>
-  <path d="M165 160 L208.51269777894652 214.83288367392385" stroke="#BABABA" stroke-width="1"/>
-  <path d="M165 160 L235 160" stroke="#BABABA" stroke-width="1"/>
-  <circle cx="208.5" cy="105.2" r="4" fill="#333333"/>
-  <text x="218.5" y="101.2" fill="#636363" font-size="12">P</text>
-  <text x="241" y="154" fill="#636363" font-size="11">3 ft</text>
-  <text x="177" y="245.0" fill="#636363" font-size="11">4 ft</text>
-  <text x="30" y="322" fill="#636363" font-size="10">ground</text></svg>
+  <desc id="desc">A circle of radius 3 feet whose centre is 4 feet above the ground. The point P is the point closest to the ground.</desc>
+  <path d="M30 330 L300 330" stroke="#333333" stroke-width="1.5"/>
+  <text x="34" y="322" fill="#636363" font-size="10">ground</text>
+  <path d="M110 330 L165 230" stroke="#BABABA" stroke-width="1"/>
+  <path d="M220 330 L165 230" stroke="#BABABA" stroke-width="1"/>
+  <circle cx="165" cy="230" r="75" fill="none" stroke="#333333" stroke-width="1.5"/>
+  <circle cx="165" cy="230" r="3" fill="#333333"/>
+  <path d="M165 230 L240 230" stroke="#BABABA" stroke-width="1"/>
+  <text x="247" y="234" fill="#636363" font-size="11">3 ft</text>
+  <circle cx="165" cy="305" r="4" fill="#333333"/>
+  <text x="176" y="319" fill="#636363" font-size="11">P</text>
+  <path d="M285 230 L285 330" stroke="#BABABA" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M281 330 L289 330" stroke="#BABABA" stroke-width="1"/>
+  <path d="M281 230 L289 230" stroke="#BABABA" stroke-width="1"/>
+  <text x="292" y="286" fill="#636363" font-size="11">4 ft</text></svg>

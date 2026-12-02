@@ -1,4 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
-  <title id="title">The angle t in each quadrant</title>
-  <desc id="desc">Four graphs. The angle t lies in quadrant one; pi minus t in quadrant two; t minus pi in quadrant three; and two pi minus t in quadrant four, each with the same reference angle.</desc>
-<path d="M33 140 L177 140" stroke="#BABABA" stroke-width="1"/><path d="M105 68 L105 212" stroke="#BABABA" stroke-width="1"/><path d="M105 140 L146.1 91.0" stroke="#333333" stroke-width="1.6"/><path d="M144.1 98.4 L146.1 91.0 L139.2 94.3" fill="#333333" stroke="none"/><text x="105.0" y="240.0" fill="#636363" font-size="12" text-anchor="middle">t</text><path d="M213 140 L357 140" stroke="#BABABA" stroke-width="1"/><path d="M285 68 L285 212" stroke="#BABABA" stroke-width="1"/><path d="M285 140 L243.9 91.0" stroke="#333333" stroke-width="1.6"/><path d="M250.8 94.3 L243.9 91.0 L245.9 98.4" fill="#333333" stroke="none"/><text x="285.0" y="240.0" fill="#636363" font-size="12" text-anchor="middle">π − t</text><path d="M393 140 L537 140" stroke="#BABABA" stroke-width="1"/><path d="M465 68 L465 212" stroke="#BABABA" stroke-width="1"/><path d="M465 140 L423.9 189.0" stroke="#333333" stroke-width="1.6"/><path d="M425.9 181.6 L423.9 189.0 L430.8 185.7" fill="#333333" stroke="none"/><text x="465.0" y="240.0" fill="#636363" font-size="12" text-anchor="middle">t − π</text><path d="M573 140 L717 140" stroke="#BABABA" stroke-width="1"/><path d="M645 68 L645 212" stroke="#BABABA" stroke-width="1"/><path d="M645 140 L686.1 189.0" stroke="#333333" stroke-width="1.6"/><path d="M679.2 185.7 L686.1 189.0 L684.1 181.6" fill="#333333" stroke="none"/><text x="645.0" y="240.0" fill="#636363" font-size="12" text-anchor="middle">2π − t</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" role="img" aria-labelledby="title desc">
+  <title id="title">Reference angles in four quadrants</title>
+  <desc id="desc">Four unit circles showing an angle t in the first quadrant, pi minus t in the second, t minus pi in the third and two pi minus t in the fourth.</desc>
+  <path d="M50 140 L230 140" stroke="#BABABA" stroke-width="1"/>
+  <path d="M140 50 L140 230" stroke="#BABABA" stroke-width="1"/>
+  <circle cx="140" cy="140" r="80" fill="none" stroke="#BABABA" stroke-width="1"/>
+  <path d="M140 140 L220 140" stroke="#333333" stroke-width="1.5"/>
+  <path d="M140 140 L209.3 100.0" stroke="#333333" stroke-width="1.5"/>
+  <path d="M220.0 140.0 A80 80 0 0 0 209.3 100.0" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <text x="242.4" y="117.6" fill="#636363" font-size="15" text-anchor="middle">t</text>
+  <circle cx="140" cy="140" r="2.5" fill="#333333"/>
+  <path d="M290 140 L470 140" stroke="#BABABA" stroke-width="1"/>
+  <path d="M380 50 L380 230" stroke="#BABABA" stroke-width="1"/>
+  <circle cx="380" cy="140" r="80" fill="none" stroke="#BABABA" stroke-width="1"/>
+  <path d="M380 140 L460 140" stroke="#333333" stroke-width="1.5"/>
+  <path d="M380 140 L310.7 100.0" stroke="#333333" stroke-width="1.5"/>
+  <path d="M460.0 140.0 A80 80 0 0 0 310.7 100.0" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <text x="407.4" y="42.6" fill="#636363" font-size="15" text-anchor="middle">π − t</text>
+  <circle cx="380" cy="140" r="2.5" fill="#333333"/>
+  <path d="M50 380 L230 380" stroke="#BABABA" stroke-width="1"/>
+  <path d="M140 290 L140 470" stroke="#BABABA" stroke-width="1"/>
+  <circle cx="140" cy="380" r="80" fill="none" stroke="#BABABA" stroke-width="1"/>
+  <path d="M140 380 L220 380" stroke="#333333" stroke-width="1.5"/>
+  <path d="M140 380 L70.7 420.0" stroke="#333333" stroke-width="1.5"/>
+  <path d="M220.0 380.0 A80 80 0 1 0 70.7 420.0" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <text x="112.6" y="282.6" fill="#636363" font-size="15" text-anchor="middle">t − π</text>
+  <circle cx="140" cy="380" r="2.5" fill="#333333"/>
+  <path d="M290 380 L470 380" stroke="#BABABA" stroke-width="1"/>
+  <path d="M380 290 L380 470" stroke="#BABABA" stroke-width="1"/>
+  <circle cx="380" cy="380" r="80" fill="none" stroke="#BABABA" stroke-width="1"/>
+  <path d="M380 380 L460 380" stroke="#333333" stroke-width="1.5"/>
+  <path d="M380 380 L449.3 420.0" stroke="#333333" stroke-width="1.5"/>
+  <path d="M460.0 380.0 A80 80 0 1 0 449.3 420.0" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <text x="277.6" y="357.6" fill="#636363" font-size="15" text-anchor="middle">2π − t</text>
+  <circle cx="380" cy="380" r="2.5" fill="#333333"/></svg>
