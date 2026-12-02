@@ -7,6 +7,12 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
+# The job commits the refreshed figure back to main, so it needs write access
+# to contents. That permission is the reason every action and every Python
+# package below is pinned: the workflow runs unattended on a schedule and holds
+# a token that can push, so the supply chain is the risk to control, not the
+# permission itself. Dropping it would not harden the job, it would disable the
+# refresh and leave the committed figure to drift from production silently.
 permissions:
   contents: write
 
@@ -21,11 +27,13 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.11'
-      - run: pip install matplotlib numpy fonttools brotli
+          # numpy 2.5 requires 3.12; the requirement set is pinned in
+          # figures/requirements.txt so a render does not depend on the day.
+          python-version: '3.12'
+      - run: pip install -r figures/requirements.txt
       - run: python3 figures/fetch_fonts.py
       - run: python3 figures/fetch_prod.py --api https://mathua.fly.dev --out figures/efficacy_data.json
       - run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> $GITHUB_ENV

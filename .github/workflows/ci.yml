@@ -27,13 +27,13 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: '1.27'
           cache: true
           cache-dependency-path: go.sum
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -116,8 +116,8 @@ jobs:
       run:
         working-directory: web/next-app
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24.22.1'
           cache: npm
@@ -162,7 +162,7 @@ jobs:
       # The trace has the DOM snapshot, the network log and the screenshots.
       - name: Upload the Playwright report
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
           path: |
@@ -184,8 +184,8 @@ jobs:
       run:
         working-directory: web/next-app
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24.22.1'
           cache: npm
@@ -194,7 +194,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: http://192.0.2.1:9099
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: web-build-e2e
           path: web/next-app/out
@@ -211,14 +211,14 @@ jobs:
       run:
         working-directory: web/next-app
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24.22.1'
           cache: npm
           cache-dependency-path: web/next-app/package-lock.json
       - run: npm ci
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: web-build-e2e
           path: web/next-app/out
@@ -229,7 +229,7 @@ jobs:
       # libraries Chromium needs, so install only the browser. If a library is ever
       # missing, Chromium refuses to launch on the first test rather than quietly
       # skipping it; put `--with-deps` back for that one run.
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('web/next-app/package-lock.json') }}
@@ -242,7 +242,7 @@ jobs:
           PW_WORKERS: 1
       - name: Upload the Playwright report
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report-${{ matrix.shard }}
           path: |
@@ -269,11 +269,11 @@ jobs:
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.11'
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24.22.1'
           cache: npm
@@ -301,7 +301,7 @@ jobs:
     name: Build production image
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # The Dockerfile's grading self-test fails the build if SymPy cannot
       # grade, so this gates deploy on a working production grading runtime.
       - run: docker build -t mathua:ci .
@@ -324,8 +324,8 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: '1.27'
           cache: true
@@ -373,8 +373,8 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: '1.27'
           cache: true
@@ -404,7 +404,7 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # The scope step diffs against the previous head of main, which a
           # depth-1 clone does not contain.
@@ -447,23 +447,31 @@ jobs:
           done <<< "$changed"
           echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
           echo "Documentation only: $docs_only"
-      # Installed from Fly's own installer rather than through a third-party
-      # action. That action declares a Node runtime GitHub is retiring and it
-      # ran in the one job that holds the deploy token, so removing it drops a
-      # dependency from the most privileged place in the pipeline.
+      # Downloaded from the release page and checked against the published
+      # SHA-256 rather than piped from fly.io/install.sh. A network response
+      # piped into sh, inside the one job that holds FLY_API_TOKEN, trusts
+      # whatever that endpoint serves at that minute. The release tarball is
+      # immutable and the checksum fails the job if it is not the asset this
+      # commit was tested with.
       #
       # The version is pinned for the same reason the runner image is: an
       # unpinned installer makes deploy behaviour depend on the day rather than
-      # on the commit. The check afterwards fails the job if the installer
-      # silently falls back to latest, because a mismatched version discovered
+      # on the commit. The check afterwards fails the job if the extracted
+      # binary reports another version, because a mismatched flyctl discovered
       # during a deploy is worse than a failed install.
       - name: Install flyctl
         if: steps.scope.outputs.docs_only != 'true'
         env:
           FLYCTL_VERSION: v0.4.122
+          FLYCTL_SHA256: 3d6ae2e2e24df47b46132e8920eebb7aec4ed0930dae2074369e59db89493cf2
         run: |
           set -eu
-          curl -fsSL https://fly.io/install.sh | sh -s -- "$FLYCTL_VERSION"
+          curl -fsSL \
+            "https://github.com/superfly/flyctl/releases/download/${FLYCTL_VERSION}/flyctl_${FLYCTL_VERSION#v}_Linux_x86_64.tar.gz" \
+            -o /tmp/flyctl.tar.gz
+          echo "${FLYCTL_SHA256}  /tmp/flyctl.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.fly/bin"
+          tar -xzf /tmp/flyctl.tar.gz -C "$HOME/.fly/bin" flyctl
           echo "$HOME/.fly/bin" >> "$GITHUB_PATH"
           "$HOME/.fly/bin/flyctl" version
           if ! "$HOME/.fly/bin/flyctl" version | grep -qF "$FLYCTL_VERSION"; then

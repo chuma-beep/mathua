@@ -7,16 +7,28 @@ Fontsource CDN into figures/fonts/. The figure scripts work without them
 fonts are present. SVG exports reference the family names as text, which
 resolve from the site's own webfonts in the browser.
 
+The URL is pinned to a package version and the download is checked against a
+recorded SHA-256. The weekly figures workflow runs unattended and commits what
+this produces, so "the CDN served something else today" must fail the job
+rather than change the published figure.
+
 Usage:
     python3 figures/fetch_fonts.py
 """
+import hashlib
 import sys
 import urllib.request
 from pathlib import Path
 
 FONTS = {
-    "SpaceGrotesk-Regular.ttf": "https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@latest/files/space-grotesk-latin-400-normal.woff2",
-    "JetBrainsMono-Regular.ttf": "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@latest/files/jetbrains-mono-latin-400-normal.woff2",
+    "SpaceGrotesk-Regular.ttf": (
+        "https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.3.0/files/space-grotesk-latin-400-normal.woff2",
+        "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
+    ),
+    "JetBrainsMono-Regular.ttf": (
+        "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/files/jetbrains-mono-latin-400-normal.woff2",
+        "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+    ),
 }
 
 # NOTE: the CDN serves woff2; matplotlib needs TTF/OTF, so convert with
@@ -35,7 +47,7 @@ def main() -> int:
 
     out_dir = Path(__file__).resolve().parent / "fonts"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for filename, url in FONTS.items():
+    for filename, (url, expected) in FONTS.items():
         woff_path = out_dir / (filename + ".woff2")
         ttf_path = out_dir / filename
         if ttf_path.exists():
@@ -43,6 +55,11 @@ def main() -> int:
             continue
         print(f"fetch: {url}")
         urllib.request.urlretrieve(url, woff_path)
+        digest = hashlib.sha256(woff_path.read_bytes()).hexdigest()
+        if digest != expected:
+            woff_path.unlink()
+            print(f"checksum mismatch for {filename}: {digest}", file=sys.stderr)
+            return 1
         font = TTFont(str(woff_path))
         font.flavor = None
         font.save(str(ttf_path))

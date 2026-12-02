@@ -1,0 +1,12 @@
+# Pinned so the weekly efficacy refresh renders with one known library set.
+# An unpinned `pip install matplotlib numpy fonttools brotli` makes the figure
+# depend on the day the job ran, and a matplotlib or numpy minor bump changes
+# tick placement and anti-aliasing, so the committed PNG and PDF would churn
+# for a reason that is not in the diff. Bump these deliberately, with the
+# rendered artifacts in the same commit.
+#
+# numpy 2.5 requires Python 3.12, which is why figures.yml does not use 3.11.
+matplotlib==3.11.2
+numpy==2.5.5
+fonttools==4.69.1
+brotli==1.2.1
