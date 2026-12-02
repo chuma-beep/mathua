@@ -78,11 +78,11 @@ Of course, we could draw a slope triangle on the top side of a line. This slope 
 
 The following graph of a line models the amount of gas, in gallons, in Kiran's gas tank as they drive their car. Find the line's slope, and interpret its meaning in this context.
 
-*Amount of gas in Kiran's gas tank*
+![A line falling from 10 gallons at hour 0, showing the gas decreasing steadily.](/diagrams/algebra/slope-gas-tank.svg)
 
 To find a line's slope using its graph, we first identify two points on it and then draw a slope triangle. Naturally, we would want to choose two points whose $x$- and $y$-coordinates are easy to identify exactly based on the graph. We choose the two points where $x=3$ and $x=6$, because they are right on grid line crossings:
 
-*A Good Slope Triangle*
+![The same falling line with a slope triangle from 3 hours and 8 gallons to 6 hours and 6 gallons: run 3 hours, rise minus 2 gallons.](/diagrams/algebra/slope-gas-tank-triangle.svg)
 
 Notice that the *change* in $y$ is negative, because the amount of gas is decreasing. Since we chose points with integer coordinates, we can easily calculate the slope:
 
@@ -104,11 +104,11 @@ It's useful to understand when more than one line having different slopes appear
 
 Effie, Ivan and Cleo are in a foot race.  the figure  models the distance each has traveled in the first few seconds. Each runner takes a second to accelerate up to their running speed, but then runs at a constant speed. So they are then traveling with a constant rate of change, and the straight line portions of their graphs have a slope. Find each line's slope, and interpret its meaning in this context. What comparisons can you make with these runners?
 
-*A three-way foot race*
+![Three rising lines for Effie, Ivan and Cleo, each curving up for the first second and then straightening.](/diagrams/algebra/slope-race.svg)
 
 We will draw slope triangles to find each line's slope.
 
-*Find the Slope of Each Line*
+![Three small distance-time panels, one per runner, each with a slope triangle and its slope.](/diagrams/algebra/slope-race-triangles.svg)
 
 Using  the slope equation , we have:
 
@@ -158,7 +158,7 @@ Your neighbor planted a sapling from a local nursery in his front yard several y
 
 We *could* sketch a graph for this scenario, and include a slope triangle. If we did that, it would look like:
 
-*Height of a Tree*
+![A line through 3 years and 15 feet and 6 years and 27 feet, with a slope triangle of run 3 years and rise 12 feet.](/diagrams/algebra/slope-tree-height.svg)
 
 By the slope triangle and    we have:
 

@@ -71,41 +71,6 @@
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
-      "lesson": "teaching/alg.linear.slope.md",
-      "line": 81,
-      "text": "Amount of gas in Kiran's gas tank",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.linear.slope.md",
-      "line": 85,
-      "text": "A Good Slope Triangle",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.linear.slope.md",
-      "line": 107,
-      "text": "A three-way foot race",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.linear.slope.md",
-      "line": 111,
-      "text": "Find the Slope of Each Line",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
-      "lesson": "teaching/alg.linear.slope.md",
-      "line": 161,
-      "text": "Height of a Tree",
-      "confidence": "likely",
-      "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
-    },
-    {
       "lesson": "teaching/alg.linear.standard_form.md",
       "line": 211,
       "text": "Graphing $2x-3y=0 $ with Slope Triangles",
@@ -678,8 +643,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 462,
-    "shipped": 790,
+    "referenced": 467,
+    "shipped": 795,
     "unreferenced_content": 308,
     "candidates": [
       {

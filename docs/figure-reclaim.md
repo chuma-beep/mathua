@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-68 paragraphs across 35 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+63 paragraphs across 34 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
 and 38 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -1428,6 +1428,11 @@ absolute-value graph `y=|(2/3)x+1|` meeting `y=3` at `(-6,3)` and `(3,3)`, the s
 reverse, and Phuong's climb model `2.1-0.3077|x-3.25|` with `y=1.1`. They are `ineq-*.svg`
 under `public/diagrams/algebra/`. The likely tier moves from 44 to 38 and the orphan total from
 74 to 68.
+
+**The slope graphs, 2026-12-02.** Five plots landed in `alg.linear.slope`: Kiran's gas tank and the
+same graph with its slope triangle, the three-runner race and its three slope-triangle panels, and
+the tree height graph. They are `slope-*.svg` under `public/diagrams/algebra/`. The likely tier
+moves from 38 to 33 and the orphan total from 68 to 63.
 
 ## 8. Order of work
 

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" role="img" aria-labelledby="t d">
+<title id="t">Slope triangles for the three runners</title>
+<desc id="d">Three small distance-time panels, one per runner, each with a slope triangle. Effie rises 8 metres in 3 seconds, Ivan 7 in 2, and Cleo 8 in 2.</desc>
+<defs><clipPath id="p"><rect x="0" y="0" width="680" height="300"/></clipPath></defs>
+<path d="M60.0 40.0 L60.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M92.5 40.0 L92.5 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M125.0 40.0 L125.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M157.5 40.0 L157.5 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M190.0 40.0 L190.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M60.0 210.0 L190.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M60.0 157.7 L190.0 157.7" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M60.0 105.4 L190.0 105.4" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M60.0 53.1 L190.0 53.1" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M60.0 210.0 L190.0 210.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M60.0 40.0 L60.0 210.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<rect x="60" y="40" width="130" height="170" fill="none" stroke="#BABABA" stroke-width="1"/>
+<text x="60.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">0</text>
+<text x="92.5" y="226.0" fill="#636363" font-size="10" text-anchor="middle">1</text>
+<text x="125.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">2</text>
+<text x="157.5" y="226.0" fill="#636363" font-size="10" text-anchor="middle">3</text>
+<text x="190.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">4</text>
+<text x="52.0" y="214.0" fill="#636363" font-size="10" text-anchor="end">0</text>
+<text x="52.0" y="161.7" fill="#636363" font-size="10" text-anchor="end">4</text>
+<text x="52.0" y="109.4" fill="#636363" font-size="10" text-anchor="end">8</text>
+<text x="52.0" y="57.1" fill="#636363" font-size="10" text-anchor="end">12</text>
+<text x="200.0" y="214.0" fill="#636363" font-size="11" text-anchor="start"></text>
+<text x="52.0" y="32.0" fill="#636363" font-size="11" text-anchor="end"></text>
+<g clip-path="url(#p)"><path d="M60.0 210.0 L60.5 210.0 L61.1 210.0 L61.6 209.9 L62.2 209.8 L62.7 209.8 L63.2 209.7 L63.8 209.5 L64.3 209.4 L64.9 209.2 L65.4 209.0 L66.0 208.8 L66.5 208.6 L67.0 208.4 L67.6 208.1 L68.1 207.8 L68.7 207.5 L69.2 207.2 L69.8 206.9 L70.3 206.5 L70.8 206.1 L71.4 205.7 L71.9 205.3 L72.5 204.9 L73.0 204.4 L73.5 203.9 L74.1 203.5 L74.6 202.9 L75.2 202.4 L75.7 201.9 L76.2 201.3 L76.8 200.7 L77.3 200.1 L77.9 199.5 L78.4 198.8 L79.0 198.1 L79.5 197.4 L80.0 196.7 L80.6 196.0 L81.1 195.3 L81.7 194.5 L82.2 193.7 L82.8 192.9 L83.3 192.1 L83.8 191.2 L84.4 190.4 L84.9 189.5 L85.5 188.6 L86.0 187.7 L86.5 186.7 L87.1 185.8 L87.6 184.8 L88.2 183.8 L88.7 182.8 L89.2 181.8 L89.8 180.7 L90.3 179.6 L90.9 178.5 L91.4 177.4 L92.0 176.3 L92.5 175.1 L93.0 174.5 L93.6 174.0 L94.1 173.4 L94.7 172.8 L95.2 172.2 L95.8 171.6 L96.3 171.1 L96.8 170.5 L97.4 169.9 L97.9 169.3 L98.5 168.7 L99.0 168.2 L99.5 167.6 L100.1 167.0 L100.6 166.4 L101.2 165.8 L101.7 165.2 L102.2 164.7 L102.8 164.1 L103.3 163.5 L103.9 162.9 L104.4 162.3 L105.0 161.8 L105.5 161.2 L106.0 160.6 L106.6 160.0 L107.1 159.4 L107.7 158.9 L108.2 158.3 L108.8 157.7 L109.3 157.1 L109.8 156.5 L110.4 155.9 L110.9 155.4 L111.5 154.8 L112.0 154.2 L112.5 153.6 L113.1 153.0 L113.6 152.5 L114.2 151.9 L114.7 151.3 L115.2 150.7 L115.8 150.1 L116.3 149.6 L116.9 149.0 L117.4 148.4 L118.0 147.8 L118.5 147.2 L119.0 146.6 L119.6 146.1 L120.1 145.5 L120.7 144.9 L121.2 144.3 L121.8 143.7 L122.3 143.2 L122.8 142.6 L123.4 142.0 L123.9 141.4 L124.5 140.8 L125.0 140.3 L125.5 139.7 L126.1 139.1 L126.6 138.5 L127.2 137.9 L127.7 137.4 L128.2 136.8 L128.8 136.2 L129.3 135.6 L129.9 135.0 L130.4 134.4 L131.0 133.9 L131.5 133.3 L132.0 132.7 L132.6 132.1 L133.1 131.5 L133.7 131.0 L134.2 130.4 L134.8 129.8 L135.3 129.2 L135.8 128.6 L136.4 128.1 L136.9 127.5 L137.5 126.9 L138.0 126.3 L138.5 125.7 L139.1 125.1 L139.6 124.6 L140.2 124.0 L140.7 123.4 L141.2 122.8 L141.8 122.2 L142.3 121.7 L142.9 121.1 L143.4 120.5 L144.0 119.9 L144.5 119.3 L145.0 118.8 L145.6 118.2 L146.1 117.6 L146.7 117.0 L147.2 116.4 L147.8 115.8 L148.3 115.3 L148.8 114.7 L149.4 114.1 L149.9 113.5 L150.5 112.9 L151.0 112.4 L151.5 111.8 L152.1 111.2 L152.6 110.6 L153.2 110.0 L153.7 109.5 L154.2 108.9 L154.8 108.3 L155.3 107.7 L155.9 107.1 L156.4 106.5 L157.0 106.0 L157.5 105.4 L158.0 104.8 L158.6 104.2 L159.1 103.6 L159.7 103.1 L160.2 102.5 L160.8 101.9 L161.3 101.3 L161.8 100.7 L162.4 100.2 L162.9 99.6 L163.5 99.0 L164.0 98.4 L164.5 97.8 L165.1 97.2 L165.6 96.7 L166.2 96.1 L166.7 95.5 L167.2 94.9 L167.8 94.3 L168.3 93.8 L168.9 93.2 L169.4 92.6 L170.0 92.0 L170.5 91.4 L171.0 90.9 L171.6 90.3 L172.1 89.7 L172.7 89.1 L173.2 88.5 L173.8 87.9 L174.3 87.4 L174.8 86.8 L175.4 86.2 L175.9 85.6 L176.5 85.0 L177.0 84.5 L177.5 83.9 L178.1 83.3 L178.6 82.7 L179.2 82.1 L179.7 81.6 L180.2 81.0 L180.8 80.4 L181.3 79.8 L181.9 79.2 L182.4 78.6 L183.0 78.1 L183.5 77.5 L184.0 76.9 L184.6 76.3 L185.1 75.7 L185.7 75.2 L186.2 74.6 L186.8 74.0 L187.3 73.4 L187.8 72.8 L188.4 72.3 L188.9 71.7 L189.5 71.1 L190.0 70.5" stroke="#333333" stroke-width="2" fill="none"/></g>
+<path d="M92.5 175.12820512820514 L190.0 175.12820512820514 L190.0 70.51282051282053" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="141.2" y="191.1" fill="#636363" font-size="10" text-anchor="middle">run 3</text>
+<text x="196.0" y="122.8" fill="#636363" font-size="10" text-anchor="start">rise 8</text>
+<text x="125.0" y="260.0" fill="#636363" font-size="12" text-anchor="middle">Effie</text>
+<text x="125.0" y="278.0" fill="#636363" font-size="11" text-anchor="middle">slope = 8/3</text>
+<path d="M260.0 40.0 L260.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M292.5 40.0 L292.5 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M325.0 40.0 L325.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M357.5 40.0 L357.5 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M390.0 40.0 L390.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M260.0 210.0 L390.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M260.0 157.7 L390.0 157.7" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M260.0 105.4 L390.0 105.4" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M260.0 53.1 L390.0 53.1" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M260.0 210.0 L390.0 210.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M260.0 40.0 L260.0 210.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<rect x="260" y="40" width="130" height="170" fill="none" stroke="#BABABA" stroke-width="1"/>
+<text x="260.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">0</text>
+<text x="292.5" y="226.0" fill="#636363" font-size="10" text-anchor="middle">1</text>
+<text x="325.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">2</text>
+<text x="357.5" y="226.0" fill="#636363" font-size="10" text-anchor="middle">3</text>
+<text x="390.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">4</text>
+<text x="252.0" y="214.0" fill="#636363" font-size="10" text-anchor="end">0</text>
+<text x="252.0" y="161.7" fill="#636363" font-size="10" text-anchor="end">4</text>
+<text x="252.0" y="109.4" fill="#636363" font-size="10" text-anchor="end">8</text>
+<text x="252.0" y="57.1" fill="#636363" font-size="10" text-anchor="end">12</text>
+<text x="400.0" y="214.0" fill="#636363" font-size="11" text-anchor="start"></text>
+<text x="252.0" y="32.0" fill="#636363" font-size="11" text-anchor="end"></text>
+<g clip-path="url(#p)"><path d="M260.0 210.0 L260.5 210.0 L261.1 209.9 L261.6 209.9 L262.2 209.8 L262.7 209.7 L263.2 209.5 L263.8 209.4 L264.3 209.2 L264.9 209.0 L265.4 208.7 L266.0 208.5 L266.5 208.2 L267.0 207.9 L267.6 207.5 L268.1 207.1 L268.7 206.7 L269.2 206.3 L269.8 205.9 L270.3 205.4 L270.8 204.9 L271.4 204.4 L271.9 203.8 L272.5 203.3 L273.0 202.7 L273.5 202.1 L274.1 201.4 L274.6 200.7 L275.2 200.0 L275.7 199.3 L276.2 198.6 L276.8 197.8 L277.3 197.0 L277.9 196.2 L278.4 195.3 L279.0 194.4 L279.5 193.5 L280.0 192.6 L280.6 191.6 L281.1 190.7 L281.7 189.7 L282.2 188.6 L282.8 187.6 L283.3 186.5 L283.8 185.4 L284.4 184.3 L284.9 183.1 L285.5 181.9 L286.0 180.7 L286.5 179.5 L287.1 178.2 L287.6 176.9 L288.2 175.6 L288.7 174.3 L289.2 172.9 L289.8 171.5 L290.3 170.1 L290.9 168.7 L291.4 167.2 L292.0 165.7 L292.5 164.2 L293.0 163.5 L293.6 162.7 L294.1 161.9 L294.7 161.2 L295.2 160.4 L295.8 159.7 L296.3 158.9 L296.8 158.1 L297.4 157.4 L297.9 156.6 L298.5 155.8 L299.0 155.1 L299.5 154.3 L300.1 153.6 L300.6 152.8 L301.2 152.0 L301.7 151.3 L302.2 150.5 L302.8 149.7 L303.3 149.0 L303.9 148.2 L304.4 147.4 L305.0 146.7 L305.5 145.9 L306.0 145.2 L306.6 144.4 L307.1 143.6 L307.7 142.9 L308.2 142.1 L308.8 141.3 L309.3 140.6 L309.8 139.8 L310.4 139.1 L310.9 138.3 L311.5 137.5 L312.0 136.8 L312.5 136.0 L313.1 135.2 L313.6 134.5 L314.2 133.7 L314.7 133.0 L315.2 132.2 L315.8 131.4 L316.3 130.7 L316.9 129.9 L317.4 129.1 L318.0 128.4 L318.5 127.6 L319.0 126.9 L319.6 126.1 L320.1 125.3 L320.7 124.6 L321.2 123.8 L321.8 123.0 L322.3 122.3 L322.8 121.5 L323.4 120.8 L323.9 120.0 L324.5 119.2 L325.0 118.5 L325.5 117.7 L326.1 116.9 L326.6 116.2 L327.2 115.4 L327.7 114.6 L328.2 113.9 L328.8 113.1 L329.3 112.4 L329.9 111.6 L330.4 110.8 L331.0 110.1 L331.5 109.3 L332.0 108.5 L332.6 107.8 L333.1 107.0 L333.7 106.3 L334.2 105.5 L334.8 104.7 L335.3 104.0 L335.8 103.2 L336.4 102.4 L336.9 101.7 L337.5 100.9 L338.0 100.2 L338.5 99.4 L339.1 98.6 L339.6 97.9 L340.2 97.1 L340.7 96.3 L341.2 95.6 L341.8 94.8 L342.3 94.1 L342.9 93.3 L343.4 92.5 L344.0 91.8 L344.5 91.0 L345.0 90.2 L345.6 89.5 L346.1 88.7 L346.7 87.9 L347.2 87.2 L347.8 86.4 L348.3 85.7 L348.8 84.9 L349.4 84.1 L349.9 83.4 L350.5 82.6 L351.0 81.8 L351.5 81.1 L352.1 80.3 L352.6 79.6 L353.2 78.8 L353.7 78.0 L354.2 77.3 L354.8 76.5 L355.3 75.7 L355.9 75.0 L356.4 74.2 L357.0 73.5 L357.5 72.7" stroke="#333333" stroke-width="2" fill="none"/></g>
+<path d="M292.5 164.23076923076923 L357.5 164.23076923076923 L357.5 72.6923076923077" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="325.0" y="180.2" fill="#636363" font-size="10" text-anchor="middle">run 2</text>
+<text x="363.5" y="118.5" fill="#636363" font-size="10" text-anchor="start">rise 7</text>
+<text x="325.0" y="260.0" fill="#636363" font-size="12" text-anchor="middle">Ivan</text>
+<text x="325.0" y="278.0" fill="#636363" font-size="11" text-anchor="middle">slope = 7/2</text>
+<path d="M460.0 40.0 L460.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M492.5 40.0 L492.5 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M525.0 40.0 L525.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M557.5 40.0 L557.5 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M590.0 40.0 L590.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M460.0 210.0 L590.0 210.0" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M460.0 157.7 L590.0 157.7" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M460.0 105.4 L590.0 105.4" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M460.0 53.1 L590.0 53.1" stroke="#BABABA" stroke-width="1" fill="none"/>
+<path d="M460.0 210.0 L590.0 210.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<path d="M460.0 40.0 L460.0 210.0" stroke="#333333" stroke-width="1.5" fill="none"/>
+<rect x="460" y="40" width="130" height="170" fill="none" stroke="#BABABA" stroke-width="1"/>
+<text x="460.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">0</text>
+<text x="492.5" y="226.0" fill="#636363" font-size="10" text-anchor="middle">1</text>
+<text x="525.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">2</text>
+<text x="557.5" y="226.0" fill="#636363" font-size="10" text-anchor="middle">3</text>
+<text x="590.0" y="226.0" fill="#636363" font-size="10" text-anchor="middle">4</text>
+<text x="452.0" y="214.0" fill="#636363" font-size="10" text-anchor="end">0</text>
+<text x="452.0" y="161.7" fill="#636363" font-size="10" text-anchor="end">4</text>
+<text x="452.0" y="109.4" fill="#636363" font-size="10" text-anchor="end">8</text>
+<text x="452.0" y="57.1" fill="#636363" font-size="10" text-anchor="end">12</text>
+<text x="600.0" y="214.0" fill="#636363" font-size="11" text-anchor="start"></text>
+<text x="452.0" y="32.0" fill="#636363" font-size="11" text-anchor="end"></text>
+<g clip-path="url(#p)"><path d="M460.0 210.0 L460.5 210.0 L461.1 209.9 L461.6 209.9 L462.2 209.8 L462.7 209.6 L463.2 209.5 L463.8 209.3 L464.3 209.1 L464.9 208.8 L465.4 208.5 L466.0 208.2 L466.5 207.9 L467.0 207.5 L467.6 207.2 L468.1 206.7 L468.7 206.3 L469.2 205.8 L469.8 205.3 L470.3 204.8 L470.8 204.2 L471.4 203.6 L471.9 203.0 L472.5 202.3 L473.0 201.6 L473.5 200.9 L474.1 200.2 L474.6 199.4 L475.2 198.6 L475.7 197.8 L476.2 196.9 L476.8 196.0 L477.3 195.1 L477.9 194.2 L478.4 193.2 L479.0 192.2 L479.5 191.2 L480.0 190.1 L480.6 189.0 L481.1 187.9 L481.7 186.8 L482.2 185.6 L482.8 184.4 L483.3 183.1 L483.8 181.9 L484.4 180.6 L484.9 179.3 L485.5 177.9 L486.0 176.5 L486.5 175.1 L487.1 173.7 L487.6 172.2 L488.2 170.7 L488.7 169.2 L489.2 167.6 L489.8 166.0 L490.3 164.4 L490.9 162.8 L491.4 161.1 L492.0 159.4 L492.5 157.7 L493.0 156.8 L493.6 155.9 L494.1 155.1 L494.7 154.2 L495.2 153.3 L495.8 152.5 L496.3 151.6 L496.8 150.7 L497.4 149.8 L497.9 149.0 L498.5 148.1 L499.0 147.2 L499.5 146.4 L500.1 145.5 L500.6 144.6 L501.2 143.7 L501.7 142.9 L502.2 142.0 L502.8 141.1 L503.3 140.3 L503.9 139.4 L504.4 138.5 L505.0 137.6 L505.5 136.8 L506.0 135.9 L506.6 135.0 L507.1 134.2 L507.7 133.3 L508.2 132.4 L508.8 131.5 L509.3 130.7 L509.8 129.8 L510.4 128.9 L510.9 128.1 L511.5 127.2 L512.0 126.3 L512.5 125.4 L513.1 124.6 L513.6 123.7 L514.2 122.8 L514.7 121.9 L515.2 121.1 L515.8 120.2 L516.3 119.3 L516.9 118.5 L517.4 117.6 L518.0 116.7 L518.5 115.8 L519.0 115.0 L519.6 114.1 L520.1 113.2 L520.7 112.4 L521.2 111.5 L521.8 110.6 L522.3 109.7 L522.8 108.9 L523.4 108.0 L523.9 107.1 L524.5 106.3 L525.0 105.4 L525.5 104.5 L526.1 103.6 L526.6 102.8 L527.2 101.9 L527.7 101.0 L528.2 100.2 L528.8 99.3 L529.3 98.4 L529.9 97.5 L530.4 96.7 L531.0 95.8 L531.5 94.9 L532.0 94.1 L532.6 93.2 L533.1 92.3 L533.7 91.4 L534.2 90.6 L534.8 89.7 L535.3 88.8 L535.8 87.9 L536.4 87.1 L536.9 86.2 L537.5 85.3 L538.0 84.5 L538.5 83.6 L539.1 82.7 L539.6 81.8 L540.2 81.0 L540.7 80.1 L541.2 79.2 L541.8 78.4 L542.3 77.5 L542.9 76.6 L543.4 75.7 L544.0 74.9 L544.5 74.0 L545.0 73.1 L545.6 72.3 L546.1 71.4 L546.7 70.5 L547.2 69.6 L547.8 68.8 L548.3 67.9 L548.8 67.0 L549.4 66.2 L549.9 65.3 L550.5 64.4 L551.0 63.5 L551.5 62.7 L552.1 61.8 L552.6 60.9 L553.2 60.1 L553.7 59.2 L554.2 58.3 L554.8 57.4 L555.3 56.6 L555.9 55.7 L556.4 54.8 L557.0 53.9 L557.5 53.1" stroke="#333333" stroke-width="2" fill="none"/></g>
+<path d="M492.5 157.69230769230768 L557.5 157.69230769230768 L557.5 53.07692307692308" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="525.0" y="173.7" fill="#636363" font-size="10" text-anchor="middle">run 2</text>
+<text x="563.5" y="105.4" fill="#636363" font-size="10" text-anchor="start">rise 8</text>
+<text x="525.0" y="260.0" fill="#636363" font-size="12" text-anchor="middle">Cleo</text>
+<text x="525.0" y="278.0" fill="#636363" font-size="11" text-anchor="middle">slope = 8/2</text>
+</svg>

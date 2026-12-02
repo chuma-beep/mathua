@@ -525,7 +525,7 @@ func TestContinuationByteIsNeverAnOpeningBracket(t *testing.T) {
 // up once, by a deliberate re-ingest, and the sentence you are reading is the record of that single
 // movement.
 //
-// This is a ceiling on a known, explained remainder, not an assertion that 68 is correct.
+// This is a ceiling on a known, explained remainder, not an assertion that 63 is correct.
 // The audit is the tool for that judgement, see docs/lesson-media.md and it is a report,
 // because the remaining cases are per instance.
 func TestOrphanCaptionsDoNotGrow(t *testing.T) {
@@ -533,7 +533,7 @@ func TestOrphanCaptionsDoNotGrow(t *testing.T) {
 	if _, err := os.Stat(root); err != nil {
 		t.Skipf("lesson corpus not present: %v", err)
 	}
-	const known = 68
+	const known = 63
 
 	var files, total int
 	var worst []string
