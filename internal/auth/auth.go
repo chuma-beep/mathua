@@ -489,16 +489,23 @@ func generateToken(studentID string) (string, error) {
 	return token.SignedString(getJWTSecret())
 }
 
+// IssueSessionToken mints the 30-day bearer token for a student. Package-level
+// so a handler that has already proved the student's identity, an OAuth callback
+// or a redeemed one-time code, does not need an AuthService method just to sign.
+func IssueSessionToken(studentID string) (string, error) {
+	if strings.TrimSpace(studentID) == "" {
+		return "", errors.New("student_id is required")
+	}
+	return generateToken(studentID)
+}
+
 // IssueGuestToken mints a bearer token for a guest student row. It carries
 // no guest marker, ownership is uniform: the token proves the caller owns
 // the student ID, registered or not. Package-level (not a method) so the
 // guest handler works even when the AuthService is unwired (dev/test);
 // the secret machinery is process-global either way.
 func IssueGuestToken(studentID string) (string, error) {
-	if strings.TrimSpace(studentID) == "" {
-		return "", errors.New("student_id is required")
-	}
-	return generateToken(studentID)
+	return IssueSessionToken(studentID)
 }
 
 func generateSecret() []byte {

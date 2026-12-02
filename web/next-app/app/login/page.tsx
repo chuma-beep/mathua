@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import SectionHeader from '../../components/SectionHeader'
 import { signup, login, validateToken, requestPasswordReset, completePasswordReset, startOAuthLogin, googleOneTap, OAUTH_LABELS, type OAuthProvider, API_BASE, getConfig } from '../../lib/api'
-import { clearGuest, establishSession, getGuestId, isLoggedIn } from '../../lib/auth'
+import { clearGuest, establishSession, exchangeLoginCode, getGuestId, isLoggedIn } from '../../lib/auth'
 import { Chrome, Discord, Facebook, Github, LayoutGrid } from '../../components/icons'
 import { LOGIN_HERO } from '../../lib/loginHero'
 
@@ -224,7 +224,7 @@ function EyeIcon({ off }: { off?: boolean }) {
 
 function LoginInner() {
   const { mounted } = useTheme()
-  const { push, back } = useRouter()
+  const { push, replace, back } = useRouter()
   const searchParams = useSearchParams()
   const [state, dispatch] = useReducer(loginReducer, initialState)
   const [googleError, setGoogleError] = useState('')
@@ -256,11 +256,9 @@ function LoginInner() {
     return () => { cancelled = true }
   }, [push, ret, resetToken])
 
-  // Google redirect callback: ?token=...&id=...&name=...
+  // Google redirect callback: ?code=...&return=...
   useEffect(() => {
-    const token = searchParams.get('token')
-    const id = searchParams.get('id')
-    const name = searchParams.get('name')
+    const code = searchParams.get('code')
     const err = searchParams.get('error')
     if (err) {
       const label = err.replace(/_(denied|failed|taken|expired)$/, '')
@@ -269,12 +267,29 @@ function LoginInner() {
       else if (err.endsWith('_denied')) setGoogleError(`${pretty} sign-in was cancelled`)
       else setGoogleError(`${pretty} sign-in failed, try again`)
     }
-    if (token && id) {
-      establishSession(token, { student_id: id, name: name || 'Google user', username: '', concepts_mastered: 0, current_streak: 0, level: 'Novice', diagnostic_completed: false })
-        .then(() => { push(ret) })
+    if (code) {
+      let cancelled = false
+      exchangeLoginCode(code)
+        .then(session => {
+          if (cancelled) return
+          if (!session) {
+            setGoogleError('That sign-in link has expired, try again')
+            return
+          }
+          return establishSession(session.token, {
+            student_id: session.student_id,
+            name: session.name || 'Learner',
+            username: '',
+            concepts_mastered: 0,
+            current_streak: 0,
+            level: 'Novice',
+            diagnostic_completed: false,
+          }).then(() => { replace(ret) })
+        })
         .catch(() => {})
+      return () => { cancelled = true }
     }
-  }, [searchParams, push, ret])
+  }, [searchParams, replace, ret])
 
   // Auth availability probe plus Google One Tap. The backend redirect button
   // stays visible regardless, so a rejected client id or an empty Google

@@ -391,30 +391,38 @@ func TestAuthSignupEmail(t *testing.T) {
 
 func TestFrontendRedirect(t *testing.T) {
 	// Unset/empty base → relative redirect to the login page, which is the
-	// only page that consumes the token. The destination travels as return.
-	rel := frontendRedirect("", "/profile", "tok", "Ada", "s1")
+	// only page that redeems the code. The destination travels as return.
+	rel := frontendRedirect("", "/profile", "code123")
 	if !strings.HasPrefix(rel, "/login?") {
 		t.Errorf("expected relative /login redirect, got %q", rel)
 	}
-	if !strings.Contains(rel, "token=tok") || !strings.Contains(rel, "id=s1") {
-		t.Errorf("expected token+id query, got %q", rel)
+	if !strings.Contains(rel, "code=code123") {
+		t.Errorf("expected code query, got %q", rel)
+	}
+	if strings.Contains(rel, "token=") {
+		t.Errorf("redirect must not carry a session token, got %q", rel)
 	}
 	if !strings.Contains(rel, "return=%2Fprofile") {
 		t.Errorf("expected encoded return path, got %q", rel)
 	}
+	// A protocol-relative destination must not survive as a return path.
+	open := frontendRedirect("", "//evil.example/x", "code123")
+	if strings.Contains(open, "evil.example") {
+		t.Errorf("kept an open redirect destination, got %q", open)
+	}
 	// Split dev → absolute URL on the frontend origin.
-	abs := frontendRedirect("http://localhost:3000", "/profile", "tok", "Ada", "s1")
+	abs := frontendRedirect("http://localhost:3000", "/profile", "code123")
 	if !strings.HasPrefix(abs, "http://localhost:3000/login?") {
 		t.Errorf("expected absolute frontend redirect, got %q", abs)
 	}
 	// Trailing slash and sub-path bases join cleanly.
-	sub := frontendRedirect("https://mathua.com/app/", "profile", "tok", "Ada", "s1")
+	sub := frontendRedirect("https://mathua.com/app/", "profile", "code123")
 	if !strings.HasPrefix(sub, "https://mathua.com/app/login?") {
 		t.Errorf("expected sub-path join, got %q", sub)
 	}
 	// Invalid base → safe relative fallback, never an open redirect.
 	for _, bad := range []string{"javascript:alert(1)", "notaurl://", "://missing-scheme"} {
-		got := frontendRedirect(bad, "/profile", "tok", "Ada", "s1")
+		got := frontendRedirect(bad, "/profile", "code123")
 		if !strings.HasPrefix(got, "/login?") {
 			t.Errorf("base %q: expected relative fallback, got %q", bad, got)
 		}
@@ -2437,5 +2445,48 @@ func TestServer_LessonsPractice_AcceptsKPOrdinal(t *testing.T) {
 	}
 	if resp.Questions[0].Question != "Question for KP 2" {
 		t.Errorf("expected Question for KP 2, got %q", resp.Questions[0].Question)
+	}
+}
+
+func TestSessionExchangeEndpoint(t *testing.T) {
+	s, mux, store := varyingGuestServer(t)
+	st, err := store.CreateStudent("OAuth Learner")
+	if err != nil {
+		t.Fatalf("create student: %v", err)
+	}
+	code, err := s.auth.CreateSessionExchangeCode(st.ID)
+	if err != nil {
+		t.Fatalf("create code: %v", err)
+	}
+	body := fmt.Sprintf(`{"code":%q}`, code)
+	redeem := func() *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		req := httptest.NewRequest("POST", "/api/auth/exchange", strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/json")
+		mux.ServeHTTP(rec, req)
+		return rec
+	}
+
+	rec := redeem()
+	if rec.Code != 200 {
+		t.Fatalf("exchange: %d %s", rec.Code, rec.Body.String())
+	}
+	var res struct {
+		Token     string `json:"token"`
+		StudentID string `json:"student_id"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &res); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if res.StudentID != st.ID || res.Token == "" {
+		t.Fatalf("exchange returned student %q token %q", res.StudentID, res.Token)
+	}
+	if got, err := s.auth.ValidateToken(res.Token); err != nil || got != st.ID {
+		t.Fatalf("token did not authenticate: got %q err %v", got, err)
+	}
+
+	// Single use: the same code must not mint a second session.
+	if rec := redeem(); rec.Code != 401 {
+		t.Fatalf("replay: %d %s, want 401", rec.Code, rec.Body.String())
 	}
 }

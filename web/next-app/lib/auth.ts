@@ -364,6 +364,27 @@ export async function establishSession(
 }
 
 /**
+ * Redeem the one-time code an OAuth callback leaves in /login?code=.
+ *
+ * The session token is returned in the response body, so the URL that reaches
+ * the browser, its history and any proxy log hold a code that expires in ninety
+ * seconds and works once, rather than a thirty-day credential.
+ */
+export async function exchangeLoginCode(
+  code: string,
+): Promise<{ token: string; student_id: string; name?: string } | null> {
+  const res = await fetch(`${API_BASE}/api/auth/exchange`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }),
+  })
+  if (!res.ok) return null
+  const data = (await res.json()) as Partial<{ token: string; student_id: string; name: string }>
+  if (typeof data.token !== 'string' || typeof data.student_id !== 'string') return null
+  return { token: data.token, student_id: data.student_id, name: data.name }
+}
+
+/**
  * The account the server says this token belongs to, or null when it cannot say.
  *
  * This exists because the stored session is a *cache* of `/api/auth/me`, and a cache of a

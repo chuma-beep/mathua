@@ -187,14 +187,20 @@ func (s *Server) handleOAuthCallback(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, u+sep+"linked="+provider, http.StatusFound)
 		return
 	}
-	token, st, err := s.auth.LoginOrCreateOAuth(profile)
+	_, st, err := s.auth.LoginOrCreateOAuth(profile)
 	if err != nil {
 		log.Printf("oauth %s login: %v", provider, err)
 		fail(provider + "_failed")
 		return
 	}
 	s.linkContributorIdentity(st.ID, profile)
-	u := frontendRedirect(os.Getenv("FRONTEND_URL"), ret, token, st.Name, st.ID)
+	exchange, err := s.auth.CreateSessionExchangeCode(st.ID)
+	if err != nil {
+		log.Printf("oauth %s exchange code: %v", provider, err)
+		fail(provider + "_failed")
+		return
+	}
+	u := frontendRedirect(os.Getenv("FRONTEND_URL"), ret, exchange)
 	http.Redirect(w, r, u, http.StatusFound)
 }
 

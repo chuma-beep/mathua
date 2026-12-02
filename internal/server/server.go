@@ -673,6 +673,7 @@ func (s *Server) endDiagnosticSession(id string) {
 func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/auth/signup", logRequest(cors(s.authLimiter.middleware(s.handleSignup))))
 	mux.HandleFunc("/api/auth/login", logRequest(cors(s.authLimiter.middleware(s.handleLogin))))
+	mux.HandleFunc("/api/auth/exchange", logRequest(cors(s.authLimiter.middleware(s.handleSessionExchange))))
 	mux.HandleFunc("/api/auth/guest", logRequest(cors(s.authLimiter.middleware(s.handleGuestToken))))
 	mux.HandleFunc("/api/auth/password", logRequest(cors(s.authLimiter.middleware(s.authMiddleware(s.handleChangePassword)))))
 	mux.HandleFunc("/api/auth/reset/request", logRequest(cors(s.authLimiter.middleware(s.handleResetRequest))))
@@ -5749,6 +5750,48 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, authRes{Token: token, StudentID: st.ID, Name: st.Name, DiagnosticCompleted: st.DiagnosticCompleted})
 }
 
+// POST /api/auth/exchange {code}, redeems the one-time code an OAuth callback
+// hands to /login. The code is single use and short lived, and the session token
+// is returned in the response body rather than in a URL.
+func (s *Server) handleSessionExchange(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, `{"error":"method not allowed"}`, 405)
+		return
+	}
+	if s.auth == nil {
+		writeError(w, "authentication is disabled", 400)
+		return
+	}
+	var req struct {
+		Code string `json:"code"`
+	}
+	if err := decodeJSON(w, r, &req); err != nil {
+		writeError(w, "invalid request", 400)
+		return
+	}
+	studentID, ok, err := s.auth.ConsumeSessionExchangeCode(req.Code)
+	if err != nil {
+		log.Printf("auth exchange: %v", err)
+		writeError(w, "could not redeem code", 500)
+		return
+	}
+	if !ok {
+		writeError(w, "login link is invalid or expired", 401)
+		return
+	}
+	token, err := auth.IssueSessionToken(studentID)
+	if err != nil {
+		writeError(w, "could not start session", 500)
+		return
+	}
+	st, err := s.repo.GetStudent(studentID)
+	if err != nil || st == nil {
+		writeError(w, "account not found", 404)
+		return
+	}
+	writeJSON(w, authRes{Token: token, StudentID: st.ID, Name: st.Name, DiagnosticCompleted: st.DiagnosticCompleted})
+}
+
 // POST /api/auth/reset/request {identifier}, always 200 (no enumeration),
 // 503 when outbound mail is unconfigured.
 func (s *Server) handleResetRequest(w http.ResponseWriter, r *http.Request) {
@@ -6114,7 +6157,7 @@ func (s *Server) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/login?error=google_failed", http.StatusFound)
 		return
 	}
-	token, st, err := s.auth.LoginOrCreateGoogle(profile.Name, profile.Email, profile.GoogleID, profile.Picture)
+	_, st, err := s.auth.LoginOrCreateGoogle(profile.Name, profile.Email, profile.GoogleID, profile.Picture)
 	if err != nil {
 		log.Printf("google login create: %v", err)
 		http.Redirect(w, r, "/login?error=google_failed", http.StatusFound)
@@ -6127,36 +6170,40 @@ func (s *Server) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		ret = c.Value
 		http.SetCookie(w, &http.Cookie{Name: "oauth_return", Value: "", Path: "/", MaxAge: -1})
 	}
-	// Redirect to frontend with token fragment (frontend will capture and store)
-	// Use query ?token=... so static export can read; token is short-lived HS256.
-	// FRONTEND_URL (e.g. http://localhost:3000 in split dev) makes the redirect
-	// absolute so the token lands on the frontend origin; unset keeps the
-	// relative redirect for single-binary deployments.
-	u := frontendRedirect(os.Getenv("FRONTEND_URL"), ret, token, st.Name, st.ID)
+	// The session token stays on the server. The browser gets a one-time code
+	// and trades it for the token by POST, so a copied login URL is not a
+	// credential. FRONTEND_URL (e.g. http://localhost:3000 in split dev) makes
+	// the redirect absolute; unset keeps it relative for single-binary mode.
+	exchange, err := s.auth.CreateSessionExchangeCode(st.ID)
+	if err != nil {
+		log.Printf("google exchange code: %v", err)
+		http.Redirect(w, r, "/login?error=google_failed", http.StatusFound)
+		return
+	}
+	u := frontendRedirect(os.Getenv("FRONTEND_URL"), ret, exchange)
 	http.Redirect(w, r, u, http.StatusFound)
 }
 
-// frontendRedirect builds the post-OAuth landing URL. The token is consumed by
-// /login, which is the only page that establishes the session from it, so every
-// provider lands there and carries the eventual destination as `return`. Sending
-// the token to the destination directly dropped it: /profile does not read a
-// token query, so Google sign-in returned to a guest session.
+// frontendRedirect builds the post-OAuth landing URL. It carries a short-lived
+// one-time code, never the session token: /login trades the code for a token by
+// POST, so a copied address, a proxy log or browser history holds nothing that
+// authenticates. The eventual destination travels as `return` and is restricted
+// to a local path.
 //
 // With an http(s) base it returns an absolute URL on the frontend origin;
 // otherwise (empty or invalid base) it falls back to the relative path so
 // single-binary mode is unchanged.
-func frontendRedirect(base, ret, token, name, id string) string {
-	q := url.Values{}
-	q.Set("token", token)
-	q.Set("name", name)
-	q.Set("id", id)
+func frontendRedirect(base, ret, code string) string {
 	if ret == "" {
 		ret = "/profile"
 	}
-	if !strings.HasPrefix(ret, "/") {
-		ret = "/" + ret
+	safe, err := integrations.LocalReturnTo(ret)
+	if err != nil {
+		safe = "/profile"
 	}
-	q.Set("return", ret)
+	q := url.Values{}
+	q.Set("code", code)
+	q.Set("return", safe)
 	const loginPath = "/login"
 	if strings.TrimSpace(base) == "" {
 		return loginPath + "?" + q.Encode()

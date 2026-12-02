@@ -192,7 +192,7 @@ func (m *Manager) Begin(ctx context.Context, studentID, providerName, returnTo s
 	if !ok {
 		return "", ErrProviderNotFound
 	}
-	safe, err := localReturnTo(returnTo)
+	safe, err := LocalReturnTo(returnTo)
 	if err != nil {
 		return "", err
 	}
@@ -470,10 +470,10 @@ func (m *Manager) classroomFor(binding credentials.Binding) (CourseAPI, error) {
 	return m.courseFor(binding)
 }
 
-// localReturnTo accepts only a local absolute path. A protocol-relative path,
-// a host, a backslash or a control character could turn the callback into an
-// open redirect.
-func localReturnTo(raw string) (string, error) {
+// LocalReturnTo accepts only a local absolute path. A protocol-relative path,
+// a host, a backslash or a control character could turn a callback into an open
+// redirect. Exported because the OAuth login callbacks validate the same shape.
+func LocalReturnTo(raw string) (string, error) {
 	if strings.TrimSpace(raw) == "" {
 		return "/settings/integrations", nil
 	}
