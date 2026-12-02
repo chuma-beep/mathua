@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-30 paragraphs across 16 lessons read as a caption whose image was dropped: 1 `certain`, 29 `strong`
+29 paragraphs across 15 lessons read as a caption whose image was dropped: 0 `certain`, 29 `strong`
 and 0 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -77,7 +77,7 @@ one that remains, the photograph, and none of them is a redraw.
 | schematic, redraw | 0 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
 | illustration, fetch | 0 | Fetch the OpenStax original into `web/next-app/public/diagrams/<book>/` and put it on the dialect's greys. The license is CC BY-NC-SA 4.0 and the credit line is already in the lesson header. |
 | unidentified | 0 | Empty since 2026-10-16: every bare caption was classified by opening its upstream section and looking at the image, and each of the seventeen is a `schematic, redraw` or an `illustration, fetch` now. |
-| photo, third-party credit | 1 | Fetch under the credit line the caption already carries, which names a photographer or agency (`credit: modification of work by Steve Jurvetson, Wikimedia Commons` and similar); a photograph cannot be redrawn as a line figure, so a replacement was never the alternative. The five rows it held were fetched by 2026-10-16, and section 6 records the open question that keeps the new row unlanded. |
+| photo, third-party credit | 0 | Fetch under the credit line the caption already carries, which names a photographer or agency (`credit: modification of work by Steve Jurvetson, Wikimedia Commons` and similar); a photograph cannot be redrawn as a line figure, so a replacement was never the alternative. All five rows were fetched by 2026-10-16, and the last, §6.1's rainbow, landed on 2026-12-02. |
 
 **One correction the first batch forced.** Figures 1.7, 1.8 and 1.9 were assigned
 `illustration, fetch` when this table was drawn, because the assignment read the caption and
@@ -224,16 +224,14 @@ restored their figure captions as well, which is the 49 `certain` rows section 3
 
 ## 6. The figures
 
-**The table holds one row, and it is the one the 2026-10-17 re-ingest restored. Every redraw has landed: Figures 1 to 24 of §5.1 and Figures 2 to 25 of §6.1 on 2026-12-02, recorded in section 7.** It has
-one row per figure with a disposition, the `schematic, redraw`, `illustration, fetch`,
-`unidentified` and `photo, third-party credit` captions section 4 defines and every row that stood
-in it before had landed, so each of those now lives in section 7's record of its batch instead.
-`Lessons` is how many concept lessons carry the caption, because one figure is restored once and
-every lesson that cites it gains the image; the caption is the text as repaired in section 5,
-truncated, so it is what the figure carries now.
-
-The row is the one `certain` caption section 3 records that is still open: the rainbow photograph in
-§6.1 Graphs of the Sine and Cosine Functions.
+**The table is empty, and every row the 2026-10-17 re-ingest restored has landed: Figures 1 to 24
+of §5.1, Figures 2 to 25 of §6.1 and the §6.1 rainbow photograph, all on 2026-12-02 and recorded in
+section 7.** The table held one row per figure with a disposition, the `schematic, redraw`,
+`illustration, fetch`, `unidentified` and `photo, third-party credit` captions section 4 defines,
+and each row now lives in section 7's record of its batch instead. `Lessons` was how many concept
+lessons carried the caption, because one figure is restored once and every lesson that cites it
+gains the image; the caption is the text as repaired in section 5, truncated, so it is what the
+figure carries now.
 Each disposition was assigned from upstream rather than from the caption, which is the correction
 section 4 records: both sections were opened and every figure's `alt` attribute read in full, and the
 five whose alt named a photograph or an illustration rather than a graph, the rainbow, the lifted
@@ -249,9 +247,8 @@ which is the form to give a reader who wants the upstream image.
 
 | Figure | Caption (repaired) | Book | Section | Lessons | Disposition |
 | --- | --- | --- | --- | --- | --- |
-| Figure 1 | Light can be separated into colors because of its wavelike properties. (credit: "wonderferret"/ Flickr) | Precalculus 2e | §6.1 | 1 | photo, third-party credit |
 
-**The tally is no redraws, no fetches and one third-party photograph, and no `unidentified`
+**The tally is no redraws, no fetches and no third-party photographs, and no `unidentified`
 row.** Three of the calls are worth recording, because a later reader will meet them again:
 
 * **§5.1 Figure 24, the water wheel, is the one `illustration, fetch` of the batch** even though it is
@@ -1478,6 +1475,12 @@ rectangles show `3 · 4 = 4 · 3`, and the standard-form line gains its slope tr
 false-positive `*Solution*` in the points-and-lines lesson becomes bold text. The likely tier
 empties, 8 to 0, and the orphan total falls from 38 to 30; the 29 strong rows are all the
 same `Solution` false positive.
+
+**The rainbow photograph, 2026-12-02.** The last `certain` row, §6.1's Figure 1, landed in
+`trig.graph.period` as `fig-1-rainbow.png` under `public/diagrams/precalculus/period/`, fetched from
+the OpenStax CDN and credited to "wonderferret"/Flickr under the lesson's CC BY-NC-SA 4.0 license.
+The certain tier moves from 1 to 0, the orphan total from 30 to 29, and the remaining 29 rows are
+`Solution` false positives.
 
 ## 8. Order of work
 

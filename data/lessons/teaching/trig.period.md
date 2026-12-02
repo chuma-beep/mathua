@@ -9,7 +9,9 @@ In this section, you will:
 - Graph variations of   $y = \text{sin}(x)$  and $y = \text{cos}(x)$  .
 - Use phase shifts of sine and cosine curves.
 
-*Figure 1 Light can be separated into colors because of its wavelike properties. (credit: "wonderferret"/ Flickr)*
+![A rainbow-colored beam of light stretching across a concrete floor.](/diagrams/precalculus/period/fig-1-rainbow.png)
+
+*Figure 1 (credit: "wonderferret"/Flickr, via OpenStax, CC BY-NC-SA 4.0)*
 
 White light, such as the light from the sun, is not actually white at all. Instead, it is a composition of all the colors of the rainbow in the form of waves. The individual colors can be seen only when white light passes through an optical prism that separates the waves according to their wavelengths to form a rainbow.
 

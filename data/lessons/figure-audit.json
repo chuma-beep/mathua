@@ -202,13 +202,6 @@
       "text": "Solution",
       "confidence": "strong",
       "reason": "duplicated 2x in this lesson"
-    },
-    {
-      "lesson": "teaching/trig.period.md",
-      "line": 12,
-      "text": "Figure 1 Light can be separated into colors because of its wavelike properties. (credit: \"wonderferret\"/ Flickr)",
-      "confidence": "certain",
-      "reason": "auto-numbered figure/table label"
     }
   ],
   "figure_promising_prose": [
@@ -418,8 +411,8 @@
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 483,
-    "shipped": 811,
+    "referenced": 484,
+    "shipped": 812,
     "unreferenced_content": 308,
     "candidates": [
       {
