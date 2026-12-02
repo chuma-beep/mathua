@@ -41,7 +41,16 @@ RUN CGO_ENABLED=1 go build -o /mathua ./cmd/mathua
 FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libsqlite3-0 ca-certificates curl tar python3 python3-venv poppler-utils && rm -rf /var/lib/apt/lists/*
+    libsqlite3-0 ca-certificates curl tar python3 python3-venv poppler-utils gosu && rm -rf /var/lib/apt/lists/*
+
+# The API parses uploaded PDFs, grades SymPy input and holds the database, so it
+# does not run as root. The entrypoint starts as root only long enough to take
+# ownership of the mounted volume, then drops to this user with gosu. A bare
+# USER directive cannot chown a Fly volume that arrived owned by root.
+RUN groupadd --system mathua \
+    && useradd --system --gid mathua --create-home --home-dir /home/mathua --shell /usr/sbin/nologin mathua \
+    && mkdir -p /data \
+    && chown mathua:mathua /data
 
 # Litestream streams the SQLite WAL to S3-compatible storage. The binary is
 # pinned by version and checksum so a release swap cannot change what
@@ -91,6 +100,7 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 WORKDIR /app
 ENV PORT=8080
+ENV HOME=/home/mathua
 ENV DATABASE_URL=/data/mathua.db
 
 EXPOSE 8080

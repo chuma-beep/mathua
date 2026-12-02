@@ -1,7 +1,10 @@
 name = "mathua-web"
 main = "cloudflare/worker.js"
 compatibility_date = "2026-11-13"
-workers_dev = true
+# Off: the Worker attaches X-Mathua-Edge-Secret and proxies to the origin, so a
+# workers.dev hostname would be a second door around the zone's WAF and rate
+# limits. Only the two mathua.com routes below should reach it.
+workers_dev = false
 
 [observability.logs]
 enabled = true

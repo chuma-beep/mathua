@@ -246,10 +246,15 @@ func (s *Server) handleCreateReport(w http.ResponseWriter, r *http.Request) {
 	reporter := ""
 	if authID, _ := r.Context().Value(authStudentKey{}).(string); authID != "" {
 		reporter = authID
-	} else {
-		reporter = strings.TrimSpace(req.ReporterID)
 	}
-	if !reportAllowed(reporter) {
+	// The anonymous quota must not be keyed on a value the caller chooses: a
+	// fresh ReporterID per request would bypass it, and borrowing a registered
+	// id would pollute that learner's report list and spend their quota.
+	quotaKey := reporter
+	if quotaKey == "" {
+		quotaKey = "ip:" + clientIP(r, s.ipHeader)
+	}
+	if !reportAllowed(quotaKey) {
 		writeError(w, "too many reports, try again later", 429)
 		return
 	}

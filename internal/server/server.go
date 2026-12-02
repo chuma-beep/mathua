@@ -182,11 +182,14 @@ type Server struct {
 	// memory: logins survive restarts and work behind a second replica.
 	// Diag/quiz sessions stay in memory by design (Fix 6): short-lived
 	// capability UUIDs swept hourly; a restart just means a retake.
-	mu             sync.Mutex
-	analyticsCache *adminAnalyticsCache
-	authLimiter    *rateLimiter
-	writeLimiter   *rateLimiter
-	shareLimiter   *rateLimiter
+	mu                sync.Mutex
+	analyticsCache    *adminAnalyticsCache
+	authLimiter       *rateLimiter
+	authEmailLimiter  *rateLimiter
+	anonReportLimiter *rateLimiter
+	aiLimiter         *rateLimiter
+	writeLimiter      *rateLimiter
+	shareLimiter      *rateLimiter
 	// aiChain and aiQuota are optional. When aiChain is nil the AI endpoints
 	// answer "unavailable" and every deterministic path is unchanged: AI is an
 	// enhancement, never a dependency.
@@ -442,6 +445,9 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		turnstileURL:           turnstileSiteverifyURL,
 		turnstileClient:        &http.Client{Timeout: 5 * time.Second},
 		authLimiter:            newRateLimiter(5, 10, time.Minute, trustedHeader),
+		authEmailLimiter:       newRateLimiter(5, 10, time.Hour, trustedHeader),
+		anonReportLimiter:      newRateLimiter(10, 10, time.Hour, trustedHeader),
+		aiLimiter:              newRateLimiter(20, 20, time.Minute, trustedHeader),
 		writeLimiter:           newRateLimiter(20, 20, 3*time.Second, trustedHeader),
 		shareLimiter:           newRateLimiter(10, 10, 6*time.Second, trustedHeader),
 		aiAssistantMaxTokens:   ai.DefaultAssistantMaxTokens,
@@ -459,6 +465,9 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 	if os.Getenv("MATHUA_LOADTEST") == "1" {
 		log.Print("loadtest mode: rate limits relaxed")
 		s.authLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
+		s.authEmailLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
+		s.anonReportLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
+		s.aiLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.writeLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.shareLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 	}
@@ -700,19 +709,19 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/auth/link-token", logRequest(cors(s.authMiddleware(s.handleLinkToken))))
 	mux.HandleFunc("/api/auth/identities", logRequest(cors(s.authMiddleware(s.handleIdentities))))
 	mux.HandleFunc("/api/auth/identities/", logRequest(cors(s.authMiddleware(s.handleIdentityDelete))))
-	mux.HandleFunc("/api/auth/email/request", logRequest(cors(s.authMiddleware(s.handleEmailRequest))))
-	mux.HandleFunc("/api/auth/email/verify", logRequest(cors(s.handleEmailVerify)))
+	mux.HandleFunc("/api/auth/email/request", logRequest(cors(s.authEmailLimiter.middleware(s.authMiddleware(s.handleEmailRequest)))))
+	mux.HandleFunc("/api/auth/email/verify", logRequest(cors(s.authEmailLimiter.middleware(s.handleEmailVerify))))
 	mux.HandleFunc("/api/auth/me", logRequest(cors(s.handleMe)))
 	// Alias: older frontend bundles validate against /api/me (same handler).
 	mux.HandleFunc("/api/me", logRequest(cors(s.handleMe)))
 	mux.HandleFunc("/api/profile", logRequest(cors(s.authMiddleware(s.handleProfileUpdate))))
-	mux.HandleFunc("/api/documents", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentsList)))))
-	mux.HandleFunc("/api/agent/ask", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleAgentAsk)))))
-	mux.HandleFunc("/api/approvals", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsList)))))
-	mux.HandleFunc("/api/approvals/", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsRoute)))))
-	mux.HandleFunc("/api/documents/", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentRoute)))))
-	mux.HandleFunc("/api/integrations", logRequest(cors(s.authMiddleware(s.handleIntegrationsList))))
-	mux.HandleFunc("/api/integrations/", logRequest(cors(s.optionalAuthMiddleware(s.handleIntegrationsRoute))))
+	mux.HandleFunc("/api/documents", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentsList))))))
+	mux.HandleFunc("/api/agent/ask", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleAgentAsk))))))
+	mux.HandleFunc("/api/approvals", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsList))))))
+	mux.HandleFunc("/api/approvals/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsRoute))))))
+	mux.HandleFunc("/api/documents/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentRoute))))))
+	mux.HandleFunc("/api/integrations", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleIntegrationsList)))))
+	mux.HandleFunc("/api/integrations/", logRequest(cors(s.optionalAuthMiddleware(s.aiLimiter.middleware(s.handleIntegrationsRoute)))))
 
 	mux.HandleFunc("/api/progress/", logRequest(cors(s.optionalAuthMiddleware(s.handleProgress))))
 	mux.HandleFunc("/api/scores/", logRequest(cors(s.optionalAuthMiddleware(s.handleScores))))
@@ -750,9 +759,9 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/billing/events", logRequest(cors(s.authMiddleware(s.handleBillingEvents))))
 	mux.HandleFunc("/api/billing/checkout", logRequest(cors(s.authMiddleware(s.handleBillingCheckout))))
 	mux.HandleFunc("/api/billing/webhook", logRequest(cors(s.handleBillingWebhook)))
-	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))
-	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport)))))
-	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))
+	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
+	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport))))))
+	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
 	mux.HandleFunc("/api/goal", logRequest(cors(s.authMiddleware(s.handleGoal))))
 	mux.HandleFunc("/api/goal/diagnostic", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticStart)))))
 	mux.HandleFunc("/api/goal/diagnostic/answer", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleGoalDiagnosticAnswer))))))
@@ -797,7 +806,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// Report creation only. Listing and resolving reports is administration now and lives under
 	// /api/admin/reports behind the role boundary; the old shared-password triage endpoints were
 	// removed in V2 so there is exactly one moderation path.
-	mux.HandleFunc("/api/reports", logRequest(cors(s.writeLimiter.middleware(s.optionalAuthMiddleware(s.handleCreateReport)))))
+	mux.HandleFunc("/api/reports", logRequest(cors(s.optionalAuthMiddleware(s.anonReportLimiter.middleware(s.handleCreateReport)))))
 	mux.HandleFunc("/api/reports/mine", logRequest(cors(s.authMiddleware(s.handleMyReports))))
 	mux.HandleFunc("/api/reports/mine/read", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsRead)))))
 	mux.HandleFunc("/api/reports/mine/clear", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsClear)))))
@@ -907,8 +916,8 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// before the per-identity cap applies. Neither is on any learning path: a
 	// disabled or failed call leaves grading, scheduling and onboarding exactly
 	// as they are.
-	mux.HandleFunc("/api/ai/assistant", logRequest(cors(s.writeLimiter.middleware(s.optionalAuthMiddleware(s.handleAIAssistant)))))
-	mux.HandleFunc("/api/ai/goal-scope", logRequest(cors(s.writeLimiter.middleware(s.optionalAuthMiddleware(s.handleAIGoalScope)))))
+	mux.HandleFunc("/api/ai/assistant", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleAIAssistant)))))
+	mux.HandleFunc("/api/ai/goal-scope", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleAIGoalScope)))))
 }
 
 // GET /api/progress/{student_id}

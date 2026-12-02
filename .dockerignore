@@ -20,3 +20,14 @@ fly.toml
 *.exe
 *.log
 *.db
+*.db-wal
+*.db-shm
+# Local secrets never belong in the build context, even when the final stage
+# does not copy them: the builder cache is exported with the image.
+.env
+.env.*
+!.env.example
+.jwt_secret
+data/*.db
+data/*.db-wal
+data/*.db-shm
