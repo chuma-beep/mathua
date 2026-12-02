@@ -48,9 +48,15 @@ $$
 
 where $y$ is a dollar amount. Notice that the slope, $20\,\frac{\text{dollars}}{\text{wk}}$, is used as the multiplier for $x$, the number of weeks that have passed.
 
-We can also examine Yara's savings using a table as in  the figure .
+We can also examine Yara's savings using a table.
 
-*Yara's savings*
+| Weeks after starting, x | Savings, y ($) |
+|---|---|
+| 0 | 50 |
+| 1 | 70 |
+| 2 | 90 |
+| 5 | 150 |
+| 10 | 250 |
 
 In first rows of the table, we see that when $x$ increases by 1 (week), then $y$ increases by 20 (dollars). The row-to-row rate of change is $\frac{20\,\text{dollars}}{1\,\text{wk}} = 20\,\frac{\text{dollars}}{\text{wk}}$, which we already know is the slope. In any table showing a linear relationship, whenever $x$ increases by 1 unit, $y$ will increase by the slope.
 
@@ -58,7 +64,7 @@ In later rows, notice that the change in $x$ is larger than 1, but the change in
 
 On a graph of Yara's savings, we can "see" the rates of change between consecutive rows of the table by using *slope triangles*. These are right triangles showing how to  move horizontally, then vertically, to get from one point to another.
 
-*Yara's savings*
+![A line graphing Yara's savings: at zero weeks the balance is 50 dollars, and each week adds 20 dollars. One slope triangle shows a run of 1 week against a rise of 20 dollars, and a larger one shows a run of 5 weeks against a rise of 100 dollars.](/diagrams/algebra/yara-savings-slope-triangles.svg)
 
 Every slope triangle on the graph of Yara's savings has the same angles even though some are larger than others. Since the ratio of vertical change to horizontal change is always $20\, \frac{\text{dollars}}{\text{wk}}$. On any graph of any sloped line, we can draw a slope triangle and compute slope as "rise over run".
 
@@ -66,9 +72,7 @@ Every slope triangle on the graph of Yara's savings has the same angles even tho
 
 Slope Triangles Above
 
-Of course, we could draw a slope triangle on the top side of a line. This slope triangle works just as well for identifying "rise" and "run", but it emphasizes vertical change before horizontal change. For consistency with mathematical conventions, we will usually draw slope triangles that show the horizontal change first, followed by the vertical change, as in  the figure .
-
-*Yara's savings*
+Of course, we could draw a slope triangle on the top side of a line. This slope triangle works just as well for identifying "rise" and "run", but it emphasizes vertical change before horizontal change. For consistency with mathematical conventions, we will usually draw slope triangles that show the horizontal change first, followed by the vertical change, as in the figure above.
 
 **Example**
 

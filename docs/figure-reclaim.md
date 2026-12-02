@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-133 paragraphs across 38 lessons read as a caption whose image was dropped: 49 `certain`, 33 `strong`
+131 paragraphs across 38 lessons read as a caption whose image was dropped: 49 `certain`, 31 `strong`
 and 51 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
@@ -56,7 +56,7 @@ Every caption that opened with an auto-numbered label had landed by 2026-10-16. 
 It holds 49 rows again, and they returned in one movement rather than one batch. Re-ingesting
 `trig.period` and `trig.radians` from OpenStax Precalculus 2e restored the two sections' figure
 captions along with their text: 25 in §6.1 Graphs of the Sine and Cosine Functions and 24 in §5.1
-Angles. They are all 49 of section 1's `certain` rows; the 33 `strong` and 71 `likely` rows beside
+Angles. They are all 49 of section 1's `certain` rows; the 31 `strong` and 71 `likely` rows beside
 them are the ones no batch has touched. The retired hand-rolled converter had dropped these lessons'
 captions, so the committed pair never carried them and the tier could be and was, driven to zero
 without the loss showing.
@@ -1399,7 +1399,7 @@ after it, so its alt is the caption's own words, where 6.4's is upstream's `data
 caption is a credit and nothing else.
 
 **That empties the `certain` tier, and with it sections 3 and 6.** The audit's report named no
-certain tier at all through that day: the 104 rows that remained were 33 `strong` and 71 `likely`, and
+certain tier at all through that day: the 104 rows that remained were 31 `strong` and 71 `likely`, and
 nothing else. The table in section 6 was empty that day, because a disposition was only ever
 assigned to a certain caption, and section 3 recorded a tier that was gone rather than a count of
 work left. What remained was a different kind of task, a `strong` or `likely` candidate is matched

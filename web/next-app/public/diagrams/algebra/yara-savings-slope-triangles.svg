@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380" role="img" aria-labelledby="title desc">
+  <title id="title">Yara's savings with two slope triangles</title>
+  <desc id="desc">A line rises from 50 dollars at week 0 to 250 dollars at week 10. One triangle shows a run of 1 week and a rise of 20 dollars, another shows a run of 5 weeks and a rise of 100 dollars.</desc>
+
+  <g stroke="#BABABA" stroke-width="1.5" fill="none">
+    <path d="M70 330 L70 44"/>
+    <path d="M70 330 L526 330"/>
+  </g>
+  <polygon points="70,36 66.9,43.1 73.1,43.1" fill="#BABABA"/>
+  <polygon points="534,330 526.9,326.9 526.9,333.1" fill="#BABABA"/>
+
+  <g stroke="#BABABA" stroke-width="1">
+    <path d="M66 274 L70 274"/>
+    <path d="M66 218 L70 218"/>
+    <path d="M66 162 L70 162"/>
+    <path d="M66 106 L70 106"/>
+    <path d="M66 50 L70 50"/>
+    <path d="M162 330 L162 334"/>
+    <path d="M254 330 L254 334"/>
+    <path d="M346 330 L346 334"/>
+    <path d="M438 330 L438 334"/>
+    <path d="M530 330 L530 334"/>
+  </g>
+
+  <g fill="#636363" font-size="12" text-anchor="end">
+    <text x="60" y="278">0</text>
+    <text x="60" y="222">50</text>
+    <text x="60" y="166">100</text>
+    <text x="60" y="110">150</text>
+    <text x="60" y="54">200</text>
+    <text x="60" y="334">0</text>
+  </g>
+  <g fill="#636363" font-size="12" text-anchor="middle">
+    <text x="162" y="348">2</text>
+    <text x="254" y="348">4</text>
+    <text x="346" y="348">6</text>
+    <text x="438" y="348">8</text>
+    <text x="530" y="348">10</text>
+  </g>
+  <text x="300" y="368" fill="#636363" font-size="13" text-anchor="middle">Time (weeks)</text>
+  <text x="28" y="190" fill="#636363" font-size="13" text-anchor="middle" transform="rotate(-90 28 190)">Savings ($)</text>
+
+  <g fill="#E6E6E6" fill-opacity="0.7" stroke="#BABABA" stroke-width="1">
+    <path d="M70 274 L116 251.6 L116 274 Z"/>
+    <path d="M300 162 L530 50 L530 162 Z"/>
+  </g>
+
+  <path d="M70 274 L530 50" stroke="#333333" stroke-width="2" fill="none"/>
+  <g fill="#333333">
+    <circle cx="70" cy="274" r="2.5"/>
+    <circle cx="116" cy="251.6" r="2.5"/>
+    <circle cx="300" cy="162" r="2.5"/>
+    <circle cx="530" cy="50" r="2.5"/>
+  </g>
+
+  <g fill="#636363" font-size="12">
+    <text x="93" y="292" text-anchor="middle">+1 wk</text>
+    <text x="123" y="258" text-anchor="start">+$20</text>
+    <text x="415" y="180" text-anchor="middle">+5 wk</text>
+    <text x="522" y="112" text-anchor="end">+$100</text>
+  </g>
+</svg>

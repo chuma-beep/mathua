@@ -114,49 +114,35 @@
     },
     {
       "lesson": "teaching/alg.linear.slope.md",
-      "line": 53,
-      "text": "Yara's savings",
-      "confidence": "strong",
-      "reason": "duplicated 3x in this lesson"
-    },
-    {
-      "lesson": "teaching/alg.linear.slope.md",
-      "line": 61,
-      "text": "Yara's savings",
-      "confidence": "strong",
-      "reason": "duplicated 3x in this lesson"
-    },
-    {
-      "lesson": "teaching/alg.linear.slope.md",
-      "line": 77,
+      "line": 81,
       "text": "Amount of gas in Kiran's gas tank",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/alg.linear.slope.md",
-      "line": 81,
+      "line": 85,
       "text": "A Good Slope Triangle",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/alg.linear.slope.md",
-      "line": 103,
+      "line": 107,
       "text": "A three-way foot race",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/alg.linear.slope.md",
-      "line": 107,
+      "line": 111,
       "text": "Find the Slope of Each Line",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/alg.linear.slope.md",
-      "line": 157,
+      "line": 161,
       "text": "Height of a Tree",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
@@ -261,21 +247,21 @@
     },
     {
       "lesson": "teaching/arith.sci_notation.ops.md",
-      "line": 26,
+      "line": 28,
       "text": "Whole Number Powers of 10",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/arith.sci_notation.ops.md",
-      "line": 84,
+      "line": 86,
       "text": "Negative Integer Powers of 10",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
     },
     {
       "lesson": "teaching/arith.sqrt.perfect.md",
-      "line": 15,
+      "line": 17,
       "text": "$\\abs{2}$ and $\\abs{-2}$",
       "confidence": "likely",
       "reason": "teaching corpus: standalone emphasis is the dropped-figure shape"
@@ -965,15 +951,21 @@
     },
     {
       "lesson": "teaching/arith.factor.lcm.md",
-      "line": 77,
+      "line": 79,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168466026521\" data-label=\"\" data-summary=\"The figure shows multiple factor trees with the number 48 at the top. In the first tree two branches are sp"
     },
     {
       "lesson": "teaching/arith.factor.lcm.md",
-      "line": 126,
+      "line": 128,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168467446629\" data-label=\"\" data-summary=\"The figure shows two factor trees with the number 84 at the top. In the first tree two branches are splitti"
+    },
+    {
+      "lesson": "teaching/calc.deriv.convex_jensen.md",
+      "line": 59,
+      "phrase": "the graph below",
+      "context": "the graph below its chords, which is the inequality."
     },
     {
       "lesson": "teaching/calc.integral.power_rule.md",
@@ -1001,43 +993,43 @@
     },
     {
       "lesson": "teaching/frac.basics.concept.md",
-      "line": 203,
+      "line": 205,
       "phrase": "The figure shows",
       "context": "Each circle is divided into three pieces, so each piece is $\\frac{1}{3}$ of the circle. There are four pieces shaded, so there are four thirds or $\\frac{4}{3}.$ The figure shows that we also have one "
     },
     {
       "lesson": "teaching/frac.basics.equivalent.md",
-      "line": 203,
+      "line": 205,
       "phrase": "The figure shows",
       "context": "Each circle is divided into three pieces, so each piece is $\\frac{1}{3}$ of the circle. There are four pieces shaded, so there are four thirds or $\\frac{4}{3}.$ The figure shows that we also have one "
     },
     {
       "lesson": "teaching/frac.basics.number_line.md",
-      "line": 203,
+      "line": 205,
       "phrase": "The figure shows",
       "context": "Each circle is divided into three pieces, so each piece is $\\frac{1}{3}$ of the circle. There are four pieces shaded, so there are four thirds or $\\frac{4}{3}.$ The figure shows that we also have one "
     },
     {
       "lesson": "teaching/frac.basics.parts.md",
-      "line": 203,
+      "line": 205,
       "phrase": "The figure shows",
       "context": "Each circle is divided into three pieces, so each piece is $\\frac{1}{3}$ of the circle. There are four pieces shaded, so there are four thirds or $\\frac{4}{3}.$ The figure shows that we also have one "
     },
     {
       "lesson": "teaching/frac.ops.benchmark.md",
-      "line": 203,
+      "line": 208,
       "phrase": "The figure shows",
       "context": "Each circle is divided into three pieces, so each piece is $\\frac{1}{3}$ of the circle. There are four pieces shaded, so there are four thirds or $\\frac{4}{3}.$ The figure shows that we also have one "
     },
     {
       "lesson": "teaching/frac.ops.compare.md",
-      "line": 203,
+      "line": 205,
       "phrase": "The figure shows",
       "context": "Each circle is divided into three pieces, so each piece is $\\frac{1}{3}$ of the circle. There are four pieces shaded, so there are four thirds or $\\frac{4}{3}.$ The figure shows that we also have one "
     },
     {
       "lesson": "teaching/frac.ops.simplify.md",
-      "line": 203,
+      "line": 205,
       "phrase": "The figure shows",
       "context": "Each circle is divided into three pieces, so each piece is $\\frac{1}{3}$ of the circle. There are four pieces shaded, so there are four thirds or $\\frac{4}{3}.$ The figure shows that we also have one "
     },
@@ -1055,55 +1047,55 @@
     },
     {
       "lesson": "teaching/pct.ops.discount.md",
-      "line": 97,
+      "line": 99,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168466580474\" data-label=\"\" data-summary=\"The figure shows the steps to solving the problem. It shows nine steps. Identify what you are asked to find"
     },
     {
       "lesson": "teaching/pct.ops.discount.md",
-      "line": 197,
+      "line": 199,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168468542255\" data-label=\"\" data-summary=\"The figure shows the steps to solving the problem. It shows nine steps. Identify what are asked to find: Wh"
     },
     {
       "lesson": "teaching/pct.ops.find_rate.md",
-      "line": 183,
+      "line": 185,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168468710061\" data-label=\"\" data-summary=\"The figure shows the steps to translate the question &#39;144 is what percent of 96?&#39; The first step is"
     },
     {
       "lesson": "teaching/pct.ops.increase.md",
-      "line": 183,
+      "line": 185,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168468710061\" data-label=\"\" data-summary=\"The figure shows the steps to translate the question &#39;144 is what percent of 96?&#39; The first step is"
     },
     {
       "lesson": "teaching/pct.ops.of_number.md",
-      "line": 183,
+      "line": 185,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168468710061\" data-label=\"\" data-summary=\"The figure shows the steps to translate the question &#39;144 is what percent of 96?&#39; The first step is"
     },
     {
       "lesson": "teaching/pct.ops.tax_tip.md",
-      "line": 97,
+      "line": 99,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168466580474\" data-label=\"\" data-summary=\"The figure shows the steps to solving the problem. It shows nine steps. Identify what you are asked to find"
     },
     {
       "lesson": "teaching/pct.ops.tax_tip.md",
-      "line": 197,
+      "line": 199,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168468542255\" data-label=\"\" data-summary=\"The figure shows the steps to solving the problem. It shows nine steps. Identify what are asked to find: Wh"
     },
     {
       "lesson": "teaching/ratio.ops.proportion.md",
-      "line": 96,
+      "line": 98,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168468703669\" data-label=\"\" data-summary=\"The figure shows the steps to finding the cross products of the proportion 4 is to 9 as 12 is to 28. The cr"
     },
     {
       "lesson": "teaching/ratio.ops.proportion.md",
-      "line": 120,
+      "line": 122,
       "phrase": "The figure shows",
       "context": "<table class=\"unnumbered unstyled\" data-id=\"eip-id1168469699712\" data-label=\"\" data-summary=\"The figure shows the steps to finding the cross products of the proportion 17.5 is to 37.5 as 7 is to 15. T"
     },
@@ -1124,13 +1116,57 @@
       "line": 664,
       "phrase": "The image below",
       "context": "Water wheels have been used for thousands of years to transfer the power of flowing water to other devices. The image below depicts the design of the the 3rd century Roman water wheel in Hierapolis, a"
+    },
+    {
+      "lesson": "authored/ml.causal.dag.md",
+      "line": 23,
+      "phrase": "the graph above",
+      "context": "That last rule is the one most often stated backwards. In the graph above, \\(T \\to K \\leftarrow Y\\) is blocked while \\(K\\) is left alone, and adjusting for \\(K\\) creates association between \\(T\\) and "
     }
   ],
   "unreferenced_diagrams": {
-    "referenced": 406,
-    "shipped": 726,
-    "unreferenced_content": 300,
+    "referenced": 399,
+    "shipped": 727,
+    "unreferenced_content": 308,
     "candidates": [
+      {
+        "lesson": "algebrica/functions/uniform-continuity.md",
+        "figures_referenced": false,
+        "exact_stem_match": [
+          "/diagrams/algebrica/uniform-continuity-1.png",
+          "/diagrams/algebrica/uniform-continuity-1.svg"
+        ],
+        "topic_word_match": []
+      },
+      {
+        "lesson": "algebrica/integrals/riemann-integrability-criteria.md",
+        "figures_referenced": false,
+        "exact_stem_match": [
+          "/diagrams/algebrica/riemann-integrability-criteria-1.svg",
+          "/diagrams/algebrica/riemann-integrability-criteria-2.svg",
+          "/diagrams/algebrica/riemann-integrability-criteria-3.svg",
+          "/diagrams/algebrica/riemann-integrability-criteria-4.svg"
+        ],
+        "topic_word_match": []
+      },
+      {
+        "lesson": "algebrica/sequences/cauchy-sequence.md",
+        "figures_referenced": false,
+        "exact_stem_match": [
+          "/diagrams/algebrica/cauchy-sequence-1.png",
+          "/diagrams/algebrica/cauchy-sequence-1.svg"
+        ],
+        "topic_word_match": []
+      },
+      {
+        "lesson": "algebrica/sets-and-numbers/supremum-and-infimum.md",
+        "figures_referenced": false,
+        "exact_stem_match": [
+          "/diagrams/algebrica/supremum-and-infimum-1.svg",
+          "/diagrams/algebrica/supremum-and-infimum-2.svg"
+        ],
+        "topic_word_match": []
+      },
       {
         "lesson": "algebrica/complex-numbers/complex-logarithm.md",
         "figures_referenced": false,
@@ -2005,6 +2041,19 @@
         ]
       },
       {
+        "lesson": "authored/arith.factor.divisor_count.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/factor-composite.svg",
+          "/diagrams/arithmetic/factor-find.svg",
+          "/diagrams/arithmetic/factor-gcf.svg",
+          "/diagrams/arithmetic/factor-lcm.svg",
+          "/diagrams/arithmetic/factor-prime-fact.svg",
+          "/diagrams/arithmetic/factor-prime.svg"
+        ]
+      },
+      {
         "lesson": "authored/arith.factor.gcf_lcm_word.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2086,6 +2135,78 @@
         ]
       },
       {
+        "lesson": "authored/arith.mult.powers_ten.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/arith.mult.three_by_three.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/arith.mult.three_by_two.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/arith.order_ops.brackets.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/order-basic.svg",
+          "/diagrams/arithmetic/order-full.svg",
+          "/diagrams/arithmetic/order-nested.svg"
+        ]
+      },
+      {
+        "lesson": "authored/arith.order_ops.exponents.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/order-basic.svg",
+          "/diagrams/arithmetic/order-full.svg",
+          "/diagrams/arithmetic/order-nested.svg"
+        ]
+      },
+      {
+        "lesson": "authored/arith.order_ops.negatives.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/order-basic.svg",
+          "/diagrams/arithmetic/order-full.svg",
+          "/diagrams/arithmetic/order-nested.svg"
+        ]
+      },
+      {
         "lesson": "authored/arith.place.base_five.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2164,7 +2285,29 @@
         ]
       },
       {
+        "lesson": "authored/arith.word.comparison.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/add-word.svg",
+          "/diagrams/arithmetic/div-word.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/sub-word.svg"
+        ]
+      },
+      {
         "lesson": "authored/arith.word.multi_step.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/add-word.svg",
+          "/diagrams/arithmetic/div-word.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/sub-word.svg"
+        ]
+      },
+      {
+        "lesson": "authored/arith.word.unit_rate.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -2207,6 +2350,14 @@
         ]
       },
       {
+        "lesson": "authored/calc.integral.beta_gamma.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.integral.centroid_curve.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2216,6 +2367,14 @@
       },
       {
         "lesson": "authored/calc.integral.cross_section_volume.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.cross_sections.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -2255,6 +2414,22 @@
         ]
       },
       {
+        "lesson": "authored/calc.integral.holder.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.jensen.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.integral.leibniz.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2287,6 +2462,30 @@
         ]
       },
       {
+        "lesson": "authored/calc.integral.parametric_area.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.parametric_length.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.periodic.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.integral.piecewise.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2295,7 +2494,39 @@
         ]
       },
       {
+        "lesson": "authored/calc.integral.pumping.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.radial_mass.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.integral.romberg.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.simpson_38.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.stieltjes.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -2312,6 +2543,14 @@
       },
       {
         "lesson": "authored/calc.integral.total_distance.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.integral.unbounded.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -2354,6 +2593,15 @@
         ]
       },
       {
+        "lesson": "authored/calc.series.abel_summation.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.series.abel_theorem.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2363,7 +2611,25 @@
         ]
       },
       {
+        "lesson": "authored/calc.series.arithmetico_geometric.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.series.asymptotic.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.series.bernoulli.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -2417,6 +2683,24 @@
         ]
       },
       {
+        "lesson": "authored/calc.series.double.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.series.eta.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.series.euler_maclaurin.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2436,6 +2720,24 @@
       },
       {
         "lesson": "authored/calc.series.gauss.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.series.generating.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.series.grouping.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -2489,6 +2791,15 @@
         ]
       },
       {
+        "lesson": "authored/calc.series.power_uniqueness.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/calc.series.raabe.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -2499,6 +2810,24 @@
       },
       {
         "lesson": "authored/calc.series.ratio.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.series.riemann_zeta.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/harmonic-series-1.svg",
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/calc.series.stirling.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -2967,6 +3296,656 @@
         ]
       },
       {
+        "lesson": "authored/complex.gauss.associates.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.division.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.eisenstein.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.gcd.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.norm.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.primes.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.pythagorean.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.theta.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.two_squares.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.gauss.units.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.area.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.centroid.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.circle.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.lattice.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.perpendicular.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.ptolemy.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.reflection.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.rotation.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.spiral.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.geom.triangle.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.branch_cut.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.higher_pole.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.jordan.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.order.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.partial_fractions.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.pole_count.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.residue_sum.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.simple_pole.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.winding.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.meth.zero_count.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.chebyshev.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.conjugate_pairs.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.cyclotomic.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.discriminant.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.fta.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.multiplicity.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.resultant.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.unity_sum.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.vieta_product.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.poly.vieta_sum.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.airy.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.bessel.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.beta.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.erf.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.gamma_half.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.hypergeometric.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.polygamma.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.polylog.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.theta.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/complex.spec.zeta_even.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/complex-number-operations-1.svg",
+          "/diagrams/algebrica/complex-numbers-1.svg",
+          "/diagrams/algebrica/complex-numbers-2.svg",
+          "/diagrams/algebrica/complex-numbers-3.svg",
+          "/diagrams/algebrica/complex-numbers-exponential-form-1.svg",
+          "/diagrams/algebrica/complex-numbers-trigonometric-form-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/complex.topology.domain.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -3015,6 +3994,46 @@
         ]
       },
       {
+        "lesson": "authored/frac.concept.equal_parts.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/div-concept.svg",
+          "/diagrams/arithmetic/exp-concept.svg",
+          "/diagrams/arithmetic/mult-concept.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.concept.proper_improper.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/div-concept.svg",
+          "/diagrams/arithmetic/exp-concept.svg",
+          "/diagrams/arithmetic/mult-concept.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.concept.unit_meaning.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/div-concept.svg",
+          "/diagrams/arithmetic/exp-concept.svg",
+          "/diagrams/arithmetic/mult-concept.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.concept.zero_denominator.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/div-concept.svg",
+          "/diagrams/arithmetic/exp-concept.svg",
+          "/diagrams/arithmetic/mult-concept.svg"
+        ]
+      },
+      {
         "lesson": "authored/frac.mult.area_model.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -3030,6 +4049,118 @@
       },
       {
         "lesson": "authored/frac.mult.cancel.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.decimal.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.estimate_product.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.mixed_improper.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.predict.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.scaling.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.three.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.unit.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/mult-2-5-10.svg",
+          "/diagrams/arithmetic/mult-concept.svg",
+          "/diagrams/arithmetic/mult-double.svg",
+          "/diagrams/arithmetic/mult-tables.svg",
+          "/diagrams/arithmetic/mult-triple.svg",
+          "/diagrams/arithmetic/mult-word.svg",
+          "/diagrams/arithmetic/neg-mult-div.svg"
+        ]
+      },
+      {
+        "lesson": "authored/frac.mult.whole_cancel.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -3074,7 +4205,29 @@
         ]
       },
       {
+        "lesson": "authored/geo.circle.arc_sector.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
         "lesson": "authored/geo.circle.chord.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
+        "lesson": "authored/geo.circle.common_tangents.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -3096,7 +4249,51 @@
         ]
       },
       {
+        "lesson": "authored/geo.circle.euler_line.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
         "lesson": "authored/geo.circle.inscribed_angle.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
+        "lesson": "authored/geo.circle.inversion.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
+        "lesson": "authored/geo.circle.nine_point.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
+        "lesson": "authored/geo.circle.orthogonal.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -3140,6 +4337,17 @@
         ]
       },
       {
+        "lesson": "authored/geo.circle.segment_area.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
         "lesson": "authored/geo.circle.tangent_chord.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -3152,6 +4360,17 @@
       },
       {
         "lesson": "authored/geo.circle.tangent_length.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/unit-circle-1.svg",
+          "/diagrams/algebrica/unit-circle-2.svg",
+          "/diagrams/algebrica/unit-circle-3.svg",
+          "/diagrams/algebrica/unit-circle-4.svg"
+        ]
+      },
+      {
+        "lesson": "authored/geo.circle.thales.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -3417,6 +4636,14 @@
         ]
       },
       {
+        "lesson": "authored/ode.integral.resolvent.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
         "lesson": "authored/ode.second_order.bessel.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -3444,6 +4671,32 @@
           "/diagrams/arithmetic/order-basic.svg",
           "/diagrams/arithmetic/order-full.svg",
           "/diagrams/arithmetic/order-nested.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ode.systems.coupled.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/prealg.measure.area_units.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
+        "lesson": "authored/prealg.measure.capacity.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
         ]
       },
       {
@@ -3484,6 +4737,15 @@
       },
       {
         "lesson": "authored/prealg.measure.time.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
+        "lesson": "authored/prealg.measure.weight.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -3553,7 +4815,34 @@
         ]
       },
       {
+        "lesson": "authored/ra.measure.caratheodory.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ra.measure.convergence_in_measure.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
         "lesson": "authored/ra.measure.dominated_convergence.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ra.measure.egorov.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -3598,6 +4887,15 @@
         ]
       },
       {
+        "lesson": "authored/ra.measure.lusin.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
         "lesson": "authored/ra.measure.measurable_functions.md",
         "figures_referenced": false,
         "exact_stem_match": [],
@@ -3625,7 +4923,34 @@
         ]
       },
       {
+        "lesson": "authored/ra.measure.outer.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
         "lesson": "authored/ra.measure.product.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ra.measure.radon_nikodym.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/angles-and-angular-measure-1.svg",
+          "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ra.measure.signed.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -3640,6 +4965,36 @@
         "topic_word_match": [
           "/diagrams/algebrica/angles-and-angular-measure-1.svg",
           "/diagrams/algebrica/angles-and-angular-measure-2.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ra.order.cardinal.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/order-basic.svg",
+          "/diagrams/arithmetic/order-full.svg",
+          "/diagrams/arithmetic/order-nested.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ra.order.dedekind.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/order-basic.svg",
+          "/diagrams/arithmetic/order-full.svg",
+          "/diagrams/arithmetic/order-nested.svg"
+        ]
+      },
+      {
+        "lesson": "authored/ra.order.well_ordering.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/arithmetic/order-basic.svg",
+          "/diagrams/arithmetic/order-full.svg",
+          "/diagrams/arithmetic/order-nested.svg"
         ]
       },
       {
@@ -3672,6 +5027,66 @@
         "exact_stem_match": [],
         "topic_word_match": [
           "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/trig.hyperbolic.addition.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/hyperbolic-cosine-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-cotangent-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-2.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-3.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-4.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-5.svg",
+          "/diagrams/algebrica/hyperbolic-sine-function-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/trig.hyperbolic.catenary.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/hyperbolic-cosine-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-cotangent-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-2.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-3.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-4.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-5.svg",
+          "/diagrams/algebrica/hyperbolic-sine-function-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/trig.hyperbolic.gudermannian.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/hyperbolic-cosine-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-cotangent-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-2.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-3.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-4.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-5.svg",
+          "/diagrams/algebrica/hyperbolic-sine-function-1.svg"
+        ]
+      },
+      {
+        "lesson": "authored/trig.hyperbolic.integral.md",
+        "figures_referenced": false,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/hyperbolic-cosine-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-cotangent-function-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-1.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-2.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-3.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-4.svg",
+          "/diagrams/algebrica/hyperbolic-sine-and-cosine-5.svg",
+          "/diagrams/algebrica/hyperbolic-sine-function-1.svg"
         ]
       },
       {
@@ -3738,15 +5153,6 @@
       },
       {
         "lesson": "teaching/alg.linear.point_slope.md",
-        "figures_referenced": false,
-        "exact_stem_match": [],
-        "topic_word_match": [
-          "/diagrams/algebrica/linear-equations-1.svg",
-          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
-        ]
-      },
-      {
-        "lesson": "teaching/alg.linear.slope.md",
         "figures_referenced": false,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -5636,14 +7042,6 @@
         "topic_word_match": []
       },
       {
-        "lesson": "algebrica/functions/uniform-continuity.md",
-        "figures_referenced": true,
-        "exact_stem_match": [
-          "/diagrams/algebrica/uniform-continuity-1.svg"
-        ],
-        "topic_word_match": []
-      },
-      {
         "lesson": "algebrica/inequalities/irrational-inequalities.md",
         "figures_referenced": true,
         "exact_stem_match": [
@@ -5892,14 +7290,6 @@
         "figures_referenced": true,
         "exact_stem_match": [
           "/diagrams/algebrica/arithmetic-sequence-1.svg"
-        ],
-        "topic_word_match": []
-      },
-      {
-        "lesson": "algebrica/sequences/cauchy-sequence.md",
-        "figures_referenced": true,
-        "exact_stem_match": [
-          "/diagrams/algebrica/cauchy-sequence-1.svg"
         ],
         "topic_word_match": []
       },
@@ -6158,14 +7548,14 @@
         "figures_referenced": true,
         "exact_stem_match": [],
         "topic_word_match": [
+          "/diagrams/algebrica/cauchy-sequence-1.png",
           "/diagrams/algebrica/cauchy-sequence-1.svg",
           "/diagrams/algebrica/darboux-theorem-1.svg",
           "/diagrams/algebrica/fermat-theorem-1.svg",
           "/diagrams/algebrica/fermat-theorem-2.svg",
           "/diagrams/algebrica/fermat-theorem-3.svg",
           "/diagrams/algebrica/fundamental-theorem-of-calculus-2.svg",
-          "/diagrams/algebrica/intermediate-value-theorem-1.svg",
-          "/diagrams/algebrica/intermediate-value-theorem-2.svg"
+          "/diagrams/algebrica/intermediate-value-theorem-1.svg"
         ]
       },
       {
@@ -6565,6 +7955,7 @@
         "exact_stem_match": [],
         "topic_word_match": [
           "/diagrams/algebrica/arithmetic-sequence-1.svg",
+          "/diagrams/algebrica/cauchy-sequence-1.png",
           "/diagrams/algebrica/cauchy-sequence-1.svg",
           "/diagrams/algebrica/complex-number-operations-1.svg",
           "/diagrams/algebrica/geometric-sequence-1.svg",
@@ -6578,6 +7969,7 @@
         "figures_referenced": true,
         "exact_stem_match": [],
         "topic_word_match": [
+          "/diagrams/algebrica/cauchy-sequence-1.png",
           "/diagrams/algebrica/cauchy-sequence-1.svg",
           "/diagrams/algebrica/harmonic-series-1.svg",
           "/diagrams/algebrica/integral-test-for-series-convergence-1.svg"
@@ -6605,6 +7997,15 @@
       },
       {
         "lesson": "algebrica/vectors-and-matrices/linear-combinations.md",
+        "figures_referenced": true,
+        "exact_stem_match": [],
+        "topic_word_match": [
+          "/diagrams/algebrica/linear-equations-1.svg",
+          "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg"
+        ]
+      },
+      {
+        "lesson": "teaching/alg.linear.slope.md",
         "figures_referenced": true,
         "exact_stem_match": [],
         "topic_word_match": [
@@ -6859,6 +8260,7 @@
       "/diagrams/algebrica/asymptotes-3.svg",
       "/diagrams/algebrica/beta-distribution-1.svg",
       "/diagrams/algebrica/big-o-notation-1.svg",
+      "/diagrams/algebrica/cauchy-sequence-1.png",
       "/diagrams/algebrica/cauchy-sequence-1.svg",
       "/diagrams/algebrica/chi-square-distribution-1.svg",
       "/diagrams/algebrica/chi-square-distribution-2.svg",
@@ -7015,6 +8417,10 @@
       "/diagrams/algebrica/reduction-formulas-and-reference-angles-5.svg",
       "/diagrams/algebrica/reduction-formulas-and-reference-angles-6.svg",
       "/diagrams/algebrica/reduction-formulas-and-reference-angles-7.svg",
+      "/diagrams/algebrica/riemann-integrability-criteria-1.svg",
+      "/diagrams/algebrica/riemann-integrability-criteria-2.svg",
+      "/diagrams/algebrica/riemann-integrability-criteria-3.svg",
+      "/diagrams/algebrica/riemann-integrability-criteria-4.svg",
       "/diagrams/algebrica/right-triangle-trigonometry-1.svg",
       "/diagrams/algebrica/right-triangle-trigonometry-2.svg",
       "/diagrams/algebrica/right-triangle-trigonometry-3.svg",
@@ -7044,6 +8450,8 @@
       "/diagrams/algebrica/standard-normal-z-table-2.svg",
       "/diagrams/algebrica/standard-normal-z-table-3.svg",
       "/diagrams/algebrica/student-t-distribution-1.svg",
+      "/diagrams/algebrica/supremum-and-infimum-1.svg",
+      "/diagrams/algebrica/supremum-and-infimum-2.svg",
       "/diagrams/algebrica/systems-of-linear-equations-in-two-variables-1.svg",
       "/diagrams/algebrica/tangent-and-cotangent-1.svg",
       "/diagrams/algebrica/tangent-and-cotangent-2.svg",
@@ -7058,6 +8466,7 @@
       "/diagrams/algebrica/the-law-of-sines-1.svg",
       "/diagrams/algebrica/trigonometric-identities-1.svg",
       "/diagrams/algebrica/types-of-numbers-1.svg",
+      "/diagrams/algebrica/uniform-continuity-1.png",
       "/diagrams/algebrica/uniform-continuity-1.svg",
       "/diagrams/algebrica/uniform-distribution-1.svg",
       "/diagrams/algebrica/unit-circle-1.svg",
