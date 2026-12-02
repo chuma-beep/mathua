@@ -1,29 +1,29 @@
 [
   {
-    "label": "5.5 Averages and Probability",
-    "section": "5.5 Averages and Probability",
+    "label": "Counting outcomes",
+    "section": "Counting outcomes",
     "subgoals": [
-      "List every outcome the process can produce",
-      "Multiply choice counts stage by stage",
-      "Check the list exhausts all branches"
+      "Multiply the choices at consecutive stages",
+      "Add alternatives only when they do not overlap",
+      "Keep ordered and unordered selections apart"
     ]
   },
   {
-    "label": "Calculate the Mean of a Set of Numbers",
-    "section": "Calculate the Mean of a Set of Numbers",
+    "label": "Worked example",
+    "section": "Worked example",
     "subgoals": [
-      "Add 85+88+94 into 267",
-      "Divide 267 by 3 into 89",
-      "Report Ethan's mean as 89 points"
+      "Compute 26*26*10*10*10 for the code",
+      "Use 10*9*8 when digits must differ",
+      "Count 8*7*6 for three distinct offices"
     ]
   },
   {
-    "label": "The Mean",
-    "section": "The Mean",
+    "label": "Derivation",
+    "section": "Derivation",
     "subgoals": [
-      "Divide the data sum by n",
-      "Count ordered selections against unordered ones",
-      "Divide out permutations for combinations"
+      "State the multiplication principle",
+      "Extend it by induction over stages",
+      "Divide the falling product by k! for subsets"
     ]
   }
 ]

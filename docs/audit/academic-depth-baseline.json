@@ -305,7 +305,7 @@
       "generator": "statistics",
       "kps": 360,
       "kps_aligned": 120,
-      "median_words": 538,
+      "median_words": 518,
       "proof_gap": 0,
       "verdicts": {
         "strong": 120
@@ -356,8 +356,8 @@
       "not_applicable": 2668
     },
     "definition": {
-      "adequate": 381,
-      "missing": 2649
+      "adequate": 376,
+      "missing": 2654
     },
     "derivations": {
       "adequate": 528,
@@ -369,8 +369,8 @@
       "missing": 1494
     },
     "misconceptions": {
-      "adequate": 2178,
-      "thin": 852
+      "adequate": 2179,
+      "thin": 851
     },
     "notation": {
       "adequate": 2914,

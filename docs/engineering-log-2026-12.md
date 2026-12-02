@@ -424,8 +424,6 @@ account.
 ### Product and content
 
 - The guest graph does not show a guest diagnostic's progress. Section 6 records the gap.
-- Five statistics probability concepts still share the first 388 lines of one OpenStax
-  source, even though their lesson sections now carry concept-specific content.
 - The Plus platform is built and dark. Its launch checklist still needs production restore
   proof, staging deploy and rollback proof, a production migration dry run, live Paddle
   credentials with merchant approval and payout confirmation, legal, tax and refund approval,

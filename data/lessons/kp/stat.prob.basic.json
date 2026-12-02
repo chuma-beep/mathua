@@ -1,29 +1,29 @@
 [
   {
-    "label": "5.5 Averages and Probability",
-    "section": "5.5 Averages and Probability",
+    "label": "What a probability is",
+    "section": "What a probability is",
     "subgoals": [
-      "Count favourable outcomes over total outcomes",
-      "Divide favourable by total into P(E)",
-      "Check all P(E) values sum to 1"
+      "Name the sample space of an experiment",
+      "Describe an event as a subset of outcomes",
+      "Read probability as a long-run relative frequency"
     ]
   },
   {
-    "label": "Calculate the Mean of a Set of Numbers",
-    "section": "Calculate the Mean of a Set of Numbers",
+    "label": "The axioms and what follows from them",
+    "section": "The axioms and what follows from them",
     "subgoals": [
-      "Add 85+88+94 into 267",
-      "Divide 267 by 3 into 89",
-      "Report Ethan's mean as 89 points"
+      "Check each P(A) lies between 0 and 1",
+      "Use P(S) = 1 for the whole space",
+      "Add P(A) and P(B) for disjoint events"
     ]
   },
   {
-    "label": "The Mean",
-    "section": "The Mean",
+    "label": "Derivation of equally likely outcomes",
+    "section": "Derivation of equally likely outcomes",
     "subgoals": [
-      "Divide the data sum by n",
-      "Plug the sum and n into mean = sum/n",
-      "Treat the mean as the arithmetic average"
+      "Divide 1 by N for one equally likely outcome",
+      "Count |A| outcomes in the event",
+      "Divide |A| by |S| to get P(A)"
     ]
   }
 ]

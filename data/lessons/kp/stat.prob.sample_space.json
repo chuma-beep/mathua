@@ -1,29 +1,29 @@
 [
   {
-    "label": "5.5 Averages and Probability",
-    "section": "5.5 Averages and Probability",
+    "label": "Sample spaces and events",
+    "section": "Sample spaces and events",
     "subgoals": [
-      "List every possible outcome once",
-      "Count the listed outcomes into the total",
-      "Check each trial lands inside the list"
+      "List every outcome exactly once",
+      "Keep ordered outcomes as distinct entries",
+      "Take an event as a subset of the space"
     ]
   },
   {
-    "label": "Calculate the Mean of a Set of Numbers",
-    "section": "Calculate the Mean of a Set of Numbers",
+    "label": "Worked example",
+    "section": "Worked example",
     "subgoals": [
-      "Add 85+88+94 into 267",
-      "Divide 267 by 3 into 89",
-      "Report Ethan's mean as 89 points"
+      "Write the 36 ordered pairs for two dice",
+      "List the six outcomes summing to seven",
+      "Divide 6 by 36 for 1/6"
     ]
   },
   {
-    "label": "The Mean",
-    "section": "The Mean",
+    "label": "Derivation",
+    "section": "Derivation",
     "subgoals": [
-      "Divide the data sum by n",
-      "Pair each outcome with its probability",
-      "Check the outcome probabilities sum to 1"
+      "Build a staged space as a Cartesian product",
+      "Multiply the stage sizes for |S|",
+      "Separate product spaces from independence"
     ]
   }
 ]

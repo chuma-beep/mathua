@@ -1,29 +1,29 @@
 [
   {
-    "label": "5.5 Averages and Probability",
-    "section": "5.5 Averages and Probability",
+    "label": "Combining two events",
+    "section": "Combining two events",
     "subgoals": [
-      "List outcomes in A, in B, and in both",
-      "Add P(A)+P(B) and subtract the overlap",
-      "Multiply P(A)*P(B) for independent ANDs"
+      "Read A union B as at least one occurs",
+      "Read A intersection B as both occur",
+      "Tell mutually exclusive from independent"
     ]
   },
   {
-    "label": "Calculate the Mean of a Set of Numbers",
-    "section": "Calculate the Mean of a Set of Numbers",
+    "label": "Worked example",
+    "section": "Worked example",
     "subgoals": [
-      "Add 85+88+94 into 267",
-      "Divide 267 by 3 into 89",
-      "Report Ethan's mean as 89 points"
+      "Count 13 hearts and 4 kings",
+      "Subtract the king of hearts counted twice",
+      "Report 16/52 as 4/13"
     ]
   },
   {
-    "label": "The Mean",
-    "section": "The Mean",
+    "label": "Derivation of the addition rule",
+    "section": "Derivation of the addition rule",
     "subgoals": [
-      "Divide the data sum by n",
-      "Add P(A)+P(B) minus P(A and B) for ORs",
-      "Check disjoint ORs add cleanly"
+      "Split A union B into disjoint pieces",
+      "Substitute P(A) minus P(A and B)",
+      "Drop the overlap term when events are disjoint"
     ]
   }
 ]

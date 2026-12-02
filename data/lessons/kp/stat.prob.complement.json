@@ -1,29 +1,29 @@
 [
   {
-    "label": "5.5 Averages and Probability",
-    "section": "5.5 Averages and Probability",
+    "label": "The complement of an event",
+    "section": "The complement of an event",
     "subgoals": [
-      "Count outcomes outside E for the complement",
-      "Subtract P(E) from 1 into P(not E)",
-      "Check P(E) + P(not E) = 1"
+      "List the outcomes outside A as A^c",
+      "See A and A^c fill the sample space",
+      "Use the complement for at least one"
     ]
   },
   {
-    "label": "Calculate the Mean of a Set of Numbers",
-    "section": "Calculate the Mean of a Set of Numbers",
+    "label": "Worked example",
+    "section": "Worked example",
     "subgoals": [
-      "Add 85+88+94 into 267",
-      "Divide 267 by 3 into 89",
-      "Report Ethan's mean as 89 points"
+      "Compute (5/6)^4 for no six in four rolls",
+      "Subtract 625/1296 from 1",
+      "Report 671/1296 as about 0.518"
     ]
   },
   {
-    "label": "The Mean",
-    "section": "The Mean",
+    "label": "Derivation",
+    "section": "Derivation",
     "subgoals": [
-      "Divide the data sum by n",
-      "Split outcomes into E versus not-E shares",
-      "Check both shares sum to 1"
+      "Write A and A^c as disjoint events",
+      "Apply additivity to their union",
+      "Conclude P(A^c) = 1 - P(A)"
     ]
   }
 ]
