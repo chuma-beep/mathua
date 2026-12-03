@@ -200,7 +200,8 @@ func (s *Server) handleBillingCancel(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleBillingEvents returns the caller's own billing audit trail. Provider// payloads are not echoed; only the event name, time and processing outcome.
+// handleBillingEvents returns the caller's own billing audit trail. Provider
+// payloads are not echoed; only the event name, time and processing outcome.
 func (s *Server) handleBillingEvents(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
