@@ -124,13 +124,83 @@ func (s *Server) handleBillingStatus(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if ent.Premium {
-		status.Message = "Mathua Plus is active. Manage or cancel through the provider once billing opens."
+		status.Message = "Mathua Plus is active. Access continues until the date shown."
 	}
 	writeJSON(w, status)
 }
 
-// handleBillingEvents returns the caller's own billing audit trail. Provider
-// payloads are not echoed; only the event name, time and processing outcome.
+// handleBillingCancel schedules the caller's own subscription to end at the
+// close of the paid period. It is the step the account deletion rule points at:
+// the server refuses to delete an account with a live subscription, so a learner
+// must be able to cancel without asking support.
+//
+// It changes no local state. Paddle is the source of truth, and the
+// subscription.updated webhook records the cancel date when the provider
+// confirms it. Writing CancelAt here would show a cancellation the provider
+// might reject, and the learner would find out when the next charge arrived.
+func (s *Server) handleBillingCancel(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	studentID, _ := r.Context().Value(authStudentKey{}).(string)
+	if studentID == "" {
+		writeError(w, "sign in to cancel a subscription", http.StatusUnauthorized)
+		return
+	}
+	if !s.registeredAccount(studentID) {
+		writeError(w, "register the account before managing a subscription", http.StatusForbidden)
+		return
+	}
+	store, ok := s.billingStore()
+	if !ok {
+		writeError(w, "billing is not open yet", http.StatusConflict)
+		return
+	}
+	sub, err := store.GetBillingSubscription(studentID)
+	if err != nil {
+		log.Printf("billing cancel: read subscription: %v", err)
+		writeError(w, "could not read the subscription", http.StatusInternalServerError)
+		return
+	}
+	if sub == nil || sub.ProviderSubscriptionID == "" {
+		writeError(w, "there is no subscription to cancel", http.StatusConflict)
+		return
+	}
+	if sub.Provider != "paddle" {
+		writeError(w, "this subscription is managed outside Mathua", http.StatusConflict)
+		return
+	}
+	if !sub.CancelAt.IsZero() {
+		writeJSON(w, map[string]any{
+			"ok":        true,
+			"cancel_at": formatBillingTime(sub.CancelAt),
+			"message":   "The cancellation is already scheduled.",
+		})
+		return
+	}
+	switch sub.Status {
+	case "active", "trialing", "past_due":
+	default:
+		writeError(w, "this subscription is not active", http.StatusConflict)
+		return
+	}
+	if s.paddle == nil {
+		writeError(w, "billing is not open yet", http.StatusConflict)
+		return
+	}
+	if err := s.paddle.CancelSubscription(r.Context(), sub.ProviderSubscriptionID); err != nil {
+		log.Printf("billing cancel: %v", err)
+		writeError(w, "the provider did not confirm the cancellation", http.StatusBadGateway)
+		return
+	}
+	writeJSON(w, map[string]any{
+		"ok":      true,
+		"message": "Cancellation scheduled. Access continues until the paid period ends.",
+	})
+}
+
+// handleBillingEvents returns the caller's own billing audit trail. Provider// payloads are not echoed; only the event name, time and processing outcome.
 func (s *Server) handleBillingEvents(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)

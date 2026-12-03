@@ -17,6 +17,7 @@ const getNotificationPreferencesMock = vi.fn()
 const updateNotificationPreferencesMock = vi.fn()
 const listPushDevicesMock = vi.fn()
 const getBillingStatusMock = vi.fn()
+const cancelSubscriptionMock = vi.fn()
 
 let mockUser: { student_id: string; name: string; username: string } | null = {
   student_id: 's1',
@@ -42,6 +43,7 @@ vi.mock('../lib/api', () => ({
   changePassword: (...a: unknown[]) => changePasswordMock(...a),
   getIdentities: (...a: unknown[]) => getIdentitiesMock(...a),
   getBillingStatus: (...a: unknown[]) => getBillingStatusMock(...a),
+  cancelSubscription: (...a: unknown[]) => cancelSubscriptionMock(...a),
   deleteIdentity: (...a: unknown[]) => deleteIdentityMock(...a),
   createLinkToken: (...a: unknown[]) => createLinkTokenMock(...a),
   requestEmailVerification: (...a: unknown[]) => requestEmailVerificationMock(...a),
@@ -124,6 +126,10 @@ describe('Settings Profile section', () => {
       message: 'Billing is not open yet. No payment can be taken from this page.',
     })
     setUserInfoMock.mockClear()
+    cancelSubscriptionMock.mockReset().mockResolvedValue({
+      ok: true,
+      message: 'Cancellation scheduled. Access continues until the paid period ends.',
+    })
   })
 
   // jsdom lacks implicit form submission: clicking a submit button does not
@@ -170,6 +176,55 @@ describe('Settings Profile section', () => {
     expect(await screen.findByText(/January 15, 2027/)).toBeTruthy()
     expect(await screen.findByText(/January 1, 2027/)).toBeTruthy()
     expect(screen.getByText('See what Plus includes')).toBeTruthy()
+  })
+
+  // The account deletion rule refuses to delete an account with a live
+  // subscription. Without this control the learner was told to cancel first and
+  // given no way to do it: the provider portal was not integrated and checkout
+  // was dark. The confirm step also names the date access ends, because
+  // cancelling sounds like it ends access now.
+  it('cancels a Plus plan at the end of the paid period after a confirmation', async () => {
+    getBillingStatusMock.mockResolvedValue({
+      configured: true,
+      checkout_available: false,
+      prices_approved: false,
+      provider: 'paddle',
+      plan: 'premium',
+      status: 'active',
+      source: 'paddle',
+      current_period_end: '2027-01-15T12:00:00Z',
+      message: 'Mathua Plus is active. Access continues until the date shown.',
+    })
+    render(<SettingsPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancel subscription' }))
+    expect(screen.getByText(/Access continues until January 15, 2027/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, cancel' }))
+    expect(await screen.findByText(/Cancellation scheduled/)).toBeTruthy()
+    expect(cancelSubscriptionMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not offer a second cancellation when one is already scheduled', async () => {
+    getBillingStatusMock.mockResolvedValue({
+      configured: true,
+      checkout_available: false,
+      prices_approved: false,
+      provider: 'paddle',
+      plan: 'premium',
+      status: 'active',
+      source: 'paddle',
+      current_period_end: '2027-01-15T12:00:00Z',
+      cancel_at: '2027-01-15T12:00:00Z',
+      message: 'Mathua Plus is active.',
+    })
+    render(<SettingsPage />)
+    expect(await screen.findByText('Mathua Plus')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Cancel subscription' })).toBeNull()
+  })
+
+  it('does not offer cancellation for a Free plan', async () => {
+    render(<SettingsPage />)
+    expect(await screen.findByText('Compare Free and Plus')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Cancel subscription' })).toBeNull()
   })
 
   it('prefills the display name and saves it', async () => {

@@ -16,6 +16,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -192,6 +193,52 @@ func (c *Client) CreateCheckout(ctx context.Context, studentID, plan string) (Ch
 		return Checkout{}, errors.New("paddle: checkout url is not https")
 	}
 	return Checkout{TransactionID: out.Data.ID, URL: out.Data.Checkout.URL}, nil
+}
+
+// apiReady reports whether this client may make a provider API call that is not
+// checkout. A learner must be able to cancel when checkout is closed, so the
+// price ids and webhook secret that Configured requires are not required here.
+func (c *Client) apiReady() bool {
+	return c != nil && c.environment == "sandbox" && c.apiKey != ""
+}
+
+// CancelSubscription schedules the subscription to end at the close of the paid
+// period. It never cancels immediately: the learner has paid through the period
+// and access must not end early.
+//
+// The returned state is not trusted as the record. Paddle confirms the change in
+// a subscription.updated webhook carrying the scheduled change, and that event
+// is what sets CancelAt.
+func (c *Client) CancelSubscription(ctx context.Context, subscriptionID string) error {
+	if !c.apiReady() {
+		return errors.New("paddle: billing is not configured")
+	}
+	subscriptionID = strings.TrimSpace(subscriptionID)
+	if subscriptionID == "" {
+		return errors.New("paddle: subscription id is required")
+	}
+	body := []byte(`{"effective_from":"next_billing_period"}`)
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost,
+		c.baseURL+"/subscriptions/"+url.PathEscape(subscriptionID)+"/cancel", bytes.NewReader(body))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Authorization", "Bearer "+c.apiKey)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Paddle-Version", "1")
+	res, err := c.http.Do(req)
+	if err != nil {
+		return fmt.Errorf("paddle: cancel subscription: %w", err)
+	}
+	defer res.Body.Close()
+	raw, _ := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+	if res.StatusCode < 200 || res.StatusCode >= 300 {
+		return fmt.Errorf("paddle: cancel subscription: status %d", res.StatusCode)
+	}
+	if len(raw) == 0 {
+		return errors.New("paddle: cancel subscription: empty response")
+	}
+	return nil
 }
 
 // VerifyWebhook checks the Paddle-Signature header against the exact body. The

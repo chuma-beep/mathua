@@ -761,6 +761,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/billing/status", logRequest(cors(s.authMiddleware(s.handleBillingStatus))))
 	mux.HandleFunc("/api/billing/events", logRequest(cors(s.authMiddleware(s.handleBillingEvents))))
 	mux.HandleFunc("/api/billing/checkout", logRequest(cors(s.authMiddleware(s.handleBillingCheckout))))
+	mux.HandleFunc("/api/billing/cancel", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBillingCancel)))))
 	mux.HandleFunc("/api/billing/webhook", logRequest(cors(s.handleBillingWebhook)))
 	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
 	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport))))))

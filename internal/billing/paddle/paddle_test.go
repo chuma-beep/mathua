@@ -2,6 +2,7 @@ package paddle
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -69,6 +70,55 @@ func TestCreateCheckoutUsesServerPriceNotClientPrice(t *testing.T) {
 	custom, _ := got["custom_data"].(map[string]any)
 	if custom["student_id"] != "stu_1" {
 		t.Fatalf("custom_data = %+v", got["custom_data"])
+	}
+}
+
+// Cancelling must not depend on checkout being open. A learner told to cancel
+// before deleting the account needs the call to work when prices, checkout
+// flag or webhook secret are absent, so the client requires only an API key.
+func TestCancelSubscriptionNeedsOnlyAnAPIKey(t *testing.T) {
+	var (
+		path, auth, body, version string
+	)
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		path = r.URL.EscapedPath()
+		auth = r.Header.Get("Authorization")
+		version = r.Header.Get("Paddle-Version")
+		b, _ := io.ReadAll(r.Body)
+		body = string(b)
+		_, _ = w.Write([]byte(`{"data":{"id":"sub_1","status":"active"}}`))
+	}))
+	defer ts.Close()
+	c := New(Config{APIKey: "pdl_sdbx_test", Environment: "sandbox", BaseURL: ts.URL})
+	if c.Configured() {
+		t.Fatal("test client unexpectedly reports a full checkout configuration")
+	}
+	if err := c.CancelSubscription(t.Context(), "sub_1"); err != nil {
+		t.Fatal(err)
+	}
+	if path != "/subscriptions/sub_1/cancel" {
+		t.Errorf("path = %q", path)
+	}
+	if auth != "Bearer pdl_sdbx_test" || version != "1" {
+		t.Errorf("auth = %q version = %q", auth, version)
+	}
+	if !strings.Contains(body, `"effective_from":"next_billing_period"`) {
+		t.Errorf("body = %q", body)
+	}
+}
+
+func TestCancelSubscriptionRejectsProviderFailure(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusConflict)
+		_, _ = w.Write([]byte(`{"error":{"code":"subscription_update_conflict"}}`))
+	}))
+	defer ts.Close()
+	c := New(Config{APIKey: "pdl_sdbx_test", Environment: "sandbox", BaseURL: ts.URL})
+	if err := c.CancelSubscription(t.Context(), "sub_1"); err == nil {
+		t.Fatal("provider rejection was reported as success")
+	}
+	if err := c.CancelSubscription(t.Context(), "  "); err == nil {
+		t.Fatal("empty subscription id was accepted")
 	}
 }
 

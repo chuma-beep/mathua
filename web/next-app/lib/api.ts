@@ -1149,6 +1149,19 @@ export async function getBillingStatus(): Promise<BillingStatus> {
   return (await res.json()) as BillingStatus
 }
 
+/**
+ * Schedules the caller's own subscription to end at the close of the paid
+ * period. The server writes nothing: Paddle confirms the change in a webhook,
+ * so the caller re-reads the status instead of trusting this response as the
+ * record. Cancelling early would take access away from a period already paid
+ * for, so there is no immediate option.
+ */
+export async function cancelSubscription(): Promise<{ ok: boolean; cancel_at?: string; message: string }> {
+  const res = await authedFetch(`${API_BASE}/api/billing/cancel`, { method: 'POST' })
+  if (!res.ok) await throwWithResponse(res, 'Could not cancel the subscription')
+  return (await res.json()) as { ok: boolean; cancel_at?: string; message: string }
+}
+
 export interface BillingEvent {
   event: string
   occurred_at: string

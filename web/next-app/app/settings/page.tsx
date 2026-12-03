@@ -11,7 +11,7 @@ import DailyGoalControl from '../../components/DailyGoalControl'
 import PlanEditor from '../../components/PlanEditor'
 import { Input } from '@/components/ui/input'
 import Footer from '../../components/Footer'
-import { getSettings, getScores, updateSettings, updateProfileName, changePassword, uploadAvatar, deleteAvatar, avatarImageUrl, getIdentities, deleteIdentity, createLinkToken, requestEmailVerification, startOAuthLogin, getConfig, OAUTH_LABELS, type OAuthProvider, enableShare, disableShare, type UserSettings, getNotificationPreferences, updateNotificationPreferences, listPushDevices, revokePushDevice, type NotificationPreferences, type NotificationDevice, getBillingStatus, type BillingStatus } from '../../lib/api'
+import { getSettings, getScores, updateSettings, updateProfileName, changePassword, uploadAvatar, deleteAvatar, avatarImageUrl, getIdentities, deleteIdentity, createLinkToken, requestEmailVerification, startOAuthLogin, getConfig, OAUTH_LABELS, type OAuthProvider, enableShare, disableShare, type UserSettings, getNotificationPreferences, updateNotificationPreferences, listPushDevices, revokePushDevice, type NotificationPreferences, type NotificationDevice, getBillingStatus, cancelSubscription, type BillingStatus } from '../../lib/api'
 import { browserPushSupported, subscribeBrowserPush, unsubscribeBrowserPush } from '../../lib/push'
 import { isLoggedIn, getUserInfo, setUserInfo } from '../../lib/auth'
 import { DICEBEAR_STYLES, dicebearUrl, randomDicebear, type DicebearPick } from '../../lib/dicebear'
@@ -124,6 +124,9 @@ export default function SettingsPage() {
   const [pushDevices, setPushDevices] = useState<NotificationDevice[]>([])
   const [revokingDevice, setRevokingDevice] = useState('')
   const [billing, setBilling] = useState<BillingStatus | null>(null)
+  const [confirmingCancel, setConfirmingCancel] = useState(false)
+  const [canceling, setCanceling] = useState(false)
+  const [cancelMessage, setCancelMessage] = useState('')
 
   useEffect(() => {
     if (!isLoggedIn()) {
@@ -187,6 +190,28 @@ export default function SettingsPage() {
       console.error('updateSettings failed')
       setSaveError('Couldn\u2019t save, check your connection and try again.')
       setTimeout(() => setSaveError(''), 3000)
+    }
+  }
+
+  const confirmCancelSubscription = async () => {
+    setCanceling(true)
+    setCancelMessage('')
+    try {
+      const result = await cancelSubscription()
+      setCancelMessage(result.message)
+      setConfirmingCancel(false)
+      // The webhook carries the cancel date, so it may land a moment after the
+      // provider confirms. Re-read instead of writing the date into local state.
+      try {
+        setBilling(await getBillingStatus())
+      } catch {
+        // The message already says the cancellation is scheduled; a failed
+        // status read must not turn a successful cancellation into an error.
+      }
+    } catch (e) {
+      setCancelMessage(e instanceof Error ? e.message : 'Could not cancel the subscription')
+    } finally {
+      setCanceling(false)
     }
   }
 
@@ -648,7 +673,7 @@ export default function SettingsPage() {
               <div id="subscription" className="border-t border-mathua-border pt-6 min-w-0 scroll-mt-24">
                 <span className="font-mono text-sm text-mathua-primary">Plan and billing</span>
                 <p className="text-mathua-muted text-xs mt-1">
-                  The server decides your plan from Mathua&apos;s own records. This section only reads it.
+                  The server decides your plan from Mathua&apos;s own records. A cancellation takes effect at the end of the paid period.
                 </p>
                 {billing === null ? (
                   <p className="mt-3 font-mono text-[11px] text-mathua-muted">Reading your plan.</p>
@@ -685,6 +710,49 @@ export default function SettingsPage() {
                       ) : null}
                     </dl>
                     <p className="mt-3 font-mono text-[11px] leading-5 text-mathua-secondary">{billing.message}</p>
+                    {billing.plan === 'premium' && billing.provider === 'paddle' && !billing.cancel_at ? (
+                      <div className="mt-4">
+                        {confirmingCancel ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="font-mono text-[11px] text-mathua-secondary">
+                              {billing.current_period_end || billing.valid_until
+                                ? `Access continues until ${billingDate(billing.current_period_end || billing.valid_until)}. Cancel anyway?`
+                                : 'Access continues until the end of the paid period. Cancel anyway?'}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={confirmCancelSubscription}
+                              disabled={canceling}
+                              className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
+                            >
+                              {canceling ? 'Cancelling' : 'Yes, cancel'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmingCancel(false)}
+                              disabled={canceling}
+                              className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
+                            >
+                              Keep it
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCancelMessage('')
+                              setConfirmingCancel(true)
+                            }}
+                            className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono"
+                          >
+                            Cancel subscription
+                          </button>
+                        )}
+                      </div>
+                    ) : null}
+                    {cancelMessage ? (
+                      <p role="status" className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">{cancelMessage}</p>
+                    ) : null}
                   </>
                 )}
                 <Link href="/upgrade" className="mt-3 inline-flex min-h-[44px] items-center font-mono text-xs text-mathua-blue hover:text-mathua-blue-hover">
