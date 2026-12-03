@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/points-of-non-differentiability/), CC BY-NC 4.0
-
 ## What are non differentiable points
 
 In the entry on [derivatives](<../derivatives>), we saw that if a function \( f(x) \) is differentiable at a point \( c \), then the function is [continuous](<../continuous-functions/>) at that point. However, there are cases where a function is continuous at \( c \) but not differentiable. More generally, the **non-differentiable points** of a function \( f(x) \) occur when:

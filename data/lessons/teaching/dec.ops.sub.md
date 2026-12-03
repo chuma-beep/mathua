@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Subtracting decimals requires the same column alignment as addition, with the points in one vertical line. Borrowing works exactly as with whole numbers, crossing the decimal point when necessary without special treatment.
 
 ## 5.2 Decimal Operations

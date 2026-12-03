@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Any fraction with a denominator built from factors of 2 and 5 has a terminating decimal, because such a fraction can be rewritten over a power of ten. The conversion is exact, not an approximation, and the number of decimal places equals the power needed.
 
 ## 5.3 Decimals and Fractions

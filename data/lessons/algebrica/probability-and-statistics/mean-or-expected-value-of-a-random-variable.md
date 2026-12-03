@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/mean-or-expected-value-of-a-random-variable/), CC BY-NC 4.0
-
 ## What is the expected value of a random variable?
 
 The [mean](<../introduction-to-the-mean>) represents a fundamental statistical measure that characterizes the central tendency of a dataset. It reduces an entire distribution to a single, informative quantity indicating the point around which values are balanced.

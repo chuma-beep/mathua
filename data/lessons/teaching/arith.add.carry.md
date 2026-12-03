@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Carrying is what keeps place value honest when a column adds to ten or more. Without it, the digits of a sum stop meaning what their position says they mean. This section builds the idea from base-ten blocks, then turns the same exchange into the written carry.
 
 ## 1.2 Add Whole Numbers

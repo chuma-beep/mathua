@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/indeterminate-forms/), CC BY-NC 4.0
-
 ## What are indeterminate forms?
 
 When working with limits, we will often come across expressions like these:

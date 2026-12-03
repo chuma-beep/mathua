@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 A negative exponent means a reciprocal, not a negative number. Moving the power across the fraction bar flips the sign of the exponent, which is why two to the minus three is one eighth and not minus eight. This section builds that rule from the pattern of dividing by the base.
 
 # Introduction to Exponent Rules
@@ -107,8 +105,6 @@ This demonstrates our second exponent rule, the *Power to a Power Rule*: when a 
 $$
  \left(x^m\right)^n = x^{m \cdot n} 
 $$
-
-**Exercise**
 
 ### Product to a Power Rule
 

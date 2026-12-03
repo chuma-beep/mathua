@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/variance-and-covariance-of-a-random-variable/), CC BY-NC 4.0
-
 ## What is the variance of a random variable?
 
 In descriptive statistics, the [variance](<../variance>) expresses how much a set of values differs, on average, from its [mean](<../introduction-to-the-mean>). It is obtained by squaring each deviation from the mean and taking their average and is generally expressed as:

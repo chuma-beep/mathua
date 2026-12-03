@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/trigonometric-equations/), CC BY-NC 4.0
-
 Trigonometric equations are [equations](<../equations>) in which the unknown appears as the argument of trigonometric functions. There are various types of such equations, each with its corresponding solution method, as outlined below. In this first part, we will explore how to solve simple trigonometric equations of the form:
 
 \[\sin(x) = m, \quad \cos(x) = m , \quad \tan(x) = m, \quad … \]

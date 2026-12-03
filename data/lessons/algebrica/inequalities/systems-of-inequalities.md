@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/systems-of-inequalities/), CC BY-NC 4.0
-
 ## Linear systems of inequalities in one variable
 
 A system of inequalities is a collection of two or more inequalities that involve one or several variables and are considered simultaneously. The goal is to determine the set of all values of the variables that satisfy every inequality in the system at the same time. In other words, the solution is given by the common region (or the intersection) of the individual solution sets associated with each inequality.

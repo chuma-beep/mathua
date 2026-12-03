@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/sampling-distributions/), CC BY-NC 4.0
-
 ## From Populations to samples
 
 A **sampling distribution** represents the distribution of a statistic obtained from all possible samples of a given size drawn from a population. In statistics, some problems, due to the size or complexity of the observable data, do not allow for a direct analysis of every element in a population.

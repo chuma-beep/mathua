@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 The thousands place begins a new group of three digits, which is why the same digits can mean very different amounts depending on where the comma falls. This section builds four-digit numbers from thousands, hundreds, tens and ones and compares them with three-digit numbers.
 
 ## 1.1 Introduction to Whole Numbers

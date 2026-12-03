@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Overview of Graphing
 
 In this section, we will review how to graph lines and general functions which will be useful when we graph parabolas in the next section.
@@ -15,8 +13,6 @@ A bathtub is holding 12 gallons of water. The drain starts to leak water at a co
 *A table of values for $W(x)=-0.6x+12$*
 
 *A graph of $W(x)=-0.6x+12$*
-
-**Exercise**
 
 ## Graphing Lines in Slope-Intercept Form
 
@@ -118,8 +114,6 @@ Now with the $x$- and $y$-intercepts known along with an additional point, we ma
 
 *A graph of $3x+5y=60$*
 
-**Exercise**
-
 ## Graphing Functions by Plotting Points
 
 Any function, linear or not, can be graphed by building a table of $x$- and $y$-values and plotting points. Let's look at a few more examples.
@@ -130,8 +124,6 @@ Imagine a company called Corduroy's-Я-Us that makes pants. Their profit from th
 
 In this context, the value of $x$ must be positive. Furthermore, we shouldn't really consider $x$-values like 1, 2, etc., because it is not realistic that the price of a pair of new pants would be so low. Instead we try multiples of 10: 10, 20, etc.
 With the values in  Table , we can sketch the graph. Note that we have to estimate the how the graph curves which is a limitation of graphing a function by plotting points compared with using algebraic techniques.
-
-**Exercise**
 
 **Example**
 

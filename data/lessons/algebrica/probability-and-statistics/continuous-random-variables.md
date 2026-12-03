@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/continuous-random-variables/), CC BY-NC 4.0
-
 ## Definition of a continuous random variable
 
 A **continuous random variable** is a function that assigns a real number to each element of a continuous sample space. Unlike [discrete random variables](<../discrete-random-variables>), it can take on infinitely many values within a given interval. Formally, a continuous random variable is a function:

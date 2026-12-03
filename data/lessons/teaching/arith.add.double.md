@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Two-digit addition is where place value starts to do the work. The answer is right only when each column is added to its own kind, ones to ones and tens to tens. This section moves from blocks to the written column and introduces carrying.
 
 ## 1.2 Add Whole Numbers

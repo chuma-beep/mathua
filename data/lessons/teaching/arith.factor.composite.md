@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A composite number can be built by multiplying smaller whole numbers, so it has more than two factors. Recognising composites is the other half of recognising primes, and it is the step that makes factoring and simplifying fractions possible.
 
 ## 2.4 Find Multiples and Factors

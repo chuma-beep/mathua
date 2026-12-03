@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Slope-Intercept Form
 
 In this section, we will explore the most common way to write the equation of a line. It's known as "slope-intercept form".
@@ -46,8 +44,6 @@ $$
 
 and this equation is called the *slope-intercept form* of the line. It is called this because the slope and $y$-intercept are immediately discernible from the numbers in the equation.
 
-**Exercise**
-
 **Remark**
 
 The number $b$ is the $y$-value when $x=0$. Therefore it is common to refer to $b$ as the *initial value* or *starting value* of a linear relationship.
@@ -77,15 +73,9 @@ Graph $y=-\frac{2}{3}x+10$.
 
 *Graphing $y=-\frac{2}{3}x+10$*
 
-**Exercise**
-
 ## Writing a Slope-Intercept Equation Given a Graph
 
 We can write a linear equation in slope-intercept form based on its graph. We need to be able to calculate the line's slope and see its $y$-intercept.
-
-**Exercise**
-
-**Exercise**
 
 ## Writing a Slope-Intercept Equation Given Two Points
 
@@ -121,10 +111,6 @@ $$
 
 We conclude that the slope-intercept line equation is $y=-x-5$.
 
-**Exercise**
-
-**Exercise**
-
 ## Modeling with Slope-Intercept Form
 
 We can model many relationships using slope-intercept form, and then solve related questions using algebra. Here are a few examples.
@@ -159,8 +145,6 @@ $$
 $$
 
 So with $$\$100$$ you could afford a little more than a 24-mile trip.
-
-**Exercise**
 
 ##
 

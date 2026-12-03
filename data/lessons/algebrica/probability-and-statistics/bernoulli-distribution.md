@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/bernoulli-distribution/), CC BY-NC 4.0
-
 ## Introduction to the Bernoulli distribution
 
 The Bernoulli distribution models the outcome of a single experiment that can result in only two mutually exclusive events: success or failure. Such an experiment is known as a Bernoulli trial. A [discrete random variable](<../discrete-random-variables/>) is said to follow a Bernoulli distribution when it takes the value 1 if the trial results in success and the value 0 if it results in failure. The uncertainty of the experiment is governed entirely by a single parameter \( p \), which represents the probability of success in that trial. A Bernoulli trial must satisfy a few basic conditions:

@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 The greatest common factor is the largest whole number that divides two or more numbers exactly, and it is the number used to simplify a fraction in one step. Finding a common factor is easy, finding the greatest is the skill. This section compares listing, prime factorisation and the division method.
 
 # Factoring Out the Common Factor
@@ -30,8 +28,6 @@ $$
 $$
 
 With 2 and $x$ in common, the greatest common factor is $2x$.
-
-**Exercise**
 
 ## Factoring Out the Greatest Common Factor
 
@@ -82,8 +78,6 @@ Factor the polynomial $3x^3+3x^2-9$.
    .
 
 To check that this is correct, multiplying through $3(x^3+x^2-3)$ should give the original expression $3x^3+3x^2-9$. We check this, and it does.
-
-**Exercise**
 
 ## Visualizing With Rectangles
 

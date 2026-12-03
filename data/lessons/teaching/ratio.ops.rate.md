@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A rate compares quantities with different units, such as kilometres per hour or price per kilogram. The word per signals the division, and the unit of the rate is the quotient of the two units.
 
 ## 5.6 Ratios and Rate

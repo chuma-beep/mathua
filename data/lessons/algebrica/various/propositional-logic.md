@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/propositional-logic/), CC BY-NC 4.0
-
 ## Propositional language
 
 1.Propositional logic studies arguments whose validity depends on how propositional connectives combine propositions. It treats each atomic proposition as either true or false and determines the truth value of a compound proposition from the truth values of its components.

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/limits/), CC BY-NC 4.0
-
 ## Understanding limits in calculus
 
 The concept of a **limit** is fundamental in mathematics. Intuitively, the limit of a [function](<../functions>) \( f(x) \) as \( x \) approaches a point \( x_0 \) allows us to analyse the behaviour of the function as the values of \( x \) get arbitrarily close to \( x_0 \).

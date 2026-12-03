@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Single-digit addition is the fluency the rest of arithmetic is built on. If these facts are slow, every later column, fraction and algebra step inherits the delay. This section builds them from counting, then from memory.
 
 ## 1.2 Add Whole Numbers

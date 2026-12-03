@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Rounding to the nearest hundred replaces a number with the multiple of one hundred closest to it, which is useful when only the size of a quantity matters. The tens digit decides the direction. This section applies the rule and checks the result against the original.
 
 ## 1.1 Introduction to Whole Numbers

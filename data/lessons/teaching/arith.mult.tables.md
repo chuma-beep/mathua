@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 The times tables are facts recalled from memory, and fluency with them is what frees attention for the method in longer multiplication. This section organises the facts by pattern, so fewer of them need to be memorised individually.
 
 ## 1.4 Multiply Whole Numbers

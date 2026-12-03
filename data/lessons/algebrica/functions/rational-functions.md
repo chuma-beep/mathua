@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/rational-functions/), CC BY-NC 4.0
-
 ## What are rational functions
 
 Rational functions are [functions](<../functions>) in which both the numerator and the denominator are [polynomials](<../polynomials>), typically of degrees \(n\) and \(m\). They are usually written in the form

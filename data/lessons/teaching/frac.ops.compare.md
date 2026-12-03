@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Comparing fractions asks which quantity is larger, and several routes reach the same answer: common denominators, cross multiplication or a shared decimal. The method matters less than keeping the comparison valid when the denominators differ.
 
 ## 4.1 Visualize Fractions

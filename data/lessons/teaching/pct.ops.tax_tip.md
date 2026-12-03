@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Sales tax and tips are percentages of a base amount, so the total is the base multiplied by one plus the rate. Splitting a bill divides the total after the tax and tip are computed, not the other way round.
 
 ## 6.3 Solve Sales Tax, Commission, and Discount Applications

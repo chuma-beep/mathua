@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Conversion turns a mixed number into a single fraction and back again. Multiply the whole part by the denominator, add the numerator, and place the total over the same denominator; the reverse direction uses division with a remainder.
 
 ## 4.3 Multiply and Divide Mixed Numbers and Complex Fractions

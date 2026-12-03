@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/the-weierstrass-substitution/), CC BY-NC 4.0
-
 ## The class of integrals we want to handle
 
 Many integrals that appear in elementary calculus involve a [rational function](<../rational-functions>) whose variable is itself a combination of sine and cosine. Expressions such as:

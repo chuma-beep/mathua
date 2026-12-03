@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/uniform-distribution/), CC BY-NC 4.0
-
 ## Definition of the uniform distribution
 
 The uniform distribution is one of the simplest continuous distributions to describe. It models a random variable that can take any value within a specified [interval](<../intervals/>), assigning the same probability to all subintervals of equal length. In other words, the possible outcomes are spread evenly across the interval, with no region being more likely than another.

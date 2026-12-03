@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/standard-normal-z-table/), CC BY-NC 4.0
-
 ## From the normal to the standard normal distribution
 
 A generic [normal distribution](<../normal-distribution>) \( \mathcal{N}(x; \mu, \sigma) \) can always be transformed into its standardized form \( N(x; 0, 1) \) by introducing the standard variable \( Z \), defined as

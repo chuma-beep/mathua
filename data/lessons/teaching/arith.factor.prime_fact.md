@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Prime factorisation writes a number as a product of primes, and it is unique up to order, which is why it can be used as a fingerprint for a number. Factor trees and division ladders are two ways to find the same product. This section builds both and shows the exponent form.
 
 ## 2.4 Find Multiples and Factors

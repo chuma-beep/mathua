@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A percentage increase multiplies the original by one plus the rate, so the new value is the original together with the added part. The multiplier form avoids computing the increase separately and is the cleanest for repeated steps.
 
 ## 6.2 Solve General Applications of Percent

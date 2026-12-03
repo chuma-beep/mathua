@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/harmonic-mean/), CC BY-NC 4.0
-
 ## What is the harmonic mean?
 
 The **harmonic mean** belongs to the broader family of power [means](<../introduction-to-the-mean/>) and plays a distinctive role whenever the data being analyzed combine reciprocally rather than additively. Instead of summing the observations, it takes the reciprocal of each value, computes their arithmetic mean, and then takes the reciprocal of that result.

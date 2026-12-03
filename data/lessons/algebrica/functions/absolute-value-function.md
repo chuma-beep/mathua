@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/absolute-value-function/), CC BY-NC 4.0
-
 ## Introduction
 
 The [absolute value](<../absolute-value>) of a number, is defined as follows:

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/series-with-positive-terms/), CC BY-NC 4.0
-
 ## What is a series with positive terms?
 
 A series with positive terms is one in which every term \( a_k \) satisfies \( a_k > 0 \) for all \( k \in \mathbb{N} \). As a result, the sequence of partial sums:

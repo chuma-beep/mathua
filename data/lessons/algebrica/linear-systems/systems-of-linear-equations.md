@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/systems-of-linear-equations/), CC BY-NC 4.0
-
 ## What is a linear system?
 
 Linear systems model problems where multiple conditions must be satisfied at the same time. They form the basis of many solution methods in algebra and applied mathematics. Given \( n \) variables \( x_1, x_2, \dots, x_n \), a system is called linear if all the equations are [linear equations](<../linear-equations>), meaning each variable appears to the first power, with no products between variables. The standard form of a linear system with \( m \) equations and \( n \) unknowns is written as:

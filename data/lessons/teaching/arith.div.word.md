@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Division in a word problem answers either how many groups fit or how many belong in each group, and the two readings need different setups. This section separates sharing from grouping, so the division is chosen for the right reason rather than from a keyword.
 
 ## 1.5 Divide Whole Numbers

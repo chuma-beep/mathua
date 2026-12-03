@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 The tens place says how many groups of ten a number contains, which is what makes fourteen different from forty-one. Place value is the idea the whole of arithmetic rests on. This section reads, writes and builds two-digit numbers from tens and ones.
 
 ## 1.1 Introduction to Whole Numbers

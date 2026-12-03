@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/geometric-series/), CC BY-NC 4.0
-
 ## What is a geometric series
 
 The **geometric series** is defined as the infinite sum:

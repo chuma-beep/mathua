@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A mixed number packs a whole count and a fraction part into one quantity, as in 2 and 3/4. Adding two mixed numbers means adding the whole parts together and the fraction parts together, then repairing any fraction that has grown past one whole.
 
 ## 4.6 Add and Subtract Mixed Numbers

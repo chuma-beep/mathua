@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/hyperbola/), CC BY-NC 4.0
-
 ## Introduction to conic sections
 
 When introducing the [parabola](<../parabola>), we saw that when a plane intersects a cone, the resulting shape, when projected onto the plane, can be a [circumference](<../circumference>), a [parabola](<../parabola>), an [ellipse](<../ellipse>), or a hyperbola. These curves are collectively referred to as conics. More formally, a conic is a second-degree algebraic curve in the plane. It is defined as the set of points \( (x, y) \in \mathbb{R}^2 \) that satisfy a general quadratic equation in the variables \( x \) and \( y \):

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Dividing decimals is done by moving both decimal points the same number of places until the divisor is a whole number. The quotient is unchanged by this shift, and the decimal point in the answer sits directly above its position in the dividend.
 
 ## 5.2 Decimal Operations

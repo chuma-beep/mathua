@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 Negative numbers are positions to the left of zero, not a separate kind of quantity. The number line makes the order visible: a number further left is smaller, however large its digits look. This section places negatives, compares them and prepares addition across zero.
 
 # Arithmetic with Negative Numbers

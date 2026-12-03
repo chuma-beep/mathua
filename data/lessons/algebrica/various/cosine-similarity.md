@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/cosine-similarity/), CC BY-NC 4.0
-
 ## What is cosine similarity
 
 When working with large collections of text, it becomes necessary to have tools that allow a computer to evaluate how similar two documents are to each other. One of the most widely used approaches in this context is cosine similarity, a measure rooted in linear algebra that quantifies the relationship between two vectors in terms of the angle they form.

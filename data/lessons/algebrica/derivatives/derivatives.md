@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/derivatives/), CC BY-NC 4.0
-
 ## Introduction to derivatives
 
 Consider a function \( y = f(x) \) defined on an interval \( [a,b] \). The derivative of \( f \) at a point \( c \in (a,b) \), denoted by \( f'(c) \), is defined, if the limit exists and is finite, as the limit of the [difference quotient](<../difference-quotient/>) as \( h \to 0 \):

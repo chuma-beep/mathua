@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Fractions with the same denominator add and subtract by counting parts of one fixed size. The denominator stays put because the part size does not change, and only the count of parts enters the arithmetic.
 
 ## 4.4 Add and Subtract Fractions with Common Denominators

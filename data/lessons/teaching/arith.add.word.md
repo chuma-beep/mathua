@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Word problems ask the same addition in the language of a situation, and the numbers must be found before the sum can be computed. This section translates phrases into expressions, then solves them, because a learner who can only add symbols stalls at the first sentence.
 
 ## 1.2 Add Whole Numbers

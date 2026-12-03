@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/inverse-function/), CC BY-NC 4.0
-
 ## What is an inverse function
 
 In the introduction to [functions](<../functions>), we saw that a function \( f: X \to Y \) is called bijective if it is both injective and surjective, that is, for every \( y \in Y \), there exists a unique \( x \in X \) such that \( f(x) = y \).

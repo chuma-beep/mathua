@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Subtracting a two-digit number from another uses the same column method as addition, with regrouping when a digit on top is smaller. Lining up the values is what keeps the place values separate. This section moves from the model to the written method.
 
 ## 1.3 Subtract Whole Numbers

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/series/), CC BY-NC 4.0
-
 ## What is a series
 
 The concept of a **series** is closely tied to infinite [sequences](<../sequences>) of [real numbers](<../types-of-numbers>), with the main goal of studying the behavior of their infinite sum. This involves determining whether the sum approaches a finite [limit](<../limits>) (convergence) or grows without bound (divergence). From a formal point of view, let \(\lbrace a_n \rbrace_{n \in \mathbb{N}}\) be a sequence of real numbers. We define the partial sums of the sequence as follows:

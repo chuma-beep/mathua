@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A terminating decimal converts to a fraction by writing it over the power of ten that matches its last place, then simplifying. The value is unchanged by simplifying, though the unsimplified form shows the place value most clearly.
 
 ## 5.3 Decimals and Fractions

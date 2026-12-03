@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 Order of operations is the agreement that decides which operation in an expression is computed first, so the same expression cannot produce two answers. Brackets, then powers, then multiplication and division, then addition and subtraction. This section applies that order to whole-number expressions.
 
 # Order of Operations
@@ -32,8 +30,6 @@ If we find $3^2$, we have the area of one of the small square garden plots on th
 But if we find $(2\cdot3)^2$, then first we are doubling 3. So we are getting the area of a large square garden plot whose sides are twice as long. We end up with the area of the entire garden plot on the right.
 
 The point is that these amounts are different.
-
-**Exercise**
 
 ## Order of Operations
 
@@ -107,10 +103,6 @@ $\phantom{5-3(7-4)^2}={}$
 
 Solution
 
-**Exercise**
-
-**Exercise**
-
 ## Absolute Value and Implied Grouping
 
 Grouping symbols are more than just parentheses and brackets. Each of the following operations *implies* some grouping.
@@ -140,8 +132,6 @@ Use the order of operations to simplify the following expressions.
 **Exercise**
 
 Implied Grouping
-
-**Exercise**
 
 ## Understanding $(-a)^m$ versus $-a^m$
 

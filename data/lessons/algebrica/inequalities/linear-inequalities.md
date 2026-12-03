@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/linear-inequalities/), CC BY-NC 4.0
-
 ## Introduction to inequalities
 
 An inequality is a mathematical statement involving algebraic expressions for which we seek the values of the variables that make the inequality true. In general, an inequality between two algebraic expressions \( A(x) \) and \( B(x) \) is defined as the relation:

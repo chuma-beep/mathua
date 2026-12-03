@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A whole number divided by a fraction asks how many copies of that fraction fill the whole.
 When the divisor is below 1, the answer is larger than the dividend, because each copy is smaller
 than one. Rewriting the whole over 1 makes the reciprocal rule apply without special cases.

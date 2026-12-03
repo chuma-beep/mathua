@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/squeeze-theorem/), CC BY-NC 4.0
-
 ## What is the Squeeze Theorem
 
 The **Squeeze Theorem** , also referred to as the Sandwich Theorem, provides a method for determining the [limit](<../limits/>) of a [function](<../functions/>) when direct evaluation is challenging or when the function displays complex oscillatory behaviour near a specific point. This theorem is frequently applied to functions involving [sine and cosine](<../sine-and-cosine/>), particularly when these trigonometric terms exhibit oscillatory behaviour that precludes straightforward limit evaluation, such as:

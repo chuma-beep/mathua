@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Multiplication is repeated addition of equal groups, and the array picture shows why the order does not change the product. This section builds that meaning from rows and columns, so the times table is understood rather than recited.
 
 ## 1.4 Multiply Whole Numbers

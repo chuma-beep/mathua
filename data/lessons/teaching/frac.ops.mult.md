@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Multiplication of fractions scales one quantity by another, so the result is usually smaller than either factor when both lie below one. Multiplying numerators together over denominators together expresses that scaling as a single fraction.
 
 ## 4.2 Multiply and Divide Fractions

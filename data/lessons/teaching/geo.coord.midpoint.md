@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Cartesian Coordinates
 
 When we visualize a relationship between two variables, we use the *Cartesian coordinate system*. This section covers the basic vocabulary and imagery  of the Cartesian coordinate system.
@@ -68,8 +66,6 @@ A Cartesian coordinate system is divided into four *quadrants*, as shown in  the
 
 On paper, sketch a Cartesian coordinate system with units, and then plot the following points: $(3,2),(-5,-1),(0,-3),(4,0)$.
 
-**Exercise**
-
 ##
 
 **Exercise**
@@ -85,18 +81,6 @@ A Cartesian coordinate system has seven places/regions that have special names. 
 How does math notation like $(-1,4)$ potentially mean two very different things, and how will you decide which meaning to use?
 
 ##
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
 
 ## Theorem (Midpoint formula)
 

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A fraction records a part of one whole. The denominator counts the equal pieces into which the whole is cut, and the numerator counts how many of those pieces are taken. The pieces must be equal, and the denominator cannot be zero because no whole can be cut into zero pieces. The same value can be written in many equivalent forms, and its position on the number line is that value.
 
 ## 4.1 Visualize Fractions

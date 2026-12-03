@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Exploring Two-Variable Data and Rate of Change
 
 This section is about making observations about data and the patterns that you might see. In some cases, we are able to turn those observations into useful mathematical calculations.
@@ -50,12 +48,6 @@ Only the third table in  the example  is a table of numbers. Let's examine that 
 With the data plotted, and the question being what should happen when $x$ is 5, our eyes can converge to the point $(5,10)$ and we conclude the missing value will be 10. Graphically, we didn't have to use the observation that the $y$-values were twice the $x$-values.
 
 For each of the following tables, find an equation that describes the pattern you see. Numerical pattern recognition may or may not come naturally for you and you may want to use a graph to help visually process the numbers. Either way, pattern recognition is an important mathematical skill that anyone can develop. The solutions for these exercises offer some hints about what patterns you might look for.
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
 
 ## Rate of Change
 
@@ -122,10 +114,6 @@ The rate of change between two data points is related to the steepness of the li
 In the solution to  the exercise , the key observation was that the rate of change from one row to the next was constant: 3 units of increase in $y$ for every 1 unit of increase in $x$. Graphing this pattern in  the figure , we see that every line segment here has the same steepness, so the whole picture is a straight line.
 
 Whenever the rate of change is constant no matter which two $(x,y)$-pairs (or data pairs) are chosen from a data set, then you can conclude the graph will be a straight line *even without making the graph*. We call this kind of relationship a *linear* relationship. We'll study linear relationships in more detail throughout this chapter. Right  now in this section, we feel it is important to simply identify if data has a linear relationship or not.
-
-**Exercise**
-
-**Exercise**
 
 **Exercise**
 

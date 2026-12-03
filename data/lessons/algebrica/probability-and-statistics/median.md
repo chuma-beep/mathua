@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/median/), CC BY-NC 4.0
-
 ## The central position in a data distribution
 
 The median is a key measure of central tendency used to describe the typical value within a dataset. While the [mean](<../introduction-to-the-mean>) expresses the numerical balance of all values, the median focuses instead on position, it identifies the value that divides the ordered data into two equally sized groups. Half of the observations fall below the median, and half lie above it. Because it depends only on the relative ordering of the data, the median remains stable in the presence of extreme values. This makes it especially useful when the distribution is skewed or when outliers would otherwise distort the [arithmetic mean](<../arithmetic-mean>).

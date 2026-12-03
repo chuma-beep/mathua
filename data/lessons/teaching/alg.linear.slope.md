@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Slope
 
 In  Section , we saw that a steady, constant rate of change between points means there is a linear relationship between $x$ and $y$. A steady, constant rate of change has a special name, *slope*, and we'll explore slope more in this section.
@@ -91,10 +89,6 @@ $$
 $$
 
 . In the given context, this slope implies gas in the tank is *decreasing* at the rate of $\frac{2}{3}$$\text{gallon}/$. Since this slope is written as a fraction, another way to understand it is that Kiran is using 2 gallons of gas every 3 hours.
-
-**Exercise**
-
-**Exercise**
 
 ## Comparing Slopes
 
@@ -205,8 +199,6 @@ $$
 $$
 
 Note that we used parentheses when substituting negative numbers in $x_1$ and $y_1$. This is a good habit to protect yourself from making errors with subtraction and double negatives.
-
-**Exercise**
 
 ##
 

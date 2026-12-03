@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/beta-distribution/), CC BY-NC 4.0
-
 ## Introduction to the beta distribution
 
 The **beta distribution** is a continuous probability distribution defined over the open [interval](<../intervals/>) \( (0, 1) \). It depends on two positive numbers, \( \alpha \) and \( \beta \), which determine how the curve bends and how its mass is distributed along the interval. Because it only takes values between 0 and 1, it is often used to describe random quantities that represent proportions, ratios, or probabilities, situations where the outcomes are naturally limited within these bounds. In formal terms, the beta distribution is defined by the following probability density function:

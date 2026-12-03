@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/normal-distribution/), CC BY-NC 4.0
-
 ## Definition of the normal distribution
 
 The **normal distribution** , also known as the Gaussian distribution, is one of the most important continuous probability distributions in both probability and statistics. It plays a central role in modeling real-world phenomena where values tend to cluster around a mean, following a characteristic bell-shaped curve. Mathematically, the normal distribution is defined by two parameters: the [mean](<../introduction-to-the-mean/>) \( \mu \), which determines the center of the distribution, and the [standard deviation](<../variance/>) \( \sigma \), which controls its spread. It is usually denoted as:

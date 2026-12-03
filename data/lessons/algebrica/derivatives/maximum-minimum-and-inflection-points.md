@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/maximum-minimum-and-inflection-points/), CC BY-NC 4.0
-
 ## Global maximum and minimum points
 
 The maximum and minimum of a function \( f(x) \) represent, respectively, the highest and lowest values that the function can attain within its [domain](<../determining-the-domain-of-a-function/>). In other words, they indicate the extreme points of the function, showing where \( f(x) \) reaches its greatest possible value or its smallest possible value for all permissible values of \( x \) in the given domain.

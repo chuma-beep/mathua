@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Multiplying a two-digit number by a one-digit number uses the same facts as single-digit multiplication, applied column by column with carries. Place value is what decides how large each partial product is. This section moves from the model to the written method.
 
 ## 1.4 Multiply Whole Numbers

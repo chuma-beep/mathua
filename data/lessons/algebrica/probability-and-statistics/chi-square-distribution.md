@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/chi-square-distribution/), CC BY-NC 4.0
-
 ## From squared normals to the chi-square distribution
 
 The **chi-square distribution** is a continuous probability distribution that arises from analyzing how the sum of squared observations behaves when those observations follow a standard normal distribution. More precisely, when we say that it comes from the sum of squares, we mean the following procedure:

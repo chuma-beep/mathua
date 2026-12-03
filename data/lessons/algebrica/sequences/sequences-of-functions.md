@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/sequences-of-functions/), CC BY-NC 4.0
-
 ## Introduction
 
 Imagine you have a list of different [functions](<../functions>), where each function in the list is linked to a number \(n = 1, 2, 3… \in \mathbb{N} \). So, for each \(n\), you get a different function, and that ordered list of functions is essentially what a [sequence](<../sequences>) of functions is. In formal terms, let \( A \subseteq \mathbb{R} \) be a non-empty subset and suppose that for each \( n \in \mathbb{N} \) we have a function \( f_n: A \rightarrow \mathbb{R} \). We then say that \( (f_n) = (f_1, f_2, f_3, \dots) \) is a **sequence of functions** on \( A. \)

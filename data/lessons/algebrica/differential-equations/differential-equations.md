@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/differential-equations/), CC BY-NC 4.0
-
 ## What Are Differential Equations?
 
 An ordinary differential equation is a relation involving a function \( f(x) \), defined on an interval \( I \subset \mathbb{R} \), together with a finite number of its [derivatives](<../derivatives>). The equation is required to hold for all \( x \) in the interval \( I \). The general form of an ordinary differential equation of order \( n \) is:

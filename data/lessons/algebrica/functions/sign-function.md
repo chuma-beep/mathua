@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/sign-function/), CC BY-NC 4.0
-
 ## Introduction
 
 The sign function assigns to each real number its sign, disregarding its magnitude. The function is defined as follows:

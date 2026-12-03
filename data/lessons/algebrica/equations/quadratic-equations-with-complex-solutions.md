@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/quadratic-equations-with-complex-solutions/), CC BY-NC 4.0
-
 ## Real and complex solutions
 
 The nature of the solutions of a [quadratic equation](<../quadratic-equations/>) is determined entirely by the sign of the discriminant \(\Delta = b^2 - 4ac\), which appears under the radical in the [quadratic formula](<../quadratic-formula/>):

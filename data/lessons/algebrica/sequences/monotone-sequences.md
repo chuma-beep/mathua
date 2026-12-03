@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/monotone-sequences/), CC BY-NC 4.0
-
 ## Definition
 
 1.A [sequence](<../sequences/>) of real numbers may exhibit a particularly regular pattern of growth or decay: each term may be consistently larger than the previous one, or consistently smaller. Sequences with this property are called monotone. Let $\\{a_n\\}_{n \in \mathbb{N}}$ be a sequence of real numbers. The sequence is said to be monotonically increasing if the following condition holds for every index:

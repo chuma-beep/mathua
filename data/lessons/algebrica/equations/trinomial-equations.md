@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/trinomial-equations/), CC BY-NC 4.0
-
 ## What are trinomial equations
 
 Trinomial equations are a specific type of [polynomial equation](<../polynomial-equations/>) that consist of three terms involving constants and [powers](<../powers>) of a variable.

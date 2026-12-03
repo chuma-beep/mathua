@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Precalculus 2e](https://openstax.org/details/books/precalculus-2e) by Jay Abramson, CC BY-NC-SA 4.0
-
 ## 5.1 Angles
 
 ### Learning Objectives

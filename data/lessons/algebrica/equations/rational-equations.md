@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/rational-equations/), CC BY-NC 4.0
-
 ## What are rational equations
 
 Rational equations feature at least one fraction in which the numerator and denominator are [polynomials](<../polynomials>). Such equations are categorized as rational because they can be expressed as the ratio of two [polynomials](<../polynomials>). Specifically, rational [equations](<../equations>) have the following form:

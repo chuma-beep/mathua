@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Simplifying a ratio divides both parts by their greatest common divisor, giving the same comparison with smaller numbers. The simplified ratio is not a smaller quantity; it is the same relationship in lowest terms.
 
 ## 5.6 Ratios and Rate

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/discrete-random-variables/), CC BY-NC 4.0
-
 ## Definition of a discrete random variable
 
 A **discrete random variable** is a function that assigns a real number to each element of a discrete sample space. In other words, it maps the possible outcomes of a random experiment to numerical values that can be analyzed statistically. Formally, a discrete random variable is a function:

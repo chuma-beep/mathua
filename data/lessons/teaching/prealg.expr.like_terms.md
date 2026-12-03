@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Combining Like Terms
 
 Algebraic expressions can be large and complicated, so anything we can do to rewrite an expression in a simpler way is helpful. One of the fundamental skills we have for simplifying expressions is *combining like terms*.
@@ -31,8 +29,6 @@ We can rewrite this expression as $-3x^2+5x+(-4)$ to see that the terms are $-3x
 List the terms in the expression $3\,\text{cm}+2\,\text{cm}-3\,\text{cm}+2\,\text{cm}$.
 
 This expression has four terms: $3\,\text{cm}$, $2\,\text{cm}$, $-3\,\text{cm}$, and $2\,\text{cm}$.
-
-**Exercise**
 
 ## Combining Like Terms
 

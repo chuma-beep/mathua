@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/analyzing-the-graphs-of-functions/), CC BY-NC 4.0
-
 ## Introduction
 
 Analyzing the graph of a [function](<../functions>) \(y=f(x)\) allows us to analyze its behavior and key characteristics, providing valuable insights into its mathematical properties. It is a structured process that can be efficiently carried out by following a precise analytical framework, which consists of the following steps.

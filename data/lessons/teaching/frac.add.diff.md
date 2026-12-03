@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A fraction records part of a whole, and adding two fractions asks for the total of two such parts. When the denominators differ the parts have different sizes, so the first step is to rewrite both fractions over a common denominator. The numerator then counts parts of that one size, and the sum can be read directly.
 
 ## 4.5 Add and Subtract Fractions with Different Denominators

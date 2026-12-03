@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/root-mean-square/), CC BY-NC 4.0
-
 ## What is the quadratic mean?
 
 The **quadratic mean** , also called the root mean square, belongs to the general family of [power means](<../introduction-to-the-mean>). It is obtained by taking the square root of the [arithmetic mean](<../arithmetic-mean>) of the squared values in a dataset. This measure is particularly useful when the direction of the data is irrelevant, but the magnitude of each value matters.

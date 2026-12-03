@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A word problem describes a situation in fractions and asks for a total or a difference. Translate each phrase into a fraction with its unit, decide whether the quantities are being joined or compared, then compute. Naming the unit before adding prevents the error of mixing wholes with parts.
 
 ## 4.5 Add and Subtract Fractions with Different Denominators

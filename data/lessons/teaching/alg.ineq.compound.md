@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Compound Inequalities
 
 On the newest version of the SAT (an exam that often qualifies students for colleges) the minimum score that you can earn is 400 and the maximum score that you can earn is 1600. This means that only numbers between 400 and 1600, including these endpoints, are possible scores. To plot all of these values on a number line would look something like:

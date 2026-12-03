@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A benchmark is a familiar fraction, usually one half, one quarter or one whole, used to
 locate an unfamiliar fraction without exact arithmetic. Comparing a fraction with a benchmark turns
 a calculation into a position on the number line. This section shows how to choose a benchmark, how

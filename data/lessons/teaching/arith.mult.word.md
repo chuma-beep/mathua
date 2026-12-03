@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Multiplication in a word problem means equal groups, repeated rows or a rate applied over time. The numbers must be identified as the size of a group and the number of groups before the product means anything. This section practises that reading, including the cases where the groups are not obvious.
 
 ## 1.4 Multiply Whole Numbers

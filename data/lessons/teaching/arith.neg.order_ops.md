@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 Order of operations decides which part of an expression is computed first, and negative numbers make that decision visible because the sign can belong to the base or to the whole power. This section applies the standard order to expressions that include signed values.
 
 # Arithmetic with Negative Numbers

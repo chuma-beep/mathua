@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 Arithmetic in scientific notation separates the digit parts from the powers of ten, so large numbers can be multiplied and divided without writing every zero. The exponents are added or subtracted and the digit part is adjusted back into range. This section practises that adjustment.
 
 # Scientific Notation
@@ -85,10 +83,6 @@ To get a sense of how scientific notation works, let's consider familiar lengths
 
 Note that roughly 2.6*million* seconds is one month, while roughly 2.5*billion* seconds is an entire lifetime.
 
-**Exercise**
-
-**Exercise**
-
 ## Scientific Notation for Small Numbers
 
 Scientific notation can also be useful when working with numbers smaller than 1. As the table above shows, we can represent thousands, millions, billions, trillions, etc., with positive integer exponents on 10. We can similarly represent numbers smaller than 1 (which are written as tenths, hundredths, thousandths, millionths, billionths, trillionths, etc.), with *negative* integer exponents on 10. This relationship is outlined in the table below.
@@ -127,12 +121,6 @@ $$
 $$
 
 So in scientific notation, Planck's Constant is $6.62607 \times 10^{-34}$. It will be much easier to use $6.62607 \times 10^{-34}$ in a calculation, and an added benefit is that scientific notation quickly communicates both the value and the order of magnitude of Planck's Constant.
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
 
 ## Multiplying and Dividing Using Scientific Notation
 

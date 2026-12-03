@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/numerical-integration/), CC BY-NC 4.0
-
 ## Integrals without elementary antiderivatives
 
 1.The [Fundamental Theorem of Calculus](<../fundamental-theorem-of-calculus/>) gives a way for evaluating a [definite integral](<../definite-integrals/>). If an antiderivative exists, the value of the integral becomes the difference between the interval endpoints. However, many integrands do not have a primitive expressible by elementary [functions](<../functions>) and method such as [substitution](<../integration-by-substitution/>), [integration by parts](<../integration-by-parts/>), and [Weierstrass substitution](<../the-weierstrass-substitution/>) often cannot yield a closed form.

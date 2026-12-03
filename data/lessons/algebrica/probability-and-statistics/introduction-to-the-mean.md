@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/introduction-to-the-mean/), CC BY-NC 4.0
-
 ## The central behavior of a data distribution
 
 The mean is among the most fundamental tools in statistics for describing the central behavior of a data distribution. It condenses a collection of observations into a single, informative value that reflects the typical level around which the data are distributed. By summarizing the balance point of a dataset, the mean helps reveal its general trend and supports many methods of descriptive and inferential analysis.

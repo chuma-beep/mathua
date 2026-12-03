@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/absolute-value-equations/), CC BY-NC 4.0
-
 ## Introduction
 
 Absolute value equations are a particular class of [equations](<../equations>) in which the variable \( x \) appears within an [absolute value](<../absolute-value>) expression. The absolute value represents how far a [number](<../types-of-numbers>) is from zero on the number line, regardless of its sign. It transforms any real number into its non-negative counterpart according to the following rule:

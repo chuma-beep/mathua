@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/hypergeometric-distribution/), CC BY-NC 4.0
-
 ## Introduction to the hypergeometric distribution
 
 The hypergeometric distribution is a discrete probability distribution that describes the number of successes drawn from a finite population without replacement. Unlike the [binomial distribution](<../binomial-distribution/>), where each trial is independent and the probability of success stays constant, the hypergeometric setting involves draws that change the composition of the population at every step. As a consequence, the probability of selecting a success varies after each extraction.

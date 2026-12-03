@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Multiplying a three-digit number by a one-digit number repeats the same column method on one more place, so the arithmetic is familiar and the bookkeeping is the risk. This section practises the longer carry chain until it is reliable.
 
 ## 1.4 Multiply Whole Numbers

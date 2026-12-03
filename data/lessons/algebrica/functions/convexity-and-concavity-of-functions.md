@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/convexity-and-concavity-of-functions/), CC BY-NC 4.0
-
 ## Introduction
 
 The study of a [function’s behaviour](<../analyzing-the-graphs-of-functions/>) involves not only determining where it [increases or decreases](<../increasing-and-decreasing-functions/>), but also understanding how its graph bends within an interval. A [function](<../functions/>) may be entirely increasing or decreasing on a region while still exhibiting distinct geometric shapes: the curve may arch upward or downward, affecting the overall appearance of the graph and the nature of its variation.

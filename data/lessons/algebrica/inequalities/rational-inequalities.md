@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/rational-inequalities/), CC BY-NC 4.0
-
 # Rational Inequalities
 
 ## Introduction

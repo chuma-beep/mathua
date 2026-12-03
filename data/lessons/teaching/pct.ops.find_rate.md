@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Finding what percentage one number is of another divides the part by the base and converts to a percentage. The base is the number after the word of, which is what distinguishes this from finding a part.
 
 ## 6.2 Solve General Applications of Percent

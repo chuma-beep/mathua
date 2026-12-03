@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/principle-of-mathematical-induction/), CC BY-NC 4.0
-
 ## Inductive set
 
 Mathematical induction is a fundamental principle used to rigorously prove statements concerning [natural numbers](<../natural-numbers>). A subset \( A \subseteq \mathbb{R} \) is said to be inductive if it satisfies the following two conditions:

@@ -1,5 +1,3 @@
-> Content sourced from [Discrete Mathematics: An Open Introduction, 3rd ed](https://discrete.openmathbooks.org/dmoi3/sec_recurrence.html) by Oscar Levin, CC BY-SA 4.0
-
 # Solving Recurrence Relations
 
 ##  Section 2.4 Solving Recurrence Relations

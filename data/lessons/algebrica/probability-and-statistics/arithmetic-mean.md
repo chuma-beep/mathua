@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/arithmetic-mean/), CC BY-NC 4.0
-
 ## What is the arithmetic mean?
 
 The **arithmetic mean** is the most common and intuitive form of average. As a special case within the broader family of power means it expresses the representative value of a data set by dividing the total sum of all observations by their [number](<../types-of-numbers/>). Since it is grounded on additive aggregation, the arithmetic mean is ideal for describing quantities that combine linearly (for example, raw measurements or values that do not evolve proportionally or [exponentially](<../exponential-function/>)). In essence, it identifies the equilibrium point of the distribution, the value around which the data tend to balance.

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Converting a fraction to a decimal performs the division the fraction already names. The decimal either terminates, when the denominator has only factors 2 and 5, or repeats, and the repeating block can be marked with a bar.
 
 ## 5.3 Decimals and Fractions

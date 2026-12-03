@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/binomial-distribution/), CC BY-NC 4.0
-
 ## Introduction to the binomial distribution
 
 The **binomial distribution** is a discrete probability distribution that models the number of successes in a sequence of independent experiments, each one following a [Bernoulli distribution](<../bernoulli-distribution/>) with the same probability of success. In this sense, the binomial model is derived directly from repeated Bernoulli trials. In each trial, only two outcomes are possible: success or failure. The binomial model therefore quantifies, for every possible value of \( x \), the probability of observing exactly \( x \) successes in a total of \( n \) trials, assuming that the probability of success in each trial remains constant and equal to \( p \). This type of experiment must satisfy a series of properties:

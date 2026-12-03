@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/homogeneous-trigonometric-equations/), CC BY-NC 4.0
-
 ## What are homogeneous trigonometric equations
 
 Homogeneous trigonometric equations are [equations](<../equations>) in which all terms involve trigonometric functions, such as [sine and cosine](<../sine-and-cosine>), [raised](<../powers>) to the same degree. A first-degree homogeneous trigonometric equation is generally represented by the form:

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 The hundreds place extends the same pattern one step further, so a three-digit number is a sum of hundreds, tens and ones. Reading it that way keeps the value of each digit clear. This section builds and decomposes three-digit numbers.
 
 ## 1.1 Introduction to Whole Numbers

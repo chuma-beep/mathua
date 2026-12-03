@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Single-digit subtraction facts are the fluency that longer subtraction depends on, just as addition facts are. They can be recalled, or derived by counting up from the smaller number to the larger. This section builds both routes to the same answer.
 
 ## 1.3 Subtract Whole Numbers

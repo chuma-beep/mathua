@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/gamma-distribution/), CC BY-NC 4.0
-
 ## Introduction to the gamma distribution
 
 The gamma distribution is a continuous probability distribution defined on the positive half-line. It is used to model waiting times, event durations, and phenomena where independent contributions accumulate over time. It originates from the gamma function, defined as

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/convergent-and-divergent-sequences/), CC BY-NC 4.0
-
 ## Behavior of a sequence
 
 We introduced [sequences](<../sequences>) as an ordered collection of elements, each assigned to a specific position indexed by a [natural number](<../types-of-numbers>). To every sequence \( (a_n)_{n \in \mathbb{N}} \), there is an associated behavior of its terms \( a_n \) that describes how they evolve as the index \( n \) increases. Analyzing this behavior helps determine whether the sequence converges to a finite [limit](<../limits>), diverges to infinity, or exhibits an oscillating pattern.

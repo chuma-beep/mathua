@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/lagrange-theorem/), CC BY-NC 4.0
-
 ## Statement
 
 The Lagrange’s theorem, also known as the mean value theorem, states the following. Consider a function \( f(x) \), [continuous](<../continuous-functions/>) in the closed and bounded interval \([a, b]\) and differentiable at every point inside the interval. Then, there exists at least one point \( c \) inside the interval such that the following relation holds:

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/leibniz-criterion/), CC BY-NC 4.0
-
 ## What is Leibniz’s criterion used for
 
 Leibniz’s criterion is used to study the convergence of alternating [series](<../series>), those composed of an infinite sequence of positive and negative terms that alternate in sign. Consider the alternating series \[\sum_{n=1}^{+\infty} (-1)^n a_n \]

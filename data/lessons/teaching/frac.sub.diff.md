@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Subtraction names the difference left when one quantity is removed from another. With fractions, the parts must be the same size before they can be counted, so a common denominator comes before the subtraction.
 
 ## 4.5 Add and Subtract Fractions with Different Denominators

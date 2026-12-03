@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Scientific notation writes a number as a value between one and ten multiplied by a power of ten, which keeps very large and very small quantities readable. The exponent records how far the decimal point moved. This section converts in both directions and compares numbers written this way.
 
 # Scientific Notation

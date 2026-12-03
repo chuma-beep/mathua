@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/big-o-notation/), CC BY-NC 4.0
-
 ## What is Big O notation
 
 The symbol \( O(x) \), commonly known as big O of \( x \), is part of the Landau symbol family. It represents the concept of [asymptotic](<../asymptotes/>) upper bounds, signifying that a [function](<../functions>) does not grow faster than another function as the input approaches a specified [limit](<../limits>). Formally, it indicates that the ratio of the two functions remains bounded as the input approaches the limit.

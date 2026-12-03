@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/binomial-equations/), CC BY-NC 4.0
-
 ## What are binomial equations
 
 Binomial equations are a specific type of algebraic [equations](<../equations>) that involve only two terms, typically expressed in the form:

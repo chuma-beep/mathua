@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A scale drawing preserves shape while changing size, with every length multiplied by the same factor. Map scales are usually written as a ratio, such as 1 : 50000, meaning one unit on the map represents 50000 of the same unit on the ground.
 
 ## 5.6 Ratios and Rate

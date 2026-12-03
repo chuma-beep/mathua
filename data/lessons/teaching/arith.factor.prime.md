@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A prime number has exactly two factors, one and itself, which makes it the building block every other whole number is multiplied from. This section defines the property, separates primes from the numbers around them and prepares prime factorisation.
 
 ## 2.4 Find Multiples and Factors

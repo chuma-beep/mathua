@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/rouche-capelli-theorem/), CC BY-NC 4.0
-
 ## Statement of the theorem
 
 The Rouché-Capelli theorem characterizes the solvability of a [linear system](<../systems-of-linear-equations/>) in terms of two matrix invariants: the [rank](<../rank-of-a-matrix/>) of the coefficient matrix and the rank of the augmented matrix. Consider a linear system of \(m\) equations in \(n\) unknowns written in matrix form:

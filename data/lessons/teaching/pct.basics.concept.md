@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A percentage is a ratio out of one hundred, so 37% means 37 per 100 and equals the fraction 37/100 and the decimal 0.37. The word describes a comparison to a base, which is why the base must always be identified.
 
 ## 6.1 Understand Percent

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/determining-the-domain-of-a-function/), CC BY-NC 4.0
-
 ## A systematic method for determining the domain of a function
 
 In the introduction to [functions](<../functions>), we discussed the idea of the domain of a function, that is, the set of input values for which an expression is mathematically meaningful. We also examined how to determine the domain of basic families of functions such as [polynomials](<../polynomials/>), [radicals](<../radicals/>), [logarithms](<../logarithms/>), and [trigonometric](<../sine-and-cosine/>) expressions.

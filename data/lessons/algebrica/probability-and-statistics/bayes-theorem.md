@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/bayes-theorem/), CC BY-NC 4.0
-
 ## What it is and what Bayes’ Theorem is used for
 
 Bayes’ Theorem is a fundamental result in probability theory that describes how to compute the conditional probability of a hypothesis given observed evidence. It provides a formal mechanism for updating prior beliefs in light of new data, by relating the posterior probability to the prior probability and the likelihood of the observed evidence.

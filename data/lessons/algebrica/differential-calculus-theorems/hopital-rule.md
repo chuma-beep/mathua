@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/hopital-rule/), CC BY-NC 4.0
-
 ## Indeterminate forms
 
 L’Hôpital’s rule is a method for evaluating certain [limits](<../limits>) that result in [indeterminate forms](<../indeterminate-forms/>). The theorem establishes a criterion for resolving the indeterminate form of the limit of one or more functions by utilizing their [derivatives](<../derivatives>). By indeterminate forms, we refer to expressions of uncertainty such as: \[\frac{0}{0} \quad \text{and} \quad \frac{\infty}{\infty} \]

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/geometric-distribution/), CC BY-NC 4.0
-
 ## Introduction to the geometric distribution
 
 The **geometric distribution** describes the number of independent trials required to observe the first success in a repeated experiment. The setting involves a sequence of identical [Bernoulli trials](<../bernoulli-distribution/>), each with the same probability of success, so the distribution models a waiting time rather than a fixed number of successes. Unlike distributions based on sampling without replacement, for example the [hypergeometric distribution](<../hypergeometric-distribution/>) where the probability of success changes after each draw, the geometric distribution assumes that the success probability remains constant across all trials.

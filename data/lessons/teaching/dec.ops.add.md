@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Adding decimals means combining like place values, so the decimal points must line up before any digits are added. Zeros may be appended to the end of a number without changing its value, which makes the columns align.
 
 ## 5.2 Decimal Operations

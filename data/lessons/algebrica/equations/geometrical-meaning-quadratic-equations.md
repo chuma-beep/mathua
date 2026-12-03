@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/geometrical-meaning-quadratic-equations/), CC BY-NC 4.0
-
 ## From Equation to Parabola
 
 The graphical representation of the related function \( y = ax^2 + bx + c \), associated with a [quadratic equation](<../quadratic-equations/>) \( ax^2 + bx + c = 0 \), is a [parabola](<../parabola>). Its vertex corresponds to the [maximum or minimum](<..maximum-minimum-and-inflection-points/>) point of the curve, depending on the sign of the coefficient \( a \): the vertex is a minimum if \( a > 0 \) and a maximum if \( a < 0 \). The shape and position of the parabola are determined by the values of the coefficients \( a \), \( b \), and \( c \).

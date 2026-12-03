@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/exponential-function/), CC BY-NC 4.0
-
 ## Introduction
 
 1.The exponential function is a [function](<../functions/>) of the form:

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/power-series/), CC BY-NC 4.0
-
 # Power Series
 
 A **power series** centered at \(x = a\) is an infinite polynomial:

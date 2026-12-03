@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/sequences/), CC BY-NC 4.0
-
 ## What is a sequence
 
 A sequence is an ordered collection of elements, each assigned to a specific position indexed by a [natural number](<../natural-numbers/>). Let us consider the set of real numbers \(\mathbb{R}\). A sequence with values in \(\mathbb{R}\) is a function of the form \(\mathbb{N} \rightarrow \mathbb{R}\), that assigns to each \( n \in \mathbb{N} \) a unique real number \( a(n) \in \mathbb{R} \).

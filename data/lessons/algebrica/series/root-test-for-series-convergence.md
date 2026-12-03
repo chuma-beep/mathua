@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/root-test-for-series-convergence/), CC BY-NC 4.0
-
 ## What is the root test
 
 The root test is a method used to determine whether an infinite [series](<../series>) converges or diverges. It is particularly useful when each term of the series involves an expression raised to the \( n \)-th [power](<../powers>), such as [exponentials](<../exponential-function>) or [roots](<../radicals>). Suppose we have a series with positive terms of the form:

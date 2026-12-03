@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # The Quadratic Formula
 
 In  the section , we solved certain quadratic equations using the square root property. This worked when the equations were in the right format where it was possible to use a square root radical. Now we learn another method to solve quadratic equations in general: the quadratic formula.
@@ -145,8 +143,6 @@ $$
 $$
 
 Only the solution $w\approx5.64$ makes sense as the width of a rectangle. So the rectangle is about 5.64 inches wide.
-
-**Exercise**
 
 **Example**
 

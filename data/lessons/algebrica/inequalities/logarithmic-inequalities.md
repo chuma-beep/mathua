@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/logarithmic-inequalities/), CC BY-NC 4.0
-
 ## Introduction
 
 Logarithmic inequalities are inequalities that involve one or more [logarithmic](<../logarithms>) expressions, in which the unknown \(x\) appears either in the argument of the logarithm or, in some cases, in the base itself. Before tackling logarithmic inequalities, it is essential to have a solid understanding of logarithms, their fundamental properties, and the standard methods used to solve [logarithmic equations](<../logarithmic-inequalities/>), as these tools are crucial for approaching and resolving such inequalities correctly.

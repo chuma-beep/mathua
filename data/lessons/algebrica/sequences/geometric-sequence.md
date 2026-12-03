@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/geometric-sequence/), CC BY-NC 4.0
-
 ## What is a geometric sequence
 
 A [sequence](<../sequences>) \( a_n \) is called a **geometric sequence** (or geometric progression) if it consists of numbers arranged in such a way that the ratio between any term and the one before it is constant. It is characterized by terms of the form:

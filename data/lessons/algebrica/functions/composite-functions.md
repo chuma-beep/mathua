@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/composite-functions/), CC BY-NC 4.0
-
 ## What are composite functions
 
 When we talk about composite functions, we refer to the process of applying one [function](<../functions>) to the result of another. In other words, given two functions \( f(x) \) and \( g(x) \), a composite function is formed by evaluating \( g \) at the output of \( f \). This is denoted by:

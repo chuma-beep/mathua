@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/polar-coordinates/), CC BY-NC 4.0
-
 ## Radial–angular description of a point
 
 The Cartesian coordinate system describes a point in the plane by projecting it onto two perpendicular axes. This representation privileges horizontal and vertical directions. There are situations, however, in which distance from a fixed point and direction relative to a fixed ray are more natural geometric descriptors. This leads to the polar coordinate system. Fix in the plane:

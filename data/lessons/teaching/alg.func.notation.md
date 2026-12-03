@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Function Basics
 
 In this section, we will introduce a topic that will be essential for continued mathematical learning: functions. Functions should be thought of as machines that turn one number into another number, much like a cash register can turn a number of pounds of fruit into a price.
@@ -95,10 +93,6 @@ Let $L$ be the function defined by $L(z)=2z^2-z+3$.
 2)
 3)
 
-**Exercise**
-
-**Exercise**
-
 **Warning**
 
 More Notation Ambiguity
@@ -123,8 +117,6 @@ How is this table helpful? There are things about the function that we can see n
 - It appears to stay roughly steady for several years at a time, with occasional big jumps or drops.
 
 These observations help us understand the function $\operatorname{BudgetDeficit}$ a little better.
-
-**Exercise**
 
 **Example**
 
@@ -185,8 +177,6 @@ Now given a graph of $f$, we interpret coordinates in the same way.
 
 In  Figure  we have a graph of a function $f$. If we wish to find $f(1)$, we recognize that 1 is being used as an input. So we would want to find a point of the form $(1,\phantom{y})$. Seeking out $x$-coordinate 1 in  Figure , we find that the only such point is $(1,2)$. Therefore the output for 1 is 2; in other words $f(1)=2$.
 
-**Exercise**
-
 **Example**
 
 Unemployment Rates
@@ -214,8 +204,6 @@ And our answer to this question is:
 "Unemployment was at $5\%$ in mid-2007 and about 2016."
 
 "$t\approx2007.5$ or $t\approx2016$."
-
-**Exercise**
 
 ## Translating Between Four Descriptions of the Same Function
 
@@ -279,14 +267,6 @@ There are four main ways to communicate how a function turns its inputs into its
 What is usually an acceptable way to type "the square root of $x$" if you have to type it using a regular keyboard?
 
 ##
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
-
-**Exercise**
 
 ## Theorem (the difference quotient)
 

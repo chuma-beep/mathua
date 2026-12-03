@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Division answers a sharing question: how many groups of one number fit inside another, or how much each person gets when a total is split evenly. This section builds that meaning before it introduces the written method, so the symbol is not learned as a trick.
 
 ## 1.5 Divide Whole Numbers

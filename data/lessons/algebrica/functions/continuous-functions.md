@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/continuous-functions/), CC BY-NC 4.0
-
 ## Continuous function at a point
 
 The concept of continuity of a [function](<../functions>) is used to determine whether the function behaves predictably near a point, without jumps, holes, or abrupt changes. Formally, a function \( y = f(x) \) is said to be continuous at a point \( x_0 \) if the following [limit](<../limits>) holds:

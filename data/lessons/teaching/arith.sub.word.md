@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Subtraction in a word problem appears as taking away, comparing two quantities or finding what is missing. Each reading needs the numbers placed in a particular order, so the operation follows the meaning rather than a keyword. This section practises all three readings.
 
 ## 1.3 Subtract Whole Numbers

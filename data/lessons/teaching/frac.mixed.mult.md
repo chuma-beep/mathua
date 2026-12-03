@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 To multiply mixed numbers, first rewrite each factor as an improper fraction, because the rule for products of fractions applies only to single fractions. Multiply numerators and denominators, cancel early and convert back when the context asks for a mixed answer.
 
 ## 4.3 Multiply and Divide Mixed Numbers and Complex Fractions

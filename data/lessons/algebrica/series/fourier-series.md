@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/fourier-series/), CC BY-NC 4.0
-
 ## Definition
 
 A Fourier series represents a periodic function as an infinite sum of [sine](<../sine-function/>) and [cosine functions](<../cosine-function>). More precisely, it shows that periodic behavior can be decomposed into elementary harmonic oscillations. This result expresses a structural property of periodic [functions](<../functions>): oscillatory components form a natural coordinate system for describing repetition.

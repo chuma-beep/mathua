@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/integral-test-for-series-convergence/), CC BY-NC 4.0
-
 ## What is the integral test
 
 Determining the sum of an infinite [series](<../series>) and assessing its convergence or divergence is not always straightforward. Several methods are available to study convergence, one of which involves comparing the series to an [improper integral](<../improper-integrals>). This test applies to [series with positive terms](<../series-with-positive-terms/>) and relies on the principle that the convergence of the series can be determined by comparing it to the behavior of an associated improper integral.

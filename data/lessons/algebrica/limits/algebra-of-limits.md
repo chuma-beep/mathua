@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/algebra-of-limits/), CC BY-NC 4.0
-
 ## Introduction
 
 The definition of a [limit](<../limits/>) offers a framework for describing how a function \(f(x)\) approaches a specific value near a given point \(x_0\). This definition by itself is not enough for practical calculations. In most cases, we deal with limits when [functions](<../functions>) are added, multiplied, composed, or divided.

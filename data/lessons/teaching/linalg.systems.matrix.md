@@ -1,5 +1,3 @@
-> Content sourced from [Linear Algebra](https://hefferon.net/linearalgebra/) by Jim Hefferon, CC BY-SA 2.5
-
 # Solving Linear Systems
 
 

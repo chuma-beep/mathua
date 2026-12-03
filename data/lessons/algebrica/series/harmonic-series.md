@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/harmonic-series/), CC BY-NC 4.0
-
 ## What is a harmonic series
 
 The **harmonic series** is defined as the infinite sum:

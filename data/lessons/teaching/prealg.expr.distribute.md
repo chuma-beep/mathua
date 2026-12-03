@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Algebraic Properties and Simplifying Expressions
 
 If we have two apples and *then* add three more, we have five apples. That result is the same as if we'd started with three apples and *then* added two more. This is a feature of numbers and arithmetic that we will formalize in this section, along with a few other features. Understanding these well will help us solve more equations later.

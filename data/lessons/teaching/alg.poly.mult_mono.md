@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Multiplying Polynomials
 
 Previously in  the section , we learned how to multiply two monomials together (such as $4xy\cdot3x^2$). And in  the section , we learned how to add and subtract polynomials even when there is more than one term (such as $(4x^2-3x)+(5x^2+x-2)$). In this section, we will learn how to *multiply* polynomials with *more than one* term.
@@ -219,8 +217,6 @@ We begin by distributing over $\left(x^2-4x+6 \right)$, then perform a second st
 $$
 \begin{aligned}\left(x+5\right)\highlight{\left( x^2-4x+6 \right)}&= x\highlight{\left( x^2-4x+6 \right)}+5\highlight{\left( x^2-4x+6 \right)} \\ &= x\cdot \highlight{x^2} - x\cdot \highlight{4x} +x\cdot \highlight{6}+5\cdot \highlight{x^2} - 5\cdot \highlight{4x} +5\cdot \highlight{6} \\ &= x^3 -4x^2 +6x +5x^2 -20x +30 \\ &= x^3+x^2-14x+30\end{aligned}
 $$
-
-**Exercise**
 
 ##
 

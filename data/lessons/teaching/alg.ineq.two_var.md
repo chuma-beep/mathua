@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Solving Inequalities Graphically
 
 In this text, we have mostly focused on  solving inequalities algebraically . While we have had some practice solving  inequalities graphically  with technology, we want to solidify those skills. Solving using graphing is special because the graphing utility we use can do much of the heavy lifting and all that is left is to analyze the graph that is shown to us. So let's let our favorite graphing program make some graphs for us and then we can interpret the results.

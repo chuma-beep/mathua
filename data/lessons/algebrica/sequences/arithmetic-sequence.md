@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/arithmetic-sequence/), CC BY-NC 4.0
-
 ## What is an arithmetic sequence
 
 A [sequence](<../sequences>) \( a_n \) is called an **arithmetic sequence** (or arithmetic progression) if it consists of numbers arranged in such a way that the difference between any term and the one before it is constant. It is characterized by terms of the form:

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Division by a fraction asks how many copies of that fraction fit inside the dividend. Inverting the divisor and multiplying answers the question in one step, which is why \(\frac{3}{4} \div \frac{1}{8}\) counts eighths and gives 6.
 
 ## 4.2 Multiply and Divide Fractions

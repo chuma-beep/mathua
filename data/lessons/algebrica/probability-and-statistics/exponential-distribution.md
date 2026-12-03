@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/exponential-distribution/), CC BY-NC 4.0
-
 ## What is the exponential probability distribution
 
 The **exponential distribution** characterizes the time elapsed between random, independent events occurring at a constant average rate. It is often applied to model waiting times, such as the [interval](<../intervals/>) before the next customer arrives or a machine experiences a failure, providing a simple and intuitive way to describe processes governed by randomness and continuity over time. In formal terms, given a random variable \( X \) and a positive real parameter \( \lambda \), the exponential distribution is defined by the following probability density function:

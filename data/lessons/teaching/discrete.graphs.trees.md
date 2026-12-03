@@ -1,5 +1,3 @@
-> Content sourced from [Discrete Mathematics: An Open Introduction, 3rd ed](https://discrete.openmathbooks.org/dmoi3/sec_trees.html) by Oscar Levin, CC BY-SA 4.0
-
 # Trees
 
 ##  Section 4.2 Trees

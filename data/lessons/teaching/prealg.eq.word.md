@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Modeling with Equations and Inequalities
 
 One reason why math is important is that it allows you to model real-life situations and then use that model to ask and answer questions about the real world. In this section, we practice setting up an equation (or inequality) from a contextualized scenario, and this is a form of modeling.
@@ -74,10 +72,6 @@ $$
 
 (We are not concerned with solving this equation at this time.)
 
-**Exercise**
-
-**Exercise**
-
 ## Percent Applications
 
 the section  reviews the fundamentals of working with percentages. Here we look at some scenarios where there is an equation to set up based on percentages. One important consideration is that when doing math with percentages, it's almost always best to rewrite each percentage as a decimal. For example, $18\%$ should be written as 0.18 if you are going to use it to do algebra or arithmetic.
@@ -112,8 +106,6 @@ In Jakobi's situation, his salary rose, so the $\pm$ symbols would be a $+$. We 
 
 Note the variable in Jakobi's situation is an initial value and it appears twice in the equation. This is common with percent application modeling.
 
-**Exercise**
-
 **Example**
 
 The cost of a refrigerator after a $15\%$ discount is $$\$612$$. Write a linear equation modeling this scenario where the original price of the refrigerator (before the discount was applied) is the solution.
@@ -132,8 +124,6 @@ $$
 
 We are happy to write this equation down and do not need to solve it for now.
 
-**Exercise**
-
 ## Inequalities in Modeling
 
 Occasionally an equation is not the most appropriate tool for a model, and an inequality is better. To identify when an inequality is more appropriate, look for words/phrases like "at least", "at most", "minimum", "maximum", "no more than", "no less than", and more.
@@ -151,8 +141,6 @@ $$
 $$
 
 For now it is enough to write down this inequality, and we will solve it later.
-
-**Exercise**
 
 ##
 

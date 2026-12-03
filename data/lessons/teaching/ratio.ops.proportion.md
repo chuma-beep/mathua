@@ -1,6 +1,4 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
-A proportion is an equation between two ratios, and solving it uses cross multiplication or a scale factor. Proportions model situations where quantities grow together at a constant ratio.
+A proportion is an equation between two ratios, and solving it uses cross multiplication or a scale factor. Proportions model situations where quantities grow together at a constant ratio. Think of a recipe scaled up for a crowd: every ingredient grows by the same factor, and the proportion records that factor in one statement.
 
 ## 6.5 Solve Proportions and their Applications
 

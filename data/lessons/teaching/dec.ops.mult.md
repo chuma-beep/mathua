@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Multiplying decimals ignores the points at first: multiply the digits as whole numbers, then place the decimal point so that the answer has as many decimal places as the two factors together. The rule follows from counting powers of ten in the factors.
 
 ## 5.2 Decimal Operations

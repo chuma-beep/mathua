@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Solving One-Step Equations
 
 In  the section  we learned how to check whether or not a give number is a solution to an equation. But the number to check was always given to us. In this section, we begin learning how to find solution(s) ourselves.
@@ -168,8 +166,6 @@ The solution $-4$ is checked, and the solution set is $\{-4\}$.
 
 **Exercise**
 
-**Exercise**
-
 Note that when solving the equation in  the exercise  we found $-3=a$, and did not bother to write it the other way round as $a=-3$. All that really matters is that we ended with a clear statement of the solution set, which was $\{-3\}$.
 
 **Example**
@@ -297,8 +293,6 @@ $$
 $$
 
 The solution $\frac{40}{3}$ is checked, and the solution set is $\left\{\frac{40}{3}\right\}$.
-
-**Exercise**
 
 ##
 

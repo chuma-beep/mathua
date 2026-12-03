@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/cauchy-theorem/), CC BY-NC 4.0
-
 ## Introduction
 
 **Cauchy’s Theorem** establishes a relationship between the changes of two functions over a given interval. Specifically, if \( f(x) \) and \( g(x) \) are [continuous](<../continuous-functions/>) on a closed interval \([a, b]\) and differentiable in its interior, with \( g'(x) \neq 0 \), then there exists at least one point \( c \) in \( (a, b) \) where the ratio of their [derivatives](<../derivatives>) matches the ratio of their overall change across the interval:

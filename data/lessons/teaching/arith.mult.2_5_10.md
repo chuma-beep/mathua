@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Multiplying by ten, five and two follows patterns that can be seen in the digits, which makes these facts the easiest to recall and the most useful for mental arithmetic. This section connects the pattern to the meaning, so it survives when the numbers grow.
 
 ## 1.4 Multiply Whole Numbers

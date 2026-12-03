@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Three-digit addition repeats the same column rule on more places, so the risk moves from understanding to bookkeeping. One dropped carry in the hundreds changes the answer by a hundred. This section practises the longer column until the carry is automatic.
 
 ## 1.2 Add Whole Numbers

@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Geometry of Lines
 
 The equations of horizontal and vertical lines are special and distinguished from the equations other lines. Also, pairs of lines that are parallel or perpendicular to each other have interesting features and properties. This section examines all these geometric features of lines.
@@ -104,10 +102,6 @@ We can see Tree 1's equation is $y=\frac{2}{3}x+2$, and Tree 2's equation is $y=
 
 For any two non-vertical lines, they are parallel if and only if they have the same slope. (And any two vertical lines are parallel to each other.)
 
-**Exercise**
-
-**Exercise**
-
 ## Perpendicular Lines
 
 The slopes of two perpendicular lines have a special relationship too. The figure below walks you through the relationship.
@@ -155,8 +149,6 @@ $$
 Their slopes are not the same, so those two lines are not parallel.
 
 The product of their slopes is $(-4)\cdot\frac{1}{4}=-1$, which means the two lines are perpendicular.
-
-**Exercise**
 
 ##
 

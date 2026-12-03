@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/the-derivative-of-a-composite-function/), CC BY-NC 4.0
-
 ## The chain rule
 
 Let \( g \) be differentiable at \( x \), and let \( f \) be differentiable at \( z = g(x) \). Then the composite function \( y = f(g(x)) \) is differentiable at \( x \), and its [derivative](<../derivative/>) is the product of the derivative of \( f \) evaluated at \( g(x) \) and the derivative of \( g \) at \( x \):

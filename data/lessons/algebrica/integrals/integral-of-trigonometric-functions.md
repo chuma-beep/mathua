@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/integral-of-trigonometric-functions/), CC BY-NC 4.0
-
 ## Introduction
 
 On the individual [function](<../functions/>) pages, such as those for [sine](<../sine-function/>), [cosine](<../cosine-function/>), [tangent](<../tangent-function/>), and [cotangent](<../cotangent-function/>), the corresponding antiderivatives are stated alongside the other defining properties. These integrals are straightforward to compute and worth keeping in mind, since they appear constantly in problem solving. The list below collects the antiderivatives of all the main trigonometric functions, giving an immediate overall view of the essential results. The final six entries record the corresponding [hyperbolic](<../?s=hyperbolic+functions>) integrals, included here for completeness because they arise from the same techniques and are often needed alongside their circular counterparts.

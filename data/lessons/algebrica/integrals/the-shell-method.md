@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/the-shell-method/), CC BY-NC 4.0
-
 ## There is always a way
 
 Andrew Wiles is a British mathematician known for having proved Fermat's last theorem. In very simple terms, the theorem concerns the solutions of the following equation:

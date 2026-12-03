@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Solving Multistep Linear Inequalities
 
 We solved inequalities in  the section  where only one step was needed to isolate the variable. Now we will work with inequalities that need more than one step.
@@ -57,8 +55,6 @@ $$
 $$
 
 So both $-10$ and $-5$ are not solutions as expected, while 0 is a solution. This is evidence that our solution set is correct. The solution set in set-builder notation is $\{z\mid z\gt-5\}$. The solution set in interval notation is $(-5,\infty)$.
-
-**Exercise**
 
 ## Applications
 

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/little-o-notation/), CC BY-NC 4.0
-
 ## What is little-o notation
 
 The symbol \( o(x) \), referred to as little-o of \(x\), belongs to the Landau symbol family, which is used to characterise asymptotic relationships between functions. This notation indicates that one function is negligible compared to another as the input approaches a given limit. Thus, \( o(x) \) formalises [asymptotic](<../asymptotes/>) control by signifying that the growth rate of one function is insignificant relative to the other in the [limit](<../limits/>).

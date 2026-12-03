@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/solving-linear-systems-using-gaussian-elimination/), CC BY-NC 4.0
-
 ## What is Gaussian elimination
 
 The Gauss method, or **Gaussian elimination** , is a technique used to solve [systems](<../systems-of-linear-equations/>) of \( n \) linear equations in \( n \) unknowns. The process involves applying a sequence of operations iteratively to eliminate one variable at a time, transforming the system into a form that is easy to solve. Let us consider the following system of equations:

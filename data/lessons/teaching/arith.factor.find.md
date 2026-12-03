@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Finding the factors of a number means listing every whole number that divides it exactly. A systematic method matters more than speed, because a missed pair is a missed factor and the later use, simplifying or factoring, inherits the error. This section builds the pair-by-pair search.
 
 ## 2.4 Find Multiples and Factors

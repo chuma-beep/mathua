@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Two fractions with the same denominator are counts of the same unit fraction. Adding them adds the counts and keeps the unit, just as three apples plus two apples gives five apples. The denominator names the unit, so it does not change under addition.
 
 ## 4.4 Add and Subtract Fractions with Common Denominators

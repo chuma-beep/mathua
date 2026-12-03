@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/rolles-theorem/), CC BY-NC 4.0
-
 ## Statement
 
 Given a function \(f(x)\) defined on a closed and bounded interval \([a, b]\), such that the following conditions are satisfied:

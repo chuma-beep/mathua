@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/student-t-distribution/), CC BY-NC 4.0
-
 ## Introduction to the student’s \(t\) distribution
 
 In statistical inference, when the goal is to draw conclusions about the mean of a normally distributed population but the [variance](<../variance/>) is unknown and must be estimated from the sample, the [standard normal distribution](<../normal-distribution/>) \(\mathcal{N}(x; 0, 1) \) is no longer the correct reference model. In such situations, the **student’s \(t\) distribution** is used because it incorporates the additional variability introduced by estimating the population variance. The student’s \(t\) [continuous random variable](<../continuous-random-variables/>) is defined as:

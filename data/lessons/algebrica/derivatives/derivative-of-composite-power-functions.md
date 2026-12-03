@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/derivative-of-composite-power-functions/), CC BY-NC 4.0
-
 ## Composite Power Functions and Derivatives
 
 We have previously introduced how to calculate the [derivative](<../derivatives>) of a function at a point using the definition of the [difference quotient](<../difference-quotient>). We also studied how to differentiate simple functions and [composite functions](<the-derivative-of-a-composite-function/>). Now, let’s see how to differentiate power functions of the form:

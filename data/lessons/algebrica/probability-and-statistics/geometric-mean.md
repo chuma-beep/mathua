@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/geometric-mean/), CC BY-NC 4.0
-
 ## What is the geometric mean?
 
 The **geometric mean** belongs to the family of power means. Unlike the simple [arithmetic mean](<arithmetic-mean/>), it is based on the product of the elements rather than their sum, making it especially useful for measuring average rates of growth, returns over time, or quantities that vary multiplicatively. It captures the central tendency of data that evolves through proportional or percentage changes, offering a more accurate representation than the arithmetic mean when dealing with ratios, indices, or compound phenomena.

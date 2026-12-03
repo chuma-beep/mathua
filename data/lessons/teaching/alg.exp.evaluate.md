@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Introduction to Exponent Rules
 
 In this section, we look at some properties of exponents that we can use when simplifying expressions that have multiplication and exponents.
@@ -105,8 +103,6 @@ This demonstrates our second exponent rule, the *Power to a Power Rule*: when a 
 $$
  \left(x^m\right)^n = x^{m \cdot n} 
 $$
-
-**Exercise**
 
 ### Product to a Power Rule
 

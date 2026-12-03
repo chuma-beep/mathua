@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Finding a percentage of a number multiplies the number by the decimal or fraction form of the percentage. The result is a part of the whole, so its size relative to the base is exactly the percentage.
 
 ## 6.2 Solve General Applications of Percent

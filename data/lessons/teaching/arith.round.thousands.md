@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Rounding to the nearest thousand follows the same rule at a larger place, so the hundreds digit decides the direction. The skill is steady at every scale, which is why the same method appears for tens, hundreds and thousands. This section practises it at the largest place in this domain.
 
 ## 1.1 Introduction to Whole Numbers

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/fermat-theorem/), CC BY-NC 4.0
-
 # Fermat's Theorem
 
 ## Introduction

@@ -1,8 +1,6 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Solving One-Step Inequalities
 
-In this section, we learn that solving small inequalities is not all that different from solving small equations.
+In this section, we learn that solving small inequalities is not all that different from solving small equations. Think of an inequality as a balance that stays true for some values of the variable and fails for others, so the answer names a range of values rather than a single point.
 
 ## Solving Linear Inequalities
 
@@ -46,10 +44,6 @@ $$
 
 It worked! The number $-3$ is a solution, and both $-2$ and 0 are *not*. This is what we expected. This is evidence that our solution set is correct, and we can feel more secure that we did not make a human mistake when we were solving. While it takes time and space to make three checks, it's worth it.
 
-**Exercise**
-
-**Exercise**
-
 ## Negation
 
 Something interesting happens when we multiply or divide by a *negative* number on each side of an inequality: the direction reverses! To understand why, consider the number lines below, where the numbers 2 and 4 are each multiplied by $-1$.
@@ -87,8 +81,6 @@ $$
 $$
 
 Everything came out as expected, so our solution is reasonably checked.
-
-**Exercise**
 
 ##
 

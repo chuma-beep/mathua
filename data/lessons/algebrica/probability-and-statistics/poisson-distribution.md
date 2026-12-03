@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/poisson-distribution/), CC BY-NC 4.0
-
 ## Introduction to the Poisson distribution
 
 The **Poisson distribution** is a discrete probability distribution that describes how many times a specific event may occur within a fixed period of time or space. It is applied when events occur randomly, independently of each other, and with a constant average rate over the observed [interval](<../intervals/>). This distribution is particularly useful for modeling rare or random occurrences, such as the number of customer arrivals per hour or the frequency of network failures in a day.

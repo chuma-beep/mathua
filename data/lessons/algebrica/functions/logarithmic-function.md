@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/logarithmic-function/), CC BY-NC 4.0
-
 ## Introduction
 
 The [logarithmic](<../logarithms>) function is the inverse of the [exponential function](<../exponential-function>). Therefore, its [domain](<../determining-the-domain-of-a-function/>) and range are inverted compared to the exponential function. A logarithmic function is defined as a function of the form:

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Long division is the written method for totals too large to divide from memory. It repeats one cycle, divide, multiply, subtract and bring down, until no digit remains. This section makes each step explicit, because the method is easy to memorise wrongly and hard to repair later.
 
 ## 1.5 Divide Whole Numbers

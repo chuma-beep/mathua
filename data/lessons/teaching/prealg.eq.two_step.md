@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Solving Multistep Linear Equations
 
 We solved equations in  the section  where only one step was needed to isolate the variable. Now we will work with equations that need more than one step.
@@ -43,8 +41,6 @@ In solving the two-step equation in  the example , we first isolated the variabl
 **Exercise**
 
 In  the section , there was  the example . In that example, some background information let us set up an equation, but we didn't try to solve it. Now we can try solving it.
-
-**Exercise**
 
 ## Solving Multistep Linear Equations
 
@@ -132,8 +128,6 @@ $$
 
 Therefore the solution to the equation is $-1$ and the solution set is $\{-1\}$.
 
-**Exercise**
-
 ## Revisiting Applications
 
 In  the section , we explored several "word problem" scenarios that led to equations, but we did not try to solve those equations. Let's revisit some of those applications and try to solve them.
@@ -189,8 +183,6 @@ $$
 So last year, Jakobi's salary was about $$\$70{,}471$$.
 
 Here we revisit  the exercise .
-
-**Exercise**
 
 ## Differentiating between Simplifying Expressions, Evaluating Expressions and Solving Equations
 

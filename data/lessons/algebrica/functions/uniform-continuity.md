@@ -1,7 +1,5 @@
 # Uniform continuity
 
-> Content sourced from [Algebrica](https://algebrica.org/uniform-continuity/), CC BY-NC 4.0. The compactness proof and the square-root example are additions.
-
 Pointwise continuity chooses a tolerance for each point. Uniform continuity chooses one tolerance for the whole domain, which is what makes limits, extensions and numerical approximations behave the same everywhere.
 
 ## Uniform continuity and the failure of pointwise continuity

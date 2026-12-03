@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Standard Form
 
 We've seen that a linear relationship can be expressed with an equation in  slope-intercept form  or with an equation in  point-slope form . There is a third form that you can use to write line equations. It's known as "standard form".
@@ -159,8 +157,6 @@ Solution
 What is its slope?
 
 Solution
-
-**Exercise**
 
 ## Transforming between Standard Form and Slope-Intercept Form
 

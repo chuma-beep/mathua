@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Not every division splits evenly, and the remainder is the part left over when whole groups no longer fit. This section makes the remainder explicit, because it is the idea behind modular arithmetic, long division and the check that a division was done correctly.
 
 ## 1.5 Divide Whole Numbers

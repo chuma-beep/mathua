@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/trigonometric-substitution-for-integrals/), CC BY-NC 4.0
-
 ## How trigonometric substitution works
 
 Trigonometric substitution is a method for evaluating [integrals](<../indefinite-integrals/>) that contain [square roots](<../radicals/>) of quadratic expressions. Certain algebraic forms become considerably easier to handle once they are rewritten using the [Pythagorean identities](<../pythagorean-identity/>) of trigonometry. The method consists of a change of variables \(x=\phi(\theta)\) chosen so that the quadratic expression under the radical is transformed into the square of a trigonometric function in the new variable.

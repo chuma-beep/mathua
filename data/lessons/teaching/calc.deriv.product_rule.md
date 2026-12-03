@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Calculus Volume 1](https://openstax.org/books/calculus-volume-1/pages/1-introduction) by Gilbert Strang & Edwin "Jed" Herman, CC BY-NC-SA 4.0
-
 ## 3.3 Differentiation Rules
 
 ### Learning Objectives

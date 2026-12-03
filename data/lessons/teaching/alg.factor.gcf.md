@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Factoring Out the Common Factor
 
 In  Chapter , we learned how to multiply polynomials, such as when you start with $(x+2)(x+3)$ and obtain $x^2+5x+6$. This chapter, starting with this section, is about the *opposite* process---factoring. For example, starting with $x^2+5x+6$ and obtaining $(x+2)(x+3)$. We will start with the simplest kind of factoring: for example starting with $x^2+2x$ and obtaining $x(x+2)$.
@@ -28,8 +26,6 @@ $$
 $$
 
 With 2 and $x$ in common, the greatest common factor is $2x$.
-
-**Exercise**
 
 ## Factoring Out the Greatest Common Factor
 
@@ -80,8 +76,6 @@ Factor the polynomial $3x^3+3x^2-9$.
    .
 
 To check that this is correct, multiplying through $3(x^3+x^2-3)$ should give the original expression $3x^3+3x^2-9$. We check this, and it does.
-
-**Exercise**
 
 ## Visualizing With Rectangles
 

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Every fraction has one position on the number line. The denominator says how many equal steps divide each unit interval, and the numerator says how many steps to take from zero. A proper fraction falls between 0 and 1, a mixed number falls between two consecutive whole numbers, and a negative fraction is the mirror image of its positive counterpart.
 
 ## 4.1 Visualize Fractions

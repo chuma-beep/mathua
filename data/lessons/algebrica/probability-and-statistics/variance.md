@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/variance/), CC BY-NC 4.0
-
 ## Introduction to mean deviations
 
 One of the key principles in statistics is that the [mean](<../introduction-to-the-mean>) alone cannot fully describe a dataset. What truly matters is understanding how the individual observations are spread around the mean, that is, how far each value deviates from the central tendency. For this reason, it is essential to introduce the concept of **mean deviations** , expressed by the following general formula:

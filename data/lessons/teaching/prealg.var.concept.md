@@ -1,8 +1,6 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Variables and Evaluating Expressions
 
-Variables and expressions are the basic building blocks for writing algebra. In this section, we explore how to use them.
+Variables and expressions are the basic building blocks for writing algebra. Think of a variable as a label for a quantity whose value can change, and an expression as a short recipe that combines labels, numbers and operations to produce a value. In this section, we explore how to use them.
 
 ## Introduction to Variables
 

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/quadratic-inequalities/), CC BY-NC 4.0
-
 ## What are quadratic inequalities?
 
 A quadratic inequality or [inequality](<../inequalities/>) of degree two is a second-degree [polynomial](<../polynomials/>) inequality in one variable. The standard form of a quadratic inequality presents the same organization of terms as a [quadratic equation](<../quadratic-equations/>), but instead of the equal sign, it presents the signs \( > \), \( < \), \( \geq \), or \( \leq \).

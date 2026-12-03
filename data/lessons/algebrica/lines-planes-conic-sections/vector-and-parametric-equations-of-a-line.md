@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/vector-and-parametric-equations-of-a-line/), CC BY-NC 4.0
-
 ## From Cartesian to vector form
 
 We’ve seen that the equation of a line can be written in [Cartesian form](<../lines>), such as the explicit equation: \[y = mx + q \]

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/backpropagation/), CC BY-NC 4.0
-
 # Backpropagation
 
 Training a neural network means choosing weights that minimize a loss, and the

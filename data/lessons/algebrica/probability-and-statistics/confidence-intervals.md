@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/confidence-intervals/), CC BY-NC 4.0
-
 ## Point estimation
 
 When we rely on a sample to learn something about an unknown population parameter, say the [mean](<../introduction-to-the-mean/>) \( \mu \), a natural first step is to use a point estimator. In practice, this means choosing a statistic \( \hat{\theta} \) computed from the data and hoping that it captures, in a reasonable way, the value of the parameter we are trying to estimate. A property of a good estimator is unbiasedness: on average, across all possible samples we could have drawn, the estimator should hit the correct target. Formally, this requirement is written as: \[\mu_{\hat{\theta}} = E(\hat{\theta}) = \theta \] meaning that the [sampling distribution](<../sampling-distributions/>) of \( \hat{\theta} \) is centered exactly at the true parameter.

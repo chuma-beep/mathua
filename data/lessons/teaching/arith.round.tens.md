@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Rounding to the nearest ten replaces a number with the multiple of ten closest to it, which makes mental arithmetic and estimation possible. The decision depends on the ones digit. This section practises the rule and the language of rounding.
 
 ## 1.1 Introduction to Whole Numbers

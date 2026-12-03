@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/taylor-series/), CC BY-NC 4.0
-
 ## Introduction
 
 The idea behind a Taylor series is to replace a function with an infinite [polynomial](<../polynomials/>) whose coefficients are entirely determined by the local behaviour of the function at a single point. This perspective reduces the study of a wide class of [functions](<../functions/>) to the algebraic manipulation of [power series](<../power-series/>) and at the same time it provides a constructive way to approximate values that would otherwise be inaccessible by elementary means.

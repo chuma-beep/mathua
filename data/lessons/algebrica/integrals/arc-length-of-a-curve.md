@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/arc-length-of-a-curve/), CC BY-NC 4.0
-
 ## From straight segments to curved arcs
 
 The notion of length is immediate for a straight segment, since two points in the plane determine a single line and the Euclidean distance provides an unambiguous measurement. When the path between two points is not straight but follows the graph of a function, the same intuitive idea of measuring a physical thread laid along the curve must be turned into a precise analytical definition. The construction that achieves this goal is the same that underlies the [definite integral](<../definite-integrals/>): one approximates the curve by simpler objects whose length is already known, and then refines the approximation by a limiting procedure.

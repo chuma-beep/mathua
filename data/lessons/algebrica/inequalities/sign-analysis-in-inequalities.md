@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/sign-analysis-in-inequalities/), CC BY-NC 4.0
-
 ## What is sign analysis
 
 Sign analysis of inequalities is a method for determining the intervals in which a given expression is positive, negative, or zero. This approach is especially valuable for solving [polynomial](<../polynomials>) and [rational inequalities](https://algebrica.org/rational-inequalities/) and for analysing the behaviour of functions within specified[domains](<../determining-the-domain-of-a-function/>).

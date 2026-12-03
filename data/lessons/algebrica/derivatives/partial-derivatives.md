@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/partial-derivatives/), CC BY-NC 4.0
-
 ## Definition
 
 Partial derivatives generalise the concept of the [derivative](<../derivatives>) to functions of several real variables. For a [function](<../functions/>) of a single variable, the derivative quantifies the rate of change of the function value along the sole available direction. In the context of multiple variables, it is necessary to specify the variable with respect to which the rate of change is computed, while holding all other variables constant. Formally:

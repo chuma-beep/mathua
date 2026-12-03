@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A fraction describes parts of a whole only when the whole is divided into equal parts. The denominator records how many equal parts make the whole, and the numerator records how many of those parts the fraction names. A shape cut into unequal pieces cannot be read as a fraction of the whole, even when the number of pieces matches the denominator.
 
 ## 4.1 Visualize Fractions

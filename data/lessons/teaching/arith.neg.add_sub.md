@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 Adding a negative number moves left on the number line and subtracting a negative moves right, which is why the rules feel inverted. Reading the operation as a direction keeps the signs consistent. This section builds addition and subtraction of signed numbers from that picture.
 
 # Arithmetic with Negative Numbers

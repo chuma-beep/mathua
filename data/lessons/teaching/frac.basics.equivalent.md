@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Two fractions are equivalent when they name the same point on the number line, even though their numerators and denominators differ. Multiplying the numerator and the denominator by the same nonzero number cuts every piece into smaller equal pieces without changing how much of the whole is covered. Dividing both by a common factor reverses that cut. Equivalence is what makes a common denominator possible.
 
 ## 4.1 Visualize Fractions

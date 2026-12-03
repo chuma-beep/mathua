@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Subtracting mixed numbers combines two operations and one repair. Subtract the whole parts and the fraction parts separately, and when the upper fraction is too small, borrow one whole and rewrite it as a fraction with the same denominator.
 
 ## 4.6 Add and Subtract Mixed Numbers

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/asymptotes/), CC BY-NC 4.0
-
 ## Horizontal asymptotes
 
 Asymptotes are a fundamental concept in mathematical analysis. They are [lines](<../lines>) that a [function](<../functions>) approaches indefinitely without ever reaching, which helps to characterise the function’s behaviour, particularly near infinity or at points of discontinuity. Asymptotes play a fundamental role in the [analysis of functions](<../analyzing-the-graphs-of-functions/>), as their definition inherently relies on the concept of [limits](<../limits/>).

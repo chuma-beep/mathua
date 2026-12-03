@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 Any nonzero number raised to the power zero equals one, which follows from dividing a power by itself. The rule is not an arbitrary convention, and it keeps the laws of exponents consistent. This section derives it and applies it inside expressions.
 
 # Introduction to Exponent Rules
@@ -107,8 +105,6 @@ This demonstrates our second exponent rule, the *Power to a Power Rule*: when a 
 $$
  \left(x^m\right)^n = x^{m \cdot n} 
 $$
-
-**Exercise**
 
 ### Product to a Power Rule
 

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Rounding replaces a decimal by a nearby value with fewer places, chosen by looking at the first digit that will be dropped. If that digit is five or more the last kept digit increases by one; otherwise it stays, and the result is an approximation with a stated precision.
 
 ## 5.1 Decimals

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/loss-of-roots/), CC BY-NC 4.0
-
 ## Loss of Roots
 
 Loss of roots occurs when an algebraic manipulation eliminates one or more [roots](<../roots-of-a-polynomial/>) of an [equation](<../equations/>), yielding a result that is only a partial solution set. The most frequent cause is dividing both sides of the equation by an expression containing the unknown, an operation that is valid only when that expression is guaranteed to be nonzero. Consider, for example, the equation:

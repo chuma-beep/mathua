@@ -19,7 +19,7 @@
       "generator": "algebra",
       "kps": 513,
       "kps_aligned": 171,
-      "median_words": 668,
+      "median_words": 660,
       "proof_gap": 0,
       "verdicts": {
         "strong": 171
@@ -365,8 +365,8 @@
       "thin": 360
     },
     "intuition": {
-      "adequate": 1536,
-      "missing": 1494
+      "adequate": 1533,
+      "missing": 1497
     },
     "misconceptions": {
       "adequate": 2179,

@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Converting a percentage to a decimal divides by 100, moving the point two places left. This is the form used in calculations, because multiplication by a decimal performs the percentage operation directly.
 
 ## 6.1 Understand Percent

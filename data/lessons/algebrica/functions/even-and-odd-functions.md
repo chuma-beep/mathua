@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/even-and-odd-functions/), CC BY-NC 4.0
-
 ## Behavior of a function
 
 When analyzing the behavior of a [function](<../functions>), it is useful to investigate whether the function exhibits symmetry with respect to the coordinate axes. In this context, functions can be classified as **even** , showing symmetry with respect to the \(y\)-axis, or **odd** , exhibiting symmetry with respect to the origin. In general, a function can be:

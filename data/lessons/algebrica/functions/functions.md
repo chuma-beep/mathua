@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/functions/), CC BY-NC 4.0
-
 ## What is a function
 
 A function is a mathematical rule that connects two non-empty [subsets](<../sets/>) of the [real numbers](<../real-numbers/>), typically denoted as \( A \subseteq \mathbb{R} \) and \( B \subseteq \mathbb{R} \). A function \( f \) from \( A \) to \( B \) assigns exactly one real number in \( B \) to each real number in \( A \). This relationship is written as: \[f \colon A \to B \]

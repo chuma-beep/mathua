@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Decimals write fractions whose denominators are powers of ten, so the digits to the right of the point count tenths, hundredths and thousandths. The place-value pattern that governs whole numbers continues past the point. This section reads, writes and compares decimal numbers.
 
 ## 5.1 Decimals

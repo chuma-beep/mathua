@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A discount subtracts a percentage of the original price, so the sale price is the original multiplied by one minus the rate. The discount is always a fraction of the marked price, not of the sale price.
 
 ## 6.3 Solve Sales Tax, Commission, and Discount Applications

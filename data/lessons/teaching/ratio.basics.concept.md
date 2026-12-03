@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A ratio compares two quantities by division, saying how many times one contains the other. It can be written with a colon, as a fraction or in words, and its meaning depends on keeping the order of the quantities fixed.
 
 ## 5.6 Ratios and Rate

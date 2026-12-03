@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 Multiplication and division with signed numbers follow one rule about pairs of signs, and the rule is a consequence of repeated addition rather than a convention. Getting it right is essential before working with algebraic expressions. This section derives and applies it.
 
 # Arithmetic with Negative Numbers

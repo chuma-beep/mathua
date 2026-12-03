@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/euler-number-limit-sequence/), CC BY-NC 4.0
-
 ## How a sequence reveals $e$
 
 1.Euler's number, denoted by $e$, is one of the most important constants in mathematics. There are several equivalent ways to introduce it: through infinite [series](<../series/>), through the natural [exponential function](<../exponential-functions/>), or through the limit of a [sequence](<../sequences/>). This page focuses on the latter approach.

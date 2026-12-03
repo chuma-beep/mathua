@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Converting a decimal to a percentage multiplies by 100, which moves the decimal point two places right. The number's size grows by a factor of one hundred while its value as a proportion stays the same.
 
 ## 6.1 Understand Percent

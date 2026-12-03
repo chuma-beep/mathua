@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/exponential-equations/), CC BY-NC 4.0
-
 ## Introduction
 
 Exponential equations are [equations](<../equations>) in which the unknown appears in the exponent of a [power](<../powers>). They generally take the form:

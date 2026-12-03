@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Comparing decimals means comparing the size of each number, not the length of its written form. Place value decides the answer: line up the decimal points and read from the largest place to the smallest, adding zeros where a number stops.
 
 ## 5.1 Decimals

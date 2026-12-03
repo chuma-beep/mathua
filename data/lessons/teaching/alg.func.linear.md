@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 # Technical Definition of a Function
 
 In  Section , we discussed a conceptual understanding of functions and  Definition . In this section we'll start with a more technical definition of what is a function, consistent with the ideas from  Section .
@@ -63,8 +61,6 @@ $$
 .
 
 In  Figure , we can see a few whole number function values, like $q(0)=0$ and $q(1)=2$. But the entire curve has infinitely many points on it and we'd never be able to list them all. We just have to imagine the giant collection of ordered pairs. And if it helps to conceptualize it, we know that the ordered pairs $(0,0)$ and $(1,2)$ are included.
-
-**Exercise**
 
 ## Identifying What is *Not* a Function
 
@@ -153,8 +149,6 @@ Do each of these equations make $y$ a function of $x$?
    1. Imagine that you have a specific value for $x$ and you substitute it in to $x^2+y^2=9$. Will you be able to use algebra to solve for $y$? For example, if you substitute in $x=1$, then you have $1+y^2=9$, which simplifies to $y^2=8$. Can you really determine what $y$ is? No, because it could be $\sqrt{8}$ or it could be $-\sqrt{8}$. So this equation does not provide you with a way to turn $x$-values into $y$-values.
    2. Can you just isolate $y$ in terms of $x$? You might get started and use algebra to convert $x^2+y^2=9$ into $y^2=9-x^2$. But what now? The best you can do is acknowledge that $y$ is either the positive or the negative square root of $9 - x^2$. You might write $y=\pm\sqrt{9-x^2}$. But now for almost any valid $x$-value, there are *two* associated $y$-values.
    3. You recognize that the graph of this equation would be a circle with radius 3, and so it would not pass the   .
-
-**Exercise**
 
 ##
 

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/cramers-rule/), CC BY-NC 4.0
-
 ## What is Cramer’s rule?
 
 Cramer’s Rule provides a method for solving [systems](<../systems-of-linear-equations>) of \( n \) [linear equations](<../linear-equations>) in \( n \) unknowns, by using the determinant of the system’s coefficient [matrix](<../matrices>). This rule applies only when the coefficient matrix is square and its determinant is non-zero, ensuring that the system has a unique solution.

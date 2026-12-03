@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 A fraction is simplified when no factor above one divides both the numerator and the denominator. Dividing both by their greatest common factor reaches that form in one step, and the value never changes because the factor removed is one.
 
 ## 4.1 Visualize Fractions

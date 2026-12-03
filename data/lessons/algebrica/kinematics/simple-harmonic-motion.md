@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/simple-harmonic-motion/), CC BY-NC 4.0
-
 ## What is simple harmonic motion
 
 A simple harmonic motion is a straight-line motion obtained by projecting the uniform circular motion of a body onto a fixed diameter of the circle. In this case, a material point repeatedly moves along the diameter, oscillating back and forth, and returning to the same position at regular [intervals](<../intervals/>) of time equal to the period of the motion.

@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/weierstrass-theorem/), CC BY-NC 4.0
-
 ## Statement
 
 Let \( f : [a,b] \to \mathbb{R} \) be a continuous [function](<../functions/>) on a closed and bounded interval \( [a,b] \). Then there exist points \( x_{\min}, x_{\max} \in [a,b] \) such that:

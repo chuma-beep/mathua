@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/difference-quotient/), CC BY-NC 4.0
-
 ## What is the difference quotient
 
 Consider a function \(y = f(x)\) defined on the interval \([a, b]\), and two real numbers \(c\) and \(c + h\) with \(h \neq 0\), both lying within the interval \([a, b]\). The difference quotient of \(f\) at the point \(c\) is defined as the ratio:

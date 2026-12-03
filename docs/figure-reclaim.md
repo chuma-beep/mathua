@@ -8,8 +8,8 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-29 paragraphs across 15 lessons read as a caption whose image was dropped: 0 `certain`, 29 `strong`
-and 0 `likely`. Every one sits
+31 paragraphs across 15 lessons read as a caption whose image was dropped: 0 `certain`, 30 `strong`
+and 1 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it
 drops the image, so that it needed no judgement, held 49 rows again, every one of them restored by
@@ -1473,7 +1473,7 @@ origin, the restaurant at `(2,3)` and the pet shop at `(-2,-4)`. The savings gra
 `500 + 150m` with the target at 1700 for the two word-problem lessons, the two twelve-square
 rectangles show `3 · 4 = 4 · 3`, and the standard-form line gains its slope triangles. The
 false-positive `*Solution*` in the points-and-lines lesson becomes bold text. The likely tier
-empties, 8 to 0, and the orphan total falls from 38 to 30; the 29 strong rows are all the
+empties, 8 to 0, and the orphan total falls from 38 to 30; the 30 strong rows are all the
 same `Solution` false positive.
 
 **The rainbow photograph, 2026-12-02.** The last `certain` row, §6.1's Figure 1, landed in

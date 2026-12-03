@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/velocity/), CC BY-NC 4.0
-
 ## Introduction
 
 Kinematics is the study of the motion of objects, describing their position, velocity, and [acceleration](<../acceleration>) over time. Before diving into a detailed explanation of these phenomena, it is essential to introduce some key concepts.

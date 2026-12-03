@@ -1,5 +1,3 @@
-> Content sourced from [OpenStax Prealgebra](https://openstax.org/books/prealgebra/pages/1-introduction) by Marecek & Anthony-Smith, CC BY-NC-SA 4.0
-
 Division is the inverse of multiplication, which is why a division fact and a multiplication fact can check each other. Understanding that link turns division from a separate set of rules into the same table read backwards, and it is what makes later work with fractions and algebra possible.
 
 ## 1.5 Divide Whole Numbers

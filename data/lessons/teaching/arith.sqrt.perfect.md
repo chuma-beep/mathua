@@ -1,5 +1,3 @@
-> Content sourced from [ORCCA](https://pcc.edu/orcca) (Open Resources for Community College Algebra), CC BY 4.0
-
 A perfect square is a whole number produced by multiplying a whole number by itself, and its square root is that number. Recognising them makes estimation and simplification quick. This section builds the list of perfect squares and connects it to the area of a square.
 
 # Absolute Value and Square Root

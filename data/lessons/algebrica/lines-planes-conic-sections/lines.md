@@ -1,5 +1,3 @@
-> Content sourced from [Algebrica](https://algebrica.org/lines/), CC BY-NC 4.0
-
 ## What are lines
 
 A line is a fundamental geometric object made up of infinitely many points aligned in a perfectly straight path. It has no thickness, no endpoints, and it extends endlessly in both directions. A line is completely determined by any two of its points, and represents the most basic, unchanging connection in space.
