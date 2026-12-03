@@ -159,6 +159,11 @@ func (c *Client) CreateCheckout(ctx context.Context, studentID, plan string) (Ch
 	if priceID == "" {
 		return Checkout{}, errors.New("paddle: unknown plan")
 	}
+	// One id for two plans would sell the annual price for a monthly click, or
+	// the reverse. It is a configuration mistake, so refuse rather than guess.
+	if c.monthlyPrice == c.annualPrice {
+		return Checkout{}, errors.New("paddle: monthly and annual prices are the same id")
+	}
 	body, err := json.Marshal(checkoutRequest{
 		Items:      []checkoutItem{{PriceID: priceID, Quantity: 1}},
 		CustomData: map[string]string{"student_id": studentID},

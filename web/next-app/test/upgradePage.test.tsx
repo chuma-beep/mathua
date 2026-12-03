@@ -6,6 +6,7 @@ const api = vi.hoisted(() => ({
   getEntitlements: vi.fn(),
   getBillingStatus: vi.fn(),
   requestCheckout: vi.fn(),
+  getConfig: vi.fn(),
 }))
 
 vi.mock('../lib/api', async (importOriginal) => {
@@ -34,6 +35,17 @@ vi.mock('next/link', () => ({
 
 beforeEach(() => {
   vi.clearAllMocks()
+  api.getConfig.mockResolvedValue({
+    plus_pricing: {
+      currency: 'USD',
+      monthly_minor: 1000,
+      annual_minor: 8400,
+      annual_monthly_equivalent_minor: 700,
+      savings_percent: 30,
+      annual_billed_upfront: true,
+      trial_days: 0,
+    },
+  })
   api.getBillingStatus.mockResolvedValue({
     configured: false,
     checkout_available: false,
@@ -47,7 +59,7 @@ beforeEach(() => {
 })
 
 describe('Mathua Plus upgrade page', () => {
-  it('shows the free and Plus boundary without a fake final price', async () => {
+  it('shows the free and Plus boundary with the published price', async () => {
     api.getEntitlements.mockResolvedValue({
       plan: 'free',
       status: 'active',
@@ -59,8 +71,9 @@ describe('Mathua Plus upgrade page', () => {
     expect(await screen.findByText('The learning loop')).toBeTruthy()
     expect(screen.getByText('Reasoning Lab')).toBeTruthy()
     expect(screen.getByText('Register interest')).toBeTruthy()
+    expect(screen.getByText('$10')).toBeTruthy()
     expect(screen.queryByText('$6')).toBeNull()
-    expect(screen.getByText(/no payment can be taken/i)).toBeTruthy()
+    expect(screen.getByText(/No free trial/i)).toBeTruthy()
   })
 
   it('shows contributor access without a subscription', async () => {

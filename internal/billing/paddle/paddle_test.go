@@ -73,6 +73,54 @@ func TestCreateCheckoutUsesServerPriceNotClientPrice(t *testing.T) {
 	}
 }
 
+// The annual plan is its own price id and carries no trial field. A trial added
+// to the price in the dashboard must not be reproducible from this client.
+func TestCreateCheckoutAnnualUsesItsOwnPriceAndNoTrial(t *testing.T) {
+	var got map[string]any
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewDecoder(r.Body).Decode(&got)
+		_, _ = w.Write([]byte(`{"data":{"id":"txn_02","checkout":{"url":"https://sandbox-checkout.paddle.com/txn_02"}}}`))
+	}))
+	defer ts.Close()
+	c := New(Config{
+		APIKey: "pdl_sdbx_test", WebhookSecret: "secret", Environment: "sandbox",
+		MonthlyPrice: "pri_monthly", AnnualPrice: "pri_annual", BaseURL: ts.URL,
+	})
+	if _, err := c.CreateCheckout(t.Context(), "stu_1", "annual"); err != nil {
+		t.Fatal(err)
+	}
+	items, _ := got["items"].([]any)
+	if len(items) != 1 || items[0].(map[string]any)["price_id"] != "pri_annual" {
+		t.Fatalf("items = %+v", items)
+	}
+	if _, present := got["trial_period"]; present {
+		t.Fatalf("checkout body carried a trial period: %+v", got)
+	}
+	for _, item := range items {
+		entry := item.(map[string]any)
+		for key := range entry {
+			if key != "price_id" && key != "quantity" {
+				t.Errorf("unexpected checkout item field %q", key)
+			}
+		}
+	}
+	if _, present := got["amount"]; present {
+		t.Fatalf("checkout body carried a client amount: %+v", got)
+	}
+}
+
+// One id for both plans would charge the wrong amount. It is a configuration
+// error, so checkout refuses rather than selling the annual price for a month.
+func TestCreateCheckoutRefusesTheSamePriceForBothPlans(t *testing.T) {
+	c := New(Config{
+		APIKey: "pdl_sdbx_test", WebhookSecret: "secret", Environment: "sandbox",
+		MonthlyPrice: "pri_same", AnnualPrice: "pri_same",
+	})
+	if _, err := c.CreateCheckout(t.Context(), "stu_1", "monthly"); err == nil {
+		t.Fatal("checkout accepted one price id for both plans")
+	}
+}
+
 // Cancelling must not depend on checkout being open. A learner told to cancel
 // before deleting the account needs the call to work when prices, checkout
 // flag or webhook secret are absent, so the client requires only an API key.

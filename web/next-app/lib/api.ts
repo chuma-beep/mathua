@@ -638,6 +638,25 @@ export interface ConfigRes {
 	 * sit until somebody started one.
 	 */
 	jobs_enabled?: boolean
+	/**
+	 * The one price list Mathua sells, in minor units. The server owns these
+	 * numbers so the pricing page, the checkout and the tests cannot drift.
+	 */
+	plus_pricing?: PlusPricing
+}
+
+/**
+ * PlusPricing mirrors billing.PlusPricing in Go. Amounts are minor units of
+ * `currency`; the page divides by 100 only for display.
+ */
+export interface PlusPricing {
+	currency: string
+	monthly_minor: number
+	annual_minor: number
+	annual_monthly_equivalent_minor: number
+	savings_percent: number
+	annual_billed_upfront: boolean
+	trial_days: number
 }
 
 export async function getConfig(): Promise<ConfigRes | null> {

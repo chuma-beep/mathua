@@ -8,11 +8,13 @@ import SectionHeader from '../../components/SectionHeader'
 import { useAuthState } from '../../hooks/useAuthState'
 import {
   getBillingStatus,
+  getConfig,
   getEntitlements,
   getErrorMessage,
   requestCheckout,
   type BillingStatus,
   type Entitlement,
+  type PlusPricing,
 } from '../../lib/api'
 
 function dateLabel(value?: string) {
@@ -20,6 +22,18 @@ function dateLabel(value?: string) {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return ''
   return date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+// Money arrives in minor units so no rounding happens on the wire. A whole
+// amount is shown without cents: "$10", not "$10.00".
+function money(minor: number, currency: string) {
+  const whole = minor % 100 === 0
+  return new Intl.NumberFormat(undefined, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
+  }).format(minor / 100)
 }
 
 const FREE_FEATURES = [
@@ -55,6 +69,24 @@ export default function UpgradePage() {
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   const [plan, setPlan] = useState<'monthly' | 'annual'>('monthly')
+  const [pricing, setPricing] = useState<PlusPricing | null>(null)
+
+  useEffect(() => {
+    let live = true
+    // The price list is public and comes from the server, because the page and
+    // the checkout must show the same numbers. It is fetched for guests too:
+    // a visitor decides whether Plus is worth an account before signing in.
+    getConfig()
+      .then((cfg) => {
+        if (live) setPricing(cfg?.plus_pricing ?? null)
+      })
+      .catch(() => {
+        if (live) setPricing(null)
+      })
+    return () => {
+      live = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!loggedIn) {
@@ -105,8 +137,7 @@ export default function UpgradePage() {
         <SectionHeader label="Mathua Plus" title="More than the next question" />
         <p className="max-w-3xl font-mono text-[12px] leading-6 text-mathua-secondary">
           Mathua&apos;s learning loop stays free. Plus adds reasoning assessment, an evidence-based
-          readiness view and the Course Mapper workflow. Billing is not open in this build; no
-          price is final and no payment can be taken.
+          readiness view and the Course Mapper workflow. One price in US dollars for every learner.
         </p>
 
         {error ? (
@@ -193,15 +224,11 @@ export default function UpgradePage() {
             </div>
             {!hasPlus ? (
               <div className="mt-5 border-t border-mathua-border pt-4">
-                <p className="font-mono text-[11px] text-mathua-secondary">
-                  Proposed pricing: USD 6 per month or USD 48 per year, with a 7-day trial if the
-                  provider configuration allows it. These amounts are proposals, not a final offer.
-                </p>
-                {billing?.checkout_available ? (
+                {pricing ? (
                   <>
-                    <fieldset className="mt-3">
+                    <fieldset>
                       <legend className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Billing period</legend>
-                      <div className="mt-2 flex gap-2">
+                      <div className="mt-2 flex flex-wrap gap-2">
                         {(['monthly', 'annual'] as const).map((value) => (
                           <button
                             key={value}
@@ -210,47 +237,92 @@ export default function UpgradePage() {
                             onClick={() => setPlan(value)}
                             className={`min-h-[44px] border px-3 font-mono text-xs ${plan === value ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-secondary'}`}
                           >
-                            {value === 'monthly' ? 'Monthly' : 'Annual'}
+                            {value === 'monthly'
+                              ? `Monthly \u00b7 ${money(pricing.monthly_minor, pricing.currency)}`
+                              : `Annual \u00b7 ${money(pricing.annual_minor, pricing.currency)}`}
                           </button>
                         ))}
                       </div>
                     </fieldset>
-                    <button
-                      type="button"
-                      onClick={checkout}
-                      disabled={busy || !loggedIn}
-                      className="mt-3 min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
-                    >
-                      {busy ? 'Opening checkout' : 'Continue to Paddle sandbox'}
-                    </button>
-                    <p className="mt-2 font-mono text-[10px] text-mathua-muted">
-                      Sandbox only. A test card is used and no real money moves.
+
+                    <div className="mt-4" aria-live="polite">
+                      {plan === 'monthly' ? (
+                        <>
+                          <p className="font-sans text-2xl text-mathua-primary">
+                            {money(pricing.monthly_minor, pricing.currency)}
+                            <span className="ml-1 font-mono text-xs text-mathua-secondary">per month</span>
+                          </p>
+                          <p className="mt-1 text-sm text-mathua-secondary">Billed every month. Cancel any time.</p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="font-sans text-2xl text-mathua-primary">
+                            {money(pricing.annual_minor, pricing.currency)}
+                            <span className="ml-1 font-mono text-xs text-mathua-secondary">per year</span>
+                          </p>
+                          <p className="mt-1 text-sm text-mathua-secondary">
+                            {money(pricing.annual_monthly_equivalent_minor, pricing.currency)} a month
+                            equivalent, billed {money(pricing.annual_minor, pricing.currency)} once a year.
+                          </p>
+                          <p className="mt-1 font-mono text-[11px] text-mathua-blue">
+                            Save {pricing.savings_percent}% against twelve monthly payments.
+                          </p>
+                        </>
+                      )}
+                    </div>
+
+                    <p className="mt-3 font-mono text-[10px] leading-5 text-mathua-muted">
+                      Prices are in {pricing.currency}. Paddle may show your local currency at checkout.
+                      The amount shown there is the amount charged.
                     </p>
+                    <p className="mt-1 font-mono text-[10px] leading-5 text-mathua-muted">
+                      No free trial. Plus starts after the first verified payment.
+                    </p>
+
+                    {billing?.checkout_available ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={checkout}
+                          disabled={busy || !loggedIn}
+                          className="mt-3 min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
+                        >
+                          {busy ? 'Opening checkout' : `Continue with ${plan}`}
+                        </button>
+                        <p className="mt-2 font-mono text-[10px] text-mathua-muted">
+                          You finish on Paddle&apos;s checkout page. Card details never reach Mathua.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="mt-2 font-mono text-[11px] text-mathua-secondary">
+                          Billing is not open yet. The button records interest and cannot create a
+                          checkout or charge a card.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={checkout}
+                          disabled={busy || !loggedIn}
+                          className="mt-3 min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
+                        >
+                          {busy ? 'Recording' : 'Register interest'}
+                        </button>
+                      </>
+                    )}
+                    {!loggedIn ? (
+                      <p className="mt-2 font-mono text-[10px] text-mathua-muted">
+                        <Link href="/login" className="underline underline-offset-4">Sign in</Link> to continue.
+                      </p>
+                    ) : null}
+                    {notice ? (
+                      <p role="status" className="mt-2 font-mono text-[11px] text-mathua-secondary">{notice}</p>
+                    ) : null}
                   </>
                 ) : (
-                  <>
-                    <p className="mt-2 font-mono text-[11px] text-mathua-secondary">
-                      Billing is not open. The button records interest and cannot create a checkout
-                      or charge a card.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={checkout}
-                      disabled={busy || !loggedIn}
-                      className="mt-3 min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
-                    >
-                      {busy ? 'Recording' : 'Register interest'}
-                    </button>
-                  </>
-                )}
-                {!loggedIn ? (
-                  <p className="mt-2 font-mono text-[10px] text-mathua-muted">
-                    <Link href="/login" className="underline underline-offset-4">Sign in</Link> to continue.
+                  <p className="font-mono text-[11px] text-mathua-secondary">
+                    Prices are unavailable right now. Reload the page to try again.
                   </p>
-                ) : null}
-                {notice ? (
-                  <p role="status" className="mt-2 font-mono text-[11px] text-mathua-secondary">{notice}</p>
-                ) : null}
+                )}
               </div>
             ) : null}
           </section>
@@ -259,9 +331,9 @@ export default function UpgradePage() {
         <section className="mt-10 border border-mathua-border p-5">
           <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-mathua-muted">Cancellation and refunds</h2>
           <p className="mt-2 text-sm text-mathua-secondary">
-            Cancel from the provider management link. Access continues to the paid-through date.
-            A failed renewal has a three-day grace period. A first charge can be refunded within
-            14 days if Plus was not substantially used. The full proposal is on the{' '}
+            Cancel in Settings at any time. Access continues to the paid-through date. A failed
+            renewal has a three-day grace period. A first charge can be refunded within 14 days if
+            Plus was not substantially used. The full policy is on the{' '}
             <Link href="/refund-policy" className="text-mathua-blue underline underline-offset-4">refund page</Link>{' '}
             and the{' '}
             <Link href="/terms" className="text-mathua-blue underline underline-offset-4">terms page</Link>.
@@ -283,9 +355,9 @@ export default function UpgradePage() {
         </section>
 
         <p className="mt-8 font-mono text-[10px] leading-5 text-mathua-muted">
-          No invented urgency and no false scarcity. The free learning loop is not time-limited and
-          does not depend on a payment method. Prices shown anywhere else are proposals, not an
-          offer.
+          Prices are listed in US dollars. Checkout is created by the server from the two configured
+          plans, so a browser cannot choose or change an amount. The free learning loop is not
+          time-limited and does not depend on a payment method.
         </p>
       </main>
       <Footer />

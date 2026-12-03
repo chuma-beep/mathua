@@ -26,6 +26,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/approvals"
 	"github.com/chuma-beep/mathua/internal/audit"
 	"github.com/chuma-beep/mathua/internal/auth"
+	"github.com/chuma-beep/mathua/internal/billing"
 	"github.com/chuma-beep/mathua/internal/billing/paddle"
 	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/diagnostic"
@@ -1030,6 +1031,9 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	cfg["approvals_enabled"] = s.approvals != nil
 	cfg["course_import_enabled"] = s.documents != nil && s.extractions != nil && s.courseMapperStore() != nil
 	cfg["jobs_enabled"] = s.jobsEnabled && s.jobQueue != nil
+	// The price list is public because the pricing page is public. Keeping it
+	// here means the page, the checkout and the tests read one set of numbers.
+	cfg["plus_pricing"] = billing.PlusPriceList()
 	if v := os.Getenv("GOOGLE_CLIENT_ID"); v != "" {
 		cfg["google_client_id"] = v
 	} else if v := os.Getenv("GOOGLE_OAUTH_CLIENT_ID"); v != "" {
