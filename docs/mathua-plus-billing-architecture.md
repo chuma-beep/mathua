@@ -34,7 +34,7 @@ Implemented in `internal/billing/billing.go` and tested in
 
 | Event | Result |
 |---|---|
-| `trial.started` | trialing, access until trial end |
+| `trial.started` | trialing, no access: no trial is sold |
 | `trial.converted` | active, access until current period end |
 | `subscription.activated` | active |
 | `subscription.renewed` | active, new period end |

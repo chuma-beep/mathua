@@ -39,15 +39,15 @@ export default function TermsPage() {
 
         <h2 className={h2}>Mathua Plus and billing</h2>
         <p className={p}>
-          Billing is not open in this build. When it opens, Paddle will act as the merchant of
-          record and will handle payment, tax and invoices. The price, billing period, trial and
-          cancellation terms shown at checkout will govern that purchase. Do not rely on a price
-          shown in a proposal or a draft.
+          Mathua Plus costs USD 10 per month, or USD 84 per year billed once a year. There is no free
+          trial. Paddle acts as the merchant of record and handles payment, tax and invoices. The
+          price and billing period shown at checkout govern that purchase.
         </p>
         <p className={p}>
-          A canceled subscription keeps access until the paid-through date. A failed payment has a
-          short grace period. A refund or chargeback may end access immediately. Approved
-          contributors receive Plus without a subscription and without a charge.
+          Cancel in Settings at any time. A canceled subscription keeps access until the paid-through
+          date. A failed payment has a short grace period. A refund or chargeback may end access
+          immediately. Approved contributors receive Plus without a subscription and without a
+          charge.
         </p>
 
         <h2 className={h2}>Uploaded documents</h2>

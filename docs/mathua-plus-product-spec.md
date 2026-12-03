@@ -107,7 +107,7 @@ or delete them.
 | Guest | allowed where currently supported | denied |
 | Free account | allowed | denied |
 | Active Plus | allowed | allowed until paid-through date |
-| Trial | allowed | allowed until trial end |
+| Trial | allowed | denied, because no trial is sold |
 | Canceled | allowed | allowed until paid-through date |
 | Expired | allowed | denied |
 | Payment failure | allowed | allowed only inside the explicit grace window |

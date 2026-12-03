@@ -161,9 +161,12 @@ func Apply(prev *Subscription, event Event, now time.Time) (Decision, error) {
 		if sub.TrialEndsAt.IsZero() {
 			return Decision{}, errors.New("billing: trial.started needs trial_ends_at")
 		}
+		// Mathua sells no trial. A provider that reports one is recorded, but it
+		// grants nothing: ValidUntil stays zero, so the entitlement resolver
+		// answers Free. Access begins only when a payment produces a period end.
 		sub.Status = "trialing"
 		state.Status = "trialing"
-		state.ValidUntil = sub.TrialEndsAt
+		state.ValidUntil = time.Time{}
 	case EventTrialConverted, EventSubscriptionActive, EventSubscriptionRenewed, EventSubscriptionReact, EventInvoicePaid:
 		if sub.CurrentPeriodEnd.IsZero() {
 			return Decision{}, fmt.Errorf("billing: %s needs current_period_end", event.Type)

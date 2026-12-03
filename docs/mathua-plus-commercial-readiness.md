@@ -26,7 +26,7 @@ recorded.
 - Course Mapper document and map deletion, owner scoping and account deletion.
 - Upgrade page that states billing is closed and shows no fake checkout.
 - Product events for overview, upgrade intent, capability access and denial,
-  trial, renewal, cancellation, failure, refund and chargeback.
+  renewal, cancellation, failure, refund and chargeback.
 
 ## Pricing proposal
 
@@ -35,9 +35,9 @@ live prices and no page presents them as final.
 
 | Option | Proposal | Rationale |
 |---|---|---|
-| Monthly | USD 6 | Low enough for a student, high enough to cover payment fees and support at small volume |
-| Annual | USD 48 | Four months free against monthly, improves cash flow and reduces churn |
-| Trial | 7 days | Enough to run one Course Mapper upload and one Reasoning Lab session |
+| Monthly | USD 10 | One price worldwide, high enough to cover payment fees at student volume |
+| Annual | USD 84 | 30% below twelve monthly payments, collected upfront |
+| Trial | none | Plus starts only after a verified payment |
 | Grace | 3 days | Covers a failed card retry without giving away a month |
 | Cancellation | End of paid period | Matches the implemented resolver |
 | Refund | Case by case inside 14 days, unused | Needs a written policy and provider support |
@@ -46,8 +46,8 @@ Known costs:
 
 - Paddle's public pay-as-you-go price is 5% + USD 0.50 per checkout
   transaction (verified on https://www.paddle.com/pricing on 2026-11-28).
-  At the proposed prices that is USD 0.80 on a USD 6 monthly charge and USD 2.90
-  on a USD 48 annual charge, before any currency conversion or payout cost.
+  At these prices that is USD 1.00 on a USD 10 monthly charge and USD 4.70
+  on a USD 84 annual charge, before any currency conversion or payout cost.
 - The fee includes tax handling, fraud protection, chargeback handling and
   buyer support, so it is not directly comparable to a bare card processor.
 - Currency conversion and payout fees, if any, are account-specific.
@@ -75,8 +75,8 @@ Nigerian and international reality:
   provider that supports it and a policy for currency and refunds.
 
 Do not invent willingness-to-pay data. The price should be tested with real
-learners after the product is available for trial, not asserted from a survey
-that does not exist.
+learners after the product is available, not asserted from a survey that does
+not exist.
 
 ## Provider comparison
 
@@ -88,7 +88,7 @@ Mathua. Eligibility and terms must be confirmed directly with each provider.
 | Merchant of record | Handles tax and international compliance | Candidate | Candidate | No, generally a processor | No, generally a processor | No |
 | Nigerian business | Can Mathua contract and receive payouts | Must confirm | Must confirm | Strong local fit | Strong local fit | Not directly available |
 | International cards | Learners outside Nigeria | Candidate | Candidate | Limited | Limited | Strong where available |
-| Subscriptions | Recurring billing and trials | Yes | Yes | Yes | Yes | Yes |
+| Subscriptions | Recurring billing | Yes | Yes | Yes | Yes | Yes |
 | Tax handling | VAT, sales tax, invoices | Provider-dependent | Provider-dependent | Local | Local | Add-on |
 | Payout currency | USD or NGN | Must confirm | Must confirm | NGN | Multi | Multi |
 | Refunds and chargebacks | Operational burden | Provider workflow | Provider workflow | Provider workflow | Provider workflow | Provider workflow |
@@ -107,7 +107,7 @@ only implemented adapter and is not a production provider.
 
 1. External legal review of the NC curriculum and paid feature boundary.
 2. Provider merchant approval and a signed merchant agreement.
-3. Product-owner approval of price, trial, refund and regional policy.
+3. Product-owner approval of price, refund and regional policy.
 4. Written refund, chargeback and grace-period policy.
 5. Tax and invoice handling for the chosen provider.
 6. A support process for billing disputes and account deletion.

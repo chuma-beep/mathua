@@ -24,8 +24,8 @@ chargeback handling and buyer support are included. Custom pricing exists for
 high-volume or low-value transactions. Currency conversion and payout fees are
 account-specific and must be confirmed in the merchant agreement.
 
-At the proposed USD 6 monthly price the fee is USD 0.80, leaving USD 5.20 before
-other costs. At USD 48 annual the fee is USD 2.90, leaving USD 45.10.
+At the USD 10 monthly price the fee is USD 1.00, leaving USD 9.00 before
+other costs. At USD 84 annual the fee is USD 4.70, leaving USD 79.30.
 
 Source: https://www.paddle.com/pricing
 
@@ -104,7 +104,7 @@ verified webhook writes the entitlement.
 
 Paddle sends `Paddle-Signature: ts=...;h1=...`. The adapter computes
 HMAC-SHA256 over `timestamp + ":" + raw body`, accepts multiple `h1` values and
-rejects a timestamp outside five seconds. The body is read once and never
+rejects a timestamp outside 60 seconds. The body is read once and never
 re-serialized.
 
 Event mapping:
@@ -120,6 +120,9 @@ Event mapping:
 | `subscription.updated` (past_due) | payment failed |
 | `subscription.canceled` | cancellation, paid-through retained |
 | `subscription.past_due` | payment failed, 72-hour grace |
+
+A trial event is recorded and grants no access. Mathua sells no trial, so the
+`trialing` rows exist only so an unexpected provider state cannot become Plus.
 | `subscription.paused` | expired |
 | `subscription.resumed` | reactivated |
 | `transaction.completed` / `transaction.paid` | invoice paid |

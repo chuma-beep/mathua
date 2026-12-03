@@ -29,7 +29,7 @@ func TestApplyRequiresIdentity(t *testing.T) {
 	}
 }
 
-func TestApplyTrialThenConversion(t *testing.T) {
+func TestApplyTrialGrantsNoAccessThenConversionActivates(t *testing.T) {
 	now := time.Date(2026, 11, 28, 10, 0, 0, 0, time.UTC)
 	event := baseEvent(EventTrialStarted, now)
 	event.TrialEndsAt = now.Add(7 * 24 * time.Hour)
@@ -40,8 +40,10 @@ func TestApplyTrialThenConversion(t *testing.T) {
 	if decision.Subscription.Status != "trialing" || decision.State.Status != "trialing" {
 		t.Fatalf("unexpected trial state: %+v", decision)
 	}
-	if !decision.State.ValidUntil.Equal(event.TrialEndsAt) {
-		t.Fatalf("trial valid until %s, want %s", decision.State.ValidUntil, event.TrialEndsAt)
+	// Mathua sells no trial. The event is recorded, but nothing is granted
+	// until a payment produces a paid-through date.
+	if !decision.State.ValidUntil.IsZero() {
+		t.Fatalf("trial granted access until %s", decision.State.ValidUntil)
 	}
 
 	convert := baseEvent(EventTrialConverted, now.Add(time.Hour))

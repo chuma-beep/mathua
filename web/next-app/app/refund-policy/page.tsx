@@ -5,7 +5,7 @@ import Footer from '../../components/Footer'
 
 export const metadata: Metadata = {
   title: 'Refund and cancellation policy, Mathua',
-  description: 'Proposed refund, cancellation and trial terms for Mathua Plus.',
+  description: 'Refund and cancellation terms for Mathua Plus.',
 }
 
 const p = 'mt-4 text-sm leading-7 text-mathua-secondary'
@@ -23,18 +23,17 @@ export default function RefundPolicyPage() {
           This page records the proposed policy for review before activation.
         </p>
 
-        <h2 className={h2}>Trial</h2>
-        <p className={p}>
-          A seven-day trial is proposed. The trial length is configured on the Paddle price, not
-          invented by the page. If a payment method is required, the first charge happens when the
-          trial ends unless the subscription is canceled before then.
-        </p>
-
         <h2 className={h2}>Cancellation</h2>
         <p className={p}>
-          You may cancel from the subscription management link. Access continues until the
-          paid-through date. Cancellation does not shorten the period you already paid for and does
-          not delete your learning history.
+          You may cancel in Settings at any time. Access continues until the paid-through date.
+          Cancellation does not shorten the period you already paid for and does not delete your
+          learning history.
+        </p>
+
+        <h2 className={h2}>No trial</h2>
+        <p className={p}>
+          Mathua Plus has no free trial. The first charge happens when the subscription starts.
+          Nothing is billed before a checkout is completed.
         </p>
 
         <h2 className={h2}>Refunds</h2>
