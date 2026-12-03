@@ -985,7 +985,7 @@ func securityHeaders(next http.Handler) http.Handler {
 		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 		w.Header().Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
 		w.Header().Set("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
-		w.Header().Set("Content-Security-Policy-Report-Only", contentSecurityPolicy)
+		server.ReportOnlyCSP(w, r, contentSecurityPolicy)
 		next.ServeHTTP(w, r)
 	})
 }

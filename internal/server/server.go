@@ -187,6 +187,7 @@ type Server struct {
 	authLimiter       *rateLimiter
 	authEmailLimiter  *rateLimiter
 	anonReportLimiter *rateLimiter
+	cspLimiter        *rateLimiter
 	aiLimiter         *rateLimiter
 	writeLimiter      *rateLimiter
 	shareLimiter      *rateLimiter
@@ -447,6 +448,7 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		authLimiter:            newRateLimiter(5, 10, time.Minute, trustedHeader),
 		authEmailLimiter:       newRateLimiter(5, 10, time.Hour, trustedHeader),
 		anonReportLimiter:      newRateLimiter(10, 10, time.Hour, trustedHeader),
+		cspLimiter:             newRateLimiter(60, 120, time.Minute, trustedHeader),
 		aiLimiter:              newRateLimiter(20, 20, time.Minute, trustedHeader),
 		writeLimiter:           newRateLimiter(20, 20, 3*time.Second, trustedHeader),
 		shareLimiter:           newRateLimiter(10, 10, 6*time.Second, trustedHeader),
@@ -467,6 +469,7 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		s.authLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.authEmailLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.anonReportLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
+		s.cspLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.aiLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.writeLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.shareLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
@@ -807,6 +810,11 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// /api/admin/reports behind the role boundary; the old shared-password triage endpoints were
 	// removed in V2 so there is exactly one moderation path.
 	mux.HandleFunc("/api/reports", logRequest(cors(s.optionalAuthMiddleware(s.anonReportLimiter.middleware(s.handleCreateReport)))))
+	// Browsers post CSP violations here with no credentials, because the page
+	// that reports is not necessarily signed in. The body is capped at 16 KiB
+	// and the caller is limited by address: the endpoint has to be reachable by
+	// anyone whose browser loads the app.
+	mux.HandleFunc(cspReportPath, logRequest(cors(s.cspLimiter.middleware(handleCSPReport))))
 	mux.HandleFunc("/api/reports/mine", logRequest(cors(s.authMiddleware(s.handleMyReports))))
 	mux.HandleFunc("/api/reports/mine/read", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsRead)))))
 	mux.HandleFunc("/api/reports/mine/clear", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsClear)))))

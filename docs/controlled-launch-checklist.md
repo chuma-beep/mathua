@@ -69,6 +69,19 @@ sandbox. Do not set it in production for this release.
   `duplicate` outcomes, and a checkout 503 rate. No new alerting service was
   added.
 
+## CSP report window
+
+The content security policy is report-only until the reports justify enforcing it.
+The policy names its destination, `/api/csp-report`, in both headers. The endpoint
+writes one log line for each report and stores nothing.
+
+1. Deploy the policy in `web/next-app/public/_headers` and in the Go binary.
+2. Collect reports from real traffic for one week. A shorter window misses the
+   pages that learners reach less often.
+3. Read the reports with `fly logs | grep 'csp:'`.
+4. Add an allowance to the policy for each directive that fires on a page we own.
+5. Change the header to enforcing only after a full day of reports is empty.
+
 ## Pre-deploy checklist
 
 1. Freeze writes or take a fresh backup.
