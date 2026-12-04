@@ -744,7 +744,7 @@ func (g *eigenConceptGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		c := smallInt(2, 5)
 		ans := c * lambda
 		return generator.Problem{
-			Question:    fmt.Sprintf("If matrix \\(A\\) has an eigenvalue \\(\\lambda = %d\\), what is the corresponding eigenvalue of the scaled matrix \\(%d A\\)?", lambda, c),
+			Question:    fmt.Sprintf("If matrix \\(A\\) has an eigenvalue \\(\\lambda = %d\\), what is the corresponding eigenvalue of the scaled matrix \\(%dA\\)?", lambda, c),
 			Answer:      fmt.Sprintf("%d", ans),
 			Explanation: fmt.Sprintf("For any scalar \\(c\\), the eigenvalues of \\(cA\\) are \\(c\\lambda\\). Here \\(%d \\cdot (%d) = %d\\).", c, lambda, ans),
 		}

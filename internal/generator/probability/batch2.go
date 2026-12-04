@@ -551,7 +551,7 @@ func (g *characteristicMomentsGen) Generate(ctx generator.GeneratorContext) gene
 	answer := decimal6(p * (1 - p))
 
 	pb := generator.Problem{
-		Question: fmt.Sprintf("A random variable X takes the value zero with probability 1 − p and one with probability p, so its characteristic function is (1 − p) + p e^{it}. For p = %d/%d, what is Var(X)? (enter a decimal)",
+		Question: fmt.Sprintf("A random variable $X$ takes the value zero with probability $1 - p$ and one with probability $p$, so its characteristic function is $(1 - p) + p e^{it}$. For $p = %d/%d$, what is $\\operatorname{Var}(X)$? (enter a decimal)",
 			pn, pd),
 		Answer: answer,
 		Facts: map[string]string{

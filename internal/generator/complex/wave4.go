@@ -14,6 +14,7 @@ import (
 	"fmt"
 	"math/rand"
 	"strconv"
+	"strings"
 
 	"github.com/chuma-beep/mathua/internal/generator"
 )
@@ -288,13 +289,13 @@ func w4ComplexPowers(kp int) generator.Problem {
 	w4CI(f, "imag", im)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("What is the real part of (1+i)^{%d}? (enter a number)", n), strconv.Itoa(re),
+		return w4C(kp, fmt.Sprintf("What is the real part of $(1+i)^{%d}$? (enter a number)", n), strconv.Itoa(re),
 			fmt.Sprintf("Use (1+i)^2=2i and expand. The real part is %d.", re), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("What is the imaginary part of (1+i)^{%d}? (enter a number)", n), strconv.Itoa(im),
+		return w4C(kp, fmt.Sprintf("What is the imaginary part of $(1+i)^{%d}$? (enter a number)", n), strconv.Itoa(im),
 			fmt.Sprintf("Use (1+i)^2=2i and expand. The imaginary part is %d.", im), f)
 	default:
-		return w4C(kp, fmt.Sprintf("What is the squared modulus of (1+i)^{%d}? (enter a number)", n), strconv.Itoa(1<<n),
+		return w4C(kp, fmt.Sprintf("What is the squared modulus of $(1+i)^{%d}$? (enter a number)", n), strconv.Itoa(1<<n),
 			fmt.Sprintf("The modulus of 1+i is sqrt(2), so the squared modulus of the power is 2^{%d}=%d.", n, 1<<n), f)
 	}
 }
@@ -410,25 +411,25 @@ func w4Rouche(kp int) generator.Problem {
 	w4CI(f, "a", a)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("On |z|=1, does |z^{%d}| < |%d z^{%d}|? Enter 1 for yes and 0 for no.", n, a, m), "1",
+		return w4C(kp, fmt.Sprintf("On $|z|=1$, does $|z^{%d}| < |%dz^{%d}|$? Enter 1 for yes and 0 for no.", n, a, m), "1",
 			fmt.Sprintf("On the unit circle, |z^{%d}|=1 while |%d z^{%d}|=%d, which is larger.", n, a, m, a), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("How many zeros does z^{%d}+%d z^{%d} have inside |z|<1? (enter a number)", n, a, m), strconv.Itoa(m),
+		return w4C(kp, fmt.Sprintf("How many zeros does $z^{%d}+%dz^{%d}$ have inside $|z|<1$? (enter a number)", n, a, m), strconv.Itoa(m),
 			fmt.Sprintf("Rouche's theorem compares the function with %d z^{%d}, which has a zero of order %d at 0.", a, m, m), f)
 	default:
-		return w4C(kp, fmt.Sprintf("Rouche's theorem says z^{%d}+%d z^{%d} has the same number of zeros inside |z|<1 as which monomial? Enter its exponent.", n, a, m), strconv.Itoa(m),
+		return w4C(kp, fmt.Sprintf("Rouche's theorem says $z^{%d}+%dz^{%d}$ has the same number of zeros inside $|z|<1$ as which monomial? Enter its exponent.", n, a, m), strconv.Itoa(m),
 			fmt.Sprintf("The dominant term on the circle is %d z^{%d}, so the zero count is %d.", a, m, m), f)
 	}
 }
 
 // w4AnalyticForms are entire nonconstant functions with one integer parameter.
 var w4AnalyticForms = []string{
-	"z^2+%d", "z^3+%dz", "e^z+%d", "sin z+%d", "cos z+%d", "z^4-%dz^2", "e^{%dz}",
+	"z^2+%d", "z^3+%dz", "e^z+%d", "\\sin z+%d", "\\cos z+%d", "z^4-%dz^2", "e^{%dz}",
 }
 
 // w4NonAnalyticForms are functions that fail the hypothesis of the open mapping
 // theorem because they are not analytic.
-var w4NonAnalyticForms = []string{"conjugate z", "|z|^2", "Re z", "Im z+%d"}
+var w4NonAnalyticForms = []string{"\\bar{z}", "|z|^2", "\\operatorname{Re} z", "\\operatorname{Im} z+%d"}
 
 func w4OpenMapping(kp int) generator.Problem {
 	f := map[string]string{}
@@ -438,7 +439,7 @@ func w4OpenMapping(kp int) generator.Problem {
 		expr := fmt.Sprintf(w4AnalyticForms[rand.Intn(len(w4AnalyticForms))], a)
 		w4CI(f, "a", a)
 		w4CI(f, "applies", 1)
-		return w4C(kp, fmt.Sprintf("For the nonconstant analytic function f(z)=%s, is the image of an open set open? Enter 1 for yes and 0 for no.", expr), "1",
+		return w4C(kp, fmt.Sprintf("For the nonconstant analytic function $f(z)=%s$, is the image of an open set open? Enter 1 for yes and 0 for no.", expr), "1",
 			"The open mapping theorem says every nonconstant analytic function maps open sets to open sets.", f)
 	case 2:
 		a := w4CR(1, 9)
@@ -446,7 +447,7 @@ func w4OpenMapping(kp int) generator.Problem {
 			a = -a
 		}
 		w4CI(f, "a", a)
-		return w4C(kp, fmt.Sprintf("For the constant function f(z)=%d, is the image of the open unit disk open? Enter 1 for yes and 0 for no.", a), "0",
+		return w4C(kp, fmt.Sprintf("For the constant function $f(z)=%d$, is the image of the open unit disk open? Enter 1 for yes and 0 for no.", a), "0",
 			fmt.Sprintf("A constant map sends the disk to the single point %d, and a point is not open in the plane.", a), f)
 	default:
 		a := w4CR(1, 12)
@@ -458,10 +459,11 @@ func w4OpenMapping(kp int) generator.Problem {
 			applies = 1
 			why = "The function is nonconstant and analytic, so the theorem applies."
 		}
-		expr := fmt.Sprintf(forms[rand.Intn(len(forms))], a)
+		// Some non-analytic forms carry no parameter, and Sprintf would append %!(EXTRA ...) to them.
+		expr := strings.ReplaceAll(forms[rand.Intn(len(forms))], "%d", strconv.Itoa(a))
 		w4CI(f, "a", a)
 		w4CI(f, "applies", applies)
-		return w4C(kp, fmt.Sprintf("Does the open mapping theorem apply to f(z)=%s on the unit disk? Enter 1 for yes and 0 for no.", expr), strconv.Itoa(applies), why, f)
+		return w4C(kp, fmt.Sprintf("Does the open mapping theorem apply to $f(z)=%s$ on the unit disk? Enter 1 for yes and 0 for no.", expr), strconv.Itoa(applies), why, f)
 	}
 }
 
@@ -480,9 +482,9 @@ var w4CasoratiCases = []w4SingCase{
 	{"e^{%d/z}+1", false, "It attains zero where e^{%d/z}=-1."},
 	{"e^{%d/z}-1", false, "It attains zero where e^{%d/z}=1."},
 	{"e^{%d/z}+i", false, "It attains zero where e^{%d/z}=-i."},
-	{"sin(%d/z)", false, "It attains zero wherever %d/z is an integer multiple of pi."},
-	{"cos(%d/z)", false, "It attains zero wherever %d/z is pi/2 plus an integer multiple of pi."},
-	{"sinh(%d/z)", false, "It attains zero wherever %d/z is an integer multiple of pi i."},
+	{"\\sin(%d/z)", false, "It attains zero wherever %d/z is an integer multiple of pi."},
+	{"\\cos(%d/z)", false, "It attains zero wherever %d/z is pi/2 plus an integer multiple of pi."},
+	{"\\sinh(%d/z)", false, "It attains zero wherever %d/z is an integer multiple of pi i."},
 }
 
 func w4Casorati(kp int) generator.Problem {
@@ -493,10 +495,10 @@ func w4Casorati(kp int) generator.Problem {
 		w4CI(f, "a", a)
 		w4CI(f, "coeff", a)
 		if rand.Intn(2) == 0 {
-			return w4C(kp, fmt.Sprintf("The Laurent expansion of f(z)=e^{%d/z} about 0 has coefficient of z^{-1} equal to what? (enter a number)", a), strconv.Itoa(a),
+			return w4C(kp, fmt.Sprintf("The Laurent expansion of $f(z)=e^{%d/z}$ about 0 has coefficient of $z^{-1}$ equal to what? (enter a number)", a), strconv.Itoa(a),
 				fmt.Sprintf("The expansion contains the term %d/z, so the coefficient of z^{-1} is %d.", a, a), f)
 		}
-		return w4C(kp, fmt.Sprintf("The Laurent expansion of f(z)=%de^{1/z} about 0 has coefficient of z^{-1} equal to what? (enter a number)", a), strconv.Itoa(a),
+		return w4C(kp, fmt.Sprintf("The Laurent expansion of $f(z)=%de^{1/z}$ about 0 has coefficient of $z^{-1}$ equal to what? (enter a number)", a), strconv.Itoa(a),
 			fmt.Sprintf("The expansion contains the term %d/z, so the coefficient of z^{-1} is %d.", a, a), f)
 	case 2:
 		a := w4CR(1, 14)
@@ -512,13 +514,13 @@ func w4Casorati(kp int) generator.Problem {
 		if c.omitZero {
 			answer = "1"
 		}
-		return w4C(kp, fmt.Sprintf("Does f(z)=%s omit the value 0 near 0? Enter 1 for yes and 0 for no.", expr), answer, c.why, f)
+		return w4C(kp, fmt.Sprintf("Does $f(z)=%s$ omit the value 0 near 0? Enter 1 for yes and 0 for no.", expr), answer, c.why, f)
 	default:
 		a := w4CR(1, 14)
 		c := w4CasoratiCases[rand.Intn(len(w4CasoratiCases))]
 		expr := fmt.Sprintf(c.expr, a)
 		w4CI(f, "a", a)
-		return w4C(kp, fmt.Sprintf("By Casorati-Weierstrass, is the image of a punctured neighbourhood of 0 under f(z)=%s dense in the plane? Enter 1 for yes and 0 for no.", expr), "1",
+		return w4C(kp, fmt.Sprintf("By Casorati-Weierstrass, is the image of a punctured neighbourhood of 0 under $f(z)=%s$ dense in the plane? Enter 1 for yes and 0 for no.", expr), "1",
 			"The function has an essential singularity at 0, so Casorati-Weierstrass says its image on every punctured neighbourhood is dense.", f)
 	}
 }
@@ -538,10 +540,10 @@ var w4PicardCases = []w4PicardCase{
 	{"e^{%d/z}+1", 1, "The shifted exponential omits only 1."},
 	{"e^{%d/z}-1", 1, "The shifted exponential omits only -1."},
 	{"e^{%d/z}+i", 1, "The shifted exponential omits only -i."},
-	{"sin(%d/z)", 0, "The sine is surjective on the plane, so it omits no value."},
-	{"cos(%d/z)", 0, "The cosine is surjective on the plane, so it omits no value."},
-	{"sinh(%d/z)", 0, "The hyperbolic sine is surjective on the plane, so it omits no value."},
-	{"cosh(%d/z)", 0, "The hyperbolic cosine is surjective on the plane, so it omits no value."},
+	{"\\sin(%d/z)", 0, "The sine is surjective on the plane, so it omits no value."},
+	{"\\cos(%d/z)", 0, "The cosine is surjective on the plane, so it omits no value."},
+	{"\\sinh(%d/z)", 0, "The hyperbolic sine is surjective on the plane, so it omits no value."},
+	{"\\cosh(%d/z)", 0, "The hyperbolic cosine is surjective on the plane, so it omits no value."},
 }
 
 func w4Picard(kp int) generator.Problem {
@@ -553,12 +555,12 @@ func w4Picard(kp int) generator.Problem {
 	w4CI(f, "omitted", c.omitted)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("Picard's great theorem says that near the essential singularity of f(z)=%s, the function omits at most how many values? (enter a number)", expr), "1",
+		return w4C(kp, fmt.Sprintf("Picard's great theorem says that near the essential singularity of $f(z)=%s$, the function omits at most how many values? (enter a number)", expr), "1",
 			"At most one value can be omitted in every punctured neighbourhood of an essential singularity.", f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("How many values does f(z)=%s omit near 0? (enter a number)", expr), strconv.Itoa(c.omitted), c.why, f)
+		return w4C(kp, fmt.Sprintf("How many values does $f(z)=%s$ omit near 0? (enter a number)", expr), strconv.Itoa(c.omitted), c.why, f)
 	default:
-		return w4C(kp, fmt.Sprintf("Can f(z)=%s omit two distinct values near 0? Enter 1 for yes and 0 for no.", expr), "0",
+		return w4C(kp, fmt.Sprintf("Can $f(z)=%s$ omit two distinct values near 0? Enter 1 for yes and 0 for no.", expr), "0",
 			"Picard's theorem allows at most one omitted value near an essential singularity, so two cannot be omitted.", f)
 	}
 }
@@ -615,17 +617,17 @@ func w4RiemannSurface(kp int) generator.Problem {
 	w4CI(f, "a", a)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("How many sheets does the Riemann surface of %s have? (enter a number)", w4RootExpr(a, n)), strconv.Itoa(n),
+		return w4C(kp, fmt.Sprintf("How many sheets does the Riemann surface of $%s$ have? (enter a number)", w4RootExpr(a, n)), strconv.Itoa(n),
 			fmt.Sprintf("Continuing %s once around its branch point multiplies it by a primitive %d-th root of unity, so %d sheets are needed.", w4RootExpr(a, n), n, n), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("For %s, at which real point is the branch point? (enter the coordinate)", w4RootExpr(a, n)), strconv.Itoa(a),
+		return w4C(kp, fmt.Sprintf("For $%s$, at which real point is the branch point? (enter the coordinate)", w4RootExpr(a, n)), strconv.Itoa(a),
 			fmt.Sprintf("The function %s is singular at the point where its argument vanishes, namely z=%d.", w4RootExpr(a, n), a), f)
 	default:
-		model := fmt.Sprintf("w^{%d}=z", n)
+		model := fmt.Sprintf("$w^{%d}=z$", n)
 		where := "the origin"
 		if a != 0 {
-			model = fmt.Sprintf("w^{%d}=z-%d", n, a)
-			where = fmt.Sprintf("z=%d", a)
+			model = fmt.Sprintf("$w^{%d}=z-%d$", n, a)
+			where = fmt.Sprintf("$z=%d$", a)
 		}
 		return w4C(kp, fmt.Sprintf("For the local model %s near the branch point %s, the projection to z is how many-to-one away from the branch point? (enter a number)", model, where), strconv.Itoa(n),
 			fmt.Sprintf("The local model is an %d-sheeted cover, so the projection is %d-to-one away from the branch point.", n, n), f)
@@ -683,35 +685,35 @@ func w4ModularForms(kp int) generator.Problem {
 	case 1:
 		k := w4CR(1, 14)
 		w4CI(f, "k", k)
-		expr := w4WeightForm("E4", k)
+		expr := w4WeightForm("E_4", k)
 		why := "E4 has weight 4."
 		if k > 1 {
 			why = fmt.Sprintf("Each E4 has weight 4, so the %d-th power has weight %d.", k, 4*k)
 		}
-		return w4C(kp, fmt.Sprintf("What is the weight of %s? (enter a number)", expr), strconv.Itoa(4*k), why, f)
+		return w4C(kp, fmt.Sprintf("What is the weight of $%s$? (enter a number)", expr), strconv.Itoa(4*k), why, f)
 	case 2:
 		p := w4CR(0, 4)
 		q := w4CR(1, 12)
 		w4CI(f, "p", p)
 		w4CI(f, "q", q)
-		expr := w4WeightForm("E6", q)
+		expr := w4WeightForm("E_6", q)
 		if p > 0 {
-			expr = w4WeightForm("E4", p) + " " + w4WeightForm("E6", q)
+			expr = w4WeightForm("E_4", p) + " " + w4WeightForm("E_6", q)
 		}
 		weight := 4*p + 6*q
-		return w4C(kp, fmt.Sprintf("What is the weight of %s? (enter a number)", expr), strconv.Itoa(weight),
+		return w4C(kp, fmt.Sprintf("What is the weight of $%s$? (enter a number)", expr), strconv.Itoa(weight),
 			fmt.Sprintf("E4 has weight 4 and E6 has weight 6, so the product has weight 4*%d+6*%d=%d.", p, q, weight), f)
 	default:
 		k := w4CR(1, 12)
 		m := w4CR(0, 3)
 		w4CI(f, "k", k)
 		w4CI(f, "m", m)
-		expr := w4WeightForm("Delta", k)
+		expr := w4WeightForm("\\Delta", k)
 		if m > 0 {
-			expr = w4WeightForm("Delta", k) + " " + w4WeightForm("E4", m)
+			expr = w4WeightForm("\\Delta", k) + " " + w4WeightForm("E_4", m)
 		}
 		weight := 12*k + 4*m
-		return w4C(kp, fmt.Sprintf("What is the weight of %s? (enter a number)", expr), strconv.Itoa(weight),
+		return w4C(kp, fmt.Sprintf("What is the weight of $%s$? (enter a number)", expr), strconv.Itoa(weight),
 			fmt.Sprintf("Delta has weight 12 and E4 has weight 4, so the product has weight 12*%d+4*%d=%d.", k, m, weight), f)
 	}
 }
@@ -819,17 +821,17 @@ func w4Jensen(kp int) generator.Problem {
 		if a == 1 {
 			zeroWord = "zero"
 		}
-		return w4C(kp, fmt.Sprintf("How many zeros does %s(z-1) have inside |z|<1/2? (enter a number)", w4ZPow(a)), strconv.Itoa(a),
+		return w4C(kp, fmt.Sprintf("How many zeros does $%s(z-1)$ have inside $|z|<1/2$? (enter a number)", w4ZPow(a)), strconv.Itoa(a),
 			fmt.Sprintf("The factor %s contributes %d %s at 0, while z-1 has no zero inside the small disk.", w4ZPow(a), a, zeroWord), f)
 	case 2:
 		r := w4CR(1, 14)
 		w4CI(f, "r", r)
-		return w4C(kp, fmt.Sprintf("If an analytic function has no zeros in |z|<%d, does Jensen's formula reduce to log|f(0)| = the average of log|f(%d e^{i theta})|? Enter 1 for yes and 0 for no.", r, r), "1",
+		return w4C(kp, fmt.Sprintf("If an analytic function has no zeros in $|z|<%d$, does Jensen's formula reduce to $\\log|f(0)|$ = the average of $\\log|f(%d e^{i\\theta})|$? Enter 1 for yes and 0 for no.", r, r), "1",
 			"With no zeros the sum over zeros is empty, so the formula reduces to the mean-value identity.", f)
 	default:
 		b := w4CR(2, 6)
 		w4CI(f, "b", b)
-		return w4C(kp, fmt.Sprintf("How many zeros does %s(z-1) have inside |z|<%d? (enter a number)", w4ZPow(a), b), strconv.Itoa(a+1),
+		return w4C(kp, fmt.Sprintf("How many zeros does $%s(z-1)$ have inside $|z|<%d$? (enter a number)", w4ZPow(a), b), strconv.Itoa(a+1),
 			fmt.Sprintf("The factor %s contributes %d zeros and z-1 contributes one more, all inside the disk of radius %d.", w4ZPow(a), a, b), f)
 	}
 }

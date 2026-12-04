@@ -89,7 +89,7 @@ func w7RA(lo, hi int) int {
 func w7RAI(f map[string]string, k string, v int) { f[k] = strconv.Itoa(v) }
 
 func w7Linear(a, b int) string {
-	s := fmt.Sprintf("%d x", a)
+	s := fmt.Sprintf("%dx", a)
 	if a == 1 {
 		s = "x"
 	} else if a == -1 {

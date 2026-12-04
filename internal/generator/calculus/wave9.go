@@ -195,13 +195,13 @@ func w9Dirichlet(kp int) generator.Problem {
 		f := map[string]string{}
 		w9CI(f, "n", n)
 		w9CI(f, "p", p)
-		return w9C(kp, fmt.Sprintf("In the Dirichlet series with a_n=n^%d, what is the coefficient of %d^(-s)? (enter a number)", p, n), strconv.Itoa(w9CIntPow(n, p)),
+		return w9C(kp, fmt.Sprintf("In the Dirichlet series with $a_n=n^{%d}$, what is the coefficient of $%d^{-s}$? (enter a number)", p, n), strconv.Itoa(w9CIntPow(n, p)),
 			fmt.Sprintf("The coefficient at n=%d is n^%d=%d.", n, p, w9CIntPow(n, p)), f)
 	case 2:
 		p := w9CR(1, 24)
 		f := map[string]string{}
 		w9CI(f, "p", p)
-		return w9C(kp, fmt.Sprintf("For the Dirichlet series with a_n=n^%d, what is the abscissa of convergence? (enter a number)", p), strconv.Itoa(p+1),
+		return w9C(kp, fmt.Sprintf("For the Dirichlet series with $a_n=n^{%d}$, what is the abscissa of convergence? (enter a number)", p), strconv.Itoa(p+1),
 			fmt.Sprintf("The series is Σ n^(%d-s), which converges exactly when s>%d. The abscissa is %d.", p, p+1, p+1), f)
 	default:
 		c := w9CR(1, 6)
@@ -209,11 +209,11 @@ func w9Dirichlet(kp int) generator.Problem {
 		f := map[string]string{}
 		w9CI(f, "c", c)
 		w9CI(f, "N", n)
-		coef := fmt.Sprintf("%d n^(-s)", c)
+		coef := fmt.Sprintf("%d n^{-s}", c)
 		if c == 1 {
-			coef = "n^(-s)"
+			coef = "n^{-s}"
 		}
-		return w9C(kp, fmt.Sprintf("For the finite Dirichlet series Σ_{n=1}^{%d} %s, what is its value at s=0? (enter a number)", n, coef), strconv.Itoa(c*n),
+		return w9C(kp, fmt.Sprintf("For the finite Dirichlet series $\\sum_{n=1}^{%d} %s$, what is its value at $s=0$? (enter a number)", n, coef), strconv.Itoa(c*n),
 			fmt.Sprintf("At s=0 every term equals %d. There are %d terms, so the value is %d.", c, n, c*n), f)
 	}
 }
