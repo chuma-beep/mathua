@@ -983,6 +983,9 @@ CREATE TABLE IF NOT EXISTS course_topics (
     direct_prereqs     TEXT NOT NULL DEFAULT '[]',
     transitive_prereqs TEXT NOT NULL DEFAULT '[]',
     supporting         TEXT NOT NULL DEFAULT '[]',
+    mentions           INTEGER NOT NULL DEFAULT 0,
+    evidence           TEXT NOT NULL DEFAULT '',
+    suggested_json     TEXT NOT NULL DEFAULT '[]',
     created_at         INTEGER NOT NULL,
     updated_at         INTEGER NOT NULL,
     FOREIGN KEY (map_id) REFERENCES course_maps(id) ON DELETE CASCADE

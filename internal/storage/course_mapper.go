@@ -62,6 +62,9 @@ type CourseTopicRecord struct {
 	DirectPrereqs     string
 	TransitivePrereqs string
 	Supporting        string
+	Mentions          int
+	Evidence          string
+	SuggestedJSON     string
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
 }
@@ -101,6 +104,17 @@ type CoursePlanItemRecord struct {
 	Href               string
 }
 
+// CourseMapTopicSummary holds lightweight topic and concept counts for one
+// course map on the learner's course library.
+type CourseMapTopicSummary struct {
+	MapID           string
+	TopicCount      int
+	MappedCount     int
+	UnplacedCount   int
+	NeedsCheckCount int
+	ConceptIDs      []string
+}
+
 // CourseMapperStore is implemented by both SQL stores. It is optional from the
 // server's point of view so a repository double without it fails closed.
 type CourseMapperStore interface {
@@ -114,6 +128,7 @@ type CourseMapperStore interface {
 	GetCourseMap(studentID, id string) (*CourseMapRecord, []CourseTopicRecord, error)
 	GetCourseMapByDocument(studentID, documentID string) (*CourseMapRecord, []CourseTopicRecord, error)
 	ListCourseMaps(studentID string) ([]CourseMapRecord, error)
+	ListCourseMapTopicSummaries(studentID string) (map[string]CourseMapTopicSummary, error)
 	UpdateCourseMap(m CourseMapRecord, topics []CourseTopicRecord) error
 	DeleteCourseMap(studentID, id string) (bool, error)
 	ConfirmCourseMap(studentID, id string, at time.Time) error
@@ -134,6 +149,10 @@ type CourseMapperStore interface {
 	// approval would report a decision the learner did not get. If any topic is
 	// missing or belongs to another learner, nothing changes.
 	SetCourseTopicsState(studentID, mapID string, updates []CourseTopicStateUpdate, at time.Time) error
+
+	// AcceptCourseTopicSuggestion applies a learner-chosen rescue candidate to
+	// one topic row owned by studentID without auto-confirming the topic.
+	AcceptCourseTopicSuggestion(studentID, mapID, topicID string, patch CourseTopicRecord, at time.Time) error
 
 	SaveCoursePlan(p CoursePlanRecord, items []CoursePlanItemRecord, revision CoursePlanRevisionRecord) (int, error)
 	GetCoursePlan(studentID, mapID string) (*CoursePlanRecord, []CoursePlanItemRecord, error)
@@ -414,6 +433,50 @@ func (a courseMapperAccess) ListCourseMaps(studentID string) ([]CourseMapRecord,
 	return out, rows.Err()
 }
 
+func (a courseMapperAccess) ListCourseMapTopicSummaries(studentID string) (map[string]CourseMapTopicSummary, error) {
+	rows, err := a.db.QueryContext(context.Background(), a.rebind(`
+		SELECT ct.map_id, ct.concept_id, ct.status
+		FROM course_topics ct
+		INNER JOIN course_maps cm ON cm.id = ct.map_id
+		WHERE cm.student_id = ?
+	`), studentID)
+	if err != nil {
+		return nil, fmt.Errorf("course map: list topic summaries: %w", err)
+	}
+	defer rows.Close()
+	out := make(map[string]CourseMapTopicSummary)
+	seenConcepts := make(map[string]map[string]bool)
+	for rows.Next() {
+		var mapID, conceptID, status string
+		if err := rows.Scan(&mapID, &conceptID, &status); err != nil {
+			return nil, err
+		}
+		if status == "rejected" {
+			continue
+		}
+		s := out[mapID]
+		s.MapID = mapID
+		s.TopicCount++
+		if conceptID == "" {
+			s.UnplacedCount++
+		} else {
+			s.MappedCount++
+			if status != "confirmed" {
+				s.NeedsCheckCount++
+			}
+			if seenConcepts[mapID] == nil {
+				seenConcepts[mapID] = map[string]bool{}
+			}
+			if !seenConcepts[mapID][conceptID] {
+				seenConcepts[mapID][conceptID] = true
+				s.ConceptIDs = append(s.ConceptIDs, conceptID)
+			}
+		}
+		out[mapID] = s
+	}
+	return out, rows.Err()
+}
+
 func (a courseMapperAccess) UpdateCourseMap(m CourseMapRecord, topics []CourseTopicRecord) error {
 	m.UpdatedAt = time.Now().UTC()
 	tx, err := a.db.BeginTx(context.Background(), nil)
@@ -591,6 +654,32 @@ func (a courseMapperAccess) SetCourseTopicName(studentID, mapID, topicID, name s
 	return nil
 }
 
+func (a courseMapperAccess) AcceptCourseTopicSuggestion(studentID, mapID, topicID string, patch CourseTopicRecord, at time.Time) error {
+	if studentID == "" || mapID == "" || topicID == "" || patch.ConceptID == "" {
+		return fmt.Errorf("course topic: student, map, topic and concept are required")
+	}
+	if at.IsZero() {
+		at = time.Now().UTC()
+	}
+	res, err := a.db.ExecContext(context.Background(), a.rebind(`
+		UPDATE course_topics
+		SET concept_id = ?, concept_label = ?, kp_ordinals = ?, confidence = ?, rationale = ?,
+		    status = ?, student_confirmed = ?, direct_prereqs = ?, transitive_prereqs = ?,
+		    suggested_json = '[]', updated_at = ?
+		WHERE id = ? AND map_id = ?
+		  AND EXISTS (SELECT 1 FROM course_maps WHERE id = ? AND student_id = ?)
+	`), patch.ConceptID, patch.ConceptLabel, patch.KPOrdinals, patch.Confidence, patch.Rationale,
+		patch.Status, boolInt(patch.StudentConfirmed), patch.DirectPrereqs, patch.TransitivePrereqs,
+		at.UnixNano(), topicID, mapID, mapID, studentID)
+	if err != nil {
+		return fmt.Errorf("course topic: accept suggestion: %w", err)
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		return fmt.Errorf("course topic: not found")
+	}
+	return nil
+}
+
 func insertTopics(tx *sql.Tx, rebind func(string) string, topics []CourseTopicRecord) error {
 	now := time.Now().UTC()
 	for i, t := range topics {
@@ -603,14 +692,18 @@ func insertTopics(tx *sql.Tx, rebind func(string) string, topics []CourseTopicRe
 		if t.UpdatedAt.IsZero() {
 			t.UpdatedAt = now
 		}
+		if t.SuggestedJSON == "" {
+			t.SuggestedJSON = "[]"
+		}
 		if _, err := tx.ExecContext(context.Background(), rebind(`
 			INSERT INTO course_topics
 				(id, map_id, ordinal, original_name, name, source_location, parent, level, concept_id, concept_label, kp_ordinals,
-				 confidence, rationale, status, student_confirmed, direct_prereqs, transitive_prereqs, supporting, created_at, updated_at)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+				 confidence, rationale, status, student_confirmed, direct_prereqs, transitive_prereqs, supporting,
+				 mentions, evidence, suggested_json, created_at, updated_at)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		`), t.ID, t.MapID, i, t.OriginalName, t.Name, t.SourceLocation, t.Parent, t.Level, t.ConceptID, t.ConceptLabel, t.KPOrdinals,
 			t.Confidence, t.Rationale, t.Status, boolInt(t.StudentConfirmed), t.DirectPrereqs, t.TransitivePrereqs,
-			t.Supporting, t.CreatedAt.UnixNano(), t.UpdatedAt.UnixNano()); err != nil {
+			t.Supporting, t.Mentions, t.Evidence, t.SuggestedJSON, t.CreatedAt.UnixNano(), t.UpdatedAt.UnixNano()); err != nil {
 			return fmt.Errorf("course topic: insert: %w", err)
 		}
 	}
@@ -620,7 +713,8 @@ func insertTopics(tx *sql.Tx, rebind func(string) string, topics []CourseTopicRe
 func (a courseMapperAccess) listTopics(mapID string) ([]CourseTopicRecord, error) {
 	rows, err := a.db.QueryContext(context.Background(), a.rebind(`
 		SELECT id, map_id, ordinal, original_name, name, source_location, parent, level, concept_id, concept_label, kp_ordinals,
-		       confidence, rationale, status, student_confirmed, direct_prereqs, transitive_prereqs, supporting, created_at, updated_at
+		       confidence, rationale, status, student_confirmed, direct_prereqs, transitive_prereqs, supporting,
+		       mentions, evidence, suggested_json, created_at, updated_at
 		FROM course_topics WHERE map_id = ? ORDER BY ordinal, id
 	`), mapID)
 	if err != nil {
@@ -634,7 +728,7 @@ func (a courseMapperAccess) listTopics(mapID string) ([]CourseTopicRecord, error
 		var created, updated int64
 		if err := rows.Scan(&t.ID, &t.MapID, &t.Ordinal, &t.OriginalName, &t.Name, &t.SourceLocation, &t.Parent, &t.Level, &t.ConceptID,
 			&t.ConceptLabel, &t.KPOrdinals, &t.Confidence, &t.Rationale, &t.Status, &confirmed, &t.DirectPrereqs,
-			&t.TransitivePrereqs, &t.Supporting, &created, &updated); err != nil {
+			&t.TransitivePrereqs, &t.Supporting, &t.Mentions, &t.Evidence, &t.SuggestedJSON, &created, &updated); err != nil {
 			return nil, err
 		}
 		t.StudentConfirmed = confirmed != 0

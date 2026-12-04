@@ -45,6 +45,18 @@ interface ConceptGraphFlowProps {
   onPathNodes?: string[]
   /** Concepts shown as context, not as part of the host course. */
   contextIds?: string[]
+  /**
+   * Dim every node outside the selected concept's neighborhood. On by default,
+   * which suits a focus view. A course map keeps its whole syllabus legible and
+   * highlights the selected concept instead, so it turns this off.
+   */
+  dimUnrelated?: boolean
+  /**
+   * Lay out only the concepts handed in. The precomputed layout describes the
+   * whole corpus, so slicing it leaves a host's course scattered across a
+   * canvas far larger than the course, which fit view can only shrink.
+   */
+  compact?: boolean
   selectedId?: string | null
   onSelectionChange?: (id: string | null) => void
   /** Open the lesson without leaving the host surface. */
@@ -144,7 +156,7 @@ const ConceptNode = memo(function ConceptNode({ id, data }: NodeProps<ConceptFlo
         width: 180,
         height: 40,
         position: 'relative' as const,
-        opacity: data.dimmed ? 0.22 : data.context ? 0.58 : 1,
+        opacity: data.dimmed ? 0.22 : data.context ? 0.85 : 1,
         transition: 'opacity 150ms ease',
         fontFamily: "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
         fontSize: 11,
@@ -699,6 +711,8 @@ function GraphInner({
   theme = 'dark',
   onPathNodes,
   contextIds,
+  dimUnrelated = true,
+  compact = false,
   selectedId,
   onSelectionChange,
   onLearn,
@@ -914,7 +928,7 @@ function GraphInner({
   // frames a compact layered graph instead. The full map keeps the
   // precomputed coordinates; the All view now renders the domain overview
   // rather than this component.
-  const subsetLayout = Boolean(focusDomain || focusId || (goalIds && trimToGoal))
+  const subsetLayout = Boolean(compact || focusDomain || focusId || (goalIds && trimToGoal))
 
   // Mounted set: a goal mounts only its prerequisite cone, a concept focus mounts
   // its prerequisite cone plus its direct unlocks, and a domain focus mounts that
@@ -993,7 +1007,7 @@ function GraphInner({
         progress: conceptProgress?.[c.id],
         onPath: onPathSet?.has(c.id) ?? false,
         context: contextSet?.has(c.id) ?? false,
-        dimmed: !inNeighborhood,
+        dimmed: dimUnrelated ? !inNeighborhood : false,
         selected: c.id === effectiveSelected,
         isGoal: c.id === goalId,
         isFocus: c.id === focusId,
@@ -1010,7 +1024,7 @@ function GraphInner({
     }
     prevNodesRef.current = next
     return out
-  }, [concepts, conceptStatuses, conceptProgress, mountedIds, onPathSet, contextSet, neighborhood, effectiveSelected, layout, select, goalId, focusId])
+  }, [concepts, conceptStatuses, conceptProgress, mountedIds, onPathSet, contextSet, dimUnrelated, neighborhood, effectiveSelected, layout, select, goalId, focusId])
 
   const knownIds = useMemo(() => new Set(concepts.map(c => c.id)), [concepts])
 

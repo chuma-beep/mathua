@@ -1,0 +1,696 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import EmptyMap from '../components/course-mapper/EmptyMap'
+import OriginBadge from '../components/course-mapper/OriginBadge'
+import TopicRow from '../components/course-mapper/TopicRow'
+import { buildCourseStudyBrief } from '../components/course-mapper/studyBrief'
+import CourseMapperPage from '../app/course-mapper/page'
+import type { CourseMap, CourseMeta, CourseTopic } from '../lib/api'
+
+const api = vi.hoisted(() => ({
+  getEntitlements: vi.fn(),
+  listCourseMapper: vi.fn(),
+  getCourseMap: vi.fn(),
+  getCourseMapperDashboard: vi.fn(),
+  getGraph: vi.fn(),
+  uploadCourseDocument: vi.fn(),
+  importCourseDocumentFromUrl: vi.fn(),
+  updateCourseMap: vi.fn(),
+  confirmCourseMap: vi.fn(),
+  deleteCourseDocument: vi.fn(),
+  startCourseMapperDiagnostic: vi.fn(),
+  buildCourseMapperPlan: vi.fn(),
+  getCourseMapperPlan: vi.fn(),
+  getLessonKPs: vi.fn(),
+  submitGoalAnswer: vi.fn(),
+  suggestCourseTopic: vi.fn(),
+  acceptCourseTopicSuggestion: vi.fn(),
+  addCourseMapTopic: vi.fn(),
+}))
+
+vi.mock('../lib/api', async (importOriginal) => {
+  const mod = await importOriginal<typeof import('../lib/api')>()
+  return { ...mod, ...api }
+})
+
+vi.mock('../hooks/useAuthState', () => ({
+  useAuthState: () => ({ loggedIn: true, user: { student_id: 's1', name: 'Ada' } }),
+}))
+
+vi.mock('../components/app-shell', () => ({
+  default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+}))
+vi.mock('../components/Footer', () => ({ default: () => <footer /> }))
+vi.mock('../components/SectionHeader', () => ({
+  default: ({ label, title }: { label: string; title: string }) => (
+    <header>
+      <p>{label}</p>
+      <h1>{title}</h1>
+    </header>
+  ),
+}))
+vi.mock('../components/Loading', () => ({
+  default: ({ label }: { label: string }) => <div role="status">{label}</div>,
+}))
+vi.mock('../components/math/MathInput', () => ({
+  MathAnswerInput: () => <input aria-label="answer" />,
+}))
+vi.mock('../components/proof/ProofInput', () => ({
+  default: () => <div />,
+  proofInitialOrder: () => [],
+  proofAnswerForOrder: () => '',
+}))
+vi.mock('next/link', () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>{children}</a>
+  ),
+}))
+
+const courseField = (value: string) => ({ value, status: 'explicit' as const, source: 'page 1' })
+const baseMeta: CourseMeta = {
+  institution: courseField('Oxford'),
+  department: courseField('Mathematics'),
+  course_code: courseField('M1'),
+  title: courseField('Analysis Notes'),
+  description: courseField(''),
+  semester: courseField(''),
+  exam_date: courseField(''),
+  objectives: [],
+  assessment: [],
+  textbooks: [],
+  references: [],
+  daily_minutes: 30,
+}
+
+beforeEach(() => {
+  window.localStorage.clear()
+  vi.clearAllMocks()
+  api.getEntitlements.mockResolvedValue({
+    plan: 'premium',
+    status: 'active',
+    premium: true,
+    capabilities: ['core_learning', 'course_mapper'],
+  })
+  api.getGraph.mockResolvedValue({ nodes: [], count: 0 })
+  api.getLessonKPs.mockResolvedValue({ kps: [] })
+})
+
+describe('OriginBadge', () => {
+  it('renders the exact R9.1 labels for all four origins', () => {
+    const cases: Array<['outline' | 'schedule' | 'mentions' | 'empty', string]> = [
+      ['outline', 'Read from outline'],
+      ['schedule', 'Read from schedule'],
+      ['mentions', 'Found in text'],
+      ['empty', 'Nothing found'],
+    ]
+    for (const [origin, expected] of cases) {
+      const { unmount } = render(<OriginBadge origin={origin} />)
+      expect(screen.getByTestId('course-origin-badge').textContent).toBe(expected)
+      unmount()
+    }
+  })
+})
+
+describe('EmptyMap', () => {
+  it('renders no_text copy and wires Add topics and Discard', () => {
+    const onAddTopics = vi.fn()
+    const onDiscard = vi.fn()
+    render(
+      <EmptyMap
+        emptyReason="no_text"
+        onAddTopics={onAddTopics}
+        onDiscard={onDiscard}
+      />,
+    )
+    expect(screen.getByText('This document has no readable text. It may be a scan or a photograph.')).toBeTruthy()
+    expect(screen.getByText('Do you want to map it anyway and add topics yourself?')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Add topics' }))
+    expect(onAddTopics).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Discard' }))
+    expect(onDiscard).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders no_concepts copy when readable text yields zero concepts', () => {
+    render(
+      <EmptyMap
+        emptyReason="no_concepts"
+        onAddTopics={() => {}}
+        onDiscard={() => {}}
+      />,
+    )
+    expect(screen.getByText('No course topics or corpus concepts were found.')).toBeTruthy()
+    expect(screen.getByText('Do you want to map it anyway and add topics yourself?')).toBeTruthy()
+  })
+})
+
+describe('TopicRow', () => {
+  it('shows Unplaced with candidate count, evidence truncation and Accept handler', () => {
+    const longEvidence = `Definition: ${'a'.repeat(140)}`
+    const onAcceptSuggestion = vi.fn()
+    const topic: CourseTopic = {
+      id: 'm1:t1',
+      original_name: 'Paper A5',
+      name: 'Paper A5',
+      source_location: 'p. 4',
+      confidence: 'unmatched',
+      rationale: 'Unplaced.',
+      status: 'unmatched',
+      student_confirmed: false,
+      mentions: 4,
+      evidence: longEvidence,
+      suggested: [
+        { concept_id: 'calc.deriv.mvt', concept_label: 'Mean Value Theorem', mentions: 3 },
+        { concept_id: 'calc.deriv.chain_rule', concept_label: 'Chain Rule', mentions: 2 },
+      ],
+    }
+    render(
+      <TopicRow
+        topic={topic}
+        origin="outline"
+        graph={[]}
+        onChange={() => {}}
+        onAcceptSuggestion={onAcceptSuggestion}
+      />,
+    )
+    expect(screen.getByText('Unplaced, 2 candidates')).toBeTruthy()
+    expect(screen.getByText('4 mentions')).toBeTruthy()
+    const evidenceText = screen.getByTestId('topic-evidence').textContent ?? ''
+    expect(evidenceText.length).toBeLessThanOrEqual('Evidence: '.length + 120)
+    expect(evidenceText.endsWith('...')).toBe(true)
+
+    const acceptButtons = screen.getAllByRole('button', { name: 'Accept' })
+    expect(acceptButtons).toHaveLength(2)
+    fireEvent.click(acceptButtons[0])
+    expect(onAcceptSuggestion).toHaveBeenCalledWith('m1:t1', 'calc.deriv.mvt')
+  })
+})
+
+describe('CourseMapperPage v3 flows', () => {
+  it('renders origin badge, rescue chips and bulk accept without touching unplaced rows', async () => {
+    const draftMap: CourseMap = {
+      id: 'm1',
+      document_id: 'd1',
+      meta: baseMeta,
+      status: 'draft',
+      origin: 'mentions',
+      daily_minutes: 30,
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z',
+      topics: [
+        {
+          id: 'm1:t1',
+          original_name: 'Chain Rule',
+          name: 'Chain Rule',
+          source_location: 'p. 1',
+          concept_id: 'calc.deriv.chain_rule',
+          concept_label: 'Chain Rule',
+          confidence: 'high',
+          rationale: 'Found in text.',
+          status: 'suggested',
+          student_confirmed: false,
+          mentions: 3,
+          evidence: 'We define the chain rule for composite functions.',
+        },
+        {
+          id: 'm1:t2',
+          original_name: 'Mystery Topic',
+          name: 'Mystery Topic',
+          source_location: 'p. 2',
+          confidence: 'unmatched',
+          rationale: 'Not matched.',
+          status: 'unmatched',
+          student_confirmed: false,
+          suggested: [
+            { concept_id: 'calc.deriv.mvt', concept_label: 'Mean Value Theorem', mentions: 2 },
+          ],
+        },
+      ],
+    }
+
+    api.listCourseMapper.mockResolvedValue({
+      documents: [{ id: 'd1', filename: 'notes.md', content_type: 'text/markdown', size_bytes: 200, sha256: 'x', page_count: 1, status: 'extracted', error: '', created_at: '', updated_at: '' }],
+      maps: [{ id: 'm1', document_id: 'd1', status: 'draft', origin: 'mentions', daily_minutes: 30, created_at: '', updated_at: '' }],
+    })
+    api.getCourseMap.mockResolvedValue(draftMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: draftMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 50, mastery_percent: 0, retention_percent: 0, unmatched_topics: 1, evidence: '', evidence_sufficient: false },
+      unmatched: [draftMap.topics[1]],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+    api.acceptCourseTopicSuggestion.mockResolvedValue({
+      ...draftMap,
+      topics: [
+        draftMap.topics[0],
+        {
+          ...draftMap.topics[1],
+          concept_id: 'calc.deriv.mvt',
+          concept_label: 'Mean Value Theorem',
+          confidence: 'medium',
+          status: 'suggested',
+          student_confirmed: false,
+          suggested: [],
+        },
+      ],
+    })
+    api.updateCourseMap.mockImplementation(async (_id, patch) => ({ ...draftMap, topics: patch.topics }))
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Fix syllabus' }))
+    expect(screen.getAllByText('Found in text').length).toBeGreaterThan(0)
+    expect(await screen.findByText('Unplaced, 1 candidate')).toBeTruthy()
+
+    // Bulk Accept all must confirm placed row and leave unplaced row unplaced.
+    fireEvent.click(screen.getByRole('button', { name: 'Accept all' }))
+    expect(screen.getByText('Confirmed')).toBeTruthy()
+    expect(screen.getByText('Unplaced, 1 candidate')).toBeTruthy()
+
+    // Accept rescue candidate via dedicated endpoint without reload.
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }))
+    await waitFor(() =>
+      expect(api.acceptCourseTopicSuggestion).toHaveBeenCalledWith('m1', 'm1:t2', 'calc.deriv.mvt'),
+    )
+    expect(await screen.findByText('Mean Value Theorem')).toBeTruthy()
+  })
+
+  it('renders EmptyMap for an empty draft map and discards cleanly', async () => {
+    const emptyMap: CourseMap = {
+      id: 'm-empty',
+      document_id: 'd-empty',
+      meta: baseMeta,
+      status: 'draft',
+      origin: 'empty',
+      empty_reason: 'no_text',
+      needs_ocr: true,
+      daily_minutes: 30,
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z',
+      topics: [],
+    }
+
+    api.listCourseMapper.mockResolvedValue({
+      documents: [{ id: 'd-empty', filename: 'scan.pdf', content_type: 'application/pdf', size_bytes: 200, sha256: 'x', page_count: 2, status: 'extracted', error: '', created_at: '', updated_at: '' }],
+      maps: [{ id: 'm-empty', document_id: 'd-empty', status: 'draft', origin: 'empty', empty_reason: 'no_text', daily_minutes: 30, created_at: '', updated_at: '' }],
+    })
+    api.getCourseMap.mockResolvedValue(emptyMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: emptyMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 0, mastery_percent: 0, retention_percent: 0, unmatched_topics: 0, evidence: '', evidence_sufficient: false },
+      unmatched: [],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+    api.deleteCourseDocument.mockResolvedValue(undefined)
+
+    render(<CourseMapperPage />)
+    expect(await screen.findByText('This document has no readable text. It may be a scan or a photograph.')).toBeTruthy()
+    expect(screen.getByText('Nothing found')).toBeTruthy()
+    // Empty map must not render a dead graph or goal summary underneath.
+    expect(screen.queryByRole('heading', { name: 'Course knowledge graph' })).toBeNull()
+    expect(screen.queryByText('Your goal')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Not sure? Find my level' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Discard' }))
+    await waitFor(() => expect(api.deleteCourseDocument).toHaveBeenCalledWith('d-empty'))
+  })
+
+  it('filters topics, shows Unsaved changes and closes the review drawer on Escape', async () => {
+    const draftMap: CourseMap = {
+      id: 'm2',
+      document_id: 'd2',
+      meta: baseMeta,
+      status: 'draft',
+      origin: 'outline',
+      daily_minutes: 30,
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z',
+      topics: [
+        {
+          id: 'm2:t1',
+          original_name: 'Chain Rule',
+          name: 'Chain Rule',
+          source_location: 'p. 1',
+          concept_id: 'calc.deriv.chain_rule',
+          concept_label: 'Chain Rule',
+          confidence: 'high',
+          rationale: 'Matched.',
+          status: 'confirmed',
+          student_confirmed: true,
+        },
+        {
+          id: 'm2:t2',
+          original_name: 'Mystery Topic',
+          name: 'Mystery Topic',
+          source_location: 'p. 2',
+          confidence: 'unmatched',
+          rationale: 'Not matched.',
+          status: 'unmatched',
+          student_confirmed: false,
+        },
+      ],
+    }
+
+    api.listCourseMapper.mockResolvedValue({
+      documents: [{ id: 'd2', filename: 'syllabus.pdf', content_type: 'application/pdf', size_bytes: 200, sha256: 'x', page_count: 1, status: 'extracted', error: '', created_at: '', updated_at: '' }],
+      maps: [{ id: 'm2', document_id: 'd2', status: 'draft', origin: 'outline', daily_minutes: 30, created_at: '', updated_at: '' }],
+    })
+    api.getCourseMap.mockResolvedValue(draftMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: draftMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 50, mastery_percent: 0, retention_percent: 0, unmatched_topics: 1, evidence: '', evidence_sufficient: false },
+      unmatched: [draftMap.topics[1]],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Fix syllabus' }))
+    expect(await screen.findByTestId('topics-workspace')).toBeTruthy()
+    expect(screen.queryByTestId('unsaved-changes-badge')).toBeNull()
+
+    // Filter to Unplaced hides Chain Rule and keeps Mystery Topic.
+    fireEvent.click(screen.getByRole('button', { name: 'Unplaced (1)' }))
+    expect(screen.getByDisplayValue('Mystery Topic')).toBeTruthy()
+    expect(screen.queryByDisplayValue('Chain Rule')).toBeNull()
+
+    // Editing a topic triggers the sticky Unsaved changes badge.
+    fireEvent.change(screen.getByDisplayValue('Mystery Topic'), { target: { value: 'Renamed Topic' } })
+    expect(screen.getByTestId('unsaved-changes-badge')).toBeTruthy()
+
+    // Escape closes the Topics workspace back to overview.
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByTestId('topics-workspace')).toBeNull())
+  })
+
+  it('renders NotebookLM card deck with search, Grid/List toggle and pagination on Course Library', async () => {
+    const manyMaps = Array.from({ length: 11 }, (_, i) => ({
+      id: `m-${i + 1}`,
+      document_id: `d-${i + 1}`,
+      status: i % 2 === 0 ? 'confirmed' : 'draft',
+      origin: 'outline' as const,
+      title: `Course Number ${i + 1}`,
+      course_code: `MTH ${100 + i}`,
+      topic_count: 10,
+      mapped_count: 8,
+      unplaced_count: i % 2 === 0 ? 0 : 2,
+      concept_count: 8,
+      mastered_count: 4,
+      daily_minutes: 30,
+      created_at: `2026-12-0${Math.min(9, i + 1)}T00:00:00Z`,
+      updated_at: `2026-12-0${Math.min(9, i + 1)}T00:00:00Z`,
+    }))
+    const manyDocs = manyMaps.map((m) => ({
+      id: m.document_id,
+      filename: `${m.course_code}.pdf`,
+      content_type: 'application/pdf',
+      size_bytes: 500,
+      sha256: 'abc',
+      page_count: 5,
+      status: 'extracted',
+      error: '',
+      created_at: m.created_at,
+      updated_at: m.updated_at,
+    }))
+    api.listCourseMapper.mockResolvedValue({ documents: manyDocs, maps: manyMaps })
+    api.getCourseMap.mockResolvedValue({
+      id: 'm-1',
+      document_id: 'd-1',
+      meta: baseMeta,
+      status: 'confirmed',
+      origin: 'outline',
+      daily_minutes: 30,
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z',
+      topics: [],
+    })
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: { id: 'm-1', document_id: 'd-1', meta: baseMeta, status: 'confirmed', origin: 'outline', daily_minutes: 30, created_at: '', updated_at: '', topics: [] },
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 0, mastery_percent: 0, retention_percent: 0, unmatched_topics: 0, evidence: '', evidence_sufficient: false },
+      unmatched: [],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+
+    render(<CourseMapperPage />)
+    // Wait for initial map load to settle, then navigate to Courses library via the switcher breadcrumb.
+    expect(await screen.findByRole('heading', { name: 'Analysis Notes' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Courses' }))
+    expect(await screen.findByTestId('course-card-deck')).toBeTruthy()
+    expect(screen.getByText('Add a new course')).toBeTruthy()
+    expect(screen.getByText('Showing 1 to 8 of 11 courses')).toBeTruthy()
+
+    // Search filters across all pages cleanly.
+    fireEvent.change(screen.getByLabelText('Search courses'), { target: { value: 'MTH 110' } })
+    expect(screen.getByText('Course Number 11')).toBeTruthy()
+    expect(screen.queryByText('Course Number 1')).toBeNull()
+
+    // Clear search and toggle to List view.
+    fireEvent.change(screen.getByLabelText('Search courses'), { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'List' }))
+    expect(screen.getByTestId('course-list-table')).toBeTruthy()
+  })
+
+  it('hides Failed uploads on Home when there are no failed documents', async () => {
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+    render(<CourseMapperPage />)
+    expect(await screen.findByText('Add a course outline')).toBeTruthy()
+    expect(screen.queryByText(/Failed uploads/)).toBeNull()
+  })
+
+  it('imports a course from a public HTTPS link using the From link tab', async () => {
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+    const createdMap: CourseMap = {
+      id: 'm-url',
+      document_id: 'd-url',
+      meta: { ...baseMeta, title: courseField('Linear Algebra Syllabus') },
+      status: 'draft',
+      origin: 'outline',
+      daily_minutes: 30,
+      created_at: '2026-12-04T00:00:00Z',
+      updated_at: '2026-12-04T00:00:00Z',
+      topics: [
+        {
+          id: 't-1',
+          name: 'Eigenvalues',
+          original_name: 'Eigenvalues',
+          source_location: 'line 1',
+          rationale: 'exact match',
+          concept_id: 'eigenvalues',
+          concept_label: 'Eigenvalues',
+          confidence: 'high',
+          status: 'suggested',
+          student_confirmed: false,
+        },
+      ],
+    }
+    api.getCourseMap.mockResolvedValue(createdMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: createdMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 0, mastery_percent: 0, retention_percent: 0, unmatched_topics: 0, evidence: '', evidence_sufficient: false },
+      unmatched: [],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+    api.importCourseDocumentFromUrl.mockResolvedValue({
+      document: {
+        id: 'd-url',
+        filename: 'Linear Algebra Syllabus.md',
+        content_type: 'text/markdown',
+        size_bytes: 240,
+        sha256: 'abc',
+        page_count: 1,
+        status: 'extracted',
+        error: '',
+        created_at: '2026-12-04T00:00:00Z',
+        updated_at: '2026-12-04T00:00:00Z',
+      },
+      map: createdMap,
+    })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('tab', { name: 'From link' }))
+    fireEvent.change(screen.getByLabelText('Public HTTPS link'), {
+      target: { value: 'https://math.example.edu/linear-algebra' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Fetch and extract' }))
+
+    await waitFor(() => {
+      expect(api.importCourseDocumentFromUrl).toHaveBeenCalledWith('https://math.example.edu/linear-algebra')
+    })
+    expect(await screen.findByRole('heading', { name: 'Linear Algebra Syllabus' })).toBeTruthy()
+  })
+
+  it('extracts a pasted syllabus outline as a Markdown file through Paste text', async () => {
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+    api.uploadCourseDocument.mockResolvedValue({
+      document: {
+        id: 'd-paste',
+        filename: 'calc-2.md',
+        content_type: 'text/markdown',
+        size_bytes: 120,
+        sha256: 'def',
+        page_count: 1,
+        status: 'extracted',
+        error: '',
+        created_at: '2026-12-04T00:00:00Z',
+        updated_at: '2026-12-04T00:00:00Z',
+      },
+      map: {
+        id: 'm-paste',
+        document_id: 'd-paste',
+        meta: { ...baseMeta, title: courseField('Calc 2') },
+        status: 'draft',
+        origin: 'outline',
+        daily_minutes: 30,
+        created_at: '2026-12-04T00:00:00Z',
+        updated_at: '2026-12-04T00:00:00Z',
+        topics: [
+          {
+            id: 't-p1',
+            name: 'Integration by parts',
+            original_name: 'Integration by parts',
+            source_location: 'line 1',
+            rationale: 'exact match',
+            concept_id: 'integration_by_parts',
+            concept_label: 'Integration by parts',
+            confidence: 'high',
+            status: 'suggested',
+            student_confirmed: false,
+          },
+        ],
+      },
+    })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('tab', { name: 'Paste text' }))
+    fireEvent.change(screen.getByLabelText('Course title (optional)'), { target: { value: 'Calc 2' } })
+    fireEvent.change(screen.getByLabelText('Syllabus or study outline'), {
+      target: { value: '- Integration by parts\n- Taylor series' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Extract from text' }))
+
+    await waitFor(() => expect(api.uploadCourseDocument).toHaveBeenCalledTimes(1))
+    const uploadedFile = api.uploadCourseDocument.mock.calls[0][0] as File
+    expect(uploadedFile.name).toBe('calc-2.md')
+    expect(uploadedFile.type).toBe('text/markdown')
+  })
+
+  it('builds and copies a ChatGPT/Claude study brief from the active course map', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+
+    const activeMap: CourseMap = {
+      id: 'm-brief',
+      document_id: 'd-brief',
+      meta: { ...baseMeta, exam_date: courseField('2026-12-20') },
+      status: 'confirmed',
+      origin: 'outline',
+      daily_minutes: 45,
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z',
+      topics: [
+        {
+          id: 't-1',
+          name: 'Chain Rule',
+          original_name: 'Chain Rule',
+          source_location: 'line 1',
+          rationale: 'exact match',
+          parent: 'Unit 1',
+          concept_id: 'chain_rule',
+          concept_label: 'Chain Rule',
+          confidence: 'high',
+          status: 'confirmed',
+          student_confirmed: true,
+        },
+        {
+          id: 't-2',
+          name: 'Special Seminar',
+          original_name: 'Special Seminar',
+          source_location: 'line 2',
+          rationale: '',
+          confidence: 'unmatched',
+          status: 'unmatched',
+          student_confirmed: false,
+        },
+      ],
+    }
+
+    const brief = buildCourseStudyBrief({
+      courseTitle: 'Analysis Notes',
+      courseCode: 'M1',
+      institution: 'Oxford',
+      examDate: '2026-12-20',
+      dailyMinutes: 45,
+      topics: activeMap.topics,
+      progress: {},
+      graph: [
+        { id: 'derivatives', label: 'Derivatives', prerequisites: [] },
+        { id: 'chain_rule', label: 'Chain Rule', prerequisites: ['derivatives'] },
+      ],
+    })
+    expect(brief).toContain('M1 · Analysis Notes (Oxford)')
+    expect(brief).toContain('Exam date: 2026-12-20')
+    expect(brief).toContain('- Derivatives')
+    expect(brief).toContain('- Chain Rule (Unit 1)')
+    expect(brief).toContain('- Special Seminar')
+
+    api.listCourseMapper.mockResolvedValue({
+      documents: [{
+        id: 'd-brief',
+        filename: 'analysis.pdf',
+        content_type: 'application/pdf',
+        size_bytes: 500,
+        sha256: 'abc',
+        page_count: 2,
+        status: 'extracted',
+        error: '',
+        created_at: '2026-12-01T00:00:00Z',
+        updated_at: '2026-12-01T00:00:00Z',
+      }],
+      maps: [{
+        id: 'm-brief',
+        document_id: 'd-brief',
+        status: 'confirmed',
+        origin: 'outline',
+        title: 'Analysis Notes',
+        topic_count: 2,
+        mapped_count: 1,
+        unplaced_count: 1,
+        daily_minutes: 45,
+        created_at: '2026-12-01T00:00:00Z',
+        updated_at: '2026-12-01T00:00:00Z',
+      }],
+    })
+    api.getCourseMap.mockResolvedValue(activeMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: activeMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 0, mastery_percent: 0, retention_percent: 0, unmatched_topics: 1, evidence: '', evidence_sufficient: false },
+      unmatched: [activeMap.topics[1]],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+    api.getGraph.mockResolvedValue({
+      nodes: [
+        { id: 'derivatives', label: 'Derivatives', domain: 'calculus', prerequisites: [] },
+        { id: 'chain_rule', label: 'Chain Rule', domain: 'calculus', prerequisites: ['derivatives'] },
+      ],
+      count: 2,
+    })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Copy study brief' }))
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1))
+    expect(writeText.mock.calls[0][0]).toContain('Chain Rule')
+    expect(writeText.mock.calls[0][0]).toContain('Derivatives')
+    expect(await screen.findByRole('button', { name: 'Copied study brief' })).toBeTruthy()
+  })
+})

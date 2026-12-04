@@ -359,12 +359,12 @@ test.describe('Course Mapper browser workflow', () => {
 
     await page.goto('/course-mapper')
     await page.getByRole('button', { name: 'Fix syllabus', exact: true }).first().click()
-    const drawer = page.getByRole('dialog', { name: 'Fix syllabus' })
-    await expect(drawer).toBeVisible()
-    const metrics = await drawer.evaluate((el) => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }))
-    expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight)
-    await drawer.evaluate((el) => { el.scrollTop = el.scrollHeight })
-    expect(await drawer.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+    const workspace = page.getByTestId('topics-workspace')
+    await expect(workspace).toBeVisible()
+    await expect(page.getByText('Showing 1 to 15 of 30 topics')).toBeVisible()
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(page.getByText('Showing 16 to 30 of 30 topics')).toBeVisible()
+    await expect(page.locator('input[value="Long topic 30"]')).toBeVisible()
   })
 
   test('the help page explains the learner flow', async ({ page }) => {

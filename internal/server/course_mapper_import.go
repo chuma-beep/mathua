@@ -127,15 +127,21 @@ func (s *Server) handleCourseMapperImport(w http.ResponseWriter, r *http.Request
 
 	mapper := coursemapper.NewMapper(s.eng.GetDAG())
 	topics := mapper.MapDocument(extracted)
+	if updatedJSON, err := json.Marshal(extracted); err == nil {
+		record.ExtractedJSON = string(updatedJSON)
+		_ = store.UpdateCourseDocument(record)
+	}
 	m := &coursemapper.CourseMap{
-		ID:         newUUID(),
-		DocumentID: document.ID,
-		StudentID:  studentID,
-		Meta:       extracted.Meta,
-		Topics:     topics,
-		Status:     "draft",
-		CreatedAt:  now,
-		UpdatedAt:  now,
+		ID:          newUUID(),
+		DocumentID:  document.ID,
+		StudentID:   studentID,
+		Meta:        extracted.Meta,
+		Topics:      topics,
+		Status:      "draft",
+		Origin:      extracted.Origin,
+		EmptyReason: extracted.EmptyReason,
+		CreatedAt:   now,
+		UpdatedAt:   now,
 	}
 	if m.Meta.DailyMinutes <= 0 {
 		m.Meta.DailyMinutes = 30

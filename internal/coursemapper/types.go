@@ -68,10 +68,48 @@ type ScheduleItem struct {
 
 // Section is a heading or paragraph with its source location.
 type Section struct {
-	Heading string `json:"heading"`
-	Level   int    `json:"level"`
-	Page    int    `json:"page,omitempty"`
-	Text    string `json:"text"`
+	Heading   string `json:"heading"`
+	Level     int    `json:"level"`
+	Page      int    `json:"page,omitempty"`
+	EndPage   int    `json:"end_page,omitempty"`
+	Text      string `json:"text"`
+	Truncated bool   `json:"truncated,omitempty"`
+}
+
+// Segment is a contiguous block of document text with a heading and a page
+// range. Direction A (outline/schedule) and Direction B (mentions scan) both
+// run over segments.
+type Segment struct {
+	Heading   string `json:"heading,omitempty"`
+	Level     int    `json:"level,omitempty"`
+	Page      int    `json:"page"`
+	EndPage   int    `json:"end_page"`
+	Text      string `json:"text"`
+	Truncated bool   `json:"truncated,omitempty"`
+}
+
+// Origin values record how a map's topics were discovered.
+const (
+	OriginOutline  = "outline"
+	OriginSchedule = "schedule"
+	OriginMentions = "mentions"
+	OriginEmpty    = "empty"
+)
+
+// EmptyReason values explain why a map produced zero topics.
+const (
+	EmptyReasonNoText     = "no_text"
+	EmptyReasonNoConcepts = "no_concepts"
+)
+
+// Candidate is one rescue or suggestion concept offered for an unplaced topic.
+// Every candidate is backed by a real corpus concept id.
+type Candidate struct {
+	ConceptID    string `json:"concept_id"`
+	ConceptLabel string `json:"concept_label"`
+	Domain       string `json:"domain,omitempty"`
+	Mentions     int    `json:"mentions,omitempty"`
+	Evidence     string `json:"evidence,omitempty"`
 }
 
 // ExtractedTopic is a topic before mapping. The student can rename or remove it
@@ -82,18 +120,37 @@ type ExtractedTopic struct {
 	SourceLocation string   `json:"source_location"`
 	Parent         string   `json:"parent,omitempty"`
 	Level          int      `json:"level,omitempty"`
+	Page           int      `json:"page,omitempty"`
 	Objectives     []string `json:"objectives,omitempty"`
+	// Snippet is a short excerpt of the section body, used only to
+	// disambiguate the mapping. It is copied from the document.
+	Snippet string `json:"snippet,omitempty"`
+	// ConceptID, Mentions, Evidence and Suggested are populated by Direction B
+	// (mentions scan) or Rescue when prose is scanned directly.
+	ConceptID string      `json:"concept_id,omitempty"`
+	Mentions  int         `json:"mentions,omitempty"`
+	Evidence  string      `json:"evidence,omitempty"`
+	Suggested []Candidate `json:"suggested,omitempty"`
 }
 
 // ExtractedDocument is the immutable result of parsing an upload.
 type ExtractedDocument struct {
-	Meta        CourseMeta       `json:"meta"`
-	Topics      []ExtractedTopic `json:"topics"`
-	Sections    []Section        `json:"sections"`
-	PageCount   int              `json:"page_count"`
-	Warnings    []string         `json:"warnings,omitempty"`
-	Diagnostics []string         `json:"diagnostics,omitempty"`
-	NeedsOCR    bool             `json:"needs_ocr,omitempty"`
+	Meta      CourseMeta       `json:"meta"`
+	Topics    []ExtractedTopic `json:"topics"`
+	Sections  []Section        `json:"sections"`
+	Segments  []Segment        `json:"segments,omitempty"`
+	PageCount int              `json:"page_count"`
+	// Origin records whether topics came from an outline, a schedule, prose
+	// mentions or nothing (empty).
+	Origin string `json:"origin,omitempty"`
+	// EmptyReason is no_text or no_concepts when Origin is empty.
+	EmptyReason string `json:"empty_reason,omitempty"`
+	// Digest is a bounded, page-labelled structural outline used by the online
+	// mapping pipeline. It is at most DigestMaxChars characters.
+	Digest      string   `json:"digest,omitempty"`
+	Warnings    []string `json:"warnings,omitempty"`
+	Diagnostics []string `json:"diagnostics,omitempty"`
+	NeedsOCR    bool     `json:"needs_ocr,omitempty"`
 }
 
 // Confidence is the mapping confidence category. The thresholds live in
@@ -135,6 +192,9 @@ type Topic struct {
 	DirectPrerequisites     []string    `json:"direct_prerequisites,omitempty"`
 	TransitivePrerequisites []string    `json:"transitive_prerequisites,omitempty"`
 	Supporting              []string    `json:"supporting,omitempty"`
+	Mentions                int         `json:"mentions,omitempty"`
+	Evidence                string      `json:"evidence,omitempty"`
+	Suggested               []Candidate `json:"suggested,omitempty"`
 }
 
 // CourseMap is the student-owned, editable overlay. It is separate from the
@@ -146,6 +206,8 @@ type CourseMap struct {
 	Meta        CourseMeta `json:"meta"`
 	Topics      []Topic    `json:"topics"`
 	Status      string     `json:"status"`
+	Origin      string     `json:"origin,omitempty"`
+	EmptyReason string     `json:"empty_reason,omitempty"`
 	CreatedAt   time.Time  `json:"created_at"`
 	UpdatedAt   time.Time  `json:"updated_at"`
 	ConfirmedAt *time.Time `json:"confirmed_at,omitempty"`

@@ -336,7 +336,7 @@ func TestCourseMapperStage1RejectedTopicCacheAndRetryGuard(t *testing.T) {
 func TestCourseMapperStage1UploadErrorsAreBounded(t *testing.T) {
 	_, mux, store, token, sid := courseMapperServer(t)
 	seedPremium(t, store, sid)
-	rec := uploadCourseMapperDoc(t, mux, token, []byte("not a document"))
+	rec := uploadCourseMapperDoc(t, mux, token, []byte{0x89, 'P', 'N', 'G', 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00})
 	if rec.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("bad upload = %d: %s", rec.Code, rec.Body.String())
 	}

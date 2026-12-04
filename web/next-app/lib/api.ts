@@ -4453,6 +4453,16 @@ export async function getLearnerReportHistory(params: { limit?: number; offset?:
 export type CourseFieldStatus = 'explicit' | 'inferred' | 'missing'
 export type CourseConfidence = 'high' | 'medium' | 'low' | 'unmatched'
 export type CourseTopicStatus = 'suggested' | 'confirmed' | 'rejected' | 'unmatched'
+export type CourseOrigin = 'outline' | 'schedule' | 'mentions' | 'empty'
+export type CourseEmptyReason = 'no_text' | 'no_concepts'
+
+export interface CourseCandidate {
+  concept_id: string
+  concept_label: string
+  domain?: string
+  mentions?: number
+  evidence?: string
+}
 
 export interface CourseField {
   value: string
@@ -4524,6 +4534,9 @@ export interface CourseTopic {
   direct_prerequisites?: string[]
   transitive_prerequisites?: string[]
   supporting?: string[]
+  mentions?: number
+  evidence?: string
+  suggested?: CourseCandidate[]
 }
 
 export interface CourseMap {
@@ -4532,6 +4545,8 @@ export interface CourseMap {
   meta: CourseMeta
   topics: CourseTopic[]
   status: string
+  origin?: CourseOrigin
+  empty_reason?: CourseEmptyReason
   daily_minutes?: number
   created_at: string
   updated_at: string
@@ -4541,18 +4556,33 @@ export interface CourseMap {
   needs_ocr?: boolean
 }
 
+export interface CourseMapSummary {
+  id: string
+  document_id: string
+  status: string
+  origin?: CourseOrigin
+  empty_reason?: CourseEmptyReason
+  title?: string
+  course_code?: string
+  institution?: string
+  exam_date?: string
+  topic_count?: number
+  mapped_count?: number
+  unplaced_count?: number
+  needs_check_count?: number
+  concept_count?: number
+  mastered_count?: number
+  due_reviews?: number
+  daily_minutes: number
+  created_at: string
+  updated_at: string
+  confirmed_at?: string
+}
+
 export interface CourseMapperList {
   documents: CourseDocument[]
   limits?: { max_bytes: number; max_pages: number }
-  maps: Array<{
-    id: string
-    document_id: string
-    status: string
-    daily_minutes: number
-    created_at: string
-    updated_at: string
-    confirmed_at?: string
-  }>
+  maps: CourseMapSummary[]
 }
 
 export type CoursePlanKind = 'learn' | 'practice' | 'review'
@@ -4661,6 +4691,17 @@ export async function uploadCourseDocument(file: File): Promise<{ document: Cour
   return res.json()
 }
 
+export async function importCourseDocumentFromUrl(url: string): Promise<{ document: CourseDocument; map: CourseMap }> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/documents/from-url`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify({ url }),
+    timeoutMs: 60000,
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not import the linked course document')
+  return res.json()
+}
+
 export async function getCourseDocument(id: string): Promise<{ document: CourseDocument; map?: CourseMap }> {
   const res = await authedFetch(`${API_BASE}/api/course-mapper/documents/${encodeURIComponent(id)}`, {
     headers: { ...getAuthHeaders() },
@@ -4735,6 +4776,39 @@ export async function suggestCourseTopic(mapId: string, topicId: string): Promis
     body: JSON.stringify({ topic_id: topicId }),
   })
   if (!res.ok) await throwWithResponse(res, 'Could not ask for a match suggestion')
+  return res.json()
+}
+
+export async function acceptCourseTopicSuggestion(
+  mapId: string,
+  topicId: string,
+  conceptId: string,
+): Promise<CourseMap> {
+  const res = await authedFetch(
+    `${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/topics/${encodeURIComponent(topicId)}/suggestion`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+      body: JSON.stringify({ concept_id: conceptId }),
+    },
+  )
+  if (!res.ok) await throwWithResponse(res, 'Could not apply the suggested concept')
+  return res.json()
+}
+
+export async function addCourseMapTopic(
+  mapId: string,
+  topic: Partial<CourseTopic> & { name: string },
+): Promise<CourseMap> {
+  const res = await authedFetch(
+    `${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/topics`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+      body: JSON.stringify(topic),
+    },
+  )
+  if (!res.ok) await throwWithResponse(res, 'Could not add the topic')
   return res.json()
 }
 

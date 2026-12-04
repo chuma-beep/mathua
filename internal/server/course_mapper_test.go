@@ -162,9 +162,9 @@ func TestCourseMapperMapCanBeDeletedWithoutTheDocument(t *testing.T) {
 func TestCourseMapperUploadMapPlanAndOwnerIsolation(t *testing.T) {
 	_, mux, store, token, _ := courseMapperServer(t)
 	seedPremium(t, store, mustStudentID(t, store, "ada"))
-	// A malformed upload is kept as a failed document so the learner can delete
-	// it or retry after a transient parse problem. It never creates a map.
-	bad := uploadCourseMapperDoc(t, mux, token, []byte("not a document"))
+	// A malformed or unsupported binary upload is kept as a failed document so
+	// the learner can delete it or retry. It never creates a map.
+	bad := uploadCourseMapperDoc(t, mux, token, []byte{0x89, 'P', 'N', 'G', 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00})
 	if bad.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("bad upload = %d, want 422: %s", bad.Code, bad.Body.String())
 	}

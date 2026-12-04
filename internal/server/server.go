@@ -29,6 +29,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/billing"
 	"github.com/chuma-beep/mathua/internal/billing/paddle"
 	"github.com/chuma-beep/mathua/internal/concepts"
+	"github.com/chuma-beep/mathua/internal/coursemapper"
 	"github.com/chuma-beep/mathua/internal/diagnostic"
 	"github.com/chuma-beep/mathua/internal/documents"
 	"github.com/chuma-beep/mathua/internal/engine"
@@ -233,6 +234,8 @@ type Server struct {
 	turnstileSecret string
 	turnstileURL    string
 	turnstileClient *http.Client
+	// courseMapperURLFetch overrides coursemapper.FetchDocumentURL in tests.
+	courseMapperURLFetch func(ctx context.Context, rawURL string, maxBytes int64) (*coursemapper.FetchedDocument, error)
 	// entitlementResolver is the one place plan state becomes capabilities.
 	// Handlers never compare plan strings; they ask this resolver, directly or
 	// through requireCapability.
@@ -247,6 +250,9 @@ type Server struct {
 	// owner flag, so a configured sandbox cannot accidentally sell.
 	paddle                 *paddle.Client
 	billingCheckoutEnabled bool
+	// courseMapperAIBudget caps how many course maps per day ask the model for
+	// help. Past the cap the deterministic mapper answers.
+	courseMapperAIBudget courseMapperAIBudget
 	// integrations is optional and dark by default. When it is nil, or the
 	// explicit flag is false, every /api/integrations route answers 404. The
 	// manager never returns a token to a handler; only connection metadata.

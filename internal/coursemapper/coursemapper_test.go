@@ -98,8 +98,8 @@ func TestExtractRejectsMacroAndUnsupported(t *testing.T) {
 	if _, _, err := Extract(buf.Bytes(), 200); err == nil {
 		t.Fatal("macro-enabled DOCX was accepted")
 	}
-	if _, _, err := Extract([]byte("not a document"), 200); err == nil {
-		t.Fatal("unsupported bytes were accepted")
+	if _, _, err := Extract([]byte{0x00, 0x01, 0x02, 0x03, 0xFF}, 200); err == nil {
+		t.Fatal("unsupported binary bytes were accepted")
 	}
 }
 

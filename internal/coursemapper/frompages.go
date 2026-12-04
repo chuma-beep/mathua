@@ -71,12 +71,18 @@ func FromExtraction(src Source, pages []extract.Page) (*ExtractedDocument, error
 		Topics:    make([]ExtractedTopic, 0, len(pages)),
 		Sections:  make([]Section, 0, len(pages)),
 	}
+	digestPages := make([]PageText, 0, len(pages))
 	for _, page := range pages {
 		text := strings.TrimSpace(page.Text)
 		heading := strings.TrimSpace(page.Heading)
 		if text == "" && heading == "" {
 			continue
 		}
+		pageBody := text
+		if heading != "" && !strings.Contains(text, heading) {
+			pageBody = heading + "\n" + text
+		}
+		digestPages = append(digestPages, PageText{Page: page.Number, Text: pageBody})
 		doc.Sections = append(doc.Sections, Section{
 			Heading: heading,
 			Level:   sectionLevel(heading),
@@ -107,6 +113,23 @@ func FromExtraction(src Source, pages []extract.Page) (*ExtractedDocument, error
 	}
 	if len(doc.Topics) == 0 {
 		return nil, ErrNoTopics
+	}
+	doc.Digest = BuildStructuralDigest(digestPages, DigestMaxChars)
+	segments, segSource := segmentTextDocument(digestPages, doc.Sections)
+	doc.Segments = segments
+	doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("segments=%d segments_source=%s", len(segments), segSource))
+	if outline := parseOutlinePages(digestPages); len(outline) >= 3 {
+		doc.Topics = attachPagesAndSnippets(outline, digestPages)
+		doc.Origin = OriginOutline
+		doc.Diagnostics = append(doc.Diagnostics,
+			fmt.Sprintf("topics_source=outline topics=%d", len(doc.Topics)))
+	} else if schedule := parseScheduleTopics(digestPages); len(schedule) >= 3 {
+		doc.Topics = attachPagesAndSnippets(schedule, digestPages)
+		doc.Origin = OriginSchedule
+		doc.Diagnostics = append(doc.Diagnostics,
+			fmt.Sprintf("topics_source=schedule topics=%d", len(doc.Topics)))
+	} else {
+		doc.Origin = OriginOutline
 	}
 	if doc.PageCount == 0 {
 		doc.PageCount = len(doc.Sections)

@@ -52,9 +52,9 @@ type block struct {
 	source string
 }
 
-// Extract parses a PDF or DOCX and returns the document plus its detected
-// content type. It never executes macros or embedded scripts and never trusts
-// the filename extension.
+// Extract parses a PDF, DOCX, Markdown or plain text document and returns the
+// document plus its detected content type. It never executes macros or embedded
+// scripts and never trusts the filename extension.
 func Extract(data []byte, maxPages int) (*ExtractedDocument, string, error) {
 	if len(data) == 0 {
 		return nil, "", errors.New("the document is empty")
@@ -73,7 +73,10 @@ func Extract(data []byte, maxPages int) (*ExtractedDocument, string, error) {
 		doc, err := extractDOCX(data, maxPages)
 		return doc, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", err
 	}
-	return nil, "", ErrUnsupportedDocument
+	if isPlainText(data) {
+		return extractText(data, maxPages)
+	}
+	return nil, "", fmt.Errorf("%w: %s", ErrUnsupportedDocument, detectUnsupportedFormat(data))
 }
 
 func isPDF(data []byte) bool {
@@ -84,8 +87,16 @@ func isDOCX(data []byte) bool {
 	if len(data) < 4 || !bytes.HasPrefix(data, []byte("PK\x03\x04")) {
 		return false
 	}
-	_, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
-	return err == nil
+	zr, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return false
+	}
+	for _, f := range zr.File {
+		if strings.EqualFold(f.Name, "word/document.xml") {
+			return true
+		}
+	}
+	return false
 }
 
 func extractPDF(data []byte, maxPages int) (*ExtractedDocument, error) {
@@ -113,34 +124,59 @@ func extractPDF(data []byte, maxPages int) (*ExtractedDocument, error) {
 			blocks = append(blocks, pageBlocks...)
 		}
 	}
-	if !textSeen {
+	textPages := popplerPDFPages(data, pages)
+	if !textSeen && len(textPages) == 0 {
 		doc := &ExtractedDocument{
-			PageCount: pages,
-			NeedsOCR:  true,
+			PageCount:   pages,
+			Origin:      OriginEmpty,
+			EmptyReason: EmptyReasonNoText,
+			NeedsOCR:    true,
 			Diagnostics: []string{
-				"format=pdf",
-				fmt.Sprintf("pages=%d", pages),
+				fmt.Sprintf("format=pdf pages=%d", pages),
 				"text=0",
+				"empty_reason=no_text",
 				"ocr_required=true",
 			},
-			Warnings: []string{"the PDF has no embedded text; upload a text-based copy or run OCR outside Mathua"},
+			Warnings: []string{"This document has no readable text. It may be a scan or a photograph."},
 		}
-		return doc, ErrOCRRequired
+		return doc, nil
+	}
+	if len(textPages) == 0 {
+		textPages = pagesFromBlocks(blocks)
+	}
+	popplerText := joinPageText(textPages)
+	if !hasReadableText(popplerText, pages) {
+		doc := &ExtractedDocument{
+			PageCount:   pages,
+			Origin:      OriginEmpty,
+			EmptyReason: EmptyReasonNoText,
+			NeedsOCR:    true,
+			Diagnostics: []string{
+				fmt.Sprintf("format=pdf pages=%d", pages),
+				"text=unreadable_glyphs",
+				"empty_reason=no_text",
+				"ocr_required=true",
+			},
+			Warnings: []string{"This document has no readable text. It may be a scan or use unmapped math fonts."},
+		}
+		return doc, nil
 	}
 	doc := analyseBlocks(blocks, pages, "pdf")
-	// A real syllabus usually carries a table of contents. The glyph-level PDF
-	// reader keeps every printed line, including staff names, references and
-	// prose, so a contents page is a far more reliable topic source when it
-	// exists. Poppler preserves the printed words and page numbers.
-	popplerText := popplerPDFText(data, pages)
-	if outline := parseOutlineTopics(popplerText); len(outline) >= 3 {
-		doc.Topics = outline
-		doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("topics_source=toc topics=%d", len(outline)))
+	segments, segSource := segmentPDF(data, reader, textPages)
+	doc.Segments = segments
+	doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("segments=%d segments_source=%s", len(segments), segSource))
+
+	topics, origin := extractDirectionA(textPages, segments, doc.Topics)
+	doc.Topics = topics
+	doc.Origin = origin
+	if origin != "" {
+		doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("topics_source=%s topics=%d", origin, len(topics)))
+	} else {
+		doc.Diagnostics = append(doc.Diagnostics, "topics_source=none topics=0")
 	}
+	doc.Diagnostics = replaceTopicCount(doc.Diagnostics, len(doc.Topics))
+	doc.Digest = BuildStructuralDigest(textPages, DigestMaxChars)
 	repairDocumentMeta(doc, popplerText)
-	if len(doc.Topics) == 0 {
-		return doc, ErrNoTopics
-	}
 	return doc, nil
 }
 
@@ -150,84 +186,127 @@ var (
 	tocSectionRE = regexp.MustCompile(`^\d{1,2}(?:\.\d{1,2}){1,2}\s+\S`)
 )
 
+// popplerMaxOutputBytes bounds the text that leaves pdftotext. A compressed PDF
+// can expand without limit, and this process runs on a 1 GB VM.
+const popplerMaxOutputBytes = 16 << 20
+
+var (
+	tocHeadingRE    = regexp.MustCompile(`(?i)^(?:table\s+of\s+)?contents?(?:\s+pages?)?$`)
+	mainContentsRE  = regexp.MustCompile(`(?i)^main\s+contents?(?:\s+pages?)?$`)
+	unitHeadingRE   = regexp.MustCompile(`(?i)^(?:unit|chapter)\s+(\d{1,2})\s*[:.]?\s*(.*)$`)
+	moduleHeadingRE = regexp.MustCompile(`(?i)^module\s+(\d{1,2})\b`)
+	bodyIntroRE     = regexp.MustCompile(`(?i)^(?:\d+\.0\s+)?(introduction|course\s+aims?|working\s+through\s+this\s+course)\b`)
+	unitSectionRE   = regexp.MustCompile(`^(\d{1,2})\.(\d{1,2})(?:\.(\d{1,2}))?\s+(.+?)\s*$`)
+	bodyHeadingRE   = regexp.MustCompile(`(?i)^\d+\.0\s+(introduction|objectives?|conclusion|summary)\b`)
+	boilerplateRE   = regexp.MustCompile(`(?i)^(tutor-marked assignment|references?(/further reading)?|further reading|assessment|course materials?|working through this course|study units?|course guide|grading|objectives?|introduction|main contents?|conclusion|summary|contents?)\b`)
+	trailingPageRE  = regexp.MustCompile(`\s*\.{2,}\s*\d{1,3}\s*$`)
+	trailingNumRE   = regexp.MustCompile(`\s+\d{1,3}\s*$`)
+	headingNumberRE = regexp.MustCompile(`^\d+(?:\.\d+)*\s*`)
+)
+
 func popplerPDFText(data []byte, maxPages int) string {
+	pages := popplerPDFPages(data, maxPages)
+	if len(pages) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	for i, page := range pages {
+		if i > 0 {
+			b.WriteString("\f\n")
+		}
+		b.WriteString(page.Text)
+	}
+	return b.String()
+}
+
+// popplerPDFPages runs pdftotext once and splits the output on form feeds, so
+// the outline parser and the structural digest share one pass over the PDF.
+func popplerPDFPages(data []byte, maxPages int) []PageText {
 	if maxPages < 1 {
 		maxPages = 1
 	}
 	file, err := os.CreateTemp("", "mathua-outline-*.pdf")
 	if err != nil {
-		return ""
+		return nil
 	}
 	name := file.Name()
 	defer os.Remove(name)
 	if _, err := file.Write(data); err != nil {
 		file.Close()
-		return ""
+		return nil
 	}
 	if err := file.Close(); err != nil {
-		return ""
+		return nil
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "pdftotext", "-layout", "-enc", "UTF-8", "-f", "1", "-l", strconv.Itoa(maxPages), name, "-")
-	out, err := cmd.Output()
+	stdout, err := cmd.StdoutPipe()
 	if err != nil {
-		return ""
+		return nil
 	}
-	return string(out)
+	if err := cmd.Start(); err != nil {
+		return nil
+	}
+	out, readErr := io.ReadAll(io.LimitReader(stdout, popplerMaxOutputBytes))
+	waitErr := cmd.Wait()
+	if readErr != nil || waitErr != nil {
+		return nil
+	}
+	return SplitPages(string(out), maxPages)
 }
 
+// parseOutlineTopics keeps the historical text entry point and delegates to the
+// page-aware parser.
 func parseOutlineTopics(text string) []ExtractedTopic {
-	lines := strings.Split(text, "\n")
-	start := -1
-	for i, line := range lines {
-		low := strings.ToLower(strings.TrimSpace(line))
-		if low == "contents" || low == "table of contents" {
-			start = i + 1
-			break
-		}
-	}
-	if start < 0 {
+	if strings.TrimSpace(text) == "" {
 		return nil
 	}
+	maxPages := len(strings.Split(text, "\f"))
+	return parseOutlinePages(SplitPages(text, maxPages))
+}
 
-	var candidates []string
-	pending := ""
-	for _, line := range lines[start:] {
-		t := strings.TrimSpace(line)
-		if t == "" {
-			continue
-		}
-		if regexp.MustCompile(`(?i)^unit\s+\d+\b`).MatchString(t) && len(candidates) > 0 {
-			break
-		}
-		if pending != "" {
-			t = pending + " " + t
-			pending = ""
-		}
-		if tocEntryRE.MatchString(t) {
-			candidates = append(candidates, t)
-			continue
-		}
-		if tocSectionRE.MatchString(t) {
-			pending = t
-			continue
-		}
-		if tocUnitRE.MatchString(t) {
-			candidates = append(candidates, t)
-		}
-		if len(candidates) > 500 {
-			break
-		}
-	}
-	if len(candidates) < 3 {
+// parseOutlinePages reads every contents block in the document rather than the
+// first one. Modular courseware repeats a contents list inside each unit, and
+// those lists often print section numbers without dotted page numbers.
+func parseOutlinePages(pages []PageText) []ExtractedTopic {
+	if len(pages) == 0 {
 		return nil
+	}
+	type outlineLine struct {
+		text   string
+		source string
+		page   int
+		indent int
+	}
+	var lines []outlineLine
+	for _, page := range pages {
+		for _, raw := range strings.Split(page.Text, "\n") {
+			t := strings.TrimSpace(raw)
+			if t == "" {
+				continue
+			}
+			indent := 0
+			for _, r := range raw {
+				if r == ' ' {
+					indent++
+					continue
+				}
+				if r == '\t' {
+					indent += 4
+					continue
+				}
+				break
+			}
+			lines = append(lines, outlineLine{text: t, source: fmt.Sprintf("p.%d", page.Page), page: page.Page, indent: indent})
+		}
 	}
 
 	seen := map[string]bool{}
 	byNumber := map[string]string{}
 	unitTitle := map[string]string{}
 	var topics []ExtractedTopic
+
 	add := func(name, parent, source string, level int) bool {
 		name = cleanTopicName(name)
 		if name == "" || len(name) < 3 || len(name) > 160 || isNoiseTopic(name) || outlineGeneric(name) {
@@ -238,65 +317,233 @@ func parseOutlineTopics(text string) []ExtractedTopic {
 			return false
 		}
 		seen[key] = true
-		topics = append(topics, ExtractedTopic{ID: fmt.Sprintf("t%d", len(topics)+1), Name: name, Parent: parent, Level: level, SourceLocation: source})
+		topics = append(topics, ExtractedTopic{
+			ID:             fmt.Sprintf("t%d", len(topics)+1),
+			Name:           name,
+			Parent:         parent,
+			Level:          level,
+			SourceLocation: source,
+		})
 		return true
 	}
+	unitPrefixed := map[string]bool{}
+	unitParent := func(number string) string {
+		title := unitTitle[number]
+		if title == "" {
+			return ""
+		}
+		if unitPrefixed[number] {
+			return fmt.Sprintf("Unit %s: %s", number, title)
+		}
+		return title
+	}
 
-	// Some contents pages print the first unit title on its own because the
-	// page break separates it from its number. Capture the short line before
-	// the first numbered entry.
-	unitOneTitle := ""
-	for i := start; i < len(lines); i++ {
-		t := strings.TrimSpace(lines[i])
-		if t == "" {
+	inContents := false
+	currentUnit := ""
+	pending := ""
+	tocUnitOneTitle := ""
+	firstEntry := false
+	// seenInBlock holds the section numbers already read in the current
+	// contents list. The body repeats them as headings, which is how the end
+	// of the list is detected without guessing from capitalisation alone.
+	seenInBlock := map[string]bool{}
+
+	for i := 0; i < len(lines); i++ {
+		t := lines[i].text
+		source := lines[i].source
+
+		if moduleHeadingRE.MatchString(t) {
+			// "MODULE 1" groups the units that follow. It is not a unit of the
+			// course, so it must not overwrite the title of unit one.
+			currentUnit = ""
+			inContents = false
+			pending = ""
 			continue
 		}
-		if tocEntryRE.MatchString(t) || tocUnitRE.MatchString(t) || regexp.MustCompile(`(?i)^unit\s+\d+\b`).MatchString(t) {
-			break
-		}
-		unitOneTitle = t
-		break
-	}
-	if m := tocEntryRE.FindStringSubmatch(candidates[0]); m != nil && strings.HasPrefix(m[1], "1.") && unitOneTitle != "" {
-		unitTitle["1"] = cleanOutlineTitle(unitOneTitle)
-	}
-	if title := unitTitle["1"]; title != "" {
-		if add(title, "", "table of contents", 0) {
-			byNumber["1"] = title
-		}
-	}
 
-	for _, line := range candidates {
-		m := tocEntryRE.FindStringSubmatch(line)
-		if m == nil {
-			u := tocUnitRE.FindStringSubmatch(line)
-			if u == nil {
+		if m := unitHeadingRE.FindStringSubmatch(t); m != nil {
+			number := m[1]
+			title := cleanOutlineTitle(m[2])
+			title = trailingNumRE.ReplaceAllString(title, "")
+			if wrapsToNextLine(title) {
+				for j := i + 1; j < len(lines); j++ {
+					next := strings.TrimSpace(lines[j].text)
+					if next == "" {
+						continue
+					}
+					if len(next) < 60 && !strings.ContainsAny(next, "0123456789") && !tocHeadingRE.MatchString(next) && !strings.EqualFold(next, "CONTENTS") {
+						title = strings.TrimSpace(title + " " + next)
+						i = j
+					}
+					break
+				}
+			}
+			if title == "" {
+				// The title sits on the following line in many modular PDFs.
+				currentUnit = number
+				inContents = false
+				pending = ""
 				continue
 			}
-			number, title := u[1], cleanOutlineTitle(u[2])
-			if add(title, "", "table of contents", 0) {
+			// The contents page usually names the unit before the unit's own
+			// heading does, in sentence case and with the title wrapped across
+			// two lines. Keep the contents name, because the later heading is
+			// truncated and reads worse as a topic.
+			if existing := byNumber[number]; existing != "" {
+				currentUnit = number
+				unitTitle[number] = existing
+				unitPrefixed[number] = true
+				inContents = false
+				tocUnitOneTitle = ""
+				continue
+			}
+			currentUnit = number
+			unitTitle[number] = title
+			unitPrefixed[number] = true
+			byNumber[number] = title
+			add(title, "", source, 0)
+			inContents = false
+			tocUnitOneTitle = ""
+			continue
+		}
+
+		if tocHeadingRE.MatchString(t) || mainContentsRE.MatchString(t) {
+			inContents = true
+			pending = ""
+			tocUnitOneTitle = ""
+			firstEntry = false
+			seenInBlock = map[string]bool{}
+			continue
+		}
+
+		if inContents {
+			// A section number that has already been listed is the body
+			// heading, not a second entry.
+			if m := unitSectionRE.FindStringSubmatch(t); m != nil && !strings.HasSuffix(t, "-") {
+				full := m[1] + "." + m[2]
+				if m[3] != "" {
+					full += "." + m[3]
+				}
+				// A repeated number only marks the body when the line sits at the
+				// margin. Guides sometimes print the same section number twice in
+				// a contents list (two 3.6 entries), and those are still indented.
+				if seenInBlock[full] && lines[i].indent <= 2 {
+					inContents = false
+					pending = ""
+					continue
+				}
+			}
+			if len(t) > 140 && strings.Contains(t, ". ") && !tocEntryRE.MatchString(t) {
+				inContents = false
+				pending = ""
+				continue
+			}
+		}
+
+		if bodyIntroRE.MatchString(t) {
+			// Sentence case "1.0 Introduction" is the first line of a unit's
+			// contents list, so it only ends the block once a section has been
+			// read, and a caps heading always ends it.
+			if len(seenInBlock) > 0 || capsHeading(t) {
+				inContents = false
+				pending = ""
+				continue
+			}
+		}
+
+		if bodyHeadingRE.MatchString(t) && currentUnit == "" {
+			inContents = false
+			pending = ""
+			continue
+		}
+
+		if !inContents {
+			continue
+		}
+		if pending != "" {
+			t = pending + " " + t
+			pending = ""
+		}
+		if !firstEntry && !strings.ContainsAny(t, "0123456789") && len(t) < 80 && !boilerplateRE.MatchString(t) {
+			tocUnitOneTitle = t
+			continue
+		}
+		if tocUnitOneTitle != "" && !strings.ContainsAny(t, "0123456789") && len(t) < 80 && !boilerplateRE.MatchString(t) {
+			tocUnitOneTitle = t
+			continue
+		}
+		if m := tocEntryRE.FindStringSubmatch(t); m != nil {
+			firstEntry = true
+			number, title := m[1], cleanOutlineTitle(m[2])
+			if strings.HasPrefix(number, "1.") && unitTitle["1"] == "" && tocUnitOneTitle != "" {
+				unitTitle["1"] = cleanOutlineTitle(tocUnitOneTitle)
+				byNumber["1"] = unitTitle["1"]
+				add(unitTitle["1"], "", source, 0)
+			}
+			parts := strings.Split(number, ".")
+			parent := ""
+			if len(parts) > 1 {
+				if p := unitParent(parts[0]); p != "" {
+					parent = p
+				} else if p := byNumber[strings.Join(parts[:len(parts)-1], ".")]; p != "" {
+					parent = p
+				}
+			} else if currentUnit != "" {
+				parent = unitParent(currentUnit)
+			}
+			if add(title, parent, source, len(parts)-1) {
+				byNumber[number] = title
+			}
+			seenInBlock[number] = true
+			continue
+		}
+		// A numbered line that ends with a hyphen is a wrapped contents
+		// entry, not a per-unit section heading. Let the pending-title
+		// path join it with the next line and read its page number.
+		if m := unitSectionRE.FindStringSubmatch(t); m != nil && !strings.HasSuffix(t, "-") {
+			number := m[1] + "." + m[2]
+			title := cleanOutlineTitle(m[4])
+			if m[2] == "0" {
+				// "1.0 Introduction" and "5.0 NUMERICAL INTEGRATION" are unit
+				// headings rather than subsections, and the unit is already a
+				// topic.
+				continue
+			}
+			if title == "" || boilerplateRE.MatchString(title) {
+				continue
+			}
+			// Section numbers restart at 3.1 inside every unit of a NOUN
+			// course guide ("3.0 Main Content" precedes them), so the unit
+			// being read wins over the section prefix.
+			parent := ""
+			if currentUnit != "" {
+				parent = unitParent(currentUnit)
+			}
+			if parent == "" {
+				if u := m[1]; u != "" {
+					parent = unitParent(u)
+					if parent == "" {
+						parent = "Unit " + u
+					}
+				}
+			}
+			if add(title, parent, source, 1) {
+				byNumber[number] = title
+			}
+			seenInBlock[number] = true
+			continue
+		}
+		if tocSectionRE.MatchString(t) && !strings.HasSuffix(t, ".") {
+			// A wrapped title: the page number is on the next line.
+			pending = t
+			continue
+		}
+		if m := tocUnitRE.FindStringSubmatch(t); m != nil {
+			number, title := m[1], cleanOutlineTitle(m[2])
+			if add(title, "", source, 0) {
 				byNumber[number] = title
 				unitTitle[number] = title
 			}
-			continue
-		}
-		number, title := m[1], cleanOutlineTitle(m[2])
-		parts := strings.Split(number, ".")
-		parent := ""
-		if len(parts) > 1 {
-			parentNumber := strings.Join(parts[:len(parts)-1], ".")
-			if p := byNumber[parentNumber]; p != "" {
-				parent = p
-			} else if p := unitTitle[parts[0]]; p != "" {
-				parent = p
-			} else if p := byNumber[parts[0]]; p != "" {
-				parent = p
-			} else {
-				parent = "Unit " + parts[0]
-			}
-		}
-		if add(title, parent, "table of contents", len(parts)-1) {
-			byNumber[number] = title
 		}
 	}
 	if len(topics) < 3 {
@@ -305,11 +552,154 @@ func parseOutlineTopics(text string) []ExtractedTopic {
 	if len(topics) > maxTopics {
 		topics = topics[:maxTopics]
 	}
+	attachSectionSnippets(topics, pages)
 	return topics
+}
+
+// wrapsToNextLine reports whether a unit title was cut at a conjunction and
+// continues on the next line, as in "UNIT 1   LIMITS, CONTINUITY AND" followed
+// by "DIFFERENTIABILITY".
+func wrapsToNextLine(title string) bool {
+	upper := strings.ToUpper(strings.TrimSpace(title))
+	if strings.HasSuffix(upper, ",") || strings.HasSuffix(upper, "-") {
+		return true
+	}
+	for _, word := range []string{"AND", "OF", "IN", "FOR", "TO"} {
+		if strings.HasSuffix(upper, " "+word) {
+			return true
+		}
+	}
+	return false
+}
+
+// attachSectionSnippets gives each section a short body excerpt so a generic
+// title such as "Definition" can borrow evidence from what the section says.
+// It never invents text: the excerpt is copied from the document.
+func attachSectionSnippets(topics []ExtractedTopic, pages []PageText) {
+	if len(topics) == 0 || len(pages) == 0 {
+		return
+	}
+	type bodyLine struct {
+		text string
+		page int
+	}
+	var lines []bodyLine
+	for _, page := range pages {
+		for _, raw := range strings.Split(page.Text, "\n") {
+			t := strings.TrimSpace(raw)
+			if t == "" {
+				continue
+			}
+			lines = append(lines, bodyLine{text: t, page: page.Page})
+		}
+	}
+	for i := range topics {
+		topic := &topics[i]
+		if topic.Level < 1 || topic.Name == "" {
+			continue
+		}
+		startPage := pageFromLocation(topic.SourceLocation)
+		found, second := -1, -1
+		for j := range lines {
+			if !sectionHeadingMatches(lines[j].text, topic.Name) {
+				continue
+			}
+			if lines[j].page > startPage {
+				found = j
+				break
+			}
+			if second < 0 {
+				second = j
+			}
+		}
+		if found < 0 {
+			found = second
+		}
+		if found < 0 {
+			continue
+		}
+		var words []string
+		for j := found + 1; j < len(lines) && len(words) < 120; j++ {
+			text := strings.Join(strings.Fields(lines[j].text), " ")
+			if text == "" {
+				continue
+			}
+			if isSectionBoundary(text) {
+				break
+			}
+			words = append(words, strings.Fields(text)...)
+		}
+		if len(words) > 120 {
+			words = words[:120]
+		}
+		topic.Snippet = strings.Join(words, " ")
+	}
+}
+
+func pageFromLocation(location string) int {
+	location = strings.TrimPrefix(location, "p.")
+	page := 0
+	for _, r := range location {
+		if r < '0' || r > '9' {
+			break
+		}
+		page = page*10 + int(r-'0')
+	}
+	return page
+}
+
+func sectionHeadingMatches(line, name string) bool {
+	line = strings.TrimSpace(headingNumberRE.ReplaceAllString(strings.TrimSpace(line), ""))
+	line = cleanTopicName(line)
+	if line == "" {
+		return false
+	}
+	if strings.EqualFold(line, name) {
+		return true
+	}
+	// A wrapped heading ends with a hyphen on the first line.
+	return strings.EqualFold(strings.TrimSuffix(line, "-"), name)
+}
+
+func isSectionBoundary(line string) bool {
+	if unitHeadingRE.MatchString(line) || moduleHeadingRE.MatchString(line) || bodyHeadingRE.MatchString(line) {
+		return true
+	}
+	if unitSectionRE.MatchString(line) || tocHeadingRE.MatchString(line) {
+		return true
+	}
+	return false
+}
+
+// capsHeading reports whether a numbered heading such as "1.0      INTRODUCTION"
+// is set in capitals. Course guides print contents in sentence case and body
+// headings in caps, which is how the two are told apart.
+func capsHeading(line string) bool {
+	line = strings.TrimSpace(line)
+	line = headingNumberRE.ReplaceAllString(line, "")
+	if line == "" || !strings.ContainsFunc(line, unicode.IsLetter) {
+		return false
+	}
+	return line == strings.ToUpper(line)
+}
+
+// replaceTopicCount keeps the diagnostics honest: the glyph reader counts the
+// blocks it proposed, and the outline parser then replaces them, so the count
+// it printed describes something the document no longer holds.
+func replaceTopicCount(diags []string, n int) []string {
+	out := make([]string, 0, len(diags))
+	for _, d := range diags {
+		if strings.HasPrefix(d, "topics=") {
+			d = fmt.Sprintf("topics=%d", n)
+		}
+		out = append(out, d)
+	}
+	return out
 }
 
 func cleanOutlineTitle(title string) string {
 	title = strings.TrimSpace(title)
+	title = trailingPageRE.ReplaceAllString(title, "")
 	title = regexp.MustCompile(`\s+\d{1,3}$`).ReplaceAllString(title, "")
 	title = strings.Trim(title, ".-–— ")
 	title = strings.ReplaceAll(title, "- ", "-")
@@ -323,7 +713,9 @@ func outlineGeneric(title string) bool {
 	switch low {
 	case "introduction", "objectives", "main content", "main contents", "conclusion",
 		"summary", "exercise", "exercises", "references", "reference", "further reading",
-		"presentation schedule", "study units", "contents", "table of contents":
+		"presentation schedule", "study units", "contents", "table of contents",
+		"tutor-marked assignment", "assessment", "course guide", "course materials",
+		"working through this course", "grading":
 		return true
 	}
 	return false
@@ -611,10 +1003,68 @@ func extractDOCX(data []byte, maxPages int) (*ExtractedDocument, error) {
 		return nil, fmt.Errorf("the DOCX has %d pages; the limit is %d", pages, maxPages)
 	}
 	doc := analyseBlocks(blocks, pages, "docx")
-	if len(doc.Topics) == 0 {
-		return doc, ErrNoTopics
+	textPages := pagesFromBlocks(blocks)
+	if len(textPages) == 0 {
+		doc.Origin = OriginEmpty
+		doc.EmptyReason = EmptyReasonNoText
+		doc.Diagnostics = append(doc.Diagnostics, "text=0", "empty_reason=no_text")
+		return doc, nil
 	}
+	segments, segSource := segmentTextDocument(textPages, doc.Sections)
+	doc.Segments = segments
+	doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("segments=%d segments_source=%s", len(segments), segSource))
+
+	topics, origin := extractDirectionA(textPages, segments, doc.Topics)
+	doc.Topics = topics
+	doc.Origin = origin
+	if origin != "" {
+		doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("topics_source=%s topics=%d", origin, len(topics)))
+	} else {
+		doc.Diagnostics = append(doc.Diagnostics, "topics_source=none topics=0")
+	}
+	doc.Diagnostics = replaceTopicCount(doc.Diagnostics, len(doc.Topics))
+	doc.Digest = BuildStructuralDigest(textPages, DigestMaxChars)
 	return doc, nil
+}
+
+// joinPageText rebuilds one text block from pages, with the form feed the
+// outline regexes and the legacy tests expect.
+func joinPageText(pages []PageText) string {
+	var b strings.Builder
+	for i, page := range pages {
+		if i > 0 {
+			b.WriteString("\f\n")
+		}
+		b.WriteString(page.Text)
+	}
+	return b.String()
+}
+
+// pagesFromBlocks groups DOCX blocks by their page so the structural digest and
+// the outline parser see the same shape a PDF produces.
+func pagesFromBlocks(blocks []block) []PageText {
+	byPage := map[int][]string{}
+	order := []int{}
+	for _, blk := range blocks {
+		page := blk.page
+		if page < 1 {
+			page = 1
+		}
+		if _, ok := byPage[page]; !ok {
+			order = append(order, page)
+		}
+		if blk.kind == blockTable {
+			byPage[page] = append(byPage[page], strings.Join(blk.cells, " "))
+			continue
+		}
+		byPage[page] = append(byPage[page], blk.text)
+	}
+	sort.Ints(order)
+	out := make([]PageText, 0, len(order))
+	for _, page := range order {
+		out = append(out, PageText{Page: page, Text: strings.Join(byPage[page], "\n")})
+	}
+	return out
 }
 
 // ---- PDF blocks -----------------------------------------------------------
@@ -1670,7 +2120,12 @@ func isNoiseTopic(s string) bool {
 		return true
 	}
 	switch low {
-	case "study", "cds", "marks", "course", "contents", "unit", "module":
+	case "study", "cds", "marks", "course", "contents", "unit", "module",
+		"foreword", "overview", "synopsis", "preface", "acknowledgements", "acknowledgment",
+		"editorial", "index", "appendix", "appendices", "term", "courses":
+		return true
+	}
+	if pageFurnitureRE.MatchString(s) || moduleLevelRE.MatchString(s) {
 		return true
 	}
 	if containsAny(low,
@@ -1708,6 +2163,72 @@ func isNoiseTopic(s string) bool {
 	}
 	return false
 }
+
+// titleLikeTopics keeps the fallback topics that read as headings. It exists
+// because the glyph-level reader emits one topic per printed line, which on a
+// syllabus produces staff names, prose and page numbers alongside the real
+// headings.
+func titleLikeTopics(topics []ExtractedTopic) []ExtractedTopic {
+	kept := topics[:0]
+	for _, t := range topics {
+		name := strings.TrimSpace(t.Name)
+		if !looksLikeTitle(name) {
+			continue
+		}
+		t.Name = name
+		kept = append(kept, t)
+	}
+	return kept
+}
+
+var titlePunctuationRE = regexp.MustCompile(`[.;:!?]$`)
+
+// maxLineTopics is the point where the fallback stops believing it has found a
+// structure. A real outline names tens of sections; a document whose every
+// line looks like a heading is a timetable, a handbook or a catalogue, and
+// mapping it would invent a course that does not exist.
+const maxLineTopics = 60
+
+// fontArtefactRunes are the tail characters a broken font map leaves behind,
+// such as the ohm sign that ends almost every Cambridge timetable line.
+func fontArtefactTail(s string) bool {
+	runes := []rune(s)
+	last := runes[len(runes)-1]
+	switch last {
+	case '\u03A9', '\u2126', '\u00AE', '\u00A9', '\u2122', '\uFFFD':
+		return true
+	}
+	return last >= '\uFB00' && last <= '\uFB06'
+}
+
+func looksLikeTitle(s string) bool {
+	if len(s) < 3 || len(s) > 80 || titlePunctuationRE.MatchString(s) || strings.HasSuffix(s, ",") || strings.HasSuffix(s, "-") {
+		return false
+	}
+	if fontArtefactTail(s) {
+		return false
+	}
+	words := strings.Fields(s)
+	if len(words) > 9 {
+		return false
+	}
+	first := []rune(words[0])[0]
+	if !unicode.IsUpper(first) && !unicode.IsDigit(first) {
+		return false
+	}
+	// A heading is not a sentence: too many lowercase function words means the
+	// line is prose that happened to start with a capital.
+	lower := 0
+	for _, w := range words {
+		if w == "the" || w == "and" || w == "you" || w == "we" || w == "is" || w == "are" || w == "will" || w == "this" || w == "that" {
+			lower++
+		}
+	}
+	return lower <= 1
+}
+
+var pageFurnitureRE = regexp.MustCompile(`(?i)^page\s+\d+\s*(?:of\s+\d+)?$`)
+var moduleLevelRE = regexp.MustCompile(`(?i)^module\s+level\b`)
 
 var monthDateOnly = regexp.MustCompile(`(?i)^(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+20\d{2})?$`)
 var timestampRE = regexp.MustCompile(`(?i)^\d{1,2}/\d{1,2}/\d{2},\s+\d{1,2}:\d{2}\s*(am|pm)$`)

@@ -5,6 +5,7 @@ import (
 	"math"
 	"sort"
 	"strings"
+	"unicode"
 
 	"github.com/chuma-beep/mathua/internal/concepts"
 )
@@ -40,17 +41,24 @@ type conceptIndex struct {
 }
 
 // Mapper maps extracted topics onto the canonical DAG. It uses deterministic
-// lexical evidence, subject classification, modifier compatibility and the real
-// prerequisite graph. It never invents a concept.
+// lexical evidence, subject classification, modifier compatibility, prose
+// mentions scanning and the real prerequisite graph. It never invents a concept.
 type Mapper struct {
-	dag     *concepts.DAG
-	indexes []conceptIndex
-	idf     map[string]float64
-	byID    map[string]*conceptIndex
+	dag      *concepts.DAG
+	indexes  []conceptIndex
+	idf      map[string]float64
+	byID     map[string]*conceptIndex
+	mentions *mentionIndex
+	embedder *embeddingReranker
 }
 
 func NewMapper(dag *concepts.DAG) *Mapper {
-	m := &Mapper{dag: dag, idf: map[string]float64{}, byID: map[string]*conceptIndex{}}
+	m := &Mapper{
+		dag:      dag,
+		idf:      map[string]float64{},
+		byID:     map[string]*conceptIndex{},
+		embedder: newEmbeddingRerankerFromEnv(),
+	}
 	if dag == nil {
 		return m
 	}
@@ -98,45 +106,339 @@ func NewMapper(dag *concepts.DAG) *Mapper {
 		}
 		idx.depth = depth
 	}
+	m.mentions = buildMentionIndex(dag, m.byID)
 	return m
 }
 
-// MapDocument maps every extracted topic. It first infers the document's broad
-// subject so ambiguous phrases such as "Metric spaces" choose the matching
-// subject family.
+// MapDocument maps every extracted topic and runs Stage 4 (Direction B mentions
+// scan), Stage 5.2 (Rescue on unplaced topics) and Stage 6 (Origin assembly).
 func (m *Mapper) MapDocument(doc *ExtractedDocument) []Topic {
 	if doc == nil {
 		return nil
 	}
-	votes := map[string]int{}
-	var order []string
-	for _, topic := range doc.Topics {
-		if domain, score := m.classifyDomain(contentTokens(topic.Name)); domain != "" && score >= 0.5 {
-			if votes[domain] == 0 {
-				order = append(order, domain)
+	if doc.EmptyReason == EmptyReasonNoText {
+		doc.Origin = OriginEmpty
+		return []Topic{}
+	}
+
+	// Direction A: outline or schedule topics exist (R8.1, R8.2).
+	if len(doc.Topics) > 0 {
+		if doc.Origin == "" {
+			doc.Origin = OriginOutline
+		}
+		votes := map[string]int{}
+		var order []string
+		for _, topic := range doc.Topics {
+			if domain, score := m.classifyDomain(contentTokens(topic.Name)); domain != "" && score >= 0.5 {
+				if votes[domain] == 0 {
+					order = append(order, domain)
+				}
+				votes[domain]++
 			}
-			votes[domain]++
+		}
+		preferred := ""
+		best := 0
+		for _, domain := range order {
+			if votes[domain] > best {
+				preferred, best = domain, votes[domain]
+			}
+		}
+		out := make([]Topic, 0, len(doc.Topics))
+		for i, topic := range doc.Topics {
+			// A pre-bound Direction B topic skips the lexical scorer (R4.12).
+			if topic.ConceptID != "" {
+				if c := m.dag.Concept(topic.ConceptID); c != nil {
+					mapped := m.mentionTopic(i, MentionMatch{
+						ConceptID:    c.ID,
+						ConceptLabel: c.Label,
+						Domain:       c.Domain,
+						Mentions:     maxInt(1, topic.Mentions),
+						FirstPage:    maxInt(1, topic.Page),
+						BestEvidence: topic.Evidence,
+						StrongCount:  1,
+					})
+					if topic.ID != "" {
+						mapped.ID = topic.ID
+					}
+					out = append(out, mapped)
+					continue
+				}
+			}
+			mapped := m.MapTopicWithDomain(topic, preferred)
+			if mapped.ID == "" {
+				mapped.ID = fmt.Sprintf("t%d", i+1)
+			}
+			out = append(out, mapped)
+		}
+
+		// Stage 5.2: Rescue unmatched topics using their segment text or snippet (R5.2-R5.5).
+		mappedCount, unplacedCount, rescuedCount := 0, 0, 0
+		siblingsByParent := map[string]map[string]bool{}
+		for _, t := range out {
+			if t.ConceptID != "" {
+				mappedCount++
+				key := strings.ToLower(strings.TrimSpace(t.Parent))
+				if siblingsByParent[key] == nil {
+					siblingsByParent[key] = map[string]bool{}
+				}
+				siblingsByParent[key][t.ConceptID] = true
+			} else {
+				unplacedCount++
+			}
+		}
+
+		// An outline that places nothing, or a noisy outline of four or more
+		// heading-shaped lines that places fewer than three concepts, is weak
+		// evidence of real structure. Scan the document body and move to
+		// mentions when the prose carries substantially more real concepts,
+		// while preserving small legitimate 1-3 topic syllabi untouched.
+		noisyOutline := (mappedCount == 0 && len(out) > 0) || (len(out) >= 4 && mappedCount < 3)
+		if noisyOutline {
+			scan := m.ScanMentions(documentSegments(doc))
+			doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("mentions=%d accepted=%d rejected=%d", scan.TotalMentions, scan.AcceptedCount, scan.RejectedCount))
+			minAccepted := 2
+			if mappedCount > 0 {
+				minAccepted = maxInt(3, mappedCount*2)
+			}
+			if len(scan.Accepted) >= minAccepted {
+				doc.Origin = OriginMentions
+				doc.EmptyReason = ""
+				topics := make([]Topic, 0, len(scan.Accepted))
+				for i, match := range scan.Accepted {
+					topics = append(topics, m.mentionTopic(i, match))
+				}
+				doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("origin_moved=mentions topics=%d", len(topics)), fmt.Sprintf("mapped=%d unplaced=0 rescued=0", len(topics)))
+				return topics
+			}
+		}
+
+		sharedText := sharedSegmentTexts(doc.Segments)
+		suggested := map[string]bool{}
+		for i := range out {
+			if out[i].ConceptID != "" {
+				continue
+			}
+			rescueText, page := rescueTextForTopic(doc, doc.Topics[i])
+			if rescueText == "" || sharedText[rescueText] {
+				continue
+			}
+			exclude := mergeExclude(siblingsByParent[strings.ToLower(strings.TrimSpace(out[i].Parent))], suggested)
+			cands := m.Rescue(rescueText, page, exclude)
+			if len(cands) == 0 {
+				continue
+			}
+			for _, cand := range cands {
+				suggested[cand.ConceptID] = true
+			}
+			out[i].Suggested = cands
+			rescuedCount++
+		}
+		doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("mapped=%d unplaced=%d rescued=%d", mappedCount, unplacedCount, rescuedCount))
+		return out
+	}
+
+	// Direction B: No outline or schedule found; run mentions scan over segments (R8.1, R8.3).
+	segs := documentSegments(doc)
+	scan := m.ScanMentions(segs)
+	doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("mentions=%d accepted=%d rejected=%d", scan.TotalMentions, scan.AcceptedCount, scan.RejectedCount))
+	if len(scan.Accepted) > 0 {
+		doc.Origin = OriginMentions
+		doc.EmptyReason = ""
+		out := make([]Topic, 0, len(scan.Accepted))
+		for i, match := range scan.Accepted {
+			out = append(out, m.mentionTopic(i, match))
+		}
+		doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("mapped=%d unplaced=0 rescued=0", len(out)))
+		return out
+	}
+
+	doc.Origin = OriginEmpty
+	if !hasReadableText(joinSegmentTexts(segs), maxInt(1, doc.PageCount)) {
+		doc.EmptyReason = EmptyReasonNoText
+		for _, diag := range doc.Diagnostics {
+			if strings.HasPrefix(diag, "format=pdf") {
+				doc.NeedsOCR = true
+				break
+			}
+		}
+		doc.Diagnostics = append(doc.Diagnostics, "empty_reason=no_text")
+		return []Topic{}
+	}
+	doc.EmptyReason = EmptyReasonNoConcepts
+	doc.Diagnostics = append(doc.Diagnostics, "empty_reason=no_concepts")
+	return []Topic{}
+}
+
+func joinSegmentTexts(segs []Segment) string {
+	var b strings.Builder
+	for _, s := range segs {
+		if s.Heading != "" {
+			b.WriteString(s.Heading)
+			b.WriteByte('\n')
+		}
+		if s.Text != "" {
+			b.WriteString(s.Text)
+			b.WriteByte('\n')
 		}
 	}
-	// Iterate in document order so a tie is deterministic and favours the
-	// subject that appears first. A real analysis document that ends with a
-	// topology section should still prefer real analysis for duplicate labels.
-	preferred := ""
-	best := 0
-	for _, domain := range order {
-		if votes[domain] > best {
-			preferred, best = domain, votes[domain]
+	return b.String()
+}
+
+func isGlyphNoiseRune(r rune) bool {
+	if r == '\uFFFD' || (r < 0x20 && !unicode.IsSpace(r)) {
+		return true
+	}
+	if (r >= 0xE000 && r <= 0xF8FF) || (r >= 0xF0000 && r <= 0xFFFFD) || (r >= 0x100000 && r <= 0x10FFFD) {
+		return true
+	}
+	return false
+}
+
+// hasReadableText distinguishes real text from empty or broken-encoding glyph
+// streams (such as math-font PDFs without a /ToUnicode map) so unreadable files
+// are reported as no_text / needs_ocr rather than no_concepts.
+func hasReadableText(text string, pageCount int) bool {
+	var nonSpace, letters, noiseRunes, words3 int
+	runLen := 0
+	var prevRune rune
+	allSame := true
+
+	flushWord := func() {
+		if runLen >= 3 && !allSame {
+			words3++
+		}
+		runLen = 0
+		prevRune = 0
+		allSame = true
+	}
+
+	for _, r := range text {
+		if unicode.IsSpace(r) {
+			flushWord()
+			continue
+		}
+		nonSpace++
+		if isGlyphNoiseRune(r) {
+			noiseRunes++
+			flushWord()
+			continue
+		}
+		if unicode.IsLetter(r) {
+			letters++
+			low := unicode.ToLower(r)
+			if runLen == 0 {
+				prevRune = low
+				allSame = true
+			} else if low != prevRune {
+				allSame = false
+			}
+			runLen++
+			continue
+		}
+		flushWord()
+	}
+	flushWord()
+
+	if letters < 6 || words3 == 0 {
+		return false
+	}
+	if nonSpace >= 40 {
+		letterRatio := float64(letters) / float64(nonSpace)
+		noiseRatio := float64(noiseRunes) / float64(nonSpace)
+		if noiseRatio >= 0.25 && words3 < 15 {
+			return false
+		}
+		if letterRatio < 0.15 && words3 < 15 {
+			return false
+		}
+		if pageCount >= 3 && words3 < pageCount*2 && letterRatio < 0.30 {
+			return false
 		}
 	}
-	out := make([]Topic, 0, len(doc.Topics))
-	for i, topic := range doc.Topics {
-		mapped := m.MapTopicWithDomain(topic, preferred)
-		if mapped.ID == "" {
-			mapped.ID = fmt.Sprintf("t%d", i+1)
+	return true
+}
+
+// documentSegments returns the segments to scan, rebuilding them from sections
+// when the extractor did not record any.
+func documentSegments(doc *ExtractedDocument) []Segment {
+	if doc == nil {
+		return nil
+	}
+	if len(doc.Segments) > 0 {
+		return doc.Segments
+	}
+	segs := make([]Segment, 0, len(doc.Sections))
+	for _, sec := range doc.Sections {
+		segs = append(segs, Segment{
+			Heading:   sec.Heading,
+			Level:     sec.Level,
+			Page:      maxInt(1, sec.Page),
+			EndPage:   maxInt(maxInt(1, sec.Page), sec.EndPage),
+			Text:      sec.Text,
+			Truncated: sec.Truncated,
+		})
+	}
+	return segs
+}
+
+// sharedSegmentTexts reports the segment bodies that more than one heading
+// carries. A page-granular segmentation gives every heading on a page the same
+// text, so rescuing from it attaches the same candidate to unrelated topics.
+func sharedSegmentTexts(segments []Segment) map[string]bool {
+	count := map[string]int{}
+	for _, seg := range segments {
+		text := strings.TrimSpace(seg.Text)
+		if text == "" {
+			continue
 		}
-		out = append(out, mapped)
+		count[text]++
+	}
+	shared := map[string]bool{}
+	for text, n := range count {
+		if n > 1 {
+			shared[text] = true
+		}
+	}
+	return shared
+}
+
+func mergeExclude(a, b map[string]bool) map[string]bool {
+	out := make(map[string]bool, len(a)+len(b))
+	for k := range a {
+		out[k] = true
+	}
+	for k := range b {
+		out[k] = true
 	}
 	return out
+}
+
+// rescueTextForTopic picks the unmatched topic's own segment text when segmented
+// by heading, or falls back to its section snippet when the document has only a
+// whole-document segment (R5.2).
+func rescueTextForTopic(doc *ExtractedDocument, topic ExtractedTopic) (string, int) {
+	page := maxInt(1, topic.Page)
+	if len(doc.Segments) == 1 && doc.Segments[0].Heading == "" {
+		if strings.TrimSpace(topic.Snippet) != "" {
+			return topic.Snippet, page
+		}
+		return "", page
+	}
+	nameLow := strings.ToLower(strings.TrimSpace(topic.Name))
+	if nameLow != "" {
+		for _, seg := range doc.Segments {
+			hLow := strings.ToLower(strings.TrimSpace(seg.Heading))
+			if hLow != "" && (hLow == nameLow || strings.Contains(hLow, nameLow)) {
+				if strings.TrimSpace(seg.Text) != "" {
+					return seg.Text, maxInt(1, seg.Page)
+				}
+			}
+		}
+	}
+	if strings.TrimSpace(topic.Snippet) != "" {
+		return topic.Snippet, page
+	}
+	return "", page
 }
 
 // MapTopic maps one topic without document-level subject context.
@@ -146,6 +448,51 @@ func (m *Mapper) MapTopic(topic ExtractedTopic) Topic {
 
 // MapTopicWithDomain maps one topic and uses preferredDomain only as a
 // tie-breaker.
+
+// genericTopicWords are the section names that say nothing about the subject.
+// They borrow their meaning from the unit that contains them.
+var genericTopicWords = map[string]bool{
+	"definition": true, "definitions": true, "introduction": true, "overview": true,
+	"summary": true, "applications": true, "application": true, "examples": true,
+	"example": true, "exercises": true, "exercise": true, "properties": true,
+	"property": true, "types": true, "type": true, "methods": true, "method": true,
+	"techniques": true, "technique": true, "theorems": true, "theorem": true,
+	"proof": true, "proofs": true, "problems": true, "problem": true, "review": true,
+	"notation": true, "basics": true, "concepts": true, "rules": true,
+	"operations": true, "formulae": true, "formulas": true,
+}
+
+// genericTopicEvidence reports whether a title that names no subject of its own
+// ("Definition", "Theorem") is supported by body text that says something the
+// unit does not already say. Without that, a parent word such as "series"
+// alone would pull the topic into an unrelated series concept.
+func genericTopicEvidence(snippet, parent map[string]bool, idx *conceptIndex) bool {
+	if len(snippet) == 0 {
+		return false
+	}
+	for token := range snippet {
+		if parent[token] || genericTopicWords[token] {
+			continue
+		}
+		if idx.labelTokens[token] || idx.allTokens[token] {
+			return true
+		}
+	}
+	return false
+}
+
+func allGenericTokens(tokens map[string]bool) bool {
+	if len(tokens) == 0 || len(tokens) > 3 {
+		return false
+	}
+	for token := range tokens {
+		if !genericTopicWords[token] {
+			return false
+		}
+	}
+	return true
+}
+
 func (m *Mapper) MapTopicWithDomain(topic ExtractedTopic, preferredDomain string) Topic {
 	t := Topic{
 		ID:             topic.ID,
@@ -163,17 +510,48 @@ func (m *Mapper) MapTopicWithDomain(topic ExtractedTopic, preferredDomain string
 	}
 	phrase := normaliseTopicPhrase(topic.Name)
 	tokens := contentTokens(topic.Name + " " + strings.Join(topic.Objectives, " "))
+	parentTokens := contentTokens(topic.Parent)
+	// A subtopic such as "3.1 Definition" carries no subject of its own. Its
+	// unit does, so the unit is read as context rather than as a second title.
+	// A short name that does carry a subject, such as "Simpson's Rule", keeps
+	// its own words; merging the unit there would bury the alias.
+	titleGeneric := allGenericTokens(tokens)
+	if titleGeneric && len(parentTokens) > 0 {
+		phrase = normaliseTopicPhrase(topic.Name + " " + topic.Parent)
+		for token := range parentTokens {
+			tokens[token] = true
+		}
+	}
 	domainTokens := cloneTokens(tokens)
-	for token := range subjectTokens(topic.Name + " " + strings.Join(topic.Objectives, " ")) {
+	// The unit supplies subject context that the section title omits:
+	// "Function of a Function" is a one-variable chain rule on its own, but
+	// under "Partial Differentiation" it is the multivariable version.
+	for token := range parentTokens {
+		domainTokens[token] = true
+	}
+	for token := range subjectTokens(topic.Name + " " + strings.Join(topic.Objectives, " ") + " " + topic.Parent) {
 		domainTokens[token] = true
 	}
 	domain, domainScore := m.classifyDomain(domainTokens)
-	if preferredDomain != "" && (domainScore < 0.5 || domain == preferredDomain) {
+	// A multi-domain course such as a modular calculus and numerical analysis
+	// text must not be forced into one subject. The unit decides when the line
+	// itself is silent, and the document preference is only the last resort.
+	if domainScore < 0.5 && len(parentTokens) > 0 {
+		parentDomainTokens := cloneTokens(parentTokens)
+		for token := range subjectTokens(topic.Parent) {
+			parentDomainTokens[token] = true
+		}
+		if parentDomain, parentScore := m.classifyDomain(parentDomainTokens); parentScore >= 0.5 {
+			domain = parentDomain
+			domainScore = parentScore * 0.75
+		}
+	}
+	if preferredDomain != "" && domainScore < 0.5 {
 		domain = preferredDomain
 	}
 	if isBroadTopic(phrase) {
 		t.Rationale = "This is a broad subject name, not a specific concept. It is left unmatched; the closest concepts are suggestions only."
-		t.Supporting = m.supporting(tokens, domain, 4)
+		t.Supporting = m.supporting(tokens, parentTokens, domain, 4)
 		return t
 	}
 	if containsAny(phrase, "assessment", "grading", "exam", "grading policy") {
@@ -184,9 +562,35 @@ func (m *Mapper) MapTopicWithDomain(topic ExtractedTopic, preferredDomain string
 		t.Rationale = "The topic has no searchable mathematical terms."
 		return t
 	}
+	snippetTokens := contentTokens(topic.Snippet)
 	aliasID := exactAlias(topic.Name)
 	if aliasID == "" {
 		aliasID = canonicalAlias(phrase)
+	}
+	if aliasID != "" {
+		if idx := m.byID[aliasID]; idx != nil && parentTokens["partial"] {
+			if override := domainAlias(phrase, "partial_context"); override != "" {
+				aliasID = override
+				idx = m.byID[aliasID]
+			}
+		}
+		if idx := m.byID[aliasID]; idx != nil {
+			// The same words can name different concepts in different
+			// subjects: "chain rule" is a calculus I derivative but a
+			// multivariable rule in a calculus III unit, and "Simpson's
+			// rule" belongs to numerical analysis there. A strong subject
+			// for the topic overrides the default destination.
+			if domain != "" && domainScore >= 0.5 && idx.domain != domain {
+				// Only a recorded override moves the alias. Dropping it
+				// otherwise let a subject misclassification such as reading
+				// "Vectors in Space" as linear algebra send an exact name to a
+				// weaker neighbour.
+				if override := domainAlias(phrase, domain); override != "" {
+					aliasID = override
+					idx = m.byID[aliasID]
+				}
+			}
+		}
 	}
 	if aliasID != "" {
 		if idx := m.byID[aliasID]; idx != nil {
@@ -205,10 +609,30 @@ func (m *Mapper) MapTopicWithDomain(topic ExtractedTopic, preferredDomain string
 	var candidates []scoredCandidate
 	for i := range m.indexes {
 		idx := &m.indexes[i]
-		if !sharesCoreToken(tokens, idx) {
+		if !sharesCoreToken(tokens, idx) && !(allGenericTokens(tokens) && sharesCoreToken(parentTokens, idx)) {
 			continue
 		}
-		score := m.scoreTopic(phrase, tokens, domain, domainScore, preferredDomain, idx)
+		// A title such as "Definition" says nothing on its own, and the unit
+		// name would send it to whichever concept shares the unit's words. It
+		// earns a match only when its own text names something the unit does not.
+		if titleGeneric && !genericTopicEvidence(snippetTokens, parentTokens, idx) {
+			continue
+		}
+		// A title of one or two words carries too little evidence for a
+		// token-overlap match: "Conditions" is not numerical conditioning and
+		// "Number Theory" is not a condition number. Such a title must name
+		// the concept's own head word, and a weak subject must match the
+		// label outright.
+		if len(tokens) <= 2 {
+			head := headContentToken(topic.Name)
+			if head == "" || !(idx.labelTokens[head] || idx.allTokens[head]) {
+				continue
+			}
+			if domainScore < 0.5 && normaliseTopicPhrase(idx.concept.Label) != phrase {
+				continue
+			}
+		}
+		score := m.scoreTopic(phrase, tokens, parentTokens, snippetTokens, domain, domainScore, preferredDomain, idx)
 		if score > 0 {
 			candidates = append(candidates, scoredCandidate{idx: idx, score: score})
 		}
@@ -225,9 +649,18 @@ func (m *Mapper) MapTopicWithDomain(topic ExtractedTopic, preferredDomain string
 		}
 		return candidates[i].idx.depth < candidates[j].idx.depth
 	})
+	if m.embedder != nil && m.embedder.enabled() && len(candidates) >= 2 {
+		m.embedder.rerank(topic.Name, candidates)
+		sort.SliceStable(candidates, func(i, j int) bool {
+			if math.Abs(candidates[i].score-candidates[j].score) > 0.015 {
+				return candidates[i].score > candidates[j].score
+			}
+			return candidates[i].idx.depth < candidates[j].idx.depth
+		})
+	}
 	if len(candidates) == 0 || candidates[0].score < LowThreshold {
 		t.Rationale = "No canonical concept has enough specific evidence for a defensible match."
-		t.Supporting = m.supporting(tokens, domain, 4)
+		t.Supporting = m.supporting(tokens, parentTokens, domain, 4)
 		return t
 	}
 	bestCandidate := candidates[0]
@@ -240,12 +673,27 @@ func (m *Mapper) MapTopicWithDomain(topic ExtractedTopic, preferredDomain string
 	t.DirectPrerequisites = directPrereqIDs(m.dag, bestCandidate.idx.concept.ID)
 	t.TransitivePrerequisites = transitivePrereqIDs(m.dag, bestCandidate.idx.concept.ID)
 	if t.Confidence != ConfidenceHigh {
-		t.Supporting = m.supporting(tokens, domain, 4, bestCandidate.idx.concept.ID)
+		t.Supporting = m.supporting(tokens, parentTokens, domain, 4, bestCandidate.idx.concept.ID)
 	}
 	return t
 }
 
-func (m *Mapper) scoreTopic(phrase string, topic map[string]bool, domain string, domainScore float64, preferred string, idx *conceptIndex) float64 {
+// headContentToken returns the last word of a title after the same folding the
+// rest of the mapper uses. English noun phrases put the subject last, so it is
+// the word that decides what a two-word title is about.
+func headContentToken(name string) string {
+	words := strings.Fields(normaliseTopicPhrase(name))
+	for i := len(words) - 1; i >= 0; i-- {
+		token := mathStem(singular(words[i]))
+		if token == "" || stopwords[token] || genericTopicWords[token] {
+			continue
+		}
+		return token
+	}
+	return ""
+}
+
+func (m *Mapper) scoreTopic(phrase string, topic, parent, snippet map[string]bool, domain string, domainScore float64, preferred string, idx *conceptIndex) float64 {
 	if phrase != "" && phrase == idx.label {
 		base := 0.96
 		if preferred != "" && idx.domain == preferred {
@@ -260,16 +708,24 @@ func (m *Mapper) scoreTopic(phrase string, topic map[string]bool, domain string,
 		}
 		return math.Min(1, base)
 	}
+	if structuralConflict(topic, idx.labelTokens) || structureOnlyEvidence(topic, idx.labelTokens) {
+		return 0
+	}
 	labelCoverage := m.weightedCoverage(topic, idx.labelTokens)
 	topicCoverage := m.weightedCoverage(idx.labelTokens, topic)
 	jaccard := m.weightedJaccard(topic, idx.labelTokens)
-	bestKP := 0.0
-	for _, kp := range idx.kp {
-		if s := m.weightedCoverage(topic, kp.tokens); s > bestKP {
-			bestKP = s
-		}
-	}
+	bestKP := bestKPCoverage(m, topic, idx)
 	base := 0.40*labelCoverage + 0.20*topicCoverage + 0.20*jaccard + 0.20*bestKP
+	// The unit that contains a topic is context, not a second title. It can
+	// lift a section such as "Definition" towards its subject, so it is
+	// weighted below the topic's own words rather than merged into them.
+	if len(parent) > 0 {
+		parentCoverage := 0.5*m.weightedCoverage(parent, idx.labelTokens) + 0.5*bestKPCoverage(m, parent, idx)
+		base = 0.38*labelCoverage + 0.18*topicCoverage + 0.18*jaccard + 0.16*bestKP + 0.10*parentCoverage
+	}
+	if len(snippet) > 0 {
+		base += 0.06 * m.weightedCoverage(snippet, idx.allTokens)
+	}
 	if domain != "" {
 		if idx.domain == domain {
 			base += 0.14
@@ -280,34 +736,39 @@ func (m *Mapper) scoreTopic(phrase string, topic map[string]bool, domain string,
 	if preferred != "" && idx.domain == preferred {
 		base += 0.04
 	}
+	// A concept whose label carries a modifier the topic does not mention is
+	// not the concept the topic names. Only the label is evidence here: a
+	// knowledge point may legitimately use words the title omits, which is why
+	// this used to over-penalise correct matches.
+	penalty := 0.0
 	extraModifiers := 0
-	for token := range idx.allTokens {
-		if isModifier(token) && !topic[token] {
+	for token := range idx.labelTokens {
+		if isModifier(token) && !topic[token] && !parent[token] {
 			extraModifiers++
 		}
 	}
 	if extraModifiers > 0 {
-		base -= 0.10 * math.Min(3, float64(extraModifiers))
+		penalty += 0.06 * math.Min(2, float64(extraModifiers))
 	}
 	extraGeneric := 0
 	for token := range idx.labelTokens {
-		if isGenericToken(token) && !topic[token] {
+		if isGenericToken(token) && !topic[token] && !parent[token] {
 			extraGeneric++
 		}
 	}
 	if extraGeneric > 0 {
-		base -= 0.04 * math.Min(2, float64(extraGeneric))
+		penalty += 0.04 * math.Min(2, float64(extraGeneric))
 	}
 	extraSubject := 0
-	for token := range idx.allTokens {
-		if isSubjectNoun(token) && !topic[token] {
+	for token := range idx.labelTokens {
+		if isSubjectNoun(token) && !topic[token] && !parent[token] {
 			extraSubject++
 		}
 	}
 	if extraSubject > 0 {
-		base -= 0.16 * math.Min(3, float64(extraSubject))
+		penalty += 0.08 * math.Min(2, float64(extraSubject))
 	}
-	base -= 0.004 * float64(idx.depth)
+	base -= math.Min(0.20, penalty)
 	if base < 0 {
 		return 0
 	}
@@ -315,6 +776,65 @@ func (m *Mapper) scoreTopic(phrase string, topic map[string]bool, domain string,
 		return 1
 	}
 	return base
+}
+
+// structuralConflict reports a topic and a label that name different algebraic
+// structures. "Ring homomorphisms" is not a group homomorphism, and a shared
+// word such as "homomorphism" must not bridge the two.
+var structureNouns = map[string]bool{"group": true, "ring": true, "field": true, "module": true, "ideal": true}
+
+func structuralConflict(topic, label map[string]bool) bool {
+	topicHit := false
+	for token := range structureNouns {
+		if topic[token] {
+			topicHit = true
+			break
+		}
+	}
+	if !topicHit {
+		return false
+	}
+	for token := range structureNouns {
+		if topic[token] && label[token] {
+			return false
+		}
+	}
+	// A topic that names a structure must meet that structure in the label.
+	// Otherwise a shared method word such as "homomorphism" carries it to a
+	// concept from an unrelated structure.
+	return true
+}
+
+// structureOnlyEvidence reports a topic whose only shared word with a label is
+// a structural noun. "Ring homomorphisms" shares "ring" with a valuation
+// concept, and that is not enough to call them the same idea.
+func structureOnlyEvidence(topic, label map[string]bool) bool {
+	specific := false
+	for token := range topic {
+		if !isGenericToken(token) && !structureNouns[token] {
+			specific = true
+			break
+		}
+	}
+	if !specific {
+		return false
+	}
+	for token := range topic {
+		if label[token] && !structureNouns[token] && !isGenericToken(token) {
+			return false
+		}
+	}
+	return true
+}
+
+func bestKPCoverage(m *Mapper, needle map[string]bool, idx *conceptIndex) float64 {
+	best := 0.0
+	for _, kp := range idx.kp {
+		if s := m.weightedCoverage(needle, kp.tokens); s > best {
+			best = s
+		}
+	}
+	return best
 }
 
 func (m *Mapper) rationale(phrase string, topic map[string]bool, c scoredCandidate, domain string) string {
@@ -356,7 +876,7 @@ func (m *Mapper) kpOrdinals(topic map[string]bool, idx *conceptIndex) []int {
 	return ids
 }
 
-func (m *Mapper) supporting(topic map[string]bool, domain string, limit int, exclude ...string) []string {
+func (m *Mapper) supporting(topic, parent map[string]bool, domain string, limit int, exclude ...string) []string {
 	type candidate struct {
 		id    string
 		score float64
@@ -371,7 +891,7 @@ func (m *Mapper) supporting(topic map[string]bool, domain string, limit int, exc
 		if skip[idx.concept.ID] || !sharesCoreToken(topic, idx) {
 			continue
 		}
-		score := m.scoreTopic("", topic, domain, 1, domain, idx)
+		score := m.scoreTopic("", topic, parent, nil, domain, 1, domain, idx)
 		if score < 0.28 {
 			continue
 		}
@@ -528,6 +1048,18 @@ func containsPhrase(haystack, needle string) bool {
 func normaliseTopicPhrase(s string) string {
 	s = normaliseUnicode(strings.ToLower(s))
 	s = strings.TrimSpace(s)
+	// Regional and textbook wording that names the same standard concept.
+	s = strings.NewReplacer(
+		"leibnitz", "leibniz",
+		"trapezium", "trapezoidal",
+		"function of a function", "chain rule",
+		"numerical integrations", "numerical integration",
+		"mean-value", "mean value",
+	).Replace(s)
+	// A possessive names the same idea: "Leibnitz's Formula" and "Leibniz
+	// formula" are one topic, so drop the possessive before the alias lookup.
+	s = strings.ReplaceAll(s, "'s ", " ")
+	s = strings.TrimSuffix(s, "'s")
 	for _, prefix := range []string{"topics in ", "introduction to ", "intro to ", "survey of ", "selected topics in "} {
 		s = strings.TrimPrefix(s, prefix)
 	}
@@ -546,7 +1078,7 @@ func contentTokens(s string) map[string]bool {
 		if stopwords[token] || isGenericToken(token) {
 			continue
 		}
-		out[token] = true
+		out[mathStem(token)] = true
 	}
 	return out
 }
@@ -564,17 +1096,76 @@ func normalisePhrase(s string) string {
 	return strings.Join(tokens, " ")
 }
 
+// singularWords are words that end in s or es and are already singular, or
+// whose plural form is not the one a suffix rule would produce. Stripping a
+// letter from any of them turns a mathematical term into a different word:
+// "series" must not become "serie" and "analysis" must not become "analysi".
+var singularWords = map[string]bool{
+	"series": true, "analysis": true, "calculus": true, "continuous": true,
+	"discontinuous": true, "homogeneous": true, "basis": true, "radius": true,
+	"locus": true, "focus": true, "modulus": true, "hypothesis": true,
+	"thesis": true, "ellipsis": true, "mathematics": true, "statistics": true,
+	"physics": true, "dynamics": true, "mechanics": true, "combinatorics": true,
+	"asymptotics": true, "gauss": true, "stokes": true, "bayes": true,
+	"leibniz": true, "laplace": true, "fourier": true, "riemann": true,
+	"euler": true,
+}
+
+// singularPlurals are the irregular plurals a suffix rule cannot recover.
+var singularPlurals = map[string]string{
+	"matrices": "matrix", "indices": "index", "vertices": "vertex",
+	"axes": "axis", "radii": "radius", "loci": "locus", "foci": "focus",
+	"extrema": "extremum", "maxima": "maximum", "minima": "minimum",
+	"formulae": "formula", "theses": "thesis", "hypotheses": "hypothesis",
+	"bases": "basis",
+}
+
 func singular(s string) string {
+	if singularWords[s] {
+		return s
+	}
+	if plural, ok := singularPlurals[s]; ok {
+		return plural
+	}
 	switch {
 	case strings.HasSuffix(s, "ies") && len(s) > 4:
 		return s[:len(s)-3] + "y"
 	case strings.HasSuffix(s, "ses") || strings.HasSuffix(s, "xes") || strings.HasSuffix(s, "ches") || strings.HasSuffix(s, "shes"):
 		return s[:len(s)-2]
-	case strings.HasSuffix(s, "s") && !strings.HasSuffix(s, "ss") && len(s) > 3:
+	case strings.HasSuffix(s, "s") && !strings.HasSuffix(s, "ss") && !strings.HasSuffix(s, "us") && !strings.HasSuffix(s, "is") && len(s) > 3:
 		return s[:len(s)-1]
 	default:
 		return s
 	}
+}
+
+// mathStem folds the word forms that name one mathematical idea so a label
+// written with a noun and a syllabus written with a verb still share a token.
+var mathStems = map[string]string{
+	"differentiation": "deriv", "differentiability": "deriv", "differentiable": "deriv",
+	"differentiate": "deriv", "derivative": "deriv",
+	"continuity": "continu", "continuous": "continu", "discontinuity": "continu", "discontinuous": "continu",
+	"convergence": "converg", "convergent": "converg", "converge": "converg", "converging": "converg",
+	"divergence": "diverg", "divergent": "diverg", "diverge": "diverg", "diverging": "diverg",
+	"integration": "integr", "integrable": "integr", "integrability": "integr", "integrate": "integr", "integral": "integr",
+	"expansion": "expan", "expand": "expan", "expanding": "expan",
+	"orthogonal": "orthogon", "orthogonality": "orthogon", "orthonormal": "orthogon", "orthonormality": "orthogon",
+	"diagonalize": "diagonal", "diagonalizable": "diagonal", "diagonalization": "diagonal",
+	"invertible": "invert", "invertibility": "invert", "inverse": "invert",
+	"homogeneous": "homogen", "homogeneity": "homogen",
+	"implicit": "implicit", "implicitly": "implicit",
+	"parametric": "parametr", "parametrization": "parametr", "parameterization": "parametr",
+	"approximation": "approx", "approximate": "approx", "approximating": "approx",
+	"maximum": "extrem", "minimum": "extrem", "extremum": "extrem",
+	"partial": "partial", "partially": "partial",
+	"multivariable": "multivar", "multivariate": "multivar",
+}
+
+func mathStem(s string) string {
+	if stem, ok := mathStems[s]; ok {
+		return stem
+	}
+	return s
 }
 
 var stopwords = map[string]bool{
@@ -623,6 +1214,10 @@ func isSubjectNoun(s string) bool {
 	case "group", "ring", "field", "module", "ideal", "galois", "graph", "matrix", "vector", "distribution", "neural", "network", "convolutional", "recurrent", "partial", "ordinary":
 		return true
 	}
+	switch mathStem(singular(s)) {
+	case "partial", "invert", "continu", "parametr", "multivar", "extrem", "homogen":
+		return true
+	}
 	return false
 }
 
@@ -636,6 +1231,10 @@ func isModifier(s string) bool {
 		"singular", "spectral", "random", "stationary", "recurrent", "cauchy", "riemann", "lebesgue",
 		"fourier", "laplace", "linear", "quadratic", "cubic", "trigonometric", "exponential",
 		"logarithmic", "rational", "irrational", "algebraic", "analytic", "smooth", "weak":
+		return true
+	}
+	switch mathStem(singular(s)) {
+	case "continu", "invert", "partial", "extrem", "homogen", "multivar", "parametr":
 		return true
 	}
 	return false
@@ -681,6 +1280,26 @@ func canonicalAlias(phrase string) string {
 	return ""
 }
 
+// domainAliases hold the phrases that name a different concept inside another
+// subject. "Chain rule" is a calculus I derivative and a multivariable rule in
+// a calculus III unit; the unit decides which one the syllabus means.
+var domainAliases = map[string]string{
+	"chain rule|calc3":                    "calc.deriv.chain_multi",
+	"implicit differentiation|calc3":      "calc.multi.implicit_function",
+	"trapezoidal rule|numerical_analysis": "numa.integration.trapezoid",
+	"trapezoid rule|numerical_analysis":   "numa.integration.trapezoid",
+	"simpson rule|numerical_analysis":     "numa.integration.simpson",
+	"continuity|calc3":                    "calc.multi.continuity",
+	// The unit title is a stronger cue than the domain scorer when the
+	// section name is itself a one-variable phrase.
+	"chain rule|partial_context":               "calc.deriv.chain_multi",
+	"implicit differentiation|partial_context": "calc.multi.implicit_function",
+}
+
+func domainAlias(phrase, domain string) string {
+	return domainAliases[phrase+"|"+domain]
+}
+
 // exactAliases are checked before the token-normalised alias table. They keep
 // phrases that differ only by a stopword apart: "vector spaces" is the abstract
 // linear-algebra structure, while "vectors in space" is three-dimensional
@@ -700,34 +1319,57 @@ func exactAlias(name string) string {
 }
 
 var aliases = map[string]string{
-	"derivative":                            "calc.deriv.concept",
-	"limit":                                 "calc.limit.concept",
-	"continuity":                            "calc.limit.continuity",
-	"integration":                           "calc.integral.definite",
-	"vector space":                          "linalg.space.axioms",
-	"vector spaces":                         "linalg.space.axioms",
-	"eigenvalue":                            "linalg.eigen.concept",
-	"eigenvector":                           "linalg.eigen.concept",
-	"determinant":                           "linalg.det.properties",
-	"linear transformation":                 "linalg.lintrans.concept",
-	"orthogonality":                         "linalg.inner_product",
-	"metric space":                          "ra.metric.spaces",
-	"compactness":                           "ra.limit.compact",
-	"brouwer fixed point theorem":           "topo.brouwer",
-	"dynamic programming":                   "discrete.algorithms.dynamic_programming",
-	"bayes theorem":                         "stat.prob.bayes",
-	"markov chain":                          "prob.process.markov_chain",
-	"fourier series":                        "calc.series.fourier",
-	"modular arithmetic":                    "nt.basics.modular",
-	"linear programming":                    "optim.lp_standard_form",
-	"hypothesis testing":                    "stat.infer.hypothesis",
-	"limits and continuity":                 "calc.limit.concept",
-	"applications of differentiation":       "calc.deriv.applications",
-	"applications of derivatives":           "calc.deriv.applications",
-	"least-squares regression line":         "stat.reg.least_squares",
-	"least squares regression line":         "stat.reg.least_squares",
-	"vectors":                               "precalc.vector.basics",
-	"geometrical representation of vectors": "precalc.vector.basics",
+	"derivative":                             "calc.deriv.concept",
+	"chain rule":                             "calc.deriv.chain_rule",
+	"fundamental theorem of calculus":        "calc.integral.ftc",
+	"trapezoidal rule":                       "calc.integral.trapezoid",
+	"trapezoid rule":                         "calc.integral.trapezoid",
+	"leibniz formula":                        "calc.deriv.leibniz_rule",
+	"leibniz theorem":                        "calc.deriv.leibniz_rule",
+	"higher derivatives and leibniz formula": "calc.deriv.leibniz_rule",
+	"maclaurin series":                       "calc.series.maclaurin",
+	"taylor and maclaurin series":            "calc.series.taylor",
+	"mean value theorem":                     "calc.deriv.mvt",
+	"numerical integration":                  "calc.integral.numerical",
+	"simpson rule":                           "calc.integral.simpson",
+	"absolute convergence":                   "calc.series.absolute",
+	"power series":                           "calc.series.power",
+	"absolute convergence and conditional convergence": "calc.series.absolute",
+	"error estimates":                           "numa.integration.error",
+	"error estimate":                            "numa.integration.error",
+	"error bounds for quadrature":               "numa.integration.error",
+	"higher order partial derivatives":          "calc.deriv.partial_higher",
+	"rates of change":                           "calc.deriv.rate",
+	"average and instantaneous rates of change": "calc.deriv.rate",
+	"partial differentiation":                   "calc.deriv.partial",
+	"partial derivative":                        "calc.deriv.partial",
+	"limit":                                     "calc.limit.concept",
+	"continuity":                                "calc.limit.continuity",
+	"integration":                               "calc.integral.definite",
+	"vector space":                              "linalg.space.axioms",
+	"vector spaces":                             "linalg.space.axioms",
+	"eigenvalue":                                "linalg.eigen.concept",
+	"eigenvector":                               "linalg.eigen.concept",
+	"determinant":                               "linalg.det.properties",
+	"linear transformation":                     "linalg.lintrans.concept",
+	"orthogonality":                             "linalg.inner_product",
+	"metric space":                              "ra.metric.spaces",
+	"compactness":                               "ra.limit.compact",
+	"brouwer fixed point theorem":               "topo.brouwer",
+	"dynamic programming":                       "discrete.algorithms.dynamic_programming",
+	"bayes theorem":                             "stat.prob.bayes",
+	"markov chain":                              "prob.process.markov_chain",
+	"fourier series":                            "calc.series.fourier",
+	"modular arithmetic":                        "nt.basics.modular",
+	"linear programming":                        "optim.lp_standard_form",
+	"hypothesis testing":                        "stat.infer.hypothesis",
+	"limits and continuity":                     "calc.limit.concept",
+	"applications of differentiation":           "calc.deriv.applications",
+	"applications of derivatives":               "calc.deriv.applications",
+	"least-squares regression line":             "stat.reg.least_squares",
+	"least squares regression line":             "stat.reg.least_squares",
+	"vectors":                                   "precalc.vector.basics",
+	"geometrical representation of vectors":     "precalc.vector.basics",
 	"geometrical representation of vectors in 1-3 dimensions": "precalc.vector.basics",
 	"types of vectors":                                  "precalc.vector.basics",
 	"two equal vectors":                                 "precalc.vector.basics",
@@ -760,6 +1402,26 @@ var aliases = map[string]string{
 	"the formula for a parabola vertical axis":          "alg.conic.parabola",
 	"parabola with horizontal axis":                     "alg.conic.parabola",
 	"shifting the vertex of a parabola from the origin": "alg.conic.translation",
+	"limit continuity and differentiability":            "calc.limit.continuity",
+	"convergence of infinite series":                    "calc.series.concept",
+	"continuous and discontinuous functions":            "calc.limit.continuity",
+	"functions of several independent variables":        "calc.multi.functions_several",
+	"first partial derivatives":                         "calc.deriv.partial",
+	"higher partial derivatives":                        "calc.deriv.partial_higher",
+	"higher total derivatives":                          "calc.deriv.partial_higher",
+	"total derivatives":                                 "calc.deriv.total_diff",
+	"commutative property of partial differentiation":   "calc.deriv.partial",
+	"euler theorem":                                     "calc.multi.euler_homogeneous",
+	"change of variables":                               "calc.multi.transform_jacobian",
+	"taylor theorem for function of two independent":    "calc.multi.taylor2",
+	"maxima and minima of function of two variables":    "calc.multi.saddle_test",
+	"alternating series":                                "calc.series.alternating",
+	"absolute convergence test":                         "calc.series.absolute",
+	"product of two series":                             "calc.series.cauchy_product",
+	"taylor theorem":                                    "calc.series.taylor",
+	"standard expansions":                               "calc.series.maclaurin",
+	"series expansion method":                           "calc.series.taylor",
+	"theorem on series":                                 "calc.series.concept",
 }
 
 func (m *Mapper) classifyDomain(topic map[string]bool) (string, float64) {
@@ -773,7 +1435,7 @@ func (m *Mapper) classifyDomain(topic map[string]bool) (string, float64) {
 	}
 	sort.Strings(domains)
 	for _, domain := range domains {
-		keywords := domainKeywords[domain]
+		keywords := domainKeywordSets[domain]
 		score := 0.0
 		for token := range topic {
 			if keywords[token] {
@@ -794,7 +1456,7 @@ func (m *Mapper) classifyDomain(topic map[string]bool) (string, float64) {
 var domainKeywords = map[string]map[string]bool{
 	"calc1":                  setOf("derivative", "differentiation", "limit", "continuity", "tangent", "slope", "optimization", "integral", "antiderivative", "function", "graph", "asymptote", "rate", "change"),
 	"calc2":                  setOf("sequence", "series", "convergence", "divergence", "taylor", "maclaurin", "improper", "integration", "part", "substitution", "polar", "parametric", "arc", "length", "volume"),
-	"calc3":                  setOf("multivariable", "partial", "gradient", "directional", "jacobian", "double", "triple", "surface", "line", "flux", "divergence", "curl", "stokes", "green", "vector", "field", "lagrange", "maximum", "minimum"),
+	"calc3":                  setOf("multivariable", "partial", "derivative", "differentiation", "chain", "gradient", "directional", "jacobian", "double", "triple", "surface", "line", "flux", "divergence", "curl", "stokes", "green", "vector", "field", "lagrange", "maximum", "minimum"),
 	"linear_algebra":         setOf("vector", "matrix", "matrices", "eigenvalue", "eigenvector", "determinant", "span", "basis", "linear", "transformation", "orthogonal", "orthogonality", "inner", "product", "rank", "null", "subspace", "diagonal", "svd", "singular", "value", "decomposition"),
 	"real_analysis":          setOf("sequence", "limit", "continuity", "uniform", "compactness", "metric", "series", "convergence", "cauchy", "supremum", "infimum", "riemann", "lebesgue", "measure", "integral", "differentiable", "bounded", "variation", "banach", "hilbert", "operator"),
 	"abstract_algebra":       setOf("group", "ring", "field", "homomorphism", "ideal", "galois", "module", "symmetric", "permutation", "coset", "quotient", "extension", "polynomial", "algebraic", "closure", "kummer", "hilbert"),
@@ -809,6 +1471,22 @@ var domainKeywords = map[string]map[string]bool{
 	"machine_learning":       setOf("machine", "learning", "neural", "network", "regression", "classification", "clustering", "backpropagation", "training", "model", "feature", "supervised", "unsupervised"),
 	"graph_theory":           setOf("graph", "vertex", "edge", "tree", "planar", "coloring", "matching", "path", "cycle", "connectivity", "network", "flow"),
 }
+
+// domainKeywordSets is domainKeywords with the stemmed form of every word
+// added. contentTokens returns stems, so "convergence" arrives as "converg"
+// and a raw keyword lookup would silently stop classifying the subject.
+var domainKeywordSets = func() map[string]map[string]bool {
+	out := make(map[string]map[string]bool, len(domainKeywords))
+	for domain, keywords := range domainKeywords {
+		set := map[string]bool{}
+		for word := range keywords {
+			set[word] = true
+			set[mathStem(singular(word))] = true
+		}
+		out[domain] = set
+	}
+	return out
+}()
 
 // domainPriority breaks ties deterministically. "regression" alone, for
 // example, is a statistics term before it is a machine-learning term.

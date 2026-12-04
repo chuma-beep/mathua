@@ -117,33 +117,41 @@ func TestExtractDOCXKeepsScheduleAndAssessmentRowsApart(t *testing.T) {
 	}
 }
 
-func TestExtractEmptyDocumentIsNotASilentSuccess(t *testing.T) {
+func TestExtractEmptyDocumentReturnsNoConcepts(t *testing.T) {
 	page := newEvalPDFPage()
 	page.text("Office hours: Monday 10:00", 11)
 	page.text("Email the instructor for an appointment.", 11)
 	data := buildEvalPDF(t, []*evalPDFPage{page})
 
 	doc, _, err := Extract(data, 50)
-	if err == nil {
-		t.Fatalf("expected ErrNoTopics, got a document with %d topics", len(doc.Topics))
+	if err != nil {
+		t.Fatalf("readable PDF without topics must not hard-fail, got: %v", err)
 	}
-	if !strings.Contains(strings.ToLower(err.Error()), "no mathematical course topics") {
-		t.Fatalf("unexpected error: %v", err)
+	if len(doc.Topics) != 0 {
+		t.Fatalf("expected 0 Direction A topics, got %d", len(doc.Topics))
+	}
+	mapper := NewMapper(mustLoadDAG(t))
+	mapped := mapper.MapDocument(doc)
+	if len(mapped) != 0 {
+		t.Fatalf("expected 0 mapped topics, got %d", len(mapped))
+	}
+	if doc.Origin != OriginEmpty || doc.EmptyReason != EmptyReasonNoConcepts {
+		t.Fatalf("expected origin=empty empty_reason=no_concepts, got %q/%q", doc.Origin, doc.EmptyReason)
 	}
 }
 
-func TestExtractScannedPDFReportsOCR(t *testing.T) {
+func TestExtractScannedPDFReportsNoTextAndNeedsOCR(t *testing.T) {
 	data := buildEvalPDF(t, []*evalPDFPage{newEvalPDFPage()})
 
 	doc, _, err := Extract(data, 50)
-	if err == nil {
-		t.Fatal("expected ErrOCRRequired for a page with no text")
+	if err != nil {
+		t.Fatalf("image-only PDF must return empty document instead of error, got: %v", err)
 	}
 	if doc == nil || !doc.NeedsOCR {
 		t.Fatalf("the document must carry NeedsOCR, got %+v", doc)
 	}
-	if !strings.Contains(strings.ToLower(err.Error()), "ocr") {
-		t.Fatalf("unexpected error: %v", err)
+	if doc.Origin != OriginEmpty || doc.EmptyReason != EmptyReasonNoText {
+		t.Fatalf("expected origin=empty empty_reason=no_text, got %q/%q", doc.Origin, doc.EmptyReason)
 	}
 }
 

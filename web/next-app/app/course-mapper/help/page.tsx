@@ -5,8 +5,8 @@ import SectionHeader from '../../../components/SectionHeader'
 
 const STEPS = [
   {
-    title: 'Upload the syllabus',
-    body: 'Choose a PDF or DOCX. The file stays private. The app reads the course title, topics, dates and assessment weights.',
+    title: 'Add a course outline',
+    body: 'Upload a PDF, DOCX, Markdown or plain text file, import a public HTTPS link (including shared Google Docs or syllabus webpages) or paste text from a syllabus or AI chat. Your course stays private.',
   },
   {
     title: 'Set a goal, or skip it',
@@ -63,8 +63,12 @@ export default function CourseMapperHelpPage() {
                 <div><dt className="text-mathua-primary">Review concept</dt><dd className="text-mathua-muted">Practise a concept that is mastered or due for review.</dd></div>
                 <div><dt className="text-mathua-primary">Find my level</dt><dd className="text-mathua-muted">A short diagnostic that places what you already know.</dd></div>
                 <div><dt className="text-mathua-primary">Fix syllabus</dt><dd className="text-mathua-muted">Optional corrections to the course title, goal or a topic mapping.</dd></div>
+                <div><dt className="text-mathua-primary">Copy study brief</dt><dd className="text-mathua-muted">Copies your unmastered topics, missing prerequisites and exam target as a ready-to-paste prompt for ChatGPT, Claude or another tutor.</dd></div>
                 <div><dt className="text-mathua-primary">Hide or show prerequisites</dt><dd className="text-mathua-muted">Prerequisites are shown muted by default. Hide them for a course-only view; they are context, not extra homework.</dd></div>
                 <div><dt className="text-mathua-primary">Not placed</dt><dd className="text-mathua-muted">Lines we could not match to a concept. Choose a suggestion or leave them out.</dd></div>
+                <div><dt className="text-mathua-primary">Origin badges</dt><dd className="text-mathua-muted">Every map states how it was built: Read from outline, Read from schedule, Found in text or Nothing found.</dd></div>
+                <div><dt className="text-mathua-primary">Found in this section</dt><dd className="text-mathua-muted">Up to three candidate concepts spotted inside an unplaced topic section. Press Accept to apply one without leaving the page.</dd></div>
+                <div><dt className="text-mathua-primary">Empty maps</dt><dd className="text-mathua-muted">If a scan has no readable text or no concepts are found, you can still choose Add topics to build the map yourself or Discard to remove it.</dd></div>
                 <div><dt className="text-mathua-primary">Ask AI for a better match</dt><dd className="text-mathua-muted">Optional. Sends only that line and a shortlist of existing concepts, never your file. You still choose.</dd></div>
               </dl>
             </div>

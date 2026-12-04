@@ -19,31 +19,31 @@ func mustLoadDAG(t *testing.T) *concepts.DAG {
 }
 
 type evalResult struct {
-	topicsExpected    int
-	topicsExtracted   int
-	topicsMatched     int
+	topicsExpected      int
+	topicsExtracted     int
+	topicsMatched       int
 	objectivesExpected  int
 	objectivesExtracted int
 	objectivesMatched   int
-	metaChecked   int
-	metaCorrect   int
-	assessExpected  int
-	assessExtracted int
-	assessMatched   int
-	mappingLabelled int
-	mappingCorrect  int
-	highCount       int
-	highCorrect     int
-	mediumCount     int
-	mediumCorrect   int
-	lowCount        int
-	lowCorrect      int
-	unmatchedExpected int
-	unmatchedCorrect  int
-	adminLines        int
+	metaChecked         int
+	metaCorrect         int
+	assessExpected      int
+	assessExtracted     int
+	assessMatched       int
+	mappingLabelled     int
+	mappingCorrect      int
+	highCount           int
+	highCorrect         int
+	mediumCount         int
+	mediumCorrect       int
+	lowCount            int
+	lowCorrect          int
+	unmatchedExpected   int
+	unmatchedCorrect    int
+	adminLines          int
 	adminFalsePositives int
-	confusion map[string]map[string]int
-	misses    []string
+	confusion           map[string]map[string]int
+	misses              []string
 }
 
 func newEvalResult() *evalResult {
@@ -51,28 +51,28 @@ func newEvalResult() *evalResult {
 }
 
 type evalAggregate struct {
-	topicsExpected    int
-	topicsExtracted   int
-	topicsMatched     int
+	topicsExpected      int
+	topicsExtracted     int
+	topicsMatched       int
 	objectivesExpected  int
 	objectivesExtracted int
 	objectivesMatched   int
-	metaChecked   int
-	metaCorrect   int
-	assessExpected  int
-	assessExtracted int
-	assessMatched   int
-	mappingLabelled int
-	mappingCorrect  int
-	highCount       int
-	highCorrect     int
-	mediumCount     int
-	mediumCorrect   int
-	lowCount        int
-	lowCorrect      int
-	unmatchedExpected int
-	unmatchedCorrect  int
-	adminLines        int
+	metaChecked         int
+	metaCorrect         int
+	assessExpected      int
+	assessExtracted     int
+	assessMatched       int
+	mappingLabelled     int
+	mappingCorrect      int
+	highCount           int
+	highCorrect         int
+	mediumCount         int
+	mediumCorrect       int
+	lowCount            int
+	lowCorrect          int
+	unmatchedExpected   int
+	unmatchedCorrect    int
+	adminLines          int
 	adminFalsePositives int
 }
 
@@ -140,7 +140,7 @@ func (a *evalAggregate) objectivePrecision() float64 {
 func (a *evalAggregate) objectiveRecall() float64 {
 	return ratio(a.objectivesMatched, a.objectivesExpected)
 }
-func (a *evalAggregate) metaAccuracy() float64  { return ratio(a.metaCorrect, a.metaChecked) }
+func (a *evalAggregate) metaAccuracy() float64 { return ratio(a.metaCorrect, a.metaChecked) }
 func (a *evalAggregate) assessmentRecall() float64 {
 	return ratio(a.assessMatched, a.assessExpected)
 }

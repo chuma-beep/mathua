@@ -1,8 +1,9 @@
 # Course Mapper
 
 Course Mapper is the third Mathua Plus capability. A learner uploads a private
-PDF or DOCX course outline. Mathua extracts its structure, maps the topics onto
-the canonical concept and knowledge-point graph. The course opens on the same
+PDF, DOCX, Markdown or plain text document (syllabus, handbook, timetable or
+lecture notes). Mathua extracts its structure or scans its mathematical prose,
+then maps the topics onto the canonical concept and knowledge-point graph. The course opens on the same
 knowledge graph as the main graph page. The first concept the learner has not
 learned is selected as the current node, with one primary **Start lesson**
 action. Choosing another node changes the current lesson. A short diagnostic is
@@ -32,8 +33,8 @@ quizzes, diagnostics and history are not gated by this capability.
 
 ## Lifecycle
 
-1. Upload a PDF or DOCX and optionally set the exam date and daily minutes. The
-   server validates the bytes, not the filename.
+1. Upload a PDF, DOCX, Markdown or plain text document and optionally set the
+   exam date and daily minutes. The server validates the bytes, not the filename.
 2. Extract course metadata, headings, tables, objectives and topics.
 3. Map each extracted topic to a canonical concept, to knowledge points or to
    an explicit not placed state.
@@ -127,11 +128,108 @@ ID; the canonical ID is available only under a details disclosure.
 
 ## Upload and extraction
 
-Only PDF and DOCX are accepted. The server checks the bytes, not the filename.
+PDF, DOCX, Markdown and plain text are accepted. The server checks the bytes,
+not the filename: `%PDF-` magic bytes for PDF, zip magic plus `word/document.xml`
+for DOCX and UTF-8 validity without control bytes for Markdown or plain text.
 Macro-enabled DOCX, encrypted PDF, malformed archives, decompression bombs,
-files over the size limit and documents over the page or section limit are
-refused. The limits are configurable with `MATHUA_COURSE_MAPPER_MAX_BYTES` and
+unsupported binary formats (images, spreadsheets, slides, EPUB and generic zip
+archives), files over the size limit and documents over the page or section
+limit are refused with a message naming the detected format. The limits are
+configurable with `MATHUA_COURSE_MAPPER_MAX_BYTES` and
 `MATHUA_COURSE_MAPPER_MAX_PAGES`.
+
+Plain text and Markdown are paged on blank-line runs with a cap of 200 virtual
+pages and 2,000 characters per page. Markdown headings (`#`, `##`, `###`) become
+section records at the matching level.
+
+## Version 3 pipeline: segmentation, mentions scan and rescue
+
+Version 3 guarantees that any readable document ends in a reviewable map with
+an explicit origin, without inventing concepts or silently dropping topics.
+
+### Segmentation
+
+After ingestion, `internal/coursemapper/segments.go` splits the document into
+contiguous segments `{Heading, Level, Page, EndPage, Text}` (each capped at
+20,000 characters with a `Truncated` flag), stopping at the first source that
+produces at least three segments:
+
+1. **PDF bookmarks.** Pure-Go `/Outlines` parsing (with `mutool` as an optional
+   fallback when present on `PATH`).
+2. **Heading geometry.** `pdftotext -bbox` line bounding boxes where line height
+   is at least 1.15 times the body median and text length is under 90 characters.
+3. **Contents block.** The outline parser extended to capture printed page
+   ranges per contents entry.
+4. **Heading-shaped lines and nested paper blocks.** Title-shaped numbered lines
+   (`1.`, `2.3`, `Unit 4`, `Week 7`, `Paper 3`), where level-1 paper headings
+   own subordinate headings beneath them.
+5. **Whole document.** A single segment with an empty heading, always available.
+
+### Direction A vs Direction B
+
+- **Direction A (structured outline or schedule).** Runs the block, outline,
+  dated schedule and nested paper parsers. Topics go through the deterministic
+  lexical mapper (`MapTopicWithDomain`).
+- **Direction B (mentions scan).** When a document (such as lecture notes or a
+  narrative handbook) yields fewer than three Direction A topics, the mapper
+  scans its segments with a linear whole-token phrase index built from canonical
+  concept labels, aliases and knowledge-point titles (`internal/coursemapper/mentions.go`).
+  Longest phrases match first and mask their tokens (`chain rule` masks `rule`,
+  `uniform convergence` masks `convergence`), with strict whole-token equality
+  after plural and stem folding (never substring matching).
+
+Each mention is classified as **strong** (on a heading-shaped line of at most
+eight words, or in a sentence with a definition or example cue) or **weak**.
+Acceptance rules:
+
+| Condition | Outcome |
+|-----------|---------|
+| Non-generic concept with at least 1 strong mention | Accepted |
+| Non-generic concept with at least 2 weak mentions | Accepted |
+| Generic single-word label (`function`, `limit`, `series`, `matrix`, `vector`, `integral`, `derivative`, `sequence`, `graph`) with at least 3 mentions or a strong heading mention | Accepted |
+| Anything else | Rejected |
+
+Accepted concepts keep their canonical label, pre-bound concept ID, mention
+count and best evidence line, and are ordered by first appearance in the
+document so study plans follow the notes sequentially.
+
+### Rescue and optional embedding rerank
+
+Every Direction A topic left unplaced runs the mentions scan over its own
+segment text (or snippet when the segment is the whole document) and attaches up
+to three **rescue** candidates excluding concepts already placed on sibling
+topics in the same segment. Rescue candidates are never applied automatically.
+In the review UI, an unplaced topic displays `Unplaced, N candidates` with
+inline `Accept` actions backed by
+`POST /api/course-mapper/maps/{id}/topics/{topicID}/suggestion`. Accepting a
+candidate validates the concept ID against the DAG, clears the candidate list
+and keeps `student_confirmed = false` until the learner confirms the map.
+
+When `MATHUA_EMBED_BASE_URL` is configured by the operator, `internal/coursemapper/embed.go`
+optionally embeds the topic title and top lexical candidates and blends
+`0.7 * lexical + 0.3 * cosine`. Embeddings only reorder candidates that already
+passed the lexical gate and never introduce a new concept. When unset, no local
+or remote probe is made.
+
+### Four origins and empty maps
+
+Every map records an explicit origin rendered in the header:
+
+| Origin | Header badge |
+|--------|--------------|
+| `outline` | `Read from outline` |
+| `schedule` | `Read from schedule` |
+| `mentions` | `Found in text` |
+| `empty` | `Nothing found` |
+
+A readable document with zero extractable text (such as an image-only PDF scan)
+returns a draft map with `origin = empty`, `empty_reason = no_text` and
+`needs_ocr = true` rather than a hard failure. A readable document with no
+detected topics or corpus mentions returns `origin = empty` and
+`empty_reason = no_concepts`. Both render a non-modal inline empty state offering
+**Add topics** (backed by `POST /api/course-mapper/maps/{id}/topics` and the
+review drawer) or **Discard**. Server-side OCR is intentionally not bundled in
+production images.
 
 The extractor builds one internal model, a list of blocks. A block is a heading,
 a paragraph, a list item or a table row. Each block keeps its page or section,
@@ -186,12 +284,14 @@ The extractor repairs the artefacts that change meaning:
 - Administrative headings, office hours, contacts, ISBNs, dates, percentages,
   page numbers, bibliographies and reading lists are rejected as topics.
 
-A textless PDF is detected and reported as `needs_ocr` with a learner-facing
-message that OCR is required. The document is kept as a failed upload so the
-learner can delete it or retry. OCR is not run automatically, because the
-evaluation showed no material benefit for a text PDF and a second service would
-add cost, latency and a privacy surface. A parsed document with no mathematical
-topics returns `ErrNoTopics` instead of an empty success.
+A textless PDF is detected and reported as `origin = empty`,
+`empty_reason = no_text` and `needs_ocr = true`, opening an empty draft map
+where the learner can add topics manually or discard the upload. OCR is not run
+automatically on the server, because the evaluation showed no material benefit
+for a text PDF and a second service would add cost, latency and a privacy
+surface. A readable document with no detected course topics or corpus concepts
+returns `origin = empty` and `empty_reason = no_concepts` instead of a hard
+error.
 
 Every extracted scalar carries one of three provenance states: `explicit`,
 `inferred` or `missing`. A missing field stays missing. The extractor does not
@@ -247,6 +347,45 @@ choose another concept or reject it. The bulk confirm never promotes a
 low-confidence row. This is enforced in the storage update, so a direct storage
 call cannot silently confirm one. A low-confidence row stays out of the
 diagnostic scope and the plan until the learner confirms it.
+
+### The hybrid first-pass pipeline
+
+The first map is built by the deterministic mapper. When the operator has
+configured an AI provider and `MATHUA_COURSE_MAPPER_AI_PIPELINE` is not off, a
+model may propose the topic list and the concept for each topic. Both proposals
+are suggestions: every line stays editable, every concept id is checked against
+the DAG and the learner confirms the map.
+
+The two calls are narrow on purpose. The first reads a structural digest of at
+most 18 KiB, built from the first pages, the table of contents and the unit
+headings, never the document itself. It returns up to 60 topics with a raw
+title, the unit, a normalized mathematical title and one or two candidate
+domains. The second call sees one batch of at most 25 topics and, for each one,
+a shortlist of at most 15 existing concepts. The shortlist is built with the
+same synonym rules as the mapper, so "Trapezium Rule" reaches the trapezoidal
+rule and a numbered line such as "3.1 Definition" borrows its unit's subject.
+
+The server keeps only ids that were on that topic's shortlist and still exist in
+the DAG. The canonical label, the knowledge points and both prerequisite lists
+come from the DAG, never from the reply. The status is `suggested`, the student
+confirmation is false and an invalid or missing answer falls back to the
+deterministic mapper for that topic. Document text is wrapped in
+`<untrusted_course_document>` tags and the system prompt tells the model to
+ignore instructions inside it.
+
+The whole AI stage is bounded at 20 seconds, with 9 seconds for the first call
+and 10 for each mapping batch. Two documents are parsed at once process-wide; a
+third upload receives `503` with `Retry-After: 5`. A learner has ten AI-assisted
+maps per day, after which the deterministic mapper answers. Every fallback is
+recorded in the map diagnostics as `ai_extract=fallback:<reason>`, and the draft
+header names the path that produced it, either `AI-assisted map · review before
+confirming` or `Local lexical map · review before confirming`.
+
+The digest is the only document text that leaves the server. The request is
+classified as pseudonymous, the provider contract requires zero data retention,
+and `AI_ZDR_CONFIRMED` records the operator's confirmation of it. When AI is off,
+when the provider fails or when the day's allowance is spent, the mapper runs
+exactly as it did before this pipeline existed.
 
 ### AI assistance for matching
 
@@ -484,12 +623,13 @@ Both SQLite and PostgreSQL use the same seven tables:
 - `course_documents`: owner, filename, detected content type, size, SHA-256,
   page count, status, error, original bytes, immutable extraction JSON and
   timestamps.
-- `course_maps`: owner, document, course metadata JSON, daily minutes, status and
-  confirmation time.
+- `course_maps`: owner, document, course metadata JSON (including `origin` and
+  `empty_reason`), daily minutes, status and confirmation time.
 - `course_topics`: map, ordinal, original and current name, source location,
   parent and heading level, canonical concept, concept label, KP ordinals,
   confidence, rationale, status, student confirmation, direct and transitive
-  prerequisites and supporting concepts.
+  prerequisites, supporting concepts, mention count, evidence line and rescue
+  candidates JSON (`suggested_json`).
 - `course_plans`: map, owner, revision, idempotency key, diagnostic session
   id, exam date, daily minutes and summary JSON.
 - `course_plan_items`: plan, concept, topic, title, kind, prerequisite and

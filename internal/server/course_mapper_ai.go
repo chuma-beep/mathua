@@ -4,9 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
-	"sort"
 	"strings"
-	"unicode"
 
 	"github.com/chuma-beep/mathua/internal/ai"
 	"github.com/chuma-beep/mathua/internal/concepts"
@@ -143,10 +141,10 @@ func (s *Server) handleCourseMapperSuggest(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, courseSuggestResponse{Suggestions: suggestions, UsedAI: true})
 }
 
-// courseSuggestCandidates builds a small, server-owned shortlist. The course
-// mapper's own supporting ids come first, then a lexical search over canonical
-// labels. The model cannot see the rest of the curriculum, so it cannot wander
-// into a concept that the course has no reason to mention.
+// courseSuggestCandidates builds a small, server-owned shortlist with the same
+// synonym and domain rules the mapping pipeline uses. The model cannot see the
+// rest of the curriculum, so it cannot wander into a concept the course has no
+// reason to mention.
 func (s *Server) courseSuggestCandidates(cmap coursemapper.CourseMap, topic coursemapper.Topic) []courseSuggestCandidate {
 	dag := s.eng.GetDAG()
 	if dag == nil {
@@ -154,113 +152,40 @@ func (s *Server) courseSuggestCandidates(cmap coursemapper.CourseMap, topic cour
 	}
 	seen := map[string]bool{}
 	out := make([]courseSuggestCandidate, 0, maxCourseSuggestCandidates)
-	add := func(c *concepts.Concept) {
-		if c == nil || seen[c.ID] {
+	add := func(id string) {
+		if id == "" || seen[id] {
 			return
 		}
-		seen[c.ID] = true
+		c := dag.Concept(id)
+		if c == nil {
+			return
+		}
+		seen[id] = true
 		out = append(out, courseSuggestCandidate{ID: c.ID, Label: c.Label, Domain: c.Domain})
 	}
 	for _, id := range topic.Supporting {
-		add(dag.Concept(id))
-	}
-	if len(out) >= maxCourseSuggestCandidates {
-		return out[:maxCourseSuggestCandidates]
-	}
-
-	query := suggestionTokens(topic.Name + " " + topic.Parent)
-	if len(query) == 0 {
-		return out
-	}
-	type scored struct {
-		c     *concepts.Concept
-		score int
-	}
-	var ranked []scored
-	for _, c := range dag.Order() {
-		if seen[c.ID] {
-			continue
+		add(id)
+		if len(out) >= maxCourseSuggestCandidates {
+			return out
 		}
-		labelTokens := suggestionTokens(c.Label)
-		score := 0
-		for qt := range query {
-			for lt := range labelTokens {
-				if suggestionTokenMatch(qt, lt) {
-					score += 5
-				}
-			}
-		}
-		if score == 0 {
-			continue
-		}
-		lowerLabel := strings.ToLower(c.Label)
-		lowerTopic := strings.ToLower(topic.Name)
-		if lowerTopic != "" && (strings.Contains(lowerLabel, lowerTopic) || strings.Contains(lowerTopic, lowerLabel)) {
-			score += 8
-		}
-		ranked = append(ranked, scored{c: c, score: score})
 	}
-	sort.SliceStable(ranked, func(i, j int) bool {
-		if ranked[i].score != ranked[j].score {
-			return ranked[i].score > ranked[j].score
-		}
-		return ranked[i].c.ID < ranked[j].c.ID
-	})
-	for _, item := range ranked {
-		add(item.c)
+	domains := []string{}
+	if c := dag.Concept(topic.ConceptID); c != nil {
+		domains = append(domains, c.Domain)
+	}
+	mapper := coursemapper.NewMapper(dag)
+	shortlist := coursemapper.BuildCandidateShortlist(mapper, coursemapper.ExtractedTopic{
+		Name:           topic.Name,
+		Parent:         topic.Parent,
+		SourceLocation: topic.SourceLocation,
+	}, topic.Name, domains)
+	for _, candidate := range shortlist {
+		add(candidate.ID)
 		if len(out) >= maxCourseSuggestCandidates {
 			break
 		}
 	}
 	return out
-}
-
-// suggestionTokens is deliberately small. It is a shortlist generator, not a
-// second mapper: the model gets plausible options and the learner decides.
-func suggestionTokens(text string) map[string]bool {
-	stop := map[string]bool{
-		"a": true, "an": true, "and": true, "are": true, "as": true, "at": true,
-		"be": true, "by": true, "chapter": true, "course": true, "for": true,
-		"from": true, "in": true, "introduction": true, "is": true, "lecture": true,
-		"of": true, "on": true, "or": true, "overview": true, "the": true,
-		"to": true, "topic": true, "topics": true, "unit": true, "week": true,
-		"with": true,
-	}
-	out := map[string]bool{}
-	for _, field := range strings.FieldsFunc(strings.ToLower(text), func(r rune) bool {
-		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
-	}) {
-		field = strings.TrimSpace(field)
-		if len([]rune(field)) < 2 || stop[field] {
-			continue
-		}
-		out[field] = true
-	}
-	return out
-}
-
-func suggestionTokenMatch(query, label string) bool {
-	if query == label {
-		return true
-	}
-	q, l := suggestionStem(query), suggestionStem(label)
-	if q == l {
-		return true
-	}
-	// "topology" and "topological" are the same shortlist family. Five runes
-	// is enough to catch that without matching every word beginning with the
-	// same two letters.
-	if len(q) >= 5 && len(l) >= 5 {
-		return strings.HasPrefix(q, l[:5]) || strings.HasPrefix(l, q[:5])
-	}
-	return false
-}
-
-func suggestionStem(s string) string {
-	if len(s) > 4 && strings.HasSuffix(s, "s") {
-		return s[:len(s)-1]
-	}
-	return s
 }
 
 func courseSuggestMessages(cmap coursemapper.CourseMap, topic coursemapper.Topic, candidates []courseSuggestCandidate) []ai.Message {

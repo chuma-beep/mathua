@@ -8,11 +8,22 @@ import Footer from '../../components/Footer'
 import SectionHeader from '../../components/SectionHeader'
 import Loading from '../../components/Loading'
 import LearnStepper from '../../components/LearnStepper'
+import CourseLibrary from '../../components/course-mapper/CourseLibrary'
+import CourseSourceRail from '../../components/course-mapper/CourseSourceRail'
+import CourseSwitcher from '../../components/course-mapper/CourseSwitcher'
+import EmptyMap from '../../components/course-mapper/EmptyMap'
+import OriginBadge from '../../components/course-mapper/OriginBadge'
+import PaginationBar from '../../components/course-mapper/PaginationBar'
+import TopicsWorkspace, { type TopicFilterKey } from '../../components/course-mapper/TopicsWorkspace'
+import UploadModal from '../../components/course-mapper/UploadModal'
+import { buildCourseStudyBrief } from '../../components/course-mapper/studyBrief'
 import ProofInput, { proofAnswerForOrder, proofInitialOrder } from '../../components/proof/ProofInput'
 import { MathAnswerInput } from '../../components/math/MathInput'
 import { useAuthState } from '../../hooks/useAuthState'
 import { useTheme } from '../../hooks/useTheme'
 import {
+  acceptCourseTopicSuggestion,
+  addCourseMapTopic,
   buildCourseMapperPlan,
   confirmCourseMap,
   deleteCourseDocument,
@@ -22,8 +33,8 @@ import {
   getErrorMessage,
   getErrorStatus,
   getGraph,
-  getLessonKPs,
   getProgress,
+  importCourseDocumentFromUrl,
   listCourseMapper,
   resumeGoalDiagnostic,
   retryCourseDocument,
@@ -36,6 +47,7 @@ import {
   type CourseDocument,
   type CourseField,
   type CourseMap,
+  type CourseMapSummary,
   type CourseMeta,
   type CoursePlan,
   type CourseSuggestion,
@@ -74,12 +86,6 @@ const STAGE_LABEL: Record<Stage, string> = {
   diagnostic: 'Find your level',
   plan: 'Plan and progress',
   dashboard: 'Progress',
-}
-
-const STATUS_LABEL: Record<string, string> = {
-  explicit: 'Explicit',
-  inferred: 'Inferred',
-  missing: 'Missing',
 }
 
 function todayISO(now = new Date()): string {
@@ -126,320 +132,6 @@ function fieldValue(field: CourseField | undefined): string {
   return field?.value ?? ''
 }
 
-function setField(meta: CourseMeta, key: keyof CourseMeta, value: string): CourseMeta {
-  if (key === 'objectives' || key === 'assessment' || key === 'textbooks' || key === 'references') {
-    return meta
-  }
-  return {
-    ...meta,
-    [key]: { value, status: value.trim() ? 'explicit' : 'missing', source: 'student correction' },
-  }
-}
-
-function FieldStatus({ field }: { field: CourseField | undefined }) {
-  const status = field?.status ?? 'missing'
-  const tone = status === 'explicit'
-    ? 'border-mathua-green-faint text-mathua-green'
-    : status === 'inferred'
-      ? 'border-mathua-blue-faint text-mathua-blue'
-      : 'border-mathua-border text-mathua-muted'
-  return (
-    <span className={`inline-flex min-h-[24px] items-center border px-1.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}>
-      {STATUS_LABEL[status]}
-    </span>
-  )
-}
-
-function MetaField({
-  label,
-  field,
-  value,
-  onChange,
-  placeholder,
-  type,
-}: {
-  label: string
-  field: CourseField | undefined
-  value: string
-  onChange: (value: string) => void
-  placeholder?: string
-  type?: 'text' | 'date'
-}) {
-  return (
-    <label className="block min-w-0">
-      <span className="flex flex-wrap items-center gap-2 font-mono text-xs text-mathua-muted">
-        {label}
-        <FieldStatus field={field} />
-      </span>
-      <input
-        type={type ?? 'text'}
-        value={type === 'date' ? dateInputValue(value) : value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        className="mt-1 min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-sm text-mathua-primary focus:border-mathua-blue"
-      />
-    </label>
-  )
-}
-
-function KpPicker({
-  conceptId,
-  selected,
-  onChange,
-}: {
-  conceptId: string
-  selected: number[]
-  onChange: (next: number[]) => void
-}) {
-  const [labels, setLabels] = useState<Record<number, string>>({})
-  useEffect(() => {
-    let live = true
-    if (!conceptId) {
-      setLabels({})
-      return
-    }
-    getLessonKPs(conceptId)
-      .then((res) => {
-        if (!live) return
-        const next: Record<number, string> = {}
-        res.kps.forEach((kp, index) => {
-          next[index + 1] = kp.label || `Knowledge point ${index + 1}`
-        })
-        setLabels(next)
-      })
-      .catch(() => {
-        if (live) setLabels({})
-      })
-    return () => {
-      live = false
-    }
-  }, [conceptId])
-
-  if (!conceptId) return null
-  return (
-    <fieldset className="mt-2 min-w-0">
-      <legend className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Knowledge points</legend>
-      <div className="mt-1 flex flex-col gap-1">
-        {[1, 2, 3].map((ordinal) => (
-          <label key={ordinal} className="flex min-h-[36px] items-start gap-2 text-xs text-mathua-primary">
-            <input
-              type="checkbox"
-              checked={selected.includes(ordinal)}
-              onChange={(event) => {
-                const set = new Set(selected)
-                if (event.target.checked) set.add(ordinal)
-                else set.delete(ordinal)
-                onChange([...set].sort((a, b) => a - b))
-              }}
-              className="mt-0.5 h-4 w-4 shrink-0"
-            />
-            <span className="min-w-0 break-words">{labels[ordinal] ?? `Knowledge point ${ordinal}`}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
-function TopicEditor({
-  topic,
-  graph,
-  onChange,
-}: {
-  topic: CourseTopic
-  graph: { id: string; label: string; domain: string; prerequisites: string[] }[]
-  onChange: (next: CourseTopic) => void
-}) {
-  const [query, setQuery] = useState('')
-  const [searching, setSearching] = useState(false)
-  const suggestions = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return []
-    return graph
-      .filter((node) => node.label.toLowerCase().includes(q) || node.domain.toLowerCase().includes(q) || node.id.toLowerCase().includes(q))
-      .slice(0, 12)
-  }, [graph, query])
-
-  // The mapper already ranks close canonical concepts. Make those suggestions
-  // actionable instead of printing raw concept ids at the learner.
-  const supportingNodes = useMemo(() => {
-    const byId = new Map(graph.map((node) => [node.id, node]))
-    return (topic.supporting ?? [])
-      .map((id) => byId.get(id))
-      .filter((node): node is { id: string; label: string; domain: string; prerequisites: string[] } => !!node)
-      .slice(0, 4)
-  }, [graph, topic.supporting])
-
-  const selectConcept = (node: { id: string; label: string }) => {
-    onChange({
-      ...topic,
-      concept_id: node.id,
-      concept_label: node.label,
-      confidence: 'medium',
-      status: 'confirmed',
-      student_confirmed: true,
-      kp_ordinals: [],
-    })
-    setQuery('')
-    setSearching(false)
-  }
-
-  return (
-    <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <label className="min-w-0 flex-1">
-          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Topic</span>
-          <input
-            value={topic.name}
-            onChange={(event) => onChange({ ...topic, name: event.target.value })}
-            className="mt-1 min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-sm text-mathua-primary focus:border-mathua-blue"
-          />
-        </label>
-        <button
-          type="button"
-          onClick={() => onChange({ ...topic, status: topic.status === 'rejected' ? 'suggested' : 'rejected' })}
-          className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-red hover:text-mathua-red"
-        >
-          {topic.status === 'rejected' ? 'Restore' : 'Remove'}
-        </button>
-      </div>
-      <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-[10px] text-mathua-muted">
-        <span className="border border-mathua-border px-1.5 py-0.5 tracking-wide">
-          {topic.status === 'rejected'
-            ? 'Removed from course'
-            : topic.concept_id
-              ? topic.confidence === 'low' ? 'Check this mapping' : 'Placed'
-              : 'Not placed'}
-        </span>
-        {topic.parent ? <span className="min-w-0 break-words">Under {topic.parent}</span> : null}
-        {topic.source_location ? <span className="min-w-0 break-words">{topic.source_location}</span> : null}
-        {topic.status === 'rejected' ? <span className="text-mathua-red">Excluded from the plan</span> : null}
-      </div>
-      {topic.rationale ? <p className="mt-1 text-xs text-mathua-muted break-words">{topic.rationale}</p> : null}
-      {topic.concept_id ? (
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-sm text-mathua-primary break-words">{topic.concept_label || topic.concept_id}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {topic.status !== 'confirmed' && topic.status !== 'rejected' && topic.confidence === 'low' ? (
-              <button
-                type="button"
-                onClick={() => onChange({ ...topic, status: 'confirmed', student_confirmed: true })}
-                className="min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue hover:border-mathua-blue"
-              >
-                Confirm mapping
-              </button>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => setSearching(true)}
-              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue hover:border-mathua-blue"
-            >
-              Change
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="mt-2">
-          <button
-            type="button"
-            onClick={() => setSearching(true)}
-            className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue hover:border-mathua-blue"
-          >
-            Choose a concept
-          </button>
-          {supportingNodes.length > 0 ? (
-            <div className="mt-2">
-              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Suggested concepts</p>
-              <div className="mt-1 flex flex-wrap gap-2">
-                {supportingNodes.map((node) => (
-                  <button
-                    key={node.id}
-                    type="button"
-                    onClick={() => selectConcept(node)}
-                    className="min-h-[44px] border border-mathua-border px-3 text-left hover:border-mathua-blue"
-                  >
-                    <span className="block text-sm text-mathua-primary break-words">{node.label}</span>
-                    <span className="block font-mono text-[10px] text-mathua-muted break-words">{node.domain.replaceAll('_', ' ')}</span>
-                  </button>
-                ))}
-              </div>
-              <p className="mt-1 text-xs text-mathua-muted">Choose a concept, search or leave this line out.</p>
-            </div>
-          ) : null}
-        </div>
-      )}
-      {topic.concept_id ? (
-        <KpPicker
-          conceptId={topic.concept_id}
-          selected={topic.kp_ordinals ?? []}
-          onChange={(kp_ordinals) => onChange({ ...topic, kp_ordinals })}
-        />
-      ) : null}
-      {searching ? (
-        <div className="mt-2 border-t border-mathua-border pt-2">
-          <label className="block">
-            <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Search the canonical curriculum</span>
-            <input
-              autoFocus
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by concept name or topic"
-              className="mt-1 min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-sm text-mathua-primary focus:border-mathua-blue"
-            />
-          </label>
-          {suggestions.length > 0 ? (
-            <ul className="mt-2 max-h-56 overflow-y-auto border border-mathua-border">
-              {suggestions.map((node) => (
-                <li key={node.id} className="border-b border-mathua-border last:border-b-0">
-                  <button
-                    type="button"
-                    onClick={() => selectConcept(node)}
-                    className="flex min-h-[44px] w-full flex-col items-start px-3 py-2 text-left hover:bg-mathua-surface-highlight"
-                  >
-                    <span className="text-sm text-mathua-primary break-words">{node.label}</span>
-                    <span className="font-mono text-[10px] text-mathua-muted break-words">{node.domain.replaceAll('_', ' ')}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : query ? (
-            <p className="mt-2 text-xs text-mathua-muted">No concept matches that text. Leave this line out rather than forcing it.</p>
-          ) : null}
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                onChange({
-                  ...topic,
-                  concept_id: undefined,
-                  concept_label: undefined,
-                  kp_ordinals: [],
-                  confidence: 'unmatched',
-                  status: 'unmatched',
-                  student_confirmed: false,
-                })
-                setSearching(false)
-              }}
-              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-blue"
-            >
-              Leave it out
-            </button>
-            <button
-              type="button"
-              onClick={() => setSearching(false)}
-              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted"
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      ) : null}
-    </div>
-  )
-}
-
 function PlanItemRow({ item }: { item: CoursePlan['items'][number] }) {
   const kind = item.kind === 'review' ? 'Review' : item.kind === 'practice' ? 'Practice' : 'Learn'
   const blocked = item.prerequisite_status === 'missing_prerequisites'
@@ -473,7 +165,7 @@ export default function CourseMapperPage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [documents, setDocuments] = useState<CourseDocument[]>([])
-  const [maps, setMaps] = useState<Array<{ id: string; document_id: string; status: string; daily_minutes: number }>>([])
+  const [maps, setMaps] = useState<CourseMapSummary[]>([])
   const [selectedMapID, setSelectedMapID] = useState('')
   const [map, setMap] = useState<CourseMap | null>(null)
   const [draftTopics, setDraftTopics] = useState<CourseTopic[]>([])
@@ -485,7 +177,7 @@ export default function CourseMapperPage() {
   const [tourOpen, setTourOpen] = useState(false)
   const [selectedTopic, setSelectedTopic] = useState<CourseTopic | null>(null)
   const [selectedGraphConceptId, setSelectedGraphConceptId] = useState<string | null>(null)
-  const [showPrerequisites, setShowPrerequisites] = useState(true)
+  const [showPrerequisites, setShowPrerequisites] = useState(false)
   const [progress, setProgress] = useState<Record<string, ConceptProgress>>({})
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState('')
@@ -494,11 +186,17 @@ export default function CourseMapperPage() {
   const [aiError, setAiError] = useState('')
   const [aiBusy, setAiBusy] = useState(false)
   const [file, setFile] = useState<File | null>(null)
+  const [sourceUrl, setSourceUrl] = useState('')
+  const [pastedTitle, setPastedTitle] = useState('')
+  const [pastedText, setPastedText] = useState('')
+  const [briefCopied, setBriefCopied] = useState(false)
+  const [uploadOpen, setUploadOpen] = useState(false)
   const [goalExamDate, setGoalExamDate] = useState('')
   const [goalMinutes, setGoalMinutes] = useState('30')
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState('')
-  const [newTopic, setNewTopic] = useState('')
+  const [topicFilter, setTopicFilter] = useState<TopicFilterKey>('all')
+  const [focusedTopicID, setFocusedTopicID] = useState('')
   const [dashboard, setDashboard] = useState<CourseDashboard | null>(null)
   const [plan, setPlan] = useState<CoursePlan | null>(null)
   const [planError, setPlanError] = useState('')
@@ -519,6 +217,11 @@ export default function CourseMapperPage() {
   const stageHeading = useRef<HTMLHeadingElement | null>(null)
   const firstStage = useRef(true)
   const planKey = useRef('')
+  const briefTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => () => {
+    if (briefTimer.current) clearTimeout(briefTimer.current)
+  }, [])
 
   useEffect(() => {
     try {
@@ -553,6 +256,18 @@ export default function CourseMapperPage() {
       return
     }
     stageHeading.current?.focus()
+  }, [stage])
+
+  useEffect(() => {
+    if (stage !== 'review' && stage !== 'diagnostic') return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setFocusedTopicID('')
+        setStage('overview')
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [stage])
 
   useEffect(() => {
@@ -624,7 +339,6 @@ export default function CourseMapperPage() {
         setAiTopicID('')
         setAiSuggestions([])
         setAiError('')
-        setShowPrerequisites(true)
         // A selected course opens as a workspace, not as a hidden list row.
         // An explicit later navigation (Syllabus, Check, Plan) is preserved.
         setStage((current) => (current === 'home' || current === 'overview' ? 'overview' : current))
@@ -700,16 +414,17 @@ export default function CourseMapperPage() {
     try { localStorage.setItem('mathua_course_tour_done', '1') } catch { /* ignore */ }
   }
 
-  const openMap = (id: string) => {
+  const openMap = (id: string, targetStage: Stage = 'overview') => {
     setSelectedMapID(id)
     setSelectedTopic(null)
     setSelectedGraphConceptId(null)
     setAiTopicID('')
     setAiSuggestions([])
     setAiError('')
-    setShowPrerequisites(true)
-    setStage('overview')
-    setAnnouncement('Opening course overview.')
+    setFocusedTopicID('')
+    setTopicFilter('all')
+    setStage(targetStage)
+    setAnnouncement(targetStage === 'review' ? 'Opening syllabus topics.' : 'Opening course overview.')
     try {
       localStorage.setItem('mathua_course_mapper_map', id)
     } catch {
@@ -717,9 +432,117 @@ export default function CourseMapperPage() {
     }
   }
 
+  const openUploadModal = (droppedFile?: File) => {
+    if (droppedFile) setFile(droppedFile)
+    setUploadError('')
+    setUploadOpen(true)
+  }
+
+  const deleteLibraryDocument = async (docId: string, label: string) => {
+    if (!window.confirm(`Delete "${label}", its map and its plan? This cannot be undone.`)) return
+    setSaving(true)
+    setError('')
+    try {
+      await deleteCourseDocument(docId)
+      if (map?.document_id === docId) {
+        setMap(null)
+        setDraftTopics([])
+        setMeta(null)
+        setPlan(null)
+        setDashboard(null)
+        setSelectedMapID('')
+        try { localStorage.removeItem('mathua_course_mapper_map') } catch { /* ignore */ }
+      }
+      setNotice('The course document and its derived records were deleted.')
+      await refreshList()
+    } catch (err) {
+      setError(getErrorMessage(err))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const applyExtractedCourse = async (res: { document: CourseDocument; map: CourseMap }) => {
+    let nextMap = res.map
+    const minutes = Math.min(240, Math.max(15, Number(goalMinutes) || res.map.meta.daily_minutes || 30))
+    if (res.map.topics.length > 0 && (goalExamDate || minutes !== res.map.meta.daily_minutes)) {
+      const nextMeta: CourseMeta = {
+        ...res.map.meta,
+        daily_minutes: minutes,
+        exam_date: goalExamDate
+          ? { value: goalExamDate, status: 'explicit', source: 'your goal' }
+          : res.map.meta.exam_date,
+      }
+      try {
+        nextMap = await updateCourseMap(res.map.id, {
+          meta: nextMeta,
+          daily_minutes: minutes,
+          topics: res.map.topics,
+        })
+      } catch {
+        setError('The course was extracted, but your goal could not be saved. You can set it in the syllabus.')
+      }
+    }
+    const mappedCount = nextMap.topics.filter((t) => t.concept_id && t.status !== 'rejected').length
+    const unplacedCount = nextMap.topics.filter((t) => !t.concept_id && t.status !== 'rejected').length
+    const nowIso = new Date().toISOString()
+    setDocuments((current) => [res.document, ...current.filter((d) => d.id !== res.document.id)])
+    setMaps((current) => [
+      {
+        id: nextMap.id,
+        document_id: nextMap.document_id,
+        status: nextMap.status,
+        origin: nextMap.origin,
+        empty_reason: nextMap.empty_reason,
+        title: nextMap.meta.title?.value || res.document.filename,
+        course_code: nextMap.meta.course_code?.value || '',
+        institution: nextMap.meta.institution?.value || '',
+        exam_date: nextMap.meta.exam_date?.value || '',
+        topic_count: nextMap.topics.filter((t) => t.status !== 'rejected').length,
+        mapped_count: mappedCount,
+        unplaced_count: unplacedCount,
+        daily_minutes: nextMap.meta.daily_minutes,
+        created_at: nextMap.created_at || nowIso,
+        updated_at: nextMap.updated_at || nowIso,
+      },
+      ...current.filter((m) => m.id !== nextMap.id),
+    ])
+    setUploadOpen(false)
+    setMap(nextMap)
+    setDraftTopics(nextMap.topics)
+    setMeta(nextMap.meta)
+    setPlan(null)
+    setDashboard(null)
+    setSelectedMapID(nextMap.id)
+    planKey.current = ''
+    setSelectedTopic(null)
+    setSelectedGraphConceptId(null)
+    setAiTopicID('')
+    setAiSuggestions([])
+    setAiError('')
+    setStage('overview')
+    if (nextMap.topics.length === 0) {
+      setNotice('No topics were placed automatically. Add topics yourself or discard this map.')
+      setAnnouncement('Document uploaded with no extracted topics.')
+    } else {
+      setNotice('The document was read. The graph shows what could be placed in the curriculum.')
+      setAnnouncement('Document extracted. The course graph is ready.')
+    }
+    setFile(null)
+    setSourceUrl('')
+    setPastedTitle('')
+    setPastedText('')
+    if (fileInput.current) fileInput.current.value = ''
+    try {
+      localStorage.setItem('mathua_course_mapper_map', nextMap.id)
+    } catch {
+      // ignore
+    }
+  }
+
   const upload = async () => {
     if (!file) {
-      setUploadError('Choose a PDF or DOCX file first.')
+      setUploadError('Choose a PDF, DOCX, Markdown or plain text file first.')
       return
     }
     setUploading(true)
@@ -727,51 +550,70 @@ export default function CourseMapperPage() {
     setNotice('')
     try {
       const res = await uploadCourseDocument(file)
-      let nextMap = res.map
-      const minutes = Math.min(240, Math.max(15, Number(goalMinutes) || res.map.meta.daily_minutes || 30))
-      if (goalExamDate || minutes !== res.map.meta.daily_minutes) {
-        const nextMeta: CourseMeta = {
-          ...res.map.meta,
-          daily_minutes: minutes,
-          exam_date: goalExamDate
-            ? { value: goalExamDate, status: 'explicit', source: 'your goal' }
-            : res.map.meta.exam_date,
-        }
-        try {
-          nextMap = await updateCourseMap(res.map.id, {
-            meta: nextMeta,
-            daily_minutes: minutes,
-            topics: res.map.topics,
-          })
-        } catch {
-          setError('The course was extracted, but your goal could not be saved. You can set it in the syllabus.')
-        }
-      }
-      setDocuments((current) => [res.document, ...current.filter((d) => d.id !== res.document.id)])
-      setMaps((current) => [{ id: nextMap.id, document_id: nextMap.document_id, status: nextMap.status, daily_minutes: nextMap.meta.daily_minutes }, ...current.filter((m) => m.id !== nextMap.id)])
-      setMap(nextMap)
-      setDraftTopics(nextMap.topics)
-      setMeta(nextMap.meta)
-      setPlan(null)
-      setDashboard(null)
-      setSelectedMapID(nextMap.id)
-      planKey.current = ''
-      setSelectedTopic(null)
-      setSelectedGraphConceptId(null)
-      setAiTopicID('')
-      setAiSuggestions([])
-      setAiError('')
-      setShowPrerequisites(true)
-      setStage('overview')
-      setNotice('The course outline was extracted. The graph shows what could be placed in the curriculum.')
-      setAnnouncement('Course outline extracted. The course graph is ready.')
-      setFile(null)
-      if (fileInput.current) fileInput.current.value = ''
+      await applyExtractedCourse(res)
+    } catch (err) {
+      setUploadError(getErrorMessage(err))
       try {
-        localStorage.setItem('mathua_course_mapper_map', nextMap.id)
+        await refreshList()
       } catch {
-        // ignore
+        // the original error is the useful one
       }
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const importFromUrl = async () => {
+    const trimmed = sourceUrl.trim()
+    if (!trimmed) {
+      setUploadError('Enter a public https:// link first.')
+      return
+    }
+    if (!/^https:\/\//i.test(trimmed)) {
+      setUploadError('Only public https:// links are supported.')
+      return
+    }
+    setUploading(true)
+    setUploadError('')
+    setNotice('')
+    try {
+      const res = await importCourseDocumentFromUrl(trimmed)
+      await applyExtractedCourse(res)
+    } catch (err) {
+      setUploadError(getErrorMessage(err))
+      try {
+        await refreshList()
+      } catch {
+        // the original error is the useful one
+      }
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const importFromText = async () => {
+    const body = pastedText.trim()
+    if (!body) {
+      setUploadError('Paste a syllabus, topic list or study outline first.')
+      return
+    }
+    const cleanTitle = pastedTitle.trim()
+    const markdown = cleanTitle && !body.startsWith('#')
+      ? `# ${cleanTitle}\n\n${body}\n`
+      : `${body}\n`
+    const slug = (cleanTitle || 'pasted-syllabus')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 64) || 'pasted-syllabus'
+    const syntheticFile = new File([markdown], `${slug}.md`, { type: 'text/markdown' })
+
+    setUploading(true)
+    setUploadError('')
+    setNotice('')
+    try {
+      const res = await uploadCourseDocument(syntheticFile)
+      await applyExtractedCourse(res)
     } catch (err) {
       setUploadError(getErrorMessage(err))
       try {
@@ -844,6 +686,111 @@ export default function CourseMapperPage() {
       setAnnouncement(`Not placed line ${topic.name} is now placed as ${concept.label}.`)
     } catch (err) {
       setDraftTopics(before)
+      setError(getErrorMessage(err))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // R9.3 / R10.6: Apply a section-rescued candidate via the dedicated endpoint
+  // without reloading the page. The server keeps student_confirmed false so
+  // the learner still confirms the map explicitly.
+  const acceptRescueSuggestion = async (topicId: string, conceptId: string) => {
+    if (!map || saving) return
+    setSaving(true)
+    setSaveError('')
+    setError('')
+    try {
+      const updated = await acceptCourseTopicSuggestion(map.id, topicId, conceptId)
+      setMap(updated)
+      setDraftTopics(updated.topics)
+      setMeta(updated.meta)
+      setNotice('Suggested concept applied. Review and confirm when ready.')
+      setAnnouncement('Suggested concept applied.')
+    } catch (err) {
+      const msg = getErrorMessage(err)
+      setSaveError(msg)
+      setError(msg)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // R9.5: Bulk actions in the review stage. Bulk accept never touches rows
+  // that have no concept_id.
+  const acceptAllHighConfidence = () => {
+    setDraftTopics((current) =>
+      current.map((topic) =>
+        topic.status !== 'rejected' && topic.concept_id && topic.confidence === 'high'
+          ? { ...topic, status: 'confirmed', student_confirmed: true }
+          : topic,
+      ),
+    )
+    setAnnouncement('Marked all high confidence mappings as confirmed.')
+  }
+
+  const acceptAllPlaced = () => {
+    setDraftTopics((current) =>
+      current.map((topic) =>
+        topic.status !== 'rejected' && topic.concept_id
+          ? { ...topic, status: 'confirmed', student_confirmed: true }
+          : topic,
+      ),
+    )
+    setAnnouncement('Marked all placed mappings as confirmed.')
+  }
+
+  const clearAllConfirmations = () => {
+    setDraftTopics((current) =>
+      current.map((topic) =>
+        topic.status !== 'rejected' && topic.concept_id
+          ? { ...topic, status: 'suggested', student_confirmed: false }
+          : topic,
+      ),
+    )
+    setAnnouncement('Cleared confirmation flags on placed mappings.')
+  }
+
+  const addSiblingTopic = (parent?: string) => {
+    const added: CourseTopic = {
+      id: `manual-${Date.now()}`,
+      original_name: 'New topic',
+      name: 'New topic',
+      source_location: 'student addition',
+      parent,
+      confidence: 'unmatched',
+      rationale: 'Added by the learner.',
+      status: 'unmatched',
+      student_confirmed: false,
+    }
+    setDraftTopics((current) => [...current, added])
+    setAnnouncement('Added a sibling topic row.')
+  }
+
+  const discardEmptyDocument = async () => {
+    if (!map || saving) return
+    setSaving(true)
+    setSaveError('')
+    try {
+      await deleteCourseDocument(map.document_id)
+      setMap(null)
+      setDraftTopics([])
+      setMeta(null)
+      setPlan(null)
+      setDashboard(null)
+      setSelectedTopic(null)
+      setSelectedMapID('')
+      planKey.current = ''
+      setStage('home')
+      setNotice('The empty map and document were discarded.')
+      setAnnouncement('Empty map discarded.')
+      try {
+        localStorage.removeItem('mathua_course_mapper_map')
+      } catch {
+        // ignore
+      }
+      await refreshList()
+    } catch (err) {
       setError(getErrorMessage(err))
     } finally {
       setSaving(false)
@@ -1146,6 +1093,9 @@ export default function CourseMapperPage() {
   const examDate = fieldValue(meta?.exam_date) || plan?.exam_date || ''
   const dailyMinutes = meta?.daily_minutes || plan?.daily_minutes || 30
   const mappedTopics = draftTopics.filter((topic) => topic.concept_id && topic.status !== 'rejected')
+  // The pipeline records its own provenance in the diagnostics it stores, so the
+  // header can say how the draft was produced without a second field.
+  const mapAssisted = (map?.diagnostics ?? []).some((entry) => entry.includes('extractor=ai_v2'))
   const courseConceptIDs = useMemo(
     () => [...new Set(mappedTopics.flatMap((topic) => (topic.concept_id ? [topic.concept_id] : [])))],
     [mappedTopics],
@@ -1208,12 +1158,46 @@ export default function CourseMapperPage() {
         : 'Not started'
   const unmatchedTopics = draftTopics.filter((topic) => !topic.concept_id && topic.status !== 'rejected')
   const activeTopics = draftTopics.filter((topic) => topic.status !== 'rejected')
-  const notPlacedSuggestions = (topic: CourseTopic) => {
-    const byId = new Map(graph.map((node) => [node.id, node]))
-    return (topic.supporting ?? [])
-      .map((id) => byId.get(id))
-      .filter((node): node is { id: string; label: string; domain: string; prerequisites: string[] } => !!node)
-      .slice(0, 3)
+  const hasUnsavedChanges = useMemo(() => {
+    if (!map) return false
+    try {
+      return JSON.stringify(draftTopics) !== JSON.stringify(map.topics) || JSON.stringify(meta) !== JSON.stringify(map.meta)
+    } catch {
+      return false
+    }
+  }, [map, draftTopics, meta])
+  const openReviewForTopic = (topicId = '', filter: TopicFilterKey = 'all') => {
+    setFocusedTopicID(topicId)
+    setTopicFilter(filter)
+    setStage('review')
+  }
+  const addManualTopic = async (trimmed: string) => {
+    const manual: CourseTopic = {
+      id: `manual-${Date.now()}`,
+      original_name: trimmed,
+      name: trimmed,
+      source_location: 'student addition',
+      confidence: 'unmatched',
+      rationale: 'Added by the learner.',
+      status: 'unmatched',
+      student_confirmed: false,
+    }
+    if (map && map.topics.length === 0 && draftTopics.length === 0) {
+      setSaving(true)
+      setSaveError('')
+      try {
+        const updated = await addCourseMapTopic(map.id, manual)
+        setMap(updated)
+        setDraftTopics(updated.topics)
+        setMeta(updated.meta)
+        return
+      } catch (err) {
+        setSaveError(getErrorMessage(err))
+      } finally {
+        setSaving(false)
+      }
+    }
+    setDraftTopics((current) => [...current, manual])
   }
   // The fork's Study queue puts due reviews before new plan work. This course
   // page has one course, but the order is the same: review, then the next
@@ -1294,6 +1278,34 @@ export default function CourseMapperPage() {
     setAnnouncement(next ? 'Prerequisite concepts are shown.' : 'Showing course concepts only.')
   }
 
+  const copyStudyBrief = async () => {
+    if (!map || !meta) return
+    const brief = buildCourseStudyBrief({
+      courseTitle,
+      courseCode,
+      institution,
+      examDate: fieldValue(meta.exam_date),
+      dailyMinutes: meta.daily_minutes,
+      topics: draftTopics,
+      progress,
+      graph,
+    })
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(brief)
+      } else {
+        throw new Error('clipboard unavailable')
+      }
+      setBriefCopied(true)
+      setNotice('Study brief copied. Paste it into ChatGPT, Claude or any study tutor.')
+      setAnnouncement('Study brief copied to clipboard.')
+      if (briefTimer.current) clearTimeout(briefTimer.current)
+      briefTimer.current = setTimeout(() => setBriefCopied(false), 2500)
+    } catch {
+      setError('Could not access the clipboard in this browser.')
+    }
+  }
+
   if (!loggedIn) {
     return (
       <AppShell>
@@ -1358,12 +1370,6 @@ export default function CourseMapperPage() {
             <SectionHeader label="Mathua Plus" title="Course Mapper" />
             <div className="mt-6 max-w-2xl border border-mathua-border bg-mathua-surface p-4">
               <p className="text-sm text-mathua-primary">Course Mapper is a Mathua Plus capability.</p>
-              <p className="mt-2 text-sm text-mathua-muted">
-                Your account keeps the complete free learning loop: lessons, practice, mastery, review, quizzes, diagnostics and history. Course Mapper adds private syllabus upload, concept mapping and a deadline-aware course plan.
-              </p>
-              <p className="mt-2 text-sm text-mathua-muted">
-                Approved contributors receive every Plus capability without a subscription. Billing is not open in this build, so this page cannot sell a plan or take a payment.
-              </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link href="/upgrade" className="inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
                   About Mathua Plus
@@ -1389,7 +1395,7 @@ export default function CourseMapperPage() {
         <section className="pt-8 min-w-0 overflow-hidden">
           <SectionHeader label="Course workspace" title={stage === 'home' ? 'Your courses' : 'Course workspace'} />
           <p className="mt-3 max-w-3xl text-sm text-mathua-muted">
-            Upload your own course outline. Open its knowledge graph and start the next lesson; take a short diagnostic if you want a starting point. The original file stays private; the shared curriculum is never changed.
+            Upload a syllabus, import a public link or paste an outline. Open its knowledge graph and start the next lesson; take a short diagnostic if you want a starting point. Your course stays private; the shared curriculum is never changed.
           </p>
           {map && tourOpen && stage === 'overview' ? (
             <div className="mt-4 border border-mathua-blue bg-mathua-surface p-4">
@@ -1414,117 +1420,126 @@ export default function CourseMapperPage() {
           {error ? <p className="mt-3 border border-mathua-red-faint bg-mathua-surface px-3 py-2 text-sm text-mathua-red" role="alert">{error}</p> : null}
           {upgrade ? null : null}
 
-          <div className="mt-6 flex flex-wrap gap-2" aria-label="Course sections">
-            <button type="button" onClick={() => setStage('home')} className={`min-h-[44px] border px-3 font-mono text-xs ${stage === 'home' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'home' ? 'page' : undefined}>Courses</button>
-            {map ? <button type="button" onClick={() => setStage('overview')} className={`min-h-[44px] border px-3 font-mono text-xs ${stage === 'overview' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'overview' ? 'page' : undefined}>Course</button> : null}
-            {plan ? <button type="button" onClick={() => setStage('plan')} className={`min-h-[44px] border px-3 font-mono text-xs ${stage === 'plan' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'plan' ? 'page' : undefined}>{mergePlanProgress ? 'Plan & progress' : 'Plan'}</button> : null}
-            {plan && !mergePlanProgress ? <button type="button" onClick={() => setStage('dashboard')} className={`min-h-[44px] border px-3 font-mono text-xs ${stage === 'dashboard' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'dashboard' ? 'page' : undefined}>Progress</button> : null}
-            <Link href="/course-mapper/help" className="inline-flex min-h-[44px] items-center border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-blue">Help</Link>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2" aria-label="Course sections">
+            {map && stage !== 'home' ? (
+              <CourseSwitcher
+                maps={maps}
+                documents={documents}
+                currentMapId={map.id}
+                currentTitle={courseTitle}
+                currentCode={courseCode}
+                onSelectMap={(id) => openMap(id, 'overview')}
+                onOpenLibrary={() => setStage('home')}
+                onOpenUpload={() => openUploadModal()}
+              />
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setStage('home')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'home' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'home' ? 'page' : undefined}>Courses</button>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2">
+              {map ? (
+                <>
+                  <button type="button" onClick={() => setStage('overview')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'overview' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'overview' ? 'page' : undefined}>Course</button>
+                  <button type="button" onClick={() => openReviewForTopic('')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'review' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'review' ? 'page' : undefined}>Topics ({activeTopics.length})</button>
+                </>
+              ) : null}
+              {plan ? <button type="button" onClick={() => setStage('plan')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'plan' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'plan' ? 'page' : undefined}>{mergePlanProgress ? 'Plan & progress' : 'Plan'}</button> : null}
+              {plan && !mergePlanProgress ? <button type="button" onClick={() => setStage('dashboard')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'dashboard' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'dashboard' ? 'page' : undefined}>Progress</button> : null}
+              <Link href="/course-mapper/help" className="inline-flex min-h-[40px] items-center border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-blue">Help</Link>
+            </div>
           </div>
           <h2 ref={stageHeading} tabIndex={-1} className="mt-4 font-mono text-xs uppercase tracking-wide text-mathua-blue outline-none">{STAGE_LABEL[stage]}</h2>
 
           {loading ? <div className="mt-6"><Loading label="Loading your course" /></div> : null}
 
           {stage === 'home' && !loading ? (
-            <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] min-w-0">
-              <div className="min-w-0 border border-mathua-border bg-mathua-surface p-4">
-                <h2 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Your courses</h2>
-                {maps.length === 0 ? (
-                  <p className="mt-3 text-sm text-mathua-muted">No course outline is mapped yet. Upload one to start.</p>
-                ) : (
-                  <ul className="mt-3 divide-y divide-mathua-border">
-                    {maps.map((entry) => {
-                      const doc = documents.find((d) => d.id === entry.document_id)
-                      return (
-                        <li key={entry.id} className="py-3">
-                          <button
-                            type="button"
-                            onClick={() => openMap(entry.id)}
-                            className="flex min-h-[44px] w-full flex-col items-start text-left"
-                          >
-                            <span className="text-sm text-mathua-primary break-words">{doc?.filename ?? entry.document_id}</span>
-                            <span className="mt-1 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">{entry.status} · {entry.daily_minutes} min per day</span>
-                          </button>
-                          {doc?.status === 'failed' ? <p className="mt-1 font-mono text-[10px] text-mathua-red break-words">{doc.error}</p> : null}
+            maps.length === 0 ? (
+              <div className="mt-6 max-w-2xl space-y-4">
+                {documents.filter((d) => d.status === 'failed').length > 0 ? (
+                  <div className="border border-mathua-red-faint bg-mathua-surface p-4">
+                    <h2 className="font-mono text-xs uppercase tracking-wide text-mathua-red">Failed uploads</h2>
+                    <ul className="mt-2 divide-y divide-mathua-border">
+                      {documents.filter((d) => d.status === 'failed').map((doc) => (
+                        <li key={doc.id} className="py-2">
+                          <p className="text-sm text-mathua-primary break-words">{doc.filename}</p>
+                          <p className="mt-1 font-mono text-[10px] text-mathua-red break-words">{doc.error}</p>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            <button type="button" onClick={() => retryFailed(doc.id)} disabled={saving} className="min-h-[36px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue disabled:opacity-50">Retry</button>
+                            <button type="button" onClick={() => deleteFailed(doc.id)} disabled={saving} className="min-h-[36px] border border-mathua-red-faint px-3 font-mono text-xs text-mathua-red disabled:opacity-50">Delete</button>
+                          </div>
                         </li>
-                      )
-                    })}
-                  </ul>
-                )}
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                <UploadModal
+                  inline
+                  file={file}
+                  onFileChange={setFile}
+                  fileInputRef={fileInput}
+                  sourceUrl={sourceUrl}
+                  onSourceUrlChange={setSourceUrl}
+                  pastedTitle={pastedTitle}
+                  onPastedTitleChange={setPastedTitle}
+                  pastedText={pastedText}
+                  onPastedTextChange={setPastedText}
+                  goalExamDate={goalExamDate}
+                  onGoalExamDateChange={setGoalExamDate}
+                  goalMinutes={goalMinutes}
+                  onGoalMinutesChange={setGoalMinutes}
+                  uploading={uploading}
+                  uploadError={uploadError}
+                  limitText={courseMapperLimitText(limits)}
+                  onUpload={upload}
+                  onImportUrl={importFromUrl}
+                  onImportText={importFromText}
+                  onClearError={() => setUploadError('')}
+                />
               </div>
-              <div className="min-w-0 border border-mathua-border bg-mathua-surface p-4">
-                <h2 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Failed uploads</h2>
-                {documents.filter((d) => d.status === 'failed').length === 0 ? (
-                  <p className="mt-3 text-sm text-mathua-muted">No failed uploads.</p>
-                ) : (
-                  <ul className="mt-3 divide-y divide-mathua-border">
-                    {documents.filter((d) => d.status === 'failed').map((doc) => (
-                      <li key={doc.id} className="py-3">
-                        <p className="text-sm text-mathua-primary break-words">{doc.filename}</p>
-                        <p className="mt-1 font-mono text-[10px] text-mathua-red break-words">{doc.error}</p>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          <button type="button" onClick={() => retryFailed(doc.id)} disabled={saving} className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue disabled:opacity-50">Retry</button>
-                          <button type="button" onClick={() => deleteFailed(doc.id)} disabled={saving} className="min-h-[44px] border border-mathua-red-faint px-3 font-mono text-xs text-mathua-red disabled:opacity-50">Delete</button>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              <div className="min-w-0 border border-mathua-border bg-mathua-surface p-4">
-                <h2 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Add a course outline</h2>
-                <p className="mt-2 text-sm text-mathua-muted">PDF or DOCX. The server checks the bytes, not the filename. Encrypted and macro-enabled files are refused.</p>
-                <label className="mt-3 block">
-                  <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Course document</span>
-                  <input
-                    ref={fileInput}
-                    type="file"
-                    accept="application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,.docx"
-                    onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-                    className="mt-1 block min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 py-2 text-sm text-mathua-primary file:mr-3 file:border-0 file:bg-transparent file:font-mono file:text-xs file:text-mathua-blue"
-                  />
-                </label>
-                {file ? <p className="mt-2 font-mono text-[10px] text-mathua-muted break-all">{file.name} · {Math.ceil(file.size / 1024)} KB</p> : null}
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Exam date (optional)</span>
-                    <input
-                      type="date"
-                      value={goalExamDate}
-                      onChange={(event) => setGoalExamDate(event.target.value)}
-                      className="mt-1 block min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 py-2 text-sm text-mathua-primary"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Minutes per day</span>
-                    <input
-                      type="number"
-                      min={15}
-                      max={240}
-                      value={goalMinutes}
-                      onChange={(event) => setGoalMinutes(event.target.value)}
-                      className="mt-1 block min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 py-2 text-sm text-mathua-primary"
-                    />
-                  </label>
-                </div>
-                <p className="mt-2 font-mono text-[10px] text-mathua-muted">Optional. You can change both later.</p>
-                {uploadError ? <p className="mt-2 text-sm text-mathua-red" role="alert">{uploadError}</p> : null}
-                <button
-                  type="button"
-                  onClick={upload}
-                  disabled={uploading}
-                  className="mt-3 inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue disabled:opacity-50"
-                >
-                  {uploading ? 'Extracting...' : 'Upload and extract'}
-                </button>
-                {uploading ? <p className="mt-2 font-mono text-[10px] text-mathua-muted" role="status">Reading the document and extracting its structure. Keep this page open.</p> : null}
-                <p className="mt-4 font-mono text-[10px] text-mathua-muted">Limits: {courseMapperLimitText(limits)}. The file is stored privately for your account and can be deleted.</p>
-              </div>
-            </div>
+            ) : (
+              <CourseLibrary
+                maps={maps}
+                documents={documents}
+                saving={saving}
+                onOpenMap={(id) => openMap(id, 'overview')}
+                onFixMap={(id) => openMap(id, 'review')}
+                onDeleteDocument={deleteLibraryDocument}
+                onRetryFailed={retryFailed}
+                onDeleteFailed={deleteFailed}
+                onOpenUpload={openUploadModal}
+              />
+            )
           ) : null}
 
+          <UploadModal
+            open={uploadOpen}
+            onClose={() => setUploadOpen(false)}
+            file={file}
+            onFileChange={setFile}
+            fileInputRef={fileInput}
+            sourceUrl={sourceUrl}
+            onSourceUrlChange={setSourceUrl}
+            pastedTitle={pastedTitle}
+            onPastedTitleChange={setPastedTitle}
+            pastedText={pastedText}
+            onPastedTextChange={setPastedText}
+            goalExamDate={goalExamDate}
+            onGoalExamDateChange={setGoalExamDate}
+            goalMinutes={goalMinutes}
+            onGoalMinutesChange={setGoalMinutes}
+            uploading={uploading}
+            uploadError={uploadError}
+            limitText={courseMapperLimitText(limits)}
+            onUpload={upload}
+            onImportUrl={importFromUrl}
+            onImportText={importFromText}
+            onClearError={() => setUploadError('')}
+          />
+
           {stage === 'overview' && map && meta ? (
-            <div className="mt-6 min-w-0">
+            <div className="mt-5 min-w-0">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">{courseCode || 'Course'}</p>
@@ -1534,427 +1549,263 @@ export default function CourseMapperPage() {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="border border-mathua-border px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Private</span>
-                  <button type="button" onClick={() => setStage('review')} className="min-h-[36px] border border-mathua-border px-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue">Fix syllabus</button>
-                </div>
-              </div>
-
-              {studyNext ? (
-                <div className="mt-4 flex flex-col gap-3 border border-mathua-border bg-mathua-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Study next</p>
-                    <p className="mt-1 text-base text-mathua-primary break-words">{studyNext.title}</p>
-                    <p className="mt-1 text-sm text-mathua-muted break-words">{studyNext.detail}</p>
-                  </div>
-                  {studyNext.kind === 'review' ? (
-                    <Link href="/review" className="min-h-[44px] shrink-0 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue inline-flex items-center">Review</Link>
-                  ) : (
-                    <button type="button" onClick={() => openLesson(studyNext.conceptId)} className="min-h-[44px] shrink-0 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">{studyNext.action}</button>
-                  )}
-                </div>
-              ) : null}
-
-              <div className="mt-4 flex flex-col gap-3 border border-mathua-blue bg-mathua-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Now</p>
-                  <p className="mt-1 text-lg text-mathua-primary break-words">{activeLabel}</p>
-                  <p className="mt-1 text-sm text-mathua-muted break-words">
-                    {activeStateLabel}
-                    {activeTopic?.source_location ? ` · ${activeTopic.source_location}` : ''}
-                    {activeTopic?.parent ? ` · under ${activeTopic.parent}` : ''}
-                  </p>
-                  {activeTopic?.status === 'suggested' && activeTopic.confidence === 'low' ? (
-                    <p className="mt-1 text-xs text-mathua-muted break-words">This mapping needs a quick check. You can still start the lesson.</p>
+                  <span className="border border-mathua-border px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                    {map.status === 'confirmed' ? 'Confirmed' : 'Draft'}
+                  </span>
+                  <OriginBadge origin={map.origin} />
+                  {mapAssisted ? (
+                    <span className="border border-mathua-blue-faint px-2 py-1 font-mono text-[10px] tracking-wide text-mathua-blue">
+                      AI-assisted
+                    </span>
                   ) : null}
-                </div>
-                <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-                  {activeConceptId ? (
-                    <button type="button" onClick={() => openLesson(activeConceptId)} className="min-h-[44px] border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
-                      {activeCta}
-                    </button>
-                  ) : (
-                    <button type="button" onClick={pickOnGraph} className="min-h-[44px] border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
-                      Pick a node
-                    </button>
-                  )}
-                  <button type="button" onClick={pickOnGraph} className="min-h-[44px] border border-mathua-border px-4 font-mono text-xs text-mathua-primary">
-                    Choose another node
+                  <span className="border border-mathua-border px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Private</span>
+                  <button
+                    type="button"
+                    onClick={copyStudyBrief}
+                    className="min-h-[36px] border border-mathua-border px-3 font-mono text-[10px] uppercase tracking-wide text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue"
+                  >
+                    {briefCopied ? 'Copied study brief' : 'Copy study brief'}
                   </button>
+                  <button type="button" onClick={() => openReviewForTopic('')} className="min-h-[36px] border border-mathua-border px-3 font-mono text-[10px] uppercase tracking-wide text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue">Fix syllabus</button>
                 </div>
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-                <button type="button" onClick={beginDiagnostic} disabled={diagBusy} className="min-h-[44px] font-mono text-[10px] text-mathua-blue underline underline-offset-2 disabled:opacity-50">
-                  {diagBusy ? 'Finding your level...' : 'Not sure? Find my level'}
-                </button>
-                <p className="text-xs text-mathua-muted break-words">The check awards no XP. It places the mappings we could confirm; low-confidence topics stay suggested until you confirm them.</p>
-              </div>
-              {diagError ? <p className="mt-2 text-sm text-mathua-red" role="alert">{diagError}</p> : null}
 
-              <div ref={graphSection} tabIndex={-1} className="mt-4 min-w-0 outline-none">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Course knowledge graph</h3>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-mono text-[10px] text-mathua-muted">{mappedTopics.length} topics · {courseConceptIDs.length} concepts · {unmatchedTopics.length} not placed</p>
-                      <button
-                        type="button"
-                        aria-pressed={showPrerequisites}
-                        onClick={togglePrerequisites}
-                        className="min-h-[36px] border border-mathua-border px-2 font-mono text-[10px] text-mathua-blue hover:border-mathua-blue"
-                      >
-                        {showPrerequisites ? 'Hide prerequisites' : 'Show prerequisites'}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="mt-2" role="region" aria-label="Course knowledge graph">
-                    <ConceptGraphFlow
-                      concepts={courseGraphConcepts}
-                      conceptStatuses={courseConceptStatuses}
-                      onPathNodes={courseConceptIDs}
-                      contextIds={coursePrerequisiteIDs}
-                      theme={theme}
-                      selectedId={activeConceptId}
-                      onSelectionChange={selectGraphConcept}
-                      onLearn={openLesson}
-                    />
-                  </div>
-                  <p className="mt-2 text-xs text-mathua-muted break-words">
-                    {showPrerequisites
-                      ? 'Showing this course and the prerequisites it depends on. Muted, dashed nodes are context, not topics in your course. Select a node, then choose Learn here to open its lesson.'
-                      : 'Showing only the concepts in this course. Turn on Show prerequisites to see what the course depends on. Select a node, then choose Learn here to open its lesson.'}
-                    {' '}Repeated syllabus topics share one concept node; the topic list keeps every source line.
-                  </p>
-                  <p className="mt-2 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
-                    <span style={{ color: '#10b981' }}>Mastered</span>
-                    <span style={{ color: '#f59e0b' }}>In progress</span>
-                    <span style={{ color: '#71717a' }}>Not started</span>
-                    <span>Prerequisite context (muted)</span>
-                    <span>Arrows show prerequisites</span>
-                  </p>
-                  {courseUnits.length > 0 ? (
-                    <div className="mt-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Course units</h3>
-                        <p className="font-mono text-[10px] text-mathua-muted">{courseUnits.length} unit{courseUnits.length === 1 ? '' : 's'} from the syllabus</p>
+              {draftTopics.length === 0 ? (
+                <>
+                  <EmptyMap
+                    emptyReason={map.empty_reason}
+                    needsOcr={map.needs_ocr}
+                    busy={saving}
+                    onAddTopics={() => openReviewForTopic('')}
+                    onDiscard={discardEmptyDocument}
+                  />
+                  <ExtractionNotes map={map} />
+                </>
+              ) : (
+                <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-start min-w-0">
+                  <CourseSourceRail
+                    activeTopics={activeTopics}
+                    unmatchedTopics={unmatchedTopics}
+                    courseUnits={courseUnits}
+                    progress={progress}
+                    graph={graph}
+                    activeConceptId={activeConceptId}
+                    saving={saving}
+                    aiBusy={aiBusy}
+                    aiTopicID={aiTopicID}
+                    aiSuggestions={aiSuggestions}
+                    aiError={aiError}
+                    onSelectTopic={(topic) => {
+                      setSelectedTopic(topic)
+                      setSelectedGraphConceptId(topic.concept_id ?? null)
+                    }}
+                    onOpenLesson={openLesson}
+                    onAcceptRescue={acceptRescueSuggestion}
+                    onPlaceTopic={placeNotPlacedTopic}
+                    onAskAI={askAIForMatch}
+                    onFixTopic={(topic) => {
+                      setSelectedTopic(topic)
+                      openReviewForTopic(topic.id, 'all')
+                    }}
+                    onReviewAllUnplaced={() => openReviewForTopic('', 'unplaced')}
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    {studyNext && studyNext.kind !== 'concept' && studyNext.conceptId !== activeConceptId ? (
+                      <div className="mb-4 flex flex-col gap-3 border border-mathua-border bg-mathua-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0">
+                          <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Study next</p>
+                          <p className="mt-1 text-base text-mathua-primary break-words">{studyNext.title}</p>
+                          <p className="mt-1 text-sm text-mathua-muted break-words">{studyNext.detail}</p>
+                        </div>
+                        {studyNext.kind === 'review' ? (
+                          <Link href="/review" className="min-h-[44px] shrink-0 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue inline-flex items-center">Review</Link>
+                        ) : (
+                          <button type="button" onClick={() => openLesson(studyNext.conceptId)} className="min-h-[44px] shrink-0 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">{studyNext.action}</button>
+                        )}
                       </div>
-                      <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                        {courseUnits.map((unit) => (
-                          <article key={unit.name} className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
-                            <p className="text-sm text-mathua-primary break-words">{unit.name}</p>
-                            <p className="mt-1 font-mono text-[10px] text-mathua-muted">{unit.learned}/{unit.total} learned</p>
-                            <div className="mt-2 h-1.5 w-full bg-mathua-border" aria-hidden="true">
-                              <div className="h-1.5 bg-mathua-blue" style={{ width: `${unit.percent}%` }} />
-                            </div>
-                            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                              <p className="font-mono text-[10px] text-mathua-muted break-words">{unit.nextTopic?.concept_label || unit.nextTopic?.name || 'No mapped topic'}</p>
-                              {unit.nextTopic?.concept_id ? (
-                                <button type="button" onClick={() => openLesson(unit.nextTopic.concept_id as string)} className="min-h-[36px] border border-mathua-border px-2 font-mono text-[10px] text-mathua-blue">
-                                  {unit.learned === unit.total ? 'Review' : 'Study next'}
+                    ) : null}
+
+                    <div className="flex flex-col gap-3 border border-mathua-blue bg-mathua-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">
+                          {studyNext && studyNext.kind !== 'concept' && studyNext.conceptId !== activeConceptId ? 'Now' : 'Study next'}
+                        </p>
+                        <p className="mt-1 text-lg text-mathua-primary break-words">{activeLabel}</p>
+                        <p className="mt-1 text-sm text-mathua-muted break-words">
+                          {activeStateLabel}
+                          {activeTopic?.source_location ? ` · ${activeTopic.source_location}` : ''}
+                          {activeTopic?.parent ? ` · under ${activeTopic.parent}` : ''}
+                        </p>
+                        {activeTopic?.status === 'suggested' && activeTopic.confidence === 'low' ? (
+                          <p className="mt-1 text-xs text-mathua-muted break-words">This mapping needs a quick check. You can still start the lesson.</p>
+                        ) : null}
+                      </div>
+                      <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                        {activeConceptId ? (
+                          <button type="button" onClick={() => openLesson(activeConceptId)} className="min-h-[44px] border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
+                            {activeCta}
+                          </button>
+                        ) : (
+                          <button type="button" onClick={pickOnGraph} className="min-h-[44px] border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
+                            Pick a node
+                          </button>
+                        )}
+                        <button type="button" onClick={pickOnGraph} className="min-h-[44px] border border-mathua-border px-4 font-mono text-xs text-mathua-primary">
+                          Choose another node
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <button type="button" onClick={beginDiagnostic} disabled={diagBusy} className="min-h-[40px] font-mono text-[10px] text-mathua-blue underline underline-offset-2 disabled:opacity-50">
+                        {diagBusy ? 'Finding your level...' : 'Not sure? Find my level'}
+                      </button>
+                      <p className="text-xs text-mathua-muted break-words">The check awards no XP. It places the mappings we could confirm; low-confidence topics stay suggested until you confirm them.</p>
+                    </div>
+                    {diagError ? <p className="mt-2 text-sm text-mathua-red" role="alert">{diagError}</p> : null}
+
+                    <div ref={graphSection} tabIndex={-1} className="mt-4 min-w-0 outline-none">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Course knowledge graph</h3>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="font-mono text-[10px] text-mathua-muted">{mappedTopics.length} topics · {courseConceptIDs.length} concepts · {unmatchedTopics.length} not placed</p>
+                          <button
+                            type="button"
+                            aria-pressed={showPrerequisites}
+                            onClick={togglePrerequisites}
+                            className="min-h-[36px] border border-mathua-border px-2 font-mono text-[10px] text-mathua-blue hover:border-mathua-blue"
+                          >
+                            {showPrerequisites ? 'Hide prerequisites' : 'Show prerequisites'}
+                          </button>
+                        </div>
+                      </div>
+                      <div className="mt-2" role="region" aria-label="Course knowledge graph">
+                        <ConceptGraphFlow
+                          concepts={courseGraphConcepts}
+                          conceptStatuses={courseConceptStatuses}
+                          onPathNodes={courseConceptIDs}
+                          contextIds={coursePrerequisiteIDs}
+                          dimUnrelated={false}
+                          compact
+                          theme={theme}
+                          selectedId={activeConceptId}
+                          onSelectionChange={selectGraphConcept}
+                          onLearn={openLesson}
+                        />
+                      </div>
+                      <p className="mt-2 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                        <span className="text-mathua-green">Mastered</span>
+                        <span className="text-mathua-amber">In progress</span>
+                        <span className="text-mathua-muted">Not started</span>
+                        <span>Prerequisite context (muted)</span>
+                        <span>Arrows show prerequisites</span>
+                      </p>
+
+                      <div className="mt-4">
+                        {panelTopic ? (
+                          <div className="border border-mathua-border bg-mathua-surface p-4">
+                            <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Selected concept</p>
+                            <h3 className="mt-1 text-base text-mathua-primary break-words">{panelTopic.concept_label || panelTopic.name}</h3>
+                            {panelTopic.original_name && panelTopic.original_name !== panelTopic.concept_label ? (
+                              <p className="mt-1 text-xs text-mathua-muted break-words">From “{panelTopic.original_name}”</p>
+                            ) : null}
+                            <p className="mt-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                              {!panelTopic.concept_id
+                                ? 'Not placed yet'
+                                : panelTopic.confidence === 'low' ? 'Placed, check this mapping' : 'Placed in the course'}
+                            </p>
+                            {panelTopic.parent ? <p className="mt-2 text-xs text-mathua-muted break-words">Under {panelTopic.parent}</p> : null}
+                            {panelTopic.source_location ? <p className="mt-1 text-xs text-mathua-muted break-words">{panelTopic.source_location}</p> : null}
+                            {panelTopic.rationale ? <p className="mt-2 text-sm text-mathua-primary break-words">{panelTopic.rationale}</p> : null}
+                            <div className="mt-3 flex flex-wrap gap-2">
+                              {panelConceptId ? (
+                                <button type="button" onClick={() => openLesson(panelConceptId)} className="inline-flex min-h-[44px] items-center border border-mathua-blue px-3 font-mono text-xs text-mathua-blue">
+                                  Start this lesson
                                 </button>
                               ) : null}
+                              <button type="button" onClick={() => openReviewForTopic(panelTopic.id)} className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue">Fix this mapping</button>
                             </div>
-                          </article>
-                        ))}
+                          </div>
+                        ) : activeConcept ? (
+                          <div className="border border-mathua-border bg-mathua-surface p-4">
+                            <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Prerequisite concept</p>
+                            <h3 className="mt-1 text-base text-mathua-primary break-words">{activeConcept.label}</h3>
+                            <p className="mt-2 text-sm text-mathua-muted break-words">This concept is a prerequisite on the course path, not a syllabus topic. You can still start it.</p>
+                            <button type="button" onClick={() => openLesson(activeConcept.id)} className="mt-3 inline-flex min-h-[44px] items-center border border-mathua-blue px-3 font-mono text-xs text-mathua-blue">
+                              Start this lesson
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="border border-mathua-border bg-mathua-surface p-4">
+                            <p className="text-sm text-mathua-muted">Select a node or unit topic to inspect its source and start the lesson. The graph is a view of the syllabus, not a second curriculum.</p>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
+                          <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Your goal</p>
+                          <p className="mt-1 text-lg text-mathua-primary break-words">{examDate ? `Ready by ${examDate}` : 'No deadline yet'}</p>
+                          <p className="mt-1 text-xs text-mathua-muted">{dailyMinutes} minutes per day · {activeTopics.length} topics</p>
+                          <button type="button" onClick={() => openReviewForTopic('')} className="mt-2 min-h-[40px] font-mono text-[10px] text-mathua-blue underline underline-offset-2">Adjust goal or fix a mapping</button>
+                        </div>
+                        <SummaryTile label="Learned" value={`${learnedCount}/${courseConceptIDs.length}`} />
+                        <SummaryTile label="In progress" value={`${inProgressCount}`} />
+                        <SummaryTile label="Due review" value={`${dueReviewCount}`} />
+                      </div>
+                      <div className="mt-3 h-2 w-full bg-mathua-border" aria-label={`Course progress ${courseProgress}%`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={courseProgress}>
+                        <div className="h-2 bg-mathua-blue" style={{ width: `${Math.max(0, Math.min(100, courseProgress))}%` }} />
                       </div>
                     </div>
-                  ) : null}
-                  <details className="mt-3 border border-mathua-border bg-mathua-surface p-3">
-                    <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Topic list ({activeTopics.length})</summary>
-                    <ul className="mt-2 divide-y divide-mathua-border">
-                      {activeTopics.map((topic) => (
-                        <li key={topic.id} className="py-2">
-                          <button type="button" onClick={() => { setSelectedTopic(topic); setSelectedGraphConceptId(topic.concept_id ?? null) }} className="flex min-h-[44px] w-full flex-col items-start text-left">
-                            <span className="text-sm text-mathua-primary break-words">{topic.concept_label || topic.name}</span>
-                            <span className="font-mono text-[10px] text-mathua-muted break-words">
-                              {topic.status === 'rejected'
-                                ? 'Removed'
-                                : topic.concept_id
-                                  ? topic.status === 'confirmed' ? 'Placed' : 'Placed — check mapping'
-                                  : 'Not placed'}
-                              {topic.parent ? ` · under ${topic.parent}` : ''}
-                            </span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </div>
-
-                <aside className="mt-4 grid gap-4 lg:grid-cols-2">
-                  {panelTopic ? (
-                    <div className="border border-mathua-border bg-mathua-surface p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Selected concept</p>
-                      <h3 className="mt-1 text-base text-mathua-primary break-words">{panelTopic.concept_label || panelTopic.name}</h3>
-                      {panelTopic.original_name && panelTopic.original_name !== panelTopic.concept_label ? (
-                        <p className="mt-1 text-xs text-mathua-muted break-words">From “{panelTopic.original_name}”</p>
-                      ) : null}
-                      <p className="mt-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
-                        {!panelTopic.concept_id
-                          ? 'Not placed yet'
-                          : panelTopic.confidence === 'low' ? 'Placed — check this mapping' : 'Placed in the course'}
-                      </p>
-                      {panelTopic.parent ? <p className="mt-2 text-xs text-mathua-muted break-words">Under {panelTopic.parent}</p> : null}
-                      {panelTopic.source_location ? <p className="mt-1 text-xs text-mathua-muted break-words">{panelTopic.source_location}</p> : null}
-                      {panelTopic.rationale ? <p className="mt-2 text-sm text-mathua-primary break-words">{panelTopic.rationale}</p> : null}
-                      {panelConceptId ? (
-                        <button type="button" onClick={() => openLesson(panelConceptId)} className="mt-3 inline-flex min-h-[44px] items-center border border-mathua-blue px-3 font-mono text-xs text-mathua-blue">
-                          Start this lesson
-                        </button>
-                      ) : null}
-                      <button type="button" onClick={() => setStage('review')} className="mt-3 min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue">Fix this mapping</button>
-                    </div>
-                  ) : activeConcept ? (
-                    <div className="border border-mathua-border bg-mathua-surface p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Prerequisite concept</p>
-                      <h3 className="mt-1 text-base text-mathua-primary break-words">{activeConcept.label}</h3>
-                      <p className="mt-2 text-sm text-mathua-muted break-words">This concept is a prerequisite on the course path, not a syllabus topic. You can still start it.</p>
-                      <button type="button" onClick={() => openLesson(activeConcept.id)} className="mt-3 inline-flex min-h-[44px] items-center border border-mathua-blue px-3 font-mono text-xs text-mathua-blue">
-                        Start this lesson
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="border border-mathua-border bg-mathua-surface p-4">
-                      <p className="text-sm text-mathua-muted">Select a node to see the concept, its source and why it was mapped. The graph is a view of the syllabus, not a second curriculum.</p>
-                    </div>
-                  )}
-                  {unmatchedTopics.length > 0 ? (
-                    <details className="mt-3 border border-mathua-border bg-mathua-surface p-4">
-                      <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Not placed ({unmatchedTopics.length})</summary>
-                      <p className="mt-2 text-xs text-mathua-muted">These lines were not matched to a concept. They stay out of the plan. Choose a suggestion or fix the line.</p>
-                      <ul className="mt-2 divide-y divide-mathua-border">
-                        {unmatchedTopics.map((topic) => {
-                          const suggestions = notPlacedSuggestions(topic)
-                          return (
-                            <li key={topic.id} className="py-3">
-                              <p className="text-sm text-mathua-primary break-words">{topic.name}</p>
-                              <p className="mt-1 text-xs text-mathua-muted break-words">We could not match this line to a concept.</p>
-                              {suggestions.length > 0 ? (
-                                <div className="mt-2">
-                                  <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Closest concepts</p>
-                                  <div className="mt-1 flex flex-wrap gap-2">
-                                    {suggestions.map((node) => (
-                                      <button
-                                        key={node.id}
-                                        type="button"
-                                        onClick={() => placeNotPlacedTopic(topic, node)}
-                                        disabled={saving}
-                                        className="min-h-[40px] border border-mathua-border px-2 text-left text-xs text-mathua-primary hover:border-mathua-blue disabled:opacity-50"
-                                      >
-                                        Use {node.label}
-                                      </button>
-                                    ))}
-                                  </div>
-                                </div>
-                              ) : (
-                                <p className="mt-2 text-xs text-mathua-muted">No close concept was found.</p>
-                              )}
-                              <button
-                                type="button"
-                                onClick={() => askAIForMatch(topic)}
-                                disabled={saving || aiBusy}
-                                className="mt-2 min-h-[40px] border border-mathua-border px-2 font-mono text-[10px] text-mathua-blue hover:border-mathua-blue disabled:opacity-50"
-                              >
-                                {aiBusy && aiTopicID === topic.id ? 'Asking…' : 'Ask AI for a better match'}
-                              </button>
-                              {aiTopicID === topic.id && (aiSuggestions.length > 0 || aiError) ? (
-                                <div className="mt-2 border-t border-mathua-border pt-2" role="status" aria-live="polite">
-                                  {aiError ? <p className="text-xs text-mathua-muted break-words">{aiError}</p> : null}
-                                  {aiSuggestions.length > 0 ? (
-                                    <>
-                                      <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">AI suggestions</p>
-                                      <ul className="mt-1 space-y-2">
-                                        {aiSuggestions.map((suggestion) => (
-                                          <li key={suggestion.concept_id}>
-                                            <button
-                                              type="button"
-                                              onClick={() => {
-                                                const concept = graph.find((node) => node.id === suggestion.concept_id)
-                                                if (concept) placeNotPlacedTopic(topic, concept)
-                                              }}
-                                              disabled={saving}
-                                              className="min-h-[40px] w-full border border-mathua-border px-2 text-left text-xs text-mathua-primary hover:border-mathua-blue disabled:opacity-50"
-                                            >
-                                              Use {suggestion.concept_label}
-                                            </button>
-                                            <p className="mt-1 text-xs text-mathua-muted break-words">{suggestion.reason}</p>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </>
-                                  ) : null}
-                                </div>
-                              ) : null}
-                              <button
-                                type="button"
-                                onClick={() => { setSelectedTopic(topic); setStage('review') }}
-                                className="mt-2 min-h-[40px] font-mono text-[10px] text-mathua-blue underline underline-offset-2"
-                              >
-                                Fix this line
-                              </button>
-                            </li>
-                          )
-                        })}
-                      </ul>
-                    </details>
-                  ) : null}
-                </aside>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Your goal</p>
-                    <p className="mt-1 text-lg text-mathua-primary break-words">{examDate ? `Ready by ${examDate}` : 'No deadline yet'}</p>
-                    <p className="mt-1 text-xs text-mathua-muted">{dailyMinutes} minutes per day · {activeTopics.length} topics</p>
-                    <button type="button" onClick={() => setStage('review')} className="mt-2 min-h-[44px] font-mono text-[10px] text-mathua-blue underline underline-offset-2">Adjust goal or fix a mapping</button>
                   </div>
-                  <SummaryTile label="Learned" value={`${learnedCount}/${courseConceptIDs.length}`} />
-                  <SummaryTile label="In progress" value={`${inProgressCount}`} />
-                  <SummaryTile label="Due review" value={`${dueReviewCount}`} />
                 </div>
-                <div className="mt-3 h-2 w-full bg-mathua-border" aria-label={`Course progress ${courseProgress}%`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={courseProgress}>
-                  <div className="h-2 bg-mathua-blue" style={{ width: `${Math.max(0, Math.min(100, courseProgress))}%` }} />
-                </div>
-              </div>
+              )}
             </div>
           ) : null}
 
           {stage === 'review' && map && meta ? (
-            <div className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/40" role="dialog" aria-modal="true" aria-label="Fix syllabus">
-              <div className="ml-auto min-h-full w-full max-w-4xl border-l border-mathua-border bg-mathua-bg shadow-xl">
-                <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-mathua-border bg-mathua-bg px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Optional</p>
-                    <h2 className="text-sm text-mathua-primary">Fix syllabus details</h2>
-                    <p className="text-sm text-mathua-muted">Fix the syllabus, the goal or a mapping. Nothing here blocks studying.</p>
-                  </div>
-                  <button type="button" onClick={() => setStage('overview')} className="min-h-[44px] shrink-0 border border-mathua-border px-3 font-mono text-xs text-mathua-primary">Close</button>
-                </div>
-                <div className="p-4 min-w-0">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">{fieldValue(meta.course_code) || 'Syllabus'}</p>
-                  <h2 className="mt-1 text-lg text-mathua-primary break-words">{fieldValue(meta.title) || 'Untitled course'}</h2>
-                  <p className="mt-1 font-mono text-[10px] text-mathua-muted break-words">{currentDocument?.filename ?? 'Uploaded document'} · {map.status}</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={saveMap} disabled={saving} className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-primary disabled:opacity-50">{saving ? 'Saving...' : 'Save map'}</button>
-                  <button type="button" onClick={confirm} disabled={saving} className="min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50">Use confident matches</button>
-                  <button type="button" onClick={deleteCurrentDocument} disabled={saving} className="min-h-[44px] border border-mathua-red-faint px-3 font-mono text-xs text-mathua-red disabled:opacity-50">Delete</button>
-                </div>
-              </div>
-              {saveError ? <p className="mt-3 border border-mathua-red-faint bg-mathua-surface px-3 py-2 text-sm text-mathua-red" role="alert">{saveError}</p> : null}
-              <ExtractionNotes map={map} />
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 min-w-0">
-                <MetaField label="Course title" field={meta.title} value={fieldValue(meta.title)} onChange={(value) => setMeta(setField(meta, 'title', value))} />
-                <MetaField label="Course code" field={meta.course_code} value={fieldValue(meta.course_code)} onChange={(value) => setMeta(setField(meta, 'course_code', value))} />
-                <MetaField label="Institution" field={meta.institution} value={fieldValue(meta.institution)} onChange={(value) => setMeta(setField(meta, 'institution', value))} />
-                <MetaField label="Department" field={meta.department} value={fieldValue(meta.department)} onChange={(value) => setMeta(setField(meta, 'department', value))} />
-                <MetaField label="Instructor" field={meta.instructor} value={fieldValue(meta.instructor)} onChange={(value) => setMeta(setField(meta, 'instructor', value))} />
-                <MetaField label="Semester" field={meta.semester} value={fieldValue(meta.semester)} onChange={(value) => setMeta(setField(meta, 'semester', value))} />
-                <MetaField label="Exam date" field={meta.exam_date} value={fieldValue(meta.exam_date)} onChange={(value) => setMeta(setField(meta, 'exam_date', value))} placeholder="YYYY-MM-DD" type="date" />
-                <label className="block min-w-0">
-                  <span className="font-mono text-xs text-mathua-muted">Daily study minutes</span>
-                  <input
-                    type="number"
-                    min={15}
-                    max={240}
-                    value={meta.daily_minutes}
-                    onChange={(event) => setMeta({ ...meta, daily_minutes: Number(event.target.value) || 30 })}
-                    className="mt-1 min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-sm text-mathua-primary focus:border-mathua-blue"
-                  />
-                </label>
-              </div>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 min-w-0">
-                <MetaList label="Learning objectives" fields={meta.objectives} />
-                <MetaList label="Assessment" fields={meta.assessment} />
-              </div>
-              {meta.assessment_items?.length ? (
-                <div className="mt-4 border border-mathua-border bg-mathua-surface p-4">
-                  <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Assessment weights and dates</h3>
-                  <ul className="mt-2 divide-y divide-mathua-border">
-                    {meta.assessment_items.map((item, index) => (
-                      <li key={`${item.name}-${index}`} className="flex flex-wrap items-baseline justify-between gap-2 py-2 text-sm text-mathua-primary">
-                        <span className="min-w-0 break-words">{item.name}</span>
-                        <span className="font-mono text-[10px] text-mathua-muted break-words">
-                          {[item.weight, item.date].filter(Boolean).join(' · ') || 'No weight or date stated'}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 min-w-0">
-                <MetaList label="Prerequisites stated" fields={meta.prerequisites ?? []} />
-                <div className="min-w-0">
-                  <p className="font-mono text-xs text-mathua-muted">Weekly schedule</p>
-                  {meta.schedule?.length ? (
-                    <ul className="mt-1 list-disc pl-5 text-sm text-mathua-primary">
-                      {meta.schedule.map((item, index) => (
-                        <li key={`${item.topic}-${index}`} className="break-words">
-                          {[item.week ? `Week ${item.week}` : '', item.date, item.topic].filter(Boolean).join(' · ')}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-1 text-xs text-mathua-muted">No dated schedule was found.</p>
-                  )}
-                </div>
-              </div>
-              <div className="mt-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Topics and mappings ({draftTopics.length})</h3>
-                  <p className="font-mono text-[10px] text-mathua-muted">Lines that are not placed stay visible; they are never forced into a concept.</p>
-                </div>
-                <div className="mt-3 grid gap-3">
-                  {draftTopics.map((topic, index) => (
-                    <TopicEditor
-                      key={topic.id || `${index}-${topic.name}`}
-                      topic={topic}
-                      graph={graph}
-                      onChange={(next) => setDraftTopics((current) => current.map((t, i) => (i === index ? next : t)))}
-                    />
-                  ))}
-                </div>
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                  <label className="min-w-0 flex-1">
-                    <span className="sr-only">Add a topic</span>
-                    <input
-                      value={newTopic}
-                      onChange={(event) => setNewTopic(event.target.value)}
-                      placeholder="Add a topic that the extraction missed"
-                      className="min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-sm text-mathua-primary focus:border-mathua-blue"
-                    />
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!newTopic.trim()) return
-                      setDraftTopics((current) => [
-                        ...current,
-                        {
-                          id: `manual-${Date.now()}`,
-                          original_name: newTopic.trim(),
-                          name: newTopic.trim(),
-                          source_location: 'student addition',
-                          confidence: 'unmatched',
-                          rationale: 'Added by the learner.',
-                          status: 'unmatched',
-                          student_confirmed: false,
-                        },
-                      ])
-                      setNewTopic('')
-                    }}
-                    className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-primary"
-                  >
-                    Add topic
-                  </button>
-                </div>
-              </div>
-                </div>
-              </div>
-            </div>
+            <TopicsWorkspace
+              map={map}
+              meta={meta}
+              currentDocument={currentDocument}
+              draftTopics={draftTopics}
+              graph={graph}
+              saving={saving}
+              saveError={saveError}
+              hasUnsavedChanges={hasUnsavedChanges}
+              initialFilter={topicFilter}
+              focusedTopicID={focusedTopicID}
+              onChangeTopic={(index, next) =>
+                setDraftTopics((current) => current.map((t, i) => (i === index ? next : t)))
+              }
+              onAcceptSuggestion={acceptRescueSuggestion}
+              onAddSibling={addSiblingTopic}
+              onAddManualTopic={addManualTopic}
+              onAcceptAllHigh={acceptAllHighConfidence}
+              onAcceptAllPlaced={acceptAllPlaced}
+              onClearAllConfirmations={clearAllConfirmations}
+              onUpdateMeta={setMeta}
+              onSaveMap={saveMap}
+              onConfirmMap={confirm}
+              onDeleteDocument={deleteCurrentDocument}
+              onClose={() => {
+                setFocusedTopicID('')
+                setStage('overview')
+              }}
+            />
           ) : null}
 
           {stage === 'diagnostic' && map ? (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-2 sm:p-4" role="dialog" aria-modal="true" aria-label="Find your level">
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-2 sm:p-4"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Find your level"
+              onClick={(event) => {
+                if (event.target === event.currentTarget) setStage('overview')
+              }}
+            >
               <div className="max-h-full w-full max-w-2xl overflow-y-auto border border-mathua-border bg-mathua-bg shadow-xl">
                 <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-mathua-border bg-mathua-bg px-4 py-3">
                   <p className="text-sm text-mathua-primary">Find your level</p>
@@ -2051,10 +1902,7 @@ export default function CourseMapperPage() {
               </div>
               <FeasibilityPanel plan={plan} />
               {!mergePlanProgress ? (
-                <div className="mt-4 border border-mathua-border bg-mathua-surface p-4">
-                  <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Sequence</h3>
-                  <ul className="mt-2">{plan.items.map((item) => <PlanItemRow key={item.id} item={item} />)}</ul>
-                </div>
+                <SequencePanel items={plan.items} />
               ) : null}
               <p className="mt-3 text-xs text-mathua-muted">The order follows the prerequisite graph, then your evidence. Lines that are not placed are not silently dropped; they remain visible in the course.</p>
             </div>
@@ -2168,7 +2016,7 @@ function ExtractionNotes({ map }: { map: CourseMap }) {
       <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">What the extraction could not do</h3>
       {map.needs_ocr ? (
         <p className="mt-2 text-sm text-mathua-red">
-          This document looks like a scan. OCR is required before its topics can be read. Upload a text PDF or DOCX.
+          This document has no readable text. It may be a scan or a photograph. Upload a text PDF, DOCX, Markdown or plain text file, or add topics yourself.
         </p>
       ) : null}
       {warnings.length > 0 ? (
@@ -2188,18 +2036,68 @@ function ExtractionNotes({ map }: { map: CourseMap }) {
   )
 }
 
-function MetaList({ label, fields }: { label: string; fields?: CourseField[] | null }) {
-  // A saved map can predate a field or carry JSON null for an empty list. The
-  // API is typed as an array, but the browser must not crash on an old row.
-  const items = Array.isArray(fields) ? fields : []
+function SequencePanel({ items }: { items: CoursePlan['items'] }) {
+  const [query, setQuery] = useState('')
+  const [kindFilter, setKindFilter] = useState<'all' | 'learn' | 'practice' | 'review' | 'blocked'>('all')
+  const [page, setPage] = useState(1)
+  const pageSize = 15
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return items.filter((item) => {
+      if (kindFilter === 'blocked' && item.prerequisite_status !== 'missing_prerequisites') return false
+      if (kindFilter !== 'all' && kindFilter !== 'blocked' && item.kind !== kindFilter) return false
+      if (!q) return true
+      return item.title.toLowerCase().includes(q)
+    })
+  }, [items, query, kindFilter])
+
+  useEffect(() => {
+    setPage(1)
+  }, [query, kindFilter])
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pageItems = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
+
   return (
-    <div className="min-w-0">
-      <p className="font-mono text-xs text-mathua-muted">{label}</p>
-      {items.length === 0 ? <p className="mt-1 text-xs text-mathua-muted">Not stated in the document.</p> : (
-        <ul className="mt-1 list-disc pl-5 text-sm text-mathua-primary">
-          {items.map((field, i) => <li key={`${field.value}-${i}`} className="break-words">{field.value}</li>)}
+    <div className="mt-4 border border-mathua-border bg-mathua-surface p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Sequence ({filtered.length})</h3>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(['all', 'learn', 'practice', 'review', 'blocked'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={kindFilter === k}
+              onClick={() => setKindFilter(k)}
+              className={`min-h-[30px] border px-2 font-mono text-[10px] uppercase ${
+                kindFilter === k ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'
+              }`}
+            >
+              {k}
+            </button>
+          ))}
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Filter sequence..."
+            aria-label="Filter study sequence"
+            className="min-h-[30px] border border-mathua-border bg-mathua-bg px-2 text-xs text-mathua-primary focus:border-mathua-blue"
+          />
+        </div>
+      </div>
+      {pageItems.length === 0 ? (
+        <p className="mt-3 text-xs text-mathua-muted">No plan items match that filter.</p>
+      ) : (
+        <ul className="mt-2">
+          {pageItems.map((item) => (
+            <PlanItemRow key={`${item.id}-${item.part ?? 1}`} item={item} />
+          ))}
         </ul>
       )}
+      <PaginationBar page={safePage} pageSize={pageSize} total={filtered.length} onPageChange={setPage} itemLabel="items" />
     </div>
   )
 }
@@ -2214,10 +2112,33 @@ function SummaryTile({ label, value }: { label: string; value: string }) {
 }
 
 function PlanBucket({ title, items, empty }: { title: string; items: CoursePlan['items']; empty?: string }) {
+  const [page, setPage] = useState(1)
+  const pageSize = 6
+  const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pageItems = items.slice((safePage - 1) * pageSize, safePage * pageSize)
   return (
     <div className="border border-mathua-border bg-mathua-surface p-4 min-w-0">
       <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">{title} <span className="text-mathua-muted">({items.length})</span></h3>
-      {items.length === 0 ? <p className="mt-2 text-xs text-mathua-muted">{empty ?? 'Nothing here.'}</p> : <ul className="mt-2">{items.map((item) => <PlanItemRow key={`${item.id}-${item.part ?? 1}`} item={item} />)}</ul>}
+      {items.length === 0 ? (
+        <p className="mt-2 text-xs text-mathua-muted">{empty ?? 'Nothing here.'}</p>
+      ) : (
+        <>
+          <ul className="mt-2">
+            {pageItems.map((item) => (
+              <PlanItemRow key={`${item.id}-${item.part ?? 1}`} item={item} />
+            ))}
+          </ul>
+          <PaginationBar
+            page={safePage}
+            pageSize={pageSize}
+            total={items.length}
+            onPageChange={setPage}
+            compact
+            itemLabel={title.toLowerCase()}
+          />
+        </>
+      )}
     </div>
   )
 }
@@ -2249,5 +2170,5 @@ function FeasibilityPanel({ plan }: { plan: CoursePlan }) {
 
 function courseMapperLimitText(limits: { max_bytes: number; max_pages: number }): string {
   const mb = Math.max(1, Math.round(limits.max_bytes / (1024 * 1024)))
-  return `PDF or DOCX, up to ${mb} MB, up to ${limits.max_pages} pages or sections`
+  return `PDF, DOCX, Markdown or plain text, up to ${mb} MB, up to ${limits.max_pages} pages or sections`
 }

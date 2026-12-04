@@ -158,7 +158,7 @@ Course Mapper tables described below.
 - `sessions(student_id)`  --  Session history
 - `attempts(session_id)`  --  Attempts per session
 - `attempts(student_id, timestamp)`  --  Time-series queries
-- `attempts(student_id, concept_id, timestamp)`  --  Aggregate efficacy `GetAllAttempts` (`sqlite.go:1834`)
+- `attempts(student_id, concept_id, timestamp)`  --  Aggregate efficacy `GetAllAttempts` (`sqlite.go:1837`)
 - `questions(concept_id)`  --  Question lookup
 - `students(share_token)`  --  Share link lookup (`migrate.go:69`)
 - `active_sessions(student_id)`, `active_sessions(attempt_id)`  --  Session recovery

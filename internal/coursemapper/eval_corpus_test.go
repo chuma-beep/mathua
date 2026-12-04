@@ -603,11 +603,11 @@ func TestStage2EvaluationCorpus(t *testing.T) {
 		data := doc.Build(t)
 		extracted, contentType, err := Extract(data, 200)
 		if doc.Expect.NeedsOCR {
-			if !errors.Is(err, ErrOCRRequired) {
-				t.Fatalf("%s: expected ErrOCRRequired, got %v", doc.ID, err)
+			if err != nil {
+				t.Fatalf("%s: expected empty document without hard error, got %v", doc.ID, err)
 			}
-			if extracted == nil || !extracted.NeedsOCR {
-				t.Fatalf("%s: scanned document was not marked NeedsOCR: %+v", doc.ID, extracted)
+			if extracted == nil || !extracted.NeedsOCR || extracted.EmptyReason != EmptyReasonNoText {
+				t.Fatalf("%s: scanned document was not marked NeedsOCR/no_text: %+v", doc.ID, extracted)
 			}
 			t.Logf("%s: OCR required (content type %s)", doc.ID, contentType)
 			continue

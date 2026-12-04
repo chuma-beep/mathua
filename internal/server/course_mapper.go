@@ -89,7 +89,10 @@ func courseMapperExtractError(err error) string {
 	case strings.Contains(msg, "no pages"):
 		return "The PDF has no pages."
 	case strings.Contains(msg, "unsupported"):
-		return "Only PDF and DOCX documents are supported."
+		if detail := strings.TrimSpace(strings.TrimPrefix(err.Error(), coursemapper.ErrUnsupportedDocument.Error()+":")); detail != "" && detail != err.Error() {
+			return "Unsupported document type: " + detail + "."
+		}
+		return "Only PDF, DOCX, Markdown and plain text documents are supported."
 	case strings.Contains(msg, "docx") || strings.Contains(msg, "zip") || strings.Contains(msg, "archive"):
 		return "The DOCX could not be read."
 	default:
@@ -122,6 +125,8 @@ func (s *Server) handleCourseMapper(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case len(parts) == 1 && parts[0] == "documents":
 		s.handleCourseMapperDocuments(w, r, studentID)
+	case len(parts) == 2 && parts[0] == "documents" && parts[1] == "from-url":
+		s.handleCourseMapperFromURL(w, r, studentID)
 	case len(parts) == 2 && parts[0] == "documents":
 		s.handleCourseMapperDocument(w, r, studentID, parts[1])
 	case len(parts) == 3 && parts[0] == "documents" && parts[2] == "retry":
@@ -142,9 +147,13 @@ func (s *Server) handleCourseMapper(w http.ResponseWriter, r *http.Request) {
 			s.handleCourseMapperDashboard(w, r, studentID, parts[1])
 		case "revisions":
 			s.handleCourseMapperRevisions(w, r, studentID, parts[1])
+		case "topics":
+			s.handleCourseMapperAddTopic(w, r, studentID, parts[1])
 		default:
 			writeError(w, "not found", http.StatusNotFound)
 		}
+	case len(parts) == 5 && parts[0] == "maps" && parts[2] == "topics" && parts[4] == "suggestion":
+		s.handleCourseMapperAcceptSuggestion(w, r, studentID, parts[1], parts[3])
 	default:
 		writeError(w, "not found", http.StatusNotFound)
 	}
@@ -166,13 +175,16 @@ func (s *Server) handleCourseMapperList(w http.ResponseWriter, r *http.Request, 
 		writeError(w, "could not list course maps", http.StatusInternalServerError)
 		return
 	}
+	summaries, _ := store.ListCourseMapTopicSummaries(studentID)
+	snapshots, _ := s.eng.LearnerSnapshots(studentID)
+	now := time.Now().UTC()
 	outDocs := make([]map[string]any, 0, len(docs))
 	for _, d := range docs {
 		outDocs = append(outDocs, documentJSON(d))
 	}
 	outMaps := make([]map[string]any, 0, len(maps))
 	for _, m := range maps {
-		outMaps = append(outMaps, mapHeaderJSON(m))
+		outMaps = append(outMaps, mapHeaderJSON(m, summaries[m.ID], snapshots, now))
 	}
 	writeJSON(w, map[string]any{
 		"documents": outDocs,
@@ -204,7 +216,7 @@ func (s *Server) handleCourseMapperUpload(w http.ResponseWriter, r *http.Request
 	}
 	file, header, err := r.FormFile("document")
 	if err != nil {
-		writeError(w, "choose a PDF or DOCX file", http.StatusBadRequest)
+		writeError(w, "choose a PDF, DOCX, Markdown or plain text file", http.StatusBadRequest)
 		return
 	}
 	defer file.Close()
@@ -226,9 +238,21 @@ func (s *Server) handleCourseMapperUpload(w http.ResponseWriter, r *http.Request
 		writeError(w, "the upload needs a filename", http.StatusBadRequest)
 		return
 	}
+	s.ingestCourseDocumentBytes(w, r, studentID, filename, data)
+}
+
+func (s *Server) ingestCourseDocumentBytes(w http.ResponseWriter, r *http.Request, studentID, filename string, data []byte) {
 	now := time.Now().UTC()
 	sum := sha256.Sum256(data)
 	documentID := newUUID()
+	if !acquireCourseMapperSlot() {
+		// Parsing and mapping are the expensive part. One document at a time
+		// per slot keeps a queue of uploads from starving the process.
+		w.Header().Set("Retry-After", "5")
+		writeError(w, "course mapping is busy; try again in a moment", http.StatusServiceUnavailable)
+		return
+	}
+	defer releaseCourseMapperSlot()
 	doc, contentType, err := coursemapper.Extract(data, courseMapperMaxPages())
 	if err != nil {
 		// Keep the original so the learner can delete it or retry after a
@@ -274,23 +298,30 @@ func (s *Server) handleCourseMapperUpload(w http.ResponseWriter, r *http.Request
 		writeError(w, "could not store the course document", http.StatusInternalServerError)
 		return
 	}
-	mapper := coursemapper.NewMapper(s.eng.GetDAG())
-	topics := mapper.MapDocument(doc)
+	topics, mapDiagnostics := s.mapCourseDocument(r.Context(), studentID, doc)
+	// Refresh stored extraction diagnostics/origin after Direction B mentions scan.
+	doc.Diagnostics = mapDiagnostics
+	if updatedExtractedJSON, err := json.Marshal(doc); err == nil {
+		record.ExtractedJSON = string(updatedExtractedJSON)
+		_ = store.UpdateCourseDocument(record)
+	}
 	m := &coursemapper.CourseMap{
-		ID:         newUUID(),
-		DocumentID: documentID,
-		StudentID:  studentID,
-		Meta:       doc.Meta,
-		Topics:     topics,
-		Status:     "draft",
-		CreatedAt:  now,
-		UpdatedAt:  now,
+		ID:          newUUID(),
+		DocumentID:  documentID,
+		StudentID:   studentID,
+		Meta:        doc.Meta,
+		Topics:      topics,
+		Status:      "draft",
+		Origin:      doc.Origin,
+		EmptyReason: doc.EmptyReason,
+		CreatedAt:   now,
+		UpdatedAt:   now,
 	}
 	if m.Meta.DailyMinutes <= 0 {
 		m.Meta.DailyMinutes = 30
 	}
 	m.Warnings = doc.Warnings
-	m.Diagnostics = doc.Diagnostics
+	m.Diagnostics = mapDiagnostics
 	m.NeedsOCR = doc.NeedsOCR
 	scopeTopicIDs(m)
 	mapRecord, topicRecords := mapToRecords(m)
@@ -364,6 +395,12 @@ func (s *Server) handleCourseMapperRetry(w http.ResponseWriter, r *http.Request,
 		writeError(w, "only a failed extraction can be retried; edit the map instead", http.StatusConflict)
 		return
 	}
+	if !acquireCourseMapperSlot() {
+		w.Header().Set("Retry-After", "5")
+		writeError(w, "course mapping is busy; try again in a moment", http.StatusServiceUnavailable)
+		return
+	}
+	defer releaseCourseMapperSlot()
 	extracted, contentType, err := coursemapper.Extract(doc.Original, courseMapperMaxPages())
 	if err != nil {
 		writeError(w, courseMapperExtractError(err), http.StatusUnprocessableEntity)
@@ -379,22 +416,28 @@ func (s *Server) handleCourseMapperRetry(w http.ResponseWriter, r *http.Request,
 		writeError(w, "could not update the course document", http.StatusInternalServerError)
 		return
 	}
-	mapper := coursemapper.NewMapper(s.eng.GetDAG())
-	topics := mapper.MapDocument(extracted)
+	topics, mapDiagnostics := s.mapCourseDocument(r.Context(), studentID, extracted)
+	extracted.Diagnostics = mapDiagnostics
+	if updatedExtractedJSON, err := json.Marshal(extracted); err == nil {
+		doc.ExtractedJSON = string(updatedExtractedJSON)
+		_ = store.UpdateCourseDocument(*doc)
+	}
 	if existing, _, err := store.GetCourseMapByDocument(studentID, id); err == nil && existing != nil {
 		m := &coursemapper.CourseMap{
-			ID:         existing.ID,
-			DocumentID: existing.DocumentID,
-			StudentID:  studentID,
-			Meta:       extracted.Meta,
-			Topics:     topics,
-			Status:     "draft",
+			ID:          existing.ID,
+			DocumentID:  existing.DocumentID,
+			StudentID:   studentID,
+			Meta:        extracted.Meta,
+			Topics:      topics,
+			Status:      "draft",
+			Origin:      extracted.Origin,
+			EmptyReason: extracted.EmptyReason,
 		}
 		if m.Meta.DailyMinutes <= 0 {
 			m.Meta.DailyMinutes = existing.DailyMinutes
 		}
 		m.Warnings = extracted.Warnings
-		m.Diagnostics = extracted.Diagnostics
+		m.Diagnostics = mapDiagnostics
 		m.NeedsOCR = extracted.NeedsOCR
 		scopeTopicIDs(m)
 		rec, trs := mapToRecords(m)
@@ -413,10 +456,12 @@ func (s *Server) handleCourseMapperRetry(w http.ResponseWriter, r *http.Request,
 		Meta:        extracted.Meta,
 		Topics:      topics,
 		Status:      "draft",
+		Origin:      extracted.Origin,
+		EmptyReason: extracted.EmptyReason,
 		CreatedAt:   time.Now().UTC(),
 		UpdatedAt:   time.Now().UTC(),
 		Warnings:    extracted.Warnings,
-		Diagnostics: extracted.Diagnostics,
+		Diagnostics: mapDiagnostics,
 		NeedsOCR:    extracted.NeedsOCR,
 	}
 	scopeTopicIDs(m)
@@ -509,15 +554,21 @@ func (s *Server) handleCourseMapperUpdate(w http.ResponseWriter, r *http.Request
 		writeError(w, "the course map needs at least one topic", http.StatusBadRequest)
 		return
 	}
+	existingOrigin, existingEmptyReason := unpackMapOrigin(existing.MetaJSON)
 	m := &coursemapper.CourseMap{
-		ID:         existing.ID,
-		DocumentID: existing.DocumentID,
-		StudentID:  studentID,
-		Meta:       meta,
-		Topics:     topics,
-		Status:     "draft",
-		CreatedAt:  existing.CreatedAt,
-		UpdatedAt:  time.Now().UTC(),
+		ID:          existing.ID,
+		DocumentID:  existing.DocumentID,
+		StudentID:   studentID,
+		Meta:        meta,
+		Topics:      topics,
+		Status:      "draft",
+		Origin:      existingOrigin,
+		EmptyReason: existingEmptyReason,
+		CreatedAt:   existing.CreatedAt,
+		UpdatedAt:   time.Now().UTC(),
+	}
+	if len(topics) > 0 && m.Origin == coursemapper.OriginEmpty {
+		m.EmptyReason = ""
 	}
 	if doc, err := store.GetCourseDocument(studentID, existing.DocumentID, false); err == nil {
 		applyExtraction(m, doc)
@@ -571,6 +622,134 @@ func (s *Server) handleCourseMapperConfirm(w http.ResponseWriter, r *http.Reques
 		applyExtraction(&cmap, doc)
 	}
 	writeJSON(w, cmap)
+}
+
+// POST /api/course-mapper/maps/{id}/topics/{topicID}/suggestion (R10.6).
+// Applies one learner-chosen rescue candidate to an unplaced topic without
+// confirming it (Invariant I1 and I2).
+func (s *Server) handleCourseMapperAcceptSuggestion(w http.ResponseWriter, r *http.Request, studentID, mapID, topicID string) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	var req struct {
+		ConceptID string `json:"concept_id"`
+	}
+	if err := decodeJSON(w, r, &req); err != nil {
+		writeError(w, "invalid request", http.StatusBadRequest)
+		return
+	}
+	conceptID := strings.TrimSpace(req.ConceptID)
+	if conceptID == "" {
+		writeError(w, "concept_id is required", http.StatusBadRequest)
+		return
+	}
+	dag := s.eng.GetDAG()
+	c := dag.Concept(conceptID)
+	if c == nil {
+		writeError(w, "unknown concept_id", http.StatusBadRequest)
+		return
+	}
+	store := s.courseMapperStore()
+	m, topics, err := store.GetCourseMap(studentID, mapID)
+	if err != nil {
+		writeError(w, "could not read the course map", http.StatusInternalServerError)
+		return
+	}
+	if m == nil {
+		writeError(w, "course map not found", http.StatusNotFound)
+		return
+	}
+	foundID := ""
+	for _, tp := range topics {
+		if tp.ID == topicID || tp.ID == mapID+":"+topicID {
+			foundID = tp.ID
+			break
+		}
+	}
+	if foundID == "" {
+		writeError(w, "topic not found", http.StatusNotFound)
+		return
+	}
+	now := time.Now().UTC()
+	patch := storage.CourseTopicRecord{
+		ConceptID:         c.ID,
+		ConceptLabel:      c.Label,
+		KPOrdinals:        "[]",
+		Confidence:        string(coursemapper.ConfidenceMedium),
+		Rationale:         fmt.Sprintf("Learner accepted suggested concept %q.", c.Label),
+		Status:            string(coursemapper.TopicSuggested),
+		StudentConfirmed:  false,
+		DirectPrereqs:     storage.JSONList(directConceptIDs(c.Prerequisites)),
+		TransitivePrereqs: storage.JSONList(transitiveConceptIDs(dag, c.ID)),
+	}
+	if err := store.AcceptCourseTopicSuggestion(studentID, mapID, foundID, patch, now); err != nil {
+		writeError(w, "could not apply the suggestion", http.StatusInternalServerError)
+		return
+	}
+	updated, updatedTopics, err := store.GetCourseMap(studentID, mapID)
+	if err != nil || updated == nil {
+		writeError(w, "could not read the updated course map", http.StatusInternalServerError)
+		return
+	}
+	cmap := mapFromRecords(updated, updatedTopics)
+	if doc, err := store.GetCourseDocument(studentID, updated.DocumentID, false); err == nil {
+		applyExtraction(&cmap, doc)
+	}
+	writeJSON(w, mapJSON(&cmap))
+}
+
+// POST /api/course-mapper/maps/{id}/topics (R10.7).
+// Appends a manual topic to a map, including an empty draft map.
+func (s *Server) handleCourseMapperAddTopic(w http.ResponseWriter, r *http.Request, studentID, mapID string) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	var req coursemapper.Topic
+	if err := decodeJSON(w, r, &req); err != nil {
+		writeError(w, "invalid request", http.StatusBadRequest)
+		return
+	}
+	store := s.courseMapperStore()
+	existing, existingTopics, err := store.GetCourseMap(studentID, mapID)
+	if err != nil {
+		writeError(w, "could not read the course map", http.StatusInternalServerError)
+		return
+	}
+	if existing == nil {
+		writeError(w, "course map not found", http.StatusNotFound)
+		return
+	}
+	cmap := mapFromRecords(existing, existingTopics)
+	if req.ID == "" {
+		req.ID = "manual-" + newUUID()
+	}
+	combined := append(append([]coursemapper.Topic(nil), cmap.Topics...), req)
+	normalised, err := s.normaliseCourseTopics(combined)
+	if err != nil {
+		writeError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	cmap.Topics = normalised
+	cmap.Status = "draft"
+	cmap.UpdatedAt = time.Now().UTC()
+	cmap.ConfirmedAt = nil
+	if len(cmap.Topics) > 0 && cmap.Origin == coursemapper.OriginEmpty {
+		cmap.EmptyReason = ""
+	}
+	if doc, err := store.GetCourseDocument(studentID, existing.DocumentID, false); err == nil {
+		applyExtraction(&cmap, doc)
+	}
+	scopeTopicIDs(&cmap)
+	rec, trs := mapToRecords(&cmap)
+	rec.CreatedAt = existing.CreatedAt
+	rec.ConfirmedAt = nil
+	if err := store.UpdateCourseMap(rec, trs); err != nil {
+		writeError(w, "could not save the course map", http.StatusInternalServerError)
+		return
+	}
+	writeJSONWithStatus(w, mapJSON(&cmap), http.StatusCreated)
 }
 
 func (s *Server) handleCourseMapperDiagnostic(w http.ResponseWriter, r *http.Request, studentID, id string) {
@@ -1196,6 +1375,7 @@ func (s *Server) normaliseCourseTopics(in []coursemapper.Topic) ([]coursemapper.
 			t.DirectPrerequisites = directConceptIDs(c.Prerequisites)
 			t.TransitivePrerequisites = transitiveConceptIDs(dag, c.ID)
 			t.KPOrdinals = validKPOrdinals(c, t.KPOrdinals)
+			t.Suggested = nil
 			if t.Confidence == "" {
 				t.Confidence = coursemapper.ConfidenceMedium
 			}
@@ -1226,6 +1406,20 @@ func (s *Server) normaliseCourseTopics(in []coursemapper.Topic) ([]coursemapper.
 			t.Status = coursemapper.TopicUnmatched
 			t.Confidence = coursemapper.ConfidenceUnmatched
 			t.StudentConfirmed = false
+			if len(t.Suggested) > 0 {
+				validSug := make([]coursemapper.Candidate, 0, len(t.Suggested))
+				for _, cand := range t.Suggested {
+					if c := dag.Concept(cand.ConceptID); c != nil {
+						cand.ConceptLabel = c.Label
+						cand.Domain = c.Domain
+						validSug = append(validSug, cand)
+					}
+					if len(validSug) == 3 {
+						break
+					}
+				}
+				t.Suggested = validSug
+			}
 		}
 		out = append(out, t)
 	}
@@ -1442,15 +1636,48 @@ func documentJSON(d storage.CourseDocument) map[string]any {
 	}
 }
 
-func mapHeaderJSON(m storage.CourseMapRecord) map[string]any {
+func mapHeaderJSON(
+	m storage.CourseMapRecord,
+	summary storage.CourseMapTopicSummary,
+	snapshots map[string]*scheduler.ConceptSnapshot,
+	now time.Time,
+) map[string]any {
+	var env storedCourseMeta
+	if m.MetaJSON != "" {
+		_ = json.Unmarshal([]byte(m.MetaJSON), &env)
+	}
+	mastered := 0
+	dueReviews := 0
+	for _, cid := range summary.ConceptIDs {
+		snap := snapshots[cid]
+		if snap != nil && snap.Status == mastery.StatusMastered {
+			mastered++
+			if snap.NextReviewDue != nil && !snap.NextReviewDue.After(now) {
+				dueReviews++
+			}
+		}
+	}
 	return map[string]any{
-		"id":            m.ID,
-		"document_id":   m.DocumentID,
-		"status":        m.Status,
-		"daily_minutes": m.DailyMinutes,
-		"created_at":    m.CreatedAt,
-		"updated_at":    m.UpdatedAt,
-		"confirmed_at":  m.ConfirmedAt,
+		"id":                m.ID,
+		"document_id":       m.DocumentID,
+		"status":            m.Status,
+		"origin":            env.Origin,
+		"empty_reason":      env.EmptyReason,
+		"title":             strings.TrimSpace(env.Title.Value),
+		"course_code":       strings.TrimSpace(env.CourseCode.Value),
+		"institution":       strings.TrimSpace(env.Institution.Value),
+		"exam_date":         strings.TrimSpace(env.ExamDate.Value),
+		"topic_count":       summary.TopicCount,
+		"mapped_count":      summary.MappedCount,
+		"unplaced_count":    summary.UnplacedCount,
+		"needs_check_count": summary.NeedsCheckCount,
+		"concept_count":     len(summary.ConceptIDs),
+		"mastered_count":    mastered,
+		"due_reviews":       dueReviews,
+		"daily_minutes":     m.DailyMinutes,
+		"created_at":        m.CreatedAt,
+		"updated_at":        m.UpdatedAt,
+		"confirmed_at":      m.ConfirmedAt,
 	}
 }
 
@@ -1462,9 +1689,30 @@ func scopeTopicIDs(m *coursemapper.CourseMap) {
 	}
 }
 
+type storedCourseMeta struct {
+	coursemapper.CourseMeta
+	Origin      string `json:"origin,omitempty"`
+	EmptyReason string `json:"empty_reason,omitempty"`
+}
+
+func unpackMapOrigin(metaJSON string) (string, string) {
+	if metaJSON == "" {
+		return "", ""
+	}
+	var env storedCourseMeta
+	if err := json.Unmarshal([]byte(metaJSON), &env); err != nil {
+		return "", ""
+	}
+	return env.Origin, env.EmptyReason
+}
+
 func mapToRecords(m *coursemapper.CourseMap) (storage.CourseMapRecord, []storage.CourseTopicRecord) {
 	scopeTopicIDs(m)
-	metaJSON, _ := json.Marshal(m.Meta)
+	metaJSON, _ := json.Marshal(storedCourseMeta{
+		CourseMeta:  m.Meta,
+		Origin:      m.Origin,
+		EmptyReason: m.EmptyReason,
+	})
 	rec := storage.CourseMapRecord{
 		ID:           m.ID,
 		StudentID:    m.StudentID,
@@ -1478,6 +1726,12 @@ func mapToRecords(m *coursemapper.CourseMap) (storage.CourseMapRecord, []storage
 	}
 	topics := make([]storage.CourseTopicRecord, 0, len(m.Topics))
 	for i, t := range m.Topics {
+		suggestedJSON := "[]"
+		if len(t.Suggested) > 0 {
+			if raw, err := json.Marshal(t.Suggested); err == nil {
+				suggestedJSON = string(raw)
+			}
+		}
 		topics = append(topics, storage.CourseTopicRecord{
 			ID:                t.ID,
 			MapID:             m.ID,
@@ -1497,6 +1751,9 @@ func mapToRecords(m *coursemapper.CourseMap) (storage.CourseMapRecord, []storage
 			DirectPrereqs:     storage.JSONList(t.DirectPrerequisites),
 			TransitivePrereqs: storage.JSONList(t.TransitivePrerequisites),
 			Supporting:        storage.JSONList(t.Supporting),
+			Mentions:          t.Mentions,
+			Evidence:          t.Evidence,
+			SuggestedJSON:     suggestedJSON,
 			CreatedAt:         m.CreatedAt,
 			UpdatedAt:         m.UpdatedAt,
 		})
@@ -1505,10 +1762,11 @@ func mapToRecords(m *coursemapper.CourseMap) (storage.CourseMapRecord, []storage
 }
 
 func mapFromRecords(m *storage.CourseMapRecord, topics []storage.CourseTopicRecord) coursemapper.CourseMap {
-	meta := coursemapper.CourseMeta{}
+	var env storedCourseMeta
 	if m.MetaJSON != "" {
-		_ = json.Unmarshal([]byte(m.MetaJSON), &meta)
+		_ = json.Unmarshal([]byte(m.MetaJSON), &env)
 	}
+	meta := env.CourseMeta
 	if meta.DailyMinutes <= 0 {
 		meta.DailyMinutes = m.DailyMinutes
 	}
@@ -1518,6 +1776,8 @@ func mapFromRecords(m *storage.CourseMapRecord, topics []storage.CourseTopicReco
 		StudentID:   m.StudentID,
 		Meta:        meta,
 		Status:      m.Status,
+		Origin:      env.Origin,
+		EmptyReason: env.EmptyReason,
 		CreatedAt:   m.CreatedAt,
 		UpdatedAt:   m.UpdatedAt,
 		ConfirmedAt: m.ConfirmedAt,
@@ -1541,8 +1801,20 @@ func mapFromRecords(m *storage.CourseMapRecord, topics []storage.CourseTopicReco
 			DirectPrerequisites:     jsonStrings(t.DirectPrereqs),
 			TransitivePrerequisites: jsonStrings(t.TransitivePrereqs),
 			Supporting:              jsonStrings(t.Supporting),
+			Mentions:                t.Mentions,
+			Evidence:                t.Evidence,
+			Suggested:               jsonCandidates(t.SuggestedJSON),
 		})
 	}
+	return out
+}
+
+func jsonCandidates(raw string) []coursemapper.Candidate {
+	if raw == "" || raw == "[]" {
+		return nil
+	}
+	var out []coursemapper.Candidate
+	_ = json.Unmarshal([]byte(raw), &out)
 	return out
 }
 
@@ -1553,6 +1825,8 @@ func mapJSON(m *coursemapper.CourseMap) map[string]any {
 		"meta":          m.Meta,
 		"topics":        m.Topics,
 		"status":        m.Status,
+		"origin":        m.Origin,
+		"empty_reason":  m.EmptyReason,
 		"daily_minutes": m.Meta.DailyMinutes,
 		"created_at":    m.CreatedAt,
 		"updated_at":    m.UpdatedAt,
@@ -1577,6 +1851,12 @@ func applyExtraction(m *coursemapper.CourseMap, doc *storage.CourseDocument) {
 	m.Warnings = extracted.Warnings
 	m.Diagnostics = extracted.Diagnostics
 	m.NeedsOCR = extracted.NeedsOCR
+	if m.Origin == "" {
+		m.Origin = extracted.Origin
+	}
+	if m.EmptyReason == "" && len(m.Topics) == 0 {
+		m.EmptyReason = extracted.EmptyReason
+	}
 }
 
 func planFromRecords(p *storage.CoursePlanRecord, items []storage.CoursePlanItemRecord) coursemapper.Plan {
