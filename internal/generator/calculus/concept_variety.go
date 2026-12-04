@@ -240,9 +240,11 @@ func computedConceptClaims(id string) []conceptClaim {
 				distractors: []string{opposite(verdict)},
 			},
 			{
-				question:    fmt.Sprintf("Does the integral of $x^{-%d}$ over $(0, 1]$ converge?", q),
+				// The convergent case at 0 needs an exponent below 1. An integer
+				// exponent is never below 1 here, so this one is a unit fraction.
+				question:    fmt.Sprintf("Does the integral of $x^{-1/%d}$ over $(0, 1]$ converge?", q+1),
 				correct:     "yes",
-				reason:      fmt.Sprintf("At the endpoint 0 the integral converges when the exponent is below 1; here it is %d.", q),
+				reason:      fmt.Sprintf("At the endpoint 0 the integral converges when the exponent is below 1; here it is 1/%d, so it converges.", q+1),
 				distractors: []string{"no"},
 			},
 			{
