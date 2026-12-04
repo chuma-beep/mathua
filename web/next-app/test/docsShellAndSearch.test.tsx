@@ -46,6 +46,12 @@ describe('Docs 3-column shell, overview and Cmd+K search', () => {
 
     const mcp = searchDocs('get_study_plan')
     expect(mcp.some((r) => r.href === '/docs/connections#mcp-tools')).toBe(true)
+
+    const geminiCli = searchDocs('Gemini CLI')
+    expect(geminiCli.some((r) => r.href === '/docs/connections#local-mcp')).toBe(true)
+
+    const deepseek = searchDocs('DeepSeek')
+    expect(deepseek.some((r) => r.href === '/docs/connections#byok')).toBe(true)
   })
 
   it('opens the global search modal via Cmd+K, filters results and navigates on Enter', () => {

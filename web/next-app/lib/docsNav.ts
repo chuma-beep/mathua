@@ -22,8 +22,8 @@ export interface DocsRelatedLink {
 }
 
 export const CONNECTIONS_HEADINGS: TocItem[] = [
-  { id: 'claude-web-chatgpt', text: 'Claude Web and ChatGPT' },
-  { id: 'claude-desktop-cursor', text: 'Claude Desktop and Cursor' },
+  { id: 'remote-mcp', text: 'Web AI connectors (OAuth 2.1)' },
+  { id: 'local-mcp', text: 'Desktop, IDE and CLI AI tools' },
   { id: 'google-drive-onedrive', text: 'Google Drive and OneDrive' },
   { id: 'classroom-canvas', text: 'Google Classroom and Canvas' },
   { id: 'byok', text: 'Bring your own AI key' },
@@ -59,13 +59,22 @@ export const DOCS_NAV_GROUPS: DocsNavGroup[] = [
       {
         href: '/docs/connections',
         title: 'Connections',
-        description: 'Connect Claude, ChatGPT, Cursor (MCP), Google Drive, OneDrive, Classroom, Canvas and BYOK API keys.',
+        description: 'Connect any MCP AI client, Google Drive, OneDrive, Classroom, Canvas and your own AI keys.',
         keywords: [
           'mcp',
           'oauth',
+          'gemini',
+          'gemini cli',
           'claude',
           'chatgpt',
           'cursor',
+          'windsurf',
+          'vscode',
+          'copilot',
+          'cline',
+          'zed',
+          'perplexity',
+          'notebooklm',
           'google drive',
           'picker',
           'onedrive',
@@ -74,7 +83,12 @@ export const DOCS_NAV_GROUPS: DocsNavGroup[] = [
           'byok',
           'openai',
           'anthropic',
+          'openrouter',
+          'deepseek',
           'groq',
+          'mistral',
+          'xai',
+          'grok',
           'token',
           'study brief',
         ],
@@ -193,16 +207,16 @@ function stripMarkdown(md: string): string {
 
 const CONNECTIONS_SEARCH_SECTIONS: { id: string; title: string; body: string; keywords: string }[] = [
   {
-    id: 'claude-web-chatgpt',
-    title: 'Claude Web and ChatGPT',
-    keywords: 'mcp oauth 2.1 remote connector claude web chatgpt approve',
-    body: 'Connect Claude Web or ChatGPT with Mathua OAuth 2.1 automatic discovery using https://mathua.com/api/mcp and read-only read:study scope.',
+    id: 'remote-mcp',
+    title: 'Web AI connectors (OAuth 2.1)',
+    keywords: 'mcp oauth 2.1 remote web connector claude web chatgpt approve discovery',
+    body: 'Connect any web AI client that supports MCP OAuth 2.1 automatic discovery (including Claude Web, ChatGPT and other remote connectors) using https://mathua.com/api/mcp and read-only read:study scope.',
   },
   {
-    id: 'claude-desktop-cursor',
-    title: 'Claude Desktop and Cursor',
-    keywords: 'mcp pat personal access token mth_pat claude_desktop_config.json cursor mcp.json',
-    body: 'Create a scoped personal access token in Settings and paste the generated mcpServers JSON configuration into Claude Desktop or Cursor.',
+    id: 'local-mcp',
+    title: 'Desktop, IDE and CLI AI tools',
+    keywords: 'mcp pat personal access token mth_pat gemini cli vscode copilot cursor windsurf claude desktop cline roo code zed antigravity streamable http',
+    body: 'Create a scoped personal access token in Settings and paste the generated mcpServers JSON into Gemini CLI, VS Code Copilot, Cursor, Windsurf, Claude Desktop, Cline, Zed or any Streamable HTTP MCP client.',
   },
   {
     id: 'google-drive-onedrive',
@@ -219,14 +233,14 @@ const CONNECTIONS_SEARCH_SECTIONS: { id: string; title: string; body: string; ke
   {
     id: 'byok',
     title: 'Bring your own AI key (BYOK)',
-    keywords: 'byok openai anthropic groq api key aes-256-gcm encrypted vault assistant',
-    body: 'Bring your own AI key (BYOK): store an encrypted OpenAI, Anthropic or Groq API key in Connected apps for Course Mapper AI assist and the Document Assistant. Sealed with AES-256-GCM at rest.',
+    keywords: 'byok google gemini openai anthropic openrouter deepseek groq mistral xai grok api key aes-256-gcm encrypted vault assistant',
+    body: 'Bring your own AI key (BYOK): store an encrypted Google Gemini, OpenAI, Anthropic, OpenRouter, DeepSeek, Groq, Mistral or xAI API key in Connected apps for Course Mapper AI assist and the Document Assistant. Sealed with AES-256-GCM at rest.',
   },
   {
     id: 'no-account',
     title: 'Links, paste and study brief',
-    keywords: 'from link public url github paste text copy study brief zero account',
-    body: 'Import syllabi from public HTTPS links, paste plain text or click Copy study brief to paste your unmastered topics and prerequisites into any tutor without connecting an account.',
+    keywords: 'from link public url github paste text copy study brief zero account gemini perplexity deepseek grok notebooklm le chat mistral chatgpt claude',
+    body: 'Import syllabi from public HTTPS links, paste plain text or click Copy study brief to paste your unmastered topics and prerequisites into Gemini, Perplexity, DeepSeek, Grok, NotebookLM, Mistral Le Chat, ChatGPT, Claude or a human tutor.',
   },
   {
     id: 'mcp-tools',

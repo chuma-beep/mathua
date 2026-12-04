@@ -14,6 +14,17 @@ const MCP_TOOLS = [
   { name: 'explain_concept_prerequisites', detail: 'Shows direct prerequisites and unlocked concepts for a topic alongside your mastery state.' },
 ]
 
+const BYOK_PROVIDERS = [
+  { name: 'Google Gemini', model: 'gemini-2.5-flash', note: 'Official OpenAI-compatible endpoint with a free student tier.' },
+  { name: 'OpenAI', model: 'gpt-4o-mini', note: 'Direct OpenAI API endpoint.' },
+  { name: 'Anthropic', model: 'claude-3-5-haiku-latest', note: 'Direct Anthropic Messages API.' },
+  { name: 'OpenRouter', model: 'google/gemini-2.5-flash', note: 'One key reaches 300+ models including Qwen, Llama, DeepSeek, Mistral, Gemini and Claude.' },
+  { name: 'DeepSeek', model: 'deepseek-chat', note: 'Direct DeepSeek API endpoint.' },
+  { name: 'Groq', model: 'llama-3.3-70b-versatile', note: 'Fast open-weights inference via Groq.' },
+  { name: 'Mistral', model: 'mistral-small-latest', note: 'Direct Mistral API endpoint.' },
+  { name: 'xAI (Grok)', model: 'grok-3-mini', note: 'Direct xAI API endpoint.' },
+]
+
 export default function ConnectionsGuide() {
   const [copiedKey, setCopiedKey] = useState('')
 
@@ -48,15 +59,15 @@ export default function ConnectionsGuide() {
 
   return (
     <div className="space-y-10 min-w-0">
-      <section aria-labelledby="claude-web-chatgpt" className="space-y-4 scroll-mt-24">
+      <section aria-labelledby="remote-mcp" className="space-y-4 scroll-mt-24">
         <div className="border-b border-mathua-border pb-2">
           <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Remote MCP · OAuth 2.1</p>
-          <h2 id="claude-web-chatgpt" className="mt-1 text-xl font-normal text-mathua-primary">
-            Claude Web and ChatGPT
+          <h2 id="remote-mcp" className="mt-1 text-xl font-normal text-mathua-primary">
+            Web AI connectors (OAuth 2.1)
           </h2>
         </div>
         <p className="text-sm text-mathua-secondary leading-relaxed">
-          Mathua publishes OAuth 2.1 discovery metadata, so remote web connectors sign you in without manually copying tokens. Access is strictly read-only.
+          Mathua implements the open Model Context Protocol (MCP) over Streamable HTTP with OAuth 2.1 discovery and PKCE. Any web AI app that supports remote MCP connectors can connect without manually copying tokens.
         </p>
 
         <div className="border border-mathua-border bg-mathua-surface p-3.5 space-y-2">
@@ -73,56 +84,49 @@ export default function ConnectionsGuide() {
           <p className="font-mono text-xs text-mathua-primary break-all">{endpointUrl}</p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="border border-mathua-border bg-mathua-surface p-4 space-y-2">
-            <h3 className="font-mono text-xs text-mathua-primary">Claude Web</h3>
-            <ol className="list-decimal pl-4 space-y-1.5 text-xs text-mathua-secondary leading-relaxed">
-              <li>Open Claude and go to Settings, then Connectors.</li>
-              <li>Click Add custom connector and paste the Mathua MCP endpoint URL above.</li>
-              <li>Click Connect. Your browser opens Mathua&apos;s approval screen.</li>
-              <li>Sign in if prompted, review the read-only scope and click Approve read-only access.</li>
-            </ol>
-          </div>
-          <div className="border border-mathua-border bg-mathua-surface p-4 space-y-2">
-            <h3 className="font-mono text-xs text-mathua-primary">ChatGPT</h3>
-            <ol className="list-decimal pl-4 space-y-1.5 text-xs text-mathua-secondary leading-relaxed">
-              <li>Open ChatGPT and go to Settings, then Apps and Connectors.</li>
-              <li>Add a new MCP connector and paste the Mathua MCP endpoint URL above.</li>
-              <li>Choose OAuth authentication and start the connection.</li>
-              <li>Approve read-only access on Mathua to return to ChatGPT.</li>
-            </ol>
-          </div>
-        </div>
+        <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
+          <li>Open your AI app&apos;s Connectors or MCP settings (for example Claude Web under Settings / Connectors, ChatGPT under Settings / Apps and Connectors or any other OAuth 2.1 MCP web client).</li>
+          <li>Add a custom remote MCP server and paste the endpoint URL above.</li>
+          <li>Choose OAuth authentication and start connecting. Your browser opens Mathua&apos;s read-only approval screen.</li>
+          <li>Sign in if prompted, review the <code className="font-mono text-xs">read:study</code> scope and click Approve read-only access.</li>
+        </ol>
+
         <p className="text-xs text-mathua-muted">
-          Approved web connectors appear in <Link href="/settings" className="text-mathua-blue hover:underline">Settings</Link> as revocable tokens.
+          Every approved web connector appears in <Link href="/settings" className="text-mathua-blue hover:underline">Settings</Link> so you can inspect last-used dates or revoke access in one click.
         </p>
       </section>
 
-      <section aria-labelledby="claude-desktop-cursor" className="space-y-4 scroll-mt-24">
+      <section aria-labelledby="local-mcp" className="space-y-4 scroll-mt-24">
         <div className="border-b border-mathua-border pb-2">
           <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Local MCP · Personal access token</p>
-          <h2 id="claude-desktop-cursor" className="mt-1 text-xl font-normal text-mathua-primary">
-            Claude Desktop and Cursor
+          <h2 id="local-mcp" className="mt-1 text-xl font-normal text-mathua-primary">
+            Desktop, IDE and CLI AI tools
           </h2>
         </div>
+        <p className="text-sm text-mathua-secondary leading-relaxed">
+          Use a scoped personal access token to connect any local MCP client: Gemini CLI, VS Code (GitHub Copilot), Cursor, Windsurf, Claude Desktop, Cline, Roo Code, Zed or any other Streamable HTTP MCP tool.
+        </p>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
           <li>
             Open <Link href="/settings" className="text-mathua-blue hover:underline">Settings</Link> and scroll to Connect AI tools (MCP).
           </li>
-          <li>Enter a label (such as Claude Desktop or Cursor), pick an expiry (30, 90 or 365 days) and click Create token.</li>
-          <li>Click Copy config while the token is shown. Mathua stores only a SHA-256 hash and never displays the token again.</li>
-          <li>Paste the JSON block into your client config file and restart the app:
+          <li>Enter a label (such as Gemini CLI, VS Code or Cursor), pick an expiry (30, 90 or 365 days) and click Create token.</li>
+          <li>Click Copy config while the token is displayed. Mathua stores only a SHA-256 hash and cannot show the token again.</li>
+          <li>Paste the entry into your client&apos;s MCP config file and reload:
             <ul className="mt-1.5 list-disc pl-5 text-xs text-mathua-muted space-y-1">
-              <li>Claude Desktop (macOS): <code className="font-mono text-mathua-primary">~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
-              <li>Claude Desktop (Windows): <code className="font-mono text-mathua-primary">%APPDATA%\Claude\claude_desktop_config.json</code></li>
+              <li>Gemini CLI: <code className="font-mono text-mathua-primary">~/.gemini/settings.json</code> (under <code className="font-mono">mcpServers</code>)</li>
+              <li>VS Code (GitHub Copilot): <code className="font-mono text-mathua-primary">.vscode/mcp.json</code></li>
               <li>Cursor: <code className="font-mono text-mathua-primary">.cursor/mcp.json</code> or <code className="font-mono text-mathua-primary">~/.cursor/mcp.json</code></li>
+              <li>Windsurf: <code className="font-mono text-mathua-primary">~/.codeium/windsurf/mcp_config.json</code></li>
+              <li>Claude Desktop: <code className="font-mono text-mathua-primary">claude_desktop_config.json</code></li>
+              <li>Cline, Roo Code, Zed and others: add a Streamable HTTP server with the endpoint URL and <code className="font-mono">Authorization: Bearer &lt;token&gt;</code> header.</li>
             </ul>
           </li>
         </ol>
 
         <div className="border border-mathua-border bg-mathua-surface p-3.5 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Config template</span>
+            <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Standard MCP config template</span>
             <button
               type="button"
               onClick={() => void copyText('desktop-config', desktopConfigTemplate)}
@@ -175,20 +179,34 @@ export default function ConnectionsGuide() {
 
       <section aria-labelledby="byok" className="space-y-4 scroll-mt-24">
         <div className="border-b border-mathua-border pb-2">
-          <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Encrypted vault · OpenAI, Anthropic or Groq</p>
+          <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Encrypted vault · 8 AI providers</p>
           <h2 id="byok" className="mt-1 text-xl font-normal text-mathua-primary">
             Bring your own AI key
           </h2>
         </div>
+        <p className="text-sm text-mathua-secondary leading-relaxed">
+          Use your own API key from any supported provider to power optional Course Mapper AI matching suggestions and the Document Assistant.
+        </p>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {BYOK_PROVIDERS.map((p) => (
+            <div key={p.name} className="border border-mathua-border bg-mathua-surface p-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-mono text-xs text-mathua-primary">{p.name}</span>
+                <span className="font-mono text-[10px] text-mathua-muted">{p.model}</span>
+              </div>
+              <p className="mt-1 text-xs text-mathua-muted leading-relaxed">{p.note}</p>
+            </div>
+          ))}
+        </div>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
-          <li>Generate an API key from your OpenAI, Anthropic or Groq account.</li>
+          <li>Generate an API key in your chosen provider&apos;s dashboard.</li>
           <li>
             Open <Link href="/settings/integrations" className="text-mathua-blue hover:underline">Connected apps</Link> and scroll to Bring your own AI key.
           </li>
-          <li>Click Add key for your provider, paste the key, optionally set a model name and click Save.</li>
+          <li>Click Add key for your provider, paste the key, optionally override the model ID and click Save.</li>
         </ol>
         <p className="text-xs text-mathua-muted">
-          Keys are sealed with AES-256-GCM bound to your account, never returned to your browser after saving, used only for Course Mapper AI assist and the Document Assistant and sent only to the provider&apos;s official API endpoint.
+          Keys are sealed with AES-256-GCM bound to your account, never returned to your browser after saving and sent only to the provider&apos;s official API endpoint.
         </p>
       </section>
 
@@ -215,7 +233,7 @@ export default function ConnectionsGuide() {
           <div className="border border-mathua-border bg-mathua-surface p-3.5">
             <p className="font-mono text-xs text-mathua-primary">Copy study brief</p>
             <p className="mt-1 text-xs text-mathua-muted leading-relaxed">
-              Copy your unmastered topics, missing prerequisites and exam date to paste into ChatGPT, Claude or any tutor.
+              Copy your unmastered topics, missing prerequisites and exam date to paste into Gemini, Perplexity, DeepSeek, Grok, NotebookLM, Mistral Le Chat, ChatGPT, Claude or a human tutor.
             </p>
           </div>
         </div>

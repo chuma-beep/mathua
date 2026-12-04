@@ -99,7 +99,7 @@ export default function ByokKeysSection() {
     <div className="bg-mathua-surface border border-mathua-border rounded-none p-4 sm:p-6 w-full max-w-full min-w-0">
       <span className="font-mono text-sm text-mathua-primary">Bring your own AI key</span>
       <p className="text-mathua-muted text-xs mt-1">
-        Store an encrypted OpenAI, Anthropic or Groq API key for Course Mapper AI assist and the document assistant. Keys are sealed with AES-256-GCM at rest and never shown again after saving.
+        Store an encrypted Google Gemini, OpenAI, Anthropic, OpenRouter, DeepSeek, Groq, Mistral or xAI API key for Course Mapper AI assist and the document assistant. Keys are sealed with AES-256-GCM at rest and never shown again after saving.
       </p>
 
       {loading ? (

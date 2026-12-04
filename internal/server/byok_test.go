@@ -226,3 +226,65 @@ func TestBYOKAnthropicChainUsedWhenServerChainAbsent(t *testing.T) {
 		t.Errorf("unexpected response text: %q", res.Response.Text)
 	}
 }
+
+
+func TestBYOKGeminiAndOpenRouterCatalogAndRouting(t *testing.T) {
+	s, mux, _, aliceToken, aliceID, _ := newBYOKTestServer(t)
+
+	var gotAuth, gotModel string
+	mockGemini := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth = r.Header.Get("Authorization")
+		var body struct {
+			Model string `json:"model"`
+		}
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		gotModel = body.Model
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{
+			"model":"gemini-2.5-flash",
+			"choices":[{"message":{"role":"assistant","content":"{\"ok\":true}"},"finish_reason":"stop"}],
+			"usage":{"prompt_tokens":5,"completion_tokens":3}
+		}`))
+	}))
+	defer mockGemini.Close()
+	s.byokBaseURLs = map[string]string{"gemini": mockGemini.URL}
+
+	// Verify catalog lists all 8 providers.
+	listRec := httptest.NewRecorder()
+	listReq := httptest.NewRequest(http.MethodGet, "/api/byok", nil)
+	listReq.Header.Set("Authorization", "Bearer "+aliceToken)
+	mux.ServeHTTP(listRec, listReq)
+	if listRec.Code != http.StatusOK {
+		t.Fatalf("GET /api/byok status = %d", listRec.Code)
+	}
+	for _, want := range []string{"gemini", "openai", "anthropic", "openrouter", "deepseek", "groq", "mistral", "xai"} {
+		if !strings.Contains(listRec.Body.String(), `"`+want+`"`) {
+			t.Errorf("BYOK catalog missing provider %q", want)
+		}
+	}
+
+	// Save a Gemini key and verify completion routes through the OpenAI-compatible endpoint.
+	gemKey := "AIzaSyTestGeminiKey123456"
+	putReq := httptest.NewRequest(http.MethodPut, "/api/byok/gemini", strings.NewReader(`{"api_key":"`+gemKey+`"}`))
+	putReq.Header.Set("Authorization", "Bearer "+aliceToken)
+	putRec := httptest.NewRecorder()
+	mux.ServeHTTP(putRec, putReq)
+	if putRec.Code != http.StatusOK {
+		t.Fatalf("PUT /api/byok/gemini status = %d body=%s", putRec.Code, putRec.Body.String())
+	}
+
+	chain, isBYOK := s.aiChainForStudent(context.Background(), aliceID)
+	if !isBYOK || chain == nil || !chain.Enabled() {
+		t.Fatalf("expected active Gemini BYOK chain")
+	}
+	res, err := chain.Complete(context.Background(), ai.DataPseudonymous, ai.Request{
+		Messages:  []ai.Message{{Role: ai.RoleUser, Content: "hi"}},
+		MaxTokens: 32,
+	})
+	if err != nil {
+		t.Fatalf("Gemini BYOK Complete: %v", err)
+	}
+	if gotAuth != "Bearer "+gemKey || gotModel != "gemini-2.5-flash" || res.Response.Text != `{"ok":true}` {
+		t.Fatalf("unexpected Gemini BYOK call: auth=%q model=%q text=%q", gotAuth, gotModel, res.Response.Text)
+	}
+}

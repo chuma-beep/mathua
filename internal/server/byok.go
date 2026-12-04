@@ -36,6 +36,14 @@ type byokProviderSpec struct {
 
 var byokCatalog = []byokProviderSpec{
 	{
+		Name:         "gemini",
+		Label:        "Google Gemini",
+		DefaultModel: "gemini-2.5-flash",
+		Placeholder:  "AIza...",
+		baseURL:      "https://generativelanguage.googleapis.com/v1beta/openai",
+		kind:         "openai",
+	},
+	{
 		Name:         "openai",
 		Label:        "OpenAI",
 		DefaultModel: "gpt-4o-mini",
@@ -52,11 +60,43 @@ var byokCatalog = []byokProviderSpec{
 		kind:         "anthropic",
 	},
 	{
+		Name:         "openrouter",
+		Label:        "OpenRouter",
+		DefaultModel: "google/gemini-2.5-flash",
+		Placeholder:  "sk-or-...",
+		baseURL:      "https://openrouter.ai/api/v1",
+		kind:         "openai",
+	},
+	{
+		Name:         "deepseek",
+		Label:        "DeepSeek",
+		DefaultModel: "deepseek-chat",
+		Placeholder:  "sk-...",
+		baseURL:      "https://api.deepseek.com/v1",
+		kind:         "openai",
+	},
+	{
 		Name:         "groq",
 		Label:        "Groq",
 		DefaultModel: "llama-3.3-70b-versatile",
 		Placeholder:  "gsk_...",
 		baseURL:      "https://api.groq.com/openai/v1",
+		kind:         "openai",
+	},
+	{
+		Name:         "mistral",
+		Label:        "Mistral",
+		DefaultModel: "mistral-small-latest",
+		Placeholder:  "Paste Mistral API key",
+		baseURL:      "https://api.mistral.ai/v1",
+		kind:         "openai",
+	},
+	{
+		Name:         "xai",
+		Label:        "xAI (Grok)",
+		DefaultModel: "grok-3-mini",
+		Placeholder:  "xai-...",
+		baseURL:      "https://api.x.ai/v1",
 		kind:         "openai",
 	},
 }
