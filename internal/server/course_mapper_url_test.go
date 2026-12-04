@@ -133,3 +133,34 @@ func TestCourseMapperFromURLCreatesDocumentAndMap(t *testing.T) {
 		t.Fatalf("expected mapped topics, got %+v", res.Map)
 	}
 }
+
+func TestGooglePickerPublicConfigDerivesAppIDAndNeverLeaksSecrets(t *testing.T) {
+	t.Setenv("INTEGRATIONS_GOOGLE_CLIENT_ID", "123456789012-abcxyz.apps.googleusercontent.com")
+	t.Setenv("INTEGRATIONS_GOOGLE_CLIENT_SECRET", "super-secret-value")
+	t.Setenv("INTEGRATIONS_GOOGLE_PICKER_API_KEY", "AIzaPublicPickerKey")
+	t.Setenv("INTEGRATIONS_GOOGLE_APP_ID", "")
+
+	if got := googlePickerPublicConfig(false); got != nil {
+		t.Fatalf("expected nil when integrations are inactive, got %+v", got)
+	}
+	got := googlePickerPublicConfig(true)
+	if got == nil {
+		t.Fatalf("expected picker config when integrations are active")
+	}
+	if got["app_id"] != "123456789012" {
+		t.Fatalf("app_id = %q, want 123456789012", got["app_id"])
+	}
+	if got["api_key"] != "AIzaPublicPickerKey" || got["client_id"] != "123456789012-abcxyz.apps.googleusercontent.com" {
+		t.Fatalf("unexpected picker config: %+v", got)
+	}
+	for k, v := range got {
+		if strings.Contains(k, "secret") || strings.Contains(v, "super-secret-value") {
+			t.Fatalf("picker config leaked secret in %s=%s", k, v)
+		}
+	}
+
+	t.Setenv("INTEGRATIONS_GOOGLE_APP_ID", "999888777666")
+	if override := googlePickerPublicConfig(true); override["app_id"] != "999888777666" {
+		t.Fatalf("explicit app_id override = %q, want 999888777666", override["app_id"])
+	}
+}

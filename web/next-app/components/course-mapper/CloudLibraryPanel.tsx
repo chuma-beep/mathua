@@ -11,16 +11,19 @@ import {
   listIntegrationFiles,
   listIntegrations,
   startIntegration,
+  type GooglePickerConfig,
   type IntegrationConnection,
   type IntegrationDocument,
   type IntegrationFile,
   type IntegrationProvider,
 } from '../../lib/api'
+import { openGoogleDrivePicker } from '../../lib/googlePicker'
 import PaginationBar from './PaginationBar'
 
 export interface CloudLibraryPanelProps {
   integrationsEnabled: boolean
   documentsEnabled: boolean
+  googlePicker?: GooglePickerConfig | null
   busy: boolean
   onImportedMap: (result: { mapId: string; created: boolean; filename: string }) => Promise<void> | void
   onError: (message: string) => void
@@ -59,6 +62,7 @@ function sizeLabel(bytes?: number): string {
 export default function CloudLibraryPanel({
   integrationsEnabled,
   documentsEnabled,
+  googlePicker = null,
   busy,
   onImportedMap,
   onError,
@@ -227,6 +231,45 @@ export default function CloudLibraryPanel({
     }
   }
 
+  const pickFromGoogleDrive = async () => {
+    if (!googlePicker) return
+    const account = accountForProvider('google')
+    if (!account) {
+      onError('Connect Google Drive before picking a file.')
+      return
+    }
+    setActionKey('picker:google')
+    setActionStatus('Opening Google Drive Picker...')
+    onError('')
+    try {
+      const picked = await openGoogleDrivePicker(googlePicker, account)
+      if (!picked) {
+        setActionKey('')
+        setActionStatus('')
+        return
+      }
+      setActionStatus(`Importing ${picked.name}...`)
+      const imported = await importIntegrationFile('google', {
+        account,
+        fileID: picked.id,
+        name: picked.name,
+      })
+      setLibraryDocs((current) => [imported, ...current.filter((d) => d.id !== imported.id)])
+      if (!imported.extraction_version) {
+        setActionStatus(`Reading text from ${imported.name}...`)
+        await extractDocument(imported.id)
+      }
+      setActionStatus(`Building course map from ${imported.name}...`)
+      const result = await importCourseMap(imported.id)
+      await onImportedMap({ mapId: result.mapId, created: result.created, filename: imported.name })
+    } catch (err) {
+      onError(getErrorMessage(err))
+    } finally {
+      setActionKey('')
+      setActionStatus('')
+    }
+  }
+
   const importCloudFile = async (providerName: string, file: IntegrationFile) => {
     const account = accountForProvider(providerName)
     if (!account) {
@@ -353,6 +396,16 @@ export default function CloudLibraryPanel({
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
+                        {providerConns.length > 0 && provider.name === 'google' && googlePicker ? (
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => void pickFromGoogleDrive()}
+                            className="min-h-[34px] border border-mathua-blue px-2.5 font-mono text-[11px] text-mathua-blue disabled:opacity-50"
+                          >
+                            {actionKey === 'picker:google' ? 'Opening Picker...' : 'Pick from Google Drive'}
+                          </button>
+                        ) : null}
                         {providerConns.length > 0 ? (
                           <button
                             type="button"
@@ -441,7 +494,13 @@ export default function CloudLibraryPanel({
                         {browseLoading && browseFiles.length === 0 ? (
                           <p className="py-2 font-mono text-[11px] text-mathua-muted">Reading file list...</p>
                         ) : browseFiles.length === 0 ? (
-                          <p className="py-2 text-xs text-mathua-muted">No matching files found in this account.</p>
+                          <p className="py-2 text-xs text-mathua-muted">
+                            {provider.name === 'google'
+                              ? googlePicker
+                                ? 'Google Drive only lists files you have chosen for Mathua. Use Pick from Google Drive to choose any PDF, DOCX or Google Doc from your Drive.'
+                                : 'Google Drive only lists files previously opened with Mathua. You can also import a publicly shared Google Docs link in the From link tab.'
+                              : 'No matching files found in this account.'}
+                          </p>
                         ) : (
                           <ul className="max-h-56 divide-y divide-mathua-border overflow-y-auto border border-mathua-border bg-mathua-bg">
                             {browseFiles.map((file) => {

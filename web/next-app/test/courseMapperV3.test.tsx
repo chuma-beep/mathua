@@ -36,6 +36,12 @@ const api = vi.hoisted(() => ({
   addCourseMapTopic: vi.fn(),
 }))
 
+const pickerMock = vi.hoisted(() => ({
+  openGoogleDrivePicker: vi.fn(),
+}))
+
+vi.mock('../lib/googlePicker', () => pickerMock)
+
 vi.mock('../lib/api', async (importOriginal) => {
   const mod = await importOriginal<typeof import('../lib/api')>()
   return { ...mod, ...api }
@@ -854,5 +860,92 @@ describe('CourseMapperPage v3 flows', () => {
       expect(api.importCourseMap).toHaveBeenCalledWith('lib-doc-2')
     })
     expect(await screen.findByRole('heading', { name: 'Real Analysis I' })).toBeTruthy()
+  })
+
+  it('picks a Google Doc via Google Picker and imports it into Course Mapper', async () => {
+    const pickerCfg = {
+      client_id: '123456789012-test.apps.googleusercontent.com',
+      api_key: 'AIzaTestPickerKey',
+      app_id: '123456789012',
+    }
+    api.getConfig.mockResolvedValue({
+      integrations_enabled: true,
+      documents_enabled: true,
+      google_picker: pickerCfg,
+    })
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+    api.listIntegrations.mockResolvedValue({
+      enabled: true,
+      paused: false,
+      providers: [
+        { name: 'google', label: 'Google Drive', scopes: ['drive.file'], kind: 'files', configured: true },
+      ],
+      connections: [
+        { provider: 'google', external_account_id: 'ada@school.edu', scopes: ['drive.file'], updated_at: '2026-12-04T00:00:00Z' },
+      ],
+    })
+    api.listDocuments.mockResolvedValue([])
+    api.listIntegrationFiles.mockResolvedValue({ files: [], next_page_token: '' })
+    pickerMock.openGoogleDrivePicker.mockResolvedValue({
+      id: 'gdoc-999',
+      name: 'MATH 301 Topology Outline',
+      mimeType: 'application/vnd.google-apps.document',
+    })
+    api.importIntegrationFile.mockResolvedValue({
+      id: 'lib-doc-gdoc',
+      name: 'MATH 301 Topology Outline',
+      provider: 'google',
+      external_id: 'gdoc-999',
+      content_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      size: 16384,
+      sha256: 'fff',
+      state: 'ready',
+      created_at: '2026-12-04T00:00:00Z',
+      updated_at: '2026-12-04T00:00:00Z',
+    })
+    api.extractDocument.mockResolvedValue({
+      document_id: 'lib-doc-gdoc',
+      version: 1,
+      algorithm: 'docx',
+      page_count: 2,
+      pages: [],
+    })
+    api.importCourseMap.mockResolvedValue({ mapId: 'm-gdoc', created: true })
+    const gdocMap: CourseMap = {
+      id: 'm-gdoc',
+      document_id: 'lib-doc-gdoc',
+      meta: { ...baseMeta, title: courseField('MATH 301 Topology') },
+      status: 'draft',
+      origin: 'outline',
+      daily_minutes: 30,
+      created_at: '2026-12-04T00:00:00Z',
+      updated_at: '2026-12-04T00:00:00Z',
+      topics: [],
+    }
+    api.getCourseMap.mockResolvedValue(gdocMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: gdocMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 0, mastery_percent: 0, retention_percent: 0, unmatched_topics: 0, evidence: '', evidence_sufficient: false },
+      unmatched: [],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('tab', { name: 'Cloud / Library' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Pick from Google Drive' }))
+
+    await waitFor(() => {
+      expect(pickerMock.openGoogleDrivePicker).toHaveBeenCalledWith(pickerCfg, 'ada@school.edu')
+      expect(api.importIntegrationFile).toHaveBeenCalledWith('google', {
+        account: 'ada@school.edu',
+        fileID: 'gdoc-999',
+        name: 'MATH 301 Topology Outline',
+      })
+      expect(api.extractDocument).toHaveBeenCalledWith('lib-doc-gdoc')
+      expect(api.importCourseMap).toHaveBeenCalledWith('lib-doc-gdoc')
+    })
+    expect(await screen.findByRole('heading', { name: 'MATH 301 Topology' })).toBeTruthy()
   })
 })

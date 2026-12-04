@@ -173,10 +173,12 @@ func (m *Mapper) MapDocument(doc *ExtractedDocument) []Topic {
 
 		// Stage 5.2: Rescue unmatched topics using their segment text or snippet (R5.2-R5.5).
 		mappedCount, unplacedCount, rescuedCount := 0, 0, 0
+		distinctConcepts := map[string]bool{}
 		siblingsByParent := map[string]map[string]bool{}
 		for _, t := range out {
 			if t.ConceptID != "" {
 				mappedCount++
+				distinctConcepts[t.ConceptID] = true
 				key := strings.ToLower(strings.TrimSpace(t.Parent))
 				if siblingsByParent[key] == nil {
 					siblingsByParent[key] = map[string]bool{}
@@ -187,18 +189,23 @@ func (m *Mapper) MapDocument(doc *ExtractedDocument) []Topic {
 			}
 		}
 
-		// An outline that places nothing, or a noisy outline of four or more
-		// heading-shaped lines that places fewer than three concepts, is weak
-		// evidence of real structure. Scan the document body and move to
-		// mentions when the prose carries substantially more real concepts,
-		// while preserving small legitimate 1-3 topic syllabi untouched.
-		noisyOutline := (mappedCount == 0 && len(out) > 0) || (len(out) >= 4 && mappedCount < 3)
+		// An outline that places nothing, a noisy outline of four or more
+		// heading-shaped lines that places fewer than three concepts, or a
+		// large repeated-header list where many lines collapse to a handful of
+		// concepts is weak evidence of real structure. Scan the document body
+		// and move to mentions when the prose carries substantially more real
+		// concepts, while preserving small legitimate 1-3 topic syllabi.
+		collapsedHeaders := len(out) >= 12 && len(distinctConcepts) <= 5 && len(distinctConcepts)*4 <= len(out)
+		noisyOutline := (mappedCount == 0 && len(out) > 0) || (len(out) >= 4 && mappedCount < 3) || collapsedHeaders
 		if noisyOutline {
 			scan := m.ScanMentions(documentSegments(doc))
 			doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("mentions=%d accepted=%d rejected=%d", scan.TotalMentions, scan.AcceptedCount, scan.RejectedCount))
 			minAccepted := 2
-			if mappedCount > 0 {
-				minAccepted = maxInt(3, mappedCount*2)
+			if len(distinctConcepts) > 0 {
+				minAccepted = maxInt(3, len(distinctConcepts)*2)
+			}
+			if collapsedHeaders {
+				minAccepted = maxInt(6, len(distinctConcepts)*2)
 			}
 			if len(scan.Accepted) >= minAccepted {
 				doc.Origin = OriginMentions
@@ -708,7 +715,7 @@ func (m *Mapper) scoreTopic(phrase string, topic, parent, snippet map[string]boo
 		}
 		return math.Min(1, base)
 	}
-	if structuralConflict(topic, idx.labelTokens) || structureOnlyEvidence(topic, idx.labelTokens) {
+	if structuralConflict(topic, idx.labelTokens) || structureOnlyEvidence(topic, idx.labelTokens) || weakSingleTokenOverlap(topic, idx.labelTokens) {
 		return 0
 	}
 	labelCoverage := m.weightedCoverage(topic, idx.labelTokens)
@@ -825,6 +832,42 @@ func structureOnlyEvidence(topic, label map[string]bool) bool {
 		}
 	}
 	return true
+}
+
+// weakModifierTokens are common adjectives or structural labels that appear in
+// multi-word math concepts ("Open balls", "Unit vectors", "The unit circle",
+// "Type I and II errors and power") as well as everyday prose ("National Open
+// University", "UNIT 1"). Sharing only one of these words with a multi-word
+// concept label is never enough to claim a match.
+var weakModifierTokens = map[string]bool{
+	"open": true, "clos": true, "closed": true, "unit": true, "type": true,
+	"power": true, "real": true, "simpl": true, "simple": true, "gener": true,
+	"general": true, "special": true, "direct": true, "total": true, "local": true,
+	"global": true, "free": true, "first": true, "second": true, "third": true,
+	"order": true, "form": true, "part": true, "base": true, "law": true,
+	"rule": true, "basic": true, "standard": true, "common": true, "natur": true,
+	"natural": true, "chang": true, "change": true, "rate": true, "valu": true,
+	"value": true, "number": true, "system": true, "method": true, "test": true,
+}
+
+func weakSingleTokenOverlap(topic, label map[string]bool) bool {
+	if len(label) < 2 {
+		return false
+	}
+	shared := sharedTerms(topic, label)
+	if len(shared) != 1 {
+		return false
+	}
+	if weakModifierTokens[shared[0]] {
+		return true
+	}
+	// A long non-title line (such as an author credit block or regulation
+	// paragraph) that overlaps only one word of a multi-word concept label is
+	// incidental prose, not a topic match.
+	if len(topic) >= 6 {
+		return true
+	}
+	return false
 }
 
 func bestKPCoverage(m *Mapper, needle map[string]bool, idx *conceptIndex) float64 {

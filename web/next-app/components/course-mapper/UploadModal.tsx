@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, type RefObject } from 'react'
+import type { GooglePickerConfig } from '../../lib/api'
 import CloudLibraryPanel from './CloudLibraryPanel'
 
 export type UploadSourceTab = 'file' | 'url' | 'text' | 'cloud'
@@ -17,6 +18,7 @@ export interface UploadFormProps {
   onPastedTextChange?: (value: string) => void
   integrationsEnabled?: boolean
   documentsEnabled?: boolean
+  googlePicker?: GooglePickerConfig | null
   initialTab?: UploadSourceTab
   goalExamDate: string
   onGoalExamDateChange: (value: string) => void
@@ -48,6 +50,7 @@ function UploadFormBody({
   onPastedTextChange,
   integrationsEnabled = false,
   documentsEnabled = false,
+  googlePicker = null,
   initialTab = 'file',
   goalExamDate,
   onGoalExamDateChange,
@@ -280,6 +283,7 @@ function UploadFormBody({
         <CloudLibraryPanel
           integrationsEnabled={integrationsEnabled}
           documentsEnabled={documentsEnabled}
+          googlePicker={googlePicker}
           busy={uploading}
           onImportedMap={onImportedCloudMap}
           onError={(message) => onSetUploadError?.(message)}

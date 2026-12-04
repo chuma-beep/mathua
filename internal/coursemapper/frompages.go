@@ -118,6 +118,14 @@ func FromExtraction(src Source, pages []extract.Page) (*ExtractedDocument, error
 	segments, segSource := segmentTextDocument(digestPages, doc.Sections)
 	doc.Segments = segments
 	doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("segments=%d segments_source=%s", len(segments), segSource))
+
+	explicitHeadingPages := 0
+	for _, page := range pages {
+		if strings.TrimSpace(page.Heading) != "" {
+			explicitHeadingPages++
+		}
+	}
+
 	if outline := parseOutlinePages(digestPages); len(outline) >= 3 {
 		doc.Topics = attachPagesAndSnippets(outline, digestPages)
 		doc.Origin = OriginOutline
@@ -128,6 +136,22 @@ func FromExtraction(src Source, pages []extract.Page) (*ExtractedDocument, error
 		doc.Origin = OriginSchedule
 		doc.Diagnostics = append(doc.Diagnostics,
 			fmt.Sprintf("topics_source=schedule topics=%d", len(doc.Topics)))
+	} else if len(digestPages) >= 5 && explicitHeadingPages == 0 {
+		if nested := extractNestedSegmentTopics(segments); len(nested) >= 3 && hasPaperSegments(segments) {
+			doc.Topics = attachPagesAndSnippets(nested, digestPages)
+			doc.Origin = OriginOutline
+			doc.Diagnostics = append(doc.Diagnostics,
+				fmt.Sprintf("topics_source=segments topics=%d", len(doc.Topics)))
+		} else {
+			// Multi-page PDFs extracted without explicit headings (such as full
+			// courseware books or lecture notes) have running page headers and
+			// author blocks on line 1 of every page. Handing those raw first lines
+			// to Direction A turns page chrome into fake syllabus topics; clearing
+			// them lets Direction B (mentions scan) recover the actual concepts.
+			doc.Topics = nil
+			doc.Origin = ""
+			doc.Diagnostics = append(doc.Diagnostics, "topics_source=none topics=0")
+		}
 	} else {
 		doc.Origin = OriginOutline
 	}
@@ -141,6 +165,9 @@ func FromExtraction(src Source, pages []extract.Page) (*ExtractedDocument, error
 	doc.Meta.Title = Field{Value: title, Status: "explicit", Source: src.citedLocation(pages[0])}
 	if src.ContentType != "" {
 		doc.Meta.Description = Field{Value: "", Status: "missing"}
+	}
+	if len(digestPages) >= 3 {
+		repairDocumentMeta(doc, joinPageText(digestPages))
 	}
 	if src.ExtractionVersion > 0 {
 		doc.Diagnostics = append(doc.Diagnostics,

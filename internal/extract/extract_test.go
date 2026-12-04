@@ -230,3 +230,45 @@ func TestEmptyAndUnsupportedInputs(t *testing.T) {
 		t.Fatal("malformed PDF was accepted")
 	}
 }
+
+func TestPDFPreservesLineBreaksForOutlines(t *testing.T) {
+	// Build a valid 1-page PDF containing multiple positioned text lines so
+	// tables of contents and syllabus headings keep line boundaries intact.
+	var buf bytes.Buffer
+	buf.WriteString("%PDF-1.4\n")
+	var offsets []int
+	object := func(number int, body string) {
+		offsets = append(offsets, buf.Len())
+		fmt.Fprintf(&buf, "%d 0 obj\n%s\nendobj\n", number, body)
+	}
+	object(1, "<< /Type /Catalog /Pages 2 0 R >>")
+	object(2, "<< /Type /Pages /Kids [4 0 R] /Count 1 >>")
+	object(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+	stream := strings.Join([]string{
+		"BT /F1 12 Tf 72 720 Td (TABLE OF CONTENTS) Tj ET",
+		"BT /F1 12 Tf 72 690 Td (UNIT 1 Vector Algebra) Tj ET",
+		"BT /F1 12 Tf 72 660 Td (UNIT 2 Dot Product and Projections) Tj ET",
+		"BT /F1 12 Tf 72 630 Td (UNIT 3 Definite Integrals) Tj ET",
+	}, "\n")
+	object(4, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>")
+	object(5, fmt.Sprintf("<< /Length %d >>\nstream\n%s\nendstream", len(stream), stream))
+	xref := buf.Len()
+	fmt.Fprintf(&buf, "xref\n0 %d\n", len(offsets)+1)
+	buf.WriteString("0000000000 65535 f \n")
+	for _, offset := range offsets {
+		fmt.Fprintf(&buf, "%010d 00000 n \n", offset)
+	}
+	fmt.Fprintf(&buf, "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(offsets)+1, xref)
+
+	result, err := Text(buf.Bytes(), "application/pdf", Limits{})
+	if err != nil {
+		t.Fatalf("extract multi-line PDF: %v", err)
+	}
+	if len(result.Pages) != 1 {
+		t.Fatalf("got %d pages, want 1", len(result.Pages))
+	}
+	lines := strings.Split(result.Pages[0].Text, "\n")
+	if len(lines) < 4 {
+		t.Fatalf("expected >= 4 preserved lines, got %d: %q", len(lines), result.Pages[0].Text)
+	}
+}

@@ -57,6 +57,7 @@ import {
   type Entitlement,
   type GoalDiagAnswerRes,
   type GoalDiagStartRes,
+  type GooglePickerConfig,
   type ProofItem,
 } from '../../lib/api'
 import { getUserInfo } from '../../lib/auth'
@@ -193,6 +194,7 @@ export default function CourseMapperPage() {
   const [briefCopied, setBriefCopied] = useState(false)
   const [integrationsEnabled, setIntegrationsEnabled] = useState(false)
   const [documentsEnabled, setDocumentsEnabled] = useState(false)
+  const [googlePicker, setGooglePicker] = useState<GooglePickerConfig | null>(null)
   const [uploadInitialTab, setUploadInitialTab] = useState<UploadSourceTab>('file')
   const [uploadOpen, setUploadOpen] = useState(false)
   const [goalExamDate, setGoalExamDate] = useState('')
@@ -298,6 +300,7 @@ export default function CourseMapperPage() {
             const hasDocuments = cfg.documents_enabled === true
             setIntegrationsEnabled(hasIntegrations)
             setDocumentsEnabled(hasDocuments)
+            setGooglePicker(cfg.google_picker ?? null)
             if (typeof window !== 'undefined' && (hasIntegrations || hasDocuments)) {
               const params = new URLSearchParams(window.location.search)
               const connected = params.get('connected')
@@ -1484,7 +1487,7 @@ export default function CourseMapperPage() {
     <AppShell>
       <div className="max-w-container mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-hidden min-w-0">
         <section className="pt-8 min-w-0 overflow-hidden">
-          <SectionHeader label="Course workspace" title={stage === 'home' ? 'Your courses' : 'Course workspace'} />
+          <SectionHeader label="Course Mapper" title={stage === 'home' ? 'Your courses' : 'Course workspace'} />
           <p className="mt-3 max-w-3xl text-sm text-mathua-muted">
             Upload a syllabus, import a public link or paste an outline. Open its knowledge graph and start the next lesson; take a short diagnostic if you want a starting point. Your course stays private; the shared curriculum is never changed.
           </p>
@@ -1578,6 +1581,7 @@ export default function CourseMapperPage() {
                   onPastedTextChange={setPastedText}
                   integrationsEnabled={integrationsEnabled}
                   documentsEnabled={documentsEnabled}
+                  googlePicker={googlePicker}
                   initialTab={uploadInitialTab}
                   goalExamDate={goalExamDate}
                   onGoalExamDateChange={setGoalExamDate}
@@ -1623,6 +1627,7 @@ export default function CourseMapperPage() {
             onPastedTextChange={setPastedText}
             integrationsEnabled={integrationsEnabled}
             documentsEnabled={documentsEnabled}
+            googlePicker={googlePicker}
             initialTab={uploadInitialTab}
             goalExamDate={goalExamDate}
             onGoalExamDateChange={setGoalExamDate}
@@ -1643,7 +1648,9 @@ export default function CourseMapperPage() {
             <div className="mt-5 min-w-0">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">{courseCode || 'Course'}</p>
+                  {courseCode ? (
+                    <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">{courseCode}</p>
+                  ) : null}
                   <h2 className="mt-1 text-xl text-mathua-primary break-words">{courseTitle}</h2>
                   <p className="mt-1 text-sm text-mathua-muted break-words">
                     {[institution, currentDocument?.filename, currentDocument?.page_count ? `${currentDocument.page_count} pages` : ''].filter(Boolean).join(' · ')}

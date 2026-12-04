@@ -587,9 +587,16 @@ export async function getEfficacyTrend(): Promise<EfficacyTrend | null> {
   return res.json()
 }
 
+export interface GooglePickerConfig {
+	client_id: string
+	api_key: string
+	app_id: string
+}
+
 export interface ConfigRes {
 	auth_enabled: boolean
 	google_client_id?: string
+	google_picker?: GooglePickerConfig
 	providers?: string[]
 	/**
 	 * Whether optional AI augmentation is configured on the server. A boolean

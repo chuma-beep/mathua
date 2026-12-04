@@ -341,3 +341,32 @@ func TestDriveFileJSONHasNoTokenField(t *testing.T) {
 		}
 	}
 }
+
+func TestDriveDownloadFallsBackToDocxExportForGoogleDocs(t *testing.T) {
+	var paths []string
+	adapter := driveTestAdapter(t, func(w http.ResponseWriter, r *http.Request) {
+		paths = append(paths, r.URL.Path+"?"+r.URL.RawQuery)
+		if strings.HasSuffix(r.URL.Path, "/export") {
+			w.Header().Set("Content-Type", googleDocxExportMime)
+			_, _ = w.Write([]byte("PK\x03\x04fake-docx-bytes"))
+			return
+		}
+		w.WriteHeader(http.StatusForbidden)
+		_, _ = w.Write([]byte(`{"error":{"errors":[{"reason":"fileNotDownloadable"}]}}`))
+	})
+	body, ct, err := adapter.Download(context.Background(), "access-token", "gdoc-123")
+	if err != nil {
+		t.Fatalf("Download Google Doc failed: %v", err)
+	}
+	defer body.Close()
+	data, _ := io.ReadAll(body)
+	if ct != googleDocxExportMime {
+		t.Fatalf("content type = %q, want %q", ct, googleDocxExportMime)
+	}
+	if string(data) != "PK\x03\x04fake-docx-bytes" {
+		t.Fatalf("unexpected exported bytes %q", string(data))
+	}
+	if len(paths) != 2 || !strings.Contains(paths[1], "/files/gdoc-123/export") {
+		t.Fatalf("unexpected request sequence: %v", paths)
+	}
+}

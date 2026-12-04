@@ -14,7 +14,8 @@ import (
 )
 
 const (
-	googleDriveAPIBase = "https://www.googleapis.com/drive/v3"
+	googleDriveAPIBase   = "https://www.googleapis.com/drive/v3"
+	googleDocxExportMime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 	// maxDriveListPage keeps one response small: a browse view paginates, it
 	// does not try to show a whole drive at once.
 	maxDriveListPage = 100
@@ -24,6 +25,8 @@ const (
 	maxDriveBody     = 1 << 20
 	driveFields      = "nextPageToken,files(id,name,mimeType,size,modifiedTime,webViewLink)"
 )
+
+var errDriveExportRequired = errors.New("integrations: google doc export required")
 
 var (
 	// ErrDriveNotFound means the file is gone, or the grant does not cover it.
@@ -186,7 +189,8 @@ func (g *GoogleDrive) List(ctx context.Context, accessToken string, query DriveQ
 
 // Download streams one file's bytes. The declared length is checked before the
 // body is read and the reader is capped again, so a lying Content-Length cannot
-// exceed the limit either.
+// exceed the limit either. Native Google Docs cannot be fetched with alt=media
+// and automatically fall back to DOCX export.
 func (g *GoogleDrive) Download(ctx context.Context, accessToken string, fileID string) (io.ReadCloser, string, error) {
 	if strings.TrimSpace(accessToken) == "" {
 		return nil, "", errors.New("integrations: drive access token is empty")
@@ -195,6 +199,10 @@ func (g *GoogleDrive) Download(ctx context.Context, accessToken string, fileID s
 		return nil, "", fmt.Errorf("%w: invalid file id", ErrDriveQuery)
 	}
 	res, err := g.do(ctx, http.MethodGet, "/files/"+url.PathEscape(fileID)+"?alt=media", accessToken, nil)
+	if errors.Is(err, errDriveExportRequired) {
+		exportPath := "/files/" + url.PathEscape(fileID) + "/export?mimeType=" + url.QueryEscape(googleDocxExportMime)
+		res, err = g.do(ctx, http.MethodGet, exportPath, accessToken, nil)
+	}
 	if err != nil {
 		return nil, "", err
 	}
@@ -230,7 +238,11 @@ func (g *GoogleDrive) do(ctx context.Context, method, path, accessToken string, 
 		res.Body.Close()
 		return nil, ErrDriveNotFound
 	case http.StatusForbidden:
+		errBody, _ := io.ReadAll(io.LimitReader(res.Body, 4096))
 		res.Body.Close()
+		if strings.Contains(string(errBody), "fileNotDownloadable") {
+			return nil, errDriveExportRequired
+		}
 		return nil, ErrDriveForbidden
 	case http.StatusUnauthorized:
 		res.Body.Close()

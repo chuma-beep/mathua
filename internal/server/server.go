@@ -1047,6 +1047,9 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	} else if v := os.Getenv("GOOGLE_OAUTH_CLIENT_ID"); v != "" {
 		cfg["google_client_id"] = v
 	}
+	if picker := googlePickerPublicConfig(s.integrationsEnabled && s.integrations != nil); picker != nil {
+		cfg["google_picker"] = picker
+	}
 	writeJSON(w, cfg)
 }
 

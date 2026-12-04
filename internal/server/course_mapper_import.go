@@ -125,8 +125,15 @@ func (s *Server) handleCourseMapperImport(w http.ResponseWriter, r *http.Request
 		}
 	}
 
-	mapper := coursemapper.NewMapper(s.eng.GetDAG())
-	topics := mapper.MapDocument(extracted)
+	if !acquireCourseMapperSlot() {
+		w.Header().Set("Retry-After", "5")
+		writeError(w, "course mapping is busy; try again in a moment", http.StatusServiceUnavailable)
+		return
+	}
+	defer releaseCourseMapperSlot()
+
+	topics, mapDiagnostics := s.mapCourseDocument(r.Context(), studentID, extracted)
+	extracted.Diagnostics = mapDiagnostics
 	if updatedJSON, err := json.Marshal(extracted); err == nil {
 		record.ExtractedJSON = string(updatedJSON)
 		_ = store.UpdateCourseDocument(record)
@@ -147,7 +154,7 @@ func (s *Server) handleCourseMapperImport(w http.ResponseWriter, r *http.Request
 		m.Meta.DailyMinutes = 30
 	}
 	m.Warnings = extracted.Warnings
-	m.Diagnostics = extracted.Diagnostics
+	m.Diagnostics = mapDiagnostics
 	m.NeedsOCR = extracted.NeedsOCR
 	scopeTopicIDs(m)
 	mapRecord, topicRecords := mapToRecords(m)

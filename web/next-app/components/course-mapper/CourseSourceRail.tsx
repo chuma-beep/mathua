@@ -69,6 +69,7 @@ export default function CourseSourceRail({
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
   const [expandedUnit, setExpandedUnit] = useState<string>('')
+  const [showAllUnitItems, setShowAllUnitItems] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     setPage(1)
@@ -236,30 +237,65 @@ export default function CourseSourceRail({
                         </button>
                       ) : null}
                     </div>
-                    {isOpen ? (
-                      <ul className="mt-2 divide-y divide-mathua-border border-t border-mathua-border pt-1">
-                        {unit.topics.map((topic) => {
-                          const mastered = topic.concept_id ? countsAsMastered(progress[topic.concept_id]) : false
-                          const selected = topic.concept_id && topic.concept_id === activeConceptId
-                          return (
-                            <li key={topic.id} className="py-1.5">
-                              <button
-                                type="button"
-                                onClick={() => onSelectTopic(topic)}
-                                className={`flex w-full items-center justify-between gap-2 text-left text-xs ${
-                                  selected ? 'text-mathua-blue' : 'text-mathua-primary hover:text-mathua-blue'
-                                }`}
-                              >
-                                <span className="truncate">{topic.concept_label || topic.name}</span>
-                                <span className={`shrink-0 font-mono text-[10px] ${mastered ? 'text-mathua-green' : 'text-mathua-muted'}`}>
-                                  {mastered ? 'Done' : 'Open'}
-                                </span>
-                              </button>
-                            </li>
-                          )
-                        })}
-                      </ul>
-                    ) : null}
+                    {isOpen ? (() => {
+                      // Group duplicate concept mappings inside a unit so
+                      // repeated syllabus lines never produce a long wall of
+                      // identical concept names in the left rail.
+                      const grouped: { topic: CourseTopic; count: number }[] = []
+                      const seenIdx = new Map<string, number>()
+                      for (const topic of unit.topics) {
+                        const key = topic.concept_id || `raw:${topic.id}`
+                        const idx = seenIdx.get(key)
+                        if (idx !== undefined) {
+                          grouped[idx].count += 1
+                        } else {
+                          seenIdx.set(key, grouped.length)
+                          grouped.push({ topic, count: 1 })
+                        }
+                      }
+                      const showAll = showAllUnitItems[unit.name] === true
+                      const visible = showAll ? grouped : grouped.slice(0, 10)
+                      return (
+                        <div className="mt-2 border-t border-mathua-border pt-1">
+                          <ul className="divide-y divide-mathua-border">
+                            {visible.map(({ topic, count }) => {
+                              const mastered = topic.concept_id ? countsAsMastered(progress[topic.concept_id]) : false
+                              const selected = topic.concept_id && topic.concept_id === activeConceptId
+                              return (
+                                <li key={topic.id} className="py-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => onSelectTopic(topic)}
+                                    className={`flex w-full items-center justify-between gap-2 text-left text-xs ${
+                                      selected ? 'text-mathua-blue' : 'text-mathua-primary hover:text-mathua-blue'
+                                    }`}
+                                  >
+                                    <span className="truncate">
+                                      {topic.concept_label || topic.name}
+                                      {count > 1 ? ` (×${count})` : ''}
+                                    </span>
+                                    <span className={`shrink-0 font-mono text-[10px] ${mastered ? 'text-mathua-green' : 'text-mathua-muted'}`}>
+                                      {mastered ? 'Done' : 'Open'}
+                                    </span>
+                                  </button>
+                                </li>
+                              )
+                            })}
+                          </ul>
+                          {grouped.length > 10 ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setShowAllUnitItems((current) => ({ ...current, [unit.name]: !showAll }))
+                              }
+                              className="mt-1.5 w-full border border-mathua-border py-1 font-mono text-[10px] text-mathua-blue hover:border-mathua-blue"
+                            >
+                              {showAll ? 'Show fewer' : `Show all ${grouped.length} concepts`}
+                            </button>
+                          ) : null}
+                        </div>
+                      )
+                    })() : null}
                   </article>
                 )
               })}

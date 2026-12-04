@@ -424,3 +424,43 @@ func integrationAuditReason(err error) string {
 		return "failed"
 	}
 }
+
+// googlePickerPublicConfig returns the non-secret browser settings needed by
+// Google Drive Picker under the narrow drive.file scope. Client secrets and
+// stored OAuth tokens never leave the server.
+func googlePickerPublicConfig(integrationsActive bool) map[string]string {
+	if !integrationsActive {
+		return nil
+	}
+	clientID := strings.TrimSpace(os.Getenv("INTEGRATIONS_GOOGLE_CLIENT_ID"))
+	apiKey := strings.TrimSpace(os.Getenv("INTEGRATIONS_GOOGLE_PICKER_API_KEY"))
+	if clientID == "" || apiKey == "" {
+		return nil
+	}
+	appID := strings.TrimSpace(os.Getenv("INTEGRATIONS_GOOGLE_APP_ID"))
+	if appID == "" {
+		if prefix, _, ok := strings.Cut(clientID, "-"); ok && isDigitsOnly(prefix) {
+			appID = prefix
+		}
+	}
+	if appID == "" {
+		return nil
+	}
+	return map[string]string{
+		"client_id": clientID,
+		"api_key":   apiKey,
+		"app_id":    appID,
+	}
+}
+
+func isDigitsOnly(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
+}

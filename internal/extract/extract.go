@@ -11,6 +11,7 @@ package extract
 import (
 	"archive/zip"
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/xml"
@@ -18,7 +19,11 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"os"
+	"os/exec"
+	"strconv"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/ledongthuc/pdf"
@@ -178,18 +183,24 @@ func extractPDF(data []byte, limits Limits) (*Result, error) {
 		Version:     Version,
 		Pages:       make([]Page, 0, pages),
 	}
-	var total int
-	for page := 1; page <= pages; page++ {
-		content := reader.Page(page).Content()
-		text := normaliseSpace(piecesText(content.Text))
-		if text == "" {
-			continue
+	if popplerPages, err := extractPDFWithPoppler(data, pages, limits.textBytes()); err == nil && len(popplerPages) > 0 {
+		result.Pages = popplerPages
+	} else if errors.Is(err, ErrTooLarge) {
+		return nil, err
+	} else {
+		var total int
+		for page := 1; page <= pages; page++ {
+			content := reader.Page(page).Content()
+			text := normalisePDFLayout(piecesText(content.Text))
+			if text == "" {
+				continue
+			}
+			total += len(text)
+			if total > limits.textBytes() {
+				return nil, fmt.Errorf("%w: over %d bytes", ErrTooLarge, limits.textBytes())
+			}
+			result.Pages = append(result.Pages, newPage(page, "", text))
 		}
-		total += len(text)
-		if total > limits.textBytes() {
-			return nil, fmt.Errorf("%w: over %d bytes", ErrTooLarge, limits.textBytes())
-		}
-		result.Pages = append(result.Pages, newPage(page, "", text))
 	}
 	if len(result.Pages) == 0 {
 		return nil, ErrNeedsOCR
@@ -199,6 +210,96 @@ func extractPDF(data []byte, limits Limits) (*Result, error) {
 			fmt.Sprintf("%d of %d pages have no embedded text and are not citable", pages-len(result.Pages), pages))
 	}
 	return finish(result), nil
+}
+
+// extractPDFWithPoppler runs pdftotext -layout so multi-column PDFs, tables of
+// contents and lecture outlines keep their line breaks and structure. It falls
+// back cleanly (nil, nil) when pdftotext is unavailable in the environment.
+func extractPDFWithPoppler(data []byte, maxPages int, maxBytes int) ([]Page, error) {
+	if _, err := exec.LookPath("pdftotext"); err != nil {
+		return nil, nil
+	}
+	tmp, err := os.CreateTemp("", "mathua-extract-*.pdf")
+	if err != nil {
+		return nil, nil
+	}
+	name := tmp.Name()
+	defer os.Remove(name)
+	if _, err := tmp.Write(data); err != nil {
+		tmp.Close()
+		return nil, nil
+	}
+	if err := tmp.Close(); err != nil {
+		return nil, nil
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "pdftotext", "-layout", "-enc", "UTF-8", "-f", "1", "-l", strconv.Itoa(maxPages), name, "-")
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return nil, nil
+	}
+	if err := cmd.Start(); err != nil {
+		return nil, nil
+	}
+	// Cap raw output generously above maxBytes so layout padding on dense books
+	// is normalized before checking the final extracted text budget.
+	readCap := int64(maxBytes)*2 + (1 << 20)
+	if readCap > 32<<20 {
+		readCap = 32 << 20
+	}
+	raw, readErr := io.ReadAll(io.LimitReader(stdout, readCap+1))
+	waitErr := cmd.Wait()
+	if readErr != nil || waitErr != nil {
+		return nil, nil
+	}
+	if int64(len(raw)) > readCap {
+		return nil, fmt.Errorf("%w: over %d bytes", ErrTooLarge, maxBytes)
+	}
+	rawPages := strings.Split(string(raw), "\f")
+	out := make([]Page, 0, min(len(rawPages), maxPages))
+	total := 0
+	for i, chunk := range rawPages {
+		if i >= maxPages {
+			break
+		}
+		text := normalisePDFLayout(chunk)
+		if text == "" {
+			continue
+		}
+		total += len(text)
+		if total > maxBytes {
+			return nil, fmt.Errorf("%w: over %d bytes", ErrTooLarge, maxBytes)
+		}
+		out = append(out, newPage(i+1, "", text))
+	}
+	return out, nil
+}
+
+// normalisePDFLayout preserves line boundaries and column spacing while
+// trimming trailing whitespace and collapsing runs of empty lines. Keeping
+// newlines intact lets downstream outline and schedule parsers read tables of
+// contents and section headers accurately.
+func normalisePDFLayout(s string) string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	s = strings.ReplaceAll(s, "\r", "\n")
+	lines := strings.Split(s, "\n")
+	out := make([]string, 0, len(lines))
+	blankRun := 0
+	for _, line := range lines {
+		trimmedRight := strings.TrimRight(line, " \t")
+		if strings.TrimSpace(trimmedRight) == "" {
+			if len(out) == 0 || blankRun >= 1 {
+				continue
+			}
+			blankRun++
+			out = append(out, "")
+			continue
+		}
+		blankRun = 0
+		out = append(out, trimmedRight)
+	}
+	return strings.TrimRight(strings.Join(out, "\n"), "\n")
 }
 
 // piecesText joins the printed pieces of one page. A PDF writes text as
