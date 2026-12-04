@@ -64,6 +64,11 @@ vi.mock('../lib/api', () => ({
   getCurrentPlan: () => Promise.resolve({ plan: null }),
   getMe: () => Promise.resolve({ student_id: 's1', name: 'A', has_password: true }),
   deleteAccount: vi.fn(),
+  listPersonalTokens: () => Promise.resolve([]),
+  createPersonalToken: vi.fn(),
+  revokePersonalToken: vi.fn(),
+  getMcpEndpointUrl: () => 'https://mathua.com/api/mcp',
+  getErrorMessage: (err: unknown) => (err instanceof Error ? err.message : 'Request failed'),
 }))
 
 vi.mock('../lib/auth', () => ({

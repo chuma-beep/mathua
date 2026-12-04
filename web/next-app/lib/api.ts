@@ -4709,6 +4709,52 @@ export async function importCourseDocumentFromUrl(url: string): Promise<{ docume
   return res.json()
 }
 
+export interface PersonalAccessToken {
+  id: string
+  name: string
+  prefix: string
+  scopes: string
+  created_at: string
+  last_used_at?: string
+  expires_at?: string
+}
+
+export function getMcpEndpointUrl(): string {
+  const base = API_BASE || (typeof window !== 'undefined' ? window.location.origin : 'https://mathua.com')
+  return `${base.replace(/\/$/, '')}/api/mcp`
+}
+
+export async function listPersonalTokens(): Promise<PersonalAccessToken[]> {
+  const res = await authedFetch(`${API_BASE}/api/tokens`, {
+    headers: { ...getAuthHeaders() },
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not load access tokens')
+  const data = (await res.json()) as { tokens?: PersonalAccessToken[] }
+  return Array.isArray(data.tokens) ? data.tokens : []
+}
+
+export async function createPersonalToken(input: {
+  name: string
+  expires_in_days?: number
+}): Promise<{ token: string; record: PersonalAccessToken }> {
+  const res = await authedFetch(`${API_BASE}/api/tokens`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify(input),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not create access token')
+  return res.json()
+}
+
+export async function revokePersonalToken(id: string): Promise<void> {
+  const res = await authedFetch(`${API_BASE}/api/tokens/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { ...getAuthHeaders() },
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not revoke access token')
+}
+
 export async function getCourseDocument(id: string): Promise<{ document: CourseDocument; map?: CourseMap }> {
   const res = await authedFetch(`${API_BASE}/api/course-mapper/documents/${encodeURIComponent(id)}`, {
     headers: { ...getAuthHeaders() },

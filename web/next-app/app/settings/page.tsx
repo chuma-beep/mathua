@@ -19,6 +19,7 @@ import { Switch } from '../../components/ui/switch'
 import { Dices } from '../../components/icons'
 import Loading from '../../components/Loading'
 import Avatar from '../../components/Avatar'
+import McpTokensSection from '../../components/settings/McpTokensSection'
 
 type LeaderboardPrivacy = NonNullable<UserSettings['leaderboard_privacy']>
 type FriendsVisibility = NonNullable<UserSettings['friends_visibility']>
@@ -1378,6 +1379,8 @@ export default function SettingsPage() {
                   Manage connected apps
                 </Link>
               </div>
+
+              <McpTokensSection />
 
               <div className="border-t border-mathua-border pt-6 min-w-0">
                 <span className="font-mono text-sm text-mathua-primary">Share with parent / teacher</span>

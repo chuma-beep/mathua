@@ -1280,6 +1280,24 @@ CREATE TABLE IF NOT EXISTS friend_blocks (
 
 CREATE INDEX IF NOT EXISTS idx_friend_blocks_blocked ON friend_blocks(blocked_id);
 
+-- Scoped personal access tokens for external read-only MCP clients (Claude
+-- Desktop, Cursor and ChatGPT Custom Actions). Only the SHA-256 digest of the
+-- token is stored; the plaintext is returned once on creation.
+CREATE TABLE IF NOT EXISTS personal_access_tokens (
+    id           TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    name         TEXT NOT NULL,
+    token_prefix TEXT NOT NULL,
+    token_hash   TEXT NOT NULL UNIQUE,
+    scopes       TEXT NOT NULL DEFAULT 'read:study',
+    created_at   INTEGER NOT NULL,
+    last_used_at INTEGER NOT NULL DEFAULT 0,
+    expires_at   INTEGER NOT NULL DEFAULT 0,
+    revoked_at   INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_personal_access_tokens_student
+    ON personal_access_tokens(student_id, revoked_at, created_at DESC);
+
 CREATE TABLE IF NOT EXISTS schema_migrations (
     version    INTEGER PRIMARY KEY,
     applied_at TEXT NOT NULL DEFAULT (datetime('now'))
