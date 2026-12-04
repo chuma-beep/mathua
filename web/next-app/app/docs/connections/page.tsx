@@ -1,49 +1,42 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ConnectionsGuide from '../../../components/docs/ConnectionsGuide'
+import DocsPager from '../../../components/docs/DocsPager'
+import TableOfContents from '../../../components/TableOfContents'
+import { CONNECTIONS_HEADINGS } from '../../../lib/docsNav'
 
 export const metadata: Metadata = {
-  title: 'Connections guide - Mathua',
+  title: 'Connections - Mathua Docs',
   description:
     'Step-by-step guide to connecting Claude, ChatGPT, Cursor, Google Drive, OneDrive, Google Classroom, Canvas LMS and your own AI keys with Mathua.',
 }
 
-const monoFont = "var(--font-jetbrains-mono), 'JetBrains Mono', monospace"
-const bodyFont = "var(--font-space-grotesk), 'Space Grotesk', serif"
-
 export default function ConnectionsDocsPage() {
   return (
-    <div className="max-w-[820px] mx-auto px-4 sm:px-6 py-12 sm:py-16 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-20 overflow-x-hidden min-w-0">
-      <Link href="/docs" style={{ fontFamily: monoFont, fontSize: '13px', color: 'var(--text-muted)' }}>
-        ← Docs
-      </Link>
-      <h1
-        style={{
-          fontFamily: bodyFont,
-          fontWeight: 400,
-          fontSize: '1.9rem',
-          color: 'var(--text-primary)',
-          marginTop: '0.5rem',
-          marginBottom: '0.5rem',
-          borderBottom: '0.5px solid var(--border)',
-          paddingBottom: '0.5rem',
-        }}
-      >
-        Connections guide
-      </h1>
-      <p
-        style={{
-          fontFamily: bodyFont,
-          fontSize: '0.95rem',
-          color: 'var(--text-secondary)',
-          lineHeight: 1.7,
-          marginBottom: '1.75rem',
-        }}
-      >
-        Pick the app or workflow you want to connect. Everything is optional, read-only by default and revocable in one click.
-      </p>
+    <div className="flex items-start gap-10 min-w-0">
+      <article className="min-w-0 flex-1 max-w-[760px] overflow-x-clip">
+        <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs text-mathua-muted">
+          <Link href="/docs" className="text-mathua-muted no-underline hover:text-mathua-primary">
+            ← Docs
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-mathua-blue">Guides</span>
+        </div>
 
-      <ConnectionsGuide />
+        <header className="border-b border-mathua-border pb-5 mb-7">
+          <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-mathua-primary">
+            Connections
+          </h1>
+          <p className="mt-2.5 text-sm sm:text-base text-mathua-muted leading-relaxed">
+            Connect external AI assistants, cloud drives, classes or your own AI keys. Every connection is optional, read-only by default and revocable in one click.
+          </p>
+        </header>
+
+        <ConnectionsGuide />
+        <DocsPager currentHref="/docs/connections" />
+      </article>
+
+      <TableOfContents headings={CONNECTIONS_HEADINGS} />
     </div>
   )
 }
