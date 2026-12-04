@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { PanelLeft, Search } from '../icons'
+import { ChevronsLeft, ChevronsRight, Search } from '../icons'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
 import { DOCS_NAV_GROUPS, DOCS_RELATED_LINKS, getDocNavMeta } from '../../lib/docsNav'
 import DocsSearchModal from './DocsSearchModal'
@@ -80,6 +80,7 @@ export default function DocsShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || '/docs'
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [desktopCollapsed, setDesktopCollapsed] = useState(false)
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -106,9 +107,12 @@ export default function DocsShell({ children }: { children: ReactNode }) {
         <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
           <SheetTrigger
             aria-label="Open documentation menu"
-            className="inline-flex min-h-[38px] items-center gap-2 border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-primary"
+            className="inline-flex min-h-[40px] items-center gap-2.5 border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-primary hover:border-mathua-blue"
           >
-            <PanelLeft size={14} aria-hidden="true" />
+            <span className="flex flex-col items-center justify-center leading-none" aria-hidden="true">
+              <span className="font-mono text-xs text-mathua-blue">λ</span>
+              <ChevronsRight size={10} className="text-mathua-muted" />
+            </span>
             <span>{current ? current.title : 'Docs'}</span>
           </SheetTrigger>
           <SheetContent
@@ -135,22 +139,57 @@ export default function DocsShell({ children }: { children: ReactNode }) {
 
       <div className="flex items-start gap-8 lg:pt-8 min-w-0">
         {/* Desktop left navigation sidebar */}
-        <aside className="hidden lg:block w-[228px] shrink-0 sticky top-24 self-start border-r border-mathua-border pr-6">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search documentation"
-            className="mb-6 flex min-h-[38px] w-full items-center justify-between gap-2 border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-muted transition-colors hover:border-mathua-blue hover:text-mathua-primary"
-          >
-            <span className="inline-flex items-center gap-2 truncate">
+        {desktopCollapsed ? (
+          <aside className="hidden lg:flex w-11 shrink-0 sticky top-24 self-start flex-col items-center gap-2 border-r border-mathua-border pr-2">
+            <button
+              type="button"
+              onClick={() => setDesktopCollapsed(false)}
+              aria-label="Expand documentation sidebar"
+              title="Expand documentation sidebar"
+              className="flex size-10 flex-col items-center justify-center gap-0.5 border border-mathua-border bg-mathua-surface font-mono text-sm text-mathua-blue hover:border-mathua-blue"
+            >
+              <span aria-hidden="true">λ</span>
+              <ChevronsRight size={10} className="text-mathua-muted" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search documentation"
+              title="Search documentation (Ctrl+K)"
+              className="flex size-10 items-center justify-center border border-mathua-border bg-mathua-surface text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
+            >
               <Search size={14} aria-hidden="true" />
-              <span>Search docs</span>
-            </span>
-            <kbd className="border border-mathua-border px-1.5 py-0.5 text-[10px] text-mathua-muted">Ctrl+K</kbd>
-          </button>
+            </button>
+          </aside>
+        ) : (
+          <aside className="hidden lg:block w-[228px] shrink-0 sticky top-24 self-start border-r border-mathua-border pr-6">
+            <div className="mb-5 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search documentation"
+                className="flex min-h-[38px] min-w-0 flex-1 items-center justify-between gap-2 border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-muted transition-colors hover:border-mathua-blue hover:text-mathua-primary"
+              >
+                <span className="inline-flex items-center gap-2 truncate">
+                  <Search size={14} aria-hidden="true" />
+                  <span>Search docs</span>
+                </span>
+                <kbd className="border border-mathua-border px-1.5 py-0.5 text-[10px] text-mathua-muted">Ctrl+K</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => setDesktopCollapsed(true)}
+                aria-label="Collapse documentation sidebar"
+                title="Collapse documentation sidebar"
+                className="flex size-[38px] shrink-0 items-center justify-center border border-mathua-border bg-mathua-surface text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
+              >
+                <ChevronsLeft size={14} aria-hidden="true" />
+              </button>
+            </div>
 
-          <DocsNavList pathname={pathname} />
-        </aside>
+            <DocsNavList pathname={pathname} />
+          </aside>
+        )}
 
         {/* Center content + right TOC column */}
         <div className="min-w-0 flex-1">{children}</div>
