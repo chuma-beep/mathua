@@ -5080,3 +5080,35 @@ export async function importCourseMapFromLMS(input: {
     filename: data.document?.filename || input.courseName || 'Imported class',
   }
 }
+
+export interface McpOAuthClientInfo {
+  client_id: string
+  client_name: string
+  redirect_uri: string
+  scopes: string[]
+}
+
+export async function inspectMcpOAuthClient(clientID: string, redirectURI: string): Promise<McpOAuthClientInfo> {
+  const params = new URLSearchParams({ client_id: clientID, redirect_uri: redirectURI })
+  const res = await fetch(`${API_BASE}/api/mcp/oauth/client?${params.toString()}`)
+  if (!res.ok) await throwWithResponse(res, 'Could not verify the requesting app')
+  return (await res.json()) as McpOAuthClientInfo
+}
+
+export async function decideMcpOAuthAuthorization(input: {
+  client_id: string
+  redirect_uri: string
+  state: string
+  code_challenge: string
+  code_challenge_method: string
+  scope: string
+  approve: boolean
+}): Promise<{ redirect_url: string }> {
+  const res = await authedFetch(`${API_BASE}/api/mcp/oauth/authorize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not complete authorization')
+  return (await res.json()) as { redirect_url: string }
+}

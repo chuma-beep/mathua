@@ -19,6 +19,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/mastery"
 	"github.com/chuma-beep/mathua/internal/scheduler"
 	"github.com/chuma-beep/mathua/internal/storage"
+	"github.com/chuma-beep/mathua/internal/xp"
 )
 
 const (
@@ -208,6 +209,7 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "private, no-store")
 	w.Header().Set("Pragma", "no-cache")
 	if r.Method != http.MethodPost {
+		w.Header().Set("Allow", "POST")
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
@@ -219,14 +221,14 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 
 	rawToken := extractBearerToken(r.Header.Get("Authorization"))
 	if !strings.HasPrefix(rawToken, personalTokenPrefix) {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="mathua-mcp"`)
+		w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r))
 		writeError(w, "valid personal access token required", http.StatusUnauthorized)
 		return
 	}
 	now := time.Now().UTC()
 	tok, err := store.LookupPersonalTokenByHash(hashPersonalToken(rawToken), now)
 	if err != nil || tok == nil {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="mathua-mcp"`)
+		w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r))
 		writeError(w, "invalid, expired or revoked access token", http.StatusUnauthorized)
 		return
 	}
@@ -265,9 +267,9 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 				},
 				"serverInfo": map[string]any{
 					"name":    "mathua",
-					"version": "1.0.0",
+					"version": "2.0.0",
 				},
-				"instructions": "Read-only access to the authenticated learner's Mathua course maps, prerequisite graph, mastery progress and due reviews.",
+				"instructions": "Read-only access to the authenticated learner's Mathua course maps, study plans, prerequisite graph, practice hints, worked examples, mastery progress and due reviews.",
 			},
 		})
 	case "ping":
@@ -401,6 +403,38 @@ func mcpToolDefinitions() []map[string]any {
 			},
 			"annotations": readOnly,
 		},
+		{
+			"name":        "get_study_plan",
+			"description": "Read the learner's active destination study plan (target, pace, deadline delta) or a specific Course Mapper study plan when map_id is supplied.",
+			"inputSchema": map[string]any{
+				"type": "object",
+				"properties": map[string]any{
+					"map_id": map[string]any{
+						"type":        "string",
+						"description": "Optional Course Mapper map id to inspect that course's study plan instead of the general destination plan.",
+					},
+				},
+			},
+			"annotations": readOnly,
+		},
+		{
+			"name":        "get_concept_study_guide",
+			"description": "Retrieve practice hints (knowledge-point subgoals), worked examples and prerequisite readiness for a concept by concept_id or search query.",
+			"inputSchema": map[string]any{
+				"type": "object",
+				"properties": map[string]any{
+					"concept_id": map[string]any{
+						"type":        "string",
+						"description": "Exact canonical concept id if known.",
+					},
+					"query": map[string]any{
+						"type":        "string",
+						"description": "Keyword or concept title to search when concept_id is unknown.",
+					},
+				},
+			},
+			"annotations": readOnly,
+		},
 	}
 }
 
@@ -456,6 +490,23 @@ func (s *Server) executeMCPTool(studentID, name string, rawArgs json.RawMessage,
 			_ = json.Unmarshal(rawArgs, &args)
 		}
 		return s.mcpExplainConceptPrerequisites(studentID, strings.TrimSpace(args.ConceptID), strings.TrimSpace(args.Query), now), nil
+	case "get_study_plan":
+		var args struct {
+			MapID string `json:"map_id"`
+		}
+		if len(rawArgs) > 0 {
+			_ = json.Unmarshal(rawArgs, &args)
+		}
+		return s.mcpGetStudyPlan(studentID, strings.TrimSpace(args.MapID), now), nil
+	case "get_concept_study_guide":
+		var args struct {
+			ConceptID string `json:"concept_id"`
+			Query     string `json:"query"`
+		}
+		if len(rawArgs) > 0 {
+			_ = json.Unmarshal(rawArgs, &args)
+		}
+		return s.mcpGetConceptStudyGuide(studentID, strings.TrimSpace(args.ConceptID), strings.TrimSpace(args.Query), now), nil
 	default:
 		return nil, &mcpError{Code: -32602, Message: fmt.Sprintf("unknown tool %q", name)}
 	}
@@ -797,6 +848,162 @@ func (s *Server) mcpExplainConceptPrerequisites(studentID, conceptID, query stri
 	}
 	summary := fmt.Sprintf("%s (%s, status=%s): %d direct prerequisite(s), unlocks %d concept(s).",
 		target.Label, target.Domain, snapshotStatusString(snapshots[target.ID], now), len(prereqs), len(unlocks))
+	return mcpToolSuccess(summary, structured)
+}
+
+func findMCPConcept(dag *concepts.DAG, conceptID, query string) *concepts.Concept {
+	if dag == nil {
+		return nil
+	}
+	if conceptID != "" {
+		if c := dag.Concept(conceptID); c != nil {
+			return c
+		}
+	}
+	if query != "" {
+		q := strings.ToLower(query)
+		for _, c := range dag.Order() {
+			if strings.EqualFold(c.ID, q) || strings.EqualFold(c.Label, q) {
+				return c
+			}
+		}
+		for _, c := range dag.Order() {
+			if strings.Contains(strings.ToLower(c.Label), q) || strings.Contains(strings.ToLower(c.ID), q) {
+				return c
+			}
+		}
+	}
+	return nil
+}
+
+func (s *Server) mcpGetStudyPlan(studentID, mapID string, now time.Time) map[string]any {
+	if mapID != "" {
+		if !s.entitlementForStudent(studentID).Allows(entitlements.CapabilityCourseMapper) {
+			return mcpToolError("Course Mapper study plans require Mathua Plus.")
+		}
+		store := s.courseMapperStore()
+		if store == nil {
+			return mcpToolError("Course Mapper storage is unavailable.")
+		}
+		p, items, err := store.GetCoursePlan(studentID, mapID)
+		if err != nil {
+			return mcpToolError("Could not read the course study plan.")
+		}
+		if p == nil {
+			return mcpToolError("No study plan exists for that course map yet.")
+		}
+		m, topics, err := store.GetCourseMap(studentID, mapID)
+		if err != nil || m == nil {
+			return mcpToolError("Course map not found.")
+		}
+		plan := planFromRecords(p, items)
+		payload := s.courseMapperPlanWithProgress(studentID, m, topics, &plan, now, now.Format("2006-01-02"))
+		cm := mapFromRecords(m, topics)
+		title := cm.Meta.Title.Value
+		if title == "" {
+			title = m.ID
+		}
+		summary := fmt.Sprintf("Course study plan for %s (%d planned items, daily budget %d min).",
+			title, len(plan.Items), plan.DailyMinutes)
+		return mcpToolSuccess(summary, payload)
+	}
+
+	prefs, prefsOK := s.eng.GetPlanPrefs(studentID)
+	snap, snapOK := s.eng.GetPlan(studentID)
+	if !prefsOK && !snapOK {
+		return mcpToolSuccess("No active destination study plan is set yet.", map[string]any{"plan": nil})
+	}
+	dest := ""
+	deadline, rest := -1, 0
+	if prefsOK {
+		dest, deadline, rest = prefs.Destination, prefs.DeadlineDays, prefs.RestDays
+	}
+	if dest == "" && snapOK {
+		dest = snap.Destination
+	}
+	goal := xp.DefaultDailyGoal
+	if st, err := s.repo.GetStudent(studentID); err == nil && st != nil && st.DailyXPGoal > 0 {
+		goal = st.DailyXPGoal
+	}
+	resp, err := s.eng.DestinationEstimate(studentID, dest, goal, deadline, rest, 0)
+	if err != nil {
+		return mcpToolSuccess(fmt.Sprintf("Active study plan destination: %s.", dest), map[string]any{
+			"destination": dest,
+			"plan":        snap,
+			"prefs":       prefs,
+		})
+	}
+	summary := fmt.Sprintf("Study plan for %s: %.0f XP remaining (daily goal %d XP, delta %+d days).",
+		dest, resp.Estimate.XPRemaining, goal, resp.PlanDelta)
+	return mcpToolSuccess(summary, map[string]any{
+		"destination":  dest,
+		"daily_xp":     goal,
+		"plan":         snap,
+		"prefs":        prefs,
+		"delta_days":   resp.PlanDelta,
+		"fresh_start":  resp.FreshStart,
+		"xp_remaining": resp.Estimate.XPRemaining,
+	})
+}
+
+func (s *Server) mcpGetConceptStudyGuide(studentID, conceptID, query string, now time.Time) map[string]any {
+	if conceptID == "" && query == "" {
+		return mcpToolError("Provide either concept_id or query.")
+	}
+	dag := s.eng.GetDAG()
+	target := findMCPConcept(dag, conceptID, query)
+	if target == nil {
+		return mcpToolError("No matching concept found in Mathua's curriculum graph.")
+	}
+
+	snapshots, _ := s.eng.LearnerSnapshots(studentID)
+	type kpGuide struct {
+		Ordinal       int      `json:"ordinal"`
+		Title         string   `json:"title"`
+		PracticeHints []string `json:"practice_hints"`
+		WorkedExample string   `json:"worked_example,omitempty"`
+	}
+	guides := make([]kpGuide, 0, len(target.KnowledgePoints))
+	ll := s.eng.GetLessonLoader()
+	var lessonKPs []string
+	if ll != nil {
+		for idx, kp := range ll.KPs(target.ID) {
+			we, _ := ll.TeachingSlice(target.ID, kp)
+			we = truncateRunes(strings.TrimSpace(we), 1200)
+			lessonKPs = append(lessonKPs, kp.Label)
+			guides = append(guides, kpGuide{
+				Ordinal:       idx + 1,
+				Title:         kp.Label,
+				PracticeHints: append([]string(nil), kp.Subgoals...),
+				WorkedExample: we,
+			})
+		}
+	}
+	if len(guides) == 0 {
+		for _, kp := range target.KnowledgePoints {
+			guides = append(guides, kpGuide{
+				Ordinal:       kp.Ordinal,
+				Title:         kp.Title,
+				PracticeHints: append([]string(nil), kp.Subgoals...),
+			})
+		}
+	}
+
+	structured := map[string]any{
+		"concept_id":       target.ID,
+		"label":            target.Label,
+		"domain":           target.Domain,
+		"status":           snapshotStatusString(snapshots[target.ID], now),
+		"knowledge_points": guides,
+	}
+	if el, err := s.eng.EligibilityFor(studentID, target.ID); err == nil {
+		structured["eligible"] = el.Eligible
+		structured["readiness_state"] = el.State
+		structured["readiness_reason"] = el.Reason
+	}
+	summary := fmt.Sprintf("Study guide for %s (%s, status=%s): %d knowledge point(s) with practice hints.",
+		target.Label, target.Domain, snapshotStatusString(snapshots[target.ID], now), len(guides))
+	_ = lessonKPs
 	return mcpToolSuccess(summary, structured)
 }
 

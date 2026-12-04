@@ -2,9 +2,12 @@ package server
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 )
@@ -191,5 +194,147 @@ func TestMCPToolsRespectEntitlementsAndReturnLiveCourseGaps(t *testing.T) {
 	}
 	if !strings.Contains(gapsRec.Body.String(), "unmastered_topics") {
 		t.Fatalf("get_course_map_gaps missing structured gaps: %s", gapsRec.Body.String())
+	}
+}
+
+
+func TestMCPv2StudyGuideStudyPlanAndOAuthPKCE(t *testing.T) {
+	_, mux, _, jwtToken, _ := courseMapperServer(t)
+
+	// Discovery metadata endpoints (RFC 9728 + RFC 8414).
+	prmRec := httptest.NewRecorder()
+	mux.ServeHTTP(prmRec, httptest.NewRequest(http.MethodGet, "/.well-known/oauth-protected-resource", nil))
+	if prmRec.Code != http.StatusOK || !strings.Contains(prmRec.Body.String(), "/api/mcp") {
+		t.Fatalf("protected resource metadata = %d: %s", prmRec.Code, prmRec.Body.String())
+	}
+
+	asmRec := httptest.NewRecorder()
+	mux.ServeHTTP(asmRec, httptest.NewRequest(http.MethodGet, "/.well-known/oauth-authorization-server", nil))
+	if asmRec.Code != http.StatusOK || !strings.Contains(asmRec.Body.String(), "/api/mcp/oauth/token") || !strings.Contains(asmRec.Body.String(), `"S256"`) {
+		t.Fatalf("authorization server metadata = %d: %s", asmRec.Code, asmRec.Body.String())
+	}
+
+	// Unauthenticated POST /api/mcp advertises resource_metadata in WWW-Authenticate.
+	unauthRec := mcpCall(t, mux, "", map[string]any{"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+	if unauthRec.Code != http.StatusUnauthorized || !strings.Contains(unauthRec.Header().Get("WWW-Authenticate"), "resource_metadata=") {
+		t.Fatalf("expected 401 with resource_metadata header, got %d header=%q", unauthRec.Code, unauthRec.Header().Get("WWW-Authenticate"))
+	}
+
+	// Reject unsafe non-HTTPS non-localhost redirect URI during DCR.
+	badReg := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/register", strings.NewReader(`{"client_name":"Bad","redirect_uris":["http://evil.example/cb"]}`))
+	badRegRec := httptest.NewRecorder()
+	mux.ServeHTTP(badRegRec, badReg)
+	if badRegRec.Code != http.StatusBadRequest {
+		t.Fatalf("unsafe redirect_uri register = %d, want 400", badRegRec.Code)
+	}
+
+	// Register a valid remote MCP connector client.
+	redirectURI := "https://claude.ai/api/mcp/auth_callback"
+	regReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/register", strings.NewReader(`{"client_name":"Claude Web","redirect_uris":["`+redirectURI+`"]}`))
+	regRec := httptest.NewRecorder()
+	mux.ServeHTTP(regRec, regReq)
+	if regRec.Code != http.StatusCreated {
+		t.Fatalf("DCR status = %d: %s", regRec.Code, regRec.Body.String())
+	}
+	var regResp struct {
+		ClientID string `json:"client_id"`
+	}
+	_ = json.Unmarshal(regRec.Body.Bytes(), &regResp)
+	if !strings.HasPrefix(regResp.ClientID, mcpOAuthClientIDPrefix) {
+		t.Fatalf("unexpected client_id: %q", regResp.ClientID)
+	}
+
+	// Learner approves consent with PKCE S256 challenge.
+	verifier := "abcdefghijklmnopqrstuvwxyz0123456789-pkce-verifier"
+	sum := sha256.Sum256([]byte(verifier))
+	challenge := base64.RawURLEncoding.EncodeToString(sum[:])
+
+	authBody, _ := json.Marshal(map[string]any{
+		"client_id":             regResp.ClientID,
+		"redirect_uri":          redirectURI,
+		"state":                 "xyz-state",
+		"code_challenge":        challenge,
+		"code_challenge_method": "S256",
+		"scope":                 "read:study",
+		"approve":               true,
+	})
+	authReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/authorize", bytes.NewReader(authBody))
+	authReq.Header.Set("Authorization", "Bearer "+jwtToken)
+	authRec := httptest.NewRecorder()
+	mux.ServeHTTP(authRec, authReq)
+	if authRec.Code != http.StatusOK {
+		t.Fatalf("authorize status = %d: %s", authRec.Code, authRec.Body.String())
+	}
+	var authResp struct {
+		RedirectURL string `json:"redirect_url"`
+	}
+	_ = json.Unmarshal(authRec.Body.Bytes(), &authResp)
+	parsedRedir, err := url.Parse(authResp.RedirectURL)
+	if err != nil {
+		t.Fatalf("parse redirect_url: %v", err)
+	}
+	code := parsedRedir.Query().Get("code")
+	if code == "" || parsedRedir.Query().Get("state") != "xyz-state" {
+		t.Fatalf("unexpected redirect_url: %s", authResp.RedirectURL)
+	}
+
+	// Exchange code for scoped Bearer token via form-encoded OAuth token request.
+	form := url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {code},
+		"client_id":     {regResp.ClientID},
+		"redirect_uri":  {redirectURI},
+		"code_verifier": {verifier},
+	}
+	tokReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/token", strings.NewReader(form.Encode()))
+	tokReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	tokRec := httptest.NewRecorder()
+	mux.ServeHTTP(tokRec, tokReq)
+	if tokRec.Code != http.StatusOK {
+		t.Fatalf("token exchange = %d: %s", tokRec.Code, tokRec.Body.String())
+	}
+	var tokResp struct {
+		AccessToken string `json:"access_token"`
+		TokenType   string `json:"token_type"`
+		Scope       string `json:"scope"`
+	}
+	_ = json.Unmarshal(tokRec.Body.Bytes(), &tokResp)
+	if !strings.HasPrefix(tokResp.AccessToken, personalTokenPrefix) || tokResp.TokenType != "Bearer" || tokResp.Scope != "read:study" {
+		t.Fatalf("unexpected token response: %+v", tokResp)
+	}
+
+	// Replaying the same authorization code must fail.
+	replayReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/token", strings.NewReader(form.Encode()))
+	replayReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	replayRec := httptest.NewRecorder()
+	mux.ServeHTTP(replayRec, replayReq)
+	if replayRec.Code != http.StatusBadRequest {
+		t.Fatalf("code replay = %d, want 400", replayRec.Code)
+	}
+
+	// Call MCP v2 tools with the OAuth-issued token: tools/list, get_study_plan, get_concept_study_guide.
+	toolsRec := mcpCall(t, mux, tokResp.AccessToken, map[string]any{"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+	if toolsRec.Code != http.StatusOK || !strings.Contains(toolsRec.Body.String(), "get_study_plan") || !strings.Contains(toolsRec.Body.String(), "get_concept_study_guide") {
+		t.Fatalf("tools/list missing v2 tools: %s", toolsRec.Body.String())
+	}
+
+	planRec := mcpCall(t, mux, tokResp.AccessToken, map[string]any{
+		"jsonrpc": "2.0",
+		"id":      3,
+		"method":  "tools/call",
+		"params":  map[string]any{"name": "get_study_plan", "arguments": map[string]any{}},
+	})
+	if planRec.Code != http.StatusOK || strings.Contains(planRec.Body.String(), `"isError":true`) {
+		t.Fatalf("get_study_plan failed: %s", planRec.Body.String())
+	}
+
+	guideRec := mcpCall(t, mux, tokResp.AccessToken, map[string]any{
+		"jsonrpc": "2.0",
+		"id":      4,
+		"method":  "tools/call",
+		"params":  map[string]any{"name": "get_concept_study_guide", "arguments": map[string]any{"query": "vector spaces"}},
+	})
+	if guideRec.Code != http.StatusOK || !strings.Contains(guideRec.Body.String(), "closure under addition") {
+		t.Fatalf("get_concept_study_guide missing practice hints: %s", guideRec.Body.String())
 	}
 }

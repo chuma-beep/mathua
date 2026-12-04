@@ -126,7 +126,7 @@ export default function McpTokensSection() {
     <div className="border-t border-mathua-border pt-6 min-w-0">
       <span className="font-mono text-sm text-mathua-primary">Connect AI tools (MCP)</span>
       <p className="text-mathua-muted text-xs mt-1">
-        Create a read-only personal access token so Claude Desktop, Cursor or another MCP client can read your course maps, missing prerequisites and due reviews. Tokens never allow edits and can be revoked anytime.
+        Connect Claude, ChatGPT or Cursor to read your course maps, study plans, missing prerequisites, practice hints, worked examples and due reviews. Remote web connectors can use OAuth 2.1 discovery automatically, or you can create a personal access token below. Access is strictly read-only and revocable anytime.
       </p>
 
       <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]">

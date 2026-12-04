@@ -258,6 +258,8 @@ type Server struct {
 	// optional BYOK AI provider keys) under AES-256-GCM.
 	credVault    *credentials.Vault
 	byokBaseURLs map[string]string
+	mcpOAuthOnce sync.Once
+	mcpOAuth     *mcpOAuthState
 	// integrations is optional and dark by default. When it is nil, or the
 	// explicit flag is false, every /api/integrations route answers 404. The
 	// manager never returns a token to a handler; only connection metadata.
@@ -793,6 +795,10 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/tokens", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokens)))))
 	mux.HandleFunc("/api/tokens/", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokenByID)))))
 	mux.HandleFunc("/api/mcp", logRequest(cors(s.aiLimiter.middleware(s.handleMCP))))
+	mux.HandleFunc("/api/mcp/oauth/", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleMCPOAuthRoute)))))
+	mux.HandleFunc("/.well-known/oauth-protected-resource", logRequest(cors(s.handleMCPOAuthProtectedResource)))
+	mux.HandleFunc("/.well-known/oauth-protected-resource/api/mcp", logRequest(cors(s.handleMCPOAuthProtectedResource)))
+	mux.HandleFunc("/.well-known/oauth-authorization-server", logRequest(cors(s.handleMCPOAuthServerMetadata)))
 	mux.HandleFunc("/api/goal", logRequest(cors(s.authMiddleware(s.handleGoal))))
 	mux.HandleFunc("/api/goal/diagnostic", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticStart)))))
 	mux.HandleFunc("/api/goal/diagnostic/answer", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleGoalDiagnosticAnswer))))))
