@@ -67,6 +67,9 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/icons/icon-192.png', sizes: '192x192' }],
   },
+  verification: {
+    google: 'iAb53b3ugl58x98iHWvoo6zz3Ueo7CxO1zfyXmb8ewI',
+  },
 }
 
 export const viewport: Viewport = {
