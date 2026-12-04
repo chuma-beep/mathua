@@ -429,6 +429,25 @@ func (m *Manager) ListClassroomCoursework(ctx context.Context, binding credentia
 	return classroom.ListCoursework(ctx, token, courseID, pageToken)
 }
 
+// GetCourseSyllabus returns cleaned syllabus text for LMS providers that
+// implement CourseSyllabusAPI (such as Canvas), or an empty string when the
+// provider has no separate syllabus endpoint.
+func (m *Manager) GetCourseSyllabus(ctx context.Context, binding credentials.Binding, courseID string) (string, error) {
+	classroom, err := m.classroomFor(binding)
+	if err != nil {
+		return "", err
+	}
+	syllabusAPI, ok := classroom.(CourseSyllabusAPI)
+	if !ok {
+		return "", nil
+	}
+	token, err := m.AccessToken(ctx, binding)
+	if err != nil {
+		return "", err
+	}
+	return syllabusAPI.GetCourseSyllabus(ctx, token, courseID)
+}
+
 func (m *Manager) driveFor(binding credentials.Binding) (DriveAPI, error) {
 	if strings.TrimSpace(binding.Provider) == "" {
 		return nil, fmt.Errorf("%w: provider is required", ErrProviderNotFound)

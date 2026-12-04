@@ -259,3 +259,27 @@ func TestCanvasStripsMarkupAndKeepsOnlyHttpLinks(t *testing.T) {
 		t.Fatalf("bad date = %q", got)
 	}
 }
+
+
+func TestCanvasGetCourseSyllabusConvertsHTMLToMarkdown(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/v1/courses/42" || r.URL.RawQuery != "include[]=syllabus_body" {
+			t.Errorf("unexpected request: %s?%s", r.URL.Path, r.URL.RawQuery)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"id":42,"syllabus_body":"<script>alert(1)</script><h2>Week 1 &amp; 2</h2><ul><li>Limits &amp; Continuity</li><li>Derivatives</li></ul>"}`))
+	}))
+	defer srv.Close()
+
+	c := newCanvasCourses(srv.URL+"/api/v1", srv.Client())
+	got, err := c.GetCourseSyllabus(context.Background(), "tok", "42")
+	if err != nil {
+		t.Fatalf("GetCourseSyllabus: %v", err)
+	}
+	if strings.Contains(got, "alert") || strings.Contains(got, "<") {
+		t.Fatalf("raw script or html survived: %q", got)
+	}
+	if !strings.Contains(got, "## Week 1 & 2") || !strings.Contains(got, "- Limits & Continuity") || !strings.Contains(got, "- Derivatives") {
+		t.Fatalf("unexpected syllabus markdown: %q", got)
+	}
+}

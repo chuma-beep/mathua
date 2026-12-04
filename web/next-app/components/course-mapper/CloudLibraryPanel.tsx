@@ -6,13 +6,16 @@ import {
   extractDocument,
   getErrorMessage,
   importCourseMap,
+  importCourseMapFromLMS,
   importIntegrationFile,
   listDocuments,
+  listIntegrationCourses,
   listIntegrationFiles,
   listIntegrations,
   startIntegration,
   type GooglePickerConfig,
   type IntegrationConnection,
+  type IntegrationCourse,
   type IntegrationDocument,
   type IntegrationFile,
   type IntegrationProvider,
@@ -81,6 +84,10 @@ export default function CloudLibraryPanel({
   const [browseNext, setBrowseNext] = useState('')
   const [browseLoading, setBrowseLoading] = useState(false)
   const [browseLoadedFor, setBrowseLoadedFor] = useState('')
+  const [browseCourses, setBrowseCourses] = useState<IntegrationCourse[]>([])
+  const [browseCoursesNext, setBrowseCoursesNext] = useState('')
+  const [browseCoursesLoading, setBrowseCoursesLoading] = useState(false)
+  const [coursesLoadedFor, setCoursesLoadedFor] = useState('')
 
   // Library state
   const [loadingLibrary, setLoadingLibrary] = useState(documentsEnabled)
@@ -95,6 +102,14 @@ export default function CloudLibraryPanel({
   const fileProviders = useMemo(
     () => providers.filter((provider) => provider.kind !== 'courses'),
     [providers],
+  )
+  const courseProviders = useMemo(
+    () => providers.filter((provider) => provider.kind === 'courses'),
+    [providers],
+  )
+  const allCloudProviders = useMemo(
+    () => [...fileProviders, ...courseProviders],
+    [fileProviders, courseProviders],
   )
 
   const accountForProvider = useCallback(
@@ -130,6 +145,28 @@ export default function CloudLibraryPanel({
     [onError],
   )
 
+  const loadProviderCourses = useCallback(
+    async (providerName: string, account: string, pageToken: string, append: boolean) => {
+      if (!account) return
+      setBrowseCoursesLoading(true)
+      onError('')
+      try {
+        const res = await listIntegrationCourses(providerName, {
+          account,
+          pageToken: pageToken || undefined,
+        })
+        setBrowseCourses((current) => (append ? [...current, ...res.courses] : res.courses))
+        setBrowseCoursesNext(res.next_page_token || '')
+        setCoursesLoadedFor(`${providerName}:${account}`)
+      } catch (err) {
+        onError(getErrorMessage(err))
+      } finally {
+        setBrowseCoursesLoading(false)
+      }
+    },
+    [onError],
+  )
+
   useEffect(() => {
     if (!integrationsEnabled) {
       setLoadingCloud(false)
@@ -144,7 +181,7 @@ export default function CloudLibraryPanel({
         setProviders(data.providers)
         setConnections(data.connections)
         const firstConnected = data.providers.find(
-          (p) => p.kind !== 'courses' && data.connections.some((c) => c.provider === p.name),
+          (p) => data.connections.some((c) => c.provider === p.name),
         )
         if (firstConnected) {
           setActiveProvider(firstConnected.name)
@@ -187,15 +224,21 @@ export default function CloudLibraryPanel({
     }
   }, [documentsEnabled, onError])
 
-  // Auto-load files when a connected file provider is selected for the first time.
+  // Auto-load files or classes when a connected provider is selected for the first time.
   useEffect(() => {
     if (subView !== 'cloud' || !activeProvider || paused) return
     const account = accountForProvider(activeProvider)
     if (!account) return
+    const spec = providers.find((p) => p.name === activeProvider)
     const key = `${activeProvider}:${account}`
+    if (spec?.kind === 'courses') {
+      if (coursesLoadedFor === key) return
+      void loadProviderCourses(activeProvider, account, '', false)
+      return
+    }
     if (browseLoadedFor === key) return
     void loadProviderFiles(activeProvider, account, '', '', false)
-  }, [subView, activeProvider, paused, accountForProvider, browseLoadedFor, loadProviderFiles])
+  }, [subView, activeProvider, paused, providers, accountForProvider, browseLoadedFor, coursesLoadedFor, loadProviderFiles, loadProviderCourses])
 
   useEffect(() => {
     setLibraryPage(1)
@@ -301,6 +344,32 @@ export default function CloudLibraryPanel({
     }
   }
 
+  const importLMSCourse = async (providerName: string, course: IntegrationCourse) => {
+    const account = accountForProvider(providerName)
+    if (!account) {
+      onError('Connect an account before importing classes.')
+      return
+    }
+    setActionKey(`course:${providerName}:${course.id}`)
+    setActionStatus(`Importing syllabus and coursework from ${course.name}...`)
+    onError('')
+    try {
+      const result = await importCourseMapFromLMS({
+        provider: providerName,
+        account,
+        courseID: course.id,
+        courseName: course.name,
+        courseSection: course.section,
+      })
+      await onImportedMap({ mapId: result.mapId, created: result.created, filename: result.filename })
+    } catch (err) {
+      onError(getErrorMessage(err))
+    } finally {
+      setActionKey('')
+      setActionStatus('')
+    }
+  }
+
   const mapLibraryDoc = async (doc: IntegrationDocument) => {
     setActionKey(`lib:${doc.id}`)
     onError('')
@@ -369,9 +438,9 @@ export default function CloudLibraryPanel({
           <p className="text-xs text-mathua-muted">
             External connections are paused right now. Already-imported files remain available in your Document library.
           </p>
-        ) : fileProviders.length === 0 ? (
+        ) : allCloudProviders.length === 0 ? (
           <div className="space-y-2 text-xs text-mathua-muted">
-            <p>No cloud file provider is configured on this server yet.</p>
+            <p>No cloud provider is configured on this server yet.</p>
             <Link href="/settings/integrations" className="inline-block font-mono text-[11px] text-mathua-blue hover:underline">
               Open Connected apps
             </Link>
@@ -379,9 +448,10 @@ export default function CloudLibraryPanel({
         ) : (
           <div className="space-y-3 min-w-0">
             <ul className="space-y-2">
-              {fileProviders.map((provider) => {
+              {allCloudProviders.map((provider) => {
                 const providerConns = connections.filter((c) => c.provider === provider.name)
                 const isSelected = activeProvider === provider.name
+                const isCourseProvider = provider.kind === 'courses'
                 return (
                   <li key={provider.name} className="border border-mathua-border bg-mathua-surface p-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -415,14 +485,24 @@ export default function CloudLibraryPanel({
                                 setActiveProvider('')
                               } else {
                                 setActiveProvider(provider.name)
-                                setBrowseLoadedFor('')
+                                if (isCourseProvider) {
+                                  setCoursesLoadedFor('')
+                                } else {
+                                  setBrowseLoadedFor('')
+                                }
                               }
                             }}
                             className={`min-h-[34px] border px-2.5 font-mono text-[11px] ${
                               isSelected ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-primary hover:border-mathua-blue'
                             }`}
                           >
-                            {isSelected ? 'Hide files' : 'Browse files'}
+                            {isCourseProvider
+                              ? isSelected
+                                ? 'Hide classes'
+                                : 'Browse classes'
+                              : isSelected
+                                ? 'Hide files'
+                                : 'Browse files'}
                           </button>
                         ) : null}
                         <button
@@ -440,7 +520,77 @@ export default function CloudLibraryPanel({
                       </div>
                     </div>
 
-                    {isSelected && providerConns.length > 0 ? (
+                    {isSelected && providerConns.length > 0 && isCourseProvider ? (
+                      <div className="mt-2.5 space-y-2 border-t border-mathua-border pt-2.5">
+                        {providerConns.length > 1 ? (
+                          <label className="block">
+                            <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Account</span>
+                            <select
+                              value={accountForProvider(provider.name)}
+                              onChange={(event) => {
+                                const nextAccount = event.target.value
+                                setSelectedAccounts((current) => ({ ...current, [provider.name]: nextAccount }))
+                                setCoursesLoadedFor('')
+                                void loadProviderCourses(provider.name, nextAccount, '', false)
+                              }}
+                              className="mt-1 min-h-[36px] w-full border border-mathua-border bg-mathua-bg px-2 font-mono text-xs text-mathua-primary"
+                            >
+                              {providerConns.map((conn) => (
+                                <option key={conn.external_account_id} value={conn.external_account_id}>
+                                  {conn.external_account_id}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                        ) : null}
+
+                        {browseCoursesLoading && browseCourses.length === 0 ? (
+                          <p className="py-2 font-mono text-[11px] text-mathua-muted">Reading your classes...</p>
+                        ) : browseCourses.length === 0 ? (
+                          <p className="py-2 text-xs text-mathua-muted">
+                            No active classes are visible in this account.
+                          </p>
+                        ) : (
+                          <ul className="max-h-56 divide-y divide-mathua-border overflow-y-auto border border-mathua-border bg-mathua-bg">
+                            {browseCourses.map((course) => (
+                              <li key={course.id} className="flex items-center justify-between gap-2 px-2.5 py-2">
+                                <div className="min-w-0">
+                                  <p className="truncate text-xs text-mathua-primary">{course.name}</p>
+                                  {course.section || course.room ? (
+                                    <p className="font-mono text-[10px] text-mathua-muted">
+                                      {[course.section, course.room].filter(Boolean).join(' · ')}
+                                    </p>
+                                  ) : null}
+                                </div>
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => void importLMSCourse(provider.name, course)}
+                                  className="min-h-[32px] shrink-0 border border-mathua-blue px-2.5 font-mono text-[10px] text-mathua-blue disabled:opacity-50"
+                                >
+                                  {actionKey === `course:${provider.name}:${course.id}` ? 'Importing...' : 'Import and map'}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {browseCoursesNext ? (
+                          <button
+                            type="button"
+                            disabled={browseCoursesLoading || isBusy}
+                            onClick={() =>
+                              void loadProviderCourses(provider.name, accountForProvider(provider.name), browseCoursesNext, true)
+                            }
+                            className="min-h-[34px] border border-mathua-border px-3 font-mono text-[11px] text-mathua-muted hover:text-mathua-primary disabled:opacity-50"
+                          >
+                            {browseCoursesLoading ? 'Loading...' : 'Load more classes'}
+                          </button>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    {isSelected && providerConns.length > 0 && !isCourseProvider ? (
                       <div className="mt-2.5 space-y-2 border-t border-mathua-border pt-2.5">
                         {providerConns.length > 1 ? (
                           <label className="block">

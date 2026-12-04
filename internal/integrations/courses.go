@@ -67,3 +67,9 @@ type CourseAPI interface {
 	ListCourses(ctx context.Context, accessToken, pageToken string) (CoursePage, error)
 	ListCoursework(ctx context.Context, accessToken, courseID, pageToken string) (CourseworkPage, error)
 }
+
+// CourseSyllabusAPI is an optional extension for LMS providers (such as Canvas)
+// that expose a course syllabus body alongside published coursework.
+type CourseSyllabusAPI interface {
+	GetCourseSyllabus(ctx context.Context, accessToken, courseID string) (string, error)
+}

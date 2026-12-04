@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"net/http"
 	"net/url"
@@ -273,6 +274,110 @@ func (c *canvasCourses) ListCoursework(ctx context.Context, accessToken, courseI
 		})
 	}
 	return out, nil
+}
+
+const maxCanvasSyllabusRunes = 64 << 10
+
+// GetCourseSyllabus reads a single Canvas course with include[]=syllabus_body
+// and converts the institution HTML syllabus into clean Markdown lines.
+func (c *canvasCourses) GetCourseSyllabus(ctx context.Context, accessToken, courseID string) (string, error) {
+	if !validCanvasID(courseID) {
+		return "", fmt.Errorf("%w: course id", ErrCourseQuery)
+	}
+	target := c.base + "/courses/" + url.PathEscape(courseID) + "?include[]=syllabus_body"
+	body, _, err := c.get(ctx, accessToken, target)
+	if err != nil {
+		return "", err
+	}
+	var raw struct {
+		SyllabusBody string `json:"syllabus_body"`
+	}
+	if err := json.Unmarshal(body, &raw); err != nil {
+		return "", fmt.Errorf("%w: canvas syllabus decode: %v", ErrCourseQuery, err)
+	}
+	return truncateChars(htmlSyllabusToMarkdown(raw.SyllabusBody), maxCanvasSyllabusRunes), nil
+}
+
+// htmlSyllabusToMarkdown turns Canvas syllabus HTML into structured lines
+// suitable for Course Mapper without passing raw HTML onward.
+func htmlSyllabusToMarkdown(raw string) string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return ""
+	}
+	var out strings.Builder
+	inTag := false
+	var tagBuf strings.Builder
+	skipDepth := 0
+	for _, r := range raw {
+		if r == '<' {
+			inTag = true
+			tagBuf.Reset()
+			continue
+		}
+		if r == '>' && inTag {
+			inTag = false
+			tag := strings.ToLower(strings.TrimSpace(tagBuf.String()))
+			name := tag
+			if sp := strings.IndexAny(name, " \t\r\n/"); sp > 0 {
+				name = name[:sp]
+			}
+			isClose := strings.HasPrefix(tag, "/")
+			if isClose {
+				closeName := strings.TrimPrefix(tag, "/")
+				if sp := strings.IndexAny(closeName, " \t\r\n/"); sp > 0 {
+					closeName = closeName[:sp]
+				}
+				if (closeName == "script" || closeName == "style") && skipDepth > 0 {
+					skipDepth--
+					continue
+				}
+				switch closeName {
+				case "h1", "h2", "h3", "h4", "h5", "h6", "p", "div", "li", "tr", "section", "article":
+					out.WriteByte('\n')
+				case "td", "th":
+					out.WriteString(" | ")
+				}
+				continue
+			}
+			if name == "script" || name == "style" {
+				skipDepth++
+				continue
+			}
+			if skipDepth > 0 {
+				continue
+			}
+			switch name {
+			case "br":
+				out.WriteByte('\n')
+			case "h1", "h2", "h3", "h4":
+				out.WriteString("\n## ")
+			case "li":
+				out.WriteString("\n- ")
+			}
+			continue
+		}
+		if inTag {
+			tagBuf.WriteRune(r)
+			continue
+		}
+		if skipDepth > 0 {
+			continue
+		}
+		out.WriteRune(r)
+	}
+	decoded := html.UnescapeString(out.String())
+	lines := strings.Split(decoded, "\n")
+	cleaned := make([]string, 0, len(lines))
+	for _, line := range lines {
+		line = strings.Join(strings.Fields(line), " ")
+		line = strings.Trim(line, "| ")
+		if line == "" || line == "##" || line == "-" {
+			continue
+		}
+		cleaned = append(cleaned, line)
+	}
+	return strings.Join(cleaned, "\n")
 }
 
 // get performs one authenticated read and returns the body plus the next page

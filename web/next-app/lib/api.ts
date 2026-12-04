@@ -5050,3 +5050,33 @@ export async function deleteByokKey(provider: string): Promise<void> {
   })
   if (!res.ok && res.status !== 204) await throwWithResponse(res, 'Could not remove API key')
 }
+
+export async function importCourseMapFromLMS(input: {
+  provider: string
+  account?: string
+  courseID: string
+  courseName?: string
+  courseSection?: string
+}): Promise<{ mapId: string; created: boolean; filename: string }> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/import-course`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      provider: input.provider,
+      account: input.account || '',
+      course_id: input.courseID,
+      course_name: input.courseName || '',
+      course_section: input.courseSection || '',
+    }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not import class syllabus')
+  const data = (await res.json()) as {
+    map?: { id?: string }
+    document?: { filename?: string }
+  }
+  return {
+    mapId: data.map?.id ?? '',
+    created: true,
+    filename: data.document?.filename || input.courseName || 'Imported class',
+  }
+}
