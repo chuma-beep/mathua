@@ -62,6 +62,16 @@ func (b *courseMapperAIBudget) take(studentID string, now time.Time) bool {
 	return true
 }
 
+// courseMapperAIPipelineDisabled reports whether the operator explicitly
+// switched the hybrid pipeline off.
+func courseMapperAIPipelineDisabled() bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("MATHUA_COURSE_MAPPER_AI_PIPELINE"))) {
+	case "0", "false", "off", "no":
+		return true
+	}
+	return false
+}
+
 // courseMapperAIPipelineOn reports whether the hybrid pipeline may run. The
 // empty value follows the AI chain, so an installation with a configured
 // provider gets the pipeline and one without it does not.
@@ -69,11 +79,7 @@ func (s *Server) courseMapperAIPipelineOn() bool {
 	if s.aiChain == nil || !s.aiChain.Enabled() {
 		return false
 	}
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("MATHUA_COURSE_MAPPER_AI_PIPELINE"))) {
-	case "0", "false", "off", "no":
-		return false
-	}
-	return true
+	return !courseMapperAIPipelineDisabled()
 }
 
 // mapCourseDocument returns the topics for a document and the diagnostics that
@@ -85,17 +91,22 @@ func (s *Server) mapCourseDocument(ctx context.Context, studentID string, doc *c
 		topics := mapper.MapDocument(doc)
 		return topics, append([]string{}, doc.Diagnostics...)
 	}
-	if !s.courseMapperAIPipelineOn() {
+	if courseMapperAIPipelineDisabled() {
 		topics := mapper.MapDocument(doc)
 		return topics, append([]string{}, doc.Diagnostics...)
 	}
-	if !s.courseMapperAIBudget.take(studentID, time.Now()) {
+	chain, isBYOK := s.aiChainForStudent(ctx, studentID)
+	if chain == nil || !chain.Enabled() {
+		topics := mapper.MapDocument(doc)
+		return topics, append([]string{}, doc.Diagnostics...)
+	}
+	if !isBYOK && !s.courseMapperAIBudget.take(studentID, time.Now()) {
 		topics := mapper.MapDocument(doc)
 		return topics, append(append([]string{}, doc.Diagnostics...), "ai_extract=fallback:daily_cap")
 	}
 	aiCtx, cancel := context.WithTimeout(ctx, coursemapper.AIPipelineTimeout)
 	defer cancel()
-	result, err := coursemapper.AIMapDocument(aiCtx, s.aiChain, s.eng.GetDAG(), doc)
+	result, err := coursemapper.AIMapDocument(aiCtx, chain, s.eng.GetDAG(), doc)
 	if err != nil {
 		topics := mapper.MapDocument(doc)
 		return topics, append(append([]string{}, doc.Diagnostics...), "ai_extract=fallback:"+courseMapperFallbackReason(err))

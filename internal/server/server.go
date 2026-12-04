@@ -30,6 +30,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/billing/paddle"
 	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/coursemapper"
+	"github.com/chuma-beep/mathua/internal/credentials"
 	"github.com/chuma-beep/mathua/internal/diagnostic"
 	"github.com/chuma-beep/mathua/internal/documents"
 	"github.com/chuma-beep/mathua/internal/engine"
@@ -253,6 +254,10 @@ type Server struct {
 	// courseMapperAIBudget caps how many course maps per day ask the model for
 	// help. Past the cap the deterministic mapper answers.
 	courseMapperAIBudget courseMapperAIBudget
+	// credVault encrypts per-learner external credentials (OAuth tokens and
+	// optional BYOK AI provider keys) under AES-256-GCM.
+	credVault    *credentials.Vault
+	byokBaseURLs map[string]string
 	// integrations is optional and dark by default. When it is nil, or the
 	// explicit flag is false, every /api/integrations route answers 404. The
 	// manager never returns a token to a handler; only connection metadata.
@@ -318,6 +323,14 @@ func WithIntegrations(manager *integrations.Manager, enabled bool) Option {
 	return func(s *Server) {
 		s.integrations = manager
 		s.integrationsEnabled = enabled && manager != nil
+	}
+}
+
+// WithCredentialVault attaches the envelope-encrypted credential vault so
+// learners can store BYOK AI provider keys without adding plaintext columns.
+func WithCredentialVault(vault *credentials.Vault) Option {
+	return func(s *Server) {
+		s.credVault = vault
 	}
 }
 
@@ -732,6 +745,8 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/documents/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentRoute))))))
 	mux.HandleFunc("/api/integrations", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleIntegrationsList)))))
 	mux.HandleFunc("/api/integrations/", logRequest(cors(s.optionalAuthMiddleware(s.aiLimiter.middleware(s.handleIntegrationsRoute)))))
+	mux.HandleFunc("/api/byok", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBYOKList)))))
+	mux.HandleFunc("/api/byok/", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBYOKProvider)))))
 
 	mux.HandleFunc("/api/progress/", logRequest(cors(s.optionalAuthMiddleware(s.handleProgress))))
 	mux.HandleFunc("/api/scores/", logRequest(cors(s.optionalAuthMiddleware(s.handleScores))))
@@ -1036,6 +1051,7 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	cfg["ai_enabled"] = s.aiChain != nil && s.aiChain.Enabled()
 	cfg["friends_enabled"] = s.friendsEnabled
 	cfg["integrations_enabled"] = s.integrationsEnabled && s.integrations != nil
+	cfg["byok_enabled"] = s.credVault != nil
 	cfg["documents_enabled"] = s.documents != nil
 	cfg["extractions_enabled"] = s.extractions != nil
 	cfg["agent_enabled"] = s.agentEnabled()

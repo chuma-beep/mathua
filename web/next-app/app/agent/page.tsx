@@ -6,7 +6,7 @@ import AppShell from '../../components/app-shell'
 import SectionHeader from '../../components/SectionHeader'
 import Footer from '../../components/Footer'
 import Loading from '../../components/Loading'
-import { askAgent, getConfig, type AgentAnswer, type AgentCitation } from '../../lib/api'
+import { askAgent, getConfig, listByokKeys, type AgentAnswer, type AgentCitation } from '../../lib/api'
 import { isLoggedIn } from '../../lib/auth'
 
 const maxQuestion = 2000
@@ -45,7 +45,22 @@ export default function AgentPage() {
       return
     }
     getConfig()
-      .then(cfg => setEnabled(cfg?.agent_enabled === true))
+      .then(async cfg => {
+        if (cfg?.agent_enabled === true) {
+          setEnabled(true)
+          return
+        }
+        if (cfg?.byok_enabled && cfg?.documents_enabled && cfg?.extractions_enabled) {
+          try {
+            const byok = await listByokKeys()
+            setEnabled(byok.keys.length > 0)
+            return
+          } catch {
+            // Fall through to disabled.
+          }
+        }
+        setEnabled(false)
+      })
       .catch(() => setEnabled(false))
       .finally(() => setLoading(false))
   }, [])

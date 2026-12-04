@@ -396,9 +396,11 @@ func integrationOption(repo storage.Repository) (server.Option, bool, error) {
 	}
 	integrationsOption := server.WithIntegrations(manager, true)
 	killSwitchOption := server.WithIntegrationKillSwitch(killSwitch)
+	vaultOption := server.WithCredentialVault(vault)
 	return func(s *server.Server) {
 		integrationsOption(s)
 		killSwitchOption(s)
+		vaultOption(s)
 		server.WithAudit(recorder)(s)
 	}, true, nil
 }

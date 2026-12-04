@@ -340,6 +340,9 @@ func (m *Manager) List(ctx context.Context, studentID string) ([]Connection, err
 	}
 	out := make([]Connection, 0, len(connections))
 	for _, connection := range connections {
+		if strings.HasPrefix(connection.Provider, "byok:") {
+			continue
+		}
 		out = append(out, Connection{
 			Provider:          connection.Provider,
 			ExternalAccountID: connection.ExternalAccountID,

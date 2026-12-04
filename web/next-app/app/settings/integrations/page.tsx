@@ -6,6 +6,7 @@ import AppShell from '../../../components/app-shell'
 import SectionHeader from '../../../components/SectionHeader'
 import Footer from '../../../components/Footer'
 import Loading from '../../../components/Loading'
+import ByokKeysSection from '../../../components/settings/ByokKeysSection'
 import { getConfig, listIntegrations, listIntegrationFiles, listIntegrationCourses, listIntegrationCoursework, startIntegration, disconnectIntegration, importIntegrationFile, importIntegrationFiles, extractDocument, type IntegrationConnection, type IntegrationFile, type IntegrationProvider, type IntegrationCourse, type IntegrationCoursework, type DocumentExtraction } from '../../../lib/api'
 import { isLoggedIn } from '../../../lib/auth'
 
@@ -79,6 +80,7 @@ function fileKind(mime: string): string {
 
 export default function IntegrationsPage() {
   const [enabled, setEnabled] = useState<boolean | null>(null)
+  const [byokEnabled, setByokEnabled] = useState(false)
   const [providers, setProviders] = useState<IntegrationProvider[]>([])
   const [connections, setConnections] = useState<IntegrationConnection[]>([])
   const [paused, setPaused] = useState(false)
@@ -125,6 +127,7 @@ export default function IntegrationsPage() {
     else if (failure) setError('The connection did not finish. Nothing was added.')
     getConfig()
       .then(cfg => {
+        setByokEnabled(cfg?.byok_enabled === true)
         if (!cfg?.integrations_enabled) {
           setEnabled(false)
           setLoading(false)
@@ -620,6 +623,12 @@ export default function IntegrationsPage() {
                 </p>
               </div>
             )}
+
+            {byokEnabled ? (
+              <div className="mt-6">
+                <ByokKeysSection />
+              </div>
+            ) : null}
 
             <div role="status" aria-live="polite" className="min-h-[24px] mt-3">
               {notice ? <p className="font-mono text-[11px] text-mathua-green break-words">{notice}</p> : null}

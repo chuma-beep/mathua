@@ -64,7 +64,8 @@ func (s *Server) handleCourseMapperSuggest(w http.ResponseWriter, r *http.Reques
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	if s.aiChain == nil || !s.aiChain.Enabled() {
+	chain, isBYOK := s.aiChainForStudent(r.Context(), studentID)
+	if chain == nil || !chain.Enabled() {
 		writeJSON(w, courseSuggestResponse{Suggestions: []courseSuggestSuggestion{}, Reason: courseSuggestReasonDisabled})
 		return
 	}
@@ -116,11 +117,11 @@ func (s *Server) handleCourseMapperSuggest(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	if !s.reserveAIUsage(w, r) {
+	if !isBYOK && !s.reserveAIUsage(w, r) {
 		return
 	}
 
-	res, err := s.aiChain.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err := chain.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
 		Messages:  courseSuggestMessages(cmap, *topic, candidates),
 		MaxTokens: s.aiGoalMaxTokens,
 		JSON:      true,

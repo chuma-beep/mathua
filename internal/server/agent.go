@@ -10,6 +10,7 @@ import (
 	"strconv"
 
 	"github.com/chuma-beep/mathua/internal/agent"
+	"github.com/chuma-beep/mathua/internal/ai"
 	"github.com/chuma-beep/mathua/internal/audit"
 )
 
@@ -47,7 +48,7 @@ type agentAnswerResponse struct {
 // rebuilt rather than cached because it is two immutable structs and a map, and
 // a cached one would keep a stale service pointer after a document service is
 // replaced in a test.
-func (s *Server) agentRunner() (*agent.Runner, error) {
+func (s *Server) agentRunner(chain *ai.Chain) (*agent.Runner, error) {
 	if s.documents == nil || s.extractions == nil {
 		return nil, errors.New("agent: document services are not configured")
 	}
@@ -71,7 +72,7 @@ func (s *Server) agentRunner() (*agent.Runner, error) {
 	if err != nil {
 		return nil, err
 	}
-	return agent.NewRunner(registry, s.aiChain)
+	return agent.NewRunner(registry, chain)
 }
 
 // agentEnabled reports whether the ask surface can answer. It needs the AI chain
@@ -87,7 +88,7 @@ func (s *Server) agentEnabled() bool {
 func (s *Server) handleAgentAsk(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "private, no-store")
 	w.Header().Set("Pragma", "no-cache")
-	if !s.agentEnabled() {
+	if s.documents == nil || s.extractions == nil {
 		writeError(w, "the document assistant is not enabled", http.StatusServiceUnavailable)
 		return
 	}
@@ -106,6 +107,11 @@ func (s *Server) handleAgentAsk(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "authentication required", http.StatusUnauthorized)
 		return
 	}
+	chain, isBYOK := s.aiChainForStudent(r.Context(), studentID)
+	if chain == nil || !chain.Enabled() {
+		writeError(w, "the document assistant is not enabled", http.StatusServiceUnavailable)
+		return
+	}
 	var req agentRequest
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxAgentBody))
 	dec.DisallowUnknownFields()
@@ -114,13 +120,13 @@ func (s *Server) handleAgentAsk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	runner, err := s.agentRunner()
+	runner, err := s.agentRunner(chain)
 	if err != nil {
 		log.Printf("agent: build runner: %v", err)
 		writeError(w, "the document assistant is unavailable", http.StatusServiceUnavailable)
 		return
 	}
-	if !s.reserveAIUsage(w, r) {
+	if !isBYOK && !s.reserveAIUsage(w, r) {
 		return
 	}
 	answer, err := runner.Ask(r.Context(), studentID, req.Question)

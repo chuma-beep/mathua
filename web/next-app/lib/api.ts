@@ -618,6 +618,11 @@ export interface ConfigRes {
 	 */
 	integrations_enabled?: boolean
 	/**
+	 * Whether encrypted BYOK AI provider keys can be stored in the learner's
+	 * credential vault.
+	 */
+	byok_enabled?: boolean
+	/**
 	 * Whether the read-only document assistant is exposed. True only when a
 	 * model chain and the document library are both configured; the page hides
 	 * its form otherwise rather than offering a control that cannot work.
@@ -4995,4 +5000,53 @@ export async function getAdminContributorAudit(id: string): Promise<AdminContrib
   if (!res.ok) await throwWithResponse(res, 'Could not load contributor audit')
   const data = (await res.json()) as { audit?: AdminContributorAudit[] }
   return data.audit ?? []
+}
+
+export interface ByokProviderSpec {
+  name: string
+  label: string
+  default_model: string
+  placeholder: string
+}
+
+export interface ByokKeyMetadata {
+  provider: string
+  label: string
+  key_hint: string
+  model: string
+  updated_at?: string
+}
+
+export interface ByokListResponse {
+  enabled: boolean
+  providers: ByokProviderSpec[]
+  keys: ByokKeyMetadata[]
+}
+
+export async function listByokKeys(): Promise<ByokListResponse> {
+  const res = await authedFetch(`${API_BASE}/api/byok`)
+  if (!res.ok) await throwWithResponse(res, 'Could not load saved API keys')
+  const data = (await res.json()) as Partial<ByokListResponse>
+  return {
+    enabled: Boolean(data.enabled),
+    providers: Array.isArray(data.providers) ? data.providers : [],
+    keys: Array.isArray(data.keys) ? data.keys : [],
+  }
+}
+
+export async function saveByokKey(provider: string, apiKey: string, model?: string): Promise<ByokKeyMetadata> {
+  const res = await authedFetch(`${API_BASE}/api/byok/${encodeURIComponent(provider)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ api_key: apiKey, model: model?.trim() || '' }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not save API key')
+  return (await res.json()) as ByokKeyMetadata
+}
+
+export async function deleteByokKey(provider: string): Promise<void> {
+  const res = await authedFetch(`${API_BASE}/api/byok/${encodeURIComponent(provider)}`, {
+    method: 'DELETE',
+  })
+  if (!res.ok && res.status !== 204) await throwWithResponse(res, 'Could not remove API key')
 }
