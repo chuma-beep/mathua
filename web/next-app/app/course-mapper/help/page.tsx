@@ -81,9 +81,14 @@ export default function CourseMapperHelpPage() {
                 <li>It does not mark a low-confidence suggestion or an AI suggestion as confirmed without you.</li>
                 <li>It does not count a suggested topic as covered.</li>
               </ul>
-              <Link href="/course-mapper" className="mt-4 inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
-                Back to your course
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href="/course-mapper" className="inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
+                  Back to your course
+                </Link>
+                <Link href="/docs/connections" className="inline-flex min-h-[44px] items-center border border-mathua-border px-4 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue">
+                  Connections guide
+                </Link>
+              </div>
             </div>
           </div>
         </section>

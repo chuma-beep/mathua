@@ -243,7 +243,10 @@ export default function McpTokensSection() {
       ) : null}
 
       <p className="mt-2 font-mono text-[10px] text-mathua-muted break-all">
-        Endpoint: {endpointUrl}
+        Endpoint: {endpointUrl} ·{' '}
+        <a href="/docs/connections" className="text-mathua-blue hover:underline">
+          Connection guide
+        </a>
       </p>
     </div>
   )

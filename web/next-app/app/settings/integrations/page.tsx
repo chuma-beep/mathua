@@ -310,6 +310,7 @@ export default function IntegrationsPage() {
         <section className="pt-8 min-w-0 overflow-hidden">
           <span className="flex justify-between items-center mb-4">
             <Link href="/settings" className="text-mathua-secondary text-sm hover:text-mathua-primary">← Settings</Link>
+            <Link href="/docs/connections" className="font-mono text-xs text-mathua-blue hover:underline">Connection guide</Link>
           </span>
 
           <div className="max-w-lg mx-auto mt-8 sm:mt-12 w-full max-w-full min-w-0 px-2 sm:px-0">
