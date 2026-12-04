@@ -261,7 +261,7 @@ func w5VectorPotential(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		ay := w5Poly(w5Term{coef: c, body: " x"})
-		return w5C(kp, fmt.Sprintf("For \\(F=(0,0,%d)\\), the vector potential has y-component \\(%s\\). What is that component at \\(x=%d\\)? (enter a number)", c, ay, x), strconv.Itoa(c*x),
+		return w5C(kp, fmt.Sprintf("For \\(F=(0,0,%d)\\), the vector potential has y-component \\(%s\\). What is that component at \\(x=%d\\)? (enter a number)", c, strings.ReplaceAll(ay, " ", ""), x), strconv.Itoa(c*x),
 			fmt.Sprintf("The y-component is %s, which equals %d at \\(x=%d\\).", ay, c*x, x), f)
 	case 2:
 		return w5C(kp, fmt.Sprintf("For \\(A=(0,%d x,0)\\), what is the z-component of \\(\\operatorname{curl} A\\)? (enter a number)", c), strconv.Itoa(c),

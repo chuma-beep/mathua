@@ -395,7 +395,7 @@ func (g *lagrangeGen) Generate(ctx generator.GeneratorContext) generator.Problem
 			halfS := s / 2
 			maxVal := c * halfS * halfS
 			ansStr := strconv.Itoa(maxVal)
-			q := fmt.Sprintf("Use Lagrange multipliers to find the largest value of \\(%d xy\\) subject to \\(x + y = %d\\) with \\(x, y > 0\\).", c, s)
+			q := fmt.Sprintf("Use Lagrange multipliers to find the largest value of \\(%dxy\\) subject to \\(x + y = %d\\) with \\(x, y > 0\\).", c, s)
 			if containsWord(q, ansStr) {
 				continue
 			}

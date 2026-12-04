@@ -144,8 +144,8 @@ func divisionByZeroProblem() generator.Problem {
 		{label: "7 divided by 0 is undefined.", yes: true, note: "The equation 0 x q = 7 has no solution."},
 		{label: "0 divided by 0 is undefined.", yes: true, note: "Every q solves 0 x q = 0, so no single quotient is determined."},
 		{label: "For a nonzero, 0/a = 0.", yes: true, note: "a x 0 = 0, so the quotient is 0."},
-		{label: "0*q = 9 has no solution.", yes: true, note: "The left side is always 0, never 9."},
-		{label: "0*q = 0 has every solution.", yes: true, note: "Every real q satisfies it."},
+		{label: "0 × q = 9 has no solution.", yes: true, note: "The left side is always 0, never 9."},
+		{label: "0 × q = 0 has every solution.", yes: true, note: "Every real q satisfies it."},
 		{label: "5 divided by 0 is 0.", yes: false, note: "0 x 0 = 0, not 5, so the quotient cannot be 0."},
 		{label: "0 divided by 0 is 0.", yes: false, note: "Every number solves 0 x q = 0, so the quotient is not determined."},
 		{label: "0 divided by 7 is undefined.", yes: false, note: "7 x 0 = 0, so 0 divided by 7 equals 0."},
@@ -153,7 +153,7 @@ func divisionByZeroProblem() generator.Problem {
 		{label: "Every x/0 is 0.", yes: false, note: "A nonzero dividend divided by zero has no value."},
 		{label: "0 divided by 5 is undefined.", yes: false, note: "5 x 0 = 0, so 0 divided by 5 equals 0."},
 		{label: "8 divided by 0 is 8.", yes: false, note: "0 x 8 = 0, not 8, so the quotient cannot be 8."},
-		{label: "0*q = 0 has no solution.", yes: false, note: "Every real q solves it."},
+		{label: "0 × q = 0 has no solution.", yes: false, note: "Every real q solves it."},
 	}
 	return countArithVerdicts("How many division statements are true?", pool)
 }

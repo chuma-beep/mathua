@@ -140,9 +140,9 @@ func (g *symmetricOrderGen) Generate(ctx generator.GeneratorContext) generator.P
 	case 0:
 		q = fmt.Sprintf("How many permutations are there of a set with %d elements, that is, what is the order of the symmetric group on %d letters?", n, n)
 	case 1:
-		q = fmt.Sprintf("What is the order of the symmetric group S_{%d} of all bijections on a set of %d elements?", n, n)
+		q = fmt.Sprintf("What is the order of the symmetric group \\(S_{%d}\\) of all bijections on a set of %d elements?", n, n)
 	default:
-		q = fmt.Sprintf("In abstract algebra, the symmetric group on %d symbols is denoted S_{%d}. How many elements does S_{%d} contain?", n, n, n)
+		q = fmt.Sprintf("In abstract algebra, the symmetric group on %d symbols is denoted \\(S_{%d}\\). How many elements does \\(S_{%d}\\) contain?", n, n, n)
 	}
 	return generator.Problem{
 		Question: q,

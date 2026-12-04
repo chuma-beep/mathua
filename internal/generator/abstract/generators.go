@@ -781,13 +781,13 @@ func (g *finiteFieldGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	}
 	easy := []entry{
 		{"Is F_p field with p prime? (yes/no)", "yes", "Z/pZ is field iff p prime."},
-		{"Does finite field F_{p^n} have p^n elements? (yes/no)", "yes", "Extension of degree n over F_p."},
+		{"Does finite field \\(F_{p^n}\\) have \\(p^n\\) elements? (yes/no)", "yes", "Extension of degree n over F_p."},
 		{"Is multiplicative group of finite field cyclic? (yes/no)", "yes", "F_{p^n}^× cyclic."},
 	}
 	hard := []entry{
 		{"Is there a field with 4 elements? (yes/no)", "yes", "F_4 = F_2[x]/(x^2+x+1)."},
 		{"Is there a field with 6 elements? (yes/no)", "no", "Order must be prime power."},
-		{"Does Frobenius x→x^p give automorphism of F_{p^n}? (yes/no)", "yes", "Frobenius."},
+		{"Does Frobenius \\(x \\mapsto x^p\\) give automorphism of \\(F_{p^n}\\)? (yes/no)", "yes", "Frobenius."},
 	}
 	pool := easy
 	if scale > 3 {

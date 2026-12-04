@@ -403,30 +403,30 @@ func weierstrassApproxProblem(o int) generator.Problem {
 	case 1:
 		n := 2 + rand.Intn(8)
 		ans := 1 / (2 * float64(n))
-		return raBridgeProblem(o, fmt.Sprintf("For f(x)=x^2, the Bernstein bound gives |f(x)-B_n(f)(x)| <= M/(4n) with M the maximum of |f''|. What bound does this give at n = %d? (enter a decimal to 4 places)", n), raBridgeDecimal(ans, 4), fmt.Sprintf("Here f''(x)=2, so M=2 and the bound is 2/(4n) = 1/(2n) = %s.", raBridgeDecimal(ans, 4)))
+		return raBridgeProblem(o, fmt.Sprintf("For $f(x) = x^2$, the Bernstein bound gives $|f(x) - B_n(f)(x)| \\le M/(4n)$ with $M$ the maximum of $|f''|$. What bound does this give at $n = %d$? (enter a decimal to 4 places)", n), raBridgeDecimal(ans, 4), fmt.Sprintf("Here f''(x)=2, so M=2 and the bound is 2/(4n) = 1/(2n) = %s.", raBridgeDecimal(ans, 4)))
 	case 2:
 		n := 2 + rand.Intn(8)
 		ans := n + 1
-		return raBridgeProblem(o, fmt.Sprintf("How many Bernstein basis polynomials B_{i,n} are there at degree n = %d? (enter a number)", n), strconv.Itoa(ans), fmt.Sprintf("The index i runs from 0 to n inclusive, so there are n+1 = %d basis polynomials.", ans))
+		return raBridgeProblem(o, fmt.Sprintf("How many Bernstein basis polynomials $B_{i,n}$ are there at degree $n = %d$? (enter a number)", n), strconv.Itoa(ans), fmt.Sprintf("The index i runs from 0 to n inclusive, so there are n+1 = %d basis polynomials.", ans))
 	default:
 		pool := []raBridgeItem{
-			{"f(x) = x", true, "continuous on [0, 1]"},
-			{"f(x) = sin x", true, "continuous on [0, 1]"},
-			{"f(x) = |x|", true, "continuous on [0, 1]"},
-			{"f(x) = e^x", true, "continuous on [0, 1]"},
-			{"f(x) = cos x", true, "continuous on [0, 1]"},
-			{"f(x) = sqrt(x)", true, "continuous on [0, 1]"},
-			{"f(x) = x^3", true, "continuous on [0, 1]"},
-			{"f(x) = 1/(1+x)", true, "continuous on [0, 1]"},
-			{"the step function that is 0 on [0, 1/2) and 1 on [1/2, 1]", false, "it has a jump"},
-			{"the sign function on [-1, 1]", false, "it has a jump at zero"},
+			{"$f(x) = x$", true, "continuous on [0, 1]"},
+			{"$f(x) = \\sin x$", true, "continuous on [0, 1]"},
+			{"$f(x) = |x|$", true, "continuous on [0, 1]"},
+			{"$f(x) = e^x$", true, "continuous on [0, 1]"},
+			{"$f(x) = \\cos x$", true, "continuous on [0, 1]"},
+			{"$f(x) = \\sqrt{x}$", true, "continuous on [0, 1]"},
+			{"$f(x) = x^3$", true, "continuous on [0, 1]"},
+			{"$f(x) = 1/(1+x)$", true, "continuous on [0, 1]"},
+			{"the step function that is 0 on $[0, 1/2)$ and 1 on $[1/2, 1]$", false, "it has a jump"},
+			{"the sign function on $[-1, 1]$", false, "it has a jump at zero"},
 			{"the Dirichlet function", false, "it is discontinuous everywhere"},
-			{"the floor function on [0, 1]", false, "it jumps at 1"},
-			{"sin(1/x) at x = 0, with value 0", false, "it is not continuous at zero"},
-			{"e^(1/x) at x = 0, with value 0", false, "it is not continuous at zero"},
-			{"1/(1-x) on [0, 1]", false, "it is unbounded at 1"},
+			{"the floor function on $[0, 1]$", false, "it jumps at 1"},
+			{"$\\sin(1/x)$ at $x = 0$, with value 0", false, "it is not continuous at zero"},
+			{"$e^{1/x}$ at $x = 0$, with value 0", false, "it is not continuous at zero"},
+			{"$1/(1-x)$ on $[0, 1]$", false, "it is unbounded at 1"},
 			{"a function with a jump discontinuity", false, "uniform limits of polynomials are continuous"},
 		}
-		return raBridgeCount(o, "How many of these functions on [0, 1] are uniform limits of polynomials?", pool, 8)
+		return raBridgeCount(o, "How many of these functions on $[0, 1]$ are uniform limits of polynomials?", pool, 8)
 	}
 }

@@ -245,7 +245,7 @@ func (g *fixedPointGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	}
 	ans := decimal6(x)
 
-	q := fmt.Sprintf("Fixed-point iteration applies x_{k+1} = a + b·x_k with a = %d, b = %d/%d, starting from x_0 = %d. What is x_%d after %d steps? (enter a decimal)",
+	q := fmt.Sprintf("Fixed-point iteration applies $x_{k+1} = a + b x_k$ with $a = %d$, $b = %d/%d$, starting from $x_0 = %d$. What is $x_%d$ after %d steps? (enter a decimal)",
 		a, bn, bd, x0, n, n)
 	exp := fmt.Sprintf("Subgoal 1: State governing formula. Fixed-point iteration generates sequential estimates through the map \\(x_{k+1} = g(x_k)\\), where \\(g(x) = a + b x\\).\n\nSubgoal 2: Substitute parameters. Given affine map \\(g(x) = %d + \\frac{%d}{%d} x\\) and initial estimate \\(x_0 = %d\\), evaluate iterates iteratively.\n\nSubgoal 3: Evaluate and simplify. %s, concluding with \\(x_%d = %s\\).",
 		a, bn, bd, x0, strings.Join(steps, ", "), n, ans)
