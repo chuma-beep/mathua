@@ -750,8 +750,9 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/attempts", logRequest(cors(s.authMiddleware(s.handleAttempts))))
 	mux.HandleFunc("/api/learner/reports", logRequest(cors(s.authMiddleware(s.handleLearnerReport))))
 	mux.HandleFunc("/api/learner/reports/history", logRequest(cors(s.authMiddleware(s.handleLearnerReportHistory))))
-	mux.HandleFunc("/api/reasoning/exercises", logRequest(cors(s.authMiddleware(s.requireCapability(entitlements.CapabilityReasoningLab, s.handleReasoningExercises)))))
-	mux.HandleFunc("/api/reasoning/attempts", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.requireCapability(entitlements.CapabilityReasoningLab, s.handleReasoningAttempts))))))
+	mux.HandleFunc("/api/reasoning/exercises", logRequest(cors(s.authMiddleware(s.handleReasoningExercises))))
+	mux.HandleFunc("/api/reasoning/attempts", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleReasoningAttempts)))))
+	mux.HandleFunc("/api/reasoning/index", logRequest(cors(s.optionalAuthMiddleware(s.handleReasoningIndex))))
 	// Course Mapper is a Plus capability. Every operation below, including the
 	// read of an uploaded document, is behind the authenticated learner and the
 	// course_mapper entitlement, so a client cannot reach a premium path by

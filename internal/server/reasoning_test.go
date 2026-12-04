@@ -18,8 +18,17 @@ import (
 func reasoningServer(t *testing.T) (*Server, string) {
 	t.Helper()
 	s := testServer(t)
-	student, err := s.repo.CreateStudent("Reasoner")
+	student, err := s.repo.CreateUser("Reasoner", "reasoner_lab", "Engine!n1")
 	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.repo.(storage.EntitlementStore).SetEntitlement(storage.EntitlementRecord{
+		StudentID:  student.ID,
+		Plan:       "premium",
+		Status:     "active",
+		Source:     "test",
+		ValidUntil: time.Now().Add(24 * time.Hour),
+	}); err != nil {
 		t.Fatal(err)
 	}
 	return s, student.ID
@@ -104,8 +113,8 @@ func TestReasoningExercisesArePublicButKeyless(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &res); err != nil {
 		t.Fatal(err)
 	}
-	if len(res.Exercises) != 24 {
-		t.Fatalf("got %d exercises, want 24", len(res.Exercises))
+	if len(res.Exercises) != 150 {
+		t.Fatalf("got %d exercises, want 150", len(res.Exercises))
 	}
 	body := rec.Body.String()
 	for _, forbidden := range []string{"assumption_roles", "counterexample_answer", "counterexample_verdicts", "dependencies", "sufficient_unnecessary"} {

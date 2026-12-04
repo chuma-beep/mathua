@@ -17,6 +17,7 @@ import ChoiceOptions from './ChoiceOptions'
 import ProofInput, { proofAnswerForOrder, proofSeedAnswer } from './proof/ProofInput'
 import { stemWithoutChoices } from '../lib/choices'
 import ConceptReference from './ConceptReference'
+import ReasoningLink from './ReasoningLink'
 import PrerequisitePanel from './PrerequisitePanel'
 import { getLessonKPs, getLessonPractice, getLessonReadiness, submitStudyAnswer, getProgress, getErrorStatus, getTopicLockedPrerequisites, type EligibilityPrereq, type KpInfo, type PracticeQuestion, type ReadinessRes, type ConceptProgress } from '../lib/api'
 import ReportButton from './ReportButton'
@@ -791,6 +792,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
           a learner and the first question; the worked example above it is the intended first
           read. It renders no mastery state and awards nothing, which is the point: reading
           explains, and only an answer moves the concept. */}
+      <ReasoningLink conceptId={conceptId} className="mb-2" />
       <ConceptReference conceptId={conceptId} />
 
       <div className="space-y-4">

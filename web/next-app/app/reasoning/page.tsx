@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import BottomTabs from '../../components/BottomTabs'
 import SectionHeader from '../../components/SectionHeader'
 import Loading from '../../components/Loading'
+import KatexContent from '../../components/KatexContent'
 import ProofInput, { proofInitialOrder, proofAnswerForOrder } from '../../components/proof/ProofInput'
 import {
   getErrorMessage,
@@ -17,6 +18,7 @@ import {
   type ReasoningAttemptRes,
   type ReasoningExercise,
   type ReasoningKind,
+  type ReasoningRollup,
   type ReasoningSummaryRes,
 } from '../../lib/api'
 import { useAuthState } from '../../hooks/useAuthState'
@@ -25,25 +27,59 @@ import {
   reasoningKindLabel,
   reasoningProofItem,
 } from '../../lib/reasoning'
+import { DOMAIN_LABELS, DOMAIN_ORDER } from '../../lib/graphDomains'
 
 // The Reasoning Lab.
 //
-// This surface is deliberately not a study session. It serves a fixed, original
-// catalogue mapped to the canonical data-structures-and-algorithms concepts, and
-// an answer writes only a reasoning_attempts row: no XP, no mastery, no streak,
-// no review schedule. The server never sends the answer key, so the browser
-// cannot render or store it.
+// This surface is deliberately not a study session. An answer writes only a
+// reasoning_attempts row: no XP, no mastery, no streak, no review schedule.
+// The server never sends the answer key or the explanation of an unattempted
+// exercise, so the browser cannot render or store them.
+
+type StatusFilter = 'recommended' | 'review' | 'unsolved' | 'solved' | 'all'
+
+const STATUS_LABEL: Record<StatusFilter, string> = {
+  recommended: 'Recommended',
+  review: 'Needs review',
+  unsolved: 'Unsolved',
+  solved: 'Solved',
+  all: 'All',
+}
+
+function readParams(): URLSearchParams {
+  if (typeof window === 'undefined') return new URLSearchParams()
+  return new URLSearchParams(window.location.search)
+}
 
 export default function ReasoningPage() {
   const { loggedIn } = useAuthState()
   const [exercises, setExercises] = useState<ReasoningExercise[]>([])
+  const [recommendedIDs, setRecommendedIDs] = useState<string[]>([])
+  const [domainCounts, setDomainCounts] = useState<Record<string, number>>({})
+  const [lockedTotal, setLockedTotal] = useState(0)
+  const [isSampler, setIsSampler] = useState(false)
   const [history, setHistory] = useState<ReasoningAttemptRes[]>([])
   const [summary, setSummary] = useState<ReasoningSummaryRes[]>([])
+  const [rollup, setRollup] = useState<Record<string, ReasoningRollup>>({})
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
-  const [requiresPlus, setRequiresPlus] = useState(false)
   const [historyError, setHistoryError] = useState('')
+  const [status, setStatus] = useState<StatusFilter>('recommended')
+  const [domain, setDomain] = useState('all')
+  // Mobile keeps the same filters behind one bar: three chip groups stacked
+  // above the exercise cost a phone more than a screen of scroll.
+  const [sheet, setSheet] = useState<null | 'queue' | 'domain' | 'kind'>(null)
+  useEffect(() => {
+    if (!sheet) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSheet(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [sheet])
   const [filter, setFilter] = useState<'all' | ReasoningKind>('all')
+  const [conceptFilter, setConceptFilter] = useState('')
+  const [conceptLabel, setConceptLabel] = useState('')
   const [selectedID, setSelectedID] = useState('')
   const [order, setOrder] = useState<string[]>([])
   const [result, setResult] = useState<ReasoningAttemptRes | null>(null)
@@ -54,6 +90,7 @@ export default function ReasoningPage() {
   const detailRef = useRef<HTMLElement | null>(null)
   const resultRef = useRef<HTMLDivElement | null>(null)
   const pendingAttemptKey = useRef('')
+  const deepLinkApplied = useRef(false)
 
   useEffect(() => {
     if (!loggedIn) {
@@ -64,31 +101,29 @@ export default function ReasoningPage() {
     setLoading(true)
     setLoadError('')
     setHistoryError('')
-    setRequiresPlus(false)
-    listReasoningExercises()
-      .then((nextExercises) => {
+    listReasoningExercises({ mode: 'recommended' })
+      .then((res) => {
         if (!live) return
-        setExercises(nextExercises)
-        setSelectedID((current) => current || nextExercises[0]?.id || '')
+        setExercises(res.exercises)
+        setSelectedID((current) => current || res.exercises[0]?.id || '')
+        setDomainCounts(res.domain_counts)
+        setIsSampler(Boolean(res.is_sampler))
+        setLockedTotal(res.locked_total ?? 0)
+        setRecommendedIDs(res.recommended_ids ?? res.exercises.map((e) => e.id))
       })
       .catch((err) => {
         if (!live) return
-        if ((err as { status?: number }).status === 403) {
-          setRequiresPlus(true)
-          return
-        }
         setLoadError(getErrorMessage(err))
       })
       .finally(() => {
         if (live) setLoading(false)
       })
-    // History is a separate request: a history failure must not hide the
-    // exercises, which is the part the learner came to use.
     listReasoningAttempts()
-      .then((nextHistory) => {
+      .then((next) => {
         if (!live) return
-        setHistory(nextHistory.attempts)
-        setSummary(nextHistory.summary)
+        setHistory(next.attempts)
+        setSummary(next.summary)
+        setRollup(next.by_exercise)
       })
       .catch((err) => {
         if (live) setHistoryError(getErrorMessage(err))
@@ -97,6 +132,38 @@ export default function ReasoningPage() {
       live = false
     }
   }, [loggedIn])
+
+  // The recommended order arrives with the catalogue: the server ranks it while
+  // it filters, so a second request would only re-sign the same 150 exercises.
+
+  // Deep links: ?exercise= preselects, ?concept= filters, ?domain= filters and
+  // ?mode=recommended opens the queue tab. They are read on the first load with
+  // exercises available, because the concept label lives on the exercise.
+  useEffect(() => {
+    if (deepLinkApplied.current || exercises.length === 0) return
+    deepLinkApplied.current = true
+    const params = readParams()
+    const exerciseID = params.get('exercise') ?? ''
+    const conceptID = params.get('concept') ?? ''
+    const domainParam = params.get('domain') ?? ''
+    if (params.get('mode') === 'recommended') setStatus('recommended')
+    if (domainParam) setDomain(domainParam)
+    if (conceptID) {
+      const match = exercises.find((e) => e.concept_id === conceptID)
+      setConceptFilter(conceptID)
+      setConceptLabel(match?.concept_label ?? conceptID)
+    }
+    if (exerciseID && exercises.some((e) => e.id === exerciseID)) {
+      setSelectedID(exerciseID)
+      const picked = exercises.find((e) => e.id === exerciseID)
+      if (picked && !domainParam) setDomain(picked.domain)
+      setConceptFilter('')
+      setConceptLabel('')
+    } else if (!exerciseID) {
+      const first = conceptID ? exercises.find((e) => e.concept_id === conceptID) : exercises[0]
+      setSelectedID(first?.id ?? '')
+    }
+  }, [exercises])
 
   const selected = useMemo(
     () => exercises.find((e) => e.id === selectedID) ?? null,
@@ -123,6 +190,54 @@ export default function ReasoningPage() {
     resultRef.current?.focus()
   }, [result])
 
+  const recommendedRank = useMemo(() => {
+    const rank = new Map<string, number>()
+    recommendedIDs.forEach((id, index) => rank.set(id, index))
+    return rank
+  }, [recommendedIDs])
+
+  const statusOf = useCallback(
+    (exerciseID: string): 'new' | 'retry' | 'due' | 'solved' => {
+      const row = rollup[exerciseID]
+      if (!row || row.attempts === 0) return 'new'
+      if (row.last_score < 100) return 'retry'
+      if (row.needs_review) return 'due'
+      return 'solved'
+    },
+    [rollup],
+  )
+
+  const visible = useMemo(() => {
+    let list = exercises.slice()
+    if (domain !== 'all') list = list.filter((e) => e.domain === domain)
+    if (filter !== 'all') list = list.filter((e) => e.kind === filter)
+    if (conceptFilter) list = list.filter((e) => e.concept_id === conceptFilter)
+    if (status === 'review') list = list.filter((e) => rollup[e.id]?.needs_review)
+    if (status === 'unsolved') list = list.filter((e) => statusOf(e.id) !== 'solved')
+    if (status === 'solved') list = list.filter((e) => statusOf(e.id) === 'solved')
+    if (status === 'recommended' && recommendedRank.size > 0) {
+      list.sort((a, b) => {
+        const ra = recommendedRank.get(a.id) ?? Number.MAX_SAFE_INTEGER
+        const rb = recommendedRank.get(b.id) ?? Number.MAX_SAFE_INTEGER
+        return ra - rb
+      })
+    }
+    return list
+  }, [exercises, domain, filter, conceptFilter, status, rollup, recommendedRank, statusOf])
+
+  const counts = useMemo(() => {
+    const out = new Map<string, number>()
+    const scoped = exercises.filter((e) => (domain === 'all' ? true : e.domain === domain))
+    out.set('all', scoped.length)
+    for (const e of scoped) out.set(e.kind, (out.get(e.kind) ?? 0) + 1)
+    return out
+  }, [exercises, domain])
+
+  const reviewCount = useMemo(
+    () => Object.values(rollup).filter((row) => row.needs_review).length,
+    [rollup],
+  )
+
   function selectExercise(id: string) {
     if (id === selectedID) return
     setSelectedID(id)
@@ -145,17 +260,6 @@ export default function ReasoningPage() {
     }
     return pendingAttemptKey.current
   }
-
-  const visible = useMemo(
-    () => (filter === 'all' ? exercises : exercises.filter((e) => e.kind === filter)),
-    [exercises, filter],
-  )
-  const counts = useMemo(() => {
-    const out = new Map<string, number>()
-    out.set('all', exercises.length)
-    for (const e of exercises) out.set(e.kind, (out.get(e.kind) ?? 0) + 1)
-    return out
-  }, [exercises])
 
   const rawAnswer = proofAnswerForOrder(proof, order)
 
@@ -192,6 +296,21 @@ export default function ReasoningPage() {
           })
           return next.sort((a, b) => b.last_attempt.localeCompare(a.last_attempt))
         })
+        setRollup((prev) => {
+          const old = prev[res.exercise_id]
+          const attempts = (old?.attempts ?? 0) + 1
+          return {
+            ...prev,
+            [res.exercise_id]: {
+              attempts,
+              best_score: Math.max(old?.best_score ?? 0, res.score),
+              last_score: res.score,
+              solved: res.score === 100,
+              last_attempted_at: res.created_at,
+              needs_review: res.score < 100,
+            },
+          }
+        })
       }
     } catch (err) {
       setSubmitError(getErrorMessage(err))
@@ -207,24 +326,36 @@ export default function ReasoningPage() {
     setOrder(proofInitialOrder(proof))
   }
 
+  function nextExercise() {
+    if (!selected || visible.length === 0) return
+    const index = visible.findIndex((e) => e.id === selected.id)
+    const rotated = [...visible.slice(index + 1), ...visible.slice(0, index)]
+    const next = rotated.find((e) => statusOf(e.id) !== 'solved') ?? rotated[0]
+    if (next) selectExercise(next.id)
+  }
+
   const titleFor = (exerciseID: string) =>
     exercises.find((e) => e.id === exerciseID)?.title ?? exerciseID
   const conceptLabelFor = (conceptID: string) =>
     exercises.find((e) => e.concept_id === conceptID)?.concept_label ?? conceptID
 
+  const statusTag = (exerciseID: string) => {
+    const tag = statusOf(exerciseID)
+    if (tag === 'retry') return 'Retry'
+    if (tag === 'due') return 'Due'
+    if (tag === 'solved') return 'Solved'
+    return 'New'
+  }
+
   return (
     <>
       <Header />
       <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-24 sm:px-6">
-        <SectionHeader
-          label="Reasoning Lab"
-          title="Data structures and algorithms, by argument"
-        />
+        <SectionHeader label="Reasoning Lab" />
         <p className="max-w-3xl font-mono text-[12px] leading-6 text-mathua-secondary">
-          A catalogue of original exercises in three forms: identify the assumptions, choose the
-          counterexample or order the steps of a proof. Each one is mapped to a current DSA
-          concept. Answers here are recorded for your own review but award no XP, move no mastery
-          and do not touch your streak or schedule.
+          Original exercises in three forms: identify the assumptions, choose the counterexample
+          or order the steps of a proof. Answers are recorded for your own review but award no XP,
+          move no mastery and do not touch your streak or schedule.
         </p>
 
         {!loggedIn ? (
@@ -247,31 +378,85 @@ export default function ReasoningPage() {
           <div className="mt-10">
             <Loading label="LOADING REASONING EXERCISES" />
           </div>
-        ) : requiresPlus ? (
-          <div className="mt-10 max-w-2xl border border-mathua-border bg-mathua-surface p-4">
-            <p className="text-sm text-mathua-primary">The Reasoning Lab is a Mathua Plus capability.</p>
-            <p className="mt-2 text-sm text-mathua-muted">
-              Your account keeps the complete free learning loop. Reasoning Lab adds original assumption, counterexample and proof-order exercises with a recorded history and no XP or mastery side effects.
-            </p>
-            <p className="mt-2 text-sm text-mathua-muted">
-              Approved contributors receive every Plus capability without a subscription. Billing is not open in this build.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/upgrade" className="inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
-                About Mathua Plus
-              </Link>
-              <Link href="/learn" className="inline-flex min-h-[44px] items-center border border-mathua-border px-4 font-mono text-xs text-mathua-primary">
-                Continue learning
-              </Link>
-            </div>
-          </div>
         ) : loadError ? (
           <div role="alert" className="mt-10 border border-mathua-border bg-mathua-surface p-4 font-mono text-xs text-mathua-primary">
             {loadError}
           </div>
         ) : (
           <>
-            <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter exercises by kind">
+            {isSampler && (
+              <div className="mt-8 border border-mathua-border bg-mathua-blue-faint p-4">
+                <p className="font-mono text-[11px] leading-5 text-mathua-primary">
+                  3 free preview exercises · {lockedTotal} more across 8 domains with Mathua Plus
+                </p>
+                <Link
+                  href="/upgrade"
+                  className="mt-3 inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-[11px] text-mathua-blue"
+                >
+                  See what Plus includes
+                </Link>
+              </div>
+            )}
+
+            <div className="mt-8 hidden flex-wrap gap-2 lg:flex" role="group" aria-label="Filter exercises by queue">
+              {(Object.keys(STATUS_LABEL) as StatusFilter[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={status === key}
+                  onClick={() => setStatus(key)}
+                  className={`min-h-[44px] border px-3 font-mono text-[11px] ${
+                    status === key
+                      ? 'border-mathua-blue text-mathua-blue'
+                      : 'border-mathua-border text-mathua-secondary hover:text-mathua-primary'
+                  }`}
+                >
+                  {STATUS_LABEL[key]}
+                  {key === 'review' && reviewCount > 0 ? ` (${reviewCount})` : ''}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-4 hidden flex-wrap gap-2 lg:flex" role="group" aria-label="Filter exercises by domain">
+              <button
+                type="button"
+                aria-pressed={domain === 'all'}
+                onClick={() => setDomain('all')}
+                className={`min-h-[44px] border px-3 font-mono text-[11px] ${
+                  domain === 'all'
+                    ? 'border-mathua-blue text-mathua-blue'
+                    : 'border-mathua-border text-mathua-secondary hover:text-mathua-primary'
+                }`}
+              >
+                All domains
+              </button>
+              {DOMAIN_ORDER.filter((d) => (domainCounts[d] ?? 0) > 0).map((d) => {
+                const total = domainCounts[d] ?? 0
+                const solved = isSampler
+                  ? 0
+                  : exercises.filter((e) => e.domain === d && rollup[e.id]?.last_score === 100).length
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    aria-pressed={domain === d}
+                    onClick={() => setDomain(d)}
+                    className={`min-h-[44px] border px-3 font-mono text-[11px] ${
+                      domain === d
+                        ? 'border-mathua-blue text-mathua-blue'
+                        : 'border-mathua-border text-mathua-secondary hover:text-mathua-primary'
+                    }`}
+                  >
+                    {DOMAIN_LABELS[d] ?? d}{' '}
+                    <span className="text-mathua-muted">
+                      {isSampler ? total : `${solved}/${total}`}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="mt-4 hidden flex-wrap gap-2 lg:flex" role="group" aria-label="Filter exercises by kind">
               {(['all', 'assumption_identification', 'counterexample_selection', 'proof_order'] as const).map((kind) => (
                 <button
                   key={kind}
@@ -290,7 +475,170 @@ export default function ReasoningPage() {
               ))}
             </div>
 
-            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+            <div className="sticky top-0 z-20 -mx-4 mt-6 border-y border-mathua-border bg-mathua-bg px-4 py-2 lg:hidden">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-expanded={sheet === 'queue'}
+                  onClick={() => setSheet('queue')}
+                  className="min-h-[44px] flex-1 border border-mathua-border px-2 font-mono text-[11px] text-mathua-primary"
+                >
+                  {STATUS_LABEL[status]}
+                </button>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-expanded={sheet === 'domain'}
+                  onClick={() => setSheet('domain')}
+                  className="min-h-[44px] flex-1 border border-mathua-border px-2 font-mono text-[11px] text-mathua-primary"
+                >
+                  {domain === 'all' ? 'All domains' : (DOMAIN_LABELS[domain] ?? domain)}
+                </button>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-expanded={sheet === 'kind'}
+                  onClick={() => setSheet('kind')}
+                  className="min-h-[44px] flex-1 border border-mathua-border px-2 font-mono text-[11px] text-mathua-primary"
+                >
+                  {filter === 'all' ? 'All kinds' : reasoningKindLabel(filter)}
+                </button>
+              </div>
+            </div>
+
+            {sheet && (
+              <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={`Filter by ${sheet}`}>
+                <button
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={() => setSheet(null)}
+                  className="absolute inset-0 w-full bg-black/40"
+                />
+                <div className="absolute inset-x-0 bottom-0 max-h-[70vh] overflow-y-auto border-t border-mathua-border bg-mathua-bg p-4 pb-6">
+                  <div className="flex items-center justify-between">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-mathua-muted">
+                      {sheet === 'queue' ? 'Queue' : sheet === 'domain' ? 'Domain' : 'Kind'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSheet(null)}
+                      className="min-h-[44px] px-2 font-mono text-[11px] text-mathua-secondary"
+                    >
+                      Close
+                    </button>
+                  </div>
+                  <div className="mt-1 space-y-1">
+                    {sheet === 'queue' &&
+                      (Object.keys(STATUS_LABEL) as StatusFilter[]).map((key) => (
+                        <button
+                          key={key}
+                          type="button"
+                          aria-pressed={status === key}
+                          onClick={() => {
+                            setStatus(key)
+                            setSheet(null)
+                          }}
+                          className={`flex min-h-[44px] w-full items-center justify-between border px-3 font-mono text-[11px] ${
+                            status === key
+                              ? 'border-mathua-blue text-mathua-blue'
+                              : 'border-mathua-border text-mathua-secondary'
+                          }`}
+                        >
+                          <span>{STATUS_LABEL[key]}</span>
+                          <span className="text-mathua-muted">
+                            {key === 'review' && reviewCount > 0 ? reviewCount : ''}
+                          </span>
+                        </button>
+                      ))}
+                    {sheet === 'domain' && (
+                      <>
+                        <button
+                          type="button"
+                          aria-pressed={domain === 'all'}
+                          onClick={() => {
+                            setDomain('all')
+                            setSheet(null)
+                          }}
+                          className={`flex min-h-[44px] w-full items-center justify-between border px-3 font-mono text-[11px] ${
+                            domain === 'all'
+                              ? 'border-mathua-blue text-mathua-blue'
+                              : 'border-mathua-border text-mathua-secondary'
+                          }`}
+                        >
+                          <span>All domains</span>
+                        </button>
+                        {DOMAIN_ORDER.filter((d) => (domainCounts[d] ?? 0) > 0).map((d) => {
+                          const total = domainCounts[d] ?? 0
+                          const solved = isSampler
+                            ? 0
+                            : exercises.filter((e) => e.domain === d && rollup[e.id]?.last_score === 100).length
+                          return (
+                            <button
+                              key={d}
+                              type="button"
+                              aria-pressed={domain === d}
+                              onClick={() => {
+                                setDomain(d)
+                                setSheet(null)
+                              }}
+                              className={`flex min-h-[44px] w-full items-center justify-between border px-3 font-mono text-[11px] ${
+                                domain === d
+                                  ? 'border-mathua-blue text-mathua-blue'
+                                  : 'border-mathua-border text-mathua-secondary'
+                              }`}
+                            >
+                              <span>{DOMAIN_LABELS[d] ?? d}</span>
+                              <span className="text-mathua-muted">{isSampler ? total : `${solved}/${total}`}</span>
+                            </button>
+                          )
+                        })}
+                      </>
+                    )}
+                    {sheet === 'kind' &&
+                      (['all', 'assumption_identification', 'counterexample_selection', 'proof_order'] as const).map((kind) => (
+                        <button
+                          key={kind}
+                          type="button"
+                          aria-pressed={filter === kind}
+                          onClick={() => {
+                            setFilter(kind)
+                            setSheet(null)
+                          }}
+                          className={`flex min-h-[44px] w-full items-center justify-between border px-3 font-mono text-[11px] ${
+                            filter === kind
+                              ? 'border-mathua-blue text-mathua-blue'
+                              : 'border-mathua-border text-mathua-secondary'
+                          }`}
+                        >
+                          <span>{kind === 'all' ? 'All kinds' : reasoningKindLabel(kind)}</span>
+                          <span className="text-mathua-muted">{counts.get(kind) ?? 0}</span>
+                        </button>
+                      ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {conceptFilter && (
+              <div className="mt-4 flex flex-wrap items-center gap-2 border border-mathua-border bg-mathua-surface px-3 py-2">
+                <span className="font-mono text-[11px] text-mathua-primary">
+                  Showing exercises for {conceptLabel}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConceptFilter('')
+                    setConceptLabel('')
+                  }}
+                  className="min-h-[44px] border border-mathua-border px-3 font-mono text-[11px] text-mathua-secondary hover:text-mathua-primary"
+                >
+                  Show all
+                </button>
+              </div>
+            )}
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
               <section aria-label="Selected exercise" className="order-1 min-w-0 lg:order-2">
                 {selected && proof ? (
                   <article
@@ -299,7 +647,7 @@ export default function ReasoningPage() {
                     className="scroll-mt-24 border border-mathua-border bg-mathua-surface p-4 sm:p-6"
                   >
                     <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-mathua-muted">
-                      {reasoningKindLabel(selected.kind)} · {selected.concept_label}
+                      {DOMAIN_LABELS[selected.domain] ?? selected.domain} · {reasoningKindLabel(selected.kind)} · {selected.concept_label}
                     </p>
                     <h2
                       id="reasoning-detail-title"
@@ -312,9 +660,9 @@ export default function ReasoningPage() {
                     <p className="mt-1 font-mono text-[10px] text-mathua-secondary">
                       KP {selected.kp_ordinal}: {selected.kp_label}
                     </p>
-                    <p className="mt-3 font-mono text-[12px] leading-6 text-mathua-primary">
-                      {selected.prompt}
-                    </p>
+                    <div className="mt-3 font-mono text-[12px] leading-6 text-mathua-primary">
+                      <KatexContent>{selected.prompt}</KatexContent>
+                    </div>
                     <p className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">
                       {REASONING_KIND_HINT[selected.kind]}
                     </p>
@@ -377,9 +725,23 @@ export default function ReasoningPage() {
                             {result.score} / 100
                           </span>
                         </div>
-                        <p className="mt-2 font-mono text-[11px] leading-5 text-mathua-primary">
-                          {result.feedback}
-                        </p>
+                        <div className="mt-2 font-mono text-[11px] leading-5 text-mathua-primary">
+                          <KatexContent>{result.feedback}</KatexContent>
+                        </div>
+                        {result.explanation && (
+                          <div className="mt-3 border-t border-mathua-border pt-3 font-mono text-[11px] leading-5 text-mathua-secondary">
+                            <KatexContent>{result.explanation}</KatexContent>
+                          </div>
+                        )}
+                        {result.correct && (
+                          <button
+                            type="button"
+                            onClick={nextExercise}
+                            className="mt-4 min-h-[44px] border border-mathua-blue px-4 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue-faint"
+                          >
+                            Next exercise
+                          </button>
+                        )}
                       </div>
                     )}
 
@@ -408,33 +770,82 @@ export default function ReasoningPage() {
               </section>
 
               <section aria-label="Exercises" className="order-2 space-y-2 lg:order-1">
-                {visible.map((exercise) => {
-                  const active = exercise.id === selectedID
-                  return (
-                    <button
-                      key={exercise.id}
-                      type="button"
-                      onClick={() => selectExercise(exercise.id)}
-                      aria-current={active ? 'true' : undefined}
-                      className={`block w-full border px-3 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue ${
-                        active
-                          ? 'border-mathua-blue bg-mathua-blue-faint'
-                          : 'border-mathua-border bg-mathua-surface hover:border-mathua-blue'
-                      }`}
-                    >
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-mathua-muted">
-                        {reasoningKindLabel(exercise.kind)}
-                      </span>
-                      <span className="mt-1 block font-serif text-[15px] leading-snug text-mathua-primary">
-                        {exercise.title}
-                      </span>
-                      <span className="mt-1 block font-mono text-[10px] text-mathua-secondary">
-                        {exercise.concept_label} · KP {exercise.kp_ordinal}
-                      </span>
-                    </button>
+                {visible.length === 0 ? (
+                  isSampler ? (
+                    <div className="border border-mathua-border bg-mathua-blue-faint p-4">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mathua-blue">
+                        Mathua Plus
+                      </p>
+                      <p className="mt-2 font-mono text-[11px] leading-5 text-mathua-primary">
+                        {conceptFilter
+                          ? `${conceptLabel || 'This concept'} is part of Mathua Plus.`
+                          : domain !== 'all'
+                            ? `${DOMAIN_LABELS[domain] ?? domain} has ${domainCounts[domain] ?? 0} drills in Mathua Plus.`
+                            : 'This view is part of Mathua Plus.'}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDomain('all')
+                            setFilter('all')
+                            setConceptFilter('')
+                            setConceptLabel('')
+                            setStatus('all')
+                          }}
+                          className="min-h-[44px] border border-mathua-blue px-4 font-mono text-[11px] text-mathua-blue hover:bg-mathua-surface"
+                        >
+                          View the 3 free preview exercises
+                        </button>
+                        <Link
+                          href="/upgrade"
+                          className="inline-flex min-h-[44px] items-center border border-mathua-border px-4 font-mono text-[11px] text-mathua-secondary hover:text-mathua-primary"
+                        >
+                          Compare Free and Plus
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="border border-mathua-border bg-mathua-surface p-4 font-mono text-[11px] text-mathua-secondary">
+                      No exercise matches these filters.
+                    </p>
                   )
-                })}
+                ) : (
+                  visible.map((exercise) => {
+                    const active = exercise.id === selectedID
+                    const row = rollup[exercise.id]
+                    return (
+                      <button
+                        key={exercise.id}
+                        type="button"
+                        onClick={() => selectExercise(exercise.id)}
+                        aria-current={active ? 'true' : undefined}
+                        className={`block w-full border px-3 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue ${
+                          active
+                            ? 'border-mathua-blue bg-mathua-blue-faint'
+                            : 'border-mathua-border bg-mathua-surface hover:border-mathua-blue'
+                        }`}
+                      >
+                        <span className="flex items-baseline justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-mathua-muted">
+                          <span>{DOMAIN_LABELS[exercise.domain] ?? exercise.domain} · {reasoningKindLabel(exercise.kind)}</span>
+                          <span className={statusOf(exercise.id) === 'solved' ? 'text-mathua-blue' : 'text-mathua-secondary'}>
+                            {statusTag(exercise.id)}
+                          </span>
+                        </span>
+                        <span className="mt-1 block font-serif text-[15px] leading-snug text-mathua-primary">
+                          {exercise.title}
+                        </span>
+                        <span className="mt-1 block font-mono text-[10px] text-mathua-secondary">
+                          {exercise.concept_label} · KP {exercise.kp_ordinal}
+                          {row && row.attempts > 0 ? ` · best ${row.best_score} / 100` : ''}
+                        </span>
+                      </button>
+                    )
+                  })
+                )}
               </section>
+
+
             </div>
 
             <section aria-label="Reasoning summary by concept" className="mt-10">
@@ -496,9 +907,9 @@ export default function ReasoningPage() {
                       <span className="ml-auto font-mono text-[10px] text-mathua-muted" title={attempt.created_at}>
                         {attempt.created_at.slice(0, 16).replace('T', ' ')} UTC
                       </span>
-                      <p className="w-full font-mono text-[10px] leading-5 text-mathua-secondary">
-                        {attempt.feedback}
-                      </p>
+                      <div className="w-full font-mono text-[10px] leading-5 text-mathua-secondary">
+                        <KatexContent>{attempt.feedback}</KatexContent>
+                      </div>
                     </li>
                   ))}
                 </ul>

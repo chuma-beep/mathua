@@ -7,6 +7,7 @@ const base = {
   title: 'A proof',
   concept_id: 'dsa.search.binary',
   concept_label: 'Binary search and ordered-search invariants',
+  domain: 'data_structures_algorithms',
   kp_ordinal: 2,
   kp_label: 'The bound invariant',
   prompt: 'Order the steps.',

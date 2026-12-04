@@ -33,14 +33,27 @@ func grade(e *Exercise, sub Submission, translate bool) Result {
 	}
 	switch e.Kind {
 	case KindAssumption:
-		return gradeAssumption(e, sub)
+		res := gradeAssumption(e, sub)
+		return withExplanation(e, res)
 	case KindCounterexample:
-		return gradeCounterexample(e, sub)
+		res := gradeCounterexample(e, sub)
+		return withExplanation(e, res)
 	case KindProofOrder:
-		return gradeProofOrder(e, sub)
+		res := gradeProofOrder(e, sub)
+		return withExplanation(e, res)
 	default:
 		return Result{Feedback: "This exercise has no grader."}
 	}
+}
+
+// withExplanation attaches the exercise's private reason to a correct verdict.
+// A miss stays unexplained here: the server reveals the reason only after a
+// second attempt, so the first try is still an honest attempt at the argument.
+func withExplanation(e *Exercise, res Result) Result {
+	if res.Correct {
+		res.Explanation = e.Explanation
+	}
+	return res
 }
 
 func gradeAssumption(e *Exercise, sub Submission) Result {

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import AppShell from '../../components/app-shell'
 import Footer from '../../components/Footer'
 import ConceptReference from '../../components/ConceptReference'
+import ReasoningLink from '../../components/ReasoningLink'
 import RelationList, { type RelationItem } from '../../components/RelationList'
 import { prereqStateWord } from '../../components/PrerequisitePanel'
 import { getLessonReadiness, getProgress, type ConceptProgress, type ReadinessRes } from '../../lib/api'
@@ -177,6 +178,7 @@ function StudyContent() {
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
           <div className="min-w-0">
             <ConceptReference conceptId={conceptId} variant="page" emptyActions={emptyActions} />
+            <ReasoningLink conceptId={conceptId} className="mt-3" />
           </div>
           <aside className="min-w-0 space-y-6">
             <RelationList

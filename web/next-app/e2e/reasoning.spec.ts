@@ -7,6 +7,7 @@ const EXERCISES = [
     title: 'First exercise',
     concept_id: 'dsa.search.binary',
     concept_label: 'Binary search and ordered-search invariants',
+    domain: 'data_structures_algorithms',
     kp_ordinal: 2,
     kp_label: 'The bound invariant',
     prompt: 'Order the first proof.',
@@ -19,6 +20,7 @@ const EXERCISES = [
     title: 'Second exercise',
     concept_id: 'dsa.sorting.merge',
     concept_label: 'Merge sort: merging, stability and recurrence',
+    domain: 'data_structures_algorithms',
     kp_ordinal: 1,
     kp_label: 'The merge step',
     prompt: 'Order the second proof.',
@@ -42,7 +44,7 @@ test('reasoning lab puts the detail first on a phone and moves focus to it', asy
       role: 'student',
     }))
   })
-  await page.route('**/api/reasoning/exercises**', (route) => route.fulfill({ json: { exercises: EXERCISES } }))
+  await page.route('**/api/reasoning/exercises**', (route) => route.fulfill({ json: { exercises: EXERCISES, domain_counts: { data_structures_algorithms: 2 }, is_sampler: false } }))
   let submitted: { attempt_key?: string; submission?: { kind?: string; order?: string[] } } | null = null
   await page.route('**/api/reasoning/attempts**', (route) => {
     if (route.request().method() === 'POST') {
@@ -60,7 +62,7 @@ test('reasoning lab puts the detail first on a phone and moves focus to it', asy
         },
       })
     }
-    return route.fulfill({ json: { attempts: [], summary: [] } })
+    return route.fulfill({ json: { attempts: [], summary: [], by_exercise: {} } })
   })
 
   await page.goto('/reasoning')
@@ -91,4 +93,38 @@ test('reasoning lab puts the detail first on a phone and moves focus to it', asy
   expect(submitted!.attempt_key).toBeTruthy()
   expect(submitted!.submission?.kind).toBe('proof_order')
   expect(submitted!.submission?.order).toHaveLength(2)
+})
+
+test('reasoning lab shows the Free sampler and filters a concept deep link', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('mathua_token', 'test-token')
+    localStorage.setItem('mathua_user', JSON.stringify({
+      student_id: 's1',
+      name: 'Ada',
+      username: 'ada',
+      concepts_mastered: 0,
+      current_streak: 0,
+      level: 'Novice',
+      role: 'student',
+    }))
+  })
+  await page.route('**/api/reasoning/exercises**', (route) =>
+    route.fulfill({
+      json: {
+        exercises: [EXERCISES[1]],
+        domain_counts: { data_structures_algorithms: 1 },
+        is_sampler: true,
+        locked_total: 147,
+      },
+    }),
+  )
+  await page.route('**/api/reasoning/attempts**', (route) =>
+    route.fulfill({ json: { attempts: [], summary: [], by_exercise: {} } }),
+  )
+
+  await page.goto('/reasoning?concept=dsa.sorting.merge')
+  await expect(page.getByText(/147 more across 8 domains/)).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText('Showing exercises for Merge sort')).toBeVisible()
+  await page.getByRole('button', { name: 'Show all' }).click()
+  await expect(page.getByText('Showing exercises for Merge sort')).toHaveCount(0)
 })

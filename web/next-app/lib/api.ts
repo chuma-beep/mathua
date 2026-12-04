@@ -1972,10 +1972,12 @@ export interface ReasoningExercise {
 	title: string
 	concept_id: string
 	concept_label: string
+	domain: string
 	kp_ordinal: number
 	kp_label: string
 	prompt: string
 	origin: ReasoningOrigin
+	is_sampler?: boolean
 	options?: ReasoningOption[]
 	steps?: ReasoningStep[]
 }
@@ -1988,6 +1990,7 @@ export interface ReasoningAttemptRes {
 	correct: boolean
 	score: number
 	feedback: string
+	explanation?: string
 	created_at: string
 }
 
@@ -1998,23 +2001,80 @@ export interface ReasoningSummaryRes {
 	last_attempt: string
 }
 
+export interface ReasoningRollup {
+	attempts: number
+	best_score: number
+	last_score: number
+	solved: boolean
+	last_attempted_at: string
+	needs_review: boolean
+}
+
 export interface ReasoningHistoryRes {
 	attempts: ReasoningAttemptRes[]
 	summary: ReasoningSummaryRes[]
+	by_exercise: Record<string, ReasoningRollup>
 }
 
-export async function listReasoningExercises(): Promise<ReasoningExercise[]> {
-	const res = await authedFetch(`${API_BASE}/api/reasoning/exercises`)
+export interface ReasoningExercisesRes {
+	exercises: ReasoningExercise[]
+	locked_total?: number
+	is_sampler?: boolean
+	domain_counts: Record<string, number>
+	recommended_ids?: string[]
+}
+
+export interface ReasoningIndexRes {
+	total: number
+	by_domain: Record<string, number>
+	by_concept: Record<string, number>
+}
+
+export interface ReasoningExerciseQuery {
+	domain?: string
+	kind?: ReasoningKind
+	concept_id?: string
+	mode?: 'recommended'
+}
+
+export async function listReasoningExercises(query: ReasoningExerciseQuery = {}): Promise<ReasoningExercisesRes> {
+	const params = new URLSearchParams()
+	if (query.domain) params.set('domain', query.domain)
+	if (query.kind) params.set('kind', query.kind)
+	if (query.concept_id) params.set('concept_id', query.concept_id)
+	if (query.mode) params.set('mode', query.mode)
+	const qs = params.toString()
+	const res = await authedFetch(`${API_BASE}/api/reasoning/exercises${qs ? `?${qs}` : ''}`)
 	if (!res.ok) await throwWithResponse(res, 'Could not load reasoning exercises')
-	const data = (await res.json()) as { exercises?: ReasoningExercise[] }
-	return data.exercises ?? []
+	const data = (await res.json()) as ReasoningExercisesRes
+	return {
+		exercises: data.exercises ?? [],
+		locked_total: data.locked_total,
+		is_sampler: data.is_sampler,
+		domain_counts: data.domain_counts ?? {},
+	}
+}
+
+export async function getReasoningIndex(): Promise<ReasoningIndexRes> {
+	const res = await fetch(`${API_BASE}/api/reasoning/index`, { cache: 'no-store' })
+	if (!res.ok) await throwWithResponse(res, 'Could not load the reasoning index')
+	const data = (await res.json()) as ReasoningIndexRes
+	return {
+		total: data.total ?? 0,
+		by_domain: data.by_domain ?? {},
+		by_concept: data.by_concept ?? {},
+	}
 }
 
 export async function listReasoningAttempts(): Promise<ReasoningHistoryRes> {
 	const res = await authedFetch(`${API_BASE}/api/reasoning/attempts`)
 	if (!res.ok) await throwWithResponse(res, 'Could not load reasoning history')
-	const data = (await res.json()) as { attempts?: ReasoningAttemptRes[]; summary?: ReasoningSummaryRes[] }
-	return { attempts: data.attempts ?? [], summary: data.summary ?? [] }
+	const data = (await res.json()) as Partial<ReasoningHistoryRes>
+	return {
+		attempts: data.attempts ?? [],
+		summary: data.summary ?? [],
+		by_exercise: data.by_exercise ?? {},
+	}
 }
 
 export async function submitReasoningAttempt(

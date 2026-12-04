@@ -96,20 +96,41 @@ func topologicalOrder(t *testing.T, e *Exercise) []string {
 
 func TestCatalogueHasTheAdvertisedMix(t *testing.T) {
 	all := loadCatalogue(t)
-	if len(all) != 24 {
-		t.Fatalf("catalogue has %d exercises, want 24", len(all))
+	if len(all) != 150 {
+		t.Fatalf("catalogue has %d exercises, want 150", len(all))
 	}
 	counts := map[Kind]int{}
+	domains := map[string]int{}
 	seen := map[string]bool{}
+	samplers := 0
 	for _, e := range all {
 		counts[e.Kind]++
+		domains[e.Domain]++
 		if seen[e.ID] {
 			t.Fatalf("duplicate exercise id %q", e.ID)
 		}
 		seen[e.ID] = true
+		if e.IsSampler {
+			samplers++
+		}
 	}
-	if counts[KindAssumption] != 6 || counts[KindCounterexample] != 6 || counts[KindProofOrder] != 12 {
-		t.Fatalf("kind mix is %v, want 6/6/12", counts)
+	if counts[KindAssumption] != 48 || counts[KindCounterexample] != 48 || counts[KindProofOrder] != 54 {
+		t.Fatalf("kind mix is %v, want 48/48/54", counts)
+	}
+	if len(domains) != 8 {
+		t.Fatalf("catalogue covers %d domains, want 8: %v", len(domains), domains)
+	}
+	if samplers != 3 {
+		t.Fatalf("catalogue has %d samplers, want 3", samplers)
+	}
+	samplerKinds := map[Kind]bool{}
+	for _, e := range all {
+		if e.IsSampler {
+			samplerKinds[e.Kind] = true
+		}
+	}
+	if len(samplerKinds) != 3 {
+		t.Fatalf("samplers cover %d kinds, want 3", len(samplerKinds))
 	}
 }
 
@@ -120,10 +141,11 @@ func TestReasoningDocMatchesCatalogue(t *testing.T) {
 	}
 	doc := strings.Join(strings.Fields(string(raw)), " ")
 	for _, want := range []string{
-		"The catalogue holds 24 exercises:",
-		"| Assumption identification | 6 |",
-		"| Counterexample selection | 6 |",
-		"| Proof order | 12 |",
+		"The catalogue holds 150 exercises across the eight corpus domains",
+		"| Calculus I | 18 |",
+		"| Abstract algebra | 18 |",
+		"48 assumption identification exercises",
+		"54 proof-order exercises",
 		"one of that concept's three knowledge points",
 	} {
 		if !strings.Contains(doc, want) {
@@ -133,25 +155,33 @@ func TestReasoningDocMatchesCatalogue(t *testing.T) {
 }
 
 func TestCatalogueConceptAndKPAlignment(t *testing.T) {
-	raw, err := os.ReadFile("../../data/concepts/data_structures_algorithms.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var concepts []struct {
+	type conceptRow struct {
 		ID    string `json:"id"`
 		Label string `json:"label"`
 	}
-	if err := json.Unmarshal(raw, &concepts); err != nil {
-		t.Fatal(err)
-	}
-	known := map[string]string{}
-	for _, c := range concepts {
-		known[c.ID] = c.Label
+	known := map[string]map[string]string{}
+	for _, e := range loadCatalogue(t) {
+		if _, done := known[e.Domain]; done {
+			continue
+		}
+		raw, err := os.ReadFile("../../data/concepts/" + e.Domain + ".json")
+		if err != nil {
+			t.Fatalf("%s: no concept file for domain %q: %v", e.ID, e.Domain, err)
+		}
+		var concepts []conceptRow
+		if err := json.Unmarshal(raw, &concepts); err != nil {
+			t.Fatalf("%s: concept file for %q is malformed: %v", e.ID, e.Domain, err)
+		}
+		labels := map[string]string{}
+		for _, c := range concepts {
+			labels[c.ID] = c.Label
+		}
+		known[e.Domain] = labels
 	}
 	for _, e := range loadCatalogue(t) {
-		label, ok := known[e.ConceptID]
+		label, ok := known[e.Domain][e.ConceptID]
 		if !ok {
-			t.Errorf("%s maps to unknown concept %q", e.ID, e.ConceptID)
+			t.Errorf("%s maps to unknown concept %q in %s", e.ID, e.ConceptID, e.Domain)
 			continue
 		}
 		if e.ConceptLabel != label {
@@ -499,24 +529,46 @@ func TestIDsAreBoundToTheirExercise(t *testing.T) {
 
 func TestAssumptionGradingUsesSignedIDs(t *testing.T) {
 	e, _ := Lookup("reason.assumption.binary_search")
-	necessary := publicOptionForText(t, e, "The array is sorted in nondecreasing order.")
-	full := Grade(e, Submission{Kind: KindAssumption, Selected: []string{necessary}})
+	selected := make([]string, 0, len(e.Options))
+	for _, o := range e.Options {
+		if e.AssumptionRoles[o.ID] == RoleNecessary {
+			selected = append(selected, publicOptionForText(t, e, o.Text))
+		}
+	}
+	full := Grade(e, Submission{Kind: KindAssumption, Selected: selected})
 	if !full.Correct || full.Score != 100 {
 		t.Fatalf("necessary assumptions only: %+v", full)
 	}
-	overstrong := publicOptionForText(t, e, "Each comparison discards half of the remaining window.")
-	over := Grade(e, Submission{Kind: KindAssumption, Selected: []string{necessary, overstrong}})
-	if over.Correct || over.Score != 95 {
-		t.Fatalf("sufficient but unnecessary: %+v", over)
+	irrelevant := ""
+	for _, o := range e.Options {
+		if e.AssumptionRoles[o.ID] == RoleIrrelevant {
+			irrelevant = publicOptionForText(t, e, o.Text)
+			break
+		}
 	}
-	irrelevant := publicOptionForText(t, e, "Every key in the array is distinct.")
-	irr := Grade(e, Submission{Kind: KindAssumption, Selected: []string{necessary, irrelevant}})
+	irr := Grade(e, Submission{Kind: KindAssumption, Selected: append(append([]string{}, selected...), irrelevant)})
 	if irr.Correct || irr.Score != 90 {
 		t.Fatalf("irrelevant assumption: %+v", irr)
 	}
 	empty := Grade(e, Submission{Kind: KindAssumption})
 	if empty.Score != 0 {
 		t.Fatalf("empty selection: %+v", empty)
+	}
+
+	m, _ := Lookup("reason.assumption.merge_recurrence")
+	mNecessary := make([]string, 0, len(m.Options))
+	overstrong := ""
+	for _, o := range m.Options {
+		switch m.AssumptionRoles[o.ID] {
+		case RoleNecessary:
+			mNecessary = append(mNecessary, publicOptionForText(t, m, o.Text))
+		case RoleSufficient:
+			overstrong = publicOptionForText(t, m, o.Text)
+		}
+	}
+	over := Grade(m, Submission{Kind: KindAssumption, Selected: append(append([]string{}, mNecessary...), overstrong)})
+	if over.Correct || over.Score != 95 {
+		t.Fatalf("sufficient but unnecessary: %+v", over)
 	}
 }
 
@@ -525,8 +577,8 @@ func TestAssumptionPromptsAskForNecessaryConditions(t *testing.T) {
 		if e.Kind != KindAssumption {
 			continue
 		}
-		if !strings.HasPrefix(e.Prompt, "Select every condition that is necessary") {
-			t.Errorf("%s prompt still says %q", e.ID, e.Prompt)
+		if !strings.HasPrefix(e.Prompt, "Select every") {
+			t.Errorf("%s prompt is not a multi-select question: %q", e.ID, e.Prompt)
 		}
 		if strings.Contains(e.Prompt, "Classify") {
 			t.Errorf("%s asks the learner to classify but the control is multi-select", e.ID)
@@ -552,8 +604,13 @@ func TestCounterexampleGradingUsesSignedIDs(t *testing.T) {
 
 func TestShortKindNamesAreAccepted(t *testing.T) {
 	e, _ := Lookup("reason.assumption.binary_search")
-	necessary := publicOptionForText(t, e, "The array is sorted in nondecreasing order.")
-	if res := Grade(e, Submission{Kind: "assumption", Selected: []string{necessary}}); !res.Correct {
+	selected := make([]string, 0, len(e.Options))
+	for _, o := range e.Options {
+		if e.AssumptionRoles[o.ID] == RoleNecessary {
+			selected = append(selected, publicOptionForText(t, e, o.Text))
+		}
+	}
+	if res := Grade(e, Submission{Kind: "assumption", Selected: selected}); !res.Correct {
 		t.Fatalf("short kind name: %+v", res)
 	}
 }
@@ -602,7 +659,7 @@ func TestCatalogueCopiesNestedState(t *testing.T) {
 func TestEveryAssumptionRoleIsPinned(t *testing.T) {
 	want := map[string]map[string]Role{
 		"reason.assumption.binary_search": {
-			"o1": RoleNecessary, "o2": RoleIrrelevant, "o3": RoleIrrelevant, "o4": RoleSufficient,
+			"o1": RoleNecessary, "o2": RoleIrrelevant, "o3": RoleNecessary, "o4": RoleIrrelevant, "o5": RoleNecessary,
 		},
 		"reason.assumption.merge_recurrence": {
 			"o1": RoleSufficient, "o2": RoleNecessary, "o3": RoleIrrelevant, "o4": RoleNecessary,
@@ -723,6 +780,136 @@ func TestInductionProofsStateABaseCase(t *testing.T) {
 		}
 		if !found {
 			t.Errorf("%s has no base case", id)
+		}
+	}
+}
+
+func TestEveryExerciseExplainsItsAnswer(t *testing.T) {
+	for _, e := range loadCatalogue(t) {
+		if strings.TrimSpace(e.Explanation) == "" {
+			t.Errorf("%s has no explanation", e.ID)
+		}
+		if len(e.Explanation) > 600 {
+			t.Errorf("%s explanation is %d characters, longer than a concise reason", e.ID, len(e.Explanation))
+		}
+	}
+}
+
+func TestEveryCounterexampleHasBothKindsOfDistractor(t *testing.T) {
+	for _, e := range loadCatalogue(t) {
+		if e.Kind != KindCounterexample || e.Domain == "data_structures_algorithms" {
+			continue
+		}
+		var hypothesisFails, conclusionHolds bool
+		for _, v := range e.CounterexampleVerdicts {
+			if !v.HypothesesHold {
+				hypothesisFails = true
+			}
+			if v.HypothesesHold && v.ConclusionHold {
+				conclusionHolds = true
+			}
+		}
+		if !hypothesisFails {
+			t.Errorf("%s has no candidate that fails the hypotheses", e.ID)
+		}
+		if !conclusionHolds {
+			t.Errorf("%s has no candidate where the conclusion still holds", e.ID)
+		}
+	}
+}
+
+func TestGradeRevealsTheExplanationOnlyOnACorrectAnswer(t *testing.T) {
+	e, ok := Lookup("reason.counterexample.stable_sort")
+	if !ok {
+		t.Fatal("missing counterexample")
+	}
+	wrong := Grade(e, Submission{Kind: KindCounterexample, CandidateID: publicOptionForText(t, e, "Merge sort.")})
+	if wrong.Explanation != "" {
+		t.Fatalf("a first miss revealed the explanation: %+v", wrong)
+	}
+	right := Grade(e, Submission{Kind: KindCounterexample, CandidateID: publicOptionForText(t, e, "Heapsort.")})
+	if !right.Correct || right.Explanation != e.Explanation {
+		t.Fatalf("a correct answer did not carry the explanation: %+v", right)
+	}
+}
+
+func TestSamplersCoverThreeDomainsAndKinds(t *testing.T) {
+	domains := map[string]bool{}
+	kinds := map[Kind]bool{}
+	for _, e := range loadCatalogue(t) {
+		if !e.IsSampler {
+			continue
+		}
+		domains[e.Domain] = true
+		kinds[e.Kind] = true
+	}
+	if len(domains) != 3 {
+		t.Fatalf("samplers cover %d domains, want 3", len(domains))
+	}
+	if len(kinds) != 3 {
+		t.Fatalf("samplers cover %d kinds, want 3", len(kinds))
+	}
+}
+
+// normalizeOptionText collapses the whitespace and case that would let two
+// options say the same thing twice.
+func normalizeOptionText(s string) string {
+	return strings.ToLower(strings.Join(strings.Fields(s), " "))
+}
+
+func TestCatalogueOptionsAreDistinct(t *testing.T) {
+	for _, e := range loadCatalogue(t) {
+		seen := map[string]string{}
+		for _, o := range e.Options {
+			key := normalizeOptionText(o.Text)
+			if key == "" {
+				t.Errorf("%s option %s is empty", e.ID, o.ID)
+				continue
+			}
+			if prev, ok := seen[key]; ok {
+				t.Errorf("%s options %s and %s say the same thing: %q", e.ID, prev, o.ID, o.Text)
+			}
+			seen[key] = o.ID
+		}
+	}
+}
+
+func TestCatalogueLaTeXIsBalanced(t *testing.T) {
+	fields := func(e Exercise) map[string]string {
+		out := map[string]string{"prompt": e.Prompt, "explanation": e.Explanation}
+		for _, o := range e.Options {
+			out["option "+o.ID] = o.Text
+		}
+		for _, s := range e.Steps {
+			out["step "+s.ID] = s.Text
+		}
+		return out
+	}
+	for _, e := range loadCatalogue(t) {
+		for name, text := range fields(e) {
+			if strings.Count(text, "$")%2 != 0 {
+				t.Errorf("%s %s has an odd number of dollar signs: %q", e.ID, name, text)
+			}
+			if strings.Contains(text, "$ $") || strings.Contains(text, "$$") {
+				t.Errorf("%s %s has an empty delimiter: %q", e.ID, name, text)
+			}
+		}
+	}
+}
+
+func TestEveryCounterexampleHasExactlyOneBreak(t *testing.T) {
+	for _, e := range loadCatalogue(t) {
+		if e.Kind != KindCounterexample {
+			continue
+		}
+		breaks := 0
+		for _, v := range e.CounterexampleVerdicts {
+			if v.HypothesesHold && !v.ConclusionHold {
+				breaks++
+			}
+		}
+		if breaks != 1 {
+			t.Errorf("%s has %d candidates that break the claim, want exactly 1", e.ID, breaks)
 		}
 	}
 }

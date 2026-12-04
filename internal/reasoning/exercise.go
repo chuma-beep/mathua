@@ -87,9 +87,15 @@ type Exercise struct {
 	// pointing at a knowledge point that no longer exists.
 	KPOrdinal int
 	KPLabel   string
-	Kind      Kind
-	Prompt    string
-	Origin    Provenance
+	// Domain is the canonical corpus domain, matching the file name under
+	// data/concepts. It lets the lab filter by subject and lets a page link
+	// from a concept to the drills that cover it.
+	Domain      string
+	IsSampler   bool
+	Kind        Kind
+	Prompt      string
+	Origin      Provenance
+	Explanation string
 
 	// Options backs assumption and counterexample exercises.
 	Options []Option
@@ -121,10 +127,12 @@ type PublicExercise struct {
 	Title        string     `json:"title"`
 	ConceptID    string     `json:"concept_id"`
 	ConceptLabel string     `json:"concept_label"`
+	Domain       string     `json:"domain"`
 	KPOrdinal    int        `json:"kp_ordinal"`
 	KPLabel      string     `json:"kp_label"`
 	Prompt       string     `json:"prompt"`
 	Origin       Provenance `json:"origin"`
+	IsSampler    bool       `json:"is_sampler,omitempty"`
 	Options      []Option   `json:"options,omitempty"`
 	Steps        []Step     `json:"steps,omitempty"`
 }
@@ -139,11 +147,15 @@ type Submission struct {
 	CandidateID string   `json:"candidate_id,omitempty"`
 }
 
-// Result is the verdict shown to the learner. Score is 0 to 100.
+// Result is the verdict shown to the learner. Score is 0 to 100. Explanation
+// is the private mathematical reason, and it is copied here only when the
+// server decides the learner has earned it: on a correct answer, or after a
+// second miss. Grade itself attaches it on a correct answer.
 type Result struct {
-	Correct  bool   `json:"correct"`
-	Score    int    `json:"score"`
-	Feedback string `json:"feedback"`
+	Correct     bool   `json:"correct"`
+	Score       int    `json:"score"`
+	Feedback    string `json:"feedback"`
+	Explanation string `json:"explanation,omitempty"`
 }
 
 // normalizeKind accepts the short names the shared proof widgets emit and
@@ -169,10 +181,12 @@ func (e *Exercise) Public() PublicExercise {
 		Title:        e.Title,
 		ConceptID:    e.ConceptID,
 		ConceptLabel: e.ConceptLabel,
+		Domain:       e.Domain,
 		KPOrdinal:    e.KPOrdinal,
 		KPLabel:      e.KPLabel,
 		Prompt:       e.Prompt,
 		Origin:       e.Origin,
+		IsSampler:    e.IsSampler,
 	}
 	if len(e.Options) > 0 {
 		options := make([]Option, len(e.Options))
@@ -376,6 +390,12 @@ func (e *Exercise) Validate() error {
 	}
 	if strings.TrimSpace(e.ConceptID) == "" || strings.TrimSpace(e.ConceptLabel) == "" {
 		return fmt.Errorf("%s: exercise needs a concept", e.ID)
+	}
+	if strings.TrimSpace(e.Domain) == "" {
+		return fmt.Errorf("%s: exercise needs a domain", e.ID)
+	}
+	if strings.TrimSpace(e.Explanation) == "" {
+		return fmt.Errorf("%s: exercise needs an explanation", e.ID)
 	}
 	if e.KPOrdinal < 1 || e.KPOrdinal > 3 {
 		return fmt.Errorf("%s: KP ordinal %d is outside 1..3", e.ID, e.KPOrdinal)

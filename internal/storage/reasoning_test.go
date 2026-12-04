@@ -125,3 +125,70 @@ func TestReasoningAttemptRejectsOutOfRangeScore(t *testing.T) {
 		t.Fatal("score 101 was accepted")
 	}
 }
+
+// testReasoningRollupScope pins the rollup to one learner. The query aggregates
+// with a correlated subquery, so an ungrouped student column is ambiguous on
+// PostgreSQL and, worse, could mix two learners' histories. Both dialects run
+// this when TEST_POSTGRES_DSN is set.
+func testReasoningRollupScope(t *testing.T, store interface {
+	CreateStudent(string) (*Student, error)
+	ReasoningStore
+}) {
+	t.Helper()
+	first, err := store.CreateStudent("First")
+	if err != nil {
+		t.Fatal(err)
+	}
+	second, err := store.CreateStudent("Second")
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC()
+	rows := []ReasoningAttempt{
+		reasoningAttemptFixture(first.ID, "a1", now),
+		reasoningAttemptFixture(first.ID, "a2", now.Add(time.Minute)),
+		reasoningAttemptFixture(second.ID, "b1", now.Add(2*time.Minute)),
+	}
+	rows[1].Score = 50
+	rows[1].Correct = false
+	rows[2].Score = 0
+	rows[2].Correct = false
+	for _, a := range rows {
+		if _, _, err := store.RecordReasoningAttempt(a); err != nil {
+			t.Fatalf("record: %v", err)
+		}
+	}
+	rollup, err := store.ListReasoningRollup(first.ID)
+	if err != nil {
+		t.Fatalf("rollup: %v", err)
+	}
+	if len(rollup) != 1 {
+		t.Fatalf("rollup has %d rows, want 1", len(rollup))
+	}
+	got := rollup[0]
+	if got.Attempts != 2 || got.SolvedCount != 1 || got.BestScore != 100 || got.LastScore != 50 {
+		t.Fatalf("rollup = %+v", got)
+	}
+}
+
+func TestReasoningRollupScope(t *testing.T) {
+	store, err := NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	testReasoningRollupScope(t, store)
+}
+
+func TestReasoningRollupScopePostgres(t *testing.T) {
+	dsn := os.Getenv("TEST_POSTGRES_DSN")
+	if dsn == "" {
+		t.Skip("TEST_POSTGRES_DSN not set; skipping Postgres rollup test")
+	}
+	store, err := NewPostgresStore(dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	testReasoningRollupScope(t, store)
+}

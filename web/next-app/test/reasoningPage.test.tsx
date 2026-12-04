@@ -13,7 +13,7 @@ vi.mock('../hooks/useAuthState', () => ({
 
 vi.mock('../lib/api', () => ({
   getErrorMessage: (err: unknown) => String(err),
-  listReasoningExercises: () => listExercises(),
+  listReasoningExercises: (query?: unknown) => listExercises(query),
   listReasoningAttempts: () => listAttempts(),
   submitReasoningAttempt: (...args: unknown[]) => submitAttempt(...args),
 }))
@@ -42,6 +42,7 @@ const exercises = [
     title: 'First exercise',
     concept_id: 'dsa.search.binary',
     concept_label: 'Binary search and ordered-search invariants',
+    domain: 'data_structures_algorithms',
     kp_ordinal: 2,
     kp_label: 'The bound invariant',
     prompt: 'Order the first proof.',
@@ -54,6 +55,7 @@ const exercises = [
     title: 'Second exercise',
     concept_id: 'dsa.sorting.merge',
     concept_label: 'Merge sort: merging, stability and recurrence',
+    domain: 'data_structures_algorithms',
     kp_ordinal: 1,
     kp_label: 'The merge step',
     prompt: 'Order the second proof.',
@@ -62,9 +64,16 @@ const exercises = [
   },
 ]
 
+const fullPayload = {
+  exercises,
+  domain_counts: { data_structures_algorithms: 2 },
+  is_sampler: false,
+}
+
 beforeEach(() => {
-  listExercises.mockReset().mockResolvedValue(exercises)
-  listAttempts.mockReset().mockResolvedValue({ attempts: [], summary: [] })
+  listExercises.mockReset().mockResolvedValue(fullPayload)
+  listAttempts.mockReset().mockResolvedValue({ attempts: [], summary: [], by_exercise: {} })
+  window.history.replaceState({}, '', '/reasoning')
   submitAttempt.mockReset().mockResolvedValue({
     attempt_id: 1,
     exercise_id: 'reason.proof.first',
@@ -78,11 +87,59 @@ beforeEach(() => {
 })
 
 describe('the Reasoning Lab page', () => {
+  it('renders inline math in the prompt through KaTeX', async () => {
+    listExercises.mockResolvedValue({
+      exercises: [{ ...exercises[0], prompt: 'Order the steps that prove $x^2 \\ge 0$.' }],
+      domain_counts: { data_structures_algorithms: 1 },
+      is_sampler: false,
+    })
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    await waitFor(() => expect(document.querySelector('.katex')).not.toBeNull())
+  })
+
+  it('shows the Free sampler banner instead of a denial', async () => {
+    listExercises.mockResolvedValue({
+      exercises: [exercises[0]],
+      domain_counts: { data_structures_algorithms: 1 },
+      is_sampler: true,
+      locked_total: 147,
+    })
+    render(<ReasoningPage />)
+    expect(await screen.findByText(/3 free preview exercises/)).toBeTruthy()
+    expect(screen.getByText(/147 more across 8 domains/)).toBeTruthy()
+  })
+
+  it('filters by domain without hiding the list', async () => {
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    fireEvent.click(screen.getAllByRole('button', { name: /Data Structures/ })[0])
+    expect(screen.getAllByText('First exercise').length).toBeGreaterThan(0)
+  })
+
+  it('filters to a concept from the deep link and offers a reset', async () => {
+    window.history.replaceState({}, '', '/reasoning?concept=dsa.sorting.merge')
+    render(<ReasoningPage />)
+    expect(await screen.findByText('Showing exercises for Merge sort: merging, stability and recurrence')).toBeTruthy()
+    expect(screen.queryAllByText('First exercise').length).toBe(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Show all' }))
+    await waitFor(() => expect(screen.getAllByText('First exercise').length).toBeGreaterThan(0))
+  })
+
+  it('advances to the next exercise and focuses its heading', async () => {
+    render(<ReasoningPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Submit answer' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Next exercise' }))
+    const heading = await screen.findByRole('heading', { name: 'Second exercise' })
+    await waitFor(() => expect(document.activeElement).toBe(heading))
+  })
+
   it('puts the selected exercise before the list in the document', async () => {
     render(<ReasoningPage />)
     const list = await screen.findByRole('region', { name: 'Exercises' })
     const article = screen.getByRole('article')
-    expect(article.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const nodes = Array.from(document.querySelectorAll('article, section[aria-label="Exercises"]'))
+    expect(nodes.indexOf(article)).toBeLessThan(nodes.indexOf(list))
   })
 
   it('moves focus to the selected exercise heading', async () => {
@@ -119,5 +176,50 @@ describe('the Reasoning Lab page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }))
     await waitFor(() => expect(screen.getByText('1 attempt')).toBeTruthy())
     expect(screen.queryByText('2 attempts')).toBeNull()
+  })
+
+  it('loads the recommended order with the catalogue, in one request', async () => {
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    expect(listExercises).toHaveBeenCalledTimes(1)
+    expect(listExercises).toHaveBeenCalledWith({ mode: 'recommended' })
+  })
+
+  it('explains a locked domain instead of showing an empty list', async () => {
+    listExercises.mockResolvedValue({
+      exercises: [exercises[0]],
+      domain_counts: { data_structures_algorithms: 1, calc1: 18 },
+      is_sampler: true,
+      locked_total: 147,
+      recommended_ids: [exercises[0].id],
+    })
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    fireEvent.click(screen.getAllByRole('button', { name: /Calculus I/ })[0])
+    expect(await screen.findByText(/Calculus I has 18 drills in Mathua Plus/)).toBeTruthy()
+    expect(screen.queryByText('No exercise matches these filters.')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'View the 3 free preview exercises' }))
+    await waitFor(() => expect(screen.getAllByText('First exercise').length).toBeGreaterThan(0))
+  })
+
+  it('shows how many of a domain are solved for a Plus account', async () => {
+    listAttempts.mockResolvedValue({
+      attempts: [],
+      summary: [],
+      by_exercise: {
+        'reason.proof.first': {
+          attempts: 2,
+          best_score: 100,
+          last_score: 100,
+          solved: true,
+          last_attempted_at: '2026-11-27T00:00:00Z',
+          needs_review: false,
+        },
+      },
+    })
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    const chip = screen.getAllByRole('button', { name: /Data Structures/ })[0]
+    expect(chip.textContent).toContain('1/2')
   })
 })

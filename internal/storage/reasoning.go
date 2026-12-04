@@ -39,6 +39,17 @@ type ReasoningSummary struct {
 // ReasoningStore is implemented by both SQL stores. It is optional from the
 // server's point of view: a test double that does not implement it simply
 // cannot record lab attempts.
+// ReasoningExerciseRollup is one exercise's history for one learner. It is
+// computed from reasoning_attempts and is not a mastery record.
+type ReasoningExerciseRollup struct {
+	ExerciseID      string    `json:"exercise_id"`
+	Attempts        int       `json:"attempts"`
+	SolvedCount     int       `json:"solved_count"`
+	BestScore       int       `json:"best_score"`
+	LastScore       int       `json:"last_score"`
+	LastAttemptedAt time.Time `json:"last_attempted_at"`
+}
+
 type ReasoningStore interface {
 	// RecordReasoningAttempt returns the stored row and whether an existing row
 	// with the same (student, attempt key) was returned instead of inserting.
@@ -46,6 +57,10 @@ type ReasoningStore interface {
 	GetReasoningAttempt(studentID, attemptKey string) (ReasoningAttempt, bool, error)
 	ListReasoningAttempts(studentID string, limit int) ([]ReasoningAttempt, error)
 	ListReasoningSummary(studentID string) ([]ReasoningSummary, error)
+	// ListReasoningRollup aggregates every exercise the learner has tried.
+	ListReasoningRollup(studentID string) ([]ReasoningExerciseRollup, error)
+	// CountReasoningAttempts counts the learner's prior attempts at one exercise.
+	CountReasoningAttempts(studentID, exerciseID string) (int, error)
 }
 
 type reasoningAccess struct {
@@ -264,6 +279,52 @@ func (a reasoningAccess) ListReasoningSummary(studentID string) ([]ReasoningSumm
 	return out, nil
 }
 
+func (a reasoningAccess) ListReasoningRollup(studentID string) ([]ReasoningExerciseRollup, error) {
+	rows, err := a.db.QueryContext(context.Background(), a.rebind(`
+		SELECT r.exercise_id, COUNT(*),
+		       COALESCE(SUM(CASE WHEN r.correct THEN 1 ELSE 0 END), 0),
+		       MAX(r.score),
+		       (SELECT r2.score FROM reasoning_attempts r2
+		         WHERE r2.student_id = r.student_id AND r2.exercise_id = r.exercise_id
+		         ORDER BY r2.created_at DESC, r2.id DESC LIMIT 1),
+		       MAX(r.created_at)
+		FROM reasoning_attempts r
+		WHERE r.student_id = ?
+		GROUP BY r.student_id, r.exercise_id
+	`), studentID)
+	if err != nil {
+		return nil, fmt.Errorf("reasoning rollup: query: %w", err)
+	}
+	defer rows.Close()
+	out := make([]ReasoningExerciseRollup, 0)
+	for rows.Next() {
+		var (
+			row  ReasoningExerciseRollup
+			last int64
+		)
+		if err := rows.Scan(&row.ExerciseID, &row.Attempts, &row.SolvedCount, &row.BestScore, &row.LastScore, &last); err != nil {
+			return nil, fmt.Errorf("reasoning rollup: scan: %w", err)
+		}
+		row.LastAttemptedAt = time.Unix(0, last).UTC()
+		out = append(out, row)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("reasoning rollup: rows: %w", err)
+	}
+	return out, nil
+}
+
+func (a reasoningAccess) CountReasoningAttempts(studentID, exerciseID string) (int, error) {
+	var n int
+	err := a.db.QueryRowContext(context.Background(), a.rebind(`
+		SELECT COUNT(*) FROM reasoning_attempts WHERE student_id = ? AND exercise_id = ?
+	`), studentID, exerciseID).Scan(&n)
+	if err != nil {
+		return 0, fmt.Errorf("reasoning attempt: count: %w", err)
+	}
+	return n, nil
+}
+
 func (s *SQLiteStore) RecordReasoningAttempt(a ReasoningAttempt) (ReasoningAttempt, bool, error) {
 	return s.Reasoning().RecordReasoningAttempt(a)
 }
@@ -280,6 +341,14 @@ func (s *SQLiteStore) ListReasoningSummary(studentID string) ([]ReasoningSummary
 	return s.Reasoning().ListReasoningSummary(studentID)
 }
 
+func (s *SQLiteStore) ListReasoningRollup(studentID string) ([]ReasoningExerciseRollup, error) {
+	return s.Reasoning().ListReasoningRollup(studentID)
+}
+
+func (s *SQLiteStore) CountReasoningAttempts(studentID, exerciseID string) (int, error) {
+	return s.Reasoning().CountReasoningAttempts(studentID, exerciseID)
+}
+
 func (s *PostgresStore) RecordReasoningAttempt(a ReasoningAttempt) (ReasoningAttempt, bool, error) {
 	return s.Reasoning().RecordReasoningAttempt(a)
 }
@@ -294,6 +363,14 @@ func (s *PostgresStore) ListReasoningAttempts(studentID string, limit int) ([]Re
 
 func (s *PostgresStore) ListReasoningSummary(studentID string) ([]ReasoningSummary, error) {
 	return s.Reasoning().ListReasoningSummary(studentID)
+}
+
+func (s *PostgresStore) ListReasoningRollup(studentID string) ([]ReasoningExerciseRollup, error) {
+	return s.Reasoning().ListReasoningRollup(studentID)
+}
+
+func (s *PostgresStore) CountReasoningAttempts(studentID, exerciseID string) (int, error) {
+	return s.Reasoning().CountReasoningAttempts(studentID, exerciseID)
 }
 
 var (
