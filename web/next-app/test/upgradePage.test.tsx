@@ -73,7 +73,7 @@ describe('Mathua Plus upgrade page', () => {
     expect(screen.getByText('Register interest')).toBeTruthy()
     expect(screen.getByText('$10')).toBeTruthy()
     expect(screen.queryByText('$6')).toBeNull()
-    expect(screen.getByText(/No free trial/i)).toBeTruthy()
+    expect(screen.queryByText(/No free trial/i)).toBeNull()
   })
 
   it('shows contributor access without a subscription', async () => {
@@ -102,6 +102,6 @@ describe('Mathua Plus upgrade page', () => {
     api.requestCheckout.mockRejectedValue(Object.assign(new Error('Billing is not open'), { status: 503 }))
     render(<UpgradePage />)
     fireEvent.click(await screen.findByText('Register interest'))
-    expect(await screen.findByText(/Your interest was recorded and no payment was taken/i)).toBeTruthy()
+    expect(await screen.findByText(/Your interest was recorded\. No payment was taken\./i)).toBeTruthy()
   })
 })

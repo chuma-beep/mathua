@@ -8,7 +8,7 @@ it. The measurement belongs to `scripts/audit_lesson_media.py`, which writes
 
 ## 1. What is missing
 
-31 paragraphs across 15 lessons read as a caption whose image was dropped: 0 `certain`, 30 `strong`
+31 paragraphs across 17 lessons read as a caption whose image was dropped: 0 `certain`, 30 `strong`
 and 1 `likely`. Every one sits
 in `data/lessons/teaching/`. The `certain` tier, the one that opened with an
 auto-numbered `Figure 3.2` label, which the PreTeXt conversion emits for a figure and keeps when it

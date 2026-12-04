@@ -11,7 +11,7 @@ import DailyGoalControl from '../../components/DailyGoalControl'
 import PlanEditor from '../../components/PlanEditor'
 import { Input } from '@/components/ui/input'
 import Footer from '../../components/Footer'
-import { getSettings, getScores, updateSettings, updateProfileName, changePassword, uploadAvatar, deleteAvatar, avatarImageUrl, getIdentities, deleteIdentity, createLinkToken, requestEmailVerification, startOAuthLogin, getConfig, OAUTH_LABELS, type OAuthProvider, enableShare, disableShare, type UserSettings, getNotificationPreferences, updateNotificationPreferences, listPushDevices, revokePushDevice, type NotificationPreferences, type NotificationDevice, getBillingStatus, cancelSubscription, type BillingStatus } from '../../lib/api'
+import { getSettings, getScores, updateSettings, updateProfileName, changePassword, uploadAvatar, deleteAvatar, avatarImageUrl, getIdentities, deleteIdentity, createLinkToken, requestEmailVerification, startOAuthLogin, getConfig, OAUTH_LABELS, type OAuthProvider, enableShare, disableShare, type UserSettings, getNotificationPreferences, updateNotificationPreferences, listPushDevices, revokePushDevice, type NotificationPreferences, type NotificationDevice, getBillingStatus, cancelSubscription, getBillingPortal, type BillingStatus } from '../../lib/api'
 import { browserPushSupported, subscribeBrowserPush, unsubscribeBrowserPush } from '../../lib/push'
 import { isLoggedIn, getUserInfo, setUserInfo } from '../../lib/auth'
 import { DICEBEAR_STYLES, dicebearUrl, randomDicebear, type DicebearPick } from '../../lib/dicebear'
@@ -127,6 +127,8 @@ export default function SettingsPage() {
   const [confirmingCancel, setConfirmingCancel] = useState(false)
   const [canceling, setCanceling] = useState(false)
   const [cancelMessage, setCancelMessage] = useState('')
+  const [portalBusy, setPortalBusy] = useState(false)
+  const [portalMessage, setPortalMessage] = useState('')
 
   useEffect(() => {
     if (!isLoggedIn()) {
@@ -212,6 +214,29 @@ export default function SettingsPage() {
       setCancelMessage(e instanceof Error ? e.message : 'Could not cancel the subscription')
     } finally {
       setCanceling(false)
+    }
+  }
+
+  // The portal is a page we do not host, so the tab is opened during the click
+  // and pointed at Paddle once the server has minted the session. Opening it
+  // after the await would be treated as a popup the learner never asked for.
+  const openBillingPortal = async () => {
+    setPortalMessage('')
+    setPortalBusy(true)
+    const tab = window.open('', '_blank')
+    if (tab) tab.opener = null
+    try {
+      const url = await getBillingPortal()
+      if (tab) {
+        tab.location.href = url
+      } else {
+        window.location.href = url
+      }
+    } catch {
+      tab?.close()
+      setPortalMessage('Could not open the Paddle portal. Try again in a moment.')
+    } finally {
+      setPortalBusy(false)
     }
   }
 
@@ -752,6 +777,24 @@ export default function SettingsPage() {
                     ) : null}
                     {cancelMessage ? (
                       <p role="status" className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">{cancelMessage}</p>
+                    ) : null}
+                    {billing?.provider === 'paddle' && billing?.provider_customer_id ? (
+                      <div className="mt-4">
+                        <button
+                          type="button"
+                          onClick={openBillingPortal}
+                          disabled={portalBusy}
+                          className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
+                        >
+                          {portalBusy ? 'Opening Paddle' : 'Manage payment method and invoices'}
+                        </button>
+                        <p className="mt-2 font-mono text-[11px] leading-5 text-mathua-muted">
+                          Opens Paddle, which holds the card and issues the receipts.
+                        </p>
+                        {portalMessage ? (
+                          <p role="status" className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">{portalMessage}</p>
+                        ) : null}
+                      </div>
                     ) : null}
                   </>
                 )}

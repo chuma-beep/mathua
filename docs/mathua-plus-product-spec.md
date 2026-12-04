@@ -24,14 +24,20 @@ is enforced on the server, not inferred from a client flag.
 
 ### Reasoning Lab
 
-Implemented. Twenty-four original exercises in three forms: assumption
-identification, counterexample selection and proof order. Each exercise names a
-canonical DSA concept and knowledge point. Attempts are idempotent by
-`attempt_key`, stored per learner and readable only by that learner. An attempt
-awards no XP, changes no mastery and does not move the review schedule. The
-catalogue is public only to an entitled signed-in learner; the answer key never
-leaves the server. Option and step ids are signed so a browser cannot invent a
-valid order.
+Implemented. One hundred and fifty original exercises across eight corpus
+domains, in three forms: assumption identification, counterexample selection and
+proof order. Each exercise names a corpus concept and one of its three knowledge
+points. Attempts are idempotent by `attempt_key`, stored per learner and readable
+only by that learner. An attempt awards no XP, changes no mastery and does not
+move the review schedule.
+
+A Free account receives three sampler exercises, one per kind, and may answer
+only those. The full catalogue is served only to an entitled signed-in learner.
+The answer key never leaves the server, and the explanation is returned on a
+correct answer or after the learner has missed the same exercise twice. Option
+and step ids are signed so a browser cannot invent a valid order. The queue can
+be ordered by the learner's own state: due for review, then concepts in a
+confirmed Course Mapper map, then active concept progress.
 
 ### Readiness and Retention
 
@@ -107,7 +113,7 @@ or delete them.
 | Guest | allowed where currently supported | denied |
 | Free account | allowed | denied |
 | Active Plus | allowed | allowed until paid-through date |
-| Trial | allowed | denied, because no trial is sold |
+| Trial | not sold | not sold, because Plus starts only after a verified payment |
 | Canceled | allowed | allowed until paid-through date |
 | Expired | allowed | denied |
 | Payment failure | allowed | allowed only inside the explicit grace window |
@@ -120,8 +126,9 @@ or delete them.
 ### Free learner
 
 Signs up, learns, reviews and sees the existing progress. Opening Reasoning
-Lab or Course Mapper shows a Plus explanation that links to `/upgrade`. Nothing
-in the free loop is blocked.
+Lab shows the three sampler exercises and a link to `/upgrade`. Opening Course
+Mapper shows a Plus explanation that links to `/upgrade`. Nothing in the free
+loop is blocked.
 
 ### Paid learner
 

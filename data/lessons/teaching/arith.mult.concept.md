@@ -487,23 +487,8 @@ Multiply:
 
 |                    |                                                 |
 |--------------------|-------------------------------------------------|
-| (a) $47 \cdot 10$. | \$\begin{array}{r}                              
-                      {47} \\                              
-                      \underset{\text{\_\_\_}}{\times 10} \\           
-                      00 \\                                            
-                      \underset{\text{\_\_\_}}{470} \\                 
-                      470                                              
-                      \end{array}\$                                    |
-| (b) $47 \cdot 100$ | \$\begin{array}{r}                              
-                      {47\ } \\                                        
-                      {\underset{\text{\_\_\_\_\_}}{\times 100}\ } \\  
-                      {00\;} \\                                        
-                      \underset{\text{\_\_\_\_\_}}{\begin{array}{r}    
-                      000 \\                                           
-                      {4700}                                           
-                      \end{array}} \\                                  
-                      {4,700\ }                                        
-                      \end{array}\$                                    |
+| $47 \cdot 10 = 470$ |
+| $47 \cdot 100 = 4,700$ |
 
 When we multiplied 47 times 10, the product was 470. Notice that 10 has one zero, and we put one zero after 47 to get the product. When we multiplied 47 times 100, the product was 4,700. Notice that 100 has two zeros and we put two zeros after 47 to get the product.
 
@@ -722,12 +707,7 @@ We are asked to find the total number of tiles.
 |----|----|
 | Write a phrase. | the product of 8 and 14 |
 | Translate to math notation. | $8 \cdot 14$ |
-| Multiply to simplify. | \$\begin{matrix}
-\qquad \\
-{\overset{3}{1}4} \\
-{\underset{\text{\_\_\_}}{\times 8}} \\
-112
-\end{matrix}\$ |
+| Multiply to simplify. | $14 \times 8 = 112$ |
 | Write a sentence to answer the question. | Van needs 112 tiles for his patio. |
 
 ### Try It 1.107
@@ -758,12 +738,7 @@ We are asked to find the area of the kitchen ceiling.
 |----|----|
 | Write a phrase for the area. | the product of 9 and 12 |
 | Translate to math notation. | $9 \cdot 12$ |
-| Multiply. | \$\begin{matrix}
-\qquad \\
-{\overset{1}{1}2} \\
-{\underset{\text{\_\_\_}}{\times 9}} \\
-108
-\end{matrix}\$ |
+| Multiply. | $12 \times 9 = 108$ |
 | Answer with a sentence. | The area of Jen's kitchen ceiling is 108 square feet. |
 
 ### Try It 1.109

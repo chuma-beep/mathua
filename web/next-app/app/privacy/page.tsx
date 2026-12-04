@@ -133,16 +133,15 @@ export default function PrivacyPage() {
           and not used as a training corpus. Every query is scoped to the
           authenticated learner. You can delete the document at any time and
           the map, topics, plans, revisions and diagnostic references go with
-          it. There is no automatic expiry in this build; retention is manual
+          it. There is no automatic expiry; retention is manual
           deletion or account deletion.
         </p>
 
         <h2 style={h2Style}>Billing and contributor recognition</h2>
         <p style={textStyle}>
-          Billing is not open in this build. No card is charged and no checkout is
-          created. If billing is enabled later, Mathua will store the provider
+          Mathua Plus billing is handled by Paddle. Mathua stores the provider
           customer and subscription identifiers, the plan status, the current
-          period and an audit row for each verified webhook. It will not store
+          period and an audit row for each verified webhook. It does not store
           card numbers. A contributor record stores the GitHub numeric account
           id, the current username, the linked Mathua account, the approval and
           revocation decision and an audit trail. The registry is not public and

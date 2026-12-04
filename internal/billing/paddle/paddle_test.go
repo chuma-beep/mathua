@@ -1,6 +1,7 @@
 package paddle
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -295,5 +296,52 @@ func TestParseEventDoesNotTreatNextBillingAsATrial(t *testing.T) {
 	}
 	if !event.TrialEndsAt.IsZero() {
 		t.Fatalf("trial end invented from the next charge: %s", event.TrialEndsAt)
+	}
+}
+
+// A portal session is minted for one customer and the caller gets only the
+// overview link. The per-subscription deep links are dropped on purpose.
+func TestCreatePortalSessionSendsTheCustomerAndSubscription(t *testing.T) {
+	var gotPath, gotBody string
+	fake := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotPath = r.URL.Path
+		raw := make([]byte, r.ContentLength)
+		_, _ = r.Body.Read(raw)
+		gotBody = string(raw)
+		if r.Header.Get("Authorization") != "Bearer key" {
+			t.Errorf("authorization = %q", r.Header.Get("Authorization"))
+		}
+		_, _ = w.Write([]byte(`{"data":{"urls":{"general":{"overview":"https://sandbox-customer-portal.paddle.com/session/abc"},"subscriptions":[{"id":"sub_1","cancel_subscription":"https://x"}]}}}`))
+	}))
+	defer fake.Close()
+
+	c := New(Config{APIKey: "key", Environment: "sandbox", BaseURL: fake.URL})
+	link, err := c.CreatePortalSession(context.Background(), "ctm_1", []string{"sub_1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if link != "https://sandbox-customer-portal.paddle.com/session/abc" {
+		t.Errorf("link = %q", link)
+	}
+	if gotPath != "/customers/ctm_1/portal-sessions" {
+		t.Errorf("path = %q", gotPath)
+	}
+	if !strings.Contains(gotBody, `"sub_1"`) {
+		t.Errorf("body = %q", gotBody)
+	}
+}
+
+func TestCreatePortalSessionRejectsAnUnsafeReply(t *testing.T) {
+	fake := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"data":{"urls":{"general":{"overview":"http://insecure.example"}}}}`))
+	}))
+	defer fake.Close()
+
+	c := New(Config{APIKey: "key", Environment: "sandbox", BaseURL: fake.URL})
+	if _, err := c.CreatePortalSession(context.Background(), "ctm_1", nil); err == nil {
+		t.Fatal("http overview url accepted")
+	}
+	if _, err := c.CreatePortalSession(context.Background(), "", nil); err == nil {
+		t.Fatal("empty customer id accepted")
 	}
 }

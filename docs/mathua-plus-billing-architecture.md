@@ -141,7 +141,6 @@ adapter.
 - Tax registration and invoices.
 - Dunning email.
 - Proration and plan changes.
-- A provider-specific customer portal.
 - Automatic reconciliation job.
 
 These are deliberate omissions, not hidden features.
@@ -155,8 +154,11 @@ only:
   `custom_data.student_id`.
 - The hosted `checkout.url` is returned to the browser. A redirect is not proof
   of payment.
-- `Paddle-Signature` is HMAC-SHA256 over `timestamp:raw_body`, with a five-second
+- `Paddle-Signature` is HMAC-SHA256 over `timestamp:raw_body`, with a 60-second
   tolerance and support for multiple `h1` values during rotation.
+- `POST /customers/{customer_id}/portal-sessions` mints a customer portal
+  session. Only the overview URL is returned; the per-subscription deep links
+  are dropped because the browser needs none of them.
 - Subscription and transaction events are translated into the existing
   `billing.Event` vocabulary, then applied by the same `billing.Apply` and
   `storage.ApplyBillingEvent` path.

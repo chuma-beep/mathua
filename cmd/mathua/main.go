@@ -974,7 +974,7 @@ func main() {
 // enforcing header would break the app before the report window has shown what
 // else needs an allowance. The Go binary served without these headers at all,
 // so a single-binary deployment had no CSP, HSTS or permissions policy.
-const contentSecurityPolicy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://accounts.google.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'"
+const contentSecurityPolicy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://accounts.google.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.paddle.com https://accounts.google.com https://www.googleapis.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://*.paddle.com https://accounts.google.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'"
 
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

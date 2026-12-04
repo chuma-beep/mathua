@@ -1,4 +1,4 @@
-A whole number can always be written over denominator one, which lets the fraction multiplication rule apply unchanged. Writing 8 as \(\frac{8}{1}\) makes the product \(\frac{3}{4} \times \frac{8}{1} = \frac{24}{4}\), and cancelling stays legal across the single product.
+A whole number can always be written over denominator one, which lets the fraction multiplication rule apply unchanged. Writing 8 as $\frac{8}{1}$ makes the product $\frac{3}{4} \times \frac{8}{1} = \frac{24}{4}$, and cancelling stays legal across the single product.
 
 ## 4.2 Multiply and Divide Fractions
 
@@ -323,15 +323,15 @@ Multiply, and write the answer in simplified form: $- \frac{14}{15} \cdot \frac{
 <tbody>
 <tr>
 <td></td>
-<td>$$- \frac{14}{15} \cdot \frac{20}{21}$$</td>
+<td>-14/15 · 20/21</td>
 </tr>
 <tr>
 <td>Determine the sign of the product; multiply.</td>
-<td>$$- \frac{14}{15} \cdot \frac{20}{21}$$</td>
+<td>-14/15 · 20/21</td>
 </tr>
 <tr>
 <td>Are there any common factors in the numerator and the denominator?<br />
-$ $We know that 7 is a factor of 14 and 21, and 5 is a factor of 20 and 15.</td>
+We know that 7 is a factor of 14 and 21, and 5 is a factor of 20 and 15.</td>
 <td></td>
 </tr>
 <tr>
@@ -340,11 +340,11 @@ $ $We know that 7 is a factor of 14 and 21, and 5 is a factor of 20 and 15.</td>
 </tr>
 <tr>
 <td>Remove the common factors.</td>
-<td>$$- \frac{2 \cdot 4}{3 \cdot 3}$$</td>
+<td>-2·4 / (3·3)</td>
 </tr>
 <tr>
 <td>Multiply the remaining factors.</td>
-<td>$$- \frac{8}{9}$$</td>
+<td>-8/9</td>
 </tr>
 </tbody>
 </table>
@@ -704,4 +704,4 @@ Divide, and write the answer in simplified form: $\frac{5}{14} \div \frac{15}{28
 
 ### Common mistake
 
-A whole number multiplies the numerator, not the denominator: \(\frac{3}{4} \times 8 = \frac{24}{4} = 6\), not \(\frac{3}{32}\). Write the whole over 1 first so the numerator and denominator roles stay visible.
+A whole number multiplies the numerator, not the denominator: $\frac{3}{4} \times 8 = \frac{24}{4} = 6$, not $\frac{3}{32}$. Write the whole over 1 first so the numerator and denominator roles stay visible.

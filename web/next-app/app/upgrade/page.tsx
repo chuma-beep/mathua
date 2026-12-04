@@ -16,6 +16,7 @@ import {
   type Entitlement,
   type PlusPricing,
 } from '../../lib/api'
+import { openPaddleCheckout, paddleClientToken } from '../../lib/paddleCheckout'
 
 function dateLabel(value?: string) {
   if (!value) return ''
@@ -45,19 +46,19 @@ const FREE_FEATURES = [
 
 const PLUS_FEATURES = [
   {
-    title: 'Reasoning Lab',
-    body: 'Original assumption, counterexample and proof-order exercises with a recorded attempt history. No XP or mastery side effects.',
-    href: '/reasoning',
-  },
-  {
-    title: 'Readiness & Retention',
-    body: 'The Course Mapper dashboard: coverage, retention risk, review debt, recent accuracy and prerequisite weaknesses, with the evidence behind each figure.',
-    href: '/course-mapper',
-  },
-  {
     title: 'Course Mapper',
     body: 'Upload a PDF or DOCX syllabus, review every extracted topic and mapping, correct it, then build a deadline-aware plan.',
     href: '/course-mapper',
+  },
+  {
+    title: 'Readiness & Retention',
+    body: 'Coverage, retention risk, review debt, recent accuracy and prerequisite weaknesses for the plan you built, with the evidence behind each figure.',
+    href: '/course-mapper',
+  },
+  {
+    title: 'Reasoning Lab',
+    body: '150 original exercises across eight domains: identify assumptions, choose counterexamples and order proofs, with a recommended queue. No XP or mastery side effects.',
+    href: '/reasoning',
   },
 ]
 
@@ -109,20 +110,94 @@ export default function UpgradePage() {
     }
   }, [loggedIn])
 
+  // Paddle returns the learner here with the transaction id. The server created
+  // it; the overlay only collects the payment details.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const transactionId = params.get('_ptxn')
+    if (!transactionId) return
+    if (!paddleClientToken()) {
+      setNotice('Checkout is not configured for this build.')
+      return
+    }
+    let live = true
+    openPaddleCheckout({
+      transactionId,
+      successUrl: `${window.location.origin}/upgrade?checkout=complete`,
+      onCompleted: () => {
+        if (live) window.location.replace('/upgrade?checkout=complete')
+      },
+    }).then((opened) => {
+      if (live && !opened) setNotice('Paddle checkout could not load. Reload the page to try again.')
+    })
+    return () => {
+      live = false
+    }
+  }, [])
+
+  // The webhook is the source of truth. After the overlay closes the plan can
+  // take a moment to appear, so the page asks a few times instead of claiming
+  // success before the trigger has run.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('checkout') !== 'complete') return
+    setNotice('Payment received. Paddle confirms it in a moment and this page updates when it does.')
+    if (!loggedIn) return
+    let live = true
+    let attempts = 0
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const poll = async () => {
+      try {
+        const [ent, status] = await Promise.all([getEntitlements(), getBillingStatus()])
+        if (!live) return
+        setEntitlement(ent)
+        setBilling(status)
+        if (ent.premium) {
+          setNotice('Plus is active. Paddle sends the receipt by email.')
+          return
+        }
+      } catch {
+        // The status endpoint can be briefly unavailable. Try again below.
+      }
+      attempts += 1
+      if (!live || attempts >= 10) return
+      timer = setTimeout(poll, 2000)
+    }
+    void poll()
+    return () => {
+      live = false
+      if (timer) clearTimeout(timer)
+    }
+  }, [loggedIn])
+
   const hasPlus = entitlement?.premium ?? false
   const isContributor = entitlement?.contributor ?? false
-
   const checkout = async () => {
     setBusy(true)
     setNotice('')
     try {
       const session = await requestCheckout(plan)
-      window.location.assign(session.checkout_url)
+      if (!paddleClientToken()) {
+        // Without a client token the overlay cannot open, and the provider's own
+        // link points at the configured default payment page, which is production.
+        // Sending a local tester there is a 404, so say what is wrong instead.
+        setNotice('Checkout is not configured for this build.')
+        return
+      }
+      const successUrl = `${window.location.origin}/upgrade?checkout=complete`
+      const opened = await openPaddleCheckout({
+        transactionId: session.transaction_id,
+        successUrl,
+        onCompleted: () => window.location.replace(successUrl),
+      })
+      if (!opened) {
+        setNotice('Paddle checkout could not load. Reload the page and try again.')
+      }
     } catch (err) {
       const message = getErrorMessage(err)
       setNotice(
         message.includes('not open')
-          ? 'Billing is not open in this build. Your interest was recorded and no payment was taken.'
+          ? 'Your interest was recorded. No payment was taken.'
           : message,
       )
     } finally {
@@ -134,10 +209,11 @@ export default function UpgradePage() {
     <>
       <Header />
       <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-24 sm:px-6">
-        <SectionHeader label="Mathua Plus" title="More than the next question" />
+        <SectionHeader label="Mathua Plus" title="Your syllabus, turned into a plan" />
         <p className="max-w-3xl font-mono text-[12px] leading-6 text-mathua-secondary">
-          Mathua&apos;s learning loop stays free. Plus adds reasoning assessment, an evidence-based
-          readiness view and the Course Mapper workflow. One price in US dollars for every learner.
+          Course Mapper turns a PDF or DOCX syllabus into a reviewed, deadline-aware plan.
+          Reasoning assessment and an evidence-based readiness view support it. One price in
+          US dollars for every learner.
         </p>
 
         {error ? (
@@ -208,7 +284,7 @@ export default function UpgradePage() {
 
           <section className="border border-mathua-blue p-5">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-mathua-blue">Plus</h2>
-            <p className="mt-2 font-sans text-2xl text-mathua-primary">Reasoning, readiness and a plan</p>
+            <p className="mt-2 font-sans text-2xl text-mathua-primary">Course Mapper, readiness and reasoning</p>
             <div className="mt-4 space-y-4">
               {PLUS_FEATURES.map((feature) => (
                 <div key={feature.title}>
@@ -244,6 +320,13 @@ export default function UpgradePage() {
                         ))}
                       </div>
                     </fieldset>
+                    {plan === 'monthly' ? (
+                      <p className="mt-2 font-mono text-[10px] leading-5 text-mathua-secondary">
+                        Annual: {money(pricing.annual_minor, pricing.currency)} a year,{' '}
+                        {money(pricing.annual_monthly_equivalent_minor, pricing.currency)} a month
+                        equivalent. Save {pricing.savings_percent}%.
+                      </p>
+                    ) : null}
 
                     <div className="mt-4" aria-live="polite">
                       {plan === 'monthly' ? (
@@ -275,9 +358,6 @@ export default function UpgradePage() {
                       Prices are in {pricing.currency}. Paddle may show your local currency at checkout.
                       The amount shown there is the amount charged.
                     </p>
-                    <p className="mt-1 font-mono text-[10px] leading-5 text-mathua-muted">
-                      No free trial. Plus starts after the first verified payment.
-                    </p>
 
                     {billing?.checkout_available ? (
                       <>
@@ -290,14 +370,13 @@ export default function UpgradePage() {
                           {busy ? 'Opening checkout' : `Continue with ${plan}`}
                         </button>
                         <p className="mt-2 font-mono text-[10px] text-mathua-muted">
-                          You finish on Paddle&apos;s checkout page. Card details never reach Mathua.
+                          You finish in Paddle&apos;s secure checkout. Card details never reach Mathua.
                         </p>
                       </>
                     ) : (
                       <>
                         <p className="mt-2 font-mono text-[11px] text-mathua-secondary">
-                          Billing is not open yet. The button records interest and cannot create a
-                          checkout or charge a card.
+                          Plus is not on sale yet. The button records your interest.
                         </p>
                         <button
                           type="button"
@@ -340,25 +419,6 @@ export default function UpgradePage() {
           </p>
         </section>
 
-        <section className="mt-10 border border-mathua-border p-5">
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-mathua-muted">Contributors</h2>
-          <p className="mt-2 text-sm text-mathua-secondary">
-            Approved contributors receive every Plus capability without a subscription or payment.
-            Approval is manual and based on a qualifying contribution, not on starring the
-            repository or opening an issue. Sign in with GitHub so Mathua can recognise the
-            verified numeric account id; the username is display data and can change.
-          </p>
-          <p className="mt-2 text-sm text-mathua-secondary">
-            The contributor record is not public. An administrator reviews the contribution and
-            records the decision. Revocation is explicit and audited.
-          </p>
-        </section>
-
-        <p className="mt-8 font-mono text-[10px] leading-5 text-mathua-muted">
-          Prices are listed in US dollars. Checkout is created by the server from the two configured
-          plans, so a browser cannot choose or change an amount. The free learning loop is not
-          time-limited and does not depend on a payment method.
-        </p>
       </main>
       <Footer />
     </>

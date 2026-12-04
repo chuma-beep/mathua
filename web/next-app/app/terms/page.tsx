@@ -5,7 +5,7 @@ import Footer from '../../components/Footer'
 
 export const metadata: Metadata = {
   title: 'Terms of service, Mathua',
-  description: 'Proposed terms for the free learning loop and Mathua Plus.',
+  description: 'Terms for the free learning loop and Mathua Plus.',
 }
 
 const p = 'mt-4 text-sm leading-7 text-mathua-secondary'
@@ -39,15 +39,14 @@ export default function TermsPage() {
 
         <h2 className={h2}>Mathua Plus and billing</h2>
         <p className={p}>
-          Mathua Plus costs USD 10 per month, or USD 84 per year billed once a year. There is no free
-          trial. Paddle acts as the merchant of record and handles payment, tax and invoices. The
-          price and billing period shown at checkout govern that purchase.
+          Mathua Plus costs USD 10 per month, or USD 84 per year billed once a year. Paddle acts as
+          the merchant of record and handles payment, tax and invoices. The price and billing
+          period shown at checkout govern that purchase.
         </p>
         <p className={p}>
           Cancel in Settings at any time. A canceled subscription keeps access until the paid-through
           date. A failed payment has a short grace period. A refund or chargeback may end access
-          immediately. Approved contributors receive Plus without a subscription and without a
-          charge.
+          immediately.
         </p>
 
         <h2 className={h2}>Uploaded documents</h2>

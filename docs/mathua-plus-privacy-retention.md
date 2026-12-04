@@ -34,12 +34,20 @@ not a claim of GDPR, NDPR or other compliance.
   detaches and revokes a contributor record instead of deleting the audit
   evidence.
 - Uploaded text is not written to application logs or product events.
-- No OCR service receives an uploaded document. The optional Course Mapper
-  AI match assistant is off unless the operator enables AI. When a learner
-  presses **Ask AI for a better match**, it sends only the selected line, its
-  section heading, the course title and a shortlist of candidate concept
-  labels. It does not send the uploaded file, the learner id or the full
-  extraction.
+- No OCR service receives an uploaded document. Course Mapper AI assistance is
+  off unless the operator enables AI.
+- When it is on, the first mapping pass sends a compact structural digest of at
+  most 18 KiB: the first pages, the table of contents and the unit headings. It
+  never sends the file, the original bytes, the learner id or the full
+  extraction. The provider contract requires zero data retention, so the
+  request is not stored or used for training, and `AI_ZDR_CONFIRMED` records the
+  operator's confirmation of that contract.
+- The match assistant behind **Ask AI for a better match** sends only the
+  selected line, its section heading, the course title and a shortlist of
+  candidate concept labels.
+- Every AI request is classified as pseudonymous. A provider failure, a quota
+  limit or a missing key falls back to the deterministic lexical mapper, and the
+  map records which path produced it.
 
 ## Retention proposal
 

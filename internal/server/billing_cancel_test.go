@@ -28,6 +28,7 @@ func seedPaddleSubscription(t *testing.T, store storage.Repository, studentID st
 			StudentID:              studentID,
 			Provider:               "paddle",
 			ProviderSubscriptionID: "sub_1",
+			ProviderCustomerID:     "ctm_1",
 			PriceID:                "pri_monthly",
 			Status:                 "active",
 			CurrentPeriodEnd:       now.Add(15 * 24 * time.Hour),

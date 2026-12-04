@@ -1,4 +1,4 @@
-# Cartesian Coordinates
+# Plotting Points on the Cartesian Plane
 
 When we visualize a relationship between two variables, we use the *Cartesian coordinate system*. This section covers the basic vocabulary and imagery  of the Cartesian coordinate system.
 

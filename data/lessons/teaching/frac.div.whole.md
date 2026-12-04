@@ -325,15 +325,15 @@ Multiply, and write the answer in simplified form: $- \frac{14}{15} \cdot \frac{
 <tbody>
 <tr>
 <td></td>
-<td>$$- \frac{14}{15} \cdot \frac{20}{21}$$</td>
+<td>-14/15 · 20/21</td>
 </tr>
 <tr>
 <td>Determine the sign of the product; multiply.</td>
-<td>$$- \frac{14}{15} \cdot \frac{20}{21}$$</td>
+<td>-14/15 · 20/21</td>
 </tr>
 <tr>
 <td>Are there any common factors in the numerator and the denominator?<br />
-$ $We know that 7 is a factor of 14 and 21, and 5 is a factor of 20 and 15.</td>
+We know that 7 is a factor of 14 and 21, and 5 is a factor of 20 and 15.</td>
 <td></td>
 </tr>
 <tr>
@@ -342,11 +342,11 @@ $ $We know that 7 is a factor of 14 and 21, and 5 is a factor of 20 and 15.</td>
 </tr>
 <tr>
 <td>Remove the common factors.</td>
-<td>$$- \frac{2 \cdot 4}{3 \cdot 3}$$</td>
+<td>-2·4 / (3·3)</td>
 </tr>
 <tr>
 <td>Multiply the remaining factors.</td>
-<td>$$- \frac{8}{9}$$</td>
+<td>-8/9</td>
 </tr>
 </tbody>
 </table>
@@ -706,6 +706,6 @@ Divide, and write the answer in simplified form: $\frac{5}{14} \div \frac{15}{28
 
 ### Common mistake
 
-Dividing by a fraction below 1 enlarges the result. \(3\div\frac{1}{4}=12\) because twelve
-quarters fill 3 wholes, not \(\frac{3}{4}\). The whole number becomes the numerator over 1 before the
-reciprocal is taken: \(3\div\frac{1}{4}=\frac{3}{1}\cdot\frac{4}{1}\).
+Dividing by a fraction below 1 enlarges the result. $3\div\frac{1}{4}=12$ because twelve
+quarters fill 3 wholes, not $\frac{3}{4}$. The whole number becomes the numerator over 1 before the
+reciprocal is taken: $3\div\frac{1}{4}=\frac{3}{1}\cdot\frac{4}{1}$.

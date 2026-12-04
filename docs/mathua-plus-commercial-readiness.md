@@ -14,8 +14,8 @@ recorded.
 ## What is implemented
 
 - Three Plus capabilities with one declaration in `internal/entitlements`.
-- Server-side denial for Free accounts on Reasoning Lab, the Course Mapper
-  subtree and the Readiness dashboard.
+- Server-side gating: Free accounts get three Reasoning Lab samplers, and the
+  Course Mapper subtree and Readiness dashboard are denied.
 - Contributor registry keyed by immutable GitHub numeric id, linked from the
   verified GitHub OAuth callback.
 - Contributor grant computed at read time, so billing cannot overwrite it.

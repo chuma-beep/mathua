@@ -18,6 +18,7 @@ const updateNotificationPreferencesMock = vi.fn()
 const listPushDevicesMock = vi.fn()
 const getBillingStatusMock = vi.fn()
 const cancelSubscriptionMock = vi.fn()
+const getBillingPortalMock = vi.fn()
 
 let mockUser: { student_id: string; name: string; username: string } | null = {
   student_id: 's1',
@@ -44,6 +45,7 @@ vi.mock('../lib/api', () => ({
   getIdentities: (...a: unknown[]) => getIdentitiesMock(...a),
   getBillingStatus: (...a: unknown[]) => getBillingStatusMock(...a),
   cancelSubscription: (...a: unknown[]) => cancelSubscriptionMock(...a),
+  getBillingPortal: (...a: unknown[]) => getBillingPortalMock(...a),
   deleteIdentity: (...a: unknown[]) => deleteIdentityMock(...a),
   createLinkToken: (...a: unknown[]) => createLinkTokenMock(...a),
   requestEmailVerification: (...a: unknown[]) => requestEmailVerificationMock(...a),
@@ -130,6 +132,7 @@ describe('Settings Profile section', () => {
       ok: true,
       message: 'Cancellation scheduled. Access continues until the paid period ends.',
     })
+    getBillingPortalMock.mockReset().mockResolvedValue('https://sandbox-customer-portal.paddle.com/session/abc')
   })
 
   // jsdom lacks implicit form submission: clicking a submit button does not
@@ -225,6 +228,47 @@ describe('Settings Profile section', () => {
     render(<SettingsPage />)
     expect(await screen.findByText('Compare Free and Plus')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Cancel subscription' })).toBeNull()
+  })
+
+  // The card on file belongs to Paddle. Settings links to the portal rather
+  // than collecting payment details, and the link only exists once Paddle has
+  // a customer record for this account.
+  it('opens the Paddle portal from Settings', async () => {
+    getBillingStatusMock.mockResolvedValue({
+      configured: true,
+      checkout_available: true,
+      prices_approved: true,
+      provider: 'paddle',
+      plan: 'premium',
+      status: 'active',
+      source: 'paddle',
+      current_period_end: '2027-01-15T12:00:00Z',
+      provider_customer_id: 'ctm_1',
+      message: 'Mathua Plus is active.',
+    })
+    const tab = { opener: null as unknown, location: { href: '' }, close: vi.fn() }
+    const openSpy = vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window)
+    render(<SettingsPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Manage payment method and invoices' }))
+    await waitFor(() => expect(getBillingPortalMock).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(tab.location.href).toBe('https://sandbox-customer-portal.paddle.com/session/abc'))
+    openSpy.mockRestore()
+  })
+
+  it('hides the portal link without a Paddle customer record', async () => {
+    getBillingStatusMock.mockResolvedValue({
+      configured: false,
+      checkout_available: false,
+      prices_approved: false,
+      provider: 'manual',
+      plan: 'free',
+      status: 'unknown',
+      source: '',
+      message: 'Billing is not open yet.',
+    })
+    render(<SettingsPage />)
+    expect(await screen.findByText('Compare Free and Plus')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Manage payment method and invoices' })).toBeNull()
   })
 
   it('prefills the display name and saves it', async () => {

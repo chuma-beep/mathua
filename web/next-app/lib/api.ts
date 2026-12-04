@@ -1181,6 +1181,19 @@ export async function cancelSubscription(): Promise<{ ok: boolean; cancel_at?: s
   return (await res.json()) as { ok: boolean; cancel_at?: string; message: string }
 }
 
+/**
+ * Mints a Paddle customer portal session. The server returns only the overview
+ * URL, because that is all the browser needs and every extra URL is another
+ * value that can leak through a referrer header.
+ */
+export async function getBillingPortal(): Promise<string> {
+  const res = await authedFetch(`${API_BASE}/api/billing/portal`, { method: 'POST' })
+  if (!res.ok) await throwWithResponse(res, 'Could not open the billing portal')
+  const data = (await res.json()) as { url?: string }
+  if (!data.url) throw new Error('The billing portal did not return a link')
+  return data.url
+}
+
 export interface BillingEvent {
   event: string
   occurred_at: string

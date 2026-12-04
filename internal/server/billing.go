@@ -200,6 +200,56 @@ func (s *Server) handleBillingCancel(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// handleBillingPortal mints a Paddle customer portal session for the caller.
+// The portal is where a learner updates the card, downloads invoices and sees
+// receipts, so Mathua never stores payment details and support does not have to
+// forward invoice requests by hand.
+func (s *Server) handleBillingPortal(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	studentID, _ := r.Context().Value(authStudentKey{}).(string)
+	if studentID == "" {
+		writeError(w, "sign in to manage billing", http.StatusUnauthorized)
+		return
+	}
+	if !s.registeredAccount(studentID) {
+		writeError(w, "register the account before managing billing", http.StatusForbidden)
+		return
+	}
+	store, ok := s.billingStore()
+	if !ok {
+		writeError(w, "billing is not open yet", http.StatusConflict)
+		return
+	}
+	sub, err := store.GetBillingSubscription(studentID)
+	if err != nil {
+		log.Printf("billing portal: read subscription: %v", err)
+		writeError(w, "could not read the subscription", http.StatusInternalServerError)
+		return
+	}
+	if sub == nil || sub.Provider != "paddle" || sub.ProviderCustomerID == "" {
+		writeError(w, "there is no Paddle customer record for this account", http.StatusConflict)
+		return
+	}
+	if s.paddle == nil {
+		writeError(w, "billing is not open yet", http.StatusConflict)
+		return
+	}
+	var subscriptionIDs []string
+	if sub.ProviderSubscriptionID != "" {
+		subscriptionIDs = []string{sub.ProviderSubscriptionID}
+	}
+	link, err := s.paddle.CreatePortalSession(r.Context(), sub.ProviderCustomerID, subscriptionIDs)
+	if err != nil {
+		log.Printf("billing portal: %v", err)
+		writeError(w, "the provider did not open a billing portal", http.StatusBadGateway)
+		return
+	}
+	writeJSON(w, map[string]any{"url": link})
+}
+
 // handleBillingEvents returns the caller's own billing audit trail. Provider
 // payloads are not echoed; only the event name, time and processing outcome.
 func (s *Server) handleBillingEvents(w http.ResponseWriter, r *http.Request) {

@@ -4,18 +4,14 @@ import LessonCredits from '../components/LessonCredits'
 import { LESSON_ATTRIBUTION } from '../lib/lessonAttribution'
 
 /**
- * ORCCA's licence asks for one fixed sentence on every page view of its content, and a page view is
- * whichever surface renders that content: the article in `/study` and the step panel in `/learn`.
- * The sentence is quoted verbatim in `THIRD_PARTY_NOTICES.md`, so it is asserted here rather than
- * left to the component's own wording.
+ * ORCCA's licence asks for one fixed sentence on every page view of its content. That sentence now
+ * renders once from the site Footer, which the study and learn surfaces both include, so the lesson
+ * credit here is the same compact line every other open textbook gets.
  */
-const SENTENCE =
-  'Original source material, products with readable and accessible math content and other information are freely available at pcc.edu/orcca.'
-
 describe('LessonCredits', () => {
-  it('renders the sentence ORCCA requires, with its link', () => {
+  it('credits ORCCA once, compactly, with its link', () => {
     const { container } = render(<LessonCredits conceptId="alg.linear.slope" />)
-    expect(container.textContent?.replace(/\s+/g, ' ').trim()).toBe(SENTENCE)
+    expect(container.textContent?.replace(/\s+/g, ' ').trim()).toBe('Source: ORCCA (CC BY 4.0)')
     expect(screen.getByRole('link')).toHaveAttribute('href', 'https://pcc.edu/orcca')
   })
 

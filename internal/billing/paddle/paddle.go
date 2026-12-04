@@ -143,6 +143,20 @@ type checkoutResponse struct {
 	} `json:"data"`
 }
 
+type portalSessionRequest struct {
+	SubscriptionIDs []string `json:"subscription_ids,omitempty"`
+}
+
+type portalSessionResponse struct {
+	Data struct {
+		URLs struct {
+			General struct {
+				Overview string `json:"overview"`
+			} `json:"general"`
+		} `json:"urls"`
+	} `json:"data"`
+}
+
 // CreateCheckout creates a Paddle transaction in sandbox and returns its hosted
 // checkout URL. The student id is carried in custom_data so the webhook can
 // bind the subscription to the Mathua account. A client-supplied price, amount
@@ -244,6 +258,58 @@ func (c *Client) CancelSubscription(ctx context.Context, subscriptionID string) 
 		return errors.New("paddle: cancel subscription: empty response")
 	}
 	return nil
+}
+
+// CreatePortalSession mints a customer portal session and returns its overview
+// URL. Paddle hosts card updates, invoices and receipts there, so Mathua stores
+// no payment details and needs no support step for them.
+//
+// Only the overview URL is returned. The session also carries per-subscription
+// deep links, but callers have no use for them and each one is another URL to
+// leak into a referrer header.
+func (c *Client) CreatePortalSession(ctx context.Context, customerID string, subscriptionIDs []string) (string, error) {
+	if !c.apiReady() {
+		return "", errors.New("paddle: billing is not configured")
+	}
+	customerID = strings.TrimSpace(customerID)
+	if customerID == "" {
+		return "", errors.New("paddle: customer id is required")
+	}
+	for _, id := range subscriptionIDs {
+		if strings.TrimSpace(id) == "" {
+			return "", errors.New("paddle: subscription id is required")
+		}
+	}
+	payload, err := json.Marshal(portalSessionRequest{SubscriptionIDs: subscriptionIDs})
+	if err != nil {
+		return "", err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost,
+		c.baseURL+"/customers/"+url.PathEscape(customerID)+"/portal-sessions", bytes.NewReader(payload))
+	if err != nil {
+		return "", err
+	}
+	req.Header.Set("Authorization", "Bearer "+c.apiKey)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Paddle-Version", "1")
+	res, err := c.http.Do(req)
+	if err != nil {
+		return "", fmt.Errorf("paddle: create portal session: %w", err)
+	}
+	defer res.Body.Close()
+	raw, _ := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+	if res.StatusCode < 200 || res.StatusCode >= 300 {
+		return "", fmt.Errorf("paddle: create portal session: status %d", res.StatusCode)
+	}
+	var out portalSessionResponse
+	if err := json.Unmarshal(raw, &out); err != nil {
+		return "", fmt.Errorf("paddle: decode portal session: %w", err)
+	}
+	link := strings.TrimSpace(out.Data.URLs.General.Overview)
+	if !strings.HasPrefix(link, "https://") {
+		return "", errors.New("paddle: portal session has no https overview url")
+	}
+	return link, nil
 }
 
 // VerifyWebhook checks the Paddle-Signature header against the exact body. The

@@ -16,11 +16,9 @@ export default function RefundPolicyPage() {
     <>
       <Header />
       <main className="mx-auto w-full max-w-2xl px-4 pb-24 pt-24 sm:px-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mathua-muted">Proposed policy, pending owner and counsel review</p>
         <h1 className="mt-2 font-sans text-3xl text-mathua-primary">Refund and cancellation</h1>
         <p className={p}>
-          Billing is not open in this build, so no refund can be requested for a live payment yet.
-          This page records the proposed policy for review before activation.
+          This policy applies to Mathua Plus subscriptions bought through Paddle.
         </p>
 
         <h2 className={h2}>Cancellation</h2>
@@ -28,12 +26,6 @@ export default function RefundPolicyPage() {
           You may cancel in Settings at any time. Access continues until the paid-through date.
           Cancellation does not shorten the period you already paid for and does not delete your
           learning history.
-        </p>
-
-        <h2 className={h2}>No trial</h2>
-        <p className={p}>
-          Mathua Plus has no free trial. The first charge happens when the subscription starts.
-          Nothing is billed before a checkout is completed.
         </p>
 
         <h2 className={h2}>Refunds</h2>

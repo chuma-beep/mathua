@@ -518,7 +518,7 @@ An article in a medical journal claimed that approximately $\frac{1}{3}$ of Amer
 | Write as a repeating decimal. | $0.333\ldots$     |
 | Write as a percent.           | $33\frac{1}{3}\%$ |
 
-We could also write the percent as $33.\overset{\_}{3}\%$.
+We could also write the percent as $33.\overline{3}\%$.
 
 ### Try It 6.25
 

@@ -251,15 +251,31 @@ func TestBillingStatusAndEventsAreOwnerScoped(t *testing.T) {
 	_ = store
 }
 
-func TestReasoningLabRequiresReasoningCapability(t *testing.T) {
+func TestReasoningLabServesTheSamplerToFreeAccounts(t *testing.T) {
 	_, mux, store, token, studentID := courseMapperServer(t)
 
 	req := httptest.NewRequest(http.MethodGet, "/api/reasoning/exercises", nil)
 	req.Header.Set("Authorization", "Bearer "+token)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
-	if rec.Code != http.StatusForbidden {
-		t.Fatalf("free account reasoning = %d, want 403: %s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusOK {
+		t.Fatalf("free account reasoning = %d, want 200: %s", rec.Code, rec.Body.String())
+	}
+	var free struct {
+		Exercises   []map[string]any `json:"exercises"`
+		LockedTotal int              `json:"locked_total"`
+		IsSampler   bool             `json:"is_sampler"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &free); err != nil {
+		t.Fatal(err)
+	}
+	if !free.IsSampler || len(free.Exercises) != 3 || free.LockedTotal != 147 {
+		t.Fatalf("free payload = %+v, want 3 samplers and 147 locked", free)
+	}
+	for _, e := range free.Exercises {
+		if _, ok := e["explanation"]; ok {
+			t.Fatalf("public exercise carried an explanation: %v", e)
+		}
 	}
 
 	store.(storage.EntitlementStore).SetEntitlement(storage.EntitlementRecord{
@@ -275,6 +291,16 @@ func TestReasoningLabRequiresReasoningCapability(t *testing.T) {
 	mux.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("premium reasoning = %d: %s", rec.Code, rec.Body.String())
+	}
+	var paid struct {
+		Exercises []map[string]any `json:"exercises"`
+		IsSampler bool             `json:"is_sampler"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &paid); err != nil {
+		t.Fatal(err)
+	}
+	if paid.IsSampler || len(paid.Exercises) != 150 {
+		t.Fatalf("premium payload = %d exercises, sampler %v", len(paid.Exercises), paid.IsSampler)
 	}
 }
 

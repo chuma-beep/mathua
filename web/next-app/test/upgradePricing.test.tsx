@@ -83,10 +83,10 @@ describe('Plus pricing page', () => {
     expect(requestCheckoutMock.mock.calls[0]).toHaveLength(1)
   })
 
-  it('states that there is no trial and never promises a seven-day one', async () => {
+  it('never mentions a trial', async () => {
     render(<UpgradePage />)
     await screen.findByText('$10')
-    expect(screen.getByText(/No free trial/)).toBeTruthy()
+    expect(screen.queryByText(/trial/i)).toBeNull()
     expect(screen.queryByText(/7-day/i)).toBeNull()
   })
 
