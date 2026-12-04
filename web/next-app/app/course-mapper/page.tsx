@@ -15,7 +15,7 @@ import EmptyMap from '../../components/course-mapper/EmptyMap'
 import OriginBadge from '../../components/course-mapper/OriginBadge'
 import PaginationBar from '../../components/course-mapper/PaginationBar'
 import TopicsWorkspace, { type TopicFilterKey } from '../../components/course-mapper/TopicsWorkspace'
-import UploadModal from '../../components/course-mapper/UploadModal'
+import UploadModal, { type UploadSourceTab } from '../../components/course-mapper/UploadModal'
 import { buildCourseStudyBrief } from '../../components/course-mapper/studyBrief'
 import ProofInput, { proofAnswerForOrder, proofInitialOrder } from '../../components/proof/ProofInput'
 import { MathAnswerInput } from '../../components/math/MathInput'
@@ -27,6 +27,7 @@ import {
   buildCourseMapperPlan,
   confirmCourseMap,
   deleteCourseDocument,
+  getConfig,
   getCourseMap,
   getCourseMapperDashboard,
   getEntitlements,
@@ -190,6 +191,9 @@ export default function CourseMapperPage() {
   const [pastedTitle, setPastedTitle] = useState('')
   const [pastedText, setPastedText] = useState('')
   const [briefCopied, setBriefCopied] = useState(false)
+  const [integrationsEnabled, setIntegrationsEnabled] = useState(false)
+  const [documentsEnabled, setDocumentsEnabled] = useState(false)
+  const [uploadInitialTab, setUploadInitialTab] = useState<UploadSourceTab>('file')
   const [uploadOpen, setUploadOpen] = useState(false)
   const [goalExamDate, setGoalExamDate] = useState('')
   const [goalMinutes, setGoalMinutes] = useState('30')
@@ -287,6 +291,30 @@ export default function CourseMapperPage() {
           setEntLoading(false)
           return
         }
+        getConfig()
+          .then((cfg) => {
+            if (!live || !cfg) return
+            const hasIntegrations = cfg.integrations_enabled === true
+            const hasDocuments = cfg.documents_enabled === true
+            setIntegrationsEnabled(hasIntegrations)
+            setDocumentsEnabled(hasDocuments)
+            if (typeof window !== 'undefined' && (hasIntegrations || hasDocuments)) {
+              const params = new URLSearchParams(window.location.search)
+              const connected = params.get('connected')
+              if (connected) {
+                setNotice(`Connected ${connected}. Pick a file from Cloud / Library to build a course map.`)
+                setUploadInitialTab('cloud')
+                setUploadOpen(true)
+                params.delete('connected')
+                const nextSearch = params.toString()
+                const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`
+                window.history.replaceState({}, '', cleanUrl)
+              }
+            }
+          })
+          .catch(() => {
+            // Optional capability probe; never block Course Mapper on config load.
+          })
         return listCourseMapper()
           .then((res) => {
             if (!live) return
@@ -432,8 +460,9 @@ export default function CourseMapperPage() {
     }
   }
 
-  const openUploadModal = (droppedFile?: File) => {
+  const openUploadModal = (droppedFile?: File, tab: UploadSourceTab = 'file') => {
     if (droppedFile) setFile(droppedFile)
+    setUploadInitialTab(droppedFile ? 'file' : tab)
     setUploadError('')
     setUploadOpen(true)
   }
@@ -621,6 +650,68 @@ export default function CourseMapperPage() {
       } catch {
         // the original error is the useful one
       }
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const handleImportedCloudMap = async (result: { mapId: string; created: boolean; filename: string }) => {
+    setUploading(true)
+    setUploadError('')
+    setNotice('')
+    try {
+      let nextMap = await getCourseMap(result.mapId)
+      const minutes = Math.min(240, Math.max(15, Number(goalMinutes) || nextMap.meta.daily_minutes || 30))
+      if (result.created && nextMap.topics.length > 0 && (goalExamDate || minutes !== nextMap.meta.daily_minutes)) {
+        const nextMeta: CourseMeta = {
+          ...nextMap.meta,
+          daily_minutes: minutes,
+          exam_date: goalExamDate
+            ? { value: goalExamDate, status: 'explicit', source: 'your goal' }
+            : nextMap.meta.exam_date,
+        }
+        try {
+          nextMap = await updateCourseMap(nextMap.id, {
+            meta: nextMeta,
+            daily_minutes: minutes,
+            topics: nextMap.topics,
+          })
+        } catch {
+          setError('The course was imported, but your goal could not be saved. You can set it in the syllabus.')
+        }
+      }
+      await refreshList()
+      setUploadOpen(false)
+      setMap(nextMap)
+      setDraftTopics(nextMap.topics)
+      setMeta(nextMap.meta)
+      setPlan(null)
+      setDashboard(null)
+      setSelectedMapID(nextMap.id)
+      planKey.current = ''
+      setSelectedTopic(null)
+      setSelectedGraphConceptId(null)
+      setAiTopicID('')
+      setAiSuggestions([])
+      setAiError('')
+      setStage('overview')
+      setNotice(
+        result.created
+          ? `Course map built from ${result.filename}.`
+          : `Opened the existing course map for ${result.filename}.`,
+      )
+      setAnnouncement(
+        result.created
+          ? `Course map built from ${result.filename}.`
+          : `Opened existing course map for ${result.filename}.`,
+      )
+      try {
+        localStorage.setItem('mathua_course_mapper_map', nextMap.id)
+      } catch {
+        // ignore
+      }
+    } catch (err) {
+      setUploadError(getErrorMessage(err))
     } finally {
       setUploading(false)
     }
@@ -1485,6 +1576,9 @@ export default function CourseMapperPage() {
                   onPastedTitleChange={setPastedTitle}
                   pastedText={pastedText}
                   onPastedTextChange={setPastedText}
+                  integrationsEnabled={integrationsEnabled}
+                  documentsEnabled={documentsEnabled}
+                  initialTab={uploadInitialTab}
                   goalExamDate={goalExamDate}
                   onGoalExamDateChange={setGoalExamDate}
                   goalMinutes={goalMinutes}
@@ -1495,6 +1589,8 @@ export default function CourseMapperPage() {
                   onUpload={upload}
                   onImportUrl={importFromUrl}
                   onImportText={importFromText}
+                  onImportedCloudMap={handleImportedCloudMap}
+                  onSetUploadError={setUploadError}
                   onClearError={() => setUploadError('')}
                 />
               </div>
@@ -1525,6 +1621,9 @@ export default function CourseMapperPage() {
             onPastedTitleChange={setPastedTitle}
             pastedText={pastedText}
             onPastedTextChange={setPastedText}
+            integrationsEnabled={integrationsEnabled}
+            documentsEnabled={documentsEnabled}
+            initialTab={uploadInitialTab}
             goalExamDate={goalExamDate}
             onGoalExamDateChange={setGoalExamDate}
             goalMinutes={goalMinutes}
@@ -1535,6 +1634,8 @@ export default function CourseMapperPage() {
             onUpload={upload}
             onImportUrl={importFromUrl}
             onImportText={importFromText}
+            onImportedCloudMap={handleImportedCloudMap}
+            onSetUploadError={setUploadError}
             onClearError={() => setUploadError('')}
           />
 

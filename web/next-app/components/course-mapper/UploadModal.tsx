@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useState, type RefObject } from 'react'
+import CloudLibraryPanel from './CloudLibraryPanel'
 
-export type UploadSourceTab = 'file' | 'url' | 'text'
+export type UploadSourceTab = 'file' | 'url' | 'text' | 'cloud'
 
 export interface UploadFormProps {
   file: File | null
@@ -14,6 +15,9 @@ export interface UploadFormProps {
   onPastedTitleChange?: (value: string) => void
   pastedText?: string
   onPastedTextChange?: (value: string) => void
+  integrationsEnabled?: boolean
+  documentsEnabled?: boolean
+  initialTab?: UploadSourceTab
   goalExamDate: string
   onGoalExamDateChange: (value: string) => void
   goalMinutes: string
@@ -24,6 +28,8 @@ export interface UploadFormProps {
   onUpload: () => void
   onImportUrl?: () => void
   onImportText?: () => void
+  onImportedCloudMap?: (result: { mapId: string; created: boolean; filename: string }) => Promise<void> | void
+  onSetUploadError?: (message: string) => void
   onClearError?: () => void
   inline?: boolean
   open?: boolean
@@ -40,6 +46,9 @@ function UploadFormBody({
   onPastedTitleChange,
   pastedText = '',
   onPastedTextChange,
+  integrationsEnabled = false,
+  documentsEnabled = false,
+  initialTab = 'file',
   goalExamDate,
   onGoalExamDateChange,
   goalMinutes,
@@ -50,11 +59,24 @@ function UploadFormBody({
   onUpload,
   onImportUrl,
   onImportText,
+  onImportedCloudMap,
+  onSetUploadError,
   onClearError,
   onClose,
 }: Omit<UploadFormProps, 'inline' | 'open'>) {
   const [dragOver, setDragOver] = useState(false)
-  const [activeTab, setActiveTab] = useState<UploadSourceTab>('file')
+  const showCloudTab = Boolean((integrationsEnabled || documentsEnabled) && onImportedCloudMap)
+  const [activeTab, setActiveTab] = useState<UploadSourceTab>(
+    initialTab === 'cloud' && !showCloudTab ? 'file' : initialTab,
+  )
+
+  useEffect(() => {
+    if (initialTab === 'cloud' && showCloudTab) {
+      setActiveTab('cloud')
+    } else if (initialTab !== 'cloud') {
+      setActiveTab(initialTab)
+    }
+  }, [initialTab, showCloudTab])
 
   const switchTab = (next: UploadSourceTab) => {
     setActiveTab(next)
@@ -142,6 +164,20 @@ function UploadFormBody({
             }`}
           >
             Paste text
+          </button>
+        ) : null}
+        {showCloudTab ? (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'cloud'}
+            onClick={() => switchTab('cloud')}
+            disabled={uploading}
+            className={`min-h-[38px] border px-3 font-mono text-xs ${
+              activeTab === 'cloud' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted hover:text-mathua-primary'
+            }`}
+          >
+            Cloud / Library
           </button>
         ) : null}
       </div>
@@ -240,6 +276,16 @@ function UploadFormBody({
         </div>
       ) : null}
 
+      {activeTab === 'cloud' && showCloudTab && onImportedCloudMap ? (
+        <CloudLibraryPanel
+          integrationsEnabled={integrationsEnabled}
+          documentsEnabled={documentsEnabled}
+          busy={uploading}
+          onImportedMap={onImportedCloudMap}
+          onError={(message) => onSetUploadError?.(message)}
+        />
+      ) : null}
+
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="block">
           <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Exam date (optional)</span>
@@ -265,52 +311,54 @@ function UploadFormBody({
       <p className="mt-2 font-mono text-[10px] text-mathua-muted">Optional. You can change both later.</p>
       {uploadError ? <p className="mt-2 text-sm text-mathua-red" role="alert">{uploadError}</p> : null}
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={submit}
-          disabled={uploading}
-          className="inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue disabled:opacity-50"
-        >
-          {submitLabel}
-        </button>
-        {activeTab === 'file' && file ? (
+      {activeTab !== 'cloud' ? (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => {
-              onFileChange(null)
-              if (fileInputRef.current) fileInputRef.current.value = ''
-            }}
+            onClick={submit}
             disabled={uploading}
-            className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue disabled:opacity-50"
           >
-            Clear file
+            {submitLabel}
           </button>
-        ) : null}
-        {activeTab === 'url' && sourceUrl ? (
-          <button
-            type="button"
-            onClick={() => onSourceUrlChange?.('')}
-            disabled={uploading}
-            className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary disabled:opacity-50"
-          >
-            Clear link
-          </button>
-        ) : null}
-        {activeTab === 'text' && (pastedTitle || pastedText) ? (
-          <button
-            type="button"
-            onClick={() => {
-              onPastedTitleChange?.('')
-              onPastedTextChange?.('')
-            }}
-            disabled={uploading}
-            className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary disabled:opacity-50"
-          >
-            Clear text
-          </button>
-        ) : null}
-      </div>
+          {activeTab === 'file' && file ? (
+            <button
+              type="button"
+              onClick={() => {
+                onFileChange(null)
+                if (fileInputRef.current) fileInputRef.current.value = ''
+              }}
+              disabled={uploading}
+              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary disabled:opacity-50"
+            >
+              Clear file
+            </button>
+          ) : null}
+          {activeTab === 'url' && sourceUrl ? (
+            <button
+              type="button"
+              onClick={() => onSourceUrlChange?.('')}
+              disabled={uploading}
+              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary disabled:opacity-50"
+            >
+              Clear link
+            </button>
+          ) : null}
+          {activeTab === 'text' && (pastedTitle || pastedText) ? (
+            <button
+              type="button"
+              onClick={() => {
+                onPastedTitleChange?.('')
+                onPastedTextChange?.('')
+              }}
+              disabled={uploading}
+              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary disabled:opacity-50"
+            >
+              Clear text
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {uploading ? (
         <p className="mt-2 font-mono text-[10px] text-mathua-muted" role="status">

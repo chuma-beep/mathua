@@ -8,6 +8,7 @@ import CourseMapperPage from '../app/course-mapper/page'
 import type { CourseMap, CourseMeta, CourseTopic } from '../lib/api'
 
 const api = vi.hoisted(() => ({
+  getConfig: vi.fn(),
   getEntitlements: vi.fn(),
   listCourseMapper: vi.fn(),
   getCourseMap: vi.fn(),
@@ -15,6 +16,13 @@ const api = vi.hoisted(() => ({
   getGraph: vi.fn(),
   uploadCourseDocument: vi.fn(),
   importCourseDocumentFromUrl: vi.fn(),
+  listIntegrations: vi.fn(),
+  listIntegrationFiles: vi.fn(),
+  startIntegration: vi.fn(),
+  importIntegrationFile: vi.fn(),
+  listDocuments: vi.fn(),
+  extractDocument: vi.fn(),
+  importCourseMap: vi.fn(),
   updateCourseMap: vi.fn(),
   confirmCourseMap: vi.fn(),
   deleteCourseDocument: vi.fn(),
@@ -85,6 +93,7 @@ const baseMeta: CourseMeta = {
 beforeEach(() => {
   window.localStorage.clear()
   vi.clearAllMocks()
+  api.getConfig.mockResolvedValue({ integrations_enabled: false, documents_enabled: false })
   api.getEntitlements.mockResolvedValue({
     plan: 'premium',
     status: 'active',
@@ -692,5 +701,158 @@ describe('CourseMapperPage v3 flows', () => {
     expect(writeText.mock.calls[0][0]).toContain('Chain Rule')
     expect(writeText.mock.calls[0][0]).toContain('Derivatives')
     expect(await screen.findByRole('button', { name: 'Copied study brief' })).toBeTruthy()
+  })
+
+  it('hides the Cloud / Library tab when integrations and documents are disabled', async () => {
+    api.getConfig.mockResolvedValue({ integrations_enabled: false, documents_enabled: false })
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+
+    render(<CourseMapperPage />)
+    expect(await screen.findByText('Add a course outline')).toBeTruthy()
+    expect(screen.queryByRole('tab', { name: 'Cloud / Library' })).toBeNull()
+  })
+
+  it('imports, extracts and maps a Google Drive file from the Cloud / Library tab', async () => {
+    api.getConfig.mockResolvedValue({ integrations_enabled: true, documents_enabled: true })
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+    api.listIntegrations.mockResolvedValue({
+      enabled: true,
+      paused: false,
+      providers: [
+        { name: 'google', label: 'Google Drive', scopes: ['drive.file'], kind: 'files', configured: true },
+        { name: 'classroom', label: 'Google Classroom', scopes: [], kind: 'courses', configured: true },
+      ],
+      connections: [
+        { provider: 'google', external_account_id: 'ada@school.edu', scopes: ['drive.file'], updated_at: '2026-12-04T00:00:00Z' },
+      ],
+    })
+    api.listDocuments.mockResolvedValue([])
+    api.listIntegrationFiles.mockResolvedValue({
+      files: [
+        { id: 'drv-1', name: 'MATH 281 Syllabus.pdf', mime_type: 'application/pdf', size: 20480 },
+      ],
+      next_page_token: '',
+    })
+    api.importIntegrationFile.mockResolvedValue({
+      id: 'lib-doc-1',
+      name: 'MATH 281 Syllabus.pdf',
+      provider: 'google',
+      external_id: 'drv-1',
+      content_type: 'application/pdf',
+      size: 20480,
+      sha256: 'abc',
+      state: 'ready',
+      created_at: '2026-12-04T00:00:00Z',
+      updated_at: '2026-12-04T00:00:00Z',
+    })
+    api.extractDocument.mockResolvedValue({
+      document_id: 'lib-doc-1',
+      version: 1,
+      algorithm: 'pdf',
+      page_count: 3,
+      pages: [],
+    })
+    api.importCourseMap.mockResolvedValue({ mapId: 'm-drive', created: true })
+    const driveMap: CourseMap = {
+      id: 'm-drive',
+      document_id: 'lib-doc-1',
+      meta: { ...baseMeta, title: courseField('MATH 281 Numerical Analysis') },
+      status: 'draft',
+      origin: 'outline',
+      daily_minutes: 30,
+      created_at: '2026-12-04T00:00:00Z',
+      updated_at: '2026-12-04T00:00:00Z',
+      topics: [
+        {
+          id: 't-d1',
+          name: 'Numerical Integration',
+          original_name: 'Numerical Integration',
+          source_location: 'page 1',
+          rationale: 'exact match',
+          concept_id: 'num_integration',
+          concept_label: 'Numerical Integration',
+          confidence: 'high',
+          status: 'suggested',
+          student_confirmed: false,
+        },
+      ],
+    }
+    api.getCourseMap.mockResolvedValue(driveMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: driveMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 0, mastery_percent: 0, retention_percent: 0, unmatched_topics: 0, evidence: '', evidence_sufficient: false },
+      unmatched: [],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('tab', { name: 'Cloud / Library' }))
+    expect(await screen.findByText('MATH 281 Syllabus.pdf')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Import and map' }))
+
+    await waitFor(() => {
+      expect(api.importIntegrationFile).toHaveBeenCalledWith('google', {
+        account: 'ada@school.edu',
+        fileID: 'drv-1',
+        name: 'MATH 281 Syllabus.pdf',
+      })
+      expect(api.extractDocument).toHaveBeenCalledWith('lib-doc-1')
+      expect(api.importCourseMap).toHaveBeenCalledWith('lib-doc-1')
+    })
+    expect(await screen.findByRole('heading', { name: 'MATH 281 Numerical Analysis' })).toBeTruthy()
+  })
+
+  it('maps an already-imported document from Document library in Cloud / Library', async () => {
+    api.getConfig.mockResolvedValue({ integrations_enabled: false, documents_enabled: true })
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+    api.listDocuments.mockResolvedValue([
+      {
+        id: 'lib-doc-2',
+        name: 'Real Analysis Notes.docx',
+        provider: 'onedrive',
+        external_id: 'od-1',
+        content_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        size: 12000,
+        sha256: 'def',
+        state: 'ready',
+        extraction_version: 'v1',
+        created_at: '2026-12-04T00:00:00Z',
+        updated_at: '2026-12-04T00:00:00Z',
+      },
+    ])
+    api.importCourseMap.mockResolvedValue({ mapId: 'm-lib', created: false })
+    const libMap: CourseMap = {
+      id: 'm-lib',
+      document_id: 'lib-doc-2',
+      meta: { ...baseMeta, title: courseField('Real Analysis I') },
+      status: 'confirmed',
+      origin: 'outline',
+      daily_minutes: 30,
+      created_at: '2026-12-04T00:00:00Z',
+      updated_at: '2026-12-04T00:00:00Z',
+      topics: [],
+    }
+    api.getCourseMap.mockResolvedValue(libMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: libMap,
+      plan: undefined,
+      readiness: { level: 'insufficient_evidence', coverage_percent: 0, mastery_percent: 0, retention_percent: 0, unmatched_topics: 0, evidence: '', evidence_sufficient: false },
+      unmatched: [],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('tab', { name: 'Cloud / Library' }))
+    expect(await screen.findByText('Real Analysis Notes.docx')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Map as course' }))
+
+    await waitFor(() => {
+      expect(api.extractDocument).not.toHaveBeenCalled()
+      expect(api.importCourseMap).toHaveBeenCalledWith('lib-doc-2')
+    })
+    expect(await screen.findByRole('heading', { name: 'Real Analysis I' })).toBeTruthy()
   })
 })

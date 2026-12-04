@@ -6,7 +6,7 @@ import SectionHeader from '../../../components/SectionHeader'
 const STEPS = [
   {
     title: 'Add a course outline',
-    body: 'Upload a PDF, DOCX, Markdown or plain text file, import a public HTTPS link (including shared Google Docs or syllabus webpages) or paste text from a syllabus or AI chat. Your course stays private.',
+    body: 'Upload a PDF, DOCX, Markdown or plain text file, import a public HTTPS link (including shared Google Docs or syllabus webpages), paste text from a syllabus or AI chat or pick a file from Cloud / Library when connections are enabled. Your course stays private.',
   },
   {
     title: 'Set a goal, or skip it',
