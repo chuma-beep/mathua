@@ -24,6 +24,7 @@ function jumpToSection(id: string) {
 
 export default function SettingsNav({ sections }: { sections: SettingsNavSection[] }) {
   const active = useActiveHeading(sections.map((s) => s.id))
+  if (sections.length === 0) return null
 
   return (
     <>

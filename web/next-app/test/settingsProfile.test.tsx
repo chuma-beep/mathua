@@ -526,4 +526,21 @@ describe('Settings Profile section', () => {
       expect(container.querySelector(`nav[aria-label="Settings sections"] a[href="#${id}"]`)).toBeInTheDocument()
     }
   })
+
+  it('filters sections with the settings search bar and supports clearing', async () => {
+    const { container } = render(<SettingsPage />)
+    const searchInput = await screen.findByRole('searchbox', { name: 'Search settings' })
+
+    fireEvent.change(searchInput, { target: { value: 'gemini' } })
+    expect(container.querySelector('section#connections')).toBeInTheDocument()
+    expect(container.querySelector('section#learning')).not.toBeInTheDocument()
+    expect(screen.getByText('Showing 1 of 8 sections.')).toBeInTheDocument()
+
+    fireEvent.change(searchInput, { target: { value: 'nonexistent-setting-xyz' } })
+    expect(screen.getByText(/No settings match/)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
+    expect(container.querySelector('section#learning')).toBeInTheDocument()
+    expect(container.querySelector('section#danger')).toBeInTheDocument()
+  })
 })

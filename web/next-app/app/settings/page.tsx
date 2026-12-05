@@ -19,19 +19,10 @@ import { Dices } from '../../components/icons'
 import Loading from '../../components/Loading'
 import Avatar from '../../components/Avatar'
 import McpTokensSection from '../../components/settings/McpTokensSection'
-import SettingsNav, { type SettingsNavSection } from '../../components/settings/SettingsNav'
+import SettingsNav from '../../components/settings/SettingsNav'
+import SettingsSearch from '../../components/settings/SettingsSearch'
 import SettingsSectionCard from '../../components/settings/SettingsSectionCard'
-
-const SETTINGS_SECTIONS: SettingsNavSection[] = [
-  { id: 'learning', label: 'Learning' },
-  { id: 'profile', label: 'Profile' },
-  { id: 'notifications', label: 'Notifications' },
-  { id: 'privacy', label: 'Privacy and sharing' },
-  { id: 'connections', label: 'Connections and AI' },
-  { id: 'account', label: 'Account and security' },
-  { id: 'subscription', label: 'Plan and billing' },
-  { id: 'danger', label: 'Danger zone', danger: true },
-]
+import { SETTINGS_SECTIONS, filterSettingsSections } from '../../lib/settingsSearch'
 
 type LeaderboardPrivacy = NonNullable<UserSettings['leaderboard_privacy']>
 type FriendsVisibility = NonNullable<UserSettings['friends_visibility']>
@@ -98,6 +89,7 @@ function billingStatusLabel(billing: BillingStatus): string {
 
 export default function SettingsPage() {
   const { push } = useRouter()
+  const [searchQuery, setSearchQuery] = useState('')
   const [settings, setSettings] = useState<UserSettings>({})
   const [dailyGoal, setDailyGoal] = useState(10)
   const [saved, setSaved] = useState(false)
@@ -627,6 +619,9 @@ export default function SettingsPage() {
     )
   }
 
+  const visibleSections = filterSettingsSections(searchQuery)
+  const visibleSectionIds = new Set(visibleSections.map((section) => section.id))
+
   return (
     <AppShell>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-hidden min-w-0">
@@ -648,20 +643,48 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <header className="border-b border-mathua-border pb-5 mb-6 lg:mb-8">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mathua-blue">Settings</p>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-normal tracking-tight text-mathua-primary">
-              Preferences
-            </h1>
-            <p className="mt-1.5 text-sm text-mathua-muted">
-              Manage your study schedule, profile, notifications, connections, security and billing.
-            </p>
+          <header className="border-b border-mathua-border pb-5 mb-6 lg:mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mathua-blue">Settings</p>
+              <h1 className="mt-1 text-2xl sm:text-3xl font-normal tracking-tight text-mathua-primary">
+                Preferences
+              </h1>
+              <p className="mt-1.5 text-sm text-mathua-muted">
+                Manage your study schedule, profile, notifications, connections, security and billing.
+              </p>
+            </div>
+            <SettingsSearch
+              query={searchQuery}
+              onChange={setSearchQuery}
+              matchCount={visibleSections.length}
+              totalCount={SETTINGS_SECTIONS.length}
+              firstMatchId={visibleSections[0]?.id}
+            />
           </header>
 
           <div className="lg:flex lg:items-start lg:gap-10 min-w-0">
-            <SettingsNav sections={SETTINGS_SECTIONS} />
+            <SettingsNav sections={visibleSections} />
 
             <div className="flex-1 min-w-0 max-w-2xl space-y-10">
+              {visibleSections.length === 0 && (
+                <div className="border border-mathua-border bg-mathua-surface p-6 space-y-3">
+                  <p className="font-mono text-sm text-mathua-primary">
+                    No settings match &ldquo;{searchQuery.trim()}&rdquo;.
+                  </p>
+                  <p className="text-xs text-mathua-muted">
+                    Try searching for timer, avatar, quiet hours, leaderboard, BYOK, MCP, password, billing or delete.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono"
+                  >
+                    Clear search
+                  </button>
+                </div>
+              )}
+
+              {visibleSectionIds.has('learning') && (
               <SettingsSectionCard
                 id="learning"
                 title="Learning"
@@ -731,7 +754,9 @@ export default function SettingsPage() {
                   </div>
                 </div>
               </SettingsSectionCard>
+              )}
 
+              {visibleSectionIds.has('profile') && (
               <SettingsSectionCard
                 id="profile"
                 title="Profile"
@@ -872,7 +897,9 @@ export default function SettingsPage() {
                   </p>
                 </div>
               </SettingsSectionCard>
+              )}
 
+              {visibleSectionIds.has('notifications') && (
               <SettingsSectionCard
                 id="notifications"
                 title="Notifications"
@@ -1156,7 +1183,9 @@ export default function SettingsPage() {
                   )}
                 </div>
               </SettingsSectionCard>
+              )}
 
+              {visibleSectionIds.has('privacy') && (
               <SettingsSectionCard
                 id="privacy"
                 title="Privacy and sharing"
@@ -1280,7 +1309,9 @@ export default function SettingsPage() {
                   )}
                 </div>
               </SettingsSectionCard>
+              )}
 
+              {visibleSectionIds.has('connections') && (
               <SettingsSectionCard
                 id="connections"
                 title="Connections and AI"
@@ -1309,7 +1340,9 @@ export default function SettingsPage() {
 
                 <McpTokensSection />
               </SettingsSectionCard>
+              )}
 
+              {visibleSectionIds.has('account') && (
               <SettingsSectionCard
                 id="account"
                 title="Account and security"
@@ -1391,7 +1424,9 @@ export default function SettingsPage() {
                   {idMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{idMsg}</p>}
                 </div>
               </SettingsSectionCard>
+              )}
 
+              {visibleSectionIds.has('subscription') && (
               <SettingsSectionCard
                 id="subscription"
                 title="Plan and billing"
@@ -1504,7 +1539,9 @@ export default function SettingsPage() {
                   </Link>
                 </div>
               </SettingsSectionCard>
+              )}
 
+              {visibleSectionIds.has('danger') && (
               <SettingsSectionCard
                 id="danger"
                 title="Danger zone"
@@ -1515,6 +1552,7 @@ export default function SettingsPage() {
                 <DangerZone />
                 <DeleteAccount />
               </SettingsSectionCard>
+              )}
             </div>
           </div>
         </section>
