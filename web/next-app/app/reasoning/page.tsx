@@ -532,10 +532,10 @@ export default function ReasoningPage() {
           }}
         />
       ) : (
-        <div className="min-h-0 flex-1 flex flex-col lg:flex-row">
+        <div className="min-h-0 flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
           {/* Primary exercise stage + optional Socratic coach side panel (DOM-first, visual right on desktop) */}
-          <div className="min-h-0 min-w-0 flex-1 flex flex-col xl:flex-row lg:order-2 lg:overflow-y-auto xl:overflow-hidden">
-            <div className="min-w-0 flex-1 xl:overflow-y-auto">
+          <div className="min-h-0 min-w-0 flex-1 flex flex-col xl:flex-row lg:order-2 lg:h-full lg:overflow-y-auto xl:overflow-hidden">
+            <div className="min-h-0 min-w-0 flex-1 xl:h-full xl:overflow-y-auto">
               <ExerciseStage
                 exercise={selected}
                 proof={proof}
@@ -565,7 +565,7 @@ export default function ReasoningPage() {
             {socraticOpen && selected && (
               <aside
                 aria-label="Socratic coach"
-                className="shrink-0 border-t border-mathua-border bg-mathua-surface xl:w-[24rem] xl:h-full xl:border-t-0 xl:border-l xl:overflow-hidden"
+                className="shrink-0 border-t border-mathua-border bg-mathua-surface xl:w-[24rem] xl:h-full xl:min-h-0 xl:border-t-0 xl:border-l xl:overflow-hidden"
               >
                 <SocraticCoach
                   surface="reasoning"
@@ -581,7 +581,7 @@ export default function ReasoningPage() {
 
           {/* Independently scrolling left Exercise Browser rail on desktop (DOM-second, visual left on desktop) */}
           {!browserCollapsed && (
-            <div className="hidden lg:flex lg:order-1 lg:w-80 lg:shrink-0 lg:min-h-0 lg:flex-col lg:border-r lg:border-mathua-border">
+            <div className="hidden lg:flex lg:order-1 lg:w-80 lg:shrink-0 lg:h-full lg:min-h-0 lg:overflow-hidden lg:flex-col lg:border-r lg:border-mathua-border">
               <ExerciseBrowser {...browserProps} />
             </div>
           )}

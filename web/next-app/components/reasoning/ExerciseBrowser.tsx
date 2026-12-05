@@ -149,7 +149,7 @@ export default function ExerciseBrowser({
   return (
     <Wrapper
       {...(isDrawer ? {} : { 'aria-label': 'Exercises' })}
-      className="flex h-full min-h-0 flex-col bg-mathua-surface"
+      className="flex flex-1 h-full min-h-0 flex-col bg-mathua-surface overflow-hidden"
     >
       {/* Sticky filter header */}
       <div className="shrink-0 border-b border-mathua-border p-3 space-y-2.5">

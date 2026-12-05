@@ -55,7 +55,7 @@ export default function ReasoningShell({
   const showWorkspaceControls = loggedIn && !loading
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-mathua-bg text-mathua-primary">
+    <div className="min-h-screen lg:h-dvh lg:max-h-dvh lg:overflow-hidden flex flex-col bg-mathua-bg text-mathua-primary">
       {/* Dedicated workspace top bar */}
       <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
         <div className="flex h-14 items-center justify-between gap-2 px-3 sm:px-5">
@@ -211,7 +211,7 @@ export default function ReasoningShell({
       {banner}
 
       {/* Main workspace body */}
-      <main className="min-h-0 flex-1 flex flex-col overflow-x-clip">
+      <main className="min-h-0 flex-1 flex flex-col overflow-x-clip lg:overflow-hidden">
         {children}
       </main>
     </div>
