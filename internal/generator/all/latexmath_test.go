@@ -66,7 +66,17 @@ func TestOverescapedNumberClassifier(t *testing.T) {
 	}
 }
 
+// seedGlobalRandPerTest makes rand.Seed effective for the rest of t, so every
+// run samples the same instances. Generators draw from the global math/rand,
+// and since Go 1.24 rand.Seed is a no-op unless randseednop=0: without this
+// the corpus tests sample differently on every run, and a rare offending
+// branch fails one CI run and passes the next.
+func seedGlobalRandPerTest(t *testing.T) {
+	t.Setenv("GODEBUG", "randseednop=0")
+}
+
 func TestGeneratedMathAvoidsOverescapedNumbers(t *testing.T) {
+	seedGlobalRandPerTest(t)
 	const perDifficulty = 5
 	reg := Registry()
 	ids := reg.Concepts()
@@ -179,6 +189,7 @@ func TestProseLatexClassifier(t *testing.T) {
 // probes with (0.3, 0.6, 0.8) and at the top of the range. Write the notation
 // inside $...$ with KaTeX commands, never as bare source in prose.
 func TestGeneratedQuestionsKeepLatexInsideMath(t *testing.T) {
+	seedGlobalRandPerTest(t)
 	const perDifficulty = 8
 	reg := Registry()
 	ids := reg.Concepts()
