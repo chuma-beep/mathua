@@ -1,6 +1,6 @@
 {
   "concept": "alg.exp.graph",
-  "setup": "The function is f(x) = [[a]]·[[b]]^x, evaluated at x = [[x]].",
+  "setup": "The function is $f(x) = [[a]] \\cdot [[b]]^x$, evaluated at $x = [[x]]$.",
   "steps": [
     {
       "fact": "b",

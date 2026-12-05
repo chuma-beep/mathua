@@ -77,9 +77,9 @@ func egfProblem(o int) generator.Problem {
 			ans *= k
 		}
 		return discProblem(o,
-			fmt.Sprintf("The exponential generating function is e^(%d x). What is the coefficient a_n for n = %d in sum a_n x^n/n!? (enter a number)", k, n),
+			fmt.Sprintf("The exponential generating function is $e^{%dx}$. What is the coefficient $a_n$ for $n = %d$ in $\\sum a_n x^n/n!$? (enter a number)", k, n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("Expanding e^(%d x) gives coefficient %d^%d = %d.", k, k, n, ans))
+			fmt.Sprintf("Expanding $e^{%dx}$ gives coefficient $%d^{%d} = %d$.", k, k, n, ans))
 	case 2:
 		n := 1 + rand.Intn(5)
 		ans := 1
@@ -87,15 +87,15 @@ func egfProblem(o int) generator.Problem {
 			ans *= i
 		}
 		return discProblem(o,
-			fmt.Sprintf("The exponential generating function is 1/(1-x). What is the coefficient a_n for n = %d in sum a_n x^n/n!? (enter a number)", n),
+			fmt.Sprintf("The exponential generating function is $1/(1-x)$. What is the coefficient $a_n$ for $n = %d$ in $\\sum a_n x^n/n!$? (enter a number)", n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The ordinary coefficient is 1, so a_n = n! = %d.", ans))
+			fmt.Sprintf("The ordinary coefficient is 1, so $a_n = n! = %d$.", ans))
 	default:
 		n := 1 + rand.Intn(6)
 		return discProblem(o,
-			fmt.Sprintf("The exponential generating function is x e^x. What is the coefficient a_n for n = %d in sum a_n x^n/n!? (enter a number)", n),
+			fmt.Sprintf("The exponential generating function is $x e^x$. What is the coefficient $a_n$ for $n = %d$ in $\\sum a_n x^n/n!$? (enter a number)", n),
 			strconv.Itoa(n),
-			fmt.Sprintf("x e^x has coefficient a_n = n, so for n = %d the answer is %d.", n, n))
+			fmt.Sprintf("$x e^x$ has coefficient $a_n = n$, so for $n = %d$ the answer is %d.", n, n))
 	}
 }
 
@@ -146,7 +146,7 @@ func fsmProblem(o int) generator.Problem {
 		return discProblem(o,
 			fmt.Sprintf("One machine has %d states and another has %d states. How many states does their product machine have? (enter a number)", m, n),
 			strconv.Itoa(m*n),
-			fmt.Sprintf("A product machine pairs every state of the first with every state of the second: %d x %d = %d.", m, n, m*n))
+			fmt.Sprintf("A product machine pairs every state of the first with every state of the second: $%d \\times %d = %d$.", m, n, m*n))
 	default:
 		a := 2 + rand.Intn(2)
 		n := 2 + rand.Intn(4)
@@ -157,7 +157,7 @@ func fsmProblem(o int) generator.Problem {
 		return discProblem(o,
 			fmt.Sprintf("An alphabet has %d symbols. How many input strings of length %d are there? (enter a number)", a, n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("Each of the %d positions has %d choices, so there are %d^%d = %d strings.", n, a, a, n, ans))
+			fmt.Sprintf("Each of the %d positions has %d choices, so there are $%d^{%d} = %d$ strings.", n, a, a, n, ans))
 	}
 }
 
@@ -172,9 +172,9 @@ func hammingProblem(o int) generator.Problem {
 	switch o {
 	case 1:
 		return discProblem(o,
-			fmt.Sprintf("A Hamming code carries %d data bits. What is the smallest number of parity bits r with 2^r at least %d + r + 1? (enter a number)", p.m, p.m),
+			fmt.Sprintf("A Hamming code carries %d data bits. What is the smallest number of parity bits $r$ with $2^r$ at least $%d + r + 1$? (enter a number)", p.m, p.m),
 			strconv.Itoa(p.r),
-			fmt.Sprintf("Testing r from one upward, the first value with 2^r at least %d is %d.", p.m+p.r+1, p.r))
+			fmt.Sprintf("Testing r from one upward, the first value with $2^r$ at least %d is %d.", p.m+p.r+1, p.r))
 	case 2:
 		return discProblem(o,
 			fmt.Sprintf("A Hamming code has %d data bits and %d parity bits. What is the total codeword length? (enter a number)", p.m, p.r),
@@ -186,6 +186,6 @@ func hammingProblem(o int) generator.Problem {
 		return discProblem(o,
 			fmt.Sprintf("A code has minimum Hamming distance %d. How many bit errors can it correct? (enter a number)", d),
 			strconv.Itoa(ans),
-			fmt.Sprintf("A code with distance %d corrects floor((%d - 1)/2) = %d errors.", d, d, ans))
+			fmt.Sprintf("A code with distance %d corrects $\\lfloor (%d - 1)/2 \\rfloor = %d$ errors.", d, d, ans))
 	}
 }

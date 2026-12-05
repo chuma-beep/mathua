@@ -261,7 +261,7 @@ func arithmeticFunctionsProblem(o int) generator.Problem {
 		a := 1 + rand.Intn(3)
 		b := 1 + rand.Intn(3)
 		v := (a + 1) * (b + 1)
-		return ntBridgeProblem(o, fmt.Sprintf("How many positive divisors does %d^%d * %d^%d have? (enter a number)", p, a, q, b), strconv.Itoa(v), fmt.Sprintf("A divisor chooses an exponent from 0 to %d for %d and from 0 to %d for %d, so there are %d choices.", a, p, b, q, v))
+		return ntBridgeProblem(o, fmt.Sprintf("How many positive divisors does $%d^{%d} \\cdot %d^{%d}$ have? (enter a number)", p, a, q, b), strconv.Itoa(v), fmt.Sprintf("A divisor chooses an exponent from 0 to %d for %d and from 0 to %d for %d, so there are %d choices.", a, p, b, q, v))
 	}
 }
 
@@ -295,11 +295,11 @@ func fourSquaresProblem(o int) generator.Problem {
 	case 2:
 		n := 1 + rand.Intn(50)
 		v := ntBridgeR2(n)
-		return ntBridgeProblem(o, fmt.Sprintf("How many ordered pairs of integers (x, y) satisfy x^2 + y^2 = %d? (enter a number)", n), strconv.Itoa(v), fmt.Sprintf("Counting signs and order, there are %d such pairs for %d.", v, n))
+		return ntBridgeProblem(o, fmt.Sprintf("How many ordered pairs of integers (x, y) satisfy $x^2 + y^2 = %d$? (enter a number)", n), strconv.Itoa(v), fmt.Sprintf("Counting signs and order, there are %d such pairs for %d.", v, n))
 	default:
 		n := 1 + rand.Intn(15)
 		v := ntBridgeR4(n)
-		return ntBridgeProblem(o, fmt.Sprintf("How many ordered quadruples of integers (a, b, c, d) satisfy a^2 + b^2 + c^2 + d^2 = %d? (enter a number)", n), strconv.Itoa(v), fmt.Sprintf("The four-square representation count is eight times the sum of the divisors of %d that are not divisible by four, giving %d.", n, v))
+		return ntBridgeProblem(o, fmt.Sprintf("How many ordered quadruples of integers (a, b, c, d) satisfy $a^2 + b^2 + c^2 + d^2 = %d$? (enter a number)", n), strconv.Itoa(v), fmt.Sprintf("The four-square representation count is eight times the sum of the divisors of %d that are not divisible by four, giving %d.", n, v))
 	}
 }
 
@@ -314,7 +314,7 @@ func henselProblem(o int) generator.Problem {
 	lift := (r + p*t) % (p * p)
 	switch o {
 	case 1:
-		return ntBridgeProblem(o, fmt.Sprintf("The congruence x^2 = %d (mod %d) has the root %d. Use Hensel's lemma to find the root modulo %d that reduces to %d. (enter a number)", a, p, r, p*p, r), strconv.Itoa(lift), fmt.Sprintf("The lift is r - (f(r)/p) times the inverse of 2r modulo p, which gives %d modulo %d.", lift, p*p))
+		return ntBridgeProblem(o, fmt.Sprintf("The congruence $x^2 \\equiv %d \\pmod{%d}$ has the root %d. Use Hensel's lemma to find the root modulo %d that reduces to %d. (enter a number)", a, p, r, p*p, r), strconv.Itoa(lift), fmt.Sprintf("The lift is r - (f(r)/p) times the inverse of 2r modulo p, which gives %d modulo %d.", lift, p*p))
 	case 2:
 		roots := 0
 		switch ntBridgeLegendre(a, p) {
@@ -325,9 +325,9 @@ func henselProblem(o int) generator.Problem {
 		default:
 			roots = 0
 		}
-		return ntBridgeProblem(o, fmt.Sprintf("How many roots does x^2 = %d (mod %d) have? (enter a number)", a, p), strconv.Itoa(roots), fmt.Sprintf("The Legendre symbol decides the count: a zero residue has one root, a quadratic residue has two and a nonresidue has none. Here the count is %d.", roots))
+		return ntBridgeProblem(o, fmt.Sprintf("How many roots does $x^2 \\equiv %d \\pmod{%d}$ have? (enter a number)", a, p), strconv.Itoa(roots), fmt.Sprintf("The Legendre symbol decides the count: a zero residue has one root, a quadratic residue has two and a nonresidue has none. Here the count is %d.", roots))
 	default:
-		return ntBridgeProblem(o, fmt.Sprintf("In the Hensel lift of the root %d of x^2 = %d (mod %d), the lift has the form %d + %d t. What is the correction t modulo %d? (enter a number)", r, a, p, r, p, p), strconv.Itoa(t), fmt.Sprintf("The correction solves (f(r)/p) + 2r t = 0 modulo p, which gives t = %d.", t))
+		return ntBridgeProblem(o, fmt.Sprintf("In the Hensel lift of the root %d of $x^2 \\equiv %d \\pmod{%d}$, the lift has the form $%d + %dt$. What is the correction $t$ modulo %d? (enter a number)", r, a, p, r, p, p), strconv.Itoa(t), fmt.Sprintf("The correction solves (f(r)/p) + 2r t = 0 modulo p, which gives t = %d.", t))
 	}
 }
 
@@ -391,7 +391,7 @@ func quadraticFormsProblem(o int) generator.Problem {
 	}
 	switch o {
 	case 1:
-		return ntBridgeProblem(o, fmt.Sprintf("What is the discriminant of the binary quadratic form %d x^2 + %d x y + %d y^2? (enter a number)", a, b, c), strconv.Itoa(disc), fmt.Sprintf("The discriminant is b squared minus four a c: %d - %d = %d.", b*b, 4*a*c, disc))
+		return ntBridgeProblem(o, fmt.Sprintf("What is the discriminant of the binary quadratic form $%dx^2 + %dxy + %dy^2$? (enter a number)", a, b, c), strconv.Itoa(disc), fmt.Sprintf("The discriminant is b squared minus four a c: %d - %d = %d.", b*b, 4*a*c, disc))
 	case 2:
 		kind := 0
 		if disc < 0 {
@@ -401,12 +401,12 @@ func quadraticFormsProblem(o int) generator.Problem {
 				kind = -1
 			}
 		}
-		return ntBridgeProblem(o, fmt.Sprintf("Classify the form %d x^2 + %d x y + %d y^2. Enter 1 for positive definite, -1 for negative definite and 0 for indefinite. (enter a number)", a, b, c), strconv.Itoa(kind), fmt.Sprintf("The discriminant is %d, so the form is %s.", disc, map[int]string{1: "positive definite", -1: "negative definite", 0: "indefinite"}[kind]))
+		return ntBridgeProblem(o, fmt.Sprintf("Classify the form $%dx^2 + %dxy + %dy^2$. Enter 1 for positive definite, -1 for negative definite and 0 for indefinite. (enter a number)", a, b, c), strconv.Itoa(kind), fmt.Sprintf("The discriminant is %d, so the form is %s.", disc, map[int]string{1: "positive definite", -1: "negative definite", 0: "indefinite"}[kind]))
 	default:
 		x := rand.Intn(7) - 3
 		y := rand.Intn(7) - 3
 		v := a*x*x + b*x*y + c*y*y
-		return ntBridgeProblem(o, fmt.Sprintf("What is the value of %d x^2 + %d x y + %d y^2 at x = %d and y = %d? (enter a number)", a, b, c, x, y), strconv.Itoa(v), fmt.Sprintf("Substitute and add: %d.", v))
+		return ntBridgeProblem(o, fmt.Sprintf("What is the value of $%dx^2 + %dxy + %dy^2$ at $x = %d$ and $y = %d$? (enter a number)", a, b, c, x, y), strconv.Itoa(v), fmt.Sprintf("Substitute and add: %d.", v))
 	}
 }
 
@@ -446,6 +446,6 @@ func valuationProblem(o int) generator.Problem {
 		n *= m
 		k := 2 + rand.Intn(4)
 		v := e * k
-		return ntBridgeProblem(o, fmt.Sprintf("If the exponent of %d in %d is %d, what is the exponent of %d in %d^%d? (enter a number)", p, n, e, p, n, k), strconv.Itoa(v), fmt.Sprintf("Valuations add under powers, so the exponent is %d times %d, which is %d.", k, e, v))
+		return ntBridgeProblem(o, fmt.Sprintf("If the exponent of %d in %d is %d, what is the exponent of %d in $%d^{%d}$? (enter a number)", p, n, e, p, n, k), strconv.Itoa(v), fmt.Sprintf("Valuations add under powers, so the exponent is %d times %d, which is %d.", k, e, v))
 	}
 }

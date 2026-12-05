@@ -113,20 +113,20 @@ func stabilityProblem() generator.Problem {
 func taylorErrorProblem() generator.Problem {
 	return countNumaVerdicts("Consider these statements about Taylor truncation error.", []numaVerdict{
 		{"Taylor's theorem gives a remainder term for the truncation error", true, "the remainder bounds the tail"},
-		{"truncating after the linear term leaves an O(h^2) error", true, "the quadratic term is first omitted"},
+		{"truncating after the linear term leaves an $O(h^2)$ error", true, "the quadratic term is first omitted"},
 		{"the Lagrange remainder involves a derivative at an unknown point", true, "the mean-value form"},
 		{"a smaller step size usually reduces truncation error", true, "the omitted terms shrink"},
 		{"truncation error comes from replacing a function by a polynomial", true, "the series is cut short"},
-		{"an n-th order Taylor method has local error O(h^(n+1))", true, "one more power than the order"},
+		{"an $n$-th order Taylor method has local error $O(h^{n+1})$", true, "one more power than the order"},
 		{"a larger order usually gives a smaller truncation error", true, "more terms are retained"},
 		{"the remainder can be bounded by the maximum of the next derivative", true, "a standard estimate"},
 		{"Taylor truncation error is caused by floating point rounding", false, "that is roundoff, not truncation"},
 		{"the Taylor remainder is nonzero only at the expansion point", false, "it vanishes there and grows away"},
-		{"increasing the step size always reduces truncation error", false, "larger h means a larger tail"},
+		{"increasing the step size always reduces truncation error", false, "larger $h$ means a larger tail"},
 		{"Taylor's theorem applies only to polynomials", false, "it applies to smooth functions"},
-		{"the remainder does not depend on the step size", false, "it scales with h"},
+		{"the remainder does not depend on the step size", false, "it scales with $h$"},
 		{"truncation error and roundoff error are the same", false, "one is mathematical, one is finite precision"},
-		{"a first-order method has O(h^3) local error", false, "it has O(h^2)"},
+		{"a first-order method has $O(h^3)$ local error", false, "it has $O(h^2)$"},
 		{"Taylor series converge for every smooth function on every interval", false, "the radius can be finite"},
 	})
 }
@@ -196,19 +196,19 @@ func bracketingProblem() generator.Problem {
 
 func interpErrorProblem() generator.Problem {
 	return countNumaVerdicts("Consider these statements about interpolation error.", []numaVerdict{
-		{"the error has a factor equal to the product of (x - x_i)", true, "the nodal polynomial"},
+		{"the error has a factor equal to the product of $(x - x_i)$", true, "the nodal polynomial"},
 		{"more nodes do not always reduce the maximum error", true, "Runge's phenomenon is the counterexample"},
 		{"Runge's phenomenon shows high-degree interpolation can oscillate", true, "the edges oscillate most"},
-		{"a polynomial of degree n is determined by n+1 points", true, "counting coefficients"},
-		{"the error formula involves a derivative of order n+1", true, "one order above the interpolant"},
+		{"a polynomial of degree $n$ is determined by $n+1$ points", true, "counting coefficients"},
+		{"the error formula involves a derivative of order $n+1$", true, "one order above the interpolant"},
 		{"equally spaced nodes can give large edge oscillations", true, "the Lebesgue constant grows"},
 		{"the interpolant matches the data exactly at the nodes", true, "that is the interpolation condition"},
 		{"interpolation error is zero at every node", true, "the interpolant passes through them"},
 		{"the interpolation error is zero everywhere for any data", false, "only at the nodes"},
 		{"adding nodes always reduces the error", false, "Runge's phenomenon"},
 		{"Runge's phenomenon affects low-degree interpolation only", false, "it appears at high degree"},
-		{"n+1 points determine a polynomial of degree n+1", false, "they determine degree at most n"},
-		{"the error formula involves no derivative", false, "the (n+1)-st derivative appears"},
+		{"$n+1$ points determine a polynomial of degree $n+1$", false, "they determine degree at most $n$"},
+		{"the error formula involves no derivative", false, "the $(n+1)$-st derivative appears"},
 		{"equally spaced nodes always minimise the error", false, "Chebyshev nodes do better"},
 		{"the interpolant need not pass through the data", false, "it must interpolate"},
 		{"interpolation error is independent of node placement", false, "the nodal polynomial depends on it"},
@@ -217,22 +217,22 @@ func interpErrorProblem() generator.Problem {
 
 func chebyshevProblem() generator.Problem {
 	return countNumaVerdicts("Consider these statements about Chebyshev interpolation.", []numaVerdict{
-		{"Chebyshev nodes minimise the maximum interpolation error on [-1,1]", true, "they control the nodal polynomial"},
-		{"the Chebyshev nodes are cos((2k+1)pi/(2n))", true, "the standard formula"},
-		{"Chebyshev polynomials satisfy T_n(cos t) = cos(nt)", true, "the defining identity"},
-		{"the extrema of T_n on [-1,1] have magnitude one", true, "equioscillation"},
+		{"Chebyshev nodes minimise the maximum interpolation error on $[-1,1]$", true, "they control the nodal polynomial"},
+		{"the Chebyshev nodes are $\\cos((2k+1)\\pi/(2n))$", true, "the standard formula"},
+		{"Chebyshev polynomials satisfy $T_n(\\cos t) = \\cos(nt)$", true, "the defining identity"},
+		{"the extrema of $T_n$ on $[-1,1]$ have magnitude one", true, "equioscillation"},
 		{"Chebyshev nodes cluster near the endpoints", true, "the cosine spacing"},
-		{"T_n has n simple roots in (-1,1)", true, "the Chebyshev nodes"},
+		{"$T_n$ has $n$ simple roots in $(-1,1)$", true, "the Chebyshev nodes"},
 		{"Chebyshev interpolation reduces Runge oscillations", true, "the edge error is controlled"},
-		{"T_0 = 1 and T_1 = x", true, "the first two polynomials"},
+		{"$T_0 = 1$ and $T_1 = x$", true, "the first two polynomials"},
 		{"Chebyshev nodes are equally spaced", false, "they cluster at the ends"},
 		{"Chebyshev nodes maximise the interpolation error", false, "they minimise it"},
-		{"T_n(cos t) = sin(nt)", false, "the identity uses cosine"},
-		{"the extrema of T_n grow like 2^n on [-1,1]", false, "they stay at magnitude one"},
+		{"$T_n(\\cos t) = \\sin(nt)$", false, "the identity uses cosine"},
+		{"the extrema of $T_n$ grow like $2^n$ on $[-1,1]$", false, "they stay at magnitude one"},
 		{"Chebyshev nodes cluster at the midpoint", false, "they cluster at the endpoints"},
-		{"T_n has n double roots", false, "the roots are simple"},
+		{"$T_n$ has $n$ double roots", false, "the roots are simple"},
 		{"Chebyshev interpolation increases Runge oscillations", false, "it reduces them"},
-		{"T_1 = 2x", false, "T_1 = x"},
+		{"$T_1 = 2x$", false, "$T_1 = x$"},
 	})
 }
 

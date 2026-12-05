@@ -198,13 +198,13 @@ func (g *prealgBridgeGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		switch o {
 		case 1:
 			val := dec * float64(intPow10(k))
-			return prealgProb(o, fmt.Sprintf("Compute %s x 10^%d. (enter a decimal)", prealgDecimal(dec), k), prealgDecimal(val), fmt.Sprintf("Multiplying by 10^%d moves the decimal point %d place(s) right: %s.", k, k, prealgDecimal(val)))
+			return prealgProb(o, fmt.Sprintf("Compute $%s \\times 10^{%d}$. (enter a decimal)", prealgDecimal(dec), k), prealgDecimal(val), fmt.Sprintf("Multiplying by $10^{%d}$ moves the decimal point %d place(s) right: %s.", k, k, prealgDecimal(val)))
 		case 2:
 			val := dec / float64(intPow10(k))
-			return prealgProb(o, fmt.Sprintf("Compute %s / 10^%d. (enter a decimal)", prealgDecimal(dec), k), prealgDecimal(val), fmt.Sprintf("Dividing by 10^%d moves the decimal point %d place(s) left: %s.", k, k, prealgDecimal(val)))
+			return prealgProb(o, fmt.Sprintf("Compute $%s / 10^{%d}$. (enter a decimal)", prealgDecimal(dec), k), prealgDecimal(val), fmt.Sprintf("Dividing by $10^{%d}$ moves the decimal point %d place(s) left: %s.", k, k, prealgDecimal(val)))
 		default:
 			n := 1 + rand.Intn(8)
-			return prealgProb(o, fmt.Sprintf("By how many places does the decimal point move when a number is multiplied by 10^%d? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("Each power of ten moves the point one place, so 10^%d moves it %d places.", n, n))
+			return prealgProb(o, fmt.Sprintf("By how many places does the decimal point move when a number is multiplied by $10^{%d}$? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("Each power of ten moves the point one place, so $10^{%d}$ moves it %d places.", n, n))
 		}
 	case "dimensional":
 		switch o {

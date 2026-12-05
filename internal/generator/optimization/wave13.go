@@ -270,8 +270,8 @@ var wave13Families = map[string][3]func() trio{
 		},
 		func() trio {
 			steps := limit(1, 25)
-			return mk(fmt.Sprintf("A bias correction divides by 1 - (1/2)^t and 2^t is %d. Enter t.", 1<<steps), steps,
-				fmt.Sprintf("2^%d = %d.", steps, 1<<steps))
+			return mk(fmt.Sprintf("A bias correction divides by $1 - (1/2)^t$ and $2^t$ is %d. Enter $t$.", 1<<steps), steps,
+				fmt.Sprintf("$2^{%d} = %d$.", steps, 1<<steps))
 		},
 	},
 	"optim.learning_rate_decay": {
@@ -316,8 +316,8 @@ var wave13Families = map[string][3]func() trio{
 		},
 		func() trio {
 			exponent := limit(1, 25)
-			return mk(fmt.Sprintf("A regret bound is log T with T = 2^t. At t = %d, enter the bound.", exponent), exponent,
-				fmt.Sprintf("log of 2^%d is %d.", exponent, exponent))
+			return mk(fmt.Sprintf("A regret bound is $\\log T$ with $T = 2^t$. At $t = %d$, enter the bound.", exponent), exponent,
+				fmt.Sprintf("log of $2^{%d}$ is %d.", exponent, exponent))
 		},
 		func() trio {
 			constant, root := limit(2, 12), limit(2, 12)

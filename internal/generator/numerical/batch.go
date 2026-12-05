@@ -134,7 +134,7 @@ func (g *conditioningGen) Generate(ctx generator.GeneratorContext) generator.Pro
 	n := 2 + rand.Intn(maxN-1)
 	ans := decimal6(float64(n))
 
-	q := fmt.Sprintf("The relative condition number of the function x raised to the power n at a point x is |x·f'(x)|/|f(x)|. For f(x) = x^%d, what is that condition number? (enter a decimal)", n)
+	q := fmt.Sprintf("The relative condition number of the function x raised to the power n at a point x is $|x f'(x)|/|f(x)|$. For $f(x) = x^{%d}$, what is that condition number? (enter a decimal)", n)
 	exp := fmt.Sprintf("Subgoal 1: State governing formula. The relative condition number of a differentiable function \\(f(x)\\) measures output sensitivity to input perturbation: \\(\\kappa(x) = \\frac{|x f'(x)|}{|f(x)|}\\).\n\nSubgoal 2: Substitute parameters. For monomial \\(f(x) = x^{%d}\\), compute derivative \\(f'(x) = %d x^{%d}\\) and substitute: \\(\\kappa(x) = \\frac{|x \\cdot %d x^{%d}|}{|x^{%d}|}\\).\n\nSubgoal 3: Evaluate and simplify. Multiply in the numerator to obtain \\(%d |x^{%d}|\\) and divide out \\(|x^{%d}|\\): \\(\\kappa(x) = %d\\).",
 		n, n, n-1, n, n-1, n,
 		n, n, n, n)
@@ -293,7 +293,7 @@ func (g *newtonGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		ans = decimal6(x1)
 	}
 
-	q := fmt.Sprintf("One Newton step for f(x) = x² − c is x_1 = (x_0 + c/x_0)/2. For c = %s and x_0 = %s, what is x_1? (enter a decimal)", cStr, x0Str)
+	q := fmt.Sprintf("One Newton step for $f(x) = x^2 - c$ is $x_1 = (x_0 + c/x_0)/2$. For $c = %s$ and $x_0 = %s$, what is $x_1$? (enter a decimal)", cStr, x0Str)
 	exp := fmt.Sprintf("Subgoal 1: State governing formula. Newton's method for \\(f(x) = x^2 - c\\) simplifies to the Babylonian averaging recurrence \\(x_1 = \\frac{1}{2} \\left(x_0 + \\frac{c}{x_0}\\right)\\).\n\nSubgoal 2: Substitute parameters. Substitute parameter \\(c = %s\\) and initial guess \\(x_0 = %s\\): \\(x_1 = \\frac{1}{2} \\left(%s + \\frac{%s}{%s}\\right)\\).\n\nSubgoal 3: Evaluate and simplify. Compute quotient \\(\\frac{%s}{%s} = %s\\), add %s and divide by 2: \\(x_1 = %s\\).",
 		cStr, x0Str, x0Str, cStr, x0Str,
 		cStr, x0Str, decimal6(float64(c)/float64(x0)), x0Str, ans)
@@ -335,7 +335,7 @@ func (g *secantGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		ans = decimal6(x2)
 	}
 
-	q := fmt.Sprintf("One step of the secant method for f(x) = x² − c uses x_2 = x_1 − f(x_1)(x_1 − x_0)/(f(x_1) − f(x_0)). For c = %s, x_0 = %s and x_1 = %s, what is x_2? (enter a decimal)",
+	q := fmt.Sprintf("One step of the secant method for $f(x) = x^2 - c$ uses $x_2 = x_1 - f(x_1)(x_1 - x_0)/(f(x_1) - f(x_0))$. For $c = %s$, $x_0 = %s$ and $x_1 = %s$, what is $x_2$? (enter a decimal)",
 		decimal6(c), decimal6(x0), decimal6(x1))
 	exp := fmt.Sprintf("Subgoal 1: State governing formula. The secant method replaces the analytical derivative with the difference quotient across the two previous points: \\(x_2 = x_1 - f(x_1) \\frac{x_1 - x_0}{f(x_1) - f(x_0)}\\).\n\nSubgoal 2: Substitute parameters. For \\(f(x) = x^2 - %s\\), evaluate \\(f(x_0) = f(%s) = %s\\) and \\(f(x_1) = f(%s) = %s\\). Substitute into the secant recurrence: \\(x_2 = %s - (%s) \\frac{%s - %s}{(%s) - (%s)}\\).\n\nSubgoal 3: Evaluate and simplify. Evaluate the finite difference quotient and subtract to obtain \\(x_2 = %s\\).",
 		decimal6(c), decimal6(x0), decimal6(f(x0)), decimal6(x1), decimal6(f(x1)),
@@ -561,7 +561,7 @@ func (g *dividedDiffGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	}
 	ans := decimal6(float64(m))
 
-	q := fmt.Sprintf("The first divided difference of the points (%d, %d) and (%d, %d) is (y_1 − y_0)/(x_1 − x_0). What is it? (enter a decimal)",
+	q := fmt.Sprintf("The first divided difference of the points (%d, %d) and (%d, %d) is $(y_1 - y_0)/(x_1 - x_0)$. What is it? (enter a decimal)",
 		x0, y0, x1, y1)
 	exp := fmt.Sprintf("Subgoal 1: State governing formula. The first divided difference between two distinct points \\((x_0, y_0)\\) and \\((x_1, y_1)\\) measures the average rate of change: \\(f[x_0, x_1] = \\frac{y_1 - y_0}{x_1 - x_0}\\).\n\nSubgoal 2: Substitute parameters. Substitute coordinates \\((%d, %d)\\) and \\((%d, %d)\\): \\(f[x_0, x_1] = \\frac{%d - (%d)}{%d - %d}\\).\n\nSubgoal 3: Evaluate and simplify. Compute numerator \\(%d - (%d) = %d\\) and denominator \\(%d - %d = %d\\), then divide: \\(f[x_0, x_1] = \\frac{%d}{%d} = %s\\).",
 		x0, y0, x1, y1, y1, y0, x1, x0,

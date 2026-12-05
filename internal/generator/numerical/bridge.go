@@ -193,9 +193,9 @@ func iterConvergenceProblem(o int) generator.Problem {
 		k := 2 + rand.Intn(5)
 		need := int(math.Ceil(float64(k) / math.Log10(1/rho)))
 		return numaBridgeProblem(o,
-			fmt.Sprintf("An iteration has spectral radius %s. How many iterations are needed to reduce the error by a factor of 10^%d? (enter a number)", numaBridgeDecimal(rho, 2), k),
+			fmt.Sprintf("An iteration has spectral radius %s. How many iterations are needed to reduce the error by a factor of $10^{%d}$? (enter a number)", numaBridgeDecimal(rho, 2), k),
 			strconv.Itoa(need),
-			fmt.Sprintf("Solve rho^n <= 10^-%d, so n = ceil(%d / log10(1/rho)) = %d.", k, k, need))
+			fmt.Sprintf("Solve $\\rho^n \\le 10^{-%d}$, so $n = \\lceil %d / \\log_{10}(1/\\rho) \\rceil = %d$.", k, k, need))
 	default:
 		values := []float64{0.1, 0.2, 0.5, 0.8, 0.9, 1.0, 1.1, 1.5}
 		rand.Shuffle(len(values), func(i, j int) { values[i], values[j] = values[j], values[i] })
@@ -254,9 +254,9 @@ func conjugateGradientProblem(o int) generator.Problem {
 		}
 		ans := a*p*p + b*q*q
 		return numaBridgeProblem(o,
-			fmt.Sprintf("For A = [[%d, 0], [0, %d]] and x = (%d, %d), what is the quadratic form x^T A x? (enter a number)", a, b, p, q),
+			fmt.Sprintf("For $A = \\begin{bmatrix} %d & 0 \\\\ 0 & %d \\end{bmatrix}$ and $x = (%d, %d)$, what is the quadratic form $x^T A x$? (enter a number)", a, b, p, q),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The form is %d x %d^2 + %d x %d^2 = %d.", a, p, b, q, ans))
+			fmt.Sprintf("The form is $%d \\cdot %d^2 + %d \\cdot %d^2 = %d$.", a, p, b, q, ans))
 	case 2:
 		a := 1 + rand.Intn(9)
 		b := 1 + rand.Intn(9)
@@ -335,16 +335,16 @@ func gaussNewtonProblem(o int) generator.Problem {
 		return numaBridgeProblem(o,
 			fmt.Sprintf("A nonlinear least-squares problem has %d residuals and %d parameters. How many entries does the Jacobian have? (enter a number)", m, n),
 			strconv.Itoa(m*n),
-			fmt.Sprintf("The Jacobian has one row per residual and one column per parameter, so it has %d x %d = %d entries.", m, n, m*n))
+			fmt.Sprintf("The Jacobian has one row per residual and one column per parameter, so it has $%d \\times %d = %d$ entries.", m, n, m*n))
 	case 2:
 		return numaBridgeProblem(o,
-			fmt.Sprintf("A nonlinear least-squares problem has %d residuals and %d parameters. The Gauss-Newton step solves a normal system built from J^T J. What is its order? (enter a number)", m, n),
+			fmt.Sprintf("A nonlinear least-squares problem has %d residuals and %d parameters. The Gauss-Newton step solves a normal system built from $J^T J$. What is its order? (enter a number)", m, n),
 			strconv.Itoa(n),
-			fmt.Sprintf("J^T J is n by n, and here n = %d.", n))
+			fmt.Sprintf("$J^T J$ is $n \\times n$, and here $n = %d$.", n))
 	default:
 		return numaBridgeProblem(o,
-			fmt.Sprintf("A nonlinear least-squares problem has %d residuals and %d parameters. Forming J^T J costs about m n^2 multiplications. What is that count? (enter a number)", m, n),
+			fmt.Sprintf("A nonlinear least-squares problem has %d residuals and %d parameters. Forming $J^T J$ costs about $m n^2$ multiplications. What is that count? (enter a number)", m, n),
 			strconv.Itoa(m*n*n),
-			fmt.Sprintf("The cost is m n^2 = %d x %d^2 = %d.", m, n, m*n*n))
+			fmt.Sprintf("The cost is $m n^2 = %d \\cdot %d^2 = %d$.", m, n, m*n*n))
 	}
 }

@@ -34,16 +34,16 @@ func (g *conjugateLimitGen) Generate(ctx generator.GeneratorContext) generator.P
 	switch kp {
 	case 1:
 		answer = m
-		question = fmt.Sprintf("The limit \\(\\lim_{x→%d}(\\sqrt{x + %d} - %d)/(x - %d)\\) equals \\(1/(2m)\\). What is m? (enter a number)", a, k, m, a)
+		question = fmt.Sprintf("The limit \\(\\lim_{x \\to %d}(\\sqrt{x + %d} - %d)/(x - %d)\\) equals \\(1/(2m)\\). What is m? (enter a number)", a, k, m, a)
 		explanation = fmt.Sprintf("Multiply by the conjugate. The limit is \\(1/(2\\sqrt{%d}) = 1/(2·%d)\\), so \\(m = %d\\).", m*m, m, m)
 	case 2:
 		answer = 2 * m
-		question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(\\sqrt{x + %d} - %d)/(x - %d)\\) in the form \\(1/k\\). What is k? (enter a number)", a, k, m, a)
+		question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(\\sqrt{x + %d} - %d)/(x - %d)\\) in the form \\(1/k\\). What is k? (enter a number)", a, k, m, a)
 		explanation = fmt.Sprintf("After multiplying by the conjugate, the limit is \\(1/(2·%d) = 1/%d\\), so \\(k = %d\\).", m, 2*m, 2*m)
 	default:
 		base = rand.Intn(5) + 2
 		answer = 2 * base
-		question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(x - %d)/(\\sqrt{x} - %d)\\). (enter a number)", base*base, base*base, base)
+		question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(x - %d)/(\\sqrt{x} - %d)\\). (enter a number)", base*base, base*base, base)
 		explanation = fmt.Sprintf("Factor \\(x - %d = (\\sqrt{x} - %d)(\\sqrt{x} + %d)\\). The quotient tends to \\(2·%d = %d\\).", base*base, base, base, base, answer)
 	}
 
@@ -72,14 +72,14 @@ func (g *complexFractionLimitGen) Generate(ctx generator.GeneratorContext) gener
 	switch kp {
 	case 1:
 		if rand.Intn(2) == 0 {
-			question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(1/x - 1/%d)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", a, a, a)
+			question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(1/x - 1/%d)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", a, a, a)
 			explanation = fmt.Sprintf("Combine the fractions: \\((1/x - 1/%d)/(x - %d) = -1/(%d x)\\), whose limit is \\(-1/%d\\).", a, a, a, a*a)
 		} else {
 			// A squared reciprocal has a steeper singular part, so the limit is
 			// -2/a^3. The denominator a is even, which keeps k = a^3/2 whole.
 			b = 2 * randRange(ctx.Difficulty, 1, 10)
 			answer = b * b * b / 2
-			question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(1/x^2 - 1/%d^2)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", b, b, b)
+			question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(1/x^2 - 1/%d^2)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", b, b, b)
 			explanation = fmt.Sprintf("Factor \\(1/x^2 - 1/%d^2 = -(x - %d)(x + %d)/(%d^2x^2)\\). After cancelling \\(x - %d\\) the limit is \\(-2/%d^3 = -1/%d\\).", b, b, b, b, b, b, answer)
 		}
 	case 2:

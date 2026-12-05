@@ -330,9 +330,9 @@ func (g *sylowSubgroupGen) Generate(ctx generator.GeneratorContext) generator.Pr
 			}
 		}
 		c := forcedCases[rand.Intn(len(forcedCases))]
-		q := fmt.Sprintf("A group G has order %d (%d * %d). By the Sylow theorems, the number n_%d of Sylow %d-subgroups must divide %d and satisfy n_%d ≡ 1 (mod %d). How many Sylow %d-subgroups does G have?",
+		q := fmt.Sprintf("A group $G$ has order %d ($%d \\cdot %d$). By the Sylow theorems, the number $n_{%d}$ of Sylow %d-subgroups must divide %d and satisfy $n_{%d} \\equiv 1 \\pmod{%d}$. How many Sylow %d-subgroups does $G$ have?",
 			c.groupOrder, c.pk, c.m, c.p, c.p, c.m, c.p, c.p, c.p)
-		exp := fmt.Sprintf("By the third Sylow theorem, n_%d divides %d and n_%d ≡ 1 (mod %d). The only positive divisor of %d congruent to 1 modulo %d is 1, so G has exactly 1 Sylow %d-subgroup (which is therefore normal).",
+		exp := fmt.Sprintf("By the third Sylow theorem, $n_{%d}$ divides %d and $n_{%d} \\equiv 1 \\pmod{%d}$. The only positive divisor of %d congruent to 1 modulo %d is 1, so $G$ has exactly 1 Sylow %d-subgroup (which is therefore normal).",
 			c.p, c.m, c.p, c.p, c.m, c.p, c.p)
 		return generator.Problem{
 			Question:    q,
@@ -348,7 +348,7 @@ func (g *sylowSubgroupGen) Generate(ctx generator.GeneratorContext) generator.Pr
 
 	c := cases[rand.Intn(len(cases))]
 	if mode == 0 {
-		q := fmt.Sprintf("A finite group G has order %d. By the first Sylow theorem, what is the order of a Sylow %d-subgroup of G?", c.groupOrder, c.p)
+		q := fmt.Sprintf("A finite group $G$ has order %d. By the first Sylow theorem, what is the order of a Sylow %d-subgroup of G?", c.groupOrder, c.p)
 		exp := fmt.Sprintf("The prime factorization of %d has %d^k = %d with gcd(%d, %d/%d) = 1. By Sylow's theorem, a Sylow %d-subgroup has maximum prime-power order %d.",
 			c.groupOrder, c.p, c.pk, c.p, c.groupOrder, c.pk, c.p, c.pk)
 		return generator.Problem{
@@ -365,8 +365,8 @@ func (g *sylowSubgroupGen) Generate(ctx generator.GeneratorContext) generator.Pr
 	}
 
 	// mode == 2: index [G : P]
-	q := fmt.Sprintf("A group G has order %d and P is a Sylow %d-subgroup of order %d. What is the index [G : P] of P in G?", c.groupOrder, c.p, c.pk)
-	exp := fmt.Sprintf("By Lagrange's theorem, the index [G : P] is |G| / |P| = %d / %d = %d.", c.groupOrder, c.pk, c.m)
+	q := fmt.Sprintf("A group $G$ has order %d and $P$ is a Sylow %d-subgroup of order %d. What is the index $[G : P]$ of $P$ in $G$?", c.groupOrder, c.p, c.pk)
+	exp := fmt.Sprintf("By Lagrange's theorem, the index $[G : P]$ is $|G| / |P| = %d / %d = %d$.", c.groupOrder, c.pk, c.m)
 	return generator.Problem{
 		Question:    q,
 		Answer:      fmt.Sprintf("%d", c.m),

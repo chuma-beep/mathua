@@ -287,11 +287,11 @@ func (g *w10gSphereGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	w10gI(facts, "pz", pz)
 	switch o {
 	case 1:
-		return w10gP(o, fmt.Sprintf("A sphere has equation %s + %s + %s = %d. What is its radius?", w10gSquareTerm("x", h), w10gSquareTerm("y", k), w10gSquareTerm("z", l), r*r), strconv.Itoa(r), fmt.Sprintf("The right side is r^2 = %d, so r = %d.", r*r, r), facts)
+		return w10gP(o, fmt.Sprintf("A sphere has equation $%s + %s + %s = %d$. What is its radius?", w10gSquareTerm("x", h), w10gSquareTerm("y", k), w10gSquareTerm("z", l), r*r), strconv.Itoa(r), fmt.Sprintf("The right side is $r^2 = %d$, so $r = %d$.", r*r, r), facts)
 	case 2:
-		return w10gP(o, fmt.Sprintf("A sphere has equation %s + %s + %s = %d. What is the x-coordinate of its center?", w10gSquareTerm("x", h), w10gSquareTerm("y", k), w10gSquareTerm("z", l), r*r), strconv.Itoa(h), fmt.Sprintf("The center is (%d, %d, %d), so its x-coordinate is %d.", h, k, l, h), facts)
+		return w10gP(o, fmt.Sprintf("A sphere has equation $%s + %s + %s = %d$. What is the x-coordinate of its center?", w10gSquareTerm("x", h), w10gSquareTerm("y", k), w10gSquareTerm("z", l), r*r), strconv.Itoa(h), fmt.Sprintf("The center is $(%d, %d, %d)$, so its x-coordinate is %d.", h, k, l, h), facts)
 	default:
-		return w10gP(o, fmt.Sprintf("A sphere has center (%d, %d, %d) and radius %d. What is the squared distance from the center to (%d, %d, %d)?", h, k, l, r, px, py, pz), strconv.Itoa(dist2), fmt.Sprintf("Add the squared coordinate differences: %d.", dist2), facts)
+		return w10gP(o, fmt.Sprintf("A sphere has center $(%d, %d, %d)$ and radius %d. What is the squared distance from the center to $(%d, %d, %d)$?", h, k, l, r, px, py, pz), strconv.Itoa(dist2), fmt.Sprintf("Add the squared coordinate differences: %d.", dist2), facts)
 	}
 }
 

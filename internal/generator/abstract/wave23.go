@@ -269,11 +269,11 @@ func w23Conjugacy(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("How many conjugacy classes does the symmetric group S_%d have?", n), strconv.Itoa(w23Partitions(n)), "Conjugacy classes of S_n are indexed by partitions of n.", f)
+		return w23P(o, fmt.Sprintf("How many conjugacy classes does the symmetric group $S_{%d}$ have?", n), strconv.Itoa(w23Partitions(n)), "Conjugacy classes of S_n are indexed by partitions of n.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("How many elements lie in the conjugacy class of transpositions in S_%d?", n), strconv.Itoa(w23Binom(n, 2)), "A transposition is chosen by its unordered pair of points.", f)
+		return w23P(o, fmt.Sprintf("How many elements lie in the conjugacy class of transpositions in $S_{%d}$?", n), strconv.Itoa(w23Binom(n, 2)), "A transposition is chosen by its unordered pair of points.", f)
 	default:
-		return w23P(o, fmt.Sprintf("How many elements does the symmetric group S_%d have?", n), strconv.Itoa(w23Factorial(n)), "The order is n factorial.", f)
+		return w23P(o, fmt.Sprintf("How many elements does the symmetric group $S_{%d}$ have?", n), strconv.Itoa(w23Factorial(n)), "The order is n factorial.", f)
 	}
 }
 
@@ -283,11 +283,11 @@ func w23Normalizer(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("How many elements does the centraliser of an n-cycle in S_%d have?", n), strconv.Itoa(n), "The centraliser of an n-cycle is the cyclic group it generates.", f)
+		return w23P(o, fmt.Sprintf("How many elements does the centraliser of an $n$-cycle in $S_{%d}$ have?", n), strconv.Itoa(n), "The centraliser of an n-cycle is the cyclic group it generates.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("What is the index of the centraliser of an n-cycle in S_%d?", n), strconv.Itoa(w23Factorial(n)/n), "The index is the class size.", f)
+		return w23P(o, fmt.Sprintf("What is the index of the centraliser of an $n$-cycle in $S_{%d}$?", n), strconv.Itoa(w23Factorial(n)/n), "The index is the class size.", f)
 	default:
-		return w23P(o, fmt.Sprintf("What is the order of the centre of S_%d?", n), "1", "The symmetric group has trivial centre.", f)
+		return w23P(o, fmt.Sprintf("What is the order of the centre of $S_{%d}$?", n), "1", "The symmetric group has trivial centre.", f)
 	}
 }
 
@@ -301,11 +301,11 @@ func w23Derived(o int) generator.Problem {
 	}
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("What is the derived length of the symmetric group S_%d?", n), strconv.Itoa(length), "S_4 needs three steps; every other S_n needs two.", f)
+		return w23P(o, fmt.Sprintf("What is the derived length of the symmetric group $S_{%d}$?", n), strconv.Itoa(length), "S_4 needs three steps; every other S_n needs two.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("How many elements does the derived subgroup of S_%d have?", n), strconv.Itoa(w23Factorial(n)/2), "The derived subgroup is the alternating group.", f)
+		return w23P(o, fmt.Sprintf("How many elements does the derived subgroup of $S_{%d}$ have?", n), strconv.Itoa(w23Factorial(n)/2), "The derived subgroup is the alternating group.", f)
 	default:
-		return w23P(o, fmt.Sprintf("What is the derived length of an abelian group acting on S_%d?", n), "1", "An abelian group has trivial derived subgroup.", f)
+		return w23P(o, fmt.Sprintf("What is the derived length of an abelian group acting on $S_{%d}$?", n), "1", "An abelian group has trivial derived subgroup.", f)
 	}
 }
 
@@ -317,11 +317,11 @@ func w23Frattini(o int) generator.Problem {
 	w23I(f, "k", k)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A group of order p^%d has Frattini subgroup of index p. If p=%d, what is the order of the Frattini subgroup?", k, p), strconv.Itoa(w23Pow(p, k-1)), "The quotient has order p.", f)
+		return w23P(o, fmt.Sprintf("A group of order $p^{%d}$ has Frattini subgroup of index $p$. If $p=%d$, what is the order of the Frattini subgroup?", k, p), strconv.Itoa(w23Pow(p, k-1)), "The quotient has order p.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("For a group of order p^%d with p=%d, what is the order of the Frattini quotient?", k, p), strconv.Itoa(p), "The quotient is elementary abelian of rank k.", f)
+		return w23P(o, fmt.Sprintf("For a group of order $p^{%d}$ with $p=%d$, what is the order of the Frattini quotient?", k, p), strconv.Itoa(p), "The quotient is elementary abelian of rank k.", f)
 	default:
-		return w23P(o, fmt.Sprintf("How many generators does a group of order p^%d with p=%d need at minimum?", k, p), strconv.Itoa(k), "The minimal generator count equals the rank.", f)
+		return w23P(o, fmt.Sprintf("How many generators does a group of order $p^{%d}$ with $p=%d$ need at minimum?", k, p), strconv.Itoa(k), "The minimal generator count equals the rank.", f)
 	}
 }
 
@@ -338,11 +338,11 @@ func w23Hall(o int) generator.Problem {
 	w23I(f, "b", b)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A group has order p^%d q^%d with p=%d. What is the order of its Hall p-subgroup?", a, b, p), strconv.Itoa(w23Pow(p, a)), "The Hall p-subgroup collects the full p-part.", f)
+		return w23P(o, fmt.Sprintf("A group has order $p^{%d} q^{%d}$ with $p=%d$. What is the order of its Hall $p$-subgroup?", a, b, p), strconv.Itoa(w23Pow(p, a)), "The Hall p-subgroup collects the full p-part.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("A group of order p^%d q^%d with q=%d has a Hall p-subgroup. What is its index?", a, b, q), strconv.Itoa(w23Pow(q, b)), "The index is the q-part.", f)
+		return w23P(o, fmt.Sprintf("A group of order $p^{%d} q^{%d}$ with $q=%d$ has a Hall $p$-subgroup. What is its index?", a, b, q), strconv.Itoa(w23Pow(q, b)), "The index is the q-part.", f)
 	default:
-		return w23P(o, fmt.Sprintf("How many distinct primes divide the order of a group of order p^%d q^%d?", a, b), "2", "Two prime powers appear.", f)
+		return w23P(o, fmt.Sprintf("How many distinct primes divide the order of a group of order $p^{%d} q^{%d}$?", a, b), "2", "Two prime powers appear.", f)
 	}
 }
 
@@ -356,11 +356,11 @@ func w23Exponent(o int) generator.Problem {
 	}
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("What is the exponent of the cyclic group C_%d?", n), strconv.Itoa(n), "A cyclic group of order n has exponent n.", f)
+		return w23P(o, fmt.Sprintf("What is the exponent of the cyclic group $C_{%d}$?", n), strconv.Itoa(n), "A cyclic group of order n has exponent n.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("What is the exponent of the symmetric group S_%d?", n), strconv.Itoa(l), "The exponent is the least common multiple of the cycle lengths.", f)
+		return w23P(o, fmt.Sprintf("What is the exponent of the symmetric group $S_{%d}$?", n), strconv.Itoa(l), "The exponent is the least common multiple of the cycle lengths.", f)
 	default:
-		return w23P(o, fmt.Sprintf("What is the exponent of the dihedral group D_%d?", n), strconv.Itoa(w23LCM(2, n)), "Rotations and reflections have orders dividing n and 2.", f)
+		return w23P(o, fmt.Sprintf("What is the exponent of the dihedral group $D_{%d}$?", n), strconv.Itoa(w23LCM(2, n)), "Rotations and reflections have orders dividing n and 2.", f)
 	}
 }
 
@@ -372,11 +372,11 @@ func w23Transfer(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A Sylow p-subgroup with p=%d has index congruent to one modulo p. What is the smallest index greater than one?", p), strconv.Itoa(p+1), "The next integer congruent to one modulo p is p+1.", f)
+		return w23P(o, fmt.Sprintf("A Sylow $p$-subgroup with $p=%d$ has index congruent to one modulo $p$. What is the smallest index greater than one?", p), strconv.Itoa(p+1), "The next integer congruent to one modulo p is p+1.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("What is the order of the abelianisation of S_%d?", n), "2", "The abelianisation of S_n is cyclic of order two.", f)
+		return w23P(o, fmt.Sprintf("What is the order of the abelianisation of $S_{%d}$?", n), "2", "The abelianisation of S_n is cyclic of order two.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The transfer map for S_%d lands in an abelian group. What is the exponent of that target?", n), "2", "The sign character generates the abelianisation.", f)
+		return w23P(o, fmt.Sprintf("The transfer map for $S_{%d}$ lands in an abelian group. What is the exponent of that target?", n), "2", "The sign character generates the abelianisation.", f)
 	}
 }
 
@@ -418,11 +418,11 @@ func w23PermChar(o int) generator.Problem {
 	w23I(f, "k", k)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("The natural permutation character of S_%d has what degree?", n), strconv.Itoa(n), "The degree is the number of points.", f)
+		return w23P(o, fmt.Sprintf("The natural permutation character of $S_{%d}$ has what degree?", n), strconv.Itoa(n), "The degree is the number of points.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("The permutation character on k-subsets of an n-set with n=%d and k=%d has what degree?", n, k), strconv.Itoa(w23Binom(n, k)), "The degree counts the k-subsets.", f)
+		return w23P(o, fmt.Sprintf("The permutation character on $k$-subsets of an $n$-set with $n=%d$ and $k=%d$ has what degree?", n, k), strconv.Itoa(w23Binom(n, k)), "The degree counts the k-subsets.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The natural permutation character of S_%d contains the trivial character with what multiplicity?", n), "1", "The action is transitive, so the trivial multiplicity is one.", f)
+		return w23P(o, fmt.Sprintf("The natural permutation character of $S_{%d}$ contains the trivial character with what multiplicity?", n), "1", "The action is transitive, so the trivial multiplicity is one.", f)
 	}
 }
 
@@ -434,9 +434,9 @@ func w23Groebner(o int) generator.Problem {
 	w23I(f, "b", b)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A monomial ideal is generated by x^%d and y^%d. How many standard monomials are there?", a, b), strconv.Itoa(a*b), "Standard monomials are x^i y^j with i<a and j<b.", f)
+		return w23P(o, fmt.Sprintf("A monomial ideal is generated by $x^{%d}$ and $y^{%d}$. How many standard monomials are there?", a, b), strconv.Itoa(a*b), "Standard monomials are x^i y^j with i<a and j<b.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("A monomial ideal in two variables has %d standard monomials in x. How many standard monomials of the form x^i y^j does the staircase hold in one row?", a), strconv.Itoa(a), "One per permitted x exponent.", f)
+		return w23P(o, fmt.Sprintf("A monomial ideal in two variables has %d standard monomials in x. How many standard monomials of the form $x^i y^j$ does the staircase hold in one row?", a), strconv.Itoa(a), "One per permitted x exponent.", f)
 	default:
 		return w23P(o, fmt.Sprintf("A zero-dimensional monomial ideal has Hilbert function one at degree zero regardless of its %d rows. What is that value?", b), "1", "The degree-zero component is the field.", f)
 	}
@@ -462,7 +462,7 @@ func w23Krull(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("What is the Krull dimension of the polynomial ring k[x_1,...,x_%d]?", n), strconv.Itoa(n), "Each variable adds one to the dimension.", f)
+		return w23P(o, fmt.Sprintf("What is the Krull dimension of the polynomial ring $k[x_1, \\ldots, x_{%d}]$?", n), strconv.Itoa(n), "Each variable adds one to the dimension.", f)
 	case 2:
 		return w23P(o, fmt.Sprintf("The ring of integers has Krull dimension one. How many prime ideals does a chain of maximal length have beyond the zero ideal for a number field of degree %d?", n), "1", "The ring of integers has dimension one regardless of degree.", f)
 	default:
@@ -476,11 +476,11 @@ func w23Integral(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("How many Z-basis elements does the integral closure of Z in a quadratic field of degree %d have?", n), "2", "Every quadratic order is a rank-two Z-module.", f)
+		return w23P(o, fmt.Sprintf("How many $\\mathbb{Z}$-basis elements does the integral closure of $\\mathbb{Z}$ in a quadratic field of degree %d have?", n), "2", "Every quadratic order is a rank-two Z-module.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("An algebraic integer of degree %d generates an extension of what degree over Q?", n), strconv.Itoa(n), "The degree is the degree of the minimal polynomial.", f)
+		return w23P(o, fmt.Sprintf("An algebraic integer of degree %d generates an extension of what degree over $\\mathbb{Q}$?", n), strconv.Itoa(n), "The degree is the degree of the minimal polynomial.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The integral closure of Z in Q is Z. For an algebraic integer of degree %d, how many Z-basis elements does that closure have?", n), "1", "Z is free of rank one.", f)
+		return w23P(o, fmt.Sprintf("The integral closure of $\\mathbb{Z}$ in $\\mathbb{Q}$ is $\\mathbb{Z}$. For an algebraic integer of degree %d, how many $\\mathbb{Z}$-basis elements does that closure have?", n), "1", "Z is free of rank one.", f)
 	}
 }
 
@@ -493,9 +493,9 @@ func w23DVR(o int) generator.Problem {
 	case 1:
 		return w23P(o, fmt.Sprintf("A discrete valuation ring has residue field of size %d. What is the valuation of a uniformiser?", p), "1", "A uniformiser has valuation one.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("A discrete valuation ring has residue field F_p with p=%d. How many elements does the residue field have?", p), strconv.Itoa(p), "The residue field is the prime field.", f)
+		return w23P(o, fmt.Sprintf("A discrete valuation ring has residue field $\\mathbb{F}_p$ with $p=%d$. How many elements does the residue field have?", p), strconv.Itoa(p), "The residue field is the prime field.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The value group of a discrete valuation ring with residue field of size %d is isomorphic to Z. What is its rank?", p), "1", "The value group has rank one.", f)
+		return w23P(o, fmt.Sprintf("The value group of a discrete valuation ring with residue field of size %d is isomorphic to $\\mathbb{Z}$. What is its rank?", p), "1", "The value group has rank one.", f)
 	}
 }
 
@@ -505,11 +505,11 @@ func w23Artinian(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("What is the length of the Artinian ring k[x]/(x^%d)?", n), strconv.Itoa(n), "The composition series has one step per power.", f)
+		return w23P(o, fmt.Sprintf("What is the length of the Artinian ring $k[x]/(x^{%d})$?", n), strconv.Itoa(n), "The composition series has one step per power.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("How many maximal ideals does the local Artinian ring k[x]/(x^%d) have?", n), "1", "A local ring has one maximal ideal.", f)
+		return w23P(o, fmt.Sprintf("How many maximal ideals does the local Artinian ring $k[x]/(x^{%d})$ have?", n), "1", "A local ring has one maximal ideal.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The ring k^%d decomposes into how many simple components?", n), strconv.Itoa(n), "One field factor per component.", f)
+		return w23P(o, fmt.Sprintf("The ring $k^{%d}$ decomposes into how many simple components?", n), strconv.Itoa(n), "One field factor per component.", f)
 	}
 }
 
@@ -552,11 +552,11 @@ func w23Flat(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("Is the ring Z flat as a module over itself? Enter 1 for yes and 0 for no (modulus %d).", n), "1", "A ring is flat over itself.", f)
+		return w23P(o, fmt.Sprintf("Is the ring $\\mathbb{Z}$ flat as a module over itself? Enter 1 for yes and 0 for no (modulus %d).", n), "1", "A ring is flat over itself.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("Is the field Q flat as a Z-module? Enter 1 for yes and 0 for no (compare with Z/%d).", n), "1", "Q is a localisation of Z and therefore flat.", f)
+		return w23P(o, fmt.Sprintf("Is the field $\\mathbb{Q}$ flat as a $\\mathbb{Z}$-module? Enter 1 for yes and 0 for no (compare with $\\mathbb{Z}/%d\\mathbb{Z}$).", n), "1", "Q is a localisation of Z and therefore flat.", f)
 	default:
-		return w23P(o, fmt.Sprintf("Is Z/%d flat as a Z-module? Enter 1 for yes and 0 for no.", n), "0", "A nontrivial finite quotient has torsion and is not flat.", f)
+		return w23P(o, fmt.Sprintf("Is $\\mathbb{Z}/%d\\mathbb{Z}$ flat as a $\\mathbb{Z}$-module? Enter 1 for yes and 0 for no.", n), "0", "A nontrivial finite quotient has torsion and is not flat.", f)
 	}
 }
 
@@ -569,11 +569,11 @@ func w23Completion(o int) generator.Problem {
 	w23I(f, "k", k)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("The ring Z/p^k has order p^k. With p=%d and k=%d, what is its order?", p, k), strconv.Itoa(w23Pow(p, k)), "Raise p to the k-th power.", f)
+		return w23P(o, fmt.Sprintf("The ring $\\mathbb{Z}/p^k\\mathbb{Z}$ has order $p^k$. With $p=%d$ and $k=%d$, what is its order?", p, k), strconv.Itoa(w23Pow(p, k)), "Raise p to the k-th power.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("The residue field of the p-adic integers with p=%d has how many elements?", p), strconv.Itoa(p), "The residue field is F_p.", f)
+		return w23P(o, fmt.Sprintf("The residue field of the $p$-adic integers with $p=%d$ has how many elements?", p), strconv.Itoa(p), "The residue field is F_p.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The k-th stage of the p-adic completion has p=%d and k=%d. How many stages precede the limit?", k, p), strconv.Itoa(k), "One stage per exponent.", f)
+		return w23P(o, fmt.Sprintf("The $k$-th stage of the $p$-adic completion has $p=%d$ and $k=%d$. How many stages precede the limit?", k, p), strconv.Itoa(k), "One stage per exponent.", f)
 	}
 }
 
@@ -597,11 +597,11 @@ func w23Injective(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("How many of %d copies of Q are injective as Z-modules?", n), strconv.Itoa(n), "Q is divisible and therefore injective.", f)
+		return w23P(o, fmt.Sprintf("How many of %d copies of $\\mathbb{Q}$ are injective as $\\mathbb{Z}$-modules?", n), strconv.Itoa(n), "Q is divisible and therefore injective.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("Is Z injective as a Z-module? Enter 1 for yes and 0 for no (compare with %d copies of Q).", n), "0", "Z is not divisible.", f)
+		return w23P(o, fmt.Sprintf("Is $\\mathbb{Z}$ injective as a $\\mathbb{Z}$-module? Enter 1 for yes and 0 for no (compare with %d copies of $\\mathbb{Q}$).", n), "0", "Z is not divisible.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The injective dimension of a field of characteristic zero is zero. What value is that, checked against %d copies of Q?", n), "0", "A field is injective over itself.", f)
+		return w23P(o, fmt.Sprintf("The injective dimension of a field of characteristic zero is zero. What value is that, checked against %d copies of $\\mathbb{Q}$?", n), "0", "A field is injective over itself.", f)
 	}
 }
 
@@ -611,9 +611,9 @@ func w23Spectral(o int) generator.Problem {
 	w23I(f, "r", r)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("On page r=%d of a spectral sequence, what is the square of the page index?", r), strconv.Itoa(r*r), "The differential on page r has bidegree of total degree one.", f)
+		return w23P(o, fmt.Sprintf("On page $r=%d$ of a spectral sequence, what is the square of the page index?", r), strconv.Itoa(r*r), "The differential on page r has bidegree of total degree one.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("The differential d_r on page r=%d has what total degree?", r), "1", "Every differential raises total degree by one.", f)
+		return w23P(o, fmt.Sprintf("The differential $d_r$ on page $r=%d$ has what total degree?", r), "1", "Every differential raises total degree by one.", f)
 	default:
 		return w23P(o, fmt.Sprintf("A spectral sequence stabilises after page %d. How many pages does it print before stabilising?", r), strconv.Itoa(r), "One page per index.", f)
 	}
@@ -671,7 +671,7 @@ func w23DirectLimit(o int) generator.Problem {
 	case 2:
 		return w23P(o, fmt.Sprintf("A direct system has %d objects. How many objects does it contain?", n), strconv.Itoa(n), "One per stage.", f)
 	default:
-		return w23P(o, fmt.Sprintf("A direct limit of %d copies of Z under multiplication by two has what rank?", n), "1", "The colimit is the dyadic rationals, of rank one.", f)
+		return w23P(o, fmt.Sprintf("A direct limit of %d copies of $\\mathbb{Z}$ under multiplication by two has what rank?", n), "1", "The colimit is the dyadic rationals, of rank one.", f)
 	}
 }
 
@@ -698,11 +698,11 @@ func w23Perfect(o int) generator.Problem {
 	w23I(f, "e", e)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A perfect field of characteristic p=%d has inseparable degree one for a finite extension. What is that degree?", p), "1", "Perfect fields have no inseparable part.", f)
+		return w23P(o, fmt.Sprintf("A perfect field of characteristic $p=%d$ has inseparable degree one for a finite extension. What is that degree?", p), "1", "Perfect fields have no inseparable part.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("A finite field of characteristic p=%d is perfect. Enter 1 for yes and 0 for no.", p), "1", "Finite fields are perfect.", f)
+		return w23P(o, fmt.Sprintf("A finite field of characteristic $p=%d$ is perfect. Enter 1 for yes and 0 for no.", p), "1", "Finite fields are perfect.", f)
 	default:
-		return w23P(o, fmt.Sprintf("An extension has inseparable degree p^e with p=%d and e=%d. What is that degree?", p, e), strconv.Itoa(w23Pow(p, e)), "Raise p to the e-th power.", f)
+		return w23P(o, fmt.Sprintf("An extension has inseparable degree $p^e$ with $p=%d$ and $e=%d$. What is that degree?", p, e), strconv.Itoa(w23Pow(p, e)), "Raise p to the e-th power.", f)
 	}
 }
 
@@ -712,11 +712,11 @@ func w23Normal(o int) generator.Problem {
 	w23I(f, "n", n)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("What is the degree of the cyclotomic field Q(zeta_%d) over Q?", n), strconv.Itoa(w23Totient(n)), "The degree is Euler's totient.", f)
+		return w23P(o, fmt.Sprintf("What is the degree of the cyclotomic field $\\mathbb{Q}(\\zeta_{%d})$ over $\\mathbb{Q}$?", n), strconv.Itoa(w23Totient(n)), "The degree is Euler's totient.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("How many automorphisms does the cyclotomic field Q(zeta_%d) have?", n), strconv.Itoa(w23Totient(n)), "Each unit modulo n gives one automorphism.", f)
+		return w23P(o, fmt.Sprintf("How many automorphisms does the cyclotomic field $\\mathbb{Q}(\\zeta_{%d})$ have?", n), strconv.Itoa(w23Totient(n)), "Each unit modulo n gives one automorphism.", f)
 	default:
-		return w23P(o, fmt.Sprintf("The normal closure of Q(zeta_%d) is itself. What is its degree over Q?", n), strconv.Itoa(w23Totient(n)), "Cyclotomic extensions are normal.", f)
+		return w23P(o, fmt.Sprintf("The normal closure of $\\mathbb{Q}(\\zeta_{%d})$ is itself. What is its degree over $\\mathbb{Q}$?", n), strconv.Itoa(w23Totient(n)), "Cyclotomic extensions are normal.", f)
 	}
 }
 
@@ -754,11 +754,11 @@ func w23Kummer(o int) generator.Problem {
 	w23I(f, "k", k)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A Kummer extension adjoins a k-th root with k=%d. What is its degree over the base field?", k), strconv.Itoa(k), "The degree divides k and equals k in the generic case.", f)
+		return w23P(o, fmt.Sprintf("A Kummer extension adjoins a $k$-th root with $k=%d$. What is its degree over the base field?", k), strconv.Itoa(k), "The degree divides k and equals k in the generic case.", f)
 	case 2:
 		return w23P(o, fmt.Sprintf("The Galois group of a Kummer extension of degree %d has how many elements?", k), strconv.Itoa(k), "The group is cyclic of order k.", f)
 	case 3:
-		return w23P(o, fmt.Sprintf("A k-th root equation with k=%d has how many roots in a splitting field?", k), strconv.Itoa(k), "One root for each k-th root of unity phase.", f)
+		return w23P(o, fmt.Sprintf("A $k$-th root equation with $k=%d$ has how many roots in a splitting field?", k), strconv.Itoa(k), "One root for each k-th root of unity phase.", f)
 	}
 	return w23Kummer(1)
 }
@@ -790,7 +790,7 @@ func w23LocalField(o int) generator.Problem {
 	case 1:
 		return w23P(o, fmt.Sprintf("A local field extension has ramification index %d and residue degree %d. What is its total degree?", e, ff), strconv.Itoa(e*ff), "The total degree is the product.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("A local field has residue field with p=%d and residue degree %d. How many elements does the residue field have?", p, ff), strconv.Itoa(w23Pow(p, ff)), "The residue field has p^f elements.", f)
+		return w23P(o, fmt.Sprintf("A local field has residue field with $p=%d$ and residue degree %d. How many elements does the residue field have?", p, ff), strconv.Itoa(w23Pow(p, ff)), "The residue field has p^f elements.", f)
 	default:
 		return w23P(o, fmt.Sprintf("A totally ramified local field extension has residue degree one and ramification index %d. What is its total degree?", e), strconv.Itoa(e), "The residue degree is one.", f)
 	}
@@ -805,11 +805,11 @@ func w23PAdic(o int) generator.Problem {
 	w23I(f, "k", k)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("What is the p-adic valuation of p^k with p=%d and k=%d?", p, k), strconv.Itoa(k), "The valuation counts the power.", f)
+		return w23P(o, fmt.Sprintf("What is the $p$-adic valuation of $p^k$ with $p=%d$ and $k=%d$?", p, k), strconv.Itoa(k), "The valuation counts the power.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("The p-adic integers with p=%d have residue field of what size?", p), strconv.Itoa(p), "The residue field is F_p.", f)
+		return w23P(o, fmt.Sprintf("The $p$-adic integers with $p=%d$ have residue field of what size?", p), strconv.Itoa(p), "The residue field is F_p.", f)
 	default:
-		return w23P(o, fmt.Sprintf("A p-adic expansion is truncated after k=%d digits with p=%d. How many digits are kept?", k, p), strconv.Itoa(k), "The truncation keeps k digits.", f)
+		return w23P(o, fmt.Sprintf("A $p$-adic expansion is truncated after $k=%d$ digits with $p=%d$. How many digits are kept?", k, p), strconv.Itoa(k), "The truncation keeps k digits.", f)
 	}
 }
 
@@ -937,10 +937,10 @@ func w23BurnsidePQ(o int) generator.Problem {
 	w23I(f, "b", b)
 	switch o {
 	case 1:
-		return w23P(o, fmt.Sprintf("A group of order p^%d q^%d is solvable. Enter 1 for yes and 0 for no.", a, b), "1", "Burnside's p^q theorem makes every such group solvable.", f)
+		return w23P(o, fmt.Sprintf("A group of order $p^{%d} q^{%d}$ is solvable. Enter 1 for yes and 0 for no.", a, b), "1", "Burnside's p^q theorem makes every such group solvable.", f)
 	case 2:
-		return w23P(o, fmt.Sprintf("How many distinct primes divide the order of a group of order p^%d q^%d?", a, b), "2", "Two prime powers appear.", f)
+		return w23P(o, fmt.Sprintf("How many distinct primes divide the order of a group of order $p^{%d} q^{%d}$?", a, b), "2", "Two prime powers appear.", f)
 	default:
-		return w23P(o, fmt.Sprintf("A group has order p^%d q^%d with p=%d and q=%d. What is its order?", a, b, p, q), strconv.Itoa(w23Pow(p, a)*w23Pow(q, b)), "Multiply the two prime powers.", f)
+		return w23P(o, fmt.Sprintf("A group has order $p^{%d} q^{%d}$ with $p=%d$ and $q=%d$. What is its order?", a, b, p, q), strconv.Itoa(w23Pow(p, a)*w23Pow(q, b)), "Multiply the two prime powers.", f)
 	}
 }

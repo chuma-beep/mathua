@@ -819,16 +819,16 @@ func (g *expZeroGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 	if rand.Intn(3) == 0 {
 		// production: identify the base (unique answers).
 		return generator.Problem{
-			Question:    fmt.Sprintf("In the expression %d^0, what is the base? (enter a number)", base),
+			Question:    fmt.Sprintf("In the expression \\(%d^0\\), what is the base? (enter a number)", base),
 			Answer:      fmt.Sprintf("%d", base),
-			Explanation: fmt.Sprintf("The base is %d; any non-zero base to the power 0 equals 1, so %d^0 = 1.", base, base),
+			Explanation: fmt.Sprintf("The base is %d; any non-zero base to the power 0 equals 1, so \\(%d^0 = 1\\).", base, base),
 			Facts:       map[string]string{"base": strconv.Itoa(base), "which": "base"},
 		}
 	}
 	return generator.Problem{
 		Question:    fmt.Sprintf("\\(%d^{0} =\\) ?", base),
 		Answer:      "1",
-		Explanation: fmt.Sprintf("Any non-zero number raised to 0 equals 1. %d^0 = 1.", base),
+		Explanation: fmt.Sprintf("Any non-zero number raised to 0 equals 1. \\(%d^0 = 1\\).", base),
 		Facts:       map[string]string{"base": strconv.Itoa(base), "which": "value"},
 	}
 }

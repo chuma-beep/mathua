@@ -53,7 +53,7 @@ var wave14FamiliesC = map[string][3]func() trio{
 				value *= increase
 			}
 			return mk(fmt.Sprintf("A damping parameter of 1 is multiplied by %d on each of %d failed steps. Enter the final damping.", increase, rounds), value,
-				fmt.Sprintf("%d^%d = %d.", increase, rounds, value))
+				fmt.Sprintf("$%d^{%d} = %d$.", increase, rounds, value))
 		},
 		func() trio {
 			gradient, curvature := limit(2, 9), limit(1, 5)
@@ -91,8 +91,8 @@ var wave14FamiliesC = map[string][3]func() trio{
 		},
 		func() trio {
 			digits := limit(6, 40)
-			return mk(fmt.Sprintf("The truncation and rounding errors of a forward difference balance near 10^-%d. Enter the exponent of the best step.", digits), digits,
-				fmt.Sprintf("The balance sits near 10^-%d, so the exponent is %d.", digits, digits))
+			return mk(fmt.Sprintf("The truncation and rounding errors of a forward difference balance near $10^{-%d}$. Enter the exponent of the best step.", digits), digits,
+				fmt.Sprintf("The balance sits near $10^{-%d}$, so the exponent is %d.", digits, digits))
 		},
 	},
 	"optim.complex_step": {
@@ -103,7 +103,7 @@ var wave14FamiliesC = map[string][3]func() trio{
 		},
 		func() trio {
 			digits := limit(10, 40)
-			return mk(fmt.Sprintf("A complex step can be as small as 10^-%d before the second-order term dominates. Enter the exponent.", digits), digits,
+			return mk(fmt.Sprintf("A complex step can be as small as $10^{-%d}$ before the second-order term dominates. Enter the exponent.", digits), digits,
 				fmt.Sprintf("The usable exponent is %d.", digits))
 		},
 		func() trio {

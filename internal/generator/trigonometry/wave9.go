@@ -221,9 +221,9 @@ func w9Extraneous(kp int) generator.Problem {
 	}
 	f["fn"] = fn
 	return w9P(kp,
-		fmt.Sprintf("Squaring %s x = c, with 0 < c < 1, gives %s^2 x = c^2 on [0, %d degrees). The original equation has %d solutions. How many extraneous solutions does squaring add? (enter a number)", fn, fn, 360*n, 2*n),
+		fmt.Sprintf("Squaring $\\%s x = c$, with $0 < c < 1$, gives $\\%s^2 x = c^2$ on $[0, %d^\\circ)$. The original equation has %d solutions. How many extraneous solutions does squaring add? (enter a number)", fn, fn, 360*n, 2*n),
 		strconv.Itoa(2*n),
-		fmt.Sprintf("The squared equation also admits %s x = -c, which doubles the solutions to %d; %d of those are extraneous.", fn, 4*n, 2*n), f)
+		fmt.Sprintf("The squared equation also admits $\\%s x = -c$, which doubles the solutions to %d; %d of those are extraneous.", fn, 4*n, 2*n), f)
 }
 
 func w9Absolute(kp int) generator.Problem {
@@ -257,25 +257,25 @@ func w9HigherDerivatives(kp int) generator.Problem {
 		w9I(f, "a", a)
 		ans := -a * a * a
 		return w9P(kp,
-			fmt.Sprintf("For f(x) = sin(%dx), the third derivative at x = 0 is -a^3 with a = %d. Give f'''(0). (enter a number)", a, a),
+			fmt.Sprintf("For $f(x) = \\sin(%dx)$, the third derivative at $x = 0$ is $-a^3$ with $a = %d$. Give $f'''(0)$. (enter a number)", a, a),
 			strconv.Itoa(ans),
-			fmt.Sprintf("Differentiating three times gives -%d^3 = %d.", a, ans), f)
+			fmt.Sprintf("Differentiating three times gives $-%d^3 = %d$.", a, ans), f)
 	case 2:
 		a := w9R(1, 6)
 		w9I(f, "a", a)
 		ans := a * a * a * a
 		return w9P(kp,
-			fmt.Sprintf("For f(x) = cos(%dx), the fourth derivative at x = 0 is a^4 with a = %d. Give f''''(0). (enter a number)", a, a),
+			fmt.Sprintf("For $f(x) = \\cos(%dx)$, the fourth derivative at $x = 0$ is $a^4$ with $a = %d$. Give $f''''(0)$. (enter a number)", a, a),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The fourth derivative of cos(ax) is a^4 cos(ax), which is %d at zero.", ans), f)
+			fmt.Sprintf("The fourth derivative of $\\cos(ax)$ is $a^4 \\cos(ax)$, which is %d at zero.", ans), f)
 	default:
 		a := w9R(2, 12)
 		w9I(f, "a", a)
 		ans := 2 * a
 		return w9P(kp,
-			fmt.Sprintf("For f(x) = x sin(%dx), the second derivative at x = 0 is 2a with a = %d. Give f''(0). (enter a number)", a, a),
+			fmt.Sprintf("For $f(x) = x \\sin(%dx)$, the second derivative at $x = 0$ is $2a$ with $a = %d$. Give $f''(0)$. (enter a number)", a, a),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The product rule and the chain rule leave 2a, which is %d.", ans), f)
+			fmt.Sprintf("The product rule and the chain rule leave $2a$, which is %d.", ans), f)
 	}
 }
 
@@ -289,16 +289,16 @@ func w9Taylor(kp int) generator.Problem {
 			f["want"] = "denominator"
 			ans := w9Fact(2*n + 1)
 			return w9P(kp,
-				fmt.Sprintf("The Taylor series of sin x has term x^(2n+1)/(2n+1)!. Give the denominator for n = %d. (enter a number)", n),
+				fmt.Sprintf("The Taylor series of $\\sin x$ has term $x^{2n+1}/(2n+1)!$. Give the denominator for $n = %d$. (enter a number)", n),
 				strconv.Itoa(ans),
-				fmt.Sprintf("(2n+1)! = %d! = %d.", 2*n+1, ans), f)
+				fmt.Sprintf("$(2n+1)! = %d! = %d$.", 2*n+1, ans), f)
 		}
 		f["want"] = "exponent"
 		ans := 2*n + 1
 		return w9P(kp,
-			fmt.Sprintf("The Taylor series of sin x has term x^(2n+1)/(2n+1)!. Give the exponent of x for n = %d. (enter a number)", n),
+			fmt.Sprintf("The Taylor series of $\\sin x$ has term $x^{2n+1}/(2n+1)!$. Give the exponent of $x$ for $n = %d$. (enter a number)", n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("2n+1 = 2(%d) + 1 = %d, so the powers of x are odd.", n, ans), f)
+			fmt.Sprintf("$2n+1 = 2(%d) + 1 = %d$, so the powers of x are odd.", n, ans), f)
 	case 2:
 		n := w9R(1, 9)
 		w9I(f, "n", n)
@@ -306,24 +306,24 @@ func w9Taylor(kp int) generator.Problem {
 			f["want"] = "denominator"
 			ans := w9Fact(2 * n)
 			return w9P(kp,
-				fmt.Sprintf("The Taylor series of cos x has term x^(2n)/(2n)!. Give the denominator for n = %d. (enter a number)", n),
+				fmt.Sprintf("The Taylor series of $\\cos x$ has term $x^{2n}/(2n)!$. Give the denominator for $n = %d$. (enter a number)", n),
 				strconv.Itoa(ans),
-				fmt.Sprintf("(2n)! = %d! = %d.", 2*n, ans), f)
+				fmt.Sprintf("$(2n)! = %d! = %d$.", 2*n, ans), f)
 		}
 		f["want"] = "exponent"
 		ans := 2 * n
 		return w9P(kp,
-			fmt.Sprintf("The Taylor series of cos x has term x^(2n)/(2n)!. Give the exponent of x for n = %d. (enter a number)", n),
+			fmt.Sprintf("The Taylor series of $\\cos x$ has term $x^{2n}/(2n)!$. Give the exponent of $x$ for $n = %d$. (enter a number)", n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("2n = 2(%d) = %d, so the powers of x are even.", n, ans), f)
+			fmt.Sprintf("$2n = 2(%d) = %d$, so the powers of x are even.", n, ans), f)
 	default:
 		a := w9R(2, 20)
 		w9I(f, "a", a)
 		ans := a * a * a
 		return w9P(kp,
-			fmt.Sprintf("The coefficient of x^3 in sin(%dx) is -a^3/6 with a = %d. Give the numerator of its magnitude. (enter a number)", a, a),
+			fmt.Sprintf("The coefficient of $x^3$ in $\\sin(%dx)$ is $-a^3/6$ with $a = %d$. Give the numerator of its magnitude. (enter a number)", a, a),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The magnitude is %d^3/6, so the numerator is %d.", a, ans), f)
+			fmt.Sprintf("The magnitude is $%d^3/6$, so the numerator is %d.", a, ans), f)
 	}
 }
 
@@ -345,17 +345,17 @@ func w9PowerIntegrals(kp int) generator.Problem {
 		// The odd case contributes no factor of pi/2, and the value is
 		// (n-1)!!/n!!: the double factorial of n-1 is the numerator.
 		return w9P(kp,
-			fmt.Sprintf("For odd n, the integral from 0 to pi/2 of sin^n x dx equals (n-1)!!/n!!. Give the numerator (n-1)!! for n = %d. (enter a number)", n),
+			fmt.Sprintf("For odd $n$, the integral from 0 to $\\pi/2$ of $\\sin^n x \\, dx$ equals $(n-1)!!/n!!$. Give the numerator $(n-1)!!$ for $n = %d$. (enter a number)", n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("(%d-1)!! = %d, and the denominator n!! is %d, so the integral is %d/%d.", n, ans, w9DoubleFact(n), ans, w9DoubleFact(n)), f)
+			fmt.Sprintf("$(%d-1)!! = %d$, and the denominator $n!!$ is %d, so the integral is %d/%d.", n, ans, w9DoubleFact(n), ans, w9DoubleFact(n)), f)
 	case 2:
 		n := 2 + 2*rand.Intn(15)
 		w9I(f, "n", n)
 		ans := w9DoubleFact(n)
 		return w9P(kp,
-			fmt.Sprintf("For even n, the integral from 0 to pi/2 of sin^n x dx equals ((n-1)!!/n!!)(pi/2). Give the denominator n!! for n = %d. (enter a number)", n),
+			fmt.Sprintf("For even $n$, the integral from 0 to $\\pi/2$ of $\\sin^n x \\, dx$ equals $((n-1)!!/n!!)(\\pi/2)$. Give the denominator $n!!$ for $n = %d$. (enter a number)", n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("%d!! = %d.", n, ans), f)
+			fmt.Sprintf("$%d!! = %d$.", n, ans), f)
 	default:
 		n := 4 + 2*rand.Intn(13)
 		w9I(f, "n", n)
@@ -366,9 +366,9 @@ func w9PowerIntegrals(kp int) generator.Problem {
 		d := gcd(rawNum, rawDen)
 		ans := rawNum / d
 		return w9P(kp,
-			fmt.Sprintf("With I_n the integral from 0 to pi/2 of sin^n x dx, I_n = ((n-1)/n) I_(n-2). Give the numerator of the rational factor of I_%d after reducing the product of all factors. (enter a number)", n),
+			fmt.Sprintf("With $I_n$ the integral from 0 to $\\pi/2$ of $\\sin^n x \\, dx$, $I_n = ((n-1)/n) I_{n-2}$. Give the numerator of the rational factor of $I_{%d}$ after reducing the product of all factors. (enter a number)", n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The rational factor of I_%d is %d/%d, which reduces to %d/%d, so the numerator is %d.", n, rawNum, rawDen, rawNum/d, rawDen/d, ans), f)
+			fmt.Sprintf("The rational factor of $I_{%d}$ is %d/%d, which reduces to %d/%d, so the numerator is %d.", n, rawNum, rawDen, rawNum/d, rawDen/d, ans), f)
 	}
 }
 
@@ -389,9 +389,9 @@ func w9Damping(kp int) generator.Problem {
 		w9I(f, "m", m)
 		ans := 1 << m
 		return w9P(kp,
-			fmt.Sprintf("After m half-lives the amplitude is A/2^m. Give the denominator when m = %d. (enter a number)", m),
+			fmt.Sprintf("After $m$ half-lives the amplitude is $A/2^m$. Give the denominator when $m = %d$. (enter a number)", m),
 			strconv.Itoa(ans),
-			fmt.Sprintf("2^%d = %d.", m, ans), f)
+			fmt.Sprintf("$2^{%d} = %d$.", m, ans), f)
 	default:
 		k := w9R(1, 6)
 		t := w9R(2, 9)
@@ -399,9 +399,9 @@ func w9Damping(kp int) generator.Problem {
 		w9I(f, "t", t)
 		ans := k * t
 		return w9P(kp,
-			fmt.Sprintf("A damped envelope is e^(-kt). Give the exponent at t = %d when k = %d. (enter a number)", t, k),
+			fmt.Sprintf("A damped envelope is $e^{-kt}$. Give the exponent at $t = %d$ when $k = %d$. (enter a number)", t, k),
 			strconv.Itoa(ans),
-			fmt.Sprintf("kt = %d times %d = %d.", k, t, ans), f)
+			fmt.Sprintf("$kt = %d \\times %d = %d$.", k, t, ans), f)
 	}
 }
 
@@ -799,7 +799,7 @@ func w9TangentTriple(kp int) generator.Problem {
 		w9I(f, "n", n)
 		ans := 3*n*n - 1
 		return w9P(kp,
-			fmt.Sprintf("If tan(theta) = 1/n and tan(3theta) = (3n^2-1)/(n(n^2-3)), give the numerator for n = %d. (enter a number)", n),
+			fmt.Sprintf("If $\\tan\\theta = 1/n$ and $\\tan 3\\theta = (3n^2-1)/(n(n^2-3))$, give the numerator for $n = %d$. (enter a number)", n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("3 times %d squared minus 1 is %d.", n, ans), f)
 	case 2:
@@ -807,7 +807,7 @@ func w9TangentTriple(kp int) generator.Problem {
 		w9I(f, "n", n)
 		ans := n * (n*n - 3)
 		return w9P(kp,
-			fmt.Sprintf("If tan(theta) = 1/n and tan(3theta) = (3n^2-1)/(n(n^2-3)), give the denominator for n = %d. (enter a number)", n),
+			fmt.Sprintf("If $\\tan\\theta = 1/n$ and $\\tan 3\\theta = (3n^2-1)/(n(n^2-3))$, give the denominator for $n = %d$. (enter a number)", n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("%d times (%d squared minus 3) is %d.", n, n, ans), f)
 	default:
@@ -815,7 +815,7 @@ func w9TangentTriple(kp int) generator.Problem {
 		w9I(f, "n", n)
 		ans := 3*n - n*n*n
 		return w9P(kp,
-			fmt.Sprintf("If tan(theta) = n, then tan(3theta) = (3n-n^3)/(1-3n^2). Give the numerator for n = %d. (enter a number)", n),
+			fmt.Sprintf("If $\\tan\\theta = n$, then $\\tan 3\\theta = (3n-n^3)/(1-3n^2)$. Give the numerator for $n = %d$. (enter a number)", n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("3 times %d minus %d cubed is %d.", n, n, ans), f)
 	}

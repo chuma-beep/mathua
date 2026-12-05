@@ -104,7 +104,7 @@ func hamiltonianProblem(o int) generator.Problem {
 		n := 3 + rand.Intn(11)
 		ans := graphFactorial(n-1) / 2
 		return graphBridgeProblem(o,
-			fmt.Sprintf("How many distinct Hamiltonian cycles does the complete graph K_%d have? (enter a number)", n),
+			fmt.Sprintf("How many distinct Hamiltonian cycles does the complete graph $K_{%d}$ have? (enter a number)", n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("Fix one starting vertex, order the other %d vertices, and divide by two for direction: %d!/2 = %d.", n-1, n-1, ans))
 	case 2:
@@ -117,9 +117,9 @@ func hamiltonianProblem(o int) generator.Problem {
 	default:
 		n := 3 + rand.Intn(12)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("The cycle graph C_%d is itself a Hamiltonian cycle. How many edges does that Hamiltonian cycle contain? (enter a number)", n),
+			fmt.Sprintf("The cycle graph $C_{%d}$ is itself a Hamiltonian cycle. How many edges does that Hamiltonian cycle contain? (enter a number)", n),
 			strconv.Itoa(n),
-			fmt.Sprintf("A Hamiltonian cycle on %d vertices uses all %d edges of C_%d.", n, n, n))
+			fmt.Sprintf("A Hamiltonian cycle on %d vertices uses all %d edges of $C_{%d}$.", n, n, n))
 	}
 }
 
@@ -134,15 +134,15 @@ func blocksProblem(o int) generator.Problem {
 	case 2:
 		n := 4 + rand.Intn(9)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("How many cut vertices does the path graph P_%d have? (enter a number)", n),
+			fmt.Sprintf("How many cut vertices does the path graph $P_{%d}$ have? (enter a number)", n),
 			strconv.Itoa(n-2),
 			fmt.Sprintf("The two endpoints are not cut vertices, and removing any internal vertex disconnects the path: %d - 2 = %d.", n, n-2))
 	default:
 		n := 3 + rand.Intn(10)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("How many blocks does the cycle graph C_%d have? (enter a number)", n),
+			fmt.Sprintf("How many blocks does the cycle graph $C_{%d}$ have? (enter a number)", n),
 			"1",
-			fmt.Sprintf("C_%d is biconnected and has no cut vertex, so the whole cycle is a single block.", n))
+			fmt.Sprintf("$C_{%d}$ is biconnected and has no cut vertex, so the whole cycle is a single block.", n))
 	}
 }
 
@@ -176,14 +176,14 @@ func automorphismProblem(o int) generator.Problem {
 		n := 3 + rand.Intn(5)
 		ans := graphFactorial(n)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("How many automorphisms does the complete graph K_%d have? (enter a number)", n),
+			fmt.Sprintf("How many automorphisms does the complete graph $K_{%d}$ have? (enter a number)", n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("Every permutation of the %d vertices preserves adjacency, so there are %d! = %d automorphisms.", n, n, ans))
 	case 2:
 		n := 3 + rand.Intn(8)
 		ans := 2 * n
 		return graphBridgeProblem(o,
-			fmt.Sprintf("How many automorphisms does the cycle graph C_%d have? (enter a number)", n),
+			fmt.Sprintf("How many automorphisms does the cycle graph $C_{%d}$ have? (enter a number)", n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("There are %d rotations and %d reflections, giving 2 x %d = %d automorphisms.", n, n, n, ans))
 	default:
@@ -194,7 +194,7 @@ func automorphismProblem(o int) generator.Problem {
 		}
 		ans := graphFactorial(m) * graphFactorial(n)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("How many automorphisms does the complete bipartite graph K_%d,%d have? (enter a number)", m, n),
+			fmt.Sprintf("How many automorphisms does the complete bipartite graph $K_{%d,%d}$ have? (enter a number)", m, n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("The parts have different sizes, so each part maps onto itself: %d! x %d! = %d.", m, n, ans))
 	}
@@ -205,22 +205,22 @@ func girthProblem(o int) generator.Problem {
 	case 1:
 		n := 3 + rand.Intn(8)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the girth of the cycle graph C_%d? (enter a number)", n),
+			fmt.Sprintf("What is the girth of the cycle graph $C_{%d}$? (enter a number)", n),
 			strconv.Itoa(n),
-			fmt.Sprintf("The only cycle in C_%d has length %d, so the girth is %d.", n, n, n))
+			fmt.Sprintf("The only cycle in $C_{%d}$ has length %d, so the girth is %d.", n, n, n))
 	case 2:
 		m := 2 + rand.Intn(5)
 		n := 2 + rand.Intn(5)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the girth of the complete bipartite graph K_%d,%d? (enter a number)", m, n),
+			fmt.Sprintf("What is the girth of the complete bipartite graph $K_{%d,%d}$? (enter a number)", m, n),
 			"4",
 			"Two vertices in one part and two in the other form a 4-cycle, and bipartite graphs have no triangles.")
 	default:
 		n := 3 + rand.Intn(6)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the girth of the complete graph K_%d? (enter a number)", n),
+			fmt.Sprintf("What is the girth of the complete graph $K_{%d}$? (enter a number)", n),
 			"3",
-			fmt.Sprintf("Any three vertices of K_%d form a triangle, so the shortest cycle has length 3.", n))
+			fmt.Sprintf("Any three vertices of $K_{%d}$ form a triangle, so the shortest cycle has length 3.", n))
 	}
 }
 
@@ -236,9 +236,9 @@ func fourColorProblem(o int) generator.Problem {
 	case 2:
 		n := 3 + rand.Intn(5)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the chromatic number of the complete graph K_%d? (enter a number)", n),
+			fmt.Sprintf("What is the chromatic number of the complete graph $K_{%d}$? (enter a number)", n),
 			strconv.Itoa(n),
-			fmt.Sprintf("Every pair of vertices in K_%d is adjacent, so all %d colors must be distinct.", n, n))
+			fmt.Sprintf("Every pair of vertices in $K_{%d}$ is adjacent, so all %d colors must be distinct.", n, n))
 	default:
 		n := 3 + rand.Intn(10)
 		ans := 3
@@ -246,9 +246,9 @@ func fourColorProblem(o int) generator.Problem {
 			ans = 2
 		}
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the chromatic number of the cycle graph C_%d? (enter a number)", n),
+			fmt.Sprintf("What is the chromatic number of the cycle graph $C_{%d}$? (enter a number)", n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("An even cycle is bipartite and needs 2 colors; an odd cycle needs 3. C_%d is %s, so the answer is %d.", n, map[bool]string{true: "even", false: "odd"}[n%2 == 0], ans))
+			fmt.Sprintf("An even cycle is bipartite and needs 2 colors; an odd cycle needs 3. $C_{%d}$ is %s, so the answer is %d.", n, map[bool]string{true: "even", false: "odd"}[n%2 == 0], ans))
 	}
 }
 
@@ -259,7 +259,7 @@ func matroidProblem(o int) generator.Problem {
 		r := 2 + rand.Intn(n-3)
 		ans := graphChoose(n, r)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("How many bases does the uniform matroid U_%d,%d have? (enter a number)", r, n),
+			fmt.Sprintf("How many bases does the uniform matroid $U_{%d,%d}$ have? (enter a number)", r, n),
 			strconv.Itoa(ans),
 			fmt.Sprintf("A basis is any %d-element subset of the %d-element ground set, so there are C(%d,%d) = %d.", r, n, n, r, ans))
 	case 2:
@@ -271,7 +271,7 @@ func matroidProblem(o int) generator.Problem {
 	default:
 		r := 1 + rand.Intn(6)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the size of every circuit in the uniform matroid U_%d,%d? (enter a number)", r, r+4),
+			fmt.Sprintf("What is the size of every circuit in the uniform matroid $U_{%d,%d}$? (enter a number)", r, r+4),
 			strconv.Itoa(r+1),
 			fmt.Sprintf("Every set of at most %d elements is independent, so a minimal dependent set has %d elements.", r, r+1))
 	}
@@ -316,9 +316,9 @@ func degeneracyProblem(o int) generator.Problem {
 	case 1:
 		n := 2 + rand.Intn(12)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the degeneracy of the complete graph K_%d? (enter a number)", n),
+			fmt.Sprintf("What is the degeneracy of the complete graph $K_{%d}$? (enter a number)", n),
 			strconv.Itoa(n-1),
-			fmt.Sprintf("Every subgraph of K_%d is complete, so its minimum degree is at most %d, and the whole graph attains %d.", n, n-1, n-1))
+			fmt.Sprintf("Every subgraph of $K_{%d}$ is complete, so its minimum degree is at most %d, and the whole graph attains %d.", n, n-1, n-1))
 	case 2:
 		n := 3 + rand.Intn(12)
 		return graphBridgeProblem(o,
@@ -328,9 +328,9 @@ func degeneracyProblem(o int) generator.Problem {
 	default:
 		n := 3 + rand.Intn(12)
 		return graphBridgeProblem(o,
-			fmt.Sprintf("What is the degeneracy of the cycle graph C_%d? (enter a number)", n),
+			fmt.Sprintf("What is the degeneracy of the cycle graph $C_{%d}$? (enter a number)", n),
 			"2",
-			fmt.Sprintf("C_%d has minimum degree 2, and removing vertices leaves paths whose minimum degree is at most 2, so the degeneracy is 2.", n))
+			fmt.Sprintf("$C_{%d}$ has minimum degree 2, and removing vertices leaves paths whose minimum degree is at most 2, so the degeneracy is 2.", n))
 	}
 }
 
