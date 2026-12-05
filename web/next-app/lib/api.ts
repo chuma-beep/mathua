@@ -2002,6 +2002,7 @@ export interface ReasoningAttemptRes {
 	correct: boolean
 	score: number
 	feedback: string
+	socratic_hint?: string
 	explanation?: string
 	created_at: string
 }
@@ -2093,14 +2094,62 @@ export async function submitReasoningAttempt(
 	exerciseId: string,
 	submission: ProofSubmission,
 	attemptKey?: string,
+	socraticMode?: boolean,
 ): Promise<ReasoningAttemptRes> {
+	const payload: Record<string, unknown> = {
+		exercise_id: exerciseId,
+		attempt_key: attemptKey,
+		submission,
+	}
+	if (socraticMode) {
+		payload.socratic_mode = true
+	}
 	const res = await authedFetch(`${API_BASE}/api/reasoning/attempts`, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({ exercise_id: exerciseId, attempt_key: attemptKey, submission }),
+		body: JSON.stringify(payload),
 	})
 	if (!res.ok) await throwWithResponse(res, 'Could not submit the reasoning attempt')
 	return (await res.json()) as ReasoningAttemptRes
+}
+
+export interface SocraticTurn {
+	role: 'user' | 'assistant'
+	content: string
+}
+
+export interface SocraticSuggestedAction {
+	label: string
+	href: string
+}
+
+export interface SocraticTurnRequest {
+	surface: 'reasoning' | 'course_topic'
+	exercise_id?: string
+	last_submission?: ProofSubmission
+	map_id?: string
+	topic_id?: string
+	concept_id?: string
+	message?: string
+	history?: SocraticTurn[]
+}
+
+export interface SocraticTurnResponse {
+	reply: string
+	turn: number
+	max_turns: number
+	used_ai: boolean
+	suggested_action?: SocraticSuggestedAction
+}
+
+export async function requestSocraticTurn(req: SocraticTurnRequest): Promise<SocraticTurnResponse> {
+	const res = await authedFetch(`${API_BASE}/api/socratic/turn`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(req),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not reach the Socratic coach')
+	return (await res.json()) as SocraticTurnResponse
 }
 
 export interface PracticeQuestion {

@@ -17,6 +17,7 @@ import PaginationBar from '../../components/course-mapper/PaginationBar'
 import TopicsWorkspace, { type TopicFilterKey } from '../../components/course-mapper/TopicsWorkspace'
 import UploadModal, { type UploadSourceTab } from '../../components/course-mapper/UploadModal'
 import { buildCourseStudyBrief } from '../../components/course-mapper/studyBrief'
+import SocraticCoach from '../../components/socratic/SocraticCoach'
 import ProofInput, { proofAnswerForOrder, proofInitialOrder } from '../../components/proof/ProofInput'
 import { MathAnswerInput } from '../../components/math/MathInput'
 import { useAuthState } from '../../hooks/useAuthState'
@@ -179,6 +180,7 @@ export default function CourseMapperPage() {
   const [tourOpen, setTourOpen] = useState(false)
   const [selectedTopic, setSelectedTopic] = useState<CourseTopic | null>(null)
   const [selectedGraphConceptId, setSelectedGraphConceptId] = useState<string | null>(null)
+  const [socraticOpen, setSocraticOpen] = useState(false)
   const [showPrerequisites, setShowPrerequisites] = useState(false)
   const [progress, setProgress] = useState<Record<string, ConceptProgress>>({})
   const [saving, setSaving] = useState(false)
@@ -1753,9 +1755,31 @@ export default function CourseMapperPage() {
                       <button type="button" onClick={beginDiagnostic} disabled={diagBusy} className="min-h-[40px] font-mono text-[10px] text-mathua-blue underline underline-offset-2 disabled:opacity-50">
                         {diagBusy ? 'Finding your level...' : 'Not sure? Find my level'}
                       </button>
+                      {(activeConceptId || activeTopic) ? (
+                        <button
+                          type="button"
+                          onClick={() => setSocraticOpen((open) => !open)}
+                          aria-expanded={socraticOpen}
+                          className="min-h-[40px] font-mono text-[10px] text-mathua-blue underline underline-offset-2"
+                        >
+                          {socraticOpen ? 'Hide Socratic coach' : 'Talk through this topic'}
+                        </button>
+                      ) : null}
                       <p className="text-xs text-mathua-muted break-words">The check awards no XP. It places the mappings we could confirm; low-confidence topics stay suggested until you confirm them.</p>
                     </div>
                     {diagError ? <p className="mt-2 text-sm text-mathua-red" role="alert">{diagError}</p> : null}
+
+                    {socraticOpen && (activeConceptId || activeTopic) ? (
+                      <SocraticCoach
+                        surface="course_topic"
+                        contextKey={`${map.id}:${activeTopic?.id ?? activeConceptId ?? ''}`}
+                        heading={`Socratic coach · ${activeLabel}`}
+                        mapId={map.id}
+                        topicId={activeTopic?.id}
+                        conceptId={activeConceptId ?? undefined}
+                        onClose={() => setSocraticOpen(false)}
+                      />
+                    ) : null}
 
                     <div ref={graphSection} tabIndex={-1} className="mt-4 min-w-0 outline-none">
                       <div className="flex flex-wrap items-center justify-between gap-2">

@@ -152,10 +152,24 @@ type Submission struct {
 // server decides the learner has earned it: on a correct answer, or after a
 // second miss. Grade itself attaches it on a correct answer.
 type Result struct {
-	Correct     bool   `json:"correct"`
-	Score       int    `json:"score"`
-	Feedback    string `json:"feedback"`
-	Explanation string `json:"explanation,omitempty"`
+	Correct      bool   `json:"correct"`
+	Score        int    `json:"score"`
+	Feedback     string `json:"feedback"`
+	SocraticHint string `json:"socratic_hint,omitempty"`
+	Explanation  string `json:"explanation,omitempty"`
+}
+
+// Diagnosis is the structured server-side error analysis for one reasoning
+// submission. Summary is meant for server-side Socratic prompting only (never
+// sent to the browser), while SocraticHint and SocraticFeedback are safe to
+// show on a missed first attempt without revealing the answer key.
+type Diagnosis struct {
+	ErrorClass       string
+	Summary          string
+	SocraticHint     string
+	SocraticFeedback string
+	Correct          bool
+	Score            int
 }
 
 // normalizeKind accepts the short names the shared proof widgets emit and

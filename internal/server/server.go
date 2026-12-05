@@ -792,6 +792,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
 	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport))))))
 	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
+	mux.HandleFunc("/api/socratic/turn", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticTurn)))))
 	mux.HandleFunc("/api/tokens", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokens)))))
 	mux.HandleFunc("/api/tokens/", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokenByID)))))
 	mux.HandleFunc("/api/mcp", logRequest(cors(s.aiLimiter.middleware(s.handleMCP))))

@@ -188,9 +188,10 @@ func (s *Server) handleReasoningAttempts(w http.ResponseWriter, r *http.Request)
 		writeJSON(w, map[string]any{"attempts": attempts, "summary": summary, "by_exercise": byExercise})
 	case http.MethodPost:
 		var req struct {
-			ExerciseID string               `json:"exercise_id"`
-			AttemptKey string               `json:"attempt_key"`
-			Submission reasoning.Submission `json:"submission"`
+			ExerciseID   string               `json:"exercise_id"`
+			AttemptKey   string               `json:"attempt_key"`
+			SocraticMode bool                 `json:"socratic_mode"`
+			Submission   reasoning.Submission `json:"submission"`
 		}
 		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10)).Decode(&req); err != nil {
 			writeError(w, "invalid request body", http.StatusBadRequest)
@@ -240,23 +241,32 @@ func (s *Server) handleReasoningAttempts(w http.ResponseWriter, r *http.Request)
 						explanation = exercise.Explanation
 					}
 				}
-				writeReasoningAttempt(w, existing, explanation)
+				writeReasoningAttempt(w, existing, explanation, "")
 				return
 			}
 		}
+		prior, err := store.CountReasoningAttempts(studentID, exercise.ID)
+		if err != nil {
+			writeError(w, "could not read the attempt count", http.StatusInternalServerError)
+			return
+		}
 		verdict := reasoning.Grade(exercise, req.Submission)
 		explanation := verdict.Explanation
-		if explanation == "" {
+		if explanation == "" && prior >= 2 {
 			// A learner who has missed twice has earned the reason even if the
 			// third attempt is also wrong, so a stuck learner is never left
 			// without the mathematics.
-			prior, err := store.CountReasoningAttempts(studentID, exercise.ID)
-			if err != nil {
-				writeError(w, "could not read the attempt count", http.StatusInternalServerError)
-				return
+			explanation = exercise.Explanation
+		}
+		feedback := verdict.Feedback
+		socraticHint := verdict.SocraticHint
+		if req.SocraticMode && !verdict.Correct && prior == 0 {
+			diag := reasoning.Diagnose(exercise, req.Submission)
+			if diag.SocraticFeedback != "" {
+				feedback = diag.SocraticFeedback
 			}
-			if prior >= 2 {
-				explanation = exercise.Explanation
+			if diag.SocraticHint != "" {
+				socraticHint = diag.SocraticHint
 			}
 		}
 		submission, _ := json.Marshal(reasoning.Translate(exercise, req.Submission))
@@ -270,14 +280,14 @@ func (s *Server) handleReasoningAttempts(w http.ResponseWriter, r *http.Request)
 			AttemptKey: req.AttemptKey,
 			Score:      verdict.Score,
 			Correct:    verdict.Correct,
-			Feedback:   verdict.Feedback,
+			Feedback:   feedback,
 			CreatedAt:  now,
 		})
 		if err != nil {
 			writeError(w, "could not record the attempt", http.StatusInternalServerError)
 			return
 		}
-		writeReasoningAttempt(w, saved, explanation)
+		writeReasoningAttempt(w, saved, explanation, socraticHint)
 	default:
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 	}
@@ -406,8 +416,8 @@ func countSamplers(all []reasoning.Exercise) int {
 	return n
 }
 
-func writeReasoningAttempt(w http.ResponseWriter, attempt storage.ReasoningAttempt, explanation string) {
-	writeJSON(w, map[string]any{
+func writeReasoningAttempt(w http.ResponseWriter, attempt storage.ReasoningAttempt, explanation, socraticHint string) {
+	payload := map[string]any{
 		"attempt_id":  attempt.ID,
 		"exercise_id": attempt.ExerciseID,
 		"kind":        attempt.Kind,
@@ -417,5 +427,9 @@ func writeReasoningAttempt(w http.ResponseWriter, attempt storage.ReasoningAttem
 		"feedback":    attempt.Feedback,
 		"explanation": explanation,
 		"created_at":  attempt.CreatedAt,
-	})
+	}
+	if socraticHint != "" {
+		payload["socratic_hint"] = socraticHint
+	}
+	writeJSON(w, payload)
 }

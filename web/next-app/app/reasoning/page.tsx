@@ -9,6 +9,7 @@ import SectionHeader from '../../components/SectionHeader'
 import Loading from '../../components/Loading'
 import KatexContent from '../../components/KatexContent'
 import ProofInput, { proofInitialOrder, proofAnswerForOrder } from '../../components/proof/ProofInput'
+import SocraticCoach from '../../components/socratic/SocraticCoach'
 import {
   getErrorMessage,
   listReasoningAttempts,
@@ -83,6 +84,9 @@ export default function ReasoningPage() {
   const [selectedID, setSelectedID] = useState('')
   const [order, setOrder] = useState<string[]>([])
   const [result, setResult] = useState<ReasoningAttemptRes | null>(null)
+  const [lastSubmission, setLastSubmission] = useState<ProofSubmission | undefined>(undefined)
+  const [socraticMode, setSocraticMode] = useState(true)
+  const [socraticOpen, setSocraticOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [focusDetail, setFocusDetail] = useState(false)
@@ -238,9 +242,32 @@ export default function ReasoningPage() {
     [rollup],
   )
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('mathua_reasoning_socratic_mode')
+      if (saved === '0') setSocraticMode(false)
+    } catch {
+      /* ignore */
+    }
+  }, [])
+
+  function toggleSocraticMode() {
+    setSocraticMode((current) => {
+      const next = !current
+      try {
+        localStorage.setItem('mathua_reasoning_socratic_mode', next ? '1' : '0')
+      } catch {
+        /* ignore */
+      }
+      return next
+    })
+  }
+
   function selectExercise(id: string) {
     if (id === selectedID) return
     setSelectedID(id)
+    setSocraticOpen(false)
+    setLastSubmission(undefined)
     setFocusDetail(true)
   }
 
@@ -275,7 +302,8 @@ export default function ReasoningPage() {
     setBusy(true)
     setSubmitError('')
     try {
-      const res = await submitReasoningAttempt(selected.id, submission, attemptKey())
+      setLastSubmission(submission)
+      const res = await submitReasoningAttempt(selected.id, submission, attemptKey(), socraticMode)
       pendingAttemptKey.current = ''
       setResult(res)
       const duplicate = history.some((row) => row.attempt_id === res.attempt_id)
@@ -700,6 +728,29 @@ export default function ReasoningPage() {
                       >
                         Reset
                       </button>
+                      {!isSampler && (
+                        <button
+                          type="button"
+                          onClick={() => setSocraticOpen((open) => !open)}
+                          aria-expanded={socraticOpen}
+                          className={`min-h-[44px] border px-4 font-mono text-[11px] transition-colors ${
+                            socraticOpen
+                              ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                              : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
+                          }`}
+                        >
+                          {socraticOpen ? 'Hide Socratic coach' : 'Talk it through'}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={socraticMode}
+                        onClick={toggleSocraticMode}
+                        className="ml-auto min-h-[36px] border border-mathua-border px-3 font-mono text-[10px] uppercase tracking-wide text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
+                      >
+                        Socratic hints: {socraticMode ? 'On' : 'Off'}
+                      </button>
                     </div>
 
                     {submitError && (
@@ -728,6 +779,16 @@ export default function ReasoningPage() {
                         <div className="mt-2 font-mono text-[11px] leading-5 text-mathua-primary">
                           <KatexContent>{result.feedback}</KatexContent>
                         </div>
+                        {result.socratic_hint && !result.correct && (
+                          <div className="mt-3 border border-mathua-blue bg-mathua-blue-faint p-3">
+                            <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">
+                              Guiding question
+                            </p>
+                            <div className="mt-1 font-mono text-[11px] leading-5 text-mathua-primary">
+                              <KatexContent>{result.socratic_hint}</KatexContent>
+                            </div>
+                          </div>
+                        )}
                         {result.explanation && (
                           <div className="mt-3 border-t border-mathua-border pt-3 font-mono text-[11px] leading-5 text-mathua-secondary">
                             <KatexContent>{result.explanation}</KatexContent>
@@ -743,6 +804,17 @@ export default function ReasoningPage() {
                           </button>
                         )}
                       </div>
+                    )}
+
+                    {socraticOpen && !isSampler && (
+                      <SocraticCoach
+                        surface="reasoning"
+                        contextKey={`${selected.id}:${result?.attempt_id ?? 'open'}`}
+                        heading="Socratic coach"
+                        exerciseId={selected.id}
+                        lastSubmission={lastSubmission}
+                        onClose={() => setSocraticOpen(false)}
+                      />
                     )}
 
                     <p className="mt-5 border-t border-mathua-border pt-3 font-mono text-[10px] leading-5 text-mathua-muted">
