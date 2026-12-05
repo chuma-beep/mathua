@@ -2139,6 +2139,8 @@ export interface SocraticTurnResponse {
 	turn: number
 	max_turns: number
 	used_ai: boolean
+	using_user_model?: boolean
+	provider?: string
 	suggested_action?: SocraticSuggestedAction
 }
 

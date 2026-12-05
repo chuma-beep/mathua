@@ -15,13 +15,14 @@ describe('SocraticCoach', () => {
     requestSocraticTurnMock.mockReset()
   })
 
-  it('loads an opening question, handles a reply and renders server-resolved links', async () => {
+  it('loads an opening question, shows Using your model badge, handles a reply and renders links', async () => {
     requestSocraticTurnMock
       .mockResolvedValueOnce({
         reply: 'Check the hypotheses first: does $f(x) = |x|$ stay differentiable at $0$?',
         turn: 1,
         max_turns: 6,
         used_ai: true,
+        using_user_model: true,
         suggested_action: {
           label: 'Start prerequisite: Continuity and Differentiability',
           href: '/learn?concept=calc.deriv.diff_cont',
@@ -32,6 +33,7 @@ describe('SocraticCoach', () => {
         turn: 2,
         max_turns: 6,
         used_ai: true,
+        using_user_model: true,
         suggested_action: {
           label: 'Start prerequisite: Continuity and Differentiability',
           href: '/learn?concept=calc.deriv.diff_cont',
@@ -49,6 +51,7 @@ describe('SocraticCoach', () => {
     )
 
     expect(await screen.findByText(/Turn 1 of 6/)).toBeInTheDocument()
+    expect(screen.getByText('Using your model')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Start prerequisite: Continuity and Differentiability/ })).toHaveAttribute(
       'href',
       '/learn?concept=calc.deriv.diff_cont',
@@ -63,10 +66,10 @@ describe('SocraticCoach', () => {
     expect(screen.getByText(/Which condition of the Mean Value Theorem fails there/)).toBeInTheDocument()
   })
 
-  it('shows built-in fallback note when used_ai is false and respects turn limit', async () => {
+  it('hides free-text reply box and links to Settings when no AI model is active', async () => {
     requestSocraticTurnMock.mockResolvedValueOnce({
       reply: 'What earlier fact does this step rely on before it can be stated?',
-      turn: 6,
+      turn: 1,
       max_turns: 6,
       used_ai: false,
     })
@@ -79,8 +82,31 @@ describe('SocraticCoach', () => {
       />,
     )
 
-    expect(await screen.findByText(/Using built-in Socratic guidance/)).toBeInTheDocument()
-    expect(screen.getByText(/Turn limit reached/)).toBeInTheDocument()
+    expect(await screen.findByText(/Showing built-in Socratic guidance/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Settings → Connections & AI/ })).toHaveAttribute(
+      'href',
+      '/settings?tab=connections#setting-byok-keys',
+    )
+    expect(screen.queryByLabelText('Reply to Socratic coach')).toBeNull()
+  })
+
+  it('enforces the turn limit when AI dialogue reaches max_turns', async () => {
+    requestSocraticTurnMock.mockResolvedValueOnce({
+      reply: 'Try submitting your updated answer now.',
+      turn: 6,
+      max_turns: 6,
+      used_ai: true,
+    })
+
+    render(
+      <SocraticCoach
+        surface="reasoning"
+        contextKey="ex-2"
+        exerciseId="ex-2"
+      />,
+    )
+
+    expect(await screen.findByText(/Turn limit reached/)).toBeInTheDocument()
     expect(screen.queryByLabelText('Reply to Socratic coach')).toBeNull()
   })
 })

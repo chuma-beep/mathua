@@ -42,6 +42,7 @@ export default function SocraticCoach({
   const [turnCount, setTurnCount] = useState(0)
   const [maxTurns, setMaxTurns] = useState(6)
   const [usedAI, setUsedAI] = useState<boolean | null>(null)
+  const [usingUserModel, setUsingUserModel] = useState(false)
   const [action, setAction] = useState<SocraticSuggestedAction | null>(null)
 
   const sendTurn = useCallback(
@@ -70,6 +71,7 @@ export default function SocraticCoach({
         setTurnCount(res.turn)
         setMaxTurns(res.max_turns)
         setUsedAI(res.used_ai)
+        setUsingUserModel(Boolean(res.using_user_model))
         setAction(res.suggested_action ?? null)
         setTurns([...nextHistory, { role: 'assistant', content: res.reply }])
       } catch (err) {
@@ -87,6 +89,7 @@ export default function SocraticCoach({
     setError('')
     setTurnCount(0)
     setUsedAI(null)
+    setUsingUserModel(false)
     setAction(null)
     void sendTurn('', [])
   }, [contextKey, sendTurn])
@@ -99,16 +102,21 @@ export default function SocraticCoach({
       className="mt-4 border border-mathua-blue bg-mathua-surface p-4 space-y-3 min-w-0"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border pb-2.5">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span aria-hidden="true" className="text-mathua-blue inline-flex items-center">
             <Lightbulb size={15} isAnimated={false} />
           </span>
           <span className="font-mono text-xs uppercase tracking-wide text-mathua-blue">
             {heading}
           </span>
-          {turnCount > 0 && (
+          {turnCount > 0 && usedAI !== false && (
             <span className="font-mono text-[10px] text-mathua-muted">
               Turn {turnCount} of {maxTurns}
+            </span>
+          )}
+          {usedAI && usingUserModel && (
+            <span className="border border-mathua-border bg-mathua-code px-1.5 py-0.5 font-mono text-[10px] text-mathua-secondary">
+              Using your model
             </span>
           )}
         </div>
@@ -148,7 +156,7 @@ export default function SocraticCoach({
             key={idx}
             className={
               item.role === 'assistant'
-                ? 'border-l-2 border-mathua-blue bg-mathua-code px-3 py-2 text-xs text-mathua-primary leading-relaxed'
+                ? 'border border-mathua-border bg-mathua-code px-3 py-2 text-xs text-mathua-primary leading-relaxed'
                 : 'border border-mathua-border bg-mathua-bg px-3 py-2 text-xs text-mathua-secondary leading-relaxed'
             }
           >
@@ -169,13 +177,18 @@ export default function SocraticCoach({
         </p>
       )}
 
-      {usedAI === false && !error && (
-        <p className="font-mono text-[10px] text-mathua-muted">
-          Using built-in Socratic guidance (no AI provider active right now).
+      {usedAI === false && !error ? (
+        <p className="font-mono text-[11px] text-mathua-muted">
+          Showing built-in Socratic guidance. To reply back and forth with your own AI model, connect a key in{' '}
+          <Link
+            href="/settings?tab=connections#setting-byok-keys"
+            className="text-mathua-blue underline underline-offset-2"
+          >
+            Settings → Connections &amp; AI
+          </Link>
+          .
         </p>
-      )}
-
-      {!limitReached ? (
+      ) : !limitReached ? (
         <form
           onSubmit={(event) => {
             event.preventDefault()

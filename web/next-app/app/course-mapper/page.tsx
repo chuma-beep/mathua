@@ -1735,7 +1735,7 @@ export default function CourseMapperPage() {
                           <p className="mt-1 text-xs text-mathua-muted break-words">This mapping needs a quick check. You can still start the lesson.</p>
                         ) : null}
                       </div>
-                      <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                      <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
                         {activeConceptId ? (
                           <button type="button" onClick={() => openLesson(activeConceptId)} className="min-h-[44px] border border-mathua-blue px-4 font-mono text-xs text-mathua-blue">
                             {activeCta}
@@ -1745,6 +1745,20 @@ export default function CourseMapperPage() {
                             Pick a node
                           </button>
                         )}
+                        {(activeConceptId || activeTopic) ? (
+                          <button
+                            type="button"
+                            onClick={() => setSocraticOpen((open) => !open)}
+                            aria-expanded={socraticOpen}
+                            className={`min-h-[44px] border px-4 font-mono text-xs transition-colors ${
+                              socraticOpen
+                                ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                                : 'border-mathua-border text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue'
+                            }`}
+                          >
+                            {socraticOpen ? 'Hide Socratic coach' : 'Talk through this topic'}
+                          </button>
+                        ) : null}
                         <button type="button" onClick={pickOnGraph} className="min-h-[44px] border border-mathua-border px-4 font-mono text-xs text-mathua-primary">
                           Choose another node
                         </button>
@@ -1755,16 +1769,6 @@ export default function CourseMapperPage() {
                       <button type="button" onClick={beginDiagnostic} disabled={diagBusy} className="min-h-[40px] font-mono text-[10px] text-mathua-blue underline underline-offset-2 disabled:opacity-50">
                         {diagBusy ? 'Finding your level...' : 'Not sure? Find my level'}
                       </button>
-                      {(activeConceptId || activeTopic) ? (
-                        <button
-                          type="button"
-                          onClick={() => setSocraticOpen((open) => !open)}
-                          aria-expanded={socraticOpen}
-                          className="min-h-[40px] font-mono text-[10px] text-mathua-blue underline underline-offset-2"
-                        >
-                          {socraticOpen ? 'Hide Socratic coach' : 'Talk through this topic'}
-                        </button>
-                      ) : null}
                       <p className="text-xs text-mathua-muted break-words">The check awards no XP. It places the mappings we could confirm; low-confidence topics stay suggested until you confirm them.</p>
                     </div>
                     {diagError ? <p className="mt-2 text-sm text-mathua-red" role="alert">{diagError}</p> : null}

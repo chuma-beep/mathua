@@ -30,6 +30,8 @@ type socraticTurnResponse struct {
 	Turn            int                       `json:"turn"`
 	MaxTurns        int                       `json:"max_turns"`
 	UsedAI          bool                      `json:"used_ai"`
+	UsingUserModel  bool                      `json:"using_user_model,omitempty"`
+	Provider        string                    `json:"provider,omitempty"`
 	SuggestedAction *socratic.SuggestedAction `json:"suggested_action,omitempty"`
 }
 
@@ -282,6 +284,8 @@ func (s *Server) handleSocraticTurn(w http.ResponseWriter, r *http.Request) {
 		Turn:            turn,
 		MaxTurns:        socratic.MaxTurns,
 		UsedAI:          true,
+		UsingUserModel:  isBYOK,
+		Provider:        res.Provider,
 		SuggestedAction: suggestedAction,
 	})
 }
