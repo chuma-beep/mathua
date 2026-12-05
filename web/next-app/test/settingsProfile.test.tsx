@@ -506,4 +506,24 @@ describe('Settings Profile section', () => {
     )
     expect(screen.getByRole('button', { name: 'Turn off leaderboards' })).not.toHaveAttribute('aria-pressed')
   })
+
+  it('organizes settings into eight anchored sections with matching navigation links', async () => {
+    const { container } = render(<SettingsPage />)
+    await screen.findByLabelText('Display name')
+
+    const expectedIds = [
+      'learning',
+      'profile',
+      'notifications',
+      'privacy',
+      'connections',
+      'account',
+      'subscription',
+      'danger',
+    ]
+    for (const id of expectedIds) {
+      expect(container.querySelector(`section#${id}`)).toBeInTheDocument()
+      expect(container.querySelector(`nav[aria-label="Settings sections"] a[href="#${id}"]`)).toBeInTheDocument()
+    }
+  })
 })

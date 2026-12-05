@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import AppShell from '../../components/app-shell'
-import SectionHeader from '../../components/SectionHeader'
 import DangerZone from '../../components/DangerZone'
 import DeleteAccount from '../../components/DeleteAccount'
 import DailyGoalControl from '../../components/DailyGoalControl'
@@ -20,6 +19,19 @@ import { Dices } from '../../components/icons'
 import Loading from '../../components/Loading'
 import Avatar from '../../components/Avatar'
 import McpTokensSection from '../../components/settings/McpTokensSection'
+import SettingsNav, { type SettingsNavSection } from '../../components/settings/SettingsNav'
+import SettingsSectionCard from '../../components/settings/SettingsSectionCard'
+
+const SETTINGS_SECTIONS: SettingsNavSection[] = [
+  { id: 'learning', label: 'Learning' },
+  { id: 'profile', label: 'Profile' },
+  { id: 'notifications', label: 'Notifications' },
+  { id: 'privacy', label: 'Privacy and sharing' },
+  { id: 'connections', label: 'Connections and AI' },
+  { id: 'account', label: 'Account and security' },
+  { id: 'subscription', label: 'Plan and billing' },
+  { id: 'danger', label: 'Danger zone', danger: true },
+]
 
 type LeaderboardPrivacy = NonNullable<UserSettings['leaderboard_privacy']>
 type FriendsVisibility = NonNullable<UserSettings['friends_visibility']>
@@ -617,839 +629,893 @@ export default function SettingsPage() {
 
   return (
     <AppShell>
-      <div className="max-w-container mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-hidden min-w-0">
-        <section className="pt-8 min-w-0 overflow-hidden">
-          <span className="flex justify-between items-center mb-4">
-            <button type="button" onClick={() => { if (window.history.length > 1) window.history.back(); else push('/profile') }} className="text-mathua-secondary text-sm hover:text-mathua-primary">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-hidden min-w-0">
+        <section className="pt-8 min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => { if (window.history.length > 1) window.history.back(); else push('/profile') }}
+              className="text-mathua-secondary text-sm hover:text-mathua-primary"
+            >
               ← Back
             </button>
-          </span>
+            <div role="status" aria-live="polite" className="min-h-[18px]">
+              {saved ? (
+                <p className="text-mathua-green text-xs font-mono">Settings saved.</p>
+              ) : saveError ? (
+                <p className="text-mathua-red text-xs font-mono">{saveError}</p>
+              ) : null}
+            </div>
+          </div>
 
-          <div className="max-w-lg mx-auto mt-8 sm:mt-12 w-full max-w-full min-w-0 px-2 sm:px-0">
-            <SectionHeader label="Settings" title="Preferences" />
-            <p className="text-mathua-secondary text-sm text-center mt-2 mb-8">
-              Customize your learning experience.
+          <header className="border-b border-mathua-border pb-5 mb-6 lg:mb-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mathua-blue">Settings</p>
+            <h1 className="mt-1 text-2xl sm:text-3xl font-normal tracking-tight text-mathua-primary">
+              Preferences
+            </h1>
+            <p className="mt-1.5 text-sm text-mathua-muted">
+              Manage your study schedule, profile, notifications, connections, security and billing.
             </p>
+          </header>
 
-            <div className="bg-mathua-surface border border-mathua-border rounded-none p-4 sm:p-6 space-y-6 w-full max-w-full min-w-0 overflow-hidden">
-              <div className="flex items-center justify-between gap-4 min-w-0">
-                <div className="min-w-0 flex-1">
-                  <span className="font-mono text-sm text-mathua-primary">Show answer timer</span>
+          <div className="lg:flex lg:items-start lg:gap-10 min-w-0">
+            <SettingsNav sections={SETTINGS_SECTIONS} />
+
+            <div className="flex-1 min-w-0 max-w-2xl space-y-10">
+              <SettingsSectionCard
+                id="learning"
+                title="Learning"
+                description="Timer, daily XP target, study plan and scheduled breaks."
+              >
+                <div className="flex items-center justify-between gap-4 min-w-0">
+                  <div className="min-w-0 flex-1">
+                    <span className="font-mono text-sm text-mathua-primary">Show answer timer</span>
+                    <p className="text-mathua-muted text-xs mt-1">
+                      Display elapsed time while answering questions.
+                    </p>
+                  </div>
+                  <Switch
+                    checked={!!settings.show_timer}
+                    onCheckedChange={handleCheckedChange}
+                    aria-label="Toggle answer timer"
+                  />
+                </div>
+
+                <div className="border-t border-mathua-border pt-6 min-w-0">
+                  <span className="font-mono text-sm text-mathua-primary">Daily XP target</span>
                   <p className="text-mathua-muted text-xs mt-1">
-                    Display elapsed time while answering questions.
+                    How much you aim to earn each day. See finish-date estimates in <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">Plan</Link>.
+                  </p>
+                  <div className="mt-3">
+                    <DailyGoalControl current={dailyGoal} onSaved={setDailyGoal} bare />
+                  </div>
+                </div>
+
+                <div className="border-t border-mathua-border pt-6 min-w-0">
+                  <span className="font-mono text-sm text-mathua-primary">Learning plan</span>
+                  <p className="text-mathua-muted text-xs mt-1">
+                    Destination, pace and rest days. Full workload estimates live in <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">Plan</Link>.
+                  </p>
+                  <div className="mt-2">
+                    <PlanEditor compact />
+                  </div>
+                </div>
+
+                <div className="border-t border-mathua-border pt-6 min-w-0">
+                  <span className="font-mono text-sm text-mathua-primary">Pause learning</span>
+                  <p className="text-mathua-muted text-xs mt-1">
+                    {paused
+                      ? `Paused until ${pausedLabel}. Due reviews are hidden while paused. Pick another duration to change it, or resume.`
+                      : 'Take a break for 30, 60 or 90 days. Due reviews are hidden while paused.'}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    {[30, 60, 90].map(d => (
+                      <button
+                        type="button"
+                        key={d}
+                        onClick={() => handlePause(d)}
+                        className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
+                      >
+                        Pause {d} days
+                      </button>
+                    ))}
+                    {paused && (
+                      <button
+                        type="button"
+                        onClick={() => handlePause(null)}
+                        className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono"
+                      >
+                        Resume now
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </SettingsSectionCard>
+
+              <SettingsSectionCard
+                id="profile"
+                title="Profile"
+                description="Your display name, recovery email and profile picture. Username stays the same."
+              >
+                <div className="min-w-0">
+                  <label htmlFor="display-name" className="font-mono text-[11px] uppercase text-mathua-muted block">Display name</label>
+                  <form onSubmit={e => { e.preventDefault(); handleSaveName() }} className="flex flex-col sm:flex-row gap-2 mt-2">
+                    <Input
+                      id="display-name"
+                      type="text"
+                      value={displayName}
+                      maxLength={50}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="Your name"
+                      enterKeyHint="done"
+                      className="flex-1 h-14"
+                    />
+                    <button
+                      type="submit"
+                      disabled={nameBusy}
+                      className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-10 text-xs font-mono disabled:opacity-50 shrink-0 inline-flex items-center gap-2"
+                    >
+                      {nameBusy ? (<><Loading inline size={11} /> Saving…</>) : 'Save profile'}
+                    </button>
+                  </form>
+                  {nameMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{nameMsg}</p>}
+
+                  <label htmlFor="recovery-email" className="font-mono text-[11px] uppercase text-mathua-muted mt-4 block">Recovery email (optional)</label>
+                  <p className="text-mathua-muted text-xs mt-1">Used only for password reset. Empty clears it.</p>
+                  <div className="flex flex-col sm:flex-row gap-2 mt-2">
+                    <Input
+                      id="recovery-email"
+                      type="email"
+                      value={recoveryEmail}
+                      onChange={(e) => setRecoveryEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                      className="flex-1 h-14"
+                    />
+                  </div>
+                  {userEmail !== '' && !userEmailVerified && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[11px] text-mathua-muted">Email unverified: logins won’t merge until you verify.</span>
+                      <button
+                        type="button"
+                        onClick={handleVerifyEmail}
+                        disabled={verifyBusy}
+                        className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-3 h-8 text-[11px] font-mono disabled:opacity-50"
+                      >
+                        {verifyBusy ? 'Sending…' : 'Verify email'}
+                      </button>
+                    </div>
+                  )}
+                  {verifyMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{verifyMsg}</p>}
+
+                  <div className="flex items-center gap-4 mt-6">
+                    <Avatar
+                      seed={gridSeed}
+                      name={displayName || 'You'}
+                      size={56}
+                      url={pendingDice ? dicebearUrl(pendingDice.style, pendingDice.seed) : currentPhotoUrl ?? (currentDice ? dicebearUrl(currentDice.style as DicebearPick['style'], currentDice.seed) : undefined)}
+                    />
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] uppercase text-mathua-muted">Current picture</p>
+                      <p className="text-mathua-muted text-xs mt-1 break-words">
+                        {pendingDice
+                          ? 'New preview, not saved yet.'
+                          : settings.avatar_custom ? 'Your uploaded photo.' : currentDice ? 'Your DiceBear character.' : 'Automatic, pick a character or upload a photo.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="font-mono text-[11px] uppercase text-mathua-muted mt-6 mb-2">Pick a character</p>
+                  <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                    {DICEBEAR_STYLES.map((style) => {
+                      const shown = pendingDice ?? currentDice
+                      const selected = !settings.avatar_custom && shown?.style === style
+                      return (
+                        <button
+                          type="button"
+                          key={style}
+                          onClick={() => handlePickStyle(style)}
+                          title={style}
+                          aria-label={`Pick ${style} character`}
+                          className={`p-1 border rounded-none transition-colors bg-mathua-code ${selected ? 'border-mathua-blue' : 'border-transparent hover:border-mathua-border'}`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={dicebearUrl(style, gridSeed)} alt={`${style} avatar character`} width={64} height={64} loading="lazy" className="w-full h-auto" />
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    <button
+                      type="button"
+                      onClick={handleSurprise}
+                      className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono inline-flex items-center gap-2"
+                    >
+                      <Dices className="size-4" aria-hidden />
+                      Surprise me
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSaveImage}
+                      disabled={!pendingDiffers || imageBusy}
+                      className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50 inline-flex items-center gap-2"
+                    >
+                      {imageBusy ? (<><Loading inline size={11} /> Saving…</>) : 'Save image'}
+                    </button>
+                    <label className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono inline-flex items-center gap-2 cursor-pointer focus-within:border-mathua-blue focus-within:text-mathua-blue">
+                      {photoBusy ? (<><Loading inline size={11} /> Uploading…</>) : 'Upload photo'}
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/gif,image/webp"
+                        aria-label="Upload profile photo"
+                        aria-describedby="photo-limits"
+                        className="hidden"
+                        disabled={photoBusy}
+                        onChange={(e) => { handleUpload(e.target.files?.[0]); e.target.value = '' }}
+                      />
+                    </label>
+                    {settings.avatar_custom && (
+                      <button
+                        type="button"
+                        onClick={handleRemovePhoto}
+                        disabled={photoBusy}
+                        className="border border-mathua-border text-mathua-secondary hover:border-mathua-red hover:text-mathua-red rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50"
+                      >
+                        Remove photo
+                      </button>
+                    )}
+                  </div>
+                  {photoMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{photoMsg}</p>}
+                  {imageMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{imageMsg}</p>}
+                  <p id="photo-limits" className="text-mathua-muted text-[11px] mt-3">
+                    Characters by <a href="https://www.dicebear.com" target="_blank" rel="noreferrer" className="text-mathua-blue hover:text-mathua-blue-hover">DiceBear</a>. Photos up to 512KB.
                   </p>
                 </div>
-                <Switch
-                  checked={!!settings.show_timer}
-                  onCheckedChange={handleCheckedChange}
-                  aria-label="Toggle answer timer"
-                />
-              </div>
+              </SettingsSectionCard>
 
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Daily XP target</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  How much you aim to earn each day. See finish-date estimates in <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">Plan</Link>.
-                </p>
-                <div className="mt-3">
-                  <DailyGoalControl current={dailyGoal} onSaved={setDailyGoal} bare />
-                </div>
-              </div>
-
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Learning plan</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  Destination, pace and rest days. Full workload estimates live in <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">Plan</Link>.
-                </p>
-                <div className="mt-2">
-                  <PlanEditor compact />
-                </div>
-              </div>
-
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Pause learning</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  {paused
-                    ? `Paused until ${pausedLabel}. Due reviews are hidden while paused. Pick another duration to change it, or resume.`
-                    : 'Take a break for 30, 60 or 90 days. Due reviews are hidden while paused.'}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {[30, 60, 90].map(d => (
-                    <button
-                      type="button"
-                      key={d}
-                      onClick={() => handlePause(d)}
-                      className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
-                    >
-                      Pause {d} days
-                    </button>
-                  ))}
-                  {paused && (
-                    <button
-                      type="button"
-                      onClick={() => handlePause(null)}
-                      className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono"
-                    >
-                      Resume now
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div id="subscription" className="border-t border-mathua-border pt-6 min-w-0 scroll-mt-24">
-                <span className="font-mono text-sm text-mathua-primary">Plan and billing</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  The server decides your plan from Mathua&apos;s own records. A cancellation takes effect at the end of the paid period.
-                </p>
-                {billing === null ? (
-                  <p className="mt-3 font-mono text-[11px] text-mathua-muted">Reading your plan.</p>
-                ) : (
-                  <>
-                    <dl className="mt-3 grid gap-2 font-mono text-[11px] sm:grid-cols-2">
-                      <div>
-                        <dt className="uppercase tracking-wide text-mathua-muted">Plan</dt>
-                        <dd className="mt-1 text-mathua-primary">
-                          {billing.plan === 'premium' ? 'Mathua Plus' : 'Free'}
-                        </dd>
+              <SettingsSectionCard
+                id="notifications"
+                title="Notifications"
+                description="Review reminders, study schedules, email digests, quiet hours and browser push."
+              >
+                <div className="min-w-0">
+                  <p className="text-mathua-muted text-xs">
+                    Choose what Mathua may remind you about. In-app items appear in your notifications centre. Email requires a verified address and is off until you turn it on.
+                  </p>
+                  {!notificationPrefs ? (
+                    <p className="mt-3 font-mono text-[11px] text-mathua-muted">
+                      {notificationPrefsMsg || 'Loading notification preferences.'}
+                    </p>
+                  ) : (
+                    <div className="mt-3 space-y-3">
+                      <div className="flex items-center justify-between gap-4 min-w-0">
+                        <div className="min-w-0">
+                          <span className="font-mono text-xs text-mathua-primary">In-app notifications</span>
+                          <p className="text-mathua-muted text-[11px] mt-0.5">Reminders and updates in your notifications centre.</p>
+                        </div>
+                        <Switch
+                          checked={notificationPrefs.in_app_enabled}
+                          disabled={notificationPrefsBusy}
+                          onCheckedChange={checked => patchNotificationPrefs({ in_app_enabled: checked })}
+                          aria-label="Toggle in-app notifications"
+                        />
                       </div>
-                      <div>
-                        <dt className="uppercase tracking-wide text-mathua-muted">Status</dt>
-                        <dd className="mt-1 text-mathua-primary">{billingStatusLabel(billing)}</dd>
+
+                      <div className="flex items-center justify-between gap-4 min-w-0">
+                        <div className="min-w-0">
+                          <span className="font-mono text-xs text-mathua-primary">Reviews due</span>
+                          <p className="text-mathua-muted text-[11px] mt-0.5">A nudge when spaced review is waiting.</p>
+                        </div>
+                        <Switch
+                          checked={notificationPrefs.reviews_enabled}
+                          disabled={notificationPrefsBusy}
+                          onCheckedChange={checked => patchNotificationPrefs({ reviews_enabled: checked })}
+                          aria-label="Toggle review reminders"
+                        />
                       </div>
-                      {billing.valid_until ? (
-                        <div>
-                          <dt className="uppercase tracking-wide text-mathua-muted">Access until</dt>
-                          <dd className="mt-1 text-mathua-primary">{billingDate(billing.valid_until)}</dd>
+
+                      <div className="flex items-center justify-between gap-4 min-w-0">
+                        <div className="min-w-0">
+                          <span className="font-mono text-xs text-mathua-primary">Milestones</span>
+                          <p className="text-mathua-muted text-[11px] mt-0.5">Mastery thresholds and goal completion.</p>
                         </div>
-                      ) : null}
-                      {billing.current_period_end ? (
-                        <div>
-                          <dt className="uppercase tracking-wide text-mathua-muted">Paid through</dt>
-                          <dd className="mt-1 text-mathua-primary">{billingDate(billing.current_period_end)}</dd>
+                        <Switch
+                          checked={notificationPrefs.milestones_enabled}
+                          disabled={notificationPrefsBusy}
+                          onCheckedChange={checked => patchNotificationPrefs({ milestones_enabled: checked })}
+                          aria-label="Toggle milestone notifications"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between gap-4 min-w-0">
+                        <div className="min-w-0">
+                          <span className="font-mono text-xs text-mathua-primary">Inactivity</span>
+                          <p className="text-mathua-muted text-[11px] mt-0.5">A return reminder after a few quiet days.</p>
                         </div>
-                      ) : null}
-                      {billing.cancel_at ? (
-                        <div>
-                          <dt className="uppercase tracking-wide text-mathua-muted">Cancels</dt>
-                          <dd className="mt-1 text-mathua-primary">{billingDate(billing.cancel_at)}</dd>
-                        </div>
-                      ) : null}
-                    </dl>
-                    <p className="mt-3 font-mono text-[11px] leading-5 text-mathua-secondary">{billing.message}</p>
-                    {billing.plan === 'premium' && billing.provider === 'paddle' && !billing.cancel_at ? (
-                      <div className="mt-4">
-                        {confirmingCancel ? (
-                          <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-mono text-[11px] text-mathua-secondary">
-                              {billing.current_period_end || billing.valid_until
-                                ? `Access continues until ${billingDate(billing.current_period_end || billing.valid_until)}. Cancel anyway?`
-                                : 'Access continues until the end of the paid period. Cancel anyway?'}
-                            </p>
-                            <button
-                              type="button"
-                              onClick={confirmCancelSubscription}
-                              disabled={canceling}
-                              className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
-                            >
-                              {canceling ? 'Cancelling' : 'Yes, cancel'}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmingCancel(false)}
-                              disabled={canceling}
-                              className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
-                            >
-                              Keep it
-                            </button>
+                        <Switch
+                          checked={notificationPrefs.inactivity_enabled}
+                          disabled={notificationPrefsBusy}
+                          onCheckedChange={checked => patchNotificationPrefs({ inactivity_enabled: checked })}
+                          aria-label="Toggle inactivity notifications"
+                        />
+                      </div>
+
+                      <div className="border-t border-mathua-border pt-3">
+                        <div className="flex items-center justify-between gap-4 min-w-0">
+                          <div className="min-w-0">
+                            <span className="font-mono text-xs text-mathua-primary">Study reminders</span>
+                            <p className="text-mathua-muted text-[11px] mt-0.5">A reminder on the days you choose.</p>
                           </div>
-                        ) : (
+                          <Switch
+                            checked={notificationPrefs.study_enabled}
+                            disabled={notificationPrefsBusy}
+                            onCheckedChange={checked => patchNotificationPrefs({
+                              study_enabled: checked,
+                              ...(checked && !notificationPrefs.study_days ? { study_days: 'mon,tue,wed,thu,fri' } : {}),
+                            })}
+                            aria-label="Toggle study reminders"
+                          />
+                        </div>
+                        {notificationPrefs.study_enabled && (
+                          <div className="mt-3 space-y-3">
+                            <div>
+                              <span className="font-mono text-[11px] text-mathua-muted">Days</span>
+                              <div className="mt-1 flex flex-wrap gap-1.5">
+                                {STUDY_DAYS.map(day => {
+                                  const selected = notificationPrefs.study_days.split(',').includes(day.value)
+                                  return (
+                                    <button
+                                      key={day.value}
+                                      type="button"
+                                      aria-pressed={selected}
+                                      disabled={notificationPrefsBusy}
+                                      onClick={() => patchNotificationPrefs({ study_days: toggleStudyDay(notificationPrefs.study_days, day.value) })}
+                                      className={`border px-2.5 h-8 font-mono text-[11px] disabled:opacity-50 ${selected ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint' : 'border-mathua-border text-mathua-secondary'}`}
+                                    >
+                                      {day.label}
+                                    </button>
+                                  )
+                                })}
+                              </div>
+                            </div>
+                            <label className="flex items-center justify-between gap-4 min-w-0">
+                              <span className="font-mono text-xs text-mathua-secondary">Study time</span>
+                              <input
+                                type="time"
+                                value={minuteToClock(notificationPrefs.study_time_min)}
+                                disabled={notificationPrefsBusy}
+                                onChange={e => patchNotificationPrefs({ study_time_min: clockToMinute(e.target.value) })}
+                                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                              />
+                            </label>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="border-t border-mathua-border pt-3 space-y-3">
+                        <div className="flex items-center justify-between gap-4 min-w-0">
+                          <div className="min-w-0">
+                            <span className="font-mono text-xs text-mathua-primary">Email</span>
+                            <p className="text-mathua-muted text-[11px] mt-0.5">Requires a verified email. Review reminders arrive at the time below.</p>
+                          </div>
+                          <Switch
+                            checked={notificationPrefs.email_enabled}
+                            disabled={notificationPrefsBusy}
+                            onCheckedChange={checked => patchNotificationPrefs({ email_enabled: checked })}
+                            aria-label="Toggle email notifications"
+                          />
+                        </div>
+                        <label className="flex items-center justify-between gap-4 min-w-0">
+                          <span className="font-mono text-xs text-mathua-secondary">Review reminder time</span>
+                          <input
+                            type="time"
+                            value={minuteToClock(notificationPrefs.preferred_time_min)}
+                            disabled={notificationPrefsBusy}
+                            onChange={e => patchNotificationPrefs({ preferred_time_min: clockToMinute(e.target.value) })}
+                            className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                          />
+                        </label>
+                        <label className="flex items-center justify-between gap-4 min-w-0">
+                          <span className="font-mono text-xs text-mathua-secondary">Email and push digest</span>
+                          <select
+                            value={notificationPrefs.digest || 'immediate'}
+                            disabled={notificationPrefsBusy}
+                            onChange={e => patchNotificationPrefs({ digest: e.target.value })}
+                            className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                          >
+                            <option value="immediate">Send each one</option>
+                            <option value="daily">One daily digest</option>
+                            <option value="weekly">One weekly digest</option>
+                          </select>
+                        </label>
+                        <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
+                          <span className="font-mono text-xs text-mathua-secondary">Quiet hours</span>
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="time"
+                              aria-label="Quiet hours start"
+                              value={minuteToClock(notificationPrefs.quiet_start_min)}
+                              disabled={notificationPrefsBusy}
+                              onChange={e => patchNotificationPrefs({ quiet_start_min: clockToMinute(e.target.value) })}
+                              className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                            />
+                            <span className="font-mono text-[11px] text-mathua-muted">to</span>
+                            <input
+                              type="time"
+                              aria-label="Quiet hours end"
+                              value={minuteToClock(notificationPrefs.quiet_end_min)}
+                              disabled={notificationPrefsBusy}
+                              onChange={e => patchNotificationPrefs({ quiet_end_min: clockToMinute(e.target.value) })}
+                              className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                            />
+                          </div>
+                        </div>
+                        <label className="block min-w-0">
+                          <span className="font-mono text-xs text-mathua-secondary">Timezone</span>
+                          <input
+                            type="text"
+                            value={notificationTimezoneDraft}
+                            disabled={notificationPrefsBusy}
+                            onChange={e => setNotificationTimezoneDraft(e.target.value)}
+                            onBlur={() => {
+                              if (notificationTimezoneDraft.trim() && notificationTimezoneDraft !== notificationPrefs.timezone) {
+                                patchNotificationPrefs({ timezone: notificationTimezoneDraft.trim() })
+                              }
+                            }}
+                            placeholder="America/New_York"
+                            className="mt-1 w-full bg-mathua-code border border-mathua-border h-9 px-3 font-mono text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue disabled:opacity-50"
+                          />
+                        </label>
+                        <label className="flex items-center justify-between gap-4 min-w-0">
+                          <span className="font-mono text-xs text-mathua-secondary">Pause notifications until</span>
+                          <input
+                            type="date"
+                            value={notificationPrefs.paused_until ? notificationPrefs.paused_until.slice(0, 10) : ''}
+                            disabled={notificationPrefsBusy}
+                            onChange={e => patchNotificationPrefs({
+                              paused_until: e.target.value ? `${e.target.value}T23:59:00Z` : null,
+                            })}
+                            className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                          />
+                        </label>
+                        {notificationPrefs.paused_until && (
                           <button
                             type="button"
-                            onClick={() => {
-                              setCancelMessage('')
-                              setConfirmingCancel(true)
-                            }}
-                            className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono"
+                            disabled={notificationPrefsBusy}
+                            onClick={() => patchNotificationPrefs({ paused_until: null })}
+                            className="font-mono text-[11px] text-mathua-muted underline underline-offset-2 hover:text-mathua-blue disabled:opacity-50"
                           >
-                            Cancel subscription
+                            Resume notifications now
                           </button>
                         )}
                       </div>
-                    ) : null}
-                    {cancelMessage ? (
-                      <p role="status" className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">{cancelMessage}</p>
-                    ) : null}
-                    {billing?.provider === 'paddle' && billing?.provider_customer_id ? (
-                      <div className="mt-4">
-                        <button
-                          type="button"
-                          onClick={openBillingPortal}
-                          disabled={portalBusy}
-                          className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
-                        >
-                          {portalBusy ? 'Opening Paddle' : 'Manage payment method and invoices'}
-                        </button>
-                        <p className="mt-2 font-mono text-[11px] leading-5 text-mathua-muted">
-                          Opens Paddle, which holds the card and issues the receipts.
-                        </p>
-                        {portalMessage ? (
-                          <p role="status" className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">{portalMessage}</p>
-                        ) : null}
-                      </div>
-                    ) : null}
-                  </>
-                )}
-                <Link href="/upgrade" className="mt-3 inline-flex min-h-[44px] items-center font-mono text-xs text-mathua-blue hover:text-mathua-blue-hover">
-                  {billing?.plan === 'premium' ? 'See what Plus includes' : 'Compare Free and Plus'}
-                </Link>
-              </div>
 
-              <div id="notifications" className="border-t border-mathua-border pt-6 min-w-0 scroll-mt-24">
-                <span className="font-mono text-sm text-mathua-primary">Notifications</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  Choose what Mathua may remind you about. In-app items appear in your notifications centre. Email requires a verified address and is off until you turn it on.
-                </p>
-                {!notificationPrefs ? (
-                  <p className="mt-3 font-mono text-[11px] text-mathua-muted">
-                    {notificationPrefsMsg || 'Loading notification preferences.'}
-                  </p>
-                ) : (
-                  <div className="mt-3 space-y-3">
-                    <div className="flex items-center justify-between gap-4 min-w-0">
-                      <div className="min-w-0">
-                        <span className="font-mono text-xs text-mathua-primary">In-app notifications</span>
-                        <p className="text-mathua-muted text-[11px] mt-0.5">Reminders and updates in your notifications centre.</p>
-                      </div>
-                      <Switch
-                        checked={notificationPrefs.in_app_enabled}
-                        disabled={notificationPrefsBusy}
-                        onCheckedChange={checked => patchNotificationPrefs({ in_app_enabled: checked })}
-                        aria-label="Toggle in-app notifications"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4 min-w-0">
-                      <div className="min-w-0">
-                        <span className="font-mono text-xs text-mathua-primary">Reviews due</span>
-                        <p className="text-mathua-muted text-[11px] mt-0.5">A nudge when spaced review is waiting.</p>
-                      </div>
-                      <Switch
-                        checked={notificationPrefs.reviews_enabled}
-                        disabled={notificationPrefsBusy}
-                        onCheckedChange={checked => patchNotificationPrefs({ reviews_enabled: checked })}
-                        aria-label="Toggle review reminders"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4 min-w-0">
-                      <div className="min-w-0">
-                        <span className="font-mono text-xs text-mathua-primary">Milestones</span>
-                        <p className="text-mathua-muted text-[11px] mt-0.5">Mastery thresholds and goal completion.</p>
-                      </div>
-                      <Switch
-                        checked={notificationPrefs.milestones_enabled}
-                        disabled={notificationPrefsBusy}
-                        onCheckedChange={checked => patchNotificationPrefs({ milestones_enabled: checked })}
-                        aria-label="Toggle milestone notifications"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4 min-w-0">
-                      <div className="min-w-0">
-                        <span className="font-mono text-xs text-mathua-primary">Inactivity</span>
-                        <p className="text-mathua-muted text-[11px] mt-0.5">A return reminder after a few quiet days.</p>
-                      </div>
-                      <Switch
-                        checked={notificationPrefs.inactivity_enabled}
-                        disabled={notificationPrefsBusy}
-                        onCheckedChange={checked => patchNotificationPrefs({ inactivity_enabled: checked })}
-                        aria-label="Toggle inactivity notifications"
-                      />
-                    </div>
-
-                    <div className="border-t border-mathua-border pt-3">
-                      <div className="flex items-center justify-between gap-4 min-w-0">
-                        <div className="min-w-0">
-                          <span className="font-mono text-xs text-mathua-primary">Study reminders</span>
-                          <p className="text-mathua-muted text-[11px] mt-0.5">A reminder on the days you choose.</p>
-                        </div>
-                        <Switch
-                          checked={notificationPrefs.study_enabled}
-                          disabled={notificationPrefsBusy}
-                          onCheckedChange={checked => patchNotificationPrefs({
-                            study_enabled: checked,
-                            ...(checked && !notificationPrefs.study_days ? { study_days: 'mon,tue,wed,thu,fri' } : {}),
-                          })}
-                          aria-label="Toggle study reminders"
-                        />
-                      </div>
-                      {notificationPrefs.study_enabled && (
-                        <div className="mt-3 space-y-3">
-                          <div>
-                            <span className="font-mono text-[11px] text-mathua-muted">Days</span>
-                            <div className="mt-1 flex flex-wrap gap-1.5">
-                              {STUDY_DAYS.map(day => {
-                                const selected = notificationPrefs.study_days.split(',').includes(day.value)
-                                return (
-                                  <button
-                                    key={day.value}
-                                    type="button"
-                                    aria-pressed={selected}
-                                    disabled={notificationPrefsBusy}
-                                    onClick={() => patchNotificationPrefs({ study_days: toggleStudyDay(notificationPrefs.study_days, day.value) })}
-                                    className={`border px-2.5 h-8 font-mono text-[11px] disabled:opacity-50 ${selected ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint' : 'border-mathua-border text-mathua-secondary'}`}
-                                  >
-                                    {day.label}
-                                  </button>
-                                )
-                              })}
-                            </div>
+                      <div className="border-t border-mathua-border pt-3">
+                        <div className="flex items-center justify-between gap-4 min-w-0">
+                          <div className="min-w-0">
+                            <span className="font-mono text-xs text-mathua-primary">Browser push</span>
+                            <p className="text-mathua-muted text-[11px] mt-0.5">
+                              {pushSupported === false
+                                ? 'This browser cannot receive push messages.'
+                                : 'The same reminders on this device, even when Mathua is closed.'}
+                            </p>
                           </div>
-                          <label className="flex items-center justify-between gap-4 min-w-0">
-                            <span className="font-mono text-xs text-mathua-secondary">Study time</span>
-                            <input
-                              type="time"
-                              value={minuteToClock(notificationPrefs.study_time_min)}
-                              disabled={notificationPrefsBusy}
-                              onChange={e => patchNotificationPrefs({ study_time_min: clockToMinute(e.target.value) })}
-                              className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-                            />
-                          </label>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="border-t border-mathua-border pt-3 space-y-3">
-                      <div className="flex items-center justify-between gap-4 min-w-0">
-                        <div className="min-w-0">
-                          <span className="font-mono text-xs text-mathua-primary">Email</span>
-                          <p className="text-mathua-muted text-[11px] mt-0.5">Requires a verified email. Review reminders arrive at the time below.</p>
-                        </div>
-                        <Switch
-                          checked={notificationPrefs.email_enabled}
-                          disabled={notificationPrefsBusy}
-                          onCheckedChange={checked => patchNotificationPrefs({ email_enabled: checked })}
-                          aria-label="Toggle email notifications"
-                        />
-                      </div>
-                      <label className="flex items-center justify-between gap-4 min-w-0">
-                        <span className="font-mono text-xs text-mathua-secondary">Review reminder time</span>
-                        <input
-                          type="time"
-                          value={minuteToClock(notificationPrefs.preferred_time_min)}
-                          disabled={notificationPrefsBusy}
-                          onChange={e => patchNotificationPrefs({ preferred_time_min: clockToMinute(e.target.value) })}
-                          className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-                        />
-                      </label>
-                      <label className="flex items-center justify-between gap-4 min-w-0">
-                        <span className="font-mono text-xs text-mathua-secondary">Email and push digest</span>
-                        <select
-                          value={notificationPrefs.digest || 'immediate'}
-                          disabled={notificationPrefsBusy}
-                          onChange={e => patchNotificationPrefs({ digest: e.target.value })}
-                          className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-                        >
-                          <option value="immediate">Send each one</option>
-                          <option value="daily">One daily digest</option>
-                          <option value="weekly">One weekly digest</option>
-                        </select>
-                      </label>
-                      <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
-                        <span className="font-mono text-xs text-mathua-secondary">Quiet hours</span>
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="time"
-                            aria-label="Quiet hours start"
-                            value={minuteToClock(notificationPrefs.quiet_start_min)}
-                            disabled={notificationPrefsBusy}
-                            onChange={e => patchNotificationPrefs({ quiet_start_min: clockToMinute(e.target.value) })}
-                            className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-                          />
-                          <span className="font-mono text-[11px] text-mathua-muted">to</span>
-                          <input
-                            type="time"
-                            aria-label="Quiet hours end"
-                            value={minuteToClock(notificationPrefs.quiet_end_min)}
-                            disabled={notificationPrefsBusy}
-                            onChange={e => patchNotificationPrefs({ quiet_end_min: clockToMinute(e.target.value) })}
-                            className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                          <Switch
+                            checked={notificationPrefs.push_enabled}
+                            disabled={notificationPrefsBusy || pushSupported === false}
+                            onCheckedChange={checked => void toggleBrowserPush(checked)}
+                            aria-label="Toggle browser push"
                           />
                         </div>
-                      </div>
-                      <label className="block min-w-0">
-                        <span className="font-mono text-xs text-mathua-secondary">Timezone</span>
-                        <input
-                          type="text"
-                          value={notificationTimezoneDraft}
-                          disabled={notificationPrefsBusy}
-                          onChange={e => setNotificationTimezoneDraft(e.target.value)}
-                          onBlur={() => {
-                            if (notificationTimezoneDraft.trim() && notificationTimezoneDraft !== notificationPrefs.timezone) {
-                              patchNotificationPrefs({ timezone: notificationTimezoneDraft.trim() })
-                            }
-                          }}
-                          placeholder="America/New_York"
-                          className="mt-1 w-full bg-mathua-code border border-mathua-border h-9 px-3 font-mono text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue disabled:opacity-50"
-                        />
-                      </label>
-                      <label className="flex items-center justify-between gap-4 min-w-0">
-                        <span className="font-mono text-xs text-mathua-secondary">Pause notifications until</span>
-                        <input
-                          type="date"
-                          value={notificationPrefs.paused_until ? notificationPrefs.paused_until.slice(0, 10) : ''}
-                          disabled={notificationPrefsBusy}
-                          onChange={e => patchNotificationPrefs({
-                            paused_until: e.target.value ? `${e.target.value}T23:59:00Z` : null,
-                          })}
-                          className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-                        />
-                      </label>
-                      {notificationPrefs.paused_until && (
-                        <button
-                          type="button"
-                          disabled={notificationPrefsBusy}
-                          onClick={() => patchNotificationPrefs({ paused_until: null })}
-                          className="font-mono text-[11px] text-mathua-muted underline underline-offset-2 hover:text-mathua-blue disabled:opacity-50"
-                        >
-                          Resume notifications now
-                        </button>
-                      )}
-                    </div>
-
-                    <div className="border-t border-mathua-border pt-3">
-                      <div className="flex items-center justify-between gap-4 min-w-0">
-                        <div className="min-w-0">
-                          <span className="font-mono text-xs text-mathua-primary">Browser push</span>
-                          <p className="text-mathua-muted text-[11px] mt-0.5">
-                            {pushSupported === false
-                              ? 'This browser cannot receive push messages.'
-                              : 'The same reminders on this device, even when Mathua is closed.'}
+                        {notificationPrefs.push_enabled && pushDevices.length === 0 && (
+                          <p className="mt-3 font-mono text-[10px] text-mathua-muted">
+                            No device is registered for push on this account.
                           </p>
-                        </div>
-                        <Switch
-                          checked={notificationPrefs.push_enabled}
-                          disabled={notificationPrefsBusy || pushSupported === false}
-                          onCheckedChange={checked => void toggleBrowserPush(checked)}
-                          aria-label="Toggle browser push"
-                        />
+                        )}
+                        {pushDevices.length > 0 && (
+                          <ul className="mt-3 space-y-2">
+                            {pushDevices.map(device => (
+                              <li key={device.id} className="flex items-center justify-between gap-3 border border-mathua-border bg-mathua-code px-3 py-2">
+                                <div className="min-w-0">
+                                  <p className="font-mono text-[11px] text-mathua-primary truncate">
+                                    {device.user_agent || 'Unknown browser'}
+                                  </p>
+                                  <p className="font-mono text-[10px] text-mathua-muted">
+                                    Added {device.created_at.slice(0, 10)}
+                                    {device.last_success_at ? ` · Last used ${device.last_success_at.slice(0, 10)}` : ''}
+                                    {device.failures > 0 ? ` · ${device.failures} failed sends` : ''}
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  disabled={revokingDevice === device.id}
+                                  onClick={() => {
+                                    setNotificationPrefsMsg('')
+                                    setRevokingDevice(device.id)
+                                    revokePushDevice(device.id)
+                                      .then(() => {
+                                        setPushDevices(current => current.filter(row => row.id !== device.id))
+                                        setNotificationPrefsMsg('Device revoked.')
+                                      })
+                                      .catch(e => setNotificationPrefsMsg(e instanceof Error ? e.message : 'Could not revoke the device.'))
+                                      .finally(() => setRevokingDevice(''))
+                                  }}
+                                  className="shrink-0 border border-mathua-border px-2 h-8 font-mono text-[10px] uppercase tracking-wider text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+                                >
+                                  Revoke
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
-                      {notificationPrefs.push_enabled && pushDevices.length === 0 && (
-                        <p className="mt-3 font-mono text-[10px] text-mathua-muted">
-                          No device is registered for push on this account.
-                        </p>
-                      )}
-                      {pushDevices.length > 0 && (
-                        <ul className="mt-3 space-y-2">
-                          {pushDevices.map(device => (
-                            <li key={device.id} className="flex items-center justify-between gap-3 border border-mathua-border bg-mathua-code px-3 py-2">
-                              <div className="min-w-0">
-                                <p className="font-mono text-[11px] text-mathua-primary truncate">
-                                  {device.user_agent || 'Unknown browser'}
-                                </p>
-                                <p className="font-mono text-[10px] text-mathua-muted">
-                                  Added {device.created_at.slice(0, 10)}
-                                  {device.last_success_at ? ` · Last used ${device.last_success_at.slice(0, 10)}` : ''}
-                                  {device.failures > 0 ? ` · ${device.failures} failed sends` : ''}
-                                </p>
-                              </div>
-                              <button
-                                type="button"
-                                disabled={revokingDevice === device.id}
-                                onClick={() => {
-                                  setNotificationPrefsMsg('')
-                                  setRevokingDevice(device.id)
-                                  revokePushDevice(device.id)
-                                    .then(() => {
-                                      setPushDevices(current => current.filter(row => row.id !== device.id))
-                                      setNotificationPrefsMsg('Device revoked.')
-                                    })
-                                    .catch(e => setNotificationPrefsMsg(e instanceof Error ? e.message : 'Could not revoke the device.'))
-                                    .finally(() => setRevokingDevice(''))
-                                }}
-                                className="shrink-0 border border-mathua-border px-2 h-8 font-mono text-[10px] uppercase tracking-wider text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
-                              >
-                                Revoke
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
                     </div>
-                  </div>
-                )}
-                {notificationPrefsMsg && (
-                  <p className="mt-3 font-mono text-[11px] text-mathua-secondary">{notificationPrefsMsg}</p>
-                )}
-              </div>
-
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span id="leaderboard-privacy-label" className="font-mono text-sm text-mathua-primary">Leaderboard privacy</span>
-                <p id="leaderboard-privacy-help" className="text-mathua-muted text-xs mt-1">
-                  Anonymous gives you a random name on the public board. Turning leaderboards off also removes the leaderboard from navigation. You can turn them back on here at any time.
-                </p>
-                <div
-                  role="group"
-                  aria-labelledby="leaderboard-privacy-label"
-                  aria-describedby="leaderboard-privacy-help"
-                  className="flex flex-wrap gap-2 mt-3"
-                >
-                  {LEADERBOARD_PRIVACY_CHOICES.map(choice => {
-                    const selected = leaderboardPrivacy === choice.value
-                    const isOffToggle = choice.value === 'hidden'
-                    const label = isOffToggle && selected ? 'Turn on leaderboards' : choice.label
-                    const nextValue = isOffToggle && selected ? 'named' : choice.value
-                    return (
-                      <button
-                        key={choice.value}
-                        type="button"
-                        aria-pressed={isOffToggle ? undefined : selected}
-                        onClick={() => handleLeaderboardPrivacy(nextValue)}
-                        className={`border rounded-none px-4 h-9 text-xs font-mono transition-colors ${
-                          selected
-                            ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint'
-                            : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    )
-                  })}
+                  )}
+                  {notificationPrefsMsg && (
+                    <p className="mt-3 font-mono text-[11px] text-mathua-secondary">{notificationPrefsMsg}</p>
+                  )}
                 </div>
-              </div>
+              </SettingsSectionCard>
 
-              {friendsEnabled && (
-                <div className="border-t border-mathua-border pt-6 min-w-0">
-                  <span id="friends-visibility-label" className="font-mono text-sm text-mathua-primary">Friends</span>
-                  <p id="friends-visibility-help" className="text-mathua-muted text-xs mt-1">
-                    Friends see your name and a shared view of mastered concepts. Turning friends off hides you from their lists and stops new requests. Nothing about answers, attempts or weaknesses is shared either way.
+              <SettingsSectionCard
+                id="privacy"
+                title="Privacy and sharing"
+                description="Control public leaderboard visibility, friends and read-only progress links."
+              >
+                <div className="min-w-0">
+                  <span id="leaderboard-privacy-label" className="font-mono text-sm text-mathua-primary">Leaderboard privacy</span>
+                  <p id="leaderboard-privacy-help" className="text-mathua-muted text-xs mt-1">
+                    Anonymous gives you a random name on the public board. Turning leaderboards off also removes the leaderboard from navigation. You can turn them back on here at any time.
                   </p>
                   <div
                     role="group"
-                    aria-labelledby="friends-visibility-label"
-                    aria-describedby="friends-visibility-help"
+                    aria-labelledby="leaderboard-privacy-label"
+                    aria-describedby="leaderboard-privacy-help"
                     className="flex flex-wrap gap-2 mt-3"
                   >
-                    {FRIENDS_VISIBILITY_CHOICES.map(choice => {
-                      const selected = friendsVisibility === choice.value
+                    {LEADERBOARD_PRIVACY_CHOICES.map(choice => {
+                      const selected = leaderboardPrivacy === choice.value
+                      const isOffToggle = choice.value === 'hidden'
+                      const label = isOffToggle && selected ? 'Turn on leaderboards' : choice.label
+                      const nextValue = isOffToggle && selected ? 'named' : choice.value
                       return (
                         <button
                           key={choice.value}
                           type="button"
-                          aria-pressed={selected}
-                          onClick={() => handleFriendsVisibility(choice.value)}
+                          aria-pressed={isOffToggle ? undefined : selected}
+                          onClick={() => handleLeaderboardPrivacy(nextValue)}
                           className={`border rounded-none px-4 h-9 text-xs font-mono transition-colors ${
                             selected
                               ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint'
                               : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
                           }`}
                         >
-                          {choice.label}
+                          {label}
                         </button>
                       )
                     })}
                   </div>
                 </div>
-              )}
 
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Profile</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  Your display name and profile picture. Username stays the same.
-                </p>
-                <label htmlFor="display-name" className="font-mono text-[11px] uppercase text-mathua-muted mt-4 block">Display name</label>
-                <form onSubmit={e => { e.preventDefault(); handleSaveName() }} className="flex flex-col sm:flex-row gap-2 mt-2">
-                  <Input
-                    id="display-name"
-                    type="text"
-                    value={displayName}
-                    maxLength={50}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="Your name"
-                    enterKeyHint="done"
-                    className="flex-1 h-14"
-                  />
-                  <button
-                    type="submit"
-                    disabled={nameBusy}
-                    className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-10 text-xs font-mono disabled:opacity-50 shrink-0 inline-flex items-center gap-2"
-                  >
-                    {nameBusy ? (<><Loading inline size={11} /> Saving…</>) : 'Save profile'}
-                  </button>
-                </form>
-                {nameMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{nameMsg}</p>}
-
-                <label htmlFor="recovery-email" className="font-mono text-[11px] uppercase text-mathua-muted mt-4 block">Recovery email (optional)</label>
-                <p className="text-mathua-muted text-xs mt-1">Used only for password reset. Empty clears it.</p>
-                <div className="flex flex-col sm:flex-row gap-2 mt-2">
-                  <Input
-                    id="recovery-email"
-                    type="email"
-                    value={recoveryEmail}
-                    onChange={(e) => setRecoveryEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    autoComplete="email"
-                    className="flex-1 h-14"
-                  />
-                </div>
-                {userEmail !== '' && !userEmailVerified && (
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[11px] text-mathua-muted">Email unverified: logins won’t merge until you verify.</span>
-                    <button
-                      type="button"
-                      onClick={handleVerifyEmail}
-                      disabled={verifyBusy}
-                      className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-3 h-8 text-[11px] font-mono disabled:opacity-50"
-                    >
-                      {verifyBusy ? 'Sending…' : 'Verify email'}
-                    </button>
-                  </div>
-                )}
-                {verifyMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{verifyMsg}</p>}
-
-                <div className="flex items-center gap-4 mt-6">
-                  <Avatar
-                    seed={gridSeed}
-                    name={displayName || 'You'}
-                    size={56}
-                    url={pendingDice ? dicebearUrl(pendingDice.style, pendingDice.seed) : currentPhotoUrl ?? (currentDice ? dicebearUrl(currentDice.style as DicebearPick['style'], currentDice.seed) : undefined)}
-                  />
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase text-mathua-muted">Current picture</p>
-                    <p className="text-mathua-muted text-xs mt-1 break-words">
-                      {pendingDice
-                        ? 'New preview, not saved yet.'
-                        : settings.avatar_custom ? 'Your uploaded photo.' : currentDice ? 'Your DiceBear character.' : 'Automatic, pick a character or upload a photo.'}
+                {friendsEnabled && (
+                  <div className="border-t border-mathua-border pt-6 min-w-0">
+                    <span id="friends-visibility-label" className="font-mono text-sm text-mathua-primary">Friends</span>
+                    <p id="friends-visibility-help" className="text-mathua-muted text-xs mt-1">
+                      Friends see your name and a shared view of mastered concepts. Turning friends off hides you from their lists and stops new requests. Nothing about answers, attempts or weaknesses is shared either way.
                     </p>
-                  </div>
-                </div>
-
-                <p className="font-mono text-[11px] uppercase text-mathua-muted mt-6 mb-2">Pick a character</p>
-                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                  {DICEBEAR_STYLES.map((style) => {
-                    const shown = pendingDice ?? currentDice
-                    const selected = !settings.avatar_custom && shown?.style === style
-                    return (
-                      <button
-                        type="button"
-                        key={style}
-                        onClick={() => handlePickStyle(style)}
-                        title={style}
-                        aria-label={`Pick ${style} character`}
-                        className={`p-1 border rounded-none transition-colors bg-mathua-code ${selected ? 'border-mathua-blue' : 'border-transparent hover:border-mathua-border'}`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={dicebearUrl(style, gridSeed)} alt={`${style} avatar character`} width={64} height={64} loading="lazy" className="w-full h-auto" />
-                      </button>
-                    )
-                  })}
-                </div>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  <button
-                    type="button"
-                    onClick={handleSurprise}
-                    className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono inline-flex items-center gap-2"
-                  >
-                    <Dices className="size-4" aria-hidden />
-                    Surprise me
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSaveImage}
-                    disabled={!pendingDiffers || imageBusy}
-                    className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50 inline-flex items-center gap-2"
-                  >
-                    {imageBusy ? (<><Loading inline size={11} /> Saving…</>) : 'Save image'}
-                  </button>
-                  <label className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono inline-flex items-center gap-2 cursor-pointer focus-within:border-mathua-blue focus-within:text-mathua-blue">
-                    {photoBusy ? (<><Loading inline size={11} /> Uploading…</>) : 'Upload photo'}
-                    <input
-                      type="file"
-                      accept="image/png,image/jpeg,image/gif,image/webp"
-                      aria-label="Upload profile photo"
-                      aria-describedby="photo-limits"
-                      className="hidden"
-                      disabled={photoBusy}
-                      onChange={(e) => { handleUpload(e.target.files?.[0]); e.target.value = '' }}
-                    />
-                  </label>
-                  {settings.avatar_custom && (
-                    <button
-                      type="button"
-                      onClick={handleRemovePhoto}
-                      disabled={photoBusy}
-                      className="border border-mathua-border text-mathua-secondary hover:border-mathua-red hover:text-mathua-red rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50"
+                    <div
+                      role="group"
+                      aria-labelledby="friends-visibility-label"
+                      aria-describedby="friends-visibility-help"
+                      className="flex flex-wrap gap-2 mt-3"
                     >
-                      Remove photo
-                    </button>
-                  )}
-                </div>
-                {photoMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{photoMsg}</p>}
-                {imageMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{imageMsg}</p>}
-                <p id="photo-limits" className="text-mathua-muted text-[11px] mt-3">
-                  Characters by <a href="https://www.dicebear.com" target="_blank" rel="noreferrer" className="text-mathua-blue hover:text-mathua-blue-hover">DiceBear</a>. Photos up to 512KB.
-                </p>
-              </div>
-
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Change password</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  Needs your current password. Forgot it? Sign out and use “Forgot password?” on the login page.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
-                  <input
-                    type="password"
-                    value={cpCurrent}
-                    onChange={(e) => setCpCurrent(e.target.value)}
-                    placeholder="Current password"
-                    autoComplete="current-password"
-                    aria-label="Current password"
-                    className="min-w-0 bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
-                  />
-                  <input
-                    type="password"
-                    value={cpNew}
-                    onChange={(e) => setCpNew(e.target.value)}
-                    placeholder="New password"
-                    autoComplete="new-password"
-                    aria-label="New password"
-                    className="min-w-0 bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={handleChangePassword}
-                  disabled={cpBusy}
-                  className="mt-3 border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-10 text-xs font-mono disabled:opacity-50 inline-flex items-center gap-2"
-                >
-                  {cpBusy ? (<><Loading inline size={11} /> Saving…</>) : 'Change password'}
-                </button>
-                {cpMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{cpMsg}</p>}
-              </div>
-
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Connected accounts</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  Sign in with any of these: verified emails merge into this account, never a new one.
-                </p>
-                <div className="mt-3 space-y-2">
-                  {identities.map(id => (
-                    <div key={id.provider} className="flex items-center justify-between gap-3 border border-mathua-border px-3 h-10 min-w-0">
-                      <span className="font-mono text-xs text-mathua-primary truncate">
-                        {OAUTH_LABELS[id.provider as OAuthProvider] ?? id.provider}
-                        {id.email && <span className="text-mathua-muted"> · {id.email}</span>}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleDisconnect(id.provider)}
-                        disabled={idBusy}
-                        className="shrink-0 font-mono text-[11px] text-mathua-muted hover:text-mathua-red disabled:opacity-50"
-                      >
-                        Disconnect
-                      </button>
-                    </div>
-                  ))}
-                  {providers.flatMap(p => connectedSet.has(p) ? [] : [
-                    <button
-                      type="button"
-                      key={p}
-                      onClick={() => handleConnect(p)}
-                      disabled={idBusy}
-                      className="w-full border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-10 text-xs font-mono disabled:opacity-50"
-                    >
-                      Connect {OAUTH_LABELS[p]}
-                    </button>
-                  ])}
-                  {providers.length === 0 && (
-                    <p className="font-mono text-[11px] text-mathua-muted">No external login services configured on this server.</p>
-                  )}
-                </div>
-                {idMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{idMsg}</p>}
-              </div>
-
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Connected apps and files</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  Connect Google Drive so Mathua can read only the files you choose. Importing stays a separate step.
-                </p>
-                <Link
-                  href="/settings/integrations"
-                  className="mt-3 inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
-                >
-                  Manage connected apps
-                </Link>
-              </div>
-
-              <McpTokensSection />
-
-              <div className="border-t border-mathua-border pt-6 min-w-0">
-                <span className="font-mono text-sm text-mathua-primary">Share with parent / teacher</span>
-                <p className="text-mathua-muted text-xs mt-1">
-                  Generate a read-only link to this student&apos;s progress, activity and weak spots.
-                </p>
-                {shareUrl ? (
-                  <div className="mt-3 min-w-0">
-                    <input
-                      readOnly
-                      value={shareUrl}
-                      aria-label="Share link"
-                      onFocus={e => e.currentTarget.select()}
-                      className="w-full bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue min-w-0"
-                    />
-                    <div className="flex gap-2 mt-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2000) }
-                          if (navigator.clipboard?.writeText) {
-                            navigator.clipboard.writeText(shareUrl).then(done).catch(() => done())
-                          } else { done() }
-                        }}
-                        className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono"
-                      >
-                        {copied ? 'Copied!' : 'Copy link'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleShare(false)}
-                        disabled={shareBusy}
-                        className="border border-mathua-red text-mathua-red hover:bg-mathua-red hover:text-white rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50"
-                      >
-                        Disable share
-                      </button>
+                      {FRIENDS_VISIBILITY_CHOICES.map(choice => {
+                        const selected = friendsVisibility === choice.value
+                        return (
+                          <button
+                            key={choice.value}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => handleFriendsVisibility(choice.value)}
+                            className={`border rounded-none px-4 h-9 text-xs font-mono transition-colors ${
+                              selected
+                                ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint'
+                                : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
+                            }`}
+                          >
+                            {choice.label}
+                          </button>
+                        )
+                      })}
                     </div>
                   </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleShare(true)}
-                    disabled={shareBusy}
-                    className="mt-3 border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50"
-                  >
-                    {shareBusy ? 'Generating…' : 'Enable share link'}
-                  </button>
                 )}
-              </div>
+
+                <div className="border-t border-mathua-border pt-6 min-w-0">
+                  <span className="font-mono text-sm text-mathua-primary">Share with parent / teacher</span>
+                  <p className="text-mathua-muted text-xs mt-1">
+                    Generate a read-only link to this student&apos;s progress, activity and weak spots.
+                  </p>
+                  {shareUrl ? (
+                    <div className="mt-3 min-w-0">
+                      <input
+                        readOnly
+                        value={shareUrl}
+                        aria-label="Share link"
+                        onFocus={e => e.currentTarget.select()}
+                        className="w-full bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue min-w-0"
+                      />
+                      <div className="flex gap-2 mt-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2000) }
+                            if (navigator.clipboard?.writeText) {
+                              navigator.clipboard.writeText(shareUrl).then(done).catch(() => done())
+                            } else { done() }
+                          }}
+                          className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono"
+                        >
+                          {copied ? 'Copied!' : 'Copy link'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleShare(false)}
+                          disabled={shareBusy}
+                          className="border border-mathua-red text-mathua-red hover:bg-mathua-red hover:text-white rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50"
+                        >
+                          Disable share
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleShare(true)}
+                      disabled={shareBusy}
+                      className="mt-3 border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-9 text-xs font-mono disabled:opacity-50"
+                    >
+                      {shareBusy ? 'Generating…' : 'Enable share link'}
+                    </button>
+                  )}
+                </div>
+              </SettingsSectionCard>
+
+              <SettingsSectionCard
+                id="connections"
+                title="Connections and AI"
+                description="Cloud drives, classes, encrypted BYOK AI keys and MCP access tokens."
+              >
+                <div className="min-w-0">
+                  <span className="font-mono text-sm text-mathua-primary">Connected apps, files and AI keys</span>
+                  <p className="text-mathua-muted text-xs mt-1">
+                    Connect Google Drive, OneDrive, Google Classroom or Canvas LMS, or store your own encrypted API key (Gemini, OpenAI, Anthropic, OpenRouter, DeepSeek, Groq, Mistral or xAI).
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <Link
+                      href="/settings/integrations"
+                      className="inline-flex min-h-[40px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
+                    >
+                      Manage connected apps
+                    </Link>
+                    <Link
+                      href="/docs/connections"
+                      className="font-mono text-xs text-mathua-muted hover:text-mathua-blue hover:underline"
+                    >
+                      Read connections guide
+                    </Link>
+                  </div>
+                </div>
+
+                <McpTokensSection />
+              </SettingsSectionCard>
+
+              <SettingsSectionCard
+                id="account"
+                title="Account and security"
+                description="Password and linked sign-in providers."
+              >
+                <div className="min-w-0">
+                  <span className="font-mono text-sm text-mathua-primary">Change password</span>
+                  <p className="text-mathua-muted text-xs mt-1">
+                    Needs your current password. Forgot it? Sign out and use “Forgot password?” on the login page.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+                    <input
+                      type="password"
+                      value={cpCurrent}
+                      onChange={(e) => setCpCurrent(e.target.value)}
+                      placeholder="Current password"
+                      autoComplete="current-password"
+                      aria-label="Current password"
+                      className="min-w-0 bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
+                    />
+                    <input
+                      type="password"
+                      value={cpNew}
+                      onChange={(e) => setCpNew(e.target.value)}
+                      placeholder="New password"
+                      autoComplete="new-password"
+                      aria-label="New password"
+                      className="min-w-0 bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleChangePassword}
+                    disabled={cpBusy}
+                    className="mt-3 border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint rounded-none px-4 h-10 text-xs font-mono disabled:opacity-50 inline-flex items-center gap-2"
+                  >
+                    {cpBusy ? (<><Loading inline size={11} /> Saving…</>) : 'Change password'}
+                  </button>
+                  {cpMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{cpMsg}</p>}
+                </div>
+
+                <div className="border-t border-mathua-border pt-6 min-w-0">
+                  <span className="font-mono text-sm text-mathua-primary">Connected accounts</span>
+                  <p className="text-mathua-muted text-xs mt-1">
+                    Sign in with any of these: verified emails merge into this account, never a new one.
+                  </p>
+                  <div className="mt-3 space-y-2">
+                    {identities.map(id => (
+                      <div key={id.provider} className="flex items-center justify-between gap-3 border border-mathua-border px-3 h-10 min-w-0">
+                        <span className="font-mono text-xs text-mathua-primary truncate">
+                          {OAUTH_LABELS[id.provider as OAuthProvider] ?? id.provider}
+                          {id.email && <span className="text-mathua-muted"> · {id.email}</span>}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleDisconnect(id.provider)}
+                          disabled={idBusy}
+                          className="shrink-0 font-mono text-[11px] text-mathua-muted hover:text-mathua-red disabled:opacity-50"
+                        >
+                          Disconnect
+                        </button>
+                      </div>
+                    ))}
+                    {providers.flatMap(p => connectedSet.has(p) ? [] : [
+                      <button
+                        type="button"
+                        key={p}
+                        onClick={() => handleConnect(p)}
+                        disabled={idBusy}
+                        className="w-full border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-10 text-xs font-mono disabled:opacity-50"
+                      >
+                        Connect {OAUTH_LABELS[p]}
+                      </button>
+                    ])}
+                    {providers.length === 0 && (
+                      <p className="font-mono text-[11px] text-mathua-muted">No external login services configured on this server.</p>
+                    )}
+                  </div>
+                  {idMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{idMsg}</p>}
+                </div>
+              </SettingsSectionCard>
+
+              <SettingsSectionCard
+                id="subscription"
+                title="Plan and billing"
+                description="Current plan, receipts, payment method and subscription status."
+              >
+                <div className="min-w-0">
+                  <p className="text-mathua-muted text-xs">
+                    The server decides your plan from Mathua&apos;s own records. A cancellation takes effect at the end of the paid period.
+                  </p>
+                  {billing === null ? (
+                    <p className="mt-3 font-mono text-[11px] text-mathua-muted">Reading your plan.</p>
+                  ) : (
+                    <>
+                      <dl className="mt-3 grid gap-2 font-mono text-[11px] sm:grid-cols-2">
+                        <div>
+                          <dt className="uppercase tracking-wide text-mathua-muted">Plan</dt>
+                          <dd className="mt-1 text-mathua-primary">
+                            {billing.plan === 'premium' ? 'Mathua Plus' : 'Free'}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="uppercase tracking-wide text-mathua-muted">Status</dt>
+                          <dd className="mt-1 text-mathua-primary">{billingStatusLabel(billing)}</dd>
+                        </div>
+                        {billing.valid_until ? (
+                          <div>
+                            <dt className="uppercase tracking-wide text-mathua-muted">Access until</dt>
+                            <dd className="mt-1 text-mathua-primary">{billingDate(billing.valid_until)}</dd>
+                          </div>
+                        ) : null}
+                        {billing.current_period_end ? (
+                          <div>
+                            <dt className="uppercase tracking-wide text-mathua-muted">Paid through</dt>
+                            <dd className="mt-1 text-mathua-primary">{billingDate(billing.current_period_end)}</dd>
+                          </div>
+                        ) : null}
+                        {billing.cancel_at ? (
+                          <div>
+                            <dt className="uppercase tracking-wide text-mathua-muted">Cancels</dt>
+                            <dd className="mt-1 text-mathua-primary">{billingDate(billing.cancel_at)}</dd>
+                          </div>
+                        ) : null}
+                      </dl>
+                      <p className="mt-3 font-mono text-[11px] leading-5 text-mathua-secondary">{billing.message}</p>
+                      {billing.plan === 'premium' && billing.provider === 'paddle' && !billing.cancel_at ? (
+                        <div className="mt-4">
+                          {confirmingCancel ? (
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-mono text-[11px] text-mathua-secondary">
+                                {billing.current_period_end || billing.valid_until
+                                  ? `Access continues until ${billingDate(billing.current_period_end || billing.valid_until)}. Cancel anyway?`
+                                  : 'Access continues until the end of the paid period. Cancel anyway?'}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={confirmCancelSubscription}
+                                disabled={canceling}
+                                className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
+                              >
+                                {canceling ? 'Cancelling' : 'Yes, cancel'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmingCancel(false)}
+                                disabled={canceling}
+                                className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
+                              >
+                                Keep it
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCancelMessage('')
+                                setConfirmingCancel(true)
+                              }}
+                              className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono"
+                            >
+                              Cancel subscription
+                            </button>
+                          )}
+                        </div>
+                      ) : null}
+                      {cancelMessage ? (
+                        <p role="status" className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">{cancelMessage}</p>
+                      ) : null}
+                      {billing?.provider === 'paddle' && billing?.provider_customer_id ? (
+                        <div className="mt-4">
+                          <button
+                            type="button"
+                            onClick={openBillingPortal}
+                            disabled={portalBusy}
+                            className="border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue rounded-none px-4 h-9 text-xs font-mono disabled:opacity-40"
+                          >
+                            {portalBusy ? 'Opening Paddle' : 'Manage payment method and invoices'}
+                          </button>
+                          <p className="mt-2 font-mono text-[11px] leading-5 text-mathua-muted">
+                            Opens Paddle, which holds the card and issues the receipts.
+                          </p>
+                          {portalMessage ? (
+                            <p role="status" className="mt-2 font-mono text-[11px] leading-5 text-mathua-secondary">{portalMessage}</p>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </>
+                  )}
+                  <Link href="/upgrade" className="mt-3 inline-flex min-h-[44px] items-center font-mono text-xs text-mathua-blue hover:text-mathua-blue-hover">
+                    {billing?.plan === 'premium' ? 'See what Plus includes' : 'Compare Free and Plus'}
+                  </Link>
+                </div>
+              </SettingsSectionCard>
+
+              <SettingsSectionCard
+                id="danger"
+                title="Danger zone"
+                description="Irreversible actions on your learning record and account."
+                danger
+                bare
+              >
+                <DangerZone />
+                <DeleteAccount />
+              </SettingsSectionCard>
             </div>
-
-            {saved && (
-              <p className="text-mathua-green text-xs text-center mt-4 font-mono">
-                Settings saved.
-              </p>
-            )}
-            {saveError && (
-              <p className="text-mathua-red text-xs text-center mt-4 font-mono">
-                {saveError}
-              </p>
-            )}
-          </div>
-
-          <div className="mt-8">
-            <DangerZone />
-          </div>
-
-          <div className="mt-4">
-            <DeleteAccount />
           </div>
         </section>
       </div>
