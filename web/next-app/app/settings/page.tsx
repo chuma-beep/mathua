@@ -1,13 +1,9 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import AppShell from '../../components/app-shell'
-import Footer from '../../components/Footer'
 import Loading from '../../components/Loading'
-import SettingsSearch from '../../components/settings/SettingsSearch'
-import SettingsTabs from '../../components/settings/SettingsTabs'
+import SettingsShell from '../../components/settings/SettingsShell'
 import LearningSettings from '../../components/settings/LearningSettings'
 import ProfileSettings from '../../components/settings/ProfileSettings'
 import NotificationsSettings from '../../components/settings/NotificationsSettings'
@@ -49,12 +45,11 @@ function scrollToTarget(id: string) {
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const top = el.getBoundingClientRect().top + window.scrollY - 96
+  const top = el.getBoundingClientRect().top + window.scrollY - 120
   window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' })
 }
 
 export default function SettingsPage() {
-  const { push } = useRouter()
   const [activeTab, setActiveTab] = useState<SettingsTabKey>('learning')
   const [highlightedId, setHighlightedId] = useState('')
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -159,6 +154,7 @@ export default function SettingsPage() {
     if (typeof window !== 'undefined') {
       const nextUrl = tab === 'learning' ? '/settings' : `/settings?tab=${tab}`
       window.history.replaceState(null, '', nextUrl)
+      window.scrollTo({ top: 0 })
     }
   }
 
@@ -245,143 +241,116 @@ export default function SettingsPage() {
 
   if (restricted) {
     return (
-      <AppShell>
-        <div className="max-w-container mx-auto px-4 sm:px-6 py-20 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-20 text-center overflow-x-clip min-w-0">
-          <p className="font-mono text-xs text-mathua-secondary mb-4">
-            Settings needs an account: your preferences are stored per account.
-          </p>
+      <div className="min-h-screen bg-mathua-bg text-mathua-primary flex flex-col items-center justify-center px-4 text-center">
+        <p className="font-mono text-xs text-mathua-secondary mb-4">
+          Settings needs an account: your preferences are stored per account.
+        </p>
+        <div className="flex items-center gap-3">
           <Link
             href="/login"
             className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint px-6 py-2 font-mono text-xs min-h-[36px] inline-flex items-center justify-center"
           >
             Sign in
           </Link>
+          <Link
+            href="/"
+            className="font-mono text-xs text-mathua-muted hover:text-mathua-primary"
+          >
+            ← Back to Mathua
+          </Link>
         </div>
-        <Footer />
-      </AppShell>
+      </div>
     )
   }
 
   if (loading) {
     return (
-      <AppShell>
-        <div className="max-w-container mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-0 text-center overflow-x-clip min-w-0">
-          <Loading label="LOADING SETTINGS" />
-        </div>
-        <Footer />
-      </AppShell>
+      <div className="min-h-screen bg-mathua-bg text-mathua-primary flex flex-col items-center justify-center px-4 text-center">
+        <Loading label="LOADING SETTINGS" />
+      </div>
     )
   }
 
   const activeMeta = SETTINGS_TABS.find((t) => t.key === activeTab) ?? SETTINGS_TABS[0]
+  const userInfo = typeof window !== 'undefined' ? getUserInfo() : null
 
   return (
-    <AppShell>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-clip min-w-0">
-        <section className="pt-8 min-w-0">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                if (window.history.length > 1) window.history.back()
-                else push('/profile')
-              }}
-              className="text-mathua-secondary text-sm hover:text-mathua-primary"
-            >
-              ← Back
-            </button>
-            <div role="status" aria-live="polite" className="min-h-[18px]">
-              {saved ? (
-                <p className="text-mathua-green text-xs font-mono">Settings saved.</p>
-              ) : saveError ? (
-                <p className="text-mathua-red text-xs font-mono">{saveError}</p>
-              ) : null}
-            </div>
-          </div>
+    <SettingsShell
+      activeTab={activeTab}
+      onSelectTab={selectTab}
+      onSearchSelect={handleSearchSelect}
+      title={activeMeta.label}
+      description={activeMeta.description}
+      statusText={saved ? 'Settings saved.' : undefined}
+      statusError={saveError || undefined}
+      userName={userInfo?.name}
+      userHandle={userInfo?.username}
+    >
+      <div
+        role="tabpanel"
+        id={`settings-panel-${activeTab}`}
+        aria-labelledby={`settings-tab-${activeTab}`}
+        className="min-w-0"
+      >
+        {activeTab === 'learning' && (
+          <LearningSettings
+            settings={settings}
+            dailyGoal={dailyGoal}
+            onDailyGoalSaved={setDailyGoal}
+            onToggleTimer={(checked) => void handleToggleTimer(checked)}
+            onPause={(days) => void handlePause(days)}
+            highlightedId={highlightedId}
+          />
+        )}
 
-          <header className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mathua-blue">Settings</p>
-              <h1 className="mt-0.5 text-2xl sm:text-3xl font-normal tracking-tight text-mathua-primary">
-                Preferences
-              </h1>
-            </div>
-            <SettingsSearch onSelect={handleSearchSelect} />
-          </header>
+        {activeTab === 'profile' && (
+          <ProfileSettings
+            settings={settings}
+            onSettingsChange={setSettings}
+            highlightedId={highlightedId}
+          />
+        )}
 
-          <SettingsTabs activeTab={activeTab} onSelect={selectTab} />
+        {activeTab === 'notifications' && (
+          <NotificationsSettings
+            notificationPrefs={notificationPrefs}
+            initialMsg={notificationInitMsg}
+            pushDevices={pushDevices}
+            onPrefsChange={setNotificationPrefs}
+            onDevicesChange={setPushDevices}
+            highlightedId={highlightedId}
+          />
+        )}
 
-          <div
-            role="tabpanel"
-            id={`settings-panel-${activeTab}`}
-            aria-labelledby={`settings-tab-${activeTab}`}
-            className="min-w-0"
-          >
-            <p className="mb-4 text-xs text-mathua-muted">{activeMeta.description}</p>
+        {activeTab === 'privacy' && (
+          <PrivacySettings
+            settings={settings}
+            friendsEnabled={friendsEnabled}
+            onLeaderboardPrivacy={(value) => void handleLeaderboardPrivacy(value)}
+            onFriendsVisibility={(value) => void handleFriendsVisibility(value)}
+            highlightedId={highlightedId}
+          />
+        )}
 
-            {activeTab === 'learning' && (
-              <LearningSettings
-                settings={settings}
-                dailyGoal={dailyGoal}
-                onDailyGoalSaved={setDailyGoal}
-                onToggleTimer={(checked) => void handleToggleTimer(checked)}
-                onPause={(days) => void handlePause(days)}
-                highlightedId={highlightedId}
-              />
-            )}
+        {activeTab === 'connections' && <ConnectionsSettings highlightedId={highlightedId} />}
 
-            {activeTab === 'profile' && (
-              <ProfileSettings
-                settings={settings}
-                onSettingsChange={setSettings}
-                highlightedId={highlightedId}
-              />
-            )}
+        {activeTab === 'account' && (
+          <AccountSecuritySettings
+            identities={identities}
+            providers={providers}
+            onIdentitiesChange={setIdentities}
+            highlightedId={highlightedId}
+          />
+        )}
 
-            {activeTab === 'notifications' && (
-              <NotificationsSettings
-                notificationPrefs={notificationPrefs}
-                initialMsg={notificationInitMsg}
-                pushDevices={pushDevices}
-                onPrefsChange={setNotificationPrefs}
-                onDevicesChange={setPushDevices}
-                highlightedId={highlightedId}
-              />
-            )}
-
-            {activeTab === 'privacy' && (
-              <PrivacySettings
-                settings={settings}
-                friendsEnabled={friendsEnabled}
-                onLeaderboardPrivacy={(value) => void handleLeaderboardPrivacy(value)}
-                onFriendsVisibility={(value) => void handleFriendsVisibility(value)}
-                highlightedId={highlightedId}
-              />
-            )}
-
-            {activeTab === 'connections' && <ConnectionsSettings highlightedId={highlightedId} />}
-
-            {activeTab === 'account' && (
-              <AccountSecuritySettings
-                identities={identities}
-                providers={providers}
-                onIdentitiesChange={setIdentities}
-                highlightedId={highlightedId}
-              />
-            )}
-
-            {activeTab === 'billing' && (
-              <BillingSettings
-                billing={billing}
-                onBillingChange={setBilling}
-                highlightedId={highlightedId}
-              />
-            )}
-          </div>
-        </section>
+        {activeTab === 'billing' && (
+          <BillingSettings
+            billing={billing}
+            onBillingChange={setBilling}
+            highlightedId={highlightedId}
+          />
+        )}
       </div>
-
-      <Footer />
-    </AppShell>
+    </SettingsShell>
   )
 }

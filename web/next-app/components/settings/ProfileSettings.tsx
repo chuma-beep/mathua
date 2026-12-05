@@ -177,7 +177,8 @@ export default function ProfileSettings({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="grid gap-5 lg:grid-cols-12 items-start">
+      <div className="lg:col-span-5 min-w-0">
       <SettingsCard
         id="setting-display-name"
         title="Display name and recovery email"
@@ -258,7 +259,9 @@ export default function ProfileSettings({
         )}
         {verifyMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{verifyMsg}</p>}
       </SettingsCard>
+      </div>
 
+      <div className="lg:col-span-7 min-w-0">
       <SettingsCard
         id="setting-avatar"
         title="Profile picture"
@@ -391,6 +394,7 @@ export default function ProfileSettings({
           . Photos up to 512KB.
         </p>
       </SettingsCard>
+      </div>
     </div>
   )
 }

@@ -34,7 +34,7 @@ export default function LearningSettings({
   })()
 
   return (
-    <div className="space-y-4">
+    <div className="grid gap-5 lg:grid-cols-2 items-start">
       <SettingsCard id="setting-answer-timer" highlighted={highlightedId === 'setting-answer-timer'}>
         <div className="flex items-center justify-between gap-4 min-w-0">
           <div className="min-w-0 flex-1">
@@ -49,36 +49,6 @@ export default function LearningSettings({
             aria-label="Toggle answer timer"
           />
         </div>
-      </SettingsCard>
-
-      <SettingsCard
-        id="setting-daily-goal"
-        title="Daily XP target"
-        highlighted={highlightedId === 'setting-daily-goal'}
-      >
-        <p className="text-mathua-muted text-xs -mt-3 mb-3">
-          How much you aim to earn each day. See finish-date estimates in{' '}
-          <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">
-            Plan
-          </Link>
-          .
-        </p>
-        <DailyGoalControl current={dailyGoal} onSaved={onDailyGoalSaved} bare />
-      </SettingsCard>
-
-      <SettingsCard
-        id="setting-learning-plan"
-        title="Learning plan"
-        highlighted={highlightedId === 'setting-learning-plan'}
-      >
-        <p className="text-mathua-muted text-xs -mt-3 mb-2">
-          Destination, pace and rest days. Full workload estimates live in{' '}
-          <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">
-            Plan
-          </Link>
-          .
-        </p>
-        <PlanEditor compact />
       </SettingsCard>
 
       <SettingsCard
@@ -112,6 +82,36 @@ export default function LearningSettings({
             </button>
           )}
         </div>
+      </SettingsCard>
+
+      <SettingsCard
+        id="setting-daily-goal"
+        title="Daily XP target"
+        highlighted={highlightedId === 'setting-daily-goal'}
+      >
+        <p className="text-mathua-muted text-xs -mt-3 mb-3">
+          How much you aim to earn each day. See finish-date estimates in{' '}
+          <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">
+            Plan
+          </Link>
+          .
+        </p>
+        <DailyGoalControl current={dailyGoal} onSaved={onDailyGoalSaved} bare />
+      </SettingsCard>
+
+      <SettingsCard
+        id="setting-learning-plan"
+        title="Learning plan"
+        highlighted={highlightedId === 'setting-learning-plan'}
+      >
+        <p className="text-mathua-muted text-xs -mt-3 mb-2">
+          Destination, pace and rest days. Full workload estimates live in{' '}
+          <Link href="/plan" className="text-mathua-blue hover:text-mathua-blue-hover">
+            Plan
+          </Link>
+          .
+        </p>
+        <PlanEditor compact />
       </SettingsCard>
     </div>
   )

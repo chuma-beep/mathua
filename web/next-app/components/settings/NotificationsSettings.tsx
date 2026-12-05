@@ -153,13 +153,15 @@ export default function NotificationsSettings({
   }
 
   return (
-    <div id="notifications" className="space-y-4">
-      <SettingsCard
-        id="setting-notification-channels"
-        title="Notification channels"
-        description="In-app items appear in your notifications centre. Email requires a verified address and is off until you turn it on."
-        highlighted={highlightedId === 'setting-notification-channels'}
-      >
+    <div id="notifications" className="space-y-5">
+      <div className="grid gap-5 lg:grid-cols-12 items-start">
+        <div className="lg:col-span-5 space-y-5 min-w-0">
+          <SettingsCard
+            id="setting-notification-channels"
+            title="Notification channels"
+            description="In-app items appear in your notifications centre. Email requires a verified address and is off until you turn it on."
+            highlighted={highlightedId === 'setting-notification-channels'}
+          >
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-4 min-w-0">
             <div className="min-w-0">
@@ -210,6 +212,115 @@ export default function NotificationsSettings({
         </div>
       </SettingsCard>
 
+      <SettingsCard
+        id="setting-quiet-hours"
+        title="Quiet hours and push devices"
+        description="Pause notifications overnight or temporarily, and manage browsers subscribed to push."
+        highlighted={highlightedId === 'setting-quiet-hours'}
+      >
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
+            <span className="font-mono text-xs text-mathua-secondary">Quiet hours</span>
+            <div className="flex items-center gap-2">
+              <input
+                type="time"
+                aria-label="Quiet hours start"
+                value={minuteToClock(notificationPrefs.quiet_start_min)}
+                disabled={busy}
+                onChange={(e) => patchPrefs({ quiet_start_min: clockToMinute(e.target.value) })}
+                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+              />
+              <span className="font-mono text-[11px] text-mathua-muted">to</span>
+              <input
+                type="time"
+                aria-label="Quiet hours end"
+                value={minuteToClock(notificationPrefs.quiet_end_min)}
+                disabled={busy}
+                onChange={(e) => patchPrefs({ quiet_end_min: clockToMinute(e.target.value) })}
+                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+              />
+            </div>
+          </div>
+
+          <label className="flex items-center justify-between gap-4 min-w-0">
+            <span className="font-mono text-xs text-mathua-secondary">Pause notifications until</span>
+            <input
+              type="date"
+              value={notificationPrefs.paused_until ? notificationPrefs.paused_until.slice(0, 10) : ''}
+              disabled={busy}
+              onChange={(e) =>
+                patchPrefs({
+                  paused_until: e.target.value ? `${e.target.value}T23:59:00Z` : null,
+                })
+              }
+              className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+            />
+          </label>
+
+          {notificationPrefs.paused_until && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => patchPrefs({ paused_until: null })}
+              className="font-mono text-[11px] text-mathua-muted underline underline-offset-2 hover:text-mathua-blue disabled:opacity-50"
+            >
+              Resume notifications now
+            </button>
+          )}
+
+          {notificationPrefs.push_enabled && pushDevices.length === 0 && (
+            <p className="border-t border-mathua-border pt-3 font-mono text-[10px] text-mathua-muted">
+              No device is registered for push on this account.
+            </p>
+          )}
+
+          {pushDevices.length > 0 && (
+            <div className="border-t border-mathua-border pt-4">
+              <p className="font-mono text-[11px] uppercase text-mathua-muted mb-2">Registered push devices</p>
+              <ul className="space-y-2">
+                {pushDevices.map((device) => (
+                  <li
+                    key={device.id}
+                    className="flex items-center justify-between gap-3 border border-mathua-border bg-mathua-code px-3 py-2"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] text-mathua-primary truncate">
+                        {device.user_agent || 'Unknown browser'}
+                      </p>
+                      <p className="font-mono text-[10px] text-mathua-muted">
+                        Added {device.created_at.slice(0, 10)}
+                        {device.last_success_at ? ` · Last used ${device.last_success_at.slice(0, 10)}` : ''}
+                        {device.failures > 0 ? ` · ${device.failures} failed sends` : ''}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={revokingDevice === device.id}
+                      onClick={() => {
+                        setMsg('')
+                        setRevokingDevice(device.id)
+                        revokePushDevice(device.id)
+                          .then(() => {
+                            onDevicesChange(pushDevices.filter((row) => row.id !== device.id))
+                            setMsg('Device revoked.')
+                          })
+                          .catch((e) => setMsg(e instanceof Error ? e.message : 'Could not revoke the device.'))
+                          .finally(() => setRevokingDevice(''))
+                      }}
+                      className="shrink-0 border border-mathua-border px-2 h-8 font-mono text-[10px] uppercase tracking-wider text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+                    >
+                      Revoke
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </SettingsCard>
+        </div>
+
+        <div className="lg:col-span-7 min-w-0">
       <SettingsCard
         id="setting-notification-schedule"
         title="Reminders, study schedule and digests"
@@ -362,113 +473,8 @@ export default function NotificationsSettings({
           </div>
         </div>
       </SettingsCard>
-
-      <SettingsCard
-        id="setting-quiet-hours"
-        title="Quiet hours and push devices"
-        description="Pause notifications overnight or temporarily, and manage browsers subscribed to push."
-        highlighted={highlightedId === 'setting-quiet-hours'}
-      >
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
-            <span className="font-mono text-xs text-mathua-secondary">Quiet hours</span>
-            <div className="flex items-center gap-2">
-              <input
-                type="time"
-                aria-label="Quiet hours start"
-                value={minuteToClock(notificationPrefs.quiet_start_min)}
-                disabled={busy}
-                onChange={(e) => patchPrefs({ quiet_start_min: clockToMinute(e.target.value) })}
-                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-              />
-              <span className="font-mono text-[11px] text-mathua-muted">to</span>
-              <input
-                type="time"
-                aria-label="Quiet hours end"
-                value={minuteToClock(notificationPrefs.quiet_end_min)}
-                disabled={busy}
-                onChange={(e) => patchPrefs({ quiet_end_min: clockToMinute(e.target.value) })}
-                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-              />
-            </div>
-          </div>
-
-          <label className="flex items-center justify-between gap-4 min-w-0">
-            <span className="font-mono text-xs text-mathua-secondary">Pause notifications until</span>
-            <input
-              type="date"
-              value={notificationPrefs.paused_until ? notificationPrefs.paused_until.slice(0, 10) : ''}
-              disabled={busy}
-              onChange={(e) =>
-                patchPrefs({
-                  paused_until: e.target.value ? `${e.target.value}T23:59:00Z` : null,
-                })
-              }
-              className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
-            />
-          </label>
-
-          {notificationPrefs.paused_until && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => patchPrefs({ paused_until: null })}
-              className="font-mono text-[11px] text-mathua-muted underline underline-offset-2 hover:text-mathua-blue disabled:opacity-50"
-            >
-              Resume notifications now
-            </button>
-          )}
-
-          {notificationPrefs.push_enabled && pushDevices.length === 0 && (
-            <p className="border-t border-mathua-border pt-3 font-mono text-[10px] text-mathua-muted">
-              No device is registered for push on this account.
-            </p>
-          )}
-
-          {pushDevices.length > 0 && (
-            <div className="border-t border-mathua-border pt-4">
-              <p className="font-mono text-[11px] uppercase text-mathua-muted mb-2">Registered push devices</p>
-              <ul className="space-y-2">
-                {pushDevices.map((device) => (
-                  <li
-                    key={device.id}
-                    className="flex items-center justify-between gap-3 border border-mathua-border bg-mathua-code px-3 py-2"
-                  >
-                    <div className="min-w-0">
-                      <p className="font-mono text-[11px] text-mathua-primary truncate">
-                        {device.user_agent || 'Unknown browser'}
-                      </p>
-                      <p className="font-mono text-[10px] text-mathua-muted">
-                        Added {device.created_at.slice(0, 10)}
-                        {device.last_success_at ? ` · Last used ${device.last_success_at.slice(0, 10)}` : ''}
-                        {device.failures > 0 ? ` · ${device.failures} failed sends` : ''}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={revokingDevice === device.id}
-                      onClick={() => {
-                        setMsg('')
-                        setRevokingDevice(device.id)
-                        revokePushDevice(device.id)
-                          .then(() => {
-                            onDevicesChange(pushDevices.filter((row) => row.id !== device.id))
-                            setMsg('Device revoked.')
-                          })
-                          .catch((e) => setMsg(e instanceof Error ? e.message : 'Could not revoke the device.'))
-                          .finally(() => setRevokingDevice(''))
-                      }}
-                      className="shrink-0 border border-mathua-border px-2 h-8 font-mono text-[10px] uppercase tracking-wider text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
-                    >
-                      Revoke
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
-      </SettingsCard>
+      </div>
 
       {msg && (
         <p role="status" aria-live="polite" className="font-mono text-[11px] text-mathua-secondary">

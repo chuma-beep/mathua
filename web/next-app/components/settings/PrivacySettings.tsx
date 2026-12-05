@@ -78,7 +78,7 @@ export default function PrivacySettings({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="grid gap-5 lg:grid-cols-2 items-start">
       <SettingsCard
         id="setting-leaderboard-privacy"
         highlighted={highlightedId === 'setting-leaderboard-privacy'}
@@ -160,6 +160,7 @@ export default function PrivacySettings({
         </SettingsCard>
       )}
 
+      <div className={friendsEnabled ? 'lg:col-span-2 min-w-0' : 'min-w-0'}>
       <SettingsCard
         id="setting-share-link"
         title="Share with parent or teacher"
@@ -214,6 +215,7 @@ export default function PrivacySettings({
           </button>
         )}
       </SettingsCard>
+      </div>
     </div>
   )
 }

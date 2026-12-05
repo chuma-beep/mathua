@@ -7,11 +7,25 @@ export type SettingsTabKey =
   | 'account'
   | 'billing'
 
+export type SettingsGroupKey = 'study' | 'account' | 'connections'
+
 export interface SettingsTabMeta {
   key: SettingsTabKey
   label: string
+  group: SettingsGroupKey
   description: string
 }
+
+export interface SettingsGroupMeta {
+  key: SettingsGroupKey
+  label: string
+}
+
+export const SETTINGS_GROUPS: SettingsGroupMeta[] = [
+  { key: 'study', label: 'Study' },
+  { key: 'account', label: 'Account' },
+  { key: 'connections', label: 'Connections & billing' },
+]
 
 export interface SettingsSearchItem {
   id: string
@@ -25,36 +39,43 @@ export const SETTINGS_TABS: SettingsTabMeta[] = [
   {
     key: 'learning',
     label: 'Learning',
+    group: 'study',
     description: 'Answer timer, daily XP target, study plan and scheduled breaks.',
-  },
-  {
-    key: 'profile',
-    label: 'Profile',
-    description: 'Display name, recovery email and profile picture.',
   },
   {
     key: 'notifications',
     label: 'Notifications',
+    group: 'study',
     description: 'Channels, study schedules, email digests, quiet hours and push devices.',
+  },
+  {
+    key: 'profile',
+    label: 'Profile',
+    group: 'account',
+    description: 'Display name, recovery email and profile picture.',
   },
   {
     key: 'privacy',
     label: 'Privacy',
+    group: 'account',
     description: 'Leaderboard privacy, friends visibility and read-only share links.',
-  },
-  {
-    key: 'connections',
-    label: 'Connections & AI',
-    description: 'Cloud drives, classes, encrypted BYOK AI keys and MCP access tokens.',
   },
   {
     key: 'account',
     label: 'Account & security',
+    group: 'account',
     description: 'Password, linked sign-in providers and irreversible account actions.',
+  },
+  {
+    key: 'connections',
+    label: 'Connections & AI',
+    group: 'connections',
+    description: 'Cloud drives, classes, encrypted BYOK AI keys and MCP access tokens.',
   },
   {
     key: 'billing',
     label: 'Plan & billing',
+    group: 'connections',
     description: 'Current plan, receipts, payment method and subscription status.',
   },
 ]

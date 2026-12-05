@@ -107,7 +107,7 @@ export default function ByokKeysSection() {
           Loading saved keys...
         </p>
       ) : (
-        <ul className="mt-3 space-y-3">
+        <ul className="mt-4 grid gap-3 lg:grid-cols-2">
           {providers.map((spec) => {
             const saved = keys.find((k) => k.provider === spec.name)
             const isEditing = editing === spec.name

@@ -82,7 +82,8 @@ export default function AccountSecuritySettings({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
+      <div className="grid gap-5 lg:grid-cols-2 items-start">
       <SettingsCard
         id="setting-change-password"
         title="Change password"
@@ -175,8 +176,9 @@ export default function AccountSecuritySettings({
         </div>
         {idMsg && <p className="font-mono text-[11px] text-mathua-secondary mt-2">{idMsg}</p>}
       </SettingsCard>
+      </div>
 
-      <div className="pt-4 border-t border-mathua-border">
+      <div className="pt-5 border-t border-mathua-border">
         <SettingsCard
           id="setting-danger-zone"
           title="Danger zone"
@@ -185,8 +187,10 @@ export default function AccountSecuritySettings({
           bare
           highlighted={highlightedId === 'setting-danger-zone'}
         >
-          <DangerZone />
-          <DeleteAccount />
+          <div className="grid gap-5 lg:grid-cols-2 items-start">
+            <DangerZone />
+            <DeleteAccount />
+          </div>
         </SettingsCard>
       </div>
     </div>
