@@ -451,8 +451,8 @@ func (g *compositeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		answer)
 
 	return generator.Problem{
-		Question: "The composite trapezoid rule with n equal subintervals of width h on the interval from 0 to b is h(f_0/2 + f_1 + ... + f_{n−1} + f_n/2). For f(x) = x², b = " +
-			strconv.Itoa(b) + " and n = " + strconv.Itoa(n) + ", what is the estimate? (enter a decimal)",
+		Question: "The composite trapezoid rule with $n$ equal subintervals of width $h$ on the interval from 0 to $b$ is $h(f_0/2 + f_1 + \\cdots + f_{n-1} + f_n/2)$. For $f(x) = x^2$, $b = " +
+			strconv.Itoa(b) + "$ and $n = " + strconv.Itoa(n) + "$, what is the estimate? (enter a decimal)",
 		Answer:      answer,
 		Explanation: strings.Join([]string{subgoal1, subgoal2, subgoal3}, " "),
 		Facts: map[string]string{

@@ -157,11 +157,11 @@ func (g *w10gCrossingGen) Generate(ctx generator.GeneratorContext) generator.Pro
 	w10gI(facts, "c", claimed)
 	switch o {
 	case 1:
-		return w10gP(o, fmt.Sprintf("A drawing of K_%d is claimed to have %d crossings. What is its crossing number?", n, claimed), strconv.Itoa(cr), fmt.Sprintf("The crossing number of K_%d is %d.", n, cr), facts)
+		return w10gP(o, fmt.Sprintf("A drawing of $K_{%d}$ is claimed to have %d crossings. What is its crossing number?", n, claimed), strconv.Itoa(cr), fmt.Sprintf("The crossing number of K_%d is %d.", n, cr), facts)
 	case 2:
-		return w10gP(o, fmt.Sprintf("A drawing of K_{3,3} is claimed to have %d crossings. What is its crossing number?", claimed), "1", "K_{3,3} has crossing number 1, so the claimed drawing is not minimal.", facts)
+		return w10gP(o, fmt.Sprintf("A drawing of $K_{3,3}$ is claimed to have %d crossings. What is its crossing number?", claimed), "1", "K_{3,3} has crossing number 1, so the claimed drawing is not minimal.", facts)
 	default:
-		return w10gP(o, fmt.Sprintf("A claimed drawing of K_%d has %d crossings. How many crossings above the minimum is that?", n, claimed), strconv.Itoa(claimed-cr), fmt.Sprintf("Subtract the crossing number %d: %d - %d = %d.", cr, claimed, cr, claimed-cr), facts)
+		return w10gP(o, fmt.Sprintf("A claimed drawing of $K_{%d}$ has %d crossings. How many crossings above the minimum is that?", n, claimed), strconv.Itoa(claimed-cr), fmt.Sprintf("Subtract the crossing number %d: %d - %d = %d.", cr, claimed, cr, claimed-cr), facts)
 	}
 }
 
@@ -176,10 +176,10 @@ func (g *w10gCliqueCoverGen) Generate(ctx generator.GeneratorContext) generator.
 	w10gI(facts, "b", m)
 	switch o {
 	case 1:
-		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of K_%d?", n), "1", "The whole complete graph is one clique, so the cover number is 1.", facts)
+		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of $K_{%d}$?", n), "1", "The whole complete graph is one clique, so the cover number is 1.", facts)
 	case 2:
 		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of the empty graph on %d vertices?", n), strconv.Itoa(n), "No two vertices are adjacent, so every vertex needs its own clique.", facts)
 	default:
-		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of the complete bipartite graph K_{%d,%d}?", m, n), "2", "Each side is an independent set, and the complement is two cliques, so the cover number is 2.", facts)
+		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of the complete bipartite graph $K_{%d,%d}$?", m, n), "2", "Each side is an independent set, and the complement is two cliques, so the cover number is 2.", facts)
 	}
 }

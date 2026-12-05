@@ -508,32 +508,32 @@ func (g *hydrostaticGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	}
 	claims := []claim{
 		{
-			question: "A vertical rectangular plate is 2 metres wide, with its top edge at depth 0 and its bottom edge at depth 3. Taking rho*g = 10, what is the hydrostatic force F = rho*g * integral from a to b of w*y dy? (enter a number)",
+			question: "A vertical rectangular plate is 2 metres wide, with its top edge at depth 0 and its bottom edge at depth 3. Taking $\\rho g = 10$, what is the hydrostatic force $F = \\rho g \\int_a^b w y \\, dy$? (enter a number)",
 			answer:   "90", w: 2, a: 0, b: 3,
 			reason: "The integral is 2 * (3^2 - 0^2)/2 = 9, so F = 10 * 9 = 90.",
 		},
 		{
-			question: "A vertical rectangular plate is 3 metres wide, with its top edge at depth 1 and its bottom edge at depth 3. Taking rho*g = 10, what is the hydrostatic force F = rho*g * integral from a to b of w*y dy? (enter a number)",
+			question: "A vertical rectangular plate is 3 metres wide, with its top edge at depth 1 and its bottom edge at depth 3. Taking $\\rho g = 10$, what is the hydrostatic force $F = \\rho g \\int_a^b w y \\, dy$? (enter a number)",
 			answer:   "120", w: 3, a: 1, b: 3,
 			reason: "The integral is 3 * (9 - 1)/2 = 12, so F = 10 * 12 = 120.",
 		},
 		{
-			question: "A vertical rectangular plate is 4 metres wide, with its top edge at depth 2 and its bottom edge at depth 4. Taking rho*g = 10, what is the hydrostatic force F = rho*g * integral from a to b of w*y dy? (enter a number)",
+			question: "A vertical rectangular plate is 4 metres wide, with its top edge at depth 2 and its bottom edge at depth 4. Taking $\\rho g = 10$, what is the hydrostatic force $F = \\rho g \\int_a^b w y \\, dy$? (enter a number)",
 			answer:   "240", w: 4, a: 2, b: 4,
 			reason: "The integral is 4 * (16 - 4)/2 = 24, so F = 10 * 24 = 240.",
 		},
 		{
-			question: "A vertical rectangular plate is 1 metre wide, with its top edge at depth 0 and its bottom edge at depth 4. Taking rho*g = 10, what is the hydrostatic force F = rho*g * integral from a to b of w*y dy? (enter a number)",
+			question: "A vertical rectangular plate is 1 metre wide, with its top edge at depth 0 and its bottom edge at depth 4. Taking $\\rho g = 10$, what is the hydrostatic force $F = \\rho g \\int_a^b w y \\, dy$? (enter a number)",
 			answer:   "80", w: 1, a: 0, b: 4,
 			reason: "The integral is 1 * (16 - 0)/2 = 8, so F = 10 * 8 = 80.",
 		},
 		{
-			question: "A vertical rectangular plate is 5 metres wide, with its top edge at depth 0 and its bottom edge at depth 2. Taking rho*g = 10, what is the hydrostatic force F = rho*g * integral from a to b of w*y dy? (enter a number)",
+			question: "A vertical rectangular plate is 5 metres wide, with its top edge at depth 0 and its bottom edge at depth 2. Taking $\\rho g = 10$, what is the hydrostatic force $F = \\rho g \\int_a^b w y \\, dy$? (enter a number)",
 			answer:   "100", w: 5, a: 0, b: 2,
 			reason: "The integral is 5 * (4 - 0)/2 = 10, so F = 10 * 10 = 100.",
 		},
 		{
-			question: "A vertical rectangular plate is 2 metres wide, with its top edge at depth 3 and its bottom edge at depth 5. Taking rho*g = 10, what is the hydrostatic force F = rho*g * integral from a to b of w*y dy? (enter a number)",
+			question: "A vertical rectangular plate is 2 metres wide, with its top edge at depth 3 and its bottom edge at depth 5. Taking $\\rho g = 10$, what is the hydrostatic force $F = \\rho g \\int_a^b w y \\, dy$? (enter a number)",
 			answer:   "160", w: 2, a: 3, b: 5,
 			reason: "The integral is 2 * (25 - 9)/2 = 16, so F = 10 * 16 = 160.",
 		},
@@ -546,7 +546,7 @@ func (g *hydrostaticGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	integral := w * (b*b - a*a) / 2
 	claims = append(claims,
 		claim{
-			question: fmt.Sprintf("A vertical rectangular plate is %d metres wide, with its top edge at depth %d and its bottom edge at depth %d. Taking rho*g = 10, what is the hydrostatic force? (enter a number)", w, a, b),
+			question: fmt.Sprintf("A vertical rectangular plate is %d metres wide, with its top edge at depth %d and its bottom edge at depth %d. Taking $\\rho g = 10$, what is the hydrostatic force? (enter a number)", w, a, b),
 			answer:   strconv.Itoa(10 * integral),
 			w:        w, a: a, b: b,
 			reason: fmt.Sprintf("The integral is %d * (%d^2 - %d^2)/2 = %d, so F = 10 * %d = %d.", w, b, a, integral, integral, 10*integral),
@@ -578,62 +578,62 @@ func (g *pappusGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	}
 	claims := []claim{
 		{
-			question: "A plane region of area 6 has its centroid 5 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 60*pi)",
+			question: "A plane region of area 6 has its centroid 5 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 60*pi)",
 			answer:   "60*pi", area: 6, d: 5,
 			reason: "V = 2*pi*5*6 = 60*pi.",
 		},
 		{
-			question: "A plane region of area 4 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 24*pi)",
+			question: "A plane region of area 4 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 24*pi)",
 			answer:   "24*pi", area: 4, d: 3,
 			reason: "V = 2*pi*3*4 = 24*pi.",
 		},
 		{
-			question: "A plane region of area 6 has its centroid 2 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 24*pi)",
+			question: "A plane region of area 6 has its centroid 2 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 24*pi)",
 			answer:   "24*pi", area: 6, d: 2,
 			reason: "V = 2*pi*2*6 = 24*pi.",
 		},
 		{
-			question: "A plane region of area 9 has its centroid 4 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 72*pi)",
+			question: "A plane region of area 9 has its centroid 4 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 72*pi)",
 			answer:   "72*pi", area: 9, d: 4,
 			reason: "V = 2*pi*4*9 = 72*pi.",
 		},
 		{
-			question: "A plane region of area 10 has its centroid 1 unit from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 20*pi)",
+			question: "A plane region of area 10 has its centroid 1 unit from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 20*pi)",
 			answer:   "20*pi", area: 10, d: 1,
 			reason: "V = 2*pi*1*10 = 20*pi.",
 		},
 		{
-			question: "A plane region of area 8 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 48*pi)",
+			question: "A plane region of area 8 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 48*pi)",
 			answer:   "48*pi", area: 8, d: 3,
 			reason: "V = 2*pi*3*8 = 48*pi.",
 		},
 		{
-			question: "A plane region of area 3 has its centroid 1 unit from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 6*pi)",
+			question: "A plane region of area 3 has its centroid 1 unit from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 6*pi)",
 			answer:   "6*pi", area: 3, d: 1,
 			reason: "V = 2*pi*1*3 = 6*pi.",
 		},
 		{
-			question: "A plane region of area 4 has its centroid 2 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 16*pi)",
+			question: "A plane region of area 4 has its centroid 2 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 16*pi)",
 			answer:   "16*pi", area: 4, d: 2,
 			reason: "V = 2*pi*2*4 = 16*pi.",
 		},
 		{
-			question: "A plane region of area 5 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 30*pi)",
+			question: "A plane region of area 5 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 30*pi)",
 			answer:   "30*pi", area: 5, d: 3,
 			reason: "V = 2*pi*3*5 = 30*pi.",
 		},
 		{
-			question: "A plane region of area 1 has its centroid 6 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 12*pi)",
+			question: "A plane region of area 1 has its centroid 6 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 12*pi)",
 			answer:   "12*pi", area: 1, d: 6,
 			reason: "V = 2*pi*6*1 = 12*pi.",
 		},
 		{
-			question: "A plane region of area 7 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 42*pi)",
+			question: "A plane region of area 7 has its centroid 3 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 42*pi)",
 			answer:   "42*pi", area: 7, d: 3,
 			reason: "V = 2*pi*3*7 = 42*pi.",
 		},
 		{
-			question: "A plane region of area 9 has its centroid 2 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as V = 2*pi*d*A. What is V? (enter an exact multiple of pi, such as 36*pi)",
+			question: "A plane region of area 9 has its centroid 2 units from an external axis that does not cut the region. Pappus's centroid theorem gives the volume swept as $V = 2\\pi d A$. What is $V$? (enter an exact multiple of pi, such as 36*pi)",
 			answer:   "36*pi", area: 9, d: 2,
 			reason: "V = 2*pi*2*9 = 36*pi.",
 		},

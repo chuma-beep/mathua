@@ -76,31 +76,31 @@ func computedVarietyClaims(id string) []conceptClaim {
 		d := 1 + rand.Intn(4)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Is x^{%d} = O(x^{%d}) as x → ∞?", p, p+d),
+				question:    fmt.Sprintf("Is $x^{%d} = O(x^{%d})$ as $x \\to \\infty$?", p, p+d),
 				correct:     "yes",
 				reason:      fmt.Sprintf("x^{%d}/x^{%d} = 1/x^{%d}, which is bounded, so the smaller power is big-O of the larger.", p, p+d, d),
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Is x^{%d} = O(x^{%d}) as x → ∞?", p+d, p),
+				question:    fmt.Sprintf("Is $x^{%d} = O(x^{%d})$ as $x \\to \\infty$?", p+d, p),
 				correct:     "no",
 				reason:      fmt.Sprintf("x^{%d}/x^{%d} = x^{%d} grows without bound, so it cannot be bounded by a constant.", p+d, p, d),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Is %dx^{%d}+x^{%d} = O(x^{%d}) as x → ∞?", p, p, p+d, p+d),
+				question:    fmt.Sprintf("Is $%dx^{%d}+x^{%d} = O(x^{%d})$ as $x \\to \\infty$?", p, p, p+d, p+d),
 				correct:     "yes",
 				reason:      fmt.Sprintf("Both terms are bounded by a multiple of x^{%d}, so the sum is O(x^{%d}).", p+d, p+d),
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Is sin(x) = O(1) as x → ∞?",
+				question:    "Is $\\sin(x) = O(1)$ as $x \\to \\infty$?",
 				correct:     "yes",
 				reason:      "The sine function stays between -1 and 1, so a constant bounds it.",
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Is x^{%d} = O(1) as x → ∞?", p),
+				question:    fmt.Sprintf("Is $x^{%d} = O(1)$ as $x \\to \\infty$?", p),
 				correct:     "no",
 				reason:      fmt.Sprintf("x^{%d} grows without bound, so no constant bounds it.", p),
 				distractors: []string{"yes"},
@@ -113,31 +113,31 @@ func computedVarietyClaims(id string) []conceptClaim {
 		k := 2 + rand.Intn(5)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Is f(x)=x^{%d} uniformly continuous on [%d, %d]?", p, a, b),
+				question:    fmt.Sprintf("Is $f(x)=x^{%d}$ uniformly continuous on $[%d, %d]$?", p, a, b),
 				correct:     "yes",
 				reason:      fmt.Sprintf("x^{%d} is continuous on the closed bounded interval [%d, %d], and continuity on a compact set is uniform.", p, a, b),
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Is f(x)=x^2 uniformly continuous on [0, ∞)?",
+				question:    "Is $f(x)=x^2$ uniformly continuous on $[0, \\infty)$?",
 				correct:     "no",
 				reason:      "The gap between x^2 and (x+δ)^2 grows with x, so one δ cannot serve every point.",
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Is f(x)=1/(x-%d) uniformly continuous on (%d, %d]?", a, a, b),
+				question:    fmt.Sprintf("Is $f(x)=1/(x-%d)$ uniformly continuous on $(%d, %d]$?", a, a, b),
 				correct:     "no",
 				reason:      fmt.Sprintf("The function is unbounded near x=%d, so it cannot be uniformly continuous there.", a),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Is f(x)=sin(%dx) uniformly continuous on the real line?", k),
+				question:    fmt.Sprintf("Is $f(x)=\\sin(%dx)$ uniformly continuous on the real line?", k),
 				correct:     "yes",
 				reason:      fmt.Sprintf("Its derivative %d cos(%dx) is bounded, so the function is Lipschitz and therefore uniformly continuous.", k, k),
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Is f(x)=x uniformly continuous on the real line?",
+				question:    "Is $f(x)=x$ uniformly continuous on the real line?",
 				correct:     "yes",
 				reason:      "The identity function is Lipschitz with constant 1, so δ=ε works everywhere.",
 				distractors: []string{"no"},
@@ -147,31 +147,31 @@ func computedVarietyClaims(id string) []conceptClaim {
 		k := 2 + rand.Intn(6)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Does f_n(x)=x^n converge uniformly on [0, 1/%d]?", k),
+				question:    fmt.Sprintf("Does $f_n(x)=x^n$ converge uniformly on $[0, 1/%d]$?", k),
 				correct:     "yes",
 				reason:      fmt.Sprintf("On [0, 1/%d] the supremum of x^n is 1/%d^n, which tends to 0.", k, k),
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Does f_n(x)=x^n converge uniformly on [0, 1]?",
+				question:    "Does $f_n(x)=x^n$ converge uniformly on $[0, 1]$?",
 				correct:     "no",
 				reason:      "The pointwise limit jumps at x=1, and the supremum of the remainder stays at 1.",
 				distractors: []string{"yes"},
 			},
 			{
-				question:    "Does f_n(x)=x/n converge uniformly on [0, 1]?",
+				question:    "Does $f_n(x)=x/n$ converge uniformly on $[0, 1]$?",
 				correct:     "yes",
 				reason:      "The supremum of |x/n| is 1/n, which tends to 0.",
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Does f_n(x)=n x e^{-n x} converge uniformly on [0, 1]?",
+				question:    "Does $f_n(x)=n x e^{-n x}$ converge uniformly on $[0, 1]$?",
 				correct:     "no",
 				reason:      "The maximum is 1/e at x=1/n, so the supremum does not tend to 0.",
 				distractors: []string{"yes"},
 			},
 			{
-				question:    "Does f_n(x)=x^n converge pointwise on [0, 1]?",
+				question:    "Does $f_n(x)=x^n$ converge pointwise on $[0, 1]$?",
 				correct:     "yes",
 				reason:      "For each fixed x in [0, 1), x^n tends to 0, and at x=1 it stays 1.",
 				distractors: []string{"no"},
@@ -215,13 +215,13 @@ func computedVarietyClaims(id string) []conceptClaim {
 		p := 2 + rand.Intn(5)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Does Σ 1/n^{%d} satisfy the Cauchy criterion?", p),
+				question:    fmt.Sprintf("Does $\\sum 1/n^{%d}$ satisfy the Cauchy criterion?", p),
 				correct:     "yes",
 				reason:      fmt.Sprintf("It is a p-series with exponent %d > 1, so its tail sums tend to 0.", p),
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Does Σ 1/n satisfy the Cauchy criterion?",
+				question:    "Does $\\sum 1/n$ satisfy the Cauchy criterion?",
 				correct:     "no",
 				reason:      "The harmonic series diverges, so its tail sums do not tend to 0.",
 				distractors: []string{"yes"},
@@ -233,13 +233,13 @@ func computedVarietyClaims(id string) []conceptClaim {
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Does Σ (-1)^n/n converge?",
+				question:    "Does $\\sum (-1)^n/n$ converge?",
 				correct:     "yes",
 				reason:      "It is the alternating harmonic series, which converges by the alternating series test.",
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Does Σ 1/(n^{%d}+1) satisfy the Cauchy criterion?", p),
+				question:    fmt.Sprintf("Does $\\sum 1/(n^{%d}+1)$ satisfy the Cauchy criterion?", p),
 				correct:     "yes",
 				reason:      fmt.Sprintf("The terms are bounded by 1/n^{%d}, whose series converges, so the comparison test gives convergence.", p),
 				distractors: []string{"no"},
@@ -273,13 +273,13 @@ func computedVarietyClaims(id string) []conceptClaim {
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Does the Fourier series of f(x)=x^{%d} on (-π, π) contain sine terms?", 2*p),
+				question:    fmt.Sprintf("Does the Fourier series of $f(x)=x^{%d}$ on $(-\\pi, \\pi)$ contain sine terms?", 2*p),
 				correct:     "no",
 				reason:      fmt.Sprintf("x^{%d} is even, so every sine coefficient vanishes.", 2*p),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Does the Fourier series of f(x)=x^{%d} on (-π, π) contain cosine terms?", 2*p+1),
+				question:    fmt.Sprintf("Does the Fourier series of $f(x)=x^{%d}$ on $(-\\pi, \\pi)$ contain cosine terms?", 2*p+1),
 				correct:     "no",
 				reason:      fmt.Sprintf("x^{%d} is odd, so every cosine coefficient vanishes.", 2*p+1),
 				distractors: []string{"yes"},
@@ -290,31 +290,31 @@ func computedVarietyClaims(id string) []conceptClaim {
 		a := 1 + rand.Intn(5)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("What is the radius of convergence of Σ x^n/n^{%d}?", p),
+				question:    fmt.Sprintf("What is the radius of convergence of $\\sum x^n/n^{%d}$?", p),
 				correct:     "1",
 				reason:      fmt.Sprintf("The ratio test gives |x|, so the series converges for |x|<1 regardless of the exponent %d.", p),
 				distractors: []string{"0", "2", "infinity"},
 			},
 			{
-				question:    fmt.Sprintf("What is the radius of convergence of Σ (x-%d)^n/n?", a),
+				question:    fmt.Sprintf("What is the radius of convergence of $\\sum (x-%d)^n/n$?", a),
 				correct:     "1",
 				reason:      fmt.Sprintf("The shift to x-%d does not change the ratio limit, which is 1.", a),
 				distractors: []string{"0", "2", "infinity"},
 			},
 			{
-				question:    "What is the radius of convergence of Σ n! x^n?",
+				question:    "What is the radius of convergence of $\\sum n! x^n$?",
 				correct:     "0",
 				reason:      "The ratio is (n+1)|x|, which exceeds 1 for every nonzero x, so only x=0 converges.",
 				distractors: []string{"1", "2", "infinity"},
 			},
 			{
-				question:    "What is the radius of convergence of Σ x^n/n!?",
+				question:    "What is the radius of convergence of $\\sum x^n/n!$?",
 				correct:     "infinity",
 				reason:      "The ratio is |x|/(n+1), which tends to 0 for every x, so the series converges everywhere.",
 				distractors: []string{"0", "1", "2"},
 			},
 			{
-				question:    "What is the radius of convergence of Σ (x/2)^n?",
+				question:    "What is the radius of convergence of $\\sum (x/2)^n$?",
 				correct:     "2",
 				reason:      "The ratio is |x|/2, which is below 1 exactly when |x|<2.",
 				distractors: []string{"0", "1", "infinity"},
@@ -325,31 +325,31 @@ func computedVarietyClaims(id string) []conceptClaim {
 		p := 1 + rand.Intn(4)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("If lim |a_{n+1}/a_n| = %d/10 < 1, does Σ a_n converge?", r),
+				question:    fmt.Sprintf("If $\\lim |a_{n+1}/a_n| = %d/10 < 1$, does $\\sum a_n$ converge?", r),
 				correct:     "yes",
 				reason:      fmt.Sprintf("A ratio limit of %d/10 is below 1, which is exactly the convergence case of the ratio test.", r),
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("If lim |a_{n+1}/a_n| = %d/10 > 1, does Σ a_n converge?", 10+r),
+				question:    fmt.Sprintf("If $\\lim |a_{n+1}/a_n| = %d/10 > 1$, does $\\sum a_n$ converge?", 10+r),
 				correct:     "no",
 				reason:      fmt.Sprintf("A ratio limit of %d/10 exceeds 1, so the terms grow and the series diverges.", 10+r),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    "If lim |a_{n+1}/a_n| = 1, is the ratio test conclusive?",
+				question:    "If $\\lim |a_{n+1}/a_n| = 1$, is the ratio test conclusive?",
 				correct:     "no",
 				reason:      "A ratio limit of 1 is the inconclusive case; the series may converge or diverge.",
 				distractors: []string{"yes"},
 			},
 			{
-				question:    "Does Σ n!/n^n converge by the ratio test?",
+				question:    "Does $\\sum n!/n^n$ converge by the ratio test?",
 				correct:     "yes",
 				reason:      "The ratio tends to 1/e, which is below 1, so the series converges.",
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Does Σ n^{%d} pass the ratio test?", p),
+				question:    fmt.Sprintf("Does $\\sum n^{%d}$ pass the ratio test?", p),
 				correct:     "no",
 				reason:      "The ratio tends to 1, which is the inconclusive case, so the ratio test gives no answer.",
 				distractors: []string{"yes"},
@@ -368,31 +368,31 @@ func computedVarietyClaims(id string) []conceptClaim {
 		}
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("What is the coefficient of x^{%d} in the Taylor series of e^x at 0?", n),
+				question:    fmt.Sprintf("What is the coefficient of $x^{%d}$ in the Taylor series of $e^x$ at 0?", n),
 				correct:     fmt.Sprintf("1/%d", nFact),
 				reason:      fmt.Sprintf("The coefficient is 1/n! with n=%d, which is 1/%d.", n, nFact),
 				distractors: []string{fmt.Sprintf("1/%d", n+1), fmt.Sprintf("1/%d", n+2), fmt.Sprintf("%d", n)},
 			},
 			{
-				question:    fmt.Sprintf("What is the coefficient of x^{%d} in the Taylor series of sin(x) at 0?", 2*k+1),
+				question:    fmt.Sprintf("What is the coefficient of $x^{%d}$ in the Taylor series of $\\sin(x)$ at 0?", 2*k+1),
 				correct:     fmt.Sprintf("%s1/%d", sign, kFact),
 				reason:      fmt.Sprintf("The coefficient is (-1)^k/(2k+1)! with k=%d, which is %s1/%d.", k, sign, kFact),
 				distractors: []string{fmt.Sprintf("%s1/%d", otherSign, kFact), "1", fmt.Sprintf("1/%d", 2*k+1)},
 			},
 			{
-				question:    "What is the Taylor series of 1/(1-x) at 0?",
+				question:    "What is the Taylor series of $1/(1-x)$ at 0?",
 				correct:     "sum x^n",
 				reason:      "The geometric series 1+x+x^2+... equals 1/(1-x) for |x|<1.",
 				distractors: []string{"sum x^n/n!", "sum (-1)^n x^n", "sum x^n/n"},
 			},
 			{
-				question:    "What is the constant term of the Taylor series of cos(x) at 0?",
+				question:    "What is the constant term of the Taylor series of $\\cos(x)$ at 0?",
 				correct:     "1",
 				reason:      "cos(0)=1, so the constant term is 1.",
 				distractors: []string{"0", "-1", "1/2"},
 			},
 			{
-				question:    "What is the coefficient of x^2 in the Taylor series of cos(x) at 0?",
+				question:    "What is the coefficient of $x^2$ in the Taylor series of $\\cos(x)$ at 0?",
 				correct:     "-1/2",
 				reason:      "The x^2 coefficient is -1/2!, which is -1/2.",
 				distractors: []string{"1/2", "-1", "1"},
@@ -845,31 +845,31 @@ func computedVarietyClaims(id string) []conceptClaim {
 		num := c * m
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("What is lim_{x→%d} (x^2-%d)/(x-%d)?", a, a*a, a),
+				question:    fmt.Sprintf("What is $\\lim_{x \\to %d} (x^2-%d)/(x-%d)$?", a, a*a, a),
 				correct:     fmt.Sprintf("%d", 2*a),
 				reason:      "Factor the numerator as (x-a)(x+a) and cancel x-a.",
 				distractors: []string{fmt.Sprintf("%d", a), fmt.Sprintf("%d", a*a), "0"},
 			},
 			{
-				question:    fmt.Sprintf("What is lim_{x→%d} (x^3-%d)/(x-%d)?", a, a*a*a, a),
+				question:    fmt.Sprintf("What is $\\lim_{x \\to %d} (x^3-%d)/(x-%d)$?", a, a*a*a, a),
 				correct:     fmt.Sprintf("%d", 3*a*a),
 				reason:      "Factor x^3-a^3 and cancel x-a.",
 				distractors: []string{fmt.Sprintf("%d", a*a), fmt.Sprintf("%d", a*a*a), "0"},
 			},
 			{
-				question:    fmt.Sprintf("What is lim_{x→0} sin(%d x)/x?", k),
+				question:    fmt.Sprintf("What is $\\lim_{x \\to 0} \\sin(%dx)/x$?", k),
 				correct:     fmt.Sprintf("%d", k),
 				reason:      "Use sin(kx)/x = k·sin(kx)/(kx) and the standard limit.",
 				distractors: []string{"1", fmt.Sprintf("%d", k*k), "0"},
 			},
 			{
-				question:    fmt.Sprintf("What is lim_{x→0} (e^(%d x)-1)/x?", k),
+				question:    fmt.Sprintf("What is $\\lim_{x \\to 0} (e^{%dx}-1)/x$?", k),
 				correct:     fmt.Sprintf("%d", k),
 				reason:      "This is the derivative of e^(kx) at x=0.",
 				distractors: []string{"1", "0", fmt.Sprintf("%d", k*k)},
 			},
 			{
-				question:    fmt.Sprintf("What is lim_{x→∞} (%d x^2+3)/(%d x^2+1)?", num, c),
+				question:    fmt.Sprintf("What is $\\lim_{x \\to \\infty} (%dx^2+3)/(%dx^2+1)$?", num, c),
 				correct:     fmt.Sprintf("%d", m),
 				reason:      "The ratio of leading coefficients is a/c.",
 				distractors: []string{fmt.Sprintf("%d", c), fmt.Sprintf("%d", num), "0"},

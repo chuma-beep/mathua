@@ -193,7 +193,7 @@ func (g *cutVertexGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		n := 4 + rand.Intn(3) + mathutil.ScaleInt(ctx.Difficulty, 0, 5) // 4..11
 		ans = n - 2
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("How many cut vertices does the path graph P_%d have?", n)
+		prompt = fmt.Sprintf("How many cut vertices does the path graph $P_{%d}$ have?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. A cut vertex is a vertex whose removal increases the number of connected components. In a path graph \\(P_n\\), removing an endpoint leaves a connected path \\(P_{n-1}\\), while removing any of the internal vertices disconnects the path into two components. Total cut vertices: \\(n - 2\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), there are 2 endpoints and \\(%d - 2\\) internal vertices.\nSubgoal 3: Evaluate and simplify. Compute the internal vertex count: %d - 2 = %d.", n, n, n, ans)
 
 	case 1:
@@ -201,7 +201,7 @@ func (g *cutVertexGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		n := 3 + rand.Intn(3) + mathutil.ScaleInt(ctx.Difficulty, 0, 5) // 3..10
 		ans = 1
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("How many cut vertices does the star graph K_{1,%d} have?", n)
+		prompt = fmt.Sprintf("How many cut vertices does the star graph $K_{1,%d}$ have?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. A star graph \\(K_{1,k}\\) consists of one central vertex connected to \\(k\\) leaves. Removing any leaf leaves the remaining star connected. Removing the central vertex isolates all \\(k\\) leaves into disconnected components.\nSubgoal 2: Substitute parameters. In \\(K_{1,%d}\\), only the single central vertex disconnects the graph.\nSubgoal 3: Evaluate and simplify. The star graph has exactly 1 cut vertex.", n)
 
 	case 2:
@@ -209,7 +209,7 @@ func (g *cutVertexGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		n := 3 + rand.Intn(4) + mathutil.ScaleInt(ctx.Difficulty, 0, 5) // 3..11
 		ans = 0
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("How many cut vertices does the cycle graph C_%d have?", n)
+		prompt = fmt.Sprintf("How many cut vertices does the cycle graph $C_{%d}$ have?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. In a cycle graph \\(C_n\\) with \\(n \\ge 3\\), removing any single vertex leaves a connected path graph \\(P_{n-1}\\). Because no single vertex removal disconnects the graph, cycles have no cut vertices.\nSubgoal 2: Substitute parameters. For \\(C_%d\\), removing any vertex leaves a single connected component \\(P_%d\\).\nSubgoal 3: Evaluate and simplify. The number of cut vertices in \\(C_%d\\) is 0.", n, n-1, n)
 
 	case 3:
@@ -248,7 +248,7 @@ func (g *bridgeGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		n := 3 + rand.Intn(3) + mathutil.ScaleInt(ctx.Difficulty, 0, 5) // 3..10
 		ans = n - 1
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("How many bridges does the path graph P_%d have?", n)
+		prompt = fmt.Sprintf("How many bridges does the path graph $P_{%d}$ have?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. A bridge (cut edge) is an edge whose removal increases the number of connected components. In any tree or path graph \\(P_n\\), removing any edge disconnects the graph into two components. Total bridges: \\(n - 1\\).\nSubgoal 2: Substitute parameters. A path on \\(n = %d\\) vertices has %d total edges.\nSubgoal 3: Evaluate and simplify. Since every edge in a path is a bridge, the total number of bridges is %d - 1 = %d.", n, n-1, n, ans)
 
 	case 1:
@@ -256,7 +256,7 @@ func (g *bridgeGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		n := 3 + rand.Intn(4) + mathutil.ScaleInt(ctx.Difficulty, 0, 5) // 3..11
 		ans = 0
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("How many bridges does the cycle graph C_%d have?", n)
+		prompt = fmt.Sprintf("How many bridges does the cycle graph $C_{%d}$ have?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. By Whitney's bridge theorem, an edge is a bridge if and only if it belongs to no cycle. In a cycle graph \\(C_n\\), every edge lies on the cycle itself.\nSubgoal 2: Substitute parameters. For \\(C_%d\\), every edge is part of a cycle.\nSubgoal 3: Evaluate and simplify. The cycle graph contains 0 bridges.", n)
 
 	case 2:
@@ -264,7 +264,7 @@ func (g *bridgeGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		n := 3 + rand.Intn(3) + mathutil.ScaleInt(ctx.Difficulty, 0, 5) // 3..10
 		ans = n
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("How many bridges does the star graph K_{1,%d} have?", n)
+		prompt = fmt.Sprintf("How many bridges does the star graph $K_{1,%d}$ have?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. A star graph \\(K_{1,k}\\) is a tree with \\(k\\) leaves connected to a central vertex. Removing any leaf edge isolates that leaf.\nSubgoal 2: Substitute parameters. In \\(K_{1,%d}\\), there are %d leaf edges incident to the central vertex.\nSubgoal 3: Evaluate and simplify. Since every leaf edge is a bridge, there are %d bridges.", n, n, ans)
 
 	case 3:
@@ -278,7 +278,7 @@ func (g *bridgeGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	case 4:
 		kind = "join"
 		ans = 1
-		prompt = "How many bridges does a graph made of two complete graphs K_3 joined by a single edge have?"
+		prompt = "How many bridges does a graph made of two complete graphs $K_3$ joined by a single edge have?"
 		expl = "Subgoal 1: State governing formula. An edge is a bridge if and only if its removal disconnects the graph (or equivalently, if it belongs to no cycle).\nSubgoal 2: Substitute parameters. Within each \\(K_3\\), every edge belongs to a 3-cycle and cannot be a bridge. The single edge connecting the two cliques belongs to no cycle and connects two disjoint components.\nSubgoal 3: Evaluate and simplify. Only the connecting edge is a bridge, so the graph has exactly 1 bridge."
 
 	case 5:
@@ -323,13 +323,13 @@ func (g *connectivityGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			n := graphRange(3, 14)
 			kind, ans = "cycle", 2
 			facts["n"] = strconv.Itoa(n)
-			question = fmt.Sprintf("What is the vertex connectivity kappa(C_%d)? (enter a number)", n)
+			question = fmt.Sprintf("What is the vertex connectivity $\\kappa(C_{%d})$? (enter a number)", n)
 			reason = fmt.Sprintf("Deleting one vertex of C_%d leaves the connected path P_%d, while deleting two vertices that are not adjacent disconnects the cycle, so kappa(C_%d) = %d.", n, n-1, n, ans)
 		case 1:
 			n := graphRange(2, 14)
 			kind, ans = "path", 1
 			facts["n"] = strconv.Itoa(n)
-			question = fmt.Sprintf("What is the vertex connectivity kappa(P_%d)? (enter a number)", n)
+			question = fmt.Sprintf("What is the vertex connectivity $\\kappa(P_{%d})$? (enter a number)", n)
 			reason = fmt.Sprintf("Every internal vertex of P_%d is a cut vertex, so one deletion disconnects the path and kappa(P_%d) = %d.", n, n, ans)
 		default:
 			k := graphRange(2, 5)
@@ -345,7 +345,7 @@ func (g *connectivityGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			n := graphRange(3, 13)
 			kind, ans = "complete", n-1
 			facts["a"] = strconv.Itoa(n)
-			question = fmt.Sprintf("What is the vertex connectivity kappa(K_%d)? (enter a number)", n)
+			question = fmt.Sprintf("What is the vertex connectivity $\\kappa(K_{%d})$? (enter a number)", n)
 			reason = fmt.Sprintf("Deleting any %d vertices of K_%d leaves a single vertex, and fewer deletions leave a complete graph on at least two vertices, so kappa(K_%d) = %d - 1 = %d.", n-1, n, n, n, ans)
 		} else {
 			a := graphRange(2, 6)
@@ -353,7 +353,7 @@ func (g *connectivityGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			m := graphMin(a, b)
 			kind, ans = "bipartite", m
 			facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-			question = fmt.Sprintf("What is the vertex connectivity kappa(K_{%d,%d})? (enter a number)", a, b)
+			question = fmt.Sprintf("What is the vertex connectivity $\\kappa(K_{%d,%d})$? (enter a number)", a, b)
 			reason = fmt.Sprintf("Deleting the whole side of size %d isolates every vertex on the other side, and no smaller set disconnects K_{%d,%d}, so kappa = %d.", m, a, b, ans)
 		}
 	default:
@@ -362,13 +362,13 @@ func (g *connectivityGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			n := graphRange(3, 13)
 			kind, ans = "complete", n-1
 			facts["a"] = strconv.Itoa(n)
-			question = fmt.Sprintf("What is the edge connectivity lambda(K_%d)? (enter a number)", n)
+			question = fmt.Sprintf("What is the edge connectivity $\\lambda(K_{%d})$? (enter a number)", n)
 			reason = fmt.Sprintf("All %d edges at a vertex must be cut to isolate it, and kappa <= lambda <= delta forces equality at %d for K_%d, so lambda(K_%d) = %d.", n-1, n-1, n, n, ans)
 		case 1:
 			n := graphRange(3, 15)
 			kind, ans = "path", 1
 			facts["n"] = strconv.Itoa(n)
-			question = fmt.Sprintf("What is the edge connectivity lambda of a tree on %d vertices? (enter a number)", n)
+			question = fmt.Sprintf("What is the edge connectivity $\\lambda$ of a tree on %d vertices? (enter a number)", n)
 			reason = "Every edge of a tree is a bridge, so cutting one edge disconnects it and lambda = 1."
 		default:
 			a := graphRange(2, 6)
@@ -376,7 +376,7 @@ func (g *connectivityGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			m := graphMin(a, b)
 			kind, ans = "bipartite", m
 			facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-			question = fmt.Sprintf("What is the edge connectivity lambda(K_{%d,%d})? (enter a number)", a, b)
+			question = fmt.Sprintf("What is the edge connectivity $\\lambda(K_{%d,%d})$? (enter a number)", a, b)
 			reason = fmt.Sprintf("K_{%d,%d} has minimum degree %d and the minimum degree is an upper bound on lambda, while the %d edges at one vertex of the smaller side form a cut, so lambda = %d.", a, b, m, m, ans)
 		}
 	}
@@ -413,7 +413,7 @@ func (g *matchingGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		n := 3 + rand.Intn(4) + mathutil.ScaleInt(ctx.Difficulty, 0, 6) // 3..12
 		ans = n / 2
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("What is the maximum matching size in the path graph P_%d?", n)
+		prompt = fmt.Sprintf("What is the maximum matching size in the path graph $P_{%d}$?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. A matching is a set of pairwise non-adjacent edges. In a path graph \\(P_n\\), each matched edge covers 2 vertices, and alternating edges yield the maximum matching: \\(\\nu(P_n) = \\lfloor n / 2 \\rfloor\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), compute \\(\\lfloor %d / 2 \\rfloor\\).\nSubgoal 3: Evaluate and simplify. Evaluate integer division: %d / 2 = %d.", n, n, n, ans)
 
 	case 1:
@@ -421,7 +421,7 @@ func (g *matchingGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		n := 3 + rand.Intn(4) + mathutil.ScaleInt(ctx.Difficulty, 0, 6) // 3..12
 		ans = n / 2
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("What is the maximum matching size in the cycle graph C_%d?", n)
+		prompt = fmt.Sprintf("What is the maximum matching size in the cycle graph $C_{%d}$?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. In a cycle graph \\(C_n\\), choosing alternating edges around the perimeter yields the maximum matching size: \\(\\nu(C_n) = \\lfloor n / 2 \\rfloor\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), compute \\(\\lfloor %d / 2 \\rfloor\\).\nSubgoal 3: Evaluate and simplify. Evaluate integer division: %d / 2 = %d.", n, n, n, ans)
 
 	case 2:
@@ -429,7 +429,7 @@ func (g *matchingGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		n := 3 + rand.Intn(3) + mathutil.ScaleInt(ctx.Difficulty, 0, 5) // 3..10
 		ans = 1
 		facts["n"] = strconv.Itoa(n)
-		prompt = fmt.Sprintf("What is the maximum matching size in the star graph K_{1,%d}?", n)
+		prompt = fmt.Sprintf("What is the maximum matching size in the star graph $K_{1,%d}$?", n)
 		expl = fmt.Sprintf("Subgoal 1: State governing formula. A matching requires edges that do not share any common vertices. In a star graph \\(K_{1,k}\\), every edge is incident to the single central vertex.\nSubgoal 2: Substitute parameters. Since any two edges share the central vertex, no two edges can be included in the same matching.\nSubgoal 3: Evaluate and simplify. The maximum matching size of \\(K_{1,%d}\\) is 1.", n)
 	}
 
@@ -481,7 +481,7 @@ func (g *vertexCoverGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		n := graphRange(3, 15)
 		kind, ans = "path", n/2
 		facts["a"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the minimum vertex cover size of the path P_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the minimum vertex cover size of the path $P_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("Choosing vertices 2, 4 and so on covers every edge of P_%d, and each chosen vertex covers two edges, so the minimum is %d / 2 = %d.", n, n, ans)
 	}
 	cycleClaim := func() {
@@ -492,14 +492,14 @@ func (g *vertexCoverGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		// more than half.
 		kind, ans = "cycle", (n+1)/2
 		facts["a"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the minimum vertex cover size of the cycle C_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the minimum vertex cover size of the cycle $C_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("A cover is the complement of an independent set, and the largest independent set of C_%d has floor(%d / 2) = %d vertices, so the smallest cover has %d - %d = %d.", n, n, n/2, n, n/2, ans)
 	}
 	starClaim := func() {
 		k := graphRange(3, 14)
 		kind, ans = "star", 1
 		facts["a"] = strconv.Itoa(k)
-		question = fmt.Sprintf("What is the minimum vertex cover size of the star K_{1,%d}? (enter a number)", k)
+		question = fmt.Sprintf("What is the minimum vertex cover size of the star $K_{1,%d}$? (enter a number)", k)
 		reason = fmt.Sprintf("The centre meets all %d leaf edges, and no cover can be smaller than one vertex, so the minimum is 1.", k)
 	}
 	bipartiteClaim := func() {
@@ -508,7 +508,7 @@ func (g *vertexCoverGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		m := graphMin(a, b)
 		kind, ans = "bipartite", m
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question = fmt.Sprintf("What is the minimum vertex cover size of K_{%d,%d}? (enter a number)", a, b)
+		question = fmt.Sprintf("What is the minimum vertex cover size of $K_{%d,%d}$? (enter a number)", a, b)
 		reason = fmt.Sprintf("Koenig's theorem equates the cover with the maximum matching, and a matching of K_{%d,%d} saturates the smaller side, so the minimum is %d.", a, b, m)
 	}
 
@@ -560,21 +560,21 @@ func (g *independentSetGen) Generate(ctx generator.GeneratorContext) generator.P
 		n := graphRange(3, 15)
 		kind, ans = "path", (n+1)/2
 		facts["a"] = strconv.Itoa(n)
-		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of the path P_%d? (enter a number)", n)
+		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of the path $P_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("Vertices 1, 3, 5 and so on are pairwise non-adjacent, and no independent set of P_%d is larger, so the maximum is ceil(%d / 2) = %d.", n, n, ans)
 	}
 	cycleClaim := func() {
 		n := graphRange(4, 15)
 		kind, ans = "cycle", n/2
 		facts["a"] = strconv.Itoa(n)
-		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of the cycle C_%d? (enter a number)", n)
+		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of the cycle $C_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("No independent set of C_%d can hold two adjacent vertices, and alternating around the ring gives floor(%d / 2) = %d.", n, n, ans)
 	}
 	starClaim := func() {
 		k := graphRange(3, 14)
 		kind, ans = "star", k
 		facts["a"] = strconv.Itoa(k)
-		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of the star K_{1,%d}? (enter a number)", k)
+		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of the star $K_{1,%d}$? (enter a number)", k)
 		reason = fmt.Sprintf("All %d leaves are pairwise non-adjacent, so they form an independent set of size %d, and the centre cannot join them.", k, ans)
 	}
 	bipartiteClaim := func() {
@@ -586,7 +586,7 @@ func (g *independentSetGen) Generate(ctx generator.GeneratorContext) generator.P
 		}
 		kind, ans = "bipartite", m
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of K_{%d,%d}? (enter a number)", a, b)
+		question = fmt.Sprintf("An independent set has no two adjacent vertices. What is the maximum independent set size of $K_{%d,%d}$? (enter a number)", a, b)
 		reason = fmt.Sprintf("Every vertex of one side is non-adjacent to the rest of its own side, so the larger side of size %d is independent and no larger set is.", m)
 	}
 
@@ -734,7 +734,7 @@ func (g *edgeColoringGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		n := graphRange(3, 15)
 		kind, ans = "path", 2
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the edge chromatic number of the path P_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the edge chromatic number of the path $P_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("Consecutive edges of P_%d share a vertex and must differ, and alternating two colours does that, so the edge chromatic number is 2.", n)
 	}
 	cycleClaim := func() {
@@ -747,7 +747,7 @@ func (g *edgeColoringGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			reason = fmt.Sprintf("C_%d is odd, so two colours cannot alternate all the way round and three are needed: the edge chromatic number is 3.", n)
 		}
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the edge chromatic number of the cycle C_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the edge chromatic number of the cycle $C_{%d}$? (enter a number)", n)
 	}
 	completeClaim := func() {
 		n := graphRange(3, 14)
@@ -760,13 +760,13 @@ func (g *edgeColoringGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			reason = fmt.Sprintf("K_%d with %d odd has %d edges, and each colour class is a matching of at most %d edges, so %d colours cover at most %d edges and %d are needed; %d suffice, so the answer is %d.", n, n, n*(n-1)/2, (n-1)/2, n-1, (n-1)*(n-1)/2, n, n, ans)
 		}
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the edge chromatic number of K_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the edge chromatic number of $K_{%d}$? (enter a number)", n)
 	}
 	starClaim := func() {
 		k := graphRange(2, 14)
 		kind, ans = "star", k
 		facts["n"] = strconv.Itoa(k)
-		question = fmt.Sprintf("What is the edge chromatic number of the star K_{1,%d}? (enter a number)", k)
+		question = fmt.Sprintf("What is the edge chromatic number of the star $K_{1,%d}$? (enter a number)", k)
 		reason = fmt.Sprintf("All %d edges meet at the centre, so no two of them may share a colour and the edge chromatic number is %d.", k, ans)
 	}
 

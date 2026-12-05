@@ -96,21 +96,21 @@ func bernoulliProblem() generator.Problem {
 func reductionProblem() generator.Problem {
 	pool := []odeVerdict{
 		{"Reduction of order needs one known nonzero solution.", true, "The method trades that solution for a procedure that finds the second."},
-		{"Reduction of order sets y = y1 v.", true, "The known solution multiplies an unknown function."},
-		{"Reduction of order produces a first-order equation for v'.", true, "The y1 v term cancels because y1 solves the homogeneous equation."},
-		{"For y'' - y = 0 with y1 = e^x, the second solution is proportional to e^{-x}.", true, "The two independent solutions are e^x and e^{-x}."},
-		{"The second solution formula is y2 = y1 times the integral of exp(-integral P) divided by y1 squared.", true, "This is the standard reduction-of-order formula."},
+		{"Reduction of order sets $y = y_1 v$.", true, "The known solution multiplies an unknown function."},
+		{"Reduction of order produces a first-order equation for $v'$.", true, "The y1 v term cancels because y1 solves the homogeneous equation."},
+		{"For $y'' - y = 0$ with $y_1 = e^x$, the second solution is proportional to $e^{-x}$.", true, "The two independent solutions are e^x and e^{-x}."},
+		{"The second solution formula is $y_2 = y_1 \\int \\frac{\\exp(-\\int P)}{y_1^2}$.", true, "This is the standard reduction-of-order formula."},
 		{"The Wronskian of two independent solutions is nonzero on the interval.", true, "A zero Wronskian would make the solutions dependent."},
-		{"The known solution y1 must be nonzero on the interval.", true, "The reduced equation divides by y1."},
+		{"The known solution $y_1$ must be nonzero on the interval.", true, "The reduced equation divides by y1."},
 		{"Reduction of order applies to linear homogeneous second-order equations.", true, "That is the setting in which the y1 v substitution works."},
 		{"Reduction of order needs two known solutions.", false, "One known solution is enough."},
-		{"Reduction of order sets y = y1 + v.", false, "The unknown function multiplies y1."},
-		{"Reduction of order leaves a second-order equation in v.", false, "The equation drops to first order in v'."},
+		{"Reduction of order sets $y = y_1 + v$.", false, "The unknown function multiplies y1."},
+		{"Reduction of order leaves a second-order equation in $v$.", false, "The equation drops to first order in v'."},
 		{"Reduction of order applies directly to nonlinear equations.", false, "It relies on linearity and superposition."},
 		{"Reduction of order finds the characteristic roots.", false, "That is the constant-coefficient method."},
-		{"The second solution can always be taken equal to y1.", false, "The two solutions must be independent."},
+		{"The second solution can always be taken equal to $y_1$.", false, "The two solutions must be independent."},
 		{"The Wronskian of two independent solutions is zero.", false, "Independence is equivalent to a nonzero Wronskian."},
-		{"The known solution y1 may vanish on the interval.", false, "Division by y1 would fail where it vanishes."},
+		{"The known solution $y_1$ may vanish on the interval.", false, "Division by y1 would fail where it vanishes."},
 	}
 	return countOdeVerdicts("How many of these statements about reduction of order are true?", pool)
 }

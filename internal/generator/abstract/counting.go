@@ -217,21 +217,21 @@ func ufdProblem() generator.Problem {
 
 func fieldExtensionsProblem() generator.Problem {
 	pool := []aaVerdict{
-		{"[C:R] = 2", true, "C is a two-dimensional real vector space"},
-		{"[Q(sqrt 2):Q] = 2", true, "sqrt 2 has minimal polynomial x^2-2"},
-		{"[Q(sqrt 2, sqrt 3):Q] = 4", true, "the two square roots are independent over Q"},
+		{"\\([\\mathbb{C}:\\mathbb{R}] = 2\\)", true, "C is a two-dimensional real vector space"},
+		{"\\([\\mathbb{Q}(\\sqrt{2}):\\mathbb{Q}] = 2\\)", true, "sqrt 2 has minimal polynomial x^2-2"},
+		{"\\([\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}):\\mathbb{Q}] = 4\\)", true, "the two square roots are independent over Q"},
 		{"every finite extension is algebraic", true, "a finite basis gives a polynomial relation"},
-		{"if [L:K] = n then L is an n-dimensional K-vector space", true, "the degree is the dimension"},
-		{"[F_{p^n}:F_p] = n", true, "the extension has p^n elements"},
-		{"Q(sqrt 2) is algebraic over Q", true, "sqrt 2 satisfies x^2-2"},
-		{"a splitting field of x^2-2 over Q has degree 2", true, "the roots are plus and minus sqrt 2"},
+		{"if \\([L:K] = n\\) then \\(L\\) is an \\(n\\)-dimensional \\(K\\)-vector space", true, "the degree is the dimension"},
+		{"\\([\\mathbb{F}_{p^n}:\\mathbb{F}_p] = n\\)", true, "the extension has p^n elements"},
+		{"\\(\\mathbb{Q}(\\sqrt{2})\\) is algebraic over \\(\\mathbb{Q}\\)", true, "sqrt 2 satisfies x^2-2"},
+		{"a splitting field of \\(x^2-2\\) over \\(\\mathbb{Q}\\) has degree 2", true, "the roots are plus and minus sqrt 2"},
 		{"every algebraic extension is finite", false, "the algebraic closure of Q is infinite over Q"},
-		{"[Q(pi):Q] is finite", false, "pi is transcendental"},
-		{"[Q(sqrt 2, sqrt 3):Q] = 2", false, "the degree is four"},
+		{"\\([\\mathbb{Q}(\\pi):\\mathbb{Q}]\\) is finite", false, "pi is transcendental"},
+		{"\\([\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}):\\mathbb{Q}] = 2\\)", false, "the degree is four"},
 		{"every algebraic extension is separable", false, "inseparable extensions exist in positive characteristic"},
-		{"R has finite degree over Q", false, "R is uncountable over a countable field"},
-		{"Q(sqrt 2) is transcendental over Q", false, "sqrt 2 is algebraic"},
-		{"[C:Q] = 2", false, "C has infinite degree over Q"},
+		{"\\(\\mathbb{R}\\) has finite degree over \\(\\mathbb{Q}\\)", false, "R is uncountable over a countable field"},
+		{"\\(\\mathbb{Q}(\\sqrt{2})\\) is transcendental over \\(\\mathbb{Q}\\)", false, "sqrt 2 is algebraic"},
+		{"\\([\\mathbb{C}:\\mathbb{Q}] = 2\\)", false, "C has infinite degree over Q"},
 		{"every finite extension is normal", false, "Q(2^(1/3)) is not normal over Q"},
 	}
 	return countAAVerdicts("How many of these statements about field extensions are true?", pool)
@@ -261,22 +261,22 @@ func galoisTheoryProblem() generator.Problem {
 
 func localizationProblem() generator.Problem {
 	pool := []aaVerdict{
-		{"S^{-1}R consists of fractions r/s with s in S", true, "this is the construction of the localization"},
-		{"R_p is a local ring", true, "it has a unique maximal ideal"},
+		{"\\(S^{-1}R\\) consists of fractions \\(r/s\\) with \\(s \\in S\\)", true, "this is the construction of the localization"},
+		{"\\(R_p\\) is a local ring", true, "it has a unique maximal ideal"},
 		{"localizing a domain at all nonzero elements gives its field of fractions", true, "every nonzero element becomes invertible"},
-		{"Z[1/2] inverts the powers of 2", true, "the allowed denominators are powers of two"},
+		{"\\(\\mathbb{Z}[1/2]\\) inverts the powers of 2", true, "the allowed denominators are powers of two"},
 		{"localization is an exact functor", true, "it preserves short exact sequences"},
 		{"a localization of a Noetherian ring is Noetherian", true, "localization preserves the ascending chain condition"},
-		{"the maximal ideal of R_p is pR_p", true, "the prime ideal generates the unique maximal ideal"},
+		{"the maximal ideal of \\(R_p\\) is \\(pR_p\\)", true, "the prime ideal generates the unique maximal ideal"},
 		{"localization at a prime ideal has exactly one maximal ideal", true, "this is what makes R_p local"},
 		{"localization always produces a field", false, "Z_(p) is local but not a field"},
-		{"R_p has no maximal ideals", false, "pR_p is maximal"},
+		{"\\(R_p\\) has no maximal ideals", false, "pR_p is maximal"},
 		{"localizing a domain can create zero divisors", false, "a subring of the fraction field stays a domain"},
-		{"Z_(p) is the field with p elements", false, "it is a local ring containing Z"},
-		{"localization at S = {1} gives the zero ring", false, "it gives R itself"},
+		{"\\(\\mathbb{Z}_{(p)}\\) is the field with \\(p\\) elements", false, "it is a local ring containing Z"},
+		{"localization at \\(S = \\{1\\}\\) gives the zero ring", false, "it gives R itself"},
 		{"every localization map is injective", false, "zero divisors in S can be killed"},
 		{"localization at a maximal ideal always gives a field", false, "it gives a local ring, not a field in general"},
-		{"R_p is a principal ideal domain for every commutative ring R", false, "localization need not simplify the ideal structure that far"},
+		{"\\(R_p\\) is a principal ideal domain for every commutative ring \\(R\\)", false, "localization need not simplify the ideal structure that far"},
 	}
 	return countAAVerdicts("How many of these statements about localization are true?", pool)
 }

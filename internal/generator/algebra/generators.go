@@ -1647,7 +1647,7 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		}
 		r := rats[rand.Intn(len(rats))]
 		return generator.Problem{
-			Question:    fmt.Sprintf("For the Dirichlet function D(x) (1 on rationals, 0 on irrationals), what is D(%s)? (enter a number)", r.val),
+			Question:    fmt.Sprintf("For the Dirichlet function \\(D(x)\\) (1 on rationals, 0 on irrationals), what is \\(D(%s)\\)? (enter a number)", r.val),
 			Answer:      "1",
 			Explanation: fmt.Sprintf("%s is a rational number, so by definition D(%s) = 1.", r.val, r.val),
 			Facts:       map[string]string{"input": r.val, "kind": "rational", "answer": "1"},
@@ -1664,7 +1664,7 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		}
 		ir := irrats[rand.Intn(len(irrats))]
 		return generator.Problem{
-			Question:    fmt.Sprintf("For the Dirichlet function D(x) (1 on rationals, 0 on irrationals), what is D(%s)? (enter a number)", ir.val),
+			Question:    fmt.Sprintf("For the Dirichlet function \\(D(x)\\) (1 on rationals, 0 on irrationals), what is \\(D(%s)\\)? (enter a number)", ir.val),
 			Answer:      "0",
 			Explanation: fmt.Sprintf("%s is an irrational number, so by definition D(%s) = 0.", ir.val, ir.val),
 			Facts:       map[string]string{"input": ir.val, "kind": "irrational", "answer": "0"},
@@ -1679,7 +1679,7 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 			val := rats[rand.Intn(len(rats))]
 			ans := strconv.Itoa(a + b)
 			return generator.Problem{
-				Question:    fmt.Sprintf("Let D(x) be the Dirichlet function. What is %d D(%s) + %d? (enter a number)", a, val, b),
+				Question:    fmt.Sprintf("Let \\(D(x)\\) be the Dirichlet function. What is \\(%d D(%s) + %d\\)? (enter a number)", a, val, b),
 				Answer:      ans,
 				Explanation: fmt.Sprintf("Since %s is rational, D(%s) = 1. Thus %d(1) + %d = %s.", val, val, a, b, ans),
 				Facts:       map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "input": val, "answer": ans},
@@ -1689,7 +1689,7 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		val := irrats[rand.Intn(len(irrats))]
 		ans := strconv.Itoa(b)
 		return generator.Problem{
-			Question:    fmt.Sprintf("Let D(x) be the Dirichlet function. What is %d D(%s) + %d? (enter a number)", a, val, b),
+			Question:    fmt.Sprintf("Let \\(D(x)\\) be the Dirichlet function. What is \\(%d D(%s) + %d\\)? (enter a number)", a, val, b),
 			Answer:      ans,
 			Explanation: fmt.Sprintf("Since %s is irrational, D(%s) = 0. Thus %d(0) + %d = %s.", val, val, a, b, ans),
 			Facts:       map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "input": val, "answer": ans},

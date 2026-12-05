@@ -390,8 +390,8 @@ func (g *mgfGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	c := claims[rand.Intn(len(claims))]
 	answer := strconv.Itoa(2 * c.b)
 	return generator.Problem{
-		Question: "A random variable has moment generating function M(t) = e^{" + strconv.Itoa(c.a) +
-			"t + " + strconv.Itoa(c.b) + "t²}. What is Var(X)? (enter a number)",
+		Question: "A random variable has moment generating function $M(t) = e^{" + strconv.Itoa(c.a) +
+			"t + " + strconv.Itoa(c.b) + "t^2}$. What is $\\operatorname{Var}(X)$? (enter a number)",
 		Answer: answer,
 		Explanation: "The exponent has the form μt + σ²t²/2, so the coefficient of t² is σ²/2 and σ² = 2b; " +
 			c.reason,

@@ -184,21 +184,21 @@ func slutskyProblem() generator.Problem {
 
 func characteristicFunctionProblem() generator.Problem {
 	pool := []probVerdict{
-		{"The characteristic function of X is phi(t) = E[e^{itX}]", true, "this is the definition"},
+		{"The characteristic function of $X$ is $\\varphi(t) = E[e^{itX}]$", true, "this is the definition"},
 		{"Every random variable has a characteristic function", true, "the complex exponential is bounded"},
 		{"The characteristic function is uniformly continuous", true, "it is a Fourier transform of a probability measure"},
-		{"phi(0) = 1 for every characteristic function", true, "e^0 = 1"},
-		{"|phi(t)| <= 1 for every t", true, "the modulus of an expectation of a unit-modulus variable"},
+		{"$\\varphi(0) = 1$ for every characteristic function", true, "e^0 = 1"},
+		{"$|\\varphi(t)| \\le 1$ for every $t$", true, "the modulus of an expectation of a unit-modulus variable"},
 		{"The characteristic function determines the distribution", true, "inversion recovers the law"},
 		{"Independent variables have characteristic functions that multiply", true, "phi_{X+Y} = phi_X phi_Y"},
 		{"A real characteristic function corresponds to a symmetric distribution", true, "the imaginary part vanishes"},
 		{"The characteristic function requires a density", false, "every distribution has one"},
 		{"A characteristic function can exceed 1 in modulus", false, "bounded by 1"},
 		{"The characteristic function is always differentiable", false, "differentiability depends on moments"},
-		{"If the k-th moment is finite then phi has a k-th derivative at 0", true, "differentiate under the expectation"},
+		{"If the $k$-th moment is finite then $\\varphi$ has a $k$-th derivative at 0", true, "differentiate under the expectation"},
 		{"The characteristic function is the Fourier transform of the distribution", true, "up to a sign convention"},
 		{"Two variables with the same characteristic function have the same distribution", true, "uniqueness follows by inversion"},
-		{"The characteristic function of a point mass at a is e^{iat}", true, "direct computation"},
+		{"The characteristic function of a point mass at $a$ is $e^{iat}$", true, "direct computation"},
 		{"The characteristic function is always real-valued", false, "it is complex in general"},
 	}
 	return countProbVerdicts("How many of these statements about characteristic functions are true?", pool)
@@ -206,20 +206,20 @@ func characteristicFunctionProblem() generator.Problem {
 
 func characteristicSumsProblem() generator.Problem {
 	pool := []probVerdict{
-		{"For independent X and Y, phi_{X+Y} = phi_X phi_Y", true, "the expectation factorises"},
-		{"For iid variables, the characteristic function of the sum is phi^n", true, "multiply n copies"},
+		{"For independent $X$ and $Y$, $\\varphi_{X+Y} = \\varphi_X \\varphi_Y$", true, "the expectation factorises"},
+		{"For iid variables, the characteristic function of the sum is $\\varphi^n$", true, "multiply n copies"},
 		{"The characteristic function of a sum is always the product of the characteristic functions", false, "independence is required"},
-		{"The characteristic function of a normal variable is e^{i mu t - sigma^2 t^2/2}", true, "standard formula"},
-		{"The characteristic function of a Poisson variable is exp(lambda (e^{it} - 1))", true, "standard formula"},
+		{"The characteristic function of a normal variable is $e^{i \\mu t - \\sigma^2 t^2/2}$", true, "standard formula"},
+		{"The characteristic function of a Poisson variable is $\\exp(\\lambda (e^{it} - 1))$", true, "standard formula"},
 		{"The characteristic function of a sum of independent normals is normal", true, "multiply the exponentials"},
 		{"Convolution of densities corresponds to multiplication of characteristic functions", true, "Fourier transform turns convolution into a product"},
-		{"The characteristic function of X + c is e^{ict} phi_X(t)", true, "a shift multiplies by a phase"},
-		{"The characteristic function of -X is the complex conjugate of phi_X", true, "conjugate the exponential"},
+		{"The characteristic function of $X + c$ is $e^{ict} \\varphi_X(t)$", true, "a shift multiplies by a phase"},
+		{"The characteristic function of $-X$ is the complex conjugate of $\\varphi_X$", true, "conjugate the exponential"},
 		{"The product of two characteristic functions need not be a characteristic function", false, "it is the characteristic function of the sum of independent copies"},
 		{"The characteristic function of a Cauchy sum is the product of the factors", true, "independence gives the product"},
 		{"The characteristic function of a sum is the sum of the characteristic functions", false, "that is not how Fourier transforms behave"},
-		{"If X and Y are independent then phi_{X-Y} = phi_X conjugate(phi_Y)", true, "apply the shift and conjugate rules"},
-		{"The characteristic function of an average is phi(t/n)^n", true, "scale the sum"},
+		{"If $X$ and $Y$ are independent then $\\varphi_{X-Y} = \\varphi_X \\overline{\\varphi_Y}$", true, "apply the shift and conjugate rules"},
+		{"The characteristic function of an average is $\\varphi(t/n)^n$", true, "scale the sum"},
 		{"Independence is irrelevant for characteristic functions of sums", false, "the product formula needs it"},
 		{"The characteristic function of a sum of independent indicators is a product of Bernoulli factors", true, "each factor is 1 - p + p e^{it}"},
 	}
@@ -250,11 +250,11 @@ func continuityTheoremProblem() generator.Problem {
 
 func characteristicCLTProblem() generator.Problem {
 	pool := []probVerdict{
-		{"The characteristic function of the standardised sum tends to e^{-t^2/2}", true, "this is the Fourier proof of the CLT"},
-		{"The limiting characteristic function e^{-t^2/2} belongs to a standard normal variable", true, "standard normal transform"},
+		{"The characteristic function of the standardised sum tends to $e^{-t^2/2}$", true, "this is the Fourier proof of the CLT"},
+		{"The limiting characteristic function $e^{-t^2/2}$ belongs to a standard normal variable", true, "standard normal transform"},
 		{"The CLT requires iid variables with finite variance", true, "the classical hypotheses"},
-		{"The characteristic-function proof expands log phi near 0", true, "a Taylor expansion gives the quadratic term"},
-		{"The CLT says the standardised sum converges in distribution to N(0,1)", true, "this is the conclusion"},
+		{"The characteristic-function proof expands $\\log \\varphi$ near 0", true, "a Taylor expansion gives the quadratic term"},
+		{"The CLT says the standardised sum converges in distribution to $N(0,1)$", true, "this is the conclusion"},
 		{"The CLT requires the variables to be normal", false, "only the limit is normal"},
 		{"The CLT gives almost-sure convergence of the standardised sum", false, "the convergence is in distribution"},
 		{"The Lindeberg condition gives a triangular-array CLT", true, "it replaces identical distribution"},
@@ -272,10 +272,10 @@ func characteristicCLTProblem() generator.Problem {
 
 func martingaleProblem() generator.Problem {
 	pool := []probVerdict{
-		{"A martingale satisfies E[X_{n+1} | F_n] = X_n", true, "this is the definition"},
+		{"A martingale satisfies $E[X_{n+1} \\mid F_n] = X_n$", true, "this is the definition"},
 		{"A martingale models a fair game", true, "the expected next value equals the current value"},
-		{"A submartingale satisfies E[X_{n+1} | F_n] >= X_n", true, "the definition of a submartingale"},
-		{"A supermartingale satisfies E[X_{n+1} | F_n] <= X_n", true, "the definition of a supermartingale"},
+		{"A submartingale satisfies $E[X_{n+1} \\mid F_n] \\ge X_n$", true, "the definition of a submartingale"},
+		{"A supermartingale satisfies $E[X_{n+1} \\mid F_n] \\le X_n$", true, "the definition of a supermartingale"},
 		{"Every martingale is a submartingale", false, "equality is a special case, not the general one"},
 		{"Optional stopping holds for every martingale and every stopping time", false, "integrability or boundedness conditions are needed"},
 		{"A martingale has constant expectation", true, "E[X_n] = E[X_0] when integrable"},
