@@ -17,7 +17,7 @@ function shortDate(value?: string): string {
   return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
 }
 
-export default function McpTokensSection() {
+export default function McpTokensSection({ standalone = false }: { standalone?: boolean } = {}) {
   const [tokens, setTokens] = useState<PersonalAccessToken[]>([])
   const [loaded, setLoaded] = useState(false)
   const [name, setName] = useState('')
@@ -123,7 +123,7 @@ export default function McpTokensSection() {
   }
 
   return (
-    <div className="border-t border-mathua-border pt-6 min-w-0">
+    <div className={standalone ? 'min-w-0' : 'border-t border-mathua-border pt-6 min-w-0'}>
       <span className="font-mono text-sm text-mathua-primary">Connect AI tools (MCP)</span>
       <p className="text-mathua-muted text-xs mt-1">
         Connect any MCP-compatible AI tool (Gemini CLI, VS Code Copilot, Cursor, Windsurf, Claude, ChatGPT or another client) to read your course maps, study plans, missing prerequisites, practice hints, worked examples and due reviews. Remote web connectors can use OAuth 2.1 discovery automatically, or you can create a personal access token below. Access is strictly read-only and revocable anytime.

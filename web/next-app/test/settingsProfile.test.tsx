@@ -51,7 +51,7 @@ vi.mock('../lib/api', () => ({
   requestEmailVerification: (...a: unknown[]) => requestEmailVerificationMock(...a),
   uploadAvatar: (...a: unknown[]) => uploadAvatarMock(...a),
   deleteAvatar: (...a: unknown[]) => deleteAvatarMock(...a),
-  getConfig: () => Promise.resolve({ providers: ['google', 'github'] }),
+  getConfig: () => Promise.resolve({ providers: ['google', 'github'], integrations_enabled: false, byok_enabled: true }),
   startOAuthLogin: (...a: unknown[]) => startOAuthLoginMock(...a),
   OAUTH_LABELS: { google: 'Google', github: 'GitHub', facebook: 'Facebook', microsoft: 'Microsoft', apple: 'Apple' },
   avatarImageUrl: () => 'https://x/avatar',
@@ -64,6 +64,10 @@ vi.mock('../lib/api', () => ({
   getCurrentPlan: () => Promise.resolve({ plan: null }),
   getMe: () => Promise.resolve({ student_id: 's1', name: 'A', has_password: true }),
   deleteAccount: vi.fn(),
+  listIntegrations: () => Promise.resolve({ enabled: false, paused: false, providers: [], connections: [] }),
+  listByokKeys: () => Promise.resolve({ providers: [], keys: [] }),
+  saveByokKey: vi.fn(),
+  deleteByokKey: vi.fn(),
   listPersonalTokens: () => Promise.resolve([]),
   createPersonalToken: vi.fn(),
   revokePersonalToken: vi.fn(),
@@ -107,6 +111,7 @@ const defaultNotificationPrefs = {
 
 describe('Settings Profile section', () => {
   beforeEach(() => {
+    window.history.replaceState(null, '', '/settings')
     mockUser = { student_id: 's1', name: 'Ada', username: 'ada' }
     getSettingsMock.mockReset().mockResolvedValue({})
     getIdentitiesMock.mockReset().mockResolvedValue([])
@@ -148,6 +153,9 @@ describe('Settings Profile section', () => {
     fireEvent.submit(form)
   }
 
+  const openTab = async (name: string) => {
+    fireEvent.click(await screen.findByRole('tab', { name }))
+  }
 
   it('says when push is on with no registered device', async () => {
     getNotificationPreferencesMock.mockResolvedValue({
@@ -156,11 +164,13 @@ describe('Settings Profile section', () => {
       digest: 'immediate',
     })
     render(<SettingsPage />)
+    await openTab('Notifications')
     expect(await screen.findByText(/No device is registered for push/)).toBeTruthy()
   })
 
   it('reads the plan from the server and offers a comparison', async () => {
     render(<SettingsPage />)
+    await openTab('Plan & billing')
     expect(await screen.findByText('Compare Free and Plus')).toBeTruthy()
     expect(await screen.findByText('Billing is not open yet. No payment can be taken from this page.')).toBeTruthy()
     expect(screen.getByText('Free')).toBeTruthy()
@@ -180,17 +190,13 @@ describe('Settings Profile section', () => {
       message: 'Mathua Plus is active.',
     })
     render(<SettingsPage />)
+    await openTab('Plan & billing')
     expect(await screen.findByText('Mathua Plus')).toBeTruthy()
     expect(await screen.findByText(/January 15, 2027/)).toBeTruthy()
     expect(await screen.findByText(/January 1, 2027/)).toBeTruthy()
     expect(screen.getByText('See what Plus includes')).toBeTruthy()
   })
 
-  // The account deletion rule refuses to delete an account with a live
-  // subscription. Without this control the learner was told to cancel first and
-  // given no way to do it: the provider portal was not integrated and checkout
-  // was dark. The confirm step also names the date access ends, because
-  // cancelling sounds like it ends access now.
   it('cancels a Plus plan at the end of the paid period after a confirmation', async () => {
     getBillingStatusMock.mockResolvedValue({
       configured: true,
@@ -204,6 +210,7 @@ describe('Settings Profile section', () => {
       message: 'Mathua Plus is active. Access continues until the date shown.',
     })
     render(<SettingsPage />)
+    await openTab('Plan & billing')
     fireEvent.click(await screen.findByRole('button', { name: 'Cancel subscription' }))
     expect(screen.getByText(/Access continues until January 15, 2027/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Yes, cancel' }))
@@ -225,19 +232,18 @@ describe('Settings Profile section', () => {
       message: 'Mathua Plus is active.',
     })
     render(<SettingsPage />)
+    await openTab('Plan & billing')
     expect(await screen.findByText('Mathua Plus')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Cancel subscription' })).toBeNull()
   })
 
   it('does not offer cancellation for a Free plan', async () => {
     render(<SettingsPage />)
+    await openTab('Plan & billing')
     expect(await screen.findByText('Compare Free and Plus')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Cancel subscription' })).toBeNull()
   })
 
-  // The card on file belongs to Paddle. Settings links to the portal rather
-  // than collecting payment details, and the link only exists once Paddle has
-  // a customer record for this account.
   it('opens the Paddle portal from Settings', async () => {
     getBillingStatusMock.mockResolvedValue({
       configured: true,
@@ -254,6 +260,7 @@ describe('Settings Profile section', () => {
     const tab = { opener: null as unknown, location: { href: '' }, close: vi.fn() }
     const openSpy = vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window)
     render(<SettingsPage />)
+    await openTab('Plan & billing')
     fireEvent.click(await screen.findByRole('button', { name: 'Manage payment method and invoices' }))
     await waitFor(() => expect(getBillingPortalMock).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(tab.location.href).toBe('https://sandbox-customer-portal.paddle.com/session/abc'))
@@ -272,12 +279,14 @@ describe('Settings Profile section', () => {
       message: 'Billing is not open yet.',
     })
     render(<SettingsPage />)
+    await openTab('Plan & billing')
     expect(await screen.findByText('Compare Free and Plus')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Manage payment method and invoices' })).toBeNull()
   })
 
   it('prefills the display name and saves it', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     const input = await screen.findByLabelText('Display name')
     expect((input as HTMLInputElement).value).toBe('Ada')
     fireEvent.change(input, { target: { value: '  Ada Lovelace  ' } })
@@ -289,6 +298,7 @@ describe('Settings Profile section', () => {
 
   it('saves recovery email alongside the name', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     fireEvent.change(await screen.findByLabelText('Display name'), { target: { value: 'Ada' } })
     fireEvent.change(screen.getByLabelText(/Recovery email/, { exact: false }), { target: { value: 'ada@example.com' } })
     submitForm(screen.getByText('Save profile'))
@@ -298,6 +308,7 @@ describe('Settings Profile section', () => {
   it('surfaces a taken-email rejection instead of the generic error', async () => {
     updateProfileNameMock.mockRejectedValue(Object.assign(new Error('Update profile failed: 409: email already in use'), { status: 409, serverMessage: 'email already in use' }))
     render(<SettingsPage />)
+    await openTab('Profile')
     fireEvent.change(await screen.findByLabelText('Display name'), { target: { value: 'Ada' } })
     fireEvent.change(screen.getByLabelText(/Recovery email/, { exact: false }), { target: { value: 'taken@example.com' } })
     submitForm(screen.getByText('Save profile'))
@@ -307,6 +318,7 @@ describe('Settings Profile section', () => {
   it('changes the password with current verification', async () => {
     changePasswordMock.mockReset().mockResolvedValue(undefined)
     render(<SettingsPage />)
+    await openTab('Account & security')
     fireEvent.change(await screen.findByLabelText('Current password'), { target: { value: 'Engine!n1' } })
     fireEvent.change(screen.getByLabelText('New password'), { target: { value: 'N3w!passw' } })
     fireEvent.click(screen.getByRole('button', { name: 'Change password' }))
@@ -316,6 +328,7 @@ describe('Settings Profile section', () => {
 
   it('renders one gallery button per curated style', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     await screen.findByText('Pick a character')
     for (const style of DICEBEAR_STYLES) {
       expect(screen.getByRole('button', { name: `Pick ${style} character` })).toBeInTheDocument()
@@ -324,6 +337,7 @@ describe('Settings Profile section', () => {
 
   it('Surprise me re-seeds the whole grid to the new character', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     await screen.findByText('Pick a character')
     const before = screen.getByRole('button', { name: 'Pick bottts character' }).querySelector('img')!.getAttribute('src')!
     expect(before).toContain('seed=s1')
@@ -331,7 +345,6 @@ describe('Settings Profile section', () => {
     await screen.findByText(/not saved yet/)
     const after = screen.getByRole('button', { name: 'Pick bottts character' }).querySelector('img')!.getAttribute('src')!
     expect(after).not.toBe(before)
-    // Every tile shows the same new character in a different outfit.
     const seed = new URL(after).searchParams.get('seed')!
     expect(seed.length).toBeGreaterThan(0)
     for (const style of ['pixel-art', 'lorelei', 'micah']) {
@@ -342,6 +355,7 @@ describe('Settings Profile section', () => {
 
   it('picking an outfit after Surprise keeps the new character', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     fireEvent.click(await screen.findByRole('button', { name: /surprise me/i }))
     await screen.findByText(/not saved yet/)
     const surpriseSeed = new URL(
@@ -356,9 +370,8 @@ describe('Settings Profile section', () => {
   it('Surprise me stages a preview without saving, Save image persists it', async () => {
     getSettingsMock.mockResolvedValue({ avatar_preset: 3 })
     render(<SettingsPage />)
+    await openTab('Profile')
     const surprise = await screen.findByRole('button', { name: /surprise me/i })
-    // U+1F3B2 as an escape: a literal here would be exactly the emoji this asserts is gone,
-    // and the repo's no-emoji guard (test/noEmoji.test.ts) scans test files too.
     expect(surprise.textContent).not.toMatch(/\u{1F3B2}/u)
     expect(surprise.querySelector('svg')).not.toBeNull()
     fireEvent.click(surprise)
@@ -377,6 +390,7 @@ describe('Settings Profile section', () => {
 
   it('gallery pick stages without saving until Save image', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     fireEvent.click(await screen.findByRole('button', { name: 'Pick bottts character' }))
     expect(await screen.findByText(/not saved yet/)).toBeInTheDocument()
     expect(updateSettingsMock).not.toHaveBeenCalled()
@@ -387,6 +401,7 @@ describe('Settings Profile section', () => {
 
   it('Save image is disabled with nothing staged', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     await screen.findByText('Pick a character')
     expect(screen.getByRole('button', { name: 'Save image' })).toBeDisabled()
   })
@@ -394,6 +409,7 @@ describe('Settings Profile section', () => {
   it('failed save keeps the staged pick and shows an error', async () => {
     updateSettingsMock.mockRejectedValue(new Error('offline'))
     render(<SettingsPage />)
+    await openTab('Profile')
     fireEvent.click(await screen.findByRole('button', { name: 'Pick bottts character' }))
     fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     expect(await screen.findByText(/check your connection/)).toBeInTheDocument()
@@ -402,6 +418,7 @@ describe('Settings Profile section', () => {
 
   it('rejects oversize uploads client-side without calling the API', async () => {
     render(<SettingsPage />)
+    await openTab('Profile')
     await screen.findByText('Pick a character')
     const input = document.querySelector('input[type="file"]') as HTMLInputElement
     const big = new File([new Uint8Array(600 * 1024)], 'big.png', { type: 'image/png' })
@@ -413,12 +430,14 @@ describe('Settings Profile section', () => {
   it('shows Remove photo only when a custom photo is set', async () => {
     getSettingsMock.mockResolvedValue({ avatar_custom: true })
     render(<SettingsPage />)
+    await openTab('Profile')
     expect(await screen.findByText('Remove photo')).toBeInTheDocument()
   })
 
   it('lists connected accounts and disconnects', async () => {
     getIdentitiesMock.mockResolvedValue([{ provider: 'github', email: 'ada@example.com' }])
     render(<SettingsPage />)
+    await openTab('Account & security')
     expect(await screen.findByText(/GitHub/)).toBeInTheDocument()
     fireEvent.click(screen.getByText('Disconnect'))
     await waitFor(() => expect(deleteIdentityMock).toHaveBeenCalledWith('github'))
@@ -426,6 +445,7 @@ describe('Settings Profile section', () => {
 
   it('connect starts a link-token OAuth dance', async () => {
     render(<SettingsPage />)
+    await openTab('Account & security')
     fireEvent.click(await screen.findByRole('button', { name: 'Connect GitHub' }))
     await waitFor(() => expect(createLinkTokenMock).toHaveBeenCalled())
     expect(startOAuthLoginMock).toHaveBeenCalledWith('github', { intent: 'link', linkToken: 'linktok' })
@@ -434,23 +454,19 @@ describe('Settings Profile section', () => {
   it('prompts email verification for unverified addresses', async () => {
     mockUser = { student_id: 's1', name: 'Ada', username: 'ada', email: 'ada@example.com', email_verified: false } as never
     render(<SettingsPage />)
+    await openTab('Profile')
     fireEvent.click(await screen.findByRole('button', { name: 'Verify email' }))
     await waitFor(() => expect(requestEmailVerificationMock).toHaveBeenCalled())
     expect(await screen.findByText(/check your inbox/)).toBeInTheDocument()
   })
 
-  // Leaderboard privacy is a three-way choice, not a switch: the middle option
-  // exists so a learner can compete without being named. The default must be the
-  // behaviour that predates the setting, and the value has to reach the same
-  // settings blob the server reads to anonymise the rows.
   it('offers three leaderboard privacy choices with the name shown by default', async () => {
     render(<SettingsPage />)
+    await openTab('Privacy')
     const named = await screen.findByRole('button', { name: 'Show my name' })
     expect(named).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Show as anonymous' })).toHaveAttribute('aria-pressed', 'false')
     expect(screen.getByRole('button', { name: 'Turn off leaderboards' })).not.toHaveAttribute('aria-pressed')
-    // The description names what the middle choice looks like on the board and
-    // what the last one costs, rather than leaving three labels to guess at.
     expect(screen.getByText(/Anonymous gives you a random name/)).toBeInTheDocument()
     expect(screen.getByText(/removes the leaderboard from navigation/)).toBeInTheDocument()
   })
@@ -458,6 +474,7 @@ describe('Settings Profile section', () => {
   it('saves the anonymous choice and keeps the rest of the settings blob', async () => {
     getSettingsMock.mockResolvedValue({ show_timer: true, leaderboard_privacy: 'named' })
     render(<SettingsPage />)
+    await openTab('Privacy')
     fireEvent.click(await screen.findByRole('button', { name: 'Show as anonymous' }))
     await waitFor(() =>
       expect(updateSettingsMock).toHaveBeenCalledWith({ show_timer: true, leaderboard_privacy: 'anonymous' }),
@@ -468,6 +485,7 @@ describe('Settings Profile section', () => {
 
   it('saves the hidden choice, which the server reads to drop the name and the nav entry', async () => {
     render(<SettingsPage />)
+    await openTab('Privacy')
     fireEvent.click(await screen.findByRole('button', { name: 'Turn off leaderboards' }))
     await waitFor(() => expect(updateSettingsMock).toHaveBeenCalledWith({ leaderboard_privacy: 'hidden' }))
     expect(await screen.findByRole('button', { name: 'Turn on leaderboards' })).toBeInTheDocument()
@@ -476,17 +494,15 @@ describe('Settings Profile section', () => {
   it('turns leaderboards back on from the same control', async () => {
     getSettingsMock.mockResolvedValue({ leaderboard_privacy: 'hidden' })
     render(<SettingsPage />)
+    await openTab('Privacy')
     fireEvent.click(await screen.findByRole('button', { name: 'Turn on leaderboards' }))
     await waitFor(() => expect(updateSettingsMock).toHaveBeenCalledWith({ leaderboard_privacy: 'named' }))
     expect(await screen.findByRole('button', { name: 'Show my name' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  // Optimistic UI is only safe if it can be undone. Unlike the timer switch,
-  // this value also removes a navigation destination, so a failed save has to
-  // put the previous choice back rather than leave the app claiming a state the
-  // server never stored.
   it('saves the in-app notification preference through the Phase 1 API', async () => {
     render(<SettingsPage />)
+    await openTab('Notifications')
     const toggle = await screen.findByRole('switch', { name: 'Toggle in-app notifications' })
     fireEvent.click(toggle)
     await waitFor(() =>
@@ -499,6 +515,7 @@ describe('Settings Profile section', () => {
   it('reverts the privacy choice when the save fails', async () => {
     updateSettingsMock.mockRejectedValue(new Error('offline'))
     render(<SettingsPage />)
+    await openTab('Privacy')
     fireEvent.click(await screen.findByRole('button', { name: 'Turn off leaderboards' }))
     expect(await screen.findByText(/check your connection/)).toBeInTheDocument()
     await waitFor(() =>
@@ -507,40 +524,38 @@ describe('Settings Profile section', () => {
     expect(screen.getByRole('button', { name: 'Turn off leaderboards' })).not.toHaveAttribute('aria-pressed')
   })
 
-  it('organizes settings into eight anchored sections with matching navigation links', async () => {
-    const { container } = render(<SettingsPage />)
-    await screen.findByLabelText('Display name')
+  it('opens directly to deep-linked hash tabs (#notifications and #subscription)', async () => {
+    window.history.replaceState(null, '', '/settings#notifications')
+    const { unmount } = render(<SettingsPage />)
+    expect(await screen.findByRole('tab', { name: 'Notifications' })).toHaveAttribute('aria-selected', 'true')
+    expect(await screen.findByRole('switch', { name: 'Toggle in-app notifications' })).toBeInTheDocument()
+    unmount()
 
-    const expectedIds = [
-      'learning',
-      'profile',
-      'notifications',
-      'privacy',
-      'connections',
-      'account',
-      'subscription',
-      'danger',
-    ]
-    for (const id of expectedIds) {
-      expect(container.querySelector(`section#${id}`)).toBeInTheDocument()
-      expect(container.querySelector(`nav[aria-label="Settings sections"] a[href="#${id}"]`)).toBeInTheDocument()
-    }
+    window.history.replaceState(null, '', '/settings#subscription')
+    render(<SettingsPage />)
+    expect(await screen.findByRole('tab', { name: 'Plan & billing' })).toHaveAttribute('aria-selected', 'true')
+    expect(await screen.findByText('Compare Free and Plus')).toBeInTheDocument()
   })
 
-  it('filters sections with the settings search bar and supports clearing', async () => {
-    const { container } = render(<SettingsPage />)
-    const searchInput = await screen.findByRole('searchbox', { name: 'Search settings' })
+  it('jumps directly to the right tab and setting from setting-level search', async () => {
+    render(<SettingsPage />)
+    const searchInput = await screen.findByRole('combobox', { name: 'Search settings' })
+
+    fireEvent.change(searchInput, { target: { value: 'quiet hours' } })
+    const option = await screen.findByRole('button', { name: /Quiet hours and push devices/i })
+    fireEvent.click(option)
+
+    expect(screen.getByRole('tab', { name: 'Notifications' })).toHaveAttribute('aria-selected', 'true')
+    expect(await screen.findByLabelText('Quiet hours start')).toBeInTheDocument()
 
     fireEvent.change(searchInput, { target: { value: 'gemini' } })
-    expect(container.querySelector('section#connections')).toBeInTheDocument()
-    expect(container.querySelector('section#learning')).not.toBeInTheDocument()
-    expect(screen.getByText('Showing 1 of 8 sections.')).toBeInTheDocument()
+    const byokOption = await screen.findByRole('button', { name: /Bring your own AI key/i })
+    fireEvent.click(byokOption)
+
+    expect(screen.getByRole('tab', { name: 'Connections & AI' })).toHaveAttribute('aria-selected', 'true')
+    expect(await screen.findByText('Connect AI tools (MCP)')).toBeInTheDocument()
 
     fireEvent.change(searchInput, { target: { value: 'nonexistent-setting-xyz' } })
-    expect(screen.getByText(/No settings match/)).toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
-    expect(container.querySelector('section#learning')).toBeInTheDocument()
-    expect(container.querySelector('section#danger')).toBeInTheDocument()
+    expect(await screen.findByText(/No settings match/)).toBeInTheDocument()
   })
 })
