@@ -21,6 +21,7 @@ interface SocraticCoachProps {
   mapId?: string
   topicId?: string
   conceptId?: string
+  variant?: 'inline' | 'panel'
   onClose?: () => void
 }
 
@@ -33,6 +34,7 @@ export default function SocraticCoach({
   mapId,
   topicId,
   conceptId,
+  variant = 'inline',
   onClose,
 }: SocraticCoachProps) {
   const [turns, setTurns] = useState<SocraticTurn[]>([])
@@ -96,10 +98,16 @@ export default function SocraticCoach({
 
   const limitReached = turnCount >= maxTurns && maxTurns > 0
 
+  const isPanel = variant === 'panel'
+
   return (
     <div
       data-testid="socratic-coach"
-      className="mt-4 border border-mathua-blue bg-mathua-surface p-4 space-y-3 min-w-0"
+      className={
+        isPanel
+          ? 'flex h-full min-h-0 flex-col bg-mathua-surface p-4 gap-3 min-w-0'
+          : 'mt-4 border border-mathua-blue bg-mathua-surface p-4 space-y-3 min-w-0'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border pb-2.5">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -150,7 +158,14 @@ export default function SocraticCoach({
         One guiding question at a time. Never reveals the final answer and never changes your grade or XP.
       </p>
 
-      <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1" aria-live="polite">
+      <div
+        className={
+          isPanel
+            ? 'min-h-0 flex-1 max-h-72 xl:max-h-none overflow-y-auto space-y-2.5 pr-1'
+            : 'space-y-2.5 max-h-72 overflow-y-auto pr-1'
+        }
+        aria-live="polite"
+      >
         {turns.map((item, idx) => (
           <div
             key={idx}

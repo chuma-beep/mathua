@@ -6,9 +6,14 @@ import ReasoningPage from '../app/reasoning/page'
 const listExercises = vi.fn()
 const listAttempts = vi.fn()
 const submitAttempt = vi.fn()
+const requestSocraticTurn = vi.fn()
 
 vi.mock('../hooks/useAuthState', () => ({
   useAuthState: () => ({ loggedIn: true }),
+}))
+
+vi.mock('../hooks/useTheme', () => ({
+  useTheme: () => ({ mounted: true, theme: 'light', toggleTheme: vi.fn() }),
 }))
 
 vi.mock('../lib/api', () => ({
@@ -16,11 +21,9 @@ vi.mock('../lib/api', () => ({
   listReasoningExercises: (query?: unknown) => listExercises(query),
   listReasoningAttempts: () => listAttempts(),
   submitReasoningAttempt: (...args: unknown[]) => submitAttempt(...args),
+  requestSocraticTurn: (...args: unknown[]) => requestSocraticTurn(...args),
 }))
 
-vi.mock('../components/Header', () => ({ default: () => null }))
-vi.mock('../components/BottomTabs', () => ({ default: () => null }))
-vi.mock('../components/Footer', () => ({ default: () => null }))
 vi.mock('next/link', () => ({
   default: ({ href, children, ...props }: { href: string; children: ReactNode }) => (
     <a href={href} {...props}>{children}</a>
@@ -84,6 +87,14 @@ beforeEach(() => {
     feedback: 'This is a valid proof.',
     created_at: '2026-11-27T00:00:00Z',
   })
+  requestSocraticTurn.mockReset().mockResolvedValue({
+    reply: 'What invariant must hold after shrinking the interval?',
+    turn: 1,
+    max_turns: 6,
+    used_ai: true,
+    using_user_model: true,
+    provider: 'gemini',
+  })
 })
 
 describe('the Reasoning Lab page', () => {
@@ -110,11 +121,22 @@ describe('the Reasoning Lab page', () => {
     expect(screen.getByText(/147 more across 8 domains/)).toBeTruthy()
   })
 
-  it('filters by domain without hiding the list', async () => {
+  it('filters by domain from the compact domain picker without hiding the list', async () => {
     render(<ReasoningPage />)
     await screen.findAllByText('First exercise')
-    fireEvent.click(screen.getAllByRole('button', { name: /Data Structures/ })[0])
+    fireEvent.click(screen.getByRole('button', { name: /Domain filter/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Data Structures/ }))
     expect(screen.getAllByText('First exercise').length).toBeGreaterThan(0)
+  })
+
+  it('filters exercises live using the search input', async () => {
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
+      target: { value: 'merge' },
+    })
+    expect(screen.getByText('Showing 1 of 2')).toBeTruthy()
+    expect(screen.getByText('Second exercise')).toBeTruthy()
   })
 
   it('filters to a concept from the deep link and offers a reset', async () => {
@@ -195,7 +217,8 @@ describe('the Reasoning Lab page', () => {
     })
     render(<ReasoningPage />)
     await screen.findAllByText('First exercise')
-    fireEvent.click(screen.getAllByRole('button', { name: /Calculus I/ })[0])
+    fireEvent.click(screen.getByRole('button', { name: /Domain filter/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Calculus I/ }))
     expect(await screen.findByText(/Calculus I has 18 drills in Mathua Plus/)).toBeTruthy()
     expect(screen.queryByText('No exercise matches these filters.')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'View the 3 free preview exercises' }))
@@ -219,7 +242,49 @@ describe('the Reasoning Lab page', () => {
     })
     render(<ReasoningPage />)
     await screen.findAllByText('First exercise')
-    const chip = screen.getAllByRole('button', { name: /Data Structures/ })[0]
-    expect(chip.textContent).toContain('1/2')
+    fireEvent.click(screen.getByRole('button', { name: /Domain filter/ }))
+    const option = screen.getByRole('button', { name: /Data Structures/ })
+    expect(option.textContent).toContain('1/2')
+  })
+
+  it('switches to the Progress tab and lets the learner jump back to an exercise', async () => {
+    listAttempts.mockResolvedValue({
+      attempts: [
+        {
+          attempt_id: 9,
+          exercise_id: 'reason.proof.second',
+          kind: 'proof_order',
+          concept_id: 'dsa.sorting.merge',
+          correct: true,
+          score: 100,
+          feedback: 'Valid proof.',
+          created_at: '2026-12-01T00:00:00Z',
+        },
+      ],
+      summary: [
+        {
+          concept_id: 'dsa.sorting.merge',
+          attempts: 1,
+          best_score: 100,
+          last_attempt: '2026-12-01T00:00:00Z',
+        },
+      ],
+      by_exercise: {},
+    })
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    fireEvent.click(screen.getByRole('tab', { name: /Progress/ }))
+    expect(await screen.findByText('By concept')).toBeTruthy()
+    expect(screen.getByText('Recent attempts')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Second exercise/ }))
+    expect(await screen.findByRole('heading', { name: 'Second exercise' })).toBeTruthy()
+  })
+
+  it('opens the Socratic coach side panel when Talk it through is clicked', async () => {
+    render(<ReasoningPage />)
+    await screen.findAllByText('First exercise')
+    fireEvent.click(screen.getByRole('button', { name: 'Talk it through' }))
+    expect(await screen.findByText('What invariant must hold after shrinking the interval?')).toBeTruthy()
+    expect(screen.getByText('Using your model')).toBeTruthy()
   })
 })
