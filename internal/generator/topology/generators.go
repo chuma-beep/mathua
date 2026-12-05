@@ -518,7 +518,7 @@ func (g *deRhamGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		n := k + rand.Intn(3) + 1
 		ansStr := "0"
 		q := fmt.Sprintf("By the Poincaré lemma, what is the dimension of the de Rham cohomology group \\(H^{%d}_{\\mathrm{dR}}(\\mathbb{R}^{%d})\\)?", k, n)
-		ex := fmt.Sprintf("Since \\(\\mathbb{R}^{%d}\\) is contractible, the Poincaré lemma implies that every closed %d-form on \\(\\mathbb{R}^{%d}\\) is exact for %d \\ge 1, so \\(H^{%d}_{\\mathrm{dR}}(\\mathbb{R}^{%d}) = 0\\).", n, k, n, k, k, n)
+		ex := fmt.Sprintf("Since \\(\\mathbb{R}^{%d}\\) is contractible, the Poincaré lemma implies that every closed %d-form on \\(\\mathbb{R}^{%d}\\) is exact for \\(%d \\ge 1\\), so \\(H^{%d}_{\\mathrm{dR}}(\\mathbb{R}^{%d}) = 0\\).", n, k, n, k, k, n)
 		return generator.Problem{
 			Question:    q,
 			Answer:      ansStr,

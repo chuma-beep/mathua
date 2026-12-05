@@ -307,8 +307,8 @@ func (g *convergenceGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		}
 		denStr := fmt.Sprintf("%dn + %d", c, d)
 
-		q := fmt.Sprintf("The sequence a_n = (%s)/(%s) converges to what limit? (enter a number)", numStr, denStr)
-		reason := fmt.Sprintf("Divide numerator and denominator by n: the leading term dominates, leaving the limit %d/%d = %s.", a, c, ans)
+		q := fmt.Sprintf("The sequence $a_n = (%s)/(%s)$ converges to what limit? (enter a number)", numStr, denStr)
+		reason := fmt.Sprintf("Divide numerator and denominator by n: the leading term dominates, leaving the limit $%d/%d = %s$.", a, c, ans)
 		return generator.Problem{
 			Question:    q,
 			Answer:      ans,
@@ -320,9 +320,9 @@ func (g *convergenceGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		}
 	}
 	return generator.Problem{
-		Question:    "The sequence a_n = (6n + 1)/(2n + 3) converges to what limit? (enter a number)",
+		Question:    "The sequence $a_n = (6n + 1)/(2n + 3)$ converges to what limit? (enter a number)",
 		Answer:      "3",
-		Explanation: "The leading coefficients give 6/2 = 3.",
+		Explanation: "The leading coefficients give $6/2 = 3$.",
 		Facts: map[string]string{
 			"a": "6", "b": "1", "c": "2", "d": "3", "answer": "3",
 		},

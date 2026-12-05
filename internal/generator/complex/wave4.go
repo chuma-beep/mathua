@@ -14,6 +14,7 @@ import (
 	"fmt"
 	"math/rand"
 	"strconv"
+	"strings"
 
 	"github.com/chuma-beep/mathua/internal/generator"
 )
@@ -148,12 +149,21 @@ func w4Point(re, im int) string {
 	}
 }
 
+// w4PointText writes a point for prose. A non-negative real stays plain text:
+// a lone numeral inside math is escaped as a price and shows its dollars.
+func w4PointText(re, im int) string {
+	if im == 0 && re >= 0 {
+		return strconv.Itoa(re)
+	}
+	return "$" + w4Point(re, im) + "$"
+}
+
 // w4SinZ writes sin z or sin(a z), keeping a unit coefficient implicit.
 func w4SinZ(a int) string {
 	if a == 1 {
-		return "sin z"
+		return "\\sin z"
 	}
-	return fmt.Sprintf("sin(%d z)", a)
+	return fmt.Sprintf("\\sin(%dz)", a)
 }
 
 // w4ZPow writes z or z^a, keeping a unit exponent implicit.
@@ -167,9 +177,9 @@ func w4ZPow(a int) string {
 // w4PiMul writes pi or a pi, keeping a unit coefficient implicit.
 func w4PiMul(a int) string {
 	if a == 1 {
-		return "pi"
+		return "\\pi"
 	}
-	return fmt.Sprintf("%d pi", a)
+	return fmt.Sprintf("%d\\pi", a)
 }
 
 func w4RootsUnity(kp int) generator.Problem {
@@ -179,14 +189,14 @@ func w4RootsUnity(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		if rand.Intn(2) == 0 {
-			return w4C(kp, fmt.Sprintf("How many distinct n-th roots of unity are there for n=%d? (enter a number)", n), strconv.Itoa(n),
-				fmt.Sprintf("The equation z^{%d}=1 has exactly %d distinct roots in the complex plane.", n, n), f)
+			return w4C(kp, fmt.Sprintf("How many distinct $n$-th roots of unity are there for $n=%d$? (enter a number)", n), strconv.Itoa(n),
+				fmt.Sprintf("The equation $z^{%d}=1$ has exactly %d distinct roots in the complex plane.", n, n), f)
 		}
 		return w4C(kp, fmt.Sprintf("The %d-th roots of unity are the vertices of a regular polygon. How many vertices does that polygon have? (enter a number)", n), strconv.Itoa(n),
 			fmt.Sprintf("Each of the %d roots is one vertex, and the roots are equally spaced around the unit circle.", n), f)
 	case 2:
 		if rand.Intn(2) == 0 {
-			return w4C(kp, fmt.Sprintf("For n=%d, what is the sum of all n-th roots of unity? (enter a number)", n), "0",
+			return w4C(kp, fmt.Sprintf("For $n=%d$, what is the sum of all $n$-th roots of unity? (enter a number)", n), "0",
 				"The roots are the vertices of a regular polygon centred at the origin, so their vector sum is 0.", f)
 		}
 		product := 1
@@ -194,12 +204,12 @@ func w4RootsUnity(kp int) generator.Problem {
 			product = -1
 		}
 		w4CI(f, "product", product)
-		return w4C(kp, fmt.Sprintf("For n=%d, what is the product of all n-th roots of unity? (enter a number)", n), strconv.Itoa(product),
-			fmt.Sprintf("The roots are the roots of z^{%d}-1, so their product is (-1)^{%d+1}=%d.", n, n, product), f)
+		return w4C(kp, fmt.Sprintf("For $n=%d$, what is the product of all $n$-th roots of unity? (enter a number)", n), strconv.Itoa(product),
+			fmt.Sprintf("The roots are the roots of $z^{%d}-1$, so their product is $(-1)^{%d+1}=%d$.", n, n, product), f)
 	default:
 		p := w4Phi(n)
-		return w4C(kp, fmt.Sprintf("For n=%d, how many n-th roots of unity are primitive? (enter a number)", n), strconv.Itoa(p),
-			fmt.Sprintf("A primitive root has order exactly %d. Their number is Euler's totient phi(%d)=%d.", n, n, p), f)
+		return w4C(kp, fmt.Sprintf("For $n=%d$, how many $n$-th roots of unity are primitive? (enter a number)", n), strconv.Itoa(p),
+			fmt.Sprintf("A primitive root has order exactly %d. Their number is Euler's totient $\\varphi(%d)=%d$.", n, n, p), f)
 	}
 }
 
@@ -227,14 +237,14 @@ func w4Branches(kp int) generator.Problem {
 		w4CI(f, "n", r)
 		w4CI(f, "re", re)
 		w4CI(f, "im", im)
-		return w4C(kp, fmt.Sprintf("What is the principal argument of %s, in degrees? (enter a number)", w4Point(re, im)), strconv.Itoa(d.deg),
-			fmt.Sprintf("The point %s lies at %d degrees from the positive real axis, inside the principal range (-180, 180], so its principal argument is %d degrees.", w4Point(re, im), d.deg, d.deg), f)
+		return w4C(kp, fmt.Sprintf("What is the principal argument of %s, in degrees? (enter a number)", w4PointText(re, im)), strconv.Itoa(d.deg),
+			fmt.Sprintf("The point %s lies at %d degrees from the positive real axis, inside the principal range $(-180, 180]$, so its principal argument is %d degrees.", w4PointText(re, im), d.deg, d.deg), f)
 	case 2:
 		if rand.Intn(2) == 0 {
 			r := w4CR(2, 14)
 			w4CI(f, "n", r)
-			return w4C(kp, fmt.Sprintf("On the circle |z|=%d, how many points lie on the principal branch cut of Log? (enter a number)", r), "1",
-				"The principal logarithm is cut along the negative real axis. That ray meets the circle at exactly one point, z=-"+strconv.Itoa(r)+".", f)
+			return w4C(kp, fmt.Sprintf("On the circle $|z|=%d$, how many points lie on the principal branch cut of Log? (enter a number)", r), "1",
+				"The principal logarithm is cut along the negative real axis. That ray meets the circle at exactly one point, $z=-"+strconv.Itoa(r)+"$.", f)
 		}
 		d := w4Dirs[rand.Intn(len(w4Dirs))]
 		r := w4CR(2, 9)
@@ -251,15 +261,15 @@ func w4Branches(kp int) generator.Problem {
 		if onCut == 1 {
 			place = "lies on"
 		}
-		return w4C(kp, fmt.Sprintf("For the principal Log, is the point %s on the branch cut? Enter 1 for yes and 0 for no.", w4Point(re, im)), strconv.Itoa(onCut),
-			fmt.Sprintf("The cut is the negative real axis. The point %s %s that ray.", w4Point(re, im), place), f)
+		return w4C(kp, fmt.Sprintf("For the principal Log, is the point %s on the branch cut? Enter 1 for yes and 0 for no.", w4PointText(re, im)), strconv.Itoa(onCut),
+			fmt.Sprintf("The cut is the negative real axis. The point %s %s that ray.", w4PointText(re, im), place), f)
 	default:
 		r := w4CR(2, 14)
 		k := w4CR(1, 5)
 		w4CI(f, "n", r)
 		w4CI(f, "k", k)
-		return w4C(kp, fmt.Sprintf("For z=-%d+%di and z=-%d-%di, is the principal logarithm continuous across the cut? Enter 1 for yes and 0 for no.", r, k, r, k), "0",
-			"The principal arguments approach +180 degrees from above the cut and -180 degrees from below, so the values jump by 2 pi i and the function is not continuous across it.", f)
+		return w4C(kp, fmt.Sprintf("For $z=-%d+%di$ and $z=-%d-%di$, is the principal logarithm continuous across the cut? Enter 1 for yes and 0 for no.", r, k, r, k), "0",
+			"The principal arguments approach +180 degrees from above the cut and -180 degrees from below, so the values jump by $2\\pi i$ and the function is not continuous across it.", f)
 	}
 }
 
@@ -288,14 +298,14 @@ func w4ComplexPowers(kp int) generator.Problem {
 	w4CI(f, "imag", im)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("What is the real part of (1+i)^{%d}? (enter a number)", n), strconv.Itoa(re),
-			fmt.Sprintf("Use (1+i)^2=2i and expand. The real part is %d.", re), f)
+		return w4C(kp, fmt.Sprintf("What is the real part of $(1+i)^{%d}$? (enter a number)", n), strconv.Itoa(re),
+			fmt.Sprintf("Use $(1+i)^2=2i$ and expand. The real part is %d.", re), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("What is the imaginary part of (1+i)^{%d}? (enter a number)", n), strconv.Itoa(im),
-			fmt.Sprintf("Use (1+i)^2=2i and expand. The imaginary part is %d.", im), f)
+		return w4C(kp, fmt.Sprintf("What is the imaginary part of $(1+i)^{%d}$? (enter a number)", n), strconv.Itoa(im),
+			fmt.Sprintf("Use $(1+i)^2=2i$ and expand. The imaginary part is %d.", im), f)
 	default:
-		return w4C(kp, fmt.Sprintf("What is the squared modulus of (1+i)^{%d}? (enter a number)", n), strconv.Itoa(1<<n),
-			fmt.Sprintf("The modulus of 1+i is sqrt(2), so the squared modulus of the power is 2^{%d}=%d.", n, 1<<n), f)
+		return w4C(kp, fmt.Sprintf("What is the squared modulus of $(1+i)^{%d}$? (enter a number)", n), strconv.Itoa(1<<n),
+			fmt.Sprintf("The modulus of $1+i$ is $\\sqrt{2}$, so the squared modulus of the power is $2^{%d}=%d$.", n, 1<<n), f)
 	}
 }
 
@@ -305,18 +315,18 @@ func w4TrigZeros(kp int) generator.Problem {
 	w4CI(f, "k", k)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("How many zeros does sin z have in the interval [-%s, %s]? (enter a number)", w4PiMul(k), w4PiMul(k)), strconv.Itoa(2*k+1),
-			fmt.Sprintf("The zeros are the integer multiples of pi. There are %d of them in that interval.", 2*k+1), f)
+		return w4C(kp, fmt.Sprintf("How many zeros does $\\sin z$ have in the interval $[-%s, %s]$? (enter a number)", w4PiMul(k), w4PiMul(k)), strconv.Itoa(2*k+1),
+			fmt.Sprintf("The zeros are the integer multiples of $\\pi$. There are %d of them in that interval.", 2*k+1), f)
 	case 2:
-		period := "2 pi"
+		period := "2\\pi"
 		if k > 1 {
-			period = fmt.Sprintf("2 pi/%d", k)
+			period = fmt.Sprintf("2\\pi/%d", k)
 		}
-		return w4C(kp, fmt.Sprintf("How many complete periods of %s fit in the interval [0, 2 pi]? (enter a number)", w4SinZ(k)), strconv.Itoa(k),
-			fmt.Sprintf("The period of %s is %s, so exactly %d of them fit in an interval of length 2 pi.", w4SinZ(k), period, k), f)
+		return w4C(kp, fmt.Sprintf("How many complete periods of $%s$ fit in the interval $[0, 2\\pi]$? (enter a number)", w4SinZ(k)), strconv.Itoa(k),
+			fmt.Sprintf("The period of $%s$ is $%s$, so exactly %d of them fit in an interval of length $2\\pi$.", w4SinZ(k), period, k), f)
 	default:
-		return w4C(kp, fmt.Sprintf("How many zeros does cos z have in the interval [0, %d pi]? (enter a number)", 2*k), strconv.Itoa(2*k),
-			fmt.Sprintf("The zeros of cosine are pi/2 plus integer multiples of pi. There are %d in the interval.", 2*k), f)
+		return w4C(kp, fmt.Sprintf("How many zeros does $\\cos z$ have in the interval $[0, %d\\pi]$? (enter a number)", 2*k), strconv.Itoa(2*k),
+			fmt.Sprintf("The zeros of cosine are $\\pi/2$ plus integer multiples of $\\pi$. There are %d in the interval.", 2*k), f)
 	}
 }
 
@@ -330,15 +340,15 @@ type w4HarmCase struct {
 }
 
 var w4HarmCases = []w4HarmCase{
-	{"%d(x^2-y^2)", true, "u_xx=2a and u_yy=-2a, so the Laplacian is zero."},
-	{"%d(x^2+y^2)", false, "u_xx=2a and u_yy=2a, so the Laplacian is 4a, which is not zero."},
-	{"%dxy", true, "u_xx=0 and u_yy=0, so the Laplacian is zero."},
-	{"%d(x^3-3xy^2)", true, "u_xx=6ax and u_yy=-6ax, so the Laplacian is zero."},
-	{"%d(x^3+y^3)", false, "u_xx=6ax and u_yy=6ay, so the Laplacian is 6a(x+y), not identically zero."},
-	{"%dx^2y", false, "u_xx=2ay, so the Laplacian is not identically zero."},
-	{"%de^x sin y", true, "u_xx=a e^x sin y and u_yy=-a e^x sin y, so the Laplacian is zero."},
-	{"%de^x cos y", true, "u_xx=a e^x cos y and u_yy=-a e^x cos y, so the Laplacian is zero."},
-	{"%dx^2y^2", false, "u_xx=2ay^2 and u_yy=2ax^2, so the Laplacian is not identically zero."},
+	{"%d(x^2-y^2)", true, "$u_{xx}=2a$ and $u_{yy}=-2a$, so the Laplacian is zero."},
+	{"%d(x^2+y^2)", false, "$u_{xx}=2a$ and $u_{yy}=2a$, so the Laplacian is $4a$, which is not zero."},
+	{"%dxy", true, "$u_{xx}=0$ and $u_{yy}=0$, so the Laplacian is zero."},
+	{"%d(x^3-3xy^2)", true, "$u_{xx}=6ax$ and $u_{yy}=-6ax$, so the Laplacian is zero."},
+	{"%d(x^3+y^3)", false, "$u_{xx}=6ax$ and $u_{yy}=6ay$, so the Laplacian is $6a(x+y)$, not identically zero."},
+	{"%dx^2y", false, "$u_{xx}=2ay$, so the Laplacian is not identically zero."},
+	{"%de^x \\sin y", true, "$u_{xx}=ae^x \\sin y$ and $u_{yy}=-ae^x \\sin y$, so the Laplacian is zero."},
+	{"%de^x \\cos y", true, "$u_{xx}=ae^x \\cos y$ and $u_{yy}=-ae^x \\cos y$, so the Laplacian is zero."},
+	{"%dx^2y^2", false, "$u_{xx}=2ay^2$ and $u_{yy}=2ax^2$, so the Laplacian is not identically zero."},
 }
 
 func w4HarmonicConjugate(kp int) generator.Problem {
@@ -347,8 +357,8 @@ func w4HarmonicConjugate(kp int) generator.Problem {
 	case 1:
 		a := w4CR(1, 14)
 		w4CI(f, "a", a)
-		return w4C(kp, fmt.Sprintf("For u=%d(x^2-y^2), what is the coefficient of xy in a harmonic conjugate v? (enter a number)", a), strconv.Itoa(2*a),
-			fmt.Sprintf("The Cauchy-Riemann equations give v=2*%d xy plus a constant, so the coefficient is %d.", a, 2*a), f)
+		return w4C(kp, fmt.Sprintf("For $u=%d(x^2-y^2)$, what is the coefficient of $xy$ in a harmonic conjugate $v$? (enter a number)", a), strconv.Itoa(2*a),
+			fmt.Sprintf("The Cauchy-Riemann equations give $v=2 \\cdot %dxy$ plus a constant, so the coefficient is %d.", a, 2*a), f)
 	case 2:
 		a := w4CR(1, 12)
 		c := w4HarmCases[rand.Intn(len(w4HarmCases))]
@@ -363,8 +373,8 @@ func w4HarmonicConjugate(kp int) generator.Problem {
 		if c.harmonic {
 			answer = "1"
 		}
-		return w4C(kp, fmt.Sprintf("Is u=%s harmonic? Enter 1 for yes and 0 for no.", expr), answer,
-			fmt.Sprintf("Write a=%d. Then %s", a, c.why), f)
+		return w4C(kp, fmt.Sprintf("Is $u=%s$ harmonic? Enter 1 for yes and 0 for no.", expr), answer,
+			fmt.Sprintf("Write $a=%d$. Then %s", a, c.why), f)
 	default:
 		a := w4CR(1, 6)
 		x0 := w4CR(1, 4)
@@ -373,8 +383,8 @@ func w4HarmonicConjugate(kp int) generator.Problem {
 		w4CI(f, "a", a)
 		w4CI(f, "x0", x0)
 		w4CI(f, "y0", y0)
-		return w4C(kp, fmt.Sprintf("For u=%d(x^2-y^2), a harmonic conjugate is v=2*%d xy. What is v(%d,%d)? (enter a number)", a, a, x0, y0), strconv.Itoa(v),
-			fmt.Sprintf("Substitute x=%d and y=%d: v=2*%d*%d*%d=%d.", x0, y0, a, x0, y0, v), f)
+		return w4C(kp, fmt.Sprintf("For $u=%d(x^2-y^2)$, a harmonic conjugate is $v=2 \\cdot %dxy$. What is $v(%d,%d)$? (enter a number)", a, a, x0, y0), strconv.Itoa(v),
+			fmt.Sprintf("Substitute $x=%d$ and $y=%d$: $v=2 \\cdot %d \\cdot %d \\cdot %d=%d$.", x0, y0, a, x0, y0, v), f)
 	}
 }
 
@@ -389,13 +399,13 @@ func w4PoissonKernel(kp int) generator.Problem {
 	p0 := (r[1] + r[0]) / (r[1] - r[0])
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("What is the Poisson kernel P_r(0) for r=%d/%d? (enter a number)", r[0], r[1]), strconv.Itoa(p0),
-			fmt.Sprintf("At theta=0, P_r=(1-r^2)/(1-r)^2=(1+r)/(1-r)=%d.", p0), f)
+		return w4C(kp, fmt.Sprintf("What is the Poisson kernel $P_r(0)$ for $r=%d/%d$? (enter a number)", r[0], r[1]), strconv.Itoa(p0),
+			fmt.Sprintf("At $\\theta=0$, $P_r=(1-r^2)/(1-r)^2=(1+r)/(1-r)=%d$.", p0), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("For r=%d/%d, what value does the Poisson integral of the constant boundary value %d approach? (enter a number)", r[0], r[1], c), strconv.Itoa(c),
+		return w4C(kp, fmt.Sprintf("For $r=%d/%d$, what value does the Poisson integral of the constant boundary value %d approach? (enter a number)", r[0], r[1], c), strconv.Itoa(c),
 			fmt.Sprintf("The Poisson kernel is an approximate identity, so the integral tends to the boundary value %d.", c), f)
 	default:
-		return w4C(kp, fmt.Sprintf("For r=%d/%d, what is the integral of %d P_r over a full turn? (enter a number)", r[0], r[1], c), strconv.Itoa(c),
+		return w4C(kp, fmt.Sprintf("For $r=%d/%d$, what is the integral of $%dP_r$ over a full turn? (enter a number)", r[0], r[1], c), strconv.Itoa(c),
 			fmt.Sprintf("The Poisson kernel integrates to 1, so scaling it by %d gives integral %d.", c, c), f)
 	}
 }
@@ -410,25 +420,25 @@ func w4Rouche(kp int) generator.Problem {
 	w4CI(f, "a", a)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("On |z|=1, does |z^{%d}| < |%d z^{%d}|? Enter 1 for yes and 0 for no.", n, a, m), "1",
-			fmt.Sprintf("On the unit circle, |z^{%d}|=1 while |%d z^{%d}|=%d, which is larger.", n, a, m, a), f)
+		return w4C(kp, fmt.Sprintf("On $|z|=1$, does $|z^{%d}| < |%dz^{%d}|$? Enter 1 for yes and 0 for no.", n, a, m), "1",
+			fmt.Sprintf("On the unit circle, $|z^{%d}|=1$ while $|%dz^{%d}|=%d$, which is larger.", n, a, m, a), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("How many zeros does z^{%d}+%d z^{%d} have inside |z|<1? (enter a number)", n, a, m), strconv.Itoa(m),
-			fmt.Sprintf("Rouche's theorem compares the function with %d z^{%d}, which has a zero of order %d at 0.", a, m, m), f)
+		return w4C(kp, fmt.Sprintf("How many zeros does $z^{%d}+%dz^{%d}$ have inside $|z|<1$? (enter a number)", n, a, m), strconv.Itoa(m),
+			fmt.Sprintf("Rouche's theorem compares the function with $%dz^{%d}$, which has a zero of order %d at 0.", a, m, m), f)
 	default:
-		return w4C(kp, fmt.Sprintf("Rouche's theorem says z^{%d}+%d z^{%d} has the same number of zeros inside |z|<1 as which monomial? Enter its exponent.", n, a, m), strconv.Itoa(m),
-			fmt.Sprintf("The dominant term on the circle is %d z^{%d}, so the zero count is %d.", a, m, m), f)
+		return w4C(kp, fmt.Sprintf("Rouche's theorem says $z^{%d}+%dz^{%d}$ has the same number of zeros inside $|z|<1$ as which monomial? Enter its exponent.", n, a, m), strconv.Itoa(m),
+			fmt.Sprintf("The dominant term on the circle is $%dz^{%d}$, so the zero count is %d.", a, m, m), f)
 	}
 }
 
 // w4AnalyticForms are entire nonconstant functions with one integer parameter.
 var w4AnalyticForms = []string{
-	"z^2+%d", "z^3+%dz", "e^z+%d", "sin z+%d", "cos z+%d", "z^4-%dz^2", "e^{%dz}",
+	"z^2+%d", "z^3+%dz", "e^z+%d", "\\sin z+%d", "\\cos z+%d", "z^4-%dz^2", "e^{%dz}",
 }
 
 // w4NonAnalyticForms are functions that fail the hypothesis of the open mapping
 // theorem because they are not analytic.
-var w4NonAnalyticForms = []string{"conjugate z", "|z|^2", "Re z", "Im z+%d"}
+var w4NonAnalyticForms = []string{"\\bar{z}", "|z|^2", "\\operatorname{Re} z", "\\operatorname{Im} z+%d"}
 
 func w4OpenMapping(kp int) generator.Problem {
 	f := map[string]string{}
@@ -438,7 +448,7 @@ func w4OpenMapping(kp int) generator.Problem {
 		expr := fmt.Sprintf(w4AnalyticForms[rand.Intn(len(w4AnalyticForms))], a)
 		w4CI(f, "a", a)
 		w4CI(f, "applies", 1)
-		return w4C(kp, fmt.Sprintf("For the nonconstant analytic function f(z)=%s, is the image of an open set open? Enter 1 for yes and 0 for no.", expr), "1",
+		return w4C(kp, fmt.Sprintf("For the nonconstant analytic function $f(z)=%s$, is the image of an open set open? Enter 1 for yes and 0 for no.", expr), "1",
 			"The open mapping theorem says every nonconstant analytic function maps open sets to open sets.", f)
 	case 2:
 		a := w4CR(1, 9)
@@ -446,7 +456,7 @@ func w4OpenMapping(kp int) generator.Problem {
 			a = -a
 		}
 		w4CI(f, "a", a)
-		return w4C(kp, fmt.Sprintf("For the constant function f(z)=%d, is the image of the open unit disk open? Enter 1 for yes and 0 for no.", a), "0",
+		return w4C(kp, fmt.Sprintf("For the constant function $f(z)=%d$, is the image of the open unit disk open? Enter 1 for yes and 0 for no.", a), "0",
 			fmt.Sprintf("A constant map sends the disk to the single point %d, and a point is not open in the plane.", a), f)
 	default:
 		a := w4CR(1, 12)
@@ -458,10 +468,11 @@ func w4OpenMapping(kp int) generator.Problem {
 			applies = 1
 			why = "The function is nonconstant and analytic, so the theorem applies."
 		}
-		expr := fmt.Sprintf(forms[rand.Intn(len(forms))], a)
+		// Some non-analytic forms carry no parameter, and Sprintf would append %!(EXTRA ...) to them.
+		expr := strings.ReplaceAll(forms[rand.Intn(len(forms))], "%d", strconv.Itoa(a))
 		w4CI(f, "a", a)
 		w4CI(f, "applies", applies)
-		return w4C(kp, fmt.Sprintf("Does the open mapping theorem apply to f(z)=%s on the unit disk? Enter 1 for yes and 0 for no.", expr), strconv.Itoa(applies), why, f)
+		return w4C(kp, fmt.Sprintf("Does the open mapping theorem apply to $f(z)=%s$ on the unit disk? Enter 1 for yes and 0 for no.", expr), strconv.Itoa(applies), why, f)
 	}
 }
 
@@ -477,12 +488,12 @@ var w4CasoratiCases = []w4SingCase{
 	{"e^{%d/z}", true, "The exponential is never zero."},
 	{"%de^{1/z}", true, "A nonzero multiple of the exponential is never zero."},
 	{"e^{1/(%dz)}", true, "The exponential is never zero."},
-	{"e^{%d/z}+1", false, "It attains zero where e^{%d/z}=-1."},
-	{"e^{%d/z}-1", false, "It attains zero where e^{%d/z}=1."},
-	{"e^{%d/z}+i", false, "It attains zero where e^{%d/z}=-i."},
-	{"sin(%d/z)", false, "It attains zero wherever %d/z is an integer multiple of pi."},
-	{"cos(%d/z)", false, "It attains zero wherever %d/z is pi/2 plus an integer multiple of pi."},
-	{"sinh(%d/z)", false, "It attains zero wherever %d/z is an integer multiple of pi i."},
+	{"e^{%d/z}+1", false, "It attains zero where $e^{%d/z}=-1$."},
+	{"e^{%d/z}-1", false, "It attains zero where $e^{%d/z}=1$."},
+	{"e^{%d/z}+i", false, "It attains zero where $e^{%d/z}=-i$."},
+	{"\\sin(%d/z)", false, "It attains zero wherever $%d/z$ is an integer multiple of $\\pi$."},
+	{"\\cos(%d/z)", false, "It attains zero wherever $%d/z$ is $\\pi/2$ plus an integer multiple of $\\pi$."},
+	{"\\sinh(%d/z)", false, "It attains zero wherever $%d/z$ is an integer multiple of $\\pi i$."},
 }
 
 func w4Casorati(kp int) generator.Problem {
@@ -493,11 +504,11 @@ func w4Casorati(kp int) generator.Problem {
 		w4CI(f, "a", a)
 		w4CI(f, "coeff", a)
 		if rand.Intn(2) == 0 {
-			return w4C(kp, fmt.Sprintf("The Laurent expansion of f(z)=e^{%d/z} about 0 has coefficient of z^{-1} equal to what? (enter a number)", a), strconv.Itoa(a),
-				fmt.Sprintf("The expansion contains the term %d/z, so the coefficient of z^{-1} is %d.", a, a), f)
+			return w4C(kp, fmt.Sprintf("The Laurent expansion of $f(z)=e^{%d/z}$ about 0 has coefficient of $z^{-1}$ equal to what? (enter a number)", a), strconv.Itoa(a),
+				fmt.Sprintf("The expansion contains the term $%d/z$, so the coefficient of $z^{-1}$ is %d.", a, a), f)
 		}
-		return w4C(kp, fmt.Sprintf("The Laurent expansion of f(z)=%de^{1/z} about 0 has coefficient of z^{-1} equal to what? (enter a number)", a), strconv.Itoa(a),
-			fmt.Sprintf("The expansion contains the term %d/z, so the coefficient of z^{-1} is %d.", a, a), f)
+		return w4C(kp, fmt.Sprintf("The Laurent expansion of $f(z)=%de^{1/z}$ about 0 has coefficient of $z^{-1}$ equal to what? (enter a number)", a), strconv.Itoa(a),
+			fmt.Sprintf("The expansion contains the term $%d/z$, so the coefficient of $z^{-1}$ is %d.", a, a), f)
 	case 2:
 		a := w4CR(1, 14)
 		c := w4CasoratiCases[rand.Intn(len(w4CasoratiCases))]
@@ -512,13 +523,13 @@ func w4Casorati(kp int) generator.Problem {
 		if c.omitZero {
 			answer = "1"
 		}
-		return w4C(kp, fmt.Sprintf("Does f(z)=%s omit the value 0 near 0? Enter 1 for yes and 0 for no.", expr), answer, c.why, f)
+		return w4C(kp, fmt.Sprintf("Does $f(z)=%s$ omit the value 0 near 0? Enter 1 for yes and 0 for no.", expr), answer, c.why, f)
 	default:
 		a := w4CR(1, 14)
 		c := w4CasoratiCases[rand.Intn(len(w4CasoratiCases))]
 		expr := fmt.Sprintf(c.expr, a)
 		w4CI(f, "a", a)
-		return w4C(kp, fmt.Sprintf("By Casorati-Weierstrass, is the image of a punctured neighbourhood of 0 under f(z)=%s dense in the plane? Enter 1 for yes and 0 for no.", expr), "1",
+		return w4C(kp, fmt.Sprintf("By Casorati-Weierstrass, is the image of a punctured neighbourhood of 0 under $f(z)=%s$ dense in the plane? Enter 1 for yes and 0 for no.", expr), "1",
 			"The function has an essential singularity at 0, so Casorati-Weierstrass says its image on every punctured neighbourhood is dense.", f)
 	}
 }
@@ -536,12 +547,12 @@ var w4PicardCases = []w4PicardCase{
 	{"%de^{1/z}", 1, "A nonzero multiple of the exponential omits only 0."},
 	{"e^{1/(%dz)}", 1, "The exponential omits only 0."},
 	{"e^{%d/z}+1", 1, "The shifted exponential omits only 1."},
-	{"e^{%d/z}-1", 1, "The shifted exponential omits only -1."},
-	{"e^{%d/z}+i", 1, "The shifted exponential omits only -i."},
-	{"sin(%d/z)", 0, "The sine is surjective on the plane, so it omits no value."},
-	{"cos(%d/z)", 0, "The cosine is surjective on the plane, so it omits no value."},
-	{"sinh(%d/z)", 0, "The hyperbolic sine is surjective on the plane, so it omits no value."},
-	{"cosh(%d/z)", 0, "The hyperbolic cosine is surjective on the plane, so it omits no value."},
+	{"e^{%d/z}-1", 1, "The shifted exponential omits only $-1$."},
+	{"e^{%d/z}+i", 1, "The shifted exponential omits only $-i$."},
+	{"\\sin(%d/z)", 0, "The sine is surjective on the plane, so it omits no value."},
+	{"\\cos(%d/z)", 0, "The cosine is surjective on the plane, so it omits no value."},
+	{"\\sinh(%d/z)", 0, "The hyperbolic sine is surjective on the plane, so it omits no value."},
+	{"\\cosh(%d/z)", 0, "The hyperbolic cosine is surjective on the plane, so it omits no value."},
 }
 
 func w4Picard(kp int) generator.Problem {
@@ -553,12 +564,12 @@ func w4Picard(kp int) generator.Problem {
 	w4CI(f, "omitted", c.omitted)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("Picard's great theorem says that near the essential singularity of f(z)=%s, the function omits at most how many values? (enter a number)", expr), "1",
+		return w4C(kp, fmt.Sprintf("Picard's great theorem says that near the essential singularity of $f(z)=%s$, the function omits at most how many values? (enter a number)", expr), "1",
 			"At most one value can be omitted in every punctured neighbourhood of an essential singularity.", f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("How many values does f(z)=%s omit near 0? (enter a number)", expr), strconv.Itoa(c.omitted), c.why, f)
+		return w4C(kp, fmt.Sprintf("How many values does $f(z)=%s$ omit near 0? (enter a number)", expr), strconv.Itoa(c.omitted), c.why, f)
 	default:
-		return w4C(kp, fmt.Sprintf("Can f(z)=%s omit two distinct values near 0? Enter 1 for yes and 0 for no.", expr), "0",
+		return w4C(kp, fmt.Sprintf("Can $f(z)=%s$ omit two distinct values near 0? Enter 1 for yes and 0 for no.", expr), "0",
 			"Picard's theorem allows at most one omitted value near an essential singularity, so two cannot be omitted.", f)
 	}
 }
@@ -569,14 +580,14 @@ func w4AnalyticContinuation(kp int) generator.Problem {
 	w4CI(f, "a", a)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("What is the radius of convergence around 0 of 1/(1-z/%d)? (enter a number)", a), strconv.Itoa(a),
-			fmt.Sprintf("The nearest singularity is the pole at z=%d, so the radius is %d.", a, a), f)
+		return w4C(kp, fmt.Sprintf("What is the radius of convergence around 0 of $1/(1-z/%d)$? (enter a number)", a), strconv.Itoa(a),
+			fmt.Sprintf("The nearest singularity is the pole at $z=%d$, so the radius is %d.", a, a), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("The analytic continuation of 1/(1-z/%d) is evaluated at z=%d. What is the value? (enter a number)", a, a+1), strconv.Itoa(-a),
-			fmt.Sprintf("1/(1-(%d)/%d)=1/(-1/%d)=-%d.", a+1, a, a, a), f)
+		return w4C(kp, fmt.Sprintf("The analytic continuation of $1/(1-z/%d)$ is evaluated at $z=%d$. What is the value? (enter a number)", a, a+1), strconv.Itoa(-a),
+			fmt.Sprintf("$1/(1-(%d)/%d)=1/(-1/%d)=-%d$.", a+1, a, a, a), f)
 	default:
-		return w4C(kp, fmt.Sprintf("Can 1/(1-z/%d) be continued analytically through every point of the circle |z|=%d except z=%d? Enter 1 for yes and 0 for no.", a, a, a), "1",
-			fmt.Sprintf("The only obstruction on the circle is the pole at z=%d, so every other point of the circle is a regular point of the continuation.", a), f)
+		return w4C(kp, fmt.Sprintf("Can $1/(1-z/%d)$ be continued analytically through every point of the circle $|z|=%d$ except $z=%d$? Enter 1 for yes and 0 for no.", a, a, a), "1",
+			fmt.Sprintf("The only obstruction on the circle is the pole at $z=%d$, so every other point of the circle is a regular point of the continuation.", a), f)
 	}
 }
 
@@ -588,14 +599,14 @@ func w4Monodromy(kp int) generator.Problem {
 	w4CI(f, "n", n)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("When log(z^%d) is continued once around the origin, by how many times 2 pi i does it change? (enter a number)", m), strconv.Itoa(m),
-			fmt.Sprintf("log(z^%d)=%d log z plus a constant, so one turn adds %d times 2 pi i.", m, m, m), f)
+		return w4C(kp, fmt.Sprintf("When $\\log(z^%d)$ is continued once around the origin, by how many times $2\\pi i$ does it change? (enter a number)", m), strconv.Itoa(m),
+			fmt.Sprintf("$\\log(z^%d)=%d\\log z$ plus a constant, so one turn adds %d times $2\\pi i$.", m, m, m), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("After %d turns around the origin, how many times 2 pi i does log z change? (enter a number)", n), strconv.Itoa(n),
-			fmt.Sprintf("Each turn adds 2 pi i, so %d turns add %d times 2 pi i.", n, n), f)
+		return w4C(kp, fmt.Sprintf("After %d turns around the origin, how many times $2\\pi i$ does $\\log z$ change? (enter a number)", n), strconv.Itoa(n),
+			fmt.Sprintf("Each turn adds $2\\pi i$, so %d turns add %d times $2\\pi i$.", n, n), f)
 	default:
-		return w4C(kp, fmt.Sprintf("Does log(z^%d) return to its original branch after one loop around the origin? Enter 1 for yes and 0 for no.", m), "0",
-			fmt.Sprintf("One loop adds %d times 2 pi i, which is nonzero, so monodromy is nontrivial.", m), f)
+		return w4C(kp, fmt.Sprintf("Does $\\log(z^%d)$ return to its original branch after one loop around the origin? Enter 1 for yes and 0 for no.", m), "0",
+			fmt.Sprintf("One loop adds %d times $2\\pi i$, which is nonzero, so monodromy is nontrivial.", m), f)
 	}
 }
 
@@ -615,19 +626,19 @@ func w4RiemannSurface(kp int) generator.Problem {
 	w4CI(f, "a", a)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("How many sheets does the Riemann surface of %s have? (enter a number)", w4RootExpr(a, n)), strconv.Itoa(n),
-			fmt.Sprintf("Continuing %s once around its branch point multiplies it by a primitive %d-th root of unity, so %d sheets are needed.", w4RootExpr(a, n), n, n), f)
+		return w4C(kp, fmt.Sprintf("How many sheets does the Riemann surface of $%s$ have? (enter a number)", w4RootExpr(a, n)), strconv.Itoa(n),
+			fmt.Sprintf("Continuing $%s$ once around its branch point multiplies it by a primitive %d-th root of unity, so %d sheets are needed.", w4RootExpr(a, n), n, n), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("For %s, at which real point is the branch point? (enter the coordinate)", w4RootExpr(a, n)), strconv.Itoa(a),
-			fmt.Sprintf("The function %s is singular at the point where its argument vanishes, namely z=%d.", w4RootExpr(a, n), a), f)
+		return w4C(kp, fmt.Sprintf("For $%s$, at which real point is the branch point? (enter the coordinate)", w4RootExpr(a, n)), strconv.Itoa(a),
+			fmt.Sprintf("The function $%s$ is singular at the point where its argument vanishes, namely $z=%d$.", w4RootExpr(a, n), a), f)
 	default:
-		model := fmt.Sprintf("w^{%d}=z", n)
+		model := fmt.Sprintf("$w^{%d}=z$", n)
 		where := "the origin"
 		if a != 0 {
-			model = fmt.Sprintf("w^{%d}=z-%d", n, a)
-			where = fmt.Sprintf("z=%d", a)
+			model = fmt.Sprintf("$w^{%d}=z-%d$", n, a)
+			where = fmt.Sprintf("$z=%d$", a)
 		}
-		return w4C(kp, fmt.Sprintf("For the local model %s near the branch point %s, the projection to z is how many-to-one away from the branch point? (enter a number)", model, where), strconv.Itoa(n),
+		return w4C(kp, fmt.Sprintf("For the local model $%s$ near the branch point %s, the projection to z is how many-to-one away from the branch point? (enter a number)", model, where), strconv.Itoa(n),
 			fmt.Sprintf("The local model is an %d-sheeted cover, so the projection is %d-to-one away from the branch point.", n, n), f)
 	}
 }
@@ -640,12 +651,12 @@ type w4EllCase struct {
 }
 
 var w4EllCases = []w4EllCase{
-	{"wp(z)+%d", 2},
-	{"wp(z)^2+%d", 4},
-	{"wp'(z)^2+%d", 6},
-	{"wp(z)wp'(z)+%d", 5},
-	{"%dwp(z)", 2},
-	{"wp(z)^3+%d", 6},
+	{"\\wp(z)+%d", 2},
+	{"\\wp(z)^2+%d", 4},
+	{"\\wp'(z)^2+%d", 6},
+	{"\\wp(z)\\wp'(z)+%d", 5},
+	{"%d\\wp(z)", 2},
+	{"\\wp(z)^3+%d", 6},
 }
 
 func w4Elliptic(kp int) generator.Problem {
@@ -657,14 +668,14 @@ func w4Elliptic(kp int) generator.Problem {
 	w4CI(f, "poles", c.poles)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("How many independent periods does the nonconstant elliptic function %s have? (enter a number)", expr), "2",
+		return w4C(kp, fmt.Sprintf("How many independent periods does the nonconstant elliptic function $%s$ have? (enter a number)", expr), "2",
 			"An elliptic function is doubly periodic, so its period lattice has rank 2.", f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("What is the sum of the residues of %s in one fundamental parallelogram? (enter a number)", expr), "0",
+		return w4C(kp, fmt.Sprintf("What is the sum of the residues of $%s$ in one fundamental parallelogram? (enter a number)", expr), "0",
 			"The sum of the residues is zero because the boundary integrals cancel in pairs.", f)
 	default:
-		return w4C(kp, fmt.Sprintf("Counting multiplicity, how many poles does %s have in one fundamental parallelogram? (enter a number)", expr), strconv.Itoa(c.poles),
-			fmt.Sprintf("wp has a double pole at each lattice point and wp' has a triple pole, so this combination has a pole of order %d.", c.poles), f)
+		return w4C(kp, fmt.Sprintf("Counting multiplicity, how many poles does $%s$ have in one fundamental parallelogram? (enter a number)", expr), strconv.Itoa(c.poles),
+			fmt.Sprintf("$\\wp$ has a double pole at each lattice point and $\\wp'$ has a triple pole, so this combination has a pole of order %d.", c.poles), f)
 	}
 }
 
@@ -683,36 +694,36 @@ func w4ModularForms(kp int) generator.Problem {
 	case 1:
 		k := w4CR(1, 14)
 		w4CI(f, "k", k)
-		expr := w4WeightForm("E4", k)
-		why := "E4 has weight 4."
+		expr := w4WeightForm("E_4", k)
+		why := "$E_4$ has weight 4."
 		if k > 1 {
-			why = fmt.Sprintf("Each E4 has weight 4, so the %d-th power has weight %d.", k, 4*k)
+			why = fmt.Sprintf("Each $E_4$ has weight 4, so the %d-th power has weight %d.", k, 4*k)
 		}
-		return w4C(kp, fmt.Sprintf("What is the weight of %s? (enter a number)", expr), strconv.Itoa(4*k), why, f)
+		return w4C(kp, fmt.Sprintf("What is the weight of $%s$? (enter a number)", expr), strconv.Itoa(4*k), why, f)
 	case 2:
 		p := w4CR(0, 4)
 		q := w4CR(1, 12)
 		w4CI(f, "p", p)
 		w4CI(f, "q", q)
-		expr := w4WeightForm("E6", q)
+		expr := w4WeightForm("E_6", q)
 		if p > 0 {
-			expr = w4WeightForm("E4", p) + " " + w4WeightForm("E6", q)
+			expr = w4WeightForm("E_4", p) + " " + w4WeightForm("E_6", q)
 		}
 		weight := 4*p + 6*q
-		return w4C(kp, fmt.Sprintf("What is the weight of %s? (enter a number)", expr), strconv.Itoa(weight),
-			fmt.Sprintf("E4 has weight 4 and E6 has weight 6, so the product has weight 4*%d+6*%d=%d.", p, q, weight), f)
+		return w4C(kp, fmt.Sprintf("What is the weight of $%s$? (enter a number)", expr), strconv.Itoa(weight),
+			fmt.Sprintf("$E_4$ has weight 4 and $E_6$ has weight 6, so the product has weight $4 \\cdot %d+6 \\cdot %d=%d$.", p, q, weight), f)
 	default:
 		k := w4CR(1, 12)
 		m := w4CR(0, 3)
 		w4CI(f, "k", k)
 		w4CI(f, "m", m)
-		expr := w4WeightForm("Delta", k)
+		expr := w4WeightForm("\\Delta", k)
 		if m > 0 {
-			expr = w4WeightForm("Delta", k) + " " + w4WeightForm("E4", m)
+			expr = w4WeightForm("\\Delta", k) + " " + w4WeightForm("E_4", m)
 		}
 		weight := 12*k + 4*m
-		return w4C(kp, fmt.Sprintf("What is the weight of %s? (enter a number)", expr), strconv.Itoa(weight),
-			fmt.Sprintf("Delta has weight 12 and E4 has weight 4, so the product has weight 12*%d+4*%d=%d.", k, m, weight), f)
+		return w4C(kp, fmt.Sprintf("What is the weight of $%s$? (enter a number)", expr), strconv.Itoa(weight),
+			fmt.Sprintf("$\\Delta$ has weight 12 and $E_4$ has weight 4, so the product has weight $12 \\cdot %d+4 \\cdot %d=%d$.", k, m, weight), f)
 	}
 }
 
@@ -724,14 +735,14 @@ func w4Gamma(kp int) generator.Problem {
 	w4CI(f, "k", k)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("What is Gamma(%d)? (enter a number)", n), strconv.Itoa(w4Fact(n-1)),
-			fmt.Sprintf("For a positive integer n, Gamma(n)=(n-1)!. Here Gamma(%d)=%d.", n, w4Fact(n-1)), f)
+		return w4C(kp, fmt.Sprintf("What is $\\Gamma(%d)$? (enter a number)", n), strconv.Itoa(w4Fact(n-1)),
+			fmt.Sprintf("For a positive integer $n$, $\\Gamma(n)=(n-1)!$. Here $\\Gamma(%d)=%d$.", n, w4Fact(n-1)), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("How many poles does Gamma have in the set {0,-1,...,-%d}? (enter a number)", k), strconv.Itoa(k+1),
-			fmt.Sprintf("Gamma has a simple pole at every nonpositive integer. The set contains %d of them.", k+1), f)
+		return w4C(kp, fmt.Sprintf("How many poles does $\\Gamma$ have in the set $\\{0,-1,\\dots,-%d\\}$? (enter a number)", k), strconv.Itoa(k+1),
+			fmt.Sprintf("$\\Gamma$ has a simple pole at every nonpositive integer. The set contains %d of them.", k+1), f)
 	default:
-		return w4C(kp, fmt.Sprintf("What is the order of the pole of Gamma at z=-%d? (enter a number)", k), "1",
-			"Every pole of Gamma is simple, so the order is 1.", f)
+		return w4C(kp, fmt.Sprintf("What is the order of the pole of $\\Gamma$ at $z=-%d$? (enter a number)", k), "1",
+			"Every pole of $\\Gamma$ is simple, so the order is 1.", f)
 	}
 }
 
@@ -745,10 +756,10 @@ func w4Weierstrass(kp int) generator.Problem {
 		w4CI(f, "m", m)
 		expr := w4SinZ(a)
 		if m > 1 {
-			expr = fmt.Sprintf("%s^%d", w4SinZ(a), m)
+			expr = fmt.Sprintf("(%s)^%d", w4SinZ(a), m)
 		}
-		return w4C(kp, fmt.Sprintf("What is the order of the zero of %s at z=0? (enter a number)", expr), strconv.Itoa(m),
-			fmt.Sprintf("%s has a simple zero at 0, so its %d-th power has a zero of order %d.", w4SinZ(a), m, m), f)
+		return w4C(kp, fmt.Sprintf("What is the order of the zero of $%s$ at $z=0$? (enter a number)", expr), strconv.Itoa(m),
+			fmt.Sprintf("$%s$ has a simple zero at 0, so its %d-th power has a zero of order %d.", w4SinZ(a), m, m), f)
 	case 2:
 		k := w4CR(1, 4)
 		w4CI(f, "k", k)
@@ -757,15 +768,15 @@ func w4Weierstrass(kp int) generator.Problem {
 		if count == 1 {
 			zeroWord = "zero"
 		}
-		disk := "pi"
+		disk := "\\pi"
 		if k > 1 {
-			disk = fmt.Sprintf("%d pi", k)
+			disk = fmt.Sprintf("%d\\pi", k)
 		}
-		return w4C(kp, fmt.Sprintf("How many zeros does %s have in |z|<%s? (enter a number)", w4SinZ(a), disk), strconv.Itoa(count),
-			fmt.Sprintf("The zeros are m pi/%d with |m|<%d, so there are %d %s.", a, k*a, count, zeroWord), f)
+		return w4C(kp, fmt.Sprintf("How many zeros does $%s$ have in $|z|<%s$? (enter a number)", w4SinZ(a), disk), strconv.Itoa(count),
+			fmt.Sprintf("The zeros are $m\\pi/%d$ with $|m|<%d$, so there are %d %s.", a, k*a, count, zeroWord), f)
 	default:
-		return w4C(kp, fmt.Sprintf("For %s, the elementary factor for the zero at 0 is z. Enter 1 for yes and 0 for no.", w4SinZ(a)), "1",
-			"The first Weierstrass elementary factor for a zero at 0 is z.", f)
+		return w4C(kp, fmt.Sprintf("For $%s$, the elementary factor for the zero at 0 is $z$. Enter 1 for yes and 0 for no.", w4SinZ(a)), "1",
+			"The first Weierstrass elementary factor for a zero at 0 is $z$.", f)
 	}
 }
 
@@ -775,18 +786,18 @@ func w4MittagLeffler(kp int) generator.Problem {
 	w4CI(f, "k", k)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("How many poles does csc z have in [-%s, %s]? (enter a number)", w4PiMul(k), w4PiMul(k)), strconv.Itoa(2*k+1),
-			fmt.Sprintf("The poles are the integer multiples of pi. There are %d of them in the interval.", 2*k+1), f)
+		return w4C(kp, fmt.Sprintf("How many poles does $\\csc z$ have in $[-%s, %s]$? (enter a number)", w4PiMul(k), w4PiMul(k)), strconv.Itoa(2*k+1),
+			fmt.Sprintf("The poles are the integer multiples of $\\pi$. There are %d of them in the interval.", 2*k+1), f)
 	case 2:
 		res := 1
 		if k%2 == 1 {
 			res = -1
 		}
-		return w4C(kp, fmt.Sprintf("What is the residue of csc z at z=%s? (enter a number)", w4PiMul(k)), strconv.Itoa(res),
-			fmt.Sprintf("The residue of csc z at an integer multiple k pi is (-1)^k. Here k=%d, so the residue is %d.", k, res), f)
+		return w4C(kp, fmt.Sprintf("What is the residue of $\\csc z$ at $z=%s$? (enter a number)", w4PiMul(k)), strconv.Itoa(res),
+			fmt.Sprintf("The residue of $\\csc z$ at an integer multiple $k\\pi$ is $(-1)^k$. Here $k=%d$, so the residue is %d.", k, res), f)
 	default:
-		return w4C(kp, fmt.Sprintf("For the doubled interval [-%s, %s], how many poles does csc z have? (enter a number)", w4PiMul(2*k), w4PiMul(2*k)), strconv.Itoa(4*k+1),
-			fmt.Sprintf("The integer multiples of pi in the interval give %d poles.", 4*k+1), f)
+		return w4C(kp, fmt.Sprintf("For the doubled interval $[-%s, %s]$, how many poles does $\\csc z$ have? (enter a number)", w4PiMul(2*k), w4PiMul(2*k)), strconv.Itoa(4*k+1),
+			fmt.Sprintf("The integer multiples of $\\pi$ in the interval give %d poles.", 4*k+1), f)
 	}
 }
 
@@ -798,14 +809,14 @@ func w4SchwarzChristoffel(kp int) generator.Problem {
 	w4CI(f, "m", m)
 	switch kp {
 	case 1:
-		return w4C(kp, fmt.Sprintf("A Schwarz-Christoffel map sends the upper half-plane to a polygon with %d sides. What is the sum of its interior angles in units of pi? (enter a number)", n), strconv.Itoa(n-2),
-			fmt.Sprintf("A polygon with %d sides has interior angles summing to (%d-2) pi, which is %d units of pi.", n, n, n-2), f)
+		return w4C(kp, fmt.Sprintf("A Schwarz-Christoffel map sends the upper half-plane to a polygon with %d sides. What is the sum of its interior angles in units of $\\pi$? (enter a number)", n), strconv.Itoa(n-2),
+			fmt.Sprintf("A polygon with %d sides has interior angles summing to $(%d-2)\\pi$, which is %d units of $\\pi$.", n, n, n-2), f)
 	case 2:
-		return w4C(kp, fmt.Sprintf("For an interior angle pi/%d at a vertex, the Schwarz-Christoffel exponent is alpha/pi-1=(1-%d)/%d. What is its denominator? (enter a number)", m, m, m), strconv.Itoa(m),
-			fmt.Sprintf("The exponent is 1/%d-1=(1-%d)/%d, and that fraction is in lowest terms, so its denominator is %d.", m, m, m, m), f)
+		return w4C(kp, fmt.Sprintf("For an interior angle $\\pi/%d$ at a vertex, the Schwarz-Christoffel exponent is $\\alpha/\\pi-1=(1-%d)/%d$. What is its denominator? (enter a number)", m, m, m), strconv.Itoa(m),
+			fmt.Sprintf("The exponent is $1/%d-1=(1-%d)/%d$, and that fraction is in lowest terms, so its denominator is %d.", m, m, m, m), f)
 	default:
-		return w4C(kp, fmt.Sprintf("For a polygon with %d vertices, what is the sum of the Schwarz-Christoffel exponents alpha/pi-1? (enter a number)", n), "-2",
-			"The sum of the exterior angles is 2 pi, so the sum of the exponents is -2.", f)
+		return w4C(kp, fmt.Sprintf("For a polygon with %d vertices, what is the sum of the Schwarz-Christoffel exponents $\\alpha/\\pi-1$? (enter a number)", n), "-2",
+			"The sum of the exterior angles is $2\\pi$, so the sum of the exponents is $-2$.", f)
 	}
 }
 
@@ -819,17 +830,17 @@ func w4Jensen(kp int) generator.Problem {
 		if a == 1 {
 			zeroWord = "zero"
 		}
-		return w4C(kp, fmt.Sprintf("How many zeros does %s(z-1) have inside |z|<1/2? (enter a number)", w4ZPow(a)), strconv.Itoa(a),
-			fmt.Sprintf("The factor %s contributes %d %s at 0, while z-1 has no zero inside the small disk.", w4ZPow(a), a, zeroWord), f)
+		return w4C(kp, fmt.Sprintf("How many zeros does $%s(z-1)$ have inside $|z|<1/2$? (enter a number)", w4ZPow(a)), strconv.Itoa(a),
+			fmt.Sprintf("The factor $%s$ contributes %d %s at 0, while $z-1$ has no zero inside the small disk.", w4ZPow(a), a, zeroWord), f)
 	case 2:
 		r := w4CR(1, 14)
 		w4CI(f, "r", r)
-		return w4C(kp, fmt.Sprintf("If an analytic function has no zeros in |z|<%d, does Jensen's formula reduce to log|f(0)| = the average of log|f(%d e^{i theta})|? Enter 1 for yes and 0 for no.", r, r), "1",
+		return w4C(kp, fmt.Sprintf("If an analytic function has no zeros in $|z|<%d$, does Jensen's formula reduce to $\\log|f(0)|$ = the average of $\\log|f(%d e^{i\\theta})|$? Enter 1 for yes and 0 for no.", r, r), "1",
 			"With no zeros the sum over zeros is empty, so the formula reduces to the mean-value identity.", f)
 	default:
 		b := w4CR(2, 6)
 		w4CI(f, "b", b)
-		return w4C(kp, fmt.Sprintf("How many zeros does %s(z-1) have inside |z|<%d? (enter a number)", w4ZPow(a), b), strconv.Itoa(a+1),
-			fmt.Sprintf("The factor %s contributes %d zeros and z-1 contributes one more, all inside the disk of radius %d.", w4ZPow(a), a, b), f)
+		return w4C(kp, fmt.Sprintf("How many zeros does $%s(z-1)$ have inside $|z|<%d$? (enter a number)", w4ZPow(a), b), strconv.Itoa(a+1),
+			fmt.Sprintf("The factor $%s$ contributes %d zeros and $z-1$ contributes one more, all inside the disk of radius %d.", w4ZPow(a), a, b), f)
 	}
 }

@@ -68,7 +68,7 @@ func (g *sequenceLimitGen) Generate(ctx generator.GeneratorContext) generator.Pr
 	ans := strconv.Itoa(ratio)
 
 	q := fmt.Sprintf("Find \\(\\lim_{n \\to \\infty} \\frac{%s}{%s}\\).", squaredPoly(a, b, c), squaredPoly(d, e, f))
-	exp := fmt.Sprintf("Subgoal 1: State governing formula. For a rational sequence a_n = P(n)/Q(n) where numerator and denominator have the same degree 2, the limit as n approaches infinity equals the ratio of leading coefficients: lim_{n → ∞} a_n = a_2 / b_2.\n\nSubgoal 2: Substitute parameters. Identify leading quadratic coefficients: the numerator %s has leading coefficient %d and the denominator %s has leading coefficient %d.\n\nSubgoal 3: Evaluate and simplify. Divide leading coefficients: lim_{n → ∞} a_n = %d / %d = %d.",
+	exp := fmt.Sprintf("Subgoal 1: State governing formula. For a rational sequence \\(a_n = P(n)/Q(n)\\) where numerator and denominator have the same degree 2, the limit as \\(n\\) approaches infinity equals the ratio of leading coefficients: \\(\\lim_{n \\to \\infty} a_n = a_2 / b_2\\).\n\nSubgoal 2: Substitute parameters. Identify leading quadratic coefficients: the numerator \\(%s\\) has leading coefficient %d and the denominator \\(%s\\) has leading coefficient %d.\n\nSubgoal 3: Evaluate and simplify. Divide leading coefficients: \\(\\lim_{n \\to \\infty} a_n = %d / %d = %d\\).",
 		squaredPoly(a, b, c), a, squaredPoly(d, e, f), d, a, d, ratio)
 
 	return generator.Problem{
@@ -102,7 +102,7 @@ func (g *recursiveValueGen) Generate(ctx generator.GeneratorContext) generator.P
 	ans := strconv.Itoa(v)
 
 	q := fmt.Sprintf("A sequence is defined by \\(a_1 = %d\\) and \\(a_{n+1} = %da_n %+d\\). Find \\(a_{%d}\\).", start, r, c, target)
-	exp := fmt.Sprintf("Subgoal 1: State governing formula. An affine recurrence relation a_{n+1} = r·a_n + c is solved by iteratively generating terms starting from initial term a_1.\n\nSubgoal 2: Substitute parameters. Begin with a_1 = %d and apply the recursive step a_{n+1} = %da_n %+d across %d iterations to reach term index %d.\n\nSubgoal 3: Evaluate and simplify. Evaluating the recurrence successive times yields a_%d = %d.",
+	exp := fmt.Sprintf("Subgoal 1: State governing formula. An affine recurrence relation \\(a_{n+1} = r \\cdot a_n + c\\) is solved by iteratively generating terms starting from initial term \\(a_1\\).\n\nSubgoal 2: Substitute parameters. Begin with \\(a_1 = %d\\) and apply the recursive step \\(a_{n+1} = %da_n %+d\\) across %d iterations to reach term index %d.\n\nSubgoal 3: Evaluate and simplify. Evaluating the recurrence successive times yields \\(a_{%d} = %d\\).",
 		start, r, c, steps, target, target, v)
 
 	return generator.Problem{
@@ -191,7 +191,7 @@ func (g *substitutionValueGen) Generate(ctx generator.GeneratorContext) generato
 	ans := strconv.Itoa(v)
 
 	q := fmt.Sprintf("Evaluate \\(\\int_0^{%d} 2x(x^2 + 1)\\,dx\\).", a)
-	exp := fmt.Sprintf("Subgoal 1: State governing formula. By u-substitution, an integral ∫_α^β g'(x) f(g(x)) dx transforms into ∫_{g(α)}^{g(β)} f(u) du using substitution u = g(x) and differential du = g'(x) dx.\n\nSubgoal 2: Substitute parameters. Let u = x^2 + 1 so du = 2x dx. When x = 0, u = 0^2 + 1 = 1; when x = %d, u = (%d)^2 + 1 = %d. The integral becomes ∫_1^{%d} u du.\n\nSubgoal 3: Evaluate and simplify. Integrate to obtain [u^2 / 2]_1^{%d} = (%d^2 - 1^2) / 2 = (%d - 1) / 2 = %d.",
+	exp := fmt.Sprintf("Subgoal 1: State governing formula. By u-substitution, an integral \\(\\int_\\alpha^\\beta g'(x) f(g(x))\\,dx\\) transforms into \\(\\int_{g(\\alpha)}^{g(\\beta)} f(u)\\,du\\) using substitution \\(u = g(x)\\) and differential \\(du = g'(x)\\,dx\\).\n\nSubgoal 2: Substitute parameters. Let \\(u = x^2 + 1\\) so \\(du = 2x\\,dx\\). When \\(x = 0\\), \\(u = 0^2 + 1 = 1\\); when \\(x = %d\\), \\(u = (%d)^2 + 1 = %d\\). The integral becomes \\(\\int_1^{%d} u\\,du\\).\n\nSubgoal 3: Evaluate and simplify. Integrate to obtain \\([u^2 / 2]_1^{%d} = (%d^2 - 1^2) / 2 = (%d - 1) / 2 = %d\\).",
 		a, a, uTop, uTop, uTop, uTop, uTop*uTop, v)
 
 	return generator.Problem{
@@ -218,7 +218,7 @@ func (g *massDensityGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	ans := strconv.Itoa(v)
 
 	q := fmt.Sprintf("A rod of length %d has linear density \\(\\rho(x) = %dx\\) at a distance \\(x\\) from one end. Find its mass.", l, k)
-	exp := fmt.Sprintf("Subgoal 1: State governing formula. The total mass of a straight rod of length L with variable linear density ρ(x) is given by M = ∫_0^L ρ(x) dx.\n\nSubgoal 2: Substitute parameters. Insert linear density function ρ(x) = %dx and upper integration limit L = %d: M = ∫_0^{%d} %dx dx.\n\nSubgoal 3: Evaluate and simplify. Find the antiderivative and evaluate at limits: M = [%d x^2 / 2]_0^{%d} = %d(%d)^2 = %d(%d) = %d.",
+	exp := fmt.Sprintf("Subgoal 1: State governing formula. The total mass of a straight rod of length \\(L\\) with variable linear density \\(\\rho(x)\\) is given by \\(M = \\int_0^L \\rho(x)\\,dx\\).\n\nSubgoal 2: Substitute parameters. Insert linear density function \\(\\rho(x) = %dx\\) and upper integration limit \\(L = %d\\): \\(M = \\int_0^{%d} %dx\\,dx\\).\n\nSubgoal 3: Evaluate and simplify. Find the antiderivative and evaluate at limits: \\(M = [%dx^2 / 2]_0^{%d} = %d(%d)^2 = %d(%d) = %d\\).",
 		k, l, l, k, k, l, kHalf, l, kHalf, l*l, v)
 
 	return generator.Problem{
@@ -255,7 +255,7 @@ func (g *higherOrderValueGen) Generate(ctx generator.GeneratorContext) generator
 	ans := strconv.Itoa(v)
 
 	q := fmt.Sprintf("For \\(f(x) = x^{%d}\\), find \\(f^{(%d)}(%d)\\).", n, k, a)
-	exp := fmt.Sprintf("Subgoal 1: State governing formula. Repeated differentiation using the power rule gives the k-th derivative of f(x) = x^n as f^{(k)}(x) = [n! / (n - k)!] · x^{n - k} for order 1 ≤ k ≤ n.\n\nSubgoal 2: Substitute parameters. For degree n = %d and derivative order k = %d, falling factorial coefficient is %d! / (%d - %d)! = %d. The derivative is f^{(%d)}(x) = %d x^{%d}.\n\nSubgoal 3: Evaluate and simplify. Evaluate derivative at x = %d: f^{(%d)}(%d) = %d · (%d)^{%d} = %d · %d = %d.",
+	exp := fmt.Sprintf("Subgoal 1: State governing formula. Repeated differentiation using the power rule gives the \\(k\\)-th derivative of \\(f(x) = x^n\\) as \\(f^{(k)}(x) = [n! / (n - k)!] \\cdot x^{n - k}\\) for order \\(1 \\le k \\le n\\).\n\nSubgoal 2: Substitute parameters. For degree \\(n = %d\\) and derivative order \\(k = %d\\), falling factorial coefficient is \\(%d! / (%d - %d)! = %d\\). The derivative is \\(f^{(%d)}(x) = %dx^{%d}\\).\n\nSubgoal 3: Evaluate and simplify. Evaluate derivative at \\(x = %d\\): \\(f^{(%d)}(%d) = %d \\cdot (%d)^{%d} = %d \\cdot %d = %d\\).",
 		n, k, n, n, k, coef, k, coef, n-k, a, k, a, coef, a, n-k, coef, pw, v)
 
 	return generator.Problem{

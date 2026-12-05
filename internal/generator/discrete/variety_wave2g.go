@@ -391,9 +391,9 @@ func w2gMasterTheorem(o int) generator.Problem {
 		p := w2gN(1, 4)
 		a := w2gPow(b, p)
 		return discProblem(o,
-			fmt.Sprintf("A recurrence has the form T(n) = %d T(n/%d) + f(n). What is log base %d of %d? (enter a number)", a, b, b, a),
+			fmt.Sprintf("A recurrence has the form $T(n) = %dT(n/%d) + f(n)$. What is log base %d of %d? (enter a number)", a, b, b, a),
 			strconv.Itoa(p),
-			fmt.Sprintf("%d^%d = %d, so log base %d of %d = %d.", b, p, a, b, a, p))
+			fmt.Sprintf("$%d^{%d} = %d$, so log base %d of %d = %d.", b, p, a, b, a, p))
 	case 2:
 		b := w2gN(2, 5)
 		k := w2gN(0, 5)
@@ -410,9 +410,9 @@ func w2gMasterTheorem(o int) generator.Problem {
 			verdict = "The extra work dominates the recursive term"
 		}
 		return discProblem(o,
-			fmt.Sprintf("For T(n) = %d T(n/%d) + n^%d, which master-theorem case applies? Enter 1 if the recursive term dominates, 2 for a tie, or 3 if the extra work dominates.", a, b, k),
+			fmt.Sprintf("For $T(n) = %dT(n/%d) + n^{%d}$, which master-theorem case applies? Enter 1 if the recursive term dominates, 2 for a tie, or 3 if the extra work dominates.", a, b, k),
 			strconv.Itoa(class),
-			fmt.Sprintf("Compare a = %d with b^k = %d^%d = %d. %s, so the comparison gives case %d.", a, b, k, bk, verdict, class))
+			fmt.Sprintf("Compare $a = %d$ with $b^k = %d^{%d} = %d$. %s, so the comparison gives case %d.", a, b, k, bk, verdict, class))
 	default:
 		b := w2gN(2, 6)
 		e := w2gN(1, 4)
@@ -423,7 +423,7 @@ func w2gMasterTheorem(o int) generator.Problem {
 			p = k
 		}
 		return discProblem(o,
-			fmt.Sprintf("For T(n) = %d T(n/%d) + n^%d, the solution is Theta(n^p) times at most a logarithmic factor. What is p? (enter a number)", a, b, k),
+			fmt.Sprintf("For $T(n) = %dT(n/%d) + n^{%d}$, the solution is $\\Theta(n^p)$ times at most a logarithmic factor. What is $p$? (enter a number)", a, b, k),
 			strconv.Itoa(p),
 			fmt.Sprintf("The exponent p is the larger of log base %d of %d = %d and %d, which is %d.", b, a, e, k, p))
 	}

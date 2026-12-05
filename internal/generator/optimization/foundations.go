@@ -44,7 +44,7 @@ func (g *anatomyGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		a, b := limit(2, 9), limit(2, 9)
 		x, y := limit(1, 6), limit(1, 6)
 		answer := a*x*x + b*y
-		return at(kp, fmt.Sprintf("A model maximises f(x, y) = %d x^2 + %d y. Evaluate the objective at (x, y) = (%d, %d). (enter a number)", a, b, x, y), answer,
+		return at(kp, fmt.Sprintf("A model maximises $f(x, y) = %dx^2 + %dy$. Evaluate the objective at $(x, y) = (%d, %d)$. (enter a number)", a, b, x, y), answer,
 			fmt.Sprintf("Substitute both values: %d·%d² + %d·%d = %d.", a, x, b, y, answer))
 	case 2:
 		a, b := limit(2, 9), limit(2, 9)
@@ -102,12 +102,12 @@ func (g *localGlobalGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		h, a := limit(1, 8), limit(1, 6)
 		p, q := limit(1, 10), limit(1, 10)
 		diff := a * ((p-h)*(p-h) - (q-h)*(q-h))
-		return at(kp, fmt.Sprintf("For f(x) = %d (x - %d)^2, compute f(%d) - f(%d). (enter a number)", a, h, p, q), diff,
+		return at(kp, fmt.Sprintf("For $f(x) = %d (x - %d)^2$, compute $f(%d) - f(%d)$. (enter a number)", a, h, p, q), diff,
 			fmt.Sprintf("The squares are %d and %d, so the difference is %d·(%d - %d) = %d.", (p-h)*(p-h), (q-h)*(q-h), a, (p-h)*(p-h), (q-h)*(q-h), diff))
 	case 2:
 		h, k := limit(1, 9), limit(1, 12)
 		answer := k
-		return at(kp, fmt.Sprintf("A function has the form f(x) = 4 (x - %d)^2 + %d. What is the global minimum value? (enter a number)", h, k), answer,
+		return at(kp, fmt.Sprintf("A function has the form $f(x) = 4 (x - %d)^2 + %d$. What is the global minimum value? (enter a number)", h, k), answer,
 			fmt.Sprintf("The square is never negative, so the smallest value is the constant %d, reached at x = %d.", k, h))
 	default:
 		a, b, c := limit(1, 4), limit(1, 4), limit(1, 4)
@@ -168,14 +168,14 @@ func (g *strictConvexityGen) Generate(ctx generator.GeneratorContext) generator.
 			fmt.Sprintf("A constant second derivative stays %d at every point of the interval, and a positive value makes the function strictly convex.", a))
 	case 2:
 		h, k := limit(1, 12), limit(1, 12)
-		return at(kp, fmt.Sprintf("For f(x) = 7 (x - %d)^2 + %d, at which x does the unique minimiser occur? (enter a number)", h, k), h,
+		return at(kp, fmt.Sprintf("For $f(x) = 7 (x - %d)^2 + %d$, at which $x$ does the unique minimiser occur? (enter a number)", h, k), h,
 			fmt.Sprintf("The squared term is zero only at x = %d, and it is positive everywhere else, so the minimiser is unique.", h))
 	default:
 		a, gap := limit(1, 9), limit(1, 9)
 		b := a + 2*gap
 		mid := a + gap
 		answer := -gap * gap
-		return at(kp, fmt.Sprintf("For f(x) = x^2 on the interval from %d to %d, compute f(midpoint) minus the average of the endpoint values. (enter a number)", a, b), answer,
+		return at(kp, fmt.Sprintf("For $f(x) = x^2$ on the interval from %d to %d, compute $f(\\text{midpoint})$ minus the average of the endpoint values. (enter a number)", a, b), answer,
 			fmt.Sprintf("The midpoint is %d, so f(mid) = %d and the endpoint average is (%d + %d)/2 = %d. The difference is %d.", mid, mid*mid, a*a, b*b, (a*a+b*b)/2, answer))
 	}
 }
@@ -218,7 +218,7 @@ func (g *epigraphGen) Generate(ctx generator.GeneratorContext) generator.Problem
 	switch kp {
 	case 1:
 		x, t := limit(-5, 5), limit(-5, 15)
-		return at(kp, fmt.Sprintf("For f(x) = x^2, how far above the graph is the point (%d, %d)? Compute t - x^2. (enter a number)", x, t), t-x*x,
+		return at(kp, fmt.Sprintf("For $f(x) = x^2$, how far above the graph is the point $(%d, %d)$? Compute $t - x^2$. (enter a number)", x, t), t-x*x,
 			fmt.Sprintf("At x = %d the graph value is %d, so t - f(x) = %d. A non-negative result places the point in the epigraph.", x, x*x, t-x*x))
 	case 2:
 		r := limit(4, 100)
@@ -226,11 +226,11 @@ func (g *epigraphGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		for (answer+1)*(answer+1) <= r {
 			answer++
 		}
-		return at(kp, fmt.Sprintf("The sublevel set is x^2 ≤ %d. What is the largest whole number x in it? (enter a number)", r), answer,
+		return at(kp, fmt.Sprintf("The sublevel set is $x^2 \\le %d$. What is the largest whole number $x$ in it? (enter a number)", r), answer,
 			fmt.Sprintf("The largest square not exceeding %d is %d·%d, so the largest whole x is %d.", r, answer, answer, answer))
 	default:
 		a, b := limit(2, 9), limit(2, 9)
-		return at(kp, fmt.Sprintf("For f(x) = %d x^2 + %d x, compute the second difference f(1) + f(-1) - 2 f(0). (enter a number)", a, b), 2*a,
+		return at(kp, fmt.Sprintf("For $f(x) = %dx^2 + %dx$, compute the second difference $f(1) + f(-1) - 2f(0)$. (enter a number)", a, b), 2*a,
 			fmt.Sprintf("f(1) + f(-1) = %d + %d and 2 f(0) = 0, so the second difference is %d.", a+b, a-b, 2*a))
 	}
 }
@@ -246,13 +246,13 @@ func (g *coercivityGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	switch kp {
 	case 1:
 		a := limit(2, 40)
-		return at(kp, fmt.Sprintf("For f(x) = %d x^2 + 3x - 7, what is the limit of f(x)/x^2 as |x| grows without bound? (enter a number)", a), a,
-			fmt.Sprintf("Dividing by x^2 leaves %d + 3/x - 7/x^2, whose limit is %d. A positive limit confirms coercivity.", a, a))
+		return at(kp, fmt.Sprintf("For $f(x) = %dx^2 + 3x - 7$, what is the limit of $f(x)/x^2$ as $|x|$ grows without bound? (enter a number)", a), a,
+			fmt.Sprintf("Dividing by $x^2$ leaves $%d + 3/x - 7/x^2$, whose limit is %d. A positive limit confirms coercivity.", a, a))
 	case 2:
 		a, c := limit(1, 6), limit(1, 10)
 		h := limit(1, 8)
 		answer := c
-		return at(kp, fmt.Sprintf("For f(x) = %d (x - %d)^2 + %d, what is the minimum value? (enter a number)", a, h, c), answer,
+		return at(kp, fmt.Sprintf("For $f(x) = %d (x - %d)^2 + %d$, what is the minimum value? (enter a number)", a, h, c), answer,
 			fmt.Sprintf("The square vanishes at x = %d and is positive elsewhere, so the minimum is %d.", h, c))
 	default:
 		a, k, m := limit(1, 6), limit(1, 10), limit(1, 30)
@@ -260,8 +260,8 @@ func (g *coercivityGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		for a*x*x+k <= m {
 			x++
 		}
-		return at(kp, fmt.Sprintf("For f(x) = %d x^2 + %d with x ≥ 0, what is the smallest whole x for which f(x) exceeds %d? (enter a number)", a, k, m), x,
-			fmt.Sprintf("The smallest x with %d x^2 + %d > %d is %d.", a, k, m, x))
+		return at(kp, fmt.Sprintf("For $f(x) = %dx^2 + %d$ with $x \\ge 0$, what is the smallest whole $x$ for which $f(x)$ exceeds %d? (enter a number)", a, k, m), x,
+			fmt.Sprintf("The smallest $x$ with $%dx^2 + %d > %d$ is %d.", a, k, m, x))
 	}
 }
 
@@ -284,12 +284,12 @@ func (g *firstOrderGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	case 1:
 		a, b := limit(1, 9), limit(1, 9)
 		x, y := limit(1, 6), limit(1, 6)
-		return at(kp, fmt.Sprintf("For f(x, y) = %d x^2 + %d y^2, what is the first component of the gradient at (%d, %d)? (enter a number)", a, b, x, y), 2*a*x,
+		return at(kp, fmt.Sprintf("For $f(x, y) = %dx^2 + %dy^2$, what is the first component of the gradient at (%d, %d)? (enter a number)", a, b, x, y), 2*a*x,
 			fmt.Sprintf("The partial derivative in x is %d x, which at x = %d equals %d.", 2*a, x, 2*a*x))
 	case 2:
 		a, k := limit(1, 8), limit(1, 10)
 		b := 2 * a * k
-		return at(kp, fmt.Sprintf("For f(x) = %d x^2 - %d x, at which x does the gradient vanish? (enter a number)", a, b), k,
+		return at(kp, fmt.Sprintf("For $f(x) = %dx^2 - %dx$, at which $x$ does the gradient vanish? (enter a number)", a, b), k,
 			fmt.Sprintf("Setting %d x - %d = 0 gives x = %d.", 2*a, b, k))
 	default:
 		gx, gy := limit(-6, 6), limit(-6, 6)
@@ -310,17 +310,17 @@ func (g *secondOrderGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	switch kp {
 	case 1:
 		a, b := limit(1, 9), limit(1, 9)
-		return at(kp, fmt.Sprintf("For f(x, y) = %d x^2 + %d y^2, what is the Hessian entry in the x row and x column at any point? (enter a number)", a, b), 2*a,
+		return at(kp, fmt.Sprintf("For $f(x, y) = %dx^2 + %dy^2$, what is the Hessian entry in the $x$ row and $x$ column at any point? (enter a number)", a, b), 2*a,
 			fmt.Sprintf("The second partial in x is %d, so that Hessian entry is %d everywhere.", 2*a, 2*a))
 	case 2:
 		a, b := limit(1, 9), limit(1, 9)
 		det := 4 * a * b
-		return at(kp, fmt.Sprintf("At a stationary point of f(x, y) = %d x^2 + %d y^2, compute the determinant of the Hessian. (enter a number)", a, b), det,
+		return at(kp, fmt.Sprintf("At a stationary point of $f(x, y) = %dx^2 + %dy^2$, compute the determinant of the Hessian. (enter a number)", a, b), det,
 			fmt.Sprintf("The Hessian is diagonal with entries %d and %d, so its determinant is %d.", 2*a, 2*b, det))
 	default:
 		a, b, x, y := limit(1, 6), limit(1, 6), limit(1, 5), limit(1, 5)
 		answer := a*x*x - b*y*y
-		return at(kp, fmt.Sprintf("For f(x, y) = %d x^2 - %d y^2, evaluate f at the point (%d, %d). (enter a number)", a, b, x, y), answer,
+		return at(kp, fmt.Sprintf("For $f(x, y) = %dx^2 - %dy^2$, evaluate $f$ at the point $(%d, %d)$. (enter a number)", a, b, x, y), answer,
 			fmt.Sprintf("Substitute both coordinates: %d·%d² - %d·%d² = %d. The Hessian has one positive and one negative eigenvalue, so the origin is a saddle.", a, x, b, y, answer))
 	}
 }

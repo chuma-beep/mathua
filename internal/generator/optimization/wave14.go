@@ -22,7 +22,7 @@ var wave14Families = map[string][3]func() trio{
 		},
 		func() trio {
 			x, y := limit(1, 9), limit(1, 9)
-			return mk(fmt.Sprintf("For f(x, y) = x^2 - y^2, enter f at the point (%d, %d).", x, y), x*x-y*y,
+			return mk(fmt.Sprintf("For $f(x, y) = x^2 - y^2$, enter $f$ at the point $(%d, %d)$.", x, y), x*x-y*y,
 				fmt.Sprintf("%d² - %d² = %d, which is the saddle value at that point.", x, y, x*x-y*y))
 		},
 		func() trio {
@@ -34,7 +34,7 @@ var wave14Families = map[string][3]func() trio{
 	"optim.saddle_point": {
 		func() trio {
 			a, b, x, y := limit(1, 6), limit(1, 6), limit(1, 5), limit(1, 5)
-			return mk(fmt.Sprintf("For f(x, y) = %d x^2 - %d y^2, enter f at (%d, %d).", a, b, x, y), a*x*x-b*y*y,
+			return mk(fmt.Sprintf("For $f(x, y) = %dx^2 - %dy^2$, enter $f$ at $(%d, %d)$.", a, b, x, y), a*x*x-b*y*y,
 				fmt.Sprintf("%d·%d² - %d·%d² = %d.", a, x, b, y, a*x*x-b*y*y))
 		},
 		func() trio {
@@ -119,7 +119,7 @@ var wave14Families = map[string][3]func() trio{
 	"optim.optimistic_gradient": {
 		func() trio {
 			current, previous := limit(2, 12), limit(1, 6)
-			return mk(fmt.Sprintf("An optimistic direction is 2g - g_prev with g = %d and g_prev = %d. Enter its value.", current, previous), 2*current-previous,
+			return mk(fmt.Sprintf("An optimistic direction is $2g - g_{\\text{prev}}$ with $g = %d$ and $g_{\\text{prev}} = %d$. Enter its value.", current, previous), 2*current-previous,
 				fmt.Sprintf("2·%d - %d = %d.", current, previous, 2*current-previous))
 		},
 		func() trio {
@@ -242,7 +242,7 @@ var wave14Families = map[string][3]func() trio{
 	"optim.lqr": {
 		func() trio {
 			stateWeight, state, controlWeight, control := limit(1, 5), limit(1, 5), limit(1, 5), limit(1, 5)
-			return mk(fmt.Sprintf("A regulator cost is %d x^2 + %d u^2 with x = %d and u = %d. Enter the cost.", stateWeight, controlWeight, state, control), stateWeight*state*state+controlWeight*control*control,
+			return mk(fmt.Sprintf("A regulator cost is $%dx^2 + %du^2$ with $x = %d$ and $u = %d$. Enter the cost.", stateWeight, controlWeight, state, control), stateWeight*state*state+controlWeight*control*control,
 				fmt.Sprintf("%d·%d² + %d·%d² = %d.", stateWeight, state, controlWeight, control, stateWeight*state*state+controlWeight*control*control))
 		},
 		func() trio {
@@ -259,7 +259,7 @@ var wave14Families = map[string][3]func() trio{
 	"optim.riccati": {
 		func() trio {
 			previous := limit(4, 40)
-			return mk(fmt.Sprintf("A Riccati step divides P^2 by P + 1 with P = %d. Enter the integer part of the quotient.", previous), (previous*previous)/(previous+1),
+			return mk(fmt.Sprintf("A Riccati step divides $P^2$ by $P + 1$ with $P = %d$. Enter the integer part of the quotient.", previous), (previous*previous)/(previous+1),
 				fmt.Sprintf("%d divided by %d is %d with the remainder dropped.", previous*previous, previous+1, (previous*previous)/(previous+1)))
 		},
 		func() trio {
@@ -327,7 +327,7 @@ var wave14Families = map[string][3]func() trio{
 	"optim.costate": {
 		func() trio {
 			weight, finalState := limit(1, 6), limit(1, 6)
-			return mk(fmt.Sprintf("A terminal cost is %d x^2 with x = %d. Enter the terminal costate 2·%d·x.", weight, finalState, weight), 2*weight*finalState,
+			return mk(fmt.Sprintf("A terminal cost is $%dx^2$ with $x = %d$. Enter the terminal costate $2 \\cdot %d \\cdot x$.", weight, finalState, weight), 2*weight*finalState,
 				fmt.Sprintf("2·%d·%d = %d.", weight, finalState, 2*weight*finalState))
 		},
 		func() trio {

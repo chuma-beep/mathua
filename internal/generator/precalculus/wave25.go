@@ -191,11 +191,11 @@ func w25Parity(o int) generator.Problem {
 	w25I(f, "m", m)
 	switch o {
 	case 1:
-		return w25P(o, fmt.Sprintf("Classify f(x)=x^%d by parity. Enter 1 when the function is even and 0 when it is odd.", n), strconv.Itoa(1-n%2), "A power is even exactly when its exponent is even.", f)
+		return w25P(o, fmt.Sprintf("Classify $f(x)=x^{%d}$ by parity. Enter 1 when the function is even and 0 when it is odd.", n), strconv.Itoa(1-n%2), "A power is even exactly when its exponent is even.", f)
 	case 2:
-		return w25P(o, fmt.Sprintf("An even function is multiplied by an odd function. If their power factors are x^%d and x^%d, enter 1 when the product is even and 0 when it is odd.", n, m), strconv.Itoa(1-(n+m)%2), "Parity follows the parity of the summed exponent.", f)
+		return w25P(o, fmt.Sprintf("An even function is multiplied by an odd function. If their power factors are $x^{%d}$ and $x^{%d}$, enter 1 when the product is even and 0 when it is odd.", n, m), strconv.Itoa(1-(n+m)%2), "Parity follows the parity of the summed exponent.", f)
 	default:
-		return w25P(o, fmt.Sprintf("The product x^%d times x^%d has exponent %d. Enter 1 when that exponent is even and 0 otherwise.", n, m, n+m), strconv.Itoa(1-(n+m)%2), "Add the exponents and test parity.", f)
+		return w25P(o, fmt.Sprintf("The product $x^{%d}$ times $x^{%d}$ has exponent %d. Enter 1 when that exponent is even and 0 otherwise.", n, m, n+m), strconv.Itoa(1-(n+m)%2), "Add the exponents and test parity.", f)
 	}
 }
 
@@ -526,11 +526,11 @@ func w25Circle(o int) generator.Problem {
 	w25I(f, "r", r)
 	switch o {
 	case 1:
-		return w25P(o, fmt.Sprintf("A circle has equation (x-%d)^2+(y-%d)^2=%d. What is the sum of the centre coordinates?", h, k, r*r), strconv.Itoa(h+k), "The centre is (h,k).", f)
+		return w25P(o, fmt.Sprintf("A circle has equation $(x-%d)^2+(y-%d)^2=%d$. What is the sum of the centre coordinates?", h, k, r*r), strconv.Itoa(h+k), "The centre is $(h,k)$.", f)
 	case 2:
-		return w25P(o, fmt.Sprintf("A circle has equation (x-%d)^2+(y-%d)^2=%d. What is the square of its radius?", h, k, r*r), strconv.Itoa(r*r), "The right side is r squared.", f)
+		return w25P(o, fmt.Sprintf("A circle has equation $(x-%d)^2+(y-%d)^2=%d$. What is the square of its radius?", h, k, r*r), strconv.Itoa(r*r), "The right side is r squared.", f)
 	default:
-		return w25P(o, fmt.Sprintf("Completing the square gives (x-%d)^2+(y-%d)^2=%d. What is the radius?", h, k, r*r), strconv.Itoa(r), "Take the square root.", f)
+		return w25P(o, fmt.Sprintf("Completing the square gives $(x-%d)^2+(y-%d)^2=%d$. What is the radius?", h, k, r*r), strconv.Itoa(r), "Take the square root.", f)
 	}
 }
 

@@ -12,5 +12,5 @@
       "say": "Any non-zero number raised to the power 0 equals 1: the exponent is asking how many copies of the base to multiply together, and asking for zero of them leaves the empty product, which is 1."
     }
   ],
-  "answer": "So [[base]]^0 = 1, and the base is [[base]]."
+  "answer": "So $[[base]]^0 = 1$, and the base is [[base]]."
 }

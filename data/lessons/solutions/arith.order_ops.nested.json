@@ -1,6 +1,6 @@
 {
   "concept": "arith.order_ops.nested",
-  "setup": "You are evaluating [[q]].",
+  "setup": "You are evaluating $[[q]]$.",
   "steps": [
     {
       "fact": "e",
@@ -15,5 +15,5 @@
       "say": "Only now, with everything else a single value, does the outside addition of [[a]] happen."
     }
   ],
-  "answer": "[[q]] = [[result]]."
+  "answer": "$[[q]] = [[result]]$."
 }

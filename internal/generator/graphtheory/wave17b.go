@@ -122,21 +122,21 @@ func w17Choosability(kp int) generator.Problem {
 	case 1:
 		n := w17N(3, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the choosability of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the choosability of the complete graph $K_{%d}$?", n),
 			n,
 			"All lists may be identical, so the choosability equals the chromatic number n.",
 			map[string]string{"n": strconv.Itoa(n)})
 	case 2:
 		k := w17N(2, 8)
 		return w17P(kp,
-			fmt.Sprintf("What is the choosability of the even cycle C_%d?", 2*k),
+			fmt.Sprintf("What is the choosability of the even cycle $C_{%d}$?", 2*k),
 			2,
 			"Two colours always suffice from two-element lists around an even cycle.",
 			map[string]string{"k": strconv.Itoa(k)})
 	default:
 		k := w17N(2, 8)
 		return w17P(kp,
-			fmt.Sprintf("What is the choosability of the odd cycle C_%d?", 2*k+1),
+			fmt.Sprintf("What is the choosability of the odd cycle $C_{%d}$?", 2*k+1),
 			3,
 			"Two-element lists can fail on an odd cycle, and three colours always suffice.",
 			map[string]string{"k": strconv.Itoa(k)})
@@ -148,7 +148,7 @@ func w17Grundy(kp int) generator.Problem {
 	case 1:
 		n := w17N(3, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the Grundy number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the Grundy number of the complete graph $K_{%d}$?", n),
 			n,
 			"Whatever the order, each vertex sees every earlier colour, so a new colour is used every time.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -162,7 +162,7 @@ func w17Grundy(kp int) generator.Problem {
 	default:
 		n := w17N(4, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the Grundy number of K_%d with one edge deleted?", n),
+			fmt.Sprintf("What is the Grundy number of $K_{%d}$ with one edge deleted?", n),
 			n-1,
 			"A greedy order can force n-1 colours, and the missing edge prevents the last one.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -174,7 +174,7 @@ func w17Achromatic(kp int) generator.Problem {
 	case 1:
 		n := w17N(3, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the achromatic number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the achromatic number of the complete graph $K_{%d}$?", n),
 			n,
 			"Every colour class is a single vertex, and every pair of classes meets in an edge.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -200,14 +200,14 @@ func w17Fractional(kp int) generator.Problem {
 	case 1:
 		n := w17N(3, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the fractional chromatic number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the fractional chromatic number of the complete graph $K_{%d}$?", n),
 			n,
 			"Every independent set is a single vertex, so covering each vertex costs one unit.",
 			map[string]string{"n": strconv.Itoa(n)})
 	case 2:
 		k := w17N(2, 8)
 		return w17P(kp,
-			fmt.Sprintf("The odd cycle C_%d has fractional chromatic number (2k+1)/k. What is the denominator in lowest terms?", 2*k+1),
+			fmt.Sprintf("The odd cycle $C_{%d}$ has fractional chromatic number (2k+1)/k. What is the denominator in lowest terms?", 2*k+1),
 			k,
 			"The fraction (2k+1)/k is already reduced because the numerator exceeds twice the denominator by one.",
 			map[string]string{"k": strconv.Itoa(k)})
@@ -227,21 +227,21 @@ func w17Circular(kp int) generator.Problem {
 	case 1:
 		k := w17N(2, 8)
 		return w17P(kp,
-			fmt.Sprintf("The circular chromatic number of C_%d is (2k+1)/k. What is the numerator?", 2*k+1),
+			fmt.Sprintf("The circular chromatic number of $C_{%d}$ is (2k+1)/k. What is the numerator?", 2*k+1),
 			2*k+1,
 			"The circumference is the numerator and the gap is the denominator.",
 			map[string]string{"k": strconv.Itoa(k)})
 	case 2:
 		n := w17N(3, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the circular chromatic number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the circular chromatic number of the complete graph $K_{%d}$?", n),
 			n,
 			"Adjacent vertices need every gap, so the ratio reaches the integer chromatic number.",
 			map[string]string{"n": strconv.Itoa(n)})
 	default:
 		k := w17N(2, 10)
 		return w17P(kp,
-			fmt.Sprintf("What is the circular chromatic number of the even cycle C_%d?", 2*k),
+			fmt.Sprintf("What is the circular chromatic number of the even cycle $C_{%d}$?", 2*k),
 			2,
 			"An even cycle is bipartite and has circular chromatic number two.",
 			map[string]string{"k": strconv.Itoa(k)})
@@ -263,7 +263,7 @@ func w17Defective(kp int) generator.Problem {
 		return w17P(kp,
 			fmt.Sprintf("A defective colouring of %d vertices allows at most %d same-colour neighbours per vertex. What is the largest possible number of monochromatic edges?", n, d),
 			n*d/2,
-			"Each colour class has maximum degree d, so it contributes at most n_c d/2 edges, and the sum is nd/2.",
+			"Each colour class has maximum degree d, so it contributes at most $n_c d/2$ edges, and the sum is $nd/2$.",
 			map[string]string{"n": strconv.Itoa(n), "d": strconv.Itoa(d)})
 	default:
 		k := w17N(2, 6)
@@ -287,14 +287,14 @@ func w17Acyclic(kp int) generator.Problem {
 	case 2:
 		n := w17N(3, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the acyclic chromatic number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the acyclic chromatic number of the complete graph $K_{%d}$?", n),
 			n,
 			"Any two colour classes meet in at most one edge, so every vertex needs its own colour.",
 			map[string]string{"n": strconv.Itoa(n)})
 	default:
 		n := w17N(4, 16)
 		return w17P(kp,
-			fmt.Sprintf("What is the acyclic chromatic number of the cycle C_%d?", n),
+			fmt.Sprintf("What is the acyclic chromatic number of the cycle $C_{%d}$?", n),
 			3,
 			"Two colours make the whole cycle bichromatic, so a third colour is needed to break it.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -317,7 +317,7 @@ func w17Total(kp int) generator.Problem {
 			answer = n + 1
 		}
 		return w17P(kp,
-			fmt.Sprintf("What is the total chromatic number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the total chromatic number of the complete graph $K_{%d}$?", n),
 			answer,
 			"An odd complete graph reaches n, and an even one needs n+1 because the edge colours cannot be paired.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -336,16 +336,16 @@ func w17Hadwiger(kp int) generator.Problem {
 	case 1:
 		n := w17N(3, 12)
 		return w17P(kp,
-			fmt.Sprintf("What is the Hadwiger number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the Hadwiger number of the complete graph $K_{%d}$?", n),
 			n,
 			"The graph is already a complete graph, so its largest complete minor is itself.",
 			map[string]string{"n": strconv.Itoa(n)})
 	case 2:
 		n := w17N(4, 16)
 		return w17P(kp,
-			fmt.Sprintf("What is the Hadwiger number of the cycle C_%d?", n),
+			fmt.Sprintf("What is the Hadwiger number of the cycle $C_{%d}$?", n),
 			3,
-			"Contracting a path leaves a triangle, and no cycle has a K_4 minor.",
+			"Contracting a path leaves a triangle, and no cycle has a $K_4$ minor.",
 			map[string]string{"n": strconv.Itoa(n)})
 	default:
 		n := w17N(4, 18)
@@ -437,7 +437,7 @@ func w17Normalized(kp int) generator.Problem {
 	default:
 		n := w17N(3, 14)
 		return w17P(kp,
-			fmt.Sprintf("The complete graph K_%d has second normalized eigenvalue n/(n-1). What is (n-1) times that eigenvalue?", n),
+			fmt.Sprintf("The complete graph $K_{%d}$ has second normalized eigenvalue n/(n-1). What is (n-1) times that eigenvalue?", n),
 			n,
 			"Multiply n/(n-1) by n-1 to recover n.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -492,7 +492,7 @@ func w17Interlacing(kp int) generator.Problem {
 		return w17P(kp,
 			fmt.Sprintf("After deleting %d vertices, the i-th eigenvalue of the subgraph lies between which two indices of the parent spectrum?", k),
 			k+1,
-			"Interlacing shifts the upper index by k, so lambda_i of the subgraph is at most lambda_(i+k) of the parent.",
+			"Interlacing shifts the upper index by k, so $\\lambda_i$ of the subgraph is at most $\\lambda_{i+k}$ of the parent.",
 			map[string]string{"k": strconv.Itoa(k)})
 	}
 }
@@ -557,14 +557,14 @@ func w17Cheeger(kp int) generator.Problem {
 	case 1:
 		n := 2 * w17N(2, 9)
 		return w17P(kp,
-			fmt.Sprintf("The complete graph K_%d has Cheeger constant n/2. What is twice that constant?", n),
+			fmt.Sprintf("The complete graph $K_{%d}$ has Cheeger constant n/2. What is twice that constant?", n),
 			n,
 			"Multiply n/2 by two.",
 			map[string]string{"n": strconv.Itoa(n)})
 	case 2:
 		n := 2 * w17N(2, 9)
 		return w17P(kp,
-			fmt.Sprintf("The set realising the Cheeger constant of K_%d has what size?", n),
+			fmt.Sprintf("The set realising the Cheeger constant of $K_{%d}$ has what size?", n),
 			n/2,
 			"Cut off half the vertices, so the smaller side has n/2 vertices.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -636,7 +636,7 @@ func w17Energy(kp int) generator.Problem {
 	case 1:
 		n := w17N(3, 14)
 		return w17P(kp,
-			fmt.Sprintf("What is the energy of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the energy of the complete graph $K_{%d}$?", n),
 			2*(n-1),
 			"The eigenvalues are n-1 once and -1 with multiplicity n-1, so the absolute sum is 2(n-1).",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -652,7 +652,7 @@ func w17Energy(kp int) generator.Problem {
 		a := w17N(2, 8)
 		b := w17N(2, 8)
 		return w17P(kp,
-			fmt.Sprintf("A graph is the disjoint union of K_%d and K_%d. What is its energy?", a, b),
+			fmt.Sprintf("A graph is the disjoint union of $K_{%d}$ and $K_{%d}$. What is its energy?", a, b),
 			2*(a-1)+2*(b-1),
 			"Energy is additive over disjoint unions, and a complete graph contributes twice one less than its order.",
 			map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b)})
@@ -765,7 +765,7 @@ func w17OnePlanar(kp int) generator.Problem {
 	default:
 		n := w17N(4, 12)
 		return w17P(kp,
-			fmt.Sprintf("How many edges has K_%d, the graph used to test the 1-planar bound?", n),
+			fmt.Sprintf("How many edges has $K_{%d}$, the graph used to test the 1-planar bound?", n),
 			w17C2(n),
 			"Count the pairs of vertices in a complete graph.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -777,7 +777,7 @@ func w17Book(kp int) generator.Problem {
 	case 1:
 		n := w17N(3, 14)
 		return w17P(kp,
-			fmt.Sprintf("What is the book thickness of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the book thickness of the complete graph $K_{%d}$?", n),
 			w17CeilDiv(n, 2),
 			"The lower bound is half the order rounded up, and the same number of pages suffices.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -791,9 +791,9 @@ func w17Book(kp int) generator.Problem {
 	default:
 		k := w17N(2, 8)
 		return w17P(kp,
-			fmt.Sprintf("For an even order 2k with k=%d, how many pages does K_2k need?", k),
+			fmt.Sprintf("For an even order 2k with k=%d, how many pages does $K_2$k need?", k),
 			k,
-			"The book thickness of K_n is half the order rounded up, which is k for even n.",
+			"The book thickness of $K_n$ is half the order rounded up, which is k for even n.",
 			map[string]string{"k": strconv.Itoa(k)})
 	}
 }
@@ -817,7 +817,7 @@ func w17Page(kp int) generator.Problem {
 	default:
 		n := w17N(3, 14)
 		return w17P(kp,
-			fmt.Sprintf("What is the page number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the page number of the complete graph $K_{%d}$?", n),
 			w17CeilDiv(n, 2),
 			"The complete graph needs half its order rounded up in pages.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -843,7 +843,7 @@ func w17Queue(kp int) generator.Problem {
 	default:
 		n := w17N(3, 14)
 		return w17P(kp,
-			fmt.Sprintf("What is the queue number of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the queue number of the complete graph $K_{%d}$?", n),
 			n/2,
 			"The complete graph needs half its order, rounded down, in queues.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -869,7 +869,7 @@ func w17Bandwidth(kp int) generator.Problem {
 	default:
 		n := w17N(3, 14)
 		return w17P(kp,
-			fmt.Sprintf("What is the bandwidth of the complete graph K_%d?", n),
+			fmt.Sprintf("What is the bandwidth of the complete graph $K_{%d}$?", n),
 			n-1,
 			"The first and last vertices are adjacent, so every edge spans at most n-1 positions.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -884,7 +884,7 @@ func w17Separator(kp int) generator.Problem {
 		return w17P(kp,
 			fmt.Sprintf("The planar separator theorem gives a separator of at most 2 times the square root of 2n. For n=%d, what is that bound rounded up?", n),
 			bound,
-			"Evaluate 2 sqrt(2n) and round up to an integer.",
+			"Evaluate $2\\sqrt{2n}$ and round up to an integer.",
 			map[string]string{"n": strconv.Itoa(n)})
 	case 2:
 		n := w17N(4, 60)
@@ -908,14 +908,14 @@ func w17Apex(kp int) generator.Problem {
 	case 1:
 		n := w17N(5, 16)
 		return w17P(kp,
-			fmt.Sprintf("How many vertices must be deleted from K_%d to leave a planar graph?", n),
+			fmt.Sprintf("How many vertices must be deleted from $K_{%d}$ to leave a planar graph?", n),
 			n-4,
-			"K_5 is the smallest nonplanar complete graph, so deleting n-4 vertices leaves K_4.",
+			"$K_5$ is the smallest nonplanar complete graph, so deleting n-4 vertices leaves $K_4$.",
 			map[string]string{"n": strconv.Itoa(n)})
 	case 2:
 		n := w17N(5, 16)
 		return w17P(kp,
-			fmt.Sprintf("Deleting one vertex from K_%d leaves how many edges?", n),
+			fmt.Sprintf("Deleting one vertex from $K_{%d}$ leaves how many edges?", n),
 			w17C2(n-1),
 			"The remaining graph is K_(n-1), which has (n-1)(n-2)/2 edges.",
 			map[string]string{"n": strconv.Itoa(n)})

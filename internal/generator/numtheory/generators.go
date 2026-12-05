@@ -189,7 +189,7 @@ func (g *bezoutGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	b := rand.Intn(max(1, scale*12)) + 6
 	gcd := mathutil.GCD(a, b)
 	return generator.Problem{
-		Question:    fmt.Sprintf("By B\\u00e9zout's identity, the smallest positive integer of the form \\(%d x + %d y\\) is \\(\\gcd(%d,%d)\\). What is it?", a, b, a, b),
+		Question:    fmt.Sprintf("By Bézout's identity, the smallest positive integer of the form \\(%d x + %d y\\) is \\(\\gcd(%d,%d)\\). What is it?", a, b, a, b),
 		Answer:      fmt.Sprintf("%d", gcd),
 		Explanation: fmt.Sprintf("The set \\(\\{%d x + %d y\\}\\) contains exactly the multiples of \\(\\gcd(%d,%d)=%d\\).", a, b, a, b, gcd),
 	}

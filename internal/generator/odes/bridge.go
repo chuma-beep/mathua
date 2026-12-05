@@ -52,9 +52,9 @@ func (g *slopeFieldGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		y0 := -3 + rand.Intn(7)
 		slope := a*x0 + b*y0
 		return odeBridgeProblem(o,
-			fmt.Sprintf("For y' = %d x + (%d) y, what is the slope at the point (%d, %d)? (enter a number)", a, b, x0, y0),
+			fmt.Sprintf("For $y' = %dx + (%d)y$, what is the slope at the point $(%d, %d)$? (enter a number)", a, b, x0, y0),
 			strconv.Itoa(slope),
-			fmt.Sprintf("Substitute x = %d and y = %d: %d(%d) + (%d)(%d) = %d.", x0, y0, a, x0, b, y0, slope),
+			fmt.Sprintf("Substitute $x = %d$ and $y = %d$: $%d(%d) + (%d)(%d) = %d$.", x0, y0, a, x0, b, y0, slope),
 			map[string]string{"kind": "slope", "x": strconv.Itoa(x0), "y": strconv.Itoa(y0)})
 	case 2:
 		switch rand.Intn(3) {
@@ -62,27 +62,27 @@ func (g *slopeFieldGen) Generate(ctx generator.GeneratorContext) generator.Probl
 			k := 10 * (2 + rand.Intn(8))
 			a := 1 + rand.Intn(4)
 			return odeBridgeProblem(o,
-				fmt.Sprintf("For y' = %d y (1 - y/%d), what is the nonzero equilibrium? (enter a number)", a, k),
+				fmt.Sprintf("For $y' = %dy(1 - y/%d)$, what is the nonzero equilibrium? (enter a number)", a, k),
 				strconv.Itoa(k),
-				fmt.Sprintf("The nonzero equilibrium is y = %d, where the factor 1 - y/%d is zero.", k, k),
+				fmt.Sprintf("The nonzero equilibrium is $y = %d$, where the factor $1 - y/%d$ is zero.", k, k),
 				map[string]string{"kind": "equilibrium", "K": strconv.Itoa(k)})
 		case 1:
 			p := -5 + rand.Intn(5)
 			q := p + 2 + rand.Intn(5)
 			a := 1 + rand.Intn(3)
 			return odeBridgeProblem(o,
-				fmt.Sprintf("For y' = %d (y - (%d))(%d - y), what is the larger equilibrium? (enter a number)", a, p, q),
+				fmt.Sprintf("For $y' = %d(y - (%d))(%d - y)$, what is the larger equilibrium? (enter a number)", a, p, q),
 				strconv.Itoa(q),
-				fmt.Sprintf("The equilibria are y = %d and y = %d, so the larger one is %d.", p, q, q),
+				fmt.Sprintf("The equilibria are $y = %d$ and $y = %d$, so the larger one is %d.", p, q, q),
 				map[string]string{"kind": "equilibrium", "p": strconv.Itoa(p), "q": strconv.Itoa(q)})
 		default:
 			p := -5 + rand.Intn(5)
 			q := p + 2 + rand.Intn(5)
 			a := 1 + rand.Intn(3)
 			return odeBridgeProblem(o,
-				fmt.Sprintf("For y' = %d (y - (%d))(y - (%d)), what is the smaller equilibrium? (enter a number)", a, p, q),
+				fmt.Sprintf("For $y' = %d(y - (%d))(y - (%d))$, what is the smaller equilibrium? (enter a number)", a, p, q),
 				strconv.Itoa(p),
-				fmt.Sprintf("The equilibria are y = %d and y = %d, so the smaller one is %d.", p, q, p),
+				fmt.Sprintf("The equilibria are $y = %d$ and $y = %d$, so the smaller one is %d.", p, q, p),
 				map[string]string{"kind": "equilibrium", "p": strconv.Itoa(p), "q": strconv.Itoa(q)})
 		}
 	default:
@@ -93,9 +93,9 @@ func (g *slopeFieldGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		slope := a*x0 + b*y0
 		second := a + b*slope
 		return odeBridgeProblem(o,
-			fmt.Sprintf("For y' = %d x + (%d) y, what is y'' at (%d, %d)? (enter a number) (hint: y'' = f_x + f_y f)", a, b, x0, y0),
+			fmt.Sprintf("For $y' = %dx + (%d)y$, what is $y''$ at $(%d, %d)$? (enter a number) (hint: $y'' = f_x + f_y f$)", a, b, x0, y0),
 			strconv.Itoa(second),
-			fmt.Sprintf("Here f_x = %d and f_y = %d, while f(%d, %d) = %d. So y'' = %d + (%d)(%d) = %d.",
+			fmt.Sprintf("Here $f_x = %d$ and $f_y = %d$, while $f(%d, %d) = %d$. So $y'' = %d + (%d)(%d) = %d$.",
 				a, b, x0, y0, slope, a, b, slope, second),
 			map[string]string{"kind": "concavity", "x": strconv.Itoa(x0), "y": strconv.Itoa(y0)})
 	}

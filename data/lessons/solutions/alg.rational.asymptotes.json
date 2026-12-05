@@ -1,6 +1,6 @@
 {
   "concept": "alg.rational.asymptotes",
-  "setup": "The denominator of the rational function is x² + [[b]]x + [[d]], which is zero at [[m]] and [[n]].",
+  "setup": "The denominator of the rational function is $x^2 + [[b]]x + [[d]]$, which is zero at [[m]] and [[n]].",
   "steps": [
     {
       "fact": "m",

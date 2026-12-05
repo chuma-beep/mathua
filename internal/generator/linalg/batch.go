@@ -113,7 +113,7 @@ func (g *basisChangeGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		}
 	}
 
-	q := fmt.Sprintf("In R^2, the vector (%d, %d) is written as a(%d, %d) + b(%d, %d). What is %s? (enter a number)",
+	q := fmt.Sprintf("In $\\mathbb{R}^2$, the vector $(%d, %d)$ is written as $a(%d, %d) + b(%d, %d)$. What is $%s$? (enter a number)",
 		vx, vy, b1[0], b1[1], b2[0], b2[1], varName)
 	ex := fmt.Sprintf("The equations are %da + %db = %d and %da + %db = %d. "+
 		"Solving the system yields a = %d and b = %d.",
@@ -147,16 +147,16 @@ func (g *complementGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	var desc, reason string
 	if m == 1 {
 		desc = "the line spanned by a non-zero vector has dimension 1."
-		reason = fmt.Sprintf("The orthogonal complement of a line in R^%d has dimension %d - 1 = %d.", n, n, want)
+		reason = fmt.Sprintf("The orthogonal complement of a line in $\\mathbb{R}^{%d}$ has dimension %d - 1 = %d.", n, n, want)
 	} else if m == n-1 {
 		desc = fmt.Sprintf("a hyperplane has dimension %d.", m)
-		reason = fmt.Sprintf("The orthogonal complement of a hyperplane of dimension %d in R^%d is 1-dimensional: %d - %d = %d.", m, n, n, m, want)
+		reason = fmt.Sprintf("The orthogonal complement of a hyperplane of dimension %d in $\\mathbb{R}^{%d}$ is 1-dimensional: %d - %d = %d.", m, n, n, m, want)
 	} else {
 		desc = fmt.Sprintf("a subspace spanned by %d linearly independent vectors has dimension %d.", m, m)
-		reason = fmt.Sprintf("By the orthogonal complement theorem, dim(U-perp) = %d - %d = %d.", n, m, want)
+		reason = fmt.Sprintf("By the orthogonal complement theorem, $\\dim(U^\\perp) = %d - %d = %d$.", n, m, want)
 	}
 
-	q := fmt.Sprintf("In R^%d, %s What is the dimension of its orthogonal complement? (enter a number)", n, desc)
+	q := fmt.Sprintf("In $\\mathbb{R}^{%d}$, %s What is the dimension of its orthogonal complement? (enter a number)", n, desc)
 	ansStr := strconv.Itoa(want)
 	return generator.Problem{
 		Question:    q,

@@ -82,22 +82,22 @@ func derivDefinitionProblem(o int) generator.Problem {
 	switch o {
 	case 1:
 		return calcBridgeProblem(o,
-			fmt.Sprintf("Use the limit definition to find the derivative of f(x)=x^2 at x=%d. (enter a number)", a),
+			fmt.Sprintf("Use the limit definition to find the derivative of $f(x)=x^2$ at $x=%d$. (enter a number)", a),
 			strconv.Itoa(2*a),
-			fmt.Sprintf("The difference quotient simplifies to 2x+h, and as h tends to zero it becomes 2x. At x=%d this is %d.", a, 2*a),
+			fmt.Sprintf("The difference quotient simplifies to $2x+h$, and as $h$ tends to zero it becomes $2x$. At $x=%d$ this is %d.", a, 2*a),
 			map[string]string{"x": strconv.Itoa(a)})
 	case 2:
 		return calcBridgeProblem(o,
-			fmt.Sprintf("Use the limit definition to find the derivative of f(x)=x^3 at x=%d. (enter a number)", a),
+			fmt.Sprintf("Use the limit definition to find the derivative of $f(x)=x^3$ at $x=%d$. (enter a number)", a),
 			strconv.Itoa(3*a*a),
-			fmt.Sprintf("The difference quotient simplifies to 3x^2+3xh+h^2, whose limit is 3x^2. At x=%d this is %d.", a, 3*a*a),
+			fmt.Sprintf("The difference quotient simplifies to $3x^2+3xh+h^2$, whose limit is $3x^2$. At $x=%d$ this is %d.", a, 3*a*a),
 			map[string]string{"x": strconv.Itoa(a)})
 	default:
 		k := 2 + rand.Intn(4)
 		return calcBridgeProblem(o,
-			fmt.Sprintf("Use the limit definition to find the derivative of f(x)=%dx^2 at x=%d. (enter a number)", k, a),
+			fmt.Sprintf("Use the limit definition to find the derivative of $f(x)=%dx^2$ at $x=%d$. (enter a number)", k, a),
 			strconv.Itoa(2*k*a),
-			fmt.Sprintf("The derivative is %dx, and at x=%d it equals %d.", 2*k, a, 2*k*a),
+			fmt.Sprintf("The derivative is $%dx$, and at $x=%d$ it equals %d.", 2*k, a, 2*k*a),
 			map[string]string{"x": strconv.Itoa(a), "k": strconv.Itoa(k)})
 	}
 }
@@ -110,9 +110,9 @@ func initialValueProblem(o int) generator.Problem {
 		n := 1 + rand.Intn(6)
 		ans := k*n + c
 		return calcBridgeProblem(o,
-			fmt.Sprintf("A function satisfies f'(x)=%d and f(0)=%d. What is f(%d)? (enter a number)", k, c, n),
+			fmt.Sprintf("A function satisfies $f'(x)=%d$ and $f(0)=%d$. What is $f(%d)$? (enter a number)", k, c, n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The antiderivative is %dx plus the constant. Using f(0)=%d gives f(x)=%dx%+d, so f(%d)=%d.", k, c, k, c, n, ans),
+			fmt.Sprintf("The antiderivative is $%dx$ plus the constant. Using $f(0)=%d$ gives $f(x)=%dx%+d$, so $f(%d)=%d$.", k, c, k, c, n, ans),
 			map[string]string{"kind": "constant-rate"})
 	case 2:
 		n := 1 + rand.Intn(4)
@@ -120,9 +120,9 @@ func initialValueProblem(o int) generator.Problem {
 		a := q * (n + 1)
 		ans := q + c
 		return calcBridgeProblem(o,
-			fmt.Sprintf("A function satisfies f'(x)=%dx^%d and f(0)=%d. What is f(1)? (enter a number)", a, n, c),
+			fmt.Sprintf("A function satisfies $f'(x)=%dx^{%d}$ and $f(0)=%d$. What is $f(1)$? (enter a number)", a, n, c),
 			strconv.Itoa(ans),
-			fmt.Sprintf("The antiderivative is %dx^%d plus the constant. With f(0)=%d, f(1)=%d.", q, n+1, c, ans),
+			fmt.Sprintf("The antiderivative is $%dx^{%d}$ plus the constant. With $f(0)=%d$, $f(1)=%d$.", q, n+1, c, ans),
 			map[string]string{"kind": "power"})
 	default:
 		k := 2 * (1 + rand.Intn(3))
@@ -130,9 +130,9 @@ func initialValueProblem(o int) generator.Problem {
 		t := 1 + rand.Intn(4)
 		ans := k*t*t/2 + p*t + c
 		return calcBridgeProblem(o,
-			fmt.Sprintf("A function satisfies f''(x)=%d, f'(0)=%d and f(0)=%d. What is f(%d)? (enter a number)", k, p, c, t),
+			fmt.Sprintf("A function satisfies $f''(x)=%d$, $f'(0)=%d$ and $f(0)=%d$. What is $f(%d)$? (enter a number)", k, p, c, t),
 			strconv.Itoa(ans),
-			fmt.Sprintf("Integrating twice gives f(x)=%dx^2/2%+dx%+d. At x=%d the value is %d.", k, p, c, t, ans),
+			fmt.Sprintf("Integrating twice gives $f(x)=%dx^2/2%+dx%+d$. At $x=%d$ the value is %d.", k, p, c, t, ans),
 			map[string]string{"kind": "second-order"})
 	}
 }
@@ -143,15 +143,15 @@ func derivativeRateProblem(o int) generator.Problem {
 	switch o {
 	case 1:
 		return calcBridgeProblem(o,
-			fmt.Sprintf("What is the average rate of change of f(x)=x^2 on the interval [%d,%d]? (enter a number)", a, b),
+			fmt.Sprintf("What is the average rate of change of $f(x)=x^2$ on the interval $[%d,%d]$? (enter a number)", a, b),
 			strconv.Itoa(a+b),
-			fmt.Sprintf("The average rate is (b^2-a^2)/(b-a)=a+b, which is %d.", a+b),
+			fmt.Sprintf("The average rate is $(b^2-a^2)/(b-a)=a+b$, which is %d.", a+b),
 			map[string]string{"kind": "average"})
 	case 2:
 		return calcBridgeProblem(o,
-			fmt.Sprintf("What is the instantaneous rate of change of f(x)=x^2 at x=%d? (enter a number)", a),
+			fmt.Sprintf("What is the instantaneous rate of change of $f(x)=x^2$ at $x=%d$? (enter a number)", a),
 			strconv.Itoa(2*a),
-			fmt.Sprintf("The derivative is 2x, so at x=%d the rate is %d.", a, 2*a),
+			fmt.Sprintf("The derivative is $2x$, so at $x=%d$ the rate is %d.", a, 2*a),
 			map[string]string{"kind": "instantaneous"})
 	default:
 		k := 1 + rand.Intn(4)
@@ -159,9 +159,9 @@ func derivativeRateProblem(o int) generator.Problem {
 		t := 1 + rand.Intn(4)
 		ans := 2*k*t + v
 		return calcBridgeProblem(o,
-			fmt.Sprintf("A particle has position s(t)=%dt^2+%dt. What is its velocity at t=%d? (enter a number)", k, v, t),
+			fmt.Sprintf("A particle has position $s(t)=%dt^2+%dt$. What is its velocity at $t=%d$? (enter a number)", k, v, t),
 			strconv.Itoa(ans),
-			fmt.Sprintf("Velocity is the derivative %dt+%d. At t=%d it is %d.", 2*k, v, t, ans),
+			fmt.Sprintf("Velocity is the derivative $%dt+%d$. At $t=%d$ it is %d.", 2*k, v, t, ans),
 			map[string]string{"kind": "velocity"})
 	}
 }
@@ -172,16 +172,16 @@ func graphReadingProblem(o int) generator.Problem {
 		b := rand.Intn(9) - 4
 		c := rand.Intn(9) - 4
 		return calcBridgeProblem(o,
-			fmt.Sprintf("The graph of f(x)=x^2%+dx%+d has a tangent at x=0. What is the slope of that tangent? (enter a number)", b, c),
+			fmt.Sprintf("The graph of $f(x)=x^2%+dx%+d$ has a tangent at $x=0$. What is the slope of that tangent? (enter a number)", b, c),
 			strconv.Itoa(b),
-			fmt.Sprintf("The derivative is 2x%+d, and at x=0 the slope is %d.", b, b),
+			fmt.Sprintf("The derivative is $2x%+d$, and at $x=0$ the slope is %d.", b, b),
 			map[string]string{"kind": "tangent-at-zero"})
 	case 2:
 		k := 1 + rand.Intn(5)
 		return calcBridgeProblem(o,
-			fmt.Sprintf("The graph of f' crosses the x-axis at %d distinct points and changes sign at every one. How many turning points does the graph of f have? (enter a number)", k),
+			fmt.Sprintf("The graph of $f'$ crosses the x-axis at %d distinct points and changes sign at every one. How many turning points does the graph of $f$ have? (enter a number)", k),
 			strconv.Itoa(k),
-			fmt.Sprintf("Each sign change of f' produces one turning point of f, so there are %d.", k),
+			fmt.Sprintf("Each sign change of $f'$ produces one turning point of $f$, so there are %d.", k),
 			map[string]string{"kind": "turning-points"})
 	default:
 		n := 5
@@ -218,10 +218,10 @@ func integralSymmetryProblem(o int) generator.Problem {
 			fmt.Sprintf("For an even function the symmetric integral is twice the half integral, so the answer is %d.", k),
 			map[string]string{"kind": "even"})
 	case 2:
-		names := []string{"x^3", "x^5", "sin(x)", "tan(x)", "x cos(x)"}
+		names := []string{"x^3", "x^5", "\\sin(x)", "\\tan(x)", "x\\cos(x)"}
 		name := names[rand.Intn(len(names))]
 		return calcBridgeProblem(o,
-			fmt.Sprintf("What is the integral of the odd function %s from -%d to %d? (enter a number)", name, a, a),
+			fmt.Sprintf("What is the integral of the odd function $%s$ from -%d to %d? (enter a number)", name, a, a),
 			"0",
 			"The signed areas on the two sides cancel because the function is odd.",
 			map[string]string{"kind": "odd"})
@@ -241,29 +241,29 @@ func trigLimitProblem(o int) generator.Problem {
 	switch o {
 	case 1:
 		return calcBridgeProblem(o,
-			fmt.Sprintf("Evaluate the limit of sin(%dx)/x as x approaches 0. (enter a number)", k),
+			fmt.Sprintf("Evaluate the limit of $\\sin(%dx)/x$ as $x$ approaches 0. (enter a number)", k),
 			strconv.Itoa(k),
-			fmt.Sprintf("Sine of %dx divided by x tends to %d.", k, k),
+			fmt.Sprintf("Sine of $%dx$ divided by $x$ tends to %d.", k, k),
 			map[string]string{"kind": "sine"})
 	case 2:
 		m := 2 + rand.Intn(4)
 		ans := calcBridgeDecimal(float64(k) / float64(m))
 		return calcBridgeProblem(o,
-			fmt.Sprintf("Evaluate the limit of sin(%dx)/(%dx) as x approaches 0. (enter a decimal)", k, m),
+			fmt.Sprintf("Evaluate the limit of $\\sin(%dx)/(%dx)$ as $x$ approaches 0. (enter a decimal)", k, m),
 			ans,
 			fmt.Sprintf("The limit is the ratio of the coefficients, %d/%d = %s.", k, m, ans),
 			map[string]string{"kind": "scaled-sine"})
 	default:
 		if rand.Intn(2) == 0 {
 			return calcBridgeProblem(o,
-				fmt.Sprintf("Evaluate the limit of tan(%dx)/x as x approaches 0. (enter a number)", k),
+				fmt.Sprintf("Evaluate the limit of $\\tan(%dx)/x$ as $x$ approaches 0. (enter a number)", k),
 				strconv.Itoa(k),
-				fmt.Sprintf("Tangent of %dx divided by x has the same limit as sine, namely %d.", k, k),
+				fmt.Sprintf("Tangent of $%dx$ divided by $x$ has the same limit as sine, namely %d.", k, k),
 				map[string]string{"kind": "tangent"})
 		}
 		ans := calcBridgeDecimal(float64(k*k) / 2)
 		return calcBridgeProblem(o,
-			fmt.Sprintf("Evaluate the limit of (1-cos(%dx))/x^2 as x approaches 0. (enter a decimal)", k),
+			fmt.Sprintf("Evaluate the limit of $(1-\\cos(%dx))/x^2$ as $x$ approaches 0. (enter a decimal)", k),
 			ans,
 			fmt.Sprintf("The limit is %d squared divided by two, which is %s.", k, ans),
 			map[string]string{"kind": "cosine"})

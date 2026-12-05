@@ -71,9 +71,9 @@ func (g *metricSpacesGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		qy := py + sy*dy
 		d := tr.c * k
 
-		q := fmt.Sprintf("In the metric space (\\mathbb{R}^2, d_2) equipped with the standard Euclidean metric d_2(p, q) = \\sqrt{(p_1 - q_1)^2 + (p_2 - q_2)^2}, compute the distance between the points p = (%d, %d) and q = (%d, %d).",
+		q := fmt.Sprintf("In the metric space $(\\mathbb{R}^2, d_2)$ equipped with the standard Euclidean metric $d_2(p, q) = \\sqrt{(p_1 - q_1)^2 + (p_2 - q_2)^2}$, compute the distance between the points $p = (%d, %d)$ and $q = (%d, %d)$.",
 			px, py, qx, qy)
-		exp := fmt.Sprintf("The coordinate differences are %d - (%d) = %d and %d - (%d) = %d. Their squares are %d and %d, summing to %d. Taking the square root gives d_2(p, q) = \\sqrt{%d} = %d.",
+		exp := fmt.Sprintf("The coordinate differences are $%d - (%d) = %d$ and $%d - (%d) = %d$. Their squares are %d and %d, summing to %d. Taking the square root gives $d_2(p, q) = \\sqrt{%d} = %d$.",
 			px, qx, px-qx, py, qy, py-qy, (px-qx)*(px-qx), (py-qy)*(py-qy), d*d, d*d, d)
 		return generator.Problem{
 			Question:    q,
@@ -101,9 +101,9 @@ func (g *metricSpacesGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		dz := intAbs(pz - qz)
 		d1 := dx + dy + dz
 
-		q := fmt.Sprintf("In the metric space (\\mathbb{R}^3, d_1) equipped with the taxicab (Manhattan) metric d_1(p, q) = |p_1 - q_1| + |p_2 - q_2| + |p_3 - q_3|, compute the distance between the points p = (%d, %d, %d) and q = (%d, %d, %d).",
+		q := fmt.Sprintf("In the metric space $(\\mathbb{R}^3, d_1)$ equipped with the taxicab (Manhattan) metric $d_1(p, q) = |p_1 - q_1| + |p_2 - q_2| + |p_3 - q_3|$, compute the distance between the points $p = (%d, %d, %d)$ and $q = (%d, %d, %d)$.",
 			px, py, pz, qx, qy, qz)
-		exp := fmt.Sprintf("The absolute coordinate differences are |%d - (%d)| = %d, |%d - (%d)| = %d, and |%d - (%d)| = %d. Summing these distances gives d_1(p, q) = %d + %d + %d = %d.",
+		exp := fmt.Sprintf("The absolute coordinate differences are $|%d - (%d)| = %d$, $|%d - (%d)| = %d$ and $|%d - (%d)| = %d$. Summing these distances gives $d_1(p, q) = %d + %d + %d = %d$.",
 			px, qx, dx, py, qy, dy, pz, qz, dz, dx, dy, dz, d1)
 		return generator.Problem{
 			Question:    q,
@@ -133,9 +133,9 @@ func (g *metricSpacesGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		dz := intAbs(pz - qz)
 		dInf := intMax(dx, intMax(dy, dz))
 
-		q := fmt.Sprintf("In the metric space (\\mathbb{R}^3, d_\\infty) equipped with the Chebyshev (maximum) metric d_\\infty(p, q) = \\max(|p_1 - q_1|, |p_2 - q_2|, |p_3 - q_3|), compute the distance between the points p = (%d, %d, %d) and q = (%d, %d, %d).",
+		q := fmt.Sprintf("In the metric space $(\\mathbb{R}^3, d_\\infty)$ equipped with the Chebyshev (maximum) metric $d_\\infty(p, q) = \\max(|p_1 - q_1|, |p_2 - q_2|, |p_3 - q_3|)$, compute the distance between the points $p = (%d, %d, %d)$ and $q = (%d, %d, %d)$.",
 			px, py, pz, qx, qy, qz)
-		exp := fmt.Sprintf("The absolute coordinate differences are |%d - (%d)| = %d, |%d - (%d)| = %d, and |%d - (%d)| = %d. Taking the maximum gives d_\\infty(p, q) = \\max(%d, %d, %d) = %d.",
+		exp := fmt.Sprintf("The absolute coordinate differences are $|%d - (%d)| = %d$, $|%d - (%d)| = %d$ and $|%d - (%d)| = %d$. Taking the maximum gives $d_\\infty(p, q) = \\max(%d, %d, %d) = %d$.",
 			px, qx, dx, py, qy, dy, pz, qz, dz, dx, dy, dz, dInf)
 		return generator.Problem{
 			Question:    q,
@@ -169,9 +169,9 @@ func (g *metricSpacesGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			diam = intMax(d12, intMax(d13, d23))
 		}
 
-		q := fmt.Sprintf("Let S = {p_1, p_2, p_3} \\subset \\mathbb{R}^2 be the three-point subset with p_1 = (%d, %d), p_2 = (%d, %d), and p_3 = (%d, %d). What is the diameter \\operatorname{diam}(S) = \\max_{u, v \\in S} d_1(u, v) under the taxicab metric d_1(u, v) = |u_1 - v_1| + |u_2 - v_2|?",
+		q := fmt.Sprintf("Let $S = \\{p_1, p_2, p_3\\} \\subset \\mathbb{R}^2$ be the three-point subset with $p_1 = (%d, %d)$, $p_2 = (%d, %d)$ and $p_3 = (%d, %d)$. What is the diameter $\\operatorname{diam}(S) = \\max_{u, v \\in S} d_1(u, v)$ under the taxicab metric $d_1(u, v) = |u_1 - v_1| + |u_2 - v_2|$?",
 			p1x, p1y, p2x, p2y, p3x, p3y)
-		exp := fmt.Sprintf("The pairwise taxicab distances are d_1(p_1, p_2) = %d, d_1(p_1, p_3) = %d, and d_1(p_2, p_3) = %d. The diameter is the maximum pairwise distance: \\operatorname{diam}(S) = \\max(%d, %d, %d) = %d.",
+		exp := fmt.Sprintf("The pairwise taxicab distances are $d_1(p_1, p_2) = %d$, $d_1(p_1, p_3) = %d$ and $d_1(p_2, p_3) = %d$. The diameter is the maximum pairwise distance: $\\operatorname{diam}(S) = \\max(%d, %d, %d) = %d$.",
 			d12, d13, d23, d12, d13, d23, diam)
 		return generator.Problem{
 			Question:    q,
@@ -198,8 +198,8 @@ func (g *metricSpacesGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		}
 
 		if r == 1 {
-			q := fmt.Sprintf("Let (X, d) be a discrete metric space with |X| = %d points, where d(x, y) = 1 for x \\neq y and d(x, x) = 0. For any point x \\in X, what is the cardinality |B_1(x)| of the open ball B_1(x) = {y \\in X : d(x, y) < 1}?", n)
-			exp := "In the discrete metric, any point distinct from x has distance d(y, x) = 1. Because the open ball of radius 1 requires d(y, x) < 1, only x itself qualifies (since d(x, x) = 0 < 1). Therefore B_1(x) = {x}, which has cardinality 1."
+			q := fmt.Sprintf("Let $(X, d)$ be a discrete metric space with $|X| = %d$ points, where $d(x, y) = 1$ for $x \\ne y$ and $d(x, x) = 0$. For any point $x \\in X$, what is the cardinality $|B_1(x)|$ of the open ball $B_1(x) = \\{y \\in X : d(x, y) < 1\\}$?", n)
+			exp := "In the discrete metric, any point distinct from $x$ has distance $d(y, x) = 1$. Because the open ball of radius 1 requires $d(y, x) < 1$, only $x$ itself qualifies (since $d(x, x) = 0 < 1$). Therefore $B_1(x) = \\{x\\}$, which has cardinality 1."
 			return generator.Problem{
 				Question:    q,
 				Answer:      "1",
@@ -213,8 +213,8 @@ func (g *metricSpacesGen) Generate(ctx generator.GeneratorContext) generator.Pro
 			}
 		}
 
-		q := fmt.Sprintf("Let (X, d) be a discrete metric space with |X| = %d points, where d(x, y) = 1 for x \\neq y and d(x, x) = 0. For any point x \\in X, what is the cardinality |B_2(x)| of the open ball B_2(x) = {y \\in X : d(x, y) < 2}?", n)
-		exp := fmt.Sprintf("In the discrete metric, every distance satisfies d(y, x) \\le 1 < 2. Thus every point in X belongs to the open ball B_2(x) = X, which has cardinality |X| = %d.", n)
+		q := fmt.Sprintf("Let $(X, d)$ be a discrete metric space with $|X| = %d$ points, where $d(x, y) = 1$ for $x \\ne y$ and $d(x, x) = 0$. For any point $x \\in X$, what is the cardinality $|B_2(x)|$ of the open ball $B_2(x) = \\{y \\in X : d(x, y) < 2\\}$?", n)
+		exp := fmt.Sprintf("In the discrete metric, every distance satisfies $d(y, x) \\le 1 < 2$. Thus every point in $X$ belongs to the open ball $B_2(x) = X$, which has cardinality $|X| = %d$.", n)
 		return generator.Problem{
 			Question:    q,
 			Answer:      strconv.Itoa(n),

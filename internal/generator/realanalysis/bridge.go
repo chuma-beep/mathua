@@ -179,7 +179,7 @@ func schroderBernsteinProblem(o int) generator.Problem {
 	case 1:
 		n := 2 + rand.Intn(9)
 		ans := 1 << n
-		return raBridgeProblem(o, fmt.Sprintf("How many subsets does a set with %d elements have? (enter a number)", n), strconv.Itoa(ans), fmt.Sprintf("Each of the %d elements is either in or out, so there are 2^%d = %d subsets.", n, n, ans))
+		return raBridgeProblem(o, fmt.Sprintf("How many subsets does a set with %d elements have? (enter a number)", n), strconv.Itoa(ans), fmt.Sprintf("Each of the %d elements is either in or out, so there are $2^{%d} = %d$ subsets.", n, n, ans))
 	case 2:
 		n := 4 + rand.Intn(6)
 		k := 1 + rand.Intn(n)
@@ -207,19 +207,19 @@ func measureNullProblem(o int) generator.Problem {
 			{"a finite set", true, "finite sets are countable and have measure zero"},
 			{"a countable set", true, "countable sets are null"},
 			{"the Cantor set", true, "its total length is zero"},
-			{"{1/n : n >= 1} together with 0", true, "a countable set"},
-			{"the rationals", true, "Q is countable"},
+			{"$\\{1/n : n \\ge 1\\}$ together with 0", true, "a countable set"},
+			{"the rationals", true, "$\\mathbb{Q}$ is countable"},
 			{"the algebraic numbers", true, "a countable set"},
-			{"the integers", true, "Z is countable"},
+			{"the integers", true, "$\\mathbb{Z}$ is countable"},
 			{"a two-point set", true, "a finite set"},
 			{"the real line", false, "it has infinite measure"},
-			{"the interval [0, 1]", false, "it has measure 1"},
-			{"the interval (0, 1)", false, "it has measure 1"},
-			{"the irrationals in [0, 1]", false, "they have measure 1"},
-			{"the complement of the Cantor set in [0, 1]", false, "it has measure 1"},
-			{"[0, 1] union [2, 3]", false, "it has measure 2"},
+			{"the interval $[0, 1]$", false, "it has measure 1"},
+			{"the interval $(0, 1)$", false, "it has measure 1"},
+			{"the irrationals in $[0, 1]$", false, "they have measure 1"},
+			{"the complement of the Cantor set in $[0, 1]$", false, "it has measure 1"},
+			{"$[0, 1] \\cup [2, 3]$", false, "it has measure 2"},
 			{"a fat Cantor set", false, "its measure is positive"},
-			{"the interval [0, 2]", false, "it has measure 2"},
+			{"the interval $[0, 2]$", false, "it has measure 2"},
 		}
 		return raBridgeCount(o, "How many of these sets have Lebesgue measure zero?", pool, 8)
 	default:
@@ -244,18 +244,18 @@ func totalBoundedProblem(o int) generator.Problem {
 	default:
 		pool := []raBridgeItem{
 			{"a finite set of points", true, "finite sets are totally bounded"},
-			{"the interval [0, 1]", true, "compact subsets of R are totally bounded"},
-			{"the interval (0, 1)", true, "it is bounded in R"},
-			{"{1/n : n >= 1} together with 0", true, "a compact countable set"},
+			{"the interval $[0, 1]$", true, "compact subsets of $\\mathbb{R}$ are totally bounded"},
+			{"the interval $(0, 1)$", true, "it is bounded in $\\mathbb{R}$"},
+			{"$\\{1/n : n \\ge 1\\}$ together with 0", true, "a compact countable set"},
 			{"the Cantor set", true, "compact and hence totally bounded"},
-			{"the rationals in [0, 1]", true, "a bounded subset of R"},
-			{"the algebraic numbers in [0, 1]", true, "a bounded subset of R"},
-			{"a finite union of bounded intervals", true, "bounded in R"},
-			{"the integers", false, "unbounded in R"},
+			{"the rationals in $[0, 1]$", true, "a bounded subset of $\\mathbb{R}$"},
+			{"the algebraic numbers in $[0, 1]$", true, "a bounded subset of $\\mathbb{R}$"},
+			{"a finite union of bounded intervals", true, "bounded in $\\mathbb{R}$"},
+			{"the integers", false, "unbounded in $\\mathbb{R}$"},
 			{"the real line", false, "unbounded"},
 			{"the natural numbers", false, "unbounded"},
 			{"the set {n : n >= 1}", false, "unbounded"},
-			{"the interval [0, infinity)", false, "unbounded"},
+			{"the interval $[0, \\infty)$", false, "unbounded"},
 			{"the unit ball of an infinite-dimensional Hilbert space", false, "not totally bounded"},
 			{"an infinite set with all pairwise distances equal to 1", false, "it needs infinitely many balls of radius 1/3"},
 			{"the set of all integers", false, "unbounded"},
@@ -272,7 +272,7 @@ func weierstrassMProblem(o int) generator.Problem {
 		a := rand.Intn(4)
 		b := a + 1 + rand.Intn(5)
 		ans := k*b + c
-		return raBridgeProblem(o, fmt.Sprintf("For f(x) = %d x + %d on [%d, %d], what is the maximum of |f(x)|? (enter a number)", k, c, a, b), strconv.Itoa(ans), fmt.Sprintf("The function is increasing, so the maximum is at x = %d: %d(%d) + %d = %d.", b, k, b, c, ans))
+		return raBridgeProblem(o, fmt.Sprintf("For $f(x) = %dx + %d$ on $[%d, %d]$, what is the maximum of $|f(x)|$? (enter a number)", k, c, a, b), strconv.Itoa(ans), fmt.Sprintf("The function is increasing, so the maximum is at x = %d: %d(%d) + %d = %d.", b, k, b, c, ans))
 	case 2:
 		m := 1 + rand.Intn(9)
 		r := []float64{0.5, 0.25, 0.2, 0.1}[rand.Intn(4)]
@@ -280,24 +280,24 @@ func weierstrassMProblem(o int) generator.Problem {
 		return raBridgeProblem(o, fmt.Sprintf("What is the sum of the geometric series with first term %d and ratio %s? (enter a decimal to 4 places)", m, raBridgeDecimal(r, 2)), raBridgeDecimal(sum, 4), fmt.Sprintf("The sum is a/(1-r) = %d/(1-%s) = %s.", m, raBridgeDecimal(r, 2), raBridgeDecimal(sum, 4)))
 	default:
 		pool := []raBridgeItem{
-			{"p = 2", true, "the p-series converges for p > 1"},
-			{"p = 3", true, "the p-series converges for p > 1"},
-			{"p = 4", true, "the p-series converges for p > 1"},
-			{"p = 5", true, "the p-series converges for p > 1"},
-			{"p = 6", true, "the p-series converges for p > 1"},
-			{"p = 7", true, "the p-series converges for p > 1"},
-			{"p = 8", true, "the p-series converges for p > 1"},
-			{"p = 9", true, "the p-series converges for p > 1"},
-			{"p = 1", false, "the harmonic series diverges"},
-			{"p = 0", false, "the terms do not tend to zero"},
-			{"p = -1", false, "the terms grow"},
-			{"p = -2", false, "the terms grow"},
-			{"p = -3", false, "the terms grow"},
-			{"p = -4", false, "the terms grow"},
-			{"p = -5", false, "the terms grow"},
-			{"p = -6", false, "the terms grow"},
+			{"$p = 2$", true, "the p-series converges for p > 1"},
+			{"$p = 3$", true, "the p-series converges for p > 1"},
+			{"$p = 4$", true, "the p-series converges for p > 1"},
+			{"$p = 5$", true, "the p-series converges for p > 1"},
+			{"$p = 6$", true, "the p-series converges for p > 1"},
+			{"$p = 7$", true, "the p-series converges for p > 1"},
+			{"$p = 8$", true, "the p-series converges for p > 1"},
+			{"$p = 9$", true, "the p-series converges for p > 1"},
+			{"$p = 1$", false, "the harmonic series diverges"},
+			{"$p = 0$", false, "the terms do not tend to zero"},
+			{"$p = -1$", false, "the terms grow"},
+			{"$p = -2$", false, "the terms grow"},
+			{"$p = -3$", false, "the terms grow"},
+			{"$p = -4$", false, "the terms grow"},
+			{"$p = -5$", false, "the terms grow"},
+			{"$p = -6$", false, "the terms grow"},
 		}
-		return raBridgeCount(o, "For how many of these exponents p does the p-series with terms 1/n^p converge?", pool, 8)
+		return raBridgeCount(o, "For how many of these exponents $p$ does the p-series with terms $1/n^p$ converge?", pool, 8)
 	}
 }
 
@@ -308,7 +308,7 @@ func boundedVariationProblem(o int) generator.Problem {
 		a := rand.Intn(5)
 		b := a + 1 + rand.Intn(6)
 		ans := k * (b - a)
-		return raBridgeProblem(o, fmt.Sprintf("What is the total variation of f(x) = %d x on [%d, %d]? (enter a number)", k, a, b), strconv.Itoa(ans), fmt.Sprintf("A linear function increases steadily, so its variation is f(%d) - f(%d) = %d.", b, a, ans))
+		return raBridgeProblem(o, fmt.Sprintf("What is the total variation of $f(x) = %dx$ on $[%d, %d]$? (enter a number)", k, a, b), strconv.Itoa(ans), fmt.Sprintf("A linear function increases steadily, so its variation is $f(%d) - f(%d) = %d$.", b, a, ans))
 	case 2:
 		n := 3 + rand.Intn(4)
 		jumps := make([]string, n)
@@ -321,22 +321,22 @@ func boundedVariationProblem(o int) generator.Problem {
 		return raBridgeProblem(o, fmt.Sprintf("A step function jumps upward by %s at successive points in an interval and is constant between jumps. What is its total variation on the interval? (enter a number)", strings.Join(jumps, ", ")), strconv.Itoa(total), fmt.Sprintf("The total variation of a step function is the sum of the jump sizes: %s = %d.", strings.Join(jumps, " + "), total))
 	default:
 		pool := []raBridgeItem{
-			{"x on [0, 1]", true, "monotone functions have bounded variation"},
-			{"x^2 on [0, 1]", true, "monotone increasing"},
-			{"e^x on [0, 1]", true, "monotone increasing"},
-			{"arctan x on [0, 1]", true, "monotone increasing"},
-			{"a step function with finitely many jumps on [0, 1]", true, "the variation is the sum of the jumps"},
-			{"|x| on [-1, 1]", true, "monotone on each side of zero"},
-			{"sqrt(x) on [0, 1]", true, "monotone increasing"},
-			{"sin x on [0, 1]", true, "monotone on this interval"},
-			{"sin(1/x) on (0, 1]", false, "it oscillates infinitely often near zero"},
-			{"cos(1/x) on (0, 1]", false, "it oscillates infinitely often near zero"},
-			{"x sin(1/x) on (0, 1]", false, "its variation is unbounded near zero"},
-			{"x^2 sin(1/x^2) on (0, 1]", false, "its variation is unbounded near zero"},
-			{"1/x on (0, 1]", false, "it is unbounded"},
-			{"tan x on (0, 1]", false, "it is unbounded near pi/2"},
-			{"e^(1/x) on (0, 1]", false, "it is unbounded near zero"},
-			{"1/(1-x) on (0, 1)", false, "it is unbounded near 1"},
+			{"$x$ on $[0, 1]$", true, "monotone functions have bounded variation"},
+			{"$x^2$ on $[0, 1]$", true, "monotone increasing"},
+			{"$e^x$ on $[0, 1]$", true, "monotone increasing"},
+			{"$\\arctan x$ on $[0, 1]$", true, "monotone increasing"},
+			{"a step function with finitely many jumps on $[0, 1]$", true, "the variation is the sum of the jumps"},
+			{"$|x|$ on $[-1, 1]$", true, "monotone on each side of zero"},
+			{"$\\sqrt{x}$ on $[0, 1]$", true, "monotone increasing"},
+			{"$\\sin x$ on $[0, 1]$", true, "monotone on this interval"},
+			{"$\\sin(1/x)$ on $(0, 1]$", false, "it oscillates infinitely often near zero"},
+			{"$\\cos(1/x)$ on $(0, 1]$", false, "it oscillates infinitely often near zero"},
+			{"$x \\sin(1/x)$ on $(0, 1]$", false, "its variation is unbounded near zero"},
+			{"$x^2 \\sin(1/x^2)$ on $(0, 1]$", false, "its variation is unbounded near zero"},
+			{"$1/x$ on $(0, 1]$", false, "it is unbounded"},
+			{"$\\tan x$ on $(0, 1]$", false, "it is unbounded near $\\pi/2$"},
+			{"$e^{1/x}$ on $(0, 1]$", false, "it is unbounded near zero"},
+			{"$1/(1-x)$ on $(0, 1)$", false, "it is unbounded near 1"},
 		}
 		return raBridgeCount(o, "How many of these functions have bounded variation on the stated interval?", pool, 8)
 	}
@@ -349,52 +349,52 @@ func riemannStieltjesProblem(o int) generator.Problem {
 		ga := 1 + rand.Intn(5)
 		gb := ga + 1 + rand.Intn(8)
 		ans := c * (gb - ga)
-		return raBridgeProblem(o, fmt.Sprintf("What is the Riemann-Stieltjes integral of the constant %d with respect to g over [%d, %d] if g(%d) = %d and g(%d) = %d? (enter a number)", c, ga, gb, ga, ga, gb, gb), strconv.Itoa(ans), fmt.Sprintf("The integral of a constant c with respect to g is c(g(b)-g(a)) = %d(%d-%d) = %d.", c, gb, ga, ans))
+		return raBridgeProblem(o, fmt.Sprintf("What is the Riemann-Stieltjes integral of the constant %d with respect to $g$ over $[%d, %d]$ if $g(%d) = %d$ and $g(%d) = %d$? (enter a number)", c, ga, gb, ga, ga, gb, gb), strconv.Itoa(ans), fmt.Sprintf("The integral of a constant $c$ with respect to $g$ is $c(g(b)-g(a)) = %d(%d-%d) = %d$.", c, gb, ga, ans))
 	case 2:
 		a := rand.Intn(6)
 		b := a + 1 + rand.Intn(8)
 		ans := float64(b*b-a*a) / 2
-		return raBridgeProblem(o, fmt.Sprintf("What is the Riemann-Stieltjes integral of x with respect to x over [%d, %d]? (enter a decimal to 4 places)", a, b), raBridgeDecimal(ans, 4), fmt.Sprintf("This integral equals the ordinary integral of x, which is (b^2-a^2)/2 = (%d^2-%d^2)/2 = %s.", b, a, raBridgeDecimal(ans, 4)))
+		return raBridgeProblem(o, fmt.Sprintf("What is the Riemann-Stieltjes integral of $x$ with respect to $x$ over $[%d, %d]$? (enter a decimal to 4 places)", a, b), raBridgeDecimal(ans, 4), fmt.Sprintf("This integral equals the ordinary integral of $x$, which is $(b^2-a^2)/2 = (%d^2-%d^2)/2 = %s$.", b, a, raBridgeDecimal(ans, 4)))
 	default:
 		a := rand.Intn(4)
 		b := a + 1 + rand.Intn(4)
 		ans := 2 * float64(b*b*b-a*a*a) / 3
-		return raBridgeProblem(o, fmt.Sprintf("What is the Riemann-Stieltjes integral of x with respect to x^2 over [%d, %d]? (enter a decimal to 4 places)", a, b), raBridgeDecimal(ans, 4), fmt.Sprintf("With g(x)=x^2, the integral of x dg equals the integral of 2x^2 dx, which is 2(b^3-a^3)/3 = %s.", raBridgeDecimal(ans, 4)))
+		return raBridgeProblem(o, fmt.Sprintf("What is the Riemann-Stieltjes integral of $x$ with respect to $x^2$ over $[%d, %d]$? (enter a decimal to 4 places)", a, b), raBridgeDecimal(ans, 4), fmt.Sprintf("With $g(x)=x^2$, the integral of $x\\,dg$ equals the integral of $2x^2\\,dx$, which is $2(b^3-a^3)/3 = %s$.", raBridgeDecimal(ans, 4)))
 	}
 }
 
 func arzelaAscoliProblem(o int) generator.Problem {
 	switch o {
 	case 1:
-		return raBridgeCount(o, "How many of these families of functions on [0, 1] are uniformly bounded and equicontinuous?", arzelaPool(), 8)
+		return raBridgeCount(o, "How many of these families of functions on $[0, 1]$ are uniformly bounded and equicontinuous?", arzelaPool(), 8)
 	case 2:
 		l := 1 + rand.Intn(9)
 		n := 2 + rand.Intn(8)
 		ans := float64(l) / float64(n)
-		return raBridgeProblem(o, fmt.Sprintf("For the sequence f_n(x) = x/n on [0, %d], what is the maximum of |f_n(x)|? (enter a decimal to 4 places)", l), raBridgeDecimal(ans, 4), fmt.Sprintf("The maximum is at x = %d, giving %d/%d = %s.", l, l, n, raBridgeDecimal(ans, 4)))
+		return raBridgeProblem(o, fmt.Sprintf("For the sequence $f_n(x) = x/n$ on $[0, %d]$, what is the maximum of $|f_n(x)|$? (enter a decimal to 4 places)", l), raBridgeDecimal(ans, 4), fmt.Sprintf("The maximum is at $x = %d$, giving $%d/%d = %s$.", l, l, n, raBridgeDecimal(ans, 4)))
 	default:
-		return raBridgeCount(o, "How many of these sequences of functions on [0, 1] have a uniformly convergent subsequence?", arzelaPool(), 8)
+		return raBridgeCount(o, "How many of these sequences of functions on $[0, 1]$ have a uniformly convergent subsequence?", arzelaPool(), 8)
 	}
 }
 
 func arzelaPool() []raBridgeItem {
 	return []raBridgeItem{
-		{"f_n(x) = x/n", true, "bounded by 1 and equicontinuous"},
-		{"f_n(x) = x^2 + 1/n", true, "bounded and uniformly equicontinuous"},
-		{"f_n(x) = sin(x)/n", true, "bounded by 1/n and equicontinuous"},
-		{"f_n(x) = e^x/n", true, "bounded by e/n and equicontinuous"},
-		{"f_n(x) = 0", true, "the constant zero family"},
-		{"f_n(x) = x + 1/n", true, "bounded and uniformly equicontinuous"},
-		{"f_n(x) = cos(x)/n", true, "bounded by 1/n and equicontinuous"},
-		{"f_n(x) = n/(n+1) x", true, "bounded by 1 and equicontinuous"},
-		{"f_n(x) = x^n", false, "it is not equicontinuous near 1"},
-		{"f_n(x) = sin(nx)", false, "the derivatives grow with n"},
-		{"f_n(x) = cos(nx)", false, "the derivatives grow with n"},
-		{"f_n(x) = n x(1-x)", false, "the maximum grows with n"},
-		{"f_n(x) = arctan(nx)", false, "it is not equicontinuous near zero"},
-		{"f_n(x) = e^(nx)", false, "the values grow with n"},
-		{"f_n(x) = n x", false, "the values grow with n"},
-		{"f_n(x) = sin(n^2 x)", false, "the derivatives grow with n"},
+		{"$f_n(x) = x/n$", true, "bounded by 1 and equicontinuous"},
+		{"$f_n(x) = x^2 + 1/n$", true, "bounded and uniformly equicontinuous"},
+		{"$f_n(x) = \\sin(x)/n$", true, "bounded by 1/n and equicontinuous"},
+		{"$f_n(x) = e^x/n$", true, "bounded by e/n and equicontinuous"},
+		{"$f_n(x) = 0$", true, "the constant zero family"},
+		{"$f_n(x) = x + 1/n$", true, "bounded and uniformly equicontinuous"},
+		{"$f_n(x) = \\cos(x)/n$", true, "bounded by 1/n and equicontinuous"},
+		{"$f_n(x) = n/(n+1) x$", true, "bounded by 1 and equicontinuous"},
+		{"$f_n(x) = x^n$", false, "it is not equicontinuous near 1"},
+		{"$f_n(x) = \\sin(nx)$", false, "the derivatives grow with n"},
+		{"$f_n(x) = \\cos(nx)$", false, "the derivatives grow with n"},
+		{"$f_n(x) = n x(1-x)$", false, "the maximum grows with n"},
+		{"$f_n(x) = \\arctan(nx)$", false, "it is not equicontinuous near zero"},
+		{"$f_n(x) = e^{nx}$", false, "the values grow with n"},
+		{"$f_n(x) = n x$", false, "the values grow with n"},
+		{"$f_n(x) = \\sin(n^2 x)$", false, "the derivatives grow with n"},
 	}
 }
 
@@ -403,30 +403,30 @@ func weierstrassApproxProblem(o int) generator.Problem {
 	case 1:
 		n := 2 + rand.Intn(8)
 		ans := 1 / (2 * float64(n))
-		return raBridgeProblem(o, fmt.Sprintf("For f(x)=x^2, the Bernstein bound gives |f(x)-B_n(f)(x)| <= M/(4n) with M the maximum of |f''|. What bound does this give at n = %d? (enter a decimal to 4 places)", n), raBridgeDecimal(ans, 4), fmt.Sprintf("Here f''(x)=2, so M=2 and the bound is 2/(4n) = 1/(2n) = %s.", raBridgeDecimal(ans, 4)))
+		return raBridgeProblem(o, fmt.Sprintf("For $f(x)=x^2$, the Bernstein bound gives $|f(x)-B_n(f)(x)| \\le M/(4n)$ with $M$ the maximum of $|f''|$. What bound does this give at $n = %d$? (enter a decimal to 4 places)", n), raBridgeDecimal(ans, 4), fmt.Sprintf("Here $f''(x)=2$, so $M=2$ and the bound is $2/(4n) = 1/(2n) = %s$.", raBridgeDecimal(ans, 4)))
 	case 2:
 		n := 2 + rand.Intn(8)
 		ans := n + 1
-		return raBridgeProblem(o, fmt.Sprintf("How many Bernstein basis polynomials B_{i,n} are there at degree n = %d? (enter a number)", n), strconv.Itoa(ans), fmt.Sprintf("The index i runs from 0 to n inclusive, so there are n+1 = %d basis polynomials.", ans))
+		return raBridgeProblem(o, fmt.Sprintf("How many Bernstein basis polynomials $B_{i,n}$ are there at degree $n = %d$? (enter a number)", n), strconv.Itoa(ans), fmt.Sprintf("The index $i$ runs from 0 to $n$ inclusive, so there are $n+1 = %d$ basis polynomials.", ans))
 	default:
 		pool := []raBridgeItem{
-			{"f(x) = x", true, "continuous on [0, 1]"},
-			{"f(x) = sin x", true, "continuous on [0, 1]"},
-			{"f(x) = |x|", true, "continuous on [0, 1]"},
-			{"f(x) = e^x", true, "continuous on [0, 1]"},
-			{"f(x) = cos x", true, "continuous on [0, 1]"},
-			{"f(x) = sqrt(x)", true, "continuous on [0, 1]"},
-			{"f(x) = x^3", true, "continuous on [0, 1]"},
-			{"f(x) = 1/(1+x)", true, "continuous on [0, 1]"},
-			{"the step function that is 0 on [0, 1/2) and 1 on [1/2, 1]", false, "it has a jump"},
-			{"the sign function on [-1, 1]", false, "it has a jump at zero"},
+			{"$f(x) = x$", true, "continuous on [0, 1]"},
+			{"$f(x) = \\sin x$", true, "continuous on [0, 1]"},
+			{"$f(x) = |x|$", true, "continuous on [0, 1]"},
+			{"$f(x) = e^x$", true, "continuous on [0, 1]"},
+			{"$f(x) = \\cos x$", true, "continuous on [0, 1]"},
+			{"$f(x) = \\sqrt{x}$", true, "continuous on [0, 1]"},
+			{"$f(x) = x^3$", true, "continuous on [0, 1]"},
+			{"$f(x) = 1/(1+x)$", true, "continuous on [0, 1]"},
+			{"the step function that is 0 on $[0, 1/2)$ and 1 on $[1/2, 1]$", false, "it has a jump"},
+			{"the sign function on $[-1, 1]$", false, "it has a jump at zero"},
 			{"the Dirichlet function", false, "it is discontinuous everywhere"},
-			{"the floor function on [0, 1]", false, "it jumps at 1"},
-			{"sin(1/x) at x = 0, with value 0", false, "it is not continuous at zero"},
-			{"e^(1/x) at x = 0, with value 0", false, "it is not continuous at zero"},
-			{"1/(1-x) on [0, 1]", false, "it is unbounded at 1"},
+			{"the floor function on $[0, 1]$", false, "it jumps at 1"},
+			{"$\\sin(1/x)$ at $x = 0$, with value 0", false, "it is not continuous at zero"},
+			{"$e^{1/x}$ at $x = 0$, with value 0", false, "it is not continuous at zero"},
+			{"$1/(1-x)$ on $[0, 1]$", false, "it is unbounded at 1"},
 			{"a function with a jump discontinuity", false, "uniform limits of polynomials are continuous"},
 		}
-		return raBridgeCount(o, "How many of these functions on [0, 1] are uniform limits of polynomials?", pool, 8)
+		return raBridgeCount(o, "How many of these functions on $[0, 1]$ are uniform limits of polynomials?", pool, 8)
 	}
 }

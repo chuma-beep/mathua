@@ -216,7 +216,7 @@ var wave16FamiliesB = map[string][3]func() w16Trio{
 		func() w16Trio {
 			levels := w16Limit(2, 10)
 			n := 1 << levels
-			return w16Mk(fmt.Sprintf("A spectral transform uses %d points, a power of two equal to 2^%d. The fast transform costs N log2 N. How many operations is that?", n, levels), n*levels,
+			return w16Mk(fmt.Sprintf("A spectral transform uses %d points, a power of two equal to $2^{%d}$. The fast transform costs $N \\log_2 N$. How many operations is that?", n, levels), n*levels,
 				fmt.Sprintf("The cost is %d · %d = %d.", n, levels, n*levels))
 		},
 		func() w16Trio {
@@ -238,7 +238,7 @@ var wave16FamiliesB = map[string][3]func() w16Trio{
 		},
 		func() w16Trio {
 			e := w16Limit(2, 9)
-			return w16Mk(fmt.Sprintf("Near a simple root the Newton error satisfies e_next = C e squared with C = 1. If the current error is %d, what is the next error?", e), e*e,
+			return w16Mk(fmt.Sprintf("Near a simple root the Newton error satisfies $e_{\\text{next}} = C e^2$ with $C = 1$. If the current error is %d, what is the next error?", e), e*e,
 				fmt.Sprintf("Squaring the error gives %d squared = %d.", e, e*e))
 		},
 	},
@@ -368,7 +368,7 @@ var wave16FamiliesB = map[string][3]func() w16Trio{
 		func() w16Trio {
 			e := w16Limit(1, 12)
 			return w16Mk(fmt.Sprintf("A stopping test asks for a relative residual below 10 to the power minus %d. How many significant digits does that require?", e), e,
-				fmt.Sprintf("A tolerance of 10^-%d fixes %d significant digits.", e, e))
+				fmt.Sprintf("A tolerance of $10^{-%d}$ fixes %d significant digits.", e, e))
 		},
 	},
 	"numa.nonlinear.armijo": {
@@ -408,7 +408,7 @@ var wave16FamiliesB = map[string][3]func() w16Trio{
 			k := w16Limit(1, 6)
 			exp := d << k
 			return w16Mk(fmt.Sprintf("Quadratic convergence has error 10 to the power minus %d. After %d steps, what is the exponent of the error? (enter a positive number)", d, k), exp,
-				fmt.Sprintf("The exponent doubles each step, so after %d steps it is %d · 2^%d = %d.", k, d, k, exp))
+				fmt.Sprintf("The exponent doubles each step, so after %d steps it is $%d \\cdot 2^{%d} = %d$.", k, d, k, exp))
 		},
 	},
 }

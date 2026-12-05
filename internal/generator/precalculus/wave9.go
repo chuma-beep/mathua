@@ -117,7 +117,7 @@ func w9OneToOne(kp int) generator.Problem {
 			}
 			expr = fmt.Sprintf("y=%s|%s|%s", coef, absInner, constText)
 		}
-		return w9P(kp, fmt.Sprintf("Does the graph of %s pass the horizontal-line test on all real numbers? Enter 1 for yes and 0 for no.", expr), strconv.Itoa(ans),
+		return w9P(kp, fmt.Sprintf("Does the graph of $%s$ pass the horizontal-line test on all real numbers? Enter 1 for yes and 0 for no.", expr), strconv.Itoa(ans),
 			"The horizontal-line test fails when two inputs share one output. A quadratic and an absolute-value graph reflect across a vertical line, so they fail; a cubic and a nonzero linear function pass.", f)
 	case 2:
 		ys := []int{w9PR(1, 6), w9PR(1, 6), w9PR(1, 6), w9PR(1, 6)}
@@ -150,7 +150,7 @@ func w9OneToOne(kp int) generator.Problem {
 		if lo >= 0 || hi <= 0 {
 			ans = 1
 		}
-		return w9P(kp, fmt.Sprintf("Is f(x)=x^2 one-to-one on the interval [%d,%d]? Enter 1 for yes and 0 for no.", lo, hi), strconv.Itoa(ans),
+		return w9P(kp, fmt.Sprintf("Is $f(x)=x^2$ one-to-one on the interval $[%d,%d]$? Enter 1 for yes and 0 for no.", lo, hi), strconv.Itoa(ans),
 			"On an interval that lies entirely on one side of 0, x squared is strictly monotone. An interval that contains both a negative and a positive input has two inputs with the same square.", f)
 	}
 }

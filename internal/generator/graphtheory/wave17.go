@@ -339,7 +339,7 @@ func w17Critical(kp int) generator.Problem {
 	default:
 		k := w17N(3, 9)
 		return w17P(kp,
-			fmt.Sprintf("How many edges has the complete graph K_%d, the standard %d-critical example?", k, k),
+			fmt.Sprintf("How many edges has the complete graph $K_{%d}$, the standard %d-critical example?", k, k),
 			w17C2(k),
 			"Every pair of vertices is joined, so the edge count is k choose two.",
 			map[string]string{"k": strconv.Itoa(k)})
@@ -367,7 +367,7 @@ func w17Goodman(kp int) generator.Problem {
 		n := w17N(5, 12)
 		mixed := 2 * w17N(2, 20)
 		return w17P(kp,
-			fmt.Sprintf("A two-colouring of K_%d has %d mixed pairs counted over all vertices. How many monochromatic triangles does Goodman's formula give?", n, mixed),
+			fmt.Sprintf("A two-colouring of $K_{%d}$ has %d mixed pairs counted over all vertices. How many monochromatic triangles does Goodman's formula give?", n, mixed),
 			n*(n-1)*(n-2)/6-mixed/2,
 			"Subtract half the mixed pairs from the total number of triangles.",
 			map[string]string{"n": strconv.Itoa(n), "mixed": strconv.Itoa(mixed)})
@@ -379,19 +379,19 @@ func w17Friendship(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		return w17P(kp,
-			fmt.Sprintf("The windmill graph F_%d is made of %d triangles sharing one vertex. How many vertices has it?", k, k),
+			fmt.Sprintf("The windmill graph $F_{%d}$ is made of %d triangles sharing one vertex. How many vertices has it?", k, k),
 			2*k+1,
 			"Each triangle adds two new vertices around the shared one, giving 2k+1.",
 			map[string]string{"k": strconv.Itoa(k)})
 	case 2:
 		return w17P(kp,
-			fmt.Sprintf("The windmill graph F_%d has %d triangles sharing one vertex. How many edges has it?", k, k),
+			fmt.Sprintf("The windmill graph $F_{%d}$ has %d triangles sharing one vertex. How many edges has it?", k, k),
 			3*k,
 			"Each triangle contributes three edges and the triangles meet only at the shared vertex.",
 			map[string]string{"k": strconv.Itoa(k)})
 	default:
 		return w17P(kp,
-			fmt.Sprintf("How many triangles has the windmill graph F_%d?", k),
+			fmt.Sprintf("How many triangles has the windmill graph $F_{%d}$?", k),
 			k,
 			"Every triangle of the windmill contains the shared vertex, and there are k of them.",
 			map[string]string{"k": strconv.Itoa(k)})
@@ -631,7 +631,7 @@ func w17EdgeDisjoint(kp int) generator.Problem {
 	case 1:
 		n := w17N(4, 12)
 		return w17P(kp,
-			fmt.Sprintf("The edge connectivity of K_%d equals the number of edge-disjoint paths between any two vertices. What is it?", n),
+			fmt.Sprintf("The edge connectivity of $K_{%d}$ equals the number of edge-disjoint paths between any two vertices. What is it?", n),
 			n-1,
 			"Each vertex has n-1 incident edges, and that is both the minimum cut and the path packing.",
 			map[string]string{"n": strconv.Itoa(n)})
@@ -667,13 +667,13 @@ func w17Dinic(kp int) generator.Problem {
 		return w17P(kp,
 			fmt.Sprintf("On a unit-capacity network with %d edges, Dinic's algorithm needs about the square root of the edge count in phases. What is that integer?", m),
 			root,
-			"The unit-capacity bound is O(sqrt(E)), so take the integer square root.",
+			"The unit-capacity bound is $O(\\sqrt{E})$, so take the integer square root.",
 			map[string]string{"m": strconv.Itoa(m)})
 	default:
 		n := w17N(4, 10)
 		m := w17N(4, 20)
 		return w17P(kp,
-			fmt.Sprintf("The general Dinic bound is O(V^2 E). For V=%d and E=%d, what is V squared times E?", n, m),
+			fmt.Sprintf("The general Dinic bound is $O(V^2E)$. For $V=%d$ and $E=%d$, what is V squared times E?", n, m),
 			n*n*m,
 			"Square the vertex count and multiply by the edge count.",
 			map[string]string{"n": strconv.Itoa(n), "m": strconv.Itoa(m)})

@@ -849,8 +849,8 @@ func (g *sinhCoshGen) Generate(ctx generator.GeneratorContext) generator.Problem
 	switch o {
 	case 1:
 		written := []trigQA{
-			{"What is sinh(0)? (enter a number)", "0", "sinh(0) = (e^{0} - e^{-0})/2 = (1 - 1)/2 = 0; \\(\\sinh(x) = (e^{x} - e^{-x})/2\\), the odd part of the exponential function."},
-			{"What is cosh(0)? (enter a number)", "1", "cosh(0) = (e^{0} + e^{-0})/2 = (1 + 1)/2 = 1; \\(\\cosh(x) = (e^{x} + e^{-x})/2\\), the even part of the exponential function."},
+			{"What is sinh(0)? (enter a number)", "0", "\\(\\sinh(0) = (e^{0} - e^{-0})/2 = (1 - 1)/2 = 0\\); \\(\\sinh(x) = (e^{x} - e^{-x})/2\\), the odd part of the exponential function."},
+			{"What is cosh(0)? (enter a number)", "1", "\\(\\cosh(0) = (e^{0} + e^{-0})/2 = (1 + 1)/2 = 1\\); \\(\\cosh(x) = (e^{x} + e^{-x})/2\\), the even part of the exponential function."},
 			{"What is \\(\\cosh^{2}(x) - \\sinh^{2}(x)\\)?", "1", "\\(\\cosh^{2}(x) - \\sinh^{2}(x) = 1\\) (the hyperbolic analogue of \\(\\cos^{2}+\\sin^{2}=1\\))."},
 			{"Is \\(\\sinh(x)\\) an even or odd function?", "odd", "\\(\\sinh(-x) = -\\sinh(x)\\), so \\(\\sinh\\) is odd."},
 			{"Is \\(\\cosh(x)\\) an even or odd function?", "even", "\\(\\cosh(-x) = \\cosh(x)\\), so \\(\\cosh\\) is even."},
@@ -1010,7 +1010,7 @@ func (g *trigIdentGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			{"Simplify \\(\\sin^{2}(x) + \\cos^{2}(x)\\).", "1", "\\(\\sin^{2}(x) + \\cos^{2}(x) = 1\\) (the Pythagorean identity)."},
 			{"Simplify \\(1 + \\cot^{2}(x)\\).", "csc(x)^2", "\\(1 + \\cot^{2}(x) = \\csc^{2}(x)\\), derived from \\(\\sin^{2}+\\cos^{2}=1\\) divided by \\(\\sin^{2}\\)."},
 			{"Simplify \\(1 + \\tan^{2}(x)\\).", "sec(x)^2", "\\(1 + \\tan^{2}(x) = \\sec^{2}(x)\\), derived from \\(\\sin^{2}+\\cos^{2}=1\\) divided by \\(\\cos^{2}\\)."},
-			{"What is 1 + tan(x)^2 at x = 45 degrees? (enter a number)", "2", "At 45 degrees, tan = 1, so 1 + tan^2 = 1 + 1 = 2; in general \\(1 + \\tan^{2}(x) = \\sec^{2}(x)\\), derived from \\(\\sin^{2}+\\cos^{2}=1\\) divided by \\(\\cos^{2}\\)."},
+			{"What is \\(1 + \\tan(x)^2\\) at \\(x = 45\\) degrees? (enter a number)", "2", "At 45 degrees, tan = 1, so 1 + tan^2 = 1 + 1 = 2; in general \\(1 + \\tan^{2}(x) = \\sec^{2}(x)\\), derived from \\(\\sin^{2}+\\cos^{2}=1\\) divided by \\(\\cos^{2}\\)."},
 		}
 		if rand.Intn(3) == 0 {
 			e := written[rand.Intn(len(written))]

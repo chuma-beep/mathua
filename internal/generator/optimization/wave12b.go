@@ -293,7 +293,7 @@ var wave12FamiliesB = map[string][3]func() trio{
 		},
 		func() trio {
 			y, rho, residual := limit(1, 6), limit(1, 5), limit(1, 8)
-			return mk(fmt.Sprintf("The dual update is y_new = y + ρ r with y = %d, ρ = %d and residual r = %d. Enter y_new.", y, rho, residual), y+rho*residual,
+			return mk(fmt.Sprintf("The dual update is $y_{\\text{new}} = y + \\rho r$ with $y = %d$, $\\rho = %d$ and residual $r = %d$. Enter $y_{\\text{new}}$.", y, rho, residual), y+rho*residual,
 				fmt.Sprintf("%d + %d·%d = %d.", y, rho, residual, y+rho*residual))
 		},
 		func() trio {

@@ -362,22 +362,22 @@ func reciprocalGraphProblem() generator.Problem {
 
 func hyperbolicDerivativeProblem() generator.Problem {
 	pool := []trigVerdict{
-		{"d/dx sinh x = cosh x", true, "The hyperbolic sine and cosine differentiate into each other."},
-		{"d/dx cosh x = sinh x", true, "This is the standard derivative."},
-		{"d/dx tanh x = sech^2 x", true, "The derivative is positive and peaks at zero."},
-		{"d/dx sech x = -sech x tanh x", true, "This mirrors the derivative of secant."},
-		{"d/dx coth x = -csch^2 x", true, "The derivative is negative everywhere it is defined."},
-		{"d/dx csch x = -csch x coth x", true, "This mirrors the derivative of cosecant."},
-		{"d/dx arcsinh x = 1/sqrt(x^2 + 1)", true, "The inverse hyperbolic sine has this derivative."},
-		{"d/dx arctanh x = 1/(1 - x^2)", true, "This holds for |x| < 1."},
-		{"d/dx sinh x = sech x", false, "The derivative is cosh x."},
-		{"d/dx cosh x = -sinh x", false, "The derivative is sinh x."},
-		{"d/dx tanh x = tanh^2 x", false, "The derivative is sech^2 x."},
-		{"d/dx sech x = sech x tanh x", false, "The correct derivative has a minus sign."},
-		{"d/dx coth x = csch^2 x", false, "The correct derivative has a minus sign."},
-		{"d/dx arcsinh x = 1/sqrt(1 - x^2)", false, "That is the derivative of arcsin."},
-		{"d/dx arctanh x = 1/(x^2 - 1)", false, "The denominator is 1 - x^2."},
-		{"d/dx csch x = csch x coth x", false, "The correct derivative has a minus sign."},
+		{"$d/dx \\sinh x = \\cosh x$", true, "The hyperbolic sine and cosine differentiate into each other."},
+		{"$d/dx \\cosh x = \\sinh x$", true, "This is the standard derivative."},
+		{"$d/dx \\tanh x = \\operatorname{sech}^2 x$", true, "The derivative is positive and peaks at zero."},
+		{"$d/dx \\operatorname{sech} x = -\\operatorname{sech} x \\tanh x$", true, "This mirrors the derivative of secant."},
+		{"$d/dx \\coth x = -\\operatorname{csch}^2 x$", true, "The derivative is negative everywhere it is defined."},
+		{"$d/dx \\operatorname{csch} x = -\\operatorname{csch} x \\coth x$", true, "This mirrors the derivative of cosecant."},
+		{"$d/dx \\operatorname{arcsinh} x = 1/\\sqrt{x^2 + 1}$", true, "The inverse hyperbolic sine has this derivative."},
+		{"$d/dx \\operatorname{arctanh} x = 1/(1 - x^2)$", true, "This holds for $|x| < 1$."},
+		{"$d/dx \\sinh x = \\operatorname{sech} x$", false, "The derivative is $\\cosh x$."},
+		{"$d/dx \\cosh x = -\\sinh x$", false, "The derivative is $\\sinh x$."},
+		{"$d/dx \\tanh x = \\tanh^2 x$", false, "The derivative is $\\operatorname{sech}^2 x$."},
+		{"$d/dx \\operatorname{sech} x = \\operatorname{sech} x \\tanh x$", false, "The correct derivative has a minus sign."},
+		{"$d/dx \\coth x = \\operatorname{csch}^2 x$", false, "The correct derivative has a minus sign."},
+		{"$d/dx \\operatorname{arcsinh} x = 1/\\sqrt{1 - x^2}$", false, "That is the derivative of arcsin."},
+		{"$d/dx \\operatorname{arctanh} x = 1/(x^2 - 1)$", false, "The denominator is $1 - x^2$."},
+		{"$d/dx \\operatorname{csch} x = \\operatorname{csch} x \\coth x$", false, "The correct derivative has a minus sign."},
 	}
 	return countTrigVerdicts("How many of these hyperbolic derivative statements are true?", pool)
 }

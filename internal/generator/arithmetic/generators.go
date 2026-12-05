@@ -877,7 +877,7 @@ func (g *orderOpsGen) Generate(ctx generator.GeneratorContext) generator.Problem
 	return generator.Problem{
 		Question:    fmt.Sprintf("Evaluate: \\(%s\\)", q),
 		Answer:      fmt.Sprintf("%d", result),
-		Explanation: fmt.Sprintf("%s = %d (PEMDAS)", q, result),
+		Explanation: fmt.Sprintf("\\(%s = %d\\) (PEMDAS)", q, result),
 		Facts:       map[string]string{"q": q, "result": strconv.Itoa(result), "a": strconv.Itoa(a), "b": strconv.Itoa(b), "c": strconv.Itoa(c), "e": strconv.Itoa(e), "shape": shape},
 	}
 }
