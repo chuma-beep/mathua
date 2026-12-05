@@ -558,4 +558,18 @@ describe('Settings Profile section', () => {
     fireEvent.change(searchInput, { target: { value: 'nonexistent-setting-xyz' } })
     expect(await screen.findByText(/No settings match/)).toBeInTheDocument()
   })
+
+  it('keeps developer tools collapsed by default in Connections & AI and expands on click', async () => {
+    render(<SettingsPage />)
+    await openTab('Connections & AI')
+
+    expect(await screen.findByText('Connect ChatGPT or Claude')).toBeInTheDocument()
+    const toggle = screen.getByRole('button', { name: /Advanced and developer tools/i })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('Connect AI tools (MCP)')).toBeNull()
+
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(await screen.findByText('Connect AI tools (MCP)')).toBeInTheDocument()
+  })
 })
