@@ -474,37 +474,43 @@ export default function ReasoningPage() {
       banner={banner}
     >
       {!loggedIn ? (
-        <div className="mx-auto w-full max-w-xl px-4 py-16">
-          <div className="border border-mathua-border bg-mathua-surface p-6 space-y-3">
-            <p className="font-mono text-sm text-mathua-primary">
-              Sign in to open the Reasoning Lab.
-            </p>
-            <p className="font-mono text-xs leading-relaxed text-mathua-secondary">
-              Original exercises in three forms: identify the assumptions, choose the counterexample
-              or order the steps of a proof. Reading the catalogue and recording an attempt both
-              require an account, so your verdict appears in your history without affecting XP or mastery.
-            </p>
-            <div className="pt-1">
-              <Link
-                href="/login"
-                className="inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint no-underline"
-              >
-                Sign in
-              </Link>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto w-full max-w-xl px-4 py-16">
+            <div className="border border-mathua-border bg-mathua-surface p-6 space-y-3">
+              <p className="font-mono text-sm text-mathua-primary">
+                Sign in to open the Reasoning Lab.
+              </p>
+              <p className="font-mono text-xs leading-relaxed text-mathua-secondary">
+                Original exercises in three forms: identify the assumptions, choose the counterexample
+                or order the steps of a proof. Reading the catalogue and recording an attempt both
+                require an account, so your verdict appears in your history without affecting XP or mastery.
+              </p>
+              <div className="pt-1">
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-[44px] items-center border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint no-underline"
+                >
+                  Sign in
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       ) : loading ? (
-        <div className="mx-auto w-full max-w-3xl px-4 py-16">
-          <Loading label="LOADING REASONING EXERCISES" />
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto w-full max-w-3xl px-4 py-16">
+            <Loading label="LOADING REASONING EXERCISES" />
+          </div>
         </div>
       ) : loadError ? (
-        <div className="mx-auto w-full max-w-3xl px-4 py-12">
-          <div
-            role="alert"
-            className="border border-mathua-red bg-mathua-surface p-4 font-mono text-xs text-mathua-red"
-          >
-            {loadError}
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto w-full max-w-3xl px-4 py-12">
+            <div
+              role="alert"
+              className="border border-mathua-red bg-mathua-surface p-4 font-mono text-xs text-mathua-red"
+            >
+              {loadError}
+            </div>
           </div>
         </div>
       ) : workspaceTab === 'progress' ? (

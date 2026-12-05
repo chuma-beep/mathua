@@ -211,7 +211,7 @@ export default function AssistantDock() {
 					aria-label="Mathua assistant"
 					className="flex h-[min(28rem,70dvh)] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-none border border-mathua-border bg-mathua-bg shadow-xl"
 				>
-					<header className="flex items-center justify-between border-b border-mathua-border px-3 py-2">
+					<header className="shrink-0 flex items-center justify-between border-b border-mathua-border px-3 py-2">
 						<p className="font-mono text-[11px] tracking-wider text-mathua-muted uppercase">Assistant</p>
 						<button
 							type="button"
@@ -224,7 +224,7 @@ export default function AssistantDock() {
 					</header>
 
 					{status !== 'on' && (
-						<div className="flex-1 space-y-3 overflow-y-auto px-3 py-3">
+						<div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3">
 							<p className="text-[13px] leading-relaxed text-mathua-muted">
 								{status === 'loading'
 									? 'Connecting to the assistant…'
@@ -248,7 +248,7 @@ export default function AssistantDock() {
 					)}
 
 					{status === 'on' && consent === 'needed' && (
-						<div className="flex-1 space-y-3 overflow-y-auto px-3 py-3">
+						<div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3">
 							<p className="font-mono text-[11px] tracking-wider text-mathua-muted uppercase">
 								Before you send a message
 							</p>
@@ -291,7 +291,7 @@ export default function AssistantDock() {
 
 					{status === 'on' && consent === 'given' && (
 						<>
-					<div ref={listRef} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-3 py-3">
+					<div ref={listRef} aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3">
 						{turns.length === 0 && (
 							<div className="space-y-2">
 								<p className="text-[13px] leading-relaxed text-mathua-muted">

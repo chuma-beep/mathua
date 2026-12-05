@@ -162,7 +162,7 @@ export default function DocsShell({ children }: { children: ReactNode }) {
             </button>
           </aside>
         ) : (
-          <aside className="hidden lg:block w-[228px] shrink-0 sticky top-24 self-start border-r border-mathua-border pr-6">
+          <aside className="hidden lg:block w-[228px] shrink-0 sticky top-24 self-start max-h-[calc(100dvh-7rem)] overflow-y-auto border-r border-mathua-border pr-6">
             <div className="mb-5 flex items-center gap-2">
               <button
                 type="button"

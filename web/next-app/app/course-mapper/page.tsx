@@ -2103,8 +2103,8 @@ export default function CourseMapperPage() {
           ) : null}
         </section>
         {lessonConceptId ? (
-          <div className="fixed inset-0 z-[60] flex flex-col bg-mathua-bg" role="dialog" aria-modal="true" aria-label="Lesson workspace" data-testid="course-lesson-panel">
-            <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border bg-mathua-bg px-4 py-2">
+          <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-mathua-bg" role="dialog" aria-modal="true" aria-label="Lesson workspace" data-testid="course-lesson-panel">
+            <div className="sticky top-0 z-10 shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border bg-mathua-bg px-4 py-2">
               <div className="min-w-0">
                 <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Lesson</p>
                 <p className="text-sm text-mathua-primary break-words">{lessonTitle}</p>
@@ -2114,7 +2114,7 @@ export default function CourseMapperPage() {
                 <button type="button" onClick={() => setLessonConceptId('')} className="min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue">Close lesson</button>
               </div>
             </div>
-            <div className="flex-1 overflow-y-auto">
+            <div className="min-h-0 flex-1 overflow-y-auto">
               <div className="mx-auto max-w-3xl px-4 py-4">
                 <LearnStepper key={lessonConceptId} conceptId={lessonConceptId} />
               </div>
