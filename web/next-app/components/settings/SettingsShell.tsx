@@ -152,11 +152,11 @@ function SettingsSidebarContent({
                             onNavigate?.()
                           }}
                           className={`flex h-10 w-full items-center gap-2.5 font-mono text-xs transition-colors ${
-                            collapsed ? 'justify-center px-0' : 'px-2.5 text-left'
+                            collapsed ? 'justify-center px-0' : 'px-3 text-left'
                           } ${
                             isActive
-                              ? 'bg-mathua-blue-faint text-mathua-blue border-l-2 border-mathua-blue'
-                              : 'text-mathua-secondary hover:bg-mathua-surface-elevated hover:text-mathua-primary border-l-2 border-transparent'
+                              ? 'bg-mathua-blue-faint text-mathua-blue'
+                              : 'text-mathua-secondary hover:bg-mathua-surface-elevated hover:text-mathua-primary'
                           }`}
                         >
                           <Icon size={15} isAnimated={false} />
