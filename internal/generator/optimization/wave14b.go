@@ -200,7 +200,7 @@ var wave14FamiliesB = map[string][3]func() trio{
 				total *= 2
 			}
 			return mk(fmt.Sprintf("A full binary branch tree has depth %d. Enter its node count.", depth), total-1,
-				fmt.Sprintf("A full tree of depth %d has 2^%d - 1 = %d nodes.", depth, depth, total-1))
+				fmt.Sprintf("A full tree of depth %d has $2^{%d} - 1 = %d$ nodes.", depth, depth, total-1))
 		},
 		func() trio {
 			cuts, nodes := limit(1, 4), limit(2, 9)

@@ -391,19 +391,19 @@ func w7Permutations(kp int) generator.Problem {
 		w7I(f, "r", 2)
 		w7I(f, "value", v)
 		return w7S(kp, fmt.Sprintf("How many ordered arrangements of 2 items can be chosen from %d distinct items? (enter a number)", n), strconv.Itoa(v),
-			fmt.Sprintf("P(%d,2) = %d*%d = %d.", n, n, n-1, v), f)
+			fmt.Sprintf("$P(%d,2) = %d \\cdot %d = %d$.", n, n, n-1, v), f)
 	case 2:
 		v := n * (n - 1) * (n - 2)
 		w7I(f, "r", 3)
 		w7I(f, "value", v)
 		return w7S(kp, fmt.Sprintf("How many ordered arrangements of 3 items can be chosen from %d distinct items? (enter a number)", n), strconv.Itoa(v),
-			fmt.Sprintf("P(%d,3) = %d*%d*%d = %d.", n, n, n-1, n-2, v), f)
+			fmt.Sprintf("$P(%d,3) = %d \\cdot %d \\cdot %d = %d$.", n, n, n-1, n-2, v), f)
 	default:
 		v := n * (n - 1) * (n - 2) * (n - 3)
 		w7I(f, "r", 4)
 		w7I(f, "value", v)
 		return w7S(kp, fmt.Sprintf("How many ordered arrangements of 4 items can be chosen from %d distinct items? (enter a number)", n), strconv.Itoa(v),
-			fmt.Sprintf("P(%d,4) = %d*%d*%d*%d = %d.", n, n, n-1, n-2, n-3, v), f)
+			fmt.Sprintf("$P(%d,4) = %d \\cdot %d \\cdot %d \\cdot %d = %d$.", n, n, n-1, n-2, n-3, v), f)
 	}
 }
 
@@ -417,19 +417,19 @@ func w7Combinations(kp int) generator.Problem {
 		w7I(f, "r", 2)
 		w7I(f, "value", v)
 		return w7S(kp, fmt.Sprintf("How many unordered selections of 2 items can be made from %d distinct items? (enter a number)", n), strconv.Itoa(v),
-			fmt.Sprintf("C(%d,2) = %d*%d/2 = %d.", n, n, n-1, v), f)
+			fmt.Sprintf("$C(%d,2) = %d \\cdot %d/2 = %d$.", n, n, n-1, v), f)
 	case 2:
 		v := n * (n - 1) * (n - 2) / 6
 		w7I(f, "r", 3)
 		w7I(f, "value", v)
 		return w7S(kp, fmt.Sprintf("How many unordered selections of 3 items can be made from %d distinct items? (enter a number)", n), strconv.Itoa(v),
-			fmt.Sprintf("C(%d,3) = %d*%d*%d/6 = %d.", n, n, n-1, n-2, v), f)
+			fmt.Sprintf("$C(%d,3) = %d \\cdot %d \\cdot %d/6 = %d$.", n, n, n-1, n-2, v), f)
 	default:
 		v := n * (n - 1) * (n - 2) * (n - 3) / 24
 		w7I(f, "r", 4)
 		w7I(f, "value", v)
 		return w7S(kp, fmt.Sprintf("How many unordered selections of 4 items can be made from %d distinct items? (enter a number)", n), strconv.Itoa(v),
-			fmt.Sprintf("C(%d,4) = %d*%d*%d*%d/24 = %d.", n, n, n-1, n-2, n-3, v), f)
+			fmt.Sprintf("$C(%d,4) = %d \\cdot %d \\cdot %d \\cdot %d/24 = %d$.", n, n, n-1, n-2, n-3, v), f)
 	}
 }
 
@@ -469,14 +469,14 @@ func w7Weibull(kp int) generator.Problem {
 	}
 	switch kp {
 	case 1:
-		return w7S(kp, fmt.Sprintf("In a Weibull model (t/lambda)=%d and the shape is k=%d. What is (t/lambda)^k? (enter a number)", ratio, k), strconv.Itoa(value),
-			fmt.Sprintf("Raise the ratio to the shape: %d^%d = %d.", ratio, k, value), f)
+		return w7S(kp, fmt.Sprintf("In a Weibull model $t/\\lambda=%d$ and the shape is $k=%d$. What is $(t/\\lambda)^k$? (enter a number)", ratio, k), strconv.Itoa(value),
+			fmt.Sprintf("Raise the ratio to the shape: $%d^{%d} = %d$.", ratio, k, value), f)
 	case 2:
-		return w7S(kp, fmt.Sprintf("In a Weibull model (t/lambda)=%d and (t/lambda)^k=%d. What is the shape k? (enter a number)", ratio, value), strconv.Itoa(k),
-			fmt.Sprintf("The ratio %d raised to k gives %d, so k = %d.", ratio, value, k), f)
+		return w7S(kp, fmt.Sprintf("In a Weibull model $t/\\lambda=%d$ and $(t/\\lambda)^k=%d$. What is the shape $k$? (enter a number)", ratio, value), strconv.Itoa(k),
+			fmt.Sprintf("The ratio %d raised to $k$ gives %d, so $k = %d$.", ratio, value, k), f)
 	default:
-		return w7S(kp, fmt.Sprintf("In a Weibull model the shape is k=%d and (t/lambda)^k=%d. What is t/lambda? (enter a number)", k, value), strconv.Itoa(ratio),
-			fmt.Sprintf("Take the kth root: %d^(1/%d) = %d.", value, k, ratio), f)
+		return w7S(kp, fmt.Sprintf("In a Weibull model the shape is $k=%d$ and $(t/\\lambda)^k=%d$. What is $t/\\lambda$? (enter a number)", k, value), strconv.Itoa(ratio),
+			fmt.Sprintf("Take the $k$th root: $%d^{1/%d} = %d$.", value, k, ratio), f)
 	}
 }
 
@@ -491,7 +491,7 @@ func w7Cauchy(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		return w7S(kp, fmt.Sprintf("A Cauchy distribution has scale %d. What is its interquartile range? (enter a number)", scale), strconv.Itoa(iqr),
-			fmt.Sprintf("For a Cauchy distribution the interquartile range is 2*scale = 2*%d = %d.", scale, iqr), f)
+			fmt.Sprintf("For a Cauchy distribution the interquartile range is $2 \\cdot \\text{scale} = 2 \\cdot %d = %d$.", scale, iqr), f)
 	case 2:
 		return w7S(kp, fmt.Sprintf("A Cauchy distribution has interquartile range %d. What is its scale? (enter a number)", iqr), strconv.Itoa(scale),
 			fmt.Sprintf("The scale is half the interquartile range: %d/2 = %d.", iqr, scale), f)
@@ -553,14 +553,14 @@ func w7Pareto(kp int) generator.Problem {
 	}
 	switch kp {
 	case 1:
-		return w7S(kp, fmt.Sprintf("A Pareto distribution has shape alpha=%d and minimum x_m=%d. What is its mean? (enter a number)", alpha, xm), strconv.Itoa(mean),
-			fmt.Sprintf("The mean is alpha*x_m/(alpha-1) = %d*%d/%d = %d.", alpha, xm, alpha-1, mean), f)
+		return w7S(kp, fmt.Sprintf("A Pareto distribution has shape $\\alpha=%d$ and minimum $x_m=%d$. What is its mean? (enter a number)", alpha, xm), strconv.Itoa(mean),
+			fmt.Sprintf("The mean is $\\alpha x_m/(\\alpha-1) = %d \\cdot %d/%d = %d$.", alpha, xm, alpha-1, mean), f)
 	case 2:
-		return w7S(kp, fmt.Sprintf("A Pareto distribution has shape alpha=%d and mean %d. What is its minimum x_m? (enter a number)", alpha, mean), strconv.Itoa(xm),
-			fmt.Sprintf("Rearrange the mean: x_m = mean*(alpha-1)/alpha = %d*%d/%d = %d.", mean, alpha-1, alpha, xm), f)
+		return w7S(kp, fmt.Sprintf("A Pareto distribution has shape $\\alpha=%d$ and mean %d. What is its minimum $x_m$? (enter a number)", alpha, mean), strconv.Itoa(xm),
+			fmt.Sprintf("Rearrange the mean: $x_m = \\text{mean} \\cdot (\\alpha-1)/\\alpha = %d \\cdot %d/%d = %d$.", mean, alpha-1, alpha, xm), f)
 	default:
-		return w7S(kp, fmt.Sprintf("A Pareto distribution has minimum x_m=%d and mean %d. What is its shape alpha? (enter a number)", xm, mean), strconv.Itoa(alpha),
-			fmt.Sprintf("With mean %d and minimum %d, the ratio is %d/2, which gives alpha = %d.", mean, xm, mean/xm, alpha), f)
+		return w7S(kp, fmt.Sprintf("A Pareto distribution has minimum $x_m=%d$ and mean %d. What is its shape $\\alpha$? (enter a number)", xm, mean), strconv.Itoa(alpha),
+			fmt.Sprintf("With mean %d and minimum %d, the ratio is %d/2, which gives $\\alpha = %d$.", mean, xm, mean/xm, alpha), f)
 	}
 }
 
@@ -607,14 +607,14 @@ func w7McNemar(kp int) generator.Problem {
 	}
 	switch kp {
 	case 1:
-		return w7S(kp, fmt.Sprintf("A McNemar table has discordant counts b=%d and c=%d. What is the numerator (b-c)^2 of the test statistic? (enter a number)", b, c), strconv.Itoa((b-c)*(b-c)),
+		return w7S(kp, fmt.Sprintf("A McNemar table has discordant counts $b=%d$ and $c=%d$. What is the numerator $(b-c)^2$ of the test statistic? (enter a number)", b, c), strconv.Itoa((b-c)*(b-c)),
 			fmt.Sprintf("The difference is %d, whose square is %d.", b-c, (b-c)*(b-c)), f)
 	case 2:
 		return w7S(kp, fmt.Sprintf("A McNemar table has discordant counts b=%d and c=%d. What is the number of discordant pairs? (enter a number)", b, c), strconv.Itoa(b+c),
 			fmt.Sprintf("The discordant pairs are b+c = %d+%d = %d.", b, c, b+c), f)
 	default:
-		return w7S(kp, fmt.Sprintf("A McNemar table has discordant counts b=%d and c=%d. What is b-c? (enter a number)", b, c), strconv.Itoa(b-c),
-			fmt.Sprintf("Subtract the discordant counts: %d-%d = %d.", b, c, b-c), f)
+		return w7S(kp, fmt.Sprintf("A McNemar table has discordant counts $b=%d$ and $c=%d$. What is $b-c$? (enter a number)", b, c), strconv.Itoa(b-c),
+			fmt.Sprintf("Subtract the discordant counts: $%d-%d = %d$.", b, c, b-c), f)
 	}
 }
 

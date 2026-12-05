@@ -371,21 +371,21 @@ func (g *cayleyGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		return generator.Problem{
 			Question:    fmt.Sprintf("How many labelled trees are there on %d given vertices?", n),
 			Answer:      answer,
-			Explanation: fmt.Sprintf("Cayley's formula gives n^(n-2) labelled trees on n vertices: %d^%d = %d.", n, n-2, value),
+			Explanation: fmt.Sprintf("Cayley's formula gives $n^{n-2}$ labelled trees on $n$ vertices: $%d^{%d} = %d$.", n, n-2, value),
 			Facts:       facts,
 		}
 	case 1:
 		return generator.Problem{
 			Question:    fmt.Sprintf("How many distinct Pruefer sequences of length %d are there over an alphabet of %d symbols?", n-2, n),
 			Answer:      answer,
-			Explanation: fmt.Sprintf("Each position holds one of %d symbols, so the count is %d^%d = %d. Pruefer sequences are in bijection with labelled trees, which is why the two counts agree.", n, n, n-2, value),
+			Explanation: fmt.Sprintf("Each position holds one of %d symbols, so the count is $%d^{%d} = %d$. Pruefer sequences are in bijection with labelled trees, which is why the two counts agree.", n, n, n-2, value),
 			Facts:       facts,
 		}
 	default:
 		return generator.Problem{
-			Question:    fmt.Sprintf("Cayley's formula says the number of labelled trees on n vertices is n^(n-2). For n = %d, what exponent appears?", n),
+			Question:    fmt.Sprintf("Cayley's formula says the number of labelled trees on $n$ vertices is $n^{n-2}$. For $n = %d$, what exponent appears?", n),
 			Answer:      strconv.Itoa(n - 2),
-			Explanation: fmt.Sprintf("Substituting n = %d gives the exponent %d - 2 = %d, so there are %d labelled trees.", n, n, n-2, value),
+			Explanation: fmt.Sprintf("Substituting $n = %d$ gives the exponent $%d - 2 = %d$, so there are %d labelled trees.", n, n, n-2, value),
 			Facts:       facts,
 		}
 	}

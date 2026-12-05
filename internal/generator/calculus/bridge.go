@@ -165,7 +165,7 @@ func (g *taylorErrorGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		return calcBridgeProblem(o,
 			fmt.Sprintf("For \\(f(x)=e^{x}\\) at \\(a=0\\), bound \\(|R_{%d}(x)|\\) on \\([0,%s]\\) using the Lagrange remainder. What is the bound? (enter a decimal)", n, calcBridgeDecimal(b)),
 			calcBridgeDecimal(bound),
-			fmt.Sprintf("The derivative is bounded by M = e^{%s}. The Lagrange bound is M|b|^{n+1}/(n+1)! with n=%d, which is %s.", calcBridgeDecimal(b), n, calcBridgeDecimal(bound)),
+			fmt.Sprintf("The derivative is bounded by \\(M = e^{%s}\\). The Lagrange bound is \\(M|b|^{n+1}/(n+1)!\\) with \\(n=%d\\), which is %s.", calcBridgeDecimal(b), n, calcBridgeDecimal(bound)),
 			map[string]string{"kind": "exp-bound", "n": strconv.Itoa(n)})
 	case 2:
 		b := []float64{0.5, 1, 2}[rand.Intn(3)]
@@ -174,7 +174,7 @@ func (g *taylorErrorGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		return calcBridgeProblem(o,
 			fmt.Sprintf("For \\(f(x)=\\sin x\\) at \\(a=0\\), bound \\(|R_{%d}(x)|\\) on \\([0,%s]\\) using the Lagrange remainder. What is the bound? (enter a decimal)", n, calcBridgeDecimal(b)),
 			calcBridgeDecimal(bound),
-			fmt.Sprintf("All derivatives of sine have magnitude at most 1, so the bound is |b|^{n+1}/(n+1)! with b=%s and n=%d, which is %s.", calcBridgeDecimal(b), n, calcBridgeDecimal(bound)),
+			fmt.Sprintf("All derivatives of sine have magnitude at most 1, so the bound is \\(|b|^{n+1}/(n+1)!\\) with \\(b=%s\\) and \\(n=%d\\), which is %s.", calcBridgeDecimal(b), n, calcBridgeDecimal(bound)),
 			map[string]string{"kind": "sine-bound", "n": strconv.Itoa(n)})
 	default:
 		tols := []float64{0.05, 0.01, 0.005, 0.001, 0.0005, 0.0001, 0.00001}
@@ -186,7 +186,7 @@ func (g *taylorErrorGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		return calcBridgeProblem(o,
 			fmt.Sprintf("For \\(e^{x}\\) on \\([0,1]\\), what is the smallest Taylor degree \\(n\\) whose Lagrange bound is at most %s? (enter a number)", calcBridgeDecimal(tol)),
 			strconv.Itoa(n),
-			fmt.Sprintf("The bound is e/(n+1)!. Increasing n until e/(n+1)! <= %s gives n=%d.", calcBridgeDecimal(tol), n),
+			fmt.Sprintf("The bound is \\(e/(n+1)!\\). Increasing \\(n\\) until \\(e/(n+1)! \\le %s\\) gives \\(n=%d\\).", calcBridgeDecimal(tol), n),
 			map[string]string{"kind": "tolerance", "n": strconv.Itoa(n)})
 	}
 }

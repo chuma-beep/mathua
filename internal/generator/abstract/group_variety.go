@@ -59,12 +59,12 @@ func (g *pGroupGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		prime, center           int
 	}
 	concretes := []concrete{
-		{"Q_8", "The quaternion group Q_8 has order 8. What is the order of its center? (enter a number)", "The center of Q_8 is {1, -1}, of order 2.", 2, 2},
-		{"D_4", "The dihedral group D_4 has order 8. What is the order of its center? (enter a number)", "Only the identity and the half-turn commute with everything, so the center has order 2.", 2, 2},
-		{"D_8", "The dihedral group D_8 of order 16 has what order of center? (enter a number)", "A dihedral group of order 2n has center of order 2 when n is even, which includes D_8.", 2, 2},
-		{"Z_9", "The cyclic group Z_9 is abelian. What is the order of its center? (enter a number)", "Every element of an abelian group is central, so the center is the whole group.", 3, 9},
-		{"V_4", "The Klein four-group V_4 has what order of center? (enter a number)", "V_4 is abelian, so its center is all four elements.", 2, 4},
-		{"Heisenberg(3)", "The Heisenberg group over F_3 has order 27. What is the order of its center? (enter a number)", "The center is the scalar matrices, three of them.", 3, 3},
+		{"Q_8", "The quaternion group $Q_8$ has order 8. What is the order of its center? (enter a number)", "The center of Q_8 is {1, -1}, of order 2.", 2, 2},
+		{"D_4", "The dihedral group $D_4$ has order 8. What is the order of its center? (enter a number)", "Only the identity and the half-turn commute with everything, so the center has order 2.", 2, 2},
+		{"D_8", "The dihedral group $D_8$ of order 16 has what order of center? (enter a number)", "A dihedral group of order 2n has center of order 2 when n is even, which includes D_8.", 2, 2},
+		{"Z_9", "The cyclic group $\\mathbb{Z}_9$ is abelian. What is the order of its center? (enter a number)", "Every element of an abelian group is central, so the center is the whole group.", 3, 9},
+		{"V_4", "The Klein four-group $V_4$ has what order of center? (enter a number)", "V_4 is abelian, so its center is all four elements.", 2, 4},
+		{"Heisenberg(3)", "The Heisenberg group over $\\mathbb{F}_3$ has order 27. What is the order of its center? (enter a number)", "The center is the scalar matrices, three of them.", 3, 3},
 	}
 	if rand.Intn(3) == 0 {
 		c := concretes[rand.Intn(len(concretes))]
@@ -87,7 +87,7 @@ func (g *pGroupGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		order *= p
 	}
 	return generator.Problem{
-		Question:    fmt.Sprintf("A finite group G has order %d = %d^%d. Its center is nontrivial and |Z(G)| is divisible by %d. What is the least possible value of |Z(G)|? (enter a number)", order, p, k, p),
+		Question:    fmt.Sprintf("A finite group $G$ has order $%d = %d^{%d}$. Its center is nontrivial and $|Z(G)|$ is divisible by %d. What is the least possible value of $|Z(G)|$? (enter a number)", order, p, k, p),
 		Answer:      strconv.Itoa(p),
 		Explanation: fmt.Sprintf("The class equation forces |Z(G)| to be a positive multiple of %d, and a group of order %d with center of order %d exists, so the least value is %d.", p, order, p, p),
 		Facts: map[string]string{

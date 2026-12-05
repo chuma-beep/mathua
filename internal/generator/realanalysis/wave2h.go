@@ -193,7 +193,7 @@ func raW2HMonotone(kp int) generator.Problem {
 		return raW2HProblem(kp,
 			fmt.Sprintf("The increasing sequence $x_1 = 0$, $x_{n+1} = \\sqrt{%d + x_n}$ is bounded above and converges. Its limit $L$ satisfies $L = \\sqrt{%d + L}$. What is $L$? (enter a decimal)", a, a),
 			strconv.Itoa(limit),
-			fmt.Sprintf("Squaring L = sqrt(%d + L) gives L² − L − %d = 0, whose positive root is (1 + sqrt(1 + %d))/2 = %d. The increasing sequence starting at zero converges to that root.", a, a, 4*a, limit),
+			fmt.Sprintf("Squaring $L = \\sqrt{%d + L}$ gives $L^2 - L - %d = 0$, whose positive root is $(1 + \\sqrt{1 + %d})/2 = %d$. The increasing sequence starting at zero converges to that root.", a, a, 4*a, limit),
 			map[string]string{"a": strconv.Itoa(a), "kind": "sqrt_linear"})
 	case 2:
 		limit := raW2HRange(2, 12)
@@ -206,7 +206,7 @@ func raW2HMonotone(kp int) generator.Problem {
 		return raW2HProblem(kp,
 			fmt.Sprintf("The increasing sequence $x_1 = 0$, $x_{n+1} = \\sqrt{%d + %d \\cdot x_n}$ is bounded above and converges. Its limit $L$ satisfies $L = \\sqrt{%d + %d \\cdot L}$. What is $L$? (enter a decimal)", a, b, a, b),
 			strconv.Itoa(limit),
-			fmt.Sprintf("Squaring gives L² − %d·L − %d = 0. The positive root is (%d + sqrt(%d + %d))/2 = %d, and the increasing sequence converges to it.", b, a, b, b*b, 4*a, limit),
+			fmt.Sprintf("Squaring gives $L^2 - %d L - %d = 0$. The positive root is $(%d + \\sqrt{%d + %d})/2 = %d$, and the increasing sequence converges to it.", b, a, b, b*b, 4*a, limit),
 			map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "kind": "sqrt_affine"})
 	default:
 		limit := raW2HRange(2, 20)
@@ -216,7 +216,7 @@ func raW2HMonotone(kp int) generator.Problem {
 		return raW2HProblem(kp,
 			fmt.Sprintf("The sequence $x_1 = %d$, $x_{n+1} = (x_n + %d)/%d$ is increasing and bounded above. What is its limit? (enter a decimal)", start, c, q),
 			strconv.Itoa(limit),
-			fmt.Sprintf("A limit L must satisfy L = (L + %d)/%d, so %d·L = %d and L = %d. Monotonicity and the upper bound show the sequence really converges to it.", c, q, q-1, c, limit),
+			fmt.Sprintf("A limit $L$ must satisfy $L = (L + %d)/%d$, so $%d L = %d$ and $L = %d$. Monotonicity and the upper bound show the sequence really converges to it.", c, q, q-1, c, limit),
 			map[string]string{"start": strconv.Itoa(start), "c": strconv.Itoa(c), "q": strconv.Itoa(q), "limit": strconv.Itoa(limit), "kind": "affine_average"})
 	}
 }
@@ -236,9 +236,9 @@ func raW2HSeries(kp int) generator.Problem {
 		sum := float64(a) * (1 - math.Pow(r, float64(n))) / (1 - r)
 		answer := decimal6(sum)
 		return raW2HProblem(kp,
-			fmt.Sprintf("For the geometric series with first term %d and ratio r = %d/%d, what is the sum of its first %d terms? (enter a decimal)", a, pn, pd, n),
+			fmt.Sprintf("For the geometric series with first term %d and ratio $r = %d/%d$, what is the sum of its first %d terms? (enter a decimal)", a, pn, pd, n),
 			answer,
-			fmt.Sprintf("The partial sum is a(1 − r^n)/(1 − r). Here a = %d, r = %d/%d and n = %d, which gives %s.", a, pn, pd, n, answer),
+			fmt.Sprintf("The partial sum is $a(1 - r^n)/(1 - r)$. Here $a = %d$, $r = %d/%d$ and $n = %d$, which gives %s.", a, pn, pd, n, answer),
 			map[string]string{"a": strconv.Itoa(a), "pn": strconv.Itoa(pn), "pd": strconv.Itoa(pd), "n": strconv.Itoa(n), "kind": "partial_sum"})
 	case 2:
 		a := raW2HRange(1, 8)
@@ -246,9 +246,9 @@ func raW2HSeries(kp int) generator.Problem {
 		pn, pd := raW2HReduce(raW2HRange(1, pd-1), pd)
 		answer := decimal6(float64(a) * float64(pd) / float64(pd-pn))
 		return raW2HProblem(kp,
-			fmt.Sprintf("The geometric series with first term %d and ratio r = %d/%d converges. What is its sum? (enter a decimal)", a, pn, pd),
+			fmt.Sprintf("The geometric series with first term %d and ratio $r = %d/%d$ converges. What is its sum? (enter a decimal)", a, pn, pd),
 			answer,
-			fmt.Sprintf("A geometric series with |r| < 1 sums to a/(1 − r). Here that is %d/(1 − %d/%d) = %s.", a, pn, pd, answer),
+			fmt.Sprintf("A geometric series with $|r| < 1$ sums to $a/(1 - r)$. Here that is $%d/(1 - %d/%d) = %s$.", a, pn, pd, answer),
 			map[string]string{"a": strconv.Itoa(a), "pn": strconv.Itoa(pn), "pd": strconv.Itoa(pd), "kind": "infinite_sum"})
 	default:
 		a := raW2HRange(1, 9)
@@ -257,9 +257,9 @@ func raW2HSeries(kp int) generator.Problem {
 		d := raW2HRange(1, 9)
 		answer := decimal6(float64(a) / float64(c))
 		return raW2HProblem(kp,
-			fmt.Sprintf("The series has terms a_n = (%d·n + %d)/(%d·n + %d). The terms do not tend to zero, so the divergence test applies. What is the limit of a_n? (enter a decimal)", a, b, c, d),
+			fmt.Sprintf("The series has terms $a_n = (%dn + %d)/(%dn + %d)$. The terms do not tend to zero, so the divergence test applies. What is the limit of $a_n$? (enter a decimal)", a, b, c, d),
 			answer,
-			fmt.Sprintf("Dividing numerator and denominator by n leaves the ratio of the leading coefficients, %d/%d = %s. A series whose terms tend to a nonzero limit diverges.", a, c, answer),
+			fmt.Sprintf("Dividing numerator and denominator by n leaves the ratio of the leading coefficients, $%d/%d = %s$. A series whose terms tend to a nonzero limit diverges.", a, c, answer),
 			map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "c": strconv.Itoa(c), "d": strconv.Itoa(d), "kind": "term_limit"})
 	}
 }
@@ -361,9 +361,9 @@ func raW2HChain(kp int) generator.Problem {
 		inner := a*x0 + b
 		answer := decimal6(float64(n * a * raIntPow(inner, n-1)))
 		return raW2HProblem(kp,
-			fmt.Sprintf("By the chain rule, the derivative of f(x) = (%s)^%d is f'(x) = %d·%d·(%s)^%d. What is f'(x) at x = %d? (enter a decimal)", raW2HLinear(a, b), n, n, a, raW2HLinear(a, b), n-1, x0),
+			fmt.Sprintf("By the chain rule, the derivative of $f(x) = (%s)^{%d}$ is $f'(x) = %d \\cdot %d \\cdot (%s)^{%d}$. What is $f'(x)$ at $x = %d$? (enter a decimal)", raW2HLinear(a, b), n, n, a, raW2HLinear(a, b), n-1, x0),
 			answer,
-			fmt.Sprintf("The inner value is %d·%d + (%d) = %d. The derivative is %d·%d·%d^%d = %s.", a, x0, b, inner, n, a, inner, n-1, answer),
+			fmt.Sprintf("The inner value is $%d \\cdot %d + (%d) = %d$. The derivative is $%d \\cdot %d \\cdot %d^{%d} = %s$.", a, x0, b, inner, n, a, inner, n-1, answer),
 			map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "n": strconv.Itoa(n), "x0": strconv.Itoa(x0), "kind": "power_of_linear"})
 	case 2:
 		s := raW2HRange(2, 10)
@@ -372,9 +372,9 @@ func raW2HChain(kp int) generator.Problem {
 		b := s*s - a*x0
 		answer := decimal6(float64(a) / float64(2*s))
 		return raW2HProblem(kp,
-			fmt.Sprintf("For f(x) = sqrt(%s), what is f'(x) at x = %d? (enter a decimal)", raW2HLinear(a, b), x0),
+			fmt.Sprintf("For $f(x) = \\sqrt{%s}$, what is $f'(x)$ at $x = %d$? (enter a decimal)", raW2HLinear(a, b), x0),
 			answer,
-			fmt.Sprintf("The chain rule gives f'(x) = %d/(2·sqrt(%s)). At x = %d the inner value is %d² = %d, so the derivative is %d/(2·%d) = %s.", a, raW2HLinear(a, b), x0, s, s*s, a, s, answer),
+			fmt.Sprintf("The chain rule gives $f'(x) = %d/(2\\sqrt{%s})$. At $x = %d$ the inner value is $%d^2 = %d$, so the derivative is $%d/(2 \\cdot %d) = %s$.", a, raW2HLinear(a, b), x0, s, s*s, a, s, answer),
 			map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "x0": strconv.Itoa(x0), "inner": strconv.Itoa(s * s), "kind": "square_root"})
 	default:
 		b := raW2HRange(0, 4)
@@ -386,9 +386,9 @@ func raW2HChain(kp int) generator.Problem {
 		v := raIntPow(u, n) + c
 		answer := m * raIntPow(v, m-1) * n * raIntPow(u, n-1)
 		return raW2HProblem(kp,
-			fmt.Sprintf("Apply the chain rule twice to h(x) = ((%s)^%d + %d)^%d. What is h'(x) at x = %d? (enter a whole number)", raW2HXShift(b), n, c, m, x0),
+			fmt.Sprintf("Apply the chain rule twice to $h(x) = ((%s)^{%d} + %d)^{%d}$. What is $h'(x)$ at $x = %d$? (enter a whole number)", raW2HXShift(b), n, c, m, x0),
 			strconv.Itoa(answer),
-			fmt.Sprintf("At x = %d the inner base is %d, so the inner power is %d and the outer base is %d. The two rates are %d·%d^%d for the outer power and %d·%d^%d for the inner power, whose product is %d.", x0, u, raIntPow(u, n), v, m, v, m-1, n, u, n-1, answer),
+			fmt.Sprintf("At $x = %d$ the inner base is %d, so the inner power is %d and the outer base is %d. The two rates are $%d \\cdot %d^{%d}$ for the outer power and $%d \\cdot %d^{%d}$ for the inner power, whose product is %d.", x0, u, raIntPow(u, n), v, m, v, m-1, n, u, n-1, answer),
 			map[string]string{"b": strconv.Itoa(b), "n": strconv.Itoa(n), "c": strconv.Itoa(c), "m": strconv.Itoa(m), "x0": strconv.Itoa(x0), "kind": "double_chain"})
 	}
 }
@@ -404,9 +404,9 @@ func raW2HTaylor(kp int) generator.Problem {
 		k := raW2HRange(2, 5)
 		answer := decimal6(float64(raIntPow(a, k)) / float64(raBridgeFactorial(k)))
 		return raW2HProblem(kp,
-			fmt.Sprintf("The Taylor series at 0 of e^(%d·x) has x^%d coefficient a^k/k!. For a = %d, what is the coefficient of x^%d? (enter a decimal)", a, k, a, k),
+			fmt.Sprintf("The Taylor series at 0 of $e^{%dx}$ has $x^{%d}$ coefficient $a^k/k!$. For $a = %d$, what is the coefficient of $x^{%d}$? (enter a decimal)", a, k, a, k),
 			answer,
-			fmt.Sprintf("The %d-th derivative of e^(%d·x) at 0 is %d^%d, so the coefficient is %d/%d! = %s.", k, a, a, k, raIntPow(a, k), k, answer),
+			fmt.Sprintf("The %d-th derivative of $e^{%dx}$ at 0 is $%d^{%d}$, so the coefficient is $%d/%d! = %s$.", k, a, a, k, raIntPow(a, k), k, answer),
 			map[string]string{"a": strconv.Itoa(a), "k": strconv.Itoa(k), "kind": "exponential_coefficient"})
 	case 2:
 		a := raW2HRange(2, 20)
@@ -417,18 +417,18 @@ func raW2HTaylor(kp int) generator.Problem {
 			center = fmt.Sprintf("(x − %d)", c)
 		}
 		return raW2HProblem(kp,
-			fmt.Sprintf("What is the radius of convergence of the power series with terms %d^n·%s^n? (enter a decimal)", a, center),
+			fmt.Sprintf("What is the radius of convergence of the power series with terms $%d^n \\cdot %s^n$? (enter a decimal)", a, center),
 			answer,
-			fmt.Sprintf("The ratio of successive coefficients has magnitude %d, so the root test gives radius 1/%d = %s. Shifting the centre does not change the radius.", a, a, answer),
+			fmt.Sprintf("The ratio of successive coefficients has magnitude %d, so the root test gives radius $1/%d = %s$. Shifting the centre does not change the radius.", a, a, answer),
 			map[string]string{"a": strconv.Itoa(a), "c": strconv.Itoa(c), "kind": "radius"})
 	default:
 		m := raW2HRange(6, 16)
 		n := raW2HRange(2, 3)
 		answer := raBridgeFactorial(m) / (raBridgeFactorial(n) * raBridgeFactorial(m-n))
 		return raW2HProblem(kp,
-			fmt.Sprintf("In the Taylor expansion of (1 + x)^%d at 0, the coefficient of x^%d is the binomial coefficient m choose n. For m = %d and n = %d, what is that coefficient? (enter a whole number)", m, n, m, n),
+			fmt.Sprintf("In the Taylor expansion of $(1 + x)^{%d}$ at 0, the coefficient of $x^{%d}$ is the binomial coefficient $m$ choose $n$. For $m = %d$ and $n = %d$, what is that coefficient? (enter a whole number)", m, n, m, n),
 			strconv.Itoa(answer),
-			fmt.Sprintf("Differentiating (1 + x)^%d %d times at 0 gives %d!/(%d − %d)!, and dividing by %d! leaves the binomial coefficient %d.", m, n, m, m, n, n, answer),
+			fmt.Sprintf("Differentiating $(1 + x)^{%d}$ %d times at 0 gives $%d!/(%d - %d)!$, and dividing by $%d!$ leaves the binomial coefficient %d.", m, n, m, m, n, n, answer),
 			map[string]string{"m": strconv.Itoa(m), "n": strconv.Itoa(n), "kind": "binomial_coefficient"})
 	}
 }
@@ -443,23 +443,23 @@ func raW2HLHopital(kp int) generator.Problem {
 	case 1:
 		answer := decimal6(float64(a*a) / 2)
 		return raW2HProblem(kp,
-			fmt.Sprintf("The limit of (1 − cos(%d·x))/x² as x tends to 0 is a²/2, by L'Hopital's rule applied twice. For a = %d, what is the limit? (enter a decimal)", a, a),
+			fmt.Sprintf("The limit of $(1 - \\cos(%dx))/x^2$ as $x$ tends to 0 is $a^2/2$, by L'Hopital's rule applied twice. For $a = %d$, what is the limit? (enter a decimal)", a, a),
 			answer,
-			fmt.Sprintf("Both numerator and denominator tend to zero. Differentiating twice gives %d²·cos(%d·x)/2, and cos(0) = 1, so the limit is %d/2 = %s.", a, a, a*a, answer),
+			fmt.Sprintf("Both numerator and denominator tend to zero. Differentiating twice gives $%d^2 \\cos(%dx)/2$, and $\\cos(0) = 1$, so the limit is $%d/2 = %s$.", a, a, a*a, answer),
 			map[string]string{"a": strconv.Itoa(a), "kind": "cosine"})
 	case 2:
 		answer := decimal6(float64(a*a) / 2)
 		return raW2HProblem(kp,
-			fmt.Sprintf("Apply L'Hopital's rule twice to the limit of (e^(%d·x) − 1 − %d·x)/x² as x tends to 0. What is the limit? (enter a decimal)", a, a),
+			fmt.Sprintf("Apply L'Hopital's rule twice to the limit of $(e^{%dx} - 1 - %dx)/x^2$ as $x$ tends to 0. What is the limit? (enter a decimal)", a, a),
 			answer,
-			fmt.Sprintf("The first differentiation gives (%d·e^(%d·x) − %d)/(2x), still zero over zero. The second gives %d²·e^(%d·x)/2, whose value at zero is %d/2 = %s.", a, a, a, a, a, a*a, answer),
+			fmt.Sprintf("The first differentiation gives $(%de^{%dx} - %d)/(2x)$, still zero over zero. The second gives $%d^2 e^{%dx}/2$, whose value at zero is $%d/2 = %s$.", a, a, a, a, a, a*a, answer),
 			map[string]string{"a": strconv.Itoa(a), "kind": "exponential_remainder"})
 	default:
 		answer := decimal6(float64(a*a*a) / 6)
 		return raW2HProblem(kp,
-			fmt.Sprintf("Applying L'Hopital's rule twice to (%d·x − sin(%d·x))/x³ leaves an indeterminate form. Continuing once more, what is the limit as x tends to 0? (enter a decimal)", a, a),
+			fmt.Sprintf("Applying L'Hopital's rule twice to $(%dx - \\sin(%dx))/x^3$ leaves an indeterminate form. Continuing once more, what is the limit as $x$ tends to 0? (enter a decimal)", a, a),
 			answer,
-			fmt.Sprintf("The first two derivatives of the numerator vanish at zero and the third is %d³, while the third derivative of x³ is 6. The limit is therefore %d/6 = %s.", a, a*a*a, answer),
+			fmt.Sprintf("The first two derivatives of the numerator vanish at zero and the third is $%d^3$, while the third derivative of $x^3$ is 6. The limit is therefore $%d/6 = %s$.", a, a*a*a, answer),
 			map[string]string{"a": strconv.Itoa(a), "kind": "sine_remainder"})
 	}
 }
@@ -511,25 +511,25 @@ func raW2HParts(kp int) generator.Problem {
 		b := raW2HRange(1, 20)
 		answer := decimal4(float64(b-1)*math.Exp(float64(b)) + 1)
 		return raW2HProblem(kp,
-			fmt.Sprintf("Use integration by parts to evaluate the integral from 0 to %d of x·e^x with respect to x. What is the value? (enter a decimal)", b),
+			fmt.Sprintf("Use integration by parts to evaluate the integral from 0 to %d of $xe^x$ with respect to $x$. What is the value? (enter a decimal)", b),
 			answer,
-			fmt.Sprintf("With u = x and dv = e^x dx, the boundary term is [x·e^x] from 0 to %d and the remaining integral is ∫ e^x dx. The value is (%d − 1)e^%d + 1 = %s.", b, b, b, answer),
+			fmt.Sprintf("With $u = x$ and $dv = e^x \\,dx$, the boundary term is $[xe^x]$ from 0 to %d and the remaining integral is $\\int e^x \\,dx$. The value is $(%d - 1)e^{%d} + 1 = %s$.", b, b, b, answer),
 			map[string]string{"b": strconv.Itoa(b), "kind": "linear_times_exponential"})
 	case 2:
 		b := raW2HRange(1, 15)
 		answer := decimal4(math.Exp(float64(b))*(float64(b*b)-2*float64(b)+2) - 2)
 		return raW2HProblem(kp,
-			fmt.Sprintf("Use integration by parts twice to evaluate the integral from 0 to %d of x²·e^x with respect to x. What is the value? (enter a decimal)", b),
+			fmt.Sprintf("Use integration by parts twice to evaluate the integral from 0 to %d of $x^2 e^x$ with respect to $x$. What is the value? (enter a decimal)", b),
 			answer,
-			fmt.Sprintf("Two rounds of parts leave the antiderivative e^x(x² − 2x + 2). Evaluating between 0 and %d gives e^%d(%d² − 2·%d + 2) − 2 = %s.", b, b, b, b, answer),
+			fmt.Sprintf("Two rounds of parts leave the antiderivative $e^x(x^2 - 2x + 2)$. Evaluating between 0 and %d gives $e^{%d}(%d^2 - 2 \\cdot %d + 2) - 2 = %s$.", b, b, b, b, answer),
 			map[string]string{"b": strconv.Itoa(b), "kind": "quadratic_times_exponential"})
 	default:
 		b := raW2HRange(1, 12)
 		answer := decimal4(math.Exp(float64(b))*(float64(b*b*b)-3*float64(b*b)+6*float64(b)-6) + 6)
 		return raW2HProblem(kp,
-			fmt.Sprintf("Use tabular integration by parts to evaluate the integral from 0 to %d of x³·e^x with respect to x. What is the value? (enter a decimal)", b),
+			fmt.Sprintf("Use tabular integration by parts to evaluate the integral from 0 to %d of $x^3 e^x$ with respect to $x$. What is the value? (enter a decimal)", b),
 			answer,
-			fmt.Sprintf("The tabular antiderivative is e^x(x³ − 3x² + 6x − 6). Evaluating between 0 and %d gives e^%d(%d³ − 3·%d² + 6·%d − 6) + 6 = %s.", b, b, b, b, b, answer),
+			fmt.Sprintf("The tabular antiderivative is $e^x(x^3 - 3x^2 + 6x - 6)$. Evaluating between 0 and %d gives $e^{%d}(%d^3 - 3 \\cdot %d^2 + 6 \\cdot %d - 6) + 6 = %s$.", b, b, b, b, b, answer),
 			map[string]string{"b": strconv.Itoa(b), "kind": "cubic_times_exponential"})
 	}
 }
@@ -544,22 +544,22 @@ func raW2HPowerSeries(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		return raW2HProblem(kp,
-			fmt.Sprintf("Find the radius of convergence R of the power series with terms %d^n·x^n. (enter a decimal)", c),
+			fmt.Sprintf("Find the radius of convergence $R$ of the power series with terms $%d^n x^n$. (enter a decimal)", c),
 			answer,
-			fmt.Sprintf("By the root test, the n-th root of the coefficient magnitude is %d, so the series converges for |x| < 1/%d and R = %s.", c, c, answer),
+			fmt.Sprintf("By the root test, the $n$-th root of the coefficient magnitude is %d, so the series converges for $|x| < 1/%d$ and $R = %s$.", c, c, answer),
 			map[string]string{"c": strconv.Itoa(c), "kind": "root_test"})
 	case 2:
 		return raW2HProblem(kp,
-			fmt.Sprintf("The power series with terms %d^n·x^n is differentiated term by term. What is the radius of convergence of the derivative, whose terms are n·%d^n·x^(n−1)? (enter a decimal)", c, c),
+			fmt.Sprintf("The power series with terms $%d^n x^n$ is differentiated term by term. What is the radius of convergence of the derivative, whose terms are $n \\cdot %d^n x^{n-1}$? (enter a decimal)", c, c),
 			answer,
-			fmt.Sprintf("Differentiating term by term does not change the radius. The root test still gives %d for the coefficients, so R = 1/%d = %s.", c, c, answer),
+			fmt.Sprintf("Differentiating term by term does not change the radius. The root test still gives %d for the coefficients, so $R = 1/%d = %s$.", c, c, answer),
 			map[string]string{"c": strconv.Itoa(c), "kind": "term_by_term"})
 	default:
 		a := raW2HRange(1, 9)
 		return raW2HProblem(kp,
-			fmt.Sprintf("Find the radius of convergence R of the power series with terms %d^n·(x − %d)^n. (enter a decimal)", c, a),
+			fmt.Sprintf("Find the radius of convergence $R$ of the power series with terms $%d^n (x - %d)^n$. (enter a decimal)", c, a),
 			answer,
-			fmt.Sprintf("Shifting the centre does not change the radius. The ratio test gives |%d(x − %d)| < 1, so |x − %d| < 1/%d and R = %s.", c, a, a, c, answer),
+			fmt.Sprintf("Shifting the centre does not change the radius. The ratio test gives $|%d(x - %d)| < 1$, so $|x - %d| < 1/%d$ and $R = %s$.", c, a, a, c, answer),
 			map[string]string{"c": strconv.Itoa(c), "a": strconv.Itoa(a), "kind": "shifted"})
 	}
 }
@@ -577,26 +577,26 @@ func raW2HContraction(kp int) generator.Problem {
 		b := raW2HRange(-9, 9)
 		answer := decimal6(float64(b) / (1 - a))
 		return raW2HProblem(kp,
-			fmt.Sprintf("The contraction T(x) = a·x + b with a = %d/%d and b = %d has a unique fixed point, the limit of its iterates from any start. What is the fixed point? (enter a decimal)", pn, pd, b),
+			fmt.Sprintf("The contraction $T(x) = ax + b$ with $a = %d/%d$ and $b = %d$ has a unique fixed point, the limit of its iterates from any start. What is the fixed point? (enter a decimal)", pn, pd, b),
 			answer,
-			fmt.Sprintf("The fixed point solves x = a·x + b, so x = b/(1 − a) = %d/(1 − %d/%d) = %s.", b, pn, pd, answer),
+			fmt.Sprintf("The fixed point solves $x = ax + b$, so $x = b/(1 - a) = %d/(1 - %d/%d) = %s$.", b, pn, pd, answer),
 			map[string]string{"pn": strconv.Itoa(pn), "pd": strconv.Itoa(pd), "b": strconv.Itoa(b), "kind": "fixed_point"})
 	case 2:
 		k := raW2HRange(2, 5)
 		answer := decimal6(math.Pow(a, float64(k)))
 		return raW2HProblem(kp,
-			fmt.Sprintf("A contraction T has ratio a = %d/%d. Its %d-th iterate is again a contraction. What is the contraction ratio of T^%d? (enter a decimal)", pn, pd, k, k),
+			fmt.Sprintf("A contraction $T$ has ratio $a = %d/%d$. Its %d-th iterate is again a contraction. What is the contraction ratio of $T^{%d}$? (enter a decimal)", pn, pd, k, k),
 			answer,
-			fmt.Sprintf("The k-th iterate multiplies the distance bound by the same factor k times. Here the factor is (%d/%d)^%d = %s.", pn, pd, k, answer),
+			fmt.Sprintf("The k-th iterate multiplies the distance bound by the same factor k times. Here the factor is $(%d/%d)^{%d} = %s$.", pn, pd, k, answer),
 			map[string]string{"pn": strconv.Itoa(pn), "pd": strconv.Itoa(pd), "k": strconv.Itoa(k), "kind": "error_rate"})
 	default:
 		b := raW2HRange(1, 12)
 		start := raW2HRange(-10, 10)
 		answer := decimal6(float64(b) / (1 - a))
 		return raW2HProblem(kp,
-			fmt.Sprintf("Starting from x_0 = %d, the iterates of T(x) = a·x + b with a = %d/%d and b = %d converge to the fixed point. What is that limit? (enter a decimal)", start, pn, pd, b),
+			fmt.Sprintf("Starting from $x_0 = %d$, the iterates of $T(x) = ax + b$ with $a = %d/%d$ and $b = %d$ converge to the fixed point. What is that limit? (enter a decimal)", start, pn, pd, b),
 			answer,
-			fmt.Sprintf("The limit L solves L = a·L + b, so L = b/(1 − a) = %d/(1 − %d/%d) = %s. The starting value does not affect the limit because %d/%d is below one.", b, pn, pd, answer, pn, pd),
+			fmt.Sprintf("The limit $L$ solves $L = aL + b$, so $L = b/(1 - a) = %d/(1 - %d/%d) = %s$. The starting value does not affect the limit because $%d/%d$ is below one.", b, pn, pd, answer, pn, pd),
 			map[string]string{"pn": strconv.Itoa(pn), "pd": strconv.Itoa(pd), "b": strconv.Itoa(b), "start": strconv.Itoa(start), "kind": "iterate_limit"})
 	}
 }
@@ -614,14 +614,14 @@ func raW2HCantorSet(kp int) generator.Problem {
 			return raW2HProblem(kp,
 				fmt.Sprintf("Starting from [0, 1], the Cantor construction removes the middle third of every remaining interval at each stage. How many closed intervals remain after %d stages? (enter a number)", k),
 				strconv.Itoa(answer),
-				fmt.Sprintf("Each interval splits into two, so the count doubles %d times: 2^%d = %d intervals.", k, k, answer),
+				fmt.Sprintf("Each interval splits into two, so the count doubles %d times: $2^{%d} = %d$ intervals.", k, k, answer),
 				map[string]string{"k": strconv.Itoa(k), "kind": "remaining_intervals"})
 		}
 		answer := 1 << (k - 1)
 		return raW2HProblem(kp,
 			fmt.Sprintf("In the Cantor construction, how many open middle-third intervals are removed at stage %d, counting only the intervals removed at that stage? (enter a number)", k),
 			strconv.Itoa(answer),
-			fmt.Sprintf("At stage %d there are 2^%d intervals present before the removal, and each loses its middle third, so 2^%d = %d intervals are removed.", k, k-1, k-1, answer),
+			fmt.Sprintf("At stage %d there are $2^{%d}$ intervals present before the removal, and each loses its middle third, so $2^{%d} = %d$ intervals are removed.", k, k-1, k-1, answer),
 			map[string]string{"k": strconv.Itoa(k), "kind": "removed_intervals"})
 	case 2:
 		k := raW2HRange(1, 15)
@@ -630,7 +630,7 @@ func raW2HCantorSet(kp int) generator.Problem {
 		return raW2HProblem(kp,
 			fmt.Sprintf("Starting from [0, 1], the Cantor construction removes the middle third at each stage. What total length has been removed after %d stages? (enter a decimal to 6 places)", k),
 			answer,
-			fmt.Sprintf("The remaining length after %d stages is (2/3)^%d, so the removed length is 1 − (2/3)^%d = %s.", k, k, k, answer),
+			fmt.Sprintf("The remaining length after %d stages is $(2/3)^{%d}$, so the removed length is $1 - (2/3)^{%d} = %s$.", k, k, k, answer),
 			map[string]string{"k": strconv.Itoa(k), "kind": "removed_length"})
 	default:
 		k := raW2HRange(1, 15)
@@ -639,7 +639,7 @@ func raW2HCantorSet(kp int) generator.Problem {
 		return raW2HProblem(kp,
 			fmt.Sprintf("What is the total length of the intervals remaining after %d stages of the Cantor construction? (enter a decimal to 6 places)", k),
 			answer,
-			fmt.Sprintf("Each stage keeps two thirds of the length, so after %d stages the length is (2/3)^%d = %s.", k, k, answer),
+			fmt.Sprintf("Each stage keeps two thirds of the length, so after %d stages the length is $(2/3)^{%d} = %s$.", k, k, answer),
 			map[string]string{"k": strconv.Itoa(k), "kind": "remaining_length"})
 	}
 }

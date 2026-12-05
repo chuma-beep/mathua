@@ -55,9 +55,9 @@ type sigmoidGen struct{}
 func (g *sigmoidGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	if rand.Intn(5) == 0 {
 		return generator.Problem{
-			Question:    "The sigmoid is sigma(x) = 1/(1+e^-x). What is the limit of sigma(x) as x tends to infinity? (enter a number)",
+			Question:    "The sigmoid is $\\sigma(x) = 1/(1+e^{-x})$. What is the limit of $\\sigma(x)$ as $x$ tends to infinity? (enter a number)",
 			Answer:      "1",
-			Explanation: "As x grows, e^-x tends to 0, so the fraction tends to 1.",
+			Explanation: "As $x$ grows, $e^{-x}$ tends to 0, so the fraction tends to 1.",
 			Facts: map[string]string{
 				"kind":   "limit",
 				"x":      "0",
@@ -71,9 +71,9 @@ func (g *sigmoidGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 
 	if k == 1 {
 		return generator.Problem{
-			Question:    "The sigmoid is sigma(x) = 1/(1+e^-x). What is sigma(0)? (enter a decimal)",
+			Question:    "The sigmoid is $\\sigma(x) = 1/(1+e^{-x})$. What is $\\sigma(0)$? (enter a decimal)",
 			Answer:      "0.5",
-			Explanation: "e^0 = 1, so sigma(0) = 1/(1+1) = 0.5.",
+			Explanation: "$e^0 = 1$, so $\\sigma(0) = 1/(1+1) = 0.5$.",
 			Facts: map[string]string{
 				"kind":   "value",
 				"x":      "0",
@@ -89,8 +89,8 @@ func (g *sigmoidGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		xVal = math.Log(float64(k))
 		val = float64(k) / float64(k+1)
 		ansStr := strconv.FormatFloat(val, 'g', -1, 64)
-		q = fmt.Sprintf("The sigmoid is sigma(x) = 1/(1+e^-x). What is sigma(ln %d)? (enter a decimal)", k)
-		ex = fmt.Sprintf("e^(-ln %d) = 1/%d, so sigma(ln %d) = 1/(1+1/%d) = %d/%d = %s.", k, k, k, k, k, k+1, ansStr)
+		q = fmt.Sprintf("The sigmoid is $\\sigma(x) = 1/(1+e^{-x})$. What is $\\sigma(\\ln %d)$? (enter a decimal)", k)
+		ex = fmt.Sprintf("$e^{-\\ln %d} = 1/%d$, so $\\sigma(\\ln %d) = 1/(1+1/%d) = %d/%d = %s$.", k, k, k, k, k, k+1, ansStr)
 		return generator.Problem{
 			Question:    q,
 			Answer:      ansStr,
@@ -106,8 +106,8 @@ func (g *sigmoidGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 	xVal = -math.Log(float64(k))
 	val = 1.0 / float64(1+k)
 	ansStr := strconv.FormatFloat(val, 'g', -1, 64)
-	q = fmt.Sprintf("The sigmoid is sigma(x) = 1/(1+e^-x). What is sigma(-ln %d)? (enter a decimal)", k)
-	ex = fmt.Sprintf("e^(ln %d) = %d, so sigma(-ln %d) = 1/(1+%d) = 1/%d = %s.", k, k, k, k, k+1, ansStr)
+	q = fmt.Sprintf("The sigmoid is $\\sigma(x) = 1/(1+e^{-x})$. What is $\\sigma(-\\ln %d)$? (enter a decimal)", k)
+	ex = fmt.Sprintf("$e^{\\ln %d} = %d$, so $\\sigma(-\\ln %d) = 1/(1+%d) = 1/%d = %s$.", k, k, k, k, k+1, ansStr)
 	return generator.Problem{
 		Question:    q,
 		Answer:      ansStr,
@@ -222,42 +222,42 @@ func (g *f1Gen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		{
 			question: "A classifier has precision 1 and recall 0.6. What is its F1 score? (enter a decimal)",
 			answer:   "0.75", precision: 1, recall: 0.6,
-			reason: "F1 = 2*1*0.6/(1+0.6) = 1.2/1.6 = 0.75.",
+			reason: "$F_1 = 2 \\cdot 1 \\cdot 0.6/(1+0.6) = 1.2/1.6 = 0.75$.",
 		},
 		{
 			question: "A classifier has precision 0.6 and recall 0.4. What is its F1 score? (enter a decimal)",
 			answer:   "0.48", precision: 0.6, recall: 0.4,
-			reason: "F1 = 2*0.6*0.4/(0.6+0.4) = 0.48/1.0 = 0.48.",
+			reason: "$F_1 = 2 \\cdot 0.6 \\cdot 0.4/(0.6+0.4) = 0.48/1.0 = 0.48$.",
 		},
 		{
 			question: "A classifier has precision 0.6 and recall 0.9. What is its F1 score? (enter a decimal)",
 			answer:   "0.72", precision: 0.6, recall: 0.9,
-			reason: "F1 = 2*0.6*0.9/(0.6+0.9) = 1.08/1.5 = 0.72.",
+			reason: "$F_1 = 2 \\cdot 0.6 \\cdot 0.9/(0.6+0.9) = 1.08/1.5 = 0.72$.",
 		},
 		{
 			question: "A classifier has precision 0.5 and recall 0.75. What is its F1 score? (enter a decimal)",
 			answer:   "0.6", precision: 0.5, recall: 0.75,
-			reason: "F1 = 2*0.5*0.75/(0.5+0.75) = 0.75/1.25 = 0.6.",
+			reason: "$F_1 = 2 \\cdot 0.5 \\cdot 0.75/(0.5+0.75) = 0.75/1.25 = 0.6$.",
 		},
 		{
 			question: "A classifier has precision 0.25 and recall 1. What is its F1 score? (enter a decimal)",
 			answer:   "0.4", precision: 0.25, recall: 1,
-			reason: "F1 = 2*0.25*1/(0.25+1) = 0.5/1.25 = 0.4.",
+			reason: "$F_1 = 2 \\cdot 0.25 \\cdot 1/(0.25+1) = 0.5/1.25 = 0.4$.",
 		},
 		{
 			question: "A classifier has precision 0.3 and recall 0.7. What is its F1 score? (enter a decimal)",
 			answer:   "0.42", precision: 0.3, recall: 0.7,
-			reason: "F1 = 2*0.3*0.7/(0.3+0.7) = 0.42/1.0 = 0.42.",
+			reason: "$F_1 = 2 \\cdot 0.3 \\cdot 0.7/(0.3+0.7) = 0.42/1.0 = 0.42$.",
 		},
 		{
 			question: "A classifier has precision 0.2 and recall 0.8. What is its F1 score? (enter a decimal)",
 			answer:   "0.32", precision: 0.2, recall: 0.8,
-			reason: "F1 = 2*0.2*0.8/(0.2+0.8) = 0.32/1.0 = 0.32.",
+			reason: "$F_1 = 2 \\cdot 0.2 \\cdot 0.8/(0.2+0.8) = 0.32/1.0 = 0.32$.",
 		},
 		{
 			question: "A classifier has precision 0.1 and recall 0.9. What is its F1 score? (enter a decimal)",
 			answer:   "0.18", precision: 0.1, recall: 0.9,
-			reason: "F1 = 2*0.1*0.9/(0.1+0.9) = 0.18/1.0 = 0.18.",
+			reason: "$F_1 = 2 \\cdot 0.1 \\cdot 0.9/(0.1+0.9) = 0.18/1.0 = 0.18$.",
 		},
 	}
 	c := claims[rand.Intn(len(claims))]
@@ -414,32 +414,32 @@ func (g *giniGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	}
 	claims := []claim{
 		{
-			question: "A decision-tree node holds 1 example of one class and 1 of another. What is its Gini impurity, 1 - sum(p_i^2)? (enter a decimal)",
+			question: "A decision-tree node holds 1 example of one class and 1 of another. What is its Gini impurity, $1 - \\sum p_i^2$? (enter a decimal)",
 			answer:   "0.5", counts: []int{1, 1},
 			reason: "Each class has probability 1/2, so the impurity is 1 - (1/4 + 1/4) = 0.5.",
 		},
 		{
-			question: "A decision-tree node holds 3 examples of one class and 1 of another. What is its Gini impurity, 1 - sum(p_i^2)? (enter a decimal)",
+			question: "A decision-tree node holds 3 examples of one class and 1 of another. What is its Gini impurity, $1 - \\sum p_i^2$? (enter a decimal)",
 			answer:   "0.375", counts: []int{3, 1},
 			reason: "The probabilities are 3/4 and 1/4, so the impurity is 1 - (9/16 + 1/16) = 6/16 = 0.375.",
 		},
 		{
-			question: "A decision-tree node is pure: all 4 examples have the same class. What is its Gini impurity, 1 - sum(p_i^2)? (enter a number)",
+			question: "A decision-tree node is pure: all 4 examples have the same class. What is its Gini impurity, $1 - \\sum p_i^2$? (enter a number)",
 			answer:   "0", counts: []int{4, 0},
 			reason: "One class has probability 1 and the rest 0, so the impurity is 1 - 1 = 0.",
 		},
 		{
-			question: "A decision-tree node holds 2 examples of one class, 1 of a second class and 1 of a third. What is its Gini impurity, 1 - sum(p_i^2)? (enter a decimal)",
+			question: "A decision-tree node holds 2 examples of one class, 1 of a second class and 1 of a third. What is its Gini impurity, $1 - \\sum p_i^2$? (enter a decimal)",
 			answer:   "0.625", counts: []int{2, 1, 1},
 			reason: "The probabilities are 1/2, 1/4 and 1/4, so the impurity is 1 - (1/4 + 1/16 + 1/16) = 10/16 = 0.625.",
 		},
 		{
-			question: "A decision-tree node holds 3 examples of one class and 3 of another. What is its Gini impurity, 1 - sum(p_i^2)? (enter a decimal)",
+			question: "A decision-tree node holds 3 examples of one class and 3 of another. What is its Gini impurity, $1 - \\sum p_i^2$? (enter a decimal)",
 			answer:   "0.5", counts: []int{3, 3},
 			reason: "Each class has probability 1/2, so the impurity is 1 - (1/4 + 1/4) = 0.5.",
 		},
 		{
-			question: "A decision-tree node holds 2 examples of one class and 2 of another. What is its Gini impurity, 1 - sum(p_i^2)? (enter a decimal)",
+			question: "A decision-tree node holds 2 examples of one class and 2 of another. What is its Gini impurity, $1 - \\sum p_i^2$? (enter a decimal)",
 			answer:   "0.5", counts: []int{2, 2},
 			reason: "Each class has probability 1/2, so the impurity is 1 - (1/4 + 1/4) = 0.5.",
 		},

@@ -127,7 +127,7 @@ func mlSVMKernelProblem(o int) generator.Problem {
 		dot := x1*y1 + x2*y2
 		ans := mlBridgePow(dot+c, d)
 		return mlBridgeProblem(o,
-			fmt.Sprintf("For the polynomial kernel (x dot y + %d)^%d, evaluate it on x = (%d, %d) and y = (%d, %d). (enter a number)", c, d, x1, x2, y1, y2),
+			fmt.Sprintf("For the polynomial kernel $(x \\cdot y + %d)^{%d}$, evaluate it on $x = (%d, %d)$ and $y = (%d, %d)$. (enter a number)", c, d, x1, x2, y1, y2),
 			strconv.Itoa(ans),
 			fmt.Sprintf("The dot product is %d. Adding %d gives %d, and raising it to the power %d gives %d.", dot, c, dot+c, d, ans))
 	case 2:

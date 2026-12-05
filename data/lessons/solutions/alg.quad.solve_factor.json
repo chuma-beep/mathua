@@ -1,6 +1,6 @@
 {
   "concept": "alg.quad.solve_factor",
-  "setup": "You are solving [[q]] = 0.",
+  "setup": "You are solving $[[q]] = 0$.",
   "steps": [
     {
       "fact": "r1",

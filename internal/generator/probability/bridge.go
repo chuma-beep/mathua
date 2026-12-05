@@ -122,7 +122,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			return generator.Problem{
 				Question:    fmt.Sprintf("$X$ is Poisson with rate %d and $Y$ is Poisson with rate %d, independently. The sum $X + Y$ is Poisson with what rate? (enter a number)", l1, l2),
 				Answer:      strconv.Itoa(ans),
-				Explanation: fmt.Sprintf("Independent Poisson rates add, so the rate of X + Y is %d + %d = %d.", l1, l2, ans),
+				Explanation: fmt.Sprintf("Independent Poisson rates add, so the rate of $X + Y$ is %d + %d = %d.", l1, l2, ans),
 				Facts:       map[string]string{"l1": strconv.Itoa(l1), "l2": strconv.Itoa(l2), "answer": strconv.Itoa(ans)},
 			}
 		case 1:
@@ -142,7 +142,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			return generator.Problem{
 				Question:    fmt.Sprintf("Independent variables $X$ and $Y$ have variances %d and %d. What is the variance of $X + Y$? (enter a number)", v1, v2),
 				Answer:      strconv.Itoa(ans),
-				Explanation: fmt.Sprintf("Variances add for independent variables, so Var(X + Y) = %d + %d = %d.", v1, v2, ans),
+				Explanation: fmt.Sprintf("Variances add for independent variables, so $\\operatorname{Var}(X + Y) = %d + %d = %d$.", v1, v2, ans),
 				Facts:       map[string]string{"v1": strconv.Itoa(v1), "v2": strconv.Itoa(v2), "answer": strconv.Itoa(ans)},
 			}
 		case 3:
@@ -152,7 +152,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			return generator.Problem{
 				Question:    fmt.Sprintf("$X$ is binomial with %d trials and $Y$ is binomial with %d trials, independently, and both use the same success probability. The sum $X + Y$ is binomial with how many trials? (enter a number)", n1, n2),
 				Answer:      strconv.Itoa(ans),
-				Explanation: fmt.Sprintf("The trials concatenate, so the trial count of X + Y is %d + %d = %d.", n1, n2, ans),
+				Explanation: fmt.Sprintf("The trials concatenate, so the trial count of $X + Y$ is %d + %d = %d.", n1, n2, ans),
 				Facts:       map[string]string{"n1": strconv.Itoa(n1), "n2": strconv.Itoa(n2), "answer": strconv.Itoa(ans)},
 			}
 		default:
@@ -193,7 +193,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			return generator.Problem{
 				Question:    fmt.Sprintf("$X$ and $Y$ are independent exponential variables with rate %s. Their sum has density $f(z) = z e^{-z}$ scaled for the rate. What is the density at $z = %s$? (enter a decimal)", decimal6(l), decimal6(1/l)),
 				Answer:      ans,
-				Explanation: fmt.Sprintf("The sum is Gamma(2, rate %s), with density (rate^2) z e^(-rate z). At z = %s the value is %s.", decimal6(l), decimal6(1/l), ans),
+				Explanation: fmt.Sprintf("The sum is $\\operatorname{Gamma}(2, \\text{rate } %s)$, with density $\\text{rate}^{2} z e^{-\\text{rate} \\cdot z}$. At $z = %s$ the value is %s.", decimal6(l), decimal6(1/l), ans),
 				Facts:       map[string]string{"rate": decimal6(l), "z": decimal6(1 / l), "answer": ans},
 			}
 		}
@@ -210,7 +210,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		return generator.Problem{
 			Question:    fmt.Sprintf("$X$ and $Y$ are independent uniform variables on the interval from 0 to 1. The density of $X + Y$ at $z = %s$ is what? (enter a decimal)", decimal6(z)),
 			Answer:      ansS,
-			Explanation: fmt.Sprintf("The sum has a triangular density: f(z) = z below 1 and f(z) = 2 - z above 1. At z = %s the density is %s.", decimal6(z), ansS),
+			Explanation: fmt.Sprintf("The sum has a triangular density: $f(z) = z$ below 1 and $f(z) = 2 - z$ above 1. At $z = %s$ the density is %s.", decimal6(z), ansS),
 			Facts:       map[string]string{"z": decimal6(z), "answer": ansS},
 		}
 	}

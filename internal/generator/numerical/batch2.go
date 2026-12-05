@@ -122,10 +122,10 @@ func (g *leastSquaresGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		ysStrs[i] = strconv.Itoa(ys[i])
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The slope b of the least-squares regression line y = a + b x is given by b = s_xy / s_xx, where s_xy = \\sum (x_i - \\bar{x})(y_i - \\bar{y}) and s_xx = \\sum (x_i - \\bar{x})^2."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For the given points, the sample means are \\bar{x} = %s and \\bar{y} = %s. The centred cross-sum is s_xy = %s and the centred sum of squares is s_xx = %s.",
+	subgoal1 := "Subgoal 1: State governing formula. The slope b of the least-squares regression line $y = a + bx$ is given by $b = s_{xy} / s_{xx}$, where $s_{xy} = \\sum (x_i - \\bar{x})(y_i - \\bar{y})$ and $s_{xx} = \\sum (x_i - \\bar{x})^2$."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For the given points, the sample means are $\\bar{x} = %s$ and $\\bar{y} = %s$. The centred cross-sum is $s_{xy} = %s$ and the centred sum of squares is $s_{xx} = %s$.",
 		decimal6(xbar), decimal6(ybar), decimal6(sxy), decimal6(sxx))
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing yields slope b = %s / %s = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing yields slope $b = %s / %s = %s$.",
 		decimal6(sxy), decimal6(sxx), answer)
 
 	return generator.Problem{
@@ -235,10 +235,10 @@ func (g *normalEquationsGen) Generate(ctx generator.GeneratorContext) generator.
 		ysStrs[i] = strconv.Itoa(ys[i])
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The normal equations for least squares determine that the regression line passes through the data centroid, giving intercept a = \\bar{y} - b \\bar{x}, where b = s_xy / s_xx."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For the sample data, sample means are \\bar{x} = %s and \\bar{y} = %s with slope b = %s.",
+	subgoal1 := "Subgoal 1: State governing formula. The normal equations for least squares determine that the regression line passes through the data centroid, giving intercept $a = \\bar{y} - b \\bar{x}$, where $b = s_{xy} / s_{xx}$."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For the sample data, sample means are $\\bar{x} = %s$ and $\\bar{y} = %s$ with slope $b = %s$.",
 		decimal6(xbar), decimal6(ybar), decimal6(bVal))
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Evaluating the intercept gives a = %s - (%s * %s) = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Evaluating the intercept gives $a = %s - (%s \\cdot %s) = %s$.",
 		decimal6(ybar), decimal6(bVal), decimal6(xbar), answer)
 
 	return generator.Problem{
@@ -444,10 +444,10 @@ func (g *compositeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		}
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The composite trapezoid rule on [0, b] with n equal subintervals is T_n = h (f_0/2 + f_1 + ... + f_{n-1} + f_n/2), where h = b/n."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For f(x) = x² on [0, %d] with n = %d subintervals, the width is h = %s and endpoints carry half-weight.",
+	subgoal1 := "Subgoal 1: State governing formula. The composite trapezoid rule on $[0, b]$ with $n$ equal subintervals is $T_n = h (f_0/2 + f_1 + \\cdots + f_{n-1} + f_n/2)$, where $h = b/n$."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For $f(x) = x^2$ on $[0, %d]$ with $n = %d$ subintervals, the width is $h = %s$ and endpoints carry half-weight.",
 		b, n, decimal6(h))
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Summing the weighted function values and multiplying by h yields T_n = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Summing the weighted function values and multiplying by $h$ yields $T_n = %s$.",
 		answer)
 
 	return generator.Problem{
@@ -494,10 +494,10 @@ func (g *gaussGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	est := 2.0 * math.Pow(1.0/3.0, float64(k))
 	answer := decimal6(est)
 
-	subgoal1 := "Subgoal 1: State governing formula. Two-point Gauss quadrature on [-1, 1] uses symmetric nodes at \\pm 1/\\sqrt{3} with unit weights, estimating the integral of f by f(-1/\\sqrt{3}) + f(1/\\sqrt{3})."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For f(x) = x^{2k} with k = %d (degree 2k = %d), each node contributes (\\pm 1/\\sqrt{3})^{%d} = (1/3)^%d = %s.",
+	subgoal1 := "Subgoal 1: State governing formula. Two-point Gauss quadrature on $[-1, 1]$ uses symmetric nodes at $\\pm 1/\\sqrt{3}$ with unit weights, estimating the integral of $f$ by $f(-1/\\sqrt{3}) + f(1/\\sqrt{3})$."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For $f(x) = x^{2k}$ with $k = %d$ (degree $2k = %d$), each node contributes $(\\pm 1/\\sqrt{3})^{%d} = (1/3)^{%d} = %s$.",
 		k, 2*k, 2*k, k, decimal6(math.Pow(1.0/3.0, float64(k))))
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Adding both node contributions gives 2 * (1/3)^%d = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Adding both node contributions gives $2 \\cdot (1/3)^{%d} = %s$.",
 		k, answer)
 
 	return generator.Problem{
@@ -716,10 +716,10 @@ func (g *jacobiGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		}
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. One step of the Jacobi method solves row 1 for x using the iterate value from the previous step: x^{(k+1)} = (e - b y^{(k)}) / a."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For equation %d x + %d y = %d with previous iterate y = %d, the remaining term is b y = (%d)(%d) = %d.",
+	subgoal1 := "Subgoal 1: State governing formula. One step of the Jacobi method solves row 1 for $x$ using the iterate value from the previous step: $x^{(k+1)} = (e - b y^{(k)}) / a$."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For equation $%dx + %dy = %d$ with previous iterate $y = %d$, the remaining term is $by = (%d)(%d) = %d$.",
 		a, b, e, y0, b, y0, b*y0)
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Evaluating gives x = (%d - %d) / %d = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Evaluating gives $x = (%d - %d) / %d = %s$.",
 		e, b*y0, a, answer)
 
 	return generator.Problem{
@@ -801,10 +801,10 @@ func (g *powerMethodGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		}
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The power method converges to the dominant eigenvalue of a matrix; for a 2x2 symmetric matrix, the larger eigenvalue is \\lambda_1 = (a + d)/2 + \\sqrt{((a - d)/2)^2 + b^2}."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For a = %d, d = %d and b = %d, the diagonal midpoint is (a + d)/2 = %s and the radius term is \\sqrt{((%d - %d)/2)^2 + %d^2} = \\sqrt{%s + %d} = %s.",
+	subgoal1 := "Subgoal 1: State governing formula. The power method converges to the dominant eigenvalue of a matrix; for a 2x2 symmetric matrix, the larger eigenvalue is $\\lambda_1 = (a + d)/2 + \\sqrt{((a - d)/2)^2 + b^2}$."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For $a = %d$, $d = %d$ and $b = %d$, the diagonal midpoint is $(a + d)/2 = %s$ and the radius term is $\\sqrt{((%d - %d)/2)^2 + %d^2} = \\sqrt{%s + %d} = %s$.",
 		a, d, b, decimal6(mid), a, d, b, decimal6(math.Pow(float64(a-d)/2.0, 2)), b*b, decimal6(rad))
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Summing the center and radius yields dominant eigenvalue \\lambda_1 = %s + %s = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Summing the center and radius yields dominant eigenvalue $\\lambda_1 = %s + %s = %s$.",
 		decimal6(mid), decimal6(rad), answer)
 
 	return generator.Problem{

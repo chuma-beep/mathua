@@ -375,7 +375,7 @@ func w4PoissonRegression(kp int) generator.Problem {
 		return w4S(kp, fmt.Sprintf("A Poisson regression has log(rate)=%d+%d x. What is the linear predictor at x=%d? (enter a number)", a, b, x), strconv.Itoa(a+b*x),
 			fmt.Sprintf("Substitute x=%d: %d+%d times %d=%d.", x, a, b, x, a+b*x), f)
 	case 2:
-		return w4S(kp, fmt.Sprintf("A Poisson regression has log(rate)=%d+%d x. At x=0 the rate is e^a. What is a? (enter a number)", a, b), strconv.Itoa(a),
+		return w4S(kp, fmt.Sprintf("A Poisson regression has $\\log(\\text{rate})=%d+%dx$. At $x=0$ the rate is $e^a$. What is $a$? (enter a number)", a, b), strconv.Itoa(a),
 			fmt.Sprintf("At x=0 the log rate is the intercept %d, so the rate is e to the %d.", a, a), f)
 	default:
 		return w4S(kp, fmt.Sprintf("In log(rate)=%d+%d x, is the rate increasing or decreasing in x? Enter 1 for increasing and 0 for decreasing.", a, b), "1",

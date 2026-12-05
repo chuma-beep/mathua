@@ -122,10 +122,10 @@ func (g *improperGen) Generate(ctx generator.GeneratorContext) generator.Problem
 	p := 2 + rand.Intn(38)
 	answer := decimal6(1 / float64(p-1))
 	return generator.Problem{
-		Question: "The improper integral from 1 to infinity of x^(−p) converges exactly when p > 1, to 1/(p − 1). For p = " +
-			strconv.Itoa(p) + ", what is its value? (enter a decimal)",
+		Question: "The improper integral from 1 to infinity of $x^{-p}$ converges exactly when $p > 1$, to $1/(p - 1)$. For $p = " +
+			strconv.Itoa(p) + "$, what is its value? (enter a decimal)",
 		Answer:      answer,
-		Explanation: "An antiderivative is x^(1−p)/(1−p), which tends to 0 at infinity when p > 1, leaving 1/(p − 1) = " + answer + ".",
+		Explanation: "An antiderivative is $x^{1-p}/(1-p)$, which tends to 0 at infinity when $p > 1$, leaving $1/(p - 1) = " + answer + "$.",
 		Facts: map[string]string{
 			"p": strconv.Itoa(p), "answer": answer,
 		},

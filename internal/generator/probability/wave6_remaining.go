@@ -152,14 +152,14 @@ func w6Ito(kp int) generator.Problem {
 	f := map[string]string{"t": strconv.Itoa(t), "c": strconv.Itoa(c)}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("For the Ito integral %d times the integral from 0 to %d of dB_s, what is the mean?", c, t), "0",
+		return w6PM(kp, fmt.Sprintf("For the Ito integral %d times the integral from 0 to %d of $dB_s$, what is the mean?", c, t), "0",
 			"Ito integrals of deterministic integrands have mean zero.", f)
 	case 2:
-		return w6PM(kp, fmt.Sprintf("For the Ito integral %d times the integral from 0 to %d of dB_s, what is the variance?", c, t), strconv.Itoa(c*c*t),
+		return w6PM(kp, fmt.Sprintf("For the Ito integral %d times the integral from 0 to %d of $dB_s$, what is the variance?", c, t), strconv.Itoa(c*c*t),
 			"The variance is the integral of the squared integrand.", f)
 	default:
-		return w6PM(kp, fmt.Sprintf("Ito's formula gives B_t^2 = t + C times the integral of B_s dB_s. What is C for the process %d B_t?", c), strconv.Itoa(2*c),
-			"For c B_t, squaring introduces the factor c^2 and the cross term has coefficient 2c.", f)
+		return w6PM(kp, fmt.Sprintf("Ito's formula gives $B_t^2 = t + C$ times the integral of $B_s\\,dB_s$. What is $C$ for the process $%dB_t$?", c), strconv.Itoa(2*c),
+			"For $cB_t$, squaring introduces the factor $c^2$ and the cross term has coefficient $2c$.", f)
 	}
 }
 
@@ -171,14 +171,14 @@ func w6SDE(kp int) generator.Problem {
 	f := map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "h": strconv.Itoa(h), "x0": strconv.Itoa(x0)}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("The SDE dX_t = %d dt + %d dW_t has what drift coefficient?", a, b), strconv.Itoa(a),
-			"The drift is the dt coefficient.", f)
+		return w6PM(kp, fmt.Sprintf("The SDE $dX_t = %d\\,dt + %d\\,dW_t$ has what drift coefficient?", a, b), strconv.Itoa(a),
+			"The drift is the $dt$ coefficient.", f)
 	case 2:
-		return w6PM(kp, fmt.Sprintf("The SDE dX_t = %d dt + %d dW_t has what diffusion coefficient?", a, b), strconv.Itoa(b),
-			"The diffusion is the dW coefficient.", f)
+		return w6PM(kp, fmt.Sprintf("The SDE $dX_t = %d\\,dt + %d\\,dW_t$ has what diffusion coefficient?", a, b), strconv.Itoa(b),
+			"The diffusion is the $dW$ coefficient.", f)
 	default:
-		return w6PM(kp, fmt.Sprintf("For dX_t = %d dt + %d dW_t with X_0=%d, what is the Euler mean after step h=%d?", a, b, x0, h), strconv.Itoa(x0+a*h),
-			"The Brownian increment has mean zero, so the mean advances by a*h.", f)
+		return w6PM(kp, fmt.Sprintf("For $dX_t = %d\\,dt + %d\\,dW_t$ with $X_0=%d$, what is the Euler mean after step $h=%d$?", a, b, x0, h), strconv.Itoa(x0+a*h),
+			"The Brownian increment has mean zero, so the mean advances by $a \\cdot h$.", f)
 	}
 }
 
@@ -189,14 +189,14 @@ func w6Gaussian(kp int) generator.Problem {
 	f := map[string]string{"s": strconv.Itoa(s), "t": strconv.Itoa(t), "n": strconv.Itoa(n)}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("For Brownian motion, what is Cov(B_%d,B_%d)?", s, t), strconv.Itoa(s),
-			"The covariance is min(s,t).", f)
+		return w6PM(kp, fmt.Sprintf("For Brownian motion, what is $\\operatorname{Cov}(B_%d,B_%d)$?", s, t), strconv.Itoa(s),
+			"The covariance is $\\min(s,t)$.", f)
 	case 2:
 		return w6PM(kp, fmt.Sprintf("A Gaussian process is observed at %d time points. What is the dimension of its finite-dimensional distribution?", n), strconv.Itoa(n),
-			"One observation per time point gives an n-dimensional Gaussian vector.", f)
+			"One observation per time point gives an $n$-dimensional Gaussian vector.", f)
 	default:
-		return w6PM(kp, fmt.Sprintf("For Brownian motion with s=%d and t=%d, E[B_t|B_s] equals (s/t) B_s. What is t times the coefficient s/t?", s, t), strconv.Itoa(s),
-			"Multiply the coefficient by t.", f)
+		return w6PM(kp, fmt.Sprintf("For Brownian motion with $s=%d$ and $t=%d$, $E[B_t \\mid B_s]$ equals $(s/t) B_s$. What is $t$ times the coefficient $s/t$?", s, t), strconv.Itoa(s),
+			"Multiply the coefficient by $t$.", f)
 	}
 }
 
@@ -243,16 +243,16 @@ func w6Hoeffding(kp int) generator.Problem {
 	f := map[string]string{"n": strconv.Itoa(n), "eps": "1/2"}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("For n=%d and eps=1/2, Hoeffding's bound is 2 exp(-2 n eps^2). What is the exponent 2 n eps^2?", n), strconv.Itoa(n/2),
-			"Substitute eps=1/2.", f)
+		return w6PM(kp, fmt.Sprintf("For $n=%d$ and $\\varepsilon=1/2$, Hoeffding's bound is $2\\exp(-2n\\varepsilon^2)$. What is the exponent $2n\\varepsilon^2$?", n), strconv.Itoa(n/2),
+			"Substitute $\\varepsilon=1/2$.", f)
 	case 2:
-		return w6PM(kp, fmt.Sprintf("For n=%d and eps=1/2, what is the Hoeffding exponent after the sample size is doubled?", n), strconv.Itoa(2*n),
-			"The exponent is n/2 at sample size n, so doubling n gives exponent n.", f)
+		return w6PM(kp, fmt.Sprintf("For $n=%d$ and $\\varepsilon=1/2$, what is the Hoeffding exponent after the sample size is doubled?", n), strconv.Itoa(2*n),
+			"The exponent is $n/2$ at sample size $n$, so doubling $n$ gives exponent $n$.", f)
 	default:
 		t := w6PRem(1, 12)
 		f["target"] = strconv.Itoa(t)
-		return w6PM(kp, fmt.Sprintf("For eps=1/2, what sample size makes the Hoeffding exponent 2 n eps^2 equal to %d?", t), strconv.Itoa(2*t),
-			"Solve n/2=t.", f)
+		return w6PM(kp, fmt.Sprintf("For $\\varepsilon=1/2$, what sample size makes the Hoeffding exponent $2n\\varepsilon^2$ equal to %d?", t), strconv.Itoa(2*t),
+			"Solve $n/2=t$.", f)
 	}
 }
 
@@ -281,13 +281,13 @@ func w6McDiarmid(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		return w6PM(kp, fmt.Sprintf("A function of %d independent variables has bounded differences all equal to 1. What is the sum of squared bounds?", n), strconv.Itoa(n),
-			"Sum n ones.", f)
+			"Sum $n$ ones.", f)
 	case 2:
-		return w6PM(kp, fmt.Sprintf("For n=%d and t=%d, McDiarmid's exponent 2t^2/n equals what integer?", n, t), strconv.Itoa(n/2),
-			"Substitute t=n/2.", f)
+		return w6PM(kp, fmt.Sprintf("For $n=%d$ and $t=%d$, McDiarmid's exponent $2t^2/n$ equals what integer?", n, t), strconv.Itoa(n/2),
+			"Substitute $t=n/2$.", f)
 	default:
-		return w6PM(kp, fmt.Sprintf("For n=%d and t=%d, by what factor does the McDiarmid exponent change when t is doubled?", n, t), "4",
-			"The exponent is 2t^2/n, so doubling t multiplies the exponent by 4.", f)
+		return w6PM(kp, fmt.Sprintf("For $n=%d$ and $t=%d$, by what factor does the McDiarmid exponent change when $t$ is doubled?", n, t), "4",
+			"The exponent is $2t^2/n$, so doubling $t$ multiplies the exponent by 4.", f)
 	}
 }
 
@@ -343,14 +343,14 @@ func w6LocalCLT(kp int) generator.Problem {
 	f := map[string]string{"v": strconv.Itoa(v), "n": strconv.Itoa(n)}
 	switch kp {
 	case 1:
-		return w6PM(kp, fmt.Sprintf("For a sample of size n=%d, the local central limit normalising factor is proportional to n to what exponent denominator? Enter the denominator.", n), "2",
-			"The factor is proportional to n^(-1/2), so the exponent denominator is 2.", f)
+		return w6PM(kp, fmt.Sprintf("For a sample of size $n=%d$, the local central limit normalising factor is proportional to $n$ to what exponent denominator? Enter the denominator.", n), "2",
+			"The factor is proportional to $n^{-1/2}$, so the exponent denominator is 2.", f)
 	case 2:
 		return w6PM(kp, fmt.Sprintf("For %d lattice variables each of variance %d, what is the variance of their sum?", n, v), strconv.Itoa(n*v),
 			"Variances add for independent variables.", f)
 	default:
-		return w6PM(kp, fmt.Sprintf("For a sample of size n=%d, the local central limit normalising factor is proportional to n^(-1/2). What is the positive exponent numerator?", n), "1",
-			"The factor is proportional to n^(-1/2), so the positive numerator is 1.", f)
+		return w6PM(kp, fmt.Sprintf("For a sample of size $n=%d$, the local central limit normalising factor is proportional to $n^{-1/2}$. What is the positive exponent numerator?", n), "1",
+			"The factor is proportional to $n^{-1/2}$, so the positive numerator is 1.", f)
 	}
 }
 

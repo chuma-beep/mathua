@@ -293,8 +293,8 @@ func (g *discreteLogGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	h := powMod(gElem, x, p)
 
 	ansStr := strconv.Itoa(x)
-	question := fmt.Sprintf("Modulo %d, the element %d is a primitive root. Find x with %d^x = %d (mod %d), where 1 <= x <= %d. (enter a number)", p, gElem, gElem, h, p, p-1)
-	explanation := fmt.Sprintf("Subgoal 1: State governing formula. The discrete logarithm x satisfies g^x = h (mod p) for primitive root g modulo prime p.\nSubgoal 2: Substitute parameters. Set generator base %d, target value %d and prime modulus %d.\nSubgoal 3: Evaluate and simplify. Successive modular exponentiation gives %d^%d = %d (mod %d), so x = %s.", gElem, h, p, gElem, x, h, p, ansStr)
+	question := fmt.Sprintf("Modulo %d, the element %d is a primitive root. Find $x$ with $%d^x \\equiv %d \\pmod{%d}$, where $1 \\le x \\le %d$. (enter a number)", p, gElem, gElem, h, p, p-1)
+	explanation := fmt.Sprintf("Subgoal 1: State governing formula. The discrete logarithm $x$ satisfies $g^x \\equiv h \\pmod{p}$ for primitive root $g$ modulo prime $p$.\nSubgoal 2: Substitute parameters. Set generator base %d, target value %d and prime modulus %d.\nSubgoal 3: Evaluate and simplify. Successive modular exponentiation gives $%d^{%d} \\equiv %d \\pmod{%d}$, so $x = %s$.", gElem, h, p, gElem, x, h, p, ansStr)
 
 	return generator.Problem{
 		Question:    question,
@@ -334,8 +334,8 @@ func (g *modularSqrtGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	a := (r * r) % p
 
 	ansStr := strconv.Itoa(r)
-	question := fmt.Sprintf("Solve x^2 = %d (mod %d) for the smaller root x in 1..%d. (enter a number)", a, p, p-1)
-	explanation := fmt.Sprintf("Subgoal 1: State governing formula. The quadratic congruence x^2 = a (mod p) has two roots r and p - r in 1..(p-1).\nSubgoal 2: Substitute parameters. Substitute residue a = %d and prime modulus p = %d.\nSubgoal 3: Evaluate and simplify. The square roots are %d and %d, with smaller root x = %s.", a, p, r, p-r, ansStr)
+	question := fmt.Sprintf("Solve $x^2 \\equiv %d \\pmod{%d}$ for the smaller root $x$ in $\\{1, \\ldots, %d\\}$. (enter a number)", a, p, p-1)
+	explanation := fmt.Sprintf("Subgoal 1: State governing formula. The quadratic congruence $x^2 \\equiv a \\pmod{p}$ has two roots $r$ and $p - r$ in $\\{1, \\ldots, p-1\\}$.\nSubgoal 2: Substitute parameters. Substitute residue $a = %d$ and prime modulus $p = %d$.\nSubgoal 3: Evaluate and simplify. The square roots are %d and %d, with smaller root $x = %s$.", a, p, r, p-r, ansStr)
 
 	return generator.Problem{
 		Question:    question,
@@ -372,8 +372,8 @@ func (g *twoSquaresGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	}
 
 	ansStr := strconv.Itoa(count)
-	question := fmt.Sprintf("How many integer pairs (x, y), counting signs and order, satisfy x^2 + y^2 = %d? (enter a number)", n)
-	explanation := fmt.Sprintf("Subgoal 1: State governing formula. By Jacobi's two-square theorem, r_2(n) = 4(d_1(n) - d_3(n)) counts ordered signed coordinate pairs (x, y) with x^2 + y^2 = n.\nSubgoal 2: Substitute parameters. Substitute n = %d and test integer coordinate lattice points.\nSubgoal 3: Evaluate and simplify. Enumerating valid signed pairs yields %s solutions.", n, ansStr)
+	question := fmt.Sprintf("How many integer pairs $(x, y)$, counting signs and order, satisfy $x^2 + y^2 = %d$? (enter a number)", n)
+	explanation := fmt.Sprintf("Subgoal 1: State governing formula. By Jacobi's two-square theorem, $r_2(n) = 4(d_1(n) - d_3(n))$ counts ordered signed coordinate pairs $(x, y)$ with $x^2 + y^2 = n$.\nSubgoal 2: Substitute parameters. Substitute $n = %d$ and test integer coordinate lattice points.\nSubgoal 3: Evaluate and simplify. Enumerating valid signed pairs yields %s solutions.", n, ansStr)
 
 	return generator.Problem{
 		Question:    question,
@@ -472,8 +472,8 @@ func (g *pellGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	c := pool[rand.Intn(len(pool))]
 
 	ansStr := strconv.Itoa(c.x)
-	question := fmt.Sprintf("Find the smallest positive integer x for which Pell's equation x^2 - %d*y^2 = 1 has a positive integer solution y. (enter a number)", c.d)
-	explanation := fmt.Sprintf("Subgoal 1: State governing formula. Pell's equation x^2 - d*y^2 = 1 has fundamental solution (x_1, y_1) obtained from continued fraction convergents of sqrt(d).\nSubgoal 2: Substitute parameters. Substitute d = %d to evaluate x^2 - %d*y^2 = 1.\nSubgoal 3: Evaluate and simplify. Minimal positive integer solution is x = %s (with y = %d).", c.d, c.d, ansStr, c.y)
+	question := fmt.Sprintf("Find the smallest positive integer x for which Pell's equation $x^2 - %dy^2 = 1$ has a positive integer solution $y$. (enter a number)", c.d)
+	explanation := fmt.Sprintf("Subgoal 1: State governing formula. Pell's equation $x^2 - dy^2 = 1$ has fundamental solution $(x_1, y_1)$ obtained from continued fraction convergents of $\\sqrt{d}$.\nSubgoal 2: Substitute parameters. Substitute $d = %d$ to evaluate $x^2 - %dy^2 = 1$.\nSubgoal 3: Evaluate and simplify. Minimal positive integer solution is $x = %s$ (with $y = %d$).", c.d, c.d, ansStr, c.y)
 
 	return generator.Problem{
 		Question:    question,
@@ -590,7 +590,7 @@ func (g *primeGapGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		ansStr := strconv.Itoa(ans)
 
 		question = fmt.Sprintf("What is the gap between %d and the next larger prime? (enter a number)", pVal)
-		explanation = fmt.Sprintf("Subgoal 1: State governing formula. A prime gap g = p_{n+1} - p_n measures the difference between consecutive primes.\nSubgoal 2: Substitute parameters. Identify the prime immediately following %d.\nSubgoal 3: Evaluate and simplify. The next prime after %d is %d, giving gap %d - %d = %s.", pVal, pVal, next, next, pVal, ansStr)
+		explanation = fmt.Sprintf("Subgoal 1: State governing formula. A prime gap $g = p_{n+1} - p_n$ measures the difference between consecutive primes.\nSubgoal 2: Substitute parameters. Identify the prime immediately following %d.\nSubgoal 3: Evaluate and simplify. The next prime after %d is %d, giving gap $%d - %d = %s$.", pVal, pVal, next, next, pVal, ansStr)
 	} else {
 		minVal := mathutil.ScaleInt(ctx.Difficulty, 10, 80)
 		maxVal := mathutil.ScaleInt(ctx.Difficulty, 50, 250)
@@ -603,7 +603,7 @@ func (g *primeGapGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		ansStr := strconv.Itoa(ans)
 
 		question = fmt.Sprintf("What is the smallest prime greater than %d? (enter a number)", pVal)
-		explanation = fmt.Sprintf("Subgoal 1: State governing formula. Find the minimal integer p > n that has no positive divisors other than 1 and itself.\nSubgoal 2: Substitute parameters. Test sequential integers strictly greater than %d for primality.\nSubgoal 3: Evaluate and simplify. The first prime reached above %d is %s.", pVal, pVal, ansStr)
+		explanation = fmt.Sprintf("Subgoal 1: State governing formula. Find the minimal integer $p > n$ that has no positive divisors other than 1 and itself.\nSubgoal 2: Substitute parameters. Test sequential integers strictly greater than %d for primality.\nSubgoal 3: Evaluate and simplify. The first prime reached above %d is %s.", pVal, pVal, ansStr)
 	}
 
 	ansStr := strconv.Itoa(ans)

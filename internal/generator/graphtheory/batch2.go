@@ -70,14 +70,14 @@ func (g *treewidthGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		kind, ans = "cycle", 2
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the treewidth of the cycle $C_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("The bags {1, 2, 3}, {1, 3, 4} up to {1, %d - 1, %d} hold every edge of C_%d, chain along a path, and keep the bags containing each vertex consecutive, so the width is 2; C_%d is not a forest, so the width cannot be 1.", n, n, n, n)
+		reason = fmt.Sprintf("The bags {1, 2, 3}, {1, 3, 4} up to {1, %d - 1, %d} hold every edge of $C_{%d}$, chain along a path, and keep the bags containing each vertex consecutive, so the width is 2; $C_{%d}$ is not a forest, so the width cannot be 1.", n, n, n, n)
 	}
 	completeClaim := func() {
 		n := graphRange(3, 12)
 		kind, ans = "complete", n-1
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the treewidth of the complete graph $K_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("Every pair of the %d vertices of K_%d is adjacent, so one bag must hold all of them and the width is %d - 1 = %d.", n, n, n, ans)
+		reason = fmt.Sprintf("Every pair of the %d vertices of $K_{%d}$ is adjacent, so one bag must hold all of them and the width is %d - 1 = %d.", n, n, n, ans)
 	}
 	gridClaim := func() {
 		r := graphRange(3, 8)
@@ -95,7 +95,7 @@ func (g *treewidthGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		kind, ans = "bipartite", m
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
 		question = fmt.Sprintf("What is the treewidth of the complete bipartite graph $K_{%d,%d}$? (enter a number)", a, b)
-		reason = fmt.Sprintf("K_{a,b} has treewidth min(a, b) for positive a and b, and the smaller side of K_{%d,%d} has %d vertices, so the treewidth is %d.", a, b, m, ans)
+		reason = fmt.Sprintf("$K_{a,b}$ has treewidth min(a, b) for positive a and b, and the smaller side of $K_{%d,%d}$ has %d vertices, so the treewidth is %d.", a, b, m, ans)
 	}
 
 	switch o {
@@ -150,7 +150,7 @@ func (g *genusGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		kind, ans = "cycle", 0
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the genus of the cycle $C_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("C_%d has a drawing with no crossings in the plane, and the plane is the sphere of genus 0, so its genus is 0.", n)
+		reason = fmt.Sprintf("$C_{%d}$ has a drawing with no crossings in the plane, and the plane is the sphere of genus 0, so its genus is 0.", n)
 	}
 	planarClaim := func() {
 		v := graphRange(4, 15)
@@ -166,7 +166,7 @@ func (g *genusGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		kind, ans = "complete", graphCeil((n-3)*(n-4), 12)
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the genus of the complete graph $K_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("Ringel's formula gives genus(K_n) = ceil((n-3)(n-4)/12), so K_%d has genus ceil(%d * %d / 12) = %d.", n, n-3, n-4, ans)
+		reason = fmt.Sprintf("Ringel's formula gives $\\mathrm{genus}(K_n) = \\lceil (n-3)(n-4)/12 \\rceil$, so $K_{%d}$ has genus $\\lceil %d \\cdot %d / 12 \\rceil = %d$.", n, n-3, n-4, ans)
 	}
 	bipartiteClaim := func() {
 		a := graphRange(2, 7)
@@ -174,7 +174,7 @@ func (g *genusGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		kind, ans = "bipartite", graphCeil((a-2)*(b-2), 4)
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
 		question = fmt.Sprintf("What is the genus of the complete bipartite graph $K_{%d,%d}$? (enter a number)", a, b)
-		reason = fmt.Sprintf("Ringel's formula for complete bipartite graphs gives ceil((a-2)(b-2)/4), so K_{%d,%d} has genus ceil(%d * %d / 4) = %d.", a, b, a-2, b-2, ans)
+		reason = fmt.Sprintf("Ringel's formula for complete bipartite graphs gives $\\lceil (a-2)(b-2)/4 \\rceil$, so $K_{%d,%d}$ has genus $\\lceil %d \\cdot %d / 4 \\rceil = %d$.", a, b, a-2, b-2, ans)
 	}
 
 	switch o {
@@ -231,13 +231,13 @@ func (g *outerplanarGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	switch o {
 	case 1:
 		question = fmt.Sprintf("A simple graph is outerplanar when it can be drawn in the plane with every vertex on the outer face. What is the maximum number of edges of an outerplanar graph on %d vertices? (enter a number)", n)
-		reason = fmt.Sprintf("A maximal outerplanar graph on n vertices has 2n - 3 edges, so with n = %d the maximum is 2 * %d - 3 = %d.", n, n, ans)
+		reason = fmt.Sprintf("A maximal outerplanar graph on $n$ vertices has $2n - 3$ edges, so with $n = %d$ the maximum is $2 \\cdot %d - 3 = %d$.", n, n, ans)
 	case 2:
 		question = fmt.Sprintf("A triangulated polygon has %d vertices. It uses its %d sides and then adds non-crossing diagonals until no more fit. How many edges does the triangulation have? (enter a number)", n, n)
 		reason = fmt.Sprintf("A triangulation of an n-gon has n sides and n - 3 diagonals, so with n = %d there are %d + %d = %d edges.", n, n, n-3, ans)
 	default:
 		question = fmt.Sprintf("A maximal outerplanar graph on %d vertices is a triangulated polygon. How many edges does it have? (enter a number)", n)
-		reason = fmt.Sprintf("Adding any edge to a maximal outerplanar graph would break outerplanarity, and the triangulated polygon on %d vertices has 2 * %d - 3 = %d edges.", n, n, ans)
+		reason = fmt.Sprintf("Adding any edge to a maximal outerplanar graph would break outerplanarity, and the triangulated polygon on %d vertices has $2 \\cdot %d - 3 = %d$ edges.", n, n, ans)
 	}
 
 	return graphNumeric(o, question, ans, reason, facts)
@@ -269,7 +269,7 @@ func (g *adjacencyGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		if length == 1 {
 			reason = fmt.Sprintf("A walk of length 1 is a single edge, so the count is the (%d,%d) entry of the adjacency matrix of %s_%d, which is %d.", from+1, to+1, symbol, n, ans)
 		} else {
-			reason = fmt.Sprintf("The (%d,%d) entry of A^%d counts the walks of length %d from vertex %d to vertex %d in %s_%d, and adding the counts one step at a time gives %d.", from+1, to+1, length, length, from+1, to+1, symbol, n, ans)
+			reason = fmt.Sprintf("The $(%d,%d)$ entry of $A^{%d}$ counts the walks of length %d from vertex %d to vertex %d in $%s_{%d}$, and adding the counts one step at a time gives %d.", from+1, to+1, length, length, from+1, to+1, symbol, n, ans)
 		}
 	}
 
@@ -284,7 +284,7 @@ func (g *adjacencyGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		facts["j"] = strconv.Itoa(v + 1)
 		facts["length"] = "2"
 		question = fmt.Sprintf("In %s, how many walks of length 2 start and end at vertex %d? (enter a number)", graphGraphName(kindName, n), v+1)
-		reason = fmt.Sprintf("Each neighbour of vertex %d gives one walk out and back, so the count is its degree, which is also the (%d,%d) entry of A^2 and the sum of row %d of A: %d.", v+1, v+1, v+1, v+1, ans)
+		reason = fmt.Sprintf("Each neighbour of vertex %d gives one walk out and back, so the count is its degree, which is also the $(%d,%d)$ entry of $A^2$ and the sum of row %d of $A$: %d.", v+1, v+1, v+1, v+1, ans)
 	}
 
 	switch o {
@@ -322,11 +322,11 @@ func (g *adjacencyGen) Generate(ctx generator.GeneratorContext) generator.Proble
 func graphGraphName(kindName string, n int) string {
 	switch kindName {
 	case "path":
-		return fmt.Sprintf("the path P_%d", n)
+		return fmt.Sprintf("the path $P_{%d}$", n)
 	case "cycle":
-		return fmt.Sprintf("the cycle C_%d", n)
+		return fmt.Sprintf("the cycle $C_{%d}$", n)
 	default:
-		return fmt.Sprintf("the complete graph K_%d", n)
+		return fmt.Sprintf("the complete graph $K_{%d}$", n)
 	}
 }
 
@@ -351,15 +351,15 @@ func (g *laplacianGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		n := graphRange(3, 15)
 		kind, ans = "path", 1
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("How many eigenvalues of the Laplacian of the path P_%d equal zero? (enter a number)", n)
-		reason = fmt.Sprintf("P_%d is connected, and a connected graph has exactly one zero Laplacian eigenvalue, so the multiplicity is 1.", n)
+		question = fmt.Sprintf("How many eigenvalues of the Laplacian of the path $P_{%d}$ equal zero? (enter a number)", n)
+		reason = fmt.Sprintf("$P_{%d}$ is connected, and a connected graph has exactly one zero Laplacian eigenvalue, so the multiplicity is 1.", n)
 	}
 	cycleClaim := func() {
 		n := graphRange(3, 15)
 		kind, ans = "cycle", 1
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("How many eigenvalues of the Laplacian of the cycle C_%d equal zero? (enter a number)", n)
-		reason = fmt.Sprintf("C_%d is connected, so the kernel of its Laplacian is spanned by the all-ones vector and the zero eigenvalue has multiplicity 1.", n)
+		question = fmt.Sprintf("How many eigenvalues of the Laplacian of the cycle $C_{%d}$ equal zero? (enter a number)", n)
+		reason = fmt.Sprintf("$C_{%d}$ is connected, so the kernel of its Laplacian is spanned by the all-ones vector and the zero eigenvalue has multiplicity 1.", n)
 	}
 	treeClaim := func() {
 		n := graphRange(4, 15)
@@ -372,8 +372,8 @@ func (g *laplacianGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		n := graphRange(3, 12)
 		kind, ans = "complete", 1
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("How many eigenvalues of the Laplacian of the complete graph K_%d equal zero? (enter a number)", n)
-		reason = fmt.Sprintf("K_%d is connected with Laplacian eigenvalues 0 and %d repeated %d times, so exactly one eigenvalue is zero.", n, n, n-1)
+		question = fmt.Sprintf("How many eigenvalues of the Laplacian of the complete graph $K_{%d}$ equal zero? (enter a number)", n)
+		reason = fmt.Sprintf("$K_{%d}$ is connected with Laplacian eigenvalues 0 and %d repeated %d times, so exactly one eigenvalue is zero.", n, n, n-1)
 	}
 	disjointClaim := func() {
 		k := graphRange(2, 7)
@@ -381,7 +381,7 @@ func (g *laplacianGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		kind, ans = "disjoint", k
 		facts["components"] = strconv.Itoa(k)
 		facts["m"] = strconv.Itoa(m)
-		question = fmt.Sprintf("How many eigenvalues of the Laplacian of %d disjoint copies of the cycle C_%d equal zero? (enter a number)", k, m)
+		question = fmt.Sprintf("How many eigenvalues of the Laplacian of %d disjoint copies of the cycle $C_{%d}$ equal zero? (enter a number)", k, m)
 		reason = fmt.Sprintf("Each connected component contributes exactly one zero eigenvalue, and %d disjoint cycles have %d components, so the multiplicity is %d.", k, k, ans)
 	}
 
@@ -430,21 +430,21 @@ func (g *matrixTreeGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		kind, ans = "cycle", n
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("How many spanning trees does the cycle $C_{%d}$ have? (enter a number)", n)
-		reason = fmt.Sprintf("Every spanning tree of C_%d is the cycle with one edge deleted, so the %d edges give %d spanning trees.", n, n, ans)
+		reason = fmt.Sprintf("Every spanning tree of $C_{%d}$ is the cycle with one edge deleted, so the %d edges give %d spanning trees.", n, n, ans)
 	}
 	pathClaim := func() {
 		n := graphRange(3, 15)
 		kind, ans = "path", 1
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("How many spanning trees does the path $P_{%d}$ have? (enter a number)", n)
-		reason = fmt.Sprintf("P_%d is already a tree and spans itself, so it has exactly 1 spanning tree.", n)
+		reason = fmt.Sprintf("$P_{%d}$ is already a tree and spans itself, so it has exactly 1 spanning tree.", n)
 	}
 	completeClaim := func() {
 		n := graphRange(3, 9)
 		kind, ans = "complete", graphIntPow(n, n-2)
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("How many spanning trees does the complete graph $K_{%d}$ have? (enter a number)", n)
-		reason = fmt.Sprintf("Cayley's formula gives n^(n-2) spanning trees, so K_%d has %d^%d = %d.", n, n, n-2, ans)
+		reason = fmt.Sprintf("Cayley's formula gives $n^{n-2}$ spanning trees, so $K_{%d}$ has $%d^{%d} = %d$.", n, n, n-2, ans)
 	}
 	bipartiteClaim := func() {
 		a := graphRange(2, 6)
@@ -452,7 +452,7 @@ func (g *matrixTreeGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		kind, ans = "bipartite", graphIntPow(a, b-1)*graphIntPow(b, a-1)
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
 		question = fmt.Sprintf("How many spanning trees does the complete bipartite graph $K_{%d,%d}$ have? (enter a number)", a, b)
-		reason = fmt.Sprintf("K_{a,b} has a^(b-1) b^(a-1) spanning trees, so K_{%d,%d} has %d^%d * %d^%d = %d.", a, b, a, b-1, b, a-1, ans)
+		reason = fmt.Sprintf("$K_{a,b}$ has $a^{b-1} b^{a-1}$ spanning trees, so $K_{%d,%d}$ has $%d^{%d} \\cdot %d^{%d} = %d$.", a, b, a, b-1, b, a-1, ans)
 	}
 
 	switch o {
@@ -501,28 +501,28 @@ func (g *spectralRadiusGen) Generate(ctx generator.GeneratorContext) generator.P
 		kind, ans = "complete", n-1
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the spectral radius of the complete graph $K_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("K_%d is %d-regular, and the all-ones vector is an eigenvector of every regular graph with eigenvalue its degree, so the spectral radius is %d.", n, n-1, ans)
+		reason = fmt.Sprintf("$K_{%d}$ is %d-regular, and the all-ones vector is an eigenvector of every regular graph with eigenvalue its degree, so the spectral radius is %d.", n, n-1, ans)
 	}
 	cycleClaim := func() {
 		n := graphRange(3, 15)
 		kind, ans = "cycle", 2
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the spectral radius of the cycle $C_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("C_%d is 2-regular, so the all-ones vector is an eigenvector with eigenvalue 2 and the spectral radius is 2.", n)
+		reason = fmt.Sprintf("$C_{%d}$ is 2-regular, so the all-ones vector is an eigenvector with eigenvalue 2 and the spectral radius is 2.", n)
 	}
 	bipartiteClaim := func() {
 		d := graphRange(2, 13)
 		kind, ans = "regular", d
 		facts["d"] = strconv.Itoa(d)
 		question = fmt.Sprintf("What is the spectral radius of the complete bipartite graph $K_{%d,%d}$? (enter a number)", d, d)
-		reason = fmt.Sprintf("K_{%d,%d} is %d-regular, so the all-ones vector is an eigenvector with eigenvalue %d and the spectral radius is %d.", d, d, d, d, ans)
+		reason = fmt.Sprintf("$K_{%d,%d}$ is %d-regular, so the all-ones vector is an eigenvector with eigenvalue %d and the spectral radius is %d.", d, d, d, d, ans)
 	}
 	hypercubeClaim := func() {
 		d := graphRange(2, 12)
 		kind, ans = "regular", d
 		facts["d"] = strconv.Itoa(d)
 		question = fmt.Sprintf("What is the spectral radius of the %d-dimensional hypercube $Q_{%d}$? (enter a number)", d, d)
-		reason = fmt.Sprintf("Q_%d is %d-regular: every vertex flips one of its %d coordinates, so it has %d neighbours and the spectral radius is %d.", d, d, d, d, ans)
+		reason = fmt.Sprintf("$Q_{%d}$ is %d-regular: every vertex flips one of its %d coordinates, so it has %d neighbours and the spectral radius is %d.", d, d, d, d, ans)
 	}
 
 	switch o {
@@ -571,7 +571,7 @@ func (g *spectralGapGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		kind, ans = "complete", n
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the algebraic connectivity of the complete graph $K_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("The Laplacian eigenvalues of K_n are 0 and n repeated n - 1 times, so the second-smallest eigenvalue of K_%d is %d.", n, ans)
+		reason = fmt.Sprintf("The Laplacian eigenvalues of $K_n$ are 0 and n repeated n - 1 times, so the second-smallest eigenvalue of $K_{%d}$ is %d.", n, ans)
 	}
 	cycleClaim := func() {
 		n := 4
@@ -584,14 +584,14 @@ func (g *spectralGapGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		}
 		facts["n"] = strconv.Itoa(n)
 		question = fmt.Sprintf("What is the algebraic connectivity of the cycle $C_{%d}$? (enter a number)", n)
-		reason = fmt.Sprintf("For C_n the second-smallest Laplacian eigenvalue is 2 - 2cos(2pi/n), and at n = %d it is %d.", n, ans)
+		reason = fmt.Sprintf("For $C_n$ the second-smallest Laplacian eigenvalue is 2 - 2cos(2pi/n), and at n = %d it is %d.", n, ans)
 	}
 	starClaim := func() {
 		k := graphRange(3, 14)
 		kind, ans = "star", 1
 		facts["n"] = strconv.Itoa(k)
 		question = fmt.Sprintf("What is the algebraic connectivity of the star $K_{1,%d}$? (enter a number)", k)
-		reason = fmt.Sprintf("The Laplacian eigenvalues of K_{1,%d} are 0, 1 repeated %d times, and %d, so the second-smallest is 1.", k, k-1, k+1)
+		reason = fmt.Sprintf("The Laplacian eigenvalues of $K_{1,%d}$ are 0, 1 repeated %d times, and %d, so the second-smallest is 1.", k, k-1, k+1)
 	}
 	bipartiteClaim := func() {
 		a := graphRange(2, 7)
@@ -600,7 +600,7 @@ func (g *spectralGapGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		kind, ans = "bipartite", m
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
 		question = fmt.Sprintf("What is the algebraic connectivity of the complete bipartite graph $K_{%d,%d}$? (enter a number)", a, b)
-		reason = fmt.Sprintf("The Laplacian eigenvalues of K_{a,b} are 0, a, b and a + b, so the second-smallest is min(a, b) = %d here.", m)
+		reason = fmt.Sprintf("The Laplacian eigenvalues of $K_{a,b}$ are 0, a, b and a + b, so the second-smallest is min(a, b) = %d here.", m)
 	}
 
 	switch o {
@@ -635,7 +635,7 @@ func (g *mantelGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	return generator.Problem{
 		Question: fmt.Sprintf("By Mantel's theorem, what is the maximum number of edges in a triangle-free graph on %d vertices? (enter a number)", n),
 		Answer:   answer,
-		Explanation: fmt.Sprintf("The bound is floor(n^2/4), attained by the balanced complete bipartite graph: floor(%d^2/4) = %d, with parts of sizes %d and %d, so %d times %d edges.",
+		Explanation: fmt.Sprintf("The bound is $\\lfloor n^2/4 \\rfloor$, attained by the balanced complete bipartite graph: $\\lfloor %d^2/4 \\rfloor = %d$, with parts of sizes %d and %d, so %d times %d edges.",
 			n, max, left, right, left, right),
 		Facts: map[string]string{"n": strconv.Itoa(n), "answer": answer},
 	}
@@ -690,8 +690,8 @@ func (g *turanGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		}
 		parts = append(parts, strconv.Itoa(size))
 	}
-	question := fmt.Sprintf("By Turán's theorem, what is the maximum number of edges in a graph on %d vertices that contains no K_%d? (enter a number)", n, r+1)
-	reason := fmt.Sprintf("The Turán graph T_%d(%d) splits the %d vertices into %d parts of sizes %s and joins every pair of vertices in different parts, giving %d edges, and no K_%d-free graph on %d vertices has more.", r, n, n, r, strings.Join(parts, ", "), edges, r+1, n)
+	question := fmt.Sprintf("By Turán's theorem, what is the maximum number of edges in a graph on %d vertices that contains no $K_{%d}$? (enter a number)", n, r+1)
+	reason := fmt.Sprintf("The Turán graph $T_{%d}$(%d) splits the %d vertices into %d parts of sizes %s and joins every pair of vertices in different parts, giving %d edges, and no $K_{%d}$-free graph on %d vertices has more.", r, n, n, r, strings.Join(parts, ", "), edges, r+1, n)
 	return graphNumeric(o, question, edges, reason, map[string]string{"n": strconv.Itoa(n), "r": strconv.Itoa(r)})
 }
 
@@ -727,8 +727,8 @@ func (g *ramseyGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		k := graphRange(3, 14)
 		facts["kind"] = "two"
 		facts["a"], facts["b"] = "2", strconv.Itoa(k)
-		question := fmt.Sprintf("What is the Ramsey number R(2,%d), the least n such that every red-blue coloring of the edges of K_n contains a red K_2 or a blue K_%d? (enter a number)", k, k)
-		reason := fmt.Sprintf("R(2,k) = k: a colouring of K_%d with no red edge is entirely blue, and then it contains a blue K_%d, while K_%d can still be coloured all blue without a blue K_%d, so %d is the least such n.", k, k, k-1, k, k)
+		question := fmt.Sprintf("What is the Ramsey number R(2,%d), the least n such that every red-blue coloring of the edges of $K_n$ contains a red $K_2$ or a blue $K_{%d}$? (enter a number)", k, k)
+		reason := fmt.Sprintf("R(2,k) = k: a colouring of $K_{%d}$ with no red edge is entirely blue, and then it contains a blue $K_{%d}$, while $K_{%d}$ can still be coloured all blue without a blue $K_{%d}$, so %d is the least such n.", k, k, k-1, k, k)
 		return graphNumeric(o, question, k, reason, facts)
 	case 2:
 		// R(a,b) = R(b,a): swapping the two colours turns a red K_a into a blue
@@ -742,8 +742,8 @@ func (g *ramseyGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		answer := graphRamseyValues[pair]
 		facts["kind"] = "exact"
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question := fmt.Sprintf("What is the Ramsey number R(%d,%d), the least n such that every red-blue coloring of the edges of K_n contains a red K_%d or a blue K_%d? (enter a number)", a, b, a, b)
-		reason := fmt.Sprintf("R(%d,%d) = %d: some red-blue colouring of K_%d avoids both a red K_%d and a blue K_%d, and every colouring of K_%d contains one of them, so %d is the least such n. The value is symmetric, R(a,b) = R(b,a), because swapping the two colours exchanges the two cliques.", a, b, answer, answer-1, a, b, answer, answer)
+		question := fmt.Sprintf("What is the Ramsey number R(%d,%d), the least n such that every red-blue coloring of the edges of $K_n$ contains a red $K_{%d}$ or a blue $K_{%d}$? (enter a number)", a, b, a, b)
+		reason := fmt.Sprintf("R(%d,%d) = %d: some red-blue colouring of $K_{%d}$ avoids both a red $K_{%d}$ and a blue $K_{%d}$, and every colouring of $K_{%d}$ contains one of them, so %d is the least such n. The value is symmetric, R(a,b) = R(b,a), because swapping the two colours exchanges the two cliques.", a, b, answer, answer-1, a, b, answer, answer)
 		return graphNumeric(o, question, answer, reason, facts)
 	default:
 		a := graphRange(3, 6)
@@ -751,7 +751,7 @@ func (g *ramseyGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		bound := graphChoose(a+b-2, a-1)
 		facts["kind"] = "bound"
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question := fmt.Sprintf("By the Erdős-Szekeres bound R(a,b) <= C(a+b-2, a-1), what upper bound does it give for R(%d,%d)? (enter a number)", a, b)
+		question := fmt.Sprintf("By the Erdős-Szekeres bound $R(a,b) \\le \\binom{a+b-2}{a-1}$, what upper bound does it give for $R(%d,%d)$? (enter a number)", a, b)
 		reason := fmt.Sprintf("Substitute a = %d and b = %d: C(%d + %d - 2, %d - 1) = C(%d, %d) = %d, so R(%d,%d) is at most %d.", a, b, a, b, a, a+b-2, a-1, bound, a, b, bound)
 		return graphNumeric(o, question, bound, reason, facts)
 	}
@@ -783,16 +783,16 @@ func (g *mooreBoundGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	switch o {
 	case 1:
 		d = graphRange(1, 14)
-		question = fmt.Sprintf("What is the Moore bound d^2 + 1 on the number of vertices of a graph with maximum degree %d and diameter 2? (enter a number)", d)
-		reason = fmt.Sprintf("Count the vertex itself, its %d neighbours and the at most %d * %d vertices at distance two: 1 + %d + %d = %d.", d, d, d-1, d, d*(d-1), d*d+1)
+		question = fmt.Sprintf("What is the Moore bound $d^2 + 1$ on the number of vertices of a graph with maximum degree %d and diameter 2? (enter a number)", d)
+		reason = fmt.Sprintf("Count the vertex itself, its %d neighbours and the at most $%d \\cdot %d$ vertices at distance two: $1 + %d + %d = %d$.", d, d, d-1, d, d*(d-1), d*d+1)
 	case 2:
 		d = graphRange(2, 14)
 		question = fmt.Sprintf("A graph has maximum degree %d and diameter 2. How many vertices can it have at most, by the Moore bound? (enter a number)", d)
-		reason = fmt.Sprintf("At distance 0 there is 1 vertex, at distance 1 at most %d, and at distance 2 at most %d * %d, so the bound is 1 + %d + %d = %d.", d, d, d-1, d, d*(d-1), d*d+1)
+		reason = fmt.Sprintf("At distance 0 there is 1 vertex, at distance 1 at most %d, and at distance 2 at most $%d \\cdot %d$, so the bound is $1 + %d + %d = %d$.", d, d, d-1, d, d*(d-1), d*d+1)
 	default:
 		d = graphRange(2, 14)
 		question = fmt.Sprintf("What is the Moore bound for a graph of maximum degree %d and diameter 2? A Moore graph is a graph that meets the bound exactly. (enter a number)", d)
-		reason = fmt.Sprintf("The bound counts the vertex itself, its %d neighbours and at most %d * %d vertices at distance two: 1 + %d + %d = %d. A Moore graph meets this bound with equality.", d, d, d-1, d, d*(d-1), d*d+1)
+		reason = fmt.Sprintf("The bound counts the vertex itself, its %d neighbours and at most $%d \\cdot %d$ vertices at distance two: $1 + %d + %d = %d$. A Moore graph meets this bound with equality.", d, d, d-1, d, d*(d-1), d*d+1)
 	}
 	return graphNumeric(o, question, d*d+1, reason, map[string]string{"d": strconv.Itoa(d)})
 }
@@ -880,14 +880,14 @@ func (g *tournamentGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	case 1:
 		n = graphRange(3, 15)
 		kind, answer = "games", n*(n-1)/2
-		question = fmt.Sprintf("A tournament on %d vertices orients every edge of K_%d. How many games does it decide? (enter a number)", n, n)
-		reason = fmt.Sprintf("Every one of the %d games is an edge of K_%d, and K_%d has %d * %d / 2 = %d edges.", answer, n, n, n, n-1, answer)
+		question = fmt.Sprintf("A tournament on %d vertices orients every edge of $K_{%d}$. How many games does it decide? (enter a number)", n, n)
+		reason = fmt.Sprintf("Every one of the %d games is an edge of $K_{%d}$, and $K_{%d}$ has $%d \\cdot %d / 2 = %d$ edges.", answer, n, n, n, n-1, answer)
 	case 2:
 		if rand.Intn(2) == 0 {
 			n = graphRange(1, 8)
 			kind, answer = "count", graphIntPow(2, n*(n-1)/2)
-			question = fmt.Sprintf("A tournament orients every edge of K_n. How many distinct tournaments are there on %d labeled vertices? (enter a number)", n)
-			reason = fmt.Sprintf("K_%d has %d * %d / 2 = %d games and each is oriented one of two ways, so there are 2^%d = %d tournaments.", n, n, n-1, n*(n-1)/2, n*(n-1)/2, answer)
+			question = fmt.Sprintf("A tournament orients every edge of $K_n$. How many distinct tournaments are there on %d labeled vertices? (enter a number)", n)
+			reason = fmt.Sprintf("$K_{%d}$ has $%d \\cdot %d / 2 = %d$ games and each is oriented one of two ways, so there are $2^{%d} = %d$ tournaments.", n, n, n-1, n*(n-1)/2, n*(n-1)/2, answer)
 		} else {
 			n = graphRange(3, 6)
 			kind, answer = "transitive", graphFactorial(n)
@@ -899,7 +899,7 @@ func (g *tournamentGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		if rand.Intn(2) == 0 {
 			kind, answer = "scores", n*(n-1)/2
 			question = fmt.Sprintf("A tournament on %d vertices has one out-degree per vertex, called its score. What is the sum of all %d scores? (enter a number)", n, n)
-			reason = fmt.Sprintf("Each of the %d games adds exactly one to exactly one score, so the scores sum to the number of games, %d * %d / 2 = %d.", n*(n-1)/2, n, n-1, answer)
+			reason = fmt.Sprintf("Each of the %d games adds exactly one to exactly one score, so the scores sum to the number of games, $%d \\cdot %d / 2 = %d$.", n*(n-1)/2, n, n-1, answer)
 		} else {
 			kind, answer = "path", n-1
 			question = fmt.Sprintf("Every tournament has a Hamiltonian path, a directed path that visits every vertex once. How many edges does such a path have in a tournament on %d vertices? (enter a number)", n)

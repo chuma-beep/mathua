@@ -62,8 +62,8 @@ var wave15FamiliesA = map[string][3]func() w15Trio{
 	"ode.pde.well_posed": {
 		func() w15Trio {
 			k, m := w15Limit(2, 7), w15Limit(1, 5)
-			return w15Mk(fmt.Sprintf("A data error of size 10^-%d is amplified by a factor 10^%d. Enter the exponent of the resulting error.", k, m), m-k,
-				fmt.Sprintf("Multiplying by 10^%d adds %d to the exponent, so the error exponent is %d - %d = %d.", m, m, m, k, m-k))
+			return w15Mk(fmt.Sprintf("A data error of size $10^{-%d}$ is amplified by a factor $10^{%d}$. Enter the exponent of the resulting error.", k, m), m-k,
+				fmt.Sprintf("Multiplying by $10^{%d}$ adds %d to the exponent, so the error exponent is %d - %d = %d.", m, m, m, k, m-k))
 		},
 		func() w15Trio {
 			n, m := w15Limit(2, 6), w15Limit(0, 2)
@@ -362,7 +362,7 @@ var wave15FamiliesB = map[string][3]func() w15Trio{
 		},
 		func() w15Trio {
 			start, gain := w15Limit(1, 9), w15Limit(1, 9)
-			return w15Mk(fmt.Sprintf("A separation of 10^-%d grows to 10^%d. Enter the exponent gain.", start, gain), start+gain,
+			return w15Mk(fmt.Sprintf("A separation of $10^{-%d}$ grows to $10^{%d}$. Enter the exponent gain.", start, gain), start+gain,
 				fmt.Sprintf("The exponent moves from -%d to %d, a gain of %d.", start, gain, start+gain))
 		},
 		func() w15Trio {

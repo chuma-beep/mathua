@@ -736,8 +736,8 @@ func w20GeoDehn(kp int) generator.Problem {
 	default:
 		c := w20R(1, 30)
 		w20I(f, "c", c)
-		return w20T(kp, fmt.Sprintf("A hyperbolic group has Dehn function bounded by %d n. What is its polynomial degree?", c),
-			"1", fmt.Sprintf("A linear bound \\(%d n\\) has degree 1.", c), f)
+		return w20T(kp, fmt.Sprintf("A hyperbolic group has Dehn function bounded by \\(%dn\\). What is its polynomial degree?", c),
+			"1", fmt.Sprintf("A linear bound \\(%dn\\) has degree 1.", c), f)
 	}
 }
 

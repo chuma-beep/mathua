@@ -48,8 +48,8 @@ var wave13FamiliesB = map[string][3]func() trio{
 	"optim.robust_lp": {
 		func() trio {
 			uncertain := limit(1, 20)
-			return mk(fmt.Sprintf("A box uncertainty set in %d coefficients has 2^k vertices. Enter its vertex count.", uncertain), 1<<uncertain,
-				fmt.Sprintf("2^%d = %d vertices.", uncertain, 1<<uncertain))
+			return mk(fmt.Sprintf("A box uncertainty set in %d coefficients has $2^k$ vertices. Enter its vertex count.", uncertain), 1<<uncertain,
+				fmt.Sprintf("$2^{%d} = %d$ vertices.", uncertain, 1<<uncertain))
 		},
 		func() trio {
 			base, radius, coefficient := limit(2, 30), limit(1, 9), limit(2, 20)
@@ -150,7 +150,7 @@ var wave13FamiliesB = map[string][3]func() trio{
 	"optim.conic_duality": {
 		func() trio {
 			dim := limit(2, 40)
-			return mk(fmt.Sprintf("A cone in R^%d and its dual both have dimension n. Enter their combined dimension.", dim), 2*dim,
+			return mk(fmt.Sprintf("A cone in $\\mathbb{R}^{%d}$ and its dual both have dimension $n$. Enter their combined dimension.", dim), 2*dim,
 				fmt.Sprintf("2·%d = %d.", dim, 2*dim))
 		},
 		func() trio {

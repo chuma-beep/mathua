@@ -147,8 +147,8 @@ func w19PolyVietaSum(o int) generator.Problem {
 		c := w19N(-12, 12)
 		w19I(f, "b", b)
 		w19I(f, "c", c)
-		return w19P(o, fmt.Sprintf("For z^2 + (%d)z + (%d) = 0, what is the sum of the roots? (enter an integer)", b, c),
-			strconv.Itoa(-b), "The root sum is minus the coefficient of z.", f)
+		return w19P(o, fmt.Sprintf("For $z^2 + (%d)z + (%d) = 0$, what is the sum of the roots? (enter an integer)", b, c),
+			strconv.Itoa(-b), "The root sum is minus the coefficient of $z$.", f)
 	case 2:
 		a := w19N(2, 9)
 		b := a * w19N(-6, 6)
@@ -156,13 +156,13 @@ func w19PolyVietaSum(o int) generator.Problem {
 		w19I(f, "a", a)
 		w19I(f, "b", b)
 		w19I(f, "c", c)
-		return w19P(o, fmt.Sprintf("For %dz^2 + (%d)z + (%d) = 0, what is the sum of the roots? (enter an integer)", a, b, c),
-			strconv.Itoa(-b/a), "The root sum is -b/a.", f)
+		return w19P(o, fmt.Sprintf("For $%dz^2 + (%d)z + (%d) = 0$, what is the sum of the roots? (enter an integer)", a, b, c),
+			strconv.Itoa(-b/a), "The root sum is $-b/a$.", f)
 	default:
 		n := w19N(2, 20)
 		w19I(f, "n", n)
 		return w19P(o, fmt.Sprintf("What is the sum of all %d-th roots of unity? (enter an integer)", n),
-			"0", "The roots are the roots of z^n-1, whose z^{n-1} coefficient is zero.", f)
+			"0", "The roots are the roots of $z^n-1$, whose $z^{n-1}$ coefficient is zero.", f)
 	}
 }
 
@@ -174,7 +174,7 @@ func w19PolyVietaProduct(o int) generator.Problem {
 		c := w19N(-12, 12)
 		w19I(f, "b", b)
 		w19I(f, "c", c)
-		return w19P(o, fmt.Sprintf("For z^2 + (%d)z + (%d) = 0, what is the product of the roots? (enter an integer)", b, c),
+		return w19P(o, fmt.Sprintf("For $z^2 + (%d)z + (%d) = 0$, what is the product of the roots? (enter an integer)", b, c),
 			strconv.Itoa(c), "For a monic quadratic the root product is the constant term.", f)
 	case 2:
 		b := w19N(-9, 9)
@@ -183,7 +183,7 @@ func w19PolyVietaProduct(o int) generator.Problem {
 		w19I(f, "b", b)
 		w19I(f, "c", c)
 		w19I(f, "d", d)
-		return w19P(o, fmt.Sprintf("For z^3 + (%d)z^2 + (%d)z + (%d) = 0, what is the product of the roots? (enter an integer)", b, c, d),
+		return w19P(o, fmt.Sprintf("For $z^3 + (%d)z^2 + (%d)z + (%d) = 0$, what is the product of the roots? (enter an integer)", b, c, d),
 			strconv.Itoa(-d), "For a monic cubic the product is minus the constant term.", f)
 	default:
 		n := w19N(2, 20)
@@ -193,7 +193,7 @@ func w19PolyVietaProduct(o int) generator.Problem {
 			prod = -1
 		}
 		return w19P(o, fmt.Sprintf("What is the product of all %d-th roots of unity? (enter an integer)", n),
-			strconv.Itoa(prod), "The product is (-1)^{n+1} from the constant term of z^n-1.", f)
+			strconv.Itoa(prod), "The product is $(-1)^{n+1}$ from the constant term of $z^n-1$.", f)
 	}
 }
 
@@ -203,8 +203,8 @@ func w19PolyUnitySum(o int) generator.Problem {
 	case 1:
 		n := w19N(2, 24)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("How many n-th roots of unity are there for n = %d? (enter an integer)", n),
-			strconv.Itoa(n), "There is one root for each residue modulo n.", f)
+		return w19P(o, fmt.Sprintf("How many $n$-th roots of unity are there for $n = %d$? (enter an integer)", n),
+			strconv.Itoa(n), "There is one root for each residue modulo $n$.", f)
 	case 2:
 		n := w19N(2, 24)
 		w19I(f, "n", n)
@@ -220,7 +220,7 @@ func w19PolyUnitySum(o int) generator.Problem {
 			ans = n
 		}
 		return w19P(o, fmt.Sprintf("What is the sum of the %d-th powers of all %d-th roots of unity? (enter an integer)", j, n),
-			strconv.Itoa(ans), "The sum is n when n divides the exponent and zero otherwise.", f)
+			strconv.Itoa(ans), "The sum is $n$ when $n$ divides the exponent and zero otherwise.", f)
 	}
 }
 
@@ -241,17 +241,17 @@ func w19PolyCyclotomic(o int) generator.Problem {
 		n := w19N(2, 60)
 		w19I(f, "n", n)
 		return w19P(o, fmt.Sprintf("What is the degree of the %d-th cyclotomic polynomial? (enter an integer)", n),
-			strconv.Itoa(w19Totient(n)), "The degree is Euler's totient of n.", f)
+			strconv.Itoa(w19Totient(n)), "The degree is Euler's totient of $n$.", f)
 	case 2:
 		p := w19Prime(0, 3, 97, false)
 		w19I(f, "p", p)
 		return w19P(o, fmt.Sprintf("What is the degree of the %d-th cyclotomic polynomial for the prime %d? (enter an integer)", p, p),
-			strconv.Itoa(p-1), "For a prime p the degree is p-1.", f)
+			strconv.Itoa(p-1), "For a prime $p$ the degree is $p-1$.", f)
 	default:
 		n := w19N(2, 60)
 		w19I(f, "n", n)
 		return w19P(o, fmt.Sprintf("What is the sum of the degrees of the first %d cyclotomic polynomials? (enter an integer)", n),
-			strconv.Itoa(n), "The degrees sum to n because every root of unity has one order.", f)
+			strconv.Itoa(n), "The degrees sum to $n$ because every root of unity has one order.", f)
 	}
 }
 
@@ -261,15 +261,15 @@ func w19PolyChebyshev(o int) generator.Problem {
 	w19I(f, "n", n)
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("What is T_%d(1) for the Chebyshev polynomial of the first kind? (enter an integer)", n),
-			"1", "T_n(cos theta)=cos(n theta), and cos(0)=1.", f)
+		return w19P(o, fmt.Sprintf("What is $T_{%d}(1)$ for the Chebyshev polynomial of the first kind? (enter an integer)", n),
+			"1", "$T_n(\\cos\\theta)=\\cos(n\\theta)$, and $\\cos(0)=1$.", f)
 	case 2:
 		ans := 1
 		if n%2 == 1 {
 			ans = -1
 		}
-		return w19P(o, fmt.Sprintf("What is T_%d(-1)? (enter an integer)", n),
-			strconv.Itoa(ans), "The value is (-1)^n.", f)
+		return w19P(o, fmt.Sprintf("What is $T_{%d}(-1)$? (enter an integer)", n),
+			strconv.Itoa(ans), "The value is $(-1)^n$.", f)
 	default:
 		ans := 0
 		if n%2 == 0 {
@@ -278,8 +278,8 @@ func w19PolyChebyshev(o int) generator.Problem {
 				ans = -1
 			}
 		}
-		return w19P(o, fmt.Sprintf("What is T_%d(0)? (enter an integer)", n),
-			strconv.Itoa(ans), "Odd degree gives zero, and even degree gives (-1)^{n/2}.", f)
+		return w19P(o, fmt.Sprintf("What is $T_{%d}(0)$? (enter an integer)", n),
+			strconv.Itoa(ans), "Odd degree gives zero, and even degree gives $(-1)^{n/2}$.", f)
 	}
 }
 
@@ -293,13 +293,13 @@ func w19PolyDiscriminant(o int) generator.Problem {
 		w19I(f, "a", a)
 		w19I(f, "b", b)
 		w19I(f, "c", c)
-		return w19P(o, fmt.Sprintf("For %dz^2 + (%d)z + (%d) = 0, what is the discriminant? (enter an integer)", a, b, c),
-			strconv.Itoa(b*b-4*a*c), "The discriminant is b^2-4ac.", f)
+		return w19P(o, fmt.Sprintf("For $%dz^2 + (%d)z + (%d) = 0$, what is the discriminant? (enter an integer)", a, b, c),
+			strconv.Itoa(b*b-4*a*c), "The discriminant is $b^2-4ac$.", f)
 	case 2:
 		k := w19N(1, 30)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("Does z^2 - (%d)z + (%d) have a double root? (enter 1 for yes, 0 for no)", 2*k, k*k),
-			"1", "The discriminant is (2k)^2-4k^2=0, so the root is double.", f)
+		return w19P(o, fmt.Sprintf("Does $z^2 - (%d)z + (%d)$ have a double root? (enter 1 for yes, 0 for no)", 2*k, k*k),
+			"1", "The discriminant is $(2k)^2-4k^2=0$, so the root is double.", f)
 	default:
 		a := 1
 		b := w19N(-10, 10)
@@ -314,7 +314,7 @@ func w19PolyDiscriminant(o int) generator.Problem {
 		} else if disc == 0 {
 			roots = 1
 		}
-		return w19P(o, fmt.Sprintf("How many distinct real roots does z^2 + (%d)z + (%d) have? (enter an integer)", b, c),
+		return w19P(o, fmt.Sprintf("How many distinct real roots does $z^2 + (%d)z + (%d)$ have? (enter an integer)", b, c),
 			strconv.Itoa(roots), "The sign of the discriminant gives two, one or no real roots.", f)
 	}
 }
@@ -351,7 +351,7 @@ func w19PolyMultiplicity(o int) generator.Problem {
 	case 1:
 		k := w19N(1, 30)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("What is the multiplicity of the root 1 of (z-1)^%d? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is the multiplicity of the root 1 of $(z-1)^{%d}$? (enter an integer)", k),
 			strconv.Itoa(k), "The exponent is the multiplicity.", f)
 	case 2:
 		d := w19N(3, 12)
@@ -359,7 +359,7 @@ func w19PolyMultiplicity(o int) generator.Problem {
 		w19I(f, "d", d)
 		w19I(f, "k", k)
 		return w19P(o, fmt.Sprintf("A degree %d polynomial has one root of multiplicity %d and all other roots simple. How many distinct roots does it have? (enter an integer)", d, k),
-			strconv.Itoa(d-k+1), "One repeated root accounts for k of the degree.", f)
+			strconv.Itoa(d-k+1), "One repeated root accounts for $k$ of the degree.", f)
 	default:
 		d := w19N(3, 15)
 		w19I(f, "d", d)
@@ -376,13 +376,13 @@ func w19PolyResultant(o int) generator.Problem {
 		w19I(f, "a", a)
 		w19I(f, "b", b)
 		w19I(f, "c", c)
-		return w19P(o, fmt.Sprintf("What is the resultant of (z-%d)(z-%d) and (z-%d)? (enter an integer)", a, b, c),
+		return w19P(o, fmt.Sprintf("What is the resultant of $(z-%d)(z-%d)$ and $(z-%d)$? (enter an integer)", a, b, c),
 			strconv.Itoa((a-c)*(b-c)), "The resultant is the product of all root differences.", f)
 	case 2:
 		a, b := w19N(-9, 9), w19N(-9, 9)
 		w19I(f, "a", a)
 		w19I(f, "b", b)
-		return w19P(o, fmt.Sprintf("What is the resultant of (z-%d) and (z-%d)? (enter an integer)", a, b),
+		return w19P(o, fmt.Sprintf("What is the resultant of $(z-%d)$ and $(z-%d)$? (enter an integer)", a, b),
 			strconv.Itoa(a-b), "For two linear factors the resultant is the single root difference.", f)
 	default:
 		a, b, c := w19N(-5, 5), w19N(-5, 5), w19N(-5, 5)
@@ -396,7 +396,7 @@ func w19PolyResultant(o int) generator.Problem {
 		if c == a || c == b {
 			shared = 1
 		}
-		return w19P(o, fmt.Sprintf("Do (z-%d)(z-%d) and (z-%d) share a root? (enter 1 for yes, 0 for no)", a, b, c),
+		return w19P(o, fmt.Sprintf("Do $(z-%d)(z-%d)$ and $(z-%d)$ share a root? (enter 1 for yes, 0 for no)", a, b, c),
 			strconv.Itoa(shared), "A shared root makes the resultant zero.", f)
 	}
 }
@@ -409,14 +409,14 @@ func w19MethSimplePole(o int) generator.Problem {
 		b := w19N(1, 9)
 		w19I(f, "a", a)
 		w19I(f, "b", b)
-		return w19P(o, fmt.Sprintf("What is the residue at z=%d of (z+%d)/(z-%d)? (enter an integer)", b, a, b),
+		return w19P(o, fmt.Sprintf("What is the residue at $z=%d$ of $(z+%d)/(z-%d)$? (enter an integer)", b, a, b),
 			strconv.Itoa(a+b), "For a simple pole the residue is the numerator evaluated at the pole.", f)
 	case 2:
 		c := w19N(-9, 9)
 		d := w19N(1, 9)
 		w19I(f, "c", c)
 		w19I(f, "d", d)
-		return w19P(o, fmt.Sprintf("What is the residue at z=%d of (z^2+%d)/(z-%d)? (enter an integer)", d, c, d),
+		return w19P(o, fmt.Sprintf("What is the residue at $z=%d$ of $(z^2+%d)/(z-%d)$? (enter an integer)", d, c, d),
 			strconv.Itoa(d*d+c), "Evaluate the numerator at the pole.", f)
 	default:
 		a, b := w19N(-9, 9), w19N(-9, 9)
@@ -425,7 +425,7 @@ func w19MethSimplePole(o int) generator.Problem {
 		}
 		w19I(f, "a", a)
 		w19I(f, "b", b)
-		return w19P(o, fmt.Sprintf("How many simple poles does 1/((z-%d)(z-%d)) have? (enter an integer)", a, b),
+		return w19P(o, fmt.Sprintf("How many simple poles does $1/((z-%d)(z-%d))$ have? (enter an integer)", a, b),
 			"2", "The two distinct linear factors give two simple poles.", f)
 	}
 }
@@ -436,18 +436,18 @@ func w19MethHigherPole(o int) generator.Problem {
 	case 1:
 		m := w19N(1, 30)
 		w19I(f, "m", m)
-		return w19P(o, fmt.Sprintf("What is the order of the pole at z=0 of z^(-%d)? (enter an integer)", m),
+		return w19P(o, fmt.Sprintf("What is the order of the pole at $z=0$ of $z^{-%d}$? (enter an integer)", m),
 			strconv.Itoa(m), "The order is the exponent of the denominator.", f)
 	case 2:
 		a := w19N(-9, 9)
 		w19I(f, "a", a)
-		return w19P(o, fmt.Sprintf("What is the residue at z=%d of 1/(z-%d)? (enter an integer)", a, a),
+		return w19P(o, fmt.Sprintf("What is the residue at $z=%d$ of $1/(z-%d)$? (enter an integer)", a, a),
 			"1", "A simple pole with unit numerator has residue one.", f)
 	default:
 		m := w19N(2, 30)
 		w19I(f, "m", m)
 		return w19P(o, fmt.Sprintf("For a pole of order %d, which Laurent exponent carries the residue? (enter the exponent)", m),
-			strconv.Itoa(-1), "The residue is always the coefficient of (z-c)^{-1}.", f)
+			strconv.Itoa(-1), "The residue is always the coefficient of $(z-c)^{-1}$.", f)
 	}
 }
 
@@ -468,13 +468,13 @@ func w19MethPartialFractions(o int) generator.Problem {
 	n0 := -(coefA*b + coefB*a)
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("In the partial fractions of (%dz + (%d))/((z-%d)(z-%d)), what is the coefficient of 1/(z-%d)? (enter an integer)", n1, n0, a, b, a),
+		return w19P(o, fmt.Sprintf("In the partial fractions of $(%dz + (%d))/((z-%d)(z-%d))$, what is the coefficient of $1/(z-%d)$? (enter an integer)", n1, n0, a, b, a),
 			strconv.Itoa(coefA), "The coefficient is the residue at that pole.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("In the partial fractions of (%dz + (%d))/((z-%d)(z-%d)), what is the coefficient of 1/(z-%d)? (enter an integer)", n1, n0, a, b, b),
+		return w19P(o, fmt.Sprintf("In the partial fractions of $(%dz + (%d))/((z-%d)(z-%d))$, what is the coefficient of $1/(z-%d)$? (enter an integer)", n1, n0, a, b, b),
 			strconv.Itoa(coefB), "The coefficient is the residue at the second pole.", f)
 	default:
-		return w19P(o, fmt.Sprintf("In the partial fractions of (%dz + (%d))/((z-%d)(z-%d)), what is the sum of the two coefficients? (enter an integer)", n1, n0, a, b),
+		return w19P(o, fmt.Sprintf("In the partial fractions of $(%dz + (%d))/((z-%d)(z-%d))$, what is the sum of the two coefficients? (enter an integer)", n1, n0, a, b),
 			strconv.Itoa(coefA+coefB), "The sum is the leading coefficient of the numerator.", f)
 	}
 }
@@ -521,17 +521,17 @@ func w19MethPoleCount(o int) generator.Problem {
 	case 1:
 		n := w19N(2, 60)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("How many poles does 1/(z^%d-1) have inside a circle of radius 3? (enter an integer)", n),
-			strconv.Itoa(n), "All n roots of z^n=1 lie on the unit circle.", f)
+		return w19P(o, fmt.Sprintf("How many poles does $1/(z^{%d}-1)$ have inside a circle of radius 3? (enter an integer)", n),
+			strconv.Itoa(n), "All $n$ roots of $z^n=1$ lie on the unit circle.", f)
 	case 2:
 		r := w19N(2, 40)
 		w19I(f, "r", r)
-		return w19P(o, fmt.Sprintf("How many poles does 1/(z^2+1) have inside |z|<%d? (enter an integer)", r),
-			"2", "The two roots are i and -i, both inside every radius greater than one.", f)
+		return w19P(o, fmt.Sprintf("How many poles does $1/(z^2+1)$ have inside $|z|<%d$? (enter an integer)", r),
+			"2", "The two roots are $i$ and $-i$, both inside every radius greater than one.", f)
 	default:
 		r := w19N(2, 40)
 		w19I(f, "r", r)
-		return w19P(o, fmt.Sprintf("How many poles does 1/(z^2+1) have outside |z|>%d? (enter an integer)", r),
+		return w19P(o, fmt.Sprintf("How many poles does $1/(z^2+1)$ have outside $|z|>%d$? (enter an integer)", r),
 			"0", "Both poles lie on the unit circle, inside every radius greater than one.", f)
 	}
 }
@@ -549,12 +549,12 @@ func w19MethZeroCount(o int) generator.Problem {
 		r := w19N(2, 8)
 		w19I(f, "n", n)
 		w19I(f, "r", r)
-		return w19P(o, fmt.Sprintf("How many zeros does z^%d-1 have inside |z|<%d? (enter an integer)", n, r),
-			strconv.Itoa(n), "All n roots lie on the unit circle.", f)
+		return w19P(o, fmt.Sprintf("How many zeros does $z^{%d}-1$ have inside $|z|<%d$? (enter an integer)", n, r),
+			strconv.Itoa(n), "All $n$ roots lie on the unit circle.", f)
 	default:
 		k := w19N(1, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("How many zeros does e^(%dz) have in the complex plane? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("How many zeros does $e^{%dz}$ have in the complex plane? (enter an integer)", k),
 			"0", "The exponential never vanishes.", f)
 	}
 }
@@ -565,7 +565,7 @@ func w19MethOrder(o int) generator.Problem {
 	case 1:
 		k := w19N(1, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("What is the order of the zero at z=0 of z^%d? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is the order of the zero at $z=0$ of $z^{%d}$? (enter an integer)", k),
 			strconv.Itoa(k), "The exponent is the order.", f)
 	case 2:
 		k1, k2 := w19N(1, 20), w19N(1, 20)
@@ -595,12 +595,12 @@ func w19MethJordan(o int) generator.Problem {
 	case 2:
 		k := w19N(1, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("For a Jordan contour with denominator z^2+%d and numerator 1, what is the degree gap? (enter an integer)", k),
-			"2", "The gap is 2-0.", f)
+		return w19P(o, fmt.Sprintf("For a Jordan contour with denominator $z^2+%d$ and numerator 1, what is the degree gap? (enter an integer)", k),
+			"2", "The gap is $2-0$.", f)
 	default:
 		k := w19N(1, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("How many poles of 1/(z^2+%d) lie in the upper half-plane? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("How many poles of $1/(z^2+%d)$ lie in the upper half-plane? (enter an integer)", k),
 			"1", "Only the positive imaginary root lies above the real axis.", f)
 	}
 }
@@ -611,13 +611,13 @@ func w19MethBranchCut(o int) generator.Problem {
 	w19I(f, "k", k)
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("How many branch points does log(z^%d) have on the Riemann sphere? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("How many branch points does $\\log(z^{%d})$ have on the Riemann sphere? (enter an integer)", k),
 			"2", "The logarithm branches at zero and at infinity.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("How many branch points does sqrt(z^%d) have on the Riemann sphere? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("How many branch points does $\\sqrt{z^{%d}}$ have on the Riemann sphere? (enter an integer)", k),
 			"2", "Zero and infinity are the branch points.", f)
 	default:
-		return w19P(o, fmt.Sprintf("How many branch cuts does the principal logarithm of z^%d need? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("How many branch cuts does the principal logarithm of $z^{%d}$ need? (enter an integer)", k),
 			"1", "One cut joins the two branch points.", f)
 	}
 }
@@ -643,8 +643,8 @@ func w19SpecGammaHalf(o int) generator.Problem {
 	case 1:
 		n := w19N(1, 20)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("What is Gamma(%d) for the integer %d? (enter an integer)", n+1, n+1),
-			strconv.FormatInt(w19Fact(n), 10), "Gamma(n+1)=n!.", f)
+		return w19P(o, fmt.Sprintf("What is $\\Gamma(%d)$ for the integer %d? (enter an integer)", n+1, n+1),
+			strconv.FormatInt(w19Fact(n), 10), "$\\Gamma(n+1)=n!$.", f)
 	case 2:
 		n := w19N(1, 12)
 		w19I(f, "n", n)
@@ -653,13 +653,13 @@ func w19SpecGammaHalf(o int) generator.Problem {
 		den.Mul(den, new(big.Int).MulRange(1, int64(n)))
 		g := new(big.Int).GCD(nil, nil, num, den)
 		den.Div(den, g)
-		return w19P(o, fmt.Sprintf("The value Gamma(%d/2) equals sqrt(pi) times a rational number. What is that rational number's denominator in lowest terms? (enter an integer)", 2*n+1),
-			den.String(), "The rational factor is (2n)!/(4^n n!), reduced.", f)
+		return w19P(o, fmt.Sprintf("The value $\\Gamma(%d/2)$ equals $\\sqrt{\\pi}$ times a rational number. What is that rational number's denominator in lowest terms? (enter an integer)", 2*n+1),
+			den.String(), "The rational factor is $(2n)!/(4^n n!)$, reduced.", f)
 	default:
 		n := w19N(1, 20)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("What is Gamma(%d)? (enter an integer)", n),
-			strconv.FormatInt(w19Fact(n-1), 10), "Gamma(n)=(n-1)!.", f)
+		return w19P(o, fmt.Sprintf("What is $\\Gamma(%d)$? (enter an integer)", n),
+			strconv.FormatInt(w19Fact(n-1), 10), "$\\Gamma(n)=(n-1)!$.", f)
 	}
 }
 
@@ -674,13 +674,13 @@ func w19SpecBeta(o int) generator.Problem {
 	g := w19GCD64(num, den)
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("What is the numerator of B(%d,%d) before reduction, as a factorial product? (enter an integer)", m, n),
-			strconv.FormatInt(num, 10), "The numerator is (m-1)!(n-1)!.", f)
+		return w19P(o, fmt.Sprintf("What is the numerator of $B(%d,%d)$ before reduction, as a factorial product? (enter an integer)", m, n),
+			strconv.FormatInt(num, 10), "The numerator is $(m-1)!(n-1)!$.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("What is the denominator of B(%d,%d) before reduction, as a factorial? (enter an integer)", m, n),
-			strconv.FormatInt(den, 10), "The denominator is (m+n-1)!.", f)
+		return w19P(o, fmt.Sprintf("What is the denominator of $B(%d,%d)$ before reduction, as a factorial? (enter an integer)", m, n),
+			strconv.FormatInt(den, 10), "The denominator is $(m+n-1)!$.", f)
 	default:
-		return w19P(o, fmt.Sprintf("What is the denominator of B(%d,%d) in lowest terms? (enter an integer)", m, n),
+		return w19P(o, fmt.Sprintf("What is the denominator of $B(%d,%d)$ in lowest terms? (enter an integer)", m, n),
 			strconv.FormatInt(den/g, 10), "Reduce the factorial ratio by its gcd.", f)
 	}
 }
@@ -694,19 +694,19 @@ func w19SpecZetaEven(o int) generator.Problem {
 		w19I(f, "k", k)
 		w19I(f, "m", m)
 		den := []int64{6, 90, 945, 9450, 93555, 638512875, 18243225, 325641566250}[k-1]
-		return w19P(o, fmt.Sprintf("If zeta(%d) is pi^%d divided by an integer d, what is %d*d? (enter a number)", 2*k, 2*k, m),
+		return w19P(o, fmt.Sprintf("If $\\zeta(%d)$ is $\\pi^{%d}$ divided by an integer $d$, what is $%d \\cdot d$? (enter a number)", 2*k, 2*k, m),
 			strconv.FormatInt(int64(m)*den, 10), "Multiply the Bernoulli denominator by the stated factor.", f)
 	case 2:
 		k := w19N(1, 20)
 		m := w19N(1, 5)
 		w19I(f, "k", k)
 		w19I(f, "m", m)
-		return w19P(o, fmt.Sprintf("If zeta(0) is written with denominator %d, what is its numerator? (enter an integer)", 2*k*m),
-			strconv.Itoa(-k*m), "zeta(0) is -1/2, so the numerator is -k*m over the denominator 2km.", f)
+		return w19P(o, fmt.Sprintf("If $\\zeta(0)$ is written with denominator %d, what is its numerator? (enter an integer)", 2*k*m),
+			strconv.Itoa(-k*m), "$\\zeta(0)$ is $-1/2$, so the numerator is $-k \\cdot m$ over the denominator $2km$.", f)
 	default:
 		k := w19N(1, 15)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("What is zeta(-%d)? (enter an integer)", 2*k),
+		return w19P(o, fmt.Sprintf("What is $\\zeta(-%d)$? (enter an integer)", 2*k),
 			"0", "Negative even integers are trivial zeros.", f)
 	}
 }
@@ -717,19 +717,19 @@ func w19SpecTheta(o int) generator.Problem {
 	case 1:
 		k := w19N(1, 30)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("How many terms of the theta series have |n| <= %d? (enter an integer)", k),
-			strconv.Itoa(2*k+1), "The indices run from -k to k.", f)
+		return w19P(o, fmt.Sprintf("How many terms of the theta series have $|n| \\le %d$? (enter an integer)", k),
+			strconv.Itoa(2*k+1), "The indices run from $-k$ to $k$.", f)
 	case 2:
 		n := w19N(1, 12)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("In sum q^(n^2), which exponent comes from n = %d? (enter an integer)", n),
+		return w19P(o, fmt.Sprintf("In $\\sum q^{n^2}$, which exponent comes from $n = %d$? (enter an integer)", n),
 			strconv.Itoa(n*n), "Square the index.", f)
 	default:
 		n := w19N(1, 200)
 		w19I(f, "n", n)
 		one, three := w19DivisorCounts(n)
-		return w19P(o, fmt.Sprintf("What is the coefficient of q^%d in the theta series of the square lattice? (enter an integer)", n),
-			strconv.Itoa(4*(one-three)), "The coefficient is r2(n).", f)
+		return w19P(o, fmt.Sprintf("What is the coefficient of $q^{%d}$ in the theta series of the square lattice? (enter an integer)", n),
+			strconv.Itoa(4*(one-three)), "The coefficient is $r_2(n)$.", f)
 	}
 }
 
@@ -743,12 +743,12 @@ func w19SpecBessel(o int) generator.Problem {
 		if n == 0 {
 			ans = 1
 		}
-		return w19P(o, fmt.Sprintf("What is J_%d(0)? (enter an integer)", n),
-			strconv.Itoa(ans), "Only J_0 is nonzero at the origin.", f)
+		return w19P(o, fmt.Sprintf("What is $J_{%d}(0)$? (enter an integer)", n),
+			strconv.Itoa(ans), "Only $J_0$ is nonzero at the origin.", f)
 	case 2:
 		n := w19N(1, 15)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("What is J_(-%d)(0)? (enter an integer)", n),
+		return w19P(o, fmt.Sprintf("What is $J_{-%d}(0)$? (enter an integer)", n),
 			"0", "Every negative order vanishes at zero as well.", f)
 	default:
 		n := w19N(1, 15)
@@ -758,8 +758,8 @@ func w19SpecBessel(o int) generator.Problem {
 			den *= 2
 		}
 		den *= w19Fact(n)
-		return w19P(o, fmt.Sprintf("What is the denominator of the leading coefficient of J_%d(z)? (enter a number)", n),
-			strconv.FormatInt(den, 10), "The leading term is z^n/(2^n n!).", f)
+		return w19P(o, fmt.Sprintf("What is the denominator of the leading coefficient of $J_{%d}(z)$? (enter a number)", n),
+			strconv.FormatInt(den, 10), "The leading term is $z^n/(2^n n!)$.", f)
 	}
 }
 
@@ -769,13 +769,13 @@ func w19SpecAiry(o int) generator.Problem {
 	w19I(f, "k", k)
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("What is the order of the differential equation y'' = x^%d y? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is the order of the differential equation $y'' = x^{%d}y$? (enter an integer)", k),
 			"2", "The highest derivative is the second.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("What is the dimension of the solution space of y'' = x^%d y? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is the dimension of the solution space of $y'' = x^{%d}y$? (enter an integer)", k),
 			"2", "A second-order linear equation has a two-dimensional solution space.", f)
 	default:
-		return w19P(o, fmt.Sprintf("Is the Wronskian of Ai and Bi zero at x = %d? (enter 1 for yes, 0 for no)", k),
+		return w19P(o, fmt.Sprintf("Is the Wronskian of $\\operatorname{Ai}$ and $\\operatorname{Bi}$ zero at $x = %d$? (enter 1 for yes, 0 for no)", k),
 			"0", "The Wronskian is a nonzero constant, so it never vanishes.", f)
 	}
 }
@@ -786,17 +786,17 @@ func w19SpecHypergeometric(o int) generator.Problem {
 	case 1:
 		k := w19N(2, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("What is 1F0(1;;1-1/%d)? (enter an integer)", k),
-			strconv.Itoa(k), "1F0(1;;z)=1/(1-z), which is k at z=1-1/k.", f)
+		return w19P(o, fmt.Sprintf("What is ${}_1F_0(1;;1-1/%d)$? (enter an integer)", k),
+			strconv.Itoa(k), "${}_1F_0(1;;z)=1/(1-z)$, which is $k$ at $z=1-1/k$.", f)
 	case 2:
 		p := w19N(1, 60)
 		w19I(f, "p", p)
-		return w19P(o, fmt.Sprintf("How many numerator parameters does a pFq function have when p = %d? (enter an integer)", p),
+		return w19P(o, fmt.Sprintf("How many numerator parameters does a ${}_pF_q$ function have when $p = %d$? (enter an integer)", p),
 			strconv.Itoa(p), "The parameters before the semicolon are numerator parameters.", f)
 	default:
 		k := w19N(1, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("What is the %d-th derivative of 0F0(;;z) at zero? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is the %d-th derivative of ${}_0F_0(;;z)$ at zero? (enter an integer)", k),
 			"1", "Every derivative of exp at zero is one.", f)
 	}
 }
@@ -807,17 +807,17 @@ func w19SpecPolygamma(o int) generator.Problem {
 	case 1:
 		n := w19N(1, 60)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("What is the denominator of psi(%d)-psi(1) as a harmonic number? (enter an integer)", n+1),
-			strconv.Itoa(n), "The difference is H_n, whose denominator can be n.", f)
+		return w19P(o, fmt.Sprintf("What is the denominator of $\\psi(%d)-\\psi(1)$ as a harmonic number? (enter an integer)", n+1),
+			strconv.Itoa(n), "The difference is $H_n$, whose denominator can be $n$.", f)
 	case 2:
 		k := w19N(1, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("What is %d times (psi(%d)-psi(%d+1))? (enter an integer)", k, k, k),
-			"-1", "The difference is -1/k, so k times it is -1.", f)
+		return w19P(o, fmt.Sprintf("What is %d times $(\\psi(%d)-\\psi(%d+1))$? (enter an integer)", k, k, k),
+			"-1", "The difference is $-1/k$, so $k$ times it is $-1$.", f)
 	default:
 		n := w19N(0, 30)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("What is the order of the pole of psi at z=-%d? (enter an integer)", n),
+		return w19P(o, fmt.Sprintf("What is the order of the pole of $\\psi$ at $z=-%d$? (enter an integer)", n),
 			"1", "Every nonpositive integer is a simple pole.", f)
 	}
 }
@@ -828,14 +828,14 @@ func w19SpecErf(o int) generator.Problem {
 	w19I(f, "k", k)
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("What is erf(0) for the Gaussian e^(-%d x^2)? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is $\\operatorname{erf}(0)$ for the Gaussian $e^{-%dx^2}$? (enter an integer)", k),
 			"0", "The integral from zero to zero vanishes.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("What is the limit of erf(%dx) as x tends to infinity? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is the limit of $\\operatorname{erf}(%dx)$ as $x$ tends to infinity? (enter an integer)", k),
 			"1", "The error function is normalised to total mass one.", f)
 	default:
-		return w19P(o, fmt.Sprintf("The integral of e^(-%d x^2) over the real line equals c*sqrt(pi/%d). What is c? (enter an integer)", k, k),
-			"1", "The Gaussian integral is sqrt(pi/k).", f)
+		return w19P(o, fmt.Sprintf("The integral of $e^{-%dx^2}$ over the real line equals $c\\sqrt{\\pi/%d}$. What is $c$? (enter an integer)", k, k),
+			"1", "The Gaussian integral is $\\sqrt{\\pi/k}$.", f)
 	}
 }
 
@@ -845,20 +845,20 @@ func w19SpecPolylog(o int) generator.Problem {
 	case 1:
 		k := w19N(1, 30)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("What is Li_%d(0)? (enter an integer)", k),
+		return w19P(o, fmt.Sprintf("What is $\\operatorname{Li}_{%d}(0)$? (enter an integer)", k),
 			"0", "Every polylogarithm vanishes at the origin.", f)
 	case 2:
 		k := w19N(2, 60)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("Li_1(1-1/%d) equals c*log %d. What is c? (enter an integer)", k, k),
-			"1", "Li_1(z)=-log(1-z), so the value is log k.", f)
+		return w19P(o, fmt.Sprintf("$\\operatorname{Li}_1(1-1/%d)$ equals $c \\log %d$. What is $c$? (enter an integer)", k, k),
+			"1", "$\\operatorname{Li}_1(z)=-\\log(1-z)$, so the value is $\\log k$.", f)
 	default:
 		k := w19N(1, 8)
 		m := w19N(1, 5)
 		w19I(f, "k", k)
 		w19I(f, "m", m)
 		den := []int64{6, 90, 945, 9450, 93555, 638512875, 18243225, 325641566250}[k-1]
-		return w19P(o, fmt.Sprintf("If Li_%d(1) is pi^%d divided by an integer d, what is %d*d? (enter a number)", 2*k, 2*k, m),
-			strconv.FormatInt(int64(m)*den, 10), "Li_s(1)=zeta(s), so multiply the zeta denominator.", f)
+		return w19P(o, fmt.Sprintf("If $\\operatorname{Li}_{%d}(1)$ is $\\pi^{%d}$ divided by an integer $d$, what is $%d \\cdot d$? (enter a number)", 2*k, 2*k, m),
+			strconv.FormatInt(int64(m)*den, 10), "$\\operatorname{Li}_s(1)=\\zeta(s)$, so multiply the zeta denominator.", f)
 	}
 }

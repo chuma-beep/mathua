@@ -472,7 +472,7 @@ func topoMayerVietorisProblem(o int) generator.Problem {
 		return topoBridgeCount(o, "How many of these statements about the Mayer-Vietoris sequence are true?", []topoBridgeItem{
 			{"it relates the homology of a union to the homology of the pieces", true, "this is the purpose of the sequence"},
 			{"it applies to an open cover of the space", true, "the interiors must cover the space"},
-			{"the connecting homomorphism lowers degree by one", true, "it goes from H_n of the union to H_{n-1} of the intersection"},
+			{"the connecting homomorphism lowers degree by one", true, "it goes from $H_n$ of the union to $H_{n-1}$ of the intersection"},
 			{"it is natural with respect to maps of covers", true, "the sequence is natural"},
 			{"it computes the homology of the torus from two cylinders", true, "a standard example"},
 			{"it computes the homology of a wedge", true, "the reduced homology is the direct sum"},

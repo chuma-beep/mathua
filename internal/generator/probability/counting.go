@@ -119,29 +119,29 @@ func sigmaAlgebraProblem() generator.Problem {
 
 func continuityProblem() generator.Problem {
 	pool := []probVerdict{
-		{"A_n increasing to A implies P(A_n) tends to P(A)", true, "This is continuity from below."},
-		{"A_n decreasing to A implies P(A_n) tends to P(A)", true, "This is continuity from above."},
+		{"$A_n$ increasing to $A$ implies $P(A_n)$ tends to $P(A)$", true, "This is continuity from below."},
+		{"$A_n$ decreasing to $A$ implies $P(A_n)$ tends to $P(A)$", true, "This is continuity from above."},
 		{"Continuity from below follows from countable additivity", true, "Write the limit event as a disjoint union."},
-		{"Continuity from above needs P(A_1) finite", true, "Otherwise both sides can be infinite."},
-		{"P(liminf A_n) <= liminf P(A_n)", true, "This is Fatou's lemma for probabilities."},
-		{"P(union of A_n) = limit of P(union up to n)", true, "The partial unions increase to the full union."},
+		{"Continuity from above needs $P(A_1)$ finite", true, "Otherwise both sides can be infinite."},
+		{"$P(\\liminf A_n) \\le \\liminf P(A_n)$", true, "This is Fatou's lemma for probabilities."},
+		{"$P(\\bigcup_n A_n) = \\lim_{N \\to \\infty} P(\\bigcup_{n \\le N} A_n)$", true, "The partial unions increase to the full union."},
 		{"Finite additivity plus continuity gives countable additivity", true, "The two formulations are equivalent."},
-		{"P(intersection of A_n) = limit of P(intersection up to n)", true, "The partial intersections decrease to the full intersection."},
+		{"$P(\\bigcap_n A_n) = \\lim_{N \\to \\infty} P(\\bigcap_{n \\le N} A_n)$", true, "The partial intersections decrease to the full intersection."},
 		{"Continuity from above holds without any finiteness hypothesis", false, "The sets need finite measure at some stage."},
-		{"P(A_n) tending to P(A) forces A_n to increase to A", false, "The probabilities can converge without set convergence."},
-		{"P(limsup A_n) = limsup P(A_n) always", false, "Only an inequality holds in general."},
-		{"P(liminf A_n) >= liminf P(A_n) always", false, "Fatou gives the opposite inequality."},
+		{"$P(A_n)$ tending to $P(A)$ forces $A_n$ to increase to $A$", false, "The probabilities can converge without set convergence."},
+		{"$P(\\limsup A_n) = \\limsup P(A_n)$ always", false, "Only an inequality holds in general."},
+		{"$P(\\liminf A_n) \\ge \\liminf P(A_n)$ always", false, "Fatou gives the opposite inequality."},
 		{"Continuity from below requires a finite measure space", false, "It holds for any measure."},
-		{"P(union of A_n) = limsup P(A_n) always", false, "The union probability is the limit of partial unions."},
+		{"$P(\\bigcup_n A_n) = \\limsup P(A_n)$ always", false, "The union probability is the limit of partial unions."},
 		{"Continuity of a probability measure implies independence", false, "Continuity concerns limits of events, not independence."},
-		{"A decreasing sequence always has P(A_n) tending to P(empty set)", false, "It tends to the probability of the intersection."},
+		{"A decreasing sequence always has $P(A_n)$ tending to $P(\\emptyset)$", false, "It tends to the probability of the intersection."},
 	}
 	return countProbVerdicts("How many of these statements about continuity of probability are true?", pool)
 }
 
 func pairwiseIndependenceProblem() generator.Problem {
 	pool := []probVerdict{
-		{"Pairwise independence means P(A_i intersect A_j) = P(A_i)P(A_j) for every i < j", true, "Every pair must factor."},
+		{"Pairwise independence means $P(A_i \\cap A_j) = P(A_i)P(A_j)$ for every $i < j$", true, "Every pair must factor."},
 		{"Pairwise independence does not imply mutual independence", true, "Triple intersections can still fail to factor."},
 		{"Mutual independence implies pairwise independence", true, "Every subcollection must factor."},
 		{"Mutual independence of three events includes the triple product", true, "All subcollection products are required."},
@@ -154,7 +154,7 @@ func pairwiseIndependenceProblem() generator.Problem {
 		{"Pairwise independence requires the full intersection product", false, "That is mutual independence."},
 		{"Independent events must be disjoint", false, "Disjoint events with positive probability are dependent."},
 		{"Disjoint events with positive probability are independent", false, "Their intersection has probability zero while the product is positive."},
-		{"Pairwise independence forces P(A intersect B intersect C) to factor", false, "That is an extra condition."},
+		{"Pairwise independence forces $P(A \\cap B \\cap C)$ to factor", false, "That is an extra condition."},
 		{"Taking complements destroys independence", false, "Complements stay independent."},
 		{"Three pairwise independent events must have a triple product", false, "This is the standard gap between the notions."},
 	}
@@ -209,16 +209,16 @@ func memorylessProblem() generator.Problem {
 	pool := []probVerdict{
 		{"The geometric distribution is memoryless on the nonnegative integers", true, "It is the discrete memoryless law."},
 		{"The exponential distribution is memoryless on [0, infinity)", true, "It is the continuous memoryless law."},
-		{"P(X > s + t | X > s) = P(X > t) is the memoryless property", true, "The past does not change the remaining wait."},
+		{"$P(X > s + t \\mid X > s) = P(X > t)$ is the memoryless property", true, "The past does not change the remaining wait."},
 		{"Every memoryless continuous distribution is exponential", true, "The functional equation forces the exponential form."},
 		{"Every memoryless distribution on the nonnegative integers is geometric", true, "The discrete solution is geometric."},
-		{"Exponential survival multiplies over disjoint waits", true, "P(X > s + t) = P(X > s)P(X > t)."},
-		{"Geometric survival after n trials is (1 - p)^n", true, "Each trial must fail."},
+		{"Exponential survival multiplies over disjoint waits", true, "$P(X > s + t) = P(X > s)P(X > t)$."},
+		{"Geometric survival after $n$ trials is $(1 - p)^n$", true, "Each trial must fail."},
 		{"The memoryless property characterises these two families", true, "One discrete and one continuous."},
 		{"The Poisson distribution is memoryless", false, "Poisson counts do not have this property."},
 		{"The uniform distribution is memoryless", false, "A completed wait changes the remaining distribution."},
 		{"The normal distribution is memoryless", false, "It has no such survival factorisation."},
-		{"P(X > s + t) = P(X > s)P(X > t) for every distribution", false, "This characterises the memoryless families."},
+		{"$P(X > s + t) = P(X > s)P(X > t)$ for every distribution", false, "This characterises the memoryless families."},
 		{"Memoryless continuous distributions include the gamma family", false, "Only the exponential case is memoryless."},
 		{"The binomial distribution is memoryless", false, "It has a fixed number of trials."},
 		{"The exponential distribution lacks the memoryless property", false, "It is the defining continuous example."},

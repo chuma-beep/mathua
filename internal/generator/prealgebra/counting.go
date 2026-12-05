@@ -59,16 +59,15 @@ func rationalCountProblem() generator.Problem {
 				break
 			}
 		}
-		if plain {
-			parts[i] = fmt.Sprintf("(%c) %s", 'a'+i, text)
-		} else {
-			parts[i] = fmt.Sprintf("(%c) \\(%s\\)", 'a'+i, text)
+		if !plain {
+			text = fmt.Sprintf("\\(%s\\)", text)
 		}
+		parts[i] = fmt.Sprintf("(%c) %s", 'a'+i, text)
 		verdict := "irrational"
 		if v.rational {
 			verdict = "rational"
 		}
-		notes[i] = fmt.Sprintf("%s: %s, %s.", v.text, verdict, v.note)
+		notes[i] = fmt.Sprintf("%s: %s, %s.", text, verdict, v.note)
 	}
 	var b strings.Builder
 	b.WriteString("How many of these numbers are rational? ")

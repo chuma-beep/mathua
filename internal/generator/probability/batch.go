@@ -380,12 +380,12 @@ func (g *mgfGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		reason string
 	}
 	claims := []claim{
-		{a: 2, b: 2, reason: "Writing M(t) = e^{μt + σ²t²/2} reads σ² = 2b = 4."},
-		{a: 3, b: 1, reason: "σ² = 2b = 2."},
-		{a: 5, b: 3, reason: "σ² = 2b = 6."},
-		{a: 1, b: 2, reason: "σ² = 2b = 4."},
-		{a: 4, b: 2, reason: "σ² = 2b = 4."},
-		{a: 0, b: 1, reason: "σ² = 2b = 2."},
+		{a: 2, b: 2, reason: "Writing $M(t) = e^{μt + σ^2t^2/2}$ reads $σ^2 = 2b = 4$."},
+		{a: 3, b: 1, reason: "$σ^2 = 2b = 2$."},
+		{a: 5, b: 3, reason: "$σ^2 = 2b = 6$."},
+		{a: 1, b: 2, reason: "$σ^2 = 2b = 4$."},
+		{a: 4, b: 2, reason: "$σ^2 = 2b = 4$."},
+		{a: 0, b: 1, reason: "$σ^2 = 2b = 2$."},
 	}
 	c := claims[rand.Intn(len(claims))]
 	answer := strconv.Itoa(2 * c.b)
@@ -393,7 +393,7 @@ func (g *mgfGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		Question: "A random variable has moment generating function $M(t) = e^{" + strconv.Itoa(c.a) +
 			"t + " + strconv.Itoa(c.b) + "t^2}$. What is $\\operatorname{Var}(X)$? (enter a number)",
 		Answer: answer,
-		Explanation: "The exponent has the form μt + σ²t²/2, so the coefficient of t² is σ²/2 and σ² = 2b; " +
+		Explanation: "The exponent has the form $μt + σ^2t^2/2$, so the coefficient of $t^2$ is $σ^2/2$ and $σ^2 = 2b$; " +
 			c.reason,
 		Facts: map[string]string{
 			"a": strconv.Itoa(c.a), "b": strconv.Itoa(c.b), "answer": answer,
@@ -457,8 +457,8 @@ func (g *orderStatsGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	x, _ := strconv.ParseFloat(xStr, 64)
 	answer := decimal6(pow(x, n))
 
-	question := fmt.Sprintf("Let %d independent observations be uniform on [0, 1]. What is P(maximum ≤ %s)? (enter a decimal)", n, xStr)
-	explanation := fmt.Sprintf("Subgoal 1: State governing formula. The sample maximum X_{(n)} satisfies P(X_{(n)} ≤ x) = (F(x))^n for i.i.d. observations.\nSubgoal 2: Substitute parameters. For %d uniform observations on [0, 1], F(x) = x with threshold x = %s.\nSubgoal 3: Evaluate and simplify. P(maximum ≤ %s) = (%s)^%d = %s.", n, xStr, xStr, xStr, n, answer)
+	question := fmt.Sprintf("Let %d independent observations be uniform on [0, 1]. What is $P(\\text{maximum} \\le %s)$? (enter a decimal)", n, xStr)
+	explanation := fmt.Sprintf("Subgoal 1: State governing formula. The sample maximum $X_{(n)}$ satisfies $P(X_{(n)} \\le x) = (F(x))^n$ for i.i.d. observations.\nSubgoal 2: Substitute parameters. For %d uniform observations on [0, 1], $F(x) = x$ with threshold $x = %s$.\nSubgoal 3: Evaluate and simplify. $P(\\text{maximum} \\le %s) = (%s)^{%d} = %s$.", n, xStr, xStr, xStr, n, answer)
 
 	return generator.Problem{
 		Question:    question,

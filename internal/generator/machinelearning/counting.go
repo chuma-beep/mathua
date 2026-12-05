@@ -204,7 +204,7 @@ func transformerProblem() generator.Problem {
 		{"With n tokens the attention score matrix is n by n", true, "one row per query"},
 		{"Multi-head attention splits the model width across heads", true, "each head has width d_model/h"},
 		{"Positional encoding supplies order information", true, "attention alone is permutation equivariant"},
-		{"Attention costs O(n^2) in sequence length", true, "the score matrix is quadratic"},
+		{"Attention costs $O(n^2)$ in sequence length", true, "the score matrix is quadratic"},
 		{"Layer normalisation is used in the block", true, "it stabilises training"},
 		{"Residual connections are used in the block", true, "they carry information across layers"},
 		{"A decoder uses a causal mask", true, "it prevents looking ahead"},

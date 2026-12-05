@@ -71,23 +71,23 @@ func w21Reciprocal(kp int) generator.Problem {
 		n := w21N(1, 30)
 		w21I(f, "n", n)
 		return w21P(kp,
-			fmt.Sprintf("What is the magnitude of the coefficient in the derivative of 1/x^%d? (enter a number)", n),
+			fmt.Sprintf("What is the magnitude of the coefficient in the derivative of $1/x^{%d}$? (enter a number)", n),
 			strconv.Itoa(n),
-			fmt.Sprintf("The derivative is -%d/x^%d, so the coefficient has magnitude %d.", n, n+1, n), f)
+			fmt.Sprintf("The derivative is $-%d/x^{%d}$, so the coefficient has magnitude %d.", n, n+1, n), f)
 	case 2:
 		a := w21N(1, 20)
 		w21I(f, "a", a)
 		return w21P(kp,
-			fmt.Sprintf("For g(x)=x, the derivative of 1/g at x=%d is -1/a^2. What is a^2? (enter a number)", a),
+			fmt.Sprintf("For $g(x)=x$, the derivative of $1/g$ at $x=%d$ is $-1/a^2$. What is $a^2$? (enter a number)", a),
 			strconv.Itoa(a*a),
-			fmt.Sprintf("At x=%d the squared denominator is %d.", a, a*a), f)
+			fmt.Sprintf("At $x=%d$ the squared denominator is %d.", a, a*a), f)
 	default:
 		q := w21N(1, 30)
 		w21I(f, "q", q)
 		return w21P(kp,
-			fmt.Sprintf("At a point where u=1 and u'=%d, the derivative of 1/u is -q. What is q? (enter a number)", q),
+			fmt.Sprintf("At a point where $u=1$ and $u'=%d$, the derivative of $1/u$ is $-q$. What is $q$? (enter a number)", q),
 			strconv.Itoa(q),
-			fmt.Sprintf("The reciprocal rule gives -u'/u^2 = -%d, so q=%d.", q, q), f)
+			fmt.Sprintf("The reciprocal rule gives $-u'/u^2 = -%d$, so $q=%d$.", q, q), f)
 	}
 }
 
@@ -129,9 +129,9 @@ func w21LinearError(kp int) generator.Problem {
 		w21I(f, "m", m)
 		w21I(f, "d", d)
 		return w21P(kp,
-			fmt.Sprintf("A function has second-derivative bound %d and the step is %d. The error bound is M d^2/2. What is the bound? (enter a number)", 2*m, d),
+			fmt.Sprintf("A function has second-derivative bound %d and the step is %d. The error bound is $Md^2/2$. What is the bound? (enter a number)", 2*m, d),
 			strconv.Itoa(m*d*d),
-			fmt.Sprintf("M d^2/2 = %d * %d^2 / 2 = %d.", 2*m, d, m*d*d), f)
+			fmt.Sprintf("$Md^2/2 = %d \\cdot %d^2 / 2 = %d$.", 2*m, d, m*d*d), f)
 	case 2:
 		bigM := 2 * w21N(1, 10)
 		d := w21N(1, 12)
@@ -140,14 +140,14 @@ func w21LinearError(kp int) generator.Problem {
 		return w21P(kp,
 			fmt.Sprintf("The second-derivative bound is %d and the step is %d. What is the linear-approximation error bound? (enter a number)", bigM, d),
 			strconv.Itoa(bigM*d*d/2),
-			fmt.Sprintf("%d * %d^2 / 2 = %d.", bigM, d, bigM*d*d/2), f)
+			fmt.Sprintf("$%d \\cdot %d^2 / 2 = %d$.", bigM, d, bigM*d*d/2), f)
 	default:
 		k := w21N(2, 12)
 		w21I(f, "k", k)
 		return w21P(kp,
 			fmt.Sprintf("The step is multiplied by %d. By what factor does the linear-approximation error bound change? (enter a number)", k),
 			strconv.Itoa(k*k),
-			fmt.Sprintf("The error scales with the square of the step, so the factor is %d^2 = %d.", k, k*k), f)
+			fmt.Sprintf("The error scales with the square of the step, so the factor is $%d^2 = %d$.", k, k*k), f)
 	}
 }
 
@@ -158,14 +158,14 @@ func w21Stolz(kp int) generator.Problem {
 		p := w21N(2, 20)
 		w21I(f, "p", p)
 		return w21P(kp,
-			fmt.Sprintf("For a_n=n^p and b_n=n^(p+1), the difference ratio tends to p/(p+1). What is p+1? p is %d. (enter a number)", p),
+			fmt.Sprintf("For $a_n=n^p$ and $b_n=n^{p+1}$, the difference ratio tends to $p/(p+1)$. What is $p+1$? $p$ is %d. (enter a number)", p),
 			strconv.Itoa(p+1),
 			fmt.Sprintf("The numerator exponent is %d, so the denominator exponent is %d.", p, p+1), f)
 	case 2:
 		k := w21N(1, 20)
 		w21I(f, "k", k)
 		return w21P(kp,
-			fmt.Sprintf("For b_n=n^%d, the difference ratio tends to k+1. What is k+1? (enter a number)", k),
+			fmt.Sprintf("For $b_n=n^{%d}$, the difference ratio tends to $k+1$. What is $k+1$? (enter a number)", k),
 			strconv.Itoa(k+1),
 			fmt.Sprintf("The exponent of the denominator is %d, so the limit is %d.", k, k+1), f)
 	default:
@@ -174,9 +174,9 @@ func w21Stolz(kp int) generator.Problem {
 		w21I(f, "p", p)
 		w21I(f, "q", q)
 		return w21P(kp,
-			fmt.Sprintf("For a_n=%d^n and b_n=%d^n, the difference ratio tends to q/p. What is q? (enter a number)", q, p),
+			fmt.Sprintf("For $a_n=%d^n$ and $b_n=%d^n$, the difference ratio tends to $q/p$. What is $q$? (enter a number)", q, p),
 			strconv.Itoa(q),
-			fmt.Sprintf("The numerator base is %d, so q=%d.", q, q), f)
+			fmt.Sprintf("The numerator base is %d, so $q=%d$.", q, q), f)
 	}
 }
 

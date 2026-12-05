@@ -12,7 +12,7 @@
     },
     {
       "fact": "value",
-      "say": "At \\(n = [[n]]\\) the value is \\([[value]]\\), and [[value]] = [[factor1]] \\cdot [[factor2]], so it is not prime."
+      "say": "At \\(n = [[n]]\\) the value is [[value]], and \\([[value]] = [[factor1]] \\cdot [[factor2]]\\), so it is not prime."
     }
   ],
   "answer": "So the smallest counterexample is \\(n = [[n]]\\)."

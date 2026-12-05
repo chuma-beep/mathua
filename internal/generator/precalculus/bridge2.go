@@ -88,7 +88,7 @@ func logisticProblem(o int) generator.Problem {
 	switch o {
 	case 1:
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("A population follows P(t) = %d / (1 + %d e^(-%dt)). What is the carrying capacity? (enter a number)", l, a, k),
+			fmt.Sprintf("A population follows $P(t) = %d / (1 + %de^{-%dt})$. What is the carrying capacity? (enter a number)", l, a, k),
 			strconv.Itoa(l),
 			fmt.Sprintf("The numerator of the logistic model is the carrying capacity, so it is %d.", l),
 			map[string]string{"answer": strconv.Itoa(l), "kind": "capacity"})
@@ -96,9 +96,9 @@ func logisticProblem(o int) generator.Problem {
 		start := l / (1 + a)
 		l = start * (1 + a)
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("A population follows P(t) = %d / (1 + %d e^(-%dt)). What is the initial population P(0)? (enter a number)", l, a, k),
+			fmt.Sprintf("A population follows $P(t) = %d / (1 + %de^{-%dt})$. What is the initial population $P(0)$? (enter a number)", l, a, k),
 			strconv.Itoa(start),
-			fmt.Sprintf("At t=0 the exponential factor is 1, so P(0) = %d / (1 + %d) = %d.", l, a, start),
+			fmt.Sprintf("At $t=0$ the exponential factor is 1, so $P(0) = %d / (1 + %d) = %d$.", l, a, start),
 			map[string]string{"answer": strconv.Itoa(start), "kind": "initial"})
 	default:
 		l = 2 * (50 + 10*rand.Intn(21))
@@ -184,9 +184,9 @@ func explicitSequenceProblem(o int) generator.Problem {
 		n := 4 + rand.Intn(8)
 		ans := a + (n-1)*d
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("An arithmetic sequence has first term %d and common difference %d. Use a_n = a_1 + (n-1)d to find a_%d. (enter a number)", a, d, n),
+			fmt.Sprintf("An arithmetic sequence has first term %d and common difference %d. Use $a_n = a_1 + (n-1)d$ to find $a_{%d}$. (enter a number)", a, d, n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("a_%d = %d + (%d - 1)(%d) = %d.", n, a, n, d, ans),
+			fmt.Sprintf("$a_{%d} = %d + (%d - 1)(%d) = %d$.", n, a, n, d, ans),
 			map[string]string{"answer": strconv.Itoa(ans), "kind": "arithmetic"})
 	case 2:
 		a := 1 + rand.Intn(4)
@@ -197,9 +197,9 @@ func explicitSequenceProblem(o int) generator.Problem {
 			ans *= r
 		}
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("A geometric sequence has first term %d and common ratio %d. Use a_n = a_1 r^(n-1) to find a_%d. (enter a number)", a, r, n),
+			fmt.Sprintf("A geometric sequence has first term %d and common ratio %d. Use $a_n = a_1 r^{n-1}$ to find $a_{%d}$. (enter a number)", a, r, n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("a_%d = %d times %d^%d = %d.", n, a, r, n-1, ans),
+			fmt.Sprintf("$a_{%d} = %d \\times %d^{%d} = %d$.", n, a, r, n-1, ans),
 			map[string]string{"answer": strconv.Itoa(ans), "kind": "geometric"})
 	default:
 		b := rand.Intn(7) - 3
@@ -207,9 +207,9 @@ func explicitSequenceProblem(o int) generator.Problem {
 		n := 2 + rand.Intn(8)
 		ans := n*n + b*n + c
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("A sequence is defined by a_n = n^2 + (%d)n + (%d). What is a_%d? (enter a number)", b, c, n),
+			fmt.Sprintf("A sequence is defined by $a_n = n^2 + (%d)n + (%d)$. What is $a_{%d}$? (enter a number)", b, c, n),
 			strconv.Itoa(ans),
-			fmt.Sprintf("Substitute n = %d: %d^2 + (%d)(%d) + (%d) = %d.", n, n, b, n, c, ans),
+			fmt.Sprintf("Substitute $n = %d$: $%d^2 + (%d)(%d) + (%d) = %d$.", n, n, b, n, c, ans),
 			map[string]string{"answer": strconv.Itoa(ans), "kind": "polynomial"})
 	}
 }
@@ -222,9 +222,9 @@ func rotatedConicProblem(o int) generator.Problem {
 	case 1:
 		disc := b*b - 4*a*c
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("For the conic %dx^2 + (%d)xy + %dy^2 = 1, compute the discriminant B^2 - 4AC. (enter a number)", a, b, c),
+			fmt.Sprintf("For the conic $%dx^2 + (%d)xy + %dy^2 = 1$, compute the discriminant $B^2 - 4AC$. (enter a number)", a, b, c),
 			strconv.Itoa(disc),
-			fmt.Sprintf("B^2 - 4AC = (%d)^2 - 4(%d)(%d) = %d.", b, a, c, disc),
+			fmt.Sprintf("$B^2 - 4AC = (%d)^2 - 4(%d)(%d) = %d$.", b, a, c, disc),
 			map[string]string{"answer": strconv.Itoa(disc), "kind": "discriminant"})
 	case 2:
 		disc := b*b - 4*a*c
@@ -235,7 +235,7 @@ func rotatedConicProblem(o int) generator.Problem {
 			code = 3
 		}
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("For the conic %dx^2 + (%d)xy + %dy^2 + x = 0, the discriminant is %d. What type is it? Enter 1 for an ellipse, 2 for a parabola and 3 for a hyperbola.", a, b, c, disc),
+			fmt.Sprintf("For the conic $%dx^2 + (%d)xy + %dy^2 + x = 0$, the discriminant is %d. What type is it? Enter 1 for an ellipse, 2 for a parabola and 3 for a hyperbola.", a, b, c, disc),
 			strconv.Itoa(code),
 			fmt.Sprintf("A negative discriminant gives an ellipse, zero gives a parabola and a positive value gives a hyperbola. The discriminant is %d.", disc),
 			map[string]string{"answer": strconv.Itoa(code), "kind": "classify"})
@@ -243,12 +243,12 @@ func rotatedConicProblem(o int) generator.Problem {
 		types := []struct {
 			text string
 			deg  int
-		}{{"0", 0}, {"1", 45}, {"-1", 135}, {"sqrt(3)", 60}, {"-sqrt(3)", 120}, {"sqrt(3)/3", 30}, {"-sqrt(3)/3", 150}}
+		}{{"0", 0}, {"1", 45}, {"-1", 135}, {"\\sqrt{3}", 60}, {"-\\sqrt{3}", 120}, {"\\frac{\\sqrt{3}}{3}", 30}, {"-\\frac{\\sqrt{3}}{3}", 150}}
 		t := types[rand.Intn(len(types))]
 		return precalcBridgeProblem(o,
-			fmt.Sprintf("A rotation removes the xy term when tan(2 theta) = %s. What is 2 theta in degrees, between 0 and 180? (enter a number)", t.text),
+			fmt.Sprintf("A rotation removes the $xy$ term when $\\tan 2\\theta = %s$. What is $2\\theta$ in degrees, between 0 and 180? (enter a number)", t.text),
 			strconv.Itoa(t.deg),
-			fmt.Sprintf("The angle 2 theta has tangent %s, so 2 theta = %d degrees in the required range.", t.text, t.deg),
+			fmt.Sprintf("The angle $2\\theta$ satisfies $\\tan 2\\theta = %s$, so $2\\theta = %d$ degrees in the required range.", t.text, t.deg),
 			map[string]string{"answer": strconv.Itoa(t.deg), "kind": "angle"})
 	}
 }

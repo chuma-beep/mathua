@@ -253,9 +253,9 @@ func (g *eigenspaceGen) Generate(ctx generator.GeneratorContext) generator.Probl
 			b = a%3 + 1
 		}
 		return linalgBridgeProblem(o,
-			fmt.Sprintf("A 3 by 3 matrix has characteristic polynomial (t - %d)^%d (t - %d)^%d. What is the algebraic multiplicity of eigenvalue %d? (enter a number)", a, p, b, q, a),
+			fmt.Sprintf("A 3 by 3 matrix has characteristic polynomial $(t - %d)^{%d} (t - %d)^{%d}$. What is the algebraic multiplicity of eigenvalue %d? (enter a number)", a, p, b, q, a),
 			strconv.Itoa(p),
-			fmt.Sprintf("The exponent on the factor (t - %d) is %d, so the algebraic multiplicity is %d.", a, p, p),
+			fmt.Sprintf("The exponent on the factor $(t - %d)$ is %d, so the algebraic multiplicity is %d.", a, p, p),
 			map[string]string{"kind": "algebraic_multiplicity", "answer": strconv.Itoa(p)},
 		)
 	}
@@ -551,9 +551,9 @@ func (g *complexEigenGen) Generate(ctx generator.GeneratorContext) generator.Pro
 	case 1:
 		ans := -4 * a * a
 		return linalgBridgeProblem(o,
-			fmt.Sprintf("The rotation matrix [[0, -%d], [%d, 0]] has characteristic polynomial lambda^2 + %d. What is the discriminant of lambda^2 + %d? (enter a number)", a, a, a*a, a*a),
+			fmt.Sprintf("The rotation matrix $\\begin{pmatrix} 0 & -%d \\\\ %d & 0 \\end{pmatrix}$ has characteristic polynomial $\\lambda^2 + %d$. What is the discriminant of $\\lambda^2 + %d$? (enter a number)", a, a, a*a, a*a),
 			strconv.Itoa(ans),
-			fmt.Sprintf("For lambda^2 + %d, the discriminant is 0^2 - 4 x 1 x %d = %d, so the eigenvalues are not real.", a*a, a*a, ans),
+			fmt.Sprintf("For $\\lambda^2 + %d$, the discriminant is $0^2 - 4 \\cdot 1 \\cdot %d = %d$, so the eigenvalues are not real.", a*a, a*a, ans),
 			map[string]string{"kind": "discriminant", "answer": strconv.Itoa(ans)},
 		)
 	case 2:

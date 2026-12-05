@@ -115,10 +115,10 @@ func w6Pumping(kp int) generator.Problem {
 		return w6DM(kp, fmt.Sprintf("A deterministic finite automaton has %d states. What pumping length does the pumping lemma guarantee?", n), strconv.Itoa(n),
 			"The pumping lemma can use the number of states as its pumping length.", f)
 	case 2:
-		return w6DM(kp, fmt.Sprintf("For the word a^%d b^%d, how many starting positions can the pumped block have inside the first %d letters?", n, n, n), strconv.Itoa(n),
+		return w6DM(kp, fmt.Sprintf("For the word $a^{%d} b^{%d}$, how many starting positions can the pumped block have inside the first %d letters?", n, n, n), strconv.Itoa(n),
 			"The pumping lemma lets the pumped block start at any of the first p positions.", f)
 	default:
-		return w6DM(kp, fmt.Sprintf("In the proof that {a^k b^k} is not regular, pump a^%d b^%d once more on the a-block. By how much do the numbers of a and b then differ?", n, n), strconv.Itoa(n),
+		return w6DM(kp, fmt.Sprintf("In the proof that $\\{a^k b^k\\}$ is not regular, pump $a^{%d} b^{%d}$ once more on the a-block. By how much do the numbers of a and b then differ?", n, n), strconv.Itoa(n),
 			"Pumping the a-block changes only the a count, so the imbalance is the pumped amount.", f)
 	}
 }
@@ -128,10 +128,10 @@ func w6CFG(kp int) generator.Problem {
 	f := map[string]string{"n": strconv.Itoa(n), "grammar": "S -> aSb | epsilon"}
 	switch kp {
 	case 1:
-		return w6DM(kp, fmt.Sprintf("For the grammar S -> aSb | epsilon, how many derivation steps produce a^%d b^%d?", n, n), strconv.Itoa(n+1),
+		return w6DM(kp, fmt.Sprintf("For the grammar S -> aSb | epsilon, how many derivation steps produce $a^{%d} b^{%d}$?", n, n), strconv.Itoa(n+1),
 			"Each matched pair uses one S -> aSb step and the final step uses S -> epsilon.", f)
 	case 2:
-		return w6DM(kp, fmt.Sprintf("For the grammar S -> aSb | epsilon, how many internal nodes does the parse tree for a^%d b^%d have?", n, n), strconv.Itoa(n),
+		return w6DM(kp, fmt.Sprintf("For the grammar S -> aSb | epsilon, how many internal nodes does the parse tree for $a^{%d} b^{%d}$ have?", n, n), strconv.Itoa(n),
 			"There is one internal S node for each matched pair.", f)
 	default:
 		m := w6RemPick(1, 6)
@@ -140,7 +140,7 @@ func w6CFG(kp int) generator.Problem {
 		if n == m {
 			ok = 1
 		}
-		return w6DM(kp, fmt.Sprintf("Does the grammar S -> aSb | epsilon generate a^%d b^%d? Enter 1 for yes and 0 for no.", n, m), strconv.Itoa(ok),
+		return w6DM(kp, fmt.Sprintf("Does the grammar S -> aSb | epsilon generate $a^{%d} b^{%d}$? Enter 1 for yes and 0 for no.", n, m), strconv.Itoa(ok),
 			"The grammar generates exactly the words with equal numbers of a and b.", f)
 	}
 }
@@ -151,13 +151,13 @@ func w6PDA(kp int) generator.Problem {
 	f := map[string]string{"n": strconv.Itoa(n), "m": strconv.Itoa(m)}
 	switch kp {
 	case 1:
-		return w6DM(kp, fmt.Sprintf("A pushdown automaton reads a^%d b^%d by pushing on every a and popping on every b. How many pushes occur before the first pop?", n, m), strconv.Itoa(n),
+		return w6DM(kp, fmt.Sprintf("A pushdown automaton reads $a^{%d} b^{%d}$ by pushing on every a and popping on every b. How many pushes occur before the first pop?", n, m), strconv.Itoa(n),
 			"Every a is pushed before the first b is read.", f)
 	case 2:
-		return w6DM(kp, fmt.Sprintf("For the same PDA reading a^%d b^%d, how many pops occur in total?", n, m), strconv.Itoa(minInt(n, m)),
+		return w6DM(kp, fmt.Sprintf("For the same PDA reading $a^{%d} b^{%d}$, how many pops occur in total?", n, m), strconv.Itoa(minInt(n, m)),
 			"A pop occurs only when a b is read and the stack is nonempty.", f)
 	default:
-		return w6DM(kp, fmt.Sprintf("For the same PDA reading a^%d b^%d, what is the final stack height?", n, m), strconv.Itoa(absInt(n-m)),
+		return w6DM(kp, fmt.Sprintf("For the same PDA reading $a^{%d} b^{%d}$, what is the final stack height?", n, m), strconv.Itoa(absInt(n-m)),
 			"The stack height is the number of pushes minus pops.", f)
 	}
 }
@@ -199,7 +199,12 @@ func w6Decidability(kp int) generator.Problem {
 	f := map[string]string{"language": names[i]}
 	switch kp {
 	case 1:
-		return w6DM(kp, fmt.Sprintf("Classify the language %q: enter 1 for decidable and 0 for undecidable.", names[i]), strconv.Itoa(codes[i]),
+		// The fact keeps the ASCII name; the stem typesets the one that is notation.
+		shown := fmt.Sprintf("%q", names[i])
+		if names[i] == "a^n b^n" {
+			shown = "$\\{a^n b^n\\}$"
+		}
+		return w6DM(kp, fmt.Sprintf("Classify the language %s: enter 1 for decidable and 0 for undecidable.", shown), strconv.Itoa(codes[i]),
 			"The classification follows from whether a finite algorithm decides membership for every input.", f)
 	case 2:
 		n := w6RemPick(2, 9)
@@ -209,7 +214,7 @@ func w6Decidability(kp int) generator.Problem {
 	default:
 		n := w6RemPick(2, 9)
 		f["pair"] = strconv.Itoa(n)
-		return w6DM(kp, fmt.Sprintf("For decidable languages L_%d and its complement, is the complement decidable? Enter 1 for yes and 0 for no.", n), "1",
+		return w6DM(kp, fmt.Sprintf("For decidable languages $L_{%d}$ and its complement, is the complement decidable? Enter 1 for yes and 0 for no.", n), "1",
 			"Swap the accepting and rejecting states of the decider.", f)
 	}
 }
@@ -422,7 +427,7 @@ func w6ReedSolomon(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		val := (a0 + a1*i + a2*i*i) % p
-		return w6DM(kp, fmt.Sprintf("A Reed-Solomon code over F_%d evaluates f(x)=%d+%dx+%dx^2 at x=%d. What is the value modulo %d?", p, a0, a1, a2, i, p), strconv.Itoa(val),
+		return w6DM(kp, fmt.Sprintf("A Reed-Solomon code over $\\mathbb{F}_{%d}$ evaluates $f(x)=%d+%dx+%dx^2$ at $x=%d$. What is the value modulo %d?", p, a0, a1, a2, i, p), strconv.Itoa(val),
 			"Substitute x and reduce modulo p.", f)
 	case 2:
 		return w6DM(kp, fmt.Sprintf("A Reed-Solomon code has length %d and dimension %d. What is its minimum distance?", n, k), strconv.Itoa(n-k+1),
@@ -601,10 +606,10 @@ func w6PermutationStats(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		return w6DM(kp, fmt.Sprintf("What is the inversion number of the permutation %s?", w6DJoin(perm)), strconv.Itoa(inv),
-			"Count pairs i<j with p_i>p_j.", f)
+			"Count pairs $i<j$ with $p_i>p_j$.", f)
 	case 2:
 		return w6DM(kp, fmt.Sprintf("What is the major index of the permutation %s?", w6DJoin(perm)), strconv.Itoa(major),
-			"Sum the positions i with p_i>p_{i+1}.", f)
+			"Sum the positions $i$ with $p_i>p_{i+1}$.", f)
 	default:
 		return w6DM(kp, fmt.Sprintf("How many permutations of %d items have exactly one inversion?", n), strconv.Itoa(n-1),
 			"A single inversion is a descent of adjacent values in one position.", f)

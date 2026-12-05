@@ -42,9 +42,9 @@ func (g *averageRateGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		fa := m*a + c
 		fb := m*b + c
 		return averageRateProblem(ordinal,
-			fmt.Sprintf("For f(x) = %dx + %d, what is the average rate of change on [%d, %d]? (enter a number)", m, c, a, b),
+			fmt.Sprintf("For $f(x) = %dx + %d$, what is the average rate of change on $[%d, %d]$? (enter a number)", m, c, a, b),
 			strconv.Itoa(m),
-			fmt.Sprintf("f(%d) = %d and f(%d) = %d, so the average rate is (%d - %d)/(%d - %d) = %d.", a, fa, b, fb, fb, fa, b, a, m),
+			fmt.Sprintf("$f(%d) = %d$ and $f(%d) = %d$, so the average rate is $(%d - %d)/(%d - %d) = %d$.", a, fa, b, fb, fb, fa, b, a, m),
 			map[string]string{"kind": "linear", "m": strconv.Itoa(m), "a": strconv.Itoa(a), "b": strconv.Itoa(b)},
 		)
 	case 2:
@@ -55,9 +55,9 @@ func (g *averageRateGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		fb := b*b + c
 		answer := a + b
 		return averageRateProblem(ordinal,
-			fmt.Sprintf("For f(x) = x^2 + %d, what is the average rate of change on [%d, %d]? (enter a number)", c, a, b),
+			fmt.Sprintf("For $f(x) = x^2 + %d$, what is the average rate of change on $[%d, %d]$? (enter a number)", c, a, b),
 			strconv.Itoa(answer),
-			fmt.Sprintf("f(%d) = %d and f(%d) = %d, so the average rate is (%d - %d)/(%d - %d) = %d.", a, fa, b, fb, fb, fa, b, a, answer),
+			fmt.Sprintf("$f(%d) = %d$ and $f(%d) = %d$, so the average rate is $(%d - %d)/(%d - %d) = %d$.", a, fa, b, fb, fb, fa, b, a, answer),
 			map[string]string{"kind": "quadratic", "a": strconv.Itoa(a), "b": strconv.Itoa(b)},
 		)
 	default:
@@ -68,9 +68,9 @@ func (g *averageRateGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		fb := b*b*b + c
 		answer := a*a + a*b + b*b
 		return averageRateProblem(ordinal,
-			fmt.Sprintf("For f(x) = x^3 + %d, what is the average rate of change on [%d, %d]? (enter a number)", c, a, b),
+			fmt.Sprintf("For $f(x) = x^3 + %d$, what is the average rate of change on $[%d, %d]$? (enter a number)", c, a, b),
 			strconv.Itoa(answer),
-			fmt.Sprintf("f(%d) = %d and f(%d) = %d. The quotient simplifies to a^2 + ab + b^2 = %d.", a, fa, b, fb, answer),
+			fmt.Sprintf("$f(%d) = %d$ and $f(%d) = %d$. The quotient simplifies to $a^2 + ab + b^2 = %d$.", a, fa, b, fb, answer),
 			map[string]string{"kind": "cubic", "a": strconv.Itoa(a), "b": strconv.Itoa(b)},
 		)
 	}

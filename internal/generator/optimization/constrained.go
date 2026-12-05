@@ -20,15 +20,15 @@ func (g *equalityLagrangeGen) Generate(ctx generator.GeneratorContext) generator
 	switch kp {
 	case 1:
 		c := 2 * limit(1, 40)
-		return at(kp, fmt.Sprintf("Minimize x^2 + y^2 subject to x + y = %d. Enter the optimal x.", c), c/2,
+		return at(kp, fmt.Sprintf("Minimize $x^2 + y^2$ subject to $x + y = %d$. Enter the optimal $x$.", c), c/2,
 			fmt.Sprintf("The Lagrange condition gives 2x = 2y, so x = y and 2x = %d, hence x = %d.", c, c/2))
 	case 2:
 		x, a, mult := limit(1, 9), limit(1, 9), limit(1, 6)
-		return at(kp, fmt.Sprintf("For f(x) = x^2 and the constraint x - %d = 0, the stationarity residual is 2x + λ. At x = %d and λ = %d, enter the residual.", a, x, mult), 2*x+mult,
+		return at(kp, fmt.Sprintf("For $f(x) = x^2$ and the constraint $x - %d = 0$, the stationarity residual is $2x + \\lambda$. At $x = %d$ and $\\lambda = %d$, enter the residual.", a, x, mult), 2*x+mult,
 			fmt.Sprintf("The residual is 2·%d + %d = %d; a constrained optimum needs it to vanish.", x, mult, 2*x+mult))
 	default:
 		c := 2 * limit(1, 40)
-		return at(kp, fmt.Sprintf("Minimize x^2 + y^2 subject to x + y = %d. Enter the Lagrange multiplier λ at the optimum.", c), c,
+		return at(kp, fmt.Sprintf("Minimize $x^2 + y^2$ subject to $x + y = %d$. Enter the Lagrange multiplier $\\lambda$ at the optimum.", c), c,
 			fmt.Sprintf("Stationarity gives 2x = 2y = λ, so λ = x + y = %d.", c))
 	}
 }
@@ -74,16 +74,16 @@ func (g *penaltyGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		x, a, mu := limit(1, 6), limit(2, 10), limit(1, 5)
 		violation := x - a
 		answer := x*x + mu*violation*violation
-		return at(kp, fmt.Sprintf("A penalty method evaluates f(x) + μ g(x)^2 with f(x) = x^2, g(x) = x - %d and μ = %d. At x = %d, enter the penalized value.", a, mu, x), answer,
-			fmt.Sprintf("x^2 = %d and g = %d, so the value is %d + %d·%d = %d.", x*x, violation, x*x, mu, violation*violation, answer))
+		return at(kp, fmt.Sprintf("A penalty method evaluates $f(x) + \\mu g(x)^2$ with $f(x) = x^2$, $g(x) = x - %d$ and $\\mu = %d$. At $x = %d$, enter the penalized value.", a, mu, x), answer,
+			fmt.Sprintf("$x^2 = %d$ and $g = %d$, so the value is $%d + %d \\cdot %d = %d$.", x*x, violation, x*x, mu, violation*violation, answer))
 	case 2:
 		a := 2 * limit(1, 30)
-		return at(kp, fmt.Sprintf("Minimize x^2 + (x - %d)^2 with μ = 1. Enter the minimizer.", a), a/2,
+		return at(kp, fmt.Sprintf("Minimize $x^2 + (x - %d)^2$ with $\\mu = 1$. Enter the minimizer.", a), a/2,
 			fmt.Sprintf("The derivative 2x + 2(x - %d) vanishes at x = %d.", a, a/2))
 	default:
 		a := limit(4, 40)
-		return at(kp, fmt.Sprintf("Minimize x^2 subject to x = %d with the penalty μ(x - %d)^2. The minimizer is %d μ/(1 + μ), so the constraint violation is %d/(1 + μ). Enter the smallest integer μ that makes the violation at most 1.", a, a, a, a), a-1,
-			fmt.Sprintf("The violation %d/(1 + μ) is at most 1 when μ ≥ %d, so the smallest integer is %d.", a, a-1, a-1))
+		return at(kp, fmt.Sprintf("Minimize $x^2$ subject to $x = %d$ with the penalty $\\mu(x - %d)^2$. The minimizer is $%d\\mu/(1 + \\mu)$, so the constraint violation is $%d/(1 + \\mu)$. Enter the smallest integer $\\mu$ that makes the violation at most 1.", a, a, a, a), a-1,
+			fmt.Sprintf("The violation $%d/(1 + \\mu)$ is at most 1 when $\\mu \\ge %d$, so the smallest integer is %d.", a, a-1, a-1))
 	}
 }
 
@@ -122,17 +122,17 @@ func (g *augmentedLagrangianGen) Generate(ctx generator.GeneratorContext) genera
 	switch kp {
 	case 1:
 		lambda, rho, gvalue := limit(1, 9), limit(1, 5), limit(-6, 6)
-		return at(kp, fmt.Sprintf("An augmented Lagrangian update is λ_new = λ + ρ g(x). At λ = %d, ρ = %d and g = %d, enter λ_new.", lambda, rho, gvalue), lambda+rho*gvalue,
-			fmt.Sprintf("λ_new = %d + %d·%d = %d.", lambda, rho, gvalue, lambda+rho*gvalue))
+		return at(kp, fmt.Sprintf("An augmented Lagrangian update is $\\lambda_{\\text{new}} = \\lambda + \\rho g(x)$. At $\\lambda = %d$, $\\rho = %d$ and $g = %d$, enter $\\lambda_{\\text{new}}$.", lambda, rho, gvalue), lambda+rho*gvalue,
+			fmt.Sprintf("$\\lambda_{\\text{new}} = %d + %d \\cdot %d = %d$.", lambda, rho, gvalue, lambda+rho*gvalue))
 	case 2:
 		x, lambda, rho, gvalue := limit(1, 9), limit(1, 5), 2*limit(1, 4), limit(-5, 5)
 		answer := x*x + lambda*gvalue + (rho/2)*gvalue*gvalue
-		return at(kp, fmt.Sprintf("Evaluate f + λ g + (ρ/2) g^2 with f = x^2, x = %d, λ = %d, ρ = %d and g = %d.", x, lambda, rho, gvalue), answer,
+		return at(kp, fmt.Sprintf("Evaluate $f + \\lambda g + (\\rho/2) g^2$ with $f = x^2$, $x = %d$, $\\lambda = %d$, $\\rho = %d$ and $g = %d$.", x, lambda, rho, gvalue), answer,
 			fmt.Sprintf("The value is %d + %d·%d + %d·%d = %d.", x*x, lambda, gvalue, rho/2, gvalue*gvalue, answer))
 	default:
 		gvalue := limit(-30, 30)
-		return at(kp, fmt.Sprintf("The augmented term is (ρ/2) g^2. Enter 2/ρ times that term when g = %d.", gvalue), gvalue*gvalue,
-			fmt.Sprintf("(2/ρ)·(ρ/2)g^2 = g^2 = %d.", gvalue*gvalue))
+		return at(kp, fmt.Sprintf("The augmented term is $(\\rho/2) g^2$. Enter $2/\\rho$ times that term when $g = %d$.", gvalue), gvalue*gvalue,
+			fmt.Sprintf("$(2/\\rho) \\cdot (\\rho/2)g^2 = g^2 = %d$.", gvalue*gvalue))
 	}
 }
 
@@ -183,11 +183,11 @@ func (g *activeSetGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			fmt.Sprintf("The differences are %d and %d, so the largest is %d.", x-b1, y-b2, answer))
 	case 2:
 		c := 2 * limit(1, 40)
-		return at(kp, fmt.Sprintf("An active-set step solves the equality-constrained subproblem: minimize x^2 + y^2 subject to x + y = %d. Enter x.", c), c/2,
+		return at(kp, fmt.Sprintf("An active-set step solves the equality-constrained subproblem: minimize $x^2 + y^2$ subject to $x + y = %d$. Enter $x$.", c), c/2,
 			fmt.Sprintf("The two variables are equal at the optimum, so x = %d/2 = %d.", c, c/2))
 	default:
 		a, b, x, y := limit(1, 5), limit(1, 5), limit(1, 8), limit(1, 8)
-		return at(kp, fmt.Sprintf("On a face with y fixed at %d, the objective is f(x, y) = x^2 + %d x + %d y. Enter the partial derivative in the free direction x at x = %d.", y, a, b, x), 2*x+a,
+		return at(kp, fmt.Sprintf("On a face with $y$ fixed at %d, the objective is $f(x, y) = x^2 + %dx + %dy$. Enter the partial derivative in the free direction $x$ at $x = %d$.", y, a, b, x), 2*x+a,
 			fmt.Sprintf("The partial in x is 2·%d + %d = %d; zero would make the point optimal on the face.", x, a, 2*x+a))
 	}
 }
@@ -205,17 +205,17 @@ func (g *trustRegionSubproblemGen) Generate(ctx generator.GeneratorContext) gene
 		a, k, delta := limit(2, 9), limit(-6, 6), limit(1, 6)
 		free := -k
 		answer := minInt(maxInt(free, -delta), delta)
-		return at(kp, fmt.Sprintf("Minimize (%d/2)x^2 + %d x over |x| ≤ %d. Enter x.", a, a*k, delta), answer,
-			fmt.Sprintf("The unconstrained minimizer is -%d/%d = %d, and the bound |x| ≤ %d keeps %d.", a*k, a, free, delta, answer))
+		return at(kp, fmt.Sprintf("Minimize $(%d/2)x^2 + %dx$ over $|x| \\le %d$. Enter $x$.", a, a*k, delta), answer,
+			fmt.Sprintf("The unconstrained minimizer is -%d/%d = %d, and the bound $|x| \\le %d$ keeps %d.", a*k, a, free, delta, answer))
 	case 2:
 		a1, k := limit(1, 6), limit(1, 6)
 		grad := -k * (a1 + 1)
-		return at(kp, fmt.Sprintf("Minimize (%d/2)x^2 + %d x with multiplier λ = 1. The solution is x = -g/(a + λ). Enter x.", a1, grad), k,
+		return at(kp, fmt.Sprintf("Minimize $(%d/2)x^2 + %dx$ with multiplier $\\lambda = 1$. The solution is $x = -g/(a + \\lambda)$. Enter $x$.", a1, grad), k,
 			fmt.Sprintf("x = -(%d)/(%d + 1) = %d.", grad, a1, k))
 	default:
 		p, q := limit(1, 8), limit(1, 8)
 		return at(kp, fmt.Sprintf("A boundary solution has components %d and %d. Enter its squared trust-region radius.", p, q), p*p+q*q,
-			fmt.Sprintf("The squared norm is %d^2 + %d^2 = %d, which the radius must match.", p, q, p*p+q*q))
+			fmt.Sprintf("The squared norm is $%d^2 + %d^2 = %d$, which the radius must match.", p, q, p*p+q*q))
 	}
 }
 
@@ -259,7 +259,7 @@ func (g *dualityGapGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	case 2:
 		k := limit(2, 40)
 		return at(kp, fmt.Sprintf("A stopping rule halves the gap each iteration. Starting from a gap of %d and stopping at a tolerance of 1, enter the number of halvings needed.", 1<<k), k,
-			fmt.Sprintf("%d halved %d times reaches 1, because 2^%d = %d.", 1<<k, k, k, 1<<k))
+			fmt.Sprintf("%d halved %d times reaches 1, because $2^{%d} = %d$.", 1<<k, k, k, 1<<k))
 	default:
 		g1, g2 := limit(5, 40), limit(1, 5)
 		return at(kp, fmt.Sprintf("Two candidate pairs have gaps %d and %d. Enter the difference of the larger minus the smaller.", g1, g1-g2), g2,

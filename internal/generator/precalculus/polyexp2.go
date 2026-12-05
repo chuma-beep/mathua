@@ -218,7 +218,7 @@ func (g *compositionValueGen) Generate(ctx generator.GeneratorContext) generator
 	return generator.Problem{
 		Question: fmt.Sprintf("For \\(f(x) = %dx + %d\\) and \\(g(x) = %dx + %d\\), evaluate \\((f \\circ g)(%d)\\).", a, b, c, d, k),
 		Answer:   fmt.Sprintf("%d", v),
-		Explanation: fmt.Sprintf("Compose from the inside out: g(%d) = %d*%d + %d = %d, then f of that is %d*%d + %d = %d.",
+		Explanation: fmt.Sprintf("Compose from the inside out: \\(g(%d) = %d \\cdot (%d) + %d = %d\\), then \\(f\\) of that is \\(%d \\cdot (%d) + %d = %d\\).",
 			k, c, k, d, c*k+d, a, c*k+d, b, v),
 		Facts: map[string]string{"value": fmt.Sprintf("%d", v)},
 	}

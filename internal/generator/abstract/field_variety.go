@@ -26,7 +26,7 @@ func (g *characteristicGen) Generate(ctx generator.GeneratorContext) generator.P
 	switch rand.Intn(3) {
 	case 0:
 		return generator.Problem{
-			Question:    fmt.Sprintf("What is the characteristic of the field F_%d (equivalently Z/%dZ)? (enter a number)", p, p),
+			Question:    fmt.Sprintf("What is the characteristic of the field $\\mathbb{F}_{%d}$ (equivalently $\\mathbb{Z}/%d\\mathbb{Z}$)? (enter a number)", p, p),
 			Answer:      strconv.Itoa(p),
 			Explanation: fmt.Sprintf("Adding the identity 1 in F_%d returns 0 after %d additions and not before, so the characteristic is %d.", p, p, p),
 			Facts: map[string]string{
@@ -37,7 +37,7 @@ func (g *characteristicGen) Generate(ctx generator.GeneratorContext) generator.P
 		n := 2 + rand.Intn(2)
 		order := abstractPow(p, n)
 		return generator.Problem{
-			Question:    fmt.Sprintf("The field F_%d has %d = %d^%d elements. What is its characteristic? (enter a number)", order, order, p, n),
+			Question:    fmt.Sprintf("The field $\\mathbb{F}_{%d}$ has $%d = %d^{%d}$ elements. What is its characteristic? (enter a number)", order, order, p, n),
 			Answer:      strconv.Itoa(p),
 			Explanation: fmt.Sprintf("F_%d contains a copy of F_%d, so adding 1 exactly %d times gives 0. The field order %d is not the characteristic.", order, p, p, order),
 			Facts: map[string]string{
@@ -46,18 +46,18 @@ func (g *characteristicGen) Generate(ctx generator.GeneratorContext) generator.P
 		}
 	default:
 		fields := []struct{ name, reason string }{
-			{"Q", "No positive multiple of 1 equals 0 in the rationals."},
-			{"R", "No positive multiple of 1 equals 0 in the reals."},
-			{"C", "The complex numbers contain Q and no positive multiple of 1 vanishes."},
-			{"Q(√2)", "Q(√2) contains Q, whose characteristic is 0."},
-			{"Q(√3)", "Q(√3) contains Q, whose characteristic is 0."},
-			{"Q(√5)", "Q(√5) contains Q, whose characteristic is 0."},
-			{"Q(√7)", "Q(√7) contains Q, whose characteristic is 0."},
-			{"Q(√2,√3)", "A composite of characteristic-0 extensions still contains Q."},
+			{"\\mathbb{Q}", "No positive multiple of 1 equals 0 in the rationals."},
+			{"\\mathbb{R}", "No positive multiple of 1 equals 0 in the reals."},
+			{"\\mathbb{C}", "The complex numbers contain Q and no positive multiple of 1 vanishes."},
+			{"\\mathbb{Q}(\\sqrt{2})", "Q(√2) contains Q, whose characteristic is 0."},
+			{"\\mathbb{Q}(\\sqrt{3})", "Q(√3) contains Q, whose characteristic is 0."},
+			{"\\mathbb{Q}(\\sqrt{5})", "Q(√5) contains Q, whose characteristic is 0."},
+			{"\\mathbb{Q}(\\sqrt{7})", "Q(√7) contains Q, whose characteristic is 0."},
+			{"\\mathbb{Q}(\\sqrt{2}, \\sqrt{3})", "A composite of characteristic-0 extensions still contains Q."},
 		}
 		f := fields[rand.Intn(len(fields))]
 		return generator.Problem{
-			Question:    fmt.Sprintf("What is the characteristic of the field %s? (enter a number)", f.name),
+			Question:    fmt.Sprintf("What is the characteristic of the field $%s$? (enter a number)", f.name),
 			Answer:      "0",
 			Explanation: f.reason,
 			Facts: map[string]string{

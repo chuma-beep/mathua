@@ -894,7 +894,7 @@ func (g *transformationsGen) Generate(ctx generator.GeneratorContext) generator.
 	return generator.Problem{
 		Question:    fmt.Sprintf("Under the linear transformation \\(T(x,y) = (%dx,%dy)\\), where does the point \\((%d,%d)\\) map to?", a, b, x, y),
 		Answer:      fmt.Sprintf("(%d,%d)", a*x, b*y),
-		Explanation: fmt.Sprintf("T(%d,%d) = (%d*%d, %d*%d) = (%d,%d)", x, y, a, x, b, y, a*x, b*y),
+		Explanation: fmt.Sprintf("\\(T(%d,%d) = (%d \\cdot (%d), %d \\cdot (%d)) = (%d,%d)\\)", x, y, a, x, b, y, a*x, b*y),
 	}
 }
 
@@ -1659,7 +1659,7 @@ func (g *rankGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 			Question: fmt.Sprintf("What is the rank of matrix \\(%s\\)?", formatMatrix(m)),
 			Answer:   "1",
 			Explanation: fmt.Sprintf("Subgoal 1: Recall that the rank is the dimension of the subspace spanned by the row vectors.\n" +
-				"Subgoal 2: Observe that row 2 = 2 \\times row 1 and row 3 = 3 \\times row 1, meaning all rows are scalar multiples of row 1.\n" +
+				"Subgoal 2: Observe that row 2 = 2 × row 1 and row 3 = 3 × row 1, meaning all rows are scalar multiples of row 1.\n" +
 				"Subgoal 3: Conclude the row space is 1-dimensional, so \\(\\operatorname{rank}(A) = 1\\)."),
 		}
 	}

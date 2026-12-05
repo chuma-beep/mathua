@@ -152,7 +152,7 @@ func (g *wronskianGen) Generate(ctx generator.GeneratorContext) generator.Proble
 	ans := strconv.Itoa(v)
 
 	q := fmt.Sprintf("Find the Wronskian \\(W(x^{%d}, x^{%d})\\) evaluated at \\(x = %d\\).", m, n, x)
-	exp := fmt.Sprintf("Subgoal 1: State governing formula. The Wronskian of two differentiable functions f(x) and g(x) is defined by the determinant W(f, g)(x) = f(x)g'(x) - f'(x)g(x).\n\nSubgoal 2: Substitute parameters. Differentiating f(x) = x^{%d} gives f'(x) = %d x^{%d}. Differentiating g(x) = x^{%d} gives g'(x) = %d x^{%d}. The Wronskian is W(x) = x^{%d}(%d x^{%d}) - (%d x^{%d})x^{%d} = (%d - %d)x^{%d} = %d x^{%d}.\n\nSubgoal 3: Evaluate and simplify. Evaluate the expression at x = %d: W(%d) = %d(%d)^{%d} = %d.",
+	exp := fmt.Sprintf("Subgoal 1: State governing formula. The Wronskian of two differentiable functions \\(f(x)\\) and \\(g(x)\\) is defined by the determinant \\(W(f, g)(x) = f(x)g'(x) - f'(x)g(x)\\).\n\nSubgoal 2: Substitute parameters. Differentiating \\(f(x) = x^{%d}\\) gives \\(f'(x) = %dx^{%d}\\). Differentiating \\(g(x) = x^{%d}\\) gives \\(g'(x) = %dx^{%d}\\). The Wronskian is \\(W(x) = x^{%d}(%dx^{%d}) - (%dx^{%d})x^{%d} = (%d - %d)x^{%d} = %dx^{%d}\\).\n\nSubgoal 3: Evaluate and simplify. Evaluate the expression at \\(x = %d\\): \\(W(%d) = %d(%d)^{%d} = %d\\).",
 		m, m, m-1, n, n, n-1, m, n, n-1, m, m-1, n, n, m, expVal, delta, expVal, x, x, delta, x, expVal, v)
 
 	return generator.Problem{
@@ -222,7 +222,7 @@ func (g *laplaceValueGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		f := laplaceFactorial(n)
 		ans := strconv.Itoa(f)
 		q := fmt.Sprintf("Evaluate the Laplace transform \\(L\\{t^{%d}\\}(s)\\) at \\(s = 1\\).", n)
-		exp := fmt.Sprintf("Subgoal 1: State governing formula. The Laplace transform of the power function t^n for a non-negative integer n is L{t^n}(s) = n! / s^{n+1} for s > 0.\n\nSubgoal 2: Substitute parameters. Substitute power n = %d and evaluation point s = 1 into the transform: L{t^%d}(1) = %d! / 1^{%d}.\n\nSubgoal 3: Evaluate and simplify. Compute the factorial %d! = %d and divide by 1: %d / 1 = %d.",
+		exp := fmt.Sprintf("Subgoal 1: State governing formula. The Laplace transform of the power function \\(t^n\\) for a non-negative integer \\(n\\) is \\(L\\{t^n\\}(s) = n! / s^{n+1}\\) for \\(s > 0\\).\n\nSubgoal 2: Substitute parameters. Substitute power \\(n = %d\\) and evaluation point \\(s = 1\\) into the transform: \\(L\\{t^{%d}\\}(1) = %d! / 1^{%d}\\).\n\nSubgoal 3: Evaluate and simplify. Compute the factorial \\(%d! = %d\\) and divide by 1: \\(%d / 1 = %d\\).",
 			n, n, n, n+1, n, f, f, f)
 		return generator.Problem{
 			Question:    q,
@@ -235,7 +235,7 @@ func (g *laplaceValueGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		n := rand.Intn(13)
 		ans := strconv.Itoa(n + 1)
 		q := fmt.Sprintf("For the transform \\(L\\{t^{%d}\\}(s)\\) written as n! over s to the power n + 1, enter the exponent of s in the denominator.", n)
-		exp := fmt.Sprintf("Subgoal 1: State governing formula. The Laplace transform of t^n is L{t^n}(s) = n! / s^{n+1}, so the denominator carries s raised to the power n + 1.\n\nSubgoal 2: Substitute parameters. The power in the question is n = %d, so the exponent is n + 1 = %d.\n\nSubgoal 3: Evaluate and simplify. The denominator is s to the power %d.",
+		exp := fmt.Sprintf("Subgoal 1: State governing formula. The Laplace transform of \\(t^n\\) is \\(L\\{t^n\\}(s) = n! / s^{n+1}\\), so the denominator carries \\(s\\) raised to the power \\(n + 1\\).\n\nSubgoal 2: Substitute parameters. The power in the question is \\(n = %d\\), so the exponent is \\(n + 1 = %d\\).\n\nSubgoal 3: Evaluate and simplify. The denominator is \\(s\\) to the power %d.",
 			n, n+1, n+1)
 		return generator.Problem{
 			Question:    q,
@@ -249,7 +249,7 @@ func (g *laplaceValueGen) Generate(ctx generator.GeneratorContext) generator.Pro
 		ans := strconv.Itoa(n + 1)
 		q := fmt.Sprintf("At \\(s = 1\\) the transform of \\(t^{%d}\\) equals %d!. Enter the transform of the next power at \\(s = 1\\) divided by the transform of \\(t^{%d}\\) at \\(s = 1\\).",
 			n, n, n)
-		exp := fmt.Sprintf("Subgoal 1: State governing formula. Since L{t^n}(1) = n!, the ratio of consecutive transforms is L{t^(n+1)}(1) / L{t^n}(1) = (n+1)! / n!.\n\nSubgoal 2: Substitute parameters. With n = %d the numerator is %d! and the denominator is %d!.\n\nSubgoal 3: Evaluate and simplify. The factorial ratio (n+1)! / n! equals n + 1, which is %d.",
+		exp := fmt.Sprintf("Subgoal 1: State governing formula. Since \\(L\\{t^n\\}(1) = n!\\), the ratio of consecutive transforms is \\(L\\{t^{n+1}\\}(1) / L\\{t^n\\}(1) = (n+1)! / n!\\).\n\nSubgoal 2: Substitute parameters. With \\(n = %d\\) the numerator is %d! and the denominator is %d!.\n\nSubgoal 3: Evaluate and simplify. The factorial ratio \\((n+1)! / n!\\) equals \\(n + 1\\), which is %d.",
 			n, n+1, n, n+1)
 		return generator.Problem{
 			Question:    q,
@@ -275,7 +275,7 @@ func (g *pdeDiscriminantGen) Generate(ctx generator.GeneratorContext) generator.
 	ans := strconv.Itoa(d)
 
 	q := fmt.Sprintf("For the equation \\(%du_{xx} %+du_{xy} %+du_{yy} = 0\\), find the discriminant \\(B^2 - 4AC\\).", a, b, c)
-	exp := fmt.Sprintf("Subgoal 1: State governing formula. For a second-order linear PDE in two variables A u_{xx} + B u_{xy} + C u_{yy} = 0, the discriminant is defined as Δ = B^2 - 4AC.\n\nSubgoal 2: Substitute parameters. Identify coefficients A = %d, B = %d and C = %d from the equation.\n\nSubgoal 3: Evaluate and simplify. Compute Δ = (%d)^2 - 4(%d)(%d) = %d - %d = %d.",
+	exp := fmt.Sprintf("Subgoal 1: State governing formula. For a second-order linear PDE in two variables \\(A u_{xx} + B u_{xy} + C u_{yy} = 0\\), the discriminant is defined as \\(\\Delta = B^2 - 4AC\\).\n\nSubgoal 2: Substitute parameters. Identify coefficients \\(A = %d\\), \\(B = %d\\) and \\(C = %d\\) from the equation.\n\nSubgoal 3: Evaluate and simplify. Compute \\(\\Delta = (%d)^2 - 4(%d)(%d) = %d - %d = %d\\).",
 		a, b, c, b, a, c, b*b, 4*a*c, d)
 
 	return generator.Problem{
