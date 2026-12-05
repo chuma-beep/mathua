@@ -92,7 +92,7 @@ export default function ConnectionsGuide() {
         </ol>
 
         <p className="text-xs text-mathua-muted">
-          Every approved web connector appears in <Link href="/settings" className="text-mathua-blue hover:underline">Settings</Link> so you can inspect last-used dates or revoke access in one click.
+          Every approved web connector appears in <Link href="/settings?tab=connections#setting-mcp-tokens" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> so you can inspect last-used dates or revoke access in one click.
         </p>
       </section>
 
@@ -108,7 +108,7 @@ export default function ConnectionsGuide() {
         </p>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
           <li>
-            Open <Link href="/settings" className="text-mathua-blue hover:underline">Settings</Link> and scroll to Connect AI tools (MCP).
+            Open <Link href="/settings?tab=connections#setting-mcp-tokens" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> and go to Connect AI tools (MCP).
           </li>
           <li>Enter a label (such as Gemini CLI, VS Code or Cursor), pick an expiry (30, 90 or 365 days) and click Create token.</li>
           <li>Click Copy config while the token is displayed. Mathua stores only a SHA-256 hash and cannot show the token again.</li>
@@ -148,7 +148,7 @@ export default function ConnectionsGuide() {
         </div>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
           <li>
-            Open <Link href="/settings/integrations" className="text-mathua-blue hover:underline">Connected apps</Link> or click Add course inside <Link href="/course-mapper" className="text-mathua-blue hover:underline">Course Mapper</Link> and switch to Cloud / Library.
+            Open <Link href="/settings?tab=connections#setting-connected-apps" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> or click Add course inside <Link href="/course-mapper" className="text-mathua-blue hover:underline">Course Mapper</Link> and switch to Cloud / Library.
           </li>
           <li>Click Connect Google Drive or Connect OneDrive and sign in on the provider&apos;s own page.</li>
           <li>For Google Drive, click Pick from Google Drive to choose any PDF, DOCX or Google Doc. Under the narrow <code className="font-mono text-xs">drive.file</code> scope, Mathua can only see files you explicitly pick.</li>
@@ -165,7 +165,7 @@ export default function ConnectionsGuide() {
         </div>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
           <li>
-            Open <Link href="/settings/integrations" className="text-mathua-blue hover:underline">Connected apps</Link> and connect Google Classroom or Canvas LMS.
+            Open <Link href="/settings?tab=connections#setting-connected-apps" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> and connect Google Classroom or Canvas LMS.
           </li>
           <li>
             Open <Link href="/course-mapper" className="text-mathua-blue hover:underline">Course Mapper</Link>, click Add course and open the Cloud / Library tab.
@@ -201,7 +201,7 @@ export default function ConnectionsGuide() {
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
           <li>Generate an API key in your chosen provider&apos;s dashboard.</li>
           <li>
-            Open <Link href="/settings/integrations" className="text-mathua-blue hover:underline">Connected apps</Link> and scroll to Bring your own AI key.
+            Open <Link href="/settings?tab=connections#setting-byok-keys" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> and go to Bring your own AI key.
           </li>
           <li>Click Add key for your provider, paste the key, optionally override the model ID and click Save.</li>
         </ol>
@@ -266,7 +266,7 @@ export default function ConnectionsGuide() {
         <ul className="list-disc pl-5 space-y-1.5 text-sm text-mathua-secondary leading-relaxed">
           <li>Every cloud and MCP grant is read-only unless you explicitly trigger an import.</li>
           <li>Uploaded syllabi, imported classes and API keys stay private to your account and never modify Mathua&apos;s shared curriculum.</li>
-          <li>Disconnecting an app in <Link href="/settings/integrations" className="text-mathua-blue hover:underline">Connected apps</Link> or revoking a token in <Link href="/settings" className="text-mathua-blue hover:underline">Settings</Link> takes effect immediately.</li>
+          <li>Disconnecting an app or revoking a token in <Link href="/settings?tab=connections" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> takes effect immediately.</li>
         </ul>
       </section>
     </div>
