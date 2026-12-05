@@ -147,6 +147,7 @@ const dashboardFixture = {
 
 describe('Course Mapper dashboard categories', () => {
   beforeEach(() => {
+    window.history.replaceState({}, '', '/course-mapper?map=m1')
     api.getEntitlements.mockResolvedValue({ plan: 'premium', status: 'active', premium: true, capabilities: ['core_learning', 'course_mapper'] })
     api.listCourseMapper.mockResolvedValue({ documents: [{ id: 'd1', filename: 's.pdf', content_type: 'application/pdf', size_bytes: 10, sha256: 'x', page_count: 1, status: 'extracted', error: '', created_at: '', updated_at: '' }], maps: [{ id: 'm1', document_id: 'd1', status: 'confirmed', daily_minutes: 30, created_at: '', updated_at: '' }], limits: { max_bytes: 25 << 20, max_pages: 500 } })
     api.getCourseMap.mockResolvedValue(confirmedMap)
@@ -247,6 +248,7 @@ describe('Course Mapper extraction provenance and low-confidence mappings', () =
   }
 
   beforeEach(() => {
+    window.history.replaceState({}, '', '/course-mapper?map=m1')
     api.getEntitlements.mockResolvedValue({ plan: 'premium', status: 'active', premium: true, capabilities: ['core_learning', 'course_mapper'] })
     api.listCourseMapper.mockResolvedValue({ documents: [{ id: 'd1', filename: 's.pdf', content_type: 'application/pdf', size_bytes: 10, sha256: 'x', page_count: 1, status: 'extracted', error: '', created_at: '', updated_at: '' }], maps: [{ id: 'm1', document_id: 'd1', status: 'draft', daily_minutes: 30, created_at: '', updated_at: '' }], limits: { max_bytes: 25 << 20, max_pages: 500 } })
     api.getCourseMap.mockResolvedValue(draftMap)
@@ -350,5 +352,14 @@ describe('Course Mapper extraction provenance and low-confidence mappings', () =
     const confirmMap = screen.getByRole('button', { name: 'Use confident matches' }) as HTMLButtonElement
     expect(confirmMap.disabled).toBe(false)
     expect(screen.getByRole('button', { name: 'Confirm mapping' })).toBeTruthy()
+  })
+
+  it('lands on Your courses by default instead of auto-opening the previous course', async () => {
+    window.history.replaceState({}, '', '/course-mapper')
+    api.getCourseMap.mockClear()
+    render(<CourseMapperPage />)
+    expect(await screen.findByTestId('course-card-deck')).toBeTruthy()
+    expect(screen.getAllByText('Your courses').length).toBeGreaterThan(0)
+    expect(api.getCourseMap).not.toHaveBeenCalled()
   })
 })

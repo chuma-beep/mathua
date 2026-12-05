@@ -201,7 +201,12 @@ describe('TopicRow', () => {
 })
 
 describe('CourseMapperPage v3 flows', () => {
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/course-mapper')
+  })
+
   it('renders origin badge, rescue chips and bulk accept without touching unplaced rows', async () => {
+    window.history.replaceState({}, '', '/course-mapper?map=m1')
     const draftMap: CourseMap = {
       id: 'm1',
       document_id: 'd1',
@@ -291,6 +296,7 @@ describe('CourseMapperPage v3 flows', () => {
   })
 
   it('renders EmptyMap for an empty draft map and discards cleanly', async () => {
+    window.history.replaceState({}, '', '/course-mapper?map=m-empty')
     const emptyMap: CourseMap = {
       id: 'm-empty',
       document_id: 'd-empty',
@@ -332,6 +338,7 @@ describe('CourseMapperPage v3 flows', () => {
   })
 
   it('filters topics, shows Unsaved changes and closes the review drawer on Escape', async () => {
+    window.history.replaceState({}, '', '/course-mapper?map=m2')
     const draftMap: CourseMap = {
       id: 'm2',
       document_id: 'd2',
@@ -451,9 +458,7 @@ describe('CourseMapperPage v3 flows', () => {
     })
 
     render(<CourseMapperPage />)
-    // Wait for initial map load to settle, then navigate to Courses library via the switcher breadcrumb.
-    expect(await screen.findByRole('heading', { name: 'Analysis Notes' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Courses' }))
+    // /course-mapper lands directly on the Courses library showing all courses.
     expect(await screen.findByTestId('course-card-deck')).toBeTruthy()
     expect(screen.getByText('Add a new course')).toBeTruthy()
     expect(screen.getByText('Showing 1 to 8 of 11 courses')).toBeTruthy()
@@ -701,6 +706,7 @@ describe('CourseMapperPage v3 flows', () => {
       count: 2,
     })
 
+    window.history.replaceState({}, '', '/course-mapper?map=m-brief')
     render(<CourseMapperPage />)
     fireEvent.click(await screen.findByRole('button', { name: 'Copy study brief' }))
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1))

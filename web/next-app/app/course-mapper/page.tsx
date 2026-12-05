@@ -230,11 +230,10 @@ export default function CourseMapperPage() {
   }, [])
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('mathua_course_mapper_map')
-      if (saved) setSelectedMapID(saved)
-    } catch {
-      // ignore storage failures
+    if (typeof window === 'undefined') return
+    const mapParam = new URLSearchParams(window.location.search).get('map')?.trim()
+    if (mapParam) {
+      setSelectedMapID(mapParam)
     }
   }, [])
 
@@ -324,9 +323,6 @@ export default function CourseMapperPage() {
             setDocuments(res.documents)
             setMaps(res.maps)
             if (res.limits) setLimits(res.limits)
-            if (res.maps.length > 0) {
-              setSelectedMapID((current) => current || res.maps[0].id)
-            }
           })
           .catch((err) => {
             if (!live) return
@@ -380,18 +376,15 @@ export default function CourseMapperPage() {
         } catch {
           setResumeSession('')
         }
-        try {
-          localStorage.setItem('mathua_course_mapper_map', nextMap.id)
-        } catch {
-          // ignore storage failures
-        }
       })
       .catch((err) => {
         if (!live) return
         if (getErrorStatus(err) === 404) {
           setMap(null)
           setSelectedTopic(null)
+          setSelectedMapID('')
           setStage('home')
+          syncMapQuery('')
         } else if (getErrorStatus(err) === 403) {
           setUpgrade(true)
         } else {
@@ -445,6 +438,21 @@ export default function CourseMapperPage() {
     try { localStorage.setItem('mathua_course_tour_done', '1') } catch { /* ignore */ }
   }
 
+  const syncMapQuery = (id: string) => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    if (id) params.set('map', id)
+    else params.delete('map')
+    const nextSearch = params.toString()
+    const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`
+    window.history.replaceState({}, '', nextUrl)
+  }
+
+  const openHome = () => {
+    setStage('home')
+    syncMapQuery('')
+  }
+
   const openMap = (id: string, targetStage: Stage = 'overview') => {
     setSelectedMapID(id)
     setSelectedTopic(null)
@@ -456,11 +464,7 @@ export default function CourseMapperPage() {
     setTopicFilter('all')
     setStage(targetStage)
     setAnnouncement(targetStage === 'review' ? 'Opening syllabus topics.' : 'Opening course overview.')
-    try {
-      localStorage.setItem('mathua_course_mapper_map', id)
-    } catch {
-      // ignore storage failures
-    }
+    syncMapQuery(id)
   }
 
   const openUploadModal = (droppedFile?: File, tab: UploadSourceTab = 'file') => {
@@ -483,7 +487,7 @@ export default function CourseMapperPage() {
         setPlan(null)
         setDashboard(null)
         setSelectedMapID('')
-        try { localStorage.removeItem('mathua_course_mapper_map') } catch { /* ignore */ }
+        syncMapQuery('')
       }
       setNotice('The course document and its derived records were deleted.')
       await refreshList()
@@ -565,11 +569,7 @@ export default function CourseMapperPage() {
     setPastedTitle('')
     setPastedText('')
     if (fileInput.current) fileInput.current.value = ''
-    try {
-      localStorage.setItem('mathua_course_mapper_map', nextMap.id)
-    } catch {
-      // ignore
-    }
+    syncMapQuery(nextMap.id)
   }
 
   const upload = async () => {
@@ -708,11 +708,7 @@ export default function CourseMapperPage() {
           ? `Course map built from ${result.filename}.`
           : `Opened existing course map for ${result.filename}.`,
       )
-      try {
-        localStorage.setItem('mathua_course_mapper_map', nextMap.id)
-      } catch {
-        // ignore
-      }
+      syncMapQuery(nextMap.id)
     } catch (err) {
       setUploadError(getErrorMessage(err))
     } finally {
@@ -878,11 +874,7 @@ export default function CourseMapperPage() {
       setStage('home')
       setNotice('The empty map and document were discarded.')
       setAnnouncement('Empty map discarded.')
-      try {
-        localStorage.removeItem('mathua_course_mapper_map')
-      } catch {
-        // ignore
-      }
+      syncMapQuery('')
       await refreshList()
     } catch (err) {
       setError(getErrorMessage(err))
@@ -1120,11 +1112,7 @@ export default function CourseMapperPage() {
       setStage('home')
       setNotice('The course document and its derived records were deleted.')
       setAnnouncement('Course document deleted.')
-      try {
-        localStorage.removeItem('mathua_course_mapper_map')
-      } catch {
-        // ignore
-      }
+      syncMapQuery('')
       await refreshList()
     } catch (err) {
       setSaveError(getErrorMessage(err))
@@ -1152,11 +1140,7 @@ export default function CourseMapperPage() {
       setStage('overview')
       setNotice('The document was extracted on retry. The course graph is ready.')
       setAnnouncement('Document extracted. The course graph is ready.')
-      try {
-        localStorage.setItem('mathua_course_mapper_map', res.map.id)
-      } catch {
-        // ignore
-      }
+      syncMapQuery(res.map.id)
     } catch (err) {
       setUploadError(getErrorMessage(err))
     } finally {
@@ -1523,12 +1507,12 @@ export default function CourseMapperPage() {
                 currentTitle={courseTitle}
                 currentCode={courseCode}
                 onSelectMap={(id) => openMap(id, 'overview')}
-                onOpenLibrary={() => setStage('home')}
+                onOpenLibrary={openHome}
                 onOpenUpload={() => openUploadModal()}
               />
             ) : (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => setStage('home')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'home' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'home' ? 'page' : undefined}>Courses</button>
+                <button type="button" onClick={openHome} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'home' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'home' ? 'page' : undefined}>Courses</button>
               </div>
             )}
 
