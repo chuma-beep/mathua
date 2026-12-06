@@ -518,20 +518,20 @@ export default function SocraticStudio({
       {/* Right Tutoring Room */}
       <div className="min-h-0 min-w-0 flex-1 flex flex-col lg:h-full lg:overflow-hidden">
         {/* Session top bar */}
-        <div className="shrink-0 border-b border-mathua-border bg-mathua-surface px-4 py-3 sm:px-6 space-y-2.5">
+        <div className="shrink-0 border-b border-mathua-border bg-mathua-surface px-3.5 py-2.5 sm:px-6 sm:py-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate text-base sm:text-lg font-normal text-mathua-primary">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h2 className="truncate text-sm sm:text-lg font-normal text-mathua-primary">
                   {activeSession.topic_title}
                 </h2>
                 {activeSession.used_ai && activeSession.using_user_model && (
-                  <span className="border border-mathua-border bg-mathua-bg px-2 py-0.5 font-mono text-[10px] text-mathua-secondary">
+                  <span className="border border-mathua-border bg-mathua-bg px-1.5 py-0.5 font-mono text-[10px] text-mathua-secondary">
                     Using your model{activeSession.provider ? ` (${activeSession.provider})` : ''}
                   </span>
                 )}
                 {activeSession.difficulty_bias !== 0 && (
-                  <span className="border border-mathua-blue bg-mathua-blue-faint px-2 py-0.5 font-mono text-[10px] text-mathua-blue">
+                  <span className="border border-mathua-blue bg-mathua-blue-faint px-1.5 py-0.5 font-mono text-[10px] text-mathua-blue">
                     {activeSession.difficulty_bias > 0
                       ? `Harder +${activeSession.difficulty_bias}`
                       : `Easier ${activeSession.difficulty_bias}`}
@@ -539,19 +539,19 @@ export default function SocraticStudio({
                 )}
               </div>
               {activeSubskill && (
-                <p className="mt-0.5 truncate font-mono text-[11px] text-mathua-muted">
+                <p className="mt-0.5 truncate font-mono text-[10px] sm:text-[11px] text-mathua-muted">
                   Focus: {activeSubskill.title} ({activeSubskill.level}/{activeSession.target_level})
                 </p>
               )}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileMapOpen((v) => !v)}
                 className="lg:hidden h-8 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[11px] text-mathua-primary"
               >
-                Skill Map ({activeSession.overall_percent}%)
+                Map ({activeSession.overall_percent}%)
               </button>
               {fullPageHref && (
                 <Link
@@ -575,8 +575,18 @@ export default function SocraticStudio({
             </div>
           </div>
 
-          {/* 4-stage phase stepper */}
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+          {/* Compact mobile phase indicator (< sm) */}
+          <div className="flex sm:hidden items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+            <span className="border border-mathua-blue bg-mathua-blue-faint px-2 py-0.5 text-mathua-blue">
+              Step {currentStepIdx + 1}/4 · {PHASE_STEPS[currentStepIdx]?.label}
+            </span>
+            {activeSession.phase === 'spaced_review' && (
+              <span className="text-mathua-blue">Spaced review</span>
+            )}
+          </div>
+
+          {/* Full 4-stage phase stepper (sm+) */}
+          <div className="hidden sm:flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
             {PHASE_STEPS.map((step, idx) => {
               const active = idx === currentStepIdx
               const done = idx < currentStepIdx || activeSession.phase === 'completed'
@@ -711,7 +721,7 @@ export default function SocraticStudio({
                       )}
                     </div>
                   </div>
-                  <div className="whitespace-pre-wrap text-sm leading-relaxed text-mathua-primary">
+                  <div className="overflow-x-auto whitespace-pre-wrap text-sm leading-relaxed text-mathua-primary">
                     <KatexContent>{turn.content}</KatexContent>
                   </div>
                 </div>
@@ -737,9 +747,9 @@ export default function SocraticStudio({
           </div>
         </div>
 
-        {/* Docked composer with quick commands */}
-        <div className="shrink-0 border-t border-mathua-border bg-mathua-surface px-4 py-3 sm:px-8">
-          <div className="mx-auto w-full max-w-3xl space-y-2.5">
+        {/* Docked composer with single-row scrollable quick commands */}
+        <div className="sticky bottom-0 z-10 shrink-0 border-t border-mathua-border bg-mathua-surface px-3.5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:px-8 sm:py-3">
+          <div className="mx-auto w-full max-w-3xl space-y-2">
             {!activeSession.used_ai && (
               <p className="font-mono text-[11px] text-mathua-muted">
                 Running with built-in prompts. To evaluate your answers live with your own AI model,
@@ -754,12 +764,12 @@ export default function SocraticStudio({
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => void sendTurn({ command: 'harder' })}
-                className="h-7 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
+                className="h-8 shrink-0 whitespace-nowrap border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
               >
                 Harder
               </button>
@@ -767,7 +777,7 @@ export default function SocraticStudio({
                 type="button"
                 disabled={busy}
                 onClick={() => void sendTurn({ command: 'easier' })}
-                className="h-7 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
+                className="h-8 shrink-0 whitespace-nowrap border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
               >
                 Easier
               </button>
@@ -775,15 +785,15 @@ export default function SocraticStudio({
                 type="button"
                 disabled={busy}
                 onClick={() => void sendTurn({ command: 'just_tell_me' })}
-                className="h-7 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
+                className="h-8 shrink-0 whitespace-nowrap border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
               >
-                Just tell me (this question)
+                Just tell me
               </button>
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => void sendTurn({ command: 'show_progress' })}
-                className="h-7 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
+                className="h-8 shrink-0 whitespace-nowrap border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
               >
                 Show progress
               </button>
@@ -795,7 +805,7 @@ export default function SocraticStudio({
                 if (!reply.trim() || busy) return
                 void sendTurn({ message: reply.trim() })
               }}
-              className="flex flex-col sm:flex-row items-stretch gap-2"
+              className="flex items-end gap-2"
             >
               <textarea
                 rows={2}
@@ -811,14 +821,14 @@ export default function SocraticStudio({
                 }}
                 disabled={busy}
                 maxLength={1500}
-                placeholder="Explain your reasoning (Enter to send, Shift+Enter for newline)..."
+                placeholder="Explain your reasoning..."
                 aria-label="Reply to Socratic Tutor"
                 className="min-w-0 flex-1 resize-none border border-mathua-border bg-mathua-bg px-3 py-2 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={busy || !reply.trim()}
-                className="min-h-[44px] shrink-0 border border-mathua-blue bg-mathua-blue px-5 font-mono text-xs text-mathua-surface hover:bg-mathua-primary hover:border-mathua-primary disabled:opacity-40"
+                className="min-h-[44px] shrink-0 border border-mathua-blue bg-mathua-blue px-4 sm:px-5 font-mono text-xs text-mathua-surface hover:bg-mathua-primary hover:border-mathua-primary disabled:opacity-40"
               >
                 Send
               </button>

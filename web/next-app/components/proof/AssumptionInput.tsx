@@ -63,7 +63,7 @@ export default function AssumptionInput({
                 >
                   {letter}
                 </span>
-                <KatexContent className="min-w-0 flex-1 text-sm leading-relaxed text-mathua-primary">
+                <KatexContent className="min-w-0 flex-1 overflow-x-auto text-sm leading-relaxed text-mathua-primary">
                   {assumption.statement}
                 </KatexContent>
               </label>

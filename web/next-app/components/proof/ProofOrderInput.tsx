@@ -124,16 +124,16 @@ export default function ProofOrderInput({
         {list.map((step, i) => (
           <li
             key={step.id}
-            className="flex flex-col gap-3 border border-mathua-border bg-mathua-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-2.5 border border-mathua-border bg-mathua-surface px-3.5 py-2.5 sm:px-4 sm:py-3 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex min-w-0 flex-1 items-start gap-3">
+            <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:gap-3">
               <span
                 aria-hidden="true"
                 className="mt-0.5 inline-flex h-5 w-6 shrink-0 items-center justify-center border border-mathua-border bg-mathua-bg font-mono text-[10px] text-mathua-muted"
               >
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <KatexContent className="text-sm leading-relaxed text-mathua-primary">
+              <KatexContent className="min-w-0 flex-1 overflow-x-auto text-sm leading-relaxed text-mathua-primary">
                 {step.statement}
               </KatexContent>
             </div>

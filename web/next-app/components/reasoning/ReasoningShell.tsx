@@ -54,16 +54,23 @@ export default function ReasoningShell({
 
   const showWorkspaceControls = loggedIn && !loading
 
+  const tabButtonClass = (active: boolean) =>
+    `h-9 md:h-8 px-2 sm:px-3.5 font-mono text-[11px] transition-colors truncate ${
+      active
+        ? 'bg-mathua-blue-faint text-mathua-blue'
+        : 'text-mathua-secondary hover:text-mathua-primary'
+    }`
+
   return (
-    <div className="min-h-screen lg:h-dvh lg:max-h-dvh lg:overflow-hidden flex flex-col bg-mathua-bg text-mathua-primary">
-      {/* Dedicated workspace top bar */}
+    <div className="min-h-dvh lg:h-dvh lg:max-h-dvh lg:overflow-hidden flex flex-col bg-mathua-bg text-mathua-primary">
+      {/* Dedicated workspace top bar: 2 clean rows on mobile (< md), 1 sleek row on md+ */}
       <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
-        <div className="flex h-14 items-center justify-between gap-2 px-3 sm:px-5">
-          {/* Left: Brand, back link and mobile browser trigger */}
+        <div className="flex h-12 md:h-14 items-center justify-between gap-2 px-3 sm:px-5">
+          {/* Left: Brand, back link and desktop list toggle */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               href="/profile"
-              className="inline-flex h-9 items-center gap-2 font-mono text-xs text-mathua-secondary hover:text-mathua-blue no-underline shrink-0"
+              className="inline-flex h-9 items-center gap-1.5 sm:gap-2 font-mono text-xs text-mathua-secondary hover:text-mathua-blue no-underline shrink-0"
               aria-label="Back to Mathua"
             >
               <span aria-hidden="true" className="font-mono text-base text-mathua-blue">
@@ -86,7 +93,7 @@ export default function ReasoningShell({
                   aria-label={browserCollapsed ? 'Show exercise list' : 'Hide exercise list'}
                   aria-expanded={!browserCollapsed}
                   title={browserCollapsed ? 'Show exercise list' : 'Hide exercise list'}
-                  className="hidden lg:inline-flex h-8 items-center gap-1.5 border border-mathua-border bg-mathua-bg px-2 font-mono text-[10px] uppercase tracking-wider text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
+                  className="hidden lg:inline-flex h-8 items-center gap-1.5 border border-mathua-border bg-mathua-bg px-2 font-mono text-[10px] uppercase tracking-wider text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue shrink-0"
                 >
                   {browserCollapsed ? (
                     <>
@@ -104,23 +111,19 @@ export default function ReasoningShell({
             </div>
           </div>
 
-          {/* Center: Drills / Socratic Tutor / Progress segmented control */}
+          {/* Center tabs on md+ screens */}
           {showWorkspaceControls && (
             <div
               role="tablist"
               aria-label="Reasoning Lab views"
-              className="flex items-center border border-mathua-border bg-mathua-bg p-0.5 shrink-0"
+              className="hidden md:flex items-center border border-mathua-border bg-mathua-bg p-0.5 shrink-0"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'practice'}
                 onClick={() => onSelectTab('practice')}
-                className={`h-8 px-2.5 sm:px-3.5 font-mono text-[11px] transition-colors ${
-                  activeTab === 'practice'
-                    ? 'bg-mathua-blue-faint text-mathua-blue'
-                    : 'text-mathua-secondary hover:text-mathua-primary'
-                }`}
+                className={tabButtonClass(activeTab === 'practice')}
               >
                 Drills
               </button>
@@ -129,11 +132,7 @@ export default function ReasoningShell({
                 role="tab"
                 aria-selected={activeTab === 'tutor'}
                 onClick={() => onSelectTab('tutor')}
-                className={`h-8 px-2.5 sm:px-3.5 font-mono text-[11px] transition-colors ${
-                  activeTab === 'tutor'
-                    ? 'bg-mathua-blue-faint text-mathua-blue'
-                    : 'text-mathua-secondary hover:text-mathua-primary'
-                }`}
+                className={tabButtonClass(activeTab === 'tutor')}
               >
                 Socratic Tutor
               </button>
@@ -142,15 +141,11 @@ export default function ReasoningShell({
                 role="tab"
                 aria-selected={activeTab === 'progress'}
                 onClick={() => onSelectTab('progress')}
-                className={`h-8 px-2.5 sm:px-3.5 font-mono text-[11px] transition-colors ${
-                  activeTab === 'progress'
-                    ? 'bg-mathua-blue-faint text-mathua-blue'
-                    : 'text-mathua-secondary hover:text-mathua-primary'
-                }`}
+                className={tabButtonClass(activeTab === 'progress')}
               >
                 Progress
                 {totalCount > 0 && (
-                  <span className="ml-1.5 hidden sm:inline text-[10px] text-mathua-muted">
+                  <span className="ml-1.5 text-[10px] text-mathua-muted">
                     {solvedCount}/{totalCount}
                   </span>
                 )}
@@ -159,7 +154,7 @@ export default function ReasoningShell({
           )}
 
           {/* Right: Mobile exercise drawer trigger, sampler badge and theme toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {showWorkspaceControls && activeTab === 'practice' && mobileBrowserContent && (
               <Sheet open={mobileBrowserOpen} onOpenChange={onMobileBrowserOpenChange}>
                 <SheetTrigger asChild>
@@ -174,10 +169,10 @@ export default function ReasoningShell({
                 </SheetTrigger>
                 <SheetContent
                   side="left"
-                  className="w-[88vw] max-w-sm border-r border-mathua-border bg-mathua-surface p-0"
+                  className="flex h-dvh max-h-dvh w-[90vw] max-w-sm flex-col border-r border-mathua-border bg-mathua-surface p-0"
                 >
                   <SheetTitle className="sr-only">Reasoning exercises</SheetTitle>
-                  <div className="flex h-14 items-center justify-between border-b border-mathua-border px-4">
+                  <div className="flex h-12 shrink-0 items-center justify-between border-b border-mathua-border px-4">
                     <span className="font-mono text-xs uppercase tracking-wider text-mathua-primary">
                       Exercises ({visibleCount})
                     </span>
@@ -188,7 +183,7 @@ export default function ReasoningShell({
                       <Close size={15} isAnimated={false} />
                     </SheetClose>
                   </div>
-                  <div className="h-[calc(100%-3.5rem)] overflow-hidden flex flex-col">
+                  <div className="min-h-0 flex-1 overflow-hidden flex flex-col">
                     {mobileBrowserContent}
                   </div>
                 </SheetContent>
@@ -218,6 +213,56 @@ export default function ReasoningShell({
             )}
           </div>
         </div>
+
+        {/* Dedicated full-width 3-column tab row on mobile (< md) so nothing crowds or clips */}
+        {showWorkspaceControls && (
+          <div
+            aria-label="Mobile Reasoning Lab views"
+            className="grid grid-cols-3 border-t border-mathua-border bg-mathua-bg md:hidden"
+          >
+            <button
+              type="button"
+              aria-pressed={activeTab === 'practice'}
+              onClick={() => onSelectTab('practice')}
+              className={`h-10 border-r border-mathua-border px-2 font-mono text-[11px] transition-colors ${
+                activeTab === 'practice'
+                  ? 'bg-mathua-blue-faint text-mathua-blue'
+                  : 'text-mathua-secondary'
+              }`}
+            >
+              Drills
+            </button>
+            <button
+              type="button"
+              aria-pressed={activeTab === 'tutor'}
+              onClick={() => onSelectTab('tutor')}
+              className={`h-10 border-r border-mathua-border px-2 font-mono text-[11px] transition-colors ${
+                activeTab === 'tutor'
+                  ? 'bg-mathua-blue-faint text-mathua-blue'
+                  : 'text-mathua-secondary'
+              }`}
+            >
+              Tutor
+            </button>
+            <button
+              type="button"
+              aria-pressed={activeTab === 'progress'}
+              onClick={() => onSelectTab('progress')}
+              className={`h-10 px-2 font-mono text-[11px] transition-colors ${
+                activeTab === 'progress'
+                  ? 'bg-mathua-blue-faint text-mathua-blue'
+                  : 'text-mathua-secondary'
+              }`}
+            >
+              Progress
+              {totalCount > 0 && (
+                <span className="ml-1 text-[10px] text-mathua-muted">
+                  {solvedCount}/{totalCount}
+                </span>
+              )}
+            </button>
+          </div>
+        )}
       </header>
 
       {/* Optional slim top banner (Free sampler info or active ?concept= deep-link filter) */}

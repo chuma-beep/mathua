@@ -243,7 +243,7 @@ export default function ExerciseBrowser({
               <div
                 role="listbox"
                 aria-label="Filter by domain"
-                className="absolute left-0 right-0 z-30 mt-1 max-h-72 overflow-y-auto border border-mathua-border bg-mathua-surface p-1 shadow-sm min-w-[15rem]"
+                className="absolute left-0 z-30 mt-1 max-h-72 w-64 max-w-[calc(88vw-1.5rem)] overflow-y-auto border border-mathua-border bg-mathua-surface p-1 shadow-sm"
               >
                 <button
                   type="button"

@@ -63,7 +63,7 @@ export default function CounterexampleInput({
                 >
                   {letter}
                 </span>
-                <span className="min-w-0 flex-1 text-sm leading-relaxed text-mathua-primary">
+                <span className="min-w-0 flex-1 overflow-x-auto text-sm leading-relaxed text-mathua-primary">
                   <KatexContent>{candidate.statement}</KatexContent>
                 </span>
               </label>
