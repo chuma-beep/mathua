@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Loading from '../../components/Loading'
 import { proofInitialOrder, proofAnswerForOrder } from '../../components/proof/ProofInput'
 import SocraticCoach from '../../components/socratic/SocraticCoach'
+import SocraticStudio, { type SocraticConceptSuggestion } from '../../components/socratic/SocraticStudio'
 import ReasoningShell from '../../components/reasoning/ReasoningShell'
 import ExerciseBrowser from '../../components/reasoning/ExerciseBrowser'
 import ExerciseStage from '../../components/reasoning/ExerciseStage'
@@ -19,6 +20,7 @@ import {
   listReasoningAttempts,
   listReasoningExercises,
   submitReasoningAttempt,
+  type CreateSocraticSessionRequest,
   type ProofSubmission,
   type ReasoningAttemptRes,
   type ReasoningExercise,
@@ -57,6 +59,7 @@ export default function ReasoningPage() {
   const [historyError, setHistoryError] = useState('')
 
   const [workspaceTab, setWorkspaceTab] = useState<ReasoningWorkspaceTab>('practice')
+  const [tutorLaunch, setTutorLaunch] = useState<CreateSocraticSessionRequest | null>(null)
   const [browserCollapsed, setBrowserCollapsed] = useState(false)
   const [mobileBrowserOpen, setMobileBrowserOpen] = useState(false)
 
@@ -147,6 +150,26 @@ export default function ReasoningPage() {
     const exerciseID = params.get('exercise') ?? ''
     const conceptID = params.get('concept') ?? ''
     const domainParam = params.get('domain') ?? ''
+    const tabParam = params.get('tab') ?? ''
+    const mapParam = params.get('map') ?? ''
+    const topicParam = params.get('topic') ?? ''
+    if (tabParam === 'tutor') {
+      setWorkspaceTab('tutor')
+      if (mapParam) {
+        setTutorLaunch({
+          surface: 'course_topic',
+          map_id: mapParam,
+          topic_id: topicParam || undefined,
+          concept_id: conceptID || undefined,
+        })
+      } else if (exerciseID) {
+        setTutorLaunch({ surface: 'reasoning', exercise_id: exerciseID })
+      } else if (conceptID) {
+        setTutorLaunch({ surface: 'concept', concept_id: conceptID })
+      }
+    } else if (tabParam === 'progress') {
+      setWorkspaceTab('progress')
+    }
     if (params.get('mode') === 'recommended') setStatus('recommended')
     if (domainParam) setDomain(domainParam)
     if (conceptID) {
@@ -247,6 +270,30 @@ export default function ReasoningPage() {
     () => exercises.filter((e) => rollup[e.id]?.solved).length,
     [exercises, rollup],
   )
+
+  const tutorConcepts = useMemo<SocraticConceptSuggestion[]>(() => {
+    const seen = new Set<string>()
+    const out: SocraticConceptSuggestion[] = []
+    for (const ex of exercises) {
+      if (!ex.concept_id || seen.has(ex.concept_id)) continue
+      seen.add(ex.concept_id)
+      out.push({
+        id: ex.concept_id,
+        label: ex.concept_label || ex.concept_id,
+        domain: DOMAIN_LABELS[ex.domain] ?? ex.domain,
+      })
+    }
+    return out
+  }, [exercises])
+
+  function launchTutorForExercise(exercise: ReasoningExercise) {
+    setTutorLaunch({
+      surface: 'reasoning',
+      exercise_id: exercise.id,
+      concept_id: exercise.concept_id,
+    })
+    setWorkspaceTab('tutor')
+  }
 
   function toggleBrowserCollapsed() {
     setBrowserCollapsed((current) => {
@@ -513,6 +560,12 @@ export default function ReasoningPage() {
             </div>
           </div>
         </div>
+      ) : workspaceTab === 'tutor' ? (
+        <SocraticStudio
+          launchRequest={tutorLaunch}
+          onLaunchConsumed={() => setTutorLaunch(null)}
+          suggestedConcepts={tutorConcepts}
+        />
       ) : workspaceTab === 'progress' ? (
         <ReasoningProgressView
           exercises={exercises}
@@ -541,7 +594,11 @@ export default function ReasoningPage() {
         <div className="min-h-0 flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
           {/* Primary exercise stage + optional Socratic coach side panel (DOM-first, visual right on desktop) */}
           <div className="min-h-0 min-w-0 flex-1 flex flex-col xl:flex-row lg:order-2 lg:h-full lg:overflow-y-auto xl:overflow-hidden">
-            <div className="min-h-0 min-w-0 flex-1 xl:h-full xl:overflow-y-auto">
+            <div
+              className={`min-h-0 min-w-0 flex-1 ${
+                socraticOpen ? 'xl:h-full xl:overflow-hidden' : 'lg:h-full lg:overflow-hidden'
+              }`}
+            >
               <ExerciseStage
                 exercise={selected}
                 proof={proof}
@@ -556,6 +613,7 @@ export default function ReasoningPage() {
                 onToggleSocraticMode={toggleSocraticMode}
                 socraticOpen={socraticOpen}
                 onToggleSocraticOpen={() => setSocraticOpen((open) => !open)}
+                onLaunchTutor={launchTutorForExercise}
                 onSubmit={submit}
                 onReset={reset}
                 onPrev={prevExercise}

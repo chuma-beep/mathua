@@ -4,7 +4,7 @@ import { type RefObject } from 'react'
 import Link from 'next/link'
 import KatexContent from '../KatexContent'
 import ProofInput from '../proof/ProofInput'
-import { ChevronLeft, ChevronRight, Lightbulb } from '../icons'
+import { BookOpen, ChevronLeft, ChevronRight, Lightbulb } from '../icons'
 import type {
   ProofItem,
   ReasoningAttemptRes,
@@ -28,6 +28,7 @@ interface ExerciseStageProps {
   onToggleSocraticMode: () => void
   socraticOpen: boolean
   onToggleSocraticOpen: () => void
+  onLaunchTutor?: (exercise: ReasoningExercise) => void
   onSubmit: () => void
   onReset: () => void
   onPrev: () => void
@@ -53,6 +54,7 @@ export default function ExerciseStage({
   onToggleSocraticMode,
   socraticOpen,
   onToggleSocraticOpen,
+  onLaunchTutor,
   onSubmit,
   onReset,
   onPrev,
@@ -84,237 +86,263 @@ export default function ExerciseStage({
   return (
     <article
       ref={detailRef}
-      className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-8 sm:py-8 space-y-6"
+      className="flex min-h-full flex-col lg:h-full lg:min-h-0"
     >
-      {/* Compact top metadata and navigation strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border pb-3">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-mathua-muted">
-          <span className="uppercase tracking-wider text-mathua-secondary">{domainLabel}</span>
-          <span aria-hidden="true">·</span>
-          <span>{reasoningKindLabel(exercise.kind)}</span>
-          {positionLabel && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{positionLabel}</span>
-            </>
-          )}
-          {rollup && rollup.attempts > 0 && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="text-mathua-primary">
-                Best {rollup.best_score} / 100
+      {/* Scrollable exercise content */}
+      <div className="min-h-0 flex-1 lg:overflow-y-auto">
+        <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-8 sm:py-8 space-y-6">
+          {/* Crisp single-line header bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border pb-3">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-mathua-muted">
+              <span className="border border-mathua-border bg-mathua-surface px-2 py-0.5 uppercase tracking-wider text-mathua-secondary">
+                {domainLabel}
               </span>
-              <span>
-                {rollup.attempts === 1 ? '1 attempt' : `${rollup.attempts} attempts`}
-              </span>
-            </>
-          )}
-        </div>
+              <span>{reasoningKindLabel(exercise.kind)}</span>
+              {positionLabel && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{positionLabel}</span>
+                </>
+              )}
+              {rollup && rollup.attempts > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-mathua-primary">
+                    Best {rollup.best_score} / 100
+                  </span>
+                  <span>
+                    {rollup.attempts === 1 ? '1 attempt' : `${rollup.attempts} attempts`}
+                  </span>
+                </>
+              )}
+            </div>
 
-        <div className="flex items-center gap-1.5">
-          <Link
-            href={`/learn?concept=${encodeURIComponent(exercise.concept_id)}`}
-            className="inline-flex min-h-[44px] items-center px-2 font-mono text-[11px] text-mathua-blue hover:underline underline-offset-2"
-          >
-            Open {exercise.concept_label} in Learn →
-          </Link>
-          {canStep && (
-            <div className="flex items-center border border-mathua-border bg-mathua-surface">
-              <button
-                type="button"
-                onClick={onPrev}
-                aria-label="Previous exercise"
-                title="Previous exercise"
-                className="flex h-9 w-9 items-center justify-center text-mathua-secondary hover:bg-mathua-bg hover:text-mathua-blue"
+            <div className="flex items-center gap-1.5 shrink-0">
+              <Link
+                href={`/learn?concept=${encodeURIComponent(exercise.concept_id)}`}
+                aria-label={`Open ${exercise.concept_label} in Learn`}
+                title={`Open ${exercise.concept_label} in Learn`}
+                className="inline-flex min-h-[44px] items-center gap-1.5 border border-mathua-border bg-mathua-surface px-3 font-mono text-[11px] text-mathua-blue hover:border-mathua-blue no-underline"
               >
-                <ChevronLeft size={15} isAnimated={false} />
-              </button>
-              <span aria-hidden="true" className="h-5 w-px bg-mathua-border" />
-              <button
-                type="button"
-                onClick={onNext}
-                aria-label="Next exercise in list"
-                title="Next exercise"
-                className="flex h-9 w-9 items-center justify-center text-mathua-secondary hover:bg-mathua-bg hover:text-mathua-blue"
-              >
-                <ChevronRight size={15} isAnimated={false} />
-              </button>
+                <BookOpen size={13} isAnimated={false} />
+                <span>Learn →</span>
+              </Link>
+              {canStep && (
+                <div className="flex items-center border border-mathua-border bg-mathua-surface">
+                  <button
+                    type="button"
+                    onClick={onPrev}
+                    aria-label="Previous exercise"
+                    title="Previous exercise"
+                    className="flex h-11 w-9 items-center justify-center text-mathua-secondary hover:bg-mathua-bg hover:text-mathua-blue"
+                  >
+                    <ChevronLeft size={15} isAnimated={false} />
+                  </button>
+                  <span aria-hidden="true" className="h-5 w-px bg-mathua-border" />
+                  <button
+                    type="button"
+                    onClick={onNext}
+                    aria-label="Next exercise in list"
+                    title="Next exercise"
+                    className="flex h-11 w-9 items-center justify-center text-mathua-secondary hover:bg-mathua-bg hover:text-mathua-blue"
+                  >
+                    <ChevronRight size={15} isAnimated={false} />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Exercise title + concept subtitle */}
+          <div className="space-y-1.5">
+            <h2
+              ref={headingRef}
+              tabIndex={-1}
+              className="text-xl sm:text-2xl font-normal tracking-tight text-mathua-primary focus:outline-none"
+            >
+              {exercise.title}
+            </h2>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-mathua-muted">
+              <span>{exercise.concept_label}</span>
+              {exercise.kp_label && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    KP {exercise.kp_ordinal}: {exercise.kp_label}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Framed prompt card (single concise instruction, zero duplication below) */}
+          <div className="border border-mathua-border bg-mathua-surface p-5 space-y-3">
+            <div className="text-[15px] leading-relaxed text-mathua-primary">
+              <KatexContent>{exercise.prompt}</KatexContent>
+            </div>
+            <p className="border-t border-mathua-border pt-2.5 font-mono text-[11px] text-mathua-muted">
+              {REASONING_KIND_HINT[exercise.kind]}
+            </p>
+          </div>
+
+          {/* Interactive answer surface */}
+          <div>
+            <ProofInput
+              proof={proof}
+              order={order}
+              onChange={onChangeOrder}
+              disabled={busy}
+              showHint={false}
+            />
+          </div>
+
+          {/* Submission error */}
+          {submitError && (
+            <div
+              role="alert"
+              className="border border-mathua-red bg-mathua-surface p-3.5 font-mono text-xs text-mathua-red"
+            >
+              {submitError}
             </div>
           )}
-        </div>
-      </div>
 
-      {/* Exercise title and prompt */}
-      <div className="space-y-3">
-        <div>
-          <h2
-            ref={headingRef}
-            tabIndex={-1}
-            className="text-xl sm:text-2xl font-normal tracking-tight text-mathua-primary focus:outline-none"
-          >
-            {exercise.title}
-          </h2>
-          {exercise.kp_label && (
-            <p className="mt-1 font-mono text-xs text-mathua-muted">
-              KP {exercise.kp_ordinal}: {exercise.kp_label}
-            </p>
-          )}
-        </div>
-
-        <div className="border border-mathua-border bg-mathua-surface p-4 sm:p-5 space-y-2.5">
-          <div className="text-sm sm:text-[15px] leading-relaxed text-mathua-primary">
-            <KatexContent>{exercise.prompt}</KatexContent>
-          </div>
-          <p className="font-mono text-[11px] text-mathua-muted">
-            {REASONING_KIND_HINT[exercise.kind]}
-          </p>
-        </div>
-      </div>
-
-      {/* Interactive answer surface */}
-      <div>
-        <ProofInput
-          proof={proof}
-          order={order}
-          onChange={onChangeOrder}
-          disabled={busy}
-        />
-      </div>
-
-      {/* Clean split action bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mathua-border pt-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onSubmit}
-            disabled={busy || !canSubmit}
-            className="min-h-[44px] border border-mathua-blue bg-mathua-blue px-5 font-mono text-xs text-mathua-surface transition-colors hover:bg-mathua-primary hover:border-mathua-primary disabled:opacity-40"
-          >
-            {busy ? 'Checking...' : 'Submit answer'}
-          </button>
-          <button
-            type="button"
-            onClick={onReset}
-            disabled={busy}
-            className="min-h-[44px] border border-mathua-border bg-mathua-surface px-4 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
-          >
-            Reset
-          </button>
-          {result?.correct && (
-            <button
-              type="button"
-              onClick={onNext}
-              className="min-h-[44px] border border-mathua-blue bg-mathua-blue-faint px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-surface"
-            >
-              Next exercise
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleSocraticMode}
-            aria-pressed={socraticMode}
-            className={`min-h-[40px] border px-3 font-mono text-[11px] transition-colors ${
-              socraticMode
-                ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                : 'border-mathua-border bg-mathua-surface text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
-            }`}
-          >
-            Socratic hints: {socraticMode ? 'On' : 'Off'}
-          </button>
-          <button
-            type="button"
-            onClick={onToggleSocraticOpen}
-            aria-expanded={socraticOpen}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 border px-3 font-mono text-[11px] transition-colors ${
-              socraticOpen
-                ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                : 'border-mathua-border bg-mathua-surface text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue'
-            }`}
-          >
-            <Lightbulb size={14} isAnimated={false} />
-            <span>{socraticOpen ? 'Hide coach' : 'Talk it through'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Submission error */}
-      {submitError && (
-        <div
-          role="alert"
-          className="border border-mathua-red bg-mathua-surface p-3.5 font-mono text-xs text-mathua-red"
-        >
-          {submitError}
-        </div>
-      )}
-
-      {/* Verdict and guiding question */}
-      {result && (
-        <div
-          ref={resultRef}
-          role="status"
-          tabIndex={-1}
-          aria-live="polite"
-          className={`border bg-mathua-surface p-4 sm:p-5 space-y-3 focus:outline-none ${
-            result.correct ? 'border-mathua-green' : 'border-mathua-border'
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span
-              className={`font-mono text-xs uppercase tracking-wider ${
-                result.correct ? 'text-mathua-green' : 'text-mathua-primary'
+          {/* Verdict and guiding question */}
+          {result && (
+            <div
+              ref={resultRef}
+              role="status"
+              tabIndex={-1}
+              aria-live="polite"
+              className={`border bg-mathua-surface p-4 sm:p-5 space-y-3 focus:outline-none ${
+                result.correct ? 'border-mathua-green' : 'border-mathua-border'
               }`}
             >
-              {result.correct ? 'Correct' : 'Not quite yet'} · {result.score} / 100
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className={`font-mono text-xs uppercase tracking-wider ${
+                    result.correct ? 'text-mathua-green' : 'text-mathua-primary'
+                  }`}
+                >
+                  {result.correct ? 'Correct' : 'Not quite yet'} · {result.score} / 100
+                </span>
+                {result.correct && (
+                  <button
+                    type="button"
+                    onClick={onNext}
+                    className="font-mono text-xs text-mathua-blue hover:underline"
+                  >
+                    Continue to next →
+                  </button>
+                )}
+              </div>
+
+              {result.socratic_hint && !result.correct && (
+                <div className="border border-mathua-blue bg-mathua-blue-faint p-3.5 space-y-1.5">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-mathua-blue">
+                    Guiding question
+                  </p>
+                  <div className="text-xs leading-relaxed text-mathua-primary">
+                    <KatexContent>{result.socratic_hint}</KatexContent>
+                  </div>
+                </div>
+              )}
+
+              {result.feedback && (
+                <div className="text-xs leading-relaxed text-mathua-primary">
+                  <KatexContent>{result.feedback}</KatexContent>
+                </div>
+              )}
+
+              {result.explanation && (
+                <div className="border-t border-mathua-border pt-2.5 text-xs leading-relaxed text-mathua-secondary">
+                  <KatexContent>{result.explanation}</KatexContent>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Subtle provenance footer */}
+          <footer className="border-t border-mathua-border pt-3 pb-2 font-mono text-[11px] text-mathua-muted">
+            <span>
+              Source: {exercise.origin.source_title}
+              {exercise.origin.note ? ` · ${exercise.origin.note}` : ''}
             </span>
-            {result.correct && (
+            <span className="block mt-1">
+              Recorded for your own review only. No XP, mastery, streak or review schedule changes.
+            </span>
+          </footer>
+        </div>
+      </div>
+
+      {/* Docked bottom action bar: always reachable on long proofs */}
+      <div className="shrink-0 border-t border-mathua-border bg-mathua-surface px-4 py-3 sm:px-8">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onSubmit}
+              disabled={busy || !canSubmit}
+              className="min-h-[42px] border border-mathua-blue bg-mathua-blue px-5 font-mono text-xs text-mathua-surface transition-colors hover:bg-mathua-primary hover:border-mathua-primary disabled:opacity-40"
+            >
+              {busy ? 'Checking...' : 'Submit answer'}
+            </button>
+            <button
+              type="button"
+              onClick={onReset}
+              disabled={busy}
+              className="min-h-[42px] border border-mathua-border bg-mathua-bg px-3.5 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
+            >
+              Reset
+            </button>
+            {result?.correct && (
               <button
                 type="button"
                 onClick={onNext}
-                className="font-mono text-xs text-mathua-blue hover:underline"
+                className="min-h-[42px] border border-mathua-blue bg-mathua-blue-faint px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-bg"
               >
-                Continue to next →
+                Next exercise
               </button>
             )}
           </div>
 
-          {result.socratic_hint && !result.correct && (
-            <div className="border border-mathua-blue bg-mathua-blue-faint p-3.5 space-y-1.5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-mathua-blue">
-                Guiding question
-              </p>
-              <div className="text-xs leading-relaxed text-mathua-primary">
-                <KatexContent>{result.socratic_hint}</KatexContent>
-              </div>
-            </div>
-          )}
-
-          {result.feedback && (
-            <div className="text-xs leading-relaxed text-mathua-primary">
-              <KatexContent>{result.feedback}</KatexContent>
-            </div>
-          )}
-
-          {result.explanation && (
-            <div className="border-t border-mathua-border pt-2.5 text-xs leading-relaxed text-mathua-secondary">
-              <KatexContent>{result.explanation}</KatexContent>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleSocraticMode}
+              aria-pressed={socraticMode}
+              className={`min-h-[38px] border px-3 font-mono text-[11px] transition-colors ${
+                socraticMode
+                  ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                  : 'border-mathua-border bg-mathua-bg text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
+              }`}
+            >
+              Socratic hints: {socraticMode ? 'On' : 'Off'}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleSocraticOpen}
+              aria-expanded={socraticOpen}
+              className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 font-mono text-[11px] transition-colors ${
+                socraticOpen
+                  ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                  : 'border-mathua-border bg-mathua-bg text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue'
+              }`}
+            >
+              <Lightbulb size={14} isAnimated={false} />
+              <span>{socraticOpen ? 'Hide coach' : 'Talk it through'}</span>
+            </button>
+            {onLaunchTutor && (
+              <button
+                type="button"
+                onClick={() => onLaunchTutor(exercise)}
+                className="inline-flex min-h-[38px] items-center gap-1.5 border border-mathua-border bg-mathua-bg px-3 font-mono text-[11px] text-mathua-blue hover:border-mathua-blue hover:bg-mathua-blue-faint"
+              >
+                <span>Master with Tutor →</span>
+              </button>
+            )}
+          </div>
         </div>
-      )}
-
-      {/* Subtle provenance footer */}
-      <footer className="border-t border-mathua-border pt-3 font-mono text-[11px] text-mathua-muted">
-        <span>
-          Source: {exercise.origin.source_title}
-          {exercise.origin.note ? ` · ${exercise.origin.note}` : ''}
-        </span>
-        <span className="block mt-1">
-          Recorded for your own review only. No XP, mastery, streak or review schedule changes.
-        </span>
-      </footer>
+      </div>
     </article>
   )
 }

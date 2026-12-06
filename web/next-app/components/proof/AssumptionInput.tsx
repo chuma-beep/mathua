@@ -12,11 +12,13 @@ export default function AssumptionInput({
   selected,
   onChange,
   disabled = false,
+  showHint = true,
 }: {
   assumptions: ProofStep[]
   selected: string[]
   onChange: (selected: string[]) => void
   disabled?: boolean
+  showHint?: boolean
 }) {
   const group = useId()
   const hintId = `${group}-hint`
@@ -26,25 +28,44 @@ export default function AssumptionInput({
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <p id={hintId} className="font-mono text-[10px] text-mathua-muted">
-        Select every assumption the claim needs. Leave out assumptions that are sufficient but stronger than needed, and assumptions that do not affect the claim.
-      </p>
-      <ul aria-describedby={hintId} className="space-y-2">
-        {assumptions.map((assumption) => {
+    <div className="flex flex-col gap-2.5">
+      {showHint && (
+        <p id={hintId} className="font-mono text-[11px] text-mathua-muted">
+          Select every assumption the claim needs. Leave out assumptions that are sufficient but stronger than needed, and assumptions that do not affect the claim.
+        </p>
+      )}
+      <ul aria-describedby={showHint ? hintId : undefined} className="space-y-2">
+        {assumptions.map((assumption, idx) => {
           const checked = selected.includes(assumption.id)
+          const letter = String.fromCharCode(65 + idx)
           return (
             <li key={assumption.id}>
-              <label className="flex items-start gap-3 border border-mathua-border bg-mathua-surface px-3 py-2.5">
+              <label
+                className={`flex cursor-pointer items-start gap-3 border px-4 py-3 transition-colors ${
+                  checked
+                    ? 'border-mathua-blue bg-mathua-blue-faint'
+                    : 'border-mathua-border bg-mathua-surface hover:border-mathua-blue'
+                } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
+              >
                 <input
                   type="checkbox"
-                  className="mt-0.5 h-5 w-5 shrink-0"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-mathua-blue"
                   checked={checked}
                   disabled={disabled}
                   onChange={() => toggle(assumption.id)}
                   aria-label={`Select assumption: ${assumption.statement}`}
                 />
-                <KatexContent className="min-w-0 text-sm text-mathua-primary">{assumption.statement}</KatexContent>
+                <span
+                  aria-hidden="true"
+                  className={`mt-0.5 shrink-0 font-mono text-[10px] ${
+                    checked ? 'text-mathua-blue' : 'text-mathua-muted'
+                  }`}
+                >
+                  {letter}
+                </span>
+                <KatexContent className="min-w-0 flex-1 text-sm leading-relaxed text-mathua-primary">
+                  {assumption.statement}
+                </KatexContent>
               </label>
             </li>
           )

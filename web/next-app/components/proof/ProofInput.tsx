@@ -54,12 +54,14 @@ export default function ProofInput({
   onChange,
   disabled = false,
   allowAside = true,
+  showHint = true,
 }: {
   proof: ProofItem
   order: string[]
   onChange: (order: string[]) => void
   disabled?: boolean
   allowAside?: boolean
+  showHint?: boolean
 }) {
   if (proof.kind === 'proof_order') {
     return (
@@ -69,6 +71,7 @@ export default function ProofInput({
         onChange={onChange}
         disabled={disabled}
         allowAside={allowAside}
+        showHint={showHint}
       />
     )
   }
@@ -80,6 +83,7 @@ export default function ProofInput({
         selected={order[0] ?? ''}
         onChange={(id) => onChange([id])}
         disabled={disabled}
+        showHint={showHint}
       />
     )
   }
@@ -91,6 +95,7 @@ export default function ProofInput({
         selected={order}
         onChange={onChange}
         disabled={disabled}
+        showHint={showHint}
       />
     )
   }

@@ -29,12 +29,14 @@ export default function ProofOrderInput({
   onChange,
   disabled = false,
   allowAside = true,
+  showHint = true,
 }: {
   steps: ProofStep[]
   order: string[]
   onChange: (order: string[]) => void
   disabled?: boolean
   allowAside?: boolean
+  showHint?: boolean
 }) {
   const hintID = useId()
   const [announcement, setAnnouncement] = useState('')
@@ -108,27 +110,34 @@ export default function ProofOrderInput({
   }
 
   const buttonClass =
-    'min-h-11 border border-mathua-border px-2.5 font-mono text-[10px] text-mathua-secondary hover:text-mathua-primary disabled:opacity-40 sm:min-h-9'
+    'min-h-10 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-secondary transition-colors hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-35 sm:min-h-8'
 
   return (
-    <div>
-      <p id={hintID} className="font-mono text-[11px] text-mathua-secondary">
-        Use Move up and Move down to put the statements in the order the proof needs
-        {allowAside ? ', and set aside any statement the proof does not use' : ''}.
-      </p>
-      <ol aria-describedby={hintID} className="mt-2 space-y-2">
+    <div className="space-y-3">
+      {showHint && (
+        <p id={hintID} className="font-mono text-[11px] text-mathua-secondary">
+          Use Up and Down to put the statements in the order the proof needs
+          {allowAside ? ', and set aside any statement the proof does not use' : ''}.
+        </p>
+      )}
+      <ol aria-describedby={showHint ? hintID : undefined} className="space-y-2">
         {list.map((step, i) => (
           <li
             key={step.id}
-            className="flex flex-col gap-2 border border-mathua-border bg-mathua-surface px-3 py-2 sm:flex-row sm:items-start"
+            className="flex flex-col gap-3 border border-mathua-border bg-mathua-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex min-w-0 flex-1 items-start gap-2">
-              <span aria-hidden="true" className="mt-0.5 font-mono text-[11px] text-mathua-muted">
-                {i + 1}
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 inline-flex h-5 w-6 shrink-0 items-center justify-center border border-mathua-border bg-mathua-bg font-mono text-[10px] text-mathua-muted"
+              >
+                {String(i + 1).padStart(2, '0')}
               </span>
-              <KatexContent className="text-sm text-mathua-primary">{step.statement}</KatexContent>
+              <KatexContent className="text-sm leading-relaxed text-mathua-primary">
+                {step.statement}
+              </KatexContent>
             </div>
-            <div className="flex gap-1 sm:shrink-0">
+            <div className="flex gap-1.5 sm:shrink-0">
               <button
                 ref={controlRef('up', step.id)}
                 type="button"
@@ -137,7 +146,7 @@ export default function ProofOrderInput({
                 aria-label={`Move step ${i + 1} up: ${step.statement}`}
                 className={`${buttonClass} flex-1 sm:flex-none`}
               >
-                Up
+                ↑ Up
               </button>
               <button
                 ref={controlRef('down', step.id)}
@@ -147,7 +156,7 @@ export default function ProofOrderInput({
                 aria-label={`Move step ${i + 1} down: ${step.statement}`}
                 className={`${buttonClass} flex-1 sm:flex-none`}
               >
-                Down
+                ↓ Down
               </button>
               {allowAside && (
                 <button
@@ -166,13 +175,15 @@ export default function ProofOrderInput({
         ))}
       </ol>
       {allowAside && omitted.length > 0 && (
-        <div className="mt-3">
-          <p className="font-mono text-[11px] text-mathua-secondary">Set aside</p>
-          <ul className="mt-1 space-y-1">
+        <div className="border-t border-mathua-border pt-3 space-y-2">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+            Set aside ({omitted.length})
+          </p>
+          <ul className="space-y-1.5">
             {omitted.map((step) => (
               <li
                 key={step.id}
-                className="flex flex-col gap-2 border border-dashed border-mathua-border px-3 py-2 sm:flex-row sm:items-start"
+                className="flex flex-col gap-2 border border-dashed border-mathua-border bg-mathua-bg px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 flex-1">
                   <KatexContent className="text-sm text-mathua-secondary">

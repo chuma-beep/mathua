@@ -2154,6 +2154,160 @@ export async function requestSocraticTurn(req: SocraticTurnRequest): Promise<Soc
 	return (await res.json()) as SocraticTurnResponse
 }
 
+export type SocraticSessionPhase =
+	| 'diagnostic'
+	| 'skill_map'
+	| 'teaching'
+	| 'spaced_review'
+	| 'final_assessment'
+	| 'completed'
+
+export interface SocraticSourceRef {
+	concept_id?: string
+	exercise_id?: string
+	map_id?: string
+	topic_id?: string
+}
+
+export interface SocraticSubskill {
+	id: string
+	title: string
+	concept_id?: string
+	level: number
+	checks_passed: number
+	unprompted_recall_passed: boolean
+	edge_case_passed: boolean
+	teach_back_passed: boolean
+	consecutive_misses: number
+	must_retest: boolean
+	misconceptions?: string[]
+}
+
+export interface SocraticSessionTurn {
+	role: 'user' | 'assistant'
+	content: string
+	phase?: string
+	move?: string
+	assessment?: string
+	subskill_id?: string
+	created_at?: string
+}
+
+export interface SocraticSessionSummary {
+	id: string
+	surface: string
+	topic_title: string
+	phase: SocraticSessionPhase
+	target_level: number
+	overall_percent: number
+	subskill_count: number
+	turn_count: number
+	source_ref: SocraticSourceRef
+	updated_at: string
+}
+
+export interface SocraticSessionView {
+	id: string
+	surface: string
+	topic_title: string
+	source_ref: SocraticSourceRef
+	phase: SocraticSessionPhase
+	target_level: number
+	difficulty_bias: number
+	active_subskill_id: string
+	overall_percent: number
+	subskills: SocraticSubskill[]
+	turns: SocraticSessionTurn[]
+	diagnostic_asked: number
+	diagnostic_target: number
+	review_subskill_id?: string
+	weakest_areas?: string[]
+	state_block: string
+	used_ai: boolean
+	using_user_model?: boolean
+	provider?: string
+	suggested_action?: SocraticSuggestedAction
+	updated_at: string
+}
+
+export interface CreateSocraticSessionRequest {
+	surface?: 'reasoning' | 'course_topic' | 'concept' | 'custom'
+	exercise_id?: string
+	concept_id?: string
+	map_id?: string
+	topic_id?: string
+	unit_name?: string
+	custom_topic?: string
+	target_level?: 4 | 5
+	resume_state?: string
+}
+
+export interface SocraticSessionTurnRequest {
+	message?: string
+	command?:
+		| 'harder'
+		| 'easier'
+		| 'just_tell_me'
+		| 'focus'
+		| 'set_target_level'
+		| 'start_teaching'
+		| 'show_progress'
+	focus_subskill?: string
+	target_level?: 4 | 5
+}
+
+export async function listSocraticSessions(): Promise<{ sessions: SocraticSessionSummary[] }> {
+	const res = await authedFetch(`${API_BASE}/api/socratic/sessions`, { cache: 'no-store' })
+	if (!res.ok) await throwWithResponse(res, 'Could not load Socratic sessions')
+	return (await res.json()) as { sessions: SocraticSessionSummary[] }
+}
+
+export async function createSocraticSession(
+	req: CreateSocraticSessionRequest,
+): Promise<SocraticSessionView> {
+	const res = await authedFetch(`${API_BASE}/api/socratic/sessions`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(req),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not start Socratic tutoring session')
+	return (await res.json()) as SocraticSessionView
+}
+
+export async function getSocraticSession(sessionId: string): Promise<SocraticSessionView> {
+	const res = await authedFetch(
+		`${API_BASE}/api/socratic/sessions/${encodeURIComponent(sessionId)}`,
+		{ cache: 'no-store' },
+	)
+	if (!res.ok) await throwWithResponse(res, 'Could not open Socratic session')
+	return (await res.json()) as SocraticSessionView
+}
+
+export async function sendSocraticSessionTurn(
+	sessionId: string,
+	req: SocraticSessionTurnRequest,
+): Promise<SocraticSessionView> {
+	const res = await authedFetch(
+		`${API_BASE}/api/socratic/sessions/${encodeURIComponent(sessionId)}/turn`,
+		{
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(req),
+		},
+	)
+	if (!res.ok) await throwWithResponse(res, 'Could not send Socratic tutor reply')
+	return (await res.json()) as SocraticSessionView
+}
+
+export async function deleteSocraticSession(sessionId: string): Promise<{ deleted: boolean; id: string }> {
+	const res = await authedFetch(
+		`${API_BASE}/api/socratic/sessions/${encodeURIComponent(sessionId)}`,
+		{ method: 'DELETE' },
+	)
+	if (!res.ok) await throwWithResponse(res, 'Could not delete Socratic session')
+	return (await res.json()) as { deleted: boolean; id: string }
+}
+
 export interface PracticeQuestion {
 	question: string
 	// The answer and explanation are deliberately absent. They are returned by

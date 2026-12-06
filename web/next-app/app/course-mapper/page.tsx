@@ -17,7 +17,7 @@ import PaginationBar from '../../components/course-mapper/PaginationBar'
 import TopicsWorkspace, { type TopicFilterKey } from '../../components/course-mapper/TopicsWorkspace'
 import UploadModal, { type UploadSourceTab } from '../../components/course-mapper/UploadModal'
 import { buildCourseStudyBrief } from '../../components/course-mapper/studyBrief'
-import SocraticCoach from '../../components/socratic/SocraticCoach'
+import SocraticStudio from '../../components/socratic/SocraticStudio'
 import ProofInput, { proofAnswerForOrder, proofInitialOrder } from '../../components/proof/ProofInput'
 import { MathAnswerInput } from '../../components/math/MathInput'
 import { useAuthState } from '../../hooks/useAuthState'
@@ -180,7 +180,12 @@ export default function CourseMapperPage() {
   const [tourOpen, setTourOpen] = useState(false)
   const [selectedTopic, setSelectedTopic] = useState<CourseTopic | null>(null)
   const [selectedGraphConceptId, setSelectedGraphConceptId] = useState<string | null>(null)
-  const [socraticOpen, setSocraticOpen] = useState(false)
+  const [tutorOverlay, setTutorOverlay] = useState<{
+    mapId: string
+    topicId?: string
+    conceptId?: string
+    unitName?: string
+  } | null>(null)
   const [showPrerequisites, setShowPrerequisites] = useState(false)
   const [progress, setProgress] = useState<Record<string, ConceptProgress>>({})
   const [saving, setSaving] = useState(false)
@@ -1748,15 +1753,16 @@ export default function CourseMapperPage() {
                         {(activeConceptId || activeTopic) ? (
                           <button
                             type="button"
-                            onClick={() => setSocraticOpen((open) => !open)}
-                            aria-expanded={socraticOpen}
-                            className={`min-h-[44px] border px-4 font-mono text-xs transition-colors ${
-                              socraticOpen
-                                ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                                : 'border-mathua-border text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue'
-                            }`}
+                            onClick={() =>
+                              setTutorOverlay({
+                                mapId: map.id,
+                                topicId: activeTopic?.id,
+                                conceptId: activeConceptId ?? undefined,
+                              })
+                            }
+                            className="min-h-[44px] border border-mathua-border px-4 font-mono text-xs text-mathua-primary transition-colors hover:border-mathua-blue hover:text-mathua-blue"
                           >
-                            {socraticOpen ? 'Hide Socratic coach' : 'Talk through this topic'}
+                            Socratic Tutor
                           </button>
                         ) : null}
                         <button type="button" onClick={pickOnGraph} className="min-h-[44px] border border-mathua-border px-4 font-mono text-xs text-mathua-primary">
@@ -1772,18 +1778,6 @@ export default function CourseMapperPage() {
                       <p className="text-xs text-mathua-muted break-words">The check awards no XP. It places the mappings we could confirm; low-confidence topics stay suggested until you confirm them.</p>
                     </div>
                     {diagError ? <p className="mt-2 text-sm text-mathua-red" role="alert">{diagError}</p> : null}
-
-                    {socraticOpen && (activeConceptId || activeTopic) ? (
-                      <SocraticCoach
-                        surface="course_topic"
-                        contextKey={`${map.id}:${activeTopic?.id ?? activeConceptId ?? ''}`}
-                        heading={`Socratic coach · ${activeLabel}`}
-                        mapId={map.id}
-                        topicId={activeTopic?.id}
-                        conceptId={activeConceptId ?? undefined}
-                        onClose={() => setSocraticOpen(false)}
-                      />
-                    ) : null}
 
                     <div ref={graphSection} tabIndex={-1} className="mt-4 min-w-0 outline-none">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2102,6 +2096,35 @@ export default function CourseMapperPage() {
             </div>
           ) : null}
         </section>
+        {tutorOverlay ? (
+          <div
+            className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-mathua-bg"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Socratic Tutor workspace"
+            data-testid="course-socratic-studio"
+          >
+            <SocraticStudio
+              launchRequest={{
+                surface: 'course_topic',
+                map_id: tutorOverlay.mapId,
+                topic_id: tutorOverlay.topicId,
+                concept_id: tutorOverlay.conceptId,
+                unit_name: tutorOverlay.unitName,
+              }}
+              suggestedConcepts={courseGraphWithPrereqs.map((c) => ({
+                id: c.id,
+                label: c.label,
+              }))}
+              fullPageHref={`/reasoning?tab=tutor&map=${encodeURIComponent(tutorOverlay.mapId)}${
+                tutorOverlay.topicId ? `&topic=${encodeURIComponent(tutorOverlay.topicId)}` : ''
+              }${
+                tutorOverlay.conceptId ? `&concept=${encodeURIComponent(tutorOverlay.conceptId)}` : ''
+              }`}
+              onClose={() => setTutorOverlay(null)}
+            />
+          </div>
+        ) : null}
         {lessonConceptId ? (
           <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-mathua-bg" role="dialog" aria-modal="true" aria-label="Lesson workspace" data-testid="course-lesson-panel">
             <div className="sticky top-0 z-10 shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border bg-mathua-bg px-4 py-2">

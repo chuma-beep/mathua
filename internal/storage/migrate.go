@@ -924,6 +924,30 @@ CREATE INDEX IF NOT EXISTS idx_reasoning_attempts_student_time
 CREATE UNIQUE INDEX IF NOT EXISTS idx_reasoning_attempts_key
     ON reasoning_attempts(student_id, attempt_key) WHERE attempt_key != '';
 
+-- Socratic Tutor sessions. Persisted tutoring conversations with 0-5 subskill
+-- mastery maps, spaced review tracking and final assessments. Deliberately
+-- separate from learning evidence: never awards XP or mutates FSRS schedules.
+CREATE TABLE IF NOT EXISTS socratic_sessions (
+    id                 TEXT PRIMARY KEY,
+    student_id         TEXT NOT NULL,
+    surface            TEXT NOT NULL,
+    topic_title        TEXT NOT NULL,
+    source_ref_json    TEXT NOT NULL DEFAULT '{}',
+    phase              TEXT NOT NULL,
+    target_level       INTEGER NOT NULL DEFAULT 4,
+    difficulty_bias    INTEGER NOT NULL DEFAULT 0,
+    active_subskill_id TEXT NOT NULL DEFAULT '',
+    state_json         TEXT NOT NULL DEFAULT '{}',
+    turns_json         TEXT NOT NULL DEFAULT '[]',
+    summary_notes      TEXT NOT NULL DEFAULT '',
+    created_at         INTEGER NOT NULL,
+    updated_at         INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_socratic_sessions_student_updated
+    ON socratic_sessions(student_id, updated_at DESC);
+
 -- Course Mapper. Uploaded bytes are private to the owner and are never served
 -- through a public object URL. The extraction record is immutable; the map is
 -- an editable overlay and the plan is a separate revisioned record.

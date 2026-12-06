@@ -694,6 +694,30 @@ CREATE INDEX IF NOT EXISTS idx_reasoning_attempts_student_time
 CREATE UNIQUE INDEX IF NOT EXISTS idx_reasoning_attempts_key
     ON reasoning_attempts(student_id, attempt_key) WHERE attempt_key != '';
 
+-- Socratic Tutor sessions. Persisted tutoring conversations with 0-5 subskill
+-- mastery maps, spaced review tracking and final assessments. Deliberately
+-- separate from learning evidence: never awards XP or mutates FSRS schedules.
+CREATE TABLE IF NOT EXISTS socratic_sessions (
+    id                 TEXT PRIMARY KEY,
+    student_id         TEXT NOT NULL,
+    surface            TEXT NOT NULL,
+    topic_title        TEXT NOT NULL,
+    source_ref_json    TEXT NOT NULL DEFAULT '{}',
+    phase              TEXT NOT NULL,
+    target_level       INTEGER NOT NULL DEFAULT 4,
+    difficulty_bias    INTEGER NOT NULL DEFAULT 0,
+    active_subskill_id TEXT NOT NULL DEFAULT '',
+    state_json         TEXT NOT NULL DEFAULT '{}',
+    turns_json         TEXT NOT NULL DEFAULT '[]',
+    summary_notes      TEXT NOT NULL DEFAULT '',
+    created_at         BIGINT NOT NULL,
+    updated_at         BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_socratic_sessions_student_updated
+    ON socratic_sessions(student_id, updated_at DESC);
+
 -- Course Mapper. See the SQLite schema for the privacy and ownership rules.
 CREATE TABLE IF NOT EXISTS course_documents (
     id             TEXT PRIMARY KEY,
@@ -1351,6 +1375,24 @@ func pgAuthMigrate(db *sql.DB) error {
 		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_plans_key ON course_plans(student_id, map_id, idempotency_key) WHERE idempotency_key != ''",
 		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_plans_revision_new ON course_plans(map_id, revision) WHERE idempotency_key != ''",
 		"CREATE UNIQUE INDEX IF NOT EXISTS idx_course_mapper_diagnostics_session ON course_mapper_diagnostics(map_id, session_id)",
+		`CREATE TABLE IF NOT EXISTS socratic_sessions (
+			id TEXT PRIMARY KEY,
+			student_id TEXT NOT NULL,
+			surface TEXT NOT NULL,
+			topic_title TEXT NOT NULL,
+			source_ref_json TEXT NOT NULL DEFAULT '{}',
+			phase TEXT NOT NULL,
+			target_level INTEGER NOT NULL DEFAULT 4,
+			difficulty_bias INTEGER NOT NULL DEFAULT 0,
+			active_subskill_id TEXT NOT NULL DEFAULT '',
+			state_json TEXT NOT NULL DEFAULT '{}',
+			turns_json TEXT NOT NULL DEFAULT '[]',
+			summary_notes TEXT NOT NULL DEFAULT '',
+			created_at BIGINT NOT NULL,
+			updated_at BIGINT NOT NULL,
+			FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+		)`,
+		"CREATE INDEX IF NOT EXISTS idx_socratic_sessions_student_updated ON socratic_sessions(student_id, updated_at DESC)",
 		`CREATE TABLE IF NOT EXISTS avatar_images (
 			student_id TEXT PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
 			content_type TEXT NOT NULL,

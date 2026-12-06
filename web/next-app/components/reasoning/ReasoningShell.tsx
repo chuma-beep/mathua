@@ -104,7 +104,7 @@ export default function ReasoningShell({
             </div>
           </div>
 
-          {/* Center: Practice / Progress segmented control */}
+          {/* Center: Drills / Socratic Tutor / Progress segmented control */}
           {showWorkspaceControls && (
             <div
               role="tablist"
@@ -122,7 +122,20 @@ export default function ReasoningShell({
                     : 'text-mathua-secondary hover:text-mathua-primary'
                 }`}
               >
-                Practice
+                Drills
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'tutor'}
+                onClick={() => onSelectTab('tutor')}
+                className={`h-8 px-2.5 sm:px-3.5 font-mono text-[11px] transition-colors ${
+                  activeTab === 'tutor'
+                    ? 'bg-mathua-blue-faint text-mathua-blue'
+                    : 'text-mathua-secondary hover:text-mathua-primary'
+                }`}
+              >
+                Socratic Tutor
               </button>
               <button
                 type="button"
@@ -137,7 +150,7 @@ export default function ReasoningShell({
               >
                 Progress
                 {totalCount > 0 && (
-                  <span className="ml-1.5 text-[10px] text-mathua-muted">
+                  <span className="ml-1.5 hidden sm:inline text-[10px] text-mathua-muted">
                     {solvedCount}/{totalCount}
                   </span>
                 )}
