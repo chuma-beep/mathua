@@ -62,7 +62,7 @@ export default function ReasoningShell({
     }`
 
   return (
-    <div className="min-h-dvh lg:h-dvh lg:max-h-dvh lg:overflow-hidden flex flex-col bg-mathua-bg text-mathua-primary">
+    <div className="min-h-dvh flex flex-col bg-mathua-bg text-mathua-primary overflow-x-clip">
       {/* Dedicated workspace top bar: 2 clean rows on mobile (< md), 1 sleek row on md+ */}
       <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
         <div className="flex h-12 md:h-14 items-center justify-between gap-2 px-3 sm:px-5">
@@ -268,8 +268,8 @@ export default function ReasoningShell({
       {/* Optional slim top banner (Free sampler info or active ?concept= deep-link filter) */}
       {banner}
 
-      {/* Main workspace body */}
-      <main className="min-h-0 flex-1 flex flex-col overflow-x-clip lg:overflow-hidden">
+      {/* Main workspace body: natural window scroll (no viewport overflow-hidden lock) */}
+      <main className="flex-1 flex flex-col min-w-0">
         {children}
       </main>
     </div>

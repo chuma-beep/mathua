@@ -34,6 +34,8 @@ interface SocraticStudioProps {
   onClose?: () => void
   /** Optional link to open the studio inside /reasoning. */
   fullPageHref?: string
+  /** Set true inside a fixed-viewport overlay (like Course Mapper modal). */
+  contained?: boolean
 }
 
 const PHASE_STEPS: Array<{ key: SocraticSessionPhase; label: string }> = [
@@ -69,6 +71,7 @@ export default function SocraticStudio({
   suggestedConcepts = [],
   onClose,
   fullPageHref,
+  contained = false,
 }: SocraticStudioProps) {
   const [sessions, setSessions] = useState<SocraticSessionSummary[]>([])
   const [loadingList, setLoadingList] = useState(true)
@@ -499,9 +502,21 @@ export default function SocraticStudio({
   )
 
   return (
-    <div className="min-h-0 flex-1 flex flex-col lg:flex-row lg:overflow-hidden bg-mathua-bg">
+    <div
+      className={
+        contained
+          ? 'min-h-0 flex-1 flex flex-col lg:flex-row lg:overflow-hidden bg-mathua-bg'
+          : 'flex-1 flex flex-col lg:flex-row lg:items-start bg-mathua-bg min-w-0'
+      }
+    >
       {/* Left Skill Map rail (desktop) */}
-      <div className="hidden lg:flex lg:w-80 lg:shrink-0 lg:h-full lg:min-h-0 lg:overflow-hidden lg:flex-col lg:border-r lg:border-mathua-border">
+      <div
+        className={
+          contained
+            ? 'hidden lg:flex lg:w-80 lg:shrink-0 lg:h-full lg:min-h-0 lg:overflow-hidden lg:flex-col lg:border-r lg:border-mathua-border'
+            : 'hidden lg:flex lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:w-80 lg:shrink-0 lg:self-start lg:overflow-hidden lg:flex-col lg:border-r lg:border-mathua-border'
+        }
+      >
         <SkillMapRail
           session={activeSession}
           busy={busy}
@@ -516,7 +531,13 @@ export default function SocraticStudio({
       </div>
 
       {/* Right Tutoring Room */}
-      <div className="min-h-0 min-w-0 flex-1 flex flex-col lg:h-full lg:overflow-hidden">
+      <div
+        className={
+          contained
+            ? 'min-h-0 min-w-0 flex-1 flex flex-col lg:h-full lg:overflow-hidden'
+            : 'min-w-0 flex-1 flex flex-col min-h-[calc(100dvh-6rem)] lg:min-h-[calc(100dvh-3.5rem)]'
+        }
+      >
         {/* Session top bar */}
         <div className="shrink-0 border-b border-mathua-border bg-mathua-surface px-3.5 py-2.5 sm:px-6 sm:py-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -648,7 +669,11 @@ export default function SocraticStudio({
         {/* Scrollable dialogue thread */}
         <div
           aria-live="polite"
-          className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8"
+          className={
+            contained
+              ? 'min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8'
+              : 'flex-1 px-4 py-6 sm:px-8'
+          }
         >
           <div className="mx-auto w-full max-w-3xl space-y-4">
             {activeSession.phase === 'skill_map' && (

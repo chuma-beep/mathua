@@ -591,14 +591,10 @@ export default function ReasoningPage() {
           }}
         />
       ) : (
-        <div className="min-h-0 flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
+        <div className="flex-1 flex flex-col lg:flex-row lg:items-start min-w-0">
           {/* Primary exercise stage + optional Socratic reasoning side panel (DOM-first, visual right on desktop) */}
-          <div className="min-h-0 min-w-0 flex-1 flex flex-col xl:flex-row lg:order-2 lg:h-full lg:overflow-y-auto xl:overflow-hidden">
-            <div
-              className={`min-h-0 min-w-0 flex-1 ${
-                socraticOpen ? 'xl:h-full xl:overflow-hidden' : 'lg:h-full lg:overflow-hidden'
-              }`}
-            >
+          <div className="min-w-0 flex-1 flex flex-col xl:flex-row xl:items-start lg:order-2">
+            <div className="min-w-0 flex-1 flex flex-col">
               <ExerciseStage
                 exercise={selected}
                 proof={proof}
@@ -629,7 +625,7 @@ export default function ReasoningPage() {
             {socraticOpen && selected && (
               <aside
                 aria-label="Socratic reasoning"
-                className="shrink-0 border-t border-mathua-border bg-mathua-surface xl:w-[24rem] xl:h-full xl:min-h-0 xl:border-t-0 xl:border-l xl:overflow-hidden"
+                className="shrink-0 border-t border-mathua-border bg-mathua-surface xl:sticky xl:top-14 xl:h-[calc(100dvh-3.5rem)] xl:w-[24rem] xl:self-start xl:border-t-0 xl:border-l xl:overflow-hidden"
               >
                 <SocraticCoach
                   surface="reasoning"
@@ -643,9 +639,9 @@ export default function ReasoningPage() {
             )}
           </div>
 
-          {/* Independently scrolling left Exercise Browser rail on desktop (DOM-second, visual left on desktop) */}
+          {/* Independently scrolling sticky left Exercise Browser rail on desktop (DOM-second, visual left on desktop) */}
           {!browserCollapsed && (
-            <div className="hidden lg:flex lg:order-1 lg:w-80 lg:shrink-0 lg:h-full lg:min-h-0 lg:overflow-hidden lg:flex-col lg:border-r lg:border-mathua-border">
+            <div className="hidden lg:flex lg:order-1 lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:w-80 lg:shrink-0 lg:self-start lg:overflow-hidden lg:flex-col lg:border-r lg:border-mathua-border">
               <ExerciseBrowser {...browserProps} />
             </div>
           )}

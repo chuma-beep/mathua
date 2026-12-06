@@ -86,10 +86,10 @@ export default function ExerciseStage({
   return (
     <article
       ref={detailRef}
-      className="flex flex-1 flex-col min-w-0 lg:h-full lg:min-h-0"
+      className="flex flex-1 flex-col min-w-0"
     >
-      {/* Scrollable exercise content */}
-      <div className="min-h-0 min-w-0 flex-1 lg:overflow-y-auto">
+      {/* Exercise content flows naturally with the window scroll */}
+      <div className="flex-1 min-w-0">
         <div className="mx-auto w-full max-w-3xl px-3.5 py-4 sm:px-8 sm:py-7 space-y-4 sm:space-y-6">
           {/* Responsive metadata + quick navigation header */}
           <div className="border-b border-mathua-border pb-3 space-y-2">

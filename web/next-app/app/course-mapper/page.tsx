@@ -2105,6 +2105,7 @@ export default function CourseMapperPage() {
             data-testid="course-socratic-studio"
           >
             <SocraticStudio
+              contained
               launchRequest={{
                 surface: 'course_topic',
                 map_id: tutorOverlay.mapId,
