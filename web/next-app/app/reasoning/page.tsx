@@ -592,7 +592,7 @@ export default function ReasoningPage() {
         />
       ) : (
         <div className="min-h-0 flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
-          {/* Primary exercise stage + optional Socratic coach side panel (DOM-first, visual right on desktop) */}
+          {/* Primary exercise stage + optional Socratic reasoning side panel (DOM-first, visual right on desktop) */}
           <div className="min-h-0 min-w-0 flex-1 flex flex-col xl:flex-row lg:order-2 lg:h-full lg:overflow-y-auto xl:overflow-hidden">
             <div
               className={`min-h-0 min-w-0 flex-1 ${
@@ -628,7 +628,7 @@ export default function ReasoningPage() {
 
             {socraticOpen && selected && (
               <aside
-                aria-label="Socratic coach"
+                aria-label="Socratic reasoning"
                 className="shrink-0 border-t border-mathua-border bg-mathua-surface xl:w-[24rem] xl:h-full xl:min-h-0 xl:border-t-0 xl:border-l xl:overflow-hidden"
               >
                 <SocraticCoach

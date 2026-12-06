@@ -333,7 +333,7 @@ export default function ExerciseStage({
               }`}
             >
               <Lightbulb size={13} isAnimated={false} />
-              <span>{socraticOpen ? 'Hide coach' : 'Talk it through'}</span>
+              <span>{socraticOpen ? 'Hide Socratic reasoning' : 'Talk it through'}</span>
             </button>
             {onLaunchTutor && (
               <button

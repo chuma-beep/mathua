@@ -2150,7 +2150,7 @@ export async function requestSocraticTurn(req: SocraticTurnRequest): Promise<Soc
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(req),
 	})
-	if (!res.ok) await throwWithResponse(res, 'Could not reach the Socratic coach')
+	if (!res.ok) await throwWithResponse(res, 'Could not reach Socratic reasoning')
 	return (await res.json()) as SocraticTurnResponse
 }
 

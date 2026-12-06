@@ -57,7 +57,7 @@ describe('SocraticCoach', () => {
       '/learn?concept=calc.deriv.diff_cont',
     )
 
-    const input = screen.getByLabelText('Reply to Socratic coach')
+    const input = screen.getByLabelText('Reply to Socratic reasoning')
     fireEvent.change(input, { target: { value: 'It has a sharp corner at zero.' } })
     fireEvent.click(screen.getByRole('button', { name: 'Send' }))
 
@@ -87,7 +87,7 @@ describe('SocraticCoach', () => {
       'href',
       '/settings?tab=connections#setting-byok-keys',
     )
-    expect(screen.queryByLabelText('Reply to Socratic coach')).toBeNull()
+    expect(screen.queryByLabelText('Reply to Socratic reasoning')).toBeNull()
   })
 
   it('enforces the turn limit when AI dialogue reaches max_turns', async () => {
@@ -107,6 +107,6 @@ describe('SocraticCoach', () => {
     )
 
     expect(await screen.findByText(/Turn limit reached/)).toBeInTheDocument()
-    expect(screen.queryByLabelText('Reply to Socratic coach')).toBeNull()
+    expect(screen.queryByLabelText('Reply to Socratic reasoning')).toBeNull()
   })
 })

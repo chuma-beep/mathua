@@ -1,4 +1,4 @@
-// Package socratic builds bounded, answer-safe Socratic coaching prompts and
+// Package socratic builds bounded, answer-safe Socratic reasoning prompts and
 // deterministic fallbacks shared by the Reasoning Lab and Course Mapper.
 //
 // Socratic dialogue is strictly read-only: it never grades, never awards XP,
@@ -103,7 +103,7 @@ func UserTurnCount(history []Turn) int {
 // BuildReasoningMessages builds the bounded prompt for a Reasoning Lab turn.
 func BuildReasoningMessages(ctx ReasoningContext, history []Turn, userMessage string) []ai.Message {
 	var sys strings.Builder
-	sys.WriteString("You are Mathua's Socratic reasoning coach for a mathematics reasoning exercise.\n")
+	sys.WriteString("You are Mathua's Socratic reasoning guide for a mathematics reasoning exercise.\n")
 	sys.WriteString("Rules you must follow strictly:\n")
 	sys.WriteString("1. Ask ONE short, concrete guiding question per reply and stop immediately after the question (no trailing hints or mini-lectures).\n")
 	sys.WriteString("2. Never flatter. 'Not quite: why would X happen if Y were true?' beats 'Great try!'.\n")
@@ -135,7 +135,7 @@ func BuildReasoningMessages(ctx ReasoningContext, history []Turn, userMessage st
 // BuildCourseTopicMessages builds the bounded prompt for a Course Mapper topic.
 func BuildCourseTopicMessages(ctx CourseTopicContext, history []Turn, userMessage string) []ai.Message {
 	var sys strings.Builder
-	sys.WriteString("You are Mathua's Socratic coach helping a learner understand a topic from their real course syllabus.\n")
+	sys.WriteString("You are Mathua's Socratic reasoning guide helping a learner understand a topic from their real course syllabus.\n")
 	sys.WriteString("Rules you must follow strictly:\n")
 	sys.WriteString("1. Ask at most ONE concise Socratic question per reply (1 to 3 sentences total).\n")
 	sys.WriteString("2. Ground your question in the learner's course topic, its knowledge points and any missing prerequisites listed below.\n")

@@ -687,28 +687,28 @@ export default function SocraticStudio({
             )}
 
             {activeSession.turns.map((turn, idx) => {
-              const isCoach = turn.role === 'assistant'
+              const isAssistant = turn.role === 'assistant'
               const badge = turn.move ? MOVE_BADGE[turn.move] : undefined
               return (
                 <div
                   key={idx}
                   className={`border p-4 space-y-2 ${
-                    isCoach
+                    isAssistant
                       ? 'border-mathua-border bg-mathua-surface'
                       : 'border-mathua-border bg-mathua-code'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
-                      {isCoach ? 'Socratic Tutor' : 'You'}
+                      {isAssistant ? 'Socratic Tutor' : 'You'}
                     </span>
                     <div className="flex items-center gap-1.5">
-                      {isCoach && badge && (
+                      {isAssistant && badge && (
                         <span className="border border-mathua-border bg-mathua-bg px-1.5 py-0.5 font-mono text-[10px] text-mathua-secondary">
                           {badge}
                         </span>
                       )}
-                      {isCoach && turn.assessment && turn.assessment !== 'neutral' && (
+                      {isAssistant && turn.assessment && turn.assessment !== 'neutral' && (
                         <span
                           className={`border px-1.5 py-0.5 font-mono text-[10px] uppercase ${
                             turn.assessment === 'correct'

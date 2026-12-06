@@ -35,7 +35,7 @@ type socraticTurnResponse struct {
 	SuggestedAction *socratic.SuggestedAction `json:"suggested_action,omitempty"`
 }
 
-// POST /api/socratic/turn runs one bounded, answer-safe Socratic coaching turn
+// POST /api/socratic/turn runs one bounded, answer-safe Socratic reasoning turn
 // for either the Reasoning Lab or a Course Mapper topic. It never writes XP,
 // mastery, attempts or FSRS state, and always degrades cleanly to a
 // deterministic guiding question when no AI provider is available.
@@ -50,7 +50,7 @@ func (s *Server) handleSocraticTurn(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if strings.HasPrefix(studentID, "guest_") {
-		writeError(w, "create an account to use the Socratic coach", http.StatusForbidden)
+		writeError(w, "create an account to use Socratic reasoning", http.StatusForbidden)
 		return
 	}
 
@@ -85,7 +85,7 @@ func (s *Server) handleSocraticTurn(w http.ResponseWriter, r *http.Request) {
 	switch req.Surface {
 	case socratic.SurfaceReasoning:
 		if !ent.Allows(entitlements.CapabilityReasoningLab) {
-			writeError(w, "Mathua Plus is required for Socratic coaching in the Reasoning Lab", http.StatusForbidden)
+			writeError(w, "Mathua Plus is required for Socratic reasoning in the Reasoning Lab", http.StatusForbidden)
 			return
 		}
 		exID := strings.TrimSpace(req.ExerciseID)
@@ -129,7 +129,7 @@ func (s *Server) handleSocraticTurn(w http.ResponseWriter, r *http.Request) {
 
 	case socratic.SurfaceCourseTopic:
 		if !ent.Allows(entitlements.CapabilityCourseMapper) {
-			writeError(w, "Mathua Plus is required for Socratic coaching in Course Mapper", http.StatusForbidden)
+			writeError(w, "Mathua Plus is required for Socratic reasoning in Course Mapper", http.StatusForbidden)
 			return
 		}
 		mapID := strings.TrimSpace(req.MapID)

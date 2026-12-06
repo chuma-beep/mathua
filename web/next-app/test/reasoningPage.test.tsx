@@ -280,7 +280,7 @@ describe('the Reasoning Lab page', () => {
     expect(await screen.findByRole('heading', { name: 'Second exercise' })).toBeTruthy()
   })
 
-  it('opens the Socratic coach side panel when Talk it through is clicked', async () => {
+  it('opens the Socratic reasoning side panel when Talk it through is clicked', async () => {
     render(<ReasoningPage />)
     await screen.findAllByText('First exercise')
     fireEvent.click(screen.getByRole('button', { name: 'Talk it through' }))
