@@ -154,10 +154,6 @@ export default function SocraticCoach({
         </div>
       </div>
 
-      <p className="text-[11px] text-mathua-muted">
-        One guiding question at a time. Never reveals the final answer and never changes your grade or XP.
-      </p>
-
       <div
         className={
           isPanel
