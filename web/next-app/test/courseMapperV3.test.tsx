@@ -954,4 +954,60 @@ describe('CourseMapperPage v3 flows', () => {
     })
     expect(await screen.findByRole('heading', { name: 'MATH 301 Topology' })).toBeTruthy()
   })
+
+  it('renders dedicated CourseMapperShell with Back link, syllabus rail toggle and first-class Socratic Tutor tab', async () => {
+    window.history.replaceState({}, '', '/course-mapper?map=m-shell')
+    const shellMap: CourseMap = {
+      id: 'm-shell',
+      document_id: 'd-shell',
+      meta: { ...baseMeta, title: courseField('MATH 204 Linear Algebra') },
+      status: 'confirmed',
+      origin: 'outline',
+      daily_minutes: 30,
+      created_at: '2026-12-07T00:00:00Z',
+      updated_at: '2026-12-07T00:00:00Z',
+      topics: [
+        {
+          id: 'm-shell:t1',
+          original_name: 'Eigenvalues and Eigenvectors',
+          name: 'Eigenvalues and Eigenvectors',
+          source_location: 'Week 7',
+          concept_id: 'linalg.eigen',
+          concept_label: 'Eigenvalues and Eigenvectors',
+          confidence: 'high',
+          rationale: 'Matched directly.',
+          status: 'confirmed',
+          student_confirmed: true,
+        },
+      ],
+    }
+    api.listCourseMapper.mockResolvedValue({
+      documents: [{ id: 'd-shell', filename: 'math204.pdf', format: 'pdf', status: 'mapped', page_count: 4, warnings: [], created_at: '2026-12-07T00:00:00Z', updated_at: '2026-12-07T00:00:00Z' }],
+      maps: [{ id: 'm-shell', document_id: 'd-shell', title: 'MATH 204 Linear Algebra', status: 'confirmed', origin: 'outline', topic_count: 1, matched_count: 1, unmatched_count: 0, daily_minutes: 30, updated_at: '2026-12-07T00:00:00Z' }],
+      limits: { max_bytes: 12 << 20, max_pages: 200 },
+    })
+    api.getCourseMap.mockResolvedValue(shellMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: shellMap,
+      plan: undefined,
+      readiness: { level: 'in_progress', coverage_percent: 50, mastery_percent: 40, retention_percent: 50, unmatched_topics: 0, evidence: 'Active', evidence_sufficient: true },
+      unmatched: [],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+
+    render(<CourseMapperPage />)
+
+    expect(await screen.findByRole('heading', { name: 'MATH 204 Linear Algebra' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Back to Mathua' })).toHaveAttribute('href', '/learn')
+
+    const railBtn = screen.getByRole('button', { name: 'Hide syllabus rail' })
+    fireEvent.click(railBtn)
+    expect(screen.getByRole('button', { name: 'Show syllabus rail' })).toBeTruthy()
+
+    // Switch directly to the first-class Socratic Tutor tab
+    const tutorTabs = screen.getAllByRole('button', { name: 'Socratic Tutor' })
+    fireEvent.click(tutorTabs[0])
+    expect(await screen.findByTestId('course-socratic-studio')).toBeTruthy()
+  })
 })

@@ -52,7 +52,7 @@ function hasWayOff(src: string): boolean {
   // back-link glyph. The exemption is verified, not assumed.
   const body = src.replace(/^import .*$/gm, '')
   return /<Header\b/.test(body) || /<BottomTabs\b/.test(body) || /<AppShell\b/.test(body) || /<AdminShell\b/.test(body)
-    || /<SettingsShell\b/.test(body) || /<ReasoningShell\b/.test(body) || /\bredirect\(/.test(body) || /←/.test(body) || /<DocPage\b/.test(body)
+    || /<SettingsShell\b/.test(body) || /<ReasoningShell\b/.test(body) || /<CourseMapperShell\b/.test(body) || /\bredirect\(/.test(body) || /←/.test(body) || /<DocPage\b/.test(body)
 }
 
 function pageFiles(dir: string): string[] {
@@ -99,6 +99,11 @@ describe('every page offers navigation', () => {
   it('gives the dedicated reasoning shell a way back to the learner site', () => {
     const shell = readFileSync(join(process.cwd(), 'components/reasoning/ReasoningShell.tsx'), 'utf8')
     expect(shell, 'ReasoningShell must render the ← back link').toMatch(/←/)
+  })
+
+  it('gives the dedicated course mapper shell a way back to the learner site', () => {
+    const shell = readFileSync(join(process.cwd(), 'components/course-mapper/CourseMapperShell.tsx'), 'utf8')
+    expect(shell, 'CourseMapperShell must render the ← back link').toMatch(/←/)
   })
 
   it('treats the exempt routes as redirect stubs, so the allowance cannot rot', () => {

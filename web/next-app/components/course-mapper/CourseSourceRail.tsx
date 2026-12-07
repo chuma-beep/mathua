@@ -40,6 +40,7 @@ export interface CourseSourceRailProps {
   onAskAI: (topic: CourseTopic) => void
   onFixTopic: (topic: CourseTopic) => void
   onReviewAllUnplaced: () => void
+  embedded?: boolean
 }
 
 type RailTab = 'units' | 'all' | 'unplaced'
@@ -63,6 +64,7 @@ export default function CourseSourceRail({
   onAskAI,
   onFixTopic,
   onReviewAllUnplaced,
+  embedded = false,
 }: CourseSourceRailProps) {
   const [collapsed, setCollapsed] = useState(false)
   const [tab, setTab] = useState<RailTab>(courseUnits.length > 0 ? 'units' : 'all')
@@ -109,7 +111,7 @@ export default function CourseSourceRail({
   const pageTopics = filteredTopics.slice((safePage - 1) * pageSize, safePage * pageSize)
   const pageUnits = filteredUnits.slice((safePage - 1) * pageSize, safePage * pageSize)
 
-  if (collapsed) {
+  if (!embedded && collapsed) {
     return (
       <div className="shrink-0 border border-mathua-border bg-mathua-surface p-2 lg:w-12">
         <button
@@ -128,18 +130,24 @@ export default function CourseSourceRail({
   return (
     <aside
       aria-label="Course outline rail"
-      className="flex w-full shrink-0 flex-col border border-mathua-border bg-mathua-surface p-3 lg:w-[320px] xl:w-[340px] min-w-0"
+      className={
+        embedded
+          ? 'flex w-full flex-col min-w-0'
+          : 'flex w-full shrink-0 flex-col border border-mathua-border bg-mathua-surface p-3 lg:w-[320px] xl:w-[340px] min-w-0'
+      }
     >
       <div className="flex items-center justify-between gap-2 border-b border-mathua-border pb-2">
         <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Course units</h3>
-        <button
-          type="button"
-          onClick={() => setCollapsed(true)}
-          className="min-h-[32px] border border-mathua-border px-2 font-mono text-[10px] text-mathua-muted hover:text-mathua-primary"
-          aria-label="Collapse course outline rail"
-        >
-          Hide
-        </button>
+        {!embedded ? (
+          <button
+            type="button"
+            onClick={() => setCollapsed(true)}
+            className="min-h-[32px] border border-mathua-border px-2 font-mono text-[10px] text-mathua-muted hover:text-mathua-primary"
+            aria-label="Collapse course outline rail"
+          >
+            Hide
+          </button>
+        ) : null}
       </div>
 
       <div className="mt-2 flex flex-wrap gap-1" role="tablist" aria-label="Course outline views">
