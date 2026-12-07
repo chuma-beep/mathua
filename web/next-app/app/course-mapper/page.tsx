@@ -2018,15 +2018,15 @@ export default function CourseMapperPage() {
           aria-label="Lesson workspace"
           data-testid="course-lesson-panel"
         >
-          <div className="sticky top-0 z-10 shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-mathua-border bg-mathua-bg px-4 py-2">
-            <div className="min-w-0">
+          <div className="sticky top-0 z-10 shrink-0 flex flex-nowrap items-center justify-between gap-2 border-b border-mathua-border bg-mathua-bg px-4 py-2">
+            <div className="min-w-0 flex-1">
               <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Lesson</p>
-              <p className="text-sm text-mathua-primary break-words">{lessonTitle}</p>
+              <p className="truncate text-sm text-mathua-primary">{lessonTitle}</p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-nowrap shrink-0 items-center gap-2">
               <Link
                 href={`/learn?concept=${encodeURIComponent(lessonConceptId)}`}
-                className="inline-flex min-h-[40px] items-center border border-mathua-border px-3 font-mono text-xs text-mathua-primary"
+                className="inline-flex h-9 items-center border border-mathua-border px-3 font-mono text-xs text-mathua-primary whitespace-nowrap"
               >
                 Open full page
               </Link>
@@ -2035,7 +2035,7 @@ export default function CourseMapperPage() {
                 onClick={() => setLessonConceptId('')}
                 aria-label="Close lesson"
                 title="Close lesson"
-                className="inline-flex h-9 w-9 items-center justify-center border border-mathua-blue bg-mathua-surface text-mathua-blue hover:bg-mathua-blue-faint"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-mathua-blue bg-mathua-surface text-mathua-blue hover:bg-mathua-blue-faint"
               >
                 <Close size={16} />
               </button>

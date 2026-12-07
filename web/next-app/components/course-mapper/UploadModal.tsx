@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, type RefObject } from 'react'
+import { createPortal } from 'react-dom'
 import type { GooglePickerConfig } from '../../lib/api'
 import { Close } from '../icons'
 import CloudLibraryPanel from './CloudLibraryPanel'
@@ -111,8 +112,8 @@ function UploadFormBody({
 
   return (
     <div className="min-w-0">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
+      <div className="flex flex-nowrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <h2 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">Add a course outline</h2>
           <p className="mt-1.5 text-sm text-mathua-muted">
             Upload a file, import a public link or paste an outline from a syllabus or AI chat.
@@ -406,9 +407,9 @@ export default function UploadModal(props: UploadFormProps) {
 
   if (!open) return null
 
-  return (
+  const dialog = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 sm:p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Add a course outline"
@@ -416,9 +417,11 @@ export default function UploadModal(props: UploadFormProps) {
         if (event.target === event.currentTarget && onClose) onClose()
       }}
     >
-      <div className="max-h-full w-full max-w-xl overflow-y-auto border border-mathua-border bg-mathua-surface p-5 shadow-xl">
+      <div className="max-h-[90dvh] w-full max-w-xl overflow-y-auto border border-mathua-border bg-mathua-surface p-4 sm:p-5 shadow-2xl">
         <UploadFormBody {...props} />
       </div>
     </div>
   )
+
+  return typeof document !== 'undefined' ? createPortal(dialog, document.body) : dialog
 }

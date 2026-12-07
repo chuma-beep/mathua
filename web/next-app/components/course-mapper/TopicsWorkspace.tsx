@@ -292,27 +292,39 @@ export default function TopicsWorkspace({
 
   return (
     <section aria-label="Fix syllabus" data-testid="topics-workspace" className="mt-4 min-w-0">
-      <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border border-mathua-border bg-mathua-bg px-4 py-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm text-mathua-primary">Fix syllabus details</h2>
-            <OriginBadge origin={map.origin} />
-            {hasUnsavedChanges ? (
-              <span data-testid="unsaved-changes-badge" className="border border-mathua-blue-faint px-1.5 py-0.5 font-mono text-[10px] text-mathua-blue">
-                Unsaved changes
-              </span>
-            ) : null}
+      <div className="sticky top-12 sm:top-14 z-20 border border-mathua-border bg-mathua-bg px-4 py-3 space-y-3">
+        <div className="flex flex-nowrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-sm text-mathua-primary">Fix syllabus details</h2>
+              <OriginBadge origin={map.origin} />
+              {hasUnsavedChanges ? (
+                <span data-testid="unsaved-changes-badge" className="border border-mathua-blue-faint px-1.5 py-0.5 font-mono text-[10px] text-mathua-blue">
+                  Unsaved changes
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-0.5 font-mono text-[10px] text-mathua-muted break-words">
+              {currentDocument?.filename ?? 'Uploaded document'} · {map.status} · {draftTopics.length} topics
+            </p>
           </div>
-          <p className="mt-0.5 font-mono text-[10px] text-mathua-muted break-words">
-            {currentDocument?.filename ?? 'Uploaded document'} · {map.status} · {draftTopics.length} topics
-          </p>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            title="Close"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-mathua-border bg-mathua-surface text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
+          >
+            <Close size={16} />
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={jumpToDetails}
-            className="min-h-[40px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
+            className="min-h-[38px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
           >
             Course details
           </button>
@@ -320,7 +332,7 @@ export default function TopicsWorkspace({
             type="button"
             onClick={onSaveMap}
             disabled={saving}
-            className="min-h-[40px] border border-mathua-border px-3 font-mono text-xs text-mathua-primary disabled:opacity-50"
+            className="min-h-[38px] border border-mathua-border px-3 font-mono text-xs text-mathua-primary disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save map'}
           </button>
@@ -328,18 +340,9 @@ export default function TopicsWorkspace({
             type="button"
             onClick={onConfirmMap}
             disabled={saving}
-            className="min-h-[40px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
+            className="min-h-[38px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
           >
             Use confident matches
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            title="Close"
-            className="inline-flex h-10 w-10 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
-          >
-            <Close size={16} />
           </button>
         </div>
       </div>
