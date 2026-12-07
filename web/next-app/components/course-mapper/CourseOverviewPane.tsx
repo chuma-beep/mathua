@@ -277,7 +277,7 @@ export default function CourseOverviewPane({
             </div>
           </div>
 
-          <div role="region" aria-label="Course knowledge graph">
+          <div role="region" aria-label="Course knowledge graph" className="overflow-hidden min-w-0">
             {graphElement}
           </div>
 
@@ -320,7 +320,7 @@ export default function CourseOverviewPane({
                     <p className="pt-1 text-sm text-mathua-secondary break-words">{panelTopic.rationale}</p>
                   ) : null}
                 </div>
-                <div className="flex flex-wrap gap-2 shrink-0">
+                <div className="flex flex-wrap gap-2">
                   {panelConceptId ? (
                     <button
                       type="button"

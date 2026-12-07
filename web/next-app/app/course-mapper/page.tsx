@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import { Close } from '../../components/icons'
 import Loading from '../../components/Loading'
 import LearnStepper from '../../components/LearnStepper'
 import CourseLibrary from '../../components/course-mapper/CourseLibrary'
@@ -1890,9 +1891,11 @@ export default function CourseMapperPage() {
               <button
                 type="button"
                 onClick={() => setStage('overview')}
-                className="min-h-[40px] shrink-0 border border-mathua-border px-3 font-mono text-xs text-mathua-primary"
+                aria-label="Close"
+                title="Close"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-mathua-border bg-mathua-surface text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
               >
-                Close
+                <Close size={16} />
               </button>
             </div>
             <div className="p-4">
@@ -2030,9 +2033,11 @@ export default function CourseMapperPage() {
               <button
                 type="button"
                 onClick={() => setLessonConceptId('')}
-                className="min-h-[40px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue"
+                aria-label="Close lesson"
+                title="Close lesson"
+                className="inline-flex h-9 w-9 items-center justify-center border border-mathua-blue bg-mathua-surface text-mathua-blue hover:bg-mathua-blue-faint"
               >
-                Close lesson
+                <Close size={16} />
               </button>
             </div>
           </div>

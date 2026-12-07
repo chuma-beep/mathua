@@ -71,37 +71,39 @@ export default function CourseMapperShell({
 
   const showCourseTabs = hasActiveCourse && activeTab !== 'home'
 
-  const tabs: Array<{ id: CourseMapperTab; label: string; badge?: string }> = [
+  const tabs: Array<{ id: CourseMapperTab; label: string; shortLabel?: string; badge?: string }> = [
     { id: 'overview', label: 'Overview' },
     { id: 'review', label: 'Topics', badge: String(topicsCount) },
-    ...(hasPlan ? [{ id: 'plan' as const, label: mergePlanProgress ? 'Plan & progress' : 'Plan' }] : []),
-    { id: 'tutor', label: 'Socratic Tutor' },
+    ...(hasPlan
+      ? [{ id: 'plan' as const, label: mergePlanProgress ? 'Plan & progress' : 'Plan', shortLabel: 'Plan' }]
+      : []),
+    { id: 'tutor', label: 'Socratic Tutor', shortLabel: 'Tutor' },
     ...(hasPlan && !mergePlanProgress ? [{ id: 'dashboard' as const, label: 'Progress' }] : []),
   ]
 
   return (
-    <div className="min-h-dvh flex flex-col bg-mathua-bg text-mathua-primary">
+    <div className="min-h-dvh flex flex-col overflow-x-clip bg-mathua-bg text-mathua-primary">
       <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
-        {/* Row 1: Primary workspace bar */}
-        <div className="flex h-14 items-center justify-between gap-2 px-3 sm:px-5">
+        {/* Row 1: Single-line nowrap workspace bar (never wraps on mobile) */}
+        <div className="flex h-12 sm:h-14 flex-nowrap items-center justify-between gap-2 px-3 sm:px-5">
           {/* Left: Exit to Mathua + Course Mapper title / Course Switcher */}
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5 lg:flex-initial">
             <Link
               href="/learn"
               aria-label="Back to Mathua"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 font-mono text-xs text-mathua-secondary no-underline transition-colors hover:text-mathua-blue"
+              className="inline-flex h-8 shrink-0 items-center gap-1 font-mono text-xs text-mathua-secondary no-underline transition-colors hover:text-mathua-blue"
             >
               <span aria-hidden="true" className="font-mono text-base text-mathua-blue">
                 λ
               </span>
               <span aria-hidden="true">←</span>
-              <span className="hidden sm:inline">Mathua</span>
+              <span className="hidden md:inline">Mathua</span>
             </Link>
 
             <span aria-hidden="true" className="h-4 w-px shrink-0 bg-mathua-border" />
 
             {showCourseTabs && courseSwitcher ? (
-              <div className="min-w-0">{courseSwitcher}</div>
+              <div className="min-w-0 flex-1 lg:flex-initial">{courseSwitcher}</div>
             ) : (
               <button
                 type="button"
@@ -141,8 +143,8 @@ export default function CourseMapperShell({
             </nav>
           )}
 
-          {/* Right: Course info rail toggle, inline AI model switcher, + Add course, Help, Theme */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Right: Desktop rail toggle, inline AI model switcher, + Add course, Help, Theme */}
+          <div className="flex shrink-0 items-center gap-1.5">
             {showRailToggle && onToggleRailCollapsed && (
               <button
                 type="button"
@@ -166,39 +168,6 @@ export default function CourseMapperShell({
               </button>
             )}
 
-            {showRailToggle && mobileRailContent && onMobileRailOpenChange && (
-              <Sheet open={mobileRailOpen} onOpenChange={onMobileRailOpenChange}>
-                <SheetTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label="Open course syllabus rail"
-                    className="inline-flex lg:hidden h-9 items-center gap-1.5 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[11px] text-mathua-primary hover:border-mathua-blue"
-                  >
-                    <Layers size={13} isAnimated={false} />
-                    <span className="hidden sm:inline">Syllabus</span>
-                  </button>
-                </SheetTrigger>
-                <SheetContent
-                  side="right"
-                  className="flex h-dvh max-h-dvh w-[92vw] max-w-md flex-col border-l border-mathua-border bg-mathua-surface p-0"
-                >
-                  <SheetTitle className="sr-only">Course syllabus and topics</SheetTitle>
-                  <div className="flex h-12 shrink-0 items-center justify-between border-b border-mathua-border px-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-mathua-primary">
-                      Course syllabus
-                    </span>
-                    <SheetClose
-                      aria-label="Close course syllabus rail"
-                      className="flex h-9 w-9 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
-                    >
-                      <Close size={15} isAnimated={false} />
-                    </SheetClose>
-                  </div>
-                  <div className="min-h-0 flex-1 overflow-y-auto p-4">{mobileRailContent}</div>
-                </SheetContent>
-              </Sheet>
-            )}
-
             <AIModelButton
               taskKey={activeTab === 'tutor' ? 'socratic_tutor' : 'course_map_extract'}
               taskLabel={activeTab === 'tutor' ? 'Socratic Tutor' : 'Course Mapper'}
@@ -209,7 +178,9 @@ export default function CourseMapperShell({
               <button
                 type="button"
                 onClick={onOpenUpload}
-                className="inline-flex h-8 items-center gap-1 border border-mathua-blue bg-mathua-bg px-2.5 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue-faint"
+                aria-label="Add course"
+                title="Add course"
+                className="inline-flex h-8 w-8 sm:w-auto items-center justify-center gap-1 border border-mathua-blue bg-mathua-bg sm:px-2.5 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue-faint"
               >
                 <Plus size={13} isAnimated={false} />
                 <span className="hidden sm:inline">Add course</span>
@@ -229,7 +200,7 @@ export default function CourseMapperShell({
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
                 title="Toggle theme"
-                className="flex h-9 w-9 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
               >
                 <SunMoon size={15} isAnimated={false} />
               </button>
@@ -237,30 +208,65 @@ export default function CourseMapperShell({
           </div>
         </div>
 
-        {/* Row 2: Mobile / tablet scrollable tab strip when inside a course */}
+        {/* Row 2: Mobile / tablet scrollable tab strip + pinned Syllabus trigger */}
         {showCourseTabs && (
-          <nav
-            aria-label="Course sections mobile"
-            className="flex lg:hidden overflow-x-auto border-t border-mathua-border bg-mathua-surface px-2"
-          >
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => onSelectTab(tab.id)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={mobileTabClass(isActive)}
+          <div className="flex lg:hidden items-center border-t border-mathua-border bg-mathua-surface">
+            <nav
+              aria-label="Course sections mobile"
+              className="flex min-w-0 flex-1 overflow-x-auto px-1.5"
+            >
+              {tabs.map((tab) => {
+                const isActive = activeTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => onSelectTab(tab.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={mobileTabClass(isActive)}
+                  >
+                    <span>{tab.shortLabel ?? tab.label}</span>
+                    {tab.badge ? (
+                      <span className="ml-1 text-[10px] text-mathua-muted">({tab.badge})</span>
+                    ) : null}
+                  </button>
+                )
+              })}
+            </nav>
+
+            {showRailToggle && mobileRailContent && onMobileRailOpenChange && (
+              <Sheet open={mobileRailOpen} onOpenChange={onMobileRailOpenChange}>
+                <SheetTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Open course syllabus rail"
+                    className="inline-flex h-10 shrink-0 items-center gap-1.5 border-l border-mathua-border bg-mathua-bg px-3 font-mono text-[11px] text-mathua-primary hover:text-mathua-blue"
+                  >
+                    <Layers size={13} isAnimated={false} />
+                    <span>Syllabus</span>
+                  </button>
+                </SheetTrigger>
+                <SheetContent
+                  side="right"
+                  className="flex h-dvh max-h-dvh w-[92vw] max-w-md flex-col border-l border-mathua-border bg-mathua-surface p-0"
                 >
-                  {tab.label}
-                  {tab.badge ? (
-                    <span className="ml-1 text-[10px] text-mathua-muted">({tab.badge})</span>
-                  ) : null}
-                </button>
-              )
-            })}
-          </nav>
+                  <SheetTitle className="sr-only">Course syllabus and topics</SheetTitle>
+                  <div className="flex h-12 shrink-0 items-center justify-between border-b border-mathua-border px-4">
+                    <span className="font-mono text-xs uppercase tracking-wider text-mathua-primary">
+                      Course syllabus
+                    </span>
+                    <SheetClose
+                      aria-label="Close course syllabus rail"
+                      className="flex h-8 w-8 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
+                    >
+                      <Close size={15} />
+                    </SheetClose>
+                  </div>
+                  <div className="min-h-0 flex-1 overflow-y-auto p-4">{mobileRailContent}</div>
+                </SheetContent>
+              </Sheet>
+            )}
+          </div>
         )}
       </header>
 

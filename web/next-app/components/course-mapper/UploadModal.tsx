@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type RefObject } from 'react'
 import type { GooglePickerConfig } from '../../lib/api'
+import { Close } from '../icons'
 import CloudLibraryPanel from './CloudLibraryPanel'
 
 export type UploadSourceTab = 'file' | 'url' | 'text' | 'cloud'
@@ -121,9 +122,11 @@ function UploadFormBody({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] shrink-0 border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary"
+            aria-label="Close"
+            title="Close"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
           >
-            Close
+            <Close size={16} />
           </button>
         ) : null}
       </div>

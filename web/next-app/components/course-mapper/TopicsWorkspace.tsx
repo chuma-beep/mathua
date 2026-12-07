@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseDocument, CourseField, CourseMap, CourseMeta, CourseTopic } from '../../lib/api'
+import { Close } from '../icons'
 import OriginBadge from './OriginBadge'
 import PaginationBar from './PaginationBar'
 import TopicRow, { type GraphNodeSummary } from './TopicRow'
@@ -334,9 +335,11 @@ export default function TopicsWorkspace({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-primary"
+            aria-label="Close"
+            title="Close"
+            className="inline-flex h-10 w-10 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
           >
-            Close
+            <Close size={16} />
           </button>
         </div>
       </div>

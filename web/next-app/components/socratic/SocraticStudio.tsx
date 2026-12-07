@@ -253,10 +253,10 @@ export default function SocraticStudio({
                   type="button"
                   onClick={onClose}
                   aria-label="Close Socratic Tutor"
-                  className="inline-flex h-9 items-center gap-1.5 border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary"
+                  title="Close"
+                  className="inline-flex h-9 w-9 items-center justify-center border border-mathua-border bg-mathua-surface text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary"
                 >
-                  <Close size={14} isAnimated={false} />
-                  <span>Close</span>
+                  <Close size={15} />
                 </button>
               )}
             </div>
@@ -590,10 +590,10 @@ export default function SocraticStudio({
                   type="button"
                   onClick={onClose}
                   aria-label="Close Socratic Tutor"
-                  className="inline-flex h-8 items-center gap-1 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[11px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary"
+                  title="Close"
+                  className="inline-flex h-8 w-8 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary"
                 >
-                  <Close size={13} isAnimated={false} />
-                  <span>Close</span>
+                  <Close size={15} />
                 </button>
               )}
             </div>

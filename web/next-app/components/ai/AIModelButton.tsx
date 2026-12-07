@@ -2,9 +2,11 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   Check,
   ChevronDown,
+  Close,
   Layers,
   Network,
   Plus,
@@ -51,12 +53,14 @@ export default function AIModelButton({
 
   const [models, setModels] = useState<AIModelMetadata[]>([])
   const [modelsLoading, setModelsLoading] = useState(false)
+  const [modelQuery, setModelQuery] = useState('')
   const [savingRoute, setSavingRoute] = useState(false)
   const [testStatus, setTestStatus] = useState<AIConnectionTestResult | null>(null)
   const [testing, setTesting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const rootRef = useRef<HTMLDivElement | null>(null)
+  const panelRef = useRef<HTMLDivElement | null>(null)
 
   const refresh = useCallback(async () => {
     const authed = typeof window !== 'undefined' && isLoggedIn()
@@ -80,7 +84,6 @@ export default function AIModelButton({
       setConnections(res.connections)
       setRouting(res.routing)
     } catch {
-      // Guest accounts return 403 on /api/ai/connections; keep graceful fallback state.
       setConnections([])
       setRouting(null)
     } finally {
@@ -100,7 +103,12 @@ export default function AIModelButton({
   useEffect(() => {
     if (!popoverOpen) return
     const onDocClick = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+      const target = e.target as Node
+      if (
+        rootRef.current &&
+        !rootRef.current.contains(target) &&
+        (!panelRef.current || !panelRef.current.contains(target))
+      ) {
         setPopoverOpen(false)
       }
     }
@@ -136,6 +144,17 @@ export default function AIModelButton({
   useEffect(() => {
     onChanged?.(activeSelection)
   }, [activeSelection.connection?.id, activeSelection.model])
+
+  const filteredModels = useMemo(() => {
+    const q = modelQuery.trim().toLowerCase()
+    if (!q) return models.slice(0, 30)
+    return models
+      .filter(
+        (m) =>
+          m.model_id.toLowerCase().includes(q) || m.display_name.toLowerCase().includes(q),
+      )
+      .slice(0, 30)
+  }, [models, modelQuery])
 
   async function loadModelsFor(conn: AIConnectionView) {
     setModelsLoading(true)
@@ -210,12 +229,15 @@ export default function AIModelButton({
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className={`inline-flex items-center gap-1.5 rounded-md border border-mathua-blue bg-mathua-surface font-medium text-mathua-blue transition-colors hover:bg-mathua-surface-elevated ${
-            compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
+          aria-label="Connect AI model"
+          title="Connect AI model"
+          className={`inline-flex items-center gap-1.5 border border-mathua-blue bg-mathua-bg font-mono text-mathua-blue transition-colors hover:bg-mathua-blue-faint ${
+            compact ? 'h-8 px-2 sm:px-2.5 text-[11px]' : 'h-9 px-3 text-xs'
           }`}
         >
-          <Plus size={13} />
-          <span>Connect AI model</span>
+          <Plus size={13} isAnimated={false} />
+          <span className={compact ? 'hidden sm:inline' : ''}>Connect AI model</span>
+          {compact && <span className="sm:hidden">AI</span>}
         </button>
       ) : (
         <button
@@ -224,158 +246,229 @@ export default function AIModelButton({
             const next = !popoverOpen
             setPopoverOpen(next)
             setTestStatus(null)
+            setModelQuery('')
             if (next && activeConn) {
               void loadModelsFor(activeConn)
             }
           }}
           aria-expanded={popoverOpen}
-          aria-haspopup="menu"
-          className={`inline-flex max-w-[280px] items-center gap-1.5 rounded-md border border-mathua-border bg-mathua-surface font-medium text-mathua-primary transition-colors hover:bg-mathua-surface-elevated ${
-            compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
+          aria-haspopup="dialog"
+          className={`inline-flex items-center gap-1.5 border border-mathua-border bg-mathua-bg font-mono text-mathua-primary transition-colors hover:border-mathua-blue ${
+            compact
+              ? 'h-8 max-w-[116px] sm:max-w-[260px] px-2 sm:px-2.5 text-[11px]'
+              : 'h-9 max-w-[280px] px-3 text-xs'
           }`}
         >
-          <Layers size={13} className="shrink-0 text-mathua-blue" />
+          <Layers size={13} isAnimated={false} className="shrink-0 text-mathua-blue" />
           <span className="truncate">
             {activeConn.label}
             {activeSelection.model ? ` · ${activeSelection.model}` : ''}
           </span>
-          <span className="hidden shrink-0 rounded border border-mathua-border bg-mathua-bg px-1 py-0.5 text-[10px] font-normal text-mathua-muted sm:inline">
-            {api.aiConnectionShortBadge(activeConn.category, activeConn.connection_type, activeConn.execution_mode)}
+          <span className="hidden shrink-0 border border-mathua-border bg-mathua-surface px-1 py-0.5 text-[10px] font-normal text-mathua-muted md:inline">
+            {api.aiConnectionShortBadge(
+              activeConn.category,
+              activeConn.connection_type,
+              activeConn.execution_mode,
+            )}
           </span>
-          <ChevronDown size={13} className="shrink-0 text-mathua-muted" />
+          <ChevronDown size={13} isAnimated={false} className="shrink-0 text-mathua-muted" />
         </button>
       )}
 
-      {popoverOpen && activeConn && (
-        <div
-          role="menu"
-          className="absolute right-0 top-full z-40 mt-1.5 w-80 rounded-lg border border-mathua-border bg-mathua-bg p-3 text-left shadow-xl"
-        >
-          <div className="flex items-center justify-between gap-2 border-b border-mathua-border pb-2">
-            <div className="min-w-0">
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-mathua-muted">
-                {taskLabel ? `Model for ${taskLabel}` : 'Active AI model'}
-              </div>
-              <div className="truncate text-xs font-medium text-mathua-primary">
-                {activeConn.label} ({api.aiConnectionShortBadge(activeConn.category, activeConn.connection_type, activeConn.execution_mode)})
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleTestActive}
-              disabled={testing}
-              className="inline-flex shrink-0 items-center gap-1 rounded border border-mathua-border bg-mathua-surface px-2 py-1 text-[11px] text-mathua-primary hover:bg-mathua-surface-elevated disabled:opacity-50"
-            >
-              <Network size={12} />
-              {testing ? 'Testing...' : 'Test'}
-            </button>
-          </div>
-
-          {testStatus && (
-            <div
-              className={`mt-2 rounded border px-2.5 py-1.5 text-[11px] ${
-                testStatus.ok
-                  ? 'border-mathua-green bg-mathua-surface text-mathua-green'
-                  : 'border-mathua-red bg-mathua-surface text-mathua-red'
-              }`}
-            >
-              {testStatus.ok
-                ? testStatus.message || `Verified (${testStatus.latency_ms ?? 0} ms)`
-                : testStatus.error || 'Connection test failed'}
-            </div>
-          )}
-
-          {/* Switch connected accounts */}
-          <div className="mt-2.5 space-y-1">
-            <div className="text-[11px] font-medium text-mathua-muted">Connected accounts</div>
-            <div className="max-h-32 space-y-1 overflow-y-auto">
-              {connections.map((conn) => {
-                const isSelected = conn.id === activeConn.id
-                return (
+      {popoverOpen && activeConn &&
+        (() => {
+          const panelBody = (
+            <>
+              {/* Header */}
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-mathua-border bg-mathua-surface px-3 py-2.5">
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                    {taskLabel ? `Model for ${taskLabel}` : 'Active AI model'}
+                  </div>
+                  <div className="truncate text-xs font-medium text-mathua-primary">
+                    {activeConn.label} (
+                    {api.aiConnectionShortBadge(
+                      activeConn.category,
+                      activeConn.connection_type,
+                      activeConn.execution_mode,
+                    )}
+                    )
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
                   <button
-                    key={conn.id}
                     type="button"
-                    disabled={savingRoute}
-                    onClick={() => {
-                      void handleSelectForTask(conn, conn.default_model)
-                      void loadModelsFor(conn)
-                    }}
-                    className={`flex w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left text-xs transition-colors ${
-                      isSelected
-                        ? 'border-mathua-blue bg-mathua-surface-elevated text-mathua-primary'
-                        : 'border-mathua-border bg-mathua-surface text-mathua-primary hover:bg-mathua-surface-elevated'
+                    onClick={handleTestActive}
+                    disabled={testing}
+                    className="inline-flex h-7 items-center gap-1 border border-mathua-border bg-mathua-bg px-2 font-mono text-[10px] text-mathua-primary hover:border-mathua-blue disabled:opacity-50"
+                  >
+                    <Network size={12} isAnimated={false} />
+                    {testing ? 'Testing...' : 'Test'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPopoverOpen(false)}
+                    aria-label="Close model switcher"
+                    title="Close"
+                    className="inline-flex h-7 w-7 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
+                  >
+                    <Close size={14} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Scrollable body */}
+              <div className="min-h-0 flex-1 overflow-y-auto p-3 space-y-3">
+                {testStatus && (
+                  <div
+                    className={`border px-2.5 py-1.5 text-[11px] ${
+                      testStatus.ok
+                        ? 'border-mathua-green bg-mathua-surface text-mathua-green'
+                        : 'border-mathua-red bg-mathua-surface text-mathua-red'
                     }`}
                   >
-                    <div className="min-w-0">
-                      <div className="truncate font-medium">{conn.label}</div>
-                      <div className="truncate font-mono text-[10px] text-mathua-muted">
-                        {conn.default_model || conn.provider_name}
-                      </div>
-                    </div>
-                    {isSelected && <Check size={13} className="shrink-0 text-mathua-blue" />}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* Model picker for active connection */}
-          <div className="mt-2.5 space-y-1">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-medium text-mathua-muted">Model</span>
-              {modelsLoading && <span className="text-mathua-muted">Refreshing...</span>}
-            </div>
-            {models.length > 0 ? (
-              <select
-                value={activeSelection.model}
-                disabled={savingRoute}
-                onChange={(e) => void handleSelectForTask(activeConn, e.target.value)}
-                aria-label="Select model for this task"
-                className="w-full rounded-md border border-mathua-border bg-mathua-surface px-2.5 py-1.5 font-mono text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
-              >
-                {!models.some((m) => m.model_id === activeSelection.model) && activeSelection.model && (
-                  <option value={activeSelection.model}>{activeSelection.model}</option>
+                    {testStatus.ok
+                      ? testStatus.message || `Verified (${testStatus.latency_ms ?? 0} ms)`
+                      : testStatus.error || 'Connection test failed'}
+                  </div>
                 )}
-                {models.slice(0, 60).map((m) => (
-                  <option key={m.model_id} value={m.model_id}>
-                    {m.model_id}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <div className="rounded border border-mathua-border bg-mathua-surface px-2.5 py-1.5 font-mono text-[11px] text-mathua-muted">
-                {activeSelection.model || 'Default model'}
+
+                {/* Switch connected accounts */}
+                <div className="space-y-1.5">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                    Connected accounts
+                  </div>
+                  <div className="max-h-36 space-y-1 overflow-y-auto">
+                    {connections.map((conn) => {
+                      const isSelected = conn.id === activeConn.id
+                      return (
+                        <button
+                          key={conn.id}
+                          type="button"
+                          disabled={savingRoute}
+                          onClick={() => {
+                            void handleSelectForTask(conn, conn.default_model)
+                            void loadModelsFor(conn)
+                          }}
+                          className={`flex w-full items-center justify-between gap-2 border px-2.5 py-2 text-left text-xs transition-colors ${
+                            isSelected
+                              ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-primary'
+                              : 'border-mathua-border bg-mathua-surface text-mathua-primary hover:border-mathua-blue'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate font-medium">{conn.label}</div>
+                            <div className="truncate font-mono text-[10px] text-mathua-muted">
+                              {conn.default_model || conn.provider_name}
+                            </div>
+                          </div>
+                          {isSelected && (
+                            <Check size={13} isAnimated={false} className="shrink-0 text-mathua-blue" />
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                {/* Searchable inline model list (no native mobile <select> blocking the screen) */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                      Model
+                    </span>
+                    {modelsLoading && (
+                      <span className="font-mono text-[10px] text-mathua-muted">Refreshing...</span>
+                    )}
+                  </div>
+                  {models.length > 6 && (
+                    <input
+                      type="search"
+                      value={modelQuery}
+                      onChange={(e) => setModelQuery(e.target.value)}
+                      placeholder="Filter models..."
+                      aria-label="Filter models"
+                      className="h-8 w-full border border-mathua-border bg-mathua-surface px-2.5 font-mono text-[11px] text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                    />
+                  )}
+                  {filteredModels.length > 0 ? (
+                    <div className="max-h-40 divide-y divide-mathua-border overflow-y-auto border border-mathua-border bg-mathua-surface">
+                      {filteredModels.map((m) => {
+                        const isCurrent = m.model_id === activeSelection.model
+                        return (
+                          <button
+                            key={m.model_id}
+                            type="button"
+                            disabled={savingRoute}
+                            onClick={() => void handleSelectForTask(activeConn, m.model_id)}
+                            className={`flex w-full items-center justify-between gap-2 px-2.5 py-2 text-left font-mono text-[11px] transition-colors ${
+                              isCurrent
+                                ? 'bg-mathua-blue-faint text-mathua-blue'
+                                : 'text-mathua-primary hover:bg-mathua-surface-elevated'
+                            }`}
+                          >
+                            <span className="truncate">{m.model_id}</span>
+                            {isCurrent && <Check size={12} isAnimated={false} className="shrink-0" />}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  ) : (
+                    <div className="border border-mathua-border bg-mathua-surface px-2.5 py-2 font-mono text-[11px] text-mathua-muted">
+                      {activeSelection.model || 'Default model'}
+                    </div>
+                  )}
+                </div>
+
+                {error && <div className="text-[11px] text-mathua-red">{error}</div>}
               </div>
-            )}
-          </div>
 
-          {error && (
-            <div className="mt-2 text-[11px] text-mathua-red">{error}</div>
-          )}
+              {/* Footer */}
+              <div className="flex shrink-0 items-center justify-between gap-2 border-t border-mathua-border bg-mathua-surface px-3 py-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPopoverOpen(false)
+                    setDrawerOpen(true)
+                  }}
+                  className="inline-flex items-center gap-1 font-mono text-xs text-mathua-blue hover:underline"
+                >
+                  <Plus size={13} isAnimated={false} />
+                  <span>Add provider</span>
+                </button>
+                <Link
+                  href="/settings?tab=connections"
+                  onClick={() => setPopoverOpen(false)}
+                  className="inline-flex items-center gap-1 font-mono text-xs text-mathua-muted hover:text-mathua-primary"
+                >
+                  <Settings size={13} isAnimated={false} />
+                  <span>Manage all</span>
+                </Link>
+              </div>
+            </>
+          )
 
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-mathua-border pt-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                setPopoverOpen(false)
-                setDrawerOpen(true)
+          const modalNode = (
+            <div
+              className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-start sm:justify-end sm:p-4 sm:pt-16"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setPopoverOpen(false)
               }}
-              className="inline-flex items-center gap-1 text-xs font-medium text-mathua-blue hover:underline"
             >
-              <Plus size={13} />
-              Add provider
-            </button>
-            <Link
-              href="/settings?tab=connections"
-              onClick={() => setPopoverOpen(false)}
-              className="inline-flex items-center gap-1 text-xs text-mathua-muted hover:text-mathua-primary"
-            >
-              <Settings size={13} />
-              Manage all
-            </Link>
-          </div>
-        </div>
-      )}
+              <div
+                ref={panelRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Switch AI model"
+                className="flex w-full max-h-[82dvh] flex-col border-t border-mathua-border bg-mathua-bg text-left shadow-2xl pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-0 sm:w-80 sm:max-h-[75dvh] sm:border"
+              >
+                {panelBody}
+              </div>
+            </div>
+          )
+
+          return typeof document !== 'undefined' ? createPortal(modalNode, document.body) : modalNode
+        })()}
 
       <AIConnectDrawer
         open={drawerOpen}
