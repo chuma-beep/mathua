@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ChevronDown, ChevronUp } from '../icons'
 import { getMcpEndpointUrl } from '../../lib/api'
-import ByokKeysSection from './ByokKeysSection'
+import AIConnectionsSection from './AIConnectionsSection'
 import ConnectedAppsPanel from './ConnectedAppsPanel'
 import McpTokensSection from './McpTokensSection'
 import SettingsCard from './SettingsCard'
@@ -13,10 +13,9 @@ interface ConnectionsSettingsProps {
   highlightedId: string
 }
 
-const ADVANCED_IDS = new Set(['setting-byok-keys', 'setting-mcp-tokens'])
+const ADVANCED_IDS = new Set(['setting-mcp-tokens'])
 
 export default function ConnectionsSettings({ highlightedId }: ConnectionsSettingsProps) {
-  const [byokEnabled, setByokEnabled] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(() => ADVANCED_IDS.has(highlightedId))
   const [copiedLink, setCopiedLink] = useState(false)
 
@@ -43,6 +42,16 @@ export default function ConnectionsSettings({ highlightedId }: ConnectionsSettin
   return (
     <div id="connections" className="space-y-6">
       <SettingsCard
+        id="setting-ai-providers"
+        title="AI models and providers"
+        description="Connect direct providers, aggregators like OpenRouter, international inference platforms or local runtimes. Set defaults, route per task and control fallback consent."
+        bare
+        highlighted={highlightedId === 'setting-ai-providers' || highlightedId === 'setting-byok-keys'}
+      >
+        <AIConnectionsSection />
+      </SettingsCard>
+
+      <SettingsCard
         id="setting-connected-apps"
         title="School files and classes"
         description="Connect Google Drive, OneDrive, Google Classroom or Canvas so Course Mapper can read the syllabi and files you choose."
@@ -52,7 +61,6 @@ export default function ConnectionsSettings({ highlightedId }: ConnectionsSettin
         <ConnectedAppsPanel
           returnTo="/settings?tab=connections"
           renderByok={false}
-          onByokEnabledChange={setByokEnabled}
         />
       </SettingsCard>
 
@@ -122,18 +130,6 @@ export default function ConnectionsSettings({ highlightedId }: ConnectionsSettin
 
         {advancedOpen ? (
           <div id="settings-connections-advanced" className="mt-5 space-y-6">
-            {byokEnabled ? (
-              <SettingsCard
-                id="setting-byok-keys"
-                title="Bring your own AI key"
-                description="Store your own API key for Gemini, OpenAI, Anthropic, OpenRouter, DeepSeek, Groq, Mistral or xAI."
-                bare
-                highlighted={highlightedId === 'setting-byok-keys'}
-              >
-                <ByokKeysSection />
-              </SettingsCard>
-            ) : null}
-
             <SettingsCard
               id="setting-mcp-tokens"
               highlighted={highlightedId === 'setting-mcp-tokens'}

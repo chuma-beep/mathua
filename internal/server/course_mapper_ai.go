@@ -64,7 +64,7 @@ func (s *Server) handleCourseMapperSuggest(w http.ResponseWriter, r *http.Reques
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	chain, isBYOK := s.aiChainForStudent(r.Context(), studentID)
+	chain, isBYOK := s.aiChainForStudentTask(r.Context(), studentID, "course_map_suggest")
 	if chain == nil || !chain.Enabled() {
 		writeJSON(w, courseSuggestResponse{Suggestions: []courseSuggestSuggestion{}, Reason: courseSuggestReasonDisabled})
 		return

@@ -11,6 +11,7 @@ import {
   SunMoon,
 } from '../icons'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
+import AIModelButton from '../ai/AIModelButton'
 import type { ReasoningWorkspaceTab } from './types'
 
 interface ReasoningShellProps {
@@ -188,6 +189,14 @@ export default function ReasoningShell({
                   </div>
                 </SheetContent>
               </Sheet>
+            )}
+
+            {showWorkspaceControls && (
+              <AIModelButton
+                taskKey={activeTab === 'tutor' ? 'socratic_tutor' : 'reasoning_coach'}
+                taskLabel={activeTab === 'tutor' ? 'Socratic Tutor' : 'Socratic Reasoning'}
+                compact
+              />
             )}
 
             {showWorkspaceControls && isSampler && (

@@ -634,6 +634,25 @@ func (s *Server) completeSocraticModel(
 	topicTitle string,
 	dir socratic.TurnDirective,
 ) (out socratic.ModelTurnOutput, usedAI bool, isBYOK bool, provider string, rateLimited bool) {
+	// Route through the learner's explicit AI provider preferences first.
+	routed := s.routeAIForStudent(r.Context(), studentID, "socratic_tutor", ai.Request{
+		Messages:  msgs,
+		MaxTokens: socratic.SessionMaxOutputTokens,
+	})
+	if routed.Attempted {
+		if routed.Err != nil || strings.TrimSpace(routed.Response.Text) == "" {
+			return socratic.DeterministicTutorFallback(topicTitle, dir), false, true, "", false
+		}
+		label := routed.ProviderName
+		if routed.UnderlyingProvider != "" {
+			label = fmt.Sprintf("%s via %s", routed.UnderlyingProvider, routed.ProviderName)
+		}
+		if routed.ModelID != "" {
+			label = fmt.Sprintf("%s · %s", label, routed.ModelID)
+		}
+		return socratic.ParseModelTurnOutput(routed.Response.Text), true, true, label, false
+	}
+
 	chain, byok := s.aiChainForStudent(r.Context(), studentID)
 	if chain == nil || !chain.Enabled() {
 		return socratic.DeterministicTutorFallback(topicTitle, dir), false, false, "", false

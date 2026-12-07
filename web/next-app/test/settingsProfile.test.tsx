@@ -549,11 +549,11 @@ describe('Settings Profile section', () => {
     expect(await screen.findByLabelText('Quiet hours start')).toBeInTheDocument()
 
     fireEvent.change(searchInput, { target: { value: 'gemini' } })
-    const byokOption = await screen.findByRole('button', { name: /Bring your own AI key/i })
+    const byokOption = await screen.findByRole('button', { name: /AI models and providers/i })
     fireEvent.click(byokOption)
 
     expect(screen.getByRole('tab', { name: 'Connections & AI' })).toHaveAttribute('aria-selected', 'true')
-    expect(await screen.findByText('Connect AI tools (MCP)')).toBeInTheDocument()
+    expect(await screen.findByText('AI models and providers')).toBeInTheDocument()
 
     fireEvent.change(searchInput, { target: { value: 'nonexistent-setting-xyz' } })
     expect(await screen.findByText(/No settings match/)).toBeInTheDocument()

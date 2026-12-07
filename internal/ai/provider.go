@@ -38,8 +38,11 @@ type Request struct {
 type Response struct {
 	Text         string
 	Model        string
-	PromptTokens int
-	OutputTokens int
+	// UnderlyingProvider carries the actual upstream provider returned by an
+	// aggregator (such as OpenRouter) when reported.
+	UnderlyingProvider string
+	PromptTokens       int
+	OutputTokens       int
 	// FinishReason is the provider's stop reason ("stop", "length", ...), or
 	// empty when it reports none.
 	FinishReason string

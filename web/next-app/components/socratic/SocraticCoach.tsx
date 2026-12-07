@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import KatexContent from '../KatexContent'
+import AIModelButton from '../ai/AIModelButton'
 import { Close, Lightbulb } from '../icons'
 import {
   getErrorMessage,
@@ -129,6 +130,7 @@ export default function SocraticCoach({
           )}
         </div>
         <div className="flex items-center gap-2">
+          <AIModelButton taskKey="reasoning_coach" taskLabel="Socratic Reasoning" compact />
           <button
             type="button"
             disabled={busy}
@@ -189,16 +191,28 @@ export default function SocraticCoach({
       )}
 
       {usedAI === false && !error ? (
-        <p className="font-mono text-[11px] text-mathua-muted">
-          Showing built-in Socratic guidance. To reply back and forth with your own AI model, connect a key in{' '}
-          <Link
-            href="/settings?tab=connections#setting-byok-keys"
-            className="text-mathua-blue underline underline-offset-2"
-          >
-            Settings → Connections &amp; AI
-          </Link>
-          .
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2 border border-mathua-border bg-mathua-bg px-3 py-2">
+          <p className="font-mono text-[11px] text-mathua-muted">
+            Showing built-in Socratic guidance. Connect your own model right here or manage providers in{' '}
+            <Link
+              href="/settings?tab=connections#setting-byok-keys"
+              className="text-mathua-blue underline underline-offset-2"
+            >
+              Settings → Connections &amp; AI
+            </Link>
+            .
+          </p>
+          <AIModelButton
+            taskKey="reasoning_coach"
+            taskLabel="Socratic Reasoning"
+            compact
+            onChanged={(sel) => {
+              if (sel.connection && usedAI === false) {
+                void sendTurn('', [])
+              }
+            }}
+          />
+        </div>
       ) : !limitReached ? (
         <form
           onSubmit={(event) => {

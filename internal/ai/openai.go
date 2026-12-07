@@ -26,14 +26,15 @@ const maxSuccessBody = 4 << 20
 // subclasses, so one transport serves the whole production chain and there is
 // one place to get timeouts and error classification right.
 type OpenAIProvider struct {
-	id      string
-	baseURL string
-	apiKey  string
-	model   string
-	effort  string
-	pol     Policy
-	caps    Capabilities
-	client  *http.Client
+	id           string
+	baseURL      string
+	apiKey       string
+	model        string
+	effort       string
+	extraHeaders map[string]string
+	pol          Policy
+	caps         Capabilities
+	client       *http.Client
 }
 
 // OpenAIConfig builds an OpenAIProvider.
@@ -44,6 +45,11 @@ type OpenAIConfig struct {
 	Model        string
 	Policy       Policy
 	Capabilities Capabilities
+	// ExtraHeaders adds provider-specific headers (such as OpenRouter
+	// HTTP-Referer and X-Title).
+	ExtraHeaders map[string]string
+	// HTTPClient overrides the default client (used for SSRF-guarded custom URLs).
+	HTTPClient *http.Client
 	// ReasoningEffort is sent as "reasoning_effort" when non-empty. Reasoning
 	// models spend part of MaxTokens on hidden reasoning, so "low" keeps the
 	// budget predictable for extraction and short-answer tasks. It is left empty
@@ -75,15 +81,27 @@ func NewOpenAIProvider(cfg OpenAIConfig) (*OpenAIProvider, error) {
 	if timeout <= 0 {
 		timeout = DefaultProviderTimeout
 	}
+	client := cfg.HTTPClient
+	if client == nil {
+		client = &http.Client{Timeout: timeout}
+	}
+	var headers map[string]string
+	if len(cfg.ExtraHeaders) > 0 {
+		headers = make(map[string]string, len(cfg.ExtraHeaders))
+		for k, v := range cfg.ExtraHeaders {
+			headers[k] = v
+		}
+	}
 	return &OpenAIProvider{
-		id:      cfg.ID,
-		baseURL: strings.TrimRight(cfg.BaseURL, "/"),
-		apiKey:  cfg.APIKey,
-		model:   cfg.Model,
-		effort:  strings.TrimSpace(cfg.ReasoningEffort),
-		pol:     cfg.Policy,
-		caps:    cfg.Capabilities,
-		client:  &http.Client{Timeout: timeout},
+		id:           cfg.ID,
+		baseURL:      strings.TrimRight(cfg.BaseURL, "/"),
+		apiKey:       cfg.APIKey,
+		model:        cfg.Model,
+		effort:       strings.TrimSpace(cfg.ReasoningEffort),
+		extraHeaders: headers,
+		pol:          cfg.Policy,
+		caps:         cfg.Capabilities,
+		client:       client,
 	}, nil
 }
 
@@ -109,8 +127,9 @@ type responseFormat struct {
 }
 
 type chatResponse struct {
-	Model   string `json:"model"`
-	Choices []struct {
+	Model    string `json:"model"`
+	Provider string `json:"provider"`
+	Choices  []struct {
 		Message      chatMessage `json:"message"`
 		FinishReason string      `json:"finish_reason"`
 	} `json:"choices"`
@@ -152,6 +171,11 @@ func (p *OpenAIProvider) Chat(ctx context.Context, req Request) (Response, error
 	if p.apiKey != "" {
 		httpReq.Header.Set("Authorization", "Bearer "+p.apiKey)
 	}
+	for k, v := range p.extraHeaders {
+		if strings.TrimSpace(k) != "" && strings.TrimSpace(v) != "" {
+			httpReq.Header.Set(k, v)
+		}
+	}
 
 	resp, err := p.client.Do(httpReq)
 	if err != nil {
@@ -187,12 +211,13 @@ func (p *OpenAIProvider) Chat(ctx context.Context, req Request) (Response, error
 	}
 	choice := parsed.Choices[0]
 	out := Response{
-		Text:            strings.TrimSpace(choice.Message.Content),
-		Model:           parsed.Model,
-		PromptTokens:    parsed.Usage.PromptTokens,
-		OutputTokens:    parsed.Usage.CompletionTokens,
-		FinishReason:    choice.FinishReason,
-		ReasoningTokens: parsed.Usage.CompletionTokensDetails.ReasoningTokens,
+		Text:               strings.TrimSpace(choice.Message.Content),
+		Model:              parsed.Model,
+		UnderlyingProvider: strings.TrimSpace(parsed.Provider),
+		PromptTokens:       parsed.Usage.PromptTokens,
+		OutputTokens:       parsed.Usage.CompletionTokens,
+		FinishReason:       choice.FinishReason,
+		ReasoningTokens:    parsed.Usage.CompletionTokensDetails.ReasoningTokens,
 	}
 	// A reasoning model given too small a budget spends all of it on hidden
 	// reasoning and returns empty content with finish_reason "length". Reporting

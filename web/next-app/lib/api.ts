@@ -5324,3 +5324,323 @@ export async function decideMcpOAuthAuthorization(input: {
   if (!res.ok) await throwWithResponse(res, 'Could not complete authorization')
   return (await res.json()) as { redirect_url: string }
 }
+
+// ---------------------------------------------------------------------------
+// Global AI Provider Ecosystem
+// ---------------------------------------------------------------------------
+
+export interface AIRegionEndpoint {
+  id: string
+  label: string
+  base_url: string
+  note?: string
+}
+
+export interface AIModelMetadata {
+  provider: string
+  model_id: string
+  display_name: string
+  underlying_provider?: string
+  context_window: number
+  max_output_tokens: number
+  input_modalities: string[]
+  output_modalities: string[]
+  supports_tools: boolean
+  supports_structured_output: boolean
+  supports_streaming: boolean
+  supports_reasoning: boolean
+  supports_vision: boolean
+  supports_files: boolean
+  availability_status: string
+  pricing_input_per_1m?: number
+  pricing_output_per_1m?: number
+  currency?: string
+  region_restrictions?: string[]
+  verified_at: string
+  source: string
+}
+
+export interface AIProviderManifest {
+  id: string
+  name: string
+  priority: number
+  category: 'direct' | 'aggregator' | 'inference' | 'local' | string
+  connection_types: string[]
+  default_connection_type: string
+  wire_format: string
+  regions: AIRegionEndpoint[]
+  default_model: string
+  key_placeholder: string
+  requires_api_key: boolean
+  supports_custom_base_url: boolean
+  supports_browser_local: boolean
+  supports_discovery: boolean
+  discovery_path?: string
+  docs_url: string
+  billing_note: string
+  privacy_note: string
+  region_notes: string
+  curated_models: AIModelMetadata[]
+}
+
+export interface AITaskSpec {
+  key: string
+  label: string
+  description: string
+  requires_structured_json: boolean
+}
+
+export interface AIProviderRegistryResponse {
+  providers: AIProviderManifest[]
+  tasks: AITaskSpec[]
+  allow_local_endpoints: boolean
+  verified_at: string
+}
+
+export interface AIConnectionView {
+  id: string
+  provider_id: string
+  provider_name: string
+  category: string
+  label: string
+  connection_type: string
+  region: string
+  base_url?: string
+  api_format: string
+  execution_mode: 'server' | 'browser_local' | string
+  default_model: string
+  key_hint: string
+  spending_limit_usd: number
+  billing_note: string
+  privacy_note: string
+  last_test_status?: string
+  last_test_error?: string
+  last_tested_at?: string
+  updated_at: string
+}
+
+export interface AITaskRouteOverride {
+  connection_id: string
+  model?: string
+}
+
+export interface AIRoutingView {
+  default_connection_id: string
+  default_model: string
+  task_routes: Record<string, AITaskRouteOverride>
+  explicit_fallback_enabled: boolean
+  fallback_connection_ids: string[]
+  fallback_consent_at?: string
+  data_disclosure_ack_at?: string
+}
+
+export interface AIUsageSummary {
+  connection_id: string
+  provider_id: string
+  requests: number
+  prompt_tokens: number
+  output_tokens: number
+  estimated_cost_usd: number
+}
+
+export interface AIUsageEvent {
+  id: number
+  connection_id: string
+  provider_id: string
+  underlying_provider?: string
+  model_id: string
+  task_key: string
+  prompt_tokens: number
+  output_tokens: number
+  estimated_cost_usd: number
+  currency: string
+  status: string
+  latency_ms: number
+  created_at: string
+}
+
+export interface AIConnectionsListResponse {
+  enabled: boolean
+  connections: AIConnectionView[]
+  routing: AIRoutingView
+  usage: AIUsageSummary[]
+}
+
+export interface AIConnectionTestResult {
+  ok: boolean
+  latency_ms?: number
+  model_count?: number
+  message?: string
+  error?: string
+}
+
+export interface AIDiscoveryResult {
+  provider_id: string
+  source: string
+  verified_at: string
+  models: AIModelMetadata[]
+  error?: string
+}
+
+export interface AIUsageResponse {
+  month_start: string
+  summary: AIUsageSummary[]
+  events: AIUsageEvent[]
+}
+
+export function aiConnectionTypeLabel(connectionType: string, executionMode?: string): string {
+  if (executionMode === 'browser_local') return 'Browser-local'
+  switch (connectionType) {
+    case 'aggregator_key':
+      return 'Aggregator API key'
+    case 'local_endpoint':
+      return 'Self-hosted / Local'
+    case 'oauth_delegated':
+      return 'Delegated OAuth'
+    case 'org_project':
+      return 'Org / Project key'
+    case 'subscription_linked':
+      return 'Subscription-linked'
+    default:
+      return 'Direct API key'
+  }
+}
+
+export function aiConnectionShortBadge(category: string, connectionType: string, executionMode?: string): string {
+  if (executionMode === 'browser_local') return 'Local'
+  if (category === 'aggregator' || connectionType === 'aggregator_key') return 'Aggregator'
+  if (category === 'local' || connectionType === 'local_endpoint') return 'Self-hosted'
+  if (category === 'inference') return 'Inference'
+  return 'Direct'
+}
+
+export async function getAIProviderRegistry(): Promise<AIProviderRegistryResponse> {
+  const res = await fetch(`${API_BASE}/api/ai/providers`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load AI provider catalogue')
+  const data = (await res.json()) as Partial<AIProviderRegistryResponse>
+  return {
+    providers: Array.isArray(data.providers) ? data.providers : [],
+    tasks: Array.isArray(data.tasks) ? data.tasks : [],
+    allow_local_endpoints: Boolean(data.allow_local_endpoints),
+    verified_at: data.verified_at || '',
+  }
+}
+
+export async function listAIConnections(): Promise<AIConnectionsListResponse> {
+  const res = await authedFetch(`${API_BASE}/api/ai/connections`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load AI connections')
+  const data = (await res.json()) as Partial<AIConnectionsListResponse>
+  return {
+    enabled: Boolean(data.enabled),
+    connections: Array.isArray(data.connections) ? data.connections : [],
+    routing: data.routing ?? {
+      default_connection_id: '',
+      default_model: '',
+      task_routes: {},
+      explicit_fallback_enabled: false,
+      fallback_connection_ids: [],
+    },
+    usage: Array.isArray(data.usage) ? data.usage : [],
+  }
+}
+
+export async function createAIConnection(input: {
+  provider_id: string
+  label?: string
+  connection_type?: string
+  region?: string
+  base_url?: string
+  api_format?: string
+  execution_mode?: 'server' | 'browser_local'
+  api_key?: string
+  default_model?: string
+  spending_limit_usd?: number
+  set_as_default?: boolean
+}): Promise<AIConnectionView> {
+  const res = await authedFetch(`${API_BASE}/api/ai/connections`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not save AI connection')
+  return (await res.json()) as AIConnectionView
+}
+
+export async function updateAIConnection(
+  id: string,
+  input: {
+    label?: string
+    region?: string
+    base_url?: string
+    api_key?: string
+    default_model?: string
+    spending_limit_usd?: number
+  },
+): Promise<AIConnectionView> {
+  const res = await authedFetch(`${API_BASE}/api/ai/connections/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not update AI connection')
+  return (await res.json()) as AIConnectionView
+}
+
+export async function deleteAIConnection(id: string): Promise<void> {
+  const res = await authedFetch(`${API_BASE}/api/ai/connections/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
+  if (!res.ok && res.status !== 204) await throwWithResponse(res, 'Could not remove AI connection')
+}
+
+export async function testAIConnection(id: string): Promise<AIConnectionTestResult> {
+  const res = await authedFetch(`${API_BASE}/api/ai/connections/${encodeURIComponent(id)}/test`, {
+    method: 'POST',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not test AI connection')
+  return (await res.json()) as AIConnectionTestResult
+}
+
+export async function discoverAIConnectionModels(id: string): Promise<AIDiscoveryResult> {
+  const res = await authedFetch(`${API_BASE}/api/ai/connections/${encodeURIComponent(id)}/models`, {
+    cache: 'no-store',
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not discover models')
+  const data = (await res.json()) as Partial<AIDiscoveryResult>
+  return {
+    provider_id: data.provider_id || '',
+    source: data.source || 'curated_fallback',
+    verified_at: data.verified_at || '',
+    models: Array.isArray(data.models) ? data.models : [],
+    error: data.error,
+  }
+}
+
+export async function updateAIRouting(input: {
+  default_connection_id: string
+  default_model?: string
+  task_routes?: Record<string, AITaskRouteOverride>
+  explicit_fallback_enabled: boolean
+  fallback_connection_ids: string[]
+  ack_fallback_consent?: boolean
+  ack_data_disclosure?: boolean
+}): Promise<AIRoutingView> {
+  const res = await authedFetch(`${API_BASE}/api/ai/routing`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not update routing preferences')
+  return (await res.json()) as AIRoutingView
+}
+
+export async function getAIUsage(): Promise<AIUsageResponse> {
+  const res = await authedFetch(`${API_BASE}/api/ai/usage`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load AI usage')
+  const data = (await res.json()) as Partial<AIUsageResponse>
+  return {
+    month_start: data.month_start || '',
+    summary: Array.isArray(data.summary) ? data.summary : [],
+    events: Array.isArray(data.events) ? data.events : [],
+  }
+}

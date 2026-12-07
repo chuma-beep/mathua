@@ -232,6 +232,9 @@ func (s *Server) handleBYOKProvider(w http.ResponseWriter, r *http.Request) {
 			writeError(w, "could not remove api key", http.StatusInternalServerError)
 			return
 		}
+		if ecoStore := s.aiEcosystemStore(); ecoStore != nil {
+			_, _ = ecoStore.DeleteAIConnection(studentID, "legacy_"+spec.Name)
+		}
 		s.recordBYOKAudit(r, studentID, "byok.delete", spec.Name, "ok")
 		w.WriteHeader(http.StatusNoContent)
 	default:
@@ -285,17 +288,12 @@ func (s *Server) listBYOKKeys(ctx context.Context, studentID string) ([]byokKeyM
 	return out, nil
 }
 
-// aiChainForStudent returns a per-learner BYOK chain if the learner has stored
-// one or more encrypted API keys in the vault, otherwise falling back to the
-// server's configured AI chain. The boolean reports whether a BYOK chain was
+// aiChainForStudent returns a per-learner AI chain if the learner has
+// connected one or more AI providers, otherwise falling back to the server's
+// configured AI chain. The boolean reports whether a user-configured chain was
 // built.
 func (s *Server) aiChainForStudent(ctx context.Context, studentID string) (*ai.Chain, bool) {
-	if s.credVault != nil && studentID != "" {
-		if chain := s.buildBYOKChain(ctx, studentID); chain != nil && chain.Enabled() {
-			return chain, true
-		}
-	}
-	return s.aiChain, false
+	return s.aiChainForStudentTask(ctx, studentID, "default")
 }
 
 func (s *Server) buildBYOKChain(ctx context.Context, studentID string) *ai.Chain {

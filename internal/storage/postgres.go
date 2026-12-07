@@ -718,6 +718,66 @@ CREATE TABLE IF NOT EXISTS socratic_sessions (
 CREATE INDEX IF NOT EXISTS idx_socratic_sessions_student_updated
     ON socratic_sessions(student_id, updated_at DESC);
 
+CREATE TABLE IF NOT EXISTS ai_connections (
+    id                 TEXT PRIMARY KEY,
+    student_id         TEXT NOT NULL,
+    provider_id        TEXT NOT NULL,
+    label              TEXT NOT NULL,
+    connection_type    TEXT NOT NULL DEFAULT 'direct_api_key',
+    region             TEXT NOT NULL DEFAULT 'global',
+    base_url           TEXT NOT NULL DEFAULT '',
+    api_format         TEXT NOT NULL DEFAULT 'openai',
+    execution_mode     TEXT NOT NULL DEFAULT 'server',
+    default_model      TEXT NOT NULL DEFAULT '',
+    key_hint           TEXT NOT NULL DEFAULT '',
+    spending_limit_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+    last_test_status   TEXT NOT NULL DEFAULT '',
+    last_test_error    TEXT NOT NULL DEFAULT '',
+    last_tested_at     BIGINT NOT NULL DEFAULT 0,
+    created_at         BIGINT NOT NULL,
+    updated_at         BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_connections_student
+    ON ai_connections(student_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS ai_routing_prefs (
+    student_id                   TEXT PRIMARY KEY,
+    default_connection_id        TEXT NOT NULL DEFAULT '',
+    default_model                TEXT NOT NULL DEFAULT '',
+    task_routes_json             TEXT NOT NULL DEFAULT '{}',
+    explicit_fallback_enabled    BOOLEAN NOT NULL DEFAULT FALSE,
+    fallback_connection_ids_json TEXT NOT NULL DEFAULT '[]',
+    fallback_consent_at          BIGINT NOT NULL DEFAULT 0,
+    data_disclosure_ack_at       BIGINT NOT NULL DEFAULT 0,
+    updated_at                   BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS ai_usage_events (
+    id                  BIGSERIAL PRIMARY KEY,
+    student_id          TEXT NOT NULL,
+    connection_id       TEXT NOT NULL,
+    provider_id         TEXT NOT NULL,
+    underlying_provider TEXT NOT NULL DEFAULT '',
+    model_id            TEXT NOT NULL DEFAULT '',
+    task_key            TEXT NOT NULL DEFAULT '',
+    prompt_tokens       INTEGER NOT NULL DEFAULT 0,
+    output_tokens       INTEGER NOT NULL DEFAULT 0,
+    estimated_cost_usd  DOUBLE PRECISION NOT NULL DEFAULT 0,
+    currency            TEXT NOT NULL DEFAULT 'USD',
+    status              TEXT NOT NULL DEFAULT 'ok',
+    latency_ms          INTEGER NOT NULL DEFAULT 0,
+    created_at          BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_usage_events_student_time
+    ON ai_usage_events(student_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_ai_usage_events_conn_time
+    ON ai_usage_events(student_id, connection_id, created_at DESC);
+
 -- Course Mapper. See the SQLite schema for the privacy and ownership rules.
 CREATE TABLE IF NOT EXISTS course_documents (
     id             TEXT PRIMARY KEY,
@@ -1393,6 +1453,58 @@ func pgAuthMigrate(db *sql.DB) error {
 			FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 		)`,
 		"CREATE INDEX IF NOT EXISTS idx_socratic_sessions_student_updated ON socratic_sessions(student_id, updated_at DESC)",
+		`CREATE TABLE IF NOT EXISTS ai_connections (
+			id TEXT PRIMARY KEY,
+			student_id TEXT NOT NULL,
+			provider_id TEXT NOT NULL,
+			label TEXT NOT NULL,
+			connection_type TEXT NOT NULL DEFAULT 'direct_api_key',
+			region TEXT NOT NULL DEFAULT 'global',
+			base_url TEXT NOT NULL DEFAULT '',
+			api_format TEXT NOT NULL DEFAULT 'openai',
+			execution_mode TEXT NOT NULL DEFAULT 'server',
+			default_model TEXT NOT NULL DEFAULT '',
+			key_hint TEXT NOT NULL DEFAULT '',
+			spending_limit_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+			last_test_status TEXT NOT NULL DEFAULT '',
+			last_test_error TEXT NOT NULL DEFAULT '',
+			last_tested_at BIGINT NOT NULL DEFAULT 0,
+			created_at BIGINT NOT NULL,
+			updated_at BIGINT NOT NULL,
+			FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+		)`,
+		"CREATE INDEX IF NOT EXISTS idx_ai_connections_student ON ai_connections(student_id, updated_at DESC)",
+		`CREATE TABLE IF NOT EXISTS ai_routing_prefs (
+			student_id TEXT PRIMARY KEY,
+			default_connection_id TEXT NOT NULL DEFAULT '',
+			default_model TEXT NOT NULL DEFAULT '',
+			task_routes_json TEXT NOT NULL DEFAULT '{}',
+			explicit_fallback_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+			fallback_connection_ids_json TEXT NOT NULL DEFAULT '[]',
+			fallback_consent_at BIGINT NOT NULL DEFAULT 0,
+			data_disclosure_ack_at BIGINT NOT NULL DEFAULT 0,
+			updated_at BIGINT NOT NULL,
+			FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+		)`,
+		`CREATE TABLE IF NOT EXISTS ai_usage_events (
+			id BIGSERIAL PRIMARY KEY,
+			student_id TEXT NOT NULL,
+			connection_id TEXT NOT NULL,
+			provider_id TEXT NOT NULL,
+			underlying_provider TEXT NOT NULL DEFAULT '',
+			model_id TEXT NOT NULL DEFAULT '',
+			task_key TEXT NOT NULL DEFAULT '',
+			prompt_tokens INTEGER NOT NULL DEFAULT 0,
+			output_tokens INTEGER NOT NULL DEFAULT 0,
+			estimated_cost_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+			currency TEXT NOT NULL DEFAULT 'USD',
+			status TEXT NOT NULL DEFAULT 'ok',
+			latency_ms INTEGER NOT NULL DEFAULT 0,
+			created_at BIGINT NOT NULL,
+			FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+		)`,
+		"CREATE INDEX IF NOT EXISTS idx_ai_usage_events_student_time ON ai_usage_events(student_id, created_at DESC)",
+		"CREATE INDEX IF NOT EXISTS idx_ai_usage_events_conn_time ON ai_usage_events(student_id, connection_id, created_at DESC)",
 		`CREATE TABLE IF NOT EXISTS avatar_images (
 			student_id TEXT PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
 			content_type TEXT NOT NULL,

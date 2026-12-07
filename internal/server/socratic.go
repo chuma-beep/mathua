@@ -26,13 +26,15 @@ type socraticTurnRequest struct {
 }
 
 type socraticTurnResponse struct {
-	Reply           string                    `json:"reply"`
-	Turn            int                       `json:"turn"`
-	MaxTurns        int                       `json:"max_turns"`
-	UsedAI          bool                      `json:"used_ai"`
-	UsingUserModel  bool                      `json:"using_user_model,omitempty"`
-	Provider        string                    `json:"provider,omitempty"`
-	SuggestedAction *socratic.SuggestedAction `json:"suggested_action,omitempty"`
+	Reply              string                    `json:"reply"`
+	Turn               int                       `json:"turn"`
+	MaxTurns           int                       `json:"max_turns"`
+	UsedAI             bool                      `json:"used_ai"`
+	UsingUserModel     bool                      `json:"using_user_model,omitempty"`
+	Provider           string                    `json:"provider,omitempty"`
+	UnderlyingProvider string                    `json:"underlying_provider,omitempty"`
+	Model              string                    `json:"model,omitempty"`
+	SuggestedAction    *socratic.SuggestedAction `json:"suggested_action,omitempty"`
 }
 
 // POST /api/socratic/turn runs one bounded, answer-safe Socratic reasoning turn
@@ -245,6 +247,37 @@ func (s *Server) handleSocraticTurn(w http.ResponseWriter, r *http.Request) {
 
 	default:
 		writeError(w, "surface must be reasoning or course_topic", http.StatusBadRequest)
+		return
+	}
+
+	// Try learner's explicitly routed AI connection first (zero silent substitution).
+	routed := s.routeAIForStudent(r.Context(), studentID, "reasoning_coach", ai.Request{
+		Messages:  messages,
+		MaxTokens: socratic.MaxOutputTokens,
+	})
+	if routed.Attempted {
+		if routed.Err != nil || strings.TrimSpace(routed.Response.Text) == "" {
+			writeJSON(w, socraticTurnResponse{
+				Reply:           fallbackReply,
+				Turn:            turn,
+				MaxTurns:        socratic.MaxTurns,
+				UsedAI:          false,
+				UsingUserModel:  true,
+				SuggestedAction: suggestedAction,
+			})
+			return
+		}
+		writeJSON(w, socraticTurnResponse{
+			Reply:              strings.TrimSpace(routed.Response.Text),
+			Turn:               turn,
+			MaxTurns:           socratic.MaxTurns,
+			UsedAI:             true,
+			UsingUserModel:     true,
+			Provider:           routed.ProviderName,
+			UnderlyingProvider: routed.UnderlyingProvider,
+			Model:              routed.ModelID,
+			SuggestedAction:    suggestedAction,
+		})
 		return
 	}
 

@@ -95,7 +95,7 @@ func (s *Server) mapCourseDocument(ctx context.Context, studentID string, doc *c
 		topics := mapper.MapDocument(doc)
 		return topics, append([]string{}, doc.Diagnostics...)
 	}
-	chain, isBYOK := s.aiChainForStudent(ctx, studentID)
+	chain, isBYOK := s.aiChainForStudentTask(ctx, studentID, "course_map_extract")
 	if chain == nil || !chain.Enabled() {
 		topics := mapper.MapDocument(doc)
 		return topics, append([]string{}, doc.Diagnostics...)

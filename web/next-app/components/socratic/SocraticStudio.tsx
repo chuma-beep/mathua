@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import KatexContent from '../KatexContent'
+import AIModelButton from '../ai/AIModelButton'
 import { Close, Lightbulb, Plus, Search } from '../icons'
 import SkillMapRail from './SkillMapRail'
 import {
@@ -237,7 +238,8 @@ export default function SocraticStudio({
                 first.
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <AIModelButton taskKey="socratic_tutor" taskLabel="Socratic Tutor" compact />
               {fullPageHref && (
                 <Link
                   href={fullPageHref}
@@ -566,7 +568,8 @@ export default function SocraticStudio({
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+              <AIModelButton taskKey="socratic_tutor" taskLabel="Socratic Tutor" compact />
               <button
                 type="button"
                 onClick={() => setMobileMapOpen((v) => !v)}

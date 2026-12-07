@@ -107,7 +107,7 @@ func (s *Server) handleAgentAsk(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "authentication required", http.StatusUnauthorized)
 		return
 	}
-	chain, isBYOK := s.aiChainForStudent(r.Context(), studentID)
+	chain, isBYOK := s.aiChainForStudentTask(r.Context(), studentID, "document_assistant")
 	if chain == nil || !chain.Enabled() {
 		writeError(w, "the document assistant is not enabled", http.StatusServiceUnavailable)
 		return

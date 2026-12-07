@@ -18,6 +18,7 @@ import TopicsWorkspace, { type TopicFilterKey } from '../../components/course-ma
 import UploadModal, { type UploadSourceTab } from '../../components/course-mapper/UploadModal'
 import { buildCourseStudyBrief } from '../../components/course-mapper/studyBrief'
 import SocraticStudio from '../../components/socratic/SocraticStudio'
+import AIModelButton from '../../components/ai/AIModelButton'
 import ProofInput, { proofAnswerForOrder, proofInitialOrder } from '../../components/proof/ProofInput'
 import { MathAnswerInput } from '../../components/math/MathInput'
 import { useAuthState } from '../../hooks/useAuthState'
@@ -1532,6 +1533,7 @@ export default function CourseMapperPage() {
               ) : null}
               {plan ? <button type="button" onClick={() => setStage('plan')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'plan' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'plan' ? 'page' : undefined}>{mergePlanProgress ? 'Plan & progress' : 'Plan'}</button> : null}
               {plan && !mergePlanProgress ? <button type="button" onClick={() => setStage('dashboard')} className={`min-h-[40px] border px-3 font-mono text-xs ${stage === 'dashboard' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'}`} aria-current={stage === 'dashboard' ? 'page' : undefined}>Progress</button> : null}
+              <AIModelButton taskKey="course_map_extract" taskLabel="Course Mapper" compact />
               <Link href="/course-mapper/help" className="inline-flex min-h-[40px] items-center border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:text-mathua-blue">Help</Link>
             </div>
           </div>
