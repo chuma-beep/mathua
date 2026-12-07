@@ -1,5 +1,5 @@
 import { API_BASE } from './apiBase'
-import { getAuthHeaders, authedFetch, setToken } from './auth'
+import { getAuthHeaders, authedFetch, setToken, getGuestToken, newRequestID, REQUEST_ID_HEADER } from './auth'
 import { z } from 'zod'
 
 export { API_BASE }
@@ -1262,19 +1262,26 @@ export interface AuthRes {
 }
 
 export async function signup(name: string, username: string, password: string, email?: string, guestId?: string, turnstileToken = ''): Promise<AuthRes> {
+	// Only attempt to claim a guest row when this browser actually holds its
+	// guest bearer token; otherwise an orphaned guest_id from an expired/cleared
+	// token would fail with 401 "guest token required to claim this guest".
+	const claimableGuestId = guestId && getGuestToken() ? guestId : ''
 	const res = await authedFetch(`${API_BASE}/api/auth/signup`, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({ name, username, password, email: email ?? '', student_id: guestId ?? '', turnstile_token: turnstileToken }),
+		body: JSON.stringify({ name, username, password, email: email ?? '', student_id: claimableGuestId, turnstile_token: turnstileToken }),
 	})
 	if (!res.ok) await throwWithResponse(res, `Signup failed`)
 	return validateResponse(AuthResSchema, await res.json(), 'signup') as AuthRes
 }
 
 export async function login(username: string, password: string, turnstileToken = ''): Promise<AuthRes> {
-	const res = await authedFetch(`${API_BASE}/api/auth/login`, {
+	// Plain fetch (not authedFetch): login verifies credentials rather than a
+	// bearer token, so a wrong-password 401 must never clear a stored guest
+	// token or trigger guest-token recovery.
+	const res = await fetch(`${API_BASE}/api/auth/login`, {
 		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
+		headers: { 'Content-Type': 'application/json', [REQUEST_ID_HEADER]: newRequestID() },
 		body: JSON.stringify({ username, password, turnstile_token: turnstileToken }),
 	})
 	if (res.status === 429) throw new Error('Too many attempts, try again shortly')
