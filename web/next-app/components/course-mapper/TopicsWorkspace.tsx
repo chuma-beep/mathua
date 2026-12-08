@@ -25,14 +25,19 @@ export interface TopicsWorkspaceProps {
   aiTopicID?: string
   aiSuggestions?: CourseSuggestion[]
   aiError?: string
-  aiBatchBusy?: 'resolve' | 'reanalyze' | null
+  aiDisposition?: 'match' | 'remove_noise' | 'out_of_curriculum' | ''
+  aiDispositionReason?: string
+  aiBatchBusy?: 'audit' | 'resolve' | 'reanalyze' | 'undo' | null
   aiBatchNotice?: string
   aiBatchError?: string
+  canUndoAIChanges?: boolean
   onChangeTopic: (index: number, next: CourseTopic) => void
   onAcceptSuggestion: (topicId: string, conceptId: string) => void | Promise<void>
   onAskAI?: (topic: CourseTopic) => void
+  onAuditSyllabusWithAI?: () => void | Promise<void>
   onResolveUnplacedWithAI?: () => void | Promise<void>
   onReanalyzeWithAI?: (preserveConfirmed: boolean) => void | Promise<void>
+  onUndoAIChanges?: () => void | Promise<void>
   onAddSibling: (parent?: string) => void
   onAddManualTopic: (name: string) => void | Promise<void>
   onAcceptAllHigh: () => void
@@ -210,14 +215,19 @@ export default function TopicsWorkspace({
   aiTopicID,
   aiSuggestions,
   aiError,
+  aiDisposition,
+  aiDispositionReason,
   aiBatchBusy,
   aiBatchNotice,
   aiBatchError,
+  canUndoAIChanges,
   onChangeTopic,
   onAcceptSuggestion,
   onAskAI,
+  onAuditSyllabusWithAI,
   onResolveUnplacedWithAI,
   onReanalyzeWithAI,
+  onUndoAIChanges,
   onAddSibling,
   onAddManualTopic,
   onAcceptAllHigh,
@@ -430,16 +440,24 @@ export default function TopicsWorkspace({
             </div>
             <p className="mt-1 text-xs text-mathua-muted">
               {aiStatus.fallbackReason === 'timeout'
-                ? 'Your model timed out during the initial upload. Use Re-analyze syllabus or Resolve unplaced to run it again.'
+                ? 'Your model timed out during the initial upload. Use Audit & clean syllabus or Re-analyze to run it again.'
                 : aiStatus.fallbackReason
-                  ? 'Initial AI extraction fell back to local parsing. Check your connected model in the top bar or retry below.'
-                  : counts.unplaced > 0
-                    ? 'AI maps only unplaced lines against verified curriculum candidates. Confirmed topics and prerequisites stay deterministic.'
-                    : 'Use Re-analyze to clean noisy syllabus lines with your connected model. Confirmed topics are preserved by default.'}
+                  ? 'Initial AI extraction fell back to local parsing. Check your connected model in the top bar or run Audit & clean below.'
+                  : 'Audit & clean spots non-syllabus noise, splits compound lines, normalizes shorthand and maps unplaced topics against verified curriculum candidates. Confirmed rows stay untouched.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {onAuditSyllabusWithAI && counts.all - counts.confirmed - counts.removed > 0 ? (
+              <button
+                type="button"
+                disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
+                onClick={() => void onAuditSyllabusWithAI()}
+                className="min-h-[36px] border border-mathua-blue bg-mathua-blue px-3 font-mono text-[11px] text-white hover:opacity-90 disabled:opacity-50"
+              >
+                {aiBatchBusy === 'audit' ? 'Auditing syllabus...' : 'Audit & clean syllabus with AI'}
+              </button>
+            ) : null}
             {onResolveUnplacedWithAI && counts.unplaced > 0 ? (
               <button
                 type="button"
@@ -479,9 +497,19 @@ export default function TopicsWorkspace({
         </div>
 
         {aiBatchNotice ? (
-          <p className="mt-2 border-t border-mathua-border pt-2 text-xs text-mathua-blue" role="status">
-            {aiBatchNotice}
-          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-mathua-border pt-2" role="status">
+            <p className="text-xs text-mathua-blue">{aiBatchNotice}</p>
+            {canUndoAIChanges && onUndoAIChanges ? (
+              <button
+                type="button"
+                disabled={saving || Boolean(aiBatchBusy)}
+                onClick={() => void onUndoAIChanges()}
+                className="min-h-[30px] border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+              >
+                {aiBatchBusy === 'undo' ? 'Undoing...' : 'Undo AI changes'}
+              </button>
+            ) : null}
+          </div>
         ) : null}
         {aiBatchError ? (
           <p className="mt-2 border-t border-mathua-border pt-2 text-xs text-mathua-red" role="alert">
@@ -616,6 +644,8 @@ export default function TopicsWorkspace({
                     aiActive={aiTopicID === topic.id}
                     aiSuggestions={aiSuggestions}
                     aiError={aiError}
+                    aiDisposition={aiDisposition}
+                    aiDispositionReason={aiDispositionReason}
                     onChange={(next) => onChangeTopic(index, next)}
                     onAcceptSuggestion={onAcceptSuggestion}
                     onAskAI={onAskAI}
@@ -639,6 +669,8 @@ export default function TopicsWorkspace({
                 aiActive={aiTopicID === topic.id}
                 aiSuggestions={aiSuggestions}
                 aiError={aiError}
+                aiDisposition={aiDisposition}
+                aiDispositionReason={aiDispositionReason}
                 onChange={(next) => onChangeTopic(index, next)}
                 onAcceptSuggestion={onAcceptSuggestion}
                 onAskAI={onAskAI}

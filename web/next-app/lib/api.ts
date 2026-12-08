@@ -5036,7 +5036,9 @@ export interface CourseSuggestion {
 export interface CourseSuggestionResponse {
   suggestions: CourseSuggestion[]
   used_ai: boolean
-  reason?: 'disabled' | 'no_candidates' | 'failed' | 'no_match' | 'already_placed'
+  reason?: 'disabled' | 'no_candidates' | 'failed' | 'no_match' | 'already_placed' | 'remove_noise' | 'out_of_curriculum'
+  disposition?: 'match' | 'remove_noise' | 'out_of_curriculum'
+  disposition_reason?: string
 }
 
 export async function suggestCourseTopic(mapId: string, topicId: string): Promise<CourseSuggestionResponse> {
@@ -5066,6 +5068,34 @@ export async function resolveCourseMapUnplaced(mapId: string): Promise<CourseRes
     body: JSON.stringify({}),
   })
   if (!res.ok) await throwWithResponse(res, 'Could not resolve unplaced topics with AI')
+  return res.json()
+}
+
+export interface CourseAuditAIResponse {
+  map: CourseMap
+  used_ai: boolean
+  provider?: string
+  model?: string
+  attempted_count: number
+  removed_count: number
+  mapped_count: number
+  split_count: number
+  split_created_count: number
+  out_of_curriculum_count: number
+  kept_count: number
+  reason?: string
+}
+
+export async function auditCourseMapWithAI(
+  mapId: string,
+  onlyUnplaced = false,
+): Promise<CourseAuditAIResponse> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/audit-ai`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify({ only_unplaced: onlyUnplaced }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not audit syllabus with AI')
   return res.json()
 }
 

@@ -32,6 +32,7 @@ const api = vi.hoisted(() => ({
   getLessonKPs: vi.fn(),
   submitGoalAnswer: vi.fn(),
   suggestCourseTopic: vi.fn(),
+  auditCourseMapWithAI: vi.fn(),
   resolveCourseMapUnplaced: vi.fn(),
   reanalyzeCourseMap: vi.fn(),
   acceptCourseTopicSuggestion: vi.fn(),
@@ -1013,7 +1014,7 @@ describe('CourseMapperPage v3 flows', () => {
     expect(await screen.findByTestId('course-socratic-studio')).toBeTruthy()
   })
 
-  it('exposes balanced AI controls in Topics workspace for unplaced resolution and syllabus re-analysis', async () => {
+  it('exposes balanced AI controls in Topics workspace for full syllabus audit, Outside curriculum badge, undo and re-analysis', async () => {
     window.history.replaceState({}, '', '/course-mapper?map=m-ai-bal')
     const aiMap: CourseMap = {
       id: 'm-ai-bal',
@@ -1040,8 +1041,20 @@ describe('CourseMapperPage v3 flows', () => {
         },
         {
           id: 'm-ai-bal:t2',
-          original_name: 'Characteristic polynomials',
-          name: 'Characteristic polynomials',
+          original_name: 'Attendance Policy',
+          name: 'Attendance Policy',
+          source_location: 'p.1',
+          concept_id: '',
+          concept_label: '',
+          confidence: 'unmatched',
+          rationale: '',
+          status: 'unmatched',
+          student_confirmed: false,
+        },
+        {
+          id: 'm-ai-bal:t3',
+          original_name: 'Sheaf Cohomology',
+          name: 'Sheaf Cohomology',
           source_location: 'p.2',
           concept_id: '',
           concept_label: '',
@@ -1053,53 +1066,60 @@ describe('CourseMapperPage v3 flows', () => {
       ],
     }
 
-    const resolvedMap: CourseMap = {
+    const auditedMap: CourseMap = {
       ...aiMap,
       diagnostics: ['extractor=local', 'ai_provider=deepseek', 'ai_model=deepseek-chat'],
       topics: [
         aiMap.topics[0],
         {
           ...aiMap.topics[1],
-          concept_id: 'linalg.eigen',
-          concept_label: 'Eigenvalues and Eigenvectors',
-          confidence: 'high',
-          rationale: 'Characteristic polynomials define eigenvalues.',
-          status: 'suggested',
-          student_confirmed: false,
+          status: 'rejected',
+          rationale: 'AI cleanup: Administrative attendance policy, not a math topic.',
+        },
+        {
+          ...aiMap.topics[2],
+          status: 'unmatched',
+          rationale: 'Outside Mathua curriculum: Graduate algebraic geometry topic.',
         },
       ],
     }
 
     api.listCourseMapper.mockResolvedValue({
       documents: [{ id: 'd-ai-bal', filename: 'math204.pdf', format: 'pdf', status: 'extracted', page_count: 4, warnings: [], created_at: '2026-12-08T00:00:00Z', updated_at: '2026-12-08T00:00:00Z' }],
-      maps: [{ id: 'm-ai-bal', document_id: 'd-ai-bal', title: 'MATH 204 Linear Algebra', status: 'draft', origin: 'outline', topic_count: 2, matched_count: 1, unmatched_count: 1, daily_minutes: 30, updated_at: '2026-12-08T00:00:00Z' }],
+      maps: [{ id: 'm-ai-bal', document_id: 'd-ai-bal', title: 'MATH 204 Linear Algebra', status: 'draft', origin: 'outline', topic_count: 3, matched_count: 1, unmatched_count: 2, daily_minutes: 30, updated_at: '2026-12-08T00:00:00Z' }],
       limits: { max_bytes: 12 << 20, max_pages: 200 },
     })
     api.getCourseMap.mockResolvedValue(aiMap)
     api.getCourseMapperDashboard.mockResolvedValue({
       map: aiMap,
       plan: undefined,
-      readiness: { level: 'in_progress', coverage_percent: 50, mastery_percent: 0, retention_percent: 0, unmatched_topics: 1, evidence: 'Active', evidence_sufficient: false },
-      unmatched: [aiMap.topics[1]],
+      readiness: { level: 'in_progress', coverage_percent: 33, mastery_percent: 0, retention_percent: 0, unmatched_topics: 2, evidence: 'Active', evidence_sufficient: false },
+      unmatched: [aiMap.topics[1], aiMap.topics[2]],
       weak_prerequisites: [],
       due_reviews: 0,
     })
-    api.resolveCourseMapUnplaced.mockResolvedValue({
-      map: resolvedMap,
+    api.auditCourseMapWithAI.mockResolvedValue({
+      map: auditedMap,
       used_ai: true,
-      resolved_count: 1,
-      attempted_count: 1,
       provider: 'deepseek',
       model: 'deepseek-chat',
+      attempted_count: 2,
+      removed_count: 1,
+      mapped_count: 0,
+      split_count: 0,
+      split_created_count: 0,
+      out_of_curriculum_count: 1,
+      kept_count: 0,
     })
+    api.updateCourseMap.mockResolvedValue(aiMap)
     api.reanalyzeCourseMap.mockResolvedValue({
-      map: resolvedMap,
+      map: auditedMap,
       used_ai: true,
       provider: 'deepseek',
       model: 'deepseek-chat',
       preserved_count: 1,
-      topic_count: 2,
-      mapped_count: 2,
+      topic_count: 3,
+      mapped_count: 1,
     })
 
     render(<CourseMapperPage />)
@@ -1110,16 +1130,22 @@ describe('CourseMapperPage v3 flows', () => {
     fireEvent.click(topicsTabs[0])
     const aiBar = await screen.findByTestId('topics-ai-bar')
     expect(within(aiBar).getByText('AI fallback: timeout')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Ask AI for a match' })).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Ask AI for a match' }).length).toBeGreaterThan(0)
 
-    // Batch resolve unplaced topics with AI
-    fireEvent.click(within(aiBar).getByRole('button', { name: 'Resolve unplaced with AI (1)' }))
-    await waitFor(() => expect(api.resolveCourseMapUnplaced).toHaveBeenCalledWith('m-ai-bal'))
-    expect(await within(aiBar).findByText(/deepseek \(deepseek-chat\) suggested concepts for 1 of 1 unplaced topics/)).toBeTruthy()
+    // Full syllabus audit & clean with AI
+    fireEvent.click(within(aiBar).getByRole('button', { name: 'Audit & clean syllabus with AI' }))
+    await waitFor(() => expect(api.auditCourseMapWithAI).toHaveBeenCalledWith('m-ai-bal', false))
+    expect(await within(aiBar).findByText(/deepseek \(deepseek-chat\): 1 noise line moved to Removed, 1 marked outside curriculum/)).toBeTruthy()
+    expect(await screen.findByText('Outside curriculum')).toBeTruthy()
+
+    // One-click Undo restores pre-audit topics
+    fireEvent.click(within(aiBar).getByRole('button', { name: 'Undo AI changes' }))
+    await waitFor(() => expect(api.updateCourseMap).toHaveBeenCalledTimes(1))
+    expect(await within(aiBar).findByText('AI cleanup changes were undone.')).toBeTruthy()
 
     // Re-analyze syllabus with AI (preserving confirmed topics by default)
     fireEvent.click(within(aiBar).getByRole('button', { name: 'Re-analyze syllabus with AI' }))
     await waitFor(() => expect(api.reanalyzeCourseMap).toHaveBeenCalledWith('m-ai-bal', true))
-    expect(await within(aiBar).findByText(/Re-analyzed syllabus with deepseek \(deepseek-chat\): 2 topics ready for review \(1 confirmed kept\)/)).toBeTruthy()
+    expect(await within(aiBar).findByText(/Re-analyzed syllabus with deepseek \(deepseek-chat\): 3 topics ready for review \(1 confirmed kept\)/)).toBeTruthy()
   })
 })

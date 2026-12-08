@@ -125,12 +125,20 @@ func marginLines(text string) []string {
 var structuralHeadingREs = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)^(?:table of )?contents?\b`),
 	regexp.MustCompile(`(?i)^syllabus\b`),
-	regexp.MustCompile(`(?i)^course\s+(?:outline|content|contents|schedule)\b`),
+	regexp.MustCompile(`(?i)^course\s+(?:outline|content|contents|schedule|calendar)\b`),
+	regexp.MustCompile(`(?i)^weekly\s+(?:schedule|topics|plan|outline)\b`),
+	regexp.MustCompile(`(?i)^learning\s+(?:objectives|outcomes)\b`),
 	regexp.MustCompile(`(?i)^module\s+\d+\b`),
 	regexp.MustCompile(`(?i)^unit\s+\d+\b`),
 	regexp.MustCompile(`(?i)^chapter\s+\d+\b`),
 	regexp.MustCompile(`(?i)^week\s+\d+\b`),
+	regexp.MustCompile(`(?i)^lecture\s+\d+\b`),
+	regexp.MustCompile(`(?i)^topic\s+\d+\b`),
+	regexp.MustCompile(`(?i)^session\s+\d+\b`),
+	regexp.MustCompile(`(?i)^part\s+\d+\b`),
+	regexp.MustCompile(`(?i)^section\s+\d+\b`),
 	regexp.MustCompile(`(?i)^main\s+contents?\b`),
+	regexp.MustCompile(`^#{1,3}\s+\S`),
 }
 
 var numberedHeadingRE = regexp.MustCompile(`^\d+\.\d+\s+[A-Z]`)
@@ -180,8 +188,8 @@ func BuildStructuralDigest(pages []PageText, maxChars int) string {
 		frontLimit = len(pages)
 	}
 	frontBudget := maxChars
-	if frontBudget > 6000 {
-		frontBudget = 6000
+	if frontBudget > 9000 {
+		frontBudget = 9000
 	}
 	frontUsed := 0
 	for i := 0; i < frontLimit; i++ {
@@ -189,9 +197,18 @@ func BuildStructuralDigest(pages []PageText, maxChars int) string {
 		if text == "" {
 			continue
 		}
-		block := fmt.Sprintf("=== PAGE %d ===\n%s\n\n", pages[i].Page, text)
+		header := fmt.Sprintf("=== PAGE %d ===\n", pages[i].Page)
+		block := header + text + "\n\n"
 		if frontUsed+len(block) > frontBudget {
-			continue
+			remaining := frontBudget - frontUsed - len(header) - 2
+			if remaining < 200 {
+				break
+			}
+			clipped := clipTextAtBoundary(text, remaining)
+			if clipped == "" {
+				break
+			}
+			block = header + clipped + "\n\n"
 		}
 		b.WriteString(block)
 		frontUsed += len(block)
@@ -266,6 +283,25 @@ func structuralExcerpt(lines []string) string {
 		}
 	}
 	return b.String()
+}
+
+func clipTextAtBoundary(s string, maxBytes int) string {
+	if maxBytes <= 0 || len(s) == 0 {
+		return ""
+	}
+	if len(s) <= maxBytes {
+		return s
+	}
+	// Walk backward to a valid UTF-8 rune boundary, then prefer a newline.
+	cut := maxBytes
+	for cut > 0 && (s[cut]&0xC0) == 0x80 {
+		cut--
+	}
+	prefix := s[:cut]
+	if nl := strings.LastIndexByte(prefix, '\n'); nl >= cut/2 {
+		return strings.TrimSpace(prefix[:nl])
+	}
+	return strings.TrimSpace(prefix)
 }
 
 // digestPageOrder is a test seam: it reports the pages a digest names.

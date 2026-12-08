@@ -26,6 +26,8 @@ export interface TopicRowProps {
   aiActive?: boolean
   aiSuggestions?: CourseSuggestion[]
   aiError?: string
+  aiDisposition?: 'match' | 'remove_noise' | 'out_of_curriculum' | ''
+  aiDispositionReason?: string
   onChange: (next: CourseTopic) => void
   onAcceptSuggestion?: (topicId: string, conceptId: string) => void | Promise<void>
   onAskAI?: (topic: CourseTopic) => void
@@ -113,6 +115,8 @@ export default function TopicRow({
   aiActive,
   aiSuggestions,
   aiError,
+  aiDisposition,
+  aiDispositionReason,
   onChange,
   onAcceptSuggestion,
   onAskAI,
@@ -165,9 +169,14 @@ export default function TopicRow({
   }
 
   const evidenceLine = truncateEvidence(topic.evidence)
-  const unplacedBadge = rescueCandidates.length > 0
-    ? `Unplaced, ${rescueCandidates.length} candidate${rescueCandidates.length === 1 ? '' : 's'}`
-    : 'Unplaced'
+  const isOutOfCurriculum = !topic.concept_id
+    && topic.status !== 'rejected'
+    && Boolean(topic.rationale?.startsWith('Outside Mathua curriculum:'))
+  const unplacedBadge = isOutOfCurriculum
+    ? 'Outside curriculum'
+    : rescueCandidates.length > 0
+      ? `Unplaced, ${rescueCandidates.length} candidate${rescueCandidates.length === 1 ? '' : 's'}`
+      : 'Unplaced'
 
   const statusBadge = topic.status === 'rejected'
     ? 'Removed from course'
@@ -345,8 +354,41 @@ export default function TopicRow({
             ) : null}
           </div>
 
-          {aiActive && ((aiSuggestions && aiSuggestions.length > 0) || aiError) ? (
+          {aiActive && ((aiSuggestions && aiSuggestions.length > 0) || aiError || aiDisposition === 'remove_noise' || aiDisposition === 'out_of_curriculum') ? (
             <div className="mt-2 border border-mathua-border bg-mathua-bg p-2.5" role="status" aria-live="polite">
+              {aiDisposition === 'remove_noise' ? (
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-red">AI flagged as non-syllabus noise</p>
+                    <p className="mt-0.5 text-xs text-mathua-muted break-words">
+                      {aiDispositionReason || 'This line looks like administrative or boilerplate text rather than a teachable math topic.'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      onChange({
+                        ...topic,
+                        status: 'rejected',
+                        student_confirmed: false,
+                        rationale: `AI cleanup: ${aiDispositionReason || 'Administrative or non-syllabus line.'}`,
+                      })
+                    }
+                    className="min-h-[36px] shrink-0 border border-mathua-red px-2.5 font-mono text-[10px] text-mathua-red hover:bg-mathua-red-faint disabled:opacity-50"
+                  >
+                    Remove line
+                  </button>
+                </div>
+              ) : null}
+              {aiDisposition === 'out_of_curriculum' ? (
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Outside Mathua curriculum</p>
+                  <p className="mt-0.5 text-xs text-mathua-muted break-words">
+                    {aiDispositionReason || 'This looks like a genuine math topic that is not yet in Mathua\'s curriculum.'}
+                  </p>
+                </div>
+              ) : null}
               {aiError ? <p className="text-xs text-mathua-muted break-words">{aiError}</p> : null}
               {aiSuggestions && aiSuggestions.length > 0 ? (
                 <>

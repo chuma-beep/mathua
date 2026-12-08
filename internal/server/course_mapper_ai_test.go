@@ -397,3 +397,196 @@ func TestCourseMapperReanalyzePreservesConfirmedTopics(t *testing.T) {
 		t.Fatalf("confirmed topic was not preserved across reanalyze: %+v", storedTopics)
 	}
 }
+
+func TestCourseMapperAuditAIRemovesNoiseMapsAndFlagsOutOfCurriculum(t *testing.T) {
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+
+	chain := stubChain(t, func(_ context.Context, req ai.Request) (ai.Response, error) {
+		user := req.Messages[len(req.Messages)-1].Content
+		if strings.Contains(user, `"items"`) {
+			return ai.Response{
+				Model: "deepseek-chat",
+				Text: `{"decisions":[
+					{"topic_id":"map-audit:t2","action":"remove_noise","reason":"Administrative attendance policy."},
+					{"topic_id":"map-audit:t3","action":"map","normalized_math":"Vector spaces and linear independence","domains":["linear_algebra"]},
+					{"topic_id":"map-audit:t4","action":"out_of_curriculum","reason":"Graduate research topic outside curriculum."}
+				]}`,
+			}, nil
+		}
+		var payload struct {
+			Topics []struct {
+				TopicID    string `json:"topic_id"`
+				Candidates []struct {
+					ID string `json:"id"`
+				} `json:"candidates"`
+			} `json:"topics"`
+		}
+		if err := json.Unmarshal([]byte(user), &payload); err != nil {
+			return ai.Response{}, err
+		}
+		var mappings []map[string]any
+		for _, item := range payload.Topics {
+			if len(item.Candidates) == 0 {
+				continue
+			}
+			mappings = append(mappings, map[string]any{
+				"topic_id":   item.TopicID,
+				"concept_id": item.Candidates[0].ID,
+				"confidence": "high",
+				"rationale":  "Normalized vector space match.",
+			})
+		}
+		raw, _ := json.Marshal(map[string]any{"mappings": mappings})
+		return ai.Response{Text: string(raw), Model: "deepseek-chat"}, nil
+	})
+
+	s, mux, _, token, studentID := courseMapperServerOn(t, store, "audit_ai", "Engine!n1",
+		WithAI(chain, ai.NewQuota(ai.NewMemUsageStore(), 5, 0), AILimits{GoalMaxTokens: 500}))
+	seedPremium(t, store, studentID)
+
+	cmStore := store.CourseMapper()
+	docID := "doc-audit-ai"
+	if err := cmStore.CreateCourseDocument(storage.CourseDocument{
+		ID:          docID,
+		StudentID:   studentID,
+		Filename:    "linalg.md",
+		ContentType: "text/markdown",
+		SizeBytes:   64,
+		SHA256:      "audit-ai-sha",
+		Status:      "extracted",
+		Original:    []byte("# Linear Algebra\n"),
+	}); err != nil {
+		t.Fatalf("create doc: %v", err)
+	}
+	confirmedConcept := s.eng.GetDAG().Concept("linalg.vector.space")
+	if confirmedConcept == nil {
+		t.Fatal("missing linalg.vector.space")
+	}
+	mapID := "map-audit"
+	if err := cmStore.CreateCourseMap(storage.CourseMapRecord{
+		ID:           mapID,
+		DocumentID:   docID,
+		StudentID:    studentID,
+		MetaJSON:     `{"title":{"value":"Linear Algebra"},"daily_minutes":30}`,
+		DailyMinutes: 30,
+		Status:       "draft",
+	}, []storage.CourseTopicRecord{
+		{
+			ID:               mapID + ":t1",
+			MapID:            mapID,
+			Ordinal:          1,
+			Name:             confirmedConcept.Label,
+			OriginalName:     confirmedConcept.Label,
+			ConceptID:        confirmedConcept.ID,
+			ConceptLabel:     confirmedConcept.Label,
+			Confidence:       "high",
+			Status:           "confirmed",
+			StudentConfirmed: true,
+		},
+		{
+			ID:           mapID + ":t2",
+			MapID:        mapID,
+			Ordinal:      2,
+			Name:         "Attendance Policy and Office Hours",
+			OriginalName: "Attendance Policy and Office Hours",
+			ConceptID:    confirmedConcept.ID,
+			ConceptLabel: confirmedConcept.Label,
+			Confidence:   "low",
+			Status:       "suggested",
+		},
+		{
+			ID:           mapID + ":t3",
+			MapID:        mapID,
+			Ordinal:      3,
+			Name:         "Espacios vectoriales",
+			OriginalName: "Espacios vectoriales",
+			Confidence:   "unmatched",
+			Status:       "unmatched",
+		},
+		{
+			ID:           mapID + ":t4",
+			MapID:        mapID,
+			Ordinal:      4,
+			Name:         "Sheaf Cohomology",
+			OriginalName: "Sheaf Cohomology",
+			Confidence:   "unmatched",
+			Status:       "unmatched",
+		},
+	}); err != nil {
+		t.Fatalf("create map: %v", err)
+	}
+
+	req := httptest.NewRequest(http.MethodPost, "/api/course-mapper/maps/"+mapID+"/audit-ai", strings.NewReader(`{"only_unplaced":false}`))
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d: %s", rec.Code, rec.Body.String())
+	}
+	var resp struct {
+		UsedAI               bool `json:"used_ai"`
+		RemovedCount         int  `json:"removed_count"`
+		MappedCount          int  `json:"mapped_count"`
+		OutOfCurriculumCount int  `json:"out_of_curriculum_count"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if !resp.UsedAI || resp.RemovedCount != 1 || resp.MappedCount != 1 || resp.OutOfCurriculumCount != 1 {
+		t.Fatalf("unexpected audit-ai response: %+v", resp)
+	}
+
+	_, storedTopics, err := cmStore.GetCourseMap(studentID, mapID)
+	if err != nil {
+		t.Fatalf("get map: %v", err)
+	}
+	var sawRemoved, sawMapped, sawOOC, sawConfirmed bool
+	for _, tr := range storedTopics {
+		switch tr.OriginalName {
+		case confirmedConcept.Label:
+			sawConfirmed = tr.StudentConfirmed && tr.Status == "confirmed"
+		case "Attendance Policy and Office Hours":
+			sawRemoved = tr.Status == "rejected" && strings.HasPrefix(tr.Rationale, "AI cleanup: ")
+		case "Espacios vectoriales":
+			sawMapped = tr.ConceptID != "" && tr.Status == "suggested" && !tr.StudentConfirmed
+		case "Sheaf Cohomology":
+			sawOOC = tr.ConceptID == "" && tr.Status == "unmatched" && strings.HasPrefix(tr.Rationale, "Outside Mathua curriculum: ")
+		}
+	}
+	if !sawConfirmed || !sawRemoved || !sawMapped || !sawOOC {
+		t.Fatalf("post-audit state mismatch: confirmed=%v removed=%v mapped=%v ooc=%v", sawConfirmed, sawRemoved, sawMapped, sawOOC)
+	}
+}
+
+func TestCourseMapperSuggestFlagsNonSyllabusNoise(t *testing.T) {
+	stub := &ai.Stub{
+		IDValue: "deepseek",
+		Pol:     prodPolicy(),
+		Reply:   `{"disposition":"remove_noise","reason":"Grading policy line, not a teachable math topic.","matches":[]}`,
+	}
+	reg, err := ai.NewRegistry([]ai.Provider{stub}, ai.Options{AllowDev: true})
+	if err != nil {
+		t.Fatalf("registry: %v", err)
+	}
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+	_, mux, _, token, studentID := courseMapperServerOn(t, store, "suggest_noise", "Engine!n1",
+		WithAI(ai.NewChain(reg), ai.NewQuota(ai.NewMemUsageStore(), 5, 0), AILimits{GoalMaxTokens: 500}))
+	seedPremium(t, store, studentID)
+	mapID, topicID := courseSuggestMap(t, store.CourseMapper(), studentID)
+	code, out := courseSuggestPost(t, mux, token, mapID, `{"topic_id":"`+topicID+`"}`)
+	if code != http.StatusOK {
+		t.Fatalf("status = %d: %+v", code, out)
+	}
+	if !out.UsedAI || out.Disposition != "remove_noise" || !strings.Contains(out.DispositionReason, "Grading policy") {
+		t.Fatalf("unexpected noise suggest response: %+v", out)
+	}
+}

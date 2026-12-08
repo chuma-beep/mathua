@@ -24,6 +24,7 @@ import { useTheme } from '../../hooks/useTheme'
 import {
   acceptCourseTopicSuggestion,
   addCourseMapTopic,
+  auditCourseMapWithAI,
   buildCourseMapperPlan,
   confirmCourseMap,
   deleteCourseDocument,
@@ -38,7 +39,6 @@ import {
   importCourseDocumentFromUrl,
   listCourseMapper,
   reanalyzeCourseMap,
-  resolveCourseMapUnplaced,
   resumeGoalDiagnostic,
   retryCourseDocument,
   startCourseMapperDiagnostic,
@@ -152,10 +152,13 @@ export default function CourseMapperPage() {
   const [aiTopicID, setAiTopicID] = useState('')
   const [aiSuggestions, setAiSuggestions] = useState<CourseSuggestion[]>([])
   const [aiError, setAiError] = useState('')
+  const [aiDisposition, setAiDisposition] = useState<'match' | 'remove_noise' | 'out_of_curriculum' | ''>('')
+  const [aiDispositionReason, setAiDispositionReason] = useState('')
   const [aiBusy, setAiBusy] = useState(false)
-  const [aiBatchBusy, setAiBatchBusy] = useState<'resolve' | 'reanalyze' | null>(null)
+  const [aiBatchBusy, setAiBatchBusy] = useState<'audit' | 'resolve' | 'reanalyze' | 'undo' | null>(null)
   const [aiBatchNotice, setAiBatchNotice] = useState('')
   const [aiBatchError, setAiBatchError] = useState('')
+  const [aiUndoTopics, setAiUndoTopics] = useState<CourseTopic[] | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [sourceUrl, setSourceUrl] = useState('')
   const [pastedTitle, setPastedTitle] = useState('')
@@ -335,8 +338,11 @@ export default function CourseMapperPage() {
         setAiTopicID('')
         setAiSuggestions([])
         setAiError('')
+        setAiDisposition('')
+        setAiDispositionReason('')
         setAiBatchNotice('')
         setAiBatchError('')
+        setAiUndoTopics(null)
         // A selected course opens as a workspace, not as a hidden list row.
         // An explicit later navigation (Syllabus, Check, Plan) is preserved.
         setStage((current) => (current === 'home' || current === 'overview' ? 'overview' : current))
@@ -862,12 +868,25 @@ export default function CourseMapperPage() {
     setAiTopicID(topic.id)
     setAiSuggestions([])
     setAiError('')
+    setAiDisposition('')
+    setAiDispositionReason('')
     setAiBusy(true)
     try {
       const res = await suggestCourseTopic(map.id, topic.id)
       if (res.suggestions.length > 0) {
         setAiSuggestions(res.suggestions)
+        setAiDisposition('match')
         setAnnouncement(`AI suggested ${res.suggestions.length} concepts for ${topic.name}.`)
+        return
+      }
+      if (res.disposition === 'remove_noise' || res.disposition === 'out_of_curriculum') {
+        setAiDisposition(res.disposition)
+        setAiDispositionReason(res.disposition_reason ?? '')
+        setAnnouncement(
+          res.disposition === 'remove_noise'
+            ? `AI flagged ${topic.name} as non-syllabus noise.`
+            : `AI marked ${topic.name} as outside Mathua's current curriculum.`,
+        )
         return
       }
       const messages: Record<string, string> = {
@@ -885,11 +904,11 @@ export default function CourseMapperPage() {
     }
   }
 
-  const resolveUnplacedWithAI = async () => {
+  const runAIAudit = async (onlyUnplaced: boolean) => {
     if (!map || aiBatchBusy || aiBusy) return
     setAiBatchError('')
     setAiBatchNotice('')
-    setAiBatchBusy('resolve')
+    setAiBatchBusy(onlyUnplaced ? 'resolve' : 'audit')
     try {
       let activeMap = map
       if (hasUnsavedChanges) {
@@ -897,35 +916,76 @@ export default function CourseMapperPage() {
         if (!saved) return
         activeMap = saved
       }
-      const res = await resolveCourseMapUnplaced(activeMap.id)
+      const priorTopics = activeMap.topics.map((t) => ({ ...t }))
+      const res = await auditCourseMapWithAI(activeMap.id, onlyUnplaced)
+      if (!res.used_ai) {
+        const reasonMap: Record<string, string> = {
+          disabled: 'No cloud AI model is connected yet. Connect a provider in the top bar or Settings -> AI Models.',
+          no_unplaced: 'There are no unplaced topics left to resolve.',
+          no_unconfirmed: 'Every active topic is already confirmed.',
+          timeout: 'The AI model timed out while auditing the syllabus. Try again or switch to a faster model.',
+          provider: 'The AI provider returned an error during the audit. Check your key or model in Settings.',
+          daily_cap: 'Daily built-in AI allowance reached. Connect your own API key to continue.',
+        }
+        setAiBatchError(reasonMap[res.reason ?? 'provider'] ?? reasonMap.provider)
+        return
+      }
+      const changed = res.removed_count > 0 || res.mapped_count > 0 || res.split_count > 0 || res.out_of_curriculum_count > 0
       if (res.map) {
         setMap(res.map)
         setDraftTopics(res.map.topics)
         setMeta(res.map.meta)
       }
-      if (!res.used_ai) {
-        const reasonMap: Record<string, string> = {
-          disabled: 'No cloud AI model is connected yet. Connect a provider in the top bar or Settings -> AI Models.',
-          no_unplaced: 'There are no unplaced topics left to resolve.',
-          timeout: 'The AI model timed out while matching unplaced topics. Try again or switch to a faster model.',
-          provider: 'The AI provider returned an error while resolving unplaced topics. Check your key or model in Settings.',
-          daily_cap: 'Daily built-in AI allowance reached. Connect your own API key to continue.',
-        }
-        setAiBatchError(reasonMap[res.reason ?? 'provider'] ?? reasonMap.provider)
-        return
+      if (changed) {
+        setAiUndoTopics(priorTopics)
       }
       const modelTag = res.provider
         ? res.model
           ? `${res.provider} (${res.model})`
           : res.provider
         : 'AI'
-      if (res.resolved_count > 0) {
-        const msg = `${modelTag} suggested concepts for ${res.resolved_count} of ${res.attempted_count} unplaced topics. Review and confirm when ready.`
-        setAiBatchNotice(msg)
-        setAnnouncement(msg)
-      } else {
-        setAiBatchNotice(`${modelTag} reviewed ${res.attempted_count} unplaced topics and found no clean canonical match. Edit the wording or leave them out.`)
-      }
+      const parts: string[] = []
+      if (res.removed_count > 0) parts.push(`${res.removed_count} noise line${res.removed_count === 1 ? '' : 's'} moved to Removed`)
+      if (res.mapped_count > 0) parts.push(`${res.mapped_count} mapped`)
+      if (res.split_count > 0) parts.push(`${res.split_count} compound line${res.split_count === 1 ? '' : 's'} split into ${res.split_created_count}`)
+      if (res.out_of_curriculum_count > 0) parts.push(`${res.out_of_curriculum_count} marked outside curriculum`)
+      const msg = parts.length > 0
+        ? `${modelTag}: ${parts.join(', ')}. Review in Needs check or Removed.`
+        : `${modelTag} reviewed ${res.attempted_count} topics and found no changes needed.`
+      setAiBatchNotice(msg)
+      setAnnouncement(msg)
+      await refreshList()
+    } catch (err) {
+      setAiBatchError(getErrorMessage(err))
+    } finally {
+      setAiBatchBusy(null)
+    }
+  }
+
+  const resolveUnplacedWithAI = async () => {
+    await runAIAudit(true)
+  }
+
+  const auditSyllabusWithAI = async () => {
+    await runAIAudit(false)
+  }
+
+  const undoLastAIChanges = async () => {
+    if (!map || !meta || !aiUndoTopics || aiBatchBusy) return
+    setAiBatchError('')
+    setAiBatchBusy('undo')
+    try {
+      const restored = await updateCourseMap(map.id, {
+        meta,
+        daily_minutes: meta.daily_minutes,
+        topics: aiUndoTopics,
+      })
+      setMap(restored)
+      setDraftTopics(restored.topics)
+      setMeta(restored.meta)
+      setAiUndoTopics(null)
+      setAiBatchNotice('AI cleanup changes were undone.')
+      setAnnouncement('AI cleanup changes were undone.')
       await refreshList()
     } catch (err) {
       setAiBatchError(getErrorMessage(err))
@@ -946,6 +1006,7 @@ export default function CourseMapperPage() {
         if (!saved) return
         activeMap = saved
       }
+      const priorTopics = activeMap.topics.map((t) => ({ ...t }))
       const res = await reanalyzeCourseMap(activeMap.id, preserveConfirmed)
       if (!res.used_ai) {
         const reasonMap: Record<string, string> = {
@@ -957,12 +1018,15 @@ export default function CourseMapperPage() {
         setAiBatchError(reasonMap[res.reason ?? 'provider'] ?? reasonMap.provider)
         return
       }
+      setAiUndoTopics(priorTopics)
       setMap(res.map)
       setDraftTopics(res.map.topics)
       setMeta(res.map.meta)
       setAiSuggestions([])
       setAiTopicID('')
       setAiError('')
+      setAiDisposition('')
+      setAiDispositionReason('')
       const modelTag = res.provider
         ? res.model
           ? `${res.provider} (${res.model})`
@@ -1895,16 +1959,21 @@ export default function CourseMapperPage() {
             aiTopicID={aiTopicID}
             aiSuggestions={aiSuggestions}
             aiError={aiError}
+            aiDisposition={aiDisposition}
+            aiDispositionReason={aiDispositionReason}
             aiBatchBusy={aiBatchBusy}
             aiBatchNotice={aiBatchNotice}
             aiBatchError={aiBatchError}
+            canUndoAIChanges={Boolean(aiUndoTopics)}
             onChangeTopic={(index, next) =>
               setDraftTopics((current) => current.map((t, i) => (i === index ? next : t)))
             }
             onAcceptSuggestion={acceptRescueSuggestion}
             onAskAI={askAIForMatch}
+            onAuditSyllabusWithAI={auditSyllabusWithAI}
             onResolveUnplacedWithAI={resolveUnplacedWithAI}
             onReanalyzeWithAI={reanalyzeWithAI}
+            onUndoAIChanges={undoLastAIChanges}
             onAddSibling={addSiblingTopic}
             onAddManualTopic={addManualTopic}
             onAcceptAllHigh={acceptAllHighConfidence}
