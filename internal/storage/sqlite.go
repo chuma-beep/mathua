@@ -477,6 +477,10 @@ func ensureUsernameUniqueIndexSQLite(db *sql.DB) error {
 	return nil
 }
 
+func (s *SQLiteStore) DBStats() sql.DBStats {
+	return s.db.Stats()
+}
+
 func (s *SQLiteStore) Close() error {
 	return s.db.Close()
 }

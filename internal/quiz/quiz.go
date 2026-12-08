@@ -1,6 +1,8 @@
 package quiz
 
 import (
+	"encoding/json"
+	"errors"
 	"sort"
 	"sync"
 	"time"
@@ -116,6 +118,87 @@ func (e *Engine) RecordAnswer(s *Session, conceptID string, correct bool) {
 	if s.Index < len(s.Order) && s.Order[s.Index].ID == conceptID {
 		s.Index++
 	}
+}
+
+type sessionSnapshot struct {
+	ID              string             `json:"id"`
+	StudentID       string             `json:"student_id,omitempty"`
+	OrderIDs        []string           `json:"order_ids"`
+	Index           int                `json:"index"`
+	Attempts        []Attempt          `json:"attempts,omitempty"`
+	LastProblem     *generator.Problem `json:"last_problem,omitempty"`
+	LastConceptID   string             `json:"last_concept_id,omitempty"`
+	QuestionStarted time.Time          `json:"question_started,omitempty"`
+	Difficulties    map[string]float64 `json:"difficulties,omitempty"`
+}
+
+// Encode serializes a live quiz session so another stateless web replica or a
+// restarted process can resume the run seamlessly from shared storage.
+func (s *Session) Encode() ([]byte, error) {
+	s.Lock()
+	defer s.Unlock()
+	orderIDs := make([]string, 0, len(s.Order))
+	for _, c := range s.Order {
+		if c != nil {
+			orderIDs = append(orderIDs, c.ID)
+		}
+	}
+	diffs := make(map[string]float64, len(s.Difficulties))
+	for k, v := range s.Difficulties {
+		diffs[k] = v
+	}
+	var lastProb *generator.Problem
+	if s.LastProblem != nil {
+		cp := *s.LastProblem
+		lastProb = &cp
+	}
+	return json.Marshal(sessionSnapshot{
+		ID:              s.ID,
+		StudentID:       s.StudentID,
+		OrderIDs:        orderIDs,
+		Index:           s.Index,
+		Attempts:        append([]Attempt(nil), s.Attempts...),
+		LastProblem:     lastProb,
+		LastConceptID:   s.LastConceptID,
+		QuestionStarted: s.QuestionStarted,
+		Difficulties:    diffs,
+	})
+}
+
+// DecodeSession restores a quiz session persisted by Encode against the current DAG.
+func DecodeSession(data []byte, dag *concepts.DAG) (*Session, error) {
+	if dag == nil {
+		return nil, errors.New("dag is required")
+	}
+	var snap sessionSnapshot
+	if err := json.Unmarshal(data, &snap); err != nil {
+		return nil, err
+	}
+	if snap.ID == "" {
+		return nil, errors.New("missing quiz session id")
+	}
+	order := make([]*concepts.Concept, 0, len(snap.OrderIDs))
+	for _, id := range snap.OrderIDs {
+		c := dag.Concept(id)
+		if c == nil {
+			return nil, errors.New("quiz concept no longer in dag: " + id)
+		}
+		order = append(order, c)
+	}
+	if snap.Difficulties == nil {
+		snap.Difficulties = make(map[string]float64)
+	}
+	return &Session{
+		ID:              snap.ID,
+		StudentID:       snap.StudentID,
+		Order:           order,
+		Index:           snap.Index,
+		Attempts:        snap.Attempts,
+		LastProblem:     snap.LastProblem,
+		LastConceptID:   snap.LastConceptID,
+		QuestionStarted: snap.QuestionStarted,
+		Difficulties:    snap.Difficulties,
+	}, nil
 }
 
 func (e *Engine) IsComplete(s *Session) bool {

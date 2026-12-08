@@ -6,7 +6,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -16,7 +18,8 @@ import (
 )
 
 type PostgresStore struct {
-	db *sql.DB
+	db     *sql.DB
+	readDB *sql.DB
 
 	// creditProbe runs inside a projection transaction, immediately before the
 	// real due date is re-read. It exists only for tests: the conflict guard is
@@ -1283,24 +1286,99 @@ CREATE INDEX IF NOT EXISTS idx_personal_access_tokens_student
     ON personal_access_tokens(student_id, revoked_at, created_at DESC);
 `
 
+func envPositiveInt(name string, fallback, maxVal int) int {
+	raw := strings.TrimSpace(os.Getenv(name))
+	if raw == "" {
+		return fallback
+	}
+	v, err := strconv.Atoi(raw)
+	if err != nil || v < 1 {
+		return fallback
+	}
+	if maxVal > 0 && v > maxVal {
+		return maxVal
+	}
+	return v
+}
+
+func envPositiveDuration(name string, fallback time.Duration) time.Duration {
+	raw := strings.TrimSpace(os.Getenv(name))
+	if raw == "" {
+		return fallback
+	}
+	if d, err := time.ParseDuration(raw); err == nil && d > 0 {
+		return d
+	}
+	if secs, err := strconv.Atoi(raw); err == nil && secs > 0 {
+		return time.Duration(secs) * time.Second
+	}
+	return fallback
+}
+
+func configurePostgresPool(db *sql.DB) {
+	maxOpen := envPositiveInt("MATHUA_DB_MAX_OPEN", 25, 500)
+	maxIdle := envPositiveInt("MATHUA_DB_MAX_IDLE", 5, maxOpen)
+	if maxIdle > maxOpen {
+		maxIdle = maxOpen
+	}
+	maxLife := envPositiveDuration("MATHUA_DB_CONN_MAX_LIFETIME", 5*time.Minute)
+	maxIdleTime := envPositiveDuration("MATHUA_DB_CONN_MAX_IDLE_TIME", 2*time.Minute)
+	db.SetMaxOpenConns(maxOpen)
+	db.SetMaxIdleConns(maxIdle)
+	db.SetConnMaxLifetime(maxLife)
+	db.SetConnMaxIdleTime(maxIdleTime)
+}
+
 func NewPostgresStore(dsn string) (*PostgresStore, error) {
 	db, err := sql.Open("pgx", dsn)
 	if err != nil {
 		return nil, fmt.Errorf("open postgres: %w", err)
 	}
-	// Fix 7: bounded pool, previously unlimited (database/sql default).
-	db.SetMaxOpenConns(25)
-	db.SetMaxIdleConns(5)
-	db.SetConnMaxLifetime(5 * time.Minute)
+	configurePostgresPool(db)
 	if err := db.Ping(); err != nil {
+		db.Close()
 		return nil, fmt.Errorf("ping postgres: %w", err)
 	}
-	store := &PostgresStore{db: db}
+	var readDB *sql.DB
+	if readDSN := strings.TrimSpace(os.Getenv("DATABASE_READ_URL")); readDSN != "" && readDSN != dsn {
+		rdb, rerr := sql.Open("pgx", readDSN)
+		if rerr != nil {
+			db.Close()
+			return nil, fmt.Errorf("open postgres read replica: %w", rerr)
+		}
+		configurePostgresPool(rdb)
+		if perr := rdb.Ping(); perr != nil {
+			rdb.Close()
+			db.Close()
+			return nil, fmt.Errorf("ping postgres read replica: %w", perr)
+		}
+		readDB = rdb
+		log.Println("postgres: read-replica pool connected via DATABASE_READ_URL")
+	}
+	store := &PostgresStore{db: db, readDB: readDB}
 	if err := store.Migrate(); err != nil {
-		db.Close()
+		store.Close()
 		return nil, fmt.Errorf("migrate: %w", err)
 	}
 	return store, nil
+}
+
+func (s *PostgresStore) readPool() *sql.DB {
+	if s.readDB != nil {
+		return s.readDB
+	}
+	return s.db
+}
+
+func (s *PostgresStore) DBStats() sql.DBStats {
+	return s.db.Stats()
+}
+
+func (s *PostgresStore) ReadDBStats() (sql.DBStats, bool) {
+	if s.readDB == nil {
+		return sql.DBStats{}, false
+	}
+	return s.readDB.Stats(), true
 }
 
 func (s *PostgresStore) Migrate() error {
@@ -1707,7 +1785,15 @@ func isPgDuplicateColumn(err error) bool {
 }
 
 func (s *PostgresStore) Close() error {
-	return s.db.Close()
+	var readErr error
+	if s.readDB != nil {
+		readErr = s.readDB.Close()
+	}
+	err := s.db.Close()
+	if err != nil {
+		return err
+	}
+	return readErr
 }
 
 // Students
@@ -3060,7 +3146,7 @@ func (s *PostgresStore) UpdateAttemptCorrect(id int64, correct bool) error {
 }
 
 func (s *PostgresStore) GetAllAttempts() ([]AttemptEntry, error) {
-	rows, err := s.db.Query(`
+	rows, err := s.readPool().Query(`
 		SELECT id, session_id, student_id, concept_id, answer, expected,
 		       correct, elapsed_seconds, timestamp, question, source, explanation, difficulty
 		FROM attempts
@@ -3257,7 +3343,7 @@ func (s *PostgresStore) PurgeGeneratedQuestions(conceptIDs map[string]bool) (int
 
 func (s *PostgresStore) GetWeeklyLeaderboard() ([]LeaderboardRow, error) {
 	monday := weekStart(time.Now().UTC())
-	rows, err := s.db.Query(`
+	rows, err := s.readPool().Query(`
 		SELECT s.id, s.name, s.username, s.avatar_url, s.settings,
 			COUNT(CASE WHEN cp.status = 'MASTERED' THEN 1 END),
 			COUNT(CASE WHEN cp.status = 'MASTERED' AND cp.mastered_at >= $1 THEN 1 END)
@@ -3290,7 +3376,7 @@ func (s *PostgresStore) GetWeeklyLeaderboard() ([]LeaderboardRow, error) {
 
 func (s *PostgresStore) GetDailyActivity(studentID string, days int) ([]DailyActivity, error) {
 	// For postgres, use now() - interval
-	rows, err := s.db.Query(`
+	rows, err := s.readPool().Query(`
 		SELECT date(timestamp::timestamptz)::text as day,
 		       COUNT(*) as total,
 		       COALESCE(SUM(correct), 0) as correct_count,
@@ -4151,7 +4237,7 @@ const postgresLearningEvents = `
 // turned into one here.
 func (s *PostgresStore) LearningEventsPage(studentID string, limit, offset int) ([]LearningEvent, int, error) {
 	var total int
-	err := s.db.QueryRow(`
+	err := s.readPool().QueryRow(`
 		WITH events AS (
 			SELECT EXTRACT(EPOCH FROM timestamp::timestamptz)::bigint AS at FROM attempts
 			WHERE student_id = $1 AND timestamp IS NOT NULL AND timestamp <> ''
@@ -4175,7 +4261,7 @@ func (s *PostgresStore) LearningEventsPage(studentID string, limit, offset int) 
 		return nil, 0, fmt.Errorf("count learning events: %w", err)
 	}
 
-	rows, err := s.db.Query(postgresLearningEvents, studentID, studentID, studentID, studentID, studentID, limit, offset)
+	rows, err := s.readPool().Query(postgresLearningEvents, studentID, studentID, studentID, studentID, studentID, limit, offset)
 	if err != nil {
 		return nil, 0, fmt.Errorf("learning events: %w", err)
 	}

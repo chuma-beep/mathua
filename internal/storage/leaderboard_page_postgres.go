@@ -28,21 +28,21 @@ func (s *PostgresStore) LeaderboardPage(view string, start, end, leagueWeek time
 		}
 		masteredFrom := start.UTC().Format(time.RFC3339)
 		masteredTo := end.UTC().Format(time.RFC3339)
-		if err := s.db.QueryRow(
+		if err := s.readPool().QueryRow(
 			`SELECT COUNT(*) FROM (`+pgFilteredRows+`) AS ranked`,
 			masteredFrom, masteredTo, leagueKey, start.UnixNano(), end.UnixNano()).Scan(&total); err != nil {
 			return nil, 0, fmt.Errorf("%s leaderboard total: %w", view, err)
 		}
-		rows, err = s.db.Query(pgFilteredRows+`
+		rows, err = s.readPool().Query(pgFilteredRows+`
 			ORDER BY xp DESC, s.xp_total DESC, s.created_at ASC, s.id ASC
 			LIMIT $6 OFFSET $7`,
 			masteredFrom, masteredTo, leagueKey, start.UnixNano(), end.UnixNano(), limit, offset)
 	case "all_time":
-		if err := s.db.QueryRow(
+		if err := s.readPool().QueryRow(
 			`SELECT COUNT(*) FROM students s WHERE s.xp_total > 0 AND ` + rankedStudentWhere).Scan(&total); err != nil {
 			return nil, 0, fmt.Errorf("all-time leaderboard total: %w", err)
 		}
-		rows, err = s.db.Query(pgAllTimeRows+`
+		rows, err = s.readPool().Query(pgAllTimeRows+`
 			ORDER BY xp DESC, s.created_at ASC, s.id ASC
 			LIMIT $2 OFFSET $3`, leagueKey, limit, offset)
 	default:
@@ -75,7 +75,7 @@ func (s *PostgresStore) LeaderboardPosition(studentID, view string, start, end t
 			GROUP BY s.id
 			HAVING SUM(e.amount) > 0
 		) AS ranked WHERE sid = $3`
-		err = s.db.QueryRow(q, start.UnixNano(), end.UnixNano(), studentID).Scan(&rank, &xp)
+		err = s.readPool().QueryRow(q, start.UnixNano(), end.UnixNano(), studentID).Scan(&rank, &xp)
 	case "all_time":
 		q = `SELECT pos, xp FROM (
 			SELECT s.id AS sid, s.xp_total AS xp,
@@ -83,7 +83,7 @@ func (s *PostgresStore) LeaderboardPosition(studentID, view string, start, end t
 			FROM students s
 			WHERE s.xp_total > 0 AND ` + rankedStudentWhere + `
 		) AS ranked WHERE sid = $1`
-		err = s.db.QueryRow(q, studentID).Scan(&rank, &xp)
+		err = s.readPool().QueryRow(q, studentID).Scan(&rank, &xp)
 	default:
 		return 0, 0, false, fmt.Errorf("leaderboard view %q", view)
 	}
@@ -98,7 +98,7 @@ func (s *PostgresStore) LeaderboardPosition(studentID, view string, start, end t
 
 func (s *PostgresStore) EarliestLeaderboardEvent() (time.Time, bool, error) {
 	var ns sql.NullInt64
-	if err := s.db.QueryRow(`SELECT MIN(created_at) FROM xp_events`).Scan(&ns); err != nil {
+	if err := s.readPool().QueryRow(`SELECT MIN(created_at) FROM xp_events`).Scan(&ns); err != nil {
 		return time.Time{}, false, fmt.Errorf("earliest xp event: %w", err)
 	}
 	if !ns.Valid || ns.Int64 <= 0 {

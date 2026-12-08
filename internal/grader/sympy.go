@@ -172,11 +172,18 @@ func (p *sympyPool) spawnReplacement() {
 }
 
 func (p *sympyPool) Grade(ctx context.Context, expected, answer string) Result {
+	waitStart := time.Now()
 	select {
 	case w := <-p.idleWorkers:
+		sympyQueueWaitNanos.Add(uint64(time.Since(waitStart).Nanoseconds()))
 		res, ok := p.execOnWorker(w, expected, answer)
 		if ok {
 			p.idleWorkers <- w
+			if res.Unavailable {
+				sympyUnavailableTotal.Add(1)
+			} else {
+				sympyGradedTotal.Add(1)
+			}
 			return res
 		}
 		// Worker crashed or timed out: terminate it and replace with fresh worker.
@@ -187,14 +194,18 @@ func (p *sympyPool) Grade(ctx context.Context, expected, answer string) Result {
 		if err == nil {
 			retryRes, retryOk := p.execOnWorker(rep, expected, answer)
 			p.idleWorkers <- rep
-			if retryOk {
+			if retryOk && !retryRes.Unavailable {
+				sympyGradedTotal.Add(1)
 				return retryRes
 			}
+			sympyUnavailableTotal.Add(1)
 			return retryRes
 		}
 		go p.spawnReplacement()
+		sympyUnavailableTotal.Add(1)
 		return res
 	case <-ctx.Done():
+		sympyUnavailableTotal.Add(1)
 		return Result{Correct: false, Score: 0, Feedback: "Grading service busy", Unavailable: true}
 	}
 }
@@ -293,8 +304,15 @@ func gradeSymPy(expected, answer string) Result {
 		}
 	}
 
+	if remote := getRemoteSymPyClient(); remote != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), remoteSymPyTimeout)
+		defer cancel()
+		return remote.Grade(ctx, expected, answer)
+	}
+
 	pool := getSympyPool()
 	if pool == nil || pool.path == "" {
+		sympyUnavailableTotal.Add(1)
 		return Result{Correct: false, Score: 0, Feedback: "Grading service not found", Unavailable: true}
 	}
 
