@@ -10,6 +10,9 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/chuma-beep/mathua/internal/auth"
 )
 
 func mcpCall(t *testing.T, mux *http.ServeMux, pat string, payload map[string]any) *httptest.ResponseRecorder {
@@ -336,5 +339,306 @@ func TestMCPv2StudyGuideStudyPlanAndOAuthPKCE(t *testing.T) {
 	})
 	if guideRec.Code != http.StatusOK || !strings.Contains(guideRec.Body.String(), "closure under addition") {
 		t.Fatalf("get_concept_study_guide missing practice hints: %s", guideRec.Body.String())
+	}
+}
+
+func TestMCPProtocolNegotiationToolsTenantIsolationAndOAuthHardening(t *testing.T) {
+	srv, mux, store, aliceJWT, aliceID := courseMapperServer(t)
+
+	// Create a second learner Bob to verify strict cross-tenant isolation.
+	bobJWT, bobStudent, err := srv.auth.Signup("Bob", "bob_mcp_iso", "StrongPass!9")
+	if err != nil {
+		t.Fatalf("signup bob: %v", err)
+	}
+	bobID := bobStudent.ID
+	seedPremium(t, store, aliceID)
+	seedPremium(t, store, bobID)
+
+	// Create PATs for Alice and Bob.
+	mintPAT := func(jwtTok, label string) (string, string) {
+		req := httptest.NewRequest(http.MethodPost, "/api/tokens", strings.NewReader(`{"name":"`+label+`"}`))
+		req.Header.Set("Authorization", "Bearer "+jwtTok)
+		req.Header.Set("Content-Type", "application/json")
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != http.StatusCreated {
+			t.Fatalf("mint PAT %s = %d: %s", label, rec.Code, rec.Body.String())
+		}
+		var out struct {
+			Token  string `json:"token"`
+			Record struct {
+				ID string `json:"id"`
+			} `json:"record"`
+		}
+		_ = json.Unmarshal(rec.Body.Bytes(), &out)
+		return out.Token, out.Record.ID
+	}
+	alicePAT, alicePATID := mintPAT(aliceJWT, "Alice Client")
+	bobPAT, bobPATID := mintPAT(bobJWT, "Bob Client")
+
+	// Alice cannot revoke Bob's PAT.
+	crossDel := httptest.NewRequest(http.MethodDelete, "/api/tokens/"+bobPATID, nil)
+	crossDel.Header.Set("Authorization", "Bearer "+aliceJWT)
+	crossDelRec := httptest.NewRecorder()
+	mux.ServeHTTP(crossDelRec, crossDel)
+	if crossDelRec.Code != http.StatusNotFound {
+		t.Fatalf("cross-tenant token delete = %d, want 404", crossDelRec.Code)
+	}
+	_ = alicePATID
+
+	// Guest tokens cannot create PATs or authorize OAuth clients.
+	guestJWT, err := auth.IssueGuestToken("guest_mcp_check_1")
+	if err != nil {
+		t.Fatalf("issue guest jwt: %v", err)
+	}
+	guestPATReq := httptest.NewRequest(http.MethodPost, "/api/tokens", strings.NewReader(`{"name":"Guest"}`))
+	guestPATReq.Header.Set("Authorization", "Bearer "+guestJWT)
+	guestPATReq.Header.Set("Content-Type", "application/json")
+	guestPATRec := httptest.NewRecorder()
+	mux.ServeHTTP(guestPATRec, guestPATReq)
+	if guestPATRec.Code != http.StatusUnauthorized && guestPATRec.Code != http.StatusForbidden {
+		t.Fatalf("guest POST /api/tokens = %d, want 401 or 403", guestPATRec.Code)
+	}
+
+	// Protocol version negotiation & headers.
+	init2025 := mcpCall(t, mux, alicePAT, map[string]any{
+		"jsonrpc": "2.0",
+		"id":      1,
+		"method":  "initialize",
+		"params":  map[string]any{"protocolVersion": "2025-11-25"},
+	})
+	if init2025.Code != http.StatusOK || !strings.Contains(init2025.Body.String(), `"2025-11-25"`) {
+		t.Fatalf("initialize 2025-11-25 failed: %d %s", init2025.Code, init2025.Body.String())
+	}
+	if got := init2025.Header().Get("MCP-Protocol-Version"); got != "2025-11-25" {
+		t.Fatalf("MCP-Protocol-Version header = %q, want 2025-11-25", got)
+	}
+
+	// DELETE /api/mcp -> 204, GET /api/mcp -> 405 with Allow: POST, DELETE.
+	delReq := httptest.NewRequest(http.MethodDelete, "/api/mcp", nil)
+	delReq.Header.Set("Authorization", "Bearer "+alicePAT)
+	delRec := httptest.NewRecorder()
+	mux.ServeHTTP(delRec, delReq)
+	if delRec.Code != http.StatusNoContent {
+		t.Fatalf("DELETE /api/mcp = %d, want 204", delRec.Code)
+	}
+	getRec := httptest.NewRecorder()
+	mux.ServeHTTP(getRec, httptest.NewRequest(http.MethodGet, "/api/mcp", nil))
+	if getRec.Code != http.StatusMethodNotAllowed || !strings.Contains(getRec.Header().Get("Allow"), "DELETE") {
+		t.Fatalf("GET /api/mcp = %d allow=%q", getRec.Code, getRec.Header().Get("Allow"))
+	}
+
+	// Notifications -> 202, resources/list & prompts/list -> 200 empty arrays.
+	notifRec := mcpCall(t, mux, alicePAT, map[string]any{"jsonrpc": "2.0", "method": "notifications/initialized"})
+	if notifRec.Code != http.StatusAccepted {
+		t.Fatalf("notifications/initialized = %d, want 202", notifRec.Code)
+	}
+	resRec := mcpCall(t, mux, alicePAT, map[string]any{"jsonrpc": "2.0", "id": 2, "method": "resources/list"})
+	if resRec.Code != http.StatusOK || !strings.Contains(resRec.Body.String(), `"resources":[]`) {
+		t.Fatalf("resources/list = %d %s", resRec.Code, resRec.Body.String())
+	}
+	promptsRec := mcpCall(t, mux, alicePAT, map[string]any{"jsonrpc": "2.0", "id": 3, "method": "prompts/list"})
+	if promptsRec.Code != http.StatusOK || !strings.Contains(promptsRec.Body.String(), `"prompts":[]`) {
+		t.Fatalf("prompts/list = %d %s", promptsRec.Code, promptsRec.Body.String())
+	}
+
+	// Malformed JSON -> HTTP 400 and JSON-RPC -32700; unknown argument -> -32602.
+	badJSONReq := httptest.NewRequest(http.MethodPost, "/api/mcp", strings.NewReader("{bad"))
+	badJSONReq.Header.Set("Authorization", "Bearer "+alicePAT)
+	badJSONRec := httptest.NewRecorder()
+	mux.ServeHTTP(badJSONRec, badJSONReq)
+	if badJSONRec.Code != http.StatusBadRequest || !strings.Contains(badJSONRec.Body.String(), "-32700") {
+		t.Fatalf("bad JSON = %d %s", badJSONRec.Code, badJSONRec.Body.String())
+	}
+	badArgRec := mcpCall(t, mux, alicePAT, map[string]any{
+		"jsonrpc": "2.0",
+		"id":      4,
+		"method":  "tools/call",
+		"params":  map[string]any{"name": "get_due_reviews", "arguments": map[string]any{"unknown_field": 1}},
+	})
+	if !strings.Contains(badArgRec.Body.String(), "-32602") {
+		t.Fatalf("unknown arg should return -32602, got %s", badArgRec.Body.String())
+	}
+
+	// Verify all 10 tools are listed and the 3 new tools execute cleanly.
+	toolsRec := mcpCall(t, mux, alicePAT, map[string]any{"jsonrpc": "2.0", "id": 5, "method": "tools/list"})
+	for _, toolName := range []string{
+		"list_course_maps", "get_course_map_gaps", "get_due_reviews", "get_learning_progress",
+		"explain_concept_prerequisites", "get_study_plan", "get_concept_study_guide",
+		"get_learning_profile", "get_weak_concepts", "get_learning_history",
+	} {
+		if !strings.Contains(toolsRec.Body.String(), `"`+toolName+`"`) {
+			t.Fatalf("tools/list missing %q", toolName)
+		}
+	}
+
+	profileRec := mcpCall(t, mux, alicePAT, map[string]any{
+		"jsonrpc": "2.0", "id": 6, "method": "tools/call",
+		"params": map[string]any{"name": "get_learning_profile", "arguments": map[string]any{}},
+	})
+	if profileRec.Code != http.StatusOK || strings.Contains(profileRec.Body.String(), `"isError":true`) || strings.Contains(profileRec.Body.String(), "password") {
+		t.Fatalf("get_learning_profile failed or leaked fields: %s", profileRec.Body.String())
+	}
+	weakRec := mcpCall(t, mux, alicePAT, map[string]any{
+		"jsonrpc": "2.0", "id": 7, "method": "tools/call",
+		"params": map[string]any{"name": "get_weak_concepts", "arguments": map[string]any{"limit": 10}},
+	})
+	if weakRec.Code != http.StatusOK || strings.Contains(weakRec.Body.String(), `"isError":true`) {
+		t.Fatalf("get_weak_concepts failed: %s", weakRec.Body.String())
+	}
+	histRec := mcpCall(t, mux, alicePAT, map[string]any{
+		"jsonrpc": "2.0", "id": 8, "method": "tools/call",
+		"params": map[string]any{"name": "get_learning_history", "arguments": map[string]any{"limit": 10}},
+	})
+	if histRec.Code != http.StatusOK || strings.Contains(histRec.Body.String(), `"isError":true`) {
+		t.Fatalf("get_learning_history failed: %s", histRec.Body.String())
+	}
+
+	// Verify get_study_plan never leaks a raw *float64 pointer when a deadline is set.
+	pSrv := plannerServer(t)
+	pStudent, err := pSrv.repo.CreateStudent("PlanLearner")
+	if err != nil {
+		t.Fatalf("create plan learner: %v", err)
+	}
+	if _, err := pSrv.eng.SavePlan(pStudent.ID, firstDestination(t), 50, 30, 0); err != nil {
+		t.Fatalf("SavePlan: %v", err)
+	}
+	planOut := pSrv.mcpGetStudyPlan(pStudent.ID, "", time.Now().UTC())
+	planRaw, _ := json.Marshal(planOut)
+	if strings.Contains(string(planRaw), "%!d") || strings.Contains(string(planRaw), "0x") || !strings.Contains(string(planRaw), "XP remaining") {
+		t.Fatalf("get_study_plan leaked pointer or failed: %s", string(planRaw))
+	}
+
+	// Cross-tenant Course Mapper isolation: Bob uploads a syllabus; Alice cannot read it.
+	bobUp := uploadNamedCourseMapperDoc(t, mux, bobJWT, "bob-course.md", []byte("# BOB 301\n- Eigenvalues\n"))
+	if bobUp.Code != http.StatusOK {
+		t.Fatalf("bob upload = %d: %s", bobUp.Code, bobUp.Body.String())
+	}
+	var bobMap struct {
+		Map struct {
+			ID string `json:"id"`
+		} `json:"map"`
+	}
+	_ = json.Unmarshal(bobUp.Body.Bytes(), &bobMap)
+
+	aliceReadsBob := mcpCall(t, mux, alicePAT, map[string]any{
+		"jsonrpc": "2.0", "id": 10, "method": "tools/call",
+		"params": map[string]any{"name": "get_course_map_gaps", "arguments": map[string]any{"map_id": bobMap.Map.ID}},
+	})
+	if !strings.Contains(aliceReadsBob.Body.String(), `"isError":true`) || !strings.Contains(aliceReadsBob.Body.String(), "not found") {
+		t.Fatalf("Alice read Bob's course map! body=%s", aliceReadsBob.Body.String())
+	}
+	// Sanity check: Bob CAN read his own course map.
+	bobReadsBob := mcpCall(t, mux, bobPAT, map[string]any{
+		"jsonrpc": "2.0", "id": 11, "method": "tools/call",
+		"params": map[string]any{"name": "get_course_map_gaps", "arguments": map[string]any{"map_id": bobMap.Map.ID}},
+	})
+	if strings.Contains(bobReadsBob.Body.String(), `"isError":true`) || !strings.Contains(bobReadsBob.Body.String(), bobMap.Map.ID) {
+		t.Fatalf("Bob failed to read own course map: %s", bobReadsBob.Body.String())
+	}
+
+	// OAuth 2.1 RFC 8707 resource validation, RFC 7636 PKCE validation, RFC 7009 revocation and CORS separation.
+	redirectURI := "https://chatgpt.com/connector_platform_oauth_redirect"
+	regReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/register", strings.NewReader(`{"client_name":"ChatGPT","redirect_uris":["`+redirectURI+`"]}`))
+	regReq.Header.Set("Origin", "https://inspector.modelcontextprotocol.io")
+	regRec := httptest.NewRecorder()
+	mux.ServeHTTP(regRec, regReq)
+	if regRec.Code != http.StatusCreated || regRec.Header().Get("Access-Control-Allow-Origin") != "*" {
+		t.Fatalf("DCR CORS/status = %d origin=%q", regRec.Code, regRec.Header().Get("Access-Control-Allow-Origin"))
+	}
+	var regOut struct {
+		ClientID string `json:"client_id"`
+	}
+	_ = json.Unmarshal(regRec.Body.Bytes(), &regOut)
+
+	// /api/mcp/oauth/authorize must NOT allow arbitrary foreign origins via CORS.
+	evilOpt := httptest.NewRequest(http.MethodOptions, "/api/mcp/oauth/authorize", nil)
+	evilOpt.Header.Set("Origin", "https://evil.example")
+	evilOptRec := httptest.NewRecorder()
+	mux.ServeHTTP(evilOptRec, evilOpt)
+	if evilOptRec.Header().Get("Access-Control-Allow-Origin") != "" {
+		t.Fatalf("authorize leaked CORS to foreign origin: %q", evilOptRec.Header().Get("Access-Control-Allow-Origin"))
+	}
+
+	// Mismatched RFC 8707 resource indicator is rejected with invalid_target.
+	verifier := "abcdefghijklmnopqrstuvwxyz0123456789-pkce-verifier"
+	sum := sha256.Sum256([]byte(verifier))
+	challenge := base64.RawURLEncoding.EncodeToString(sum[:])
+
+	badResBody, _ := json.Marshal(map[string]any{
+		"client_id":             regOut.ClientID,
+		"redirect_uri":          redirectURI,
+		"state":                 "s1",
+		"code_challenge":        challenge,
+		"code_challenge_method": "S256",
+		"scope":                 "read:study",
+		"resource":              "https://evil.example/api/mcp",
+		"approve":               true,
+	})
+	badResReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/authorize", bytes.NewReader(badResBody))
+	badResReq.Header.Set("Authorization", "Bearer "+aliceJWT)
+	badResRec := httptest.NewRecorder()
+	mux.ServeHTTP(badResRec, badResReq)
+	if badResRec.Code != http.StatusBadRequest || !strings.Contains(badResRec.Body.String(), "invalid_target") {
+		t.Fatalf("mismatched resource = %d %s", badResRec.Code, badResRec.Body.String())
+	}
+
+	// Matching resource succeeds, token exchange works, and RFC 7009 revoke invalidates immediately.
+	okResBody, _ := json.Marshal(map[string]any{
+		"client_id":             regOut.ClientID,
+		"redirect_uri":          redirectURI,
+		"state":                 "s2",
+		"code_challenge":        challenge,
+		"code_challenge_method": "S256",
+		"scope":                 "read:study",
+		"resource":              "https://example.com/api/mcp",
+		"approve":               true,
+	})
+	okResReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/authorize", bytes.NewReader(okResBody))
+	okResReq.Header.Set("Authorization", "Bearer "+aliceJWT)
+	okResRec := httptest.NewRecorder()
+	mux.ServeHTTP(okResRec, okResReq)
+	if okResRec.Code != http.StatusOK {
+		t.Fatalf("matching resource authorize = %d %s", okResRec.Code, okResRec.Body.String())
+	}
+	var okAuthOut struct {
+		RedirectURL string `json:"redirect_url"`
+	}
+	_ = json.Unmarshal(okResRec.Body.Bytes(), &okAuthOut)
+	parsedRedir, _ := url.Parse(okAuthOut.RedirectURL)
+	code := parsedRedir.Query().Get("code")
+
+	tokForm := url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {code},
+		"client_id":     {regOut.ClientID},
+		"redirect_uri":  {redirectURI},
+		"code_verifier": {verifier},
+		"resource":      {"https://example.com/api/mcp"},
+	}
+	tokReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/token", strings.NewReader(tokForm.Encode()))
+	tokReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	tokRec := httptest.NewRecorder()
+	mux.ServeHTTP(tokRec, tokReq)
+	if tokRec.Code != http.StatusOK {
+		t.Fatalf("token exchange with resource = %d %s", tokRec.Code, tokRec.Body.String())
+	}
+	var tokOut struct {
+		AccessToken string `json:"access_token"`
+	}
+	_ = json.Unmarshal(tokRec.Body.Bytes(), &tokOut)
+
+	// Revoke via RFC 7009 endpoint and verify /api/mcp immediately rejects it.
+	revForm := url.Values{"token": {tokOut.AccessToken}}
+	revReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/revoke", strings.NewReader(revForm.Encode()))
+	revReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	revRec := httptest.NewRecorder()
+	mux.ServeHTTP(revRec, revReq)
+	if revRec.Code != http.StatusOK {
+		t.Fatalf("RFC 7009 revoke = %d %s", revRec.Code, revRec.Body.String())
+	}
+	afterRev := mcpCall(t, mux, tokOut.AccessToken, map[string]any{"jsonrpc": "2.0", "id": 12, "method": "ping"})
+	if afterRev.Code != http.StatusUnauthorized || !strings.Contains(afterRev.Header().Get("WWW-Authenticate"), "invalid_token") {
+		t.Fatalf("revoked OAuth token should return 401 invalid_token, got %d header=%q", afterRev.Code, afterRev.Header().Get("WWW-Authenticate"))
 	}
 }

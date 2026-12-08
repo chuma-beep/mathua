@@ -1,6 +1,7 @@
 package server
 
 import (
+	"bytes"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/base64"
@@ -23,14 +24,21 @@ import (
 )
 
 const (
-	personalTokenPrefix        = "mth_pat_"
-	personalTokenMaxActive     = 10
-	personalTokenDefaultDays   = 90
-	personalTokenMaxDays       = 365
-	maxPersonalTokenBodyBytes  = 4 << 10
-	maxMCPRequestBodyBytes     = 64 << 10
-	mcpProtocolVersion         = "2025-03-26"
+	personalTokenPrefix       = "mth_pat_"
+	personalTokenMaxActive    = 10
+	personalTokenDefaultDays  = 90
+	personalTokenMaxDays      = 365
+	maxPersonalTokenBodyBytes = 4 << 10
+	maxMCPRequestBodyBytes    = 64 << 10
+	mcpProtocolVersion        = "2025-06-18"
 )
+
+var mcpSupportedProtocolVersions = []string{
+	"2025-11-25",
+	"2025-06-18",
+	"2025-03-26",
+	"2024-11-05",
+}
 
 func (s *Server) personalTokenStore() storage.PersonalTokenStore {
 	if provider, ok := s.repo.(interface {
@@ -86,6 +94,10 @@ func (s *Server) handlePersonalTokens(w http.ResponseWriter, r *http.Request) {
 		}
 		writeJSON(w, map[string]any{"tokens": tokens})
 	case http.MethodPost:
+		if strings.HasPrefix(studentID, "guest_") {
+			writeError(w, "sign in to a Mathua account to create personal access tokens", http.StatusForbidden)
+			return
+		}
 		var req struct {
 			Name          string `json:"name"`
 			ExpiresInDays int    `json:"expires_in_days"`
@@ -208,8 +220,8 @@ type mcpResponse struct {
 func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "private, no-store")
 	w.Header().Set("Pragma", "no-cache")
-	if r.Method != http.MethodPost {
-		w.Header().Set("Allow", "POST")
+	if r.Method != http.MethodPost && r.Method != http.MethodDelete {
+		w.Header().Set("Allow", "POST, DELETE")
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
@@ -221,55 +233,97 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 
 	rawToken := extractBearerToken(r.Header.Get("Authorization"))
 	if !strings.HasPrefix(rawToken, personalTokenPrefix) {
-		w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r))
+		if s.mcpLimiter != nil && !s.mcpLimiter.allow("mcp-unauth:"+clientIP(r, s.ipHeader)) {
+			w.Header().Set("Retry-After", "2")
+			writeError(w, "rate limit exceeded, retry shortly", http.StatusTooManyRequests)
+			return
+		}
+		errCode := ""
+		if rawToken != "" {
+			errCode = "invalid_token"
+		}
+		w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r, errCode))
 		writeError(w, "valid personal access token required", http.StatusUnauthorized)
 		return
 	}
 	now := time.Now().UTC()
 	tok, err := store.LookupPersonalTokenByHash(hashPersonalToken(rawToken), now)
 	if err != nil || tok == nil {
-		w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r))
+		if s.mcpLimiter != nil && !s.mcpLimiter.allow("mcp-unauth:"+clientIP(r, s.ipHeader)) {
+			w.Header().Set("Retry-After", "2")
+			writeError(w, "rate limit exceeded, retry shortly", http.StatusTooManyRequests)
+			return
+		}
+		w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r, "invalid_token"))
 		writeError(w, "invalid, expired or revoked access token", http.StatusUnauthorized)
+		return
+	}
+	if !hasMCPScope(tok.Scopes, mcpOAuthScopeReadStudy) {
+		w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r, "insufficient_scope"))
+		writeError(w, "token lacks required read:study scope", http.StatusForbidden)
+		return
+	}
+	if s.mcpLimiter != nil && !s.mcpLimiter.allow("mcp-student:"+tok.StudentID) {
+		w.Header().Set("Retry-After", "2")
+		writeError(w, "rate limit exceeded, retry shortly", http.StatusTooManyRequests)
 		return
 	}
 	_ = store.TouchPersonalToken(tok.ID, now)
 
+	headerVer := negotiateMCPProtocolVersion(r.Header.Get("MCP-Protocol-Version"))
+	w.Header().Set("MCP-Protocol-Version", headerVer)
+
+	if r.Method == http.MethodDelete {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+
 	var req mcpRequest
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxMCPRequestBodyBytes))
 	if err := dec.Decode(&req); err != nil {
-		writeMCPJSON(w, mcpResponse{
+		writeMCPJSONWithStatus(w, http.StatusBadRequest, mcpResponse{
 			JSONRPC: "2.0",
 			Error:   &mcpError{Code: -32700, Message: "invalid JSON-RPC request"},
 		})
 		return
 	}
-	if req.JSONRPC != "" && req.JSONRPC != "2.0" {
-		writeMCPJSON(w, mcpResponse{
+	if (req.JSONRPC != "" && req.JSONRPC != "2.0") || strings.TrimSpace(req.Method) == "" {
+		writeMCPJSONWithStatus(w, http.StatusBadRequest, mcpResponse{
 			JSONRPC: "2.0",
 			ID:      req.ID,
-			Error:   &mcpError{Code: -32600, Message: "unsupported jsonrpc version"},
+			Error:   &mcpError{Code: -32600, Message: "invalid JSON-RPC 2.0 request"},
 		})
 		return
 	}
 
-	switch req.Method {
-	case "notifications/initialized", "notifications/cancelled":
+	if strings.HasPrefix(req.Method, "notifications/") {
 		w.WriteHeader(http.StatusAccepted)
 		return
+	}
+
+	switch req.Method {
 	case "initialize":
+		var initParams struct {
+			ProtocolVersion string `json:"protocolVersion"`
+		}
+		if len(req.Params) > 0 {
+			_ = json.Unmarshal(req.Params, &initParams)
+		}
+		negotiated := negotiateMCPProtocolVersion(initParams.ProtocolVersion)
+		w.Header().Set("MCP-Protocol-Version", negotiated)
 		writeMCPJSON(w, mcpResponse{
 			JSONRPC: "2.0",
 			ID:      req.ID,
 			Result: map[string]any{
-				"protocolVersion": mcpProtocolVersion,
+				"protocolVersion": negotiated,
 				"capabilities": map[string]any{
 					"tools": map[string]any{"listChanged": false},
 				},
 				"serverInfo": map[string]any{
 					"name":    "mathua",
-					"version": "2.0.0",
+					"version": "2.1.0",
 				},
-				"instructions": "Read-only access to the authenticated learner's Mathua course maps, study plans, prerequisite graph, practice hints, worked examples, mastery progress and due reviews.",
+				"instructions": "Read-only access to the authenticated learner's Mathua profile, course maps, study plans, prerequisite graph, practice hints, worked examples, mastery progress, weak concepts, recent learning history and due reviews.",
 			},
 		})
 	case "ping":
@@ -283,6 +337,18 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 			JSONRPC: "2.0",
 			ID:      req.ID,
 			Result:  map[string]any{"tools": mcpToolDefinitions()},
+		})
+	case "resources/list":
+		writeMCPJSON(w, mcpResponse{
+			JSONRPC: "2.0",
+			ID:      req.ID,
+			Result:  map[string]any{"resources": []any{}},
+		})
+	case "prompts/list":
+		writeMCPJSON(w, mcpResponse{
+			JSONRPC: "2.0",
+			ID:      req.ID,
+			Result:  map[string]any{"prompts": []any{}},
 		})
 	case "tools/call":
 		var params struct {
@@ -312,6 +378,42 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func negotiateMCPProtocolVersion(requested string) string {
+	req := strings.TrimSpace(requested)
+	if req != "" {
+		for _, v := range mcpSupportedProtocolVersions {
+			if v == req {
+				return v
+			}
+		}
+	}
+	return mcpProtocolVersion
+}
+
+func hasMCPScope(scopes, required string) bool {
+	for _, part := range strings.FieldsFunc(scopes, func(r rune) bool {
+		return r == ' ' || r == ',' || r == '\t'
+	}) {
+		if part == required {
+			return true
+		}
+	}
+	return false
+}
+
+func decodeMCPArgs(raw json.RawMessage, dst any) *mcpError {
+	trimmed := bytes.TrimSpace(raw)
+	if len(trimmed) == 0 || bytes.Equal(trimmed, []byte("null")) {
+		return nil
+	}
+	dec := json.NewDecoder(bytes.NewReader(trimmed))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(dst); err != nil {
+		return &mcpError{Code: -32602, Message: "invalid tool arguments"}
+	}
+	return nil
+}
+
 func extractBearerToken(header string) string {
 	parts := strings.Fields(strings.TrimSpace(header))
 	if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
@@ -321,7 +423,12 @@ func extractBearerToken(header string) string {
 }
 
 func writeMCPJSON(w http.ResponseWriter, resp mcpResponse) {
+	writeMCPJSONWithStatus(w, http.StatusOK, resp)
+}
+
+func writeMCPJSONWithStatus(w http.ResponseWriter, status int, resp mcpResponse) {
 	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(resp)
 }
 
@@ -365,6 +472,8 @@ func mcpToolDefinitions() []map[string]any {
 				"properties": map[string]any{
 					"limit": map[string]any{
 						"type":        "integer",
+						"minimum":     1,
+						"maximum":     50,
 						"description": "Maximum number of due concepts to return (1 to 50, default 20).",
 					},
 				},
@@ -435,6 +544,51 @@ func mcpToolDefinitions() []map[string]any {
 			},
 			"annotations": readOnly,
 		},
+		{
+			"name":        "get_learning_profile",
+			"description": "Read the authenticated learner's public Mathua study profile: display name, username, plan tier, daily XP goal, XP totals, active destination and mastery overview.",
+			"inputSchema": map[string]any{
+				"type":       "object",
+				"properties": map[string]any{},
+			},
+			"annotations": readOnly,
+		},
+		{
+			"name":        "get_weak_concepts",
+			"description": "List attempted concepts where the learner currently shows weakness or struggle, sorted by weakness score.",
+			"inputSchema": map[string]any{
+				"type": "object",
+				"properties": map[string]any{
+					"domain": map[string]any{
+						"type":        "string",
+						"description": "Optional domain filter (for example calculus or linear_algebra).",
+					},
+					"limit": map[string]any{
+						"type":        "integer",
+						"minimum":     1,
+						"maximum":     50,
+						"description": "Maximum number of weak concepts to return (1 to 50, default 20).",
+					},
+				},
+			},
+			"annotations": readOnly,
+		},
+		{
+			"name":        "get_learning_history",
+			"description": "Read the learner's sanitized recent Mathua learning events (answers recorded, mastery reached, diagnostics, mastery checks and XP adjustments).",
+			"inputSchema": map[string]any{
+				"type": "object",
+				"properties": map[string]any{
+					"limit": map[string]any{
+						"type":        "integer",
+						"minimum":     1,
+						"maximum":     50,
+						"description": "Maximum number of recent events to return (1 to 50, default 20).",
+					},
+				},
+			},
+			"annotations": readOnly,
+		},
 	}
 }
 
@@ -456,29 +610,33 @@ func mcpToolError(message string) map[string]any {
 func (s *Server) executeMCPTool(studentID, name string, rawArgs json.RawMessage, now time.Time) (map[string]any, *mcpError) {
 	switch name {
 	case "list_course_maps":
+		var args struct{}
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
+		}
 		return s.mcpListCourseMaps(studentID, now), nil
 	case "get_course_map_gaps":
 		var args struct {
 			MapID string `json:"map_id"`
 		}
-		if len(rawArgs) > 0 {
-			_ = json.Unmarshal(rawArgs, &args)
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
 		}
 		return s.mcpGetCourseMapGaps(studentID, strings.TrimSpace(args.MapID), now), nil
 	case "get_due_reviews":
 		var args struct {
 			Limit int `json:"limit"`
 		}
-		if len(rawArgs) > 0 {
-			_ = json.Unmarshal(rawArgs, &args)
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
 		}
 		return s.mcpGetDueReviews(studentID, args.Limit, now), nil
 	case "get_learning_progress":
 		var args struct {
 			Domain string `json:"domain"`
 		}
-		if len(rawArgs) > 0 {
-			_ = json.Unmarshal(rawArgs, &args)
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
 		}
 		return s.mcpGetLearningProgress(studentID, strings.TrimSpace(args.Domain), now), nil
 	case "explain_concept_prerequisites":
@@ -486,16 +644,16 @@ func (s *Server) executeMCPTool(studentID, name string, rawArgs json.RawMessage,
 			ConceptID string `json:"concept_id"`
 			Query     string `json:"query"`
 		}
-		if len(rawArgs) > 0 {
-			_ = json.Unmarshal(rawArgs, &args)
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
 		}
 		return s.mcpExplainConceptPrerequisites(studentID, strings.TrimSpace(args.ConceptID), strings.TrimSpace(args.Query), now), nil
 	case "get_study_plan":
 		var args struct {
 			MapID string `json:"map_id"`
 		}
-		if len(rawArgs) > 0 {
-			_ = json.Unmarshal(rawArgs, &args)
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
 		}
 		return s.mcpGetStudyPlan(studentID, strings.TrimSpace(args.MapID), now), nil
 	case "get_concept_study_guide":
@@ -503,10 +661,33 @@ func (s *Server) executeMCPTool(studentID, name string, rawArgs json.RawMessage,
 			ConceptID string `json:"concept_id"`
 			Query     string `json:"query"`
 		}
-		if len(rawArgs) > 0 {
-			_ = json.Unmarshal(rawArgs, &args)
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
 		}
 		return s.mcpGetConceptStudyGuide(studentID, strings.TrimSpace(args.ConceptID), strings.TrimSpace(args.Query), now), nil
+	case "get_learning_profile":
+		var args struct{}
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
+		}
+		return s.mcpGetLearningProfile(studentID, now), nil
+	case "get_weak_concepts":
+		var args struct {
+			Domain string `json:"domain"`
+			Limit  int    `json:"limit"`
+		}
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
+		}
+		return s.mcpGetWeakConcepts(studentID, strings.TrimSpace(args.Domain), args.Limit, now), nil
+	case "get_learning_history":
+		var args struct {
+			Limit int `json:"limit"`
+		}
+		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
+			return nil, rpcErr
+		}
+		return s.mcpGetLearningHistory(studentID, args.Limit), nil
 	default:
 		return nil, &mcpError{Code: -32602, Message: fmt.Sprintf("unknown tool %q", name)}
 	}
@@ -594,6 +775,25 @@ func (s *Server) mcpGetCourseMapGaps(studentID, mapID string, now time.Time) map
 		}
 	}
 
+	missingPrereqSet := map[string]bool{}
+	var collectPrereqs func(cid string)
+	collectPrereqs = func(cid string) {
+		node := dag.Concept(cid)
+		if node == nil {
+			return
+		}
+		for _, pid := range node.Prerequisites {
+			if seenPrereq[pid] || snapshotIsMastered(snapshots[pid]) {
+				continue
+			}
+			seenPrereq[pid] = true
+			if !courseConceptSet[pid] {
+				missingPrereqSet[pid] = true
+			}
+			collectPrereqs(pid)
+		}
+	}
+
 	for _, t := range cm.Topics {
 		if t.Status == "rejected" {
 			continue
@@ -610,27 +810,20 @@ func (s *Server) mcpGetCourseMapGaps(studentID, mapID string, now time.Time) map
 				"unit":          t.Parent,
 				"status":        snapshotStatusString(snapshots[t.ConceptID], now),
 			})
-			if node := dag.Concept(t.ConceptID); node != nil {
-				for _, pid := range node.Prerequisites {
-					if seenPrereq[pid] || courseConceptSet[pid] || snapshotIsMastered(snapshots[pid]) {
-						continue
-					}
-					seenPrereq[pid] = true
-					pLabel := pid
-					pDomain := ""
-					if pNode := dag.Concept(pid); pNode != nil {
-						pLabel = pNode.Label
-						pDomain = pNode.Domain
-					}
-					missingPrereqs = append(missingPrereqs, map[string]any{
-						"concept_id": pid,
-						"label":      pLabel,
-						"domain":     pDomain,
-						"status":     snapshotStatusString(snapshots[pid], now),
-					})
-				}
-			}
+			collectPrereqs(t.ConceptID)
 		}
+	}
+
+	for _, c := range dag.Order() {
+		if !missingPrereqSet[c.ID] {
+			continue
+		}
+		missingPrereqs = append(missingPrereqs, map[string]any{
+			"concept_id": c.ID,
+			"label":      c.Label,
+			"domain":     c.Domain,
+			"status":     snapshotStatusString(snapshots[c.ID], now),
+		})
 	}
 
 	title := cm.Meta.Title.Value
@@ -933,8 +1126,12 @@ func (s *Server) mcpGetStudyPlan(studentID, mapID string, now time.Time) map[str
 			"prefs":       prefs,
 		})
 	}
-	summary := fmt.Sprintf("Study plan for %s: %.0f XP remaining (daily goal %d XP, delta %+d days).",
-		dest, resp.Estimate.XPRemaining, goal, resp.PlanDelta)
+	deltaText := "no deadline set"
+	if resp.PlanDelta != nil {
+		deltaText = fmt.Sprintf("delta %+.0f days", *resp.PlanDelta)
+	}
+	summary := fmt.Sprintf("Study plan for %s: %.0f XP remaining (daily goal %d XP, %s).",
+		dest, resp.Estimate.XPRemaining, goal, deltaText)
 	return mcpToolSuccess(summary, map[string]any{
 		"destination":  dest,
 		"daily_xp":     goal,
@@ -965,12 +1162,10 @@ func (s *Server) mcpGetConceptStudyGuide(studentID, conceptID, query string, now
 	}
 	guides := make([]kpGuide, 0, len(target.KnowledgePoints))
 	ll := s.eng.GetLessonLoader()
-	var lessonKPs []string
 	if ll != nil {
 		for idx, kp := range ll.KPs(target.ID) {
 			we, _ := ll.TeachingSlice(target.ID, kp)
 			we = truncateRunes(strings.TrimSpace(we), 1200)
-			lessonKPs = append(lessonKPs, kp.Label)
 			guides = append(guides, kpGuide{
 				Ordinal:       idx + 1,
 				Title:         kp.Label,
@@ -1003,8 +1198,155 @@ func (s *Server) mcpGetConceptStudyGuide(studentID, conceptID, query string, now
 	}
 	summary := fmt.Sprintf("Study guide for %s (%s, status=%s): %d knowledge point(s) with practice hints.",
 		target.Label, target.Domain, snapshotStatusString(snapshots[target.ID], now), len(guides))
-	_ = lessonKPs
 	return mcpToolSuccess(summary, structured)
+}
+
+func (s *Server) mcpGetLearningProfile(studentID string, now time.Time) map[string]any {
+	st, err := s.repo.GetStudent(studentID)
+	if err != nil || st == nil {
+		return mcpToolError("Could not read learner profile.")
+	}
+	snapshots, _ := s.eng.LearnerSnapshots(studentID)
+	dag := s.eng.GetDAG()
+	var totalAll, masteredAll, inProgressAll, dueAll int
+	for _, c := range dag.Order() {
+		totalAll++
+		snap := snapshots[c.ID]
+		switch {
+		case snapshotIsDue(snap, now):
+			dueAll++
+		case snapshotIsMastered(snap):
+			masteredAll++
+		case snap != nil && (snap.Status == mastery.StatusLearning || snap.Status == mastery.StatusPracticing):
+			inProgressAll++
+		}
+	}
+	planTier := "free"
+	if s.entitlementForStudent(studentID).Allows(entitlements.CapabilityCourseMapper) {
+		planTier = "plus"
+	}
+	goal := xp.DefaultDailyGoal
+	if st.DailyXPGoal > 0 {
+		goal = st.DailyXPGoal
+	}
+	dest := ""
+	if prefs, ok := s.eng.GetPlanPrefs(studentID); ok && prefs.Destination != "" {
+		dest = prefs.Destination
+	} else if snap, ok := s.eng.GetPlan(studentID); ok && snap.Destination != "" {
+		dest = snap.Destination
+	}
+	structured := map[string]any{
+		"display_name":         st.Name,
+		"username":             st.Username,
+		"plan_tier":            planTier,
+		"daily_xp_goal":        goal,
+		"xp_total":             st.XPTotal,
+		"xp_today":             st.XPToday,
+		"diagnostic_completed": st.DiagnosticCompleted,
+		"active_destination":   dest,
+		"total_concepts":       totalAll,
+		"mastered":             masteredAll,
+		"in_progress":          inProgressAll,
+		"due_review":           dueAll,
+	}
+	name := st.Name
+	if name == "" {
+		name = st.Username
+	}
+	if name == "" {
+		name = "Learner"
+	}
+	summary := fmt.Sprintf("%s (plan=%s): %d XP total, daily goal %d XP, %d mastered, %d in progress and %d due for review.",
+		name, planTier, st.XPTotal, goal, masteredAll, inProgressAll, dueAll)
+	return mcpToolSuccess(summary, structured)
+}
+
+func (s *Server) mcpGetWeakConcepts(studentID, domainFilter string, limit int, now time.Time) map[string]any {
+	if limit <= 0 {
+		limit = 20
+	}
+	if limit > 50 {
+		limit = 50
+	}
+	weakMap := s.eng.WeaknessMap(studentID)
+	progress, _ := s.repo.GetAllProgress(studentID)
+	snapshots, _ := s.eng.LearnerSnapshots(studentID)
+	filter := strings.ToLower(domainFilter)
+
+	type weakRow struct {
+		ConceptID string  `json:"concept_id"`
+		Label     string  `json:"label"`
+		Domain    string  `json:"domain"`
+		Weakness  float64 `json:"weakness"`
+		Status    string  `json:"status"`
+	}
+	var rows []weakRow
+	for _, c := range s.eng.GetDAG().Order() {
+		if filter != "" && strings.ToLower(c.Domain) != filter {
+			continue
+		}
+		if _, attempted := progress[c.ID]; !attempted {
+			continue
+		}
+		w := weakMap[c.ID]
+		if w <= 0.2 {
+			continue
+		}
+		rows = append(rows, weakRow{
+			ConceptID: c.ID,
+			Label:     c.Label,
+			Domain:    c.Domain,
+			Weakness:  w,
+			Status:    snapshotStatusString(snapshots[c.ID], now),
+		})
+	}
+	sort.Slice(rows, func(i, j int) bool {
+		if rows[i].Weakness != rows[j].Weakness {
+			return rows[i].Weakness > rows[j].Weakness
+		}
+		return rows[i].ConceptID < rows[j].ConceptID
+	})
+	total := len(rows)
+	if len(rows) > limit {
+		rows = rows[:limit]
+	}
+	summary := "No weak concepts detected from attempted work."
+	if total > 0 {
+		lines := make([]string, 0, len(rows))
+		for _, row := range rows {
+			lines = append(lines, fmt.Sprintf("- %s (%s, weakness=%.2f)", row.Label, row.Domain, row.Weakness))
+		}
+		summary = fmt.Sprintf("%d weak concept(s) found (showing %d):\n%s", total, len(rows), strings.Join(lines, "\n"))
+	}
+	return mcpToolSuccess(summary, map[string]any{
+		"total_weak": total,
+		"concepts":   rows,
+	})
+}
+
+func (s *Server) mcpGetLearningHistory(studentID string, limit int) map[string]any {
+	if limit <= 0 {
+		limit = 20
+	}
+	if limit > 50 {
+		limit = 50
+	}
+	events, total, err := s.learnerHistory(studentID, s.eng.GetDAG(), limit, 0)
+	if err != nil {
+		return mcpToolError("Could not read recent learning history.")
+	}
+	summary := "No recent learning events recorded yet."
+	if total > 0 {
+		lines := make([]string, 0, len(events))
+		for _, ev := range events {
+			lines = append(lines, fmt.Sprintf("- %s: %s (%s)", ev.At.Format("2006-01-02"), ev.Title, ev.Detail))
+		}
+		summary = fmt.Sprintf("%d recent learning event(s) (showing %d):\n%s", total, len(events), strings.Join(lines, "\n"))
+	}
+	return mcpToolSuccess(summary, map[string]any{
+		"total_events": total,
+		"events":       events,
+	})
 }
 
 func snapshotIsMastered(snap *scheduler.ConceptSnapshot) bool {

@@ -194,6 +194,7 @@ func (s *Server) handleBillingCancel(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "the provider did not confirm the cancellation", http.StatusBadGateway)
 		return
 	}
+	s.invalidateEntitlementCache(studentID)
 	writeJSON(w, map[string]any{
 		"ok":      true,
 		"message": "Cancellation scheduled. Access continues until the paid period ends.",
@@ -536,6 +537,7 @@ func (s *Server) applyVerifiedBillingEvent(w http.ResponseWriter, event billing.
 		return
 	}
 	if applied {
+		s.invalidateEntitlementCache(event.StudentID)
 		s.emitBillingProductEvent(event)
 	}
 	writeJSON(w, map[string]any{"ok": true, "outcome": outcome})

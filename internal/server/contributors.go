@@ -118,6 +118,7 @@ func (s *Server) handleAdminContributors(w http.ResponseWriter, r *http.Request)
 			writeError(w, "could not approve contributor", http.StatusInternalServerError)
 			return
 		}
+		s.invalidateEntitlementCache(record.StudentID)
 		writeJSON(w, map[string]any{"contributor": contributorJSON(record)})
 	default:
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -208,6 +209,7 @@ func (s *Server) handleAdminContributor(w http.ResponseWriter, r *http.Request) 
 			writeError(w, "could not update contributor", http.StatusInternalServerError)
 			return
 		}
+		s.invalidateEntitlementCache(updated.StudentID)
 		writeJSON(w, map[string]any{"contributor": contributorJSON(updated)})
 	default:
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)

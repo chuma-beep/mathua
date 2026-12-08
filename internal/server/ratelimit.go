@@ -1,27 +1,62 @@
 package server
 
 import (
+	"context"
+	"hash/fnv"
 	"net"
 	"net/http"
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
+
+	"github.com/chuma-beep/mathua/internal/cache"
 )
 
-type rateLimiter struct {
+// RateLimiter abstracts request rate limiting so local deployments use a
+// lock-striped, memory-bounded in-process token bucket while multi-node
+// deployments can plug in a distributed store (such as Redis).
+type RateLimiter interface {
+	Allow(key string) bool
+	Len() int
+	Rejected() uint64
+}
+
+const (
+	rateLimiterShards         = 64
+	rateLimiterDefaultMaxKeys = 262144 // 4,096 per shard
+)
+
+type rateShard struct {
 	mu       sync.Mutex
 	visitors map[string]*visitor
-	rate     int
-	burst    int
-	interval time.Duration
+}
+
+type rateLimiter struct {
+	shards      [rateLimiterShards]rateShard
+	maxPerShard int
+	rate        int
+	burst       int
+	interval    time.Duration
+	name        string
+	redis       *cache.RedisClient
 	// ipHeader is the header that carries the real client IP, or "" when no
 	// header is trusted and the socket address is used. See
 	// resolveTrustedIPHeader.
 	ipHeader string
 	// now is the clock, replaced in tests so refill can be measured instead of
 	// slept through.
-	now func() time.Time
+	now      func() time.Time
+	rejected atomic.Uint64
+}
+
+func (rl *rateLimiter) attachRedis(name string, client *cache.RedisClient) {
+	if rl == nil || client == nil {
+		return
+	}
+	rl.name = name
+	rl.redis = client
 }
 
 type visitor struct {
@@ -33,40 +68,117 @@ type visitor struct {
 
 func newRateLimiter(rate, burst int, interval time.Duration, ipHeader string) *rateLimiter {
 	rl := &rateLimiter{
-		visitors: make(map[string]*visitor),
-		rate:     rate,
-		burst:    burst,
-		interval: interval,
-		ipHeader: ipHeader,
-		now:      time.Now,
+		maxPerShard: rateLimiterDefaultMaxKeys / rateLimiterShards,
+		rate:        rate,
+		burst:       burst,
+		interval:    interval,
+		ipHeader:    ipHeader,
+		now:         time.Now,
+	}
+	for i := range rl.shards {
+		rl.shards[i].visitors = make(map[string]*visitor)
 	}
 	go rl.cleanup()
 	return rl
 }
 
+func (rl *rateLimiter) shardFor(key string) *rateShard {
+	h := fnv.New32a()
+	_, _ = h.Write([]byte(key))
+	return &rl.shards[h.Sum32()%rateLimiterShards]
+}
+
 func (rl *rateLimiter) cleanup() {
 	ticker := time.NewTicker(10 * time.Minute)
 	for range ticker.C {
-		rl.mu.Lock()
-		cutoff := time.Now().Add(-30 * time.Minute)
-		for ip, v := range rl.visitors {
-			if v.lastCheck.Before(cutoff) {
-				delete(rl.visitors, ip)
+		cutoff := rl.now().Add(-30 * time.Minute)
+		for i := range rl.shards {
+			sh := &rl.shards[i]
+			sh.mu.Lock()
+			for k, v := range sh.visitors {
+				if v.lastCheck.Before(cutoff) {
+					delete(sh.visitors, k)
+				}
 			}
+			sh.mu.Unlock()
 		}
-		rl.mu.Unlock()
 	}
 }
 
-func (rl *rateLimiter) allow(key string) bool {
-	rl.mu.Lock()
-	defer rl.mu.Unlock()
+func (rl *rateLimiter) Len() int {
+	total := 0
+	for i := range rl.shards {
+		sh := &rl.shards[i]
+		sh.mu.Lock()
+		total += len(sh.visitors)
+		sh.mu.Unlock()
+	}
+	return total
+}
 
-	v, ok := rl.visitors[key]
+func (rl *rateLimiter) Keys() []string {
+	var out []string
+	for i := range rl.shards {
+		sh := &rl.shards[i]
+		sh.mu.Lock()
+		for k := range sh.visitors {
+			out = append(out, k)
+		}
+		sh.mu.Unlock()
+	}
+	return out
+}
+
+func (rl *rateLimiter) Rejected() uint64 {
+	return rl.rejected.Load()
+}
+
+func (rl *rateLimiter) Allow(key string) bool {
+	return rl.allow(key)
+}
+
+func (rl *rateLimiter) allow(key string) bool {
+	if rl.redis != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), 250*time.Millisecond)
+		allowed, err := rl.redis.AllowTokenBucket(ctx, "mathua:rl:"+rl.name+":"+key, rl.rate, rl.burst, rl.interval, rl.now())
+		cancel()
+		if err == nil {
+			if !allowed {
+				rl.rejected.Add(1)
+			}
+			return allowed
+		}
+		// Fall through to local 64-shard bucket if Redis is temporarily unreachable.
+	}
+	sh := rl.shardFor(key)
+	sh.mu.Lock()
+	defer sh.mu.Unlock()
+
+	v, ok := sh.visitors[key]
 	now := rl.now()
 
 	if !ok {
-		rl.visitors[key] = &visitor{tokens: float64(rl.burst - 1), lastCheck: now}
+		if rl.maxPerShard > 0 && len(sh.visitors) >= rl.maxPerShard {
+			// Evict stale entries first; if still full, evict the oldest bucket
+			// in this shard so a sudden IP flood can never grow RAM unboundedly.
+			cutoff := now.Add(-30 * time.Minute)
+			var oldestKey string
+			var oldestTime time.Time
+			for k, cand := range sh.visitors {
+				if cand.lastCheck.Before(cutoff) {
+					delete(sh.visitors, k)
+					continue
+				}
+				if oldestKey == "" || cand.lastCheck.Before(oldestTime) {
+					oldestKey = k
+					oldestTime = cand.lastCheck
+				}
+			}
+			if len(sh.visitors) >= rl.maxPerShard && oldestKey != "" {
+				delete(sh.visitors, oldestKey)
+			}
+		}
+		sh.visitors[key] = &visitor{tokens: float64(rl.burst - 1), lastCheck: now}
 		return true
 	}
 
@@ -82,6 +194,7 @@ func (rl *rateLimiter) allow(key string) bool {
 	}
 	v.lastCheck = now
 	if v.tokens < 1 {
+		rl.rejected.Add(1)
 		return false
 	}
 	v.tokens--

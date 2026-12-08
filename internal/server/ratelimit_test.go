@@ -31,10 +31,11 @@ func TestRateLimiter_IgnoresSpoofableXForwardedFor(t *testing.T) {
 			t.Fatalf("expected pass-through, got %d", rec.Code)
 		}
 	}
-	if len(rl.visitors) != 1 {
-		t.Fatalf("forged X-Forwarded-For sharded the limiter: %d buckets, want 1", len(rl.visitors))
+	keys := rl.Keys()
+	if len(keys) != 1 {
+		t.Fatalf("forged X-Forwarded-For sharded the limiter: %d buckets, want 1", len(keys))
 	}
-	for ip := range rl.visitors {
+	for _, ip := range keys {
 		if ip != "ip:10.0.0.1" {
 			t.Errorf("bucket = %q, want the socket address 10.0.0.1", ip)
 		}
@@ -58,7 +59,7 @@ func TestRateLimiter_PrefersFlyClientIP(t *testing.T) {
 	if rec.Code != 200 {
 		t.Fatalf("expected pass-through, got %d", rec.Code)
 	}
-	for ip := range rl.visitors {
+	for _, ip := range rl.Keys() {
 		if ip != "ip:203.0.113.7" {
 			t.Errorf("bucket = %q, want Fly-Client-IP 203.0.113.7", ip)
 		}
@@ -84,10 +85,11 @@ func TestRateLimiter_UntrustedHeaderIsIgnored(t *testing.T) {
 			t.Fatalf("expected pass-through, got %d", rec.Code)
 		}
 	}
-	if len(rl.visitors) != 1 {
-		t.Fatalf("an untrusted header sharded the limiter: %d buckets, want 1", len(rl.visitors))
+	keys := rl.Keys()
+	if len(keys) != 1 {
+		t.Fatalf("an untrusted header sharded the limiter: %d buckets, want 1", len(keys))
 	}
-	for ip := range rl.visitors {
+	for _, ip := range keys {
 		if ip != "ip:10.0.0.1" {
 			t.Errorf("bucket = %q, want the socket address 10.0.0.1", ip)
 		}

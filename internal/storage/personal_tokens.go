@@ -34,6 +34,7 @@ type PersonalTokenStore interface {
 	LookupPersonalTokenByHash(tokenHash string, now time.Time) (*PersonalAccessToken, error)
 	TouchPersonalToken(id string, at time.Time) error
 	RevokePersonalToken(studentID, id string, at time.Time) (bool, error)
+	RevokePersonalTokenByHash(tokenHash string, at time.Time) (bool, error)
 }
 
 type personalTokenAccess struct {
@@ -152,6 +153,22 @@ func (a personalTokenAccess) RevokePersonalToken(studentID, id string, at time.T
 	`), at.UTC().UnixNano(), id, studentID)
 	if err != nil {
 		return false, fmt.Errorf("personal token: revoke: %w", err)
+	}
+	n, _ := res.RowsAffected()
+	return n > 0, nil
+}
+
+func (a personalTokenAccess) RevokePersonalTokenByHash(tokenHash string, at time.Time) (bool, error) {
+	if tokenHash == "" {
+		return false, nil
+	}
+	res, err := a.db.ExecContext(context.Background(), a.rebind(`
+		UPDATE personal_access_tokens
+		SET revoked_at = ?
+		WHERE token_hash = ? AND revoked_at = 0
+	`), at.UTC().UnixNano(), tokenHash)
+	if err != nil {
+		return false, fmt.Errorf("personal token: revoke by hash: %w", err)
 	}
 	n, _ := res.RowsAffected()
 	return n > 0, nil

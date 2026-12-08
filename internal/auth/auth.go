@@ -2,7 +2,9 @@ package auth
 
 import (
 	"context"
+	"crypto/hmac"
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -126,6 +128,16 @@ func getJWTSecret() []byte {
 		jwtSecret = loadSecret()
 	})
 	return jwtSecret
+}
+
+// DeriveSubkey returns a 32-byte domain-separated HMAC key derived from the
+// server's loaded JWT secret so secondary subsystems such as MCP OAuth DCR
+// client signing survive restarts without exposing the raw JWT signing key.
+func DeriveSubkey(purpose string) []byte {
+	mac := hmac.New(sha256.New, getJWTSecret())
+	mac.Write([]byte("mathua-subkey-v1:"))
+	mac.Write([]byte(purpose))
+	return mac.Sum(nil)
 }
 
 type Claims struct {

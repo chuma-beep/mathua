@@ -17,6 +17,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/chuma-beep/mathua/internal/auth"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
 
@@ -43,6 +44,7 @@ type mcpOAuthCodeRecord struct {
 	RedirectURI   string
 	CodeChallenge string
 	Scope         string
+	Resource      string
 	ExpiresAt     time.Time
 }
 
@@ -53,7 +55,7 @@ type mcpOAuthState struct {
 }
 
 func newMCPOAuthState() *mcpOAuthState {
-	secret := []byte(strings.TrimSpace(os.Getenv("JWT_SECRET")))
+	secret := auth.DeriveSubkey("mcp-oauth-dcr-v1")
 	if len(secret) < 16 {
 		buf := make([]byte, 32)
 		_, _ = rand.Read(buf)
@@ -209,6 +211,42 @@ func containsString(list []string, target string) bool {
 	return false
 }
 
+func validPKCEVerifier(raw string) bool {
+	if len(raw) < 43 || len(raw) > 128 {
+		return false
+	}
+	for i := 0; i < len(raw); i++ {
+		c := raw[i]
+		if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' || c == '~' {
+			continue
+		}
+		return false
+	}
+	return true
+}
+
+func normalizeMCPOAuthScope(raw string) (string, bool) {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return mcpOAuthScopeReadStudy, true
+	}
+	fields := strings.Fields(trimmed)
+	hasReadStudy := false
+	for _, f := range fields {
+		lower := strings.ToLower(f)
+		if strings.HasPrefix(lower, "write:") || strings.HasPrefix(lower, "admin:") || strings.HasPrefix(lower, "delete:") {
+			return "", false
+		}
+		if f == mcpOAuthScopeReadStudy {
+			hasReadStudy = true
+		}
+	}
+	if !hasReadStudy {
+		return "", false
+	}
+	return mcpOAuthScopeReadStudy, true
+}
+
 // handleMCPOAuthProtectedResource serves RFC 9728 OAuth 2.0 Protected Resource
 // Metadata so remote MCP clients (Claude web, ChatGPT) discover Mathua's auth
 // server automatically.
@@ -242,6 +280,7 @@ func (s *Server) handleMCPOAuthServerMetadata(w http.ResponseWriter, r *http.Req
 		"authorization_endpoint":                origin + "/settings/mcp-authorize",
 		"token_endpoint":                        origin + "/api/mcp/oauth/token",
 		"registration_endpoint":                 origin + "/api/mcp/oauth/register",
+		"revocation_endpoint":                   origin + "/api/mcp/oauth/revoke",
 		"response_types_supported":              []string{"code"},
 		"grant_types_supported":                 []string{"authorization_code"},
 		"token_endpoint_auth_methods_supported": []string{"none"},
@@ -250,7 +289,7 @@ func (s *Server) handleMCPOAuthServerMetadata(w http.ResponseWriter, r *http.Req
 	})
 }
 
-// handleMCPOAuthRoute dispatches /api/mcp/oauth/{register,client,authorize,token}.
+// handleMCPOAuthRoute dispatches /api/mcp/oauth/{register,client,authorize,token,revoke}.
 func (s *Server) handleMCPOAuthRoute(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "private, no-store")
 	w.Header().Set("Pragma", "no-cache")
@@ -264,9 +303,20 @@ func (s *Server) handleMCPOAuthRoute(w http.ResponseWriter, r *http.Request) {
 		s.handleMCPOAuthAuthorize(w, r)
 	case "token":
 		s.handleMCPOAuthToken(w, r)
+	case "revoke":
+		s.handleMCPOAuthRevoke(w, r)
 	default:
 		writeError(w, "not found", http.StatusNotFound)
 	}
+}
+
+func validMCPResourceIndicator(r *http.Request, raw string) bool {
+	res := strings.TrimRight(strings.TrimSpace(raw), "/")
+	if res == "" {
+		return true
+	}
+	expected := strings.TrimRight(mcpPublicOrigin(r), "/") + "/api/mcp"
+	return strings.EqualFold(res, expected)
 }
 
 func (s *Server) handleMCPOAuthRegister(w http.ResponseWriter, r *http.Request) {
@@ -343,6 +393,8 @@ func (s *Server) handleMCPOAuthClientInspect(w http.ResponseWriter, r *http.Requ
 }
 
 func (s *Server) handleMCPOAuthAuthorize(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	w.Header().Set("Pragma", "no-cache")
 	if r.Method != http.MethodPost {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
@@ -352,6 +404,10 @@ func (s *Server) handleMCPOAuthAuthorize(w http.ResponseWriter, r *http.Request)
 		writeError(w, "authentication required", http.StatusUnauthorized)
 		return
 	}
+	if strings.HasPrefix(studentID, "guest_") {
+		writeError(w, "sign in to a Mathua account to authorize external AI clients", http.StatusForbidden)
+		return
+	}
 	var req struct {
 		ClientID            string `json:"client_id"`
 		RedirectURI         string `json:"redirect_uri"`
@@ -359,12 +415,17 @@ func (s *Server) handleMCPOAuthAuthorize(w http.ResponseWriter, r *http.Request)
 		CodeChallenge       string `json:"code_challenge"`
 		CodeChallengeMethod string `json:"code_challenge_method"`
 		Scope               string `json:"scope"`
+		Resource            string `json:"resource"`
 		Approve             bool   `json:"approve"`
 	}
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, mcpOAuthMaxBodyBytes))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&req); err != nil {
 		writeError(w, "invalid authorization request", http.StatusBadRequest)
+		return
+	}
+	if !validMCPResourceIndicator(r, req.Resource) {
+		writeOAuthError(w, "invalid_target", "resource indicator does not match Mathua's MCP endpoint", http.StatusBadRequest)
 		return
 	}
 	client, err := s.mcpOAuthManager().verifyClient(strings.TrimSpace(req.ClientID))
@@ -391,12 +452,9 @@ func (s *Server) handleMCPOAuthAuthorize(w http.ResponseWriter, r *http.Request)
 		writeError(w, "PKCE S256 code_challenge is required", http.StatusBadRequest)
 		return
 	}
-	scope := strings.TrimSpace(req.Scope)
-	if scope == "" {
-		scope = mcpOAuthScopeReadStudy
-	}
-	if scope != mcpOAuthScopeReadStudy {
-		writeError(w, "only read:study scope is supported", http.StatusBadRequest)
+	scope, scopeOK := normalizeMCPOAuthScope(req.Scope)
+	if !scopeOK {
+		writeOAuthError(w, "invalid_scope", "only read:study scope is supported", http.StatusBadRequest)
 		return
 	}
 
@@ -407,6 +465,7 @@ func (s *Server) handleMCPOAuthAuthorize(w http.ResponseWriter, r *http.Request)
 		RedirectURI:   strings.TrimSpace(req.RedirectURI),
 		CodeChallenge: strings.TrimSpace(req.CodeChallenge),
 		Scope:         scope,
+		Resource:      strings.TrimRight(strings.TrimSpace(req.Resource), "/"),
 	}, time.Now().UTC())
 	if err != nil {
 		writeError(w, err.Error(), http.StatusServiceUnavailable)
@@ -428,7 +487,7 @@ func (s *Server) handleMCPOAuthToken(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var grantType, code, clientID, redirectURI, codeVerifier string
+	var grantType, code, clientID, redirectURI, codeVerifier, resource string
 	ct := strings.ToLower(strings.TrimSpace(r.Header.Get("Content-Type")))
 	if strings.HasPrefix(ct, "application/json") {
 		var body struct {
@@ -437,12 +496,13 @@ func (s *Server) handleMCPOAuthToken(w http.ResponseWriter, r *http.Request) {
 			ClientID     string `json:"client_id"`
 			RedirectURI  string `json:"redirect_uri"`
 			CodeVerifier string `json:"code_verifier"`
+			Resource     string `json:"resource"`
 		}
 		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, mcpOAuthMaxBodyBytes)).Decode(&body); err != nil {
 			writeOAuthError(w, "invalid_request", "invalid token payload", http.StatusBadRequest)
 			return
 		}
-		grantType, code, clientID, redirectURI, codeVerifier = body.GrantType, body.Code, body.ClientID, body.RedirectURI, body.CodeVerifier
+		grantType, code, clientID, redirectURI, codeVerifier, resource = body.GrantType, body.Code, body.ClientID, body.RedirectURI, body.CodeVerifier, body.Resource
 	} else {
 		r.Body = http.MaxBytesReader(w, r.Body, mcpOAuthMaxBodyBytes)
 		if err := r.ParseForm(); err != nil {
@@ -454,6 +514,12 @@ func (s *Server) handleMCPOAuthToken(w http.ResponseWriter, r *http.Request) {
 		clientID = r.FormValue("client_id")
 		redirectURI = r.FormValue("redirect_uri")
 		codeVerifier = r.FormValue("code_verifier")
+		resource = r.FormValue("resource")
+	}
+
+	if !validMCPResourceIndicator(r, resource) {
+		writeOAuthError(w, "invalid_target", "resource indicator does not match Mathua's MCP endpoint", http.StatusBadRequest)
+		return
 	}
 
 	if grantType != "authorization_code" {
@@ -470,7 +536,17 @@ func (s *Server) handleMCPOAuthToken(w http.ResponseWriter, r *http.Request) {
 		writeOAuthError(w, "invalid_grant", "client_id or redirect_uri mismatch", http.StatusBadRequest)
 		return
 	}
-	sum := sha256.Sum256([]byte(strings.TrimSpace(codeVerifier)))
+	cleanRes := strings.TrimRight(strings.TrimSpace(resource), "/")
+	if rec.Resource != "" && cleanRes != "" && !strings.EqualFold(rec.Resource, cleanRes) {
+		writeOAuthError(w, "invalid_target", "resource indicator does not match authorization request", http.StatusBadRequest)
+		return
+	}
+	cleanVerifier := strings.TrimSpace(codeVerifier)
+	if !validPKCEVerifier(cleanVerifier) {
+		writeOAuthError(w, "invalid_grant", "invalid PKCE code_verifier format", http.StatusBadRequest)
+		return
+	}
+	sum := sha256.Sum256([]byte(cleanVerifier))
 	computed := base64.RawURLEncoding.EncodeToString(sum[:])
 	if subtle.ConstantTimeCompare([]byte(computed), []byte(rec.CodeChallenge)) != 1 {
 		writeOAuthError(w, "invalid_grant", "PKCE verification failed", http.StatusBadRequest)
@@ -516,6 +592,46 @@ func (s *Server) handleMCPOAuthToken(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// handleMCPOAuthRevoke implements RFC 7009 OAuth 2.0 Token Revocation so
+// external MCP clients can revoke their own scoped Bearer token cleanly on
+// disconnect. Per RFC 7009 Section 2.2, unknown or already-revoked tokens
+// return 200 OK without leaking token existence.
+func (s *Server) handleMCPOAuthRevoke(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	store := s.personalTokenStore()
+	if store == nil {
+		writeError(w, "token storage is unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	var token string
+	ct := strings.ToLower(strings.TrimSpace(r.Header.Get("Content-Type")))
+	if strings.HasPrefix(ct, "application/json") {
+		var body struct {
+			Token string `json:"token"`
+		}
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, mcpOAuthMaxBodyBytes)).Decode(&body); err != nil {
+			writeOAuthError(w, "invalid_request", "invalid revocation payload", http.StatusBadRequest)
+			return
+		}
+		token = body.Token
+	} else {
+		r.Body = http.MaxBytesReader(w, r.Body, mcpOAuthMaxBodyBytes)
+		if err := r.ParseForm(); err != nil {
+			writeOAuthError(w, "invalid_request", "invalid form payload", http.StatusBadRequest)
+			return
+		}
+		token = r.FormValue("token")
+	}
+	token = strings.TrimSpace(token)
+	if strings.HasPrefix(token, personalTokenPrefix) {
+		_, _ = store.RevokePersonalTokenByHash(hashPersonalToken(token), time.Now().UTC())
+	}
+	writeJSON(w, map[string]any{"revoked": true})
+}
+
 func writeOAuthError(w http.ResponseWriter, code, description string, status int) {
 	writeJSONWithStatus(w, map[string]any{
 		"error":             code,
@@ -523,7 +639,11 @@ func writeOAuthError(w http.ResponseWriter, code, description string, status int
 	}, status)
 }
 
-func mcpWWWAuthenticateHeader(r *http.Request) string {
+func mcpWWWAuthenticateHeader(r *http.Request, errCode string) string {
 	origin := mcpPublicOrigin(r)
-	return fmt.Sprintf(`Bearer realm="mathua-mcp", resource_metadata="%s/.well-known/oauth-protected-resource"`, origin)
+	base := fmt.Sprintf(`Bearer realm="mathua-mcp", resource_metadata="%s/.well-known/oauth-protected-resource/api/mcp", scope="%s"`, origin, mcpOAuthScopeReadStudy)
+	if errCode != "" {
+		base += fmt.Sprintf(`, error="%s"`, errCode)
+	}
+	return base
 }

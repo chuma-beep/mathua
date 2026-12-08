@@ -28,6 +28,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/auth"
 	"github.com/chuma-beep/mathua/internal/billing"
 	"github.com/chuma-beep/mathua/internal/billing/paddle"
+	"github.com/chuma-beep/mathua/internal/cache"
 	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/coursemapper"
 	"github.com/chuma-beep/mathua/internal/credentials"
@@ -168,6 +169,25 @@ func cors(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// mcpPublicCORS opens browser CORS without credentials for bearer-authenticated
+// MCP endpoints and public OAuth 2.1 discovery/token/registration/revocation
+// routes. Never apply this to cookie/session-authenticated endpoints such as
+// /api/mcp/oauth/authorize, which must remain on strict cors().
+func mcpPublicCORS(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID")
+		w.Header().Set("Access-Control-Expose-Headers", "WWW-Authenticate, MCP-Protocol-Version, Mcp-Session-Id")
+		w.Header().Set("Access-Control-Max-Age", "86400")
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next(w, r)
+	}
+}
+
 type Server struct {
 	eng          *engine.Engine
 	repo         storage.Repository
@@ -192,8 +212,11 @@ type Server struct {
 	anonReportLimiter *rateLimiter
 	cspLimiter        *rateLimiter
 	aiLimiter         *rateLimiter
+	mcpLimiter        *rateLimiter
 	writeLimiter      *rateLimiter
 	shareLimiter      *rateLimiter
+	slowConcurrency   *userConcurrencyGuard
+	cache             cache.Store
 	// aiChain and aiQuota are optional. When aiChain is nil the AI endpoints
 	// answer "unavailable" and every deterministic path is unchanged: AI is an
 	// enhancement, never a dependency.
@@ -228,6 +251,12 @@ type Server struct {
 	countrySeen sync.Map
 	// stars holds the GitHub star count the header shows. It is cached here
 	// so browsers never call GitHub directly. See handleGitHubStars.
+	graphCacheOnce          sync.Once
+	graphCache              *preencodedJSON
+	reasoningIndexCacheOnce sync.Once
+	reasoningIndexCache     *preencodedJSON
+	anonDomainsCacheOnce    sync.Once
+	anonDomainsCache        *preencodedJSON
 	stars githubStarsCache
 	// turnstileSecret enables the Cloudflare Turnstile check on signup and
 	// password login. An empty value disables it, so a deployment without a
@@ -396,6 +425,28 @@ func WithFriends(enabled bool) Option {
 	}
 }
 
+// WithCache attaches a shared ephemeral cache (Redis in multi-replica mode or
+// bounded in-memory TTL store locally) and wires distributed Redis rate
+// limiting onto all server limiters when Redis is available.
+func WithCache(store cache.Store) Option {
+	return func(s *Server) {
+		if store == nil {
+			return
+		}
+		s.cache = store
+		if rc := store.Redis(); rc != nil {
+			s.authLimiter.attachRedis("auth", rc)
+			s.authEmailLimiter.attachRedis("auth_email", rc)
+			s.anonReportLimiter.attachRedis("anon_report", rc)
+			s.cspLimiter.attachRedis("csp", rc)
+			s.aiLimiter.attachRedis("ai", rc)
+			s.mcpLimiter.attachRedis("mcp", rc)
+			s.writeLimiter.attachRedis("write", rc)
+			s.shareLimiter.attachRedis("share", rc)
+		}
+	}
+}
+
 // WithBilling configures the provider-neutral webhook seam. It is used by tests
 // and by deployments that have an approved merchant account. An empty secret
 // leaves billing dark and is the default.
@@ -472,8 +523,10 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		anonReportLimiter:      newRateLimiter(10, 10, time.Hour, trustedHeader),
 		cspLimiter:             newRateLimiter(60, 120, time.Minute, trustedHeader),
 		aiLimiter:              newRateLimiter(20, 20, time.Minute, trustedHeader),
+		mcpLimiter:             newRateLimiter(120, 40, time.Minute, trustedHeader),
 		writeLimiter:           newRateLimiter(20, 20, 3*time.Second, trustedHeader),
 		shareLimiter:           newRateLimiter(10, 10, 6*time.Second, trustedHeader),
+		slowConcurrency:        newUserConcurrencyGuard(3),
 		aiAssistantMaxTokens:   ai.DefaultAssistantMaxTokens,
 		aiGoalMaxTokens:        ai.DefaultGoalMaxTokens,
 		ipHeader:               trustedHeader,
@@ -493,6 +546,7 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		s.anonReportLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.cspLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.aiLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
+		s.mcpLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.writeLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.shareLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 	}
@@ -622,6 +676,116 @@ func (s *Server) dropStudentLiveSessions(studentID string) {
 	// just forgot.
 	if err := s.repo.DeleteDiagnosticSessionsForStudent(studentID); err != nil {
 		log.Printf("warning: delete student diagnostic sessions: %v", err)
+	}
+	if activeID, _, found, err := s.repo.GetServerSession(quizActiveSessionKind, studentID); err == nil && found && activeID != "" {
+		_ = s.repo.DeleteServerSession(quizSessionKind, activeID)
+	}
+	_ = s.repo.DeleteServerSession(quizActiveSessionKind, studentID)
+}
+
+const (
+	quizSessionKind       = "quiz_session"
+	quizActiveSessionKind = "quiz_active"
+	quizSessionTTL        = 24 * time.Hour
+)
+
+func (s *Server) loadQuizSession(id string) *quiz.Session {
+	if id == "" {
+		return nil
+	}
+	s.mu.Lock()
+	sess := s.quizSessions[id]
+	s.mu.Unlock()
+	if sess != nil {
+		return sess
+	}
+	raw, expiresAt, found, err := s.repo.GetServerSession(quizSessionKind, id)
+	if err != nil || !found {
+		return nil
+	}
+	if expiresAt != "" {
+		if exp, perr := time.Parse(time.RFC3339, expiresAt); perr == nil && time.Now().UTC().After(exp) {
+			_ = s.repo.DeleteServerSession(quizSessionKind, id)
+			return nil
+		}
+	}
+	sess, err = quiz.DecodeSession([]byte(raw), s.eng.GetDAG())
+	if err != nil {
+		_ = s.repo.DeleteServerSession(quizSessionKind, id)
+		return nil
+	}
+	s.mu.Lock()
+	if existing := s.quizSessions[id]; existing != nil {
+		s.mu.Unlock()
+		return existing
+	}
+	s.quizSessions[id] = sess
+	s.quizCreated[id] = time.Now()
+	s.mu.Unlock()
+	return sess
+}
+
+func (s *Server) loadQuizSessionForStudent(studentID string) *quiz.Session {
+	if studentID == "" {
+		return nil
+	}
+	s.mu.Lock()
+	existing := s.liveQuizSessionLocked(studentID)
+	s.mu.Unlock()
+	if existing != nil {
+		return existing
+	}
+	activeID, expiresAt, found, err := s.repo.GetServerSession(quizActiveSessionKind, studentID)
+	if err != nil || !found || activeID == "" {
+		return nil
+	}
+	if expiresAt != "" {
+		if exp, perr := time.Parse(time.RFC3339, expiresAt); perr == nil && time.Now().UTC().After(exp) {
+			_ = s.repo.DeleteServerSession(quizActiveSessionKind, studentID)
+			return nil
+		}
+	}
+	sess := s.loadQuizSession(activeID)
+	if sess == nil || sess.StudentID != studentID {
+		_ = s.repo.DeleteServerSession(quizActiveSessionKind, studentID)
+		return nil
+	}
+	return sess
+}
+
+func (s *Server) persistQuizSession(sess *quiz.Session) {
+	if sess == nil || sess.ID == "" {
+		return
+	}
+	data, err := sess.Encode()
+	if err != nil {
+		log.Printf("warning: encode quiz session %s: %v", sess.ID, err)
+		return
+	}
+	exp := time.Now().UTC().Add(quizSessionTTL).Format(time.RFC3339)
+	if err := s.repo.UpsertServerSession(quizSessionKind, sess.ID, string(data), exp); err != nil {
+		log.Printf("warning: persist quiz session %s: %v", sess.ID, err)
+	}
+	if sess.StudentID != "" {
+		if err := s.repo.UpsertServerSession(quizActiveSessionKind, sess.StudentID, sess.ID, exp); err != nil {
+			log.Printf("warning: persist active quiz pointer %s: %v", sess.StudentID, err)
+		}
+	}
+}
+
+func (s *Server) endQuizSession(id, studentID string) {
+	s.mu.Lock()
+	if sess := s.quizSessions[id]; sess != nil && studentID == "" {
+		studentID = sess.StudentID
+	}
+	delete(s.quizSessions, id)
+	delete(s.quizCreated, id)
+	s.mu.Unlock()
+	if id != "" {
+		_ = s.repo.DeleteServerSession(quizSessionKind, id)
+	}
+	if studentID != "" {
+		_ = s.repo.DeleteServerSession(quizActiveSessionKind, studentID)
 	}
 }
 
@@ -789,12 +953,13 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/billing/cancel", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBillingCancel)))))
 	mux.HandleFunc("/api/billing/portal", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBillingPortal)))))
 	mux.HandleFunc("/api/billing/webhook", logRequest(cors(s.handleBillingWebhook)))
-	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
-	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport))))))
+	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
+	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport)))))))
 	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
-	mux.HandleFunc("/api/socratic/turn", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticTurn)))))
+	mux.HandleFunc("/api/socratic/turn", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleSocraticTurn))))))
 	mux.HandleFunc("/api/socratic/sessions", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessions)))))
 	mux.HandleFunc("/api/socratic/sessions/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessionItem)))))
+	mux.HandleFunc("/metrics", logRequest(s.handleMetrics))
 	mux.HandleFunc("/api/ai/providers", logRequest(cors(s.handleAIProviders)))
 	mux.HandleFunc("/api/ai/connections", logRequest(cors(s.authMiddleware(s.handleAIConnections))))
 	mux.HandleFunc("/api/ai/connections/", logRequest(cors(s.authMiddleware(s.handleAIConnectionItem))))
@@ -802,11 +967,12 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/ai/usage", logRequest(cors(s.authMiddleware(s.handleAIUsage))))
 	mux.HandleFunc("/api/tokens", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokens)))))
 	mux.HandleFunc("/api/tokens/", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokenByID)))))
-	mux.HandleFunc("/api/mcp", logRequest(cors(s.aiLimiter.middleware(s.handleMCP))))
-	mux.HandleFunc("/api/mcp/oauth/", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleMCPOAuthRoute)))))
-	mux.HandleFunc("/.well-known/oauth-protected-resource", logRequest(cors(s.handleMCPOAuthProtectedResource)))
-	mux.HandleFunc("/.well-known/oauth-protected-resource/api/mcp", logRequest(cors(s.handleMCPOAuthProtectedResource)))
-	mux.HandleFunc("/.well-known/oauth-authorization-server", logRequest(cors(s.handleMCPOAuthServerMetadata)))
+	mux.HandleFunc("/api/mcp", logRequest(mcpPublicCORS(s.handleMCP)))
+	mux.HandleFunc("/api/mcp/oauth/authorize", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleMCPOAuthAuthorize)))))
+	mux.HandleFunc("/api/mcp/oauth/", logRequest(mcpPublicCORS(s.writeLimiter.middleware(s.handleMCPOAuthRoute))))
+	mux.HandleFunc("/.well-known/oauth-protected-resource", logRequest(mcpPublicCORS(s.handleMCPOAuthProtectedResource)))
+	mux.HandleFunc("/.well-known/oauth-protected-resource/api/mcp", logRequest(mcpPublicCORS(s.handleMCPOAuthProtectedResource)))
+	mux.HandleFunc("/.well-known/oauth-authorization-server", logRequest(mcpPublicCORS(s.handleMCPOAuthServerMetadata)))
 	mux.HandleFunc("/api/goal", logRequest(cors(s.authMiddleware(s.handleGoal))))
 	mux.HandleFunc("/api/goal/diagnostic", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticStart)))))
 	mux.HandleFunc("/api/goal/diagnostic/answer", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleGoalDiagnosticAnswer))))))
@@ -1092,25 +1258,34 @@ func (s *Server) handleGraph(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, `{"error":"method not allowed"}`, 405)
 		return
 	}
-	dag := s.eng.GetDAG()
-	type node struct {
-		ID            string   `json:"id"`
-		Label         string   `json:"label"`
-		Domain        string   `json:"domain"`
-		Prerequisites []string `json:"prerequisites"`
-		GradingType   string   `json:"grading_type"`
+	s.graphCacheOnce.Do(func() {
+		dag := s.eng.GetDAG()
+		type node struct {
+			ID            string   `json:"id"`
+			Label         string   `json:"label"`
+			Domain        string   `json:"domain"`
+			Prerequisites []string `json:"prerequisites"`
+			GradingType   string   `json:"grading_type"`
+		}
+		nodes := make([]node, 0, dag.Count())
+		for _, c := range dag.Order() {
+			nodes = append(nodes, node{
+				ID:            c.ID,
+				Label:         c.Label,
+				Domain:        c.Domain,
+				Prerequisites: c.Prerequisites,
+				GradingType:   c.GradingType,
+			})
+		}
+		if built, err := buildPreencodedJSON(map[string]interface{}{"nodes": nodes, "count": len(nodes)}); err == nil {
+			s.graphCache = built
+		}
+	})
+	if s.graphCache != nil {
+		s.graphCache.serve(w, r, "public, max-age=3600, stale-while-revalidate=86400")
+		return
 	}
-	nodes := make([]node, 0, dag.Count())
-	for _, c := range dag.Order() {
-		nodes = append(nodes, node{
-			ID:            c.ID,
-			Label:         c.Label,
-			Domain:        c.Domain,
-			Prerequisites: c.Prerequisites,
-			GradingType:   c.GradingType,
-		})
-	}
-	writeJSON(w, map[string]interface{}{"nodes": nodes, "count": len(nodes)})
+	writeError(w, "graph unavailable", http.StatusInternalServerError)
 }
 
 // GET /api/curriculum/domains, read-only curriculum picker: each domain with
@@ -1120,7 +1295,21 @@ func (s *Server) handleCurriculumDomains(w http.ResponseWriter, r *http.Request)
 		http.Error(w, `{"error":"method not allowed"}`, 405)
 		return
 	}
-	domains, err := s.eng.CurriculumDomains(s.lessonStudentID(r))
+	sid := s.lessonStudentID(r)
+	if sid == "" {
+		s.anonDomainsCacheOnce.Do(func() {
+			if domains, err := s.eng.CurriculumDomains(""); err == nil {
+				if built, berr := buildPreencodedJSON(map[string]interface{}{"domains": domains}); berr == nil {
+					s.anonDomainsCache = built
+				}
+			}
+		})
+		if s.anonDomainsCache != nil {
+			s.anonDomainsCache.serve(w, r, "public, max-age=300, stale-while-revalidate=3600")
+			return
+		}
+	}
+	domains, err := s.eng.CurriculumDomains(sid)
 	if err != nil {
 		writeError(w, "failed to load curriculum", 500)
 		return
@@ -1189,6 +1378,19 @@ func (s *Server) handleLeaderboard(w http.ResponseWriter, r *http.Request) {
 		pageSize = n
 	}
 	studentID, _ := r.Context().Value(authStudentKey{}).(string)
+	if studentID == "" && s.cache != nil {
+		cacheKey := fmt.Sprintf("lb:%s:%s:%d:%d", view, anchor, page, pageSize)
+		ctx, cancel := context.WithTimeout(r.Context(), 200*time.Millisecond)
+		raw, hit := s.cache.Get(ctx, cacheKey)
+		cancel()
+		if hit {
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("Cache-Control", "public, max-age=15, stale-while-revalidate=30")
+			w.WriteHeader(http.StatusOK)
+			_, _ = w.Write(raw)
+			return
+		}
+	}
 	board, err := s.eng.GetLeaderboardPage(studentID, view, anchor, page, pageSize)
 	if errors.Is(err, leaderboard.ErrInvalidPeriod) {
 		writeError(w, err.Error(), 400)
@@ -1198,7 +1400,43 @@ func (s *Server) handleLeaderboard(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to get leaderboard", 500)
 		return
 	}
+	if studentID == "" && s.cache != nil {
+		if raw, merr := json.Marshal(board); merr == nil {
+			cacheKey := fmt.Sprintf("lb:%s:%s:%d:%d", view, anchor, page, pageSize)
+			ctx, cancel := context.WithTimeout(r.Context(), 200*time.Millisecond)
+			s.cache.Set(ctx, cacheKey, raw, 20*time.Second)
+			cancel()
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("Cache-Control", "public, max-age=15, stale-while-revalidate=30")
+			w.WriteHeader(http.StatusOK)
+			_, _ = w.Write(raw)
+			return
+		}
+	}
 	writeJSON(w, board)
+}
+
+// WarmLeaderboardCache pre-computes page 1 of weekly, monthly and all_time
+// leaderboards into the shared cache (Redis or local TTL store) so spikes on
+// /api/leaderboard serve from memory without hammering the database.
+func (s *Server) WarmLeaderboardCache(ctx context.Context) {
+	if s.cache == nil {
+		return
+	}
+	for _, view := range []string{leaderboard.ViewWeekly, leaderboard.ViewMonthly, leaderboard.ViewAllTime} {
+		board, err := s.eng.GetLeaderboardPage("", view, "", 1, leaderboard.DefaultPageSize)
+		if err != nil {
+			continue
+		}
+		raw, merr := json.Marshal(board)
+		if merr != nil {
+			continue
+		}
+		key := fmt.Sprintf("lb:%s::1:%d", view, leaderboard.DefaultPageSize)
+		wctx, cancel := context.WithTimeout(ctx, 500*time.Millisecond)
+		s.cache.Set(wctx, key, raw, 35*time.Second)
+		cancel()
+	}
 }
 
 // GET /api/leagues, weekly league standings with promotion/demotion.
@@ -4044,9 +4282,7 @@ func (s *Server) liveQuizSessionLocked(studentID string) *quiz.Session {
 // quizActive is the read-only counterpart of session creation: it reports
 // whether the learner already has a live run the next POST would reuse.
 func (s *Server) quizActive(studentID string) bool {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.liveQuizSessionLocked(studentID) != nil
+	return s.loadQuizSessionForStudent(studentID) != nil
 }
 
 // writeQuizSessionStart answers with the pending question of session.
@@ -4863,10 +5099,7 @@ func (s *Server) handleQuizSession(w http.ResponseWriter, r *http.Request) {
 		// An in-progress run is returned before the gate is consulted. It was
 		// admitted when it was due, and its answers must not be lost because XP
 		// moved underneath it.
-		s.mu.Lock()
-		existing := s.liveQuizSessionLocked(studentID)
-		s.mu.Unlock()
-		if existing != nil {
+		if existing := s.loadQuizSessionForStudent(studentID); existing != nil {
 			s.writeQuizSessionStart(w, existing, studentID)
 			return
 		}
@@ -4936,6 +5169,7 @@ func (s *Server) handleQuizSession(w http.ResponseWriter, r *http.Request) {
 	s.quizSessions[sess.ID] = sess
 	s.quizCreated[sess.ID] = time.Now()
 	s.mu.Unlock()
+	s.persistQuizSession(sess)
 	s.writeQuizSessionStart(w, sess, studentID)
 }
 
@@ -4988,9 +5222,7 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "answer too long", 400)
 		return
 	}
-	s.mu.Lock()
-	sess := s.quizSessions[req.SessionID]
-	s.mu.Unlock()
+	sess := s.loadQuizSession(req.SessionID)
 	if sess == nil {
 		writeError(w, "quiz session not found", 404)
 		return
@@ -5126,10 +5358,7 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 				log.Printf("handleQuizAnswer: RecordQuizCompletion failed for %s: %v", studentID, err)
 			}
 		}
-		s.mu.Lock()
-		delete(s.quizSessions, req.SessionID)
-		delete(s.quizCreated, req.SessionID)
-		s.mu.Unlock()
+		s.endQuizSession(req.SessionID, studentID)
 		// The snapshot has just moved, so an identified learner usually cannot
 		// retake until the gate is earned again. Ask the same gate session
 		// creation uses instead of advertising a retake the next request
@@ -5156,6 +5385,7 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to get next quiz question", 500)
 		return
 	}
+	s.persistQuizSession(sess)
 	c2 := s.eng.GetDAG().Concept(cid)
 	name2 := cid
 	if c2 != nil {
@@ -5220,9 +5450,7 @@ func (s *Server) handleQuizSkip(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "session_id required", 400)
 		return
 	}
-	s.mu.Lock()
-	sess := s.quizSessions[req.SessionID]
-	s.mu.Unlock()
+	sess := s.loadQuizSession(req.SessionID)
 	if sess == nil {
 		writeError(w, "quiz session not found", 404)
 		return
@@ -5259,10 +5487,7 @@ func (s *Server) handleQuizSkip(w http.ResponseWriter, r *http.Request) {
 				log.Printf("handleQuizSkip: RecordQuizCompletion failed for %s: %v", studentID, err)
 			}
 		}
-		s.mu.Lock()
-		delete(s.quizSessions, req.SessionID)
-		delete(s.quizCreated, req.SessionID)
-		s.mu.Unlock()
+		s.endQuizSession(req.SessionID, studentID)
 		// A fully skipped run leaves the snapshot alone, so the gate can still
 		// be due. A run with answers already moved it in the branch above.
 		writeJSON(w, map[string]interface{}{"done": true, "correct": false, "feedback": "Skipped, no XP awarded.", "xp": 0, "retake_available": s.quizRetakeAvailable(studentID)})
@@ -5273,6 +5498,7 @@ func (s *Server) handleQuizSkip(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to get next quiz question", 500)
 		return
 	}
+	s.persistQuizSession(sess)
 	c2 := s.eng.GetDAG().Concept(cid)
 	name2 := cid
 	if c2 != nil {
@@ -5597,8 +5823,10 @@ func logRequest(next http.HandlerFunc) http.HandlerFunc {
 		if status == 0 {
 			status = http.StatusOK
 		}
+		dur := time.Since(start)
+		recordHTTPMetric(r.Method, r.URL.Path, status, dur)
 		log.Printf("%s %s %d %s id=%s", r.Method, r.URL.Path, status,
-			time.Since(start).Round(time.Millisecond), id)
+			dur.Round(time.Millisecond), id)
 	}
 }
 

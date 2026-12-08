@@ -23,6 +23,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/audit"
 	"github.com/chuma-beep/mathua/internal/auth"
 	"github.com/chuma-beep/mathua/internal/blobs"
+	"github.com/chuma-beep/mathua/internal/cache"
 	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/credentials"
 	"github.com/chuma-beep/mathua/internal/documents"
@@ -515,10 +516,25 @@ func main() {
 	// as adding administration.
 	flag.Bool("serve", false, "run web server (accepted for compatibility; the server always starts)")
 	port := flag.Int("port", 8080, "web server port")
+	roleFlag := flag.String("role", "", "process role: all, web or worker (defaults to MATHUA_ROLE or all)")
 	noAuth := flag.Bool("no-auth", false, "disable authentication (dev mode)")
 	repairGrading := flag.Bool("repair-grading", false, "re-grade persisted attempts, repair grader false negatives, then exit")
 	repairDryRun := flag.Bool("repair-grading-dry-run", false, "report grading repairs without writing, then exit")
 	flag.Parse()
+
+	role := strings.ToLower(strings.TrimSpace(*roleFlag))
+	if role == "" {
+		role = strings.ToLower(strings.TrimSpace(os.Getenv("MATHUA_ROLE")))
+	}
+	if role == "" {
+		role = "all"
+	}
+	if role != "all" && role != "web" && role != "worker" {
+		fmt.Fprintf(os.Stderr, "error: invalid --role %q (expected all, web or worker)\n", role)
+		os.Exit(2)
+	}
+	runWeb := role == "all" || role == "web"
+	runWorker := role == "all" || role == "worker"
 
 	// Subcommands run before anything else is loaded. They are operator tools: someone with
 	// shell access to the box, not someone with a token. That distinction is the whole reason
@@ -668,9 +684,13 @@ func main() {
 	if ll != nil {
 		lessonCount = ll.Count()
 	}
-	fmt.Printf("mathua build %s, %d generators, %d lessons ingested\n", rev, reg.Count(), lessonCount)
+	fmt.Printf("mathua build %s, role=%s, %d generators, %d lessons ingested\n", rev, role, reg.Count(), lessonCount)
 
-	fmt.Printf("starting web server on :%d", *port)
+	if runWeb {
+		fmt.Printf("starting web server on :%d", *port)
+	} else {
+		fmt.Printf("starting background worker (no HTTP listener)")
+	}
 	var authSvc *auth.AuthService
 	if !*noAuth {
 		authSvc = auth.New(repo)
@@ -713,10 +733,31 @@ func main() {
 	if pushConfigured {
 		fmt.Println("browser push enabled: VAPID key pair loaded")
 	}
+	if tr, ok := http.DefaultTransport.(*http.Transport); ok {
+		tr.MaxIdleConns = 500
+		tr.MaxIdleConnsPerHost = 100
+		tr.IdleConnTimeout = 90 * time.Second
+	}
+
+	var cacheStore cache.Store
+	if redisURL := strings.TrimSpace(os.Getenv("REDIS_URL")); redisURL != "" {
+		rc, rerr := cache.NewRedisClient(redisURL)
+		if rerr != nil {
+			log.Printf("warning: REDIS_URL connect failed (%v); falling back to bounded in-memory cache", rerr)
+			cacheStore = cache.NewMemoryStore(8192)
+		} else {
+			cacheStore = cache.NewRedisStore(rc, "mathua:")
+			fmt.Println("cache enabled: Redis connected via REDIS_URL (shared cache and distributed rate limits)")
+		}
+	} else {
+		cacheStore = cache.NewMemoryStore(8192)
+	}
+	defer cacheStore.Close()
+
 	opts := []server.Option{server.WithAI(aiChain, aiQuota, server.AILimits{
 		AssistantMaxTokens: aiSettings.AssistantMaxTokens,
 		GoalMaxTokens:      aiSettings.GoalMaxTokens,
-	}), server.WithFriends(friendsEnabled), server.WithPushPublicKey(pushOpts.PublicKey)}
+	}), server.WithFriends(friendsEnabled), server.WithPushPublicKey(pushOpts.PublicKey), server.WithCache(cacheStore)}
 	integrationOpt, integrationsEnabled, err := integrationOption(repo)
 	if err != nil {
 		log.Fatalf("integrations configuration: %v", err)
@@ -767,7 +808,7 @@ func main() {
 	}
 	var jobWorkerCancel context.CancelFunc
 	var jobWorkerWG sync.WaitGroup
-	if jobQueue != nil {
+	if runWorker && jobQueue != nil {
 		if handlers := srv.JobHandlers(); len(handlers) > 0 {
 			hostname, _ := os.Hostname()
 			if hostname == "" {
@@ -794,53 +835,76 @@ func main() {
 			fmt.Printf("job worker started: %s\n", fmt.Sprintf("%s-%d", hostname, os.Getpid()))
 		}
 	}
-	httpSrv := &http.Server{
-		Addr:         fmt.Sprintf(":%d", *port),
-		Handler:      server.GzipMiddleware(securityHeaders(server.EdgeGuard(mux))),
-		ReadTimeout:  15 * time.Second,
-		WriteTimeout: 30 * time.Second,
-		IdleTimeout:  60 * time.Second,
+	var httpSrv *http.Server
+	if runWeb {
+		httpSrv = &http.Server{
+			Addr:              fmt.Sprintf(":%d", *port),
+			Handler:           server.LoadShedMiddleware(0, server.GzipMiddleware(securityHeaders(server.EdgeGuard(mux)))),
+			ReadHeaderTimeout: 5 * time.Second,
+			ReadTimeout:       15 * time.Second,
+			WriteTimeout:      60 * time.Second,
+			IdleTimeout:       60 * time.Second,
+		}
+		go func() {
+			if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+				log.Fatalf("server: %v", err)
+			}
+		}()
 	}
-	go func() {
-		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("server: %v", err)
-		}
-	}()
 
-	go func() {
-		if err := eng.ProcessStudyEffects("", 50); err != nil {
-			log.Printf("outbox: initial drain: %v", err)
-		}
-		ticker := time.NewTicker(5 * time.Second)
-		defer ticker.Stop()
-		for range ticker.C {
+	var workerLoopCancel context.CancelFunc
+	if runWorker {
+		var workerLoopCtx context.Context
+		workerLoopCtx, workerLoopCancel = context.WithCancel(context.Background())
+		go func() {
+			srv.WarmLeaderboardCache(workerLoopCtx)
+			ticker := time.NewTicker(25 * time.Second)
+			defer ticker.Stop()
+			for {
+				select {
+				case <-workerLoopCtx.Done():
+					return
+				case <-ticker.C:
+					srv.WarmLeaderboardCache(workerLoopCtx)
+				}
+			}
+		}()
+		go func() {
 			if err := eng.ProcessStudyEffects("", 50); err != nil {
-				log.Printf("outbox: drain: %v", err)
+				log.Printf("outbox: initial drain: %v", err)
 			}
-		}
-	}()
-	go func() {
-		prune := func() {
-			n, err := eng.PruneStudyEffects(time.Now().Add(-7*24*time.Hour), 1000)
-			if err != nil {
-				log.Printf("outbox: prune: %v", err)
-			} else if n > 0 {
-				log.Printf("outbox: pruned %d completed effects", n)
+			ticker := time.NewTicker(5 * time.Second)
+			defer ticker.Stop()
+			for range ticker.C {
+				if err := eng.ProcessStudyEffects("", 50); err != nil {
+					log.Printf("outbox: drain: %v", err)
+				}
 			}
-		}
-		prune()
-		ticker := time.NewTicker(time.Hour)
-		defer ticker.Stop()
-		for range ticker.C {
+		}()
+		go func() {
+			prune := func() {
+				n, err := eng.PruneStudyEffects(time.Now().Add(-7*24*time.Hour), 1000)
+				if err != nil {
+					log.Printf("outbox: prune: %v", err)
+				} else if n > 0 {
+					log.Printf("outbox: pruned %d completed effects", n)
+				}
+			}
 			prune()
-		}
-	}()
+			ticker := time.NewTicker(time.Hour)
+			defer ticker.Stop()
+			for range ticker.C {
+				prune()
+			}
+		}()
+	}
 	// Notification generation and email delivery. Generation only calls the
 	// read-only review counter; delivery is a separate loop so a slow mail
 	// provider cannot delay the in-app feed.
 	var notifyCancel context.CancelFunc
 	var notifyWG sync.WaitGroup
-	if notifyStore, ok := repo.(storage.NotificationStore); ok {
+	if runWorker {
+		if notifyStore, ok := repo.(storage.NotificationStore); ok {
 		notifyCtx, cancel := context.WithCancel(context.Background())
 		notifyCancel = cancel
 		mail := mailer.New()
@@ -944,8 +1008,9 @@ func main() {
 				case <-ticker.C:
 					run()
 				}
-			}
-		}()
+				}
+			}()
+		}
 	}
 
 	quit := make(chan os.Signal, 1)
@@ -954,8 +1019,13 @@ func main() {
 	fmt.Println("\nshutting down gracefully...")
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	if err := httpSrv.Shutdown(ctx); err != nil {
-		log.Fatalf("forced shutdown: %v", err)
+	if httpSrv != nil {
+		if err := httpSrv.Shutdown(ctx); err != nil {
+			log.Fatalf("forced shutdown: %v", err)
+		}
+	}
+	if workerLoopCancel != nil {
+		workerLoopCancel()
 	}
 	if notifyCancel != nil {
 		notifyCancel()
@@ -1013,6 +1083,9 @@ func nextStaticFS(root string) http.Handler {
 		// administration page. The page exists at `out/admin.html`; only the `.html` fallback
 		// below finds it, and this branch was shadowing it.
 		if st, err := os.Stat(localPath); err == nil && !st.IsDir() {
+			if strings.HasPrefix(cleaned, "/_next/static/") {
+				w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+			}
 			fs.ServeHTTP(w, r)
 			return
 		}

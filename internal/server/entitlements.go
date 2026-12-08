@@ -1,6 +1,8 @@
 package server
 
 import (
+	"context"
+	"encoding/json"
 	"log"
 	"net/http"
 	"strings"
@@ -9,6 +11,17 @@ import (
 	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
+
+const entitlementCacheTTL = 30 * time.Second
+
+func (s *Server) invalidateEntitlementCache(studentID string) {
+	if s.cache == nil || studentID == "" {
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 250*time.Millisecond)
+	defer cancel()
+	s.cache.Delete(ctx, "entitlement:"+studentID)
+}
 
 // entitlementForStudent resolves one learner's plan from Mathua's own storage.
 //
@@ -24,6 +37,29 @@ func (s *Server) entitlementForStudent(studentID string) entitlements.Entitlemen
 	if studentID == "" {
 		return resolver.Resolve(nil)
 	}
+	if s.cache != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
+		raw, hit := s.cache.Get(ctx, "entitlement:"+studentID)
+		cancel()
+		if hit {
+			var cached entitlements.Entitlement
+			if err := json.Unmarshal(raw, &cached); err == nil && cached.Plan != "" {
+				return cached
+			}
+		}
+	}
+	resolved := s.resolveEntitlementUncached(resolver, studentID)
+	if s.cache != nil {
+		if raw, err := json.Marshal(resolved); err == nil {
+			ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
+			s.cache.Set(ctx, "entitlement:"+studentID, raw, entitlementCacheTTL)
+			cancel()
+		}
+	}
+	return resolved
+}
+
+func (s *Server) resolveEntitlementUncached(resolver *entitlements.Resolver, studentID string) entitlements.Entitlement {
 	// A contributor grant is computed from the registry, never stored in the
 	// subscription row. A billing webhook therefore cannot cancel it, and a
 	// revoked contributor falls back to whatever paid state remains.

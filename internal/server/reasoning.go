@@ -121,20 +121,28 @@ func (s *Server) handleReasoningIndex(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	all, err := reasoning.Catalogue()
-	if err != nil {
-		writeError(w, "reasoning catalogue is unavailable", http.StatusServiceUnavailable)
+	s.reasoningIndexCacheOnce.Do(func() {
+		all, err := reasoning.Catalogue()
+		if err != nil {
+			return
+		}
+		byConcept := map[string]int{}
+		for i := range all {
+			byConcept[all[i].ConceptID]++
+		}
+		if built, berr := buildPreencodedJSON(map[string]any{
+			"total":      len(all),
+			"by_domain":  reasoning.DomainCounts(all),
+			"by_concept": byConcept,
+		}); berr == nil {
+			s.reasoningIndexCache = built
+		}
+	})
+	if s.reasoningIndexCache != nil {
+		s.reasoningIndexCache.serve(w, r, "public, max-age=3600, stale-while-revalidate=86400")
 		return
 	}
-	byConcept := map[string]int{}
-	for i := range all {
-		byConcept[all[i].ConceptID]++
-	}
-	writeJSON(w, map[string]any{
-		"total":      len(all),
-		"by_domain":  reasoning.DomainCounts(all),
-		"by_concept": byConcept,
-	})
+	writeError(w, "reasoning catalogue is unavailable", http.StatusServiceUnavailable)
 }
 
 // POST /api/reasoning/attempts
