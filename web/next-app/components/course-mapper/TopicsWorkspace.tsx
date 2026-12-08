@@ -558,7 +558,7 @@ export default function TopicsWorkspace({
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search topics, concepts or units..."
                 aria-label="Search topics"
-                className="min-h-[36px] w-full min-w-[190px] border border-mathua-border bg-mathua-bg px-3 text-xs text-mathua-primary focus:border-mathua-blue sm:w-64"
+                className="min-h-[44px] sm:min-h-[36px] w-full min-w-[190px] border border-mathua-border bg-mathua-bg px-3 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue sm:w-64"
               />
             </label>
             {unitNames.length >= 2 ? (

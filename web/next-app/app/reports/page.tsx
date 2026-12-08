@@ -194,7 +194,7 @@ export default function ReportsPage() {
                 id="report-domain"
                 value={domain}
                 onChange={(event) => setDomain(event.target.value)}
-                className="h-8 px-2 border border-[var(--border)] rounded-none bg-[var(--bg)] font-mono text-[11px] uppercase tracking-wider"
+                className="min-h-[44px] sm:min-h-0 sm:h-8 px-2 border border-[var(--border)] rounded-none bg-[var(--bg)] font-mono text-xs sm:text-[11px] uppercase tracking-wider"
               >
                 <option value="">All domains</option>
                 {domainOptions.map((d) => (

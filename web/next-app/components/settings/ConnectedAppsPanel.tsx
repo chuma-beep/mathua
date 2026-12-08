@@ -430,7 +430,7 @@ export default function ConnectedAppsPanel({
                               value={browseName}
                               onChange={(event) => setBrowseName(event.target.value)}
                               placeholder="Search file names"
-                              className="min-w-0 flex-1 min-h-[40px] bg-mathua-bg border border-mathua-border px-3 font-mono text-xs text-mathua-primary"
+                              className="min-w-0 w-full sm:flex-1 min-h-[44px] sm:min-h-[40px] bg-mathua-bg border border-mathua-border px-3 font-mono text-sm sm:text-xs text-mathua-primary"
                             />
                             <button
                               type="submit"
@@ -758,7 +758,7 @@ function CoursesPanel({
               setCourseID('')
               setCoursework([])
             }}
-            className="mt-1 block w-full min-h-[40px] bg-mathua-bg border border-mathua-border px-3 font-mono text-xs text-mathua-primary"
+            className="mt-1 block w-full min-h-[44px] sm:min-h-[40px] bg-mathua-bg border border-mathua-border px-3 font-mono text-sm sm:text-xs text-mathua-primary"
           >
             {accounts.map((row) => (
               <option key={row.external_account_id} value={row.external_account_id}>

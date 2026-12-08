@@ -144,13 +144,13 @@ export default function McpTokensSection({ standalone = false }: { standalone?: 
           placeholder="Token label (e.g. Gemini CLI, VS Code or Cursor)"
           aria-label="MCP token label"
           maxLength={80}
-          className="min-h-[40px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 font-mono text-xs text-mathua-primary focus:border-mathua-blue"
+          className="min-h-[44px] sm:min-h-[40px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 font-mono text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue"
         />
         <select
           value={expiresDays}
           onChange={(event) => setExpiresDays(event.target.value)}
           aria-label="MCP token expiry"
-          className="min-h-[40px] border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary"
+          className="min-h-[44px] sm:min-h-[40px] border border-mathua-border bg-mathua-bg px-2.5 font-mono text-sm sm:text-xs text-mathua-primary"
         >
           <option value="30">30 days</option>
           <option value="90">90 days</option>
@@ -183,7 +183,7 @@ export default function McpTokensSection({ standalone = false }: { standalone?: 
               value={newToken}
               aria-label="Created MCP token"
               onFocus={(event) => event.currentTarget.select()}
-              className="min-h-[38px] min-w-0 flex-1 border border-mathua-border bg-mathua-surface px-2.5 font-mono text-xs text-mathua-primary"
+              className="min-h-[44px] sm:min-h-[38px] min-w-0 w-full sm:flex-1 border border-mathua-border bg-mathua-surface px-2.5 font-mono text-sm sm:text-xs text-mathua-primary"
             />
             <button
               type="button"

@@ -228,7 +228,7 @@ export default function NotificationsSettings({
                 value={minuteToClock(notificationPrefs.quiet_start_min)}
                 disabled={busy}
                 onChange={(e) => patchPrefs({ quiet_start_min: clockToMinute(e.target.value) })}
-                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                className="bg-mathua-code border border-mathua-border min-h-[44px] sm:min-h-0 sm:h-9 px-2 font-mono text-sm sm:text-xs text-mathua-primary disabled:opacity-50"
               />
               <span className="font-mono text-[11px] text-mathua-muted">to</span>
               <input
@@ -237,7 +237,7 @@ export default function NotificationsSettings({
                 value={minuteToClock(notificationPrefs.quiet_end_min)}
                 disabled={busy}
                 onChange={(e) => patchPrefs({ quiet_end_min: clockToMinute(e.target.value) })}
-                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                className="bg-mathua-code border border-mathua-border min-h-[44px] sm:min-h-0 sm:h-9 px-2 font-mono text-sm sm:text-xs text-mathua-primary disabled:opacity-50"
               />
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function NotificationsSettings({
                   paused_until: e.target.value ? `${e.target.value}T23:59:00Z` : null,
                 })
               }
-              className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+              className="bg-mathua-code border border-mathua-border min-h-[44px] sm:min-h-0 sm:h-9 px-2 font-mono text-sm sm:text-xs text-mathua-primary disabled:opacity-50"
             />
           </label>
 
@@ -421,7 +421,7 @@ export default function NotificationsSettings({
                     value={minuteToClock(notificationPrefs.study_time_min)}
                     disabled={busy}
                     onChange={(e) => patchPrefs({ study_time_min: clockToMinute(e.target.value) })}
-                    className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                    className="bg-mathua-code border border-mathua-border min-h-[44px] sm:min-h-0 sm:h-9 px-2 font-mono text-sm sm:text-xs text-mathua-primary disabled:opacity-50"
                   />
                 </label>
               </div>
@@ -436,7 +436,7 @@ export default function NotificationsSettings({
                 value={minuteToClock(notificationPrefs.preferred_time_min)}
                 disabled={busy}
                 onChange={(e) => patchPrefs({ preferred_time_min: clockToMinute(e.target.value) })}
-                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                className="bg-mathua-code border border-mathua-border min-h-[44px] sm:min-h-0 sm:h-9 px-2 font-mono text-sm sm:text-xs text-mathua-primary disabled:opacity-50"
               />
             </label>
 
@@ -446,7 +446,7 @@ export default function NotificationsSettings({
                 value={notificationPrefs.digest || 'immediate'}
                 disabled={busy}
                 onChange={(e) => patchPrefs({ digest: e.target.value })}
-                className="bg-mathua-code border border-mathua-border h-9 px-2 font-mono text-xs text-mathua-primary disabled:opacity-50"
+                className="bg-mathua-code border border-mathua-border min-h-[44px] sm:min-h-0 sm:h-9 px-2 font-mono text-sm sm:text-xs text-mathua-primary disabled:opacity-50"
               >
                 <option value="immediate">Send each one</option>
                 <option value="daily">One daily digest</option>
@@ -467,7 +467,7 @@ export default function NotificationsSettings({
                   }
                 }}
                 placeholder="America/New_York"
-                className="mt-1 w-full bg-mathua-code border border-mathua-border h-10 px-3 font-mono text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue disabled:opacity-50"
+                className="mt-1 w-full bg-mathua-code border border-mathua-border min-h-[44px] sm:min-h-0 sm:h-10 px-3 font-mono text-sm sm:text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue disabled:opacity-50"
               />
             </label>
           </div>

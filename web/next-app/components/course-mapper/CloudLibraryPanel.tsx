@@ -533,7 +533,7 @@ export default function CloudLibraryPanel({
                                 setCoursesLoadedFor('')
                                 void loadProviderCourses(provider.name, nextAccount, '', false)
                               }}
-                              className="mt-1 min-h-[36px] w-full border border-mathua-border bg-mathua-bg px-2 font-mono text-xs text-mathua-primary"
+                              className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-mathua-border bg-mathua-bg px-2 font-mono text-sm sm:text-xs text-mathua-primary"
                             >
                               {providerConns.map((conn) => (
                                 <option key={conn.external_account_id} value={conn.external_account_id}>
@@ -603,7 +603,7 @@ export default function CloudLibraryPanel({
                                 setBrowseLoadedFor('')
                                 void loadProviderFiles(provider.name, nextAccount, browseQuery, '', false)
                               }}
-                              className="mt-1 min-h-[36px] w-full border border-mathua-border bg-mathua-bg px-2 font-mono text-xs text-mathua-primary"
+                              className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-mathua-border bg-mathua-bg px-2 font-mono text-sm sm:text-xs text-mathua-primary"
                             >
                               {providerConns.map((conn) => (
                                 <option key={conn.external_account_id} value={conn.external_account_id}>
@@ -627,7 +627,7 @@ export default function CloudLibraryPanel({
                             }}
                             placeholder={`Search ${provider.label} files...`}
                             aria-label={`Search ${provider.label} files`}
-                            className="min-h-[36px] min-w-0 flex-1 border border-mathua-border bg-mathua-bg px-2.5 text-xs text-mathua-primary focus:border-mathua-blue"
+                            className="min-h-[44px] sm:min-h-[36px] min-w-0 flex-1 border border-mathua-border bg-mathua-bg px-2.5 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue"
                           />
                           <button
                             type="button"
@@ -723,7 +723,7 @@ export default function CloudLibraryPanel({
               onChange={(event) => setLibraryQuery(event.target.value)}
               placeholder="Filter library documents..."
               aria-label="Filter library documents"
-              className="min-h-[36px] w-full border border-mathua-border bg-mathua-surface px-2.5 text-xs text-mathua-primary focus:border-mathua-blue"
+              className="min-h-[44px] sm:min-h-[36px] w-full border border-mathua-border bg-mathua-surface px-2.5 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue"
             />
 
             {pageLibraryDocs.length === 0 ? (

@@ -183,7 +183,7 @@ export default function ByokKeysSection() {
                         onChange={(event) => setApiKeyInput(event.target.value)}
                         placeholder={spec.placeholder}
                         aria-label={`${spec.label} API key`}
-                        className="mt-1 min-h-[40px] w-full bg-mathua-bg border border-mathua-border px-3 font-mono text-xs text-mathua-primary"
+                        className="mt-1 min-h-[44px] sm:min-h-[40px] w-full bg-mathua-bg border border-mathua-border px-3 font-mono text-sm sm:text-xs text-mathua-primary"
                       />
                     </label>
                     <label className="block">
@@ -196,7 +196,7 @@ export default function ByokKeysSection() {
                         onChange={(event) => setModelInput(event.target.value)}
                         placeholder={spec.default_model}
                         aria-label={`${spec.label} model`}
-                        className="mt-1 min-h-[40px] w-full bg-mathua-bg border border-mathua-border px-3 font-mono text-xs text-mathua-primary"
+                        className="mt-1 min-h-[44px] sm:min-h-[40px] w-full bg-mathua-bg border border-mathua-border px-3 font-mono text-sm sm:text-xs text-mathua-primary"
                       />
                     </label>
                     <button

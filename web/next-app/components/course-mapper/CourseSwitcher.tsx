@@ -144,7 +144,7 @@ export default function CourseSwitcher({
                         onChange={(event) => setQuery(event.target.value)}
                         placeholder="Filter courses..."
                         aria-label="Filter courses in switcher"
-                        className="h-9 w-full border border-mathua-border bg-mathua-surface px-2.5 text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                        className="min-h-[44px] sm:min-h-0 sm:h-9 w-full border border-mathua-border bg-mathua-surface px-2.5 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
                       />
                     </div>
                   ) : null}

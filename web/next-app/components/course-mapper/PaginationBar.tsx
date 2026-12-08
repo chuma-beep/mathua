@@ -53,7 +53,7 @@ export default function PaginationBar({
             <select
               value={pageSize}
               onChange={(event) => onPageSizeChange(Number(event.target.value))}
-              className="min-h-[30px] border border-mathua-border bg-mathua-bg px-2 font-mono text-[10px] text-mathua-primary"
+              className="min-h-[44px] sm:min-h-[30px] border border-mathua-border bg-mathua-bg px-2 font-mono text-xs sm:text-[10px] text-mathua-primary"
             >
               {pageSizes.map((size) => (
                 <option key={size} value={size}>

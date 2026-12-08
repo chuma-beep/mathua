@@ -230,12 +230,12 @@ export default function SocraticCoach({
             maxLength={1000}
             placeholder="Share your reasoning or guess..."
             aria-label="Reply to Socratic reasoning"
-            className="min-w-0 flex-1 h-10 border border-mathua-border bg-mathua-bg px-3 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none disabled:opacity-50"
+            className="min-h-[44px] w-full sm:flex-1 sm:min-h-[40px] min-w-0 border border-mathua-border bg-mathua-bg px-3 font-mono text-sm sm:text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={busy || !input.trim()}
-            className="h-10 shrink-0 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint disabled:opacity-40"
+            className="min-h-[44px] sm:min-h-[40px] shrink-0 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint disabled:opacity-40"
           >
             Send
           </button>

@@ -140,7 +140,7 @@ export default function PlanEditor({ compact = false, initialDestination, onSave
             {GOAL_PRESETS.map(p => (
               <button key={p} type="button" onClick={() => setDailyGoal(p)} aria-pressed={dailyGoal === p} className={`flex-1 border px-2 py-2 font-mono text-xs min-h-[40px] ${dailyGoal === p ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-secondary'}`}>{p}</button>
             ))}
-            <input id="plan-goal" value={dailyGoal} onChange={ev => setDailyGoal(clampGoal(Number(ev.target.value) || 0))} inputMode="numeric" className="w-20 bg-mathua-surface border border-mathua-border px-2 py-2 font-mono text-xs text-mathua-primary text-center" aria-label="Custom daily XP target" />
+            <input id="plan-goal" value={dailyGoal} onChange={ev => setDailyGoal(clampGoal(Number(ev.target.value) || 0))} inputMode="numeric" className="min-h-[44px] sm:min-h-[36px] w-20 bg-mathua-surface border border-mathua-border px-2 py-2 font-mono text-sm sm:text-xs text-mathua-primary text-center" aria-label="Custom daily XP target" />
           </div>
         </div>
       ) : (
@@ -150,7 +150,7 @@ export default function PlanEditor({ compact = false, initialDestination, onSave
             {[30, 90, 180, 365].map(p => (
               <button key={p} type="button" onClick={() => setDeadlineDays(p)} aria-pressed={deadlineDays === p} className={`flex-1 border px-2 py-2 font-mono text-xs min-h-[40px] ${deadlineDays === p ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-secondary'}`}>{p >= 365 ? '1 year' : p >= 30 ? `${Math.round(p / 30)} mo` : `${p}d`}</button>
             ))}
-            <input id="plan-deadline" value={deadlineDays} onChange={ev => setDeadlineDays(Math.max(1, Number(ev.target.value) || 1))} inputMode="numeric" className="w-20 bg-mathua-surface border border-mathua-border px-2 py-2 font-mono text-xs text-mathua-primary text-center" aria-label="Custom deadline in days" />
+            <input id="plan-deadline" value={deadlineDays} onChange={ev => setDeadlineDays(Math.max(1, Number(ev.target.value) || 1))} inputMode="numeric" className="min-h-[44px] sm:min-h-[36px] w-20 bg-mathua-surface border border-mathua-border px-2 py-2 font-mono text-sm sm:text-xs text-mathua-primary text-center" aria-label="Custom deadline in days" />
           </div>
         </div>
       )}

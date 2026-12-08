@@ -96,7 +96,7 @@ export default function DocsSearchModal({ open, onClose }: DocsSearchModalProps)
             onKeyDown={handleInputKeyDown}
             placeholder="Search docs, headings and topics (FSRS, MCP, Drive, keypad)..."
             aria-label="Search docs query"
-            className="min-h-[36px] min-w-0 flex-1 bg-transparent font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:outline-none"
+            className="min-h-[44px] sm:min-h-[36px] min-w-0 flex-1 bg-transparent font-mono text-sm sm:text-xs text-mathua-primary placeholder:text-mathua-muted focus:outline-none"
           />
           <button
             type="button"

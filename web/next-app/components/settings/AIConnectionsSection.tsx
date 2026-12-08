@@ -534,7 +534,7 @@ export default function AIConnectionsSection() {
                       disabled={savingRouting}
                       aria-label={`Provider for ${task.label}`}
                       onChange={(e) => void handleTaskRouteChange(task.key, e.target.value)}
-                      className="w-full shrink-0 border border-mathua-border bg-mathua-bg px-2.5 py-1.5 font-mono text-xs text-mathua-primary sm:w-48 focus:border-mathua-blue focus:outline-none"
+                      className="min-h-[44px] sm:min-h-[36px] w-full shrink-0 border border-mathua-border bg-mathua-bg px-2.5 py-2 sm:py-1.5 font-mono text-sm sm:text-xs text-mathua-primary sm:w-48 focus:border-mathua-blue focus:outline-none"
                     >
                       <option value="">Use default</option>
                       {connections.map((c) => (

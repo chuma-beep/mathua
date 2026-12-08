@@ -75,7 +75,7 @@ export default function DailyGoalControl({ current, onSaved, bare }: { current: 
           onChange={e => setCustom(e.target.value)}
           placeholder="Custom (1–10000)…"
           inputMode="numeric"
-          className="flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2 font-mono text-xs text-mathua-primary"
+          className="min-h-[44px] flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2.5 font-mono text-sm sm:text-xs text-mathua-primary"
         />
         <button type="submit" disabled={busy || !custom.trim()} className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint px-5 font-mono text-xs min-h-[40px] disabled:opacity-50">
           Set

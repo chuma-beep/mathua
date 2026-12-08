@@ -199,7 +199,7 @@ export default function CourseSourceRail({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Filter topics or units..."
             aria-label="Filter topics or units"
-            className="min-h-[36px] w-full border border-mathua-border bg-mathua-bg px-2.5 text-xs text-mathua-primary focus:border-mathua-blue"
+            className="min-h-[44px] sm:min-h-[36px] w-full border border-mathua-border bg-mathua-bg px-2.5 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue"
           />
         </label>
       </div>

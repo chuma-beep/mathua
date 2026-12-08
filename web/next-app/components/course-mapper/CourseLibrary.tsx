@@ -277,7 +277,7 @@ export default function CourseLibrary({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search courses..."
               aria-label="Search courses"
-              className="min-h-[36px] w-full min-w-[170px] border border-mathua-border bg-mathua-bg px-3 text-xs text-mathua-primary focus:border-mathua-blue sm:w-52"
+              className="min-h-[44px] sm:min-h-[36px] w-full min-w-[170px] border border-mathua-border bg-mathua-bg px-3 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue sm:w-52"
             />
           </label>
           <label className="inline-flex items-center gap-1.5 font-mono text-[10px] text-mathua-muted">
@@ -286,7 +286,7 @@ export default function CourseLibrary({
               aria-label="Sort courses"
               value={sort}
               onChange={(event) => setSort(event.target.value as LibrarySort)}
-              className="min-h-[36px] border border-mathua-border bg-mathua-bg px-2 font-mono text-[10px] text-mathua-primary"
+              className="min-h-[44px] sm:min-h-[36px] border border-mathua-border bg-mathua-bg px-2 font-mono text-xs sm:text-[10px] text-mathua-primary"
             >
               <option value="recent">Recent</option>
               <option value="exam">Exam soonest</option>

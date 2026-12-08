@@ -360,7 +360,7 @@ export default function AssistantDock() {
 							maxLength={2000}
 							placeholder="Ask about Mathua"
 							aria-label="Your question"
-							className="min-w-0 flex-1 bg-transparent px-1 text-[13px] text-mathua-primary outline-none placeholder:text-mathua-muted"
+							className="min-h-[44px] sm:min-h-[36px] min-w-0 flex-1 bg-transparent px-1 text-sm sm:text-[13px] text-mathua-primary outline-none placeholder:text-mathua-muted"
 						/>
 						<button
 							type="submit"

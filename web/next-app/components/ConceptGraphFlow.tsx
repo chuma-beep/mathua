@@ -431,7 +431,7 @@ function SearchOverlay({
           if (e.key === 'Escape') setOpen(false)
         }}
         placeholder="Search concepts…"
-        className="w-full min-h-[36px] h-9 px-2.5 text-[11px] font-mono text-mathua-primary bg-mathua-surface-elevated border-[0.5px] border-mathua-border-strong outline-none"
+        className="w-full min-h-[44px] sm:min-h-[36px] sm:h-9 px-2.5 text-sm sm:text-[11px] font-mono text-mathua-primary bg-mathua-surface-elevated border-[0.5px] border-mathua-border-strong outline-none"
       />
       {open && results.length > 0 && (
         <div className="mt-1 bg-mathua-surface-elevated border-[0.5px] border-mathua-border overflow-hidden max-h-[min(50dvh,240px)] overflow-y-auto">

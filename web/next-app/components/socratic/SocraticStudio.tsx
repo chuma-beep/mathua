@@ -330,12 +330,12 @@ export default function SocraticStudio({
                 maxLength={160}
                 placeholder="Type any topic to master (e.g. Intermediate Value Theorem, Eigenvalues, Dynamic programming)..."
                 aria-label="Topic to master with Socratic Tutor"
-                className="h-11 min-w-0 flex-1 border border-mathua-border bg-mathua-bg px-3.5 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+                className="min-h-[44px] h-11 w-full sm:flex-1 min-w-0 border border-mathua-border bg-mathua-bg px-3.5 font-mono text-sm sm:text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy || !customTopic.trim()}
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 border border-mathua-blue bg-mathua-blue px-5 font-mono text-xs text-mathua-surface hover:bg-mathua-primary hover:border-mathua-primary disabled:opacity-40"
+                className="inline-flex min-h-[44px] h-11 shrink-0 items-center justify-center gap-1.5 border border-mathua-blue bg-mathua-blue px-5 font-mono text-xs text-mathua-surface hover:bg-mathua-primary hover:border-mathua-primary disabled:opacity-40"
               >
                 <Plus size={14} isAnimated={false} />
                 <span>{busy ? 'Starting...' : 'Start diagnostic'}</span>
@@ -362,7 +362,7 @@ export default function SocraticStudio({
                       onChange={(event) => setConceptQuery(event.target.value)}
                       placeholder="Filter concepts..."
                       aria-label="Filter Mathua concepts"
-                      className="h-8 w-full border border-mathua-border bg-mathua-bg pl-8 pr-2.5 font-mono text-[11px] text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+                      className="min-h-[44px] sm:min-h-0 sm:h-9 w-full border border-mathua-border bg-mathua-bg pl-8 pr-2.5 font-mono text-sm sm:text-[11px] text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
                     />
                   </div>
                 </div>
@@ -855,7 +855,7 @@ export default function SocraticStudio({
                 maxLength={1500}
                 placeholder="Explain your reasoning..."
                 aria-label="Reply to Socratic Tutor"
-                className="min-w-0 flex-1 resize-none border border-mathua-border bg-mathua-bg px-3 py-2 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none disabled:opacity-50"
+                className="min-h-[48px] min-w-0 flex-1 resize-none border border-mathua-border bg-mathua-bg px-3 py-2.5 font-mono text-sm sm:text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none disabled:opacity-50"
               />
               <button
                 type="submit"

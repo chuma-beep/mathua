@@ -143,7 +143,7 @@ export default function DeleteAccount() {
             autoCorrect="off"
             spellCheck={false}
             aria-describedby={phrase && !phraseConfirms(phrase, DELETE_PHRASE) ? 'delete-phrase-hint' : undefined}
-            className="flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2 font-mono text-xs text-mathua-primary"
+            className="min-h-[44px] w-full sm:flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2.5 font-mono text-sm sm:text-xs text-mathua-primary"
           />
           {needsPassword !== false && (
             <input
@@ -157,7 +157,7 @@ export default function DeleteAccount() {
               // two controls sharing an accessible name made the Settings
               // page ambiguous for screen readers and for tests.
               aria-label="Current password, to confirm deletion"
-              className="flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2 font-mono text-xs text-mathua-primary"
+              className="min-h-[44px] w-full sm:flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2.5 font-mono text-sm sm:text-xs text-mathua-primary"
             />
           )}
           <button

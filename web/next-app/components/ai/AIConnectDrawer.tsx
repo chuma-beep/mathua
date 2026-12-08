@@ -347,7 +347,7 @@ export default function AIConnectDrawer({
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search 30 providers or models..."
                   aria-label="Search AI providers"
-                  className="h-9 w-full border border-mathua-border bg-mathua-bg pl-8 pr-3 text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+                  className="min-h-[44px] sm:min-h-0 sm:h-9 w-full border border-mathua-border bg-mathua-bg pl-8 pr-3 text-sm sm:text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
                 />
               </div>
               <div className="flex flex-wrap gap-1">
@@ -484,7 +484,7 @@ export default function AIConnectDrawer({
                       value={label}
                       onChange={(e) => setLabel(e.target.value)}
                       placeholder={`${selectedProvider.name} (Personal)`}
-                      className="h-9 w-full border border-mathua-border bg-mathua-surface px-3 text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                      className="min-h-[44px] sm:min-h-0 sm:h-10 w-full border border-mathua-border bg-mathua-surface px-3 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
                     />
                   </label>
 
@@ -575,7 +575,7 @@ export default function AIConnectDrawer({
                             selectedProvider.regions[0]?.base_url || 'https://your-gateway.example.com/v1'
                           }
                           required
-                          className="h-9 flex-1 border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                          className="min-h-[44px] sm:min-h-0 sm:h-10 flex-1 min-w-0 border border-mathua-border bg-mathua-surface px-3 font-mono text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
                         />
                         {executionMode === 'browser_local' && (
                           <button
@@ -604,7 +604,7 @@ export default function AIConnectDrawer({
                       placeholder={selectedProvider.key_placeholder || 'Paste API key'}
                       required={selectedProvider.requires_api_key}
                       autoComplete="off"
-                      className="h-9 w-full border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                      className="min-h-[44px] sm:min-h-0 sm:h-10 w-full border border-mathua-border bg-mathua-surface px-3 font-mono text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
                     />
                   </label>
 
@@ -627,7 +627,7 @@ export default function AIConnectDrawer({
                       value={defaultModel}
                       onChange={(e) => setDefaultModel(e.target.value)}
                       placeholder={selectedProvider.default_model || 'Enter model identifier'}
-                      className="h-9 w-full border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                      className="min-h-[44px] sm:min-h-0 sm:h-10 w-full border border-mathua-border bg-mathua-surface px-3 font-mono text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
                     />
                     {discoveredModels.length > 0 && (
                       <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto border border-mathua-border bg-mathua-surface p-2">
@@ -669,7 +669,7 @@ export default function AIConnectDrawer({
                         value={spendingLimit}
                         onChange={(e) => setSpendingLimit(e.target.value)}
                         placeholder="No cap (0)"
-                        className="h-9 w-full border border-mathua-border bg-mathua-surface px-3 text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                        className="min-h-[44px] sm:min-h-0 sm:h-10 w-full border border-mathua-border bg-mathua-surface px-3 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
                       />
                     </label>
                     <label className="flex items-center gap-2 self-end pb-2 text-xs text-mathua-primary">

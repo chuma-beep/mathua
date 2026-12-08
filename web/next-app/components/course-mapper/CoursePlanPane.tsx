@@ -225,7 +225,7 @@ export default function CoursePlanPane({
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Filter sequence..."
                 aria-label="Filter study sequence"
-                className="min-h-[30px] border border-mathua-border bg-mathua-bg px-2 text-xs text-mathua-primary focus:border-mathua-blue"
+                className="min-h-[44px] sm:min-h-[34px] border border-mathua-border bg-mathua-bg px-2.5 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue"
               />
             </div>
           </div>

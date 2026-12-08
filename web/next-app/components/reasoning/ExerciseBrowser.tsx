@@ -167,7 +167,7 @@ export default function ExerciseBrowser({
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder={`Search ${exercises.length} exercises...`}
             aria-label="Search exercises"
-            className="h-9 w-full border border-mathua-border bg-mathua-bg pl-8 pr-8 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+            className="min-h-[44px] sm:min-h-0 sm:h-9 w-full border border-mathua-border bg-mathua-bg pl-8 pr-8 font-mono text-sm sm:text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -293,7 +293,7 @@ export default function ExerciseBrowser({
             aria-label="Filter by exercise type"
             value={kind}
             onChange={(event) => onKindChange(event.target.value as 'all' | ReasoningKind)}
-            className={`h-9 w-full min-w-0 border px-2 font-mono text-[11px] focus:border-mathua-blue focus:outline-none ${
+            className={`min-h-[44px] sm:min-h-0 sm:h-9 w-full min-w-0 border px-2 font-mono text-sm sm:text-[11px] focus:border-mathua-blue focus:outline-none ${
               kind !== 'all'
                 ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
                 : 'border-mathua-border bg-mathua-bg text-mathua-secondary'

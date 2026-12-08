@@ -391,7 +391,7 @@ export default function TimedQuizHost() {
                   autoComplete="off"
                   placeholder="Your answer..."
                   disabled={busy}
-                  className="flex-1 min-w-0 border border-mathua-border rounded-none bg-mathua-bg px-3 py-2 font-mono text-sm text-mathua-primary focus:border-mathua-blue focus:outline-none disabled:opacity-50"
+                  className="min-h-[44px] w-full sm:flex-1 min-w-0 border border-mathua-border rounded-none bg-mathua-bg px-3 py-2.5 font-mono text-sm text-mathua-primary focus:border-mathua-blue focus:outline-none disabled:opacity-50"
                 />
               ) : (
                 <MathAnswerInput

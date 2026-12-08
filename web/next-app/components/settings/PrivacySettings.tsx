@@ -174,7 +174,7 @@ export default function PrivacySettings({
               value={shareUrl}
               aria-label="Share link"
               onFocus={(e) => e.currentTarget.select()}
-              className="w-full bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue min-w-0"
+              className="w-full bg-mathua-code border border-mathua-border rounded-none min-h-[44px] sm:min-h-0 sm:h-10 px-3 font-mono text-sm sm:text-xs text-mathua-primary focus:outline-none focus:border-mathua-blue min-w-0"
             />
             <div className="flex gap-2 mt-3">
               <button

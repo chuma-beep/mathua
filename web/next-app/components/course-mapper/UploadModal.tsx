@@ -264,7 +264,7 @@ function UploadFormBody({
               value={pastedTitle}
               onChange={(event) => onPastedTitleChange?.(event.target.value)}
               placeholder="MATH 240 Linear Algebra"
-              className="mt-1 block min-h-[42px] w-full min-w-0 border border-mathua-border bg-mathua-surface px-3 py-2 text-sm text-mathua-primary focus:border-mathua-blue"
+              className="mt-1 block min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-surface px-3 py-2 text-sm text-mathua-primary focus:border-mathua-blue"
             />
           </label>
           <label className="block">

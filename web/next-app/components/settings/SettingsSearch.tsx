@@ -106,7 +106,7 @@ export default function SettingsSearch({ onSelect }: SettingsSearchProps) {
             }
           }}
           placeholder="Search settings (timer, BYOK, billing...)"
-          className="w-full min-h-[40px] border border-mathua-border bg-mathua-surface pl-9 pr-12 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none rounded-none"
+          className="w-full min-h-[44px] sm:min-h-[40px] border border-mathua-border bg-mathua-surface pl-9 pr-12 font-mono text-sm sm:text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none rounded-none"
         />
         {trimmed.length > 0 ? (
           <button

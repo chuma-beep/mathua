@@ -141,7 +141,7 @@ export default function DangerZone() {
             spellCheck={false}
             enterKeyHint="go"
             aria-describedby={phrase && !armed ? 'reset-phrase-hint' : undefined}
-            className="flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2 font-mono text-xs text-mathua-primary"
+            className="min-h-[44px] w-full sm:flex-1 min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2.5 font-mono text-sm sm:text-xs text-mathua-primary"
           />
           <button
             type="submit"

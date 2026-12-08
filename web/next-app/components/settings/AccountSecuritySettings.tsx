@@ -98,7 +98,7 @@ export default function AccountSecuritySettings({
             placeholder="Current password"
             autoComplete="current-password"
             aria-label="Current password"
-            className="min-w-0 bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
+            className="min-w-0 bg-mathua-code border border-mathua-border rounded-none min-h-[44px] sm:min-h-0 sm:h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
           />
           <input
             type="password"
@@ -107,7 +107,7 @@ export default function AccountSecuritySettings({
             placeholder="New password"
             autoComplete="new-password"
             aria-label="New password"
-            className="min-w-0 bg-mathua-code border border-mathua-border rounded-none h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
+            className="min-w-0 bg-mathua-code border border-mathua-border rounded-none min-h-[44px] sm:min-h-0 sm:h-10 px-3 font-mono text-sm text-mathua-primary placeholder:text-mathua-muted focus:outline-none focus:border-mathua-blue"
           />
         </div>
         <button

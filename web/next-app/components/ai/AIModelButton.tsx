@@ -388,7 +388,7 @@ export default function AIModelButton({
                       onChange={(e) => setModelQuery(e.target.value)}
                       placeholder="Filter models..."
                       aria-label="Filter models"
-                      className="h-8 w-full border border-mathua-border bg-mathua-surface px-2.5 font-mono text-[11px] text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                      className="min-h-[44px] sm:min-h-0 sm:h-9 w-full border border-mathua-border bg-mathua-surface px-2.5 font-mono text-sm sm:text-[11px] text-mathua-primary focus:border-mathua-blue focus:outline-none"
                     />
                   )}
                   {filteredModels.length > 0 ? (

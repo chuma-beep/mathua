@@ -139,7 +139,7 @@ export default function ReportButton(props: ReportButtonProps) {
         <select
           value={reason}
           onChange={e => setReason(e.target.value as ReportReason)}
-          className="w-full appearance-none rounded-none bg-mathua-surface border border-mathua-border px-2 pr-8 h-9 text-xs font-mono text-mathua-primary outline-none"
+          className="w-full appearance-none rounded-none bg-mathua-surface border border-mathua-border px-2.5 pr-8 min-h-[44px] sm:min-h-0 sm:h-9 text-sm sm:text-xs font-mono text-mathua-primary outline-none"
         >
           {REASONS.map(r => (
             <option key={r.value} value={r.value}>{r.label}</option>
