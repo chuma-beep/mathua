@@ -1,0 +1,30 @@
+# Standalone autoscaled SymPy grader service on Fly.io internal networking.
+# Set SYMPY_SERVICE_URL=http://mathua-sympy.internal:8090 and SYMPY_AUTH_TOKEN
+# on the mathua web machines so symbolic grading scales independently on CPU.
+
+app = "mathua-sympy"
+primary_region = "ams"
+
+[build]
+  dockerfile = "Dockerfile.sympy"
+
+[http_service]
+  internal_port = 8090
+  force_https = false
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "15s"
+
+[[vm]]
+  size = "performance-4x"
+  memory = "2gb"
+
+[env]
+  SYMPY_WORKERS = "4"

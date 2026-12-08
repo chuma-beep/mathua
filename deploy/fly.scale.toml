@@ -1,0 +1,57 @@
+# Multi-process stateless Fly.io configuration for horizontal scaling (Phase 2 to 4).
+#
+# Use this instead of the single-machine SQLite fly.toml once DATABASE_URL points
+# to Managed PostgreSQL (with PgBouncer), MATHUA_BLOB_S3_* points to Cloudflare R2,
+# REDIS_URL points to Redis/Upstash and SYMPY_SERVICE_URL points to the standalone
+# SymPy service (deploy/fly.sympy.toml).
+#
+# Deploy example:
+#   fly deploy -c deploy/fly.scale.toml
+#   fly scale count web=6 worker=2 -c deploy/fly.scale.toml
+
+app = "mathua"
+primary_region = "ams"
+
+[build]
+  dockerfile = "../Dockerfile"
+
+[processes]
+  web = "/app/mathua --serve --port 8080 --role=web"
+  worker = "/app/mathua --role=worker"
+
+[http_service]
+  processes = ["web"]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 1200
+    soft_limit = 900
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "20s"
+
+[[vm]]
+  processes = ["web"]
+  size = "performance-2x"
+  memory = "4gb"
+
+[[vm]]
+  processes = ["worker"]
+  size = "shared-cpu-2x"
+  memory = "2gb"
+
+[env]
+  GOMEMLIMIT = "3200MiB"
+  MATHUA_MAX_INFLIGHT = "1000"
+  MATHUA_DB_MAX_OPEN = "40"
+  MATHUA_DB_MAX_IDLE = "10"
+  MATHUA_DB_CONN_MAX_LIFETIME = "5m"

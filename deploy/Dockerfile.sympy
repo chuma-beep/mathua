@@ -1,0 +1,19 @@
+# Standalone autoscaled SymPy HTTP grader image for horizontal scaling.
+# Build from repository root:
+#   docker build -f deploy/Dockerfile.sympy -t mathua-sympy .
+
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY grading/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY grading/sympy_service.py /app/sympy_service.py
+COPY grading/sympy_http_server.py /app/sympy_http_server.py
+
+ENV SYMPY_HOST=0.0.0.0
+ENV SYMPY_PORT=8090
+ENV SYMPY_WORKERS=4
+
+EXPOSE 8090
+CMD ["python3", "/app/sympy_http_server.py"]
