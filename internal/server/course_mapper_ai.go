@@ -1,10 +1,16 @@
 package server
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
 	"log"
 	"net/http"
+	"sort"
 	"strings"
+	"time"
 
 	"github.com/chuma-beep/mathua/internal/ai"
 	"github.com/chuma-beep/mathua/internal/concepts"
@@ -64,8 +70,8 @@ func (s *Server) handleCourseMapperSuggest(w http.ResponseWriter, r *http.Reques
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	chain, isBYOK := s.aiChainForStudentTask(r.Context(), studentID, "course_map_suggest")
-	if chain == nil || !chain.Enabled() {
+	completer, isBYOK := s.studentTaskCompleter(r.Context(), studentID, "course_map_structure")
+	if completer == nil || !completer.Enabled() {
 		writeJSON(w, courseSuggestResponse{Suggestions: []courseSuggestSuggestion{}, Reason: courseSuggestReasonDisabled})
 		return
 	}
@@ -121,7 +127,7 @@ func (s *Server) handleCourseMapperSuggest(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	res, err := chain.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err := completer.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
 		Messages:  courseSuggestMessages(cmap, *topic, candidates),
 		MaxTokens: s.aiGoalMaxTokens,
 		JSON:      true,
@@ -170,9 +176,9 @@ func (s *Server) courseSuggestCandidates(cmap coursemapper.CourseMap, topic cour
 			return out
 		}
 	}
-	domains := []string{}
-	if c := dag.Concept(topic.ConceptID); c != nil {
-		domains = append(domains, c.Domain)
+	domains := courseMapDominantDomains(cmap, dag)
+	if c := dag.Concept(topic.ConceptID); c != nil && c.Domain != "" {
+		domains = append([]string{c.Domain}, domains...)
 	}
 	mapper := coursemapper.NewMapper(dag)
 	shortlist := coursemapper.BuildCandidateShortlist(mapper, coursemapper.ExtractedTopic{
@@ -279,4 +285,348 @@ func truncateRunes(s string, max int) string {
 		return s
 	}
 	return string(r[:max]) + "..."
+}
+
+func courseMapDominantDomains(cmap coursemapper.CourseMap, dag *concepts.DAG) []string {
+	if dag == nil {
+		return nil
+	}
+	votes := map[string]int{}
+	for _, t := range cmap.Topics {
+		if t.ConceptID == "" || t.Status == coursemapper.TopicRejected {
+			continue
+		}
+		if c := dag.Concept(t.ConceptID); c != nil && c.Domain != "" {
+			votes[c.Domain]++
+		}
+	}
+	out := make([]string, 0, len(votes))
+	for d := range votes {
+		out = append(out, d)
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if votes[out[i]] != votes[out[j]] {
+			return votes[out[i]] > votes[out[j]]
+		}
+		return out[i] < out[j]
+	})
+	if len(out) > 3 {
+		out = out[:3]
+	}
+	return out
+}
+
+// handleCourseMapperResolveUnplaced runs one bounded batched AI alignment call
+// (course_map_structure) over ONLY currently unplaced, non-rejected topics in
+// the map. Every matched topic lands as suggested (StudentConfirmed=false) so
+// the learner still reviews and confirms before planning.
+func (s *Server) handleCourseMapperResolveUnplaced(w http.ResponseWriter, r *http.Request, studentID, mapID string) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	store := s.courseMapperStore()
+	if store == nil {
+		writeError(w, "course mapper storage is unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	m, topics, err := store.GetCourseMap(studentID, mapID)
+	if err != nil {
+		writeError(w, "could not read the course map", http.StatusInternalServerError)
+		return
+	}
+	if m == nil {
+		writeError(w, "course map not found", http.StatusNotFound)
+		return
+	}
+	cmap := mapFromRecords(m, topics)
+
+	completer, isBYOK := s.studentTaskCompleter(r.Context(), studentID, "course_map_structure")
+	if completer == nil || !completer.Enabled() {
+		writeJSON(w, map[string]any{
+			"map":             mapJSON(&cmap),
+			"used_ai":         false,
+			"resolved_count":  0,
+			"attempted_count": 0,
+			"reason":          courseSuggestReasonDisabled,
+		})
+		return
+	}
+
+	unplaced := 0
+	for _, t := range cmap.Topics {
+		if t.ConceptID == "" && t.Status != coursemapper.TopicRejected && strings.TrimSpace(t.Name) != "" {
+			unplaced++
+		}
+	}
+	if unplaced == 0 {
+		writeJSON(w, map[string]any{
+			"map":             mapJSON(&cmap),
+			"used_ai":         false,
+			"resolved_count":  0,
+			"attempted_count": 0,
+			"reason":          "no_unplaced",
+		})
+		return
+	}
+
+	if !isBYOK && !s.reserveAIUsage(w, r) {
+		return
+	}
+
+	aiCtx, cancel := context.WithTimeout(r.Context(), coursemapper.AIMapTimeout)
+	defer cancel()
+	res, err := coursemapper.AIResolveUnplacedTopics(aiCtx, completer, s.eng.GetDAG(), cmap.Meta.Title.Value, cmap.Topics, coursemapper.AIBatchSize)
+	if err != nil {
+		reason := courseMapperFallbackReason(err)
+		log.Printf("ai course resolve-unplaced: reason=%s err=%v", reason, err)
+		writeJSON(w, map[string]any{
+			"map":             mapJSON(&cmap),
+			"used_ai":         false,
+			"resolved_count":  0,
+			"attempted_count": res.Attempted,
+			"reason":          reason,
+		})
+		return
+	}
+
+	if res.Matched > 0 {
+		for i := range cmap.Topics {
+			if placed, ok := res.Resolved[cmap.Topics[i].ID]; ok {
+				cmap.Topics[i] = placed
+			}
+		}
+		cmap.Status = "draft"
+		cmap.UpdatedAt = time.Now().UTC()
+		cmap.Diagnostics = upsertDiagnostic(cmap.Diagnostics, "ai_provider=", res.Provider)
+		if res.Model != "" {
+			cmap.Diagnostics = upsertDiagnostic(cmap.Diagnostics, "ai_model=", res.Model)
+		}
+		cmap.Diagnostics = upsertDiagnostic(cmap.Diagnostics, "ai_resolved_unplaced=", fmt.Sprintf("%d/%d", res.Matched, res.Attempted))
+		rec, trs := mapToRecords(&cmap)
+		rec.CreatedAt = m.CreatedAt
+		if err := store.UpdateCourseMap(rec, trs); err != nil {
+			writeError(w, "could not save resolved topics", http.StatusInternalServerError)
+			return
+		}
+	}
+
+	reason := ""
+	if res.Matched == 0 {
+		reason = courseSuggestReasonNoMatch
+	}
+	writeJSON(w, map[string]any{
+		"map":             mapJSON(&cmap),
+		"used_ai":         true,
+		"resolved_count":  res.Matched,
+		"attempted_count": res.Attempted,
+		"provider":        res.Provider,
+		"model":           res.Model,
+		"reason":          reason,
+	})
+}
+
+// handleCourseMapperReanalyze re-runs the AI outline extraction and alignment
+// pipeline on an already-uploaded syllabus document. By default
+// preserve_confirmed=true keeps every topic the learner has already confirmed
+// while letting AI clean noisy lines and re-map unplaced topics.
+func (s *Server) handleCourseMapperReanalyze(w http.ResponseWriter, r *http.Request, studentID, mapID string) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	var req struct {
+		PreserveConfirmed *bool `json:"preserve_confirmed"`
+	}
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&req); err != nil && !errors.Is(err, io.EOF) {
+		writeError(w, "invalid request", http.StatusBadRequest)
+		return
+	}
+	preserveConfirmed := true
+	if req.PreserveConfirmed != nil {
+		preserveConfirmed = *req.PreserveConfirmed
+	}
+
+	store := s.courseMapperStore()
+	if store == nil {
+		writeError(w, "course mapper storage is unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	m, existingTopics, err := store.GetCourseMap(studentID, mapID)
+	if err != nil {
+		writeError(w, "could not read the course map", http.StatusInternalServerError)
+		return
+	}
+	if m == nil {
+		writeError(w, "course map not found", http.StatusNotFound)
+		return
+	}
+	cmap := mapFromRecords(m, existingTopics)
+
+	extractCompleter, isBYOK := s.studentTaskCompleter(r.Context(), studentID, "course_map_extract")
+	if extractCompleter == nil || !extractCompleter.Enabled() {
+		writeJSON(w, map[string]any{
+			"map":             mapJSON(&cmap),
+			"used_ai":         false,
+			"preserved_count": 0,
+			"topic_count":     len(cmap.Topics),
+			"reason":          courseSuggestReasonDisabled,
+		})
+		return
+	}
+	mapCompleter, _ := s.studentTaskCompleter(r.Context(), studentID, "course_map_structure")
+	if mapCompleter == nil || !mapCompleter.Enabled() {
+		mapCompleter = extractCompleter
+	}
+
+	doc, err := store.GetCourseDocument(studentID, m.DocumentID, true)
+	if err != nil {
+		writeError(w, "could not read the course document", http.StatusInternalServerError)
+		return
+	}
+	if doc == nil || len(doc.Original) == 0 {
+		writeError(w, "this course has no stored syllabus document to re-analyze", http.StatusConflict)
+		return
+	}
+
+	if !isBYOK && !s.courseMapperAIBudget.take(studentID, time.Now()) {
+		writeJSON(w, map[string]any{
+			"map":             mapJSON(&cmap),
+			"used_ai":         false,
+			"preserved_count": 0,
+			"topic_count":     len(cmap.Topics),
+			"reason":          "daily_cap",
+		})
+		return
+	}
+
+	if !acquireCourseMapperSlot() {
+		w.Header().Set("Retry-After", "5")
+		writeError(w, "course mapping is busy; try again in a moment", http.StatusServiceUnavailable)
+		return
+	}
+	defer releaseCourseMapperSlot()
+
+	extracted, _, err := coursemapper.Extract(doc.Original, courseMapperMaxPages())
+	if err != nil {
+		writeError(w, courseMapperExtractError(err), http.StatusUnprocessableEntity)
+		return
+	}
+	if extracted.EmptyReason == coursemapper.EmptyReasonNoText {
+		writeError(w, "this document has no readable text to re-analyze", http.StatusUnprocessableEntity)
+		return
+	}
+
+	aiCtx, cancel := context.WithTimeout(r.Context(), coursemapper.AIPipelineTimeout)
+	defer cancel()
+	aiRes, err := coursemapper.AIMapDocumentWithCompleters(aiCtx, extractCompleter, mapCompleter, s.eng.GetDAG(), extracted)
+	if err != nil {
+		reason := courseMapperFallbackReason(err)
+		log.Printf("ai course reanalyze: reason=%s err=%v", reason, err)
+		writeJSON(w, map[string]any{
+			"map":             mapJSON(&cmap),
+			"used_ai":         false,
+			"preserved_count": 0,
+			"topic_count":     len(cmap.Topics),
+			"reason":          reason,
+		})
+		return
+	}
+
+	mergedTopics := aiRes.Topics
+	preservedCount := 0
+	if preserveConfirmed {
+		var kept []coursemapper.Topic
+		confirmedConcepts := map[string]bool{}
+		confirmedNames := map[string]bool{}
+		for _, t := range cmap.Topics {
+			if t.StudentConfirmed && t.Status == coursemapper.TopicConfirmed {
+				kept = append(kept, t)
+				preservedCount++
+				if t.ConceptID != "" {
+					confirmedConcepts[t.ConceptID] = true
+				}
+				confirmedNames[strings.ToLower(strings.TrimSpace(t.Name))] = true
+			}
+		}
+		if len(kept) > 0 {
+			combined := make([]coursemapper.Topic, 0, len(kept)+len(aiRes.Topics))
+			combined = append(combined, kept...)
+			for _, t := range aiRes.Topics {
+				if t.ConceptID != "" && confirmedConcepts[t.ConceptID] {
+					continue
+				}
+				if confirmedNames[strings.ToLower(strings.TrimSpace(t.Name))] {
+					continue
+				}
+				combined = append(combined, t)
+			}
+			mergedTopics = combined
+		}
+	}
+
+	updated := &coursemapper.CourseMap{
+		ID:          cmap.ID,
+		DocumentID:  cmap.DocumentID,
+		StudentID:   studentID,
+		Meta:        cmap.Meta,
+		Topics:      mergedTopics,
+		Status:      "draft",
+		Origin:      extracted.Origin,
+		EmptyReason: extracted.EmptyReason,
+		Warnings:    extracted.Warnings,
+		Diagnostics: append(append([]string{}, extracted.Diagnostics...), aiRes.Diagnostics...),
+		NeedsOCR:    extracted.NeedsOCR,
+		UpdatedAt:   time.Now().UTC(),
+	}
+	if updated.Meta.Title.Value == "" && extracted.Meta.Title.Value != "" {
+		updated.Meta.Title = extracted.Meta.Title
+	}
+	if updated.Meta.CourseCode.Value == "" && extracted.Meta.CourseCode.Value != "" {
+		updated.Meta.CourseCode = extracted.Meta.CourseCode
+	}
+	if updated.Meta.DailyMinutes <= 0 {
+		updated.Meta.DailyMinutes = m.DailyMinutes
+	}
+	scopeTopicIDs(updated)
+	rec, trs := mapToRecords(updated)
+	rec.CreatedAt = m.CreatedAt
+	if err := store.UpdateCourseMap(rec, trs); err != nil {
+		writeError(w, "could not save re-analyzed course map", http.StatusInternalServerError)
+		return
+	}
+
+	writeJSON(w, map[string]any{
+		"map":             mapJSON(updated),
+		"used_ai":         true,
+		"provider":        aiRes.Provider,
+		"model":           aiRes.Model,
+		"preserved_count": preservedCount,
+		"topic_count":     len(updated.Topics),
+		"mapped_count":    aiRes.Mapped,
+	})
+}
+
+func upsertDiagnostic(diags []string, prefix, val string) []string {
+	if strings.TrimSpace(val) == "" {
+		return diags
+	}
+	out := make([]string, 0, len(diags)+1)
+	replaced := false
+	for _, d := range diags {
+		if strings.HasPrefix(d, prefix) {
+			if !replaced {
+				out = append(out, prefix+val)
+				replaced = true
+			}
+			continue
+		}
+		out = append(out, d)
+	}
+	if !replaced {
+		out = append(out, prefix+val)
+	}
+	return out
 }

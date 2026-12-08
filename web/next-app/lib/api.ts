@@ -5049,6 +5049,50 @@ export async function suggestCourseTopic(mapId: string, topicId: string): Promis
   return res.json()
 }
 
+export interface CourseResolveUnplacedResponse {
+  map: CourseMap
+  used_ai: boolean
+  resolved_count: number
+  attempted_count: number
+  provider?: string
+  model?: string
+  reason?: string
+}
+
+export async function resolveCourseMapUnplaced(mapId: string): Promise<CourseResolveUnplacedResponse> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/resolve-unplaced`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify({}),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not resolve unplaced topics with AI')
+  return res.json()
+}
+
+export interface CourseReanalyzeResponse {
+  map: CourseMap
+  used_ai: boolean
+  provider?: string
+  model?: string
+  preserved_count: number
+  topic_count: number
+  mapped_count?: number
+  reason?: string
+}
+
+export async function reanalyzeCourseMap(
+  mapId: string,
+  preserveConfirmed = true,
+): Promise<CourseReanalyzeResponse> {
+  const res = await authedFetch(`${API_BASE}/api/course-mapper/maps/${encodeURIComponent(mapId)}/reanalyze`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify({ preserve_confirmed: preserveConfirmed }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not re-analyze syllabus with AI')
+  return res.json()
+}
+
 export async function acceptCourseTopicSuggestion(
   mapId: string,
   topicId: string,

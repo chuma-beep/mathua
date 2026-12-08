@@ -143,6 +143,10 @@ func (s *Server) handleCourseMapper(w http.ResponseWriter, r *http.Request) {
 			s.handleCourseMapperDiagnostic(w, r, studentID, parts[1])
 		case "suggest":
 			s.handleCourseMapperSuggest(w, r, studentID, parts[1])
+		case "resolve-unplaced":
+			s.handleCourseMapperResolveUnplaced(w, r, studentID, parts[1])
+		case "reanalyze":
+			s.handleCourseMapperReanalyze(w, r, studentID, parts[1])
 		case "plan":
 			s.handleCourseMapperPlan(w, r, studentID, parts[1])
 		case "dashboard":

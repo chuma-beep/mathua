@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"log"
 	"os"
 	"strings"
 	"sync"
@@ -95,10 +96,14 @@ func (s *Server) mapCourseDocument(ctx context.Context, studentID string, doc *c
 		topics := mapper.MapDocument(doc)
 		return topics, append([]string{}, doc.Diagnostics...)
 	}
-	chain, isBYOK := s.aiChainForStudentTask(ctx, studentID, "course_map_extract")
-	if chain == nil || !chain.Enabled() {
+	extractCompleter, isBYOK := s.studentTaskCompleter(ctx, studentID, "course_map_extract")
+	if extractCompleter == nil || !extractCompleter.Enabled() {
 		topics := mapper.MapDocument(doc)
 		return topics, append([]string{}, doc.Diagnostics...)
+	}
+	mapCompleter, _ := s.studentTaskCompleter(ctx, studentID, "course_map_structure")
+	if mapCompleter == nil || !mapCompleter.Enabled() {
+		mapCompleter = extractCompleter
 	}
 	if !isBYOK && !s.courseMapperAIBudget.take(studentID, time.Now()) {
 		topics := mapper.MapDocument(doc)
@@ -106,10 +111,12 @@ func (s *Server) mapCourseDocument(ctx context.Context, studentID string, doc *c
 	}
 	aiCtx, cancel := context.WithTimeout(ctx, coursemapper.AIPipelineTimeout)
 	defer cancel()
-	result, err := coursemapper.AIMapDocument(aiCtx, chain, s.eng.GetDAG(), doc)
+	result, err := coursemapper.AIMapDocumentWithCompleters(aiCtx, extractCompleter, mapCompleter, s.eng.GetDAG(), doc)
 	if err != nil {
+		reason := courseMapperFallbackReason(err)
+		log.Printf("course mapper ai fallback: reason=%s err=%v", reason, err)
 		topics := mapper.MapDocument(doc)
-		return topics, append(append([]string{}, doc.Diagnostics...), "ai_extract=fallback:"+courseMapperFallbackReason(err))
+		return topics, append(append([]string{}, doc.Diagnostics...), "ai_extract=fallback:"+reason)
 	}
 	return result.Topics, append(append([]string{}, doc.Diagnostics...), result.Diagnostics...)
 }

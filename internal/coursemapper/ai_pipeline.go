@@ -25,9 +25,9 @@ const (
 	AIShortlistPad      = 10
 	AITopicChars        = 240
 	AIRationaleChars    = 200
-	AIExtractTimeout    = 9 * time.Second
-	AIMapTimeout        = 10 * time.Second
-	AIPipelineTimeout   = 20 * time.Second
+	AIExtractTimeout    = 35 * time.Second
+	AIMapTimeout        = 30 * time.Second
+	AIPipelineTimeout   = 75 * time.Second
 	AIMaxDigestChars    = DigestMaxChars
 	aiExtractionMaxTok  = 2500
 	aiMappingMaxTok     = 2500
@@ -350,26 +350,38 @@ func ParseAIMappings(text string, batch map[string][]AICandidate) []AIMapping {
 	return out
 }
 
-// AIMapResult is what the online pipeline produced.
+// AIMapResult carries the topics plus provenance diagnostics.
 type AIMapResult struct {
 	Topics      []Topic
 	Diagnostics []string
 	Extractor   string
 	Mapper      string
 	Provider    string
+	Model       string
 	Mapped      int
 	Total       int
+	AISkipped   int
 }
 
-// AIMapDocument runs Call 1, the local shortlist and batched Call 2. Any failure
-// returns an error and the caller falls back to MapDocument, so an upload never
-// fails because a model is slow or wrong.
+// AIMapDocument runs Call 1, the local shortlist and batched Call 2 using one
+// completer for both stages. Any failure returns an error and the caller falls
+// back to MapDocument, so an upload never fails because a model is slow or wrong.
 func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG, doc *ExtractedDocument) (AIMapResult, error) {
+	return AIMapDocumentWithCompleters(ctx, completer, completer, dag, doc)
+}
+
+// AIMapDocumentWithCompleters splits Call 1 (course outline analysis) and
+// Call 2 (concept alignment) across distinct task-routed completers and skips
+// Call 2 on topics the deterministic mapper already placed with high confidence.
+func AIMapDocumentWithCompleters(ctx context.Context, extractCompleter, mapCompleter AICompleter, dag *concepts.DAG, doc *ExtractedDocument) (AIMapResult, error) {
 	if doc == nil || dag == nil {
 		return AIMapResult{}, errors.New("ai_pipeline: missing document or graph")
 	}
-	if completer == nil || !completer.Enabled() {
+	if extractCompleter == nil || !extractCompleter.Enabled() {
 		return AIMapResult{}, errors.New("ai_pipeline: disabled")
+	}
+	if mapCompleter == nil || !mapCompleter.Enabled() {
+		mapCompleter = extractCompleter
 	}
 	mapper := NewMapper(dag)
 	digest := strings.TrimSpace(doc.Digest)
@@ -380,7 +392,7 @@ func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG
 		digest = string([]rune(digest)[:AIMaxDigestChars])
 	}
 	call1Ctx, cancel1 := context.WithTimeout(ctx, AIExtractTimeout)
-	res1, err := completer.Complete(call1Ctx, ai.DataPseudonymous, ai.Request{
+	res1, err := extractCompleter.Complete(call1Ctx, ai.DataPseudonymous, ai.Request{
 		Messages:  AIExtractionMessages(digest),
 		MaxTokens: aiExtractionMaxTok,
 		JSON:      true,
@@ -394,15 +406,21 @@ func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG
 		return AIMapResult{}, err
 	}
 	provider := res1.Provider
+	model := strings.TrimSpace(res1.Response.Model)
+	diags := []string{
+		"extractor=" + aiPipelineName,
+		"ai_provider=" + provider,
+	}
+	if model != "" {
+		diags = append(diags, "ai_model="+model)
+	}
 	result := AIMapResult{
-		Diagnostics: []string{
-			"extractor=" + aiPipelineName,
-			"ai_provider=" + provider,
-		},
-		Extractor: aiPipelineName,
-		Mapper:    aiPipelineName,
-		Provider:  provider,
-		Total:     len(extraction.Topics),
+		Diagnostics: diags,
+		Extractor:   aiPipelineName,
+		Mapper:      aiPipelineName,
+		Provider:    provider,
+		Model:       model,
+		Total:       len(extraction.Topics),
 	}
 	if extraction.CourseTitle != "" && doc.Meta.Title.Value == "" {
 		doc.Meta.Title = Field{Value: extraction.CourseTitle, Status: StatusInferred, Source: "model summary"}
@@ -438,7 +456,49 @@ func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG
 		}
 	}
 
-	batches := chunkTopics(extracted, AIBatchSize)
+	preferred := ""
+	for _, domain := range voteOrder {
+		if votes[domain] > votes[preferred] {
+			preferred = domain
+		}
+	}
+
+	// Balanced AI hybrid gate: run the deterministic mapper first on every
+	// extracted topic. Only skip Call 2 when BOTH the raw syllabus line and the
+	// normalized math description independently resolve to the exact same
+	// high-confidence concept inside one of Call 1's domains. Everything else
+	// (regional phrasing, ambiguous titles, unplaced lines) goes to Call 2.
+	detHigh := make(map[string]Topic, len(extracted))
+	needAI := make([]ExtractedTopic, 0, len(extracted))
+	for _, topic := range extracted {
+		detRaw := mapper.MapTopicWithDomain(topic, preferred)
+		normTopic := topic
+		if norm := strings.TrimSpace(normalized[topic.ID]); norm != "" {
+			normTopic.Name = norm
+		}
+		detNorm := mapper.MapTopicWithDomain(normTopic, preferred)
+		domainMatch := false
+		if detRaw.ConceptID != "" {
+			if c := dag.Concept(detRaw.ConceptID); c != nil {
+				domainMatch = len(topicDomains[topic.ID]) == 0 || containsString(topicDomains[topic.ID], c.Domain)
+			}
+		}
+		if detRaw.ConceptID != "" &&
+			detRaw.Confidence == ConfidenceHigh &&
+			detRaw.ConceptID == detNorm.ConceptID &&
+			detNorm.Confidence == ConfidenceHigh &&
+			domainMatch {
+			detRaw.ID = topic.ID
+			detRaw.StudentConfirmed = false
+			detRaw.Status = TopicSuggested
+			detHigh[topic.ID] = detRaw
+			result.AISkipped++
+		} else {
+			needAI = append(needAI, topic)
+		}
+	}
+
+	batches := chunkTopics(needAI, AIBatchSize)
 	validated := map[string]AIMapping{}
 	for _, batch := range batches {
 		requests := make([]AIMappingTopic, 0, len(batch))
@@ -455,7 +515,7 @@ func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG
 			})
 		}
 		callCtx, cancel := context.WithTimeout(ctx, AIMapTimeout)
-		res, err := completer.Complete(callCtx, ai.DataPseudonymous, ai.Request{
+		res, err := mapCompleter.Complete(callCtx, ai.DataPseudonymous, ai.Request{
 			Messages:  AIMappingMessages(extraction.CourseTitle, requests),
 			MaxTokens: aiMappingMaxTok,
 			JSON:      true,
@@ -463,6 +523,10 @@ func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG
 		cancel()
 		if err != nil {
 			return AIMapResult{}, fmt.Errorf("ai_mapping: %w", err)
+		}
+		if result.Model == "" && strings.TrimSpace(res.Response.Model) != "" {
+			result.Model = strings.TrimSpace(res.Response.Model)
+			result.Diagnostics = append(result.Diagnostics, "ai_model="+result.Model)
 		}
 		for _, mapping := range ParseAIMappings(res.Response.Text, candidateMap) {
 			if _, ok := validated[mapping.TopicID]; ok {
@@ -472,16 +536,12 @@ func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG
 		}
 	}
 
-	preferred := ""
-	for _, domain := range voteOrder {
-		if votes[domain] > votes[preferred] {
-			preferred = domain
-		}
-	}
 	result.Topics = make([]Topic, 0, len(extracted))
 	for i, topic := range extracted {
 		var mapped Topic
-		if mapping, ok := validated[topic.ID]; ok {
+		if det, ok := detHigh[topic.ID]; ok {
+			mapped = det
+		} else if mapping, ok := validated[topic.ID]; ok {
 			if topics, ok := mapFromAI(mapper, dag, topic, mapping, BuildCandidateShortlist(mapper, topic, normalized[topic.ID], topicDomains[topic.ID])); ok {
 				mapped = topics
 			}
@@ -500,9 +560,142 @@ func AIMapDocument(ctx context.Context, completer AICompleter, dag *concepts.DAG
 		}
 		result.Topics = append(result.Topics, mapped)
 	}
+	if result.AISkipped > 0 {
+		result.Diagnostics = append(result.Diagnostics, fmt.Sprintf("ai_skipped_high_conf=%d", result.AISkipped))
+	}
 	result.Diagnostics = append(result.Diagnostics, fmt.Sprintf("ai_mapped=%d/%d", result.Mapped, result.Total))
 	result.Diagnostics = append(result.Diagnostics, "mapper="+aiPipelineName)
 	return result, nil
+}
+
+// AIResolveResult holds the validated outcome of batch-resolving unplaced
+// syllabus topics on an existing course map.
+type AIResolveResult struct {
+	Resolved  map[string]Topic
+	Attempted int
+	Matched   int
+	Provider  string
+	Model     string
+}
+
+// AIResolveUnplacedTopics takes only unplaced, non-rejected topics from an
+// existing course map and runs one bounded batched AI mapping call constrained
+// to server-owned DAG shortlists. Returned topics are always TopicSuggested and
+// StudentConfirmed=false so the learner reviews every match.
+func AIResolveUnplacedTopics(ctx context.Context, completer AICompleter, dag *concepts.DAG, courseTitle string, allTopics []Topic, maxTopics int) (AIResolveResult, error) {
+	if dag == nil {
+		return AIResolveResult{}, errors.New("ai_resolve: missing graph")
+	}
+	if completer == nil || !completer.Enabled() {
+		return AIResolveResult{}, errors.New("ai_resolve: disabled")
+	}
+	if maxTopics <= 0 || maxTopics > AIBatchSize {
+		maxTopics = AIBatchSize
+	}
+
+	mapper := NewMapper(dag)
+	domainVotes := map[string]int{}
+	for _, t := range allTopics {
+		if t.ConceptID == "" || t.Status == TopicRejected {
+			continue
+		}
+		if c := dag.Concept(t.ConceptID); c != nil && c.Domain != "" {
+			domainVotes[c.Domain]++
+		}
+	}
+	domains := make([]string, 0, len(domainVotes))
+	for d := range domainVotes {
+		domains = append(domains, d)
+	}
+	sort.Slice(domains, func(i, j int) bool {
+		if domainVotes[domains[i]] != domainVotes[domains[j]] {
+			return domainVotes[domains[i]] > domainVotes[domains[j]]
+		}
+		return domains[i] < domains[j]
+	})
+	if len(domains) > 3 {
+		domains = domains[:3]
+	}
+
+	requests := make([]AIMappingTopic, 0, maxTopics)
+	candidateMap := map[string][]AICandidate{}
+	sourceByID := map[string]Topic{}
+	for _, t := range allTopics {
+		if t.ConceptID != "" || t.Status == TopicRejected || strings.TrimSpace(t.Name) == "" {
+			continue
+		}
+		extracted := ExtractedTopic{
+			ID:             t.ID,
+			Name:           t.Name,
+			Parent:         t.Parent,
+			SourceLocation: t.SourceLocation,
+			Level:          t.Level,
+		}
+		candidates := BuildCandidateShortlist(mapper, extracted, t.Name, domains)
+		if len(candidates) == 0 {
+			continue
+		}
+		candidateMap[t.ID] = candidates
+		sourceByID[t.ID] = t
+		requests = append(requests, AIMappingTopic{
+			TopicID:        t.ID,
+			Unit:           clipRunes(t.Parent, AITopicChars),
+			RawTitle:       clipRunes(t.Name, AITopicChars),
+			NormalizedMath: clipRunes(t.Name, AITopicChars),
+			Candidates:     candidates,
+		})
+		if len(requests) >= maxTopics {
+			break
+		}
+	}
+
+	out := AIResolveResult{
+		Resolved:  make(map[string]Topic),
+		Attempted: len(requests),
+	}
+	if len(requests) == 0 {
+		return out, nil
+	}
+
+	callCtx, cancel := context.WithTimeout(ctx, AIMapTimeout)
+	defer cancel()
+	res, err := completer.Complete(callCtx, ai.DataPseudonymous, ai.Request{
+		Messages:  AIMappingMessages(courseTitle, requests),
+		MaxTokens: aiMappingMaxTok,
+		JSON:      true,
+	})
+	if err != nil {
+		return out, fmt.Errorf("ai_resolve: %w", err)
+	}
+	out.Provider = res.Provider
+	out.Model = strings.TrimSpace(res.Response.Model)
+
+	for _, mapping := range ParseAIMappings(res.Response.Text, candidateMap) {
+		orig, ok := sourceByID[mapping.TopicID]
+		if !ok {
+			continue
+		}
+		extracted := ExtractedTopic{
+			ID:             orig.ID,
+			Name:           orig.Name,
+			Parent:         orig.Parent,
+			SourceLocation: orig.SourceLocation,
+			Level:          orig.Level,
+		}
+		placed, ok := mapFromAI(mapper, dag, extracted, mapping, candidateMap[mapping.TopicID])
+		if !ok {
+			continue
+		}
+		placed.OriginalName = firstNonEmpty(orig.OriginalName, orig.Name)
+		placed.Evidence = orig.Evidence
+		placed.Mentions = orig.Mentions
+		placed.Suggested = orig.Suggested
+		placed.StudentConfirmed = false
+		placed.Status = TopicSuggested
+		out.Resolved[orig.ID] = placed
+		out.Matched++
+	}
+	return out, nil
 }
 
 func sectionsText(doc *ExtractedDocument) string {

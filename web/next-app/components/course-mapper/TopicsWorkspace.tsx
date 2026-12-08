@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { CourseDocument, CourseField, CourseMap, CourseMeta, CourseTopic } from '../../lib/api'
+import Link from 'next/link'
+import type { CourseDocument, CourseField, CourseMap, CourseMeta, CourseSuggestion, CourseTopic } from '../../lib/api'
 import { Close } from '../icons'
 import OriginBadge from './OriginBadge'
 import PaginationBar from './PaginationBar'
@@ -20,8 +21,18 @@ export interface TopicsWorkspaceProps {
   hasUnsavedChanges: boolean
   initialFilter?: TopicFilterKey
   focusedTopicID: string
+  aiBusy?: boolean
+  aiTopicID?: string
+  aiSuggestions?: CourseSuggestion[]
+  aiError?: string
+  aiBatchBusy?: 'resolve' | 'reanalyze' | null
+  aiBatchNotice?: string
+  aiBatchError?: string
   onChangeTopic: (index: number, next: CourseTopic) => void
   onAcceptSuggestion: (topicId: string, conceptId: string) => void | Promise<void>
+  onAskAI?: (topic: CourseTopic) => void
+  onResolveUnplacedWithAI?: () => void | Promise<void>
+  onReanalyzeWithAI?: (preserveConfirmed: boolean) => void | Promise<void>
   onAddSibling: (parent?: string) => void
   onAddManualTopic: (name: string) => void | Promise<void>
   onAcceptAllHigh: () => void
@@ -161,6 +172,29 @@ function ExtractionNotes({ map }: { map: CourseMap }) {
   )
 }
 
+function parseAIProvenance(diagnostics?: string[]): {
+  usedAI: boolean
+  provider: string
+  model: string
+  fallbackReason: string
+  skippedHighConf: number
+} {
+  const list = diagnostics ?? []
+  let usedAI = false
+  let provider = ''
+  let model = ''
+  let fallbackReason = ''
+  let skippedHighConf = 0
+  for (const line of list) {
+    if (line === 'extractor=ai_v2' || line === 'mapper=ai_v2') usedAI = true
+    else if (line.startsWith('ai_provider=')) provider = line.slice('ai_provider='.length)
+    else if (line.startsWith('ai_model=')) model = line.slice('ai_model='.length)
+    else if (line.startsWith('ai_extract=fallback:')) fallbackReason = line.slice('ai_extract=fallback:'.length)
+    else if (line.startsWith('ai_skipped_high_conf=')) skippedHighConf = Number(line.slice('ai_skipped_high_conf='.length)) || 0
+  }
+  return { usedAI, provider, model, fallbackReason, skippedHighConf }
+}
+
 export default function TopicsWorkspace({
   map,
   meta,
@@ -172,8 +206,18 @@ export default function TopicsWorkspace({
   hasUnsavedChanges,
   initialFilter = 'all',
   focusedTopicID,
+  aiBusy,
+  aiTopicID,
+  aiSuggestions,
+  aiError,
+  aiBatchBusy,
+  aiBatchNotice,
+  aiBatchError,
   onChangeTopic,
   onAcceptSuggestion,
+  onAskAI,
+  onResolveUnplacedWithAI,
+  onReanalyzeWithAI,
   onAddSibling,
   onAddManualTopic,
   onAcceptAllHigh,
@@ -191,7 +235,9 @@ export default function TopicsWorkspace({
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(15)
   const [newTopic, setNewTopic] = useState('')
+  const [preserveConfirmed, setPreserveConfirmed] = useState(true)
   const detailsRef = useRef<HTMLDetailsElement | null>(null)
+  const aiStatus = useMemo(() => parseAIProvenance(map.diagnostics), [map.diagnostics])
 
   useEffect(() => {
     setFilter(initialFilter)
@@ -353,6 +399,100 @@ export default function TopicsWorkspace({
         </p>
       ) : null}
 
+      <div
+        className="mt-3 border border-mathua-border bg-mathua-surface px-3.5 py-3"
+        data-testid="topics-ai-bar"
+      >
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                AI syllabus assistant
+              </span>
+              {aiStatus.usedAI || aiStatus.provider ? (
+                <span className="border border-mathua-blue-faint px-1.5 py-0.5 font-mono text-[10px] text-mathua-blue">
+                  {aiStatus.provider
+                    ? aiStatus.model
+                      ? `${aiStatus.provider} (${aiStatus.model})`
+                      : aiStatus.provider
+                    : 'AI-assisted'}
+                </span>
+              ) : (
+                <span className="border border-mathua-border px-1.5 py-0.5 font-mono text-[10px] text-mathua-muted">
+                  Deterministic map
+                </span>
+              )}
+              {aiStatus.fallbackReason ? (
+                <span className="border border-mathua-red-faint px-1.5 py-0.5 font-mono text-[10px] text-mathua-red">
+                  AI fallback: {aiStatus.fallbackReason}
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-1 text-xs text-mathua-muted">
+              {aiStatus.fallbackReason === 'timeout'
+                ? 'Your model timed out during the initial upload. Use Re-analyze syllabus or Resolve unplaced to run it again.'
+                : aiStatus.fallbackReason
+                  ? 'Initial AI extraction fell back to local parsing. Check your connected model in the top bar or retry below.'
+                  : counts.unplaced > 0
+                    ? 'AI maps only unplaced lines against verified curriculum candidates. Confirmed topics and prerequisites stay deterministic.'
+                    : 'Use Re-analyze to clean noisy syllabus lines with your connected model. Confirmed topics are preserved by default.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {onResolveUnplacedWithAI && counts.unplaced > 0 ? (
+              <button
+                type="button"
+                disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
+                onClick={() => void onResolveUnplacedWithAI()}
+                className="min-h-[36px] border border-mathua-blue bg-mathua-bg px-3 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue-faint disabled:opacity-50"
+              >
+                {aiBatchBusy === 'resolve'
+                  ? 'Resolving unplaced...'
+                  : `Resolve unplaced with AI (${counts.unplaced})`}
+              </button>
+            ) : null}
+            {onReanalyzeWithAI && currentDocument ? (
+              <>
+                <button
+                  type="button"
+                  disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
+                  onClick={() => void onReanalyzeWithAI(preserveConfirmed)}
+                  className="min-h-[36px] border border-mathua-border bg-mathua-bg px-3 font-mono text-[11px] text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+                >
+                  {aiBatchBusy === 'reanalyze' ? 'Re-analyzing syllabus...' : 'Re-analyze syllabus with AI'}
+                </button>
+                {counts.confirmed > 0 ? (
+                  <label className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-[10px] text-mathua-muted">
+                    <input
+                      type="checkbox"
+                      checked={preserveConfirmed}
+                      onChange={(event) => setPreserveConfirmed(event.target.checked)}
+                      className="h-3.5 w-3.5"
+                    />
+                    Keep confirmed ({counts.confirmed})
+                  </label>
+                ) : null}
+              </>
+            ) : null}
+          </div>
+        </div>
+
+        {aiBatchNotice ? (
+          <p className="mt-2 border-t border-mathua-border pt-2 text-xs text-mathua-blue" role="status">
+            {aiBatchNotice}
+          </p>
+        ) : null}
+        {aiBatchError ? (
+          <p className="mt-2 border-t border-mathua-border pt-2 text-xs text-mathua-red" role="alert">
+            {aiBatchError}{' '}
+            <Link href="/settings?section=ai" className="underline underline-offset-2 text-mathua-blue">
+              Configure AI models
+            </Link>
+          </p>
+        ) : null}
+      </div>
+
       <div className="mt-4 border border-mathua-border bg-mathua-surface p-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter topics">
@@ -470,10 +610,15 @@ export default function TopicsWorkspace({
                     topic={topic}
                     origin={map.origin}
                     graph={graph}
-                    busy={saving}
+                    busy={saving || Boolean(aiBatchBusy)}
                     highlighted={focusedTopicID !== '' && topic.id === focusedTopicID}
+                    aiBusy={aiBusy}
+                    aiActive={aiTopicID === topic.id}
+                    aiSuggestions={aiSuggestions}
+                    aiError={aiError}
                     onChange={(next) => onChangeTopic(index, next)}
                     onAcceptSuggestion={onAcceptSuggestion}
+                    onAskAI={onAskAI}
                     onAddSibling={onAddSibling}
                   />
                 ))}
@@ -488,10 +633,15 @@ export default function TopicsWorkspace({
                 topic={topic}
                 origin={map.origin}
                 graph={graph}
-                busy={saving}
+                busy={saving || Boolean(aiBatchBusy)}
                 highlighted={focusedTopicID !== '' && topic.id === focusedTopicID}
+                aiBusy={aiBusy}
+                aiActive={aiTopicID === topic.id}
+                aiSuggestions={aiSuggestions}
+                aiError={aiError}
                 onChange={(next) => onChangeTopic(index, next)}
                 onAcceptSuggestion={onAcceptSuggestion}
+                onAskAI={onAskAI}
                 onAddSibling={onAddSibling}
               />
             ))}

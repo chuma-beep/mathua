@@ -169,8 +169,20 @@ export default function CourseMapperShell({
             )}
 
             <AIModelButton
-              taskKey={activeTab === 'tutor' ? 'socratic_tutor' : 'course_map_extract'}
-              taskLabel={activeTab === 'tutor' ? 'Socratic Tutor' : 'Course Mapper'}
+              taskKey={
+                activeTab === 'tutor'
+                  ? 'socratic_tutor'
+                  : activeTab === 'review'
+                    ? 'course_map_structure'
+                    : 'course_map_extract'
+              }
+              taskLabel={
+                activeTab === 'tutor'
+                  ? 'Socratic Tutor'
+                  : activeTab === 'review'
+                    ? 'Course Map Alignment'
+                    : 'Course Outline Analysis'
+              }
               compact
             />
 

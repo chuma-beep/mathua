@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -143,5 +144,256 @@ func TestCourseMapperSuggestRejectsAnIDOutsideTheShortlist(t *testing.T) {
 	}
 	if out.UsedAI || out.Reason != courseSuggestReasonNoMatch || len(out.Suggestions) != 0 {
 		t.Fatalf("invalid suggestion response = %+v", out)
+	}
+}
+
+func TestCourseMapperResolveUnplacedBatchesOnlyUnplacedAndNeverAutoConfirms(t *testing.T) {
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+
+	var receivedTopicIDs []string
+	chain := stubChain(t, func(_ context.Context, req ai.Request) (ai.Response, error) {
+		user := req.Messages[len(req.Messages)-1].Content
+		var payload struct {
+			Topics []struct {
+				TopicID    string `json:"topic_id"`
+				Candidates []struct {
+					ID string `json:"id"`
+				} `json:"candidates"`
+			} `json:"topics"`
+		}
+		if err := json.Unmarshal([]byte(user), &payload); err != nil {
+			return ai.Response{}, err
+		}
+		var mappings []map[string]any
+		for _, item := range payload.Topics {
+			receivedTopicIDs = append(receivedTopicIDs, item.TopicID)
+			if len(item.Candidates) == 0 {
+				continue
+			}
+			mappings = append(mappings, map[string]any{
+				"topic_id":   item.TopicID,
+				"concept_id": item.Candidates[0].ID,
+				"confidence": "high",
+				"rationale":  "Matches the matrix concept in the shortlist.",
+			})
+		}
+		raw, _ := json.Marshal(map[string]any{"mappings": mappings})
+		return ai.Response{Text: string(raw), Model: "deepseek-chat"}, nil
+	})
+
+	s, mux, _, token, studentID := courseMapperServerOn(t, store, "resolve_batch", "Engine!n1",
+		WithAI(chain, ai.NewQuota(ai.NewMemUsageStore(), 5, 0), AILimits{GoalMaxTokens: 500}))
+	seedPremium(t, store, studentID)
+
+	cmStore := store.CourseMapper()
+	docID := "doc-resolve-batch"
+	if err := cmStore.CreateCourseDocument(storage.CourseDocument{
+		ID:          docID,
+		StudentID:   studentID,
+		Filename:    "linalg.md",
+		ContentType: "text/markdown",
+		SizeBytes:   120,
+		SHA256:      "resolve-batch-sha",
+		Status:      "extracted",
+		Original:    []byte("# Linear Algebra\n- Eigenvalues\n- Matrix inverses\n"),
+	}); err != nil {
+		t.Fatalf("create doc: %v", err)
+	}
+	mapID := "map-resolve-batch"
+	// Pick a real DAG concept for the already-confirmed row.
+	confirmedConcept := s.eng.GetDAG().Concept("linalg.vector.space")
+	if confirmedConcept == nil {
+		t.Fatal("missing linalg.vector.space in DAG")
+	}
+	confirmedConceptID, confirmedLabel := confirmedConcept.ID, confirmedConcept.Label
+	if err := cmStore.CreateCourseMap(storage.CourseMapRecord{
+		ID:           mapID,
+		DocumentID:   docID,
+		StudentID:    studentID,
+		MetaJSON:     `{"title":{"value":"Linear Algebra"},"daily_minutes":30}`,
+		DailyMinutes: 30,
+		Status:       "draft",
+	}, []storage.CourseTopicRecord{
+		{
+			ID:               mapID + ":t1",
+			MapID:            mapID,
+			Ordinal:          1,
+			Name:             confirmedLabel,
+			OriginalName:     confirmedLabel,
+			ConceptID:        confirmedConceptID,
+			ConceptLabel:     confirmedLabel,
+			Confidence:       "high",
+			Status:           "confirmed",
+			StudentConfirmed: true,
+		},
+		{
+			ID:           mapID + ":t2",
+			MapID:        mapID,
+			Ordinal:      2,
+			Name:         "Characteristic polynomials and eigenvalues",
+			OriginalName: "Characteristic polynomials and eigenvalues",
+			Confidence:   "unmatched",
+			Status:       "unmatched",
+		},
+		{
+			ID:           mapID + ":t3",
+			MapID:        mapID,
+			Ordinal:      3,
+			Name:         "Office hours and grading rubric",
+			OriginalName: "Office hours and grading rubric",
+			Confidence:   "unmatched",
+			Status:       "rejected",
+		},
+	}); err != nil {
+		t.Fatalf("create map: %v", err)
+	}
+
+	req := httptest.NewRequest(http.MethodPost, "/api/course-mapper/maps/"+mapID+"/resolve-unplaced", strings.NewReader("{}"))
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d: %s", rec.Code, rec.Body.String())
+	}
+	var resp struct {
+		UsedAI         bool   `json:"used_ai"`
+		ResolvedCount  int    `json:"resolved_count"`
+		AttemptedCount int    `json:"attempted_count"`
+		Provider       string `json:"provider"`
+		Model          string `json:"model"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if !resp.UsedAI || resp.ResolvedCount != 1 || resp.AttemptedCount != 1 {
+		t.Fatalf("unexpected resolve response: %+v", resp)
+	}
+	if len(receivedTopicIDs) != 1 || receivedTopicIDs[0] != mapID+":t2" {
+		t.Fatalf("expected only unplaced t2 sent to AI, got %v", receivedTopicIDs)
+	}
+
+	_, storedTopics, err := cmStore.GetCourseMap(studentID, mapID)
+	if err != nil {
+		t.Fatalf("get map: %v", err)
+	}
+	for _, tr := range storedTopics {
+		switch tr.ID {
+		case mapID + ":t1":
+			if !tr.StudentConfirmed || tr.Status != "confirmed" || tr.ConceptID != confirmedConceptID {
+				t.Fatalf("confirmed topic was altered: %+v", tr)
+			}
+		case mapID + ":t2":
+			if tr.ConceptID == "" {
+				t.Fatalf("unplaced topic t2 was not placed: %+v", tr)
+			}
+			if tr.StudentConfirmed || tr.Status != "suggested" {
+				t.Fatalf("AI-resolved topic must land as suggested and unconfirmed: %+v", tr)
+			}
+		case mapID + ":t3":
+			if tr.Status != "rejected" || tr.ConceptID != "" {
+				t.Fatalf("rejected topic was altered: %+v", tr)
+			}
+		}
+	}
+}
+
+func TestCourseMapperReanalyzePreservesConfirmedTopics(t *testing.T) {
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+
+	chain := stubChain(t, pipelineChat(
+		`{"raw_title":"Matrix Operations","unit":"Unit 1","normalized_math":"matrix operations","domains":["linear_algebra"],"source_page":1}`,
+		`{"raw_title":"Vector Spaces","unit":"Unit 2","normalized_math":"vector spaces","domains":["linear_algebra"],"source_page":1}`,
+	))
+	s, mux, _, token, studentID := courseMapperServerOn(t, store, "reanalyze_preserve", "Engine!n1",
+		WithAI(chain, ai.NewQuota(ai.NewMemUsageStore(), 5, 0), AILimits{GoalMaxTokens: 500}))
+	seedPremium(t, store, studentID)
+
+	cmStore := store.CourseMapper()
+	docID := "doc-reanalyze"
+	if err := cmStore.CreateCourseDocument(storage.CourseDocument{
+		ID:          docID,
+		StudentID:   studentID,
+		Filename:    "linalg.md",
+		ContentType: "text/markdown",
+		SizeBytes:   120,
+		SHA256:      "reanalyze-sha",
+		Status:      "extracted",
+		Original:    []byte("# Linear Algebra\n\n## Unit 1\n- Matrix Operations\n- Vector Spaces\n"),
+	}); err != nil {
+		t.Fatalf("create doc: %v", err)
+	}
+
+	order := s.eng.GetDAG().Order()
+	if len(order) == 0 {
+		t.Fatal("empty test DAG")
+	}
+	keptConceptID, keptLabel := order[len(order)-1].ID, order[len(order)-1].Label
+	mapID := "map-reanalyze"
+	if err := cmStore.CreateCourseMap(storage.CourseMapRecord{
+		ID:           mapID,
+		DocumentID:   docID,
+		StudentID:    studentID,
+		MetaJSON:     `{"title":{"value":"Linear Algebra"},"daily_minutes":30}`,
+		DailyMinutes: 30,
+		Status:       "draft",
+	}, []storage.CourseTopicRecord{
+		{
+			ID:               mapID + ":c1",
+			MapID:            mapID,
+			Ordinal:          1,
+			Name:             "My Confirmed Topic",
+			OriginalName:     "My Confirmed Topic",
+			ConceptID:        keptConceptID,
+			ConceptLabel:     keptLabel,
+			Confidence:       "high",
+			Status:           "confirmed",
+			StudentConfirmed: true,
+		},
+	}); err != nil {
+		t.Fatalf("create map: %v", err)
+	}
+
+	req := httptest.NewRequest(http.MethodPost, "/api/course-mapper/maps/"+mapID+"/reanalyze", strings.NewReader(`{"preserve_confirmed":true}`))
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d: %s", rec.Code, rec.Body.String())
+	}
+	var resp struct {
+		UsedAI         bool   `json:"used_ai"`
+		Provider       string `json:"provider"`
+		PreservedCount int    `json:"preserved_count"`
+		TopicCount     int    `json:"topic_count"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if !resp.UsedAI || resp.PreservedCount != 1 || resp.TopicCount < 2 {
+		t.Fatalf("unexpected reanalyze response: %+v", resp)
+	}
+
+	_, storedTopics, err := cmStore.GetCourseMap(studentID, mapID)
+	if err != nil {
+		t.Fatalf("get map: %v", err)
+	}
+	foundPreserved := false
+	for _, tr := range storedTopics {
+		if tr.Name == "My Confirmed Topic" && tr.StudentConfirmed && tr.ConceptID == keptConceptID {
+			foundPreserved = true
+		}
+	}
+	if !foundPreserved {
+		t.Fatalf("confirmed topic was not preserved across reanalyze: %+v", storedTopics)
 	}
 }

@@ -37,6 +37,8 @@ import {
   getProgress,
   importCourseDocumentFromUrl,
   listCourseMapper,
+  reanalyzeCourseMap,
+  resolveCourseMapUnplaced,
   resumeGoalDiagnostic,
   retryCourseDocument,
   startCourseMapperDiagnostic,
@@ -151,6 +153,9 @@ export default function CourseMapperPage() {
   const [aiSuggestions, setAiSuggestions] = useState<CourseSuggestion[]>([])
   const [aiError, setAiError] = useState('')
   const [aiBusy, setAiBusy] = useState(false)
+  const [aiBatchBusy, setAiBatchBusy] = useState<'resolve' | 'reanalyze' | null>(null)
+  const [aiBatchNotice, setAiBatchNotice] = useState('')
+  const [aiBatchError, setAiBatchError] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [sourceUrl, setSourceUrl] = useState('')
   const [pastedTitle, setPastedTitle] = useState('')
@@ -330,6 +335,8 @@ export default function CourseMapperPage() {
         setAiTopicID('')
         setAiSuggestions([])
         setAiError('')
+        setAiBatchNotice('')
+        setAiBatchError('')
         // A selected course opens as a workspace, not as a hidden list row.
         // An explicit later navigation (Syllabus, Check, Plan) is preserved.
         setStage((current) => (current === 'home' || current === 'overview' ? 'overview' : current))
@@ -875,6 +882,101 @@ export default function CourseMapperPage() {
       setAiError(getErrorMessage(err))
     } finally {
       setAiBusy(false)
+    }
+  }
+
+  const resolveUnplacedWithAI = async () => {
+    if (!map || aiBatchBusy || aiBusy) return
+    setAiBatchError('')
+    setAiBatchNotice('')
+    setAiBatchBusy('resolve')
+    try {
+      let activeMap = map
+      if (hasUnsavedChanges) {
+        const saved = await saveMap()
+        if (!saved) return
+        activeMap = saved
+      }
+      const res = await resolveCourseMapUnplaced(activeMap.id)
+      if (res.map) {
+        setMap(res.map)
+        setDraftTopics(res.map.topics)
+        setMeta(res.map.meta)
+      }
+      if (!res.used_ai) {
+        const reasonMap: Record<string, string> = {
+          disabled: 'No cloud AI model is connected yet. Connect a provider in the top bar or Settings -> AI Models.',
+          no_unplaced: 'There are no unplaced topics left to resolve.',
+          timeout: 'The AI model timed out while matching unplaced topics. Try again or switch to a faster model.',
+          provider: 'The AI provider returned an error while resolving unplaced topics. Check your key or model in Settings.',
+          daily_cap: 'Daily built-in AI allowance reached. Connect your own API key to continue.',
+        }
+        setAiBatchError(reasonMap[res.reason ?? 'provider'] ?? reasonMap.provider)
+        return
+      }
+      const modelTag = res.provider
+        ? res.model
+          ? `${res.provider} (${res.model})`
+          : res.provider
+        : 'AI'
+      if (res.resolved_count > 0) {
+        const msg = `${modelTag} suggested concepts for ${res.resolved_count} of ${res.attempted_count} unplaced topics. Review and confirm when ready.`
+        setAiBatchNotice(msg)
+        setAnnouncement(msg)
+      } else {
+        setAiBatchNotice(`${modelTag} reviewed ${res.attempted_count} unplaced topics and found no clean canonical match. Edit the wording or leave them out.`)
+      }
+      await refreshList()
+    } catch (err) {
+      setAiBatchError(getErrorMessage(err))
+    } finally {
+      setAiBatchBusy(null)
+    }
+  }
+
+  const reanalyzeWithAI = async (preserveConfirmed: boolean) => {
+    if (!map || aiBatchBusy || aiBusy) return
+    setAiBatchError('')
+    setAiBatchNotice('')
+    setAiBatchBusy('reanalyze')
+    try {
+      let activeMap = map
+      if (hasUnsavedChanges) {
+        const saved = await saveMap()
+        if (!saved) return
+        activeMap = saved
+      }
+      const res = await reanalyzeCourseMap(activeMap.id, preserveConfirmed)
+      if (!res.used_ai) {
+        const reasonMap: Record<string, string> = {
+          disabled: 'No cloud AI model is connected yet. Connect a provider in the top bar or Settings -> AI Models.',
+          timeout: 'The AI model timed out while re-analyzing the syllabus. Try again or pick a faster model.',
+          provider: 'The AI provider returned an error while re-analyzing the syllabus. Check your key or model in Settings.',
+          daily_cap: 'Daily built-in AI allowance reached. Connect your own API key to continue.',
+        }
+        setAiBatchError(reasonMap[res.reason ?? 'provider'] ?? reasonMap.provider)
+        return
+      }
+      setMap(res.map)
+      setDraftTopics(res.map.topics)
+      setMeta(res.map.meta)
+      setAiSuggestions([])
+      setAiTopicID('')
+      setAiError('')
+      const modelTag = res.provider
+        ? res.model
+          ? `${res.provider} (${res.model})`
+          : res.provider
+        : 'AI'
+      const keptNote = res.preserved_count > 0 ? ` (${res.preserved_count} confirmed kept)` : ''
+      const msg = `Re-analyzed syllabus with ${modelTag}: ${res.topic_count} topics ready for review${keptNote}.`
+      setAiBatchNotice(msg)
+      setAnnouncement(msg)
+      await refreshList()
+    } catch (err) {
+      setAiBatchError(getErrorMessage(err))
+    } finally {
+      setAiBatchBusy(null)
     }
   }
 
@@ -1789,10 +1891,20 @@ export default function CourseMapperPage() {
             hasUnsavedChanges={hasUnsavedChanges}
             initialFilter={topicFilter}
             focusedTopicID={focusedTopicID}
+            aiBusy={aiBusy}
+            aiTopicID={aiTopicID}
+            aiSuggestions={aiSuggestions}
+            aiError={aiError}
+            aiBatchBusy={aiBatchBusy}
+            aiBatchNotice={aiBatchNotice}
+            aiBatchError={aiBatchError}
             onChangeTopic={(index, next) =>
               setDraftTopics((current) => current.map((t, i) => (i === index ? next : t)))
             }
             onAcceptSuggestion={acceptRescueSuggestion}
+            onAskAI={askAIForMatch}
+            onResolveUnplacedWithAI={resolveUnplacedWithAI}
+            onReanalyzeWithAI={reanalyzeWithAI}
             onAddSibling={addSiblingTopic}
             onAddManualTopic={addManualTopic}
             onAcceptAllHigh={acceptAllHighConfidence}

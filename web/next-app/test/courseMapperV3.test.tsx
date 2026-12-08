@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import EmptyMap from '../components/course-mapper/EmptyMap'
 import OriginBadge from '../components/course-mapper/OriginBadge'
@@ -32,6 +32,8 @@ const api = vi.hoisted(() => ({
   getLessonKPs: vi.fn(),
   submitGoalAnswer: vi.fn(),
   suggestCourseTopic: vi.fn(),
+  resolveCourseMapUnplaced: vi.fn(),
+  reanalyzeCourseMap: vi.fn(),
   acceptCourseTopicSuggestion: vi.fn(),
   addCourseMapTopic: vi.fn(),
 }))
@@ -1009,5 +1011,115 @@ describe('CourseMapperPage v3 flows', () => {
     const tutorTabs = screen.getAllByRole('button', { name: 'Socratic Tutor' })
     fireEvent.click(tutorTabs[0])
     expect(await screen.findByTestId('course-socratic-studio')).toBeTruthy()
+  })
+
+  it('exposes balanced AI controls in Topics workspace for unplaced resolution and syllabus re-analysis', async () => {
+    window.history.replaceState({}, '', '/course-mapper?map=m-ai-bal')
+    const aiMap: CourseMap = {
+      id: 'm-ai-bal',
+      document_id: 'd-ai-bal',
+      meta: { ...baseMeta, title: courseField('MATH 204 Linear Algebra') },
+      status: 'draft',
+      origin: 'outline',
+      daily_minutes: 30,
+      diagnostics: ['extractor=local', 'ai_extract=fallback:timeout'],
+      created_at: '2026-12-08T00:00:00Z',
+      updated_at: '2026-12-08T00:00:00Z',
+      topics: [
+        {
+          id: 'm-ai-bal:t1',
+          original_name: 'Eigenvalues',
+          name: 'Eigenvalues',
+          source_location: 'p.1',
+          concept_id: 'linalg.eigen',
+          concept_label: 'Eigenvalues and Eigenvectors',
+          confidence: 'high',
+          rationale: 'Matched directly.',
+          status: 'confirmed',
+          student_confirmed: true,
+        },
+        {
+          id: 'm-ai-bal:t2',
+          original_name: 'Characteristic polynomials',
+          name: 'Characteristic polynomials',
+          source_location: 'p.2',
+          concept_id: '',
+          concept_label: '',
+          confidence: 'unmatched',
+          rationale: '',
+          status: 'unmatched',
+          student_confirmed: false,
+        },
+      ],
+    }
+
+    const resolvedMap: CourseMap = {
+      ...aiMap,
+      diagnostics: ['extractor=local', 'ai_provider=deepseek', 'ai_model=deepseek-chat'],
+      topics: [
+        aiMap.topics[0],
+        {
+          ...aiMap.topics[1],
+          concept_id: 'linalg.eigen',
+          concept_label: 'Eigenvalues and Eigenvectors',
+          confidence: 'high',
+          rationale: 'Characteristic polynomials define eigenvalues.',
+          status: 'suggested',
+          student_confirmed: false,
+        },
+      ],
+    }
+
+    api.listCourseMapper.mockResolvedValue({
+      documents: [{ id: 'd-ai-bal', filename: 'math204.pdf', format: 'pdf', status: 'extracted', page_count: 4, warnings: [], created_at: '2026-12-08T00:00:00Z', updated_at: '2026-12-08T00:00:00Z' }],
+      maps: [{ id: 'm-ai-bal', document_id: 'd-ai-bal', title: 'MATH 204 Linear Algebra', status: 'draft', origin: 'outline', topic_count: 2, matched_count: 1, unmatched_count: 1, daily_minutes: 30, updated_at: '2026-12-08T00:00:00Z' }],
+      limits: { max_bytes: 12 << 20, max_pages: 200 },
+    })
+    api.getCourseMap.mockResolvedValue(aiMap)
+    api.getCourseMapperDashboard.mockResolvedValue({
+      map: aiMap,
+      plan: undefined,
+      readiness: { level: 'in_progress', coverage_percent: 50, mastery_percent: 0, retention_percent: 0, unmatched_topics: 1, evidence: 'Active', evidence_sufficient: false },
+      unmatched: [aiMap.topics[1]],
+      weak_prerequisites: [],
+      due_reviews: 0,
+    })
+    api.resolveCourseMapUnplaced.mockResolvedValue({
+      map: resolvedMap,
+      used_ai: true,
+      resolved_count: 1,
+      attempted_count: 1,
+      provider: 'deepseek',
+      model: 'deepseek-chat',
+    })
+    api.reanalyzeCourseMap.mockResolvedValue({
+      map: resolvedMap,
+      used_ai: true,
+      provider: 'deepseek',
+      model: 'deepseek-chat',
+      preserved_count: 1,
+      topic_count: 2,
+      mapped_count: 2,
+    })
+
+    render(<CourseMapperPage />)
+    expect(await screen.findByRole('heading', { name: 'MATH 204 Linear Algebra' })).toBeTruthy()
+
+    // Open Topics workspace tab (wait for workspace shell tabs to mount)
+    const topicsTabs = await screen.findAllByRole('button', { name: /^Topics/ })
+    fireEvent.click(topicsTabs[0])
+    const aiBar = await screen.findByTestId('topics-ai-bar')
+    expect(within(aiBar).getByText('AI fallback: timeout')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Ask AI for a match' })).toBeTruthy()
+
+    // Batch resolve unplaced topics with AI
+    fireEvent.click(within(aiBar).getByRole('button', { name: 'Resolve unplaced with AI (1)' }))
+    await waitFor(() => expect(api.resolveCourseMapUnplaced).toHaveBeenCalledWith('m-ai-bal'))
+    expect(await within(aiBar).findByText(/deepseek \(deepseek-chat\) suggested concepts for 1 of 1 unplaced topics/)).toBeTruthy()
+
+    // Re-analyze syllabus with AI (preserving confirmed topics by default)
+    fireEvent.click(within(aiBar).getByRole('button', { name: 'Re-analyze syllabus with AI' }))
+    await waitFor(() => expect(api.reanalyzeCourseMap).toHaveBeenCalledWith('m-ai-bal', true))
+    expect(await within(aiBar).findByText(/Re-analyzed syllabus with deepseek \(deepseek-chat\): 2 topics ready for review \(1 confirmed kept\)/)).toBeTruthy()
   })
 })

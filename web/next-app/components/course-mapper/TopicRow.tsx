@@ -5,6 +5,7 @@ import ReasoningLink from '../ReasoningLink'
 import {
   getLessonKPs,
   type CourseOrigin,
+  type CourseSuggestion,
   type CourseTopic,
 } from '../../lib/api'
 
@@ -21,8 +22,13 @@ export interface TopicRowProps {
   graph: GraphNodeSummary[]
   busy?: boolean
   highlighted?: boolean
+  aiBusy?: boolean
+  aiActive?: boolean
+  aiSuggestions?: CourseSuggestion[]
+  aiError?: string
   onChange: (next: CourseTopic) => void
   onAcceptSuggestion?: (topicId: string, conceptId: string) => void | Promise<void>
+  onAskAI?: (topic: CourseTopic) => void
   onAddSibling?: (parent?: string) => void
 }
 
@@ -103,8 +109,13 @@ export default function TopicRow({
   graph,
   busy,
   highlighted,
+  aiBusy,
+  aiActive,
+  aiSuggestions,
+  aiError,
   onChange,
   onAcceptSuggestion,
+  onAskAI,
   onAddSibling,
 }: TopicRowProps) {
   const [query, setQuery] = useState('')
@@ -314,13 +325,66 @@ export default function TopicRow({
             </div>
           ) : null}
 
-          <button
-            type="button"
-            onClick={() => setSearching(true)}
-            className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue hover:border-mathua-blue"
-          >
-            Choose a concept
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSearching(true)}
+              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-blue hover:border-mathua-blue"
+            >
+              Choose a concept
+            </button>
+            {onAskAI && topic.status !== 'rejected' ? (
+              <button
+                type="button"
+                disabled={busy || aiBusy}
+                onClick={() => onAskAI(topic)}
+                className="min-h-[44px] border border-mathua-blue bg-mathua-bg px-3 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint disabled:opacity-50"
+              >
+                {aiBusy && aiActive ? 'Asking AI...' : 'Ask AI for a match'}
+              </button>
+            ) : null}
+          </div>
+
+          {aiActive && ((aiSuggestions && aiSuggestions.length > 0) || aiError) ? (
+            <div className="mt-2 border border-mathua-border bg-mathua-bg p-2.5" role="status" aria-live="polite">
+              {aiError ? <p className="text-xs text-mathua-muted break-words">{aiError}</p> : null}
+              {aiSuggestions && aiSuggestions.length > 0 ? (
+                <>
+                  <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">AI suggestions (review to apply)</p>
+                  <ul className="mt-1.5 space-y-1.5">
+                    {aiSuggestions.map((suggestion) => (
+                      <li key={suggestion.concept_id} className="flex flex-col gap-1 border border-mathua-border bg-mathua-surface p-2 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0">
+                          <p className="text-xs text-mathua-primary break-words">{suggestion.concept_label}</p>
+                          <p className="mt-0.5 text-[11px] text-mathua-muted break-words">{suggestion.reason}</p>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() =>
+                            onChange({
+                              ...topic,
+                              concept_id: suggestion.concept_id,
+                              concept_label: suggestion.concept_label,
+                              confidence: 'medium',
+                              rationale: suggestion.reason,
+                              status: 'suggested',
+                              student_confirmed: false,
+                              kp_ordinals: [],
+                              suggested: [],
+                            })
+                          }
+                          className="min-h-[36px] shrink-0 border border-mathua-blue px-2.5 font-mono text-[10px] text-mathua-blue hover:bg-mathua-blue-faint disabled:opacity-50"
+                        >
+                          Use suggestion
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </div>
+          ) : null}
 
           {supportingNodes.length > 0 ? (
             <div className="mt-2">

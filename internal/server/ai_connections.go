@@ -1023,6 +1023,106 @@ func (s *Server) aiChainForStudentTask(ctx context.Context, studentID, taskKey s
 	return s.aiChain, false
 }
 
+// routedStudentCompleter adapts completeStudentAI to coursemapper.AICompleter
+// so BYOK Course Mapper calls enforce strict routing, spending caps and usage
+// logging automatically while falling back to the server chain only when the
+// learner has no connected AI provider.
+type routedStudentCompleter struct {
+	s         *Server
+	studentID string
+	taskKey   string
+	isBYOK    bool
+	fallback  *ai.Chain
+}
+
+func (c *routedStudentCompleter) Enabled() bool {
+	if c == nil {
+		return false
+	}
+	if c.isBYOK {
+		return true
+	}
+	return c.fallback != nil && c.fallback.Enabled()
+}
+
+func (c *routedStudentCompleter) Complete(ctx context.Context, class ai.DataClass, req ai.Request) (ai.Result, error) {
+	if c == nil {
+		return ai.Result{}, errors.New("ai: disabled")
+	}
+	if c.isBYOK {
+		res := c.s.routeAIForStudent(ctx, c.studentID, c.taskKey, req)
+		if res.UsingUserModel {
+			if res.Err != nil {
+				return ai.Result{}, res.Err
+			}
+			resp := res.Response
+			if resp.Model == "" {
+				resp.Model = res.ModelID
+			}
+			return ai.Result{
+				Provider: res.ProviderID,
+				Response: resp,
+			}, nil
+		}
+		if c.fallback != nil && c.fallback.Enabled() {
+			return c.fallback.Complete(ctx, class, req)
+		}
+		return ai.Result{}, errors.New("ai: no connected provider available")
+	}
+	if c.fallback == nil || !c.fallback.Enabled() {
+		return ai.Result{}, errors.New("ai: disabled")
+	}
+	return c.fallback.Complete(ctx, class, req)
+}
+
+// studentTaskCompleter returns an AICompleter scoped to a semantic task key
+// (such as "course_map_extract" or "course_map_structure") along with whether
+// the learner's own BYOK connection is active.
+func (s *Server) studentTaskCompleter(ctx context.Context, studentID, taskKey string) (*routedStudentCompleter, bool) {
+	if ecoStore := s.aiEcosystemStore(); ecoStore != nil && studentID != "" {
+		s.syncLegacyBYOKToConnections(ctx, studentID, ecoStore)
+		if conns, err := ecoStore.ListAIConnections(studentID); err == nil && len(conns) > 0 {
+			hasServerConn := false
+			for _, conn := range conns {
+				if conn.ExecutionMode != "browser_local" {
+					hasServerConn = true
+					break
+				}
+			}
+			if !hasServerConn {
+				return nil, true
+			}
+			return &routedStudentCompleter{
+				s:         s,
+				studentID: studentID,
+				taskKey:   taskKey,
+				isBYOK:    true,
+			}, true
+		}
+	}
+	if s.credVault != nil && studentID != "" {
+		if chain := s.buildBYOKChain(ctx, studentID); chain != nil && chain.Enabled() {
+			return &routedStudentCompleter{
+				s:         s,
+				studentID: studentID,
+				taskKey:   taskKey,
+				isBYOK:    false,
+				fallback:  chain,
+			}, true
+		}
+	}
+	if s.aiChain == nil || !s.aiChain.Enabled() {
+		return nil, false
+	}
+	return &routedStudentCompleter{
+		s:         s,
+		studentID: studentID,
+		taskKey:   taskKey,
+		isBYOK:    false,
+		fallback:  s.aiChain,
+	}, false
+}
+
 func (s *Server) syncLegacyBYOKToConnections(ctx context.Context, studentID string, ecoStore storage.AIEcosystemStore) {
 	if s.credVault == nil || ecoStore == nil || studentID == "" {
 		return
@@ -1116,9 +1216,9 @@ func (s *Server) resolveAIConnectionBaseURL(m ecosystem.ProviderManifest, conn s
 
 func (s *Server) httpClientForConnection(m ecosystem.ProviderManifest) *http.Client {
 	if m.SupportsCustomBaseURL {
-		return ai.NewSSRFProtectedClient(15*time.Second, allowLocalAIEndpoints())
+		return ai.NewSSRFProtectedClient(45*time.Second, allowLocalAIEndpoints())
 	}
-	return &http.Client{Timeout: 15 * time.Second}
+	return &http.Client{Timeout: 45 * time.Second}
 }
 
 func (s *Server) loadRoutingView(studentID string, ecoStore storage.AIEcosystemStore, conns []storage.AIConnectionRecord) aiRoutingView {

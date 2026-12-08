@@ -71,14 +71,16 @@ export default function CourseMapperHelpPage() {
                 <div><dt className="text-mathua-primary">Empty maps</dt><dd className="text-mathua-muted">If a scan has no readable text or no concepts are found, you can still choose Add topics to build the map yourself or Discard to remove it.</dd></div>
                 <div><dt className="text-mathua-primary">Socratic Tutor</dt><dd className="text-mathua-muted">First-class workspace tab for step-by-step mathematical coaching tied to your current course and syllabus concepts.</dd></div>
                 <div><dt className="text-mathua-primary">AI model button</dt><dd className="text-mathua-muted">Switch or connect your own AI provider, OpenRouter gateway or local runtime directly from the workspace without leaving your course.</dd></div>
-                <div><dt className="text-mathua-primary">Ask AI for a better match</dt><dd className="text-mathua-muted">Optional. Sends only that line and a shortlist of existing concepts, never your file. You still choose.</dd></div>
+                <div><dt className="text-mathua-primary">Resolve unplaced with AI</dt><dd className="text-mathua-muted">Optional. Sends only unplaced syllabus lines and their server-owned candidate shortlists in one batched request. Results appear as Needs check so you still confirm.</dd></div>
+                <div><dt className="text-mathua-primary">Re-analyze syllabus with AI</dt><dd className="text-mathua-muted">Optional. Re-cleans a stored syllabus outline using your connected model while keeping already-confirmed topics by default.</dd></div>
+                <div><dt className="text-mathua-primary">Ask AI for a match</dt><dd className="text-mathua-muted">Optional. Available on every unplaced topic in both the Topics tab and Overview rail. Sends only that line and a shortlist of canonical concepts.</dd></div>
               </dl>
             </div>
             <div className="border border-mathua-border bg-mathua-surface p-4">
               <h2 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">What the app will not do</h2>
               <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-mathua-muted">
                 <li>It does not publish your file or add it to the shared curriculum.</li>
-                <li>It does not send your file to AI. The optional matching assistant sends one line and a shortlist only when you press the button.</li>
+                <li>It does not send your raw file to AI when no model is connected. When AI is enabled, only a compact structural outline or unplaced lines plus a verified candidate shortlist are sent.</li>
                 <li>It does not invent a canonical concept. Not placed lines stay out of the course.</li>
                 <li>It does not mark a low-confidence suggestion or an AI suggestion as confirmed without you.</li>
                 <li>It does not count a suggested topic as covered.</li>
