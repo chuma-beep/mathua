@@ -348,7 +348,7 @@ export default function TopicsWorkspace({
 
   return (
     <section aria-label="Fix syllabus" data-testid="topics-workspace" className="mt-4 min-w-0">
-      <div className="sticky top-12 sm:top-14 z-20 border border-mathua-border bg-mathua-bg px-4 py-3 space-y-3">
+      <div className="lg:sticky lg:top-14 z-20 border border-mathua-border bg-mathua-bg px-4 py-3 space-y-3">
         <div className="flex flex-nowrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -549,8 +549,8 @@ export default function TopicsWorkspace({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="min-w-0 flex-1 sm:flex-none">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <label className="block w-full min-w-0 sm:w-64">
               <span className="sr-only">Search topics</span>
               <input
                 type="search"
@@ -558,7 +558,7 @@ export default function TopicsWorkspace({
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search topics, concepts or units..."
                 aria-label="Search topics"
-                className="min-h-[44px] sm:min-h-[36px] w-full min-w-[190px] border border-mathua-border bg-mathua-bg px-3 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue sm:w-64"
+                className="min-h-[44px] sm:min-h-[36px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-base sm:text-xs text-mathua-primary focus:border-mathua-blue"
               />
             </label>
             {unitNames.length >= 2 ? (
@@ -566,7 +566,7 @@ export default function TopicsWorkspace({
                 type="button"
                 aria-pressed={groupByUnit}
                 onClick={() => setGroupByUnit((v) => !v)}
-                className={`min-h-[36px] border px-2.5 font-mono text-[10px] ${
+                className={`min-h-[44px] sm:min-h-[36px] w-full sm:w-auto shrink-0 border px-2.5 font-mono text-[10px] ${
                   groupByUnit
                     ? 'border-mathua-blue text-mathua-blue'
                     : 'border-mathua-border text-mathua-muted hover:text-mathua-primary'

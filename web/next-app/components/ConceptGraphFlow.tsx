@@ -413,7 +413,7 @@ function SearchOverlay({
   return (
     <div
       ref={boxRef}
-      className="absolute top-2.5 left-[62px] sm:left-16 z-[5] w-[min(calc(100%-76px),240px)] sm:w-[240px] font-mono"
+      className="absolute top-2.5 left-[64px] right-[86px] sm:right-auto sm:left-16 sm:w-[240px] z-[5] font-mono"
     >
       <input
         value={query}
@@ -469,22 +469,11 @@ function AmbientToggle({
       onClick={onToggle}
       title="Toggle edge flow animation"
       aria-label="Toggle edge flow animation"
-      style={{
-        position: 'absolute',
-        top: 10,
-        right: 10,
-        zIndex: 5,
-        height: 30,
-        padding: '0 12px',
-        fontSize: 10,
-        textTransform: 'uppercase',
-        letterSpacing: '0.05em',
-        fontFamily: "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
-        color: enabled ? '#fff' : 'var(--text-muted)',
-        background: enabled ? 'var(--accent-blue)' : 'var(--surface-elevated)',
-        border: '0.5px solid var(--border-strong)',
-        cursor: 'pointer',
-      }}
+      className={`absolute top-2.5 right-2.5 z-[5] inline-flex min-h-[44px] sm:min-h-0 sm:h-9 items-center px-2.5 font-mono text-[10px] uppercase tracking-[0.05em] border-[0.5px] border-mathua-border-strong cursor-pointer transition-colors ${
+        enabled
+          ? 'bg-mathua-blue text-white'
+          : 'bg-mathua-surface-elevated text-mathua-muted hover:text-mathua-primary'
+      }`}
     >
       {/* An icon rather than the play glyph (U+23F5) this replaced, which sat at an
           unpredictable baseline next to the word below. */}
@@ -516,7 +505,7 @@ function ListToggleButton({
       title="Browse concepts as a keyboard-accessible list"
       aria-expanded={open}
       aria-label={open ? 'Close concept list' : 'Open concept list'}
-      className={`absolute top-2.5 left-2.5 z-[6] min-h-[36px] h-9 px-2.5 text-[10px] uppercase tracking-[0.05em] font-mono border-[0.5px] border-mathua-border-strong cursor-pointer transition-colors ${open ? 'bg-mathua-teal text-white' : 'bg-mathua-surface-elevated text-mathua-muted hover:text-mathua-primary'}`}
+      className={`absolute top-2.5 left-2.5 z-[6] min-h-[44px] sm:min-h-[36px] sm:h-9 px-2.5 text-[10px] uppercase tracking-[0.05em] font-mono border-[0.5px] border-mathua-border-strong cursor-pointer transition-colors ${open ? 'bg-mathua-teal text-white' : 'bg-mathua-surface-elevated text-mathua-muted hover:text-mathua-primary'}`}
     >
       {LIST_TOGGLE_LABEL}
     </button>
@@ -571,18 +560,9 @@ function ListView({
     <div
       role="dialog"
       aria-label="Concept list"
-      style={{
-        position: 'absolute',
-        inset: '48px 8px 8px 8px',
-        zIndex: 6,
-        display: 'flex',
-        flexDirection: 'column',
-        background: 'var(--surface-elevated)',
-        border: '0.5px solid var(--border)',
-        overflow: 'hidden',
-      }}
+      className="absolute inset-x-2 bottom-2 top-[60px] sm:top-12 z-[6] flex flex-col overflow-hidden border-[0.5px] border-mathua-border bg-mathua-surface-elevated"
     >
-      <div style={{ padding: 8 }}>
+      <div className="p-2">
         <input
           ref={inputRef}
           value={query}
@@ -595,17 +575,7 @@ function ListView({
           }}
           placeholder="Filter concepts…"
           aria-label="Filter concepts"
-          style={{
-            width: '100%',
-            height: 28,
-            padding: '0 8px',
-            fontSize: 11,
-            fontFamily: 'inherit',
-            color: 'var(--text-primary)',
-            background: 'var(--surface-elevated)',
-            border: '0.5px solid var(--border-strong)',
-            outline: 'none',
-          }}
+          className="min-h-[44px] sm:min-h-0 sm:h-9 w-full border-[0.5px] border-mathua-border-strong bg-mathua-surface-elevated px-2.5 font-mono text-base sm:text-[11px] text-mathua-primary outline-none focus:border-mathua-blue"
         />
       </div>
       <div style={{ flex: 1, overflowY: 'auto', padding: '0 8px 8px' }}>

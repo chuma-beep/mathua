@@ -268,8 +268,8 @@ export default function CourseLibrary({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="min-w-0 flex-1 sm:flex-none">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <label className="block w-full min-w-0 sm:w-56">
             <span className="sr-only">Search courses</span>
             <input
               type="search"
@@ -277,52 +277,54 @@ export default function CourseLibrary({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search courses..."
               aria-label="Search courses"
-              className="min-h-[44px] sm:min-h-[36px] w-full min-w-[170px] border border-mathua-border bg-mathua-bg px-3 text-sm sm:text-xs text-mathua-primary focus:border-mathua-blue sm:w-52"
+              className="min-h-[44px] sm:min-h-[36px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-base sm:text-xs text-mathua-primary focus:border-mathua-blue"
             />
           </label>
-          <label className="inline-flex items-center gap-1.5 font-mono text-[10px] text-mathua-muted">
-            <span className="sr-only">Sort courses</span>
-            <select
-              aria-label="Sort courses"
-              value={sort}
-              onChange={(event) => setSort(event.target.value as LibrarySort)}
-              className="min-h-[44px] sm:min-h-[36px] border border-mathua-border bg-mathua-bg px-2 font-mono text-xs sm:text-[10px] text-mathua-primary"
-            >
-              <option value="recent">Recent</option>
-              <option value="exam">Exam soonest</option>
-              <option value="progress">Most progress</option>
-              <option value="title">Title A-Z</option>
-            </select>
-          </label>
-          <div className="inline-flex" role="group" aria-label="Course layout">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-w-0 flex-1 sm:flex-none items-center gap-1.5 font-mono text-[10px] text-mathua-muted">
+              <span className="sr-only">Sort courses</span>
+              <select
+                aria-label="Sort courses"
+                value={sort}
+                onChange={(event) => setSort(event.target.value as LibrarySort)}
+                className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-mathua-border bg-mathua-bg px-2.5 font-mono text-sm sm:text-[10px] text-mathua-primary"
+              >
+                <option value="recent">Recent</option>
+                <option value="exam">Exam soonest</option>
+                <option value="progress">Most progress</option>
+                <option value="title">Title A-Z</option>
+              </select>
+            </label>
+            <div className="inline-flex shrink-0" role="group" aria-label="Course layout">
+              <button
+                type="button"
+                aria-pressed={view === 'grid'}
+                onClick={() => switchView('grid')}
+                className={`min-h-[44px] sm:min-h-[36px] border px-2.5 font-mono text-[10px] ${
+                  view === 'grid' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'
+                }`}
+              >
+                Grid
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'list'}
+                onClick={() => switchView('list')}
+                className={`min-h-[44px] sm:min-h-[36px] border border-l-0 px-2.5 font-mono text-[10px] ${
+                  view === 'list' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'
+                }`}
+              >
+                List
+              </button>
+            </div>
             <button
               type="button"
-              aria-pressed={view === 'grid'}
-              onClick={() => switchView('grid')}
-              className={`min-h-[36px] border px-2.5 font-mono text-[10px] ${
-                view === 'grid' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'
-              }`}
+              onClick={() => onOpenUpload()}
+              className="min-h-[44px] sm:min-h-[36px] shrink-0 border border-mathua-blue px-3 font-mono text-xs text-mathua-blue"
             >
-              Grid
-            </button>
-            <button
-              type="button"
-              aria-pressed={view === 'list'}
-              onClick={() => switchView('list')}
-              className={`min-h-[36px] border border-l-0 px-2.5 font-mono text-[10px] ${
-                view === 'list' ? 'border-mathua-blue text-mathua-blue' : 'border-mathua-border text-mathua-muted'
-              }`}
-            >
-              List
+              + Add course
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenUpload()}
-            className="min-h-[36px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue"
-          >
-            + Add course
-          </button>
         </div>
       </div>
 
