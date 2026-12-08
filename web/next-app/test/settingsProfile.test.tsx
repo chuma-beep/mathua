@@ -563,10 +563,14 @@ describe('Settings Profile section', () => {
     render(<SettingsPage />)
     await openTab('Connections & AI')
 
-    expect(await screen.findByText('Connect ChatGPT or Claude')).toBeInTheDocument()
+    expect(await screen.findByText('Connect external AI assistants (MCP)')).toBeInTheDocument()
     const toggle = screen.getByRole('button', { name: /Advanced and developer tools/i })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByText('Connect AI tools (MCP)')).toBeNull()
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Chinese ecosystem' }))
+    expect(await screen.findByRole('button', { name: 'Qwen Code (Alibaba)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Kimi Code CLI (Moonshot AI)' })).toBeInTheDocument()
 
     fireEvent.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'true')

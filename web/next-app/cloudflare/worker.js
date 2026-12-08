@@ -16,7 +16,13 @@ const EDGE_SECRET_HEADER = 'X-Mathua-Edge-Secret'
 const COUNTRY_HEADER = 'X-Mathua-Country'
 
 function isAPI(pathname) {
-  return pathname === '/api' || pathname.startsWith('/api/')
+  return (
+    pathname === '/api' ||
+    pathname.startsWith('/api/') ||
+    pathname === '/.well-known/oauth-protected-resource' ||
+    pathname === '/.well-known/oauth-protected-resource/api/mcp' ||
+    pathname === '/.well-known/oauth-authorization-server'
+  )
 }
 
 async function proxyAPI(request, env) {

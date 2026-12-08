@@ -21,10 +21,12 @@ interface AuthQuery {
   codeChallenge: string
   codeChallengeMethod: string
   scope: string
+  resource: string
 }
 
 export default function McpAuthorizePage() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
+  const [returnTarget, setReturnTarget] = useState('')
   const [query, setQuery] = useState<AuthQuery | null>(null)
   const [client, setClient] = useState<McpOAuthClientInfo | null>(null)
   const [loading, setLoading] = useState(true)
@@ -34,6 +36,7 @@ export default function McpAuthorizePage() {
   useEffect(() => {
     const logged = isLoggedIn()
     setSignedIn(logged)
+    setReturnTarget(`${window.location.pathname}${window.location.search}`)
     const params = new URLSearchParams(window.location.search)
     const q: AuthQuery = {
       clientId: params.get('client_id') || '',
@@ -42,6 +45,7 @@ export default function McpAuthorizePage() {
       codeChallenge: params.get('code_challenge') || '',
       codeChallengeMethod: params.get('code_challenge_method') || 'S256',
       scope: params.get('scope') || 'read:study',
+      resource: params.get('resource') || '',
     }
     setQuery(q)
 
@@ -72,6 +76,7 @@ export default function McpAuthorizePage() {
         code_challenge: query.codeChallenge,
         code_challenge_method: query.codeChallengeMethod,
         scope: query.scope,
+        ...(query.resource ? { resource: query.resource } : {}),
         approve,
       })
       window.location.assign(res.redirect_url)
@@ -102,7 +107,7 @@ export default function McpAuthorizePage() {
                   Sign in to your Mathua account to approve or deny this connection.
                 </p>
                 <Link
-                  href="/login"
+                  href={returnTarget ? `/login?return=${encodeURIComponent(returnTarget)}` : '/login'}
                   className="inline-flex min-h-[40px] items-center justify-center border border-mathua-blue px-5 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
                 >
                   Sign in
@@ -124,6 +129,9 @@ export default function McpAuthorizePage() {
                   <p className="text-xs text-mathua-muted mt-1">
                     This app is requesting read-only access to your Mathua study data through MCP.
                   </p>
+                  <p className="font-mono text-[11px] text-mathua-secondary mt-2 break-all">
+                    Callback URL: <span className="text-mathua-primary">{client.redirect_uri}</span>
+                  </p>
                 </div>
 
                 <div className="border border-mathua-border bg-mathua-bg p-3 space-y-1.5">
@@ -131,8 +139,9 @@ export default function McpAuthorizePage() {
                     Scope: read:study
                   </p>
                   <ul className="list-disc pl-4 text-xs text-mathua-secondary space-y-1">
+                    <li>Read your study profile, XP goal, mastery counts and weak concepts</li>
                     <li>Read your Course Mapper courses, missing prerequisites and study plans</li>
-                    <li>Read your due spaced-repetition reviews and domain mastery counts</li>
+                    <li>Read your due spaced-repetition reviews and recent learning history</li>
                     <li>Look up curriculum prerequisites, practice hints and worked examples</li>
                   </ul>
                   <p className="text-[11px] text-mathua-muted pt-1">

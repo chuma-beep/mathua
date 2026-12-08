@@ -5314,6 +5314,7 @@ export async function decideMcpOAuthAuthorization(input: {
   code_challenge: string
   code_challenge_method: string
   scope: string
+  resource?: string
   approve: boolean
 }): Promise<{ redirect_url: string }> {
   const res = await authedFetch(`${API_BASE}/api/mcp/oauth/authorize`, {

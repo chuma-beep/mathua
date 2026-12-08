@@ -69,6 +69,8 @@ export default function CourseMapperHelpPage() {
                 <div><dt className="text-mathua-primary">Origin badges</dt><dd className="text-mathua-muted">Every map states how it was built: Read from outline, Read from schedule, Found in text or Nothing found.</dd></div>
                 <div><dt className="text-mathua-primary">Found in this section</dt><dd className="text-mathua-muted">Up to three candidate concepts spotted inside an unplaced topic section. Press Accept to apply one without leaving the page.</dd></div>
                 <div><dt className="text-mathua-primary">Empty maps</dt><dd className="text-mathua-muted">If a scan has no readable text or no concepts are found, you can still choose Add topics to build the map yourself or Discard to remove it.</dd></div>
+                <div><dt className="text-mathua-primary">Socratic Tutor</dt><dd className="text-mathua-muted">First-class workspace tab for step-by-step mathematical coaching tied to your current course and syllabus concepts.</dd></div>
+                <div><dt className="text-mathua-primary">AI model button</dt><dd className="text-mathua-muted">Switch or connect your own AI provider, OpenRouter gateway or local runtime directly from the workspace without leaving your course.</dd></div>
                 <div><dt className="text-mathua-primary">Ask AI for a better match</dt><dd className="text-mathua-muted">Optional. Sends only that line and a shortlist of existing concepts, never your file. You still choose.</dd></div>
               </dl>
             </div>

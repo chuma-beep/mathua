@@ -8,7 +8,7 @@ import { CONNECTIONS_HEADINGS } from '../../../lib/docsNav'
 export const metadata: Metadata = {
   title: 'Connections - Mathua Docs',
   description:
-    'Connect any MCP-compatible AI tool (Gemini CLI, VS Code Copilot, Cursor, Windsurf, Claude, ChatGPT), Google Drive, OneDrive, Classroom, Canvas LMS and your own AI keys with Mathua.',
+    'Connect global MCP AI clients (ChatGPT, Claude, Mistral Le Chat, Gemini CLI, Qwen Code, Kimi Code CLI, Trae, Cursor, VS Code Copilot, OpenCode), 30 AI providers, local runtimes, Google Drive, OneDrive, Classroom and Canvas LMS with Mathua.',
 }
 
 export default function ConnectionsDocsPage() {

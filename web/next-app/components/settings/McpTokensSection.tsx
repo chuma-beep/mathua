@@ -9,6 +9,7 @@ import {
   revokePersonalToken,
   type PersonalAccessToken,
 } from '../../lib/api'
+import McpClientSetupPicker from './McpClientSetupPicker'
 
 function shortDate(value?: string): string {
   if (!value) return ''
@@ -209,6 +210,7 @@ export default function McpTokensSection({ standalone = false }: { standalone?: 
               {mcpConfigSnippet}
             </pre>
           </div>
+          <McpClientSetupPicker endpointUrl={endpointUrl} token={newToken} />
         </div>
       ) : null}
 

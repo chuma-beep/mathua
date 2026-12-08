@@ -6,6 +6,7 @@ import { ChevronDown, ChevronUp } from '../icons'
 import { getMcpEndpointUrl } from '../../lib/api'
 import AIConnectionsSection from './AIConnectionsSection'
 import ConnectedAppsPanel from './ConnectedAppsPanel'
+import McpClientSetupPicker from './McpClientSetupPicker'
 import McpTokensSection from './McpTokensSection'
 import SettingsCard from './SettingsCard'
 
@@ -66,17 +67,11 @@ export default function ConnectionsSettings({ highlightedId }: ConnectionsSettin
 
       <SettingsCard
         id="setting-ai-connectors"
-        title="Connect ChatGPT or Claude"
-        description="Let ChatGPT or Claude read your Mathua course maps, missing prerequisites, due reviews and study plan so their explanations match what you are studying. Access is read-only and you can disconnect anytime."
+        title="Connect external AI assistants (MCP)"
+        description="Connect ChatGPT, Claude, Mistral Le Chat, Gemini CLI, Qwen Code, Kimi Code CLI, Trae, Cursor, VS Code Copilot, OpenCode or another MCP client to read your Mathua profile, course maps, missing prerequisites, weak concepts, due reviews and study plan. Access is strictly read-only and revocable anytime."
         highlighted={highlightedId === 'setting-ai-connectors'}
       >
         <div className="space-y-4">
-          <ol className="list-decimal pl-5 space-y-1.5 text-xs text-mathua-secondary leading-relaxed">
-            <li>Open your AI app&apos;s Apps or Connectors settings (ChatGPT or Claude).</li>
-            <li>Add a custom connection and paste your Mathua connection link below.</li>
-            <li>Sign in to Mathua when prompted and click Approve read-only access.</li>
-          </ol>
-
           <div className="flex flex-wrap items-center justify-between gap-3 border border-mathua-border bg-mathua-code px-3.5 py-2.5">
             <div className="min-w-0">
               <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
@@ -92,6 +87,8 @@ export default function ConnectionsSettings({ highlightedId }: ConnectionsSettin
               {copiedLink ? 'Copied link' : 'Copy link'}
             </button>
           </div>
+
+          <McpClientSetupPicker endpointUrl={connectorUrl} />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <p className="text-[11px] text-mathua-muted">

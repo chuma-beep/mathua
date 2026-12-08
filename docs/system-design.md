@@ -70,11 +70,12 @@ The architecture is streamlined with a single UI delivery method through the RES
 
 ### Schema Overview
 
-The schema has 75 tables. The five that carry the learning loop are `students`, `concept_progress`,
+The schema has 79 tables. The five that carry the learning loop are `students`, `concept_progress`,
 `sessions`, `attempts` and `questions`. The rest support the product around them, including
 `active_sessions`, `student_topic_speed`, `quiz_completions`, `avatar_images`,
 `password_resets`, `identities`, `email_verifications`, `link_tokens`, `question_reports`,
-`admin_invitations`, `admin_audit`, `server_sessions`, `schema_migrations` and the seven
+`admin_invitations`, `admin_audit`, `server_sessions`, `schema_migrations`,
+`personal_access_tokens`, `ai_connections`, `ai_routing_prefs`, `ai_usage_events` and the seven
 Course Mapper tables described below.
 
 ![Data Model](diagrams/system-design-data-model-dark.svg)
@@ -387,12 +388,14 @@ The web server exposes a REST API through Go's standard `net/http` package. No e
 
 | Middleware | Purpose |
 |-----------|---------|
-| `cors` | Sets `Access-Control-Allow-Origin` from `CORS_ALLOWED_ORIGINS` allowlist (`server.go:32`), handles OPTIONS (204), `Vary: Origin` |
+| `cors` | Sets `Access-Control-Allow-Origin` from `CORS_ALLOWED_ORIGINS` allowlist (`server.go:140`), handles OPTIONS (204), `Vary: Origin` |
+| `mcpPublicCORS` | Wildcard CORS without credentials for public `.well-known/oauth-*`, `/api/mcp` and OAuth register/token/revoke routes, exposing `WWW-Authenticate`, `MCP-Protocol-Version` and `Mcp-Session-Id` |
 | `logRequest` | Logs method and path |
 | `authMiddleware` | Reads `Authorization: Bearer <token>`, validates `HS256` JWT (`auth.go:98`), injects `studentID` into context |
-| `authLimiter` | Token-bucket rate limiter (5 rate, 10 burst, 1 min window) on auth endpoints `server.go:184` |
-| `writeLimiter` | 20 burst, 3s window on write endpoints (`/api/study/answer`, `/api/quiz/*`, `/api/goal/*`, `/api/reviews/*`) `server.go:185` |
-| `shareLimiter` | 10 burst, 6s window on `GET /api/share/*` `server.go:186` |
+| `authLimiter` | Token-bucket rate limiter (5 rate, 10 burst, 1 min window) on auth endpoints `server.go:209` |
+| `mcpLimiter` | Per-learner token-bucket limiter (120 rate, 40 burst, 1 min window) on `/api/mcp` keyed after PAT verification |
+| `writeLimiter` | 20 burst, 3s window on write endpoints (`/api/study/answer`, `/api/quiz/*`, `/api/goal/*`, `/api/reviews/*`) `server.go:215` |
+| `shareLimiter` | 10 burst, 6s window on `GET /api/share/*` `server.go:216` |
 
 ### All Routes
 
@@ -450,6 +453,14 @@ The web server exposes a REST API through Go's standard `net/http` package. No e
 | GET | `/api/activity` | auth | Daily activity heatmap (`?days=365`) |
 | GET | `/api/efficacy` | auth | First-pass/second-pass efficacy |
 | GET | `/api/efficacy/all` | no | Aggregate efficacy across students |
+| GET/POST/DELETE | `/api/tokens`, `/api/tokens/{id}` | auth (non-guest) | Create, list and revoke SHA-256 hashed Personal Access Tokens (`mth_pat_*`, `read:study` scope) |
+| POST/DELETE | `/api/mcp` | PAT (`read:study`), `mcpPublicCORS`, `mcpLimiter` | Stateless read-only Streamable HTTP MCP JSON-RPC 2.0 server exposing 10 study tools (`docs/mcp-integrations.md`) |
+| GET | `/.well-known/oauth-protected-resource`, `/.well-known/oauth-protected-resource/api/mcp`, `/.well-known/oauth-authorization-server` | public, `mcpPublicCORS` | RFC 9728 and RFC 8414 OAuth 2.1 discovery metadata (proxied by Cloudflare Worker on `mathua.com`) |
+| POST/GET | `/api/mcp/oauth/{register,client,token,revoke}` | public, `mcpPublicCORS` | RFC 7591 DCR, PKCE S256 + RFC 8707 resource token exchange and RFC 7009 token revocation |
+| POST | `/api/mcp/oauth/authorize` | auth (non-guest), strict `cors` | Learner approval/denial of an external MCP client request |
+| GET/POST/PUT/DELETE | `/api/ai/providers`, `/api/ai/connections`, `/api/ai/routing`, `/api/ai/usage` | auth (providers public) | Global 30-provider AI ecosystem catalog, encrypted BYOK connections, per-task capability routing and usage logs |
+| GET/POST | `/api/socratic/sessions`, `/api/socratic/turn` | auth, `aiLimiter`, `slowConcurrency` | Socratic Tutor studio and Course Mapper Socratic workspace sessions |
+| GET | `/metrics` | `MATHUA_METRICS_TOKEN` or admin JWT | Prometheus text metrics (HTTP latency histograms, SQL pool stats, SymPy stats, rate-limiter keys/rejections and Go runtime) |
 | GET | `/api/health` | no | `{"status":"ok"}` |
 
 ### Auth Flow
@@ -608,7 +619,7 @@ Trade-off: generation latency. Complex polynomial questions require a SymPy subp
 
 ### Why No ORM?
 
-The schema has 75 tables with straightforward relationships. Raw SQL with `database/sql` gives:
+The schema has 79 tables with straightforward relationships. Raw SQL with `database/sql` gives:
 - Full control over query optimization (especially the FSRS-6 review upsert and leaderboard queries)
 - No query generation overhead
 - Transparent SQL for debugging
@@ -667,8 +678,9 @@ events and maps subscription, transaction and adjustment events onto the same st
 machine. Production checkout is not enabled in this tree.
 
 The commercial tables are `entitlements`, `billing_subscriptions`, `billing_events`,
-`contributors` and `contributor_audit`. Course Mapper adds seven owner-scoped tables.
-All are included in the 75-table count.
+`contributors` and `contributor_audit`. Course Mapper adds seven owner-scoped tables, and
+MCP plus the global AI ecosystem add `personal_access_tokens`, `ai_connections`,
+`ai_routing_prefs` and `ai_usage_events`. All are included in the 79-table count.
 
 ## 13. Production Operations and Backup
 
@@ -683,6 +695,16 @@ PASS.
 A snapshot listing and a restored file are not proof of a usable restore. The integrity
 query and application read queries must pass. If the replica or credentials are
 unavailable, record the exact dependency and do not claim a production restore.
+
+For horizontal multi-replica scaling, the same binary supports process role separation
+(`--role=web|worker` or `MATHUA_ROLE`), PostgreSQL pool tuning (`MATHUA_DB_MAX_OPEN`,
+`MATHUA_DB_MAX_IDLE`, `MATHUA_DB_CONN_MAX_LIFETIME`) with optional read-replica routing
+(`DATABASE_READ_URL`), Redis shared caching and distributed token-bucket rate limiting
+(`REDIS_URL`), standalone HTTP SymPy grading with an ADR-006 circuit breaker
+(`SYMPY_SERVICE_URL` and `grading/sympy_http_server.py`), per-replica load shedding
+(`MATHUA_MAX_INFLIGHT`) and Prometheus metrics (`GET /metrics` with
+`MATHUA_METRICS_TOKEN`). Multi-process Fly manifests live in `deploy/fly.scale.toml`,
+`deploy/Dockerfile.sympy` and `deploy/fly.sympy.toml`.
 
 ## 14. Diagnostic and Placement
 

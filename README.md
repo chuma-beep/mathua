@@ -81,7 +81,7 @@ One administrator can demote nobody, including themselves. Promote a second admi
 
 > **Requirements:** Go 1.26+ (module targets `go 1.26.6`; CI/Docker build with 1.27). Python 3.11+ with `sympy` (pinned in `grading/requirements.txt`) grades `symbolic`/`polynomial`/`expression`/`complex` answers, **required for those ~32% of concepts**; the production Docker image installs it and fails the build if grading is unavailable. Runs without Python only for the pure-Go grading types. **Node 24** builds the web app in `web/next-app`. `.nvmrc` pins the exact version.
 >
-> **Env:** `DATABASE_URL` (`sqlite:mathua.db` default, or `postgres://` for production via `pgx` `postgres.go:21` / `main.go:80`), `PORT` (default `8080`), `JWT_SECRET` (hex 32 bytes or raw ≥32 chars, **required in production**, else random per run and tokens invalidate on restart `internal/auth/auth.go:45`), `CORS_ALLOWED_ORIGINS` (comma-separated allowlist, empty = allow all dev; supports `*` wildcard suffix like `https://*.preview.example.com` for previews `internal/server/server.go:32`), On Fly: `fly secrets set JWT_SECRET=$(openssl rand -hex 32) CORS_ALLOWED_ORIGINS=https://mathua.com,https://www.mathua.com`. See `.env.example`.
+> **Env:** `DATABASE_URL` (`sqlite:mathua.db` default, or `postgres://` for production via `pgx` `postgres.go:21` / `main.go:80`), `PORT` (default `8080`), `JWT_SECRET` (hex 32 bytes or raw ≥32 chars, **required in production**, else random per run and tokens invalidate on restart `internal/auth/auth.go:47`), `CORS_ALLOWED_ORIGINS` (comma-separated allowlist, empty = allow all dev; supports `*` wildcard suffix like `https://*.preview.example.com` for previews `internal/server/server.go:32`), On Fly: `fly secrets set JWT_SECRET=$(openssl rand -hex 32) CORS_ALLOWED_ORIGINS=https://mathua.com,https://www.mathua.com`. See `.env.example`.
 
 ---
 
@@ -169,7 +169,7 @@ Mathua is a Go backend with one delivery method: it serves the React + Next.js f
 Web (React + Next.js) ═══ REST API ═══ Core Engine ── Grading ── Storage
 ```
 
-The five-layer architecture, UI, API, Core Engine, Grading, Storage, is fully documented at **[`docs/architecture.md`](docs/architecture.md)** and in the interactive **[web docs](/docs/architecture)** with React Flow diagrams and pre-rendered D2 SVGs. The standalone Reasoning Lab is documented at **[`docs/reasoning-lab.md`](docs/reasoning-lab.md)**. Course Mapper is documented at **[`docs/course-mapper.md`](docs/course-mapper.md)**. External-account integrations and their security spine are documented at **[`docs/integrations.md`](docs/integrations.md)**.
+The five-layer architecture, UI, API, Core Engine, Grading, Storage, is fully documented at **[`docs/architecture.md`](docs/architecture.md)** and in the interactive **[web docs](/docs/architecture)** with React Flow diagrams and pre-rendered D2 SVGs. The standalone Reasoning Lab is documented at **[`docs/reasoning-lab.md`](docs/reasoning-lab.md)**. Course Mapper is documented at **[`docs/course-mapper.md`](docs/course-mapper.md)**. Cloud file and LMS integrations and their security spine are documented at **[`docs/integrations.md`](docs/integrations.md)**. External AI client MCP integration (`/api/mcp`, OAuth 2.1, 10 read-only tools and the global client compatibility matrix) and the 30-provider BYOK AI ecosystem are documented at **[`docs/mcp-integrations.md`](docs/mcp-integrations.md)** and in the **[Connections web guide](/docs/connections)**.
 
 ---
 

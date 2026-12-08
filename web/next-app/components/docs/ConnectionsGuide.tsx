@@ -3,26 +3,38 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { getMcpEndpointUrl } from '../../lib/api'
+import McpClientSetupPicker from '../settings/McpClientSetupPicker'
 
 const MCP_TOOLS = [
+  { name: 'get_learning_profile', detail: 'Reads your display name, username, plan tier, daily XP goal, XP totals, active destination and mastery overview.' },
   { name: 'list_course_maps', detail: 'Lists your Course Mapper courses, exam dates and readiness counts (Mathua Plus).' },
   { name: 'get_course_map_gaps', detail: 'Returns unmastered topics, missing prerequisites in DAG order, due reviews and unplaced syllabus lines (Mathua Plus).' },
   { name: 'get_study_plan', detail: 'Reads your active destination study plan or a specific Course Mapper plan with live progress.' },
   { name: 'get_concept_study_guide', detail: 'Returns knowledge-point practice hints, worked examples and prerequisite readiness for any concept.' },
   { name: 'get_due_reviews', detail: 'Lists concepts currently due for spaced-repetition review.' },
   { name: 'get_learning_progress', detail: 'Summarizes mastery counts overall and by mathematical domain.' },
+  { name: 'get_weak_concepts', detail: 'Lists attempted concepts where you currently show weakness or struggle, sorted by weakness score.' },
+  { name: 'get_learning_history', detail: 'Reads your sanitized recent learning events (answers recorded, mastery reached, diagnostics, mastery checks and XP adjustments).' },
   { name: 'explain_concept_prerequisites', detail: 'Shows direct prerequisites and unlocked concepts for a topic alongside your mastery state.' },
 ]
 
-const BYOK_PROVIDERS = [
-  { name: 'Google Gemini', model: 'gemini-2.5-flash', note: 'Official OpenAI-compatible endpoint with a free student tier.' },
-  { name: 'OpenAI', model: 'gpt-4o-mini', note: 'Direct OpenAI API endpoint.' },
-  { name: 'Anthropic', model: 'claude-3-5-haiku-latest', note: 'Direct Anthropic Messages API.' },
-  { name: 'OpenRouter', model: 'google/gemini-2.5-flash', note: 'One key reaches 300+ models including Qwen, Llama, DeepSeek, Mistral, Gemini and Claude.' },
-  { name: 'DeepSeek', model: 'deepseek-chat', note: 'Direct DeepSeek API endpoint.' },
-  { name: 'Groq', model: 'llama-3.3-70b-versatile', note: 'Fast open-weights inference via Groq.' },
-  { name: 'Mistral', model: 'mistral-small-latest', note: 'Direct Mistral API endpoint.' },
-  { name: 'xAI (Grok)', model: 'grok-3-mini', note: 'Direct xAI API endpoint.' },
+const AI_ECOSYSTEM_GROUPS = [
+  {
+    name: 'Major direct providers',
+    detail: 'OpenAI, Anthropic, Google Gemini, DeepSeek, xAI (Grok), Mistral AI and Cohere via official APIs.',
+  },
+  {
+    name: 'International providers',
+    detail: 'Alibaba Cloud Model Studio (Qwen), Z.ai (GLM), MiniMax, Moonshot AI (Kimi), Baidu Qianfan (ERNIE), Tencent Cloud and NVIDIA NIM.',
+  },
+  {
+    name: 'Aggregators and inference platforms',
+    detail: 'OpenRouter (first-class discovery and provider attribution), LiteLLM gateways, Groq, Together AI, Fireworks AI, Cerebras, DeepInfra, Novita AI, SiliconFlow, Replicate and Hugging Face.',
+  },
+  {
+    name: 'Self-hosted and local runtimes',
+    detail: 'Ollama, vLLM, LM Studio, SGLang and OpenAI-compatible endpoints with custom base URLs, HTTPS enforcement on remote hosts and server-side SSRF protection.',
+  },
 ]
 
 export default function ConnectionsGuide() {
@@ -67,7 +79,7 @@ export default function ConnectionsGuide() {
           </h2>
         </div>
         <p className="text-sm text-mathua-secondary leading-relaxed">
-          Mathua implements the open Model Context Protocol (MCP) over Streamable HTTP with OAuth 2.1 discovery and PKCE. Any web AI app that supports remote MCP connectors can connect without manually copying tokens.
+          Mathua implements the open Model Context Protocol (MCP) over Streamable HTTP (negotiating protocol versions <code className="font-mono text-xs">2025-11-25</code> through <code className="font-mono text-xs">2024-11-05</code>) with OAuth 2.1 discovery (RFC 9728 and RFC 8414), PKCE S256, RFC 8707 resource indicator checks and RFC 7009 token revocation. Any web AI app that supports remote MCP connectors can connect without manually copying tokens.
         </p>
 
         <div className="border border-mathua-border bg-mathua-surface p-3.5 space-y-2">
@@ -85,10 +97,10 @@ export default function ConnectionsGuide() {
         </div>
 
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
-          <li>Open your AI app&apos;s Connectors or MCP settings (for example Claude Web under Settings / Connectors, ChatGPT under Settings / Apps and Connectors or any other OAuth 2.1 MCP web client).</li>
+          <li>Open your AI app&apos;s Connectors or MCP settings (for example ChatGPT under Settings / Apps and Connectors, Claude under Customize / Connectors, Mistral Le Chat under Connectors or Manus under Settings / Connectors).</li>
           <li>Add a custom remote MCP server and paste the endpoint URL above.</li>
           <li>Choose OAuth authentication and start connecting. Your browser opens Mathua&apos;s read-only approval screen.</li>
-          <li>Sign in if prompted, review the <code className="font-mono text-xs">read:study</code> scope and click Approve read-only access.</li>
+          <li>Sign in if prompted, confirm the callback URL and <code className="font-mono text-xs">read:study</code> scope and click Approve read-only access.</li>
         </ol>
 
         <p className="text-xs text-mathua-muted">
@@ -104,25 +116,28 @@ export default function ConnectionsGuide() {
           </h2>
         </div>
         <p className="text-sm text-mathua-secondary leading-relaxed">
-          Use a scoped personal access token to connect any local MCP client: Gemini CLI, VS Code (GitHub Copilot), Cursor, Windsurf, Claude Desktop, Cline, Roo Code, Zed or any other Streamable HTTP MCP tool.
+          Use a scoped personal access token to connect any local or international MCP client: Claude Code, Gemini CLI, VS Code (GitHub Copilot), Cursor, Windsurf, OpenCode, Cline, Roo Code, Continue, Goose, Qwen Code, Tongyi Lingma, Kimi Code CLI, Trae or Cherry Studio (for DeepSeek, GLM, MiniMax, ERNIE and Tencent models).
         </p>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
           <li>
             Open <Link href="/settings?tab=connections#setting-mcp-tokens" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> and go to Connect AI tools (MCP).
           </li>
-          <li>Enter a label (such as Gemini CLI, VS Code or Cursor), pick an expiry (30, 90 or 365 days) and click Create token.</li>
-          <li>Click Copy config while the token is displayed. Mathua stores only a SHA-256 hash and cannot show the token again.</li>
+          <li>Enter a label (such as Qwen Code, Kimi Code, VS Code or Cursor), pick an expiry (30, 90 or 365 days) and click Create token.</li>
+          <li>Pick your client in the setup switcher or click Copy config while the token is displayed. Mathua stores only a SHA-256 hash and cannot show the token again.</li>
           <li>Paste the entry into your client&apos;s MCP config file and reload:
             <ul className="mt-1.5 list-disc pl-5 text-xs text-mathua-muted space-y-1">
-              <li>Gemini CLI: <code className="font-mono text-mathua-primary">~/.gemini/settings.json</code> (under <code className="font-mono">mcpServers</code>)</li>
-              <li>VS Code (GitHub Copilot): <code className="font-mono text-mathua-primary">.vscode/mcp.json</code></li>
-              <li>Cursor: <code className="font-mono text-mathua-primary">.cursor/mcp.json</code> or <code className="font-mono text-mathua-primary">~/.cursor/mcp.json</code></li>
-              <li>Windsurf: <code className="font-mono text-mathua-primary">~/.codeium/windsurf/mcp_config.json</code></li>
-              <li>Claude Desktop: <code className="font-mono text-mathua-primary">claude_desktop_config.json</code></li>
-              <li>Cline, Roo Code, Zed and others: add a Streamable HTTP server with the endpoint URL and <code className="font-mono">Authorization: Bearer &lt;token&gt;</code> header.</li>
+              <li>Gemini CLI and Qwen Code: <code className="font-mono text-mathua-primary">~/.gemini/settings.json</code> or <code className="font-mono text-mathua-primary">~/.qwen/settings.json</code> (using <code className="font-mono">httpUrl</code>)</li>
+              <li>VS Code (GitHub Copilot): <code className="font-mono text-mathua-primary">.vscode/mcp.json</code> (under <code className="font-mono">servers</code> with <code className="font-mono">type: &quot;http&quot;</code>)</li>
+              <li>Cursor and Kimi Code CLI: <code className="font-mono text-mathua-primary">.cursor/mcp.json</code> or <code className="font-mono text-mathua-primary">~/.kimi-code/mcp.json</code></li>
+              <li>Trae and Tongyi Lingma: <code className="font-mono text-mathua-primary">.trae/mcp.json</code> or extension MCP settings (<code className="font-mono">type: &quot;http&quot;</code>)</li>
+              <li>OpenCode: <code className="font-mono text-mathua-primary">opencode.json</code> (under <code className="font-mono">mcp</code> with <code className="font-mono">type: &quot;remote&quot;</code>)</li>
+              <li>Windsurf: <code className="font-mono text-mathua-primary">~/.codeium/windsurf/mcp_config.json</code> (using <code className="font-mono">serverUrl</code>)</li>
+              <li>Cline, Roo Code, Cherry Studio, Continue and Goose: add a Streamable HTTP server with the endpoint URL and <code className="font-mono">Authorization: Bearer &lt;token&gt;</code> header.</li>
             </ul>
           </li>
         </ol>
+
+        <McpClientSetupPicker endpointUrl={endpointUrl} />
 
         <div className="border border-mathua-border bg-mathua-surface p-3.5 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -179,34 +194,31 @@ export default function ConnectionsGuide() {
 
       <section aria-labelledby="byok" className="space-y-4 scroll-mt-24">
         <div className="border-b border-mathua-border pb-2">
-          <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Encrypted vault · 8 AI providers</p>
+          <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Encrypted vault · 30 AI providers, aggregators and local runtimes</p>
           <h2 id="byok" className="mt-1 text-xl font-normal text-mathua-primary">
             Bring your own AI key
           </h2>
         </div>
         <p className="text-sm text-mathua-secondary leading-relaxed">
-          Use your own API key from any supported provider to power optional Course Mapper AI matching suggestions and the Document Assistant.
+          Connect your own API keys, OpenRouter or LiteLLM gateways or self-hosted endpoints to power the Socratic Tutor, optional Course Mapper AI matching suggestions and the Document Assistant. You can manage providers in Settings or switch models directly from the inline AI model button inside Socratic Tutor and Course Mapper.
         </p>
         <div className="grid gap-2.5 sm:grid-cols-2">
-          {BYOK_PROVIDERS.map((p) => (
-            <div key={p.name} className="border border-mathua-border bg-mathua-surface p-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="font-mono text-xs text-mathua-primary">{p.name}</span>
-                <span className="font-mono text-[10px] text-mathua-muted">{p.model}</span>
-              </div>
-              <p className="mt-1 text-xs text-mathua-muted leading-relaxed">{p.note}</p>
+          {AI_ECOSYSTEM_GROUPS.map((g) => (
+            <div key={g.name} className="border border-mathua-border bg-mathua-surface p-3">
+              <span className="font-mono text-xs text-mathua-primary">{g.name}</span>
+              <p className="mt-1 text-xs text-mathua-muted leading-relaxed">{g.detail}</p>
             </div>
           ))}
         </div>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-mathua-secondary leading-relaxed">
-          <li>Generate an API key in your chosen provider&apos;s dashboard.</li>
+          <li>Generate an API key in your chosen provider or aggregator dashboard (or prepare your local runtime endpoint).</li>
           <li>
-            Open <Link href="/settings?tab=connections#setting-byok-keys" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> and go to Bring your own AI key.
+            Open <Link href="/settings?tab=connections#setting-ai-providers" className="text-mathua-blue hover:underline">Settings → Connections &amp; AI</Link> (or click the inline AI model button where AI is offered).
           </li>
-          <li>Click Add key for your provider, paste the key, optionally override the model ID and click Save.</li>
+          <li>Choose a provider, save your credentials, test the connection and assign preferred models per task.</li>
         </ol>
         <p className="text-xs text-mathua-muted">
-          Keys are sealed with AES-256-GCM bound to your account, never returned to your browser after saving and sent only to the provider&apos;s official API endpoint.
+          Keys are sealed with AES-256-GCM bound to your account, never returned to your browser after saving and sent only to the configured endpoint. Mathua enforces strict capability checks and never silently substitutes a different provider without your consent.
         </p>
       </section>
 
