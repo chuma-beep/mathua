@@ -1182,3 +1182,15 @@ select:focus {
   background-color: var(--bg);
   color: var(--text-primary);
 }
+
+/* Mobile WebKit (iOS Safari and iOS Chrome) automatically zooms the entire
+   viewport when a user focuses an input, textarea or select whose computed
+   font-size is smaller than 16px. Enforcing a 16px floor on mobile and touch
+   devices prevents unwanted page zoom while keeping pinch-to-zoom accessible. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

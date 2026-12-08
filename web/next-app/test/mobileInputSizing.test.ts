@@ -88,4 +88,9 @@ describe('mobile input sizing guardrail', () => {
 
     expect(offenders, offenders.join('\n')).toEqual([])
   })
+
+  it('enforces a 16px mobile font-size floor in globals.css to prevent iOS Safari focus auto-zoom', () => {
+    const css = fs.readFileSync(path.join(ROOT, 'app', 'globals.css'), 'utf8')
+    expect(css).toMatch(/@media\s*\(max-width:\s*767px\)[\s\S]*?font-size:\s*16px\s*!important/)
+  })
 })
