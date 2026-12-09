@@ -99,12 +99,12 @@ export default function CourseNowBar({
             ) : null}
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             {activeConceptId ? (
               <button
                 type="button"
                 onClick={() => onOpenLesson(activeConceptId)}
-                className="min-h-[40px] bg-mathua-blue px-4 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                className="min-h-[44px] w-full sm:w-auto bg-mathua-blue px-4 font-mono text-xs text-white hover:bg-mathua-blue-hover"
               >
                 {activeCta}
               </button>
@@ -112,9 +112,9 @@ export default function CourseNowBar({
               <button
                 type="button"
                 onClick={onPickOnGraph}
-                className="min-h-[40px] bg-mathua-blue px-4 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                className="min-h-[44px] w-full sm:w-auto bg-mathua-blue px-4 font-mono text-xs text-white hover:bg-mathua-blue-hover"
               >
-                Pick a node
+                Pick a topic
               </button>
             )}
 
@@ -122,41 +122,41 @@ export default function CourseNowBar({
               <button
                 type="button"
                 onClick={onOpenTutor}
-                className="min-h-[40px] border border-mathua-blue bg-mathua-bg px-3.5 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
+                className="min-h-[44px] w-full sm:w-auto border border-mathua-blue bg-mathua-bg px-3.5 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
               >
                 Socratic Tutor
               </button>
             ) : null}
-
-            <button
-              type="button"
-              onClick={onPickOnGraph}
-              className="min-h-[40px] border border-mathua-border bg-mathua-bg px-3 font-mono text-xs text-mathua-primary hover:border-mathua-blue"
-            >
-              Choose another node
-            </button>
-
-            <button
-              type="button"
-              onClick={onCopyStudyBrief}
-              className="min-h-[40px] border border-mathua-border bg-mathua-bg px-3 font-mono text-[11px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
-            >
-              {briefCopied ? 'Copied study brief' : 'Copy study brief'}
-            </button>
           </div>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-mathua-border pt-2.5">
-          <button
-            type="button"
-            onClick={onBeginDiagnostic}
-            disabled={diagBusy}
-            className="font-mono text-[11px] text-mathua-blue underline underline-offset-2 disabled:opacity-50"
-          >
-            {diagBusy ? 'Finding your level...' : 'Not sure? Find my level'}
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onBeginDiagnostic}
+              disabled={diagBusy}
+              className="min-h-[36px] font-mono text-[11px] text-mathua-blue underline underline-offset-2 disabled:opacity-50"
+            >
+              {diagBusy ? 'Finding your level...' : 'Not sure? Find my level'}
+            </button>
+            <button
+              type="button"
+              onClick={onPickOnGraph}
+              className="min-h-[36px] font-mono text-[11px] text-mathua-muted hover:text-mathua-blue"
+            >
+              Choose another topic
+            </button>
+            <button
+              type="button"
+              onClick={onCopyStudyBrief}
+              className="min-h-[36px] font-mono text-[11px] text-mathua-muted hover:text-mathua-blue"
+            >
+              {briefCopied ? 'Copied study brief' : 'Copy study brief'}
+            </button>
+          </div>
           <p className="text-[11px] text-mathua-muted">
-            Placement checks award no XP and keep unconfirmed topics visible.
+            Optional quick check to skip topics you already know.
           </p>
         </div>
 

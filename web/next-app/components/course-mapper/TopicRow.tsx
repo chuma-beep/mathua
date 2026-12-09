@@ -211,29 +211,20 @@ export default function TopicRow({
             : 'border-mathua-border'
       }`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <label className="min-w-0 flex-1">
-          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Topic</span>
+          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Syllabus topic</span>
           <input
             value={topic.name}
             onChange={(event) => onChange({ ...topic, name: event.target.value })}
             className="mt-1 min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-3 text-sm text-mathua-primary focus:border-mathua-blue"
           />
         </label>
-        <div className="flex flex-wrap gap-2 self-end">
-          {onAddSibling ? (
-            <button
-              type="button"
-              onClick={() => onAddSibling(topic.parent)}
-              className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
-            >
-              Add sibling topic
-            </button>
-          ) : null}
+        <div className="flex shrink-0 gap-2">
           <button
             type="button"
             onClick={() => onChange({ ...topic, status: topic.status === 'rejected' ? 'suggested' : 'rejected' })}
-            className="min-h-[44px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-red hover:text-mathua-red"
+            className="min-h-[44px] flex-1 sm:flex-none border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-red hover:text-mathua-red"
           >
             {topic.status === 'rejected' ? 'Restore' : 'Remove'}
           </button>
@@ -450,12 +441,30 @@ export default function TopicRow({
         </div>
       )}
 
-      {topic.concept_id ? (
-        <KpPicker
-          conceptId={topic.concept_id}
-          selected={topic.kp_ordinals ?? []}
-          onChange={(kp_ordinals) => onChange({ ...topic, kp_ordinals })}
-        />
+      {topic.concept_id || onAddSibling ? (
+        <details className="mt-2.5 border-t border-mathua-border pt-2">
+          <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wide text-mathua-muted hover:text-mathua-blue">
+            More options
+          </summary>
+          <div className="mt-2 space-y-2">
+            {onAddSibling ? (
+              <button
+                type="button"
+                onClick={() => onAddSibling(topic.parent)}
+                className="min-h-[40px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
+              >
+                Add related topic below
+              </button>
+            ) : null}
+            {topic.concept_id ? (
+              <KpPicker
+                conceptId={topic.concept_id}
+                selected={topic.kp_ordinals ?? []}
+                onChange={(kp_ordinals) => onChange({ ...topic, kp_ordinals })}
+              />
+            ) : null}
+          </div>
+        </details>
       ) : null}
 
       {searching ? (

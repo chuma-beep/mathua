@@ -1132,8 +1132,8 @@ describe('CourseMapperPage v3 flows', () => {
     expect(within(aiBar).getByText('AI fallback: timeout')).toBeTruthy()
     expect(screen.getAllByRole('button', { name: 'Ask AI for a match' }).length).toBeGreaterThan(0)
 
-    // Full syllabus audit & clean with AI
-    fireEvent.click(within(aiBar).getByRole('button', { name: 'Audit & clean syllabus with AI' }))
+    // Full syllabus cleanup with AI (single clear primary button)
+    fireEvent.click(within(aiBar).getByRole('button', { name: 'Clean up syllabus with AI' }))
     await waitFor(() => expect(api.auditCourseMapWithAI).toHaveBeenCalledWith('m-ai-bal', false))
     expect(await within(aiBar).findByText(/deepseek \(deepseek-chat\): 1 noise line moved to Removed, 1 marked outside curriculum/)).toBeTruthy()
     expect(await screen.findByText('Outside curriculum')).toBeTruthy()
@@ -1143,7 +1143,8 @@ describe('CourseMapperPage v3 flows', () => {
     await waitFor(() => expect(api.updateCourseMap).toHaveBeenCalledTimes(1))
     expect(await within(aiBar).findByText('AI cleanup changes were undone.')).toBeTruthy()
 
-    // Re-analyze syllabus with AI (preserving confirmed topics by default)
+    // Re-analyze syllabus with AI inside progressive-disclosure More AI options
+    fireEvent.click(within(aiBar).getByText('More AI options'))
     fireEvent.click(within(aiBar).getByRole('button', { name: 'Re-analyze syllabus with AI' }))
     await waitFor(() => expect(api.reanalyzeCourseMap).toHaveBeenCalledWith('m-ai-bal', true))
     expect(await within(aiBar).findByText(/Re-analyzed syllabus with deepseek \(deepseek-chat\): 3 topics ready for review \(1 confirmed kept\)/)).toBeTruthy()

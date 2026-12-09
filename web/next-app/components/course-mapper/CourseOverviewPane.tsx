@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactNode, type RefObject } from 'react'
+import { useState, type ReactNode, type RefObject } from 'react'
 import Link from 'next/link'
 import type { CourseDocument, CourseMap, CourseTopic } from '../../lib/api'
 import type { GraphStatus } from '../../lib/graphStatus'
@@ -69,12 +69,11 @@ export interface CourseOverviewPaneProps {
 
 export function ExtractionNotes({ map }: { map: CourseMap }) {
   const warnings = map.warnings ?? []
-  const diagnostics = map.diagnostics ?? []
-  if (!map.needs_ocr && warnings.length === 0 && diagnostics.length === 0) return null
+  if (!map.needs_ocr && warnings.length === 0) return null
   return (
     <div className="border border-mathua-border bg-mathua-surface p-4" role="status">
       <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">
-        What the extraction could not do
+        Syllabus notes
       </h3>
       {map.needs_ocr ? (
         <p className="mt-2 text-sm text-mathua-red">
@@ -89,20 +88,6 @@ export function ExtractionNotes({ map }: { map: CourseMap }) {
             </li>
           ))}
         </ul>
-      ) : null}
-      {diagnostics.length > 0 ? (
-        <details className="mt-2">
-          <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wide text-mathua-blue">
-            Extraction details
-          </summary>
-          <ul className="mt-1 list-disc pl-5 font-mono text-[10px] text-mathua-muted">
-            {diagnostics.map((line, index) => (
-              <li key={`d-${index}`} className="break-words">
-                {line}
-              </li>
-            ))}
-          </ul>
-        </details>
       ) : null}
     </div>
   )
@@ -156,6 +141,7 @@ export default function CourseOverviewPane({
   onBeginDiagnostic,
   onTogglePrerequisites,
 }: CourseOverviewPaneProps) {
+  const [graphExpanded, setGraphExpanded] = useState(true)
   if (draftTopics.length === 0) {
     return (
       <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 space-y-5">
@@ -256,38 +242,115 @@ export default function CourseOverviewPane({
           onCopyStudyBrief={onCopyStudyBrief}
         />
 
-        {/* Wide Interactive Course Knowledge Graph */}
-        <div ref={graphSectionRef} tabIndex={-1} className="min-w-0 outline-none space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">
-              Course knowledge graph
-            </h3>
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="font-mono text-[10px] text-mathua-muted">
-                {mappedTopics.length} topics · {courseConceptIDs.length} concepts · {unmatchedTopics.length} not placed
+        {/* Compact Course Goal & Mastery Row (above graph so progress is immediate on mobile) */}
+        <div className="space-y-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0 col-span-2 sm:col-span-1">
+              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Goal</p>
+              <p className="mt-1 text-sm font-medium text-mathua-primary break-words">
+                {examDate ? `By ${examDate}` : `${dailyMinutes} min/day`}
               </p>
               <button
                 type="button"
-                aria-pressed={showPrerequisites}
-                onClick={onTogglePrerequisites}
-                className="min-h-[34px] border border-mathua-border bg-mathua-surface px-2.5 font-mono text-[10px] text-mathua-blue hover:border-mathua-blue"
+                onClick={onFixSyllabus}
+                className="mt-1 font-mono text-[10px] text-mathua-blue underline underline-offset-2"
               >
-                {showPrerequisites ? 'Hide prerequisites' : 'Show prerequisites'}
+                Adjust goal
               </button>
+            </div>
+            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Learned</p>
+              <p className="mt-1 text-lg text-mathua-primary">
+                {learnedCount}/{courseConceptIDs.length}
+              </p>
+            </div>
+            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">In progress</p>
+              <p className="mt-1 text-lg text-mathua-primary">{inProgressCount}</p>
+            </div>
+            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Due review</p>
+              <p className="mt-1 text-lg text-mathua-primary">{dueReviewCount}</p>
             </div>
           </div>
 
-          <div role="region" aria-label="Course knowledge graph" className="overflow-hidden min-w-0">
-            {graphElement}
+          <div
+            className="h-2 w-full bg-mathua-border"
+            aria-label={`Course progress ${courseProgress}%`}
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={courseProgress}
+          >
+            <div
+              className="h-2 bg-mathua-blue"
+              style={{ width: `${Math.max(0, Math.min(100, courseProgress))}%` }}
+            />
+          </div>
+        </div>
+
+        {unmatchedTopics.length > 0 ? (
+          <div className="flex flex-col gap-2 border border-mathua-border bg-mathua-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-mathua-secondary">
+              {unmatchedTopics.length} line{unmatchedTopics.length === 1 ? '' : 's'} from your syllabus {unmatchedTopics.length === 1 ? 'was' : 'were'} not matched yet. You can clean them up with AI or ignore them.
+            </p>
+            <button
+              type="button"
+              onClick={onFixSyllabus}
+              className="min-h-[40px] sm:min-h-[34px] shrink-0 border border-mathua-blue bg-mathua-bg px-3 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
+            >
+              Review unmatched
+            </button>
+          </div>
+        ) : null}
+
+        {/* Wide Interactive Course Knowledge Graph (collapsible on mobile for effortless scrolling) */}
+        <div ref={graphSectionRef} tabIndex={-1} className="min-w-0 outline-none space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">
+                Course map
+              </h3>
+              <p className="font-mono text-[10px] text-mathua-muted">
+                {mappedTopics.length} topics · {courseConceptIDs.length} concepts
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                aria-expanded={graphExpanded}
+                onClick={() => setGraphExpanded((v) => !v)}
+                className="min-h-[38px] sm:min-h-[34px] border border-mathua-border bg-mathua-surface px-2.5 font-mono text-[10px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
+              >
+                {graphExpanded ? 'Hide map' : 'Show map'}
+              </button>
+              {graphExpanded ? (
+                <button
+                  type="button"
+                  aria-pressed={showPrerequisites}
+                  onClick={onTogglePrerequisites}
+                  className="min-h-[38px] sm:min-h-[34px] border border-mathua-border bg-mathua-surface px-2.5 font-mono text-[10px] text-mathua-blue hover:border-mathua-blue"
+                >
+                  {showPrerequisites ? 'Hide prerequisites' : 'Show prerequisites'}
+                </button>
+              ) : null}
+            </div>
           </div>
 
-          <p className="flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
-            <span className="text-mathua-green">Mastered</span>
-            <span className="text-mathua-blue">In progress</span>
-            <span className="text-mathua-muted">Not started</span>
-            <span>Prerequisite context (muted)</span>
-            <span>Arrows show prerequisites</span>
-          </p>
+          {graphExpanded ? (
+            <>
+              <div role="region" aria-label="Course knowledge graph" className="overflow-hidden min-w-0">
+                {graphElement}
+              </div>
+
+              <p className="flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                <span className="text-mathua-green">Mastered</span>
+                <span className="text-mathua-blue">In progress</span>
+                <span className="text-mathua-muted">Not started</span>
+                <span>Arrows show prerequisites</span>
+              </p>
+            </>
+          ) : null}
         </div>
 
         {/* Selected Node Inspector */}
@@ -391,56 +454,6 @@ export default function CourseOverviewPane({
           )}
         </div>
 
-        {/* Compact Course Goal & Mastery Row */}
-        <div className="space-y-2.5">
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Your goal</p>
-              <p className="mt-1 text-base font-medium text-mathua-primary break-words">
-                {examDate ? `Ready by ${examDate}` : 'No deadline yet'}
-              </p>
-              <p className="mt-0.5 text-xs text-mathua-muted">
-                {dailyMinutes} min/day · {activeTopics.length} topics
-              </p>
-              <button
-                type="button"
-                onClick={onFixSyllabus}
-                className="mt-1.5 font-mono text-[10px] text-mathua-blue underline underline-offset-2"
-              >
-                Adjust goal or fix a mapping
-              </button>
-            </div>
-            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Learned</p>
-              <p className="mt-1 text-xl text-mathua-primary">
-                {learnedCount}/{courseConceptIDs.length}
-              </p>
-            </div>
-            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">In progress</p>
-              <p className="mt-1 text-xl text-mathua-primary">{inProgressCount}</p>
-            </div>
-            <div className="border border-mathua-border bg-mathua-surface p-3 min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Due review</p>
-              <p className="mt-1 text-xl text-mathua-primary">{dueReviewCount}</p>
-            </div>
-          </div>
-
-          <div
-            className="h-2 w-full bg-mathua-border"
-            aria-label={`Course progress ${courseProgress}%`}
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={courseProgress}
-          >
-            <div
-              className="h-2 bg-mathua-blue"
-              style={{ width: `${Math.max(0, Math.min(100, courseProgress))}%` }}
-            />
-          </div>
-        </div>
-
         <ExtractionNotes map={map} />
       </div>
 
@@ -488,28 +501,23 @@ function CourseTitleStrip({
             institution,
             currentDocument?.filename,
             currentDocument?.page_count ? `${currentDocument.page_count} pages` : '',
+            'Private',
           ]
             .filter(Boolean)
             .join(' · ')}
         </p>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5">
-        <span className="border border-mathua-border bg-mathua-surface px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
-          {map.status === 'confirmed' ? 'Confirmed' : 'Draft'}
-        </span>
+      <div className="flex flex-wrap items-center gap-2">
         <OriginBadge origin={map.origin} />
         {mapAssisted ? (
           <span className="border border-mathua-blue bg-mathua-blue-faint px-2 py-1 font-mono text-[10px] tracking-wide text-mathua-blue">
             AI-assisted
           </span>
         ) : null}
-        <span className="border border-mathua-border bg-mathua-surface px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
-          Private
-        </span>
         <button
           type="button"
           onClick={onFixSyllabus}
-          className="min-h-[32px] border border-mathua-border bg-mathua-surface px-3 font-mono text-[10px] uppercase tracking-wide text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue"
+          className="min-h-[44px] sm:min-h-[34px] border border-mathua-border bg-mathua-surface px-3.5 font-mono text-xs sm:text-[10px] uppercase tracking-wide text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue"
         >
           Fix syllabus
         </button>

@@ -352,7 +352,7 @@ export default function TopicsWorkspace({
         <div className="flex flex-nowrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm text-mathua-primary">Fix syllabus details</h2>
+              <h2 className="text-sm font-medium text-mathua-primary">Review syllabus topics</h2>
               <OriginBadge origin={map.origin} />
               {hasUnsavedChanges ? (
                 <span data-testid="unsaved-changes-badge" className="border border-mathua-blue-faint px-1.5 py-0.5 font-mono text-[10px] text-mathua-blue">
@@ -361,7 +361,7 @@ export default function TopicsWorkspace({
               ) : null}
             </div>
             <p className="mt-0.5 font-mono text-[10px] text-mathua-muted break-words">
-              {currentDocument?.filename ?? 'Uploaded document'} · {map.status} · {draftTopics.length} topics
+              {currentDocument?.filename ?? 'Uploaded syllabus'} · {counts.confirmed + counts.needs_check} matched · {counts.unplaced} unplaced
             </p>
           </div>
 
@@ -370,7 +370,7 @@ export default function TopicsWorkspace({
             onClick={onClose}
             aria-label="Close"
             title="Close"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-mathua-border bg-mathua-surface text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
+            className="inline-flex h-10 w-10 sm:h-9 sm:w-9 shrink-0 items-center justify-center border border-mathua-border bg-mathua-surface text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary"
           >
             <Close size={16} />
           </button>
@@ -379,26 +379,30 @@ export default function TopicsWorkspace({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={jumpToDetails}
-            className="min-h-[38px] border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
+            onClick={onConfirmMap}
+            disabled={saving}
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-auto border border-mathua-blue bg-mathua-blue px-4 font-mono text-xs text-white hover:bg-mathua-blue-hover disabled:opacity-50"
           >
-            Course details
+            Confirm & build plan
           </button>
           <button
             type="button"
             onClick={onSaveMap}
             disabled={saving}
-            className="min-h-[38px] border border-mathua-border px-3 font-mono text-xs text-mathua-primary disabled:opacity-50"
+            className={`min-h-[44px] sm:min-h-[38px] flex-1 sm:flex-none border px-3 font-mono text-xs disabled:opacity-50 ${
+              hasUnsavedChanges
+                ? 'border-mathua-blue text-mathua-blue'
+                : 'border-mathua-border text-mathua-primary hover:border-mathua-blue'
+            }`}
           >
-            {saving ? 'Saving...' : 'Save map'}
+            {saving ? 'Saving...' : 'Save draft'}
           </button>
           <button
             type="button"
-            onClick={onConfirmMap}
-            disabled={saving}
-            className="min-h-[38px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
+            onClick={jumpToDetails}
+            className="min-h-[44px] sm:min-h-[38px] flex-1 sm:flex-none border border-mathua-border px-3 font-mono text-xs text-mathua-muted hover:border-mathua-blue hover:text-mathua-blue"
           >
-            Use confident matches
+            Course details
           </button>
         </div>
       </div>
@@ -413,11 +417,11 @@ export default function TopicsWorkspace({
         className="mt-3 border border-mathua-border bg-mathua-surface px-3.5 py-3"
         data-testid="topics-ai-bar"
       >
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
-                AI syllabus assistant
+                AI cleanup
               </span>
               {aiStatus.usedAI || aiStatus.provider ? (
                 <span className="border border-mathua-blue-faint px-1.5 py-0.5 font-mono text-[10px] text-mathua-blue">
@@ -429,7 +433,7 @@ export default function TopicsWorkspace({
                 </span>
               ) : (
                 <span className="border border-mathua-border px-1.5 py-0.5 font-mono text-[10px] text-mathua-muted">
-                  Deterministic map
+                  Standard parser
                 </span>
               )}
               {aiStatus.fallbackReason ? (
@@ -440,71 +444,80 @@ export default function TopicsWorkspace({
             </div>
             <p className="mt-1 text-xs text-mathua-muted">
               {aiStatus.fallbackReason === 'timeout'
-                ? 'Your model timed out during the initial upload. Use Audit & clean syllabus or Re-analyze to run it again.'
+                ? 'Your AI model timed out during upload. Tap Clean up syllabus with AI to retry.'
                 : aiStatus.fallbackReason
-                  ? 'Initial AI extraction fell back to local parsing. Check your connected model in the top bar or run Audit & clean below.'
-                  : 'Audit & clean spots non-syllabus noise, splits compound lines, normalizes shorthand and maps unplaced topics against verified curriculum candidates. Confirmed rows stay untouched.'}
+                  ? 'Initial AI cleanup fell back to the standard parser. Check your model in the top bar or retry below.'
+                  : 'Removes non-study lines, splits combined topics and matches unplaced lines automatically. Confirmed topics stay untouched.'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             {onAuditSyllabusWithAI && counts.all - counts.confirmed - counts.removed > 0 ? (
               <button
                 type="button"
                 disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
                 onClick={() => void onAuditSyllabusWithAI()}
-                className="min-h-[36px] border border-mathua-blue bg-mathua-blue px-3 font-mono text-[11px] text-white hover:opacity-90 disabled:opacity-50"
+                className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-mathua-blue bg-mathua-blue px-3.5 font-mono text-xs sm:text-[11px] text-white hover:bg-mathua-blue-hover disabled:opacity-50"
               >
-                {aiBatchBusy === 'audit' ? 'Auditing syllabus...' : 'Audit & clean syllabus with AI'}
+                {aiBatchBusy === 'audit' ? 'Cleaning syllabus...' : 'Clean up syllabus with AI'}
               </button>
             ) : null}
-            {onResolveUnplacedWithAI && counts.unplaced > 0 ? (
-              <button
-                type="button"
-                disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
-                onClick={() => void onResolveUnplacedWithAI()}
-                className="min-h-[36px] border border-mathua-blue bg-mathua-bg px-3 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue-faint disabled:opacity-50"
-              >
-                {aiBatchBusy === 'resolve'
-                  ? 'Resolving unplaced...'
-                  : `Resolve unplaced with AI (${counts.unplaced})`}
-              </button>
-            ) : null}
-            {onReanalyzeWithAI && currentDocument ? (
-              <>
-                <button
-                  type="button"
-                  disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
-                  onClick={() => void onReanalyzeWithAI(preserveConfirmed)}
-                  className="min-h-[36px] border border-mathua-border bg-mathua-bg px-3 font-mono text-[11px] text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
-                >
-                  {aiBatchBusy === 'reanalyze' ? 'Re-analyzing syllabus...' : 'Re-analyze syllabus with AI'}
-                </button>
-                {counts.confirmed > 0 ? (
-                  <label className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-[10px] text-mathua-muted">
-                    <input
-                      type="checkbox"
-                      checked={preserveConfirmed}
-                      onChange={(event) => setPreserveConfirmed(event.target.checked)}
-                      className="h-3.5 w-3.5"
-                    />
-                    Keep confirmed ({counts.confirmed})
-                  </label>
-                ) : null}
-              </>
+            {(onResolveUnplacedWithAI && counts.unplaced > 0) || (onReanalyzeWithAI && currentDocument) ? (
+              <details className="w-full sm:w-auto">
+                <summary className="inline-flex min-h-[44px] sm:min-h-[36px] w-full sm:w-auto cursor-pointer list-none items-center justify-center border border-mathua-border bg-mathua-bg px-3 font-mono text-[11px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue">
+                  More AI options
+                </summary>
+                <div className="mt-2 flex flex-wrap items-center gap-2 border border-mathua-border bg-mathua-bg p-2.5">
+                  {onResolveUnplacedWithAI && counts.unplaced > 0 ? (
+                    <button
+                      type="button"
+                      disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
+                      onClick={() => void onResolveUnplacedWithAI()}
+                      className="min-h-[40px] sm:min-h-[34px] border border-mathua-blue bg-mathua-surface px-3 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue-faint disabled:opacity-50"
+                    >
+                      {aiBatchBusy === 'resolve'
+                        ? 'Matching unplaced...'
+                        : `Match unplaced only (${counts.unplaced})`}
+                    </button>
+                  ) : null}
+                  {onReanalyzeWithAI && currentDocument ? (
+                    <>
+                      <button
+                        type="button"
+                        disabled={saving || Boolean(aiBatchBusy) || Boolean(aiBusy)}
+                        onClick={() => void onReanalyzeWithAI(preserveConfirmed)}
+                        className="min-h-[40px] sm:min-h-[34px] border border-mathua-border bg-mathua-surface px-3 font-mono text-[11px] text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+                      >
+                        {aiBatchBusy === 'reanalyze' ? 'Re-reading file...' : 'Re-analyze syllabus with AI'}
+                      </button>
+                      {counts.confirmed > 0 ? (
+                        <label className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-[10px] text-mathua-muted">
+                          <input
+                            type="checkbox"
+                            checked={preserveConfirmed}
+                            onChange={(event) => setPreserveConfirmed(event.target.checked)}
+                            className="h-4 w-4"
+                          />
+                          Keep confirmed ({counts.confirmed})
+                        </label>
+                      ) : null}
+                    </>
+                  ) : null}
+                </div>
+              </details>
             ) : null}
           </div>
         </div>
 
         {aiBatchNotice ? (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-mathua-border pt-2" role="status">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-mathua-border pt-2.5" role="status">
             <p className="text-xs text-mathua-blue">{aiBatchNotice}</p>
             {canUndoAIChanges && onUndoAIChanges ? (
               <button
                 type="button"
                 disabled={saving || Boolean(aiBatchBusy)}
                 onClick={() => void onUndoAIChanges()}
-                className="min-h-[30px] border border-mathua-border bg-mathua-bg px-2.5 font-mono text-[10px] text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+                className="min-h-[36px] sm:min-h-[30px] border border-mathua-border bg-mathua-bg px-3 font-mono text-[10px] text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
               >
                 {aiBatchBusy === 'undo' ? 'Undoing...' : 'Undo AI changes'}
               </button>
@@ -580,31 +593,38 @@ export default function TopicsWorkspace({
 
         {draftTopics.length > 0 ? (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-mathua-border pt-2.5">
-            <div className="flex flex-wrap gap-1.5" aria-label="Bulk mapping actions">
-              <button
-                type="button"
-                onClick={onAcceptAllHigh}
-                className="min-h-[34px] border border-mathua-blue px-2.5 font-mono text-[10px] text-mathua-blue"
-              >
-                Accept all high confidence
-              </button>
+            <div className="flex flex-wrap items-center gap-2" aria-label="Bulk mapping actions">
               <button
                 type="button"
                 onClick={onAcceptAllPlaced}
-                className="min-h-[34px] border border-mathua-border px-2.5 font-mono text-[10px] text-mathua-primary hover:border-mathua-blue"
+                className="min-h-[40px] sm:min-h-[34px] border border-mathua-blue px-3 font-mono text-[11px] sm:text-[10px] text-mathua-blue hover:bg-mathua-blue-faint"
               >
                 Accept all
               </button>
-              <button
-                type="button"
-                onClick={onClearAllConfirmations}
-                className="min-h-[34px] border border-mathua-border px-2.5 font-mono text-[10px] text-mathua-muted hover:border-mathua-blue"
-              >
-                Clear all
-              </button>
+              <details>
+                <summary className="inline-flex min-h-[40px] sm:min-h-[34px] cursor-pointer list-none items-center border border-mathua-border px-2.5 font-mono text-[10px] text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary">
+                  More actions
+                </summary>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={onAcceptAllHigh}
+                    className="min-h-[36px] border border-mathua-border px-2.5 font-mono text-[10px] text-mathua-primary hover:border-mathua-blue"
+                  >
+                    Accept high confidence only
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClearAllConfirmations}
+                    className="min-h-[36px] border border-mathua-border px-2.5 font-mono text-[10px] text-mathua-muted hover:border-mathua-red hover:text-mathua-red"
+                  >
+                    Clear confirmations
+                  </button>
+                </div>
+              </details>
             </div>
             <p className="font-mono text-[10px] text-mathua-muted">
-              Lines that are not placed stay visible; they are never forced into a concept.
+              Unplaced lines stay out of your study plan until you match them.
             </p>
           </div>
         ) : null}
