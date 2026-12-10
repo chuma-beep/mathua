@@ -179,9 +179,9 @@ describe('Header mobile nav menu', () => {
     // Whatever is left after the tab bar is subtracted out. Domains is not here: it holds a
     // tab, having taken the slot the closed Study route occupied, so it is always one tap away
     // on mobile instead of hiding one level deep.
-    expect(labels).toEqual(['Leaderboard', 'Glossary', 'Contact', 'Login', 'Discord', 'Star'])
+    expect(labels).toEqual(['Leaderboard', 'Glossary', 'Plus', 'Contact', 'Login', 'Discord', 'Star'])
     const hrefs = items.map(i => (i as HTMLAnchorElement).getAttribute('href'))
-    expect(hrefs).toEqual(['/leaderboard', '/glossary', '/contact', '/login', 'https://discord.gg/qXPeQ2jys', 'https://github.com/chuma-beep/mathua'])
+    expect(hrefs).toEqual(['/leaderboard', '/glossary', '/upgrade', '/contact', '/login', 'https://discord.gg/qXPeQ2jys', 'https://github.com/chuma-beep/mathua'])
     // The invariant behind the exact list: nothing appears twice on one screen.
     for (const href of hrefs) {
       expect(hrefs.filter(h => h === href)).toHaveLength(1)
@@ -228,6 +228,7 @@ describe('Header mobile nav menu', () => {
     const items = within(menu).getAllByRole('menuitem')
     expect(items.map(i => i.textContent)).toEqual([
       'Glossary',
+      'Plus',
       'Contact',
       'Reasoning',
       'Courses',
@@ -239,6 +240,7 @@ describe('Header mobile nav menu', () => {
     ])
     expect(items.map(i => i.getAttribute('href'))).toEqual([
       '/glossary',
+      '/upgrade',
       '/contact',
       '/reasoning',
       '/course-mapper',
@@ -286,7 +288,7 @@ describe('Header mobile nav menu', () => {
   it('closes on Escape', () => {
     render(<Header />)
     fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }))
-    expect(screen.getAllByRole('menuitem')).toHaveLength(6)
+    expect(screen.getAllByRole('menuitem')).toHaveLength(7)
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryAllByRole('menuitem')).toHaveLength(0)
   })
@@ -295,11 +297,11 @@ describe('Header mobile nav menu', () => {
     render(<Header />)
     const button = screen.getByRole('button', { name: 'Open navigation menu' })
     fireEvent.click(button)
-    expect(screen.getAllByRole('menuitem')).toHaveLength(6)
+    expect(screen.getAllByRole('menuitem')).toHaveLength(7)
     fireEvent.click(button)
     expect(screen.queryAllByRole('menuitem')).toHaveLength(0)
     fireEvent.click(button)
-    expect(screen.getAllByRole('menuitem')).toHaveLength(6)
+    expect(screen.getAllByRole('menuitem')).toHaveLength(7)
   })
 
   it('closes when a link is clicked', () => {

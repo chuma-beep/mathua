@@ -157,6 +157,12 @@ export const test = base.extend({
     await context.route('**/api/announcements**', (route) =>
       route.fulfill({ json: { announcements: [], unread: 0 } }),
     )
+    // The sidebar shell asks for entitlements on every signed-in page to decide
+    // whether to show the free-tier Upgrade to Plus link and badges. Free is
+    // the default; a spec testing Plus registers its own route later and wins.
+    await context.route('**/api/entitlements**', (route) =>
+      route.fulfill({ json: { plan: 'free', status: 'active', premium: false, access_source: 'free', capabilities: ['core_learning'] } }),
+    )
     // The profile card and the timed-quiz page ask for eligibility on load. A
     // learner below the gate is the default empty account; a spec that wants
     // the run registers its own route later and wins.

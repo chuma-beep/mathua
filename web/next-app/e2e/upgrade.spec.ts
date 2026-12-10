@@ -35,12 +35,28 @@ test.use({ viewport: { width: 390, height: 844 } })
 
 test('a free learner sees the boundary and no fake checkout or waitlist button', async ({ page }) => {
   await signedIn(page)
+  await page.route('**/api/config**', (route) =>
+    route.fulfill({
+      json: {
+        ai_enabled: false,
+        checkout_available: false,
+        plus_pricing: {
+          currency: 'USD',
+          monthly_minor: 1000,
+          annual_minor: 8400,
+          annual_monthly_equivalent_minor: 700,
+          savings_percent: 30,
+          annual_billed_upfront: true,
+          trial_days: 0,
+        },
+      },
+    }))
   await page.route('**/api/entitlements**', (route) =>
     route.fulfill({ json: { plan: 'free', status: 'active', premium: false, access_source: 'free', capabilities: ['core_learning'] } }))
   await page.route('**/api/billing/status**', (route) => route.fulfill({ json: billing() }))
   await page.goto('/upgrade')
   await expect(page.getByText('The learning loop')).toBeVisible()
-  await expect(page.getByText('Reasoning Lab')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Reasoning Lab' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Register interest/i })).toHaveCount(0)
   await expect(page.getByText('Online checkout is not enabled on this server.')).toBeVisible()
   await expect(page.getByText('$6')).toHaveCount(0)

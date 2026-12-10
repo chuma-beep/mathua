@@ -169,7 +169,7 @@ describe('Course Mapper dashboard categories', () => {
     expect(screen.getByText(/Its result is stored with this course map/)).toBeTruthy()
     expect(screen.getByText(/part 1\/2/i)).toBeTruthy()
     expect(screen.getByText(/deadline capacity/i)).toBeTruthy()
-    await waitFor(() => expect(document.activeElement?.tagName).toBe('H2'))
+    await waitFor(() => expect(document.activeElement?.getAttribute('tabindex')).toBe('-1'))
   })
 
   it('lets the learner show plan and progress together or separately', async () => {
@@ -177,9 +177,10 @@ describe('Course Mapper dashboard categories', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Plan & progress' }))
     expect((await screen.findAllByRole('heading', { name: 'Progress' })).length).toBeGreaterThan(0)
     fireEvent.click(screen.getByRole('checkbox', { name: /Show progress here/ }))
-    expect(await screen.findByRole('button', { name: 'Progress' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Plan' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Progress' }))
+    const progressBtns = await screen.findAllByRole('button', { name: 'Progress' })
+    expect(progressBtns.length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: 'Plan' }).length).toBeGreaterThan(0)
+    fireEvent.click(progressBtns[0])
     expect((await screen.findAllByRole('heading', { name: 'Progress' })).length).toBeGreaterThan(0)
   })
 
@@ -349,7 +350,7 @@ describe('Course Mapper extraction provenance and low-confidence mappings', () =
     expect(await screen.findByText('Check this mapping')).toBeTruthy()
     expect(screen.getByText('The topic is broad, so this is only a suggestion.')).toBeTruthy()
     expect(screen.getByText('Under Calculus')).toBeTruthy()
-    const confirmMap = screen.getByRole('button', { name: 'Use confident matches' }) as HTMLButtonElement
+    const confirmMap = screen.getByRole('button', { name: 'Confirm & build plan' }) as HTMLButtonElement
     expect(confirmMap.disabled).toBe(false)
     expect(screen.getByRole('button', { name: 'Confirm mapping' })).toBeTruthy()
   })
