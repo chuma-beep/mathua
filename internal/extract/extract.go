@@ -164,32 +164,52 @@ func isText(data []byte) bool {
 
 func extractPDF(data []byte, limits Limits) (*Result, error) {
 	reader, err := pdf.NewReader(bytes.NewReader(data), int64(len(data)))
+	pages := 0
 	if err != nil {
 		if errors.Is(err, pdf.ErrInvalidPassword) {
 			return nil, ErrEncrypted
 		}
-		return nil, fmt.Errorf("extract: read PDF: %w", err)
+		infoPages, infoEncrypted, ok := pdfInfoInspect(data)
+		if infoEncrypted {
+			return nil, ErrEncrypted
+		}
+		if !ok || infoPages <= 0 {
+			return nil, fmt.Errorf("extract: read PDF: %w", err)
+		}
+		reader = nil
+		pages = infoPages
+	} else {
+		pages = reader.NumPage()
 	}
-	pages := reader.NumPage()
 	if pages <= 0 {
 		return nil, ErrEmpty
 	}
-	if pages > limits.pages() {
-		return nil, fmt.Errorf("%w: %d pages, limit %d", ErrTooManyPages, pages, limits.pages())
+	maxPages := limits.pages()
+	scanPages := pages
+	truncated := false
+	if pages > maxPages {
+		// Explicit caller page bounds (such as hardening or unit tests) remain
+		// strict errors; default production extractions truncate long textbooks
+		// to their leading pages instead of failing.
+		if limits.MaxPages > 0 {
+			return nil, fmt.Errorf("%w: %d pages, limit %d", ErrTooManyPages, pages, maxPages)
+		}
+		scanPages = maxPages
+		truncated = true
 	}
 	result := &Result{
 		ContentType: "application/pdf",
 		PageCount:   pages,
 		Version:     Version,
-		Pages:       make([]Page, 0, pages),
+		Pages:       make([]Page, 0, scanPages),
 	}
-	if popplerPages, err := extractPDFWithPoppler(data, pages, limits.textBytes()); err == nil && len(popplerPages) > 0 {
+	if popplerPages, err := extractPDFWithPoppler(data, scanPages, limits.textBytes()); err == nil && len(popplerPages) > 0 {
 		result.Pages = popplerPages
 	} else if errors.Is(err, ErrTooLarge) {
 		return nil, err
-	} else {
+	} else if reader != nil && !popplerInstalled() {
 		var total int
-		for page := 1; page <= pages; page++ {
+		for page := 1; page <= scanPages; page++ {
 			content := reader.Page(page).Content()
 			text := normalisePDFLayout(piecesText(content.Text))
 			if text == "" {
@@ -202,12 +222,27 @@ func extractPDF(data []byte, limits Limits) (*Result, error) {
 			result.Pages = append(result.Pages, newPage(page, "", text))
 		}
 	}
-	if len(result.Pages) == 0 {
-		return nil, ErrNeedsOCR
+
+	ocrApplied := false
+	if !hasReadableExtractedPages(result.Pages, scanPages) {
+		if ocrPages, attempted := extractPDFWithOCR(data, scanPages, limits.textBytes()); attempted && hasReadableExtractedPages(ocrPages, max(1, len(ocrPages))) {
+			result.Pages = ocrPages
+			ocrApplied = true
+			if pages > len(ocrPages) {
+				result.Warnings = append(result.Warnings,
+					fmt.Sprintf("Scanned PDF detected. OCR read the first %d pages (cover and table of contents) of this %d-page document.", min(scanPages, defaultOCRMaxPages), pages))
+			}
+		} else {
+			return nil, ErrNeedsOCR
+		}
 	}
-	if len(result.Pages) < pages {
+
+	if truncated && !ocrApplied {
 		result.Warnings = append(result.Warnings,
-			fmt.Sprintf("%d of %d pages have no embedded text and are not citable", pages-len(result.Pages), pages))
+			fmt.Sprintf("Long PDF detected. Extracted the first %d pages of this %d-page document.", scanPages, pages))
+	} else if !ocrApplied && len(result.Pages) < scanPages {
+		result.Warnings = append(result.Warnings,
+			fmt.Sprintf("%d of %d pages have no embedded text and are not citable", scanPages-len(result.Pages), scanPages))
 	}
 	return finish(result), nil
 }

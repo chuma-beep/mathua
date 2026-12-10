@@ -767,10 +767,17 @@ func (s *Server) handleCourseMapperAuditAI(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	docFilename := ""
+	if doc, docErr := store.GetCourseDocument(studentID, m.DocumentID, false); docErr == nil && doc != nil {
+		docFilename = doc.Filename
+	}
+
 	aiCtx, cancel := context.WithTimeout(r.Context(), coursemapper.AIPipelineTimeout)
 	defer cancel()
 	res, err := coursemapper.AIAuditCourseTopics(aiCtx, triageCompleter, mapCompleter, s.eng.GetDAG(), cmap.Meta.Title.Value, cmap.Topics, coursemapper.AIAuditOptions{
-		OnlyUnplaced: req.OnlyUnplaced,
+		OnlyUnplaced:     req.OnlyUnplaced,
+		CurrentMeta:      &cmap.Meta,
+		DocumentFilename: docFilename,
 	})
 	if err != nil {
 		reason := courseMapperFallbackReason(err)
@@ -784,13 +791,19 @@ func (s *Server) handleCourseMapperAuditAI(w http.ResponseWriter, r *http.Reques
 			"split_count":             0,
 			"split_created_count":     0,
 			"out_of_curriculum_count": 0,
+			"units_assigned_count":    0,
+			"meta_updated":            false,
 			"kept_count":              0,
 			"reason":                  reason,
 		})
 		return
 	}
 
-	changed := res.RemovedCount > 0 || res.MappedCount > 0 || res.SplitCount > 0 || res.OutOfCurriculumCount > 0
+	metaUpdated := false
+	if !req.OnlyUnplaced {
+		metaUpdated = coursemapper.ApplyAIAuditMetaFixes(&cmap.Meta, res.MetaFixes)
+	}
+	changed := res.RemovedCount > 0 || res.MappedCount > 0 || res.SplitCount > 0 || res.OutOfCurriculumCount > 0 || res.UnitsAssignedCount > 0 || metaUpdated
 	if changed {
 		cmap.Topics = res.Topics
 		cmap.Status = "draft"
@@ -800,7 +813,7 @@ func (s *Server) handleCourseMapperAuditAI(w http.ResponseWriter, r *http.Reques
 		if res.Model != "" {
 			cmap.Diagnostics = upsertDiagnostic(cmap.Diagnostics, "ai_model=", res.Model)
 		}
-		cmap.Diagnostics = upsertDiagnostic(cmap.Diagnostics, "ai_audit=", fmt.Sprintf("removed:%d,mapped:%d,split:%d,ooc:%d", res.RemovedCount, res.MappedCount, res.SplitCount, res.OutOfCurriculumCount))
+		cmap.Diagnostics = upsertDiagnostic(cmap.Diagnostics, "ai_audit=", fmt.Sprintf("removed:%d,mapped:%d,split:%d,ooc:%d,units:%d", res.RemovedCount, res.MappedCount, res.SplitCount, res.OutOfCurriculumCount, res.UnitsAssignedCount))
 		rec, trs := mapToRecords(&cmap)
 		rec.CreatedAt = m.CreatedAt
 		if err := store.UpdateCourseMap(rec, trs); err != nil {
@@ -820,6 +833,8 @@ func (s *Server) handleCourseMapperAuditAI(w http.ResponseWriter, r *http.Reques
 		"split_count":             res.SplitCount,
 		"split_created_count":     res.SplitCreatedCount,
 		"out_of_curriculum_count": res.OutOfCurriculumCount,
+		"units_assigned_count":    res.UnitsAssignedCount,
+		"meta_updated":            metaUpdated,
 		"kept_count":              res.KeptCount,
 	})
 }

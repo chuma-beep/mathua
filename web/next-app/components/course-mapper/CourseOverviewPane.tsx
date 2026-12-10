@@ -46,6 +46,10 @@ export interface CourseOverviewPaneProps {
   dueReviewCount: number
   courseProgress: number
   showPrerequisites: boolean
+  canGroupWithAI?: boolean
+  aiOrganizeBusy?: boolean
+  aiOrganizeNotice?: string
+  aiOrganizeError?: string
   saving: boolean
   diagBusy: boolean
   diagError: string
@@ -65,6 +69,7 @@ export interface CourseOverviewPaneProps {
   onPickOnGraph: () => void
   onBeginDiagnostic: () => void
   onTogglePrerequisites: () => void
+  onOrganizeWithAI?: () => void
 }
 
 export function ExtractionNotes({ map }: { map: CourseMap }) {
@@ -121,6 +126,10 @@ export default function CourseOverviewPane({
   dueReviewCount,
   courseProgress,
   showPrerequisites,
+  canGroupWithAI = false,
+  aiOrganizeBusy = false,
+  aiOrganizeNotice = '',
+  aiOrganizeError = '',
   saving,
   diagBusy,
   diagError,
@@ -140,6 +149,7 @@ export default function CourseOverviewPane({
   onPickOnGraph,
   onBeginDiagnostic,
   onTogglePrerequisites,
+  onOrganizeWithAI,
 }: CourseOverviewPaneProps) {
   const [graphExpanded, setGraphExpanded] = useState(true)
   if (draftTopics.length === 0) {
@@ -316,6 +326,16 @@ export default function CourseOverviewPane({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              {graphExpanded && canGroupWithAI && onOrganizeWithAI ? (
+                <button
+                  type="button"
+                  onClick={onOrganizeWithAI}
+                  disabled={aiOrganizeBusy}
+                  className="min-h-[38px] sm:min-h-[34px] border border-mathua-blue bg-mathua-blue-faint px-2.5 font-mono text-[10px] text-mathua-blue hover:border-mathua-blue disabled:opacity-50"
+                >
+                  {aiOrganizeBusy ? 'Organizing with AI...' : 'Group into units with AI'}
+                </button>
+              ) : null}
               <button
                 type="button"
                 aria-expanded={graphExpanded}
@@ -336,6 +356,13 @@ export default function CourseOverviewPane({
               ) : null}
             </div>
           </div>
+
+          {aiOrganizeNotice ? (
+            <p className="text-xs text-mathua-blue break-words" role="status">{aiOrganizeNotice}</p>
+          ) : null}
+          {aiOrganizeError ? (
+            <p className="text-xs text-mathua-red break-words" role="alert">{aiOrganizeError}</p>
+          ) : null}
 
           {graphExpanded ? (
             <>

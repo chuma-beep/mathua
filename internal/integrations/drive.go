@@ -20,8 +20,9 @@ const (
 	// does not try to show a whole drive at once.
 	maxDriveListPage = 100
 	// maxDriveDownload is the largest single file Mathua will pull into
-	// quarantine. A course outline is megabytes, not gigabytes.
-	maxDriveDownload = 25 << 20
+	// quarantine. 64 MiB matches Course Mapper and covers digital textbooks
+	// while staying safely below edge request limits.
+	maxDriveDownload = 64 << 20
 	maxDriveBody     = 1 << 20
 	driveFields      = "nextPageToken,files(id,name,mimeType,size,modifiedTime,webViewLink)"
 )

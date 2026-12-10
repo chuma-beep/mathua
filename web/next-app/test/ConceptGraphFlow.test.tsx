@@ -423,4 +423,31 @@ describe('ConceptGraphFlow goal and focus', () => {
     rerender(<ConceptGraphFlow concepts={sparseCourse} compact selectedId="topic-5" />)
     expect(reactFlowMocks.setCenter).toHaveBeenCalledTimes(1)
   })
+
+  it('renders ordered syllabus unit headers and verified transitive extra edges in compact mode', () => {
+    const unitConcepts = [
+      { id: 'c1', label: 'Polynomial Roots', domain: 'algebra', prerequisites: [] },
+      { id: 'c2', label: 'Bisection Method', domain: 'numerical_analysis', prerequisites: [] },
+      { id: 'c3', label: 'Laplace Transforms', domain: 'differential_equations', prerequisites: [] },
+      { id: 'c4', label: 'Inverse Laplace', domain: 'differential_equations', prerequisites: ['c3'] },
+    ]
+    const groups = {
+      c1: { label: 'Unit 1: Polynomial Equations', order: 0 },
+      c2: { label: 'Unit 1: Polynomial Equations', order: 0 },
+      c3: { label: 'Unit 2: Laplace Transforms', order: 1 },
+      c4: { label: 'Unit 2: Laplace Transforms', order: 1 },
+    }
+    const { container } = render(
+      <ConceptGraphFlow
+        concepts={unitConcepts}
+        compact
+        conceptGroups={groups}
+        extraEdges={[{ source: 'c1', target: 'c3', indirect: true }]}
+      />,
+    )
+    const headers = container.querySelectorAll('[data-testid="graph-unit-header"]')
+    expect(headers.length).toBe(2)
+    expect(headers[0]?.textContent).toContain('Unit 1: Polynomial Equations')
+    expect(headers[1]?.textContent).toContain('Unit 2: Laplace Transforms')
+  })
 })

@@ -159,6 +159,7 @@ export default function CourseMapperPage() {
   const [aiBatchNotice, setAiBatchNotice] = useState('')
   const [aiBatchError, setAiBatchError] = useState('')
   const [aiUndoTopics, setAiUndoTopics] = useState<CourseTopic[] | null>(null)
+  const [aiUndoMeta, setAiUndoMeta] = useState<CourseMeta | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [sourceUrl, setSourceUrl] = useState('')
   const [pastedTitle, setPastedTitle] = useState('')
@@ -343,6 +344,7 @@ export default function CourseMapperPage() {
         setAiBatchNotice('')
         setAiBatchError('')
         setAiUndoTopics(null)
+        setAiUndoMeta(null)
         // A selected course opens as a workspace, not as a hidden list row.
         // An explicit later navigation (Syllabus, Check, Plan) is preserved.
         setStage((current) => (current === 'home' || current === 'overview' ? 'overview' : current))
@@ -917,6 +919,7 @@ export default function CourseMapperPage() {
         activeMap = saved
       }
       const priorTopics = activeMap.topics.map((t) => ({ ...t }))
+      const priorMeta = activeMap.meta ? { ...activeMap.meta } : null
       const res = await auditCourseMapWithAI(activeMap.id, onlyUnplaced)
       if (!res.used_ai) {
         const reasonMap: Record<string, string> = {
@@ -930,7 +933,9 @@ export default function CourseMapperPage() {
         setAiBatchError(reasonMap[res.reason ?? 'provider'] ?? reasonMap.provider)
         return
       }
-      const changed = res.removed_count > 0 || res.mapped_count > 0 || res.split_count > 0 || res.out_of_curriculum_count > 0
+      const unitsAssigned = res.units_assigned_count ?? 0
+      const metaUpdated = Boolean(res.meta_updated)
+      const changed = res.removed_count > 0 || res.mapped_count > 0 || res.split_count > 0 || res.out_of_curriculum_count > 0 || unitsAssigned > 0 || metaUpdated
       if (res.map) {
         setMap(res.map)
         setDraftTopics(res.map.topics)
@@ -938,6 +943,7 @@ export default function CourseMapperPage() {
       }
       if (changed) {
         setAiUndoTopics(priorTopics)
+        setAiUndoMeta(priorMeta)
       }
       const modelTag = res.provider
         ? res.model
@@ -949,8 +955,10 @@ export default function CourseMapperPage() {
       if (res.mapped_count > 0) parts.push(`${res.mapped_count} mapped`)
       if (res.split_count > 0) parts.push(`${res.split_count} compound line${res.split_count === 1 ? '' : 's'} split into ${res.split_created_count}`)
       if (res.out_of_curriculum_count > 0) parts.push(`${res.out_of_curriculum_count} marked outside curriculum`)
+      if (unitsAssigned > 0) parts.push(`${unitsAssigned} grouped into units`)
+      if (metaUpdated) parts.push('updated course title/details')
       const msg = parts.length > 0
-        ? `${modelTag}: ${parts.join(', ')}. Review in Needs check or Removed.`
+        ? `${modelTag}: ${parts.join(', ')}. Review in Needs check or Overview.`
         : `${modelTag} reviewed ${res.attempted_count} topics and found no changes needed.`
       setAiBatchNotice(msg)
       setAnnouncement(msg)
@@ -975,15 +983,17 @@ export default function CourseMapperPage() {
     setAiBatchError('')
     setAiBatchBusy('undo')
     try {
+      const targetMeta = aiUndoMeta ?? meta
       const restored = await updateCourseMap(map.id, {
-        meta,
-        daily_minutes: meta.daily_minutes,
+        meta: targetMeta,
+        daily_minutes: targetMeta.daily_minutes,
         topics: aiUndoTopics,
       })
       setMap(restored)
       setDraftTopics(restored.topics)
       setMeta(restored.meta)
       setAiUndoTopics(null)
+      setAiUndoMeta(null)
       setAiBatchNotice('AI cleanup changes were undone.')
       setAnnouncement('AI cleanup changes were undone.')
       await refreshList()
@@ -1332,6 +1342,72 @@ export default function CourseMapperPage() {
     () => (showPrerequisites ? courseGraphWithPrereqs : graph.filter((concept) => courseConceptIDs.includes(concept.id))),
     [graph, courseConceptIDs, courseGraphWithPrereqs, showPrerequisites],
   )
+  // Build syllabus unit groupings in document order so the compact Overview
+  // graph arranges multi-unit courses into clean visual bands.
+  const { courseConceptGroups, hasCourseUnits } = useMemo(() => {
+    const groups: Record<string, { label: string; order: number }> = {}
+    const unitOrder = new Map<string, number>()
+    let nextOrder = 0
+    for (const topic of mappedTopics) {
+      if (!topic.concept_id) continue
+      const unit = topic.parent?.trim()
+      if (!unit) continue
+      let order = unitOrder.get(unit)
+      if (order === undefined) {
+        order = nextOrder++
+        unitOrder.set(unit, order)
+      }
+      if (!groups[topic.concept_id]) {
+        groups[topic.concept_id] = { label: unit, order }
+      }
+    }
+    return { courseConceptGroups: groups, hasCourseUnits: unitOrder.size >= 2 }
+  }, [mappedTopics])
+  // When intermediate prerequisites are hidden, compute the transitive
+  // reduction of the verified curriculum DAG restricted to courseConceptIDs.
+  // Every arrow represents a real dependency path in Mathua's canonical DAG.
+  const courseInducedEdges = useMemo(() => {
+    if (showPrerequisites || courseConceptIDs.length < 2 || graph.length === 0) return []
+    const byId = new Map(graph.map((c) => [c.id, c]))
+    const courseSet = new Set(courseConceptIDs)
+    const ancCache = new Map<string, Set<string>>()
+    const getCourseAncestors = (id: string, visiting = new Set<string>()): Set<string> => {
+      const cached = ancCache.get(id)
+      if (cached) return cached
+      const out = new Set<string>()
+      if (visiting.has(id)) return out
+      visiting.add(id)
+      const node = byId.get(id)
+      if (node) {
+        for (const p of node.prerequisites) {
+          if (courseSet.has(p)) out.add(p)
+          for (const a of getCourseAncestors(p, visiting)) out.add(a)
+        }
+      }
+      visiting.delete(id)
+      ancCache.set(id, out)
+      return out
+    }
+    const edges: { source: string; target: string; indirect: boolean }[] = []
+    for (const target of courseConceptIDs) {
+      const ancestors = getCourseAncestors(target)
+      if (ancestors.size === 0) continue
+      const directSet = new Set(byId.get(target)?.prerequisites ?? [])
+      for (const source of ancestors) {
+        let coveredByIntermediate = false
+        for (const mid of ancestors) {
+          if (mid !== source && getCourseAncestors(mid).has(source)) {
+            coveredByIntermediate = true
+            break
+          }
+        }
+        if (!coveredByIntermediate) {
+          edges.push({ source, target, indirect: !directSet.has(source) })
+        }
+      }
+    }
+    return edges
+  }, [showPrerequisites, courseConceptIDs, graph])
   const courseConceptStatuses = useMemo(() => {
     const statuses: Record<string, GraphStatus> = {}
     for (const concept of courseGraphWithPrereqs) {
@@ -1908,6 +1984,10 @@ export default function CourseMapperPage() {
           dueReviewCount={dueReviewCount}
           courseProgress={courseProgress}
           showPrerequisites={showPrerequisites}
+          canGroupWithAI={!hasCourseUnits && courseConceptIDs.length >= 8 && !showPrerequisites}
+          aiOrganizeBusy={aiBatchBusy === 'audit'}
+          aiOrganizeNotice={aiBatchNotice}
+          aiOrganizeError={aiBatchError}
           saving={saving}
           diagBusy={diagBusy}
           diagError={diagError}
@@ -1929,6 +2009,8 @@ export default function CourseMapperPage() {
                 contextIds={coursePrerequisiteIDs}
                 dimUnrelated={false}
                 compact
+                conceptGroups={hasCourseUnits && !showPrerequisites ? courseConceptGroups : undefined}
+                extraEdges={!showPrerequisites ? courseInducedEdges : undefined}
                 theme={theme}
                 selectedId={activeConceptId}
                 onSelectionChange={selectGraphConcept}
@@ -1946,6 +2028,7 @@ export default function CourseMapperPage() {
           onPickOnGraph={pickOnGraph}
           onBeginDiagnostic={beginDiagnostic}
           onTogglePrerequisites={togglePrerequisites}
+          onOrganizeWithAI={() => void auditSyllabusWithAI()}
         />
       ) : null}
 

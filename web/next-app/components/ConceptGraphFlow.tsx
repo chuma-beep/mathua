@@ -57,6 +57,16 @@ interface ConceptGraphFlowProps {
    * canvas far larger than the course, which fit view can only shrink.
    */
   compact?: boolean
+  /**
+   * Optional syllabus unit grouping (keyed by concept ID) used in compact mode
+   * to arrange course concepts into ordered unit bands without inventing edges.
+   */
+  conceptGroups?: Record<string, { label: string; order: number }>
+  /**
+   * Optional verified transitive-reduced prerequisite edges (derived from the
+   * canonical curriculum DAG when intermediate prerequisites are hidden).
+   */
+  extraEdges?: { source: string; target: string; indirect?: boolean }[]
   selectedId?: string | null
   onSelectionChange?: (id: string | null) => void
   /** Open the lesson without leaving the host surface. */
@@ -258,11 +268,53 @@ const ConceptNode = memo(function ConceptNode({ id, data }: NodeProps<ConceptFlo
   )
 })
 
-const nodeTypes = { concept: ConceptNode }
+type GroupHeaderNodeData = {
+  label: string
+  count: number
+  width: number
+}
+
+type GroupHeaderFlowNode = Node<GroupHeaderNodeData, 'groupHeader'>
+type AnyFlowNode = ConceptFlowNode | GroupHeaderFlowNode
+
+const GroupHeaderNode = memo(function GroupHeaderNode({ data }: NodeProps<GroupHeaderFlowNode>) {
+  return (
+    <div
+      data-testid="graph-unit-header"
+      style={{
+        width: data.width,
+        height: 28,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 8,
+        padding: '0 2px 4px',
+        borderBottom: '1px solid var(--border-strong)',
+        fontFamily: "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
+        fontSize: 10,
+        letterSpacing: '0.06em',
+        textTransform: 'uppercase',
+        color: 'var(--text-secondary)',
+        pointerEvents: 'none',
+        userSelect: 'none',
+      }}
+    >
+      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+        {data.label}
+      </span>
+      <span style={{ flexShrink: 0, color: 'var(--text-muted)' }}>
+        {data.count}
+      </span>
+    </div>
+  )
+})
+
+const nodeTypes = { concept: ConceptNode, groupHeader: GroupHeaderNode }
 
 type FlowEdgeData = {
   variant: 'plain' | 'flow' | 'ambient'
   highlighted: boolean
+  indirect?: boolean
 }
 
 type ConceptFlowEdge = Edge<FlowEdgeData, 'flowedge'>
@@ -286,7 +338,8 @@ const FlowEdge = memo(function FlowEdge({ sourceX, sourceY, targetX, targetY, so
       style={{
         stroke: data?.highlighted ? 'var(--accent-blue)' : 'var(--border)',
         strokeWidth: data?.highlighted ? 1.6 : 1,
-        opacity: data?.variant === 'ambient' && !data?.highlighted ? 0.5 : 1,
+        strokeDasharray: data?.indirect && !data?.highlighted ? '4 4' : undefined,
+        opacity: data?.variant === 'ambient' && !data?.highlighted ? 0.5 : data?.indirect && !data?.highlighted ? 0.8 : 1,
       }}
     />
   )
@@ -310,8 +363,28 @@ const CONTROLS_STYLE = {
   color: 'var(--text-primary)',
 }
 
-function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
-  if (concepts.length === 0) return new Map<string, FlowPoint>()
+interface UnitHeaderLayout {
+  id: string
+  label: string
+  count: number
+  x: number
+  y: number
+  width: number
+}
+
+interface LayoutResult {
+  positions: Map<string, FlowPoint>
+  headers: UnitHeaderLayout[]
+}
+
+function layoutSubsetBlock(
+  concepts: GraphConcept[],
+  extraEdges?: { source: string; target: string }[],
+  maxGridCols = 4,
+): { positions: Map<string, FlowPoint>; width: number; height: number } {
+  if (concepts.length === 0) {
+    return { positions: new Map<string, FlowPoint>(), width: 0, height: 0 }
+  }
 
   const byId = new Map(concepts.map(c => [c.id, c]))
   const known = new Set(concepts.map(c => c.id))
@@ -325,15 +398,22 @@ function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
   }
 
   const hasEdge = new Set<string>()
+  const edgeKeys = new Set<string>()
   const edges: { source: string; target: string }[] = []
+  const pushEdge = (source: string, target: string) => {
+    if (!known.has(source) || !known.has(target) || source === target) return
+    const key = `${source}->${target}`
+    if (edgeKeys.has(key)) return
+    edgeKeys.add(key)
+    edges.push({ source, target })
+    hasEdge.add(source)
+    hasEdge.add(target)
+  }
   for (const c of concepts) {
-    for (const p of c.prerequisites) {
-      if (known.has(p)) {
-        edges.push({ source: p, target: c.id })
-        hasEdge.add(p)
-        hasEdge.add(c.id)
-      }
-    }
+    for (const p of c.prerequisites) pushEdge(p, c.id)
+  }
+  if (extraEdges) {
+    for (const e of extraEdges) pushEdge(e.source, e.target)
   }
 
   const connected = concepts.filter(c => hasEdge.has(c.id))
@@ -342,10 +422,12 @@ function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
 
   let connectedBottomY = 0
   let minConnectedX = Number.POSITIVE_INFINITY
+  let maxX = 180
+  let maxY = 40
 
   if (connected.length > 0) {
     const g = new dagre.graphlib.Graph()
-    g.setGraph({ rankdir: 'LR', nodesep: 16, ranksep: 70, marginx: 20, marginy: 20 })
+    g.setGraph({ rankdir: 'LR', nodesep: 16, ranksep: 64, marginx: 0, marginy: 0 })
     g.setDefaultEdgeLabel(() => ({}))
     for (const c of connected) g.setNode(c.id, { width: 180, height: 40 })
     for (const e of edges) g.setEdge(e.source, e.target)
@@ -371,7 +453,7 @@ function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
       let y = 0
       for (const id of ids) {
         const c = byId.get(id)!
-        if (prevDomain !== null && c.domain !== prevDomain) y += 28
+        if (prevDomain !== null && c.domain !== prevDomain) y += 22
         const x = g.node(id).x - 90
         if (x < minConnectedX) minConnectedX = x
         positions.set(id, { x, y })
@@ -380,6 +462,13 @@ function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
         if (y > connectedBottomY) connectedBottomY = y
       }
     })
+
+    // Normalize x so every block starts at x = 0.
+    if (Number.isFinite(minConnectedX) && minConnectedX !== 0) {
+      positions.forEach((pt, id) => {
+        positions.set(id, { x: pt.x - minConnectedX, y: pt.y })
+      })
+    }
   }
 
   // Standalone nodes (no internal prerequisite edges in this subset) are laid
@@ -390,22 +479,133 @@ function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
       const d = domainOrder.indexOf(a.domain) - domainOrder.indexOf(b.domain)
       return d !== 0 ? d : a.label.localeCompare(b.label)
     })
-    const cols = isolated.length <= 2 ? isolated.length : Math.min(4, Math.max(2, Math.ceil(Math.sqrt(isolated.length * 1.4))))
-    const startX = Number.isFinite(minConnectedX) ? minConnectedX : 0
-    const startY = connected.length > 0 ? connectedBottomY + 36 : 0
-    const colStep = 212
-    const rowStep = 56
+    const cols = isolated.length <= 2
+      ? isolated.length
+      : Math.min(maxGridCols, Math.max(2, Math.ceil(Math.sqrt(isolated.length * 1.4))))
+    const startY = connected.length > 0 ? connectedBottomY + 24 : 0
+    const colStep = 204
+    const rowStep = 54
     for (let i = 0; i < isolated.length; i++) {
       const col = i % cols
       const row = Math.floor(i / cols)
       positions.set(isolated[i].id, {
-        x: startX + col * colStep,
+        x: col * colStep,
         y: startY + row * rowStep,
       })
     }
   }
 
-  return positions
+  maxX = 0
+  maxY = 0
+  positions.forEach(pt => {
+    if (pt.x + 180 > maxX) maxX = pt.x + 180
+    if (pt.y + 40 > maxY) maxY = pt.y + 40
+  })
+
+  return { positions, width: Math.max(180, maxX), height: Math.max(40, maxY) }
+}
+
+function layoutWithDagre(
+  concepts: GraphConcept[],
+  extraEdges?: { source: string; target: string }[],
+  conceptGroups?: Record<string, { label: string; order: number }>,
+): LayoutResult {
+  if (concepts.length === 0) return { positions: new Map<string, FlowPoint>(), headers: [] }
+
+  if (conceptGroups) {
+    const groups = new Map<string, { label: string; order: number; concepts: GraphConcept[] }>()
+    for (const c of concepts) {
+      const g = conceptGroups[c.id]
+      const label = g?.label?.trim() || 'Other topics'
+      const order = g ? g.order : Number.MAX_SAFE_INTEGER
+      const existing = groups.get(label)
+      if (existing) {
+        existing.concepts.push(c)
+        if (order < existing.order) existing.order = order
+      } else {
+        groups.set(label, { label, order, concepts: [c] })
+      }
+    }
+
+    const namedCount = [...groups.keys()].filter(k => k !== 'Other topics').length
+    if (namedCount >= 2) {
+      const ordered = [...groups.values()].sort((a, b) =>
+        a.order !== b.order ? a.order - b.order : a.label.localeCompare(b.label)
+      )
+      const blocks = ordered.map((group, idx) => ({
+        id: `__unit_hdr_${idx}`,
+        label: group.label,
+        count: group.concepts.length,
+        ...layoutSubsetBlock(group.concepts, extraEdges, 3),
+      }))
+
+      // Place unit bands in a balanced 2-column grid (unless a single band is
+      // wide enough to span its own full row).
+      const positions = new Map<string, FlowPoint>()
+      const headers: UnitHeaderLayout[] = []
+      const headerHeight = 36
+      const colGap = 56
+      const rowGap = 44
+      const wideThreshold = 680
+
+      let cursorY = 0
+      let i = 0
+      while (i < blocks.length) {
+        const left = blocks[i]
+        const right = i + 1 < blocks.length ? blocks[i + 1] : null
+        const pairFits = right !== null && left.width <= wideThreshold && right.width <= wideThreshold
+
+        if (pairFits && right) {
+          headers.push({
+            id: left.id,
+            label: left.label,
+            count: left.count,
+            x: 0,
+            y: cursorY,
+            width: Math.max(220, left.width),
+          })
+          left.positions.forEach((pt, cid) => {
+            positions.set(cid, { x: pt.x, y: cursorY + headerHeight + pt.y })
+          })
+
+          const rightX = Math.max(220, left.width) + colGap
+          headers.push({
+            id: right.id,
+            label: right.label,
+            count: right.count,
+            x: rightX,
+            y: cursorY,
+            width: Math.max(220, right.width),
+          })
+          right.positions.forEach((pt, cid) => {
+            positions.set(cid, { x: rightX + pt.x, y: cursorY + headerHeight + pt.y })
+          })
+
+          cursorY += headerHeight + Math.max(left.height, right.height) + rowGap
+          i += 2
+        } else {
+          headers.push({
+            id: left.id,
+            label: left.label,
+            count: left.count,
+            x: 0,
+            y: cursorY,
+            width: Math.max(220, left.width),
+          })
+          left.positions.forEach((pt, cid) => {
+            positions.set(cid, { x: pt.x, y: cursorY + headerHeight + pt.y })
+          })
+          cursorY += headerHeight + left.height + rowGap
+          i += 1
+        }
+      }
+
+      return { positions, headers }
+    }
+  }
+
+  const single = layoutSubsetBlock(concepts, extraEdges, 4)
+  return { positions: single.positions, headers: [] }
 }
 
 interface SearchResult {
@@ -729,6 +929,8 @@ function GraphInner({
   contextIds,
   dimUnrelated = true,
   compact = false,
+  conceptGroups,
+  extraEdges,
   selectedId,
   onSelectionChange,
   onLearn,
@@ -869,8 +1071,8 @@ function GraphInner({
   // identity stable and treat this stream as select-only: deselection goes
   // through onPaneClick and the Escape handler instead.
   const handleRFSelectionChange = useCallback(
-    ({ nodes }: { nodes: ConceptFlowNode[] }) => {
-      const first = nodes[0]?.id
+    ({ nodes }: { nodes: AnyFlowNode[] }) => {
+      const first = nodes.find(n => n.type === 'concept')?.id
       if (first) select(first)
     },
     [select]
@@ -981,14 +1183,19 @@ function GraphInner({
   // Lay out only what is mounted. A domain subset used to hand all 3030
   // concepts to dagre, which stacked about 170,000px of nodes and drove
   // fitView's zoom to nothing. The full map keeps its precomputed positions;
-  // a subset re-runs dagre over its mounted set alone.
-  const layout = useMemo(() => {
+  // a subset re-runs dagre over its mounted set alone (with unit bands when
+  // syllabus groups are provided in compact mode).
+  const layoutResult = useMemo<LayoutResult>(() => {
     if (!subsetLayout) {
-      return precomputedLayout(layoutConcepts.map(c => c.id)) ?? layoutWithDagre(layoutConcepts)
+      const pre = precomputedLayout(layoutConcepts.map(c => c.id))
+      if (pre) return { positions: pre, headers: [] }
+      return layoutWithDagre(layoutConcepts, extraEdges, undefined)
     }
     const subset = mountedIds ? layoutConcepts.filter(c => mountedIds.has(c.id)) : layoutConcepts
-    return layoutWithDagre(subset)
-  }, [layoutConcepts, mountedIds, subsetLayout])
+    return layoutWithDagre(subset, extraEdges, compact ? conceptGroups : undefined)
+  }, [layoutConcepts, mountedIds, subsetLayout, extraEdges, compact, conceptGroups])
+  const layout = layoutResult.positions
+  const unitHeaders = layoutResult.headers
 
   const onPathSet = useMemo(() => {
     if (!onPathNodes && !goalIds) return null
@@ -1004,10 +1211,21 @@ function GraphInner({
   // change (React Flow skips identical references).
   const prevNodesRef = useRef(new Map<string, { key: string; node: ConceptFlowNode }>())
 
-  const flowNodes = useMemo<ConceptFlowNode[]>(() => {
+  const flowNodes = useMemo<AnyFlowNode[]>(() => {
     const cache = prevNodesRef.current
     const next = new Map<string, { key: string; node: ConceptFlowNode }>()
-    const out: ConceptFlowNode[] = []
+    const out: AnyFlowNode[] = []
+    for (const hdr of unitHeaders) {
+      out.push({
+        id: hdr.id,
+        type: 'groupHeader',
+        position: { x: hdr.x, y: hdr.y },
+        data: { label: hdr.label, count: hdr.count, width: hdr.width },
+        selectable: false,
+        draggable: false,
+        focusable: false,
+      })
+    }
     for (const c of concepts) {
       if (mountedIds && !mountedIds.has(c.id)) continue
       const inNeighborhood =
@@ -1040,19 +1258,36 @@ function GraphInner({
     }
     prevNodesRef.current = next
     return out
-  }, [concepts, conceptStatuses, conceptProgress, mountedIds, onPathSet, contextSet, dimUnrelated, neighborhood, effectiveSelected, layout, select, goalId, focusId])
+  }, [concepts, conceptStatuses, conceptProgress, mountedIds, onPathSet, contextSet, dimUnrelated, neighborhood, effectiveSelected, layout, unitHeaders, select, goalId, focusId])
 
   const knownIds = useMemo(() => new Set(concepts.map(c => c.id)), [concepts])
 
   const allEdgesList = useMemo(() => {
-    const list: { source: string; target: string }[] = []
+    const list: { source: string; target: string; indirect?: boolean }[] = []
+    const seen = new Set<string>()
     for (const c of concepts) {
       for (const p of c.prerequisites) {
-        if (knownIds.has(p)) list.push({ source: p, target: c.id })
+        if (knownIds.has(p)) {
+          const key = `${p}->${c.id}`
+          if (!seen.has(key)) {
+            seen.add(key)
+            list.push({ source: p, target: c.id, indirect: false })
+          }
+        }
+      }
+    }
+    if (extraEdges) {
+      for (const e of extraEdges) {
+        if (!knownIds.has(e.source) || !knownIds.has(e.target) || e.source === e.target) continue
+        const key = `${e.source}->${e.target}`
+        if (!seen.has(key)) {
+          seen.add(key)
+          list.push({ source: e.source, target: e.target, indirect: Boolean(e.indirect) })
+        }
       }
     }
     return list
-  }, [concepts, knownIds])
+  }, [concepts, knownIds, extraEdges])
 
   const prevEdgesRef = useRef(new Map<string, { key: string; edge: ConceptFlowEdge }>())
 
@@ -1060,7 +1295,7 @@ function GraphInner({
     const cache = prevEdgesRef.current
     const next = new Map<string, { key: string; edge: ConceptFlowEdge }>()
     const out: ConceptFlowEdge[] = []
-    for (const { source, target } of allEdgesList) {
+    for (const { source, target, indirect } of allEdgesList) {
       if (mountedIds && (!mountedIds.has(source) || !mountedIds.has(target))) continue
       const highlighted = !!effectiveSelected && (source === effectiveSelected || target === effectiveSelected)
       const variant: FlowEdgeData['variant'] = highlighted
@@ -1069,7 +1304,7 @@ function GraphInner({
           ? 'ambient'
           : 'plain'
       const id = `${source}->${target}`
-      const key = `${variant}|${highlighted ? 1 : 0}`
+      const key = `${variant}|${highlighted ? 1 : 0}|${indirect ? 1 : 0}`
       const prev = cache.get(id)
       const edge: ConceptFlowEdge =
         prev && prev.key === key
@@ -1079,7 +1314,7 @@ function GraphInner({
               source,
               target,
               type: 'flowedge' as const,
-              data: { variant, highlighted },
+              data: { variant, highlighted, indirect },
               zIndex: highlighted ? 1 : 0,
               markerEnd: highlighted ? { type: MarkerType.ArrowClosed, width: 12, height: 12 } : undefined,
             }
@@ -1111,18 +1346,21 @@ function GraphInner({
   }, [select])
 
   const handleNodeClick = useCallback(
-    (_: ReactMouseEvent, node: ConceptFlowNode) => select(node.id),
+    (_: ReactMouseEvent, node: AnyFlowNode) => {
+      if (node.type === 'concept') select(node.id)
+    },
     [select]
   )
 
   const minimapNodeColor = useCallback((node: Node) => {
+    if (node.type !== 'concept') return 'transparent'
     const n = node as ConceptFlowNode
     return STATUS_COLORS[n.data?.status] ?? STATUS_COLORS.unseen
   }, [])
 
   const layoutSignature = useMemo(
-    () => flowNodes.map(n => n.id).join('|'),
-    [flowNodes]
+    () => `${flowNodes.map(n => n.id).join('|')}::${unitHeaders.map(h => h.label).join('|')}`,
+    [flowNodes, unitHeaders]
   )
 
   // Re-fit when the mounted set changes (domain focus, course switch,

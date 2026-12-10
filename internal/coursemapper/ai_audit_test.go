@@ -183,3 +183,74 @@ func TestDigestTruncatesOversizedPageInsteadOfSkippingPage2(t *testing.T) {
 		t.Fatalf("expected PAGE 2 Weekly Schedule to survive truncation")
 	}
 }
+
+func TestMergeAIExtractionMetaReplacesGarbledOCRAndCopyrightNoise(t *testing.T) {
+	meta := CourseMeta{
+		Title:       Field{Value: "EFNGINFERING", Status: StatusInferred, Source: "p.1"},
+		CourseCode:  Field{Value: "RG21", Status: StatusExplicit, Source: "p.3"},
+		Description: Field{Value: "may be liable to criminal prosecution and civil claims for damages.", Status: StatusInferred, Source: "p.3"},
+	}
+	mergeAIExtractionMeta(&meta, AIExtraction{
+		CourseTitle: "Advanced Engineering Mathematics",
+		CourseCode:  "",
+		Institution: "Coventry University",
+	})
+	if meta.Title.Value != "Advanced Engineering Mathematics" {
+		t.Fatalf("Title = %q, want Advanced Engineering Mathematics", meta.Title.Value)
+	}
+	if meta.CourseCode.Value != "" || meta.CourseCode.Status != StatusMissing {
+		t.Fatalf("false postal code RG21 should be cleared, got %+v", meta.CourseCode)
+	}
+	if meta.Description.Value != "" {
+		t.Fatalf("copyright boilerplate description should be cleared, got %+v", meta.Description)
+	}
+	if meta.Institution.Value != "Coventry University" {
+		t.Fatalf("Institution = %q, want Coventry University", meta.Institution.Value)
+	}
+}
+
+func TestAIAuditAssignsUnitsAndRepairsMetadata(t *testing.T) {
+	dag := mustLoadDAG(t)
+	meta := CourseMeta{
+		Title:       Field{Value: "EFNGINFERING", Status: StatusInferred, Source: "p.1"},
+		CourseCode:  Field{Value: "RG21", Status: StatusExplicit, Source: "p.3"},
+		Description: Field{Value: "All rights reserved. No reproduction without written permission.", Status: StatusInferred, Source: "p.3"},
+	}
+	topics := []Topic{
+		{ID: "t1", Name: "The Fundamental Theorem of Algebra", ConceptID: "alg.poly.fundamental_theorem", ConceptLabel: "The fundamental theorem of algebra", Confidence: ConfidenceHigh, Status: TopicSuggested},
+		{ID: "t2", Name: "Laplace transforms", ConceptID: "ode.transforms.laplace", ConceptLabel: "Laplace transforms", Confidence: ConfidenceHigh, Status: TopicSuggested},
+	}
+	stub := &auditStubCompleter{
+		triageReply: `{
+			"meta_fixes": {
+				"course_title": "Advanced Engineering Mathematics",
+				"clear_course_code": true,
+				"institution": "Coventry University"
+			},
+			"decisions": [
+				{"topic_id": "t1", "action": "keep", "unit": "Unit 1: Polynomial Equations"},
+				{"topic_id": "t2", "action": "keep", "unit": "Unit 2: Laplace Transforms"}
+			]
+		}`,
+	}
+
+	res, err := AIAuditCourseTopics(context.Background(), stub, stub, dag, meta.Title.Value, topics, AIAuditOptions{
+		CurrentMeta:      &meta,
+		DocumentFilename: "advanced-engineering-mathematics-stroud.pdf",
+	})
+	if err != nil {
+		t.Fatalf("AIAuditCourseTopics: %v", err)
+	}
+	if res.UnitsAssignedCount != 2 {
+		t.Fatalf("UnitsAssignedCount = %d, want 2", res.UnitsAssignedCount)
+	}
+	if res.Topics[0].Parent != "Unit 1: Polynomial Equations" || res.Topics[1].Parent != "Unit 2: Laplace Transforms" {
+		t.Fatalf("unexpected assigned units: %+v", res.Topics)
+	}
+	if !ApplyAIAuditMetaFixes(&meta, res.MetaFixes) {
+		t.Fatal("expected ApplyAIAuditMetaFixes to report meta changes")
+	}
+	if meta.Title.Value != "Advanced Engineering Mathematics" || meta.CourseCode.Value != "" || meta.Description.Value != "" {
+		t.Fatalf("unexpected repaired meta: %+v", meta)
+	}
+}

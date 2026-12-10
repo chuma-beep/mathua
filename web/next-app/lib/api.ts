@@ -5082,6 +5082,8 @@ export interface CourseAuditAIResponse {
   split_count: number
   split_created_count: number
   out_of_curriculum_count: number
+  units_assigned_count?: number
+  meta_updated?: boolean
   kept_count: number
   reason?: string
 }
