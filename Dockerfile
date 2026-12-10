@@ -41,7 +41,7 @@ RUN CGO_ENABLED=1 go build -o /mathua ./cmd/mathua
 FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libsqlite3-0 ca-certificates curl tar python3 python3-venv poppler-utils gosu && rm -rf /var/lib/apt/lists/*
+    libsqlite3-0 ca-certificates curl tar python3 python3-venv poppler-utils tesseract-ocr tesseract-ocr-eng gosu && rm -rf /var/lib/apt/lists/*
 
 # The API parses uploaded PDFs, grades SymPy input and holds the database, so it
 # does not run as root. The entrypoint starts as root only long enough to take

@@ -525,7 +525,7 @@ func (s *Server) handleCourseMapperReanalyze(w http.ResponseWriter, r *http.Requ
 		writeError(w, "could not read the course document", http.StatusInternalServerError)
 		return
 	}
-	if doc == nil || len(doc.Original) == 0 {
+	if doc == nil || (len(doc.Original) == 0 && strings.TrimSpace(doc.ExtractedJSON) == "") {
 		writeError(w, "this course has no stored syllabus document to re-analyze", http.StatusConflict)
 		return
 	}
@@ -548,10 +548,20 @@ func (s *Server) handleCourseMapperReanalyze(w http.ResponseWriter, r *http.Requ
 	}
 	defer releaseCourseMapperSlot()
 
-	extracted, _, err := coursemapper.Extract(doc.Original, courseMapperMaxPages())
-	if err != nil {
-		writeError(w, courseMapperExtractError(err), http.StatusUnprocessableEntity)
-		return
+	var extracted *coursemapper.ExtractedDocument
+	if len(doc.Original) > 0 {
+		extracted, _, err = coursemapper.Extract(doc.Original, courseMapperMaxPages())
+		if err != nil {
+			writeError(w, courseMapperExtractError(err), http.StatusUnprocessableEntity)
+			return
+		}
+	} else {
+		var cached coursemapper.ExtractedDocument
+		if err := json.Unmarshal([]byte(doc.ExtractedJSON), &cached); err != nil {
+			writeError(w, "could not read the extracted syllabus text", http.StatusInternalServerError)
+			return
+		}
+		extracted = &cached
 	}
 	if extracted.EmptyReason == coursemapper.EmptyReasonNoText {
 		writeError(w, "this document has no readable text to re-analyze", http.StatusUnprocessableEntity)

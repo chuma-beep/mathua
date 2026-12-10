@@ -35,8 +35,9 @@ import (
 // never executed and never used as instructions to the server.
 
 const (
-	defaultCourseMapperMaxBytes = 12 << 20
-	defaultCourseMapperMaxPages = 200
+	defaultCourseMapperMaxBytes        = 64 << 20
+	defaultCourseMapperMaxPages        = 200
+	courseMapperMaxStoredOriginalBytes = 10 << 20
 )
 
 func (s *Server) courseMapperStore() storage.CourseMapperStore {
@@ -51,7 +52,7 @@ func (s *Server) courseMapperStore() storage.CourseMapperStore {
 func courseMapperMaxBytes() int64 {
 	n := int64(defaultCourseMapperMaxBytes)
 	if raw := strings.TrimSpace(os.Getenv("MATHUA_COURSE_MAPPER_MAX_BYTES")); raw != "" {
-		if v, err := strconv.ParseInt(raw, 10, 64); err == nil && v >= 1<<20 && v <= 25<<20 {
+		if v, err := strconv.ParseInt(raw, 10, 64); err == nil && v >= 1<<20 && v <= coursemapper.MaxDocumentBytes {
 			n = v
 		}
 	}
@@ -261,11 +262,16 @@ func (s *Server) ingestCourseDocumentBytes(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	defer releaseCourseMapperSlot()
+	storedOriginal := data
+	if len(storedOriginal) > courseMapperMaxStoredOriginalBytes {
+		storedOriginal = []byte{}
+	}
 	doc, contentType, err := coursemapper.Extract(data, courseMapperMaxPages())
 	if err != nil {
-		// Keep the original so the learner can delete it or retry after a
-		// transient parse problem. A failed parse is not a map. Only the
-		// bounded message leaves the server; parser internals stay internal.
+		// Keep small originals so the learner can retry after a transient parse
+		// problem. Larger files skip raw blob persistence in SQL to avoid row
+		// bloat. Only the bounded message leaves the server; parser internals
+		// stay internal.
 		safeError := courseMapperExtractError(err)
 		record := storage.CourseDocument{
 			ID:          documentID,
@@ -276,7 +282,7 @@ func (s *Server) ingestCourseDocumentBytes(w http.ResponseWriter, r *http.Reques
 			SHA256:      hex.EncodeToString(sum[:]),
 			Status:      "failed",
 			Error:       safeError,
-			Original:    data,
+			Original:    storedOriginal,
 			CreatedAt:   now,
 			UpdatedAt:   now,
 		}
@@ -296,7 +302,7 @@ func (s *Server) ingestCourseDocumentBytes(w http.ResponseWriter, r *http.Reques
 		SHA256:        hex.EncodeToString(sum[:]),
 		PageCount:     doc.PageCount,
 		Status:        "extracted",
-		Original:      data,
+		Original:      storedOriginal,
 		ExtractedJSON: string(extractedJSON),
 		CreatedAt:     now,
 		UpdatedAt:     now,
@@ -401,6 +407,10 @@ func (s *Server) handleCourseMapperRetry(w http.ResponseWriter, r *http.Request,
 	}
 	if doc.Status != "failed" {
 		writeError(w, "only a failed extraction can be retried; edit the map instead", http.StatusConflict)
+		return
+	}
+	if len(doc.Original) == 0 {
+		writeError(w, "the original file was too large to keep on file; upload it again to retry", http.StatusConflict)
 		return
 	}
 	if !acquireCourseMapperSlot() {

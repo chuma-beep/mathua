@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	MaxDocumentBytes   = 25 << 20
+	MaxDocumentBytes   = 64 << 20
 	MaxZipUncompressed = 64 << 20
 	maxZipEntries      = 4000
 	maxDocxTextBytes   = 8 << 20
@@ -101,51 +101,79 @@ func isDOCX(data []byte) bool {
 
 func extractPDF(data []byte, maxPages int) (*ExtractedDocument, error) {
 	reader, err := pdf.NewReader(bytes.NewReader(data), int64(len(data)))
+	pages := 0
 	if err != nil {
 		if errors.Is(err, pdf.ErrInvalidPassword) {
 			return nil, errors.New("the PDF is encrypted; upload an unlocked copy")
 		}
-		return nil, fmt.Errorf("could not read the PDF: %w", err)
+		infoPages, infoEncrypted, ok := pdfInfoInspect(data)
+		if infoEncrypted {
+			return nil, errors.New("the PDF is encrypted; upload an unlocked copy")
+		}
+		if !ok || infoPages <= 0 {
+			return nil, fmt.Errorf("could not read the PDF: %w", err)
+		}
+		reader = nil
+		pages = infoPages
+	} else {
+		pages = reader.NumPage()
 	}
-	pages := reader.NumPage()
 	if pages <= 0 {
 		return nil, errors.New("the PDF has no pages")
 	}
-	if pages > maxPages {
-		return nil, fmt.Errorf("the PDF has %d pages; the limit is %d", pages, maxPages)
+	scanPages := pages
+	truncated := false
+	if scanPages > maxPages {
+		scanPages = maxPages
+		truncated = true
 	}
+
+	textPages := popplerPDFPages(data, scanPages)
+	hasPoppler := popplerAvailable()
+
 	var blocks []block
 	textSeen := false
-	for page := 1; page <= pages; page++ {
-		content := reader.Page(page).Content()
-		pageBlocks := blocksFromPDFPieces(content.Text, page)
-		if len(pageBlocks) > 0 {
-			textSeen = true
-			blocks = append(blocks, pageBlocks...)
+	// Avoid walking hundreds of scanned image streams in pure Go when poppler
+	// is installed and already confirmed there is no readable text layer.
+	shouldScanPureGo := reader != nil && (len(textPages) > 0 || !hasPoppler)
+	if shouldScanPureGo {
+		for page := 1; page <= scanPages; page++ {
+			content := reader.Page(page).Content()
+			pageBlocks := blocksFromPDFPieces(content.Text, page)
+			if len(pageBlocks) > 0 {
+				textSeen = true
+				blocks = append(blocks, pageBlocks...)
+			}
 		}
 	}
-	textPages := popplerPDFPages(data, pages)
-	if !textSeen && len(textPages) == 0 {
-		doc := &ExtractedDocument{
-			PageCount:   pages,
-			Origin:      OriginEmpty,
-			EmptyReason: EmptyReasonNoText,
-			NeedsOCR:    true,
-			Diagnostics: []string{
-				fmt.Sprintf("format=pdf pages=%d", pages),
-				"text=0",
-				"empty_reason=no_text",
-				"ocr_required=true",
-			},
-			Warnings: []string{"This document has no readable text. It may be a scan or a photograph."},
-		}
-		return doc, nil
-	}
-	if len(textPages) == 0 {
+
+	if len(textPages) == 0 && len(blocks) > 0 {
 		textPages = pagesFromBlocks(blocks)
 	}
 	popplerText := joinPageText(textPages)
-	if !hasReadableText(popplerText, pages) {
+	readable := (textSeen || len(textPages) > 0) && hasReadableText(popplerText, scanPages)
+
+	ocrApplied := false
+	if !readable {
+		if ocrPages, attempted := ocrPDFPages(data, scanPages); attempted && len(ocrPages) > 0 {
+			ocrText := joinPageText(ocrPages)
+			if hasReadableText(ocrText, maxInt(1, len(ocrPages))) {
+				textPages = ocrPages
+				popplerText = ocrText
+				blocks = blocksFromPages(ocrPages)
+				ocrApplied = true
+				readable = true
+			}
+		}
+	}
+
+	if !readable {
+		reasonDiag := "text=0"
+		warning := "This document has no readable text. It may be a scan or a photograph."
+		if textSeen || len(textPages) > 0 {
+			reasonDiag = "text=unreadable_glyphs"
+			warning = "This document has no readable text. It may be a scan or use unmapped math fonts."
+		}
 		doc := &ExtractedDocument{
 			PageCount:   pages,
 			Origin:      OriginEmpty,
@@ -153,16 +181,31 @@ func extractPDF(data []byte, maxPages int) (*ExtractedDocument, error) {
 			NeedsOCR:    true,
 			Diagnostics: []string{
 				fmt.Sprintf("format=pdf pages=%d", pages),
-				"text=unreadable_glyphs",
+				reasonDiag,
 				"empty_reason=no_text",
 				"ocr_required=true",
 			},
-			Warnings: []string{"This document has no readable text. It may be a scan or use unmapped math fonts."},
+			Warnings: []string{warning},
 		}
 		return doc, nil
 	}
+
 	doc := analyseBlocks(blocks, pages, "pdf")
-	segments, segSource := segmentPDF(data, reader, textPages)
+	var segments []Segment
+	var segSource string
+	if ocrApplied {
+		segments, segSource = segmentTextDocument(textPages, doc.Sections)
+		doc.Diagnostics = append(doc.Diagnostics, "ocr_applied=true", fmt.Sprintf("ocr_pages=%d", len(textPages)))
+		if pages > len(textPages) {
+			doc.Warnings = append(doc.Warnings, fmt.Sprintf("Scanned PDF detected. OCR read the first %d pages (cover and table of contents) of this %d-page document.", min(scanPages, DefaultOCRMaxPages), pages))
+		}
+	} else {
+		segments, segSource = segmentPDF(data, reader, textPages)
+		if truncated {
+			doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("pages_scanned=%d/%d", scanPages, pages))
+			doc.Warnings = append(doc.Warnings, fmt.Sprintf("Long PDF detected. Extracted the first %d pages of this %d-page document.", scanPages, pages))
+		}
+	}
 	doc.Segments = segments
 	doc.Diagnostics = append(doc.Diagnostics, fmt.Sprintf("segments=%d segments_source=%s", len(segments), segSource))
 

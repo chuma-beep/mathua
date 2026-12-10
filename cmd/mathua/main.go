@@ -840,9 +840,9 @@ func main() {
 		httpSrv = &http.Server{
 			Addr:              fmt.Sprintf(":%d", *port),
 			Handler:           server.LoadShedMiddleware(0, server.GzipMiddleware(securityHeaders(server.EdgeGuard(mux)))),
-			ReadHeaderTimeout: 5 * time.Second,
-			ReadTimeout:       15 * time.Second,
-			WriteTimeout:      60 * time.Second,
+			ReadHeaderTimeout: 10 * time.Second,
+			ReadTimeout:       60 * time.Second,
+			WriteTimeout:      150 * time.Second,
 			IdleTimeout:       60 * time.Second,
 		}
 		go func() {

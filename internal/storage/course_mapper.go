@@ -215,11 +215,14 @@ func (a courseMapperAccess) CreateCourseDocument(d CourseDocument) error {
 		return fmt.Errorf("course document: id and student are required")
 	}
 	// An imported document keeps its bytes in the blob store, not in this
-	// table. Only an upload carries Original; an import records the source
-	// identity and the versioned extraction instead, so the same file is not
-	// stored twice.
-	if len(d.Original) == 0 && d.Status != CourseDocumentImported {
+	// table, and oversized textbook uploads (> 10 MiB) persist ExtractedJSON
+	// without raw PDF blobs so SQL rows stay small. Normalize nil Original to
+	// an empty slice so NOT NULL BLOB/BYTEA constraints stay satisfied.
+	if len(d.Original) == 0 && d.Status != CourseDocumentImported && d.Status != "failed" && strings.TrimSpace(d.ExtractedJSON) == "" {
 		return fmt.Errorf("course document: original bytes are required for an upload")
+	}
+	if d.Original == nil {
+		d.Original = []byte{}
 	}
 	if d.CreatedAt.IsZero() {
 		d.CreatedAt = time.Now().UTC()

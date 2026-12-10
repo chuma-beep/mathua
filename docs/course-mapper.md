@@ -133,10 +133,15 @@ not the filename: `%PDF-` magic bytes for PDF, zip magic plus `word/document.xml
 for DOCX and UTF-8 validity without control bytes for Markdown or plain text.
 Macro-enabled DOCX, encrypted PDF, malformed archives, decompression bombs,
 unsupported binary formats (images, spreadsheets, slides, EPUB and generic zip
-archives), files over the size limit and documents over the page or section
-limit are refused with a message naming the detected format. The limits are
-configurable with `MATHUA_COURSE_MAPPER_MAX_BYTES` and
-`MATHUA_COURSE_MAPPER_MAX_PAGES`.
+archives) and files over the size limit are refused with a message naming the
+detected format. The limits are configurable with
+`MATHUA_COURSE_MAPPER_MAX_BYTES` (default 64 MiB) and
+`MATHUA_COURSE_MAPPER_MAX_PAGES` (default 200). PDFs longer than the page limit
+extract the leading pages instead of failing, and scanned PDFs without an
+embedded text layer automatically fall back to front-matter OCR on the first 24
+pages when `pdftoppm` and `tesseract` are available. Documents larger than
+10 MiB keep their extracted JSON and metadata without persisting raw original
+bytes in the SQL table.
 
 Plain text and Markdown are paged on blank-line runs with a cap of 200 virtual
 pages and 2,000 characters per page. Markdown headings (`#`, `##`, `###`) become

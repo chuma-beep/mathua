@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	defaultFetchTimeout      = 20 * time.Second
+	defaultFetchTimeout      = 60 * time.Second
 	defaultFetchMaxRedirects = 5
 	maxURLLength             = 2048
 	fetchUserAgent           = "MathuaCourseMapper/1.0 (+https://mathua.org)"

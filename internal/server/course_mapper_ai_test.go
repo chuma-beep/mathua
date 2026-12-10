@@ -7,8 +7,10 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/chuma-beep/mathua/internal/ai"
+	"github.com/chuma-beep/mathua/internal/coursemapper"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
 
@@ -588,5 +590,111 @@ func TestCourseMapperSuggestFlagsNonSyllabusNoise(t *testing.T) {
 	}
 	if !out.UsedAI || out.Disposition != "remove_noise" || !strings.Contains(out.DispositionReason, "Grading policy") {
 		t.Fatalf("unexpected noise suggest response: %+v", out)
+	}
+}
+
+func TestCourseMapperReanalyzeUsesExtractedJSONWhenOriginalOmitted(t *testing.T) {
+	if got := courseMapperMaxBytes(); got != 64<<20 {
+		t.Fatalf("default courseMapperMaxBytes() = %d, want 64 MiB", got)
+	}
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+
+	call := 0
+	chain := stubChain(t, func(_ context.Context, req ai.Request) (ai.Response, error) {
+		call++
+		if call == 1 {
+			return ai.Response{
+				Model: "deepseek-chat",
+				Text:  `{"course_title":"Advanced Engineering Mathematics","topics":[{"raw_title":"Laplace transforms","unit":"Programme 1","normalized_math":"Laplace transforms","domains":["differential_equations"],"source_page":5},{"raw_title":"Fourier series","unit":"Programme 6","normalized_math":"Fourier series","domains":["calc2"],"source_page":7}]}`,
+			}, nil
+		}
+		var payload struct {
+			Topics []struct {
+				Index      int `json:"index"`
+				Candidates []struct {
+					ID string `json:"id"`
+				} `json:"candidates"`
+			} `json:"topics"`
+		}
+		user := req.Messages[len(req.Messages)-1].Content
+		if err := json.Unmarshal([]byte(user), &payload); err != nil {
+			return ai.Response{}, err
+		}
+		var mappings []map[string]any
+		for _, item := range payload.Topics {
+			if len(item.Candidates) == 0 {
+				continue
+			}
+			mappings = append(mappings, map[string]any{
+				"index":      item.Index,
+				"concept_id": item.Candidates[0].ID,
+				"confidence": "high",
+				"rationale":  "Direct match.",
+			})
+		}
+		raw, _ := json.Marshal(map[string]any{"mappings": mappings})
+		return ai.Response{Model: "deepseek-chat", Text: string(raw)}, nil
+	})
+	_, mux, _, token, studentID := courseMapperServerOn(t, store, "reanalyze_cached", "Engine!n1",
+		WithAI(chain, ai.NewQuota(ai.NewMemUsageStore(), 5, 0), AILimits{GoalMaxTokens: 500}))
+	seedPremium(t, store, studentID)
+
+	extracted := coursemapper.ExtractedDocument{
+		PageCount: 1057,
+		Digest:    "=== PAGE 5 ===\nContents\nLaplace transforms 48\nInverse transforms 61\n",
+		Origin:    coursemapper.OriginMentions,
+	}
+	extractedBytes, _ := json.Marshal(extracted)
+	now := time.Now().UTC()
+	cmStore := store.CourseMapper()
+	if err := cmStore.CreateCourseDocument(storage.CourseDocument{
+		ID:            "doc-big-textbook",
+		StudentID:     studentID,
+		Filename:      "stroud.pdf",
+		ContentType:   "application/pdf",
+		SizeBytes:     54 << 20,
+		SHA256:        "deadbeef",
+		PageCount:     1057,
+		Status:        "extracted",
+		Original:      nil,
+		ExtractedJSON: string(extractedBytes),
+		CreatedAt:     now,
+		UpdatedAt:     now,
+	}); err != nil {
+		t.Fatalf("create doc: %v", err)
+	}
+	if err := cmStore.CreateCourseMap(storage.CourseMapRecord{
+		ID:           "map-big-textbook",
+		DocumentID:   "doc-big-textbook",
+		StudentID:    studentID,
+		Status:       "draft",
+		DailyMinutes: 30,
+		CreatedAt:    now,
+		UpdatedAt:    now,
+	}, nil); err != nil {
+		t.Fatalf("create map: %v", err)
+	}
+
+	req := httptest.NewRequest(http.MethodPost, "/api/course-mapper/maps/map-big-textbook/reanalyze", strings.NewReader(`{"preserve_confirmed":true}`))
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("reanalyze status = %d, body = %s", rec.Code, rec.Body.String())
+	}
+	var res struct {
+		UsedAI     bool `json:"used_ai"`
+		TopicCount int  `json:"topic_count"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &res); err != nil {
+		t.Fatalf("decode reanalyze: %v", err)
+	}
+	if !res.UsedAI || res.TopicCount == 0 {
+		t.Fatalf("expected reanalyze to succeed using cached ExtractedJSON, got %+v", res)
 	}
 }

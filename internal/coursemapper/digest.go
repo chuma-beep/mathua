@@ -124,10 +124,12 @@ func marginLines(text string) []string {
 
 var structuralHeadingREs = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)^(?:table of )?contents?\b`),
+	regexp.MustCompile(`(?i)^[ivxlcdmw]{1,6}\s+contents?\b`),
 	regexp.MustCompile(`(?i)^syllabus\b`),
 	regexp.MustCompile(`(?i)^course\s+(?:outline|content|contents|schedule|calendar)\b`),
 	regexp.MustCompile(`(?i)^weekly\s+(?:schedule|topics|plan|outline)\b`),
 	regexp.MustCompile(`(?i)^learning\s+(?:objectives|outcomes)\b`),
+	regexp.MustCompile(`(?i)^programme\s+\d+\b`),
 	regexp.MustCompile(`(?i)^module\s+\d+\b`),
 	regexp.MustCompile(`(?i)^unit\s+\d+\b`),
 	regexp.MustCompile(`(?i)^chapter\s+\d+\b`),
@@ -139,6 +141,27 @@ var structuralHeadingREs = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)^section\s+\d+\b`),
 	regexp.MustCompile(`(?i)^main\s+contents?\b`),
 	regexp.MustCompile(`^#{1,3}\s+\S`),
+}
+
+var tocLineWithPageNumRE = regexp.MustCompile(`[A-Za-z][A-Za-z0-9\s,'’()\-/:&]{2,}\s+(?:\.{2,}\s*)?\d{1,4}\s*$`)
+
+// isTOCContinuationPage identifies continuation pages of a multi-page textbook
+// table of contents (where running headers may have been stripped or OCR'd).
+func isTOCContinuationPage(lines []string) bool {
+	hits := 0
+	for _, line := range lines {
+		t := strings.TrimSpace(line)
+		if len(t) < 6 || len(t) > 140 {
+			continue
+		}
+		if tocLineWithPageNumRE.MatchString(t) {
+			hits++
+			if hits >= 6 {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 var numberedHeadingRE = regexp.MustCompile(`^\d+\.\d+\s+[A-Z]`)
@@ -234,6 +257,9 @@ func BuildStructuralDigest(pages []PageText, maxChars int) string {
 				break
 			}
 		}
+		if start < 0 && page.Page <= 30 && isTOCContinuationPage(lines) {
+			start = 0
+		}
 		if start < 0 {
 			continue
 		}
@@ -278,7 +304,7 @@ func structuralExcerpt(lines []string) string {
 		b.WriteString(t)
 		b.WriteByte('\n')
 		kept++
-		if kept >= 36 || b.Len() >= 1500 {
+		if kept >= 48 || b.Len() >= 1800 {
 			break
 		}
 	}

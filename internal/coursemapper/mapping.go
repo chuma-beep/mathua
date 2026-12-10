@@ -349,6 +349,12 @@ func hasReadableText(text string, pageCount int) bool {
 	if letters < 6 || words3 == 0 {
 		return false
 	}
+	// A multi-page PDF with only a stray watermark or signature stamp (for
+	// example a single name or scanner footer across dozens of image pages)
+	// is a scanned document, not readable text.
+	if pageCount >= 3 && words3 < min(pageCount*2, 12) {
+		return false
+	}
 	if nonSpace >= 40 {
 		letterRatio := float64(letters) / float64(nonSpace)
 		noiseRatio := float64(noiseRunes) / float64(nonSpace)

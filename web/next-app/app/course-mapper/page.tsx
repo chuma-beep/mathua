@@ -189,7 +189,7 @@ export default function CourseMapperPage() {
   const [diagDone, setDiagDone] = useState(false)
   const [resumeSession, setResumeSession] = useState('')
   const [announcement, setAnnouncement] = useState('')
-  const [limits, setLimits] = useState<{ max_bytes: number; max_pages: number }>({ max_bytes: 12 << 20, max_pages: 200 })
+  const [limits, setLimits] = useState<{ max_bytes: number; max_pages: number }>({ max_bytes: 64 << 20, max_pages: 200 })
   const fileInput = useRef<HTMLInputElement | null>(null)
   const graphSection = useRef<HTMLDivElement | null>(null)
   const stageHeading = useRef<HTMLDivElement | null>(null)
@@ -2235,5 +2235,5 @@ export default function CourseMapperPage() {
 
 function courseMapperLimitText(limits: { max_bytes: number; max_pages: number }): string {
   const mb = Math.max(1, Math.round(limits.max_bytes / (1024 * 1024)))
-  return `PDF, DOCX, Markdown or plain text, up to ${mb} MB, up to ${limits.max_pages} pages or sections`
+  return `PDF, DOCX, Markdown or plain text, up to ${mb} MB. Long or scanned PDFs read the table of contents automatically.`
 }
