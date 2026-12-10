@@ -1229,13 +1229,17 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	// operational detail that a client has no use for and an attacker does, so
 	// none of them cross this boundary.
 	aiEnabled := s.aiChain != nil && s.aiChain.Enabled()
-	if !aiEnabled {
+	agentEnabled := s.agentEnabled()
+	if !aiEnabled || !agentEnabled {
 		studentID, _ := r.Context().Value(authStudentKey{}).(string)
 		if studentID != "" && !strings.HasPrefix(studentID, "guest_") {
 			ent := s.entitlementForStudent(studentID)
 			if ent.Allows(entitlements.CapabilityReasoningLab) || ent.Allows(entitlements.CapabilityCourseMapper) {
 				if c, byok := s.studentTaskCompleter(r.Context(), studentID, "assistant"); c != nil && c.Enabled() && byok {
 					aiEnabled = true
+					if s.documents != nil && s.extractions != nil && ent.Allows(entitlements.CapabilityCourseMapper) {
+						agentEnabled = true
+					}
 					w.Header().Set("Cache-Control", "private, no-store")
 				}
 			}
@@ -1247,7 +1251,7 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	cfg["byok_enabled"] = s.credVault != nil
 	cfg["documents_enabled"] = s.documents != nil
 	cfg["extractions_enabled"] = s.extractions != nil
-	cfg["agent_enabled"] = s.agentEnabled()
+	cfg["agent_enabled"] = agentEnabled
 	cfg["approvals_enabled"] = s.approvals != nil
 	cfg["course_import_enabled"] = s.documents != nil && s.extractions != nil && s.courseMapperStore() != nil
 	cfg["jobs_enabled"] = s.jobsEnabled && s.jobQueue != nil
