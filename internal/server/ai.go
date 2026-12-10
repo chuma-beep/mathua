@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"log"
@@ -10,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/chuma-beep/mathua/internal/ai"
+	"github.com/chuma-beep/mathua/internal/entitlements"
 )
 
 // Bounds for the AI endpoints. They are small on purpose: an assistant message
@@ -88,6 +90,8 @@ var assistantAreas = []aiAssistantLink{
 	{ID: "diagnose", Label: "Take the diagnostic", Href: "/onboard", Description: "Measures what you already know and starts you at the right concept."},
 	{ID: "plan", Label: "Your study plan", Href: "/plan", Description: "Sets a destination and a daily pace."},
 	{ID: "learn", Label: "Learn", Href: "/learn", Description: "Answer questions and get them graded."},
+	{ID: "reasoning", Label: "Socratic Reasoning Lab", Href: "/reasoning", Description: "Guided Socratic reasoning on concepts and proofs without giving away answers."},
+	{ID: "course_mapper", Label: "Course Mapper", Href: "/course-mapper", Description: "Upload a syllabus or textbook and map it to your study plan."},
 	{ID: "review", Label: "Review", Href: "/review", Description: "Scheduled review of concepts you have met."},
 	{ID: "graph", Label: "Concept graph", Href: "/graph", Description: "Every concept and its prerequisites."},
 	{ID: "glossary", Label: "Glossary", Href: "/glossary", Description: "Definitions of mathematical terms."},
@@ -243,7 +247,25 @@ func (s *Server) handleAIAssistant(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	if s.aiChain == nil || !s.aiChain.Enabled() {
+
+	var completer interface {
+		Complete(context.Context, ai.DataClass, ai.Request) (ai.Result, error)
+	}
+	isBYOK := false
+	studentID, _ := r.Context().Value(authStudentKey{}).(string)
+	if studentID != "" && !strings.HasPrefix(studentID, "guest_") {
+		ent := s.entitlementForStudent(studentID)
+		if ent.Allows(entitlements.CapabilityReasoningLab) || ent.Allows(entitlements.CapabilityCourseMapper) {
+			if c, byok := s.studentTaskCompleter(r.Context(), studentID, "assistant"); c != nil && c.Enabled() && byok {
+				completer = c
+				isBYOK = true
+			}
+		}
+	}
+	if completer == nil && s.aiChain != nil && s.aiChain.Enabled() {
+		completer = s.aiChain
+	}
+	if completer == nil {
 		writeError(w, "ai unavailable", http.StatusServiceUnavailable)
 		return
 	}
@@ -258,7 +280,7 @@ func (s *Server) handleAIAssistant(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if !s.reserveAIUsage(w, r) {
+	if !isBYOK && !s.reserveAIUsage(w, r) {
 		return
 	}
 
@@ -271,7 +293,7 @@ func (s *Server) handleAIAssistant(w http.ResponseWriter, r *http.Request) {
 		Areas:        assistantContextAreas(),
 		History:      sanitizeAssistantHistory(req.History),
 	}
-	res, err := s.aiChain.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err := completer.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
 		Messages:  actx.Messages(),
 		MaxTokens: s.aiAssistantMaxTokens,
 	})

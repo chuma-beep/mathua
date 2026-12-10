@@ -67,6 +67,7 @@ const SUGGESTIONS = ['What is Mathua?', 'Where should I start?']
 // with no provider, which is every fresh checkout until a key is set.
 const AREAS = [
 	{ label: 'Start learning', href: '/learn' },
+	{ label: 'Socratic reasoning', href: '/reasoning' },
 	{ label: 'Take the diagnostic', href: '/diagnose' },
 	{ label: 'Plan a goal', href: '/plan' },
 	{ label: 'Concept graph', href: '/graph' },

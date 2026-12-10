@@ -916,7 +916,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 
 	mux.HandleFunc("/api/progress/", logRequest(cors(s.optionalAuthMiddleware(s.handleProgress))))
 	mux.HandleFunc("/api/scores/", logRequest(cors(s.optionalAuthMiddleware(s.handleScores))))
-	mux.HandleFunc("/api/config", logRequest(cors(getOnly(s.handleConfig))))
+	mux.HandleFunc("/api/config", logRequest(cors(s.optionalAuthMiddleware(getOnly(s.handleConfig)))))
 	// The resolved plan and capabilities for the caller only. Anonymous callers
 	// get Free, which is the same answer the resolver gives an unreadable row.
 	mux.HandleFunc("/api/entitlements", logRequest(cors(s.optionalAuthMiddleware(s.handleEntitlements))))
@@ -1228,7 +1228,20 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	// Only a boolean. The provider chain, model ids, keys and per-user quota are
 	// operational detail that a client has no use for and an attacker does, so
 	// none of them cross this boundary.
-	cfg["ai_enabled"] = s.aiChain != nil && s.aiChain.Enabled()
+	aiEnabled := s.aiChain != nil && s.aiChain.Enabled()
+	if !aiEnabled {
+		studentID, _ := r.Context().Value(authStudentKey{}).(string)
+		if studentID != "" && !strings.HasPrefix(studentID, "guest_") {
+			ent := s.entitlementForStudent(studentID)
+			if ent.Allows(entitlements.CapabilityReasoningLab) || ent.Allows(entitlements.CapabilityCourseMapper) {
+				if c, byok := s.studentTaskCompleter(r.Context(), studentID, "assistant"); c != nil && c.Enabled() && byok {
+					aiEnabled = true
+					w.Header().Set("Cache-Control", "private, no-store")
+				}
+			}
+		}
+	}
+	cfg["ai_enabled"] = aiEnabled
 	cfg["friends_enabled"] = s.friendsEnabled
 	cfg["integrations_enabled"] = s.integrationsEnabled && s.integrations != nil
 	cfg["byok_enabled"] = s.credVault != nil

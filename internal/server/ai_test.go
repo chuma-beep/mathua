@@ -681,3 +681,19 @@ func TestAIQuotaKeyGuestIsKeyedByIP(t *testing.T) {
 		t.Errorf("registered quota key = %q, want u:%s", got, st.ID)
 	}
 }
+
+func TestAssistantLinksResolveReasoningAndCourseMapper(t *testing.T) {
+	reply, parts := assistantLinks("Try [[reasoning]] for Socratic tutoring or [[course_mapper]] to map a syllabus.", nil)
+	if !strings.Contains(reply, "Socratic Reasoning Lab") || !strings.Contains(reply, "Course Mapper") {
+		t.Fatalf("unexpected resolved reply: %q", reply)
+	}
+	seen := map[string]string{}
+	for _, p := range parts {
+		if p.Link != nil {
+			seen[p.Link.ID] = p.Link.Href
+		}
+	}
+	if seen["reasoning"] != "/reasoning" || seen["course_mapper"] != "/course-mapper" {
+		t.Fatalf("unexpected resolved links: %+v", seen)
+	}
+}
