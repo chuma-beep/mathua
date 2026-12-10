@@ -1917,17 +1917,24 @@ export default function CourseMapperPage() {
           graphSectionRef={graphSection}
           sourceRailElement={sourceRailNode}
           graphElement={
-            <ConceptGraphFlow
-              concepts={courseGraphConcepts}
-              conceptStatuses={courseConceptStatuses}
-              onPathNodes={courseConceptIDs}
-              contextIds={coursePrerequisiteIDs}
-              dimUnrelated={false}
-              theme={theme}
-              selectedId={activeConceptId}
-              onSelectionChange={selectGraphConcept}
-              onLearn={openLesson}
-            />
+            loading && graph.length === 0 && courseConceptIDs.length > 0 ? (
+              <div className="flex h-[360px] items-center justify-center border border-mathua-border bg-mathua-surface">
+                <Loading label="Drawing the course graph" />
+              </div>
+            ) : (
+              <ConceptGraphFlow
+                concepts={courseGraphConcepts}
+                conceptStatuses={courseConceptStatuses}
+                onPathNodes={courseConceptIDs}
+                contextIds={coursePrerequisiteIDs}
+                dimUnrelated={false}
+                compact
+                theme={theme}
+                selectedId={activeConceptId}
+                onSelectionChange={selectGraphConcept}
+                onLearn={openLesson}
+              />
+            )
           }
           onDismissTour={dismissTour}
           onCopyStudyBrief={copyStudyBrief}

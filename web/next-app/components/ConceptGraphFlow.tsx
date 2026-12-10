@@ -302,6 +302,7 @@ const DEFAULT_EDGE_OPTIONS = { type: 'flowedge' as const }
 // dashes; at 0.55 the learner sees legible nodes and pans. Manual zoom-out to
 // the canvas minZoom (0.03) is still available.
 const FIT_VIEW_OPTIONS = { padding: 0.15, minZoom: 0.55, maxZoom: 1 }
+const COMPACT_FIT_VIEW_OPTIONS = { padding: 0.12, minZoom: 0.35, maxZoom: 1 }
 const MINIMAP_STYLE = { background: 'var(--surface-elevated)' }
 const CONTROLS_STYLE = {
   background: 'var(--surface-elevated)',
@@ -310,19 +311,10 @@ const CONTROLS_STYLE = {
 }
 
 function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
-  const g = new dagre.graphlib.Graph()
-  g.setGraph({ rankdir: 'LR', nodesep: 16, ranksep: 70, marginx: 20, marginy: 20 })
-  g.setDefaultEdgeLabel(() => ({}))
-  for (const c of concepts) g.setNode(c.id, { width: 180, height: 40 })
-  const known = new Set(concepts.map(c => c.id))
-  for (const c of concepts) {
-    for (const p of c.prerequisites) {
-      if (known.has(p)) g.setEdge(p, c.id)
-    }
-  }
-  dagre.layout(g)
+  if (concepts.length === 0) return new Map<string, FlowPoint>()
 
   const byId = new Map(concepts.map(c => [c.id, c]))
+  const known = new Set(concepts.map(c => c.id))
   const domainOrder: string[] = []
   const seenDomains = new Set<string>()
   for (const c of concepts) {
@@ -332,33 +324,87 @@ function layoutWithDagre(concepts: GraphConcept[]): Map<string, FlowPoint> {
     }
   }
 
-  const byRank = new Map<number, string[]>()
+  const hasEdge = new Set<string>()
+  const edges: { source: string; target: string }[] = []
   for (const c of concepts) {
-    const n = g.node(c.id)
-    if (!n) continue
-    const rank = Math.round(n.x)
-    if (!byRank.has(rank)) byRank.set(rank, [])
-    byRank.get(rank)!.push(c.id)
+    for (const p of c.prerequisites) {
+      if (known.has(p)) {
+        edges.push({ source: p, target: c.id })
+        hasEdge.add(p)
+        hasEdge.add(c.id)
+      }
+    }
   }
 
+  const connected = concepts.filter(c => hasEdge.has(c.id))
+  const isolated = concepts.filter(c => !hasEdge.has(c.id))
   const positions = new Map<string, FlowPoint>()
-  byRank.forEach(ids => {
-    ids.sort((a, b) => {
-      const ca = byId.get(a)!
-      const cb = byId.get(b)!
-      const d = domainOrder.indexOf(ca.domain) - domainOrder.indexOf(cb.domain)
-      return d !== 0 ? d : ca.label.localeCompare(cb.label)
-    })
-    let prevDomain: string | null = null
-    let y = 0
-    for (const id of ids) {
-      const c = byId.get(id)!
-      if (prevDomain !== null && c.domain !== prevDomain) y += 28
-      positions.set(id, { x: g.node(id).x - 90, y })
-      prevDomain = c.domain
-      y += 40 + 16
+
+  let connectedBottomY = 0
+  let minConnectedX = Number.POSITIVE_INFINITY
+
+  if (connected.length > 0) {
+    const g = new dagre.graphlib.Graph()
+    g.setGraph({ rankdir: 'LR', nodesep: 16, ranksep: 70, marginx: 20, marginy: 20 })
+    g.setDefaultEdgeLabel(() => ({}))
+    for (const c of connected) g.setNode(c.id, { width: 180, height: 40 })
+    for (const e of edges) g.setEdge(e.source, e.target)
+    dagre.layout(g)
+
+    const byRank = new Map<number, string[]>()
+    for (const c of connected) {
+      const n = g.node(c.id)
+      if (!n) continue
+      const rank = Math.round(n.x)
+      if (!byRank.has(rank)) byRank.set(rank, [])
+      byRank.get(rank)!.push(c.id)
     }
-  })
+
+    byRank.forEach(ids => {
+      ids.sort((a, b) => {
+        const ca = byId.get(a)!
+        const cb = byId.get(b)!
+        const d = domainOrder.indexOf(ca.domain) - domainOrder.indexOf(cb.domain)
+        return d !== 0 ? d : ca.label.localeCompare(cb.label)
+      })
+      let prevDomain: string | null = null
+      let y = 0
+      for (const id of ids) {
+        const c = byId.get(id)!
+        if (prevDomain !== null && c.domain !== prevDomain) y += 28
+        const x = g.node(id).x - 90
+        if (x < minConnectedX) minConnectedX = x
+        positions.set(id, { x, y })
+        prevDomain = c.domain
+        y += 40 + 16
+        if (y > connectedBottomY) connectedBottomY = y
+      }
+    })
+  }
+
+  // Standalone nodes (no internal prerequisite edges in this subset) are laid
+  // out in a balanced multi-column grid rather than stacked into a single tall
+  // rank-0 pole. This keeps sparse course syllabi centered and legible.
+  if (isolated.length > 0) {
+    isolated.sort((a, b) => {
+      const d = domainOrder.indexOf(a.domain) - domainOrder.indexOf(b.domain)
+      return d !== 0 ? d : a.label.localeCompare(b.label)
+    })
+    const cols = isolated.length <= 2 ? isolated.length : Math.min(4, Math.max(2, Math.ceil(Math.sqrt(isolated.length * 1.4))))
+    const startX = Number.isFinite(minConnectedX) ? minConnectedX : 0
+    const startY = connected.length > 0 ? connectedBottomY + 36 : 0
+    const colStep = 212
+    const rowStep = 56
+    for (let i = 0; i < isolated.length; i++) {
+      const col = i % cols
+      const row = Math.floor(i / cols)
+      positions.set(isolated[i].id, {
+        x: startX + col * colStep,
+        y: startY + row * rowStep,
+      })
+    }
+  }
+
   return positions
 }
 
@@ -785,7 +831,7 @@ function GraphInner({
           break
         case '0':
           e.preventDefault()
-          fitView({ ...FIT_VIEW_OPTIONS, duration: 300 })
+          fitView({ ...(compact ? COMPACT_FIT_VIEW_OPTIONS : FIT_VIEW_OPTIONS), duration: 300 })
           break
         case 'ArrowLeft':
         case 'ArrowRight':
@@ -815,7 +861,7 @@ function GraphInner({
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [zoomIn, zoomOut, fitView, getViewport, setViewport, select])
+  }, [zoomIn, zoomOut, fitView, getViewport, setViewport, select, compact])
 
   // React Flow re-emits selection changes whenever this callback's identity
   // changes (every render, if inline) and once on mount with an empty list, 
@@ -1044,12 +1090,21 @@ function GraphInner({
     return out
   }, [allEdgesList, mountedIds, effectiveSelected, ambientActive])
 
+  const activeFitViewOptions = compact ? COMPACT_FIT_VIEW_OPTIONS : FIT_VIEW_OPTIONS
+
+  // In compact mode (Course Mapper overview), keep the whole course framed on
+  // first paint and whenever the mounted concept set changes; only pan to a
+  // single node when the learner actively picks a different concept.
+  const prevSelectedRef = useRef<string | null | undefined>(effectiveSelected)
   useEffect(() => {
+    const prevSelected = prevSelectedRef.current
+    prevSelectedRef.current = effectiveSelected
     if (!effectiveSelected || isMobile) return
+    if (compact && prevSelected === effectiveSelected) return
     const pos = layout.get(effectiveSelected)
     if (!pos) return
     setCenter(pos.x + 90, pos.y + 20, { zoom: 0.85, duration: 500 })
-  }, [effectiveSelected, layout, setCenter, isMobile])
+  }, [effectiveSelected, layout, setCenter, isMobile, compact])
 
   const handlePaneClick = useCallback(() => {
     select(null)
@@ -1065,17 +1120,23 @@ function GraphInner({
     return STATUS_COLORS[n.data?.status] ?? STATUS_COLORS.unseen
   }, [])
 
-  // Re-fit when the mounted set changes (domain focus), but not on first paint
-  //, React Flow's fitView prop already handles the initial view.
+  const layoutSignature = useMemo(
+    () => flowNodes.map(n => n.id).join('|'),
+    [flowNodes]
+  )
+
+  // Re-fit when the mounted set changes (domain focus, course switch,
+  // prerequisite toggle or async graph arrival after URL import).
   const firstFocusRef = useRef(true)
   useEffect(() => {
+    if (!layoutSignature) return
     if (firstFocusRef.current) {
       firstFocusRef.current = false
-      return
+      if (!compact) return
     }
-    const raf = requestAnimationFrame(() => fitView({ ...FIT_VIEW_OPTIONS, duration: 300 }))
+    const raf = requestAnimationFrame(() => fitView({ ...activeFitViewOptions, duration: 250 }))
     return () => cancelAnimationFrame(raf)
-  }, [focusDomain, goalId, focusId, trimToGoal, concepts.length, fitView])
+  }, [focusDomain, goalId, focusId, trimToGoal, layoutSignature, fitView, compact, activeFitViewOptions])
 
   const toggleAmbient = useCallback(() => {
     setAmbientOn(prev => {
@@ -1163,7 +1224,7 @@ function GraphInner({
           onSelectionChange={handleRFSelectionChange}
           defaultEdgeOptions={DEFAULT_EDGE_OPTIONS}
           fitView
-          fitViewOptions={FIT_VIEW_OPTIONS}
+          fitViewOptions={activeFitViewOptions}
           minZoom={0.03}
           maxZoom={2.5}
           onlyRenderVisibleElements
@@ -1178,7 +1239,7 @@ function GraphInner({
             size={1}
             color={theme === 'dark' ? '#2a2a30' : '#d4d4d8'}
           />
-          <Controls showInteractive={false} style={CONTROLS_STYLE} fitViewOptions={FIT_VIEW_OPTIONS} />
+          <Controls showInteractive={false} style={CONTROLS_STYLE} fitViewOptions={activeFitViewOptions} />
           <MiniMap
             pannable
             zoomable

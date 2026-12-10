@@ -404,4 +404,23 @@ describe('ConceptGraphFlow goal and focus', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Exit focus' }))
     expect(onClearFocus).toHaveBeenCalled()
   })
+
+  it('frames compact course subsets with fitView without hijacking initial paint with setCenter', () => {
+    reactFlowMocks.setCenter.mockClear()
+    reactFlowMocks.fitView.mockClear()
+    const sparseCourse = Array.from({ length: 12 }, (_, idx) => ({
+      id: `topic-${idx + 1}`,
+      label: `Topic ${idx + 1}`,
+      domain: idx % 2 === 0 ? 'differential_equations' : 'numerical_analysis',
+      prerequisites: idx === 1 ? ['topic-1'] : [],
+    }))
+
+    const { rerender } = render(
+      <ConceptGraphFlow concepts={sparseCourse} compact selectedId="topic-1" />,
+    )
+    expect(reactFlowMocks.setCenter).not.toHaveBeenCalled()
+
+    rerender(<ConceptGraphFlow concepts={sparseCourse} compact selectedId="topic-5" />)
+    expect(reactFlowMocks.setCenter).toHaveBeenCalledTimes(1)
+  })
 })
