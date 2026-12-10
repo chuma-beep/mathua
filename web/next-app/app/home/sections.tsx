@@ -1066,7 +1066,7 @@ const FAQS = [
   },
   {
     q: 'Is it free?',
-    a: 'Yes. The complete curriculum, diagnostic, lessons, generated practice, mastery checks and FSRS-6 reviews are free forever, and the engine is MIT licensed. Mathua Plus is an optional paid tier for extra learning tools like Course Mapper, Socratic Tutoring, Document Q&A and AI workflows.',
+    a: 'Yes. The complete curriculum, diagnostic, lessons, generated practice, mastery checks and FSRS-6 reviews are free forever, and the engine is MIT licensed. Mathua Plus is an optional paid tier for extra learning tools like Course Mapper, Socratic Tutoring, Document Q&A and AI-assisted workflows.',
   },
   {
     q: 'Does AI grade my answers or invent lessons?',
