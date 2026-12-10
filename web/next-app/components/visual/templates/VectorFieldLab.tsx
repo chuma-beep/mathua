@@ -86,9 +86,9 @@ export default function VectorFieldLab({ params, title, caption }: TemplateProps
       }
       onReset={reset}
       controls={
-        <div className="grid grid-cols-1 gap-2">
-          <div className="flex items-center gap-2">
-            <label htmlFor="vector-field" className="w-20 shrink-0 font-mono text-xs text-mathua-muted">
+        <div className="min-w-0 space-y-2.5">
+          <div className="min-w-0 space-y-1">
+            <label htmlFor="vector-field" className="block font-mono text-[10px] text-mathua-muted">
               Field
             </label>
             <select
@@ -96,11 +96,11 @@ export default function VectorFieldLab({ params, title, caption }: TemplateProps
               aria-label="Field"
               value={preset}
               onChange={(event) => setPreset(event.target.value as VectorFieldPreset)}
-              className="h-10 min-w-0 flex-1 border border-mathua-border bg-transparent px-2 font-mono text-xs text-mathua-secondary"
+              className="min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary"
             >
               {Object.entries(VF_NAMES).map(([value, label]) => (
                 <option key={value} value={value}>
-                  {label} — {VF_LABELS[value as VectorFieldPreset]}
+                  {label} · {VF_LABELS[value as VectorFieldPreset]}
                 </option>
               ))}
             </select>

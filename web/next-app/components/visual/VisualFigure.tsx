@@ -1,7 +1,7 @@
 'use client'
 
 import { Component, Suspense, lazy, useMemo, type ComponentType, type ReactNode } from 'react'
-import FigureFrame from './FigureFrame'
+import FigureFrame, { FigureLayoutProvider } from './FigureFrame'
 import { VISUAL_TEMPLATES } from './registry'
 import { PredictProvider } from './predict'
 import { useReducedMotion } from './useReducedMotion'
@@ -31,6 +31,8 @@ class VisualErrorBoundary extends Component<{ fallback: ReactNode; children: Rea
 
 interface VisualFigureProps {
   visual: VisualSpec
+  /** Use compact equal-height layout when rendered inside a multi-column showcase grid. */
+  compact?: boolean
 }
 
 /**
@@ -39,7 +41,7 @@ interface VisualFigureProps {
  * an unknown type, a schema failure or a render error all leave the surrounding
  * card intact.
  */
-export default function VisualFigure({ visual }: VisualFigureProps) {
+export default function VisualFigure({ visual, compact = false }: VisualFigureProps) {
   const reducedMotion = useReducedMotion()
   const entry = VISUAL_TEMPLATES[visual.type]
   const parsed = useMemo(() => (entry ? entry.schema.safeParse(visual.params ?? {}) : null), [entry, visual.params])
@@ -56,29 +58,31 @@ export default function VisualFigure({ visual }: VisualFigureProps) {
   }
 
   return (
-    <VisualErrorBoundary
-      fallback={
-        <FigureFrame title={visual.title || 'Interactive figure'} caption={visual.caption} readout={[]}>
-          <p className="font-mono text-[11px] text-mathua-muted">
-            This figure could not be shown. The lesson continues below.
-          </p>
-        </FigureFrame>
-      }
-    >
-      <Suspense
+    <FigureLayoutProvider compact={compact}>
+      <VisualErrorBoundary
         fallback={
-          <FigureFrame title={visual.title || 'Interactive figure'} readout={[]}>
-            <div
-              className={`h-[260px] w-full bg-mathua-surface ${reducedMotion ? '' : 'animate-pulse'}`}
-              aria-hidden="true"
-            />
+          <FigureFrame title={visual.title || 'Interactive figure'} caption={visual.caption} readout={[]}>
+            <p className="font-mono text-[11px] text-mathua-muted">
+              This figure could not be shown. The lesson continues below.
+            </p>
           </FigureFrame>
         }
       >
-        <PredictProvider predict={visual.predict}>
-          <Template params={parsed.data} title={visual.title} caption={visual.caption} />
-        </PredictProvider>
-      </Suspense>
-    </VisualErrorBoundary>
+        <Suspense
+          fallback={
+            <FigureFrame title={visual.title || 'Interactive figure'} readout={[]}>
+              <div
+                className={`h-[260px] w-full bg-mathua-surface ${reducedMotion ? '' : 'animate-pulse'}`}
+                aria-hidden="true"
+              />
+            </FigureFrame>
+          }
+        >
+          <PredictProvider predict={visual.predict}>
+            <Template params={parsed.data} title={visual.title} caption={visual.caption} />
+          </PredictProvider>
+        </Suspense>
+      </VisualErrorBoundary>
+    </FigureLayoutProvider>
   )
 }

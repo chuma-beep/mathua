@@ -97,10 +97,10 @@ export default function UnitCircle({ params, title, caption }: TemplateProps) {
       }
       onReset={reset}
       controls={
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2.5">
           <Slider label="Angle" value={angle} min={-360} max={360} step={1} onChange={setAngle} suffix="°" />
-          <div className="flex items-center gap-2">
-            <label htmlFor="unit-circle-common-angle" className="shrink-0 font-mono text-xs text-mathua-muted">
+          <div className="min-w-0 space-y-1">
+            <label htmlFor="unit-circle-common-angle" className="block font-mono text-[10px] text-mathua-muted">
               Common angle
             </label>
             <select
@@ -110,7 +110,7 @@ export default function UnitCircle({ params, title, caption }: TemplateProps) {
               onChange={(event) => {
                 if (event.target.value !== '') setAngle(Number(event.target.value))
               }}
-              className="h-10 min-w-0 border border-mathua-border bg-transparent px-2 font-mono text-xs text-mathua-secondary"
+              className="min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary"
             >
               {selectedAngle === undefined && <option value="">Custom</option>}
               {COMMON_ANGLES.map((value) => (
@@ -120,7 +120,7 @@ export default function UnitCircle({ params, title, caption }: TemplateProps) {
               ))}
             </select>
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-0.5">
             <Toggle label="Show sine" checked={showSin} onChange={setShowSin} />
             <Toggle label="Show cosine" checked={showCos} onChange={setShowCos} />
           </div>

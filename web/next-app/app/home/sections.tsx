@@ -603,14 +603,10 @@ export function FiguresSection() {
       <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-mathua-secondary">
         Some ideas are easier to see than to read. Change the angle, the field or the slice and the result follows.
       </p>
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {FEATURED_FIGURES.map((figure) => (
-          <article key={figure.type} className="flex h-full flex-col border border-mathua-border bg-mathua-surface p-4">
-            <h2 className="font-serif text-lg text-mathua-primary">{figure.title}</h2>
-            <p className="mt-1 text-[12px] leading-relaxed text-mathua-secondary">{figure.caption}</p>
-            <div className="mt-auto pt-3">
-              <VisualFigure visual={figure} />
-            </div>
+          <article key={figure.type} className="h-full min-w-0">
+            <VisualFigure visual={figure} compact />
           </article>
         ))}
       </div>

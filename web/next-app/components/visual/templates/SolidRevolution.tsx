@@ -144,9 +144,9 @@ export default function SolidRevolution({ params, title, caption }: TemplateProp
       }
       onReset={reset}
       controls={
-        <>
-          <div className="flex items-center gap-2">
-            <label htmlFor="solid-method" className="w-20 shrink-0 font-mono text-xs text-mathua-muted">
+        <div className="min-w-0 space-y-2.5">
+          <div className="min-w-0 space-y-1">
+            <label htmlFor="solid-method" className="block font-mono text-[10px] text-mathua-muted">
               Method
             </label>
             <select
@@ -154,7 +154,7 @@ export default function SolidRevolution({ params, title, caption }: TemplateProp
               aria-label="Method"
               value={mode}
               onChange={(event) => setMode(event.target.value as SolidMode)}
-              className="h-10 min-w-0 flex-1 border border-mathua-border bg-transparent px-2 font-mono text-xs text-mathua-secondary"
+              className="min-h-[44px] w-full min-w-0 border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary"
             >
               {Object.entries(SOLID_LABELS).map(([value, label]) => (
                 <option key={value} value={value}>
@@ -164,7 +164,7 @@ export default function SolidRevolution({ params, title, caption }: TemplateProp
             </select>
           </div>
           <Slider label="Slice position" value={slice} min={0.1} max={2} step={0.05} onChange={setSlice} />
-        </>
+        </div>
       }
       readout={[
         { label: 'method', value: SOLID_LABELS[mode] },

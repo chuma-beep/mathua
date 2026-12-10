@@ -125,11 +125,11 @@ export function Slider({ label, value, min, max, step = 0.1, onChange, suffix }:
     // The label always owns its line, and the range wraps beside the stepper.
     // A narrow figure-controls strip cannot hold all three on one row; doing so
     // pushed the stepper's + button past the card edge.
-    <div className="space-y-1">
+    <div className="min-w-0 space-y-1">
       <label htmlFor={id} className="block font-mono text-[10px] text-mathua-muted">
         {label}
       </label>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         <input
           id={id}
           type="range"
@@ -138,10 +138,10 @@ export function Slider({ label, value, min, max, step = 0.1, onChange, suffix }:
           step={step}
           value={value}
           onChange={(e) => commit(Number(e.target.value))}
-          className="min-w-[8rem] flex-1"
+          className="min-w-[5.5rem] flex-1"
           style={{ accentColor: 'var(--accent-blue)' }}
         />
-        <span className="flex shrink-0 items-center gap-2">
+        <span className="flex shrink-0 items-center gap-1.5">
           <Stepper label={label} value={value} min={min} max={max} step={step} onChange={onChange} />
           {suffix && <span className="font-mono text-[10px] text-mathua-muted">{suffix}</span>}
         </span>
@@ -207,11 +207,11 @@ interface ToggleProps {
 export function Toggle({ label, checked, onChange }: ToggleProps) {
   const id = useId()
   return (
-    <div className="flex min-h-11 items-center justify-between gap-3">
-      <label htmlFor={id} className="font-mono text-xs text-mathua-secondary">
+    <div className="flex min-h-11 min-w-0 items-center justify-between gap-3">
+      <label htmlFor={id} className="min-w-0 font-mono text-xs leading-snug text-mathua-secondary">
         {label}
       </label>
-      <Switch id={id} aria-label={label} checked={checked} onCheckedChange={onChange} className="min-h-0" />
+      <Switch id={id} aria-label={label} checked={checked} onCheckedChange={onChange} className="min-h-0 shrink-0" />
     </div>
   )
 }
