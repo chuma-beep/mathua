@@ -682,49 +682,312 @@ export function CoverageSection() {
   )
 }
 
-const LEARNING_TOOLS = [
+type PlusPreviewTab = 'course-mapper' | 'socratic' | 'ai-docs'
+
+const COURSE_MAPPER_UNITS = [
   {
-    tag: 'Course Mapper',
-    title: 'Syllabi and textbooks mapped to your plan',
-    body: 'Drop in a PDF, DOCX, public link, pasted outline or scanned textbook up to 64 MB with automatic OCR. Mathua maps your topics onto the verified concept graph and paces your study toward exam day.',
+    id: 'u1',
+    unit: 'Unit 1 · Complex numbers',
+    source: 'Ch. 1-2 · Argand diagrams, polar form, De Moivre',
+    status: 'Mastered',
+    readiness: '100%',
+    concepts: ['Complex arithmetic', 'Polar & exponential form', "De Moivre's theorem"],
   },
   {
-    tag: 'Socratic Reasoning',
-    title: 'Step-by-step coaching without answer leaks',
-    body: 'Work through proof exercises, assumptions, counterexamples and course topics with guided Socratic dialogue that nudges your next step without giving away the answer.',
+    id: 'u2',
+    unit: 'Unit 2 · First-order ODEs',
+    source: 'Ch. 4 · Separable, linear integrating factors',
+    status: 'Due today',
+    readiness: '72%',
+    concepts: ['Separable equations', 'Integrating factors', 'Initial value problems'],
   },
   {
-    tag: 'Your AI & Tools',
-    title: 'Bring your own model or connect via MCP',
-    body: 'Connect your own API key or local Ollama model across 30 providers, ask cited questions over imported cloud documents or connect ChatGPT, Claude and Cursor read-only through MCP.',
+    id: 'u3',
+    unit: 'Unit 3 · Laplace transforms',
+    source: 'Ch. 6 · Forward transforms, shifting, inverse partial fractions',
+    status: 'Next up',
+    readiness: '35%',
+    concepts: ['Laplace transform definition', 'First shifting theorem', 'Solving ODEs via Laplace'],
   },
-]
+] as const
+
+const SOCRATIC_CHOICES = [
+  {
+    id: 'sub',
+    label: 'Substitute a = 2k to get 4k² = 2b², so b² = 2k²',
+    reply:
+      'Exactly. Now b² is even, which forces b to be even too. Why does having both a and b even break our starting assumption about a/b?',
+    good: true,
+  },
+  {
+    id: 'skip',
+    label: 'Just conclude b is even without substituting',
+    reply:
+      'Not so fast. Show why b must be even from the algebra first: replace a with 2k in a² = 2b² and simplify both sides.',
+    good: false,
+  },
+] as const
 
 export function CourseToolsSection() {
+  const [tab, setTab] = useState<PlusPreviewTab>('course-mapper')
+  const [selectedUnit, setSelectedUnit] = useState<string>('u2')
+  const [socraticChoice, setSocraticChoice] = useState<string | null>(null)
+  const [showCitation, setShowCitation] = useState(true)
+
+  const activeUnit = COURSE_MAPPER_UNITS.find((u) => u.id === selectedUnit) ?? COURSE_MAPPER_UNITS[1]
+  const activeReply = SOCRATIC_CHOICES.find((c) => c.id === socraticChoice) ?? null
+
   return (
-    <section data-reveal className="border-b border-mathua-division py-12 sm:py-16">
-      <div className="section-label">( 07 · Learning tools )</div>
-      <h2 className="mt-3 font-serif text-2xl text-mathua-primary sm:text-3xl">
+    <section data-reveal className="border-b border-mathua-division py-12 sm:py-16" aria-labelledby="plus-tools-heading">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="section-label">( 07 · Mathua Plus learning tools )</div>
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Mathua Plus capabilities preview">
+          {(
+            [
+              { id: 'course-mapper', label: 'Course Mapper' },
+              { id: 'socratic', label: 'Socratic Reasoning' },
+              { id: 'ai-docs', label: 'Ask Docs & BYOK' },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === item.id}
+              onClick={() => setTab(item.id)}
+              className={`min-h-[36px] border px-3 font-mono text-[11px] transition-colors ${
+                tab === item.id
+                  ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                  : 'border-mathua-border bg-mathua-bg text-mathua-muted hover:border-mathua-blue hover:text-mathua-primary'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <h2 id="plus-tools-heading" className="mt-3 font-serif text-2xl text-mathua-primary sm:text-3xl">
         Bring your own syllabus, textbook or AI.
       </h2>
-      <p className="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-mathua-secondary">
-        Beyond the free core learning loop, Mathua Plus adds focused learning tools built directly on top of the verified curriculum graph.
+      <p className="mt-2 max-w-[64ch] text-[14px] leading-relaxed text-mathua-secondary">
+        Beyond the free core learning loop, Mathua Plus adds focused tools built directly on top of the verified curriculum graph. Preview each capability below.
       </p>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {LEARNING_TOOLS.map((tool) => (
-          <article key={tool.tag} className="flex flex-col border border-mathua-border bg-mathua-surface p-5">
-            <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">{tool.tag}</span>
-            <h3 className="mt-2 font-serif text-lg text-mathua-primary">{tool.title}</h3>
-            <p className="mt-2 text-[13px] leading-relaxed text-mathua-secondary">{tool.body}</p>
-          </article>
-        ))}
+
+      <div className="mt-6 border border-mathua-border bg-mathua-surface p-4 sm:p-6">
+        {tab === 'course-mapper' && (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                <span>Source document · PDF / DOCX / URL / OCR</span>
+                <span className="text-mathua-blue">Up to 64 MB</span>
+              </div>
+              <div className="mt-3 border border-mathua-border bg-mathua-bg p-4">
+                <p className="font-mono text-xs text-mathua-primary">Engineering_Mathematics_4e.pdf</p>
+                <p className="mt-1 font-mono text-[11px] text-mathua-muted">
+                  75 verified concepts mapped · 3 units grouped · Exam in 14 days
+                </p>
+                <div className="mt-4 space-y-2">
+                  {COURSE_MAPPER_UNITS.map((item) => {
+                    const active = item.id === activeUnit.id
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSelectedUnit(item.id)}
+                        className={`flex w-full items-center justify-between gap-3 border px-3 py-2.5 text-left transition-colors ${
+                          active
+                            ? 'border-mathua-blue bg-mathua-blue-faint'
+                            : 'border-mathua-border bg-mathua-surface hover:border-mathua-blue'
+                        }`}
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate font-mono text-xs text-mathua-primary">{item.unit}</span>
+                          <span className="mt-0.5 block truncate font-mono text-[10px] text-mathua-muted">{item.source}</span>
+                        </span>
+                        <span
+                          className={`shrink-0 font-mono text-[10px] uppercase ${
+                            item.status === 'Mastered'
+                              ? 'text-mathua-blue'
+                              : item.status === 'Due today'
+                                ? 'text-mathua-primary'
+                                : 'text-mathua-muted'
+                          }`}
+                        >
+                          {item.readiness}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex min-w-0 flex-col border border-mathua-border bg-mathua-bg p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                <span>Mapped curriculum unit</span>
+                <span className="text-mathua-blue">{activeUnit.status}</span>
+              </div>
+              <h3 className="mt-2 font-serif text-lg text-mathua-primary">{activeUnit.unit}</h3>
+              <p className="mt-1 text-[13px] leading-relaxed text-mathua-secondary">
+                Mathua matches syllabus headings to verified concept nodes, checks missing prerequisites and schedules daily practice toward your exam date.
+              </p>
+              <ul className="mt-4 space-y-2 border-t border-mathua-division pt-4">
+                {activeUnit.concepts.map((concept, idx) => (
+                  <li key={concept} className="flex items-center justify-between gap-3 font-mono text-xs">
+                    <span className="text-mathua-primary">
+                      <span className="mr-2 text-mathua-muted">0{idx + 1}</span>
+                      {concept}
+                    </span>
+                    <span className="shrink-0 text-[10px] uppercase text-mathua-blue">Verified node</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-auto pt-4 font-mono text-[11px] text-mathua-muted">
+                Click any unit on the left to inspect its mapped concept nodes.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {tab === 'socratic' && (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
+            <div className="min-w-0 border border-mathua-border bg-mathua-bg p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                <span>Socratic Tutor · Proof coaching</span>
+                <span className="text-mathua-blue">No answer leaks</span>
+              </div>
+              <div className="mt-3 space-y-3 text-[13px] leading-relaxed">
+                <div className="border-l-2 border-mathua-border pl-3">
+                  <p className="font-mono text-[10px] uppercase text-mathua-muted">Prompt</p>
+                  <p className="mt-1 text-mathua-primary">
+                    Assume <AssistantMath tex="\sqrt{2} = \frac{a}{b}" display={false} /> in lowest terms, so{' '}
+                    <AssistantMath tex="a^2 = 2b^2" display={false} />. Why does that force a contradiction?
+                  </p>
+                </div>
+                <div className="border-l-2 border-mathua-blue pl-3">
+                  <p className="font-mono text-[10px] uppercase text-mathua-blue">Mathua Tutor</p>
+                  <p className="mt-1 text-mathua-primary">
+                    Knowing <AssistantMath tex="a^2" display={false} /> is even tells you <AssistantMath tex="a" display={false} /> is even, so write{' '}
+                    <AssistantMath tex="a = 2k" display={false} />. What is your next algebraic step?
+                  </p>
+                </div>
+                {activeReply && (
+                  <div className={`border-l-2 pl-3 ${activeReply.good ? 'border-mathua-blue' : 'border-mathua-red'}`}>
+                    <p className={`font-mono text-[10px] uppercase ${activeReply.good ? 'text-mathua-blue' : 'text-mathua-red'}`}>
+                      {activeReply.good ? 'Tutor follow-up' : 'Tutor nudge'}
+                    </p>
+                    <p className="mt-1 text-mathua-primary">{activeReply.reply}</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-4 border-t border-mathua-division pt-4">
+                <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Try a student reply:</p>
+                <div className="mt-2 flex flex-col gap-2">
+                  {SOCRATIC_CHOICES.map((choice) => (
+                    <button
+                      key={choice.id}
+                      type="button"
+                      onClick={() => setSocraticChoice(choice.id)}
+                      className={`min-h-[40px] border px-3 py-2 text-left font-mono text-xs transition-colors ${
+                        socraticChoice === choice.id
+                          ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                          : 'border-mathua-border bg-mathua-surface text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary'
+                      }`}
+                    >
+                      {choice.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex min-w-0 flex-col justify-between border border-mathua-border bg-mathua-bg p-4 sm:p-5">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Reasoning Lab + Coaching</p>
+                <h3 className="mt-2 font-serif text-lg text-mathua-primary">150 proof and reasoning drills across 8 domains</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-mathua-secondary">
+                  Practice counterexamples, hidden assumptions and proof steps, then open multi-turn Socratic coaching on any drill or Course Mapper topic.
+                </p>
+                <ul className="mt-4 space-y-2 font-mono text-xs text-mathua-secondary">
+                  <li>· 3 free preview drills before upgrading</li>
+                  <li>· Multi-turn Socratic guidance without giving away answers</li>
+                  <li>· Deterministic grading remains owned by Mathua</li>
+                </ul>
+              </div>
+              <Link
+                href="/reasoning"
+                className="mt-5 inline-flex font-mono text-[11px] text-mathua-blue underline-offset-4 hover:underline"
+              >
+                Try the 3 free Reasoning Lab previews →
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {tab === 'ai-docs' && (
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="min-w-0 border border-mathua-border bg-mathua-bg p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+                <span>Ask docs · Grounded citations</span>
+                <span className="text-mathua-blue">Document Library</span>
+              </div>
+              <p className="mt-3 font-mono text-xs text-mathua-primary">
+                Q: What condition guarantees a square matrix is diagonalizable in Lecture 04?
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-mathua-secondary">
+                An n×n matrix is diagonalizable over its field if and only if it has n linearly independent eigenvectors. Distinct eigenvalues are sufficient, though not necessary.{' '}
+                <button
+                  type="button"
+                  onClick={() => setShowCitation((v) => !v)}
+                  className="inline-flex border border-mathua-blue px-1.5 py-0.5 font-mono text-[10px] text-mathua-blue hover:bg-mathua-blue-faint"
+                >
+                  [Lecture_04.pdf · p. 12]
+                </button>
+              </p>
+              {showCitation && (
+                <div className="mt-3 border border-mathua-division bg-mathua-surface p-3 font-mono text-[11px] leading-relaxed text-mathua-muted">
+                  Excerpt · Lecture_04.pdf, p. 12, Theorem 4.3: &ldquo;A ∈ R^(n×n) is diagonalizable iff R^n has a basis consisting of eigenvectors of A.&rdquo;
+                </div>
+              )}
+              <p className="mt-3 font-mono text-[10px] text-mathua-muted">
+                Every proposed syllabus change routes through Approvals for your confirmation first.
+              </p>
+            </div>
+
+            <div className="flex min-w-0 flex-col justify-between border border-mathua-border bg-mathua-bg p-4 sm:p-5">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Bring Your Own AI &amp; MCP</p>
+                <h3 className="mt-2 font-serif text-lg text-mathua-primary">30+ AI providers or your local model</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-mathua-secondary">
+                  Connect your own API key (OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter) or a local Ollama server with per-task routing, or connect ChatGPT, Claude, Cursor and VS Code read-only to your study plan via MCP.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1.5 font-mono text-[10px] text-mathua-secondary">
+                  {['OpenAI', 'Anthropic', 'Gemini', 'DeepSeek', 'OpenRouter', 'Ollama (local)', 'MCP read-only'].map((item) => (
+                    <span key={item} className="border border-mathua-border bg-mathua-surface px-2 py-1">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-4 font-mono text-[11px] text-mathua-muted">
+                Keys are encrypted at rest and never exposed in browser responses.
+              </p>
+            </div>
+          </div>
+        )}
       </div>
+
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-[11px] text-mathua-muted">
           Core lessons, diagnostic, practice, mastery and FSRS-6 reviews stay free forever.
         </p>
-        <Link href="/upgrade" className="font-mono text-[11px] text-mathua-blue hover:underline underline-offset-4">
-          See what Mathua Plus adds →
+        <Link
+          href="/upgrade"
+          className="inline-flex min-h-[40px] items-center bg-mathua-blue px-4 font-mono text-xs font-medium text-white transition-colors hover:bg-mathua-blue-hover"
+        >
+          Explore Mathua Plus ($10/mo or $84/yr) →
         </Link>
       </div>
     </section>

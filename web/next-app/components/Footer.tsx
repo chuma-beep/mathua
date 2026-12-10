@@ -244,14 +244,22 @@ export default function Footer({ className = '' }: FooterProps) {
             <p className="mt-3 text-sm leading-relaxed text-[var(--footer-ink-muted)]">
               Open-source adaptive math learning engine.
             </p>
-            <a
-              href={SUPPORT_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-block border border-current px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-white/10"
-            >
-              Support Mathua
-            </a>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Link
+                href="/upgrade"
+                className="inline-flex min-h-[32px] items-center justify-center bg-mathua-blue px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-white transition-colors hover:bg-mathua-blue-hover"
+              >
+                Explore Mathua Plus
+              </Link>
+              <a
+                href={SUPPORT_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[32px] items-center justify-center border border-current px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-white/10"
+              >
+                Support Mathua
+              </a>
+            </div>
             <a
               href="https://github.com/chuma-beep/mathua"
               target="_blank"
@@ -285,20 +293,31 @@ export default function Footer({ className = '' }: FooterProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3 sm:gap-x-12">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 sm:gap-x-10">
             <nav aria-labelledby="footer-learn">
               <h2 id="footer-learn" className={headingClass}>Learn</h2>
               <ul className="mt-3 space-y-2 font-mono text-xs">
+                <li><Link href="/learn" className={linkClass}>Start learning</Link></li>
                 <li><Link href="/domains" className={linkClass}>Domains</Link></li>
                 <li><Link href="/leaderboard" className={linkClass}>Leaderboard</Link></li>
                 <li><Link href="/graph" className={linkClass}>Concept graph</Link></li>
               </ul>
             </nav>
 
+            <nav aria-labelledby="footer-plus">
+              <h2 id="footer-plus" className={headingClass}>Mathua Plus</h2>
+              <ul className="mt-3 space-y-2 font-mono text-xs">
+                <li><Link href="/upgrade" className={linkClass}>Plans &amp; pricing</Link></li>
+                <li><Link href="/course-mapper" className={linkClass}>Course Mapper</Link></li>
+                <li><Link href="/reasoning" className={linkClass}>Reasoning Lab</Link></li>
+                <li><Link href="/agent" className={linkClass}>Ask docs</Link></li>
+                <li><Link href="/refund-policy" className={linkClass}>Refund policy</Link></li>
+              </ul>
+            </nav>
+
             <nav aria-labelledby="footer-resources">
               <h2 id="footer-resources" className={headingClass}>Resources</h2>
               <ul className="mt-3 space-y-2 font-mono text-xs">
-                <li><Link href="/upgrade" className={linkClass}>Mathua Plus</Link></li>
                 <li><Link href="/how-it-works" className={linkClass}>How it works</Link></li>
                 <li><Link href="/docs" className={linkClass}>Docs</Link></li>
                 <li><Link href="/docs/contributing" className={linkClass}>Contributing</Link></li>
@@ -369,6 +388,14 @@ export default function Footer({ className = '' }: FooterProps) {
           {' · '}
           <Link href="/privacy" className="underline hover:no-underline">
             Privacy
+          </Link>
+          {' · '}
+          <Link href="/terms" className="underline hover:no-underline">
+            Terms
+          </Link>
+          {' · '}
+          <Link href="/refund-policy" className="underline hover:no-underline">
+            Refunds
           </Link>
         </div>
       </div>
