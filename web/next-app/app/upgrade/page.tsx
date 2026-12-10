@@ -81,18 +81,23 @@ export default function UpgradePage() {
   const [busy, setBusy] = useState(false)
   const [plan, setPlan] = useState<'monthly' | 'annual'>('monthly')
   const [pricing, setPricing] = useState<PlusPricing | null>(null)
+  const [configCheckoutAvailable, setConfigCheckoutAvailable] = useState(false)
 
   useEffect(() => {
     let live = true
-    // The price list is public and comes from the server, because the page and
-    // the checkout must show the same numbers. It is fetched for guests too:
-    // a visitor decides whether Plus is worth an account before signing in.
+    // The price list and checkout flag are public because the pricing page is
+    // public. They are fetched for guests too so a visitor sees the real
+    // prices and upgrade path before signing in.
     getConfig()
       .then((cfg) => {
-        if (live) setPricing(cfg?.plus_pricing ?? null)
+        if (!live) return
+        setPricing(cfg?.plus_pricing ?? null)
+        setConfigCheckoutAvailable(Boolean(cfg?.checkout_available))
       })
       .catch(() => {
-        if (live) setPricing(null)
+        if (!live) return
+        setPricing(null)
+        setConfigCheckoutAvailable(false)
       })
     return () => {
       live = false
@@ -182,6 +187,7 @@ export default function UpgradePage() {
 
   const hasPlus = entitlement?.premium ?? false
   const isContributor = entitlement?.contributor ?? false
+  const checkoutAvailable = billing?.checkout_available ?? configCheckoutAvailable
   const checkout = async () => {
     setBusy(true)
     setNotice('')
@@ -204,12 +210,7 @@ export default function UpgradePage() {
         setNotice('Paddle checkout could not load. Reload the page and try again.')
       }
     } catch (err) {
-      const message = getErrorMessage(err)
-      setNotice(
-        message.includes('not open')
-          ? 'Your interest was recorded. No payment was taken.'
-          : message,
-      )
+      setNotice(getErrorMessage(err))
     } finally {
       setBusy(false)
     }
@@ -369,40 +370,39 @@ export default function UpgradePage() {
                       The amount shown there is the amount charged.
                     </p>
 
-                    {billing?.checkout_available ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={checkout}
-                          disabled={busy || !loggedIn}
-                          className="mt-3 min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
-                        >
-                          {busy ? 'Opening checkout' : `Continue with ${plan}`}
-                        </button>
-                        <p className="mt-2 font-mono text-[10px] text-mathua-muted">
-                          You finish in Paddle&apos;s secure checkout. Card details never reach Mathua.
-                        </p>
-                      </>
+                    {checkoutAvailable ? (
+                      loggedIn ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={checkout}
+                            disabled={busy}
+                            className="mt-4 inline-flex min-h-[44px] items-center justify-center bg-mathua-blue px-5 font-mono text-xs font-medium text-white transition-colors hover:bg-mathua-blue-hover disabled:opacity-50"
+                          >
+                            {busy ? 'Opening checkout' : `Continue with ${plan}`}
+                          </button>
+                          <p className="mt-2 font-mono text-[10px] text-mathua-muted">
+                            You finish in Paddle&apos;s secure checkout. Card details never reach Mathua.
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            href="/login?return=/upgrade"
+                            className="mt-4 inline-flex min-h-[44px] items-center justify-center bg-mathua-blue px-5 font-mono text-xs font-medium text-white transition-colors hover:bg-mathua-blue-hover"
+                          >
+                            Sign in to upgrade
+                          </Link>
+                          <p className="mt-2 font-mono text-[10px] text-mathua-muted">
+                            Sign in to finish in Paddle&apos;s secure checkout. Card details never reach Mathua.
+                          </p>
+                        </>
+                      )
                     ) : (
-                      <>
-                        <p className="mt-2 font-mono text-[11px] text-mathua-secondary">
-                          Plus is not on sale yet. The button records your interest.
-                        </p>
-                        <button
-                          type="button"
-                          onClick={checkout}
-                          disabled={busy || !loggedIn}
-                          className="mt-3 min-h-[44px] border border-mathua-blue px-3 font-mono text-xs text-mathua-blue disabled:opacity-50"
-                        >
-                          {busy ? 'Recording' : 'Register interest'}
-                        </button>
-                      </>
-                    )}
-                    {!loggedIn ? (
-                      <p className="mt-2 font-mono text-[10px] text-mathua-muted">
-                        <Link href="/login" className="underline underline-offset-4">Sign in</Link> to continue.
+                      <p className="mt-3 font-mono text-[11px] text-mathua-secondary">
+                        Online checkout is not enabled on this server.
                       </p>
-                    ) : null}
+                    )}
                     {notice ? (
                       <p role="status" className="mt-2 font-mono text-[11px] text-mathua-secondary">{notice}</p>
                     ) : null}

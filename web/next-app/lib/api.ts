@@ -655,6 +655,8 @@ export interface ConfigRes {
 	 * numbers so the pricing page, the checkout and the tests cannot drift.
 	 */
 	plus_pricing?: PlusPricing
+	/** Whether Paddle checkout is configured and enabled on this server. */
+	checkout_available?: boolean
 }
 
 /**

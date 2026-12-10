@@ -1259,6 +1259,7 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	// The price list is public because the pricing page is public. Keeping it
 	// here means the page, the checkout and the tests read one set of numbers.
 	cfg["plus_pricing"] = billing.PlusPriceList()
+	cfg["checkout_available"] = s.paddle != nil && s.paddle.Configured() && s.billingCheckoutEnabled
 	if v := os.Getenv("GOOGLE_CLIENT_ID"); v != "" {
 		cfg["google_client_id"] = v
 	} else if v := os.Getenv("GOOGLE_OAUTH_CLIENT_ID"); v != "" {

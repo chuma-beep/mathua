@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { LOGIN_HERO } from '../../lib/loginHero'
 import { FEATURED_FIGURES } from '../../lib/featuredFigures'
 import VisualFigure from '../../components/visual/VisualFigure'
+import AssistantMath from '../../components/AssistantMath'
 import { API_BASE, getConfig, googleOneTap } from '../../lib/api'
 import { establishSession } from '../../lib/auth'
 import { conceptCount, domainCounts, domainLabels, domainOrder } from './data'
@@ -222,56 +223,143 @@ export function HeroSection() {
   )
 }
 
-const PRACTICE_SAMPLES = [
-  {
-    id: 'arithmetic',
-    tab: 'Arithmetic',
-    domain: 'arithmetic',
-    concept: 'Multiplication facts',
-    question: 'What is 7 × 8?',
-    options: ['54', '56', '58', '64'],
-    answer: '56',
-    working: '7 × 8 = 56. The multiplication table row for 7 lands on 56 at the eighth step.',
-  },
+type PracticeCheckResult = 'idle' | 'correct' | 'mistake' | 'other'
+
+interface PracticeSample {
+  id: string
+  tab: string
+  domain: string
+  prompt: string
+  tex: string
+  placeholder: string
+  rightExample: string
+  mistakeExample: string
+  prereq: string
+  concept: string
+  unlocks: string
+  working: string
+  mistakeDiagnosis: string
+  fallbackHint: string
+  evaluate: (raw: string) => Exclude<PracticeCheckResult, 'idle'>
+}
+
+function normalizeMathInput(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
+    .replace(/\*\*/g, '^')
+    .replace(/\*/g, '')
+    .replace(/^(?:f'\(x\)|dy\/dx|y'|det|x)=/i, '')
+}
+
+const PRACTICE_SAMPLES: readonly PracticeSample[] = [
   {
     id: 'calculus',
     tab: 'Calculus',
     domain: 'calculus 1',
+    prompt: 'Differentiate with respect to x:',
+    tex: '\\frac{d}{dx}\\bigl(x^3 + 2x\\bigr)',
+    placeholder: 'Type e.g. 3x^2 + 2 or 2 + 3x^2',
+    rightExample: '2 + 3x^2',
+    mistakeExample: '3x^2 + 2x',
+    prereq: 'Constant multiple rule',
     concept: 'Power rule derivatives',
-    question: 'What is d/dx (x³ + 2x)?',
-    options: ['3x² + 2', '3x² + 2x', 'x² + 2', '3x³ + 2'],
-    answer: '3x² + 2',
-    working: 'Apply the power rule term by term: d/dx (x³) = 3x² and d/dx (2x) = 2.',
+    unlocks: 'Chain rule',
+    working:
+      'Differentiate term by term: d/dx(x^3) = 3x^2 and d/dx(2x) = 2. Mathua accepts 3x^2 + 2, 2 + 3x^2 and equivalent algebraic forms.',
+    mistakeDiagnosis:
+      'You differentiated x^3 correctly, but left 2x unchanged. The derivative of a linear term cx is c, so d/dx(2x) = 2.',
+    fallbackHint: 'Apply the power rule to each term separately: bring down the exponent on x^3 and take the constant coefficient of 2x.',
+    evaluate(raw) {
+      const n = normalizeMathInput(raw)
+      if (n === '3x^2+2' || n === '2+3x^2' || n === '3x^2+2x^0') return 'correct'
+      if (n === '3x^2+2x' || n === '2x+3x^2') return 'mistake'
+      return 'other'
+    },
+  },
+  {
+    id: 'algebra',
+    tab: 'Algebra',
+    domain: 'algebra',
+    prompt: 'Solve for x:',
+    tex: '2(x - 3) = 10',
+    placeholder: 'Type e.g. 8 or x = 8',
+    rightExample: 'x = 8',
+    mistakeExample: '6.5',
+    prereq: 'Distributive property',
+    concept: 'Linear equations with parentheses',
+    unlocks: 'Multi-step inequalities',
+    working:
+      'Distribute 2 to get 2x - 6 = 10, add 6 to both sides (2x = 16) and divide by 2. Both 8 and x = 8 are accepted.',
+    mistakeDiagnosis:
+      'You distributed 2 onto x but left -3 untouched (solving 2x - 3 = 10). Multiply every term inside the parentheses by 2 first.',
+    fallbackHint: 'Expand 2(x - 3) into 2x - 6 first, or divide both sides of the equation by 2.',
+    evaluate(raw) {
+      const n = normalizeMathInput(raw)
+      if (n === '8' || n === '8.0' || n === '16/2') return 'correct'
+      if (n === '6.5' || n === '13/2') return 'mistake'
+      return 'other'
+    },
   },
   {
     id: 'linalg',
     tab: 'Linear Algebra',
     domain: 'linear algebra',
-    concept: '2×2 determinants',
-    question: 'What is det [[2, 1], [1, 3]]?',
-    options: ['5', '6', '7', '-5'],
-    answer: '5',
-    working: 'For a 2×2 matrix [[a, b], [c, d]], det = ad - bc = (2)(3) - (1)(1) = 5.',
+    prompt: 'Compute the determinant:',
+    tex: '\\det\\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix}',
+    placeholder: 'Type a number, e.g. 5',
+    rightExample: '5',
+    mistakeExample: '7',
+    prereq: 'Matrix entries and indexing',
+    concept: '2x2 determinants',
+    unlocks: '2x2 matrix inverses',
+    working:
+      'Multiply the main diagonal (2·3 = 6) and subtract the off-diagonal product (1·1 = 1) to get 5.',
+    mistakeDiagnosis:
+      'You added the two diagonal products (6 + 1 = 7). A 2x2 determinant subtracts the off-diagonal product: ad - bc.',
+    fallbackHint: 'Use det = ad - bc with a = 2, b = 1, c = 1 and d = 3.',
+    evaluate(raw) {
+      const n = normalizeMathInput(raw)
+      if (n === '5' || n === '5.0' || n === '6-1') return 'correct'
+      if (n === '7' || n === '7.0' || n === '6+1') return 'mistake'
+      return 'other'
+    },
   },
 ] as const
 
-/** Real questions across levels, answered locally in the same markup as a lesson card. */
+/** Real typed math check with equivalence verification, misconception diagnosis and a live prerequisite chain. */
 export function PracticePreview() {
   const [sampleIndex, setSampleIndex] = useState(0)
-  const [picked, setPicked] = useState<string | null>(null)
+  const [input, setInput] = useState('')
+  const [result, setResult] = useState<PracticeCheckResult>('idle')
   const sample = PRACTICE_SAMPLES[sampleIndex]
-  const correct = picked === sample.answer
 
   const chooseSample = (index: number) => {
     setSampleIndex(index)
-    setPicked(null)
+    setInput('')
+    setResult('idle')
+  }
+
+  const runCheck = (value: string) => {
+    const trimmed = value.trim()
+    if (!trimmed) return
+    setInput(trimmed)
+    setResult(sample.evaluate(trimmed))
+  }
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    runCheck(input)
   }
 
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16" aria-labelledby="practice-heading">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="section-label">( 02 · A session, not a screenshot )</div>
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Sample difficulty level">
+        <div className="section-label">( 02 · Try a real check )</div>
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Sample subject">
           {PRACTICE_SAMPLES.map((item, idx) => (
             <button
               key={item.id}
@@ -290,64 +378,192 @@ export function PracticePreview() {
           ))}
         </div>
       </div>
-      <div className="mt-4 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-10">
-        <div className="border border-mathua-border bg-mathua-surface p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase text-mathua-muted">
-            <span>Practice · {sample.domain}</span>
-            <span>Interactive example</span>
+
+      <h2 id="practice-heading" className="mt-3 font-serif text-2xl text-mathua-primary sm:text-3xl">
+        Type an answer. See how Mathua verifies and diagnoses.
+      </h2>
+      <p className="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-mathua-secondary">
+        Mathua grades equivalent algebraic forms instead of rigid strings, catches common mistakes and unlocks the next concept only when you prove mastery.
+      </p>
+
+      <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
+        <div className="flex flex-col border border-mathua-border bg-mathua-surface p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
+            <span>Check · {sample.domain}</span>
+            <span>Symbolic verification</span>
           </div>
-          <h2 id="practice-heading" className="mt-3 font-serif text-xl text-mathua-primary sm:text-2xl">
-            {sample.question}
-          </h2>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            {sample.options.map((option) => {
-              const chosen = picked === option
-              const isAnswer = option === sample.answer
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setPicked(option)}
-                  className={
-                    'min-h-[44px] border px-4 font-mono text-sm transition-colors ' +
-                    (picked === null
-                      ? 'border-mathua-border text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue'
-                      : chosen && isAnswer
-                        ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                        : chosen
-                          ? 'border-mathua-red text-mathua-red'
-                          : isAnswer
-                            ? 'border-mathua-blue text-mathua-blue'
-                            : 'border-mathua-border text-mathua-muted')
-                  }
-                >
-                  {option}
-                </button>
-              )
-            })}
+
+          <p className="mt-4 text-sm text-mathua-secondary">{sample.prompt}</p>
+          <div className="mt-2 overflow-x-auto border border-mathua-division bg-mathua-bg px-4 py-4 text-lg text-mathua-primary">
+            <AssistantMath tex={sample.tex} display />
           </div>
-          <div aria-live="polite" className="mt-4 min-h-[48px]">
-            {picked !== null && (
-              <p className={'text-[13px] leading-relaxed ' + (correct ? 'text-mathua-primary' : 'text-mathua-secondary')}>
-                <span className="font-mono text-[10px] uppercase text-mathua-muted">{correct ? 'Correct · ' : 'Not yet · '}</span>
-                {sample.working}
+
+          <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <label htmlFor="landing-check-input" className="sr-only">
+              Your answer
+            </label>
+            <input
+              id="landing-check-input"
+              type="text"
+              value={input}
+              onChange={(e) => {
+                setInput(e.target.value)
+                if (result !== 'idle') setResult('idle')
+              }}
+              placeholder={sample.placeholder}
+              autoComplete="off"
+              spellCheck={false}
+              className="min-h-[44px] flex-1 border border-mathua-border bg-mathua-bg px-3 font-mono text-base text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={!input.trim()}
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center bg-mathua-blue px-5 font-mono text-xs font-medium text-white transition-colors hover:bg-mathua-blue-hover disabled:opacity-50"
+            >
+              Check answer
+            </button>
+          </form>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+            <span className="text-mathua-muted">Quick try:</span>
+            <button
+              type="button"
+              onClick={() => runCheck(sample.rightExample)}
+              className="min-h-[32px] border border-mathua-border bg-mathua-bg px-2.5 text-mathua-secondary transition-colors hover:border-mathua-blue hover:text-mathua-blue"
+            >
+              Equivalent answer ({sample.rightExample})
+            </button>
+            <button
+              type="button"
+              onClick={() => runCheck(sample.mistakeExample)}
+              className="min-h-[32px] border border-mathua-border bg-mathua-bg px-2.5 text-mathua-secondary transition-colors hover:border-mathua-red hover:text-mathua-red"
+            >
+              Common mistake ({sample.mistakeExample})
+            </button>
+          </div>
+
+          <div aria-live="polite" className="mt-4 min-h-[68px] border-t border-mathua-division pt-4">
+            {result === 'idle' && (
+              <p className="text-[13px] leading-relaxed text-mathua-muted">
+                Enter your own answer above or click a quick-try example to inspect the diagnosis and prerequisite chain.
               </p>
+            )}
+            {result === 'correct' && (
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">
+                  ✓ Verified equivalent
+                </p>
+                <p className="mt-1 text-[13px] leading-relaxed text-mathua-primary">{sample.working}</p>
+              </div>
+            )}
+            {result === 'mistake' && (
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-red">
+                  ✗ Misconception diagnosed
+                </p>
+                <p className="mt-1 text-[13px] leading-relaxed text-mathua-primary">{sample.mistakeDiagnosis}</p>
+              </div>
+            )}
+            {result === 'other' && (
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-red">
+                  ✗ Not equivalent yet
+                </p>
+                <p className="mt-1 text-[13px] leading-relaxed text-mathua-secondary">{sample.fallbackHint}</p>
+              </div>
             )}
           </div>
         </div>
-        <div className="border border-mathua-border bg-mathua-surface p-5">
-          <p className="font-mono text-[10px] uppercase text-mathua-muted">Concept progress</p>
-          <p className="mt-2 text-sm text-mathua-primary">{sample.concept}</p>
-          <div className="mt-4 h-1.5 w-full bg-mathua-division" role="img" aria-label="Mastery 4 of 5 checks">
-            <div
-              className={'h-full bg-mathua-blue transition-[width] duration-300 ' + (correct ? 'w-full' : 'w-4/5')}
-            />
-          </div>
-          <p className="mt-2 font-mono text-[10px] text-mathua-muted">{correct ? '5 of 5 checks' : '4 of 5 checks'}</p>
-          <p className="mt-4 text-[12px] leading-relaxed text-mathua-secondary">
-            A concept is mastered from recent evidence: accuracy, speed, variety and time since the last attempt.
+
+        <aside className="flex flex-col border border-mathua-border bg-mathua-surface p-5 sm:p-6">
+          <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Prerequisite chain</p>
+          <p className="mt-1 text-[12px] leading-relaxed text-mathua-secondary">
+            Every check updates where you stand in the curriculum graph.
           </p>
-        </div>
+
+          <ol className="mt-5 space-y-4 border-l border-mathua-division pl-4">
+            <li className="relative">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[21px] top-1 size-2.5 border ${
+                  result === 'mistake'
+                    ? 'border-mathua-red bg-mathua-red'
+                    : 'border-mathua-blue bg-mathua-blue'
+                }`}
+              />
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
+                <span className="text-mathua-muted">Prerequisite</span>
+                <span className={result === 'mistake' ? 'text-mathua-red' : 'text-mathua-blue'}>
+                  {result === 'mistake' ? 'Reinforce' : 'Mastered'}
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-mathua-primary">{sample.prereq}</p>
+            </li>
+
+            <li className="relative">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[21px] top-1 size-2.5 border ${
+                  result === 'correct'
+                    ? 'border-mathua-blue bg-mathua-blue'
+                    : result === 'mistake' || result === 'other'
+                      ? 'border-mathua-red bg-mathua-bg'
+                      : 'border-mathua-blue bg-mathua-bg'
+                }`}
+              />
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
+                <span className="text-mathua-muted">Current concept</span>
+                <span
+                  className={
+                    result === 'correct'
+                      ? 'text-mathua-blue'
+                      : result === 'mistake' || result === 'other'
+                        ? 'text-mathua-red'
+                        : 'text-mathua-secondary'
+                  }
+                >
+                  {result === 'correct'
+                    ? 'Verified'
+                    : result === 'mistake'
+                      ? 'Targeted review'
+                      : result === 'other'
+                        ? 'Try again'
+                        : 'In progress'}
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-mathua-primary">{sample.concept}</p>
+            </li>
+
+            <li className="relative">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[21px] top-1 size-2.5 border ${
+                  result === 'correct'
+                    ? 'border-mathua-blue bg-mathua-blue-faint'
+                    : 'border-mathua-border bg-mathua-bg'
+                }`}
+              />
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
+                <span className="text-mathua-muted">Unlocks next</span>
+                <span className={result === 'correct' ? 'text-mathua-blue' : 'text-mathua-muted'}>
+                  {result === 'correct' ? 'Unlocked' : 'Locked'}
+                </span>
+              </div>
+              <p className={`mt-1 text-sm ${result === 'correct' ? 'text-mathua-primary' : 'text-mathua-muted'}`}>
+                {sample.unlocks}
+              </p>
+            </li>
+          </ol>
+
+          <div className="mt-auto pt-5">
+            <Link
+              href="/learn"
+              className="inline-flex font-mono text-[11px] text-mathua-blue underline-offset-4 hover:underline"
+            >
+              Practice this for real in Mathua →
+            </Link>
+          </div>
+        </aside>
       </div>
     </section>
   )

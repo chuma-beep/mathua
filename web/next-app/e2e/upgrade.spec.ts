@@ -33,7 +33,7 @@ function billing(overrides: Record<string, unknown> = {}) {
 
 test.use({ viewport: { width: 390, height: 844 } })
 
-test('a free learner sees the boundary and no fake checkout', async ({ page }) => {
+test('a free learner sees the boundary and no fake checkout or waitlist button', async ({ page }) => {
   await signedIn(page)
   await page.route('**/api/entitlements**', (route) =>
     route.fulfill({ json: { plan: 'free', status: 'active', premium: false, access_source: 'free', capabilities: ['core_learning'] } }))
@@ -41,9 +41,9 @@ test('a free learner sees the boundary and no fake checkout', async ({ page }) =
   await page.goto('/upgrade')
   await expect(page.getByText('The learning loop')).toBeVisible()
   await expect(page.getByText('Reasoning Lab')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Register interest' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Register interest/i })).toHaveCount(0)
+  await expect(page.getByText('Online checkout is not enabled on this server.')).toBeVisible()
   await expect(page.getByText('$6')).toHaveCount(0)
-  await expect(page.getByText(/no payment can be taken/i)).toBeVisible()
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
   expect(overflow).toBe(false)
 })
@@ -63,7 +63,7 @@ test('an approved contributor sees access without a subscription', async ({ page
   await expect(page.getByRole('heading', { name: 'Contributor access' })).toBeVisible()
   await expect(page.getByText(/There is no subscription and no charge/i)).toBeVisible()
   await expect(page.getByRole('link', { name: 'Open Reasoning Lab' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Register interest' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Register interest/i })).toHaveCount(0)
 })
 
 test('a canceled subscription states the paid-through date', async ({ page }) => {

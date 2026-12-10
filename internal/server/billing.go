@@ -285,10 +285,8 @@ func (s *Server) handleBillingEvents(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, map[string]any{"events": out})
 }
 
-// handleBillingCheckout is intentionally closed. A button that returns a fake
-// success would be worse than no button: it would tell a learner they paid when
-// no payment happened. The endpoint records the click as interest, performs no
-// write to the subscription, and answers 503.
+// handleBillingCheckout creates a Paddle checkout transaction for a registered
+// free account when checkout is enabled, or returns 503 when billing is off.
 func (s *Server) handleBillingCheckout(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -315,7 +313,7 @@ func (s *Server) handleBillingCheckout(w http.ResponseWriter, r *http.Request) {
 	s.recordProductEvent(studentID, productEventUpgradeCTAClicked,
 		opaqueEventKey("upgrade-cta", time.Now().UTC().Format("2006-01-02")), "", "upgrade", 0)
 	if s.paddle == nil || !s.billingCheckoutEnabled || !s.paddle.Configured() {
-		writeError(w, "billing is not open; no payment was taken", http.StatusServiceUnavailable)
+		writeError(w, "online checkout is not enabled on this server", http.StatusServiceUnavailable)
 		return
 	}
 	var req struct {
