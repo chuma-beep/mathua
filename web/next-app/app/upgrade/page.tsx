@@ -47,18 +47,28 @@ const FREE_FEATURES = [
 const PLUS_FEATURES = [
   {
     title: 'Course Mapper',
-    body: 'Upload a PDF or DOCX syllabus, review every extracted topic and mapping, correct it, then build a deadline-aware plan.',
-    href: '/course-mapper',
-  },
-  {
-    title: 'Readiness & Retention',
-    body: 'Coverage, retention risk, review debt, recent accuracy and prerequisite weaknesses for the plan you built, with the evidence behind each figure.',
+    body: 'Upload a PDF, DOCX, Markdown, public link, pasted outline, cloud document or scanned textbook up to 64 MB with automatic OCR. Clean and group topics into units with AI, review every mapping and build an exam-paced study plan.',
     href: '/course-mapper',
   },
   {
     title: 'Reasoning Lab',
-    body: '150 original exercises across eight domains: identify assumptions, choose counterexamples and order proofs, with a recommended queue. No XP or mastery side effects.',
+    body: 'Practice 150 proof, assumption and counterexample exercises across eight domains, plus multi-turn Socratic coaching on both Reasoning Lab drills and your Course Mapper topics without giving away answers.',
     href: '/reasoning',
+  },
+  {
+    title: 'Readiness & Retention',
+    body: 'Track course coverage, review debt, recent accuracy and shaky prerequisites before exam day so you always know what to focus on next.',
+    href: '/course-mapper',
+  },
+  {
+    title: 'Cited Document Q&A',
+    body: 'Ask questions across files imported into your Document Library and get answers grounded in exact page and section citations, with optional syllabus change proposals sent to Approvals.',
+    href: '/agent',
+  },
+  {
+    title: 'Bring Your Own AI & MCP',
+    body: 'Connect your own API key or local Ollama model across 30 providers with per-task routing, or connect ChatGPT, Claude, Cursor and VS Code read-only to your Mathua study plan via MCP.',
+    href: '/settings',
   },
 ]
 
@@ -211,9 +221,9 @@ export default function UpgradePage() {
       <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-24 sm:px-6">
         <SectionHeader label="Mathua Plus" title="Your syllabus, turned into a plan" />
         <p className="max-w-3xl font-mono text-[12px] leading-6 text-mathua-secondary">
-          Course Mapper turns a PDF or DOCX syllabus into a reviewed, deadline-aware plan.
-          Reasoning assessment and an evidence-based readiness view support it. One price in
-          US dollars for every learner.
+          Extra learning tools built on top of the free Mathua curriculum: Course Mapper for syllabi
+          and textbooks, Socratic Tutor and Reasoning Lab, exam readiness, cited Document Q&amp;A
+          and Bring Your Own AI / MCP integrations. One price in US dollars for every learner.
         </p>
 
         {error ? (
@@ -230,7 +240,7 @@ export default function UpgradePage() {
             <p className="mt-2 text-sm text-mathua-primary">
               {isContributor
                 ? 'Your approved contributor record grants every Mathua Plus capability. There is no subscription and no charge.'
-                : 'Your subscription is verified by the server. Entitlements are read from Mathua\u2019s own records, not from this page.'}
+                : 'Your Mathua Plus access is active across Course Mapper, Reasoning Lab, Socratic Tutor, Document Q&A and AI integrations.'}
             </p>
             <dl className="mt-4 grid gap-3 font-mono text-[11px] text-mathua-secondary sm:grid-cols-2">
               <div>
@@ -284,7 +294,7 @@ export default function UpgradePage() {
 
           <section className="border border-mathua-blue p-5">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-mathua-blue">Plus</h2>
-            <p className="mt-2 font-sans text-2xl text-mathua-primary">Course Mapper, readiness and reasoning</p>
+            <p className="mt-2 font-sans text-2xl text-mathua-primary">Learning tools built on your syllabus</p>
             <div className="mt-4 space-y-4">
               {PLUS_FEATURES.map((feature) => (
                 <div key={feature.title}>

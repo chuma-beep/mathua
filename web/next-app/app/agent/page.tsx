@@ -109,7 +109,7 @@ export default function AgentPage() {
       <div className="max-w-container mx-auto px-4 sm:px-6 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-hidden min-w-0">
         <section className="pt-8 min-w-0">
           <div className="max-w-2xl mx-auto mt-6 sm:mt-10 w-full min-w-0">
-            <SectionHeader label="Assistant" title="Ask your own documents" />
+            <SectionHeader label="Document Q&A" title="Ask your own documents" />
             <p className="text-mathua-secondary text-sm text-center mt-2 mb-8">
               Answers come only from files you imported and read. Every answer names the passages it used.
             </p>
@@ -200,9 +200,15 @@ export default function AgentPage() {
               </>
             )}
 
-            <p className="font-mono text-[11px] text-mathua-muted mt-6">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-mathua-muted">
               <Link href="/documents" className="text-mathua-blue hover:text-mathua-blue-hover">Your documents</Link>
-            </p>
+              <span>
+                Looking for step-by-step math coaching?{' '}
+                <Link href="/reasoning" className="text-mathua-blue hover:text-mathua-blue-hover">
+                  Open Socratic Reasoning Lab
+                </Link>
+              </span>
+            </div>
           </div>
         </section>
       </div>

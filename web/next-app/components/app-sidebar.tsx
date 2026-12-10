@@ -73,7 +73,7 @@ const NAV_ITEMS: SidebarNavItem[] = [
   { label: 'Reasoning', href: '/reasoning', icon: Lightbulb },
   { label: 'Courses', href: '/course-mapper', icon: Compass },
   { label: 'Documents', href: '/documents', icon: Folder },
-  { label: 'Assistant', href: '/agent', icon: MessagesSquare },
+  { label: 'Ask docs', href: '/agent', icon: MessagesSquare },
   { label: 'Approvals', href: '/approvals', icon: Check },
   { label: 'Graph', href: '/graph', icon: Network },
   { label: 'Domains', href: '/domains', icon: Layers },

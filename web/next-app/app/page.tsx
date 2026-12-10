@@ -8,6 +8,7 @@ import { useTheme } from '../hooks/useTheme'
 import {
   AdaptiveSection,
   ClosingCta,
+  CourseToolsSection,
   CoverageSection,
   FaqSection,
   FiguresSection,
@@ -20,6 +21,7 @@ import {
 const LINKS = [
   { label: 'Learn', href: '/learn' },
   { label: 'How it works', href: '/how-it-works' },
+  { label: 'Plus', href: '/upgrade' },
   { label: 'Docs', href: '/docs' },
   { label: 'Note', href: '/note' },
   { label: 'Leaderboard', href: '/leaderboard' },
@@ -45,6 +47,7 @@ export default function HomePage() {
         <FiguresSection />
         <AdaptiveSection />
         <CoverageSection />
+        <CourseToolsSection />
         <OpenSourceSection />
         <ClosingCta />
         <FaqSection />
