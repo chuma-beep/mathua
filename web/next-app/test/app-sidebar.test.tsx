@@ -285,4 +285,24 @@ describe('AppSidebar', () => {
     expect(sidebar.querySelector('a[href="/leaderboard"]')).not.toBeNull()
     expect(within(sidebar).getByText('Leaderboard')).toBeInTheDocument()
   })
+
+  it('shows Upgrade to Plus and quiet Plus badges for free accounts', () => {
+    renderSidebar({ hasPlus: false })
+    const sidebar = screen.getByTestId('profile-sidebar')
+    const upgradeLink = sidebar.querySelector('a[href="/upgrade"]')
+    expect(upgradeLink).not.toBeNull()
+    expect(within(sidebar).getByText('Upgrade to Plus')).toBeInTheDocument()
+    expectFixedBox(upgradeLink as Element)
+    expect(within(sidebar).getAllByText('Plus')).toHaveLength(3)
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Ada, account menu' }), { button: 0 })
+    expect(screen.getByRole('menuitem', { name: /Mathua Plus/ })).toHaveAttribute('href', '/upgrade')
+  })
+
+  it('hides Upgrade to Plus and Plus badges for active subscribers', () => {
+    renderSidebar({ hasPlus: true })
+    const sidebar = screen.getByTestId('profile-sidebar')
+    expect(sidebar.querySelector('a[href="/upgrade"]')).toBeNull()
+    expect(within(sidebar).queryByText('Upgrade to Plus')).toBeNull()
+    expect(within(sidebar).queryByText('Plus')).toBeNull()
+  })
 })

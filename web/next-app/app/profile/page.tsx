@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useTheme } from '../../hooks/useTheme'
 import { getUserInfo, ensureGuestId, ensureGuestToken, getGuestId, isLoggedIn, isStaffRole, type UserInfo } from '../../lib/auth'
 import { ensureDicebearAvatar, resolveAvatar } from '../../lib/dicebear'
-import { getActivity, getProgress, getWeaknesses, getDueReviews, getEfficacy, getScores, getSettings, getMe, getTimedQuiz, getConfig, getMyLeague } from '../../lib/api'
+import { getActivity, getProgress, getWeaknesses, getDueReviews, getEfficacy, getEntitlements, getScores, getSettings, getMe, getTimedQuiz, getConfig, getMyLeague } from '../../lib/api'
 import type { DailyActivity, Scores, WeaknessRes, ConceptProgress, EfficacyReport, TimedQuizSummaryRes } from '../../lib/api'
 import ProfileHeader from '../../components/ProfileHeader'
 import ActivityHeatmap from '../../components/ActivityHeatmap'
@@ -99,6 +99,7 @@ export default function ProfilePage() {
   // the friends flag itself. Without this the sidebar entry appeared on every
   // AppShell page and vanished only here.
   const [friendsEnabled, setFriendsEnabled] = useState(false)
+  const [hasPlus, setHasPlus] = useState<boolean | undefined>(undefined)
 
   // Guest daily-goal override (server default applies otherwise).
   useEffect(() => {
@@ -235,6 +236,10 @@ export default function ProfilePage() {
             if (!alive || !league) return
             setLeagueTier(league.tier || null)
           }).catch(() => {})
+          getEntitlements().then(ent => {
+            if (!alive) return
+            setHasPlus(Boolean(ent?.premium))
+          }).catch(() => {})
           // The recommendation is the engine's answer, not a re-ranking of the fetches above.
           // Fetched beside them rather than derived from them: the report's numbers and the
           // recommendation come from one authority each, and neither is computed from the other.
@@ -261,6 +266,7 @@ export default function ProfilePage() {
           setScores(null)
           setProgress(progressRes as Record<string, ConceptProgress>)
           setWeaknesses(null)
+          setHasPlus(false)
         }
       } catch {
         if (alive && info) setError('Failed to load profile data')
@@ -311,7 +317,7 @@ export default function ProfilePage() {
 
   if (!user) {
     return (
-      <ProfileShell name="Guest" studentId={getGuestId() || 'guest'} showFriends={friendsEnabled}>
+      <ProfileShell name="Guest" studentId={getGuestId() || 'guest'} showFriends={friendsEnabled} hasPlus={false}>
           <div id="profile-main" className="mx-auto w-full max-w-[820px] min-w-0 px-4 sm:px-6 py-8 sm:py-12 overflow-x-hidden">
           <div className="border border-mathua-border p-6 text-center bg-mathua-surface min-w-0">
             <h2 className="font-serif text-[1.2rem] text-mathua-primary mb-2">Welcome to your profile</h2>
@@ -378,6 +384,7 @@ export default function ProfilePage() {
       dueReviews={dueReviews}
       isAdmin={isStaffRole(user.role)}
       showFriends={friendsEnabled}
+      hasPlus={hasPlus}
     >
         <a href="#profile-main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-mathua-surface focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-mathua-blue">
           Skip to profile content

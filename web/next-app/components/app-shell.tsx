@@ -8,7 +8,7 @@ import BottomTabs from './BottomTabs'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from './ui/sidebar'
 import { useAuthState } from '../hooks/useAuthState'
 import { canOpenAdminConsole } from '../lib/auth'
-import { adminOverview, getConfig, getDueReviews, getNotificationUnreadCount, getSettings, listAnnouncements, listMyReports } from '../lib/api'
+import { adminOverview, getConfig, getDueReviews, getEntitlements, getNotificationUnreadCount, getSettings, listAnnouncements, listMyReports } from '../lib/api'
 import { ensureGuestToken } from '../lib/auth'
 import { resolveAvatar } from '../lib/dicebear'
 
@@ -32,6 +32,7 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
   const [showFriends, setShowFriends] = useState(false)
   const [notificationUnread, setNotificationUnread] = useState(0)
   const [adminReports, setAdminReports] = useState(0)
+  const [hasPlus, setHasPlus] = useState<boolean | undefined>(undefined)
 
   useEffect(() => {
     if (!loggedIn || !user) {
@@ -97,6 +98,24 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
       document.removeEventListener('visibilitychange', onVisible)
     }
   }, [])
+
+  useEffect(() => {
+    if (!loggedIn) {
+      setHasPlus(false)
+      return
+    }
+    let live = true
+    getEntitlements()
+      .then((ent) => {
+        if (live) setHasPlus(Boolean(ent?.premium))
+      })
+      .catch(() => {
+        // Leave undefined on transient failure so subscribers do not see upgrade chrome.
+      })
+    return () => {
+      live = false
+    }
+  }, [loggedIn])
 
   useEffect(() => {
     if (!loggedIn) {
@@ -259,6 +278,7 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
           showFriends={overrides.showFriends ?? showFriends}
           notificationUnread={overrides.notificationUnread ?? notificationUnread}
           adminReports={overrides.adminReports ?? adminReports}
+          hasPlus={overrides.hasPlus !== undefined ? overrides.hasPlus : hasPlus}
         />
         <SidebarInset>
           <div className="mb-2 flex items-center justify-between md:hidden px-4 sm:px-6 pt-8">

@@ -9,6 +9,7 @@ vi.mock('../lib/api', () => ({
   listAnnouncements: () => Promise.resolve([]),
   listMyReports: () => Promise.resolve([]),
   getDueReviews: () => Promise.resolve({ due: 0 }),
+  getEntitlements: () => Promise.resolve({ premium: false }),
   getSettings: () => Promise.resolve({}),
   adminOverview: () => Promise.resolve({ open_reports: 0 }),
   getConfig: () => Promise.resolve({}),

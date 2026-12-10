@@ -16,7 +16,7 @@ describe('navigation order', () => {
     // Learn was previously logged-in-only, which meant a signed-out visitor
     // had no route to anything they could actually do.
     expect(desktopLinks(false).map(l => l.href)).toContain('/learn')
-    expect(order(desktopLinks(false))).toEqual(['/learn', '/graph', '/domains', '/leaderboard', '/glossary', '/contact', '/login'])
+    expect(order(desktopLinks(false))).toEqual(['/learn', '/graph', '/domains', '/leaderboard', '/glossary', '/upgrade', '/contact', '/login'])
   })
 
   it('leads every surface with Learn', () => {
@@ -113,6 +113,17 @@ describe('the glossary is an orientation surface', () => {
     expect(TAB_HREFS.has('/glossary')).toBe(false)
     expect(overflowLinks(false).map(l => l.href)).toContain('/glossary')
     expect(overflowLinks(true).map(l => l.href)).toContain('/glossary')
+  })
+})
+
+describe('Mathua Plus is reachable across public and mobile navigation', () => {
+  it('appears in the desktop header and compass overflow while keeping five bottom tabs', () => {
+    expect(TAB_HREFS.size).toBe(5)
+    expect(TAB_HREFS.has('/upgrade')).toBe(false)
+    expect(desktopLinks(false).map(l => l.href)).toContain('/upgrade')
+    expect(desktopLinks(true).map(l => l.href)).toContain('/upgrade')
+    expect(overflowLinks(false).map(l => l.href)).toContain('/upgrade')
+    expect(overflowLinks(true).map(l => l.href)).toContain('/upgrade')
   })
 })
 

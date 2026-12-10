@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Avatar from './Avatar'
-import { Shield, Settings, User } from './icons'
+import { Plus, Shield, Settings, User } from './icons'
 import { SidebarMenuButton } from '@/components/ui/sidebar'
 import {
   DropdownMenu,
@@ -71,6 +71,12 @@ export default function ProfileMenu({
           <Link href="/settings">
             <Settings size={15} aria-hidden="true" />
             Settings
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild className="rounded-none font-mono text-xs text-mathua-blue focus:bg-mathua-surface-elevated focus:text-mathua-blue">
+          <Link href="/upgrade">
+            <Plus size={15} aria-hidden="true" />
+            Mathua Plus
           </Link>
         </DropdownMenuItem>
         {isAdmin && (

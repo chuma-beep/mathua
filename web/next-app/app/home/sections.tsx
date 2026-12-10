@@ -208,12 +208,18 @@ export function HeroSection() {
           No account needed. Progress stays on this device.
         </p>
         <div
-          className="reveal mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/20 pt-4 font-mono text-[11px] text-white/80 lg:border-mathua-division lg:text-mathua-muted"
+          className="reveal mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-4 font-mono text-[11px] text-white/80 lg:border-mathua-division lg:text-mathua-muted"
           style={{ transitionDelay: '360ms' }}
         >
           <span>{conceptCount.toLocaleString()} concepts</span>
           <span>{domainOrder.length} domains</span>
           <span>Core learning free forever</span>
+          <Link
+            href="/upgrade"
+            className="text-white underline underline-offset-4 lg:text-mathua-blue"
+          >
+            Mathua Plus tools →
+          </Link>
         </div>
         <div id="start-panel">
           {panelOpen && <StartPanel onClose={() => setPanelOpen(false)} />}

@@ -24,6 +24,7 @@ import {
   Network,
   Pencil,
   Play,
+  Plus,
   Settings,
   SunMoon,
   Trophy,
@@ -67,6 +68,8 @@ interface SidebarNavItem {
   href: string
   icon: IconComponent
 }
+
+const PLUS_NAV_HREFS = new Set(['/course-mapper', '/documents', '/agent'])
 
 const NAV_ITEMS: SidebarNavItem[] = [
   { label: 'Learn', href: '/learn', icon: Play },
@@ -133,6 +136,13 @@ export interface AppSidebarProps {
   notificationUnread?: number
   /** Open reports in the moderation queue. Shown on the Admin console item. */
   adminReports?: number
+  /**
+   * Whether this account has active Mathua Plus access.
+   * When explicitly false, the sidebar shows quiet Plus badges on gated tools
+   * and an Upgrade to Plus entry in the footer; undefined avoids flashing
+   * upgrade chrome while entitlements are loading.
+   */
+  hasPlus?: boolean
 }
 
 export function AppSidebar({
@@ -149,6 +159,7 @@ export function AppSidebar({
   showFriends = false,
   notificationUnread = 0,
   adminReports = 0,
+  hasPlus,
 }: AppSidebarProps) {
   const pathname = usePathname()
   const isGuest = !studentId || studentId.startsWith('guest')
@@ -258,6 +269,11 @@ export function AppSidebar({
                       </SidebarMenuButton>
                       {item.href === '/learn' && dueReviews > 0 && (
                         <SidebarMenuBadge>{dueReviews}</SidebarMenuBadge>
+                      )}
+                      {hasPlus === false && PLUS_NAV_HREFS.has(item.href) && (
+                        <SidebarMenuBadge className="font-mono text-[9px] uppercase tracking-wide text-mathua-blue">
+                          Plus
+                        </SidebarMenuBadge>
                       )}
                     </SidebarMenuItem>
                   )
@@ -371,6 +387,21 @@ export function AppSidebar({
 
       <SidebarFooter>
         <SidebarMenu>
+          {hasPlus === false && (
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === '/upgrade'}
+                tooltip="Upgrade to Plus"
+                className="border border-mathua-blue text-mathua-blue hover:bg-mathua-blue-faint hover:text-mathua-blue group-data-[collapsible=icon]:border-transparent"
+              >
+                <Link href="/upgrade">
+                  <Plus className="shrink-0" aria-hidden="true" />
+                  <span className="group-data-[collapsible=icon]:hidden">Upgrade to Plus</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )}
           <SidebarMenuItem>
             <ProfileMenu
               name={mounted ? name : 'Guest'}
