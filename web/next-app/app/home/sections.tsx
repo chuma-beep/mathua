@@ -987,7 +987,7 @@ export function CourseToolsSection() {
           href="/upgrade"
           className="inline-flex min-h-[40px] items-center bg-mathua-blue px-4 font-mono text-xs font-medium text-white transition-colors hover:bg-mathua-blue-hover"
         >
-          Explore Mathua Plus ($10/mo or $84/yr) →
+          Explore Mathua Plus →
         </Link>
       </div>
     </section>
