@@ -51,7 +51,7 @@ func (s *Server) handleSocraticTurn(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "authentication required", http.StatusUnauthorized)
 		return
 	}
-	if strings.HasPrefix(studentID, "guest_") {
+	if !s.registeredAccount(studentID) {
 		writeError(w, "create an account to use Socratic reasoning", http.StatusForbidden)
 		return
 	}

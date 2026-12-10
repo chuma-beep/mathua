@@ -253,7 +253,7 @@ func (s *Server) handleAIAssistant(w http.ResponseWriter, r *http.Request) {
 	}
 	isBYOK := false
 	studentID, _ := r.Context().Value(authStudentKey{}).(string)
-	if studentID != "" && !strings.HasPrefix(studentID, "guest_") {
+	if studentID != "" && s.registeredAccount(studentID) {
 		ent := s.entitlementForStudent(studentID)
 		if ent.Allows(entitlements.CapabilityReasoningLab) || ent.Allows(entitlements.CapabilityCourseMapper) {
 			if c, byok := s.studentTaskCompleter(r.Context(), studentID, "assistant"); c != nil && c.Enabled() && byok {

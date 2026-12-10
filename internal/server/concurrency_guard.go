@@ -59,3 +59,24 @@ func (g *userConcurrencyGuard) middleware(ipHeader string, next http.HandlerFunc
 		next(w, r)
 	}
 }
+
+// middlewareForPaths applies per-user concurrency bounds to non-GET requests
+// whose URL path ends with one of the listed slow suffixes (such as OCR
+// uploads, URL fetches or AI calls), leaving fast idempotent DB writes and GET
+// reads unthrottled.
+func (g *userConcurrencyGuard) middlewareForPaths(ipHeader string, suffixes []string, next http.HandlerFunc) http.HandlerFunc {
+	guarded := g.middleware(ipHeader, next)
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet || r.Method == http.MethodHead || r.Method == http.MethodOptions {
+			next(w, r)
+			return
+		}
+		for _, suffix := range suffixes {
+			if len(r.URL.Path) >= len(suffix) && r.URL.Path[len(r.URL.Path)-len(suffix):] == suffix {
+				guarded(w, r)
+				return
+			}
+		}
+		next(w, r)
+	}
+}

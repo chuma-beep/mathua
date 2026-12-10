@@ -905,7 +905,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/me", logRequest(cors(s.handleMe)))
 	mux.HandleFunc("/api/profile", logRequest(cors(s.authMiddleware(s.handleProfileUpdate))))
 	mux.HandleFunc("/api/documents", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentsList))))))
-	mux.HandleFunc("/api/agent/ask", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleAgentAsk))))))
+	mux.HandleFunc("/api/agent/ask", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleAgentAsk)))))))
 	mux.HandleFunc("/api/approvals", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsList))))))
 	mux.HandleFunc("/api/approvals/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsRoute))))))
 	mux.HandleFunc("/api/documents/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentRoute))))))
@@ -955,16 +955,17 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/billing/webhook", logRequest(cors(s.handleBillingWebhook)))
 	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
 	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport)))))))
-	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper))))))
+	slowCourseMapperSuffixes := []string{"/documents", "/documents/from-url", "/retry", "/audit-ai", "/resolve-unplaced", "/reanalyze", "/suggest"}
+	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middlewareForPaths(s.ipHeader, slowCourseMapperSuffixes, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
 	mux.HandleFunc("/api/socratic/turn", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleSocraticTurn))))))
 	mux.HandleFunc("/api/socratic/sessions", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessions)))))
 	mux.HandleFunc("/api/socratic/sessions/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessionItem)))))
 	mux.HandleFunc("/metrics", logRequest(s.handleMetrics))
 	mux.HandleFunc("/api/ai/providers", logRequest(cors(s.handleAIProviders)))
-	mux.HandleFunc("/api/ai/connections", logRequest(cors(s.authMiddleware(s.handleAIConnections))))
-	mux.HandleFunc("/api/ai/connections/", logRequest(cors(s.authMiddleware(s.handleAIConnectionItem))))
-	mux.HandleFunc("/api/ai/routing", logRequest(cors(s.authMiddleware(s.handleAIRouting))))
-	mux.HandleFunc("/api/ai/usage", logRequest(cors(s.authMiddleware(s.handleAIUsage))))
+	mux.HandleFunc("/api/ai/connections", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleAIConnections)))))
+	mux.HandleFunc("/api/ai/connections/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleAIConnectionItem))))))
+	mux.HandleFunc("/api/ai/routing", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleAIRouting)))))
+	mux.HandleFunc("/api/ai/usage", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleAIUsage)))))
 	mux.HandleFunc("/api/tokens", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokens)))))
 	mux.HandleFunc("/api/tokens/", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokenByID)))))
 	mux.HandleFunc("/api/mcp", logRequest(mcpPublicCORS(s.handleMCP)))
@@ -1132,7 +1133,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// before the per-identity cap applies. Neither is on any learning path: a
 	// disabled or failed call leaves grading, scheduling and onboarding exactly
 	// as they are.
-	mux.HandleFunc("/api/ai/assistant", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleAIAssistant)))))
+	mux.HandleFunc("/api/ai/assistant", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleAIAssistant))))))
 	mux.HandleFunc("/api/ai/goal-scope", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleAIGoalScope)))))
 }
 
@@ -1232,7 +1233,7 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	agentEnabled := s.agentEnabled()
 	if !aiEnabled || !agentEnabled {
 		studentID, _ := r.Context().Value(authStudentKey{}).(string)
-		if studentID != "" && !strings.HasPrefix(studentID, "guest_") {
+		if studentID != "" && s.registeredAccount(studentID) {
 			ent := s.entitlementForStudent(studentID)
 			if ent.Allows(entitlements.CapabilityReasoningLab) || ent.Allows(entitlements.CapabilityCourseMapper) {
 				if c, byok := s.studentTaskCompleter(r.Context(), studentID, "assistant"); c != nil && c.Enabled() && byok {

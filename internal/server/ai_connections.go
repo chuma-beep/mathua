@@ -1261,7 +1261,7 @@ func (s *Server) requireRegisteredStudent(w http.ResponseWriter, r *http.Request
 		writeError(w, "authentication required", http.StatusUnauthorized)
 		return "", false
 	}
-	if strings.HasPrefix(studentID, "guest_") {
+	if !s.registeredAccount(studentID) {
 		writeError(w, "create an account to connect AI providers", http.StatusForbidden)
 		return "", false
 	}

@@ -148,4 +148,20 @@ func TestAIConnectionsMultiAccountNoSilentFallbackAndAttribution(t *testing.T) {
 	if rr.Code != http.StatusOK || bytes.Contains(rr.Body.Bytes(), []byte(`"Google"`)) {
 		t.Fatalf("Bob must not see Alice usage: %d %s", rr.Code, rr.Body.String())
 	}
+
+	// 8. Disposable guest accounts (ordinary UUIDs, not guest_ prefix) cannot connect AI providers.
+	guestRR := doReq(http.MethodPost, "/api/auth/guest", "", `{"name":"Guest"}`)
+	if guestRR.Code != http.StatusOK {
+		t.Fatalf("create guest: %d %s", guestRR.Code, guestRR.Body.String())
+	}
+	var guestResp struct {
+		Token string `json:"token"`
+	}
+	if err := json.Unmarshal(guestRR.Body.Bytes(), &guestResp); err != nil || guestResp.Token == "" {
+		t.Fatalf("decode guest token: %v %s", err, guestRR.Body.String())
+	}
+	rr = doReq(http.MethodPost, "/api/ai/connections", guestResp.Token, `{"provider_id":"deepseek","label":"Guest Key","api_key":"sk-guest-test-123456"}`)
+	if rr.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 for guest connecting AI provider, got %d: %s", rr.Code, rr.Body.String())
+	}
 }
