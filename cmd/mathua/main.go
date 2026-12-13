@@ -249,14 +249,23 @@ func integrationOption(repo storage.Repository) (server.Option, bool, error) {
 		return nil, false, nil
 	}
 	keyDir := strings.TrimSpace(os.Getenv("MATHUA_CREDENTIAL_KEY_DIR"))
-	if keyDir == "" {
-		return nil, false, errors.New("MATHUA_CREDENTIAL_KEY_DIR is required when integrations are enabled")
+	envKeys := strings.TrimSpace(os.Getenv("MATHUA_CREDENTIAL_KEYS"))
+	if keyDir == "" && envKeys == "" {
+		return nil, false, errors.New("set MATHUA_CREDENTIAL_KEYS or MATHUA_CREDENTIAL_KEY_DIR when integrations are enabled")
+	}
+	if keyDir != "" && envKeys != "" {
+		return nil, false, errors.New("set MATHUA_CREDENTIAL_KEYS or MATHUA_CREDENTIAL_KEY_DIR, not both")
 	}
 	version, err := strconv.Atoi(strings.TrimSpace(os.Getenv("MATHUA_CREDENTIAL_KEY_VERSION")))
 	if err != nil || version <= 0 {
 		return nil, false, errors.New("MATHUA_CREDENTIAL_KEY_VERSION must be a positive integer")
 	}
-	ring, err := credentials.NewFileKeyring(keyDir, version)
+	var ring *credentials.FileKeyring
+	if envKeys != "" {
+		ring, err = credentials.NewEnvKeyring(envKeys, version)
+	} else {
+		ring, err = credentials.NewFileKeyring(keyDir, version)
+	}
 	if err != nil {
 		return nil, false, fmt.Errorf("credential keyring: %w", err)
 	}

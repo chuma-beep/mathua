@@ -1,0 +1,43 @@
+# Lean stateless Fly.io configuration (Option 2B).
+#
+# Runs a single small shared-cpu-1x (1 GB) VM with role=all and inline SymPy,
+# while keeping all state external (Managed Postgres via DATABASE_URL,
+# Cloudflare R2 via MATHUA_BLOB_S3_*, Upstash Redis via REDIS_URL and
+# MATHUA_CREDENTIAL_KEYS in Fly secrets). Zero local volume dependency means
+# scaling up later to deploy/fly.scale.toml + deploy/fly.sympy.toml requires
+# zero data migration.
+#
+# Deploy example:
+#   fly deploy -c deploy/fly.lean.toml \
+#     --build-arg NEXT_PUBLIC_PADDLE_ENVIRONMENT=production \
+#     --build-arg NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=live_...
+
+app = "mathua"
+primary_region = "ams"
+
+[build]
+  dockerfile = "../Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
+
+[env]
+  GOMEMLIMIT = "700MiB"
+  MATHUA_DB_MAX_OPEN = "25"
+  MATHUA_DB_MAX_IDLE = "8"
+  MATHUA_DB_CONN_MAX_LIFETIME = "5m"
