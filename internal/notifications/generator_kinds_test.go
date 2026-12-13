@@ -104,9 +104,12 @@ func TestGeneratorNudgesInactivityAtMostOncePerWeek(t *testing.T) {
 		p.MilestonesEnabled = false
 		p.InactivityEnabled = true
 	})
-	// The account was created on 11 November; a month later the learner has
-	// not studied, so one nudge is due.
-	first := time.Date(2026, 12, 11, 12, 0, 0, 0, time.UTC)
+	// A month after the account was created the learner has not studied, so
+	// one nudge is due. The clock follows the account's real creation time:
+	// CreateStudent stamps time.Now() and lastActivity reads it before the
+	// preferences' date, so a fixed date failed once it came within a week of
+	// the day the test ran.
+	first := learner.CreatedAt.AddDate(0, 1, 0)
 	result, err := generatorAt(ns, &fakeDue{}, first, true).RunOnce()
 	if err != nil {
 		t.Fatalf("run: %v", err)
