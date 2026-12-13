@@ -21,7 +21,13 @@ RUN STAMP="build-$(date -u +%Y%m%dT%H%M%SZ)" && \
 # which works on any Fly hostname (mathua.fly.dev, mathua-xxx.fly.dev). For a split
 # deployment, set build arg NEXT_PUBLIC_API_URL=https://api.example.com
 ARG NEXT_PUBLIC_API_URL=""
+ARG NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=""
+ARG NEXT_PUBLIC_PADDLE_ENVIRONMENT="sandbox"
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=""
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=$NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
+ENV NEXT_PUBLIC_PADDLE_ENVIRONMENT=$NEXT_PUBLIC_PADDLE_ENVIRONMENT
+ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 # This image serves the export and the API from one origin, so /api/* is correct.
 ENV NEXT_PUBLIC_SAME_ORIGIN_API=1
 RUN cd web/next-app && npm run build

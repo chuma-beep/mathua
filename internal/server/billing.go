@@ -92,12 +92,15 @@ func (s *Server) handleBillingStatus(w http.ResponseWriter, r *http.Request) {
 		status.Provider = "paddle"
 		status.Configured = s.paddle.Configured()
 		status.CheckoutAvailable = s.paddle.Configured() && s.billingCheckoutEnabled
-		// The owner flag opens sandbox checkout. It is not approval of a final
-		// price, so the client is told prices are still proposed.
-		status.PricesApproved = false
+		isLive := s.paddle.Environment() == "production"
+		status.PricesApproved = isLive && status.CheckoutAvailable
 		switch {
+		case status.CheckoutAvailable && isLive:
+			status.Message = "Mathua Plus checkout is active via Paddle."
 		case status.CheckoutAvailable:
 			status.Message = "Paddle sandbox checkout is enabled for testing. No live payment is taken."
+		case s.paddle.Configured() && isLive:
+			status.Message = "Paddle is configured. Checkout is closed until the owner enables it."
 		case s.paddle.Configured():
 			status.Message = "Paddle sandbox is configured. Checkout is closed until the owner enables it."
 		default:
@@ -330,13 +333,13 @@ func (s *Server) handleBillingCheckout(w http.ResponseWriter, r *http.Request) {
 	}
 	checkout, err := s.paddle.CreateCheckout(r.Context(), studentID, plan)
 	if err != nil {
-		writeError(w, "could not create the sandbox checkout", http.StatusBadGateway)
+		writeError(w, "could not create checkout", http.StatusBadGateway)
 		return
 	}
 	writeJSON(w, map[string]any{
 		"checkout_url":   checkout.URL,
 		"transaction_id": checkout.TransactionID,
-		"environment":    "sandbox",
+		"environment":    s.paddle.Environment(),
 	})
 }
 

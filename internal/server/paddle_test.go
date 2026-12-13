@@ -216,3 +216,54 @@ func TestPaddleInvalidCheckoutPlan(t *testing.T) {
 		t.Fatalf("invalid plan = %d: %s", rec.Code, rec.Body.String())
 	}
 }
+
+func TestPaddleProductionStatusAndCheckout(t *testing.T) {
+	checkout := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "Bearer pdl_live_test" {
+			t.Errorf("unexpected auth header %q", r.Header.Get("Authorization"))
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"data":{"id":"txn_live_01","checkout":{"url":"https://checkout.paddle.com/txn_live_01"}}}`))
+	}))
+	defer checkout.Close()
+
+	s, mux, token, _ := paddleTestServer(t)
+	s.paddle = paddle.New(paddle.Config{
+		APIKey:        "pdl_live_test",
+		WebhookSecret: "paddle-live-secret",
+		Environment:   "production",
+		MonthlyPrice:  "pri_live_monthly",
+		AnnualPrice:   "pri_live_annual",
+		BaseURL:       checkout.URL,
+	})
+
+	req := httptest.NewRequest(http.MethodGet, "/api/billing/status", nil)
+	req.Header.Set("Authorization", "Bearer "+token)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d: %s", rec.Code, rec.Body.String())
+	}
+	var status billingStatus
+	_ = json.Unmarshal(rec.Body.Bytes(), &status)
+	if !status.Configured || !status.CheckoutAvailable || !status.PricesApproved {
+		t.Fatalf("production billing status = %+v", status)
+	}
+
+	req = httptest.NewRequest(http.MethodPost, "/api/billing/checkout", bytes.NewReader([]byte(`{"plan":"monthly"}`)))
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("checkout = %d: %s", rec.Code, rec.Body.String())
+	}
+	var out struct {
+		TransactionID string `json:"transaction_id"`
+		Environment   string `json:"environment"`
+	}
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	if out.TransactionID != "txn_live_01" || out.Environment != "production" {
+		t.Fatalf("production checkout = %+v", out)
+	}
+}

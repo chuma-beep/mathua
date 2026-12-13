@@ -16,8 +16,8 @@ primary_region = "ams"
   dockerfile = "../Dockerfile"
 
 [processes]
-  web = "/app/mathua --serve --port 8080 --role=web"
-  worker = "/app/mathua --role=worker"
+  web = "/mathua -serve -port 8080 -role web"
+  worker = "/mathua -role worker"
 
 [http_service]
   processes = ["web"]

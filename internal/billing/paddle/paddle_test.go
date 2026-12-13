@@ -23,10 +23,10 @@ func testClient() *Client {
 	})
 }
 
-func TestConfiguredRequiresSandboxCredentialsAndPrices(t *testing.T) {
+func TestConfiguredSupportsSandboxAndProductionWithKeyGuard(t *testing.T) {
 	c := testClient()
-	if !c.Configured() || !c.WebhookReady() {
-		t.Fatal("complete sandbox config is not configured")
+	if !c.Configured() || !c.WebhookReady() || c.Environment() != "sandbox" || c.baseURL != SandboxBaseURL {
+		t.Fatalf("complete sandbox config failed: env=%q base=%q", c.Environment(), c.baseURL)
 	}
 	if c.PriceID("monthly") != "pri_monthly" || c.PriceID("annual") != "pri_annual" {
 		t.Fatalf("price mapping: %q %q", c.PriceID("monthly"), c.PriceID("annual"))
@@ -34,12 +34,45 @@ func TestConfiguredRequiresSandboxCredentialsAndPrices(t *testing.T) {
 	if c.PriceID("lifetime") != "" {
 		t.Fatal("unknown plan returned a price")
 	}
-	live := New(Config{
-		APIKey: "x", WebhookSecret: "y", Environment: "live",
+
+	prod := New(Config{
+		APIKey: "pdl_live_apikey_test", WebhookSecret: "y", Environment: "production",
 		MonthlyPrice: "pri_m", AnnualPrice: "pri_a",
 	})
-	if live.Configured() {
-		t.Fatal("live environment was treated as configured")
+	if !prod.Configured() || !prod.WebhookReady() || prod.Environment() != "production" || prod.baseURL != ProductionBaseURL {
+		t.Fatalf("complete production config failed: env=%q base=%q", prod.Environment(), prod.baseURL)
+	}
+
+	liveAlias := New(Config{
+		APIKey: "pdl_live_apikey_test", WebhookSecret: "y", Environment: "live",
+		MonthlyPrice: "pri_m", AnnualPrice: "pri_a",
+	})
+	if !liveAlias.Configured() || liveAlias.Environment() != "production" || liveAlias.baseURL != ProductionBaseURL {
+		t.Fatalf("live alias did not normalize to production: env=%q base=%q", liveAlias.Environment(), liveAlias.baseURL)
+	}
+
+	unknown := New(Config{
+		APIKey: "pdl_live_apikey_test", WebhookSecret: "y", Environment: "staging",
+		MonthlyPrice: "pri_m", AnnualPrice: "pri_a",
+	})
+	if unknown.Configured() || unknown.WebhookReady() {
+		t.Fatal("unknown environment was treated as configured")
+	}
+
+	wrongKeyInProd := New(Config{
+		APIKey: "pdl_sdbx_apikey_test", WebhookSecret: "y", Environment: "production",
+		MonthlyPrice: "pri_m", AnnualPrice: "pri_a",
+	})
+	if wrongKeyInProd.Configured() || wrongKeyInProd.apiReady() {
+		t.Fatal("sandbox key was accepted in production environment")
+	}
+
+	wrongKeyInSandbox := New(Config{
+		APIKey: "pdl_live_apikey_test", WebhookSecret: "y", Environment: "sandbox",
+		MonthlyPrice: "pri_m", AnnualPrice: "pri_a",
+	})
+	if wrongKeyInSandbox.Configured() || wrongKeyInSandbox.apiReady() {
+		t.Fatal("live key was accepted in sandbox environment")
 	}
 }
 

@@ -25,9 +25,10 @@ import (
 )
 
 const (
-	// SandboxBaseURL is the only API host this build calls. A live key must not
-	// be used until the owner and Paddle both approve production activation.
+	// SandboxBaseURL is the Paddle Sandbox API host.
 	SandboxBaseURL = "https://sandbox-api.paddle.com"
+	// ProductionBaseURL is the Paddle live production API host.
+	ProductionBaseURL = "https://api.paddle.com"
 	// SignatureTolerance bounds replay. Paddle signs the delivery time, and a
 	// busy queue or a clock behind by a few seconds must not reject a real
 	// event; five seconds was tighter than the delivery path.
@@ -62,17 +63,25 @@ type Client struct {
 	http          *http.Client
 }
 
-// New returns a client. Environment must be "sandbox"; any other non-empty
-// value is treated as closed in this build. An empty BaseURL uses the sandbox
-// host, which tests override with an httptest server.
+// New returns a client. Environment must be "sandbox" or "production" ("live"
+// is accepted as an alias for "production"); any other non-empty value is
+// treated as closed. An empty BaseURL selects the matching Paddle API host,
+// which tests override with an httptest server.
 func New(cfg Config) *Client {
 	env := strings.ToLower(strings.TrimSpace(cfg.Environment))
-	if env == "" {
+	switch env {
+	case "":
 		env = "sandbox"
+	case "live":
+		env = "production"
 	}
 	base := strings.TrimSpace(cfg.BaseURL)
 	if base == "" {
-		base = SandboxBaseURL
+		if env == "production" {
+			base = ProductionBaseURL
+		} else {
+			base = SandboxBaseURL
+		}
 	}
 	httpClient := cfg.HTTPClient
 	if httpClient == nil {
@@ -89,19 +98,45 @@ func New(cfg Config) *Client {
 	}
 }
 
-// Configured reports whether the adapter can create a sandbox checkout. It does
+// Environment returns the normalized environment name ("sandbox" or "production").
+func (c *Client) Environment() string {
+	if c == nil {
+		return ""
+	}
+	return c.environment
+}
+
+func (c *Client) validEnvironment() bool {
+	return c != nil && (c.environment == "sandbox" || c.environment == "production")
+}
+
+// keyMatchesEnvironment prevents accidental cross-environment calls such as a
+// sandbox API key pointed at production or a live API key pointed at sandbox.
+func (c *Client) keyMatchesEnvironment() bool {
+	if !c.validEnvironment() || c.apiKey == "" {
+		return false
+	}
+	if c.environment == "sandbox" && strings.HasPrefix(c.apiKey, "pdl_live_") {
+		return false
+	}
+	if c.environment == "production" && strings.HasPrefix(c.apiKey, "pdl_sdbx_") {
+		return false
+	}
+	return true
+}
+
+// Configured reports whether the adapter can create a Paddle checkout. It does
 // not mean checkout is enabled for learners; that is a separate owner gate.
 func (c *Client) Configured() bool {
-	return c != nil && c.environment == "sandbox" && c.apiKey != "" && c.webhookSecret != "" &&
+	return c.keyMatchesEnvironment() && c.webhookSecret != "" &&
 		strings.HasPrefix(c.monthlyPrice, "pri_") && strings.HasPrefix(c.annualPrice, "pri_")
 }
 
-// WebhookReady reports whether this build may verify a Paddle webhook. It is
-// separate from Configured because a webhook must be verifiable even before
-// checkout is approved, but it still requires the sandbox environment: this
-// release must not silently process live payment events.
+// WebhookReady reports whether this client may verify a Paddle webhook. It is
+// separate from Configured so webhooks can be verified even when checkout is
+// closed.
 func (c *Client) WebhookReady() bool {
-	return c != nil && c.environment == "sandbox" && c.webhookSecret != ""
+	return c.validEnvironment() && c.webhookSecret != ""
 }
 
 // PriceID maps the plan name the browser chose to the configured Paddle price.
@@ -218,7 +253,7 @@ func (c *Client) CreateCheckout(ctx context.Context, studentID, plan string) (Ch
 // checkout. A learner must be able to cancel when checkout is closed, so the
 // price ids and webhook secret that Configured requires are not required here.
 func (c *Client) apiReady() bool {
-	return c != nil && c.environment == "sandbox" && c.apiKey != ""
+	return c.keyMatchesEnvironment()
 }
 
 // CancelSubscription schedules the subscription to end at the close of the paid
