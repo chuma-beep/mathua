@@ -358,32 +358,32 @@ func (g *r2Gen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	}
 	claims := []claim{
 		{
-			question: "A regression has total sum of squares 100 and residual sum of squares 25. What is R^2 = 1 - SSE/SST? (enter a decimal)",
+			question: "A regression has total sum of squares 100 and residual sum of squares 25. What is $R^2 = 1 - \\mathrm{SSE}/\\mathrm{SST}$? (enter a decimal)",
 			answer:   "0.75", sst: 100, sse: 25,
 			reason: "1 - 25/100 = 0.75.",
 		},
 		{
-			question: "A regression has total sum of squares 80 and residual sum of squares 8. What is R^2 = 1 - SSE/SST? (enter a decimal)",
+			question: "A regression has total sum of squares 80 and residual sum of squares 8. What is $R^2 = 1 - \\mathrm{SSE}/\\mathrm{SST}$? (enter a decimal)",
 			answer:   "0.9", sst: 80, sse: 8,
 			reason: "1 - 8/80 = 0.9.",
 		},
 		{
-			question: "A regression has total sum of squares 50 and residual sum of squares 10. What is R^2 = 1 - SSE/SST? (enter a decimal)",
+			question: "A regression has total sum of squares 50 and residual sum of squares 10. What is $R^2 = 1 - \\mathrm{SSE}/\\mathrm{SST}$? (enter a decimal)",
 			answer:   "0.8", sst: 50, sse: 10,
 			reason: "1 - 10/50 = 0.8.",
 		},
 		{
-			question: "A regression has total sum of squares 200 and residual sum of squares 50. What is R^2 = 1 - SSE/SST? (enter a decimal)",
+			question: "A regression has total sum of squares 200 and residual sum of squares 50. What is $R^2 = 1 - \\mathrm{SSE}/\\mathrm{SST}$? (enter a decimal)",
 			answer:   "0.75", sst: 200, sse: 50,
 			reason: "1 - 50/200 = 0.75.",
 		},
 		{
-			question: "A regression has total sum of squares 40 and residual sum of squares 4. What is R^2 = 1 - SSE/SST? (enter a decimal)",
+			question: "A regression has total sum of squares 40 and residual sum of squares 4. What is $R^2 = 1 - \\mathrm{SSE}/\\mathrm{SST}$? (enter a decimal)",
 			answer:   "0.9", sst: 40, sse: 4,
 			reason: "1 - 4/40 = 0.9.",
 		},
 		{
-			question: "A regression has total sum of squares 25 and residual sum of squares 16. What is R^2 = 1 - SSE/SST? (enter a decimal)",
+			question: "A regression has total sum of squares 25 and residual sum of squares 16. What is $R^2 = 1 - \\mathrm{SSE}/\\mathrm{SST}$? (enter a decimal)",
 			answer:   "0.36", sst: 25, sse: 16,
 			reason: "1 - 16/25 = 0.36.",
 		},

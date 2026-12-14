@@ -273,8 +273,8 @@ func (g *expGraphGen) Generate(ctx generator.GeneratorContext) generator.Problem
 	}
 	value := a * algPowInt(b, x)
 	return generator.Problem{
-		Question: "For the exponential function f(x) = " + strconv.Itoa(a) + " times " + strconv.Itoa(b) +
-			"^x, what is f(" + strconv.Itoa(x) + ")?",
+		Question: "For the exponential function \\(f(x) = " + strconv.Itoa(a) + " \\cdot " + strconv.Itoa(b) +
+			"^x\\), what is \\(f(" + strconv.Itoa(x) + ")\\)?",
 		Answer: strconv.Itoa(value),
 		Explanation: "Raising the base " + strconv.Itoa(b) + " to the power " + strconv.Itoa(x) + " and multiplying by " +
 			strconv.Itoa(a) + " gives " + strconv.Itoa(value) + ".",
@@ -315,7 +315,7 @@ func (g *compoundGen) Generate(ctx generator.GeneratorContext) generator.Problem
 	return generator.Problem{
 		Question: "An investment of " + strconv.Itoa(p) + " dollars earns " + strconv.Itoa(r) +
 			" percent interest per year, compounded once a year, for " + strconv.Itoa(t) +
-			" years. Using A = P(1 + r)^t, what is the value at the end, in dollars? (round to cents)",
+			" years. Using \\(A = P(1 + r)^t\\), what is the value at the end, in dollars? (round to cents)",
 		Answer: answer,
 		Explanation: "With P = " + strconv.Itoa(p) + ", the annual factor is 1 + " + strconv.Itoa(r) +
 			"/100, and raising it to the power " + strconv.Itoa(t) + " and multiplying by P gives " + answer + " dollars.",
@@ -706,7 +706,7 @@ func (g *asymptotesGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		larger = c.n
 	}
 	return generator.Problem{
-		Question:    fmt.Sprintf("The rational function f(x) = (x + %d)/(x^2 %+dx %+d) has two vertical asymptotes. What is the larger one?", c.a, b, d),
+		Question:    fmt.Sprintf("The rational function \\(f(x) = (x + %d)/(x^2 %+dx %+d)\\) has two vertical asymptotes. What is the larger one?", c.a, b, d),
 		Answer:      strconv.Itoa(larger),
 		Explanation: fmt.Sprintf("The denominator factors as (x%+d)(x%+d), so the vertical asymptotes are at %d and %d, and the larger is %d.", -c.m, -c.n, c.m, c.n, larger),
 		Facts: map[string]string{
@@ -814,7 +814,7 @@ func (g *nonlinearSystemGen) Generate(ctx generator.GeneratorContext) generator.
 	}
 	y := k * k
 	return generator.Problem{
-		Question: "The system y = x^2 and y = " + strconv.Itoa(k) + "x has two solutions. What is the y-coordinate of the solution with x not equal to 0? (enter a number)",
+		Question: "The system \\(y = x^2\\) and \\(y = " + strconv.Itoa(k) + "x\\) has two solutions. What is the \\(y\\)-coordinate of the solution with \\(x\\) not equal to 0? (enter a number)",
 		Answer:   strconv.Itoa(y),
 		Explanation: "Setting x^2 equal to " + strconv.Itoa(k) + "x gives x(x - " + strconv.Itoa(k) +
 			") = 0, so the nonzero solution has x = " + strconv.Itoa(k) + " and y = " + strconv.Itoa(k) + "^2 = " + strconv.Itoa(y) + ".",

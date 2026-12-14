@@ -92,7 +92,7 @@ func (g *chiSquareTestGen) Generate(ctx generator.GeneratorContext) generator.Pr
 	}
 	obs := strings.Join(obsParts, ", ")
 	return generator.Problem{
-		Question: fmt.Sprintf("A goodness-of-fit test compares observed counts %s with %d expected counts of %d each. What is chi-square = sum (O - E)^2/E?", obs, k, expected),
+		Question: fmt.Sprintf("A goodness-of-fit test compares observed counts %s with %d expected counts of %d each. What is $\\text{chi-square} = \\sum (O - E)^2/E$?", obs, k, expected),
 		Answer:   statTrim(chi),
 		Explanation: fmt.Sprintf(
 			"Subtract the expected count from each observed count, square it and divide by %d. The squared differences are %s, so the sum is %s.",

@@ -318,7 +318,7 @@ func w18DirichletSeries(o int) generator.Problem {
 		w18I(f, "p", p)
 		w18I(f, "a", a)
 		w18I(f, "k", k)
-		return w18P(o, fmt.Sprintf("In the Dirichlet series for the $k$-th power of $\\zeta$ with $k=%d$, what is the coefficient of $n^{-s}$ when $n$ is %d to the power %d?", k, p, a), strconv.Itoa(ans), fmt.Sprintf("The local factor is (1 + p^{-s} + p^{-2s} + ...)^k, so the coefficient at p^{-a s} is C(a+k-1, k-1) = %d.", ans), f)
+		return w18P(o, fmt.Sprintf("In the Dirichlet series for the $k$-th power of $\\zeta$ with $k=%d$, what is the coefficient of $n^{-s}$ when $n$ is %d to the power %d?", k, p, a), strconv.Itoa(ans), fmt.Sprintf("The local factor is $(1 + p^{-s} + p^{-2s} + \\cdots)^k$, so the coefficient at $p^{-as}$ is $\\binom{a+k-1}{k-1} = %d$.", ans), f)
 	case 2:
 		primes := []int{2, 3, 5, 7, 11}
 		p := primes[rand.Intn(len(primes))]

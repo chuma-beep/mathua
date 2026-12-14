@@ -410,9 +410,9 @@ func w27FPT(o int) generator.Problem {
 	w27I(f, "n", n)
 	switch o {
 	case 1:
-		return w27P(o, fmt.Sprintf("An FPT algorithm runs in f(k) n^c with parameter %d. What is the parameter value?", k), strconv.Itoa(k), "The parameter is k.", f)
+		return w27P(o, fmt.Sprintf("An FPT algorithm runs in $f(k) n^c$ with parameter %d. What is the parameter value?", k), strconv.Itoa(k), "The parameter is k.", f)
 	case 2:
-		return w27P(o, fmt.Sprintf("An FPT runtime of f(%d) n^c confines the exponential cost to the parameter. What is the parameter?", k), strconv.Itoa(k), "The exponent is a function of k.", f)
+		return w27P(o, fmt.Sprintf("An FPT runtime of $f(%d) n^c$ confines the exponential cost to the parameter. What is the parameter?", k), strconv.Itoa(k), "The exponent is a function of k.", f)
 	default:
 		return w27P(o, fmt.Sprintf("An FPT algorithm on %d vertices with parameter %d has polynomial degree c. How many constant factors multiply the polynomial?", n, k), "1", "The polynomial factor is n to a constant power.", f)
 	}

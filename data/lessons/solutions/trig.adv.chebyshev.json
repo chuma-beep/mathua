@@ -1,6 +1,6 @@
 {
   "concept": "trig.adv.chebyshev",
-  "setup": "The Chebyshev polynomial T_n is defined by T_0 = 1, T_1 = x and T_{n+1} = 2xT_n - T_{n-1}.",
+  "setup": "The Chebyshev polynomial $T_n$ is defined by $T_0 = 1$, $T_1 = x$ and $T_{n+1} = 2xT_n - T_{n-1}$.",
   "steps": [
     {
       "fact": "n",

@@ -98,7 +98,7 @@ func (g *countingPrincipleGen) Generate(ctx generator.GeneratorContext) generato
 		ans = a * b
 
 		prompt = fmt.Sprintf("A college student selects one course from %d science electives and one course from %d mathematics electives. By the product rule of counting, how many distinct course pairings can be selected?", a, b)
-		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. According to the product rule of counting, if a first task can be performed in \\(|A|\\) ways and an independent second task can be performed in \\(|B|\\) ways, the sequence of two tasks can be performed in \\(|A \\times B| = |A| \\times |B|\\) ways.\nSubgoal 2: Substitute parameters. Here, there are %d science options and %d mathematics options.\nSubgoal 3: Evaluate and simplify. Multiply the independent choices: %d \\times %d = %d.", a, b, a, b, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. According to the product rule of counting, if a first task can be performed in \\(|A|\\) ways and an independent second task can be performed in \\(|B|\\) ways, the sequence of two tasks can be performed in \\(|A \\times B| = |A| \\times |B|\\) ways.\nSubgoal 2: Substitute parameters. Here, there are %d science options and %d mathematics options.\nSubgoal 3: Evaluate and simplify. Multiply the independent choices: \\(%d \\times %d = %d\\).", a, b, a, b, ans)
 
 	case 1:
 		// Product rule: 3 independent stages
@@ -108,7 +108,7 @@ func (g *countingPrincipleGen) Generate(ctx generator.GeneratorContext) generato
 		ans = a * b * c
 
 		prompt = fmt.Sprintf("A security passcode is created by choosing one uppercase letter from %d available letters, followed by one digit from %d available digits and one symbol from %d special characters. How many distinct passcodes can be formed?", a, b, c)
-		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. When forming an outcome across three independent stages with \\(n_1\\), \\(n_2\\) and \\(n_3\\) options, the total number of distinct outcomes is given by the product rule: \\(N = n_1 \\times n_2 \\times n_3\\).\nSubgoal 2: Substitute parameters. The sequential stages offer %d letters, %d digits and %d symbols.\nSubgoal 3: Evaluate and simplify. Multiply the options: %d \\times %d \\times %d = %d.", a, b, c, a, b, c, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. When forming an outcome across three independent stages with \\(n_1\\), \\(n_2\\) and \\(n_3\\) options, the total number of distinct outcomes is given by the product rule: \\(N = n_1 \\times n_2 \\times n_3\\).\nSubgoal 2: Substitute parameters. The sequential stages offer %d letters, %d digits and %d symbols.\nSubgoal 3: Evaluate and simplify. Multiply the options: \\(%d \\times %d \\times %d = %d\\).", a, b, c, a, b, c, ans)
 
 	case 2:
 		// Sum rule: disjoint choices
@@ -128,7 +128,7 @@ func (g *countingPrincipleGen) Generate(ctx generator.GeneratorContext) generato
 		ans = s1*d1 + p2*s2
 
 		prompt = fmt.Sprintf("A dining hall offers two combo menus. Combo 1 offers 1 sandwich from %d choices and 1 drink from %d choices. Combo 2 offers 1 pasta from %d choices and 1 dessert from %d choices. If a customer chooses exactly one combo meal, how many total meal combinations are possible?", s1, d1, p2, s2)
-		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. Compute the combinations within each independent combo via the product rule, then add the mutually exclusive combo totals using the sum rule: \\(N = (s_1 \\times d_1) + (p_2 \\times s_2)\\).\nSubgoal 2: Substitute parameters. Combo 1 provides %d \\times %d options and Combo 2 provides %d \\times %d options.\nSubgoal 3: Evaluate and simplify. Evaluate each product and add: (%d \\times %d) + (%d \\times %d) = %d + %d = %d.", s1, d1, p2, s2, s1, d1, p2, s2, s1*d1, p2*s2, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. Compute the combinations within each independent combo via the product rule, then add the mutually exclusive combo totals using the sum rule: \\(N = (s_1 \\times d_1) + (p_2 \\times s_2)\\).\nSubgoal 2: Substitute parameters. Combo 1 provides \\(%d \\times %d\\) options and Combo 2 provides \\(%d \\times %d\\) options.\nSubgoal 3: Evaluate and simplify. Evaluate each product and add: \\((%d \\times %d) + (%d \\times %d) = %d + %d = %d\\).", s1, d1, p2, s2, s1, d1, p2, s2, s1*d1, p2*s2, ans)
 
 	case 4:
 		// Product rule without replacement: sequential distinct positions
@@ -136,7 +136,7 @@ func (g *countingPrincipleGen) Generate(ctx generator.GeneratorContext) generato
 		ans = n * (n - 1) * (n - 2)
 
 		prompt = fmt.Sprintf("A student council with %d members elects a president, a vice president and a secretary. If no person can hold more than one office, how many distinct officer slates can be selected?", n)
-		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. By the sequential product rule without replacement, selecting 3 distinct positions from \\(n\\) candidates produces \\(n \\times (n - 1) \\times (n - 2)\\) possible slates.\nSubgoal 2: Substitute parameters. For \\(n = %d\\), there are %d choices for president, %d remaining choices for vice president and %d remaining choices for secretary.\nSubgoal 3: Evaluate and simplify. Multiply the sequential options: %d \\times %d \\times %d = %d.", n, n, n-1, n-2, n, n-1, n-2, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing counting rule. By the sequential product rule without replacement, selecting 3 distinct positions from \\(n\\) candidates produces \\(n \\times (n - 1) \\times (n - 2)\\) possible slates.\nSubgoal 2: Substitute parameters. For \\(n = %d\\), there are %d choices for president, %d remaining choices for vice president and %d remaining choices for secretary.\nSubgoal 3: Evaluate and simplify. Multiply the sequential options: \\(%d \\times %d \\times %d = %d\\).", n, n, n-1, n-2, n, n-1, n-2, ans)
 	}
 
 	return generator.Problem{
@@ -173,7 +173,7 @@ func (g *factorialGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		prodStr := strings.Join(parts, " \\times ")
 
 		prompt = fmt.Sprintf("How many distinct linear arrangements can be formed using %d distinct books on a single shelf?", n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. The number of linear permutations of \\(n\\) distinct objects is given by the factorial \\(n! = n \\times (n - 1) \\times \\cdots \\times 1\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), write the factorial product: \\(%s\\).\nSubgoal 3: Evaluate and simplify. Multiply the terms: %s = %d.", n, prodStr, prodStr, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. The number of linear permutations of \\(n\\) distinct objects is given by the factorial \\(n! = n \\times (n - 1) \\times \\cdots \\times 1\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), write the factorial product: \\(%s\\).\nSubgoal 3: Evaluate and simplify. Multiply the terms: \\(%s = %d\\).", n, prodStr, prodStr, ans)
 
 	case 1:
 		// Factorial quotient: n! / (n - k)!
@@ -190,7 +190,7 @@ func (g *factorialGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		prodStr := strings.Join(parts, " \\times ")
 
 		prompt = fmt.Sprintf("Evaluate the factorial quotient \\(\\frac{%d!}{%d!}\\).", n, denom)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. By the definition of factorials, expand the numerator and cancel the identical denominator factorial: \\(\\frac{n!}{m!} = n \\times (n - 1) \\times \\cdots \\times (m + 1)\\).\nSubgoal 2: Substitute parameters. For \\(\\frac{%d!}{%d!}\\), cancel \\(%d!\\) from numerator and denominator, leaving \\(%s\\).\nSubgoal 3: Evaluate and simplify. Multiply the remaining factors: %s = %d.", n, denom, denom, prodStr, prodStr, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. By the definition of factorials, expand the numerator and cancel the identical denominator factorial: \\(\\frac{n!}{m!} = n \\times (n - 1) \\times \\cdots \\times (m + 1)\\).\nSubgoal 2: Substitute parameters. For \\(\\frac{%d!}{%d!}\\), cancel \\(%d!\\) from numerator and denominator, leaving \\(%s\\).\nSubgoal 3: Evaluate and simplify. Multiply the remaining factors: \\(%s = %d\\).", n, denom, denom, prodStr, prodStr, ans)
 
 	case 2:
 		// Factorial fraction: n! / (a! * b!) where a + b = n
@@ -200,7 +200,7 @@ func (g *factorialGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		ans = nCr(n, a)
 
 		prompt = fmt.Sprintf("Evaluate the factorial fraction \\(\\frac{%d!}{%d! \\cdot %d!}\\).", n, a, b)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. Expand the larger denominator factorial from the numerator to simplify: \\(\\frac{n!}{a! \\cdot b!} = \\frac{n \\times (n - 1) \\times \\cdots \\times (a + 1)}{b!}\\).\nSubgoal 2: Substitute parameters. With \\(n = %d\\), \\(a = %d\\) and \\(b = %d\\), compute numerator %d! = %d and denominator %d! \\cdot %d! = %d.\nSubgoal 3: Evaluate and simplify. Divide the evaluated terms: %d / %d = %d.", n, a, b, n, factorial(n), a, b, factorial(a)*factorial(b), factorial(n), factorial(a)*factorial(b), ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. Expand the larger denominator factorial from the numerator to simplify: \\(\\frac{n!}{a! \\cdot b!} = \\frac{n \\times (n - 1) \\times \\cdots \\times (a + 1)}{b!}\\).\nSubgoal 2: Substitute parameters. With \\(n = %d\\), \\(a = %d\\) and \\(b = %d\\), compute numerator \\(%d! = %d\\) and denominator \\(%d! \\cdot %d! = %d\\).\nSubgoal 3: Evaluate and simplify. Divide the evaluated terms: \\(%d / %d = %d\\).", n, a, b, n, factorial(n), a, b, factorial(a)*factorial(b), factorial(n), factorial(a)*factorial(b), ans)
 
 	case 3:
 		// Factorial algebraic simplification: (n! + (n - 1)!) / (n - 1)! = n + 1
@@ -208,7 +208,7 @@ func (g *factorialGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		ans = n + 1
 
 		prompt = fmt.Sprintf("Evaluate the factorial expression \\(\\frac{%d! + %d!}{%d!}\\).", n, n-1, n-1)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. Factor out \\((n - 1)!\\) from the numerator using the recurrence \\(n! = n \\times (n - 1)!\\): \\(\\frac{n! + (n - 1)!}{(n - 1)!} = \\frac{(n - 1)!(n + 1)}{(n - 1)!} = n + 1\\).\nSubgoal 2: Substitute parameters. Substitute \\(n = %d\\) into the simplified formula \\(n + 1\\): %d + 1.\nSubgoal 3: Evaluate and simplify. Add the terms: %d + 1 = %d.", n, n, n, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. Factor out \\((n - 1)!\\) from the numerator using the recurrence \\(n! = n \\times (n - 1)!\\): \\(\\frac{n! + (n - 1)!}{(n - 1)!} = \\frac{(n - 1)!(n + 1)}{(n - 1)!} = n + 1\\).\nSubgoal 2: Substitute parameters. Substitute \\(n = %d\\) into the simplified formula \\(n + 1\\): \\(%d + 1\\).\nSubgoal 3: Evaluate and simplify. Add the terms: \\(%d + 1 = %d\\).", n, n, n, ans)
 
 	case 4:
 		// Partial permutation: P(n, 3) = n! / (n - 3)!
@@ -216,7 +216,7 @@ func (g *factorialGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		ans = n * (n - 1) * (n - 2)
 
 		prompt = fmt.Sprintf("Compute the number of permutations of %d items taken 3 at a time, defined by \\(P(%d, 3) = \\frac{%d!}{(%d - 3)!}\\).", n, n, n, n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. The permutation formula for \\(r\\) ordered selections from \\(n\\) items is \\(P(n, r) = \\frac{n!}{(n - r)!} = n \\times (n - 1) \\times \\cdots \\times (n - r + 1)\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\) and \\(r = 3\\), the product is %d \\times %d \\times %d.\nSubgoal 3: Evaluate and simplify. Multiply the consecutive terms: %d \\times %d \\times %d = %d.", n, n, n-1, n-2, n, n-1, n-2, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. The permutation formula for \\(r\\) ordered selections from \\(n\\) items is \\(P(n, r) = \\frac{n!}{(n - r)!} = n \\times (n - 1) \\times \\cdots \\times (n - r + 1)\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\) and \\(r = 3\\), the product is \\(%d \\times %d \\times %d\\).\nSubgoal 3: Evaluate and simplify. Multiply the consecutive terms: \\(%d \\times %d \\times %d = %d\\).", n, n, n-1, n-2, n, n-1, n-2, ans)
 	}
 
 	return generator.Problem{
@@ -359,7 +359,7 @@ func (g *circularGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		ans = 2 * factorial(n-2)
 
 		prompt = fmt.Sprintf("In how many ways can %d people sit around a circular table if two specific guests (Alice and Bob) must sit next to each other?", n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. Treat the two adjacent guests as a single combined block. This leaves \\(n - 1\\) entities to seat in a circle in \\(((n - 1) - 1)! = (n - 2)!\\) ways. Within the block, the two guests can arrange themselves in \\(2! = 2\\) ways. Total: \\(2 \\times (n - 2)!\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), the formula gives \\(2 \\times (%d - 2)! = 2 \\times %d!\\).\nSubgoal 3: Evaluate and simplify. Multiply by the internal arrangements: 2 \\times %d = %d.", n, n, n-2, factorial(n-2), ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. Treat the two adjacent guests as a single combined block. This leaves \\(n - 1\\) entities to seat in a circle in \\(((n - 1) - 1)! = (n - 2)!\\) ways. Within the block, the two guests can arrange themselves in \\(2! = 2\\) ways. Total: \\(2 \\times (n - 2)!\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), the formula gives \\(2 \\times (%d - 2)! = 2 \\times %d!\\).\nSubgoal 3: Evaluate and simplify. Multiply by the internal arrangements: \\(2 \\times %d = %d\\).", n, n, n-2, factorial(n-2), ans)
 
 	case 2:
 		// Circular seating with 2 people NOT adjacent: (n - 3) * (n - 2)!
@@ -369,7 +369,7 @@ func (g *circularGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		ans = total - adj
 
 		prompt = fmt.Sprintf("In how many ways can %d people sit around a circular table if two specific guests must NOT sit next to each other?", n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. Apply the complement principle: subtract the arrangements where the two guests are adjacent from the total circular arrangements: \\(N = (n - 1)! - 2(n - 2)!\\).\nSubgoal 2: Substitute parameters. Total circular arrangements equal \\((%d - 1)! = %d! = %d\\), and adjacent arrangements equal \\(2 \\times (%d - 2)! = 2 \\times %d = %d\\).\nSubgoal 3: Evaluate and simplify. Subtract to find the non-adjacent arrangements: %d - %d = %d.", n, n-1, total, n, factorial(n-2), adj, total, adj, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. Apply the complement principle: subtract the arrangements where the two guests are adjacent from the total circular arrangements: \\(N = (n - 1)! - 2(n - 2)!\\).\nSubgoal 2: Substitute parameters. Total circular arrangements equal \\((%d - 1)! = %d! = %d\\), and adjacent arrangements equal \\(2 \\times (%d - 2)! = 2 \\times %d = %d\\).\nSubgoal 3: Evaluate and simplify. Subtract to find the non-adjacent arrangements: \\(%d - %d = %d\\).", n, n-1, total, n, factorial(n-2), adj, total, adj, ans)
 
 	case 3:
 		// Alternating seating: (n - 1)! * n!
@@ -377,7 +377,7 @@ func (g *circularGen) Generate(ctx generator.GeneratorContext) generator.Problem
 		ans = factorial(n-1) * factorial(n)
 
 		prompt = fmt.Sprintf("In how many ways can %d men and %d women be seated alternately around a circular table?", n, n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. First arrange the \\(n\\) men in a circle in \\((n - 1)!\\) ways. This defines \\(n\\) distinct intervening spaces for the \\(n\\) women, who can be arranged in \\(n!\\) ways. Total: \\((n - 1)! \\times n!\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), the product is \\((%d - 1)! \\times %d! = %d! \\times %d!\\).\nSubgoal 3: Evaluate and simplify. Multiply the factorials: %d \\times %d = %d.", n, n, n, n-1, n, factorial(n-1), factorial(n), ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. First arrange the \\(n\\) men in a circle in \\((n - 1)!\\) ways. This defines \\(n\\) distinct intervening spaces for the \\(n\\) women, who can be arranged in \\(n!\\) ways. Total: \\((n - 1)! \\times n!\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), the product is \\((%d - 1)! \\times %d! = %d! \\times %d!\\).\nSubgoal 3: Evaluate and simplify. Multiply the factorials: \\(%d \\times %d = %d\\).", n, n, n, n-1, n, factorial(n-1), factorial(n), ans)
 
 	case 4:
 		// Key ring / necklace with reflection symmetry: (n - 1)! / 2
@@ -425,7 +425,7 @@ func (g *derangementGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		ans = n * dSub
 
 		prompt = fmt.Sprintf("How many permutations of \\(\\{1, 2, \\dots, %d\\}\\) leave exactly one element fixed in its original position?", n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. To have exactly one fixed point, choose the fixed element in \\(\\binom{n}{1} = n\\) ways and derange the remaining \\(n - 1\\) elements in \\(D_{n-1}\\) ways: \\(N = n \\times D_{n-1}\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), there are %d choices for the fixed element and \\(D_{%d} = %d\\) derangements for the rest.\nSubgoal 3: Evaluate and simplify. Multiply the choices: %d \\times %d = %d.", n, n, n-1, dSub, n, dSub, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. To have exactly one fixed point, choose the fixed element in \\(\\binom{n}{1} = n\\) ways and derange the remaining \\(n - 1\\) elements in \\(D_{n-1}\\) ways: \\(N = n \\times D_{n-1}\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), there are %d choices for the fixed element and \\(D_{%d} = %d\\) derangements for the rest.\nSubgoal 3: Evaluate and simplify. Multiply the choices: \\(%d \\times %d = %d\\).", n, n, n-1, dSub, n, dSub, ans)
 
 	case 2:
 		// Exactly 2 fixed points: nCr(n, 2) * D_{n - 2}
@@ -435,7 +435,7 @@ func (g *derangementGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		ans = comb * dSub
 
 		prompt = fmt.Sprintf("How many permutations of \\(\\{1, 2, \\dots, %d\\}\\) leave exactly two elements fixed in their original positions?", n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. Choose the 2 fixed positions in \\(\\binom{n}{2}\\) ways and derange the remaining \\(n - 2\\) elements in \\(D_{n-2}\\) ways: \\(N = \\binom{n}{2} \\times D_{n-2}\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), \\(\\binom{%d}{2} = %d\\) and \\(D_{%d} = %d\\).\nSubgoal 3: Evaluate and simplify. Multiply the combinations and derangements: %d \\times %d = %d.", n, n, comb, n-2, dSub, comb, dSub, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. Choose the 2 fixed positions in \\(\\binom{n}{2}\\) ways and derange the remaining \\(n - 2\\) elements in \\(D_{n-2}\\) ways: \\(N = \\binom{n}{2} \\times D_{n-2}\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), \\(\\binom{%d}{2} = %d\\) and \\(D_{%d} = %d\\).\nSubgoal 3: Evaluate and simplify. Multiply the combinations and derangements: \\(%d \\times %d = %d\\).", n, n, comb, n-2, dSub, comb, dSub, ans)
 
 	case 3:
 		// At least one fixed point: n! - D_n
@@ -455,7 +455,7 @@ func (g *derangementGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		ans = (n - 1) * (dPrev1 + dPrev2)
 
 		prompt = fmt.Sprintf("Using the derangement recurrence relation \\(D_n = (n - 1)(D_{n-1} + D_{n-2})\\), given that \\(D_{%d} = %d\\) and \\(D_{%d} = %d\\), compute the value of \\(D_{%d}\\).", n-2, dPrev2, n-1, dPrev1, n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. The standard linear recurrence for derangements is \\(D_n = (n - 1)(D_{n-1} + D_{n-2})\\).\nSubgoal 2: Substitute parameters. With \\(n = %d\\), substitute \\(D_{%d} = %d\\) and \\(D_{%d} = %d\\): \\((%d - 1)(%d + %d)\\).\nSubgoal 3: Evaluate and simplify. Add within parentheses and multiply: %d \\times %d = %d.", n, n-1, dPrev1, n-2, dPrev2, n, dPrev1, dPrev2, n-1, dPrev1+dPrev2, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. The standard linear recurrence for derangements is \\(D_n = (n - 1)(D_{n-1} + D_{n-2})\\).\nSubgoal 2: Substitute parameters. With \\(n = %d\\), substitute \\(D_{%d} = %d\\) and \\(D_{%d} = %d\\): \\((%d - 1)(%d + %d)\\).\nSubgoal 3: Evaluate and simplify. Add within parentheses and multiply: \\(%d \\times %d = %d\\).", n, n-1, dPrev1, n-2, dPrev2, n, dPrev1, dPrev2, n-1, dPrev1+dPrev2, ans)
 	}
 
 	return generator.Problem{
@@ -487,7 +487,7 @@ func (g *catalanGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		comb := nCr(2*n, n)
 
 		prompt = fmt.Sprintf("Compute the %d-th Catalan number \\(C_{%d} = \\frac{1}{%d + 1}\\binom{%d}{%d}\\).", n, n, n, 2*n, n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. The \\(n\\)-th Catalan number is defined by \\(C_n = \\frac{1}{n + 1}\\binom{2n}{n} = \\frac{(2n)!}{(n + 1)! \\cdot n!}\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), write \\(\\frac{1}{%d}\\binom{%d}{%d} = \\frac{1}{%d} \\times %d\\).\nSubgoal 3: Evaluate and simplify. Divide by \\(n + 1\\): %d / %d = %d.", n, n+1, 2*n, n, n+1, comb, comb, n+1, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. The \\(n\\)-th Catalan number is defined by \\(C_n = \\frac{1}{n + 1}\\binom{2n}{n} = \\frac{(2n)!}{(n + 1)! \\cdot n!}\\).\nSubgoal 2: Substitute parameters. For \\(n = %d\\), write \\(\\frac{1}{%d}\\binom{%d}{%d} = \\frac{1}{%d} \\times %d\\).\nSubgoal 3: Evaluate and simplify. Divide by \\(n + 1\\): \\(%d / %d = %d\\).", n, n+1, 2*n, n, n+1, comb, comb, n+1, ans)
 
 	case 1:
 		// Valid parentheses strings
@@ -505,7 +505,7 @@ func (g *catalanGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		comb := nCr(2*n, n)
 
 		prompt = fmt.Sprintf("How many monotonic grid paths from \\((0, 0)\\) to \\((%d, %d)\\) take only unit steps \\((+1, 0)\\) and \\((0, +1)\\) without ever passing strictly above the diagonal line \\(y = x\\)?", n, n)
-		expl = fmt.Sprintf("Subgoal 1: State governing formula. Monotonic grid paths from \\((0, 0)\\) to \\((n, n)\\) staying on or below the diagonal line \\(y = x\\) are counted by the Catalan number \\(C_n = \\frac{1}{n + 1}\\binom{2n}{n}\\).\nSubgoal 2: Substitute parameters. For grid dimensions %d \\times %d, compute \\(C_{%d} = \\frac{1}{%d}\\binom{%d}{%d}\\).\nSubgoal 3: Evaluate and simplify. Calculate \\(\\binom{%d}{%d} = %d\\) and simplify: %d / %d = %d.", n, n, n, n+1, 2*n, n, 2*n, n, comb, comb, n+1, ans)
+		expl = fmt.Sprintf("Subgoal 1: State governing formula. Monotonic grid paths from \\((0, 0)\\) to \\((n, n)\\) staying on or below the diagonal line \\(y = x\\) are counted by the Catalan number \\(C_n = \\frac{1}{n + 1}\\binom{2n}{n}\\).\nSubgoal 2: Substitute parameters. For grid dimensions \\(%d \\times %d\\), compute \\(C_{%d} = \\frac{1}{%d}\\binom{%d}{%d}\\).\nSubgoal 3: Evaluate and simplify. Calculate \\(\\binom{%d}{%d} = %d\\) and simplify: \\(%d / %d = %d\\).", n, n, n, n+1, 2*n, n, 2*n, n, comb, comb, n+1, ans)
 
 	case 3:
 		// Full binary trees with n internal nodes

@@ -81,7 +81,7 @@ var recomputeCases = []recomputeCase{
 	{
 		id:    "optim.first_order",
 		kp:    2,
-		parse: regexp.MustCompile(`f\(x\) = (\d+) x\^2 - (\d+) x`),
+		parse: regexp.MustCompile(`f\(x\) = (\d+)x\^2 - (\d+)x`),
 		expect: func(p []int) (int, bool) {
 			a, b := p[0], p[1]
 			if b%(2*a) != 0 {
@@ -93,7 +93,7 @@ var recomputeCases = []recomputeCase{
 	{
 		id:    "optim.second_order",
 		kp:    3,
-		parse: regexp.MustCompile(`f\(x, y\) = (\d+) x\^2 - (\d+) y\^2, evaluate f at the point \((-?\d+), (-?\d+)\)`),
+		parse: regexp.MustCompile(`f\(x, y\) = (\d+)x\^2 - (\d+)y\^2\$, evaluate \$f\$ at the point \$\((-?\d+), (-?\d+)\)`),
 		expect: func(p []int) (int, bool) {
 			return p[0]*p[2]*p[2] - p[1]*p[3]*p[3], true
 		},
@@ -114,7 +114,7 @@ var recomputeCases = []recomputeCase{
 	{
 		id:    "optim.wolfe",
 		kp:    2,
-		parse: regexp.MustCompile(`f\(x\) = (\d+) x\^2 at x = (-?\d+)`),
+		parse: regexp.MustCompile(`f\(x\) = (\d+)x\^2\$ at \$x = (-?\d+)`),
 		expect: func(p []int) (int, bool) {
 			return 2 * p[0] * p[1], true
 		},
@@ -122,7 +122,7 @@ var recomputeCases = []recomputeCase{
 	{
 		id:    "optim.wolfe",
 		kp:    3,
-		parse: regexp.MustCompile(`f\(x\) = x\^2 with x = (-?\d+) and step size (-?\d+)`),
+		parse: regexp.MustCompile(`f\(x\) = x\^2\$ with \$x = (-?\d+)\$ and step size (-?\d+)`),
 		expect: func(p []int) (int, bool) {
 			x, t := p[0], p[1]
 			return x - 2*t*x, true
@@ -131,7 +131,7 @@ var recomputeCases = []recomputeCase{
 	{
 		id:    "optim.trust_region_ratio",
 		kp:    1,
-		parse: regexp.MustCompile(`f\(x\) = (\d+) x\^2 at x = (-?\d+), a step of (-?\d+)`),
+		parse: regexp.MustCompile(`f\(x\) = (\d+)x\^2\$ at \$x = (-?\d+)\$, a step of (-?\d+)`),
 		expect: func(p []int) (int, bool) {
 			a, x, s := p[0], p[1], p[2]
 			return a * (x*x - (x+s)*(x+s)), true
@@ -140,7 +140,7 @@ var recomputeCases = []recomputeCase{
 	{
 		id:    "optim.trust_region_subproblem",
 		kp:    1,
-		parse: regexp.MustCompile(`Minimize \((\d+)/2\)x\^2 \+ (-?\d+) x over \|x\| ≤ (\d+)`),
+		parse: regexp.MustCompile(`Minimize \$\((\d+)/2\)x\^2 \+ (-?\d+)x\$ over \$\|x\| \\le (\d+)`),
 		expect: func(p []int) (int, bool) {
 			a, grad, delta := p[0], p[1], p[2]
 			if grad%a != 0 {

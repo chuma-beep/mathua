@@ -21,7 +21,7 @@ func (g *seriesConceptGen) Generate(ctx generator.GeneratorContext) generator.Pr
 	if rand.Intn(2) == 0 {
 		sum := n * (2*a + (n-1)*d) / 2
 		return generator.Problem{
-			Question:    fmt.Sprintf("An arithmetic sequence starts at %d with common difference %d. What is its partial sum S_%d? (enter a number)", a, d, n),
+			Question:    fmt.Sprintf("An arithmetic sequence starts at %d with common difference %d. What is its partial sum \\(S_{%d}\\)? (enter a number)", a, d, n),
 			Answer:      strconv.Itoa(sum),
 			Explanation: fmt.Sprintf("S_%d = %d/2 times (2·%d + %d·%d) = %d. A partial sum is the sum of the first %d terms, and for an arithmetic sequence it is the term count times the average of the first and last terms.", n, n, a, n-1, d, sum, n),
 			Facts:       map[string]string{"a": strconv.Itoa(a), "d": strconv.Itoa(d), "n": strconv.Itoa(n), "sum": strconv.Itoa(sum)},
@@ -57,7 +57,7 @@ func (g *harmonicSeriesGen) Generate(ctx generator.GeneratorContext) generator.P
 		n := randRange(ctx.Difficulty, 2, 4)
 		h := []string{"", "", "3/2", "11/6", "25/12"}[n]
 		return generator.Problem{
-			Question:    fmt.Sprintf("What is the harmonic number H_%d? (enter a fraction)", n),
+			Question:    fmt.Sprintf("What is the harmonic number \\(H_{%d}\\)? (enter a fraction)", n),
 			Answer:      h,
 			Explanation: fmt.Sprintf("H_%d is the sum of 1/k for k from 1 to %d, which is %s. These partial sums keep growing, slowly, without bound.", n, n, h),
 			Facts:       map[string]string{"n": strconv.Itoa(n), "h": h},
@@ -74,7 +74,7 @@ func (g *harmonicSeriesGen) Generate(ctx generator.GeneratorContext) generator.P
 		return r
 	}
 	if rand.Intn(2) == 0 {
-		r := generator.MultipleChoice("Do the harmonic numbers H_n stay bounded as n grows?", "no", "yes")
+		r := generator.MultipleChoice("Do the harmonic numbers \\(H_n\\) stay bounded as \\(n\\) grows?", "no", "yes")
 		r.Explanation = "No. H_n grows like the natural logarithm, so it increases without bound even though each added term gets smaller."
 		return r
 	}

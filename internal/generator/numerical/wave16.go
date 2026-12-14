@@ -235,7 +235,7 @@ var wave16FamiliesA = map[string][3]func() w16Trio{
 				c *= 10
 			}
 			return w16Mk(fmt.Sprintf("A matrix has condition number %d. About how many decimal digits of accuracy are lost when the data carries a relative error of one unit in the last place?", c), e,
-				fmt.Sprintf("Each factor of ten in the condition number costs about one decimal digit, and the ratio is 10^%d.", e))
+				fmt.Sprintf("Each factor of ten in the condition number costs about one decimal digit, and the ratio is $10^{%d}$.", e))
 		},
 		func() w16Trio {
 			smin := w16Limit(1, 6)
@@ -267,14 +267,14 @@ var wave16FamiliesA = map[string][3]func() w16Trio{
 	"numa.eigen.sensitivity": {
 		func() w16Trio {
 			k := w16Limit(2, 12)
-			return w16Mk(fmt.Sprintf("The left and right eigenvectors of an eigenvalue satisfy v^T u = 1/%d. What is the condition number of that eigenvalue?", k), k,
-				fmt.Sprintf("The condition number is 1/|v^T u| = %d.", k))
+			return w16Mk(fmt.Sprintf("The left and right eigenvectors of an eigenvalue satisfy $v^T u = 1/%d$. What is the condition number of that eigenvalue?", k), k,
+				fmt.Sprintf("The condition number is $1/|v^T u| = %d$.", k))
 		},
 		func() w16Trio {
 			k := w16Limit(2, 10)
 			e := w16Limit(1, 6)
-			return w16Mk(fmt.Sprintf("An eigenvalue has 1/|v^T u| = %d and the perturbation gives |v^T E u| = %d. What is the first-order shift |d lambda|?", k, e), e*k,
-				fmt.Sprintf("The shift is |v^T E u|/|v^T u| = %d · %d = %d.", e, k, e*k))
+			return w16Mk(fmt.Sprintf("An eigenvalue has $1/|v^T u| = %d$ and the perturbation gives $|v^T E u| = %d$. What is the first-order shift $|d\\lambda|$?", k, e), e*k,
+				fmt.Sprintf("The shift is $|v^T E u|/|v^T u| = %d \\cdot %d = %d$.", e, k, e*k))
 		},
 		func() w16Trio {
 			eps := w16Limit(1, 5)
@@ -428,7 +428,7 @@ var wave16FamiliesA = map[string][3]func() w16Trio{
 	"numa.sparse.multigrid": {
 		func() w16Trio {
 			levels := w16Limit(2, 10)
-			return w16Mk(fmt.Sprintf("A multigrid hierarchy coarsens a grid by a factor of two until one unknown remains. How many levels does a hierarchy starting from 2^%d fine points have?", levels), levels,
+			return w16Mk(fmt.Sprintf("A multigrid hierarchy coarsens a grid by a factor of two until one unknown remains. How many levels does a hierarchy starting from $2^{%d}$ fine points have?", levels), levels,
 				fmt.Sprintf("Halving %d times reaches one point, so the hierarchy has %d levels.", levels, levels))
 		},
 		func() w16Trio {

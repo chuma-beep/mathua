@@ -74,8 +74,8 @@ func (g *cauchyEulerGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		"p": strconv.Itoa(p),
 		"q": strconv.Itoa(q),
 	}
-	stem := fmt.Sprintf("For the Cauchy-Euler equation x^2 y'' + (%d) x y' + (%d) y = 0, substitute y = x^m.", a, b)
-	characteristic := fmt.Sprintf("m(m-1) + (%d) m + (%d) = 0", a, b)
+	stem := fmt.Sprintf("For the Cauchy-Euler equation $x^{2}y'' + (%d)xy' + (%d)y = 0$, substitute $y = x^m$.", a, b)
+	characteristic := fmt.Sprintf("$m(m-1) + (%d) m + (%d) = 0$", a, b)
 	factorised := fmt.Sprintf("(m - (%d))(m - (%d))", p, q)
 	switch o {
 	case 1:
@@ -83,21 +83,21 @@ func (g *cauchyEulerGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		return odeBridgeProblem(o,
 			stem+" What is the larger root of "+characteristic+"? (enter a number)",
 			strconv.Itoa(q),
-			fmt.Sprintf("The characteristic equation is m^2 + (%d) m + (%d) = %s, so the larger root is %d.", a-1, b, factorised, q),
+			fmt.Sprintf("The characteristic equation is $m^2 + (%d) m + (%d) = %s$, so the larger root is %d.", a-1, b, factorised, q),
 			facts)
 	case 2:
 		facts["ask"] = "smaller"
 		return odeBridgeProblem(o,
 			stem+" What is the smaller root of "+characteristic+"? (enter a number)",
 			strconv.Itoa(p),
-			fmt.Sprintf("The characteristic equation is m^2 + (%d) m + (%d) = %s, so the smaller root is %d.", a-1, b, factorised, p),
+			fmt.Sprintf("The characteristic equation is $m^2 + (%d) m + (%d) = %s$, so the smaller root is %d.", a-1, b, factorised, p),
 			facts)
 	default:
 		facts["ask"] = "sum"
 		return odeBridgeProblem(o,
-			stem+" The roots are the exponents in y = x^m. What is the sum of the two roots of "+characteristic+"? (enter a number)",
+			stem+" The roots are the exponents in $y = x^m$. What is the sum of the two roots of "+characteristic+"? (enter a number)",
 			strconv.Itoa(p+q),
-			fmt.Sprintf("The characteristic equation is m^2 + (%d) m + (%d) = %s, whose roots %d and %d sum to %d.", a-1, b, factorised, p, q, p+q),
+			fmt.Sprintf("The characteristic equation is $m^2 + (%d) m + (%d) = %s$, whose roots %d and %d sum to %d.", a-1, b, factorised, p, q, p+q),
 			facts)
 	}
 }
@@ -129,9 +129,9 @@ func (g *powerSeriesGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		facts["k"] = strconv.Itoa(k)
 		facts["y0"] = strconv.Itoa(y0)
 		return odeBridgeProblem(o,
-			fmt.Sprintf("For y' = %d y with y(0) = %d, write the solution as a power series sum a_n x^n. What is a_2? (enter a decimal)", k, y0),
+			fmt.Sprintf("For $y' = %dy$ with $y(0) = %d$, write the solution as a power series $\\sum a_n x^n$. What is $a_2$? (enter a decimal)", k, y0),
 			strconv.FormatFloat(answer, 'f', -1, 64),
-			fmt.Sprintf("The solution is %d e^(%d x) = %d sum (%d x)^n/n!, so a_2 = %d times %d squared over 2 = %s.",
+			fmt.Sprintf("The solution is $%de^{%dx} = %d \\sum (%dx)^n/n!$, so $a_2$ = %d times %d squared over 2 = %s.",
 				y0, k, y0, k, y0, k, strconv.FormatFloat(answer, 'f', -1, 64)),
 			facts)
 	case 2:
@@ -141,9 +141,9 @@ func (g *powerSeriesGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		facts["k"] = strconv.Itoa(k)
 		facts["y0"] = "1"
 		return odeBridgeProblem(o,
-			fmt.Sprintf("For y'' + %d y = 0 with y(0) = 1 and y'(0) = 0, the solution is cos(%d x) = sum a_n x^n. What is a_2? (enter a decimal)", k*k, k),
+			fmt.Sprintf("For $y'' + %dy = 0$ with $y(0) = 1$ and $y'(0) = 0$, the solution is $\\cos(%dx) = \\sum a_n x^n$. What is $a_2$? (enter a decimal)", k*k, k),
 			strconv.FormatFloat(answer, 'f', -1, 64),
-			fmt.Sprintf("The cosine series is 1 - (%d x)^2/2 + ..., so a_2 = -%d/2 = %s.", k, k*k, strconv.FormatFloat(answer, 'f', -1, 64)),
+			fmt.Sprintf("The cosine series is $1 - (%dx)^2/2 + \\cdots$, so $a_2 = -%d/2 = %s$.", k, k*k, strconv.FormatFloat(answer, 'f', -1, 64)),
 			facts)
 	default:
 		k := w4OR(1, 12)
@@ -152,9 +152,9 @@ func (g *powerSeriesGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		facts["k"] = strconv.Itoa(k)
 		facts["y0"] = "1"
 		return odeBridgeProblem(o,
-			fmt.Sprintf("For y'' - %d y = 0 with y(0) = 1 and y'(0) = 0, the solution is cosh(%d x) = sum a_n x^n. What is a_2? (enter a decimal)", k*k, k),
+			fmt.Sprintf("For $y'' - %dy = 0$ with $y(0) = 1$ and $y'(0) = 0$, the solution is $\\cosh(%dx) = \\sum a_n x^n$. What is $a_2$? (enter a decimal)", k*k, k),
 			strconv.FormatFloat(answer, 'f', -1, 64),
-			fmt.Sprintf("The cosh series is 1 + (%d x)^2/2 + ..., so a_2 = %d/2 = %s.", k, k*k, strconv.FormatFloat(answer, 'f', -1, 64)),
+			fmt.Sprintf("The cosh series is $1 + (%dx)^2/2 + \\cdots$, so $a_2 = %d/2 = %s$.", k, k*k, strconv.FormatFloat(answer, 'f', -1, 64)),
 			facts)
 	}
 }
@@ -376,7 +376,7 @@ func (g *heunGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		"y": "y", "double": "2y", "square": "y^2", "tplusy": "t + y",
 	}[name]
 	return generator.Problem{
-		Question: fmt.Sprintf("Use one step of Heun's method with h = %s to estimate y(%s) for y' = %s with y(%s) = %s. (enter a decimal)",
+		Question: fmt.Sprintf("Use one step of Heun's method with $h = %s$ to estimate $y(%s)$ for $y' = %s$ with $y(%s) = %s$. (enter a decimal)",
 			trimFloat(h), trimFloat(t0+h), symbol, trimFloat(t0), trimFloat(y0)),
 		Answer: answer,
 		Explanation: fmt.Sprintf("The predictor is %s. The slopes at the start and at the predictor are %s and %s, so the corrector is %s.",

@@ -171,6 +171,18 @@ func w5Sum(vals ...int) string {
 	return strings.Join(parts, " + ")
 }
 
+// w5Coef writes a coefficient the way it reads before a variable: a unit
+// coefficient is silent.
+func w5Coef(c int) string {
+	switch c {
+	case 1:
+		return ""
+	case -1:
+		return "-"
+	}
+	return strconv.Itoa(c)
+}
+
 func w5Prod(a, b int) string { return fmt.Sprintf("(%d)(%d)", a, b) }
 
 func w5SumParts(parts ...string) string { return strings.Join(parts, " + ") }
@@ -260,16 +272,16 @@ func w5VectorPotential(kp int) generator.Problem {
 	w5CI(f, "lambda", lam)
 	switch kp {
 	case 1:
-		ay := w5Poly(w5Term{coef: c, body: " x"})
+		ay := w5Poly(w5Term{coef: c, body: "x"})
 		return w5C(kp, fmt.Sprintf("For \\(F=(0,0,%d)\\), the vector potential has y-component \\(%s\\). What is that component at \\(x=%d\\)? (enter a number)", c, strings.ReplaceAll(ay, " ", ""), x), strconv.Itoa(c*x),
 			fmt.Sprintf("The y-component is %s, which equals %d at \\(x=%d\\).", ay, c*x, x), f)
 	case 2:
-		return w5C(kp, fmt.Sprintf("For \\(A=(0,%d x,0)\\), what is the z-component of \\(\\operatorname{curl} A\\)? (enter a number)", c), strconv.Itoa(c),
+		return w5C(kp, fmt.Sprintf("For \\(A=(0,%sx,0)\\), what is the z-component of \\(\\operatorname{curl} A\\)? (enter a number)", w5Coef(c)), strconv.Itoa(c),
 			fmt.Sprintf("The z-component is \\(\\partial_x A_y=%d\\).", c), f)
 	default:
 		ans := (c + lam) * x
-		return w5C(kp, fmt.Sprintf("Add the gauge term \\(\\nabla(%d x y)\\) to \\(A=(0,%d x,0)\\). What is the new y-component at \\(x=%d\\)? (enter a number)", lam, c, x), strconv.Itoa(ans),
-			fmt.Sprintf("The gradient adds \\(%d x\\) to the y-component, so the new value is %s.", lam, w5Prod(c+lam, x)), f)
+		return w5C(kp, fmt.Sprintf("Add the gauge term \\(\\nabla(%sxy)\\) to \\(A=(0,%sx,0)\\). What is the new y-component at \\(x=%d\\)? (enter a number)", w5Coef(lam), w5Coef(c), x), strconv.Itoa(ans),
+			fmt.Sprintf("The gradient adds \\(%s\\) to the y-component, so the new value is %s.", w5Poly(w5Term{coef: lam, body: "x"}), w5Prod(c+lam, x)), f)
 	}
 }
 

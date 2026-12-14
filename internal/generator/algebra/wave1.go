@@ -270,13 +270,13 @@ func (g *polyRemainderGen) Generate(ctx generator.GeneratorContext) generator.Pr
 	divisor := formatFactor(a)
 	switch kp {
 	case 1:
-		question = fmt.Sprintf("What is the remainder when f(x) = %s is divided by %s? (enter a number)", poly, divisor)
+		question = fmt.Sprintf("What is the remainder when \\(f(x) = %s\\) is divided by \\(%s\\)? (enter a number)", poly, divisor)
 	case 2:
-		question = fmt.Sprintf("For f(x) = %s, what is f(%d)? (enter a number)", poly, a)
+		question = fmt.Sprintf("For \\(f(x) = %s\\), what is \\(f(%d)\\)? (enter a number)", poly, a)
 	default:
-		question = fmt.Sprintf("By the remainder theorem, dividing f(x) = %s by %s leaves what remainder? (enter a number)", poly, divisor)
+		question = fmt.Sprintf("By the remainder theorem, dividing \\(f(x) = %s\\) by \\(%s\\) leaves what remainder? (enter a number)", poly, divisor)
 	}
-	explanation := fmt.Sprintf("The remainder theorem says the remainder is f(%d). Substituting gives %d.", a, remainder)
+	explanation := fmt.Sprintf("The remainder theorem says the remainder is \\(f(%d)\\). Substituting gives %d.", a, remainder)
 
 	return generator.Problem{
 		Question:    question,

@@ -143,24 +143,24 @@ func w6Brownian(kp int) generator.Problem {
 		ans := c * c * t
 		proc := fmt.Sprintf("B_%d", t)
 		if c != 1 {
-			proc = fmt.Sprintf("(%d B_%d)", c, t)
+			proc = fmt.Sprintf("(%dB_%d)", c, t)
 		}
-		return w6P(kp, fmt.Sprintf("For standard Brownian motion B_t, what is E[%s^2]?", proc), strconv.Itoa(ans),
-			fmt.Sprintf("E[B_t^2]=t=%d. Multiplying the process by %d squares the scale, so the answer is %d.", t, c, ans), f)
+		return w6P(kp, fmt.Sprintf("For standard Brownian motion $B_t$, what is $E[%s^2]$?", proc), strconv.Itoa(ans),
+			fmt.Sprintf("$E[B_t^2]=t=%d$. Multiplying the process by %d squares the scale, so the answer is %d.", t, c, ans), f)
 	case 2:
 		s := w6PR(1, 4)
 		t := s + w6PR(1, 5)
 		w6PI(f, "s", s)
 		w6PI(f, "t", t)
-		return w6P(kp, fmt.Sprintf("For standard Brownian motion, what is Cov(B_%d,B_%d)?", s, t), strconv.Itoa(s),
-			fmt.Sprintf("The covariance is min(s,t). Since %d is smaller, the covariance is %d.", s, s), f)
+		return w6P(kp, fmt.Sprintf("For standard Brownian motion, what is $\\operatorname{Cov}(B_%d,B_%d)$?", s, t), strconv.Itoa(s),
+			fmt.Sprintf("The covariance is $\\min(s,t)$. Since %d is smaller, the covariance is %d.", s, s), f)
 	default:
 		a := w6PR(1, 6)
 		b := w6PR(1, 6)
 		w6PI(f, "a", a)
 		w6PI(f, "b", b)
 		return w6P(kp, fmt.Sprintf("Standard Brownian motion starts at 0. What is (%d+%d) times the probability that it hits level %d before level -%d?", a, b, a, b), strconv.Itoa(b),
-			fmt.Sprintf("The hitting probability is b/(a+b) = %d/%d. Multiplying by a+b gives %d.", b, a+b, b), f)
+			fmt.Sprintf("The hitting probability is $b/(a+b) = %d/%d$. Multiplying by $a+b$ gives %d.", b, a+b, b), f)
 	}
 }
 
@@ -184,17 +184,17 @@ func w6Chernoff(kp int) generator.Problem {
 	w6PI(f, "sixteen_bound", mgf)
 	scaleText := "8"
 	if m > 1 {
-		scaleText = fmt.Sprintf("8^%d", m)
+		scaleText = fmt.Sprintf("$8^{%d}$", m)
 	}
 	switch kp {
 	case 1:
-		return w6P(kp, fmt.Sprintf("Let X be the sum of %d independent Bernoulli(%d/8) variables. What is %s times the moment generating function M(t) at t=ln 2?", m, k, scaleText), strconv.Itoa(mgf),
-			fmt.Sprintf("M(ln 2)=(1+p)^%d=((8+%d)/8)^%d. Multiplying by 8^%d gives %d.", m, k, m, m, mgf), f)
+		return w6P(kp, fmt.Sprintf("Let $X$ be the sum of %d independent $\\operatorname{Bernoulli}(%d/8)$ variables. What is %s times the moment generating function $M(t)$ at $t=\\ln 2$?", m, k, scaleText), strconv.Itoa(mgf),
+			fmt.Sprintf("$M(\\ln 2)=(1+p)^{%d}=((8+%d)/8)^{%d}$. Multiplying by $8^{%d}$ gives %d.", m, k, m, m, mgf), f)
 	case 2:
-		return w6P(kp, fmt.Sprintf("Let X be the sum of %d independent Bernoulli(%d/8) variables. What is 8 times the mean of X?", m, k), strconv.Itoa(m*k),
+		return w6P(kp, fmt.Sprintf("Let $X$ be the sum of %d independent $\\operatorname{Bernoulli}(%d/8)$ variables. What is 8 times the mean of $X$?", m, k), strconv.Itoa(m*k),
 			fmt.Sprintf("The mean is %d times %d/8. Eight times it is %d.", m, k, m*k), f)
 	default:
-		return w6P(kp, fmt.Sprintf("Let X be the sum of %d independent Bernoulli(%d/8) variables. Use the Chernoff factor at t=ln 2. What is 16^%d times the bound on P(X>=%d)?", m, k, m, m), strconv.Itoa(mgf),
-			fmt.Sprintf("The factor is ((8+%d)/16)^%d. Multiplying by 16^%d gives %d.", k, m, m, mgf), f)
+		return w6P(kp, fmt.Sprintf("Let $X$ be the sum of %d independent $\\operatorname{Bernoulli}(%d/8)$ variables. Use the Chernoff factor at $t=\\ln 2$. What is $16^{%d}$ times the bound on $P(X \\ge %d)$?", m, k, m, m), strconv.Itoa(mgf),
+			fmt.Sprintf("The factor is $((8+%d)/16)^{%d}$. Multiplying by $16^{%d}$ gives %d.", k, m, m, mgf), f)
 	}
 }
