@@ -303,13 +303,13 @@ func w7PoincareDuality(kp int) generator.Problem {
 		if k == 0 || k == n {
 			b = 1
 		}
-		return w7T(kp, fmt.Sprintf("For the n-sphere with n=%d, what is the k-th Betti number for k=%d?", n, k), strconv.Itoa(b),
+		return w7T(kp, fmt.Sprintf("For the $n$-sphere with $n=%d$, what is the $k$-th Betti number for $k=%d$?", n, k), strconv.Itoa(b),
 			"The sphere has Betti number 1 in degrees 0 and n and 0 otherwise.", f)
 	case 2:
-		return w7T(kp, fmt.Sprintf("For the n-sphere with n=%d, what is the Euler characteristic modulo 2?", n), strconv.Itoa(n%2),
+		return w7T(kp, fmt.Sprintf("For the $n$-sphere with $n=%d$, what is the Euler characteristic modulo 2?", n), strconv.Itoa(n%2),
 			"The Euler characteristic is 0 for odd n and 2 for even n; modulo 2 this is n mod 2.", f)
 	default:
-		return w7T(kp, fmt.Sprintf("Poincare duality pairs H^k with H^{n-k}. For n=%d, what is the dimension of the sphere?", n), strconv.Itoa(n),
+		return w7T(kp, fmt.Sprintf("Poincare duality pairs $H^k$ with $H^{n-k}$. For $n=%d$, what is the dimension of the sphere?", n), strconv.Itoa(n),
 			"The sphere is n-dimensional.", f)
 	}
 }

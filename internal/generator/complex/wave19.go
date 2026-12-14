@@ -587,7 +587,7 @@ func w19GeomPtolemy(o int) generator.Problem {
 		return w19P(o, fmt.Sprintf("A rectangle has sides %d and %d. What is the product of its diagonals? (enter an integer)", p, q),
 			strconv.Itoa(p*p+q*q), "Each diagonal has squared length p^2+q^2, so the product is that value.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("A rectangle has sides %d and %d. What is AB*CD + BC*DA in Ptolemy's inequality? (enter an integer)", p, q),
+		return w19P(o, fmt.Sprintf("A rectangle has sides %d and %d. What is $AB \\cdot CD + BC \\cdot DA$ in Ptolemy's inequality? (enter an integer)", p, q),
 			strconv.Itoa(2*p*q), "The two adjacent products are each pq.", f)
 	default:
 		return w19P(o, fmt.Sprintf("For the same rectangle with sides %d and %d, what is the difference between the two sides of Ptolemy's relation? (enter an integer)", p, q),

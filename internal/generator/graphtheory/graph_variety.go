@@ -237,8 +237,8 @@ func computedGraphClaims(id string) []graphClaim {
 		n := 4 + rand.Intn(6)
 		m := 3 + rand.Intn(4)
 		return []graphClaim{
-			{question: fmt.Sprintf("Does K_%d contain a subdivision of K_5?", n), correct: yn(n >= 5), distractors: graphDistinct(yn(n >= 5), yn(n < 5), "only when n is even"), reason: fmt.Sprintf("K_%d contains K_5 as a subgraph exactly when n is at least 5, and a subgraph is a subdivision of length zero.", n)},
-			{question: fmt.Sprintf("Does K_3,3 appear as a subgraph of K_%d,%d?", n, m), correct: yn(n >= 3 && m >= 3), distractors: graphDistinct(yn(n >= 3 && m >= 3), yn(n < 3 || m < 3), "only when n equals m"), reason: "K_3,3 needs at least three vertices on each side."},
+			{question: fmt.Sprintf("Does $K_{%d}$ contain a subdivision of $K_5$?", n), correct: yn(n >= 5), distractors: graphDistinct(yn(n >= 5), yn(n < 5), "only when n is even"), reason: fmt.Sprintf("K_%d contains K_5 as a subgraph exactly when n is at least 5, and a subgraph is a subdivision of length zero.", n)},
+			{question: fmt.Sprintf("Does $K_{3,3}$ appear as a subgraph of $K_{%d,%d}$?", n, m), correct: yn(n >= 3 && m >= 3), distractors: graphDistinct(yn(n >= 3 && m >= 3), yn(n < 3 || m < 3), "only when n equals m"), reason: "K_3,3 needs at least three vertices on each side."},
 			{question: "Which pair of graphs does Kuratowski's theorem name as the obstructions to planarity?", correct: "K_5 and K_3,3", distractors: graphDistinct("K_5 and K_3,3", "K_4 and K_3,3", "K_5 and K_4"), reason: "A graph is planar exactly when it has no subdivision of K_5 or of K_3,3."},
 		}
 	case "graph.menger":
@@ -265,7 +265,7 @@ func computedGraphClaims(id string) []graphClaim {
 	case "graph.perfect_matching":
 		k := 2 + rand.Intn(5)
 		return []graphClaim{
-			{question: fmt.Sprintf("How many edges does a perfect matching of K_%d have?", 2*k), correct: fmt.Sprintf("%d", k), distractors: graphDistinct(fmt.Sprintf("%d", k), fmt.Sprintf("%d", 2*k), fmt.Sprintf("%d", k+1)), reason: fmt.Sprintf("The %d vertices pair up, so there are %d edges.", 2*k, k)},
+			{question: fmt.Sprintf("How many edges does a perfect matching of $K_{%d}$ have?", 2*k), correct: fmt.Sprintf("%d", k), distractors: graphDistinct(fmt.Sprintf("%d", k), fmt.Sprintf("%d", 2*k), fmt.Sprintf("%d", k+1)), reason: fmt.Sprintf("The %d vertices pair up, so there are %d edges.", 2*k, k)},
 			{question: "Which graph has no perfect matching?", correct: "a path with an odd number of vertices", distractors: graphDistinct("a path with an odd number of vertices", "a cycle of even length", "K_4"), reason: "A perfect matching covers every vertex, which an odd vertex count forbids."},
 			{question: "By Tutte's theorem, a perfect matching exists exactly when which condition holds?", correct: "every vertex set S leaves at most |S| odd components", distractors: graphDistinct("every vertex set S leaves at most |S| odd components", "the graph is bipartite", "every vertex has even degree"), reason: "Tutte's condition counts odd components left after deleting S."},
 		}

@@ -88,19 +88,19 @@ func computedConceptClaims(id string) []conceptClaim {
 		d := 2 + rand.Intn(3)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Is f(x) = x^{%d} Riemann integrable on [0, 1]?", p),
+				question:    fmt.Sprintf("Is $f(x) = x^{%d}$ Riemann integrable on $[0, 1]$?", p),
 				correct:     "yes",
 				reason:      fmt.Sprintf("x^{%d} is continuous on the closed interval [0, 1], so it is Riemann integrable.", p),
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Is f(x) = 1/(x - %d)^{%d} Riemann integrable on [%d, %d]?", a, d, a, b),
+				question:    fmt.Sprintf("Is $f(x) = 1/(x - %d)^{%d}$ Riemann integrable on $[%d, %d]$?", a, d, a, b),
 				correct:     "no",
 				reason:      fmt.Sprintf("It is unbounded near x = %d, so no Riemann sum can converge.", a),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Is a bounded function with exactly %d discontinuities on [0, 1] Riemann integrable?", jumps),
+				question:    fmt.Sprintf("Is a bounded function with exactly %d discontinuities on $[0, 1]$ Riemann integrable?", jumps),
 				correct:     "yes",
 				reason:      fmt.Sprintf("Finitely many discontinuities, here %d, cannot prevent integrability for a bounded function.", jumps),
 				distractors: []string{"no"},
@@ -136,19 +136,19 @@ func computedConceptClaims(id string) []conceptClaim {
 		b := a + 1 + rand.Intn(6)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Does the extreme value theorem apply to f(x) = x^{%d} on [%d, %d]?", p, a, b),
+				question:    fmt.Sprintf("Does the extreme value theorem apply to $f(x) = x^{%d}$ on $[%d, %d]$?", p, a, b),
 				correct:     "yes",
 				reason:      fmt.Sprintf("x^{%d} is continuous and [%d, %d] is closed and bounded, so the maximum and minimum are attained.", p, a, b),
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Does the extreme value theorem apply to f(x) = 1/(x - %d) on (%d, %d]?", a, a, b),
+				question:    fmt.Sprintf("Does the extreme value theorem apply to $f(x) = 1/(x - %d)$ on $(%d, %d]$?", a, a, b),
 				correct:     "no",
 				reason:      fmt.Sprintf("The interval (%d, %d] is not closed, and the function is unbounded near %d.", a, b, a),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Does the extreme value theorem apply to f(x) = |x - %d| on [%d, %d]?", a, a, b),
+				question:    fmt.Sprintf("Does the extreme value theorem apply to $f(x) = |x - %d|$ on $[%d, %d]$?", a, a, b),
 				correct:     "yes",
 				reason:      fmt.Sprintf("|x - %d| is continuous on the closed bounded interval [%d, %d], so it attains both extremes.", a, a, b),
 				distractors: []string{"no"},
@@ -159,19 +159,19 @@ func computedConceptClaims(id string) []conceptClaim {
 		p := 1 + rand.Intn(3)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Is the sequence a_n = 1/n^{%d} Cauchy?", p),
+				question:    fmt.Sprintf("Is the sequence $a_n = 1/n^{%d}$ Cauchy?", p),
 				correct:     "yes",
 				reason:      fmt.Sprintf("1/n^{%d} converges to 0, and every convergent sequence is Cauchy.", p),
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Is the sequence a_n = n^{%d} Cauchy?", p),
+				question:    fmt.Sprintf("Is the sequence $a_n = n^{%d}$ Cauchy?", p),
 				correct:     "no",
 				reason:      fmt.Sprintf("Terms of n^{%d} separate without bound, so no tail stays within a fixed epsilon.", p),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Is the sequence a_n = (%d n + 1)/n Cauchy?", n),
+				question:    fmt.Sprintf("Is the sequence $a_n = (%dn + 1)/n$ Cauchy?", n),
 				correct:     "yes",
 				reason:      fmt.Sprintf("(%d n + 1)/n tends to %d, so it converges and is therefore Cauchy.", n, n),
 				distractors: []string{"no"},
@@ -182,19 +182,19 @@ func computedConceptClaims(id string) []conceptClaim {
 		p := 1 + rand.Intn(3)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Is the sequence a_n = (-1)^n/%d bounded?", n),
+				question:    fmt.Sprintf("Is the sequence $a_n = (-1)^n/%d$ bounded?", n),
 				correct:     "yes",
 				reason:      fmt.Sprintf("Every term lies between -1/%d and 1/%d.", n, n),
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Is the sequence a_n = n^{%d} bounded?", p),
+				question:    fmt.Sprintf("Is the sequence $a_n = n^{%d}$ bounded?", p),
 				correct:     "no",
 				reason:      fmt.Sprintf("n^{%d} grows without bound, so no constant bounds it.", p),
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Is the sequence a_n = %d sin(n)/n bounded?", n),
+				question:    fmt.Sprintf("Is the sequence $a_n = %d \\sin(n)/n$ bounded?", n),
 				correct:     "yes",
 				reason:      fmt.Sprintf("|%d sin(n)/n| ≤ %d, so the sequence is bounded and in fact tends to 0.", n, n),
 				distractors: []string{"no"},
@@ -206,19 +206,19 @@ func computedConceptClaims(id string) []conceptClaim {
 		m := 2 + rand.Intn(3)
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Does Σ x^n/n^{%d} converge uniformly on [-%d, %d]?", p, r, r),
+				question:    fmt.Sprintf("Does $\\sum x^n/n^{%d}$ converge uniformly on $[-%d, %d]$?", p, r, r),
 				correct:     "yes",
 				reason:      fmt.Sprintf("On [-%d, %d] the terms are bounded by %d^n/n^{%d}, whose sum converges, so the M-test applies.", r, r, r, p),
 				distractors: []string{"no"},
 			},
 			{
-				question:    "Does Σ x^n converge uniformly on [0, 1]?",
+				question:    "Does $\\sum x^n$ converge uniformly on $[0, 1]$?",
 				correct:     "no",
 				reason:      "The partial sums converge pointwise but the remainder near x = 1 stays large, so the convergence is not uniform.",
 				distractors: []string{"yes"},
 			},
 			{
-				question:    fmt.Sprintf("Does Σ 1/n^{%d} converge, as the M-test needs?", m),
+				question:    fmt.Sprintf("Does $\\sum 1/n^{%d}$ converge, as the M-test needs?", m),
 				correct:     "yes",
 				reason:      fmt.Sprintf("It is a p-series with exponent %d > 1, so it converges.", m),
 				distractors: []string{"no"},
@@ -234,19 +234,21 @@ func computedConceptClaims(id string) []conceptClaim {
 		}
 		return []conceptClaim{
 			{
-				question:    fmt.Sprintf("Does the integral of x^{-%d} over [%d, ∞) converge?", p, lower),
+				question:    fmt.Sprintf("Does the integral of $x^{-%d}$ over $[%d, \\infty)$ converge?", p, lower),
 				correct:     verdict,
 				reason:      fmt.Sprintf("The p-integral converges exactly when the exponent exceeds 1; here it is %d, so it %s.", p, because),
 				distractors: []string{opposite(verdict)},
 			},
 			{
-				question:    fmt.Sprintf("Does the integral of x^{-%d} over (0, 1] converge?", q),
+				// The convergent case at 0 needs an exponent below 1. An integer
+				// exponent is never below 1 here, so this one is a unit fraction.
+				question:    fmt.Sprintf("Does the integral of $x^{-1/%d}$ over $(0, 1]$ converge?", q+1),
 				correct:     "yes",
-				reason:      fmt.Sprintf("At the endpoint 0 the integral converges when the exponent is below 1; here it is %d.", q),
+				reason:      fmt.Sprintf("At the endpoint 0 the integral converges when the exponent is below 1; here it is 1/%d, so it converges.", q+1),
 				distractors: []string{"no"},
 			},
 			{
-				question:    fmt.Sprintf("Does the integral of x^{-%d} over (0, 1] converge?", q+2),
+				question:    fmt.Sprintf("Does the integral of $x^{-%d}$ over $(0, 1]$ converge?", q+2),
 				correct:     "no",
 				reason:      fmt.Sprintf("An exponent of %d exceeds 1, and near 0 that makes the integral diverge.", q+2),
 				distractors: []string{"yes"},

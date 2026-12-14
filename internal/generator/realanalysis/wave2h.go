@@ -191,7 +191,7 @@ func raW2HMonotone(kp int) generator.Problem {
 		limit := raW2HRange(2, 20)
 		a := limit * (limit - 1)
 		return raW2HProblem(kp,
-			fmt.Sprintf("The increasing sequence x_1 = 0, x_{n+1} = sqrt(%d + x_n) is bounded above and converges. Its limit L satisfies L = sqrt(%d + L). What is L? (enter a decimal)", a, a),
+			fmt.Sprintf("The increasing sequence $x_1 = 0$, $x_{n+1} = \\sqrt{%d + x_n}$ is bounded above and converges. Its limit $L$ satisfies $L = \\sqrt{%d + L}$. What is $L$? (enter a decimal)", a, a),
 			strconv.Itoa(limit),
 			fmt.Sprintf("Squaring L = sqrt(%d + L) gives L² − L − %d = 0, whose positive root is (1 + sqrt(1 + %d))/2 = %d. The increasing sequence starting at zero converges to that root.", a, a, 4*a, limit),
 			map[string]string{"a": strconv.Itoa(a), "kind": "sqrt_linear"})
@@ -204,7 +204,7 @@ func raW2HMonotone(kp int) generator.Problem {
 			a = limit * (limit - 1)
 		}
 		return raW2HProblem(kp,
-			fmt.Sprintf("The increasing sequence x_1 = 0, x_{n+1} = sqrt(%d + %d·x_n) is bounded above and converges. Its limit L satisfies L = sqrt(%d + %d·L). What is L? (enter a decimal)", a, b, a, b),
+			fmt.Sprintf("The increasing sequence $x_1 = 0$, $x_{n+1} = \\sqrt{%d + %d \\cdot x_n}$ is bounded above and converges. Its limit $L$ satisfies $L = \\sqrt{%d + %d \\cdot L}$. What is $L$? (enter a decimal)", a, b, a, b),
 			strconv.Itoa(limit),
 			fmt.Sprintf("Squaring gives L² − %d·L − %d = 0. The positive root is (%d + sqrt(%d + %d))/2 = %d, and the increasing sequence converges to it.", b, a, b, b*b, 4*a, limit),
 			map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "kind": "sqrt_affine"})
@@ -214,7 +214,7 @@ func raW2HMonotone(kp int) generator.Problem {
 		c := (q - 1) * limit
 		start := limit - raW2HRange(1, 8)
 		return raW2HProblem(kp,
-			fmt.Sprintf("The sequence x_1 = %d, x_{n+1} = (x_n + %d)/%d is increasing and bounded above. What is its limit? (enter a decimal)", start, c, q),
+			fmt.Sprintf("The sequence $x_1 = %d$, $x_{n+1} = (x_n + %d)/%d$ is increasing and bounded above. What is its limit? (enter a decimal)", start, c, q),
 			strconv.Itoa(limit),
 			fmt.Sprintf("A limit L must satisfy L = (L + %d)/%d, so %d·L = %d and L = %d. Monotonicity and the upper bound show the sequence really converges to it.", c, q, q-1, c, limit),
 			map[string]string{"start": strconv.Itoa(start), "c": strconv.Itoa(c), "q": strconv.Itoa(q), "limit": strconv.Itoa(limit), "kind": "affine_average"})

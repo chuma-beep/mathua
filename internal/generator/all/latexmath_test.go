@@ -19,6 +19,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/chuma-beep/latexnorm"
 	"github.com/chuma-beep/mathua/internal/latex"
 )
 
@@ -65,7 +66,17 @@ func TestOverescapedNumberClassifier(t *testing.T) {
 	}
 }
 
+// seedGlobalRandPerTest makes rand.Seed effective for the rest of t, so every
+// run samples the same instances. Generators draw from the global math/rand,
+// and since Go 1.24 rand.Seed is a no-op unless randseednop=0: without this
+// the corpus tests sample differently on every run, and a rare offending
+// branch fails one CI run and passes the next.
+func seedGlobalRandPerTest(t *testing.T) {
+	t.Setenv("GODEBUG", "randseednop=0")
+}
+
 func TestGeneratedMathAvoidsOverescapedNumbers(t *testing.T) {
+	seedGlobalRandPerTest(t)
 	const perDifficulty = 5
 	reg := Registry()
 	ids := reg.Concepts()
@@ -96,5 +107,112 @@ func TestGeneratedMathAvoidsOverescapedNumbers(t *testing.T) {
 		}
 		t.Fatalf("%d generated strings canonicalise a lone number into literal dollars; write bare numerals as text: %s",
 			len(offenders), strings.Join(shown, "; "))
+	}
+}
+
+// Notation that only means something to KaTeX, found in prose where KaTeX
+// never sees it. The learner reads it as source: "S_{4}", "x^{-2}",
+// "\mathbb{R}^2". Diagnostic-test reports described these questions as
+// LaTeX that did not render.
+var (
+	proseBracedScript = regexp.MustCompile(`[\^_]\{`)
+	proseCommand      = regexp.MustCompile(`\\[A-Za-z]+`)
+	// Two asterisks between non-space characters in one paragraph pair into
+	// markdown emphasis: "AB*CD + BC*DA" renders CD + BC in italics and loses
+	// both signs.
+	proseEmphasisPair = regexp.MustCompile(`\S\*\S(?:[^\n]|\n[^\n])*\S\*\S`)
+	// An inline span Canonicalize took for a price and escaped into literal
+	// dollars. Prices start with a digit and run into words; these are math
+	// with no ASCII marker the price rule recognises: "$x ≥ 1$", "$3 A$".
+	escapedPair  = regexp.MustCompile(`\\\$([^$\n]*?)\\\$`)
+	priceShaped  = regexp.MustCompile(`^[0-9]`)
+	numberTimesV = regexp.MustCompile(`^[0-9]+ [A-Za-z]{1,2}$`)
+)
+
+// proseLatexHit returns the first piece of math notation a question shows the
+// learner as raw text, or "". Only the stem is checked: the option block is
+// drawn as buttons, and the client wraps option text that carries a command.
+func proseLatexHit(question string) string {
+	stem := question
+	if cut := strings.Index(stem, "\n\nA) "); cut >= 0 {
+		stem = stem[:cut]
+	}
+	for _, m := range escapedPair.FindAllStringSubmatch(stem, -1) {
+		if !priceShaped.MatchString(m[1]) || numberTimesV.MatchString(m[1]) {
+			return m[0]
+		}
+	}
+	for _, r := range latexnorm.Scan(stem) {
+		if r.Kind != latexnorm.Prose {
+			continue
+		}
+		for _, re := range []*regexp.Regexp{proseBracedScript, proseCommand, proseEmphasisPair} {
+			if loc := re.FindStringIndex(r.Content); loc != nil {
+				from := max(loc[0]-12, 0)
+				to := min(loc[1]+12, len(r.Content))
+				return r.Content[from:to]
+			}
+		}
+	}
+	return ""
+}
+
+func TestProseLatexClassifier(t *testing.T) {
+	cases := []struct {
+		in   string
+		flag bool
+	}{
+		{`What is the order of S_{4}?`, true},
+		{`Does the integral of x^{-2} converge?`, true},
+		{`Let S \subset \mathbb{R}^2 be finite.`, true},
+		{`By B\u00e9zout's identity`, true},
+		{`What is AB*CD + BC*DA?`, true},
+		{"(a) 0*q = 0 is true.\n(b) 0*q = 1 is false.", true},
+		{`For $f(x) = 2$ when $x ≥ 1$, what is it?`, true},
+		{`What is the eigenvalue of $3 A$?`, true},
+		{`What is the order of $S_{4}$?`, false},
+		{`Is $\sum x^n/n^{3}$ convergent?`, false},
+		{`A shirt costs $9 to buy and $4 to ship.`, false},
+		{`Enter an exact multiple of pi, such as 24*pi.`, false},
+		{`Is x^2 - 2 irreducible?`, false},
+		{"Pick one.\n\nA) $x^{2}$\n\nB) \\mathbb{Q}", false},
+	}
+	for _, tc := range cases {
+		out := latex.Canonicalize(tc.in, latex.Generators)
+		if got := proseLatexHit(out); (got != "") != tc.flag {
+			t.Errorf("proseLatexHit(%q) = %q, want flagged=%v", out, got, tc.flag)
+		}
+	}
+}
+
+// Every registered generator is sampled at the difficulties the diagnostic
+// probes with (0.3, 0.6, 0.8) and at the top of the range. Write the notation
+// inside $...$ with KaTeX commands, never as bare source in prose.
+func TestGeneratedQuestionsKeepLatexInsideMath(t *testing.T) {
+	seedGlobalRandPerTest(t)
+	const perDifficulty = 8
+	reg := Registry()
+	ids := reg.Concepts()
+	sort.Strings(ids)
+
+	var offenders []string
+	for i, id := range ids {
+		for di, difficulty := range []float64{0.3, 0.6, 0.8, 0.95} {
+			for k := 0; k < perDifficulty; k++ {
+				rand.Seed(int64(i*1000 + di*100 + k))
+				p, err := reg.Generate(id, difficulty)
+				if err != nil {
+					t.Fatalf("%s: %v", id, err)
+				}
+				if hit := proseLatexHit(p.Question); hit != "" {
+					offenders = append(offenders, fmt.Sprintf("%s (%q)", id, hit))
+					break
+				}
+			}
+		}
+	}
+	if len(offenders) > 0 {
+		t.Fatalf("%d generated questions show math notation as raw text:\n%s",
+			len(offenders), strings.Join(offenders, "\n"))
 	}
 }

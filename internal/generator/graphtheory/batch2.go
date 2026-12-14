@@ -62,21 +62,21 @@ func (g *treewidthGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		n := graphRange(3, 15)
 		kind, ans = "path", 1
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the treewidth of the path P_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the treewidth of the path $P_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("A path is a tree on %d vertices, so chaining one bag per edge gives width 1, and a graph with an edge never has width 0.", n)
 	}
 	cycleClaim := func() {
 		n := graphRange(3, 15)
 		kind, ans = "cycle", 2
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the treewidth of the cycle C_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the treewidth of the cycle $C_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("The bags {1, 2, 3}, {1, 3, 4} up to {1, %d - 1, %d} hold every edge of C_%d, chain along a path, and keep the bags containing each vertex consecutive, so the width is 2; C_%d is not a forest, so the width cannot be 1.", n, n, n, n)
 	}
 	completeClaim := func() {
 		n := graphRange(3, 12)
 		kind, ans = "complete", n-1
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the treewidth of the complete graph K_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the treewidth of the complete graph $K_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("Every pair of the %d vertices of K_%d is adjacent, so one bag must hold all of them and the width is %d - 1 = %d.", n, n, n, ans)
 	}
 	gridClaim := func() {
@@ -94,7 +94,7 @@ func (g *treewidthGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		m := graphMin(a, b)
 		kind, ans = "bipartite", m
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question = fmt.Sprintf("What is the treewidth of the complete bipartite graph K_{%d,%d}? (enter a number)", a, b)
+		question = fmt.Sprintf("What is the treewidth of the complete bipartite graph $K_{%d,%d}$? (enter a number)", a, b)
 		reason = fmt.Sprintf("K_{a,b} has treewidth min(a, b) for positive a and b, and the smaller side of K_{%d,%d} has %d vertices, so the treewidth is %d.", a, b, m, ans)
 	}
 
@@ -149,7 +149,7 @@ func (g *genusGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		n := graphRange(3, 15)
 		kind, ans = "cycle", 0
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the genus of the cycle C_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the genus of the cycle $C_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("C_%d has a drawing with no crossings in the plane, and the plane is the sphere of genus 0, so its genus is 0.", n)
 	}
 	planarClaim := func() {
@@ -165,7 +165,7 @@ func (g *genusGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		n := graphRange(3, 14)
 		kind, ans = "complete", graphCeil((n-3)*(n-4), 12)
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the genus of the complete graph K_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the genus of the complete graph $K_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("Ringel's formula gives genus(K_n) = ceil((n-3)(n-4)/12), so K_%d has genus ceil(%d * %d / 12) = %d.", n, n-3, n-4, ans)
 	}
 	bipartiteClaim := func() {
@@ -173,7 +173,7 @@ func (g *genusGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		b := graphRange(2, 8)
 		kind, ans = "bipartite", graphCeil((a-2)*(b-2), 4)
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question = fmt.Sprintf("What is the genus of the complete bipartite graph K_{%d,%d}? (enter a number)", a, b)
+		question = fmt.Sprintf("What is the genus of the complete bipartite graph $K_{%d,%d}$? (enter a number)", a, b)
 		reason = fmt.Sprintf("Ringel's formula for complete bipartite graphs gives ceil((a-2)(b-2)/4), so K_{%d,%d} has genus ceil(%d * %d / 4) = %d.", a, b, a-2, b-2, ans)
 	}
 
@@ -429,21 +429,21 @@ func (g *matrixTreeGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		n := graphRange(3, 15)
 		kind, ans = "cycle", n
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("How many spanning trees does the cycle C_%d have? (enter a number)", n)
+		question = fmt.Sprintf("How many spanning trees does the cycle $C_{%d}$ have? (enter a number)", n)
 		reason = fmt.Sprintf("Every spanning tree of C_%d is the cycle with one edge deleted, so the %d edges give %d spanning trees.", n, n, ans)
 	}
 	pathClaim := func() {
 		n := graphRange(3, 15)
 		kind, ans = "path", 1
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("How many spanning trees does the path P_%d have? (enter a number)", n)
+		question = fmt.Sprintf("How many spanning trees does the path $P_{%d}$ have? (enter a number)", n)
 		reason = fmt.Sprintf("P_%d is already a tree and spans itself, so it has exactly 1 spanning tree.", n)
 	}
 	completeClaim := func() {
 		n := graphRange(3, 9)
 		kind, ans = "complete", graphIntPow(n, n-2)
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("How many spanning trees does the complete graph K_%d have? (enter a number)", n)
+		question = fmt.Sprintf("How many spanning trees does the complete graph $K_{%d}$ have? (enter a number)", n)
 		reason = fmt.Sprintf("Cayley's formula gives n^(n-2) spanning trees, so K_%d has %d^%d = %d.", n, n, n-2, ans)
 	}
 	bipartiteClaim := func() {
@@ -451,7 +451,7 @@ func (g *matrixTreeGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		b := graphRange(2, 7)
 		kind, ans = "bipartite", graphIntPow(a, b-1)*graphIntPow(b, a-1)
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question = fmt.Sprintf("How many spanning trees does the complete bipartite graph K_{%d,%d} have? (enter a number)", a, b)
+		question = fmt.Sprintf("How many spanning trees does the complete bipartite graph $K_{%d,%d}$ have? (enter a number)", a, b)
 		reason = fmt.Sprintf("K_{a,b} has a^(b-1) b^(a-1) spanning trees, so K_{%d,%d} has %d^%d * %d^%d = %d.", a, b, a, b-1, b, a-1, ans)
 	}
 
@@ -500,28 +500,28 @@ func (g *spectralRadiusGen) Generate(ctx generator.GeneratorContext) generator.P
 		n := graphRange(3, 15)
 		kind, ans = "complete", n-1
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the spectral radius of the complete graph K_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the spectral radius of the complete graph $K_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("K_%d is %d-regular, and the all-ones vector is an eigenvector of every regular graph with eigenvalue its degree, so the spectral radius is %d.", n, n-1, ans)
 	}
 	cycleClaim := func() {
 		n := graphRange(3, 15)
 		kind, ans = "cycle", 2
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the spectral radius of the cycle C_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the spectral radius of the cycle $C_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("C_%d is 2-regular, so the all-ones vector is an eigenvector with eigenvalue 2 and the spectral radius is 2.", n)
 	}
 	bipartiteClaim := func() {
 		d := graphRange(2, 13)
 		kind, ans = "regular", d
 		facts["d"] = strconv.Itoa(d)
-		question = fmt.Sprintf("What is the spectral radius of the complete bipartite graph K_{%d,%d}? (enter a number)", d, d)
+		question = fmt.Sprintf("What is the spectral radius of the complete bipartite graph $K_{%d,%d}$? (enter a number)", d, d)
 		reason = fmt.Sprintf("K_{%d,%d} is %d-regular, so the all-ones vector is an eigenvector with eigenvalue %d and the spectral radius is %d.", d, d, d, d, ans)
 	}
 	hypercubeClaim := func() {
 		d := graphRange(2, 12)
 		kind, ans = "regular", d
 		facts["d"] = strconv.Itoa(d)
-		question = fmt.Sprintf("What is the spectral radius of the %d-dimensional hypercube Q_%d? (enter a number)", d, d)
+		question = fmt.Sprintf("What is the spectral radius of the %d-dimensional hypercube $Q_{%d}$? (enter a number)", d, d)
 		reason = fmt.Sprintf("Q_%d is %d-regular: every vertex flips one of its %d coordinates, so it has %d neighbours and the spectral radius is %d.", d, d, d, d, ans)
 	}
 
@@ -570,7 +570,7 @@ func (g *spectralGapGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		n := graphRange(3, 15)
 		kind, ans = "complete", n
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the algebraic connectivity of the complete graph K_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the algebraic connectivity of the complete graph $K_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("The Laplacian eigenvalues of K_n are 0 and n repeated n - 1 times, so the second-smallest eigenvalue of K_%d is %d.", n, ans)
 	}
 	cycleClaim := func() {
@@ -583,14 +583,14 @@ func (g *spectralGapGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			ans = 2
 		}
 		facts["n"] = strconv.Itoa(n)
-		question = fmt.Sprintf("What is the algebraic connectivity of the cycle C_%d? (enter a number)", n)
+		question = fmt.Sprintf("What is the algebraic connectivity of the cycle $C_{%d}$? (enter a number)", n)
 		reason = fmt.Sprintf("For C_n the second-smallest Laplacian eigenvalue is 2 - 2cos(2pi/n), and at n = %d it is %d.", n, ans)
 	}
 	starClaim := func() {
 		k := graphRange(3, 14)
 		kind, ans = "star", 1
 		facts["n"] = strconv.Itoa(k)
-		question = fmt.Sprintf("What is the algebraic connectivity of the star K_{1,%d}? (enter a number)", k)
+		question = fmt.Sprintf("What is the algebraic connectivity of the star $K_{1,%d}$? (enter a number)", k)
 		reason = fmt.Sprintf("The Laplacian eigenvalues of K_{1,%d} are 0, 1 repeated %d times, and %d, so the second-smallest is 1.", k, k-1, k+1)
 	}
 	bipartiteClaim := func() {
@@ -599,7 +599,7 @@ func (g *spectralGapGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		m := graphMin(a, b)
 		kind, ans = "bipartite", m
 		facts["a"], facts["b"] = strconv.Itoa(a), strconv.Itoa(b)
-		question = fmt.Sprintf("What is the algebraic connectivity of the complete bipartite graph K_{%d,%d}? (enter a number)", a, b)
+		question = fmt.Sprintf("What is the algebraic connectivity of the complete bipartite graph $K_{%d,%d}$? (enter a number)", a, b)
 		reason = fmt.Sprintf("The Laplacian eigenvalues of K_{a,b} are 0, a, b and a + b, so the second-smallest is min(a, b) = %d here.", m)
 	}
 
