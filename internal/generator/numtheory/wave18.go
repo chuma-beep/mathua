@@ -928,13 +928,13 @@ func w18ThreeSquares(o int) generator.Problem {
 		if m%8 == 7 {
 			ans = 0
 		}
-		return w18P(o, fmt.Sprintf("Legendre's theorem says %d is a sum of three squares unless its odd part is seven modulo eight. Is it representable? Answer 1 for yes and 0 for no.", n), strconv.Itoa(ans), fmt.Sprintf("Divide out powers of four, leaving %d, whose residue modulo eight is %d.", m, m%8), f)
+		return w18P(o, fmt.Sprintf("Legendre's theorem says %d is a sum of three squares unless it has the form four to the a times a number that is seven modulo eight. Is it representable? Answer 1 for yes and 0 for no.", n), strconv.Itoa(ans), fmt.Sprintf("Divide out powers of four, leaving %d, whose residue modulo eight is %d.", m, m%8), f)
 	default:
 		m := n
 		for m%4 == 0 {
 			m /= 4
 		}
-		return w18P(o, fmt.Sprintf("After removing every factor of four from %d, what is the remaining residue modulo eight?", n), strconv.Itoa(m%8), fmt.Sprintf("The odd part is %d, and its residue modulo eight is %d.", m, m%8), f)
+		return w18P(o, fmt.Sprintf("After removing every factor of four from %d, what is the remaining residue modulo eight?", n), strconv.Itoa(m%8), fmt.Sprintf("What remains is %d, and its residue modulo eight is %d.", m, m%8), f)
 	}
 }
 
