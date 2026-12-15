@@ -62,7 +62,7 @@ func countArithVerdicts(lead string, pool []arithVerdict) generator.Problem {
 		for i, v := range chosen {
 			parts[i] = fmt.Sprintf("(%c) %s", 'a'+i, v.label)
 		}
-		question = fmt.Sprintf("%s %s (enter a number)", lead, strings.Join(parts, "\n"))
+		question = fmt.Sprintf("%s\n%s\n(enter a number)", lead, strings.Join(parts, "\n"))
 		if !strings.Contains(question, fmt.Sprint(count)) {
 			break
 		}
@@ -139,21 +139,21 @@ func compositeProblem() generator.Problem {
 func divisionByZeroProblem() generator.Problem {
 	pool := []arithVerdict{
 		{label: "Division by zero is undefined.", yes: true, note: "No real number times zero gives a nonzero dividend."},
-		{label: "0 divided by 5 is 0.", yes: true, note: "5 x 0 = 0, so the quotient is 0."},
+		{label: "$0/5 = 0$.", yes: true, note: "$5 \\cdot 0 = 0$, so the quotient is 0."},
 		{label: "No number times 0 is 7.", yes: true, note: "Every product with 0 is 0, never 7."},
-		{label: "7 divided by 0 is undefined.", yes: true, note: "The equation $0q = 7$ has no solution."},
-		{label: "0 divided by 0 is undefined.", yes: true, note: "Every q solves $0q = 0$, so no single quotient is determined."},
-		{label: "For a nonzero, $0/a = 0$.", yes: true, note: "$a \\cdot 0 = 0$, so the quotient is 0."},
-		{label: "0 × q = 9 has no solution.", yes: true, note: "The left side is always 0, never 9."},
-		{label: "0 × q = 0 has every solution.", yes: true, note: "Every real q satisfies it."},
-		{label: "5 divided by 0 is 0.", yes: false, note: "$0 \\cdot 0 = 0$, not 5, so the quotient cannot be 0."},
-		{label: "0 divided by 0 is 0.", yes: false, note: "Every number solves $0q = 0$, so the quotient is not determined."},
-		{label: "0 divided by 7 is undefined.", yes: false, note: "$7 \\cdot 0 = 0$, so 0 divided by 7 equals 0."},
+		{label: "$7/0$ is undefined.", yes: true, note: "The equation $0q = 7$ has no solution."},
+		{label: "$0/0$ is undefined.", yes: true, note: "Every $q$ solves $0q = 0$, so no single quotient is determined."},
+		{label: "For $a \\neq 0$, $0/a = 0$.", yes: true, note: "$a \\cdot 0 = 0$, so the quotient is 0."},
+		{label: "$0q = 9$ has no solution.", yes: true, note: "The left side is always 0, never 9."},
+		{label: "$0q = 0$ has every solution.", yes: true, note: "Every real $q$ satisfies it."},
+		{label: "$5/0 = 0$.", yes: false, note: "$0 \\cdot 0 = 0$, not 5, so the quotient cannot be 0."},
+		{label: "$0/0 = 0$.", yes: false, note: "Every number solves $0q = 0$, so the quotient is not determined."},
+		{label: "$0/7$ is undefined.", yes: false, note: "$7 \\cdot 0 = 0$, so $0/7 = 0$."},
 		{label: "Division by zero is infinity.", yes: false, note: "Infinity is not a real number, so the expression stays undefined."},
 		{label: "Every $x/0$ is 0.", yes: false, note: "A nonzero dividend divided by zero has no value."},
-		{label: "0 divided by 5 is undefined.", yes: false, note: "$5 \\cdot 0 = 0$, so 0 divided by 5 equals 0."},
-		{label: "8 divided by 0 is 8.", yes: false, note: "$0 \\cdot 8 = 0$, not 8, so the quotient cannot be 8."},
-		{label: "0 × q = 0 has no solution.", yes: false, note: "Every real q solves it."},
+		{label: "$0/5$ is undefined.", yes: false, note: "$5 \\cdot 0 = 0$, so $0/5 = 0$."},
+		{label: "$8/0 = 8$.", yes: false, note: "$0 \\cdot 8 = 0$, not 8, so the quotient cannot be 8."},
+		{label: "$0q = 0$ has no solution.", yes: false, note: "Every real $q$ solves it."},
 	}
 	return countArithVerdicts("How many division statements are true?", pool)
 }

@@ -70,9 +70,9 @@ func rationalCountProblem() generator.Problem {
 		notes[i] = fmt.Sprintf("%s: %s, %s.", text, verdict, v.note)
 	}
 	var b strings.Builder
-	b.WriteString("How many of these numbers are rational? ")
+	b.WriteString("How many of these numbers are rational?\n")
 	b.WriteString(strings.Join(parts, "\n"))
-	b.WriteString(" (enter a number)")
+	b.WriteString("\n(enter a number)")
 	return generator.Problem{
 		Question:    b.String(),
 		Answer:      fmt.Sprintf("%d", answer),

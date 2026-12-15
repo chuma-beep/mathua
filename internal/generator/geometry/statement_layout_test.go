@@ -14,7 +14,7 @@ func TestCountGeoVerdictsRendersOneStatementPerLine(t *testing.T) {
 		{label: "thirteen", yes: true}, {label: "fourteen", yes: true}, {label: "fifteen", yes: false}, {label: "sixteen", yes: false},
 	}
 	p := countGeoVerdicts("How many statements are true?", pool)
-	if !strings.Contains(p.Question, "\n(b) ") || strings.Count(p.Question, "\n(") != 7 {
+	if !strings.Contains(p.Question, "\n(a) ") || !strings.Contains(p.Question, "\n(h) ") || !strings.Contains(p.Question, "\n(enter a number)") {
 		t.Fatalf("statements are not newline separated: %q", p.Question)
 	}
 	if _, err := strconv.Atoi(p.Answer); err != nil {

@@ -12,7 +12,7 @@ func TestCountMLVerdictsRendersOneStatementPerLine(t *testing.T) {
 		{label: "five", yes: true}, {label: "six", yes: true}, {label: "seven", yes: false}, {label: "eight", yes: false},
 	}
 	p := countMLVerdicts("How many statements are true?", pool)
-	if !strings.Contains(p.Question, "\n(b) ") || strings.Count(p.Question, "\n(") != 7 {
+	if !strings.Contains(p.Question, "\n(a) ") || !strings.Contains(p.Question, "\n(h) ") || !strings.Contains(p.Question, "\n(enter a number)") {
 		t.Fatalf("statements are not newline separated: %q", p.Question)
 	}
 	if _, err := strconv.Atoi(p.Answer); err != nil {
