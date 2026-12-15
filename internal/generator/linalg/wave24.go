@@ -237,8 +237,11 @@ func w24ExtSquare(kp int) generator.Problem {
 }
 
 func w24Wedge(kp int) generator.Problem {
-	n, k := w24N(2, 60), 0
-	k = w24N(1, n)
+	n := w24N(2, 60)
+	if kp == 2 {
+		n = w24N(2, 20)
+	}
+	k := w24N(1, n)
 	f := map[string]string{}
 	w24I(f, "n", n)
 	w24I(f, "k", k)
@@ -253,8 +256,11 @@ func w24Wedge(kp int) generator.Problem {
 }
 
 func w24Alternating(kp int) generator.Problem {
-	n, k := w24N(2, 60), 0
-	k = w24N(1, n)
+	n := w24N(2, 60)
+	if kp == 1 {
+		n = w24N(2, 20)
+	}
+	k := w24N(1, n)
 	f := map[string]string{}
 	w24I(f, "n", n)
 	w24I(f, "k", k)
@@ -720,6 +726,9 @@ func w24Growth(kp int) generator.Problem {
 
 func w24Pivoting(kp int) generator.Problem {
 	n := w24N(2, 60)
+	if kp == 3 {
+		n = w24N(2, 12)
+	}
 	f := map[string]string{}
 	w24I(f, "n", n)
 	switch kp {

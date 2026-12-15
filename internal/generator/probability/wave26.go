@@ -561,6 +561,9 @@ func w26Records(o int) generator.Problem {
 
 func w26Permutation(o int) generator.Problem {
 	n := w26N(2, 20)
+	if o == 1 {
+		n = w26N(2, 12)
+	}
 	f := map[string]string{}
 	w26I(f, "n", n)
 	switch o {

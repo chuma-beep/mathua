@@ -265,6 +265,9 @@ func w23Partitions(n int) int {
 
 func w23Conjugacy(o int) generator.Problem {
 	n := w23N(2, 20)
+	if o == 3 {
+		n = w23N(2, 12)
+	}
 	f := map[string]string{}
 	w23I(f, "n", n)
 	switch o {
@@ -279,6 +282,9 @@ func w23Conjugacy(o int) generator.Problem {
 
 func w23Normalizer(o int) generator.Problem {
 	n := w23N(3, 20)
+	if o == 2 {
+		n = w23N(3, 12)
+	}
 	f := map[string]string{}
 	w23I(f, "n", n)
 	switch o {
@@ -293,6 +299,9 @@ func w23Normalizer(o int) generator.Problem {
 
 func w23Derived(o int) generator.Problem {
 	n := w23N(3, 20)
+	if o == 2 {
+		n = w23N(3, 12)
+	}
 	f := map[string]string{}
 	w23I(f, "n", n)
 	length := 2
@@ -906,6 +915,13 @@ func w23LocalField(o int) generator.Problem {
 	p := ps[rand.Intn(len(ps))]
 	e := w23N(1, 20)
 	ff := w23N(1, 20)
+	if o == 2 {
+		maxF := 1
+		for prod := p; maxF < 20 && prod <= 1_000_000_000/p; maxF++ {
+			prod *= p
+		}
+		ff = w23N(1, maxF)
+	}
 	f := map[string]string{}
 	w23I(f, "p", p)
 	w23I(f, "e", e)
@@ -1052,8 +1068,30 @@ func w23BurnsidePQ(o int) generator.Problem {
 	ps := w23Primes(2, 13)
 	p := ps[rand.Intn(len(ps))]
 	q := ps[rand.Intn(len(ps))]
+	for q == p {
+		q = ps[rand.Intn(len(ps))]
+	}
 	a := w23N(1, 20)
 	b := w23N(1, 20)
+	if o == 3 {
+		// Keep p^a * q^b safely below 10^9 so 64-bit multiplication never overflows.
+		const limit = 1_000_000_000
+		maxA := 1
+		pa := p
+		for maxA < 8 && pa <= (limit/q)/p {
+			pa *= p
+			maxA++
+		}
+		a = w23N(1, maxA)
+		pa = w23Pow(p, a)
+		maxB := 1
+		qb := q
+		for maxB < 8 && qb <= (limit/pa)/q {
+			qb *= q
+			maxB++
+		}
+		b = w23N(1, maxB)
+	}
 	f := map[string]string{}
 	w23I(f, "p", p)
 	w23I(f, "q", q)

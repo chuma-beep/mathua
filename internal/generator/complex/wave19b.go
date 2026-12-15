@@ -641,7 +641,7 @@ func w19SpecGammaHalf(o int) generator.Problem {
 	f := map[string]string{}
 	switch o {
 	case 1:
-		n := w19N(1, 20)
+		n := w19N(1, 14)
 		w19I(f, "n", n)
 		return w19P(o, fmt.Sprintf("What is $\\Gamma(%d)$ for the integer %d? (enter an integer)", n+1, n+1),
 			strconv.FormatInt(w19Fact(n), 10), "$\\Gamma(n+1)=n!$.", f)
@@ -656,7 +656,7 @@ func w19SpecGammaHalf(o int) generator.Problem {
 		return w19P(o, fmt.Sprintf("The value $\\Gamma(%d/2)$ equals $\\sqrt{\\pi}$ times a rational number. What is that rational number's denominator in lowest terms? (enter an integer)", 2*n+1),
 			den.String(), "The rational factor is $(2n)!/(4^n n!)$, reduced.", f)
 	default:
-		n := w19N(1, 20)
+		n := w19N(1, 15)
 		w19I(f, "n", n)
 		return w19P(o, fmt.Sprintf("What is $\\Gamma(%d)$? (enter an integer)", n),
 			strconv.FormatInt(w19Fact(n-1), 10), "$\\Gamma(n)=(n-1)!$.", f)
@@ -751,7 +751,7 @@ func w19SpecBessel(o int) generator.Problem {
 		return w19P(o, fmt.Sprintf("What is $J_{-%d}(0)$? (enter an integer)", n),
 			"0", "Every negative order vanishes at zero as well.", f)
 	default:
-		n := w19N(1, 15)
+		n := w19N(1, 12)
 		w19I(f, "n", n)
 		den := int64(1)
 		for i := 0; i < n; i++ {

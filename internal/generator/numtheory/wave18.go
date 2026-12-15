@@ -463,7 +463,7 @@ func w18ZeroCount(o int) generator.Problem {
 func w18ExplicitFormula(o int) generator.Problem {
 	switch o {
 	case 1:
-		k := w18N(1, 20)
+		k := w18N(1, 12)
 		ans := w18IPow(10, k)
 		f := map[string]string{}
 		w18I(f, "k", k)
@@ -474,7 +474,7 @@ func w18ExplicitFormula(o int) generator.Problem {
 		w18I(f, "k", k)
 		return w18P(o, fmt.Sprintf("Pairing the first %d nontrivial zeros with their conjugates leaves how many terms in the zero sum?", k), strconv.Itoa(k), fmt.Sprintf("Conjugate pairs combine into one real term each, so the count stays %d.", k), f)
 	default:
-		k := 2 * w18N(1, 20)
+		k := 2 * w18N(1, 12)
 		ans := w18IPow(10, k/2)
 		f := map[string]string{}
 		w18I(f, "k", k)

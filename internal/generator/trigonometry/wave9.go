@@ -283,9 +283,9 @@ func w9Taylor(kp int) generator.Problem {
 	f := map[string]string{}
 	switch kp {
 	case 1:
-		n := w9R(1, 9)
-		w9I(f, "n", n)
 		if rand.Intn(2) == 0 {
+			n := w9R(1, 8)
+			w9I(f, "n", n)
 			f["want"] = "denominator"
 			ans := w9Fact(2*n + 1)
 			return w9P(kp,
@@ -293,6 +293,8 @@ func w9Taylor(kp int) generator.Problem {
 				strconv.Itoa(ans),
 				fmt.Sprintf("$(2n+1)! = %d! = %d$.", 2*n+1, ans), f)
 		}
+		n := w9R(1, 12)
+		w9I(f, "n", n)
 		f["want"] = "exponent"
 		ans := 2*n + 1
 		return w9P(kp,
@@ -300,9 +302,9 @@ func w9Taylor(kp int) generator.Problem {
 			strconv.Itoa(ans),
 			fmt.Sprintf("$2n+1 = 2(%d) + 1 = %d$, so the powers of x are odd.", n, ans), f)
 	case 2:
-		n := w9R(1, 9)
-		w9I(f, "n", n)
 		if rand.Intn(2) == 0 {
+			n := w9R(1, 8)
+			w9I(f, "n", n)
 			f["want"] = "denominator"
 			ans := w9Fact(2 * n)
 			return w9P(kp,
@@ -310,6 +312,8 @@ func w9Taylor(kp int) generator.Problem {
 				strconv.Itoa(ans),
 				fmt.Sprintf("$(2n)! = %d! = %d$.", 2*n, ans), f)
 		}
+		n := w9R(1, 12)
+		w9I(f, "n", n)
 		f["want"] = "exponent"
 		ans := 2 * n
 		return w9P(kp,
@@ -339,7 +343,7 @@ func w9PowerIntegrals(kp int) generator.Problem {
 	f := map[string]string{}
 	switch kp {
 	case 1:
-		n := 1 + 2*rand.Intn(16)
+		n := 1 + 2*rand.Intn(13)
 		w9I(f, "n", n)
 		ans := w9DoubleFact(n - 1)
 		// The odd case contributes no factor of pi/2, and the value is
@@ -349,7 +353,7 @@ func w9PowerIntegrals(kp int) generator.Problem {
 			strconv.Itoa(ans),
 			fmt.Sprintf("$(%d-1)!! = %d$, and the denominator $n!!$ is %d, so the integral is %d/%d.", n, ans, w9DoubleFact(n), ans, w9DoubleFact(n)), f)
 	case 2:
-		n := 2 + 2*rand.Intn(15)
+		n := 2 + 2*rand.Intn(12)
 		w9I(f, "n", n)
 		ans := w9DoubleFact(n)
 		return w9P(kp,
