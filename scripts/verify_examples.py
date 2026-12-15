@@ -115,6 +115,10 @@ WAIVERS: list[tuple[str, str, str]] = [
      "noncommutative dihedral generators (scalar sampling misfires)"),
     ("algebraic-structures/dihedral-groups.md", "(r^js)(r^ks)",
      "noncommutative dihedral generators (scalar sampling misfires)"),
+    ("complex.geom.triangle.md", "z_1^{2}+z_2^{2}+z_3^{2}=z_1z_2+z_2z_3+z_3z_1",
+     "equilateral triangle criterion (characterization, not an identity over arbitrary triples)"),
+    ("complex.poly.unity_sum.md", "\\sum_{k=0}^{n-1}\\zeta^{k} = 0",
+     "primitive n-th root of unity hypothesis (zeta = e^{2 pi i / n}) lives in prose"),
 ]
 
 CONTRADICTION_RE = re.compile(r"contradiction|absurd|no solution|impossible", re.I)
