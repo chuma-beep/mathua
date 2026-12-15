@@ -3,6 +3,9 @@ package diagnostic
 import (
 	"encoding/json"
 	"testing"
+
+	"github.com/chuma-beep/mathua/internal/concepts"
+	"github.com/chuma-beep/mathua/internal/generator"
 )
 
 func TestSession_EncodeDecode_RoundTrip(t *testing.T) {
@@ -171,5 +174,63 @@ func TestEngine_FrontierAndKnowledgeConfidence(t *testing.T) {
 	conf["test_mutation"] = 1.0
 	if session.confidence["test_mutation"] != 0.0 {
 		t.Error("modifying returned confidence map mutated internal session state")
+	}
+}
+
+type repeatingSeqGen struct {
+	stems []string
+	idx   int
+}
+
+func (g *repeatingSeqGen) Generate(ctx generator.GeneratorContext) generator.Problem {
+	stem := g.stems[g.idx%len(g.stems)]
+	g.idx++
+	return generator.Problem{
+		Question: stem,
+		Answer:   "1",
+	}
+}
+
+func TestEngine_NextQuestionDeduplicatesAcrossProbesAndSnapshot(t *testing.T) {
+	// Report 546: re-probing a concept could serve the exact same question stem
+	// twice in one diagnostic session, including after a snapshot restore.
+	d, err := concepts.Build([]concepts.Concept{
+		{ID: "c1", Label: "Chain Power", Domain: "calc", Subdomain: "deriv", MasteryThreshold: concepts.MasteryThreshold{Streak: 3, AvgTimeSeconds: 10}},
+	})
+	if err != nil {
+		t.Fatalf("build dag: %v", err)
+	}
+	reg := generator.NewRegistry()
+	reg.Register("c1", &repeatingSeqGen{stems: []string{"Q1", "Q1", "Q2"}})
+
+	eng := NewEngine(d, reg)
+	session := eng.Start()
+	session.ID = "dedup-1"
+
+	p1, cid1, err := eng.NextQuestion(session)
+	if err != nil || cid1 != "c1" || p1.Question != "Q1" {
+		t.Fatalf("first probe: got (%v, %q, %v), want Q1", p1, cid1, err)
+	}
+	eng.RecordAnswer(session, cid1, true, true)
+
+	// Persist and restore the session to confirm seen_questions survives Encode/Decode.
+	raw, err := session.Encode()
+	if err != nil {
+		t.Fatalf("encode: %v", err)
+	}
+	restored, err := eng.Decode(raw)
+	if err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+
+	p2, cid2, err := eng.NextQuestion(restored)
+	if err != nil || cid2 != "c1" {
+		t.Fatalf("second probe: got (%v, %q, %v)", p2, cid2, err)
+	}
+	if p2.Question == p1.Question {
+		t.Fatalf("second probe repeated question %q despite newer variant available", p2.Question)
+	}
+	if p2.Question != "Q2" {
+		t.Fatalf("second probe got %q, want Q2", p2.Question)
 	}
 }

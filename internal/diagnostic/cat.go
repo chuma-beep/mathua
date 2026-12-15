@@ -95,6 +95,9 @@ type Session struct {
 	// retryUsed marks that the pending question's "silly mistake" retry was
 	// consumed; reset whenever NextQuestion serves a new problem.
 	retryUsed bool
+	// seenQuestions records every question stem already served in this session
+	// so re-probing a concept never repeats an identical question back to back.
+	seenQuestions map[string]bool
 
 	// 2PL Item Response Theory latent ability and measurement precision.
 	theta float64
@@ -211,8 +214,9 @@ type Snapshot struct {
 	// Focus survives a restart with the rest of the model. Without it a resumed
 	// run would fall back to probing the foundations first, which is the
 	// behaviour the focus exists to avoid.
-	Focus      map[string]bool `json:"focus,omitempty"`
-	TotalAsked int             `json:"total_asked"`
+	Focus         map[string]bool `json:"focus,omitempty"`
+	SeenQuestions []string        `json:"seen_questions,omitempty"`
+	TotalAsked    int             `json:"total_asked"`
 	RetryUsed  bool            `json:"retry_used"`
 	Theta      float64         `json:"theta,omitempty"`
 	SE         float64         `json:"se,omitempty"`
@@ -238,6 +242,11 @@ func (s *Session) Encode() ([]byte, error) {
 	for i := 0; i < len(attempts)-1; i++ {
 		attempts[i].BeliefSnapshot = nil
 	}
+	seen := make([]string, 0, len(s.seenQuestions))
+	for q := range s.seenQuestions {
+		seen = append(seen, q)
+	}
+	sort.Strings(seen)
 	snap := Snapshot{
 		ID:                s.ID,
 		StudentID:         s.StudentID,
@@ -258,6 +267,7 @@ func (s *Session) Encode() ([]byte, error) {
 		DoneSet:           s.doneSet,
 		SupplementalCount: s.supplementalCount,
 		Focus:             s.focus,
+		SeenQuestions:     seen,
 		TotalAsked:        s.totalAsked,
 		RetryUsed:         s.retryUsed,
 		Theta:             s.theta,
@@ -294,6 +304,10 @@ func (e *Engine) Decode(data []byte) (*Session, error) {
 	if state == "" {
 		state = StateProbing
 	}
+	seen := make(map[string]bool, len(snap.SeenQuestions))
+	for _, q := range snap.SeenQuestions {
+		seen[q] = true
+	}
 	s := &Session{
 		ID:                snap.ID,
 		StudentID:         snap.StudentID,
@@ -306,6 +320,7 @@ func (e *Engine) Decode(data []byte) (*Session, error) {
 		prevProblem:       snap.PrevProblem,
 		prevConceptID:     snap.PrevConceptID,
 		focus:             snap.Focus,
+		seenQuestions:     seen,
 		prevConceptName:   snap.PrevConceptName,
 		beliefs:           orZero(snap.Beliefs),
 		confidence:        orZero(snap.Confidence),
@@ -386,6 +401,7 @@ func (e *Engine) StartWithPathFocus(path []*concepts.Concept, focusIDs []string)
 		doneSet:           make(map[string]bool, len(path)),
 		supplementalCount: make(map[string]int),
 		focus:             focus,
+		seenQuestions:     make(map[string]bool),
 		theta:             0.0,
 		se:                1.0,
 	}
@@ -804,10 +820,24 @@ func (e *Engine) NextQuestion(s *Session) (*generator.Problem, string, error) {
 	if s.probeCounts[cid] >= 3 {
 		difficulty = 0.8
 	}
-	p, err := e.registry.Generate(cid, difficulty)
-	if err != nil {
-		return nil, "", err
+	const maxDedupDraws = 16
+	var (
+		p   generator.Problem
+		err error
+	)
+	for draw := 0; draw < maxDedupDraws; draw++ {
+		p, err = e.registry.Generate(cid, difficulty)
+		if err != nil {
+			return nil, "", err
+		}
+		if !s.seenQuestions[p.Question] {
+			break
+		}
 	}
+	if s.seenQuestions == nil {
+		s.seenQuestions = make(map[string]bool)
+	}
+	s.seenQuestions[p.Question] = true
 	// Keep the superseded pending question: a retry voids its attempt and
 	// takes the student back to it (responses always stage the next one).
 	s.prevProblem, s.prevConceptID, s.prevConceptName = s.LastProblem, s.LastConceptID, s.LastConceptName
