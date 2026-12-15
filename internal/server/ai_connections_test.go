@@ -155,6 +155,20 @@ func TestAIConnectionsMultiAccountNoSilentFallbackAndAttribution(t *testing.T) {
 		t.Fatalf("Bob must not see Alice usage: %d %s", rr.Code, rr.Body.String())
 	}
 
+	// 7b. Floating /api/ai/assistant routes through Alice's connected provider
+	// with personal BYOK attribution metadata.
+	rr = doReq(http.MethodPost, "/api/ai/assistant", aliceToken, `{"message":"Explain derivatives intuitively"}`)
+	if rr.Code != http.StatusOK {
+		t.Fatalf("assistant BYOK call failed: %d %s", rr.Code, rr.Body.String())
+	}
+	var assistResp aiAssistantResponse
+	if err := json.Unmarshal(rr.Body.Bytes(), &assistResp); err != nil {
+		t.Fatalf("decode assistant response: %v", err)
+	}
+	if !assistResp.UsingUserModel || assistResp.ProviderID != "openrouter" || assistResp.ProviderName != "OpenRouter" || assistResp.ModelID == "" {
+		t.Fatalf("expected BYOK attribution on /api/ai/assistant, got %+v", assistResp)
+	}
+
 	// 8. Disposable guest accounts (ordinary UUIDs, not guest_ prefix) cannot connect AI providers.
 	guestRR := doReq(http.MethodPost, "/api/auth/guest", "", `{"name":"Guest"}`)
 	if guestRR.Code != http.StatusOK {

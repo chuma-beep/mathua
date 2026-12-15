@@ -4405,15 +4405,18 @@ export interface AssistantPart {
 export interface AssistantReply {
 	reply: string
 	segments: AssistantPart[]
+	provider_id?: string
+	provider_name?: string
+	model_id?: string
+	using_user_model?: boolean
 }
 
 /**
- * Ask the product assistant. It answers "what is Mathua" and "where do I
- * start"; it is not a tutor and holds no concept or mastery context. `history`
- * is replayed so the assistant can follow up on its own clarifying question; the
- * server bounds it and keeps only user and assistant turns. Throws when AI is
- * unavailable or the quota is spent, so the caller shows "unavailable" rather
- * than a wrong answer.
+ * Ask the floating assistant. For visitors on the shared key it answers product
+ * orientation questions; for Plus learners with a connected AI provider it runs
+ * as their personal math and Mathua assistant and returns attribution metadata.
+ * `history` is replayed so follow-up questions keep context; the server bounds
+ * it and keeps only user and assistant turns.
  */
 export async function askAssistant(body: { message: string; history?: AssistantTurn[] }): Promise<AssistantReply> {
 	const headers = { 'Content-Type': 'application/json', ...getAuthHeaders() } satisfies Record<string, string>
@@ -4424,7 +4427,14 @@ export async function askAssistant(body: { message: string; history?: AssistantT
 	})
 	if (!res.ok) await throwWithResponse(res, `Assistant unavailable: ${res.status}`)
 	const data = (await res.json()) as AssistantReply
-	return { reply: data.reply, segments: data.segments ?? [] }
+	return {
+		reply: data.reply,
+		segments: data.segments ?? [],
+		provider_id: data.provider_id,
+		provider_name: data.provider_name,
+		model_id: data.model_id,
+		using_user_model: data.using_user_model,
+	}
 }
 
 export interface GoalScopeRes {

@@ -7,11 +7,38 @@ import AssistantDock, {
 
 const getConfigMock = vi.fn()
 const askAssistantMock = vi.fn()
+let mockedModelSelection: { connection: { id: string; label: string; default_model: string } | null; model: string } = {
+	connection: null,
+	model: '',
+}
 
 vi.mock('../lib/api', () => ({
 	getConfig: (...a: unknown[]) => getConfigMock(...a),
 	askAssistant: (...a: unknown[]) => askAssistantMock(...a),
 }))
+
+vi.mock('../components/ai/AIModelButton', async () => {
+	const React = await import('react')
+	return {
+		default: ({
+			taskKey,
+			onChanged,
+		}: {
+			taskKey: string
+			onChanged?: (state: typeof mockedModelSelection) => void
+		}) => {
+			React.useEffect(() => {
+				onChanged?.(mockedModelSelection)
+			}, [onChanged])
+			if (!mockedModelSelection.connection) return null
+			return (
+				<button type="button" data-testid="assistant-model-button" data-task-key={taskKey}>
+					{mockedModelSelection.connection.label} · {mockedModelSelection.model}
+				</button>
+			)
+		},
+	}
+})
 
 vi.mock('next/link', () => ({
 	default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -48,6 +75,7 @@ function openPanel() {
 beforeEach(() => {
 	getConfigMock.mockReset()
 	askAssistantMock.mockReset()
+	mockedModelSelection = { connection: null, model: '' }
 	// These tests are about what the panel does, not about the notice that comes
 	// before it. Seeding the acceptance keeps that step out of their way, and the
 	// consent block below removes the seed to test the step itself.
@@ -170,6 +198,35 @@ describe('AssistantDock', () => {
 		fireEvent.click(screen.getByRole('button', { name: 'Send' }))
 
 		expect(await screen.findByText(/today’s limit/i)).toBeInTheDocument()
+	})
+
+	it('switches to personal math assistant mode and shows attribution when a BYOK model is connected', async () => {
+		mockedModelSelection = {
+			connection: { id: 'aic_1', label: 'DeepSeek', default_model: 'deepseek-chat' },
+			model: 'deepseek-chat',
+		}
+		getConfigMock.mockResolvedValue({ ai_enabled: true })
+		askAssistantMock.mockResolvedValue({
+			reply: 'By parts uses $\\int u\\,dv = uv - \\int v\\,du$.',
+			segments: [{ text: 'By parts uses $\\int u\\,dv = uv - \\int v\\,du$.' }],
+			provider_id: 'deepseek',
+			provider_name: 'DeepSeek',
+			model_id: 'deepseek-chat',
+			using_user_model: true,
+		})
+		render(<AssistantDock />)
+
+		await screen.findByRole('button', { name: 'Open assistant' })
+		openPanel()
+
+		const modelBtn = await screen.findByTestId('assistant-model-button')
+		expect(modelBtn).toHaveAttribute('data-task-key', 'assistant')
+		expect(screen.getByText(/Connected to DeepSeek · deepseek-chat/i)).toBeInTheDocument()
+		expect(screen.getByPlaceholderText(/Ask your AI assistant anything about math/i)).toBeInTheDocument()
+
+		fireEvent.click(screen.getByRole('button', { name: 'Walk through integration by parts' }))
+		expect(await screen.findByText(/By parts uses/i)).toBeInTheDocument()
+		expect(screen.getAllByText('DeepSeek · deepseek-chat').length).toBeGreaterThanOrEqual(2)
 	})
 })
 

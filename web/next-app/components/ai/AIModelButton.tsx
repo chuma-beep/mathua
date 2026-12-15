@@ -31,6 +31,7 @@ export interface AIModelButtonProps {
     | 'course_map_structure'
     | 'concept_explain'
     | 'study_feedback'
+    | 'assistant'
   taskLabel?: string
   compact?: boolean
   className?: string

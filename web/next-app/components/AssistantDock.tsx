@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { askAssistant, getConfig, type AssistantPart, type AssistantTurn } from '../lib/api'
+import { askAssistant, getConfig, type AIConnectionView, type AssistantPart, type AssistantTurn } from '../lib/api'
 import { splitMath } from '../lib/assistantMath'
 import { ArrowUp, Bell, Close, MessagesSquare } from './icons'
 import { useAnnouncementsFeed } from './announcements/useAnnouncementsFeed'
+import AIModelButton from './ai/AIModelButton'
 
 // KaTeX is a large dependency and the dock is mounted in the root layout, so it
 // would otherwise be pulled into every route's bundle. Loading it through a
@@ -58,9 +59,10 @@ function AssistantText({ text }: { text: string }) {
 // produce different copy, because "try again later" is wrong advice for a limit
 // that resets tomorrow.
 
-type Bubble = AssistantTurn & { parts?: AssistantPart[] }
+type Bubble = AssistantTurn & { parts?: AssistantPart[]; providerLabel?: string }
 
 const SUGGESTIONS = ['What is Mathua?', 'Where should I start?']
+const BYOK_SUGGESTIONS = ['Explain derivatives intuitively', 'Walk through integration by parts', 'Where should I start?']
 
 // AREAS is what the panel offers when the assistant cannot answer. These are
 // routes the app owns regardless of AI, so the dock is useful in a deployment
@@ -97,10 +99,13 @@ export const ASSISTANT_CONSENT_VERSION = 'v1'
 // is not 'given', because that would render an input nobody has agreed to yet.
 type Consent = 'unknown' | 'given' | 'needed'
 
-function failureCopy(e: unknown): string {
+function failureCopy(e: unknown, isConnected: boolean): string {
 	const message = e instanceof Error ? e.message : ''
 	if (message.includes('429')) {
 		return 'That is today\u2019s limit for the assistant. The rest of Mathua works as usual.'
+	}
+	if (isConnected && message && !message.startsWith('Assistant unavailable:')) {
+		return message
 	}
 	return 'The assistant is unavailable right now. Everything else still works.'
 }
@@ -114,23 +119,43 @@ export default function AssistantDock() {
 	const [draft, setDraft] = useState('')
 	const [busy, setBusy] = useState(false)
 	const [error, setError] = useState('')
+	const [activeModel, setActiveModel] = useState<{ label: string; model: string } | null>(null)
 	const inputRef = useRef<HTMLInputElement>(null)
 	const listRef = useRef<HTMLDivElement>(null)
 
+	const handleModelChanged = useCallback(
+		(state: { connection: AIConnectionView | null; model: string }) => {
+			if (state.connection) {
+				setActiveModel({
+					label: state.connection.label,
+					model: state.model || state.connection.default_model,
+				})
+			} else {
+				setActiveModel(null)
+			}
+		},
+		[],
+	)
+
 	useEffect(() => {
 		let alive = true
-		getConfig()
-			.then(c => {
-				if (alive) setStatus(c?.ai_enabled ? 'on' : 'off')
-			})
-			.catch(() => {
-				// A config read that fails is not a reason to show an assistant that
-				// cannot answer, but it is also not a reason to hide a control the
-				// page now always offers; the panel says it is unavailable instead.
-				if (alive) setStatus('off')
-			})
+		const loadConfig = () => {
+			getConfig()
+				.then(c => {
+					if (alive) setStatus(c?.ai_enabled ? 'on' : 'off')
+				})
+				.catch(() => {
+					// A config read that fails is not a reason to show an assistant that
+					// cannot answer, but it is also not a reason to hide a control the
+					// page now always offers; the panel says it is unavailable instead.
+					if (alive) setStatus('off')
+				})
+		}
+		loadConfig()
+		window.addEventListener('mathua:ai-connections-changed', loadConfig)
 		return () => {
 			alive = false
+			window.removeEventListener('mathua:ai-connections-changed', loadConfig)
 		}
 	}, [])
 
@@ -188,14 +213,17 @@ export default function AssistantDock() {
 			setBusy(true)
 			try {
 				const res = await askAssistant({ message, history })
-				setTurns(t => [...t, { role: 'assistant', content: res.reply, parts: res.segments }])
+				const providerLabel = res.using_user_model
+					? [res.provider_name || res.provider_id, res.model_id].filter(Boolean).join(' · ')
+					: undefined
+				setTurns(t => [...t, { role: 'assistant', content: res.reply, parts: res.segments, providerLabel }])
 			} catch (e) {
-				setError(failureCopy(e))
+				setError(failureCopy(e, activeModel !== null))
 			} finally {
 				setBusy(false)
 			}
 		},
-		[busy, status, turns, consent],
+		[busy, status, turns, consent, activeModel],
 	)
 
 	const announcements = useAnnouncementsFeed()
@@ -210,18 +238,32 @@ export default function AssistantDock() {
 				<section
 					role="dialog"
 					aria-label="Mathua assistant"
-					className="flex h-[min(28rem,70dvh)] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-none border border-mathua-border bg-mathua-bg shadow-xl"
+					className={[
+						'flex flex-col overflow-hidden rounded-none border border-mathua-border bg-mathua-bg shadow-xl',
+						activeModel
+							? 'h-[min(32rem,74dvh)] w-[min(25rem,calc(100vw-2rem))]'
+							: 'h-[min(28rem,70dvh)] w-[min(22rem,calc(100vw-2rem))]',
+					].join(' ')}
 				>
-					<header className="shrink-0 flex items-center justify-between border-b border-mathua-border px-3 py-2">
-						<p className="font-mono text-[11px] tracking-wider text-mathua-muted uppercase">Assistant</p>
-						<button
-							type="button"
-							onClick={() => setOpen(false)}
-							className="rounded-none p-1 text-mathua-muted hover:bg-mathua-surface-elevated hover:text-mathua-primary"
-							aria-label="Close assistant"
-						>
-							<Close size={14} />
-						</button>
+					<header className="shrink-0 flex items-center justify-between gap-2 border-b border-mathua-border px-3 py-2">
+						<p className="shrink-0 font-mono text-[11px] tracking-wider text-mathua-muted uppercase">Assistant</p>
+						<div className="flex min-w-0 items-center gap-1.5">
+							<AIModelButton
+								taskKey="assistant"
+								taskLabel="Assistant"
+								compact
+								className="max-w-[185px]"
+								onChanged={handleModelChanged}
+							/>
+							<button
+								type="button"
+								onClick={() => setOpen(false)}
+								className="shrink-0 rounded-none p-1 text-mathua-muted hover:bg-mathua-surface-elevated hover:text-mathua-primary"
+								aria-label="Close assistant"
+							>
+								<Close size={14} />
+							</button>
+						</div>
 					</header>
 
 					{status !== 'on' && (
@@ -296,10 +338,12 @@ export default function AssistantDock() {
 						{turns.length === 0 && (
 							<div className="space-y-2">
 								<p className="text-[13px] leading-relaxed text-mathua-muted">
-									Ask what Mathua is or where to begin. Answers are short, and you can follow the links.
+									{activeModel
+										? `Connected to ${activeModel.label}${activeModel.model ? ` · ${activeModel.model}` : ''}. Ask any math question, request step-by-step explanations or ask where to go in Mathua.`
+										: 'Ask what Mathua is or where to begin. Answers are short, and you can follow the links.'}
 								</p>
 								<div className="flex flex-wrap gap-2">
-									{SUGGESTIONS.map(s => (
+									{(activeModel ? BYOK_SUGGESTIONS : SUGGESTIONS).map(s => (
 										<button
 											key={s}
 											type="button"
@@ -339,6 +383,11 @@ export default function AssistantDock() {
 												),
 											)
 										: t.content}
+									{t.providerLabel && (
+										<p className="mt-1.5 border-t border-mathua-border pt-1 font-mono text-[10px] text-mathua-muted">
+											{t.providerLabel}
+										</p>
+									)}
 								</div>
 							</div>
 						))}
@@ -359,7 +408,7 @@ export default function AssistantDock() {
 							value={draft}
 							onChange={e => setDraft(e.target.value)}
 							maxLength={2000}
-							placeholder="Ask about Mathua"
+							placeholder={activeModel ? 'Ask your AI assistant anything about math' : 'Ask about Mathua'}
 							aria-label="Your question"
 							className="min-h-[44px] sm:min-h-[36px] min-w-0 flex-1 bg-transparent px-1 text-sm sm:text-[13px] text-mathua-primary outline-none placeholder:text-mathua-muted"
 						/>

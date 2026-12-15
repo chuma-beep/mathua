@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/chuma-beep/mathua/internal/ai"
+	"github.com/chuma-beep/mathua/internal/ai/ecosystem"
 	"github.com/chuma-beep/mathua/internal/entitlements"
 )
 
@@ -80,9 +81,15 @@ type aiAssistantPart struct {
 type aiAssistantResponse struct {
 	// Reply is the same text as the parts, flattened. It is what a client that
 	// does not render links shows, and what the conversation history replays.
-	Reply    string            `json:"reply"`
-	Segments []aiAssistantPart `json:"segments"`
+	Reply          string            `json:"reply"`
+	Segments       []aiAssistantPart `json:"segments"`
+	ProviderID     string            `json:"provider_id,omitempty"`
+	ProviderName   string            `json:"provider_name,omitempty"`
+	ModelID        string            `json:"model_id,omitempty"`
+	UsingUserModel bool              `json:"using_user_model,omitempty"`
 }
+
+const byokAssistantMinMaxTokens = 2048
 
 // assistantAreas are the fixed places the assistant may point at, beside the
 // destination catalogue. Hrefs live here and nowhere else.
@@ -292,17 +299,33 @@ func (s *Server) handleAIAssistant(w http.ResponseWriter, r *http.Request) {
 		Destinations: assistantDestinations(s.goalCandidates()),
 		Areas:        assistantContextAreas(),
 		History:      sanitizeAssistantHistory(req.History),
+		PersonalBYOK: isBYOK,
+	}
+	maxTokens := s.aiAssistantMaxTokens
+	if isBYOK && maxTokens < byokAssistantMinMaxTokens {
+		maxTokens = byokAssistantMinMaxTokens
 	}
 	res, err := completer.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
 		Messages:  actx.Messages(),
-		MaxTokens: s.aiAssistantMaxTokens,
+		MaxTokens: maxTokens,
 	})
 	if err != nil {
 		s.writeAIError(w, "assistant", err)
 		return
 	}
 	reply, segments := assistantLinks(res.Response.Text, actx.Destinations)
-	writeJSON(w, aiAssistantResponse{Reply: reply, Segments: segments})
+	out := aiAssistantResponse{Reply: reply, Segments: segments}
+	if isBYOK {
+		out.UsingUserModel = true
+		out.ProviderID = res.Provider
+		out.ModelID = res.Response.Model
+		if m, ok := ecosystem.Lookup(res.Provider); ok && m.Name != "" {
+			out.ProviderName = m.Name
+		} else {
+			out.ProviderName = res.Provider
+		}
+	}
+	writeJSON(w, out)
 }
 
 // Goal-scope reasons. They exist so a failure is not silently indistinguishable

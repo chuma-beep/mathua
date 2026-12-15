@@ -250,3 +250,26 @@ func TestAssistantPromptRequestsLinkMarkers(t *testing.T) {
 		t.Fatal("the prompt no longer asks for [[id]] markers, so no reply can produce a link")
 	}
 }
+
+func TestAssistantPersonalBYOKModeAllowsMathAndDropsSecrets(t *testing.T) {
+	const sentinel = "EXPECTED-ANSWER-BYOK-9a1"
+	c := AssistantContext{
+		Message:        "Walk me through integrating x e^x by parts.",
+		LearnerName:    "Alice",
+		LearnerEmail:   "alice@example.test",
+		StudentID:      "student-42",
+		ExpectedAnswer: sentinel,
+		PersonalBYOK:   true,
+	}
+	got := joinMessages(c.Messages())
+	for _, forbidden := range []string{sentinel, "Alice", "alice@example.test", "student-42", "You do not solve or work through mathematics"} {
+		if strings.Contains(got, forbidden) {
+			t.Errorf("personal BYOK prompt should not contain %q", forbidden)
+		}
+	}
+	for _, want := range []string{"personal mathematics", "$...$", "[["} {
+		if !strings.Contains(got, want) {
+			t.Errorf("personal BYOK prompt missing %q", want)
+		}
+	}
+}

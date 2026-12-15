@@ -41,7 +41,7 @@ var aiTaskCatalog = []TaskSpec{
 	{Key: "course_map_structure", Label: "Course Map Alignment", Description: "Map syllabus topics to Mathua concepts and prerequisites.", RequiresStructuredJSON: true},
 	{Key: "concept_explain", Label: "Concept Explanations", Description: "Short clarifying explanations and examples.", RequiresStructuredJSON: false},
 	{Key: "study_feedback", Label: "Study Assistance", Description: "Permitted study hints and feedback.", RequiresStructuredJSON: false},
-	{Key: "assistant", Label: "Corner Assistant", Description: "Product orientation and quick handoff to Socratic reasoning.", RequiresStructuredJSON: false},
+	{Key: "assistant", Label: "Floating Assistant", Description: "Personal math and Mathua assistant chat in the floating corner dock.", RequiresStructuredJSON: false},
 	{Key: "document_assistant", Label: "Document Assistant", Description: "Answer questions over your uploaded documents with citations.", RequiresStructuredJSON: false},
 }
 

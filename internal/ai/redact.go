@@ -60,6 +60,16 @@ You do not solve or work through mathematics. What you are asked is one of three
 - Do not claim to know anyone's progress, results or grades.
 - Reply in plain prose, at most four short sentences. No Markdown and no lists. The one exception is mathematics, which you write between dollar signs, like $x^2$ or $\frac{dy}{dx}$; nothing else in the reply is formatting.`
 
+const personalAssistantSystemPrompt = `You are the learner's personal mathematics and Mathua assistant, powered by their own connected AI model.
+Help them understand mathematics clearly, walk through concepts, methods and worked steps, answer follow-up questions and point them to helpful Mathua destinations when relevant.
+Write mathematics using $...$ for inline math and $$...$$ for display equations so the app renders it cleanly with KaTeX.`
+
+const personalAssistantRules = `Guidelines:
+- Answer mathematics questions directly, accurately and clearly. Explain the intuition and steps when helpful.
+- Format all mathematical expressions between dollar signs ($...$ inline or $$...$$ display). Write clean plain prose without raw HTML.
+- When you recommend a Mathua destination or area from the catalogue, write its id in double square brackets like [[calculus]] or [[reasoning]] so the app turns it into a clickable link. Use only ids from the list you are given.
+- Do not invent Mathua courses, prices or dates, and do not claim to see private grades, streaks or account records you were not given.`
+
 // maxDescriptionRunes bounds one catalogue description. The list is authored
 // product data, but a long description would still push a prompt past a small
 // provider's context window, and the assistant needs the name, not the essay.
@@ -116,6 +126,10 @@ type AssistantContext struct {
 	// holding the answer cannot pass it through by accident, and so
 	// TestAssistantMessagesNeverLeakExpectedAnswer can prove the drop.
 	ExpectedAnswer string
+	// PersonalBYOK switches the prompt from the locked-down public FAQ bot to
+	// the learner's personal mathematics assistant when their own connected AI
+	// provider is serving the request.
+	PersonalBYOK bool
 }
 
 // Class is the data class of the messages Messages produces. Even with no
@@ -129,8 +143,14 @@ func (c AssistantContext) Class() DataClass { return DataPseudonymous }
 // StudentID and ExpectedAnswer are ignored, which is what makes the function
 // safe to call with a fully populated context from the server.
 func (c AssistantContext) Messages() []Message {
+	sysPrompt := assistantSystemPrompt
+	rules := assistantRules
+	if c.PersonalBYOK {
+		sysPrompt = personalAssistantSystemPrompt
+		rules = personalAssistantRules
+	}
 	msgs := make([]Message, 0, len(c.History)+3)
-	msgs = append(msgs, Message{Role: RoleSystem, Content: assistantSystemPrompt})
+	msgs = append(msgs, Message{Role: RoleSystem, Content: sysPrompt})
 	if catalogue := c.Catalogue(); catalogue != "" {
 		msgs = append(msgs, Message{Role: RoleSystem, Content: catalogue})
 	}
@@ -144,7 +164,7 @@ func (c AssistantContext) Messages() []Message {
 	}
 	// The rules go after the history and immediately before the visitor's turn:
 	// see the comment on assistantRules for why recency is part of the design.
-	msgs = append(msgs, Message{Role: RoleSystem, Content: assistantRules})
+	msgs = append(msgs, Message{Role: RoleSystem, Content: rules})
 	msgs = append(msgs, Message{Role: RoleUser, Content: c.Message})
 	return msgs
 }
