@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { LeaderboardBoard, MyLeague } from '../lib/api'
 import { weekStartKey } from '../lib/leaderboard-period'
 import LeaderboardPage from '../app/leaderboard/page'
@@ -83,6 +83,22 @@ function league(overrides: Partial<MyLeague> = {}): MyLeague {
   }
 }
 
+// The pickers are calendar-driven, so the wall clock decides which month is on
+// screen and which Monday the board already has selected. On a Tuesday the day
+// named below is that Monday, and clicking it deselects instead of picking, so
+// the suite changed behaviour from one day to the next. Pinning a Wednesday
+// removes both dependencies and keeps the run deterministic.
+const NOW = new Date(2026, 11, 9, 10, 0, 0)
+
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(NOW)
+})
+
+afterAll(() => {
+  vi.useRealTimers()
+})
+
 beforeEach(() => {
   params.current = new URLSearchParams()
   getLeaderboard.mockReset().mockResolvedValue(board())
@@ -115,6 +131,21 @@ describe('leaderboard periods', () => {
     expect(screen.queryByRole('tab', { name: 'Month' })).toBeNull()
   })
 
+  it('hides Month when this week began in the previous month', async () => {
+    // The first week of a month usually starts in the month before it. That
+    // Monday is this week's data, not an archive, so the tab must stay hidden.
+    // This is the case that failed on 1 December 2026.
+    vi.setSystemTime(new Date(2026, 11, 1, 10, 0, 0))
+    try {
+      getLeaderboard.mockResolvedValue(board({ earliest_anchor: weekStartKey(new Date()) }))
+      render(<LeaderboardPage />)
+      await screen.findByRole('table')
+      expect(screen.queryByRole('tab', { name: 'Month' })).toBeNull()
+    } finally {
+      vi.setSystemTime(NOW)
+    }
+  })
+
   it('offers Month once an earlier month exists', async () => {
     render(<LeaderboardPage />)
     await screen.findByRole('table')
@@ -125,7 +156,9 @@ describe('leaderboard periods', () => {
     const today = new Date()
     // Address the cell by its ISO date. A day number can appear twice when the
     // displayed month shows the neighbouring month's days as outside days.
-    // Yesterday is always enabled and always rendered in the grid.
+    // The clock is pinned to a Wednesday, so yesterday is a Tuesday: inside
+    // the displayed month, enabled, and not the Monday the board selected,
+    // which clicking would deselect rather than pick.
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1)
     const iso = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`
     const expected = weekStartKey(day)
