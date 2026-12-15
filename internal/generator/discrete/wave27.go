@@ -235,6 +235,11 @@ func w27Huffman(o int) generator.Problem {
 func w27Backtracking(o int) generator.Problem {
 	n := w27N(2, 60)
 	k := w27N(2, 12)
+	if o == 2 {
+		// Keep k^n <= 5^5 = 3125 so leaf counts stay exact and human-computable.
+		n = w27N(2, 5)
+		k = w27N(2, 5)
+	}
 	f := map[string]string{}
 	w27I(f, "n", n)
 	w27I(f, "k", k)
@@ -511,6 +516,9 @@ func w27Ackermann(o int) generator.Problem {
 func w27Cardinality(o int) generator.Problem {
 	n := w27N(1, 20)
 	m := w27N(1, 20)
+	if o == 1 {
+		n = w27N(1, 10)
+	}
 	f := map[string]string{}
 	w27I(f, "n", n)
 	w27I(f, "m", m)
@@ -527,6 +535,17 @@ func w27Cardinality(o int) generator.Problem {
 func w27Cartesian(o int) generator.Problem {
 	n := w27N(1, 20)
 	m := w27N(1, 20)
+	if o != 1 && o != 2 {
+		// Pick (n, m) with 2 <= n*m <= 12 so 2^(n*m) <= 4096 never overflows int64.
+		pairs := [][2]int{
+			{1, 2}, {1, 3}, {1, 4}, {1, 5}, {1, 6}, {1, 7}, {1, 8}, {1, 9}, {1, 10},
+			{2, 2}, {2, 3}, {2, 4}, {2, 5}, {2, 6},
+			{3, 2}, {3, 3}, {3, 4},
+			{4, 2}, {4, 3}, {5, 2}, {6, 2},
+		}
+		pick := pairs[rand.Intn(len(pairs))]
+		n, m = pick[0], pick[1]
+	}
 	f := map[string]string{}
 	w27I(f, "n", n)
 	w27I(f, "m", m)
@@ -536,7 +555,7 @@ func w27Cartesian(o int) generator.Problem {
 	case 2:
 		return w27P(o, fmt.Sprintf("An ordered pair built from a set of size %d has how many coordinates?", n), "2", "A pair has two coordinates.", f)
 	default:
-		return w27P(o, fmt.Sprintf("The power set of a product of size %d has how many members?", n*m), strconv.Itoa(w27Pow(2, n*m)), "A set of size k has 2^k subsets.", f)
+		return w27P(o, fmt.Sprintf("Sets of sizes %d and %d form a product of size %d. How many members does its power set have?", n, m, n*m), strconv.Itoa(w27Pow(2, n*m)), "A set of size k has 2^k subsets.", f)
 	}
 }
 
@@ -564,7 +583,7 @@ func w27Lattice(o int) generator.Problem {
 	case 2:
 		return w27P(o, fmt.Sprintf("Each pair in a lattice of %d elements has a join and a meet. How many binary operations does that define?", n), "2", "Join and meet are two operations.", f)
 	default:
-		return w27P(o, fmt.Sprintf("A bounded lattice has %d bounds. How many bounds are there?", n), "2", "A bottom and a top.", f)
+		return w27P(o, fmt.Sprintf("A bounded lattice of %d elements has both a least element (bottom) and a greatest element (top). How many distinguished bounds does it have?", n), "2", "A bounded lattice has two distinguished bounds: a bottom and a top.", f)
 	}
 }
 

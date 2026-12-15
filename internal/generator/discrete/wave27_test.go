@@ -398,3 +398,16 @@ func TestWave27AnswersRecompute(t *testing.T) {
 		}
 	}
 }
+
+// Report 554: w27Cartesian and w27Backtracking could overflow 64-bit int in
+// w27Pow (e.g., 2^342 became 0). Every power answer must stay positive and bounded.
+func TestWave27PowerAnswersNeverOverflow(t *testing.T) {
+	for i := 0; i < 200; i++ {
+		for _, p := range []generator.Problem{w27Cartesian(3), w27Cardinality(1), w27Backtracking(2)} {
+			v, err := strconv.Atoi(p.Answer)
+			if err != nil || v <= 0 || v > 10000 {
+				t.Fatalf("power answer out of safe range: %q (question=%q facts=%v)", p.Answer, p.Question, p.Facts)
+			}
+		}
+	}
+}
