@@ -278,3 +278,17 @@ func TestDiscontinuityChoicesCoverEveryKind(t *testing.T) {
 		t.Fatalf("300 draws produced %d discontinuity kinds, want 4: %v", len(seen), seen)
 	}
 }
+
+// The grader strips the learner's +C only when the expected answer carries one,
+// so an antiderivative published without it rejects a correct "2x^4 + C".
+func TestIntegralPowerRulePublishesTheConstant(t *testing.T) {
+	for range 50 {
+		p := (&integralPowerRuleGen{}).Generate(generator.GeneratorContext{Difficulty: rand.Float64()})
+		if !strings.HasSuffix(p.Answer, "+C") {
+			t.Fatalf("answer %q has no +C\nquestion: %s", p.Answer, p.Question)
+		}
+		if strings.Contains(p.Question, "omit") {
+			t.Fatalf("stem tells the learner to drop the constant: %s", p.Question)
+		}
+	}
+}
