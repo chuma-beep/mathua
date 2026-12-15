@@ -217,9 +217,9 @@ type Snapshot struct {
 	Focus         map[string]bool `json:"focus,omitempty"`
 	SeenQuestions []string        `json:"seen_questions,omitempty"`
 	TotalAsked    int             `json:"total_asked"`
-	RetryUsed  bool            `json:"retry_used"`
-	Theta      float64         `json:"theta,omitempty"`
-	SE         float64         `json:"se,omitempty"`
+	RetryUsed     bool            `json:"retry_used"`
+	Theta         float64         `json:"theta,omitempty"`
+	SE            float64         `json:"se,omitempty"`
 }
 
 // Encode renders the session for storage. The lock is held across marshaling,
