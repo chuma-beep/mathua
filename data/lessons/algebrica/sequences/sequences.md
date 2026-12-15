@@ -118,10 +118,10 @@ Regrouping a finite sum of pairs is legitimate, so all the $\alpha a_k$ terms co
 
 **Step 3.** Sum: $5 + 7 + 9 + 11 + 13 = 45$. Using linearity, $2\sum_{k=3}^{7}k - 5 = 2(25) - 5 = 45$, since $\sum_{k=3}^{7} k = 3+4+5+6+7 = 25$.
 
-**Answer.** $45$.
+**Answer.** 45.
 
 **Check.** The sequence is arithmetic with $d = 2$, so $S = \frac{5(5+13)}{2} = 45$, agreeing with the direct sum.
 
 ### Common mistake
 
-Counting the range $3$ to $7$ as $7 - 3 = 4$ terms. The count is always $n - m + 1$; with four terms the sum would be $5+7+9+11 = 32$, which omits the final term.
+Counting the range 3 to 7 as $7 - 3 = 4$ terms. The count is always $n - m + 1$; with four terms the sum would be $5+7+9+11 = 32$, which omits the final term.

@@ -32,9 +32,9 @@ Machine 1 makes 60% of the output with a 2% defect rate, machine 2 makes 40% wit
 
 **Step 3.** $P(M_2\mid D)=0.02/0.032=0.625$.
 
-**Answer.** $P(D)=0.032$, with posterior probabilities $0.375$ and $0.625$.
+**Answer.** $P(D)=0.032$, with posterior probabilities 0.375 and 0.625.
 
-**Check.** The posteriors sum to 1, and machine 2, despite the smaller share of output, makes most of the defects because its rate is $2.5$ times higher.
+**Check.** The posteriors sum to 1, and machine 2, despite the smaller share of output, makes most of the defects because its rate is 2.5 times higher.
 
 ### Common mistake
 

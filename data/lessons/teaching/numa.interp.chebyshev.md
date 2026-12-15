@@ -24,13 +24,13 @@ The Chebyshev polynomial satisfies $T_m(\cos\theta)=\cos m\theta$, so $|T_m|\le1
 
 ## Worked example
 
-**Step 1.** For three nodes, $x_k=\cos\frac{(2k+1)\pi}{6}$, giving $0.8660$, $0$, $-0.8660$.
+**Step 1.** For three nodes, $x_k=\cos\frac{(2k+1)\pi}{6}$, giving 0.8660, 0, $-0.8660$.
 **Step 2.** The node polynomial is $x(x^2-0.75)=x^3-0.75x$, which is monic of degree 3.
 **Step 3.** Its derivative $3x^2-0.75$ vanishes at $x=\pm0.5$, where the polynomial equals $\mp0.25$.
 
 **Answer.** node polynomial $x^3-0.75x$ with sup norm exactly $0.25=2^{-2}$.
 
-**Check.** At $x=0.5$: $0.125-0.375=-0.25$, and at $x=-0.5$: $0.25$: both attain the bound.
+**Check.** At $x=0.5$: $0.125-0.375=-0.25$, and at $x=-0.5$: 0.25: both attain the bound.
 
 ### Common mistake
 

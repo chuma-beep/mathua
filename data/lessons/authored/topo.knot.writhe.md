@@ -67,5 +67,5 @@ meaning of signed intersections.
 ### Counterexample
 
 The writhe of a diagram is not an invariant of the knot. Add one kink to a trefoil diagram: the knot
-is still the trefoil, but the writhe has changed from $3$ to $4$ (for a positive kink). This is
+is still the trefoil, but the writhe has changed from 3 to 4 (for a positive kink). This is
 precisely why the Kauffman bracket must be normalised by $(-A^3)^{-w}$ to produce an invariant.

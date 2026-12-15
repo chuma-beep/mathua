@@ -116,7 +116,7 @@ Find the rank of $A=\begin{pmatrix}1&2&3\\2&4&6\\1&1&1\end{pmatrix}$.
 
 **Step 2.** Two nonzero rows remain, with pivots in columns 1 and 2.
 
-**Step 3.** Rank $2$, nullity $3-2=1$.
+**Step 3.** Rank 2, nullity $3-2=1$.
 
 **Answer.** $\operatorname{rank}A=2$, with $\ker A=\operatorname{span}(1,2,-1)$.
 

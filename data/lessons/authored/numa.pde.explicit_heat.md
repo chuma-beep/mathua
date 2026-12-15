@@ -36,7 +36,7 @@ Substituting a Fourier mode $U_i^n=g^ne^{iji\theta}$ gives $g=1-2r+2r\cos\theta=
 **Step 2.** The amplitude factor for the mode $\sin(\pi x)$ is $1-4(0.1)\sin^2(0.15708)=1-0.009789=0.99021$.
 **Step 3.** The stability limit is $k\le h^2/2=0.005$; reaching $T=1$ takes 1000 steps at $k=0.001$ but only 200 at the limit.
 
-**Answer.** $r=0.1$, amplitude $0.99021$ per step, versus the exact $e^{-0.009789}=0.99026$.
+**Answer.** $r=0.1$, amplitude 0.99021 per step, versus the exact $e^{-0.009789}=0.99026$.
 
 **Check.** The numerical and exact decay factors agree to four digits, and $r\le0.5$ holds with room to spare.
 

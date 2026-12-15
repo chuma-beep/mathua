@@ -34,7 +34,7 @@ An urn holds 3 red and 2 blue balls. Draw three without replacement; find the pr
 
 **Step 4.** Product: $0.6\cdot0.5\cdot0.6667=0.2$.
 
-**Answer.** $0.2$, that is $1/5$.
+**Answer.** 0.2, that is $1/5$.
 
 **Check.** Counting ordered draws, the favourable orders number $3\cdot2\cdot2=12$ out of $5\cdot4\cdot3=60$ equally likely ones, and $12/60=0.2$.
 

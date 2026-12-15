@@ -40,7 +40,7 @@ Expand $\frac{4}{13}$.
 
 **Answer.** $\frac{4}{13}=\frac14+\frac1{18}+\frac1{468}$.
 
-**Check.** Over the common denominator $468$: $\frac{117}{468}+\frac{26}{468}+\frac{1}{468}=\frac{144}{468}=\frac{4}{13}$, since $144\cdot 13=1872=4\cdot 468$.
+**Check.** Over the common denominator 468: $\frac{117}{468}+\frac{26}{468}+\frac{1}{468}=\frac{144}{468}=\frac{4}{13}$, since $144\cdot 13=1872=4\cdot 468$.
 
 ### Common mistake
 

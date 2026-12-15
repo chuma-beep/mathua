@@ -28,13 +28,13 @@ The first statement is the standard consistency theorem: the $k$ nearest neighbo
 
 ## Worked example
 
-**Step 1.** Training points on a line: $(0,A),(1,A),(2,B),(3,B)$, query at $2.4$ with $k=3$.
-**Step 2.** Distances $0.4,1.4,0.6$ to points $2,1,3$, so the three nearest are labels $B,A,B$.
+**Step 1.** Training points on a line: $(0,A),(1,A),(2,B),(3,B)$, query at 2.4 with $k=3$.
+**Step 2.** Distances 0.4,1.4,0.6 to points 2,1,3, so the three nearest are labels $B,A,B$.
 **Step 3.** Majority is $B$.
 
 **Answer.** prediction $B$ with $k=3$.
 
-**Check.** With $k=1$ the answer is also $B$, but a single noisy point at distance $0.4$ could have flipped it, which is why $k>1$ is used.
+**Check.** With $k=1$ the answer is also $B$, but a single noisy point at distance 0.4 could have flipped it, which is why $k>1$ is used.
 
 ### Common mistake
 

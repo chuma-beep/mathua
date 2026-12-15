@@ -16,7 +16,7 @@ A complete answer names the relation, substitutes the data and states the result
 
 ## Worked example
 
-Let \(a_n=(-1)^n(1+1/n)\). The even terms are \(a_{2k}=1+1/(2k)\), which decrease to \(1\). The odd terms are \(a_{2k+1}=-(1+1/(2k+1))\), which increase to \(-1\). The original sequence has no limit, because the two subsequences disagree. Both subsequences are convergent, so the subsequential limits \(1\) and \(-1\) exist, and they are the largest and smallest possible limits of subsequences. Bolzano-Weierstrass applies because the sequence is bounded between \(-2\) and \(2\), and it promises at least one convergent subsequence without naming it.
+Let \(a_n=(-1)^n(1+1/n)\). The even terms are \(a_{2k}=1+1/(2k)\), which decrease to 1. The odd terms are \(a_{2k+1}=-(1+1/(2k+1))\), which increase to \(-1\). The original sequence has no limit, because the two subsequences disagree. Both subsequences are convergent, so the subsequential limits 1 and \(-1\) exist, and they are the largest and smallest possible limits of subsequences. Bolzano-Weierstrass applies because the sequence is bounded between \(-2\) and 2, and it promises at least one convergent subsequence without naming it.
 
 ## Derivation
 

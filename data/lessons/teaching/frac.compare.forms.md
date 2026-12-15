@@ -25,7 +25,7 @@ Watch for percents that look large because of the number rather than the value. 
 
 ## Worked example
 
-Order \(\frac{3}{8}\), \(0.4\) and \(37\%\).
+Order \(\frac{3}{8}\), 0.4 and \(37\%\).
 
 1. \(\frac{3}{8}=0.375\) by dividing 3 by 8.
 2. \(0.4=0.400\) after padding to three places.
@@ -35,6 +35,6 @@ Comparing hundredths: \(0.370<0.375<0.400\), so \(37\%<\frac{3}{8}<0.4\).
 
 ### Common mistake
 
-A percent is a fraction over 100, so \(37\%=0.37\), not \(3.7\). Dividing by 100 moves the
+A percent is a fraction over 100, so \(37\%=0.37\), not 3.7. Dividing by 100 moves the
 decimal point two places left, and only one place left is the common slip. Keeping the entries in
 different forms and comparing the numerals 37, 3 and 4 is invalid because the units differ.

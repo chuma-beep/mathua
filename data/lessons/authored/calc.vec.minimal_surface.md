@@ -38,7 +38,7 @@ Show $f(x,y)=\ln\dfrac{\cos x}{\cos y}$ is minimal on the square $|x|,|y|<\pi/2$
 
 **Step 3.** The left side is $(1+\tan^2y)(-\sec^2x)+(1+\tan^2x)(\sec^2y)=-\sec^2y\sec^2x+\sec^2x\sec^2y$.
 
-**Step 4.** That is $0$ identically, so the mean curvature vanishes.
+**Step 4.** That is 0 identically, so the mean curvature vanishes.
 
 **Answer.** $f$ is a minimal surface (Scherk's first surface) wherever it is defined.
 

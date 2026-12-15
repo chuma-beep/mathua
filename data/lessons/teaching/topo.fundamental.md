@@ -38,7 +38,7 @@ So trivial $\pi_1$ means every loop contracts; $S^1$ fails this while $S^2$ pass
 
 ## Proof
 
-For the circle, the covering $p : \mathbb{R} \to S^1$, $p(t) = e^{2\pi i t}$ has the path lifting property and unique lifting for paths starting at a chosen point. Define $\deg([\gamma]) = \widetilde\gamma(1) - \widetilde\gamma(0)$ where $\widetilde\gamma$ is the lift starting at $0$. This is well defined: a homotopy rel endpoints lifts to a homotopy of lifts with the same endpoints, because $\mathbb{R} \times [0,1]$ is connected and the lift's endpoint varies continuously in an integer-valued way. It is a homomorphism because lifting a concatenation is lifting the two pieces in sequence. It is surjective, since the loop $t \mapsto p(nt)$ has degree $n$, and injective, since degree zero means the endpoints of the lift agree, giving a homotopy to the constant loop via $H(s,t) = p((1-s)\widetilde\gamma(t))$.
+For the circle, the covering $p : \mathbb{R} \to S^1$, $p(t) = e^{2\pi i t}$ has the path lifting property and unique lifting for paths starting at a chosen point. Define $\deg([\gamma]) = \widetilde\gamma(1) - \widetilde\gamma(0)$ where $\widetilde\gamma$ is the lift starting at 0. This is well defined: a homotopy rel endpoints lifts to a homotopy of lifts with the same endpoints, because $\mathbb{R} \times [0,1]$ is connected and the lift's endpoint varies continuously in an integer-valued way. It is a homomorphism because lifting a concatenation is lifting the two pieces in sequence. It is surjective, since the loop $t \mapsto p(nt)$ has degree $n$, and injective, since degree zero means the endpoints of the lift agree, giving a homotopy to the constant loop via $H(s,t) = p((1-s)\widetilde\gamma(t))$.
 
 For the wedge, Van Kampen applies with contractible intersection. For the product, projection onto each factor is a retraction, giving a homomorphism $\pi_1(X \times Y) \to \pi_1(X) \times \pi_1(Y)$, and the inverse sends $([\alpha],[\beta])$ to the class of $t \mapsto (\alpha(t), \beta(t))$, which is a homomorphism inverse by direct computation.
 
@@ -54,8 +54,8 @@ Let $\gamma(t) = e^{2\pi i \cdot 3t}$ and compute $\deg[\gamma]$.
 
 **Answer.** $[\gamma]$ corresponds to $3 \in \mathbb{Z}$, so $[\gamma] = [\gamma_1]^3$ for the standard generator.
 
-**Check.** The loop $\gamma(t) = e^{-2\pi i t}$ has lift $-t$, degree $-1$, and its product with $\gamma_1$ has degree $0$ and is null-homotopic.
+**Check.** The loop $\gamma(t) = e^{-2\pi i t}$ has lift $-t$, degree $-1$, and its product with $\gamma_1$ has degree 0 and is null-homotopic.
 
 ### Counterexample
 
-The degree computation does not survive dropping the base point. The loop $t \mapsto e^{2\pi i t + i\pi}$ based at $-1$ has the same winding as $\gamma_1$, but it is not an element of $\pi_1(S^1, 1)$ at all, and conjugating it by a path from $1$ to $-1$ changes the generator by a sign only because $\mathbb{Z}$ is abelian. For a space with non-abelian $\pi_1$, such as $S^1 \vee S^1$, changing the base point conjugates the class, and $aba^{-1}$ is a genuinely different element from $b$.
+The degree computation does not survive dropping the base point. The loop $t \mapsto e^{2\pi i t + i\pi}$ based at $-1$ has the same winding as $\gamma_1$, but it is not an element of $\pi_1(S^1, 1)$ at all, and conjugating it by a path from 1 to $-1$ changes the generator by a sign only because $\mathbb{Z}$ is abelian. For a space with non-abelian $\pi_1$, such as $S^1 \vee S^1$, changing the base point conjugates the class, and $aba^{-1}$ is a genuinely different element from $b$.

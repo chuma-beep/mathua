@@ -32,13 +32,13 @@ Compute the character table entry for the 2-dimensional representation of $S_3$.
 
 **Step 1.** The standard representation on $\{(x_1,x_2,x_3) : \sum x_i = 0\}$ is 2-dimensional.
 
-**Step 2.** On the identity the trace is $2$; on a transposition, which swaps two coordinates and fixes one, the eigenvalues are $1$ and $-1$, so the trace is $0$; on a 3-cycle the trace is $-1$.
+**Step 2.** On the identity the trace is 2; on a transposition, which swaps two coordinates and fixes one, the eigenvalues are 1 and $-1$, so the trace is 0; on a 3-cycle the trace is $-1$.
 
 **Step 3.** So $\chi = (2, 0, -1)$ on classes of sizes $1, 3, 2$.
 
 **Answer.** $\chi$ is irreducible, with $\langle\chi,\chi\rangle = (4 + 0 + 2)/6 = 1$.
 
-**Check.** The norm is $1$, which by the orthogonality relations means the representation is irreducible, matching the standard 2-dimensional one.
+**Check.** The norm is 1, which by the orthogonality relations means the representation is irreducible, matching the standard 2-dimensional one.
 
 ### Counterexample
 

@@ -49,5 +49,5 @@ $2\pi$.
 ### Common mistake
 
 Using $\int r\,d\theta$ (which computes area-like quantities, not length) or
-$\int r'\,d\theta$, which is zero for the circle and would report length $0$.
+$\int r'\,d\theta$, which is zero for the circle and would report length 0.
 The integrand must be $\sqrt{r^2+r'^2}$.

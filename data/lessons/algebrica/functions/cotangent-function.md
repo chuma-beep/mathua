@@ -85,4 +85,4 @@ Evaluate $\cot(3\pi/4)$ and verify it is negative.
 
 ### Counterexample
 
-Cotangent is not the reciprocal of cosine, and the confusion changes values. At $\pi/4$ the cotangent is $1$ while $\sec(\pi/4) = \sqrt2$; the reciprocal of the cosine is the secant, and the reciprocal of the tangent is the cotangent. The naming is not a guide to the definition.
+Cotangent is not the reciprocal of cosine, and the confusion changes values. At $\pi/4$ the cotangent is 1 while $\sec(\pi/4) = \sqrt2$; the reciprocal of the cosine is the secant, and the reciprocal of the tangent is the cotangent. The naming is not a guide to the definition.

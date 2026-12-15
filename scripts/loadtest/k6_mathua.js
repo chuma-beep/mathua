@@ -9,7 +9,8 @@ import http from 'k6/http'
 import { check, sleep } from 'k6'
 import { Rate, Trend } from 'k6/metrics'
 
-const BASE_URL = (__ENV.BASE_URL || 'http://127.0.0.1:8080').replace(/\/+$/, '')
+const k6Env = globalThis.__ENV || {}
+const BASE_URL = (k6Env.BASE_URL || 'http://127.0.0.1:8080').replace(/\/+$/, '')
 
 const errorRate = new Rate('mathua_error_rate')
 const graphLatency = new Trend('mathua_graph_latency_ms')
@@ -17,9 +18,9 @@ const studyLatency = new Trend('mathua_study_answer_latency_ms')
 
 export const options = {
   stages: [
-    { duration: '30s', target: Number(__ENV.STAGE1_VUS || 100) },
-    { duration: '1m', target: Number(__ENV.STAGE2_VUS || 500) },
-    { duration: '1m', target: Number(__ENV.STAGE3_VUS || 2000) },
+    { duration: '30s', target: Number(k6Env.STAGE1_VUS || 100) },
+    { duration: '1m', target: Number(k6Env.STAGE2_VUS || 500) },
+    { duration: '1m', target: Number(k6Env.STAGE3_VUS || 2000) },
     { duration: '20s', target: 0 },
   ],
   thresholds: {
@@ -80,7 +81,9 @@ export default function () {
         tags: { route: 'lesson_practice' },
       })
       if (prac.status === 200) {
-        const subId = `k6-${__VU}-${__ITER}-${Date.now()}`
+        const vu = globalThis.__VU ?? 0
+        const iter = globalThis.__ITER ?? 0
+        const subId = `k6-${vu}-${iter}-${Date.now()}`
         const ans = http.post(
           `${BASE_URL}/api/study/answer`,
           JSON.stringify({

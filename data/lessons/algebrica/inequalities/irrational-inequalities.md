@@ -234,7 +234,7 @@ Solve $\sqrt{x+3}<x-1$.
 
 **Step 2.** Square: $x+3<x^2-2x+1$, that is $x^2-3x-2>0$.
 
-**Step 3.** Roots $(3\pm\sqrt{17})/2$, namely $-0.5616$ and $3.5616$; with $x>1$ the solution is $x>3.5616$.
+**Step 3.** Roots $(3\pm\sqrt{17})/2$, namely $-0.5616$ and 3.5616; with $x>1$ the solution is $x>3.5616$.
 
 **Answer.** $x>\dfrac{3+\sqrt{17}}{2}\approx3.5616$.
 

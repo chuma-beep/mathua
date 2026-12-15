@@ -22,11 +22,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (the Euler formula for nonorientable surfaces)
 
-On the nonorientable surface of genus $k$ (the sphere with $k$ crosscaps), a connected embedding satisfies $n-m+f=2-k$, so $k\\ge m-3n+6$ for $n\\ge3$; the nonorientable genus of $K_{3,3}$ and of $K_6$ is $1$, realised on the Klein bottle.
+On the nonorientable surface of genus $k$ (the sphere with $k$ crosscaps), a connected embedding satisfies $n-m+f=2-k$, so $k\\ge m-3n+6$ for $n\\ge3$; the nonorientable genus of $K_{3,3}$ and of $K_6$ is 1, realised on the Klein bottle.
 
 ## Proof
 
-Attaching a crosscap lowers the Euler characteristic by $1$, so the sphere identity becomes $2-k$. The face-length inequality $2m\\ge3f$ then gives $2-k=n-m+f\\le n-m+2m/3$, that is $k\\ge m-3n+6$. For $K_{3,3}$, $m-3n+6=9-18+6=-3$, so the bound is vacuous and the Klein bottle embedding must be exhibited directly; the bipartite face bound gives $k\\ge m-2n+4=1$ instead.
+Attaching a crosscap lowers the Euler characteristic by 1, so the sphere identity becomes $2-k$. The face-length inequality $2m\\ge3f$ then gives $2-k=n-m+f\\le n-m+2m/3$, that is $k\\ge m-3n+6$. For $K_{3,3}$, $m-3n+6=9-18+6=-3$, so the bound is vacuous and the Klein bottle embedding must be exhibited directly; the bipartite face bound gives $k\\ge m-2n+4=1$ instead.
 
 ## Worked example
 
@@ -34,7 +34,7 @@ Attaching a crosscap lowers the Euler characteristic by $1$, so the sphere ident
 **Step 2.** Then $2-k=6-9+f\\le1$, so $k\\ge1$.
 **Step 3.** A Klein bottle embedding with four hexagonal faces attains $k=1$ and gives $6-9+4=1=2-1$.
 
-**Answer.** $K_{3,3}$ has nonorientable genus $1$: it embeds in the Klein bottle and not in the plane.
+**Answer.** $K_{3,3}$ has nonorientable genus 1: it embeds in the Klein bottle and not in the plane.
 
 **Check.** The four faces account for $4\\cdot6=24=2m$ edge incidences, consistent with $m=9$ only if edges are counted twice per face pair, which is exactly the crosscap identification.
 

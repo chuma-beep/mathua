@@ -197,7 +197,7 @@ The rational exponent is defined so that $(a^{m/n})^n=a^m$, which forces $a^{m/n
 **Step 2.** $16^{-1/2}=1/\sqrt{16}=0.25$.
 **Step 3.** $5^0=1$.
 
-**Answer.** $4$, $0.25$ and $1$.
+**Answer.** 4, 0.25 and 1.
 
 **Check.** $8^{2/3}=4$ because $4^3=64=8^2$.
 

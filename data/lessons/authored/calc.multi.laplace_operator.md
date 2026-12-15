@@ -40,7 +40,7 @@ Apply the chain rule twice. From $x = r\cos\theta$, $y = r\sin\theta$ one gets $
 
 $$\Delta u = u_{rr}(r_x^2 + r_y^2) + 2u_{r\theta}(r_x\theta_x + r_y\theta_y) + u_{\theta\theta}(\theta_x^2 + \theta_y^2) + u_r(r_{xx}+r_{yy}),$$
 
-and the coefficients simplify to $1$, $0$, $1/r^2$ and $1/r$ respectively. Rotation invariance follows because a rotation is an isometry and the Laplacian is defined from the Euclidean inner product.
+and the coefficients simplify to 1, 0, $1/r^2$ and $1/r$ respectively. Rotation invariance follows because a rotation is an isometry and the Laplacian is defined from the Euclidean inner product.
 
 ## Worked example
 

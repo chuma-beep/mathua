@@ -20,9 +20,9 @@ A distributionally robust objective is empirical risk with an adversarial reweig
 
 ## Worked example
 
-The data distribution puts mass \(\tfrac12\) at \(0\) and \(\tfrac12\) at \(2\). The loss is \((\theta - z)^2\), and the ambiguity set is the Wasserstein-1 ball of radius \(\rho = 0.5\) around the empirical distribution.
+The data distribution puts mass \(\tfrac12\) at 0 and \(\tfrac12\) at 2. The loss is \((\theta - z)^2\), and the ambiguity set is the Wasserstein-1 ball of radius \(\rho = 0.5\) around the empirical distribution.
 
-**Step 1.** The worst admissible distribution moves each atom outward by \(0.5\), giving masses at \(-0.5\) and \(2.5\), because that maximises the spread around any \(\theta\) near the centre.
+**Step 1.** The worst admissible distribution moves each atom outward by 0.5, giving masses at \(-0.5\) and 2.5, because that maximises the spread around any \(\theta\) near the centre.
 
 **Step 2.** The worst-case risk is \(\tfrac12(\theta + 0.5)^2 + \tfrac12(\theta - 2.5)^2\).
 
@@ -30,9 +30,9 @@ The data distribution puts mass \(\tfrac12\) at \(0\) and \(\tfrac12\) at \(2\).
 
 **Step 4.** The non-robust fit would be \(\theta = 1\) as well, because the mean is unchanged by symmetric outward shifts.
 
-**Answer.** \(\theta^\star = 1\) with worst-case risk \(2.25\), against the nominal risk \(1\) at the same \(\theta\).
+**Answer.** \(\theta^\star = 1\) with worst-case risk 2.25, against the nominal risk 1 at the same \(\theta\).
 
-**Check.** Evaluating the nominal risk at \(\theta = 1\) gives \(\tfrac12(1)^2 + \tfrac12(1)^2 = 1\), so the robustness costs \(1.25\) in worst-case risk with no change in the estimate.
+**Check.** Evaluating the nominal risk at \(\theta = 1\) gives \(\tfrac12(1)^2 + \tfrac12(1)^2 = 1\), so the robustness costs 1.25 in worst-case risk with no change in the estimate.
 
 ## Derivation
 

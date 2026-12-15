@@ -40,11 +40,11 @@ Take $\frac{x^2}{25}+\frac{y^2}{16}=1$.
 
 **Step 2.** The hyperbola $\frac{x^2}{25}-\frac{y^2}{16}=1$ has $c=\sqrt{41}$, $e=\sqrt{41}/5\approx1.2806$.
 
-**Step 3.** Both are scale copies of the conics with $a=1$ and the same $e$, since dividing all lengths by $5$ preserves the ratios.
+**Step 3.** Both are scale copies of the conics with $a=1$ and the same $e$, since dividing all lengths by 5 preserves the ratios.
 
-**Answer.** $e=0.6$ for the ellipse, $1.2806$ for the hyperbola.
+**Answer.** $e=0.6$ for the ellipse, 1.2806 for the hyperbola.
 
-**Check.** $e\to0$ must give a circle: with $e=0$, $b^2=a^2$, and indeed $\frac{x^2}{25}+\frac{y^2}{25}=1$ is a circle of radius $5$.
+**Check.** $e\to0$ must give a circle: with $e=0$, $b^2=a^2$, and indeed $\frac{x^2}{25}+\frac{y^2}{25}=1$ is a circle of radius 5.
 
 ### Common mistake
 

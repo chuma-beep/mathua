@@ -36,10 +36,10 @@ Take $M = T^2 = \mathbb{R}^2 / \mathbb{Z}^2$ and $V = \sin(2\pi x)\, \partial_x 
 
 **Step 2.** At each zero the linearisation is $\operatorname{diag}(2\pi \cos 2\pi x, 2\pi \cos 2\pi y)$, whose determinant signs are $+,-,-,+$, so two zeros have index $+1$ and two have index $-1$.
 
-**Answer.** The index sum is $0$, matching $\chi(T^2) = 0$.
+**Answer.** The index sum is 0, matching $\chi(T^2) = 0$.
 
-**Check.** The alternative statement is that a nonvanishing field exists on $T^2$, and $\partial_x$ is one; a field with no zeros sums over an empty set to $0$.
+**Check.** The alternative statement is that a nonvanishing field exists on $T^2$, and $\partial_x$ is one; a field with no zeros sums over an empty set to 0.
 
 ### Counterexample
 
-On $S^2$ let $V$ be the field obtained by projecting the constant field $\partial_z$ onto the tangent planes. It vanishes at the north and south poles, and both zeros have index $+1$. The index sum is $2 = \chi(S^2) \ne 0$, so no nonvanishing field exists. Any attempt to comb the sphere flat leaves at least one zero, and the total index cannot be reduced below $2$.
+On $S^2$ let $V$ be the field obtained by projecting the constant field $\partial_z$ onto the tangent planes. It vanishes at the north and south poles, and both zeros have index $+1$. The index sum is $2 = \chi(S^2) \ne 0$, so no nonvanishing field exists. Any attempt to comb the sphere flat leaves at least one zero, and the total index cannot be reduced below 2.

@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Minimise \(f(w)=\tfrac12(w-3)^2\) with stochastic gradients from samples \(x\in\{2,5\}\), step \(0.1\), starting at \(w=0\).
+Minimise \(f(w)=\tfrac12(w-3)^2\) with stochastic gradients from samples \(x\in\{2,5\}\), step 0.1, starting at \(w=0\).
 
 **Step 1. First sample \(x=2\).** The sample gradient is \(w-x=-2\), so \(w=0-0.1(-2)=0.2\).
 
@@ -30,7 +30,7 @@ Minimise \(f(w)=\tfrac12(w-3)^2\) with stochastic gradients from samples \(x\in\
 
 **Step 3. Compare with the full gradient.** The true gradient at \(w=0\) is \(-3\), which would give \(w=0.3\). The stochastic steps are noisy and unbiased, not wrong.
 
-**Answer.** The iterates wander around \(3\) rather than settling exactly on it.
+**Answer.** The iterates wander around 3 rather than settling exactly on it.
 
 **Check.** Averaging the two sample gradients gives \((-2-4.8)/2=-3.4\), close to the full gradient \(2(0.2-3)=-5.6\) only in expectation, which is the point.
 

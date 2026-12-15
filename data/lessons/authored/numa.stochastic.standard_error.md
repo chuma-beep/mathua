@@ -34,9 +34,9 @@ The sample mean is a sum of independent terms divided by $N$, so its variance is
 **Step 2.** $\sigma=\sqrt{0.25}=0.5$, so the standard error is $0.5/\sqrt{1000}=0.0158$.
 **Step 3.** A $95\%$ interval is $\pm1.96\cdot0.0158=\pm0.031$.
 
-**Answer.** standard error $0.0158$, half-width $0.031$.
+**Answer.** standard error 0.0158, half-width 0.031.
 
-**Check.** Quadrupling to $N=4000$ halves the standard error to $0.0079$, as the square root law requires.
+**Check.** Quadrupling to $N=4000$ halves the standard error to 0.0079, as the square root law requires.
 
 ### Common mistake
 

@@ -36,7 +36,7 @@ Show $f(x) = \sqrt{x}$ is uniformly continuous on $[1,4]$ with a Lipschitz const
 
 **Answer.** $f$ is Lipschitz with constant $1/2$ on $[1,4]$.
 
-**Check.** At $x = 1$ and $y = 1.01$ the difference of roots is $0.004987$ against $0.01$, a ratio $0.4987$, below the bound $1/2$.
+**Check.** At $x = 1$ and $y = 1.01$ the difference of roots is 0.004987 against 0.01, a ratio 0.4987, below the bound $1/2$.
 
 ### Counterexample
 

@@ -154,7 +154,7 @@ f(x)=\frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)}
 =\frac{x^2 e^{-x/2}}{8\cdot2}=\frac{x^2e^{-x/2}}{16},\qquad x>0,
 \]
 since \(\Gamma(3)=2\).
-2. The mean is \(\alpha\beta=6\) and the variance is \(\alpha\beta^2=12\), so the standard deviation is about \(3.46\).
+2. The mean is \(\alpha\beta=6\) and the variance is \(\alpha\beta^2=12\), so the standard deviation is about 3.46.
 3. The value 12 is \(6+1.73\) standard deviations above the mean.
 4. About 6.2 percent of the distribution lies above 12, so such a wait is uncommon but not extreme.
 

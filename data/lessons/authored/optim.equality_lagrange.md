@@ -26,7 +26,7 @@ Minimise \(x^2+y^2\) subject to \(x+y=4\) using multipliers.
 
 **Step 3. Constraint.** \(2x=4\), so \(x=y=2\) and \(\lambda=4\).
 
-**Answer.** The minimum is \(8\) at \((2,2)\).
+**Answer.** The minimum is 8 at \((2,2)\).
 
 **Check.** Substitute \(y=4-x\): \(f=2x^2-8x+16\), minimised at \(x=2\). The multiplier equals the derivative of the optimal value with respect to the right side, and \(f^*=8\) agrees.
 

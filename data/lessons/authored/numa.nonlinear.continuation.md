@@ -31,7 +31,7 @@ Differentiating $H(x(\lambda),\lambda)=0$ gives $H_x\dot x+H_\lambda=0$, so the 
 ## Worked example
 
 **Step 1.** Solve $x^2-\lambda=0$ from $\lambda=1$, $x=1$, to $\lambda=2$.
-**Step 2.** Tangent $\dot x=1/(2x)=0.5$; a predictor step of $0.1$ in $\lambda$ gives $x=1.05$.
+**Step 2.** Tangent $\dot x=1/(2x)=0.5$; a predictor step of 0.1 in $\lambda$ gives $x=1.05$.
 **Step 3.** One Newton correction: $x\leftarrow x-(x^2-1.1)/(2x)=1.05-0.0025/2.1=1.04881$.
 
 **Answer.** $x=1.04881$ at $\lambda=1.1$.

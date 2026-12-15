@@ -49,11 +49,11 @@ Choose \(a\) and \(b\) so that
 \[
 f(x)=\begin{cases}x^2,&x\le1,\\ ax+b,&x>1\end{cases}
 \]
-is differentiable at \(1\). Continuity gives \(1=a+b\). The left derivative at \(1\) is \(2x|_{x=1}=2\), and the right derivative is \(a\), so \(a=2\). Then \(b=1-2=-1\).
+is differentiable at 1. Continuity gives \(1=a+b\). The left derivative at 1 is \(2x|_{x=1}=2\), and the right derivative is \(a\), so \(a=2\). Then \(b=1-2=-1\).
 
 **Answer.** \(a=2\) and \(b=-1\), so the second piece is \(2x-1\).
 
-**Check.** At \(x=1\) both pieces give \(1\). For \(x\) just above \(1\), \(2x-1\) has slope \(2\), matching the slope \(2x\) of \(x^2\) at \(1\).
+**Check.** At \(x=1\) both pieces give 1. For \(x\) just above 1, \(2x-1\) has slope 2, matching the slope \(2x\) of \(x^2\) at 1.
 
 ### Common mistake
 

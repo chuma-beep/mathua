@@ -211,12 +211,12 @@ The function \(f(x)=3e^{-(x-2)^2/8}\) is a Gaussian. Find its maximum, its centr
 
 1. Comparing with \(ae^{-(x-b)^2/(2c^2)}\), the maximum is \(a=3\), the centre is \(b=2\) and \(2c^2=8\), so \(c=2\).
 2. The maximum value 3 occurs at \(x=2\).
-3. The half-maximum is \(1.5\), reached where
+3. The half-maximum is 1.5, reached where
 \[
 e^{-(x-2)^2/8}=\frac12,
 \]
 that is \((x-2)^2=8\ln2\), so \(x=2\pm2\sqrt{2\ln2}\approx2\pm2.355\).
-4. The full width at half maximum is about \(4.71\).
+4. The full width at half maximum is about 4.71.
 5. The total area is
 \[
 a c\sqrt{2\pi}=3\cdot2\cdot\sqrt{2\pi}\approx15.04.

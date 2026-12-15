@@ -50,4 +50,4 @@ Let $\omega = x^2 y\, dz$ on $\mathbb{R}^3$.
 
 ### Common mistake
 
-Dropping the sign in the Leibniz rule. For a $k$-form the factor is $(-1)^k$, so a $1$-form picks up a minus sign on the second term; ignoring it reverses the sign of every term with an odd-degree factor.
+Dropping the sign in the Leibniz rule. For a $k$-form the factor is $(-1)^k$, so a 1-form picks up a minus sign on the second term; ignoring it reverses the sign of every term with an odd-degree factor.

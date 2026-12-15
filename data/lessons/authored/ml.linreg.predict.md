@@ -32,9 +32,9 @@ The fitted coefficients are linear in $y$, so the prediction is $\hat y_*=x_*^{\
 **Step 2.** Predict at $x=3$: $0.8333+4.5=5.3333$.
 **Step 3.** The noise variance estimate is $s^2=0.0833$ over one degree of freedom, so the standard error at $x=3$ is $\sqrt{0.0833(1/3+(3-1)^2/2)}=0.408$.
 
-**Answer.** $\hat y(3)=5.3333$ with standard error $0.408$.
+**Answer.** $\hat y(3)=5.3333$ with standard error 0.408.
 
-**Check.** The variance term grows with $(x-1)^2$, so the interval at $x=3$ is wider than at the sample mean $x=1$, where the standard error is $0.167$.
+**Check.** The variance term grows with $(x-1)^2$, so the interval at $x=3$ is wider than at the sample mean $x=1$, where the standard error is 0.167.
 
 ### Common mistake
 

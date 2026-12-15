@@ -38,7 +38,7 @@ Take $p=23$, $g=5$, Alice's $a=6$ and Bob's $b=15$.
 
 **Answer.** Both sides obtain $K=2$.
 
-**Check.** $g^{ab}=5^{90}$ and the order of $5$ mod $23$ is $22$; since $90\equiv2\pmod{22}$, $5^{90}\equiv5^{2}=25\equiv2$, matching both computations.
+**Check.** $g^{ab}=5^{90}$ and the order of 5 mod 23 is 22; since $90\equiv2\pmod{22}$, $5^{90}\equiv5^{2}=25\equiv2$, matching both computations.
 
 ### Common mistake
 

@@ -40,12 +40,12 @@ A particle has \(v(t)=3(t-1)(t-3)\) on \([0,4]\). Its displacement is
 \[
 \int_0^4 (3t^2-12t+9)\,dt=\left[t^3-6t^2+9t\right]_0^4=64-96+36=4.
 \]
-The velocity vanishes at \(1\) and \(3\). The displacements on \([0,1]\), \([1,3]\) and \([3,4]\) are \(4\), \(-4\) and \(4\), so the distances are \(4,4,4\). The total distance is \(12\).
+The velocity vanishes at 1 and 3. The displacements on \([0,1]\), \([1,3]\) and \([3,4]\) are 4, \(-4\) and 4, so the distances are 4,4,4. The total distance is 12.
 
-**Answer.** Displacement \(4\), total distance \(12\).
+**Answer.** Displacement 4, total distance 12.
 
-**Check.** The antiderivative values at \(0,1,3,4\) are \(0,4,0,4\), so the successive changes are \(4,-4,4\); the absolute changes sum to \(12\).
+**Check.** The antiderivative values at 0,1,3,4 are 0,4,0,4, so the successive changes are \(4,-4,4\); the absolute changes sum to 12.
 
 ### Common mistake
 
-The odometer distance is not the net displacement. A common error is to report \(4\), which cancels the backward motion on \([1,3]\). Integrating \(|v|\) requires splitting at every zero of \(v\); taking the absolute value only at the end loses the sign changes.
+The odometer distance is not the net displacement. A common error is to report 4, which cancels the backward motion on \([1,3]\). Integrating \(|v|\) requires splitting at every zero of \(v\); taking the absolute value only at the end loses the sign changes.

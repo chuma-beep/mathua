@@ -38,7 +38,7 @@ Evaluate $\log_3 81$ and $\log_2 10$.
 
 **Step 2.** For a value that is not an exact power, use change of base: $\log_2 10=\ln 10/\ln 2$.
 
-**Step 3.** $\ln 10=2.302585$ and $\ln 2=0.693147$, so the quotient is $3.321928$.
+**Step 3.** $\ln 10=2.302585$ and $\ln 2=0.693147$, so the quotient is 3.321928.
 
 **Answer.** $\log_3 81=4$ exactly and $\log_2 10\approx3.3219$.
 

@@ -46,8 +46,8 @@ Take the 7-vertex triangulation of the torus.
 
 **Answer.** $\chi = 7 - 21 + 14 = 0$, and $2 - 2g = 0$ gives $g = 1$, confirming the torus.
 
-**Check.** The tetrahedron boundary has $V = 4$, $E = 6$, $F = 4$, giving $2$, the sphere.
+**Check.** The tetrahedron boundary has $V = 4$, $E = 6$, $F = 4$, giving 2, the sphere.
 
 ### Counterexample
 
-The individual counts are not invariants: the sphere can be triangulated with the tetrahedron ($4 - 6 + 4$) or with an octahedron ($6 - 12 + 8$), and both give $2$. The formula also fails for a decomposition containing a face that is not a disc: write the annulus as one vertex, one edge and one face, where the face is a cylinder; then $1 - 1 + 1 = 1$, but the annulus has $\chi = 0$. The Euler–Poincaré formula requires genuine cells.
+The individual counts are not invariants: the sphere can be triangulated with the tetrahedron ($4 - 6 + 4$) or with an octahedron ($6 - 12 + 8$), and both give 2. The formula also fails for a decomposition containing a face that is not a disc: write the annulus as one vertex, one edge and one face, where the face is a cylinder; then $1 - 1 + 1 = 1$, but the annulus has $\chi = 0$. The Euler–Poincaré formula requires genuine cells.

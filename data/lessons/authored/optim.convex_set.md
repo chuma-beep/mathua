@@ -22,7 +22,7 @@ Show that \(S=\{(x_1,x_2): x_1>0,\ x_2>0,\ x_1x_2\ge 1\}\) is convex.
 
 **Step 1. Take two points.** Let \(x,y\in S\) and let \(m=\tfrac12(x+y)\).
 
-**Step 2. Bound the product.** By the arithmetic-geometric mean inequality, \(\tfrac12(x_1x_2+y_1y_2)\ge\sqrt{x_1x_2y_1y_2}\), and since both products are at least \(1\), the right side is at least \(1\).
+**Step 2. Bound the product.** By the arithmetic-geometric mean inequality, \(\tfrac12(x_1x_2+y_1y_2)\ge\sqrt{x_1x_2y_1y_2}\), and since both products are at least 1, the right side is at least 1.
 
 **Step 3. Check the midpoint.** Also \(m_1m_2=\tfrac14(x_1+y_1)(x_2+y_2)\ge\tfrac14\left(\sqrt{x_1x_2}+\sqrt{y_1y_2}\right)^2\ge 1\), and \(m_1,m_2>0\).
 

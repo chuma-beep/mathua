@@ -32,11 +32,11 @@ Consistency of the finite-dimensional marginals is guaranteed by the Kolmogorov 
 
 **Step 1.** RBF kernel with length scale $\ell=1$; samples at $x=0$ and $x=1$.
 **Step 2.** The covariance matrix is $\begin{pmatrix}1&0.6065\\0.6065&1\end{pmatrix}$.
-**Step 3.** A draw has correlation $0.6065$ between the two points.
+**Step 3.** A draw has correlation 0.6065 between the two points.
 
-**Answer.** correlation $0.6065$ at unit separation.
+**Answer.** correlation 0.6065 at unit separation.
 
-**Check.** The eigenvalues $1.6065$ and $0.3935$ are positive, confirming the covariance is PSD.
+**Check.** The eigenvalues 1.6065 and 0.3935 are positive, confirming the covariance is PSD.
 
 ### Common mistake
 

@@ -36,7 +36,7 @@ $A=\begin{pmatrix}1&0\\0&10^{-3}\end{pmatrix}$, with Jacobi preconditioning $M=D
 
 **Step 2.** $M^{-1}A=I$, so $\kappa(M^{-1}A)=1$, and the iteration converges in one step.
 
-**Answer.** Condition number falls from $10^{3}$ to $1$.
+**Answer.** Condition number falls from $10^{3}$ to 1.
 
 **Check.** With a poor $M=I$ nothing changes; with $M$ too ill-conditioned itself, such as $\mathrm{diag}(10^{-6},1)$, the product becomes worse.
 

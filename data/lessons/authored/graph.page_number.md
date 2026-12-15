@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (page number of a graph family)
 
-The page number (stack number) is the least $k$ for which the graph has a $k$-page book embedding; it equals the book thickness. Every planar graph has page number at most $4$, and $\\mathrm{pn}(K_n)=\\lceil n/2\\rceil$.
+The page number (stack number) is the least $k$ for which the graph has a $k$-page book embedding; it equals the book thickness. Every planar graph has page number at most 4, and $\\mathrm{pn}(K_n)=\\lceil n/2\\rceil$.
 
 ## Proof
 

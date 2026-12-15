@@ -15,8 +15,8 @@ for (const route of ['/docs', '/how-it-works']) {
     await expect(page.getByTestId('profile-sidebar')).toHaveCount(0)
     await expect(page.locator('footer')).toHaveCount(1)
     if (route === '/docs') {
-      // Docs section header survives; the default app header must not.
-      await expect(page.getByText('Architecture, design and the contributing guide')).toBeVisible()
+      // Docs index content renders under the single public header.
+      await expect(page.getByRole('heading', { name: 'Mathua Docs', level: 1 })).toBeVisible()
     }
   })
 }

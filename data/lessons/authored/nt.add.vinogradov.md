@@ -32,9 +32,9 @@ with the singular series bounded below by a positive constant. Hence $R(n)>0$ fo
 
 ## Worked example
 
-Express $77$ as a sum of three primes.
+Express 77 as a sum of three primes.
 
-**Step 1.** Pick the largest prime below $77$ that leaves an even remainder: $71$ leaves $6=3+3$.
+**Step 1.** Pick the largest prime below 77 that leaves an even remainder: 71 leaves $6=3+3$.
 
 **Step 2.** So $77=71+3+3$.
 
@@ -42,7 +42,7 @@ Express $77$ as a sum of three primes.
 
 **Answer.** $77=71+3+3$ (also $67+5+5$, $59+7+11$).
 
-**Check.** $71+3+3=77$ and all three summands are prime; $3$ is allowed to repeat, which is why even remainders are easy.
+**Check.** $71+3+3=77$ and all three summands are prime; 3 is allowed to repeat, which is why even remainders are easy.
 
 ### Common mistake
 

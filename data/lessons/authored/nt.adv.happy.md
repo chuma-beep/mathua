@@ -20,15 +20,15 @@ A complete answer names the relation, substitutes the given values and states th
 
 ## Theorem (the digit-square map ends in a cycle)
 
-Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Iterating $S$ from any positive integer eventually reaches $1$ or the cycle $4\to16\to37\to58\to89\to145\to42\to20\to4$.
+Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Iterating $S$ from any positive integer eventually reaches 1 or the cycle $4\to16\to37\to58\to89\to145\to42\to20\to4$.
 
 ## Proof
 
-For $n$ with $d$ digits, $S(n)\le 81d$, while $n\ge 10^{d-1}$. Once $d\ge 3$ we have $81d<10^{d-1}\le n$, so the iteration strictly decreases until it reaches a number below $1000$, and then below $243$. Checking every value up to $243$ by direct iteration (each step computable by hand or in a short loop) gives only the fixed point $1$ and the nine-term cycle above. Since the map is deterministic, every starting value falls into one of these two eventual behaviours.
+For $n$ with $d$ digits, $S(n)\le 81d$, while $n\ge 10^{d-1}$. Once $d\ge 3$ we have $81d<10^{d-1}\le n$, so the iteration strictly decreases until it reaches a number below 1000, and then below 243. Checking every value up to 243 by direct iteration (each step computable by hand or in a short loop) gives only the fixed point 1 and the nine-term cycle above. Since the map is deterministic, every starting value falls into one of these two eventual behaviours.
 
 ## Worked example
 
-Decide whether $19$ is happy.
+Decide whether 19 is happy.
 
 **Step 1.** $S(19)=1+81=82$.
 
@@ -38,10 +38,10 @@ Decide whether $19$ is happy.
 
 **Step 4.** $S(100)=1$.
 
-**Answer.** The orbit is $19\to82\to68\to100\to1$, so $19$ is happy.
+**Answer.** The orbit is $19\to82\to68\to100\to1$, so 19 is happy.
 
-**Check.** The sum of digit squares is unbounded above but bounded below by $1$, so reaching $1$ is absorbing: $S(1)=1$.
+**Check.** The sum of digit squares is unbounded above but bounded below by 1, so reaching 1 is absorbing: $S(1)=1$.
 
 ### Common mistake
 
-Applying the map to the sum of digits rather than the sum of squared digits. With squares, $13\to10\to1$; with plain digits, $13\to4$ and the same start would be misclassified; also $4$ is the small attractor, so a run that reaches $4$ is unhappy, not happy.
+Applying the map to the sum of digits rather than the sum of squared digits. With squares, $13\to10\to1$; with plain digits, $13\to4$ and the same start would be misclassified; also 4 is the small attractor, so a run that reaches 4 is unhappy, not happy.

@@ -217,7 +217,7 @@ Let $f(x)=\sqrt{x}$ and $g(x)=-2\sqrt{x-3}+1$.
 
 **Step 4.** Check three points: $g(3)=-2\cdot 0+1=1$, $g(4)=-2+1=-1$, $g(7)=-4+1=-3$.
 
-**Answer.** Domain $[3,\infty)$, range $(-\infty,1]$, and the graph is the square root curve flipped, stretched by $2$ and moved right $3$ and up $1$.
+**Answer.** Domain $[3,\infty)$, range $(-\infty,1]$, and the graph is the square root curve flipped, stretched by 2 and moved right 3 and up 1.
 
 **Check.** The starting points of $\sqrt{x}$ were $(0,0)$ and $(1,1)$; the transformation sends them to $(3,1)$ and $(4,-1)$, which are exactly the values computed.
 

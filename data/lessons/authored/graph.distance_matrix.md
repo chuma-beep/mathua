@@ -30,10 +30,10 @@ Every entry is a shortest-path length, hence symmetric and zero exactly on the d
 
 ## Worked example
 
-**Step 1.** For $P_4$ with vertices $1,2,3,4$ the distance matrix is
+**Step 1.** For $P_4$ with vertices 1,2,3,4 the distance matrix is
 $$\begin{pmatrix}0&1&2&3\\1&0&1&2\\2&1&0&1\\3&2&1&0\end{pmatrix}.$$
 **Step 2.** The diameter, its largest entry, is 3.
-**Step 3.** The Wiener index is half the sum of all entries: the row sums are $6,4,4,6$, totalling $20$, so the index is $10$.
+**Step 3.** The Wiener index is half the sum of all entries: the row sums are 6,4,4,6, totalling 20, so the index is 10.
 
 **Answer.** Diameter 3 and Wiener index 10 for $P_4$.
 

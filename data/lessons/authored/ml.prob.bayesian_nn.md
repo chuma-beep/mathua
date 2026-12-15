@@ -34,7 +34,7 @@ The predictive distribution is the posterior expectation of the likelihood, by t
 **Step 2.** Mean prediction 2.0, epistemic variance $(1)^2=1.0$.
 **Step 3.** Total variance $1.0+0.25=1.25$.
 
-**Answer.** prediction $2.0$ with total variance $1.25$, of which $1.0$ is epistemic.
+**Answer.** prediction 2.0 with total variance 1.25, of which 1.0 is epistemic.
 
 **Check.** Averaging more posterior samples reduces the Monte Carlo error but not the epistemic variance, which is a property of the posterior itself.
 

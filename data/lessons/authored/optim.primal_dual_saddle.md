@@ -30,9 +30,9 @@ Minimise \(x^2\) subject to \(x \ge 1\).
 
 **Step 4.** The primal point is \(x = y/2 = 1\), which is feasible and has \(f(1) = 1\).
 
-**Answer.** The saddle point is \((x,y) = (1,2)\) with value \(1\); the multiplier \(2\) is the shadow price of the constraint.
+**Answer.** The saddle point is \((x,y) = (1,2)\) with value 1; the multiplier 2 is the shadow price of the constraint.
 
-**Check.** Complementary slackness holds: the constraint is active at \(x = 1\), and \(y = 2 > 0\). The primal value and the dual value agree at \(1\).
+**Check.** Complementary slackness holds: the constraint is active at \(x = 1\), and \(y = 2 > 0\). The primal value and the dual value agree at 1.
 
 ## Derivation
 

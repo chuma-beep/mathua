@@ -28,11 +28,11 @@ Let $A_n = \{x : \sup_T \|Tx\| \le n\}$. Each $A_n$ is closed, being an intersec
 
 Apply the principle to the functionals $\varphi_n(f) = n\int_0^{1/n} f(t)\,dt$ on $C[0,1]$.
 
-**Step 1.** $|\varphi_n(f)| \le n \cdot \frac{1}{n}\|f\|_\infty = \|f\|_\infty$, so each $\varphi_n$ has norm $1$.
+**Step 1.** $|\varphi_n(f)| \le n \cdot \frac{1}{n}\|f\|_\infty = \|f\|_\infty$, so each $\varphi_n$ has norm 1.
 
 **Step 2.** For each fixed $f$ the values are bounded by $\|f\|_\infty$, consistent with pointwise boundedness.
 
-**Step 3.** The uniform bound is $1$, matching the conclusion.
+**Step 3.** The uniform bound is 1, matching the conclusion.
 
 **Answer.** The family is uniformly bounded with $\sup_n\|\varphi_n\| = 1$.
 

@@ -52,7 +52,7 @@ Take $f(z)=z^3$, so $u=x^3-3xy^2$ and $v=3x^2y-y^3$.
 
 **Answer.** Both $u$ and $v$ are harmonic on $\mathbb{R}^2$.
 
-**Check.** At $(1,2)$: $u_{xx}=6$, $u_{yy}=-6$, summing to $0$; $v_{xx}=12$, $v_{yy}=-12$, again $0$. Also $u_x=3-12=-9$ equals $v_y=3-12=-9$, as Cauchy-Riemann requires.
+**Check.** At $(1,2)$: $u_{xx}=6$, $u_{yy}=-6$, summing to 0; $v_{xx}=12$, $v_{yy}=-12$, again 0. Also $u_x=3-12=-9$ equals $v_y=3-12=-9$, as Cauchy-Riemann requires.
 
 ### Common mistake
 

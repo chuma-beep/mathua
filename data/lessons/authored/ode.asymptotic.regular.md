@@ -38,7 +38,7 @@ Solve $y'=-y+\varepsilon y^2$, $y(0)=1$, to first order.
 
 **Answer.** $y=e^{-t}+\varepsilon(e^{-t}-e^{-2t})+O(\varepsilon^2)$.
 
-**Check.** The numerical solution at $t=1$ is $0.3906$, within $6\times10^{-4}$, consistent with $O(\varepsilon^2)=0.01$.
+**Check.** The numerical solution at $t=1$ is 0.3906, within $6\times10^{-4}$, consistent with $O(\varepsilon^2)=0.01$.
 
 ### Common mistake
 

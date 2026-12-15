@@ -33,20 +33,20 @@ For (1), the Taylor expansion $f(z) = \sum_{n\ge0} a_n (z-a)^n$ has first nonzer
 
 ## Worked example
 
-Classify the singularity of $f(z) = \dfrac{\sin z}{z^3}$ at $0$ and find its residue.
+Classify the singularity of $f(z) = \dfrac{\sin z}{z^3}$ at 0 and find its residue.
 
 **Step 1.** $\sin z = z - \dfrac{z^3}{6} + \dfrac{z^5}{120} - \cdots$.
 
 **Step 2.** Divide by $z^3$: $f(z) = z^{-2} - \dfrac16 + \dfrac{z^2}{120} - \cdots$.
 
-**Step 3.** The most negative power is $z^{-2}$, so the pole has order $2$.
+**Step 3.** The most negative power is $z^{-2}$, so the pole has order 2.
 
-**Step 4.** The coefficient of $z^{-1}$ is absent, so the residue is $0$.
+**Step 4.** The coefficient of $z^{-1}$ is absent, so the residue is 0.
 
-**Answer.** Pole of order $2$, residue $0$.
+**Answer.** Pole of order 2, residue 0.
 
-**Check.** $z^2 f(z) = \sin z / z \to 1 \ne 0$, confirming order exactly $2$; $zf(z) = \sin z/z^2 \to \infty$, confirming it is not order $1$.
+**Check.** $z^2 f(z) = \sin z / z \to 1 \ne 0$, confirming order exactly 2; $zf(z) = \sin z/z^2 \to \infty$, confirming it is not order 1.
 
 ### Common mistake
 
-Counting the number of displayed terms instead of locating the first nonzero coefficient. In $\dfrac{(z-1)^2}{(z-1)^2}$ the singularity is removable: order $0$, not $2$.
+Counting the number of displayed terms instead of locating the first nonzero coefficient. In $\dfrac{(z-1)^2}{(z-1)^2}$ the singularity is removable: order 0, not 2.

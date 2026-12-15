@@ -30,7 +30,7 @@ The spectral theorem diagonalises $L=U\Lambda U^{\mathsf T}$, so $e^{-tL}=Ue^{-t
 
 ## Worked example
 
-**Step 1.** For $P_3$ the eigenvalues are $0,1,3$ with orthonormal eigenvectors.
+**Step 1.** For $P_3$ the eigenvalues are 0,1,3 with orthonormal eigenvectors.
 **Step 2.** At $t=1$ the kernel behaves like $e^{-tL}$, with the mode $\lambda=3$ suppressed by $e^{-3}=0.0498$ against $e^{-1}=0.3679$.
 **Step 3.** For large $t$ the distribution approaches $(1/3,1/3,1/3)$.
 

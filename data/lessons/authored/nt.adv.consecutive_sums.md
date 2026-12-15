@@ -18,25 +18,25 @@ The three sections are one chain. The first names the object, the second perform
 
 ## Theorem (Gauss's criterion for sums of consecutive positive integers)
 
-A positive integer $n$ is a sum of two or more consecutive positive integers if and only if $n$ is not a power of $2$.
+A positive integer $n$ is a sum of two or more consecutive positive integers if and only if $n$ is not a power of 2.
 
 ## Proof
 
-A sum of $k\ge2$ consecutive integers starting at $a\ge1$ equals $kn+\frac{k(k-1)}{2}$ with the shift absorbed, i.e. $n=k\bigl(a+\frac{k-1}{2}\bigr)$. If $k$ is odd then $k\mid n$ and $k\ge3$ is an odd divisor. If $k$ is even then $n=\frac{k}{2}(2a+k-1)$ where $2a+k-1$ is odd and greater than $1$, so $n$ has an odd divisor. Either way $n$ has an odd divisor exceeding $1$, hence is not a power of $2$. Conversely if $n=2^{s}m$ with $m>1$ odd, the $m$ consecutive integers centred at $2^{s}$ sum to $n$ when $2^{s}\ge\frac{m-1}{2}$, and otherwise the $2^{s+1}$-term block centred appropriately gives a positive sum; in both cases the terms are positive because $m$ can be split as $m=uv$ with a suitable odd part.
+A sum of $k\ge2$ consecutive integers starting at $a\ge1$ equals $kn+\frac{k(k-1)}{2}$ with the shift absorbed, i.e. $n=k\bigl(a+\frac{k-1}{2}\bigr)$. If $k$ is odd then $k\mid n$ and $k\ge3$ is an odd divisor. If $k$ is even then $n=\frac{k}{2}(2a+k-1)$ where $2a+k-1$ is odd and greater than 1, so $n$ has an odd divisor. Either way $n$ has an odd divisor exceeding 1, hence is not a power of 2. Conversely if $n=2^{s}m$ with $m>1$ odd, the $m$ consecutive integers centred at $2^{s}$ sum to $n$ when $2^{s}\ge\frac{m-1}{2}$, and otherwise the $2^{s+1}$-term block centred appropriately gives a positive sum; in both cases the terms are positive because $m$ can be split as $m=uv$ with a suitable odd part.
 
 ## Worked example
 
-Express $15$ as such a sum.
+Express 15 as such a sum.
 
-**Step 1.** $15$ is not a power of $2$, so a representation exists.
+**Step 1.** 15 is not a power of 2, so a representation exists.
 
-**Step 2.** Its odd divisors above $1$ are $3,5,15$.
+**Step 2.** Its odd divisors above 1 are 3,5,15.
 
 **Step 3.** With $k=3$: $15=4+5+6$. With $k=5$: $15=1+2+3+4+5$. With $k=15$ the start would be non-positive, so it is excluded.
 
 **Answer.** $15=4+5+6=1+2+3+4+5$, two valid representations.
 
-**Check.** $8$ is a power of $2$: its candidate blocks $2+3+4=9$, $1+2+3=6$, $3+4+5=12$ all miss, consistent with the theorem.
+**Check.** 8 is a power of 2: its candidate blocks $2+3+4=9$, $1+2+3=6$, $3+4+5=12$ all miss, consistent with the theorem.
 
 ### Common mistake
 

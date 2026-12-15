@@ -36,9 +36,9 @@ Find the limit points of $A=\{1/n : n \ge 1\}\cup\{0\}$ in $\mathbb{R}$.
 
 **Step 2.** For $x=1/k$: a ball of radius smaller than the distance to the nearest other point of $A$ meets $A$ only in $1/k$ itself, so $1/k$ is not a limit point.
 
-**Step 3.** Near $0$: every $(-\varepsilon,\varepsilon)$ contains some $1/n$, so $0$ is a limit point.
+**Step 3.** Near 0: every $(-\varepsilon,\varepsilon)$ contains some $1/n$, so 0 is a limit point.
 
-**Answer.** The only limit point is $0$, so $\overline{A}=A$ and $A$ is closed.
+**Answer.** The only limit point is 0, so $\overline{A}=A$ and $A$ is closed.
 
 **Check.** $A$ is compact as a closed bounded subset of $\mathbb{R}$, consistent with it having exactly one accumulation point.
 

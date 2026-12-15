@@ -34,14 +34,14 @@ Decompose the permutation representation of $S_4$ on two-element subsets.
 
 **Step 1.** The permutation module corresponds to the partition $\mu = (2,2)$.
 
-**Step 2.** The partitions of $4$ dominated by $(2,2)$ are $(2,2)$ and $(1,1,1,1)$, that is the trivial representation.
+**Step 2.** The partitions of 4 dominated by $(2,2)$ are $(2,2)$ and $(1,1,1,1)$, that is the trivial representation.
 
-**Step 3.** The dimensions are $1$ for the trivial and $5$ for the other, summing to $6$.
+**Step 3.** The dimensions are 1 for the trivial and 5 for the other, summing to 6.
 
-**Answer.** The module is $S^{(2,2)} \oplus S^{(1,1,1,1)}$, of dimension $6$.
+**Answer.** The module is $S^{(2,2)} \oplus S^{(1,1,1,1)}$, of dimension 6.
 
 **Check.** The number of two-element subsets of a four-element set is $\binom{4}{2} = 6$, matching the dimension.
 
 ### Counterexample
 
-The indexing by partitions does not extend to arbitrary groups, and treating Young diagrams as a general tool is a common overreach. For $A_4$ of order $12$ there are four conjugacy classes but the partition description of $S_4$ does not restrict cleanly: the two 2-dimensional irreducibles of $S_4$ become conjugate under $A_4$ and merge into one, giving three irreducibles rather than four. The theory is specific to symmetric groups, with a modified rule for alternating groups.
+The indexing by partitions does not extend to arbitrary groups, and treating Young diagrams as a general tool is a common overreach. For $A_4$ of order 12 there are four conjugacy classes but the partition description of $S_4$ does not restrict cleanly: the two 2-dimensional irreducibles of $S_4$ become conjugate under $A_4$ and merge into one, giving three irreducibles rather than four. The theory is specific to symmetric groups, with a modified rule for alternating groups.

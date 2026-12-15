@@ -21,7 +21,7 @@ A complete answer states the governing relation, substitutes the given values an
 The sample \(2, 4, 4, 6, 9\) has mean 5. Describe one bootstrap resample, compute its mean, and state how the distribution of many such means gives a standard error and a percentile interval.
 
 1. Drawing five values with replacement might give \(4, 2, 9, 4, 4\), whose mean is \(23/5=4.6\).
-2. Another resample might give \(2,2,4,6,9\) with mean 4.6, and another \(9,9,6,4,4\) with mean 6.4.
+2. Another resample might give 2,2,4,6,9 with mean 4.6, and another 9,9,6,4,4 with mean 6.4.
 3. Repeating this a few thousand times produces a spread of resample means centred near 5.
 4. The standard deviation of that spread estimates the standard error of the sample mean.
 5. The 2.5th and 97.5th percentiles of the spread form a 95 percent percentile interval.

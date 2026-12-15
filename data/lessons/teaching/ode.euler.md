@@ -40,9 +40,9 @@ Solve $y'=-2y$, $y(0)=1$, with $h=0.1$ for two steps.
 
 **Step 2.** $y_2=0.8+0.1(-2\cdot0.8)=0.64$.
 
-**Step 3.** The exact values are $e^{-0.2}=0.81873$ and $e^{-0.4}=0.67032$, so the errors are $0.019$ and $0.030$, roughly doubling as expected from a first-order method.
+**Step 3.** The exact values are $e^{-0.2}=0.81873$ and $e^{-0.4}=0.67032$, so the errors are 0.019 and 0.030, roughly doubling as expected from a first-order method.
 
-**Answer.** $y_2=0.64$ against the exact $0.67032$.
+**Answer.** $y_2=0.64$ against the exact 0.67032.
 
 **Check.** $h\lambda=-0.2$ lies in the stability disc, and the error ratio $0.030/0.019\approx1.6$ is consistent with first order.
 

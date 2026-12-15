@@ -20,7 +20,7 @@ A complete answer states the governing relation, substitutes the given values an
 
 ## Worked example
 
-The Riemann zeta series \(\sum n^{-s}\) has coefficients \(a_n=1\) and abscissa of convergence \(1\): it converges for \(\operatorname{Re}s>1\) and diverges at \(s=1\). Changing the coefficients moves the abscissa. Take \(a_n=(-1)^{n-1}\), the eta series. At \(s=1/2\) the terms are \((-1)^{n-1}n^{-1/2}\), whose sizes decrease to zero, so the alternating test gives convergence. At \(s=0\) the terms are \((-1)^{n-1}\), which do not tend to zero, so the series diverges. Hence the abscissa is \(0\), one unit left of the zeta abscissa, even though both series have coefficients of size one. The coefficients, not their size alone, set the half-plane.
+The Riemann zeta series \(\sum n^{-s}\) has coefficients \(a_n=1\) and abscissa of convergence 1: it converges for \(\operatorname{Re}s>1\) and diverges at \(s=1\). Changing the coefficients moves the abscissa. Take \(a_n=(-1)^{n-1}\), the eta series. At \(s=1/2\) the terms are \((-1)^{n-1}n^{-1/2}\), whose sizes decrease to zero, so the alternating test gives convergence. At \(s=0\) the terms are \((-1)^{n-1}\), which do not tend to zero, so the series diverges. Hence the abscissa is 0, one unit left of the zeta abscissa, even though both series have coefficients of size one. The coefficients, not their size alone, set the half-plane.
 
 ## Derivation
 

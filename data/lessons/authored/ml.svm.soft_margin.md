@@ -28,11 +28,11 @@ Each $\xi_i$ measures how far example $i$ falls inside the margin, so the object
 
 ## Worked example
 
-**Step 1.** A point with $y=1$ and $f(x)=0.5$ violates the margin by $0.5$.
+**Step 1.** A point with $y=1$ and $f(x)=0.5$ violates the margin by 0.5.
 **Step 2.** Its slack is $\xi=0.5$ and its cost is $0.5C$.
-**Step 3.** With $C=1$ that contributes $0.5$; with $C=100$ it contributes $50$.
+**Step 3.** With $C=1$ that contributes 0.5; with $C=100$ it contributes 50.
 
-**Answer.** slack $0.5$, cost $0.5$ at $C=1$ and $50$ at $C=100$.
+**Answer.** slack 0.5, cost 0.5 at $C=1$ and 50 at $C=100$.
 
 **Check.** The large $C$ makes the model prefer to classify the point correctly even at the cost of a much narrower margin, which is exactly the overfitting direction.
 

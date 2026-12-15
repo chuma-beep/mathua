@@ -30,11 +30,11 @@ Under exclusion, the only route from $Z$ to $Y$ is through $X$, so $\mathrm{Cov}
 
 ## Worked example
 
-**Step 1.** Reduced-form effect of $Z$ on $Y$ is $0.3$; first-stage effect of $Z$ on $X$ is $0.6$.
+**Step 1.** Reduced-form effect of $Z$ on $Y$ is 0.3; first-stage effect of $Z$ on $X$ is 0.6.
 **Step 2.** The ratio is $0.3/0.6=0.5$.
 **Step 3.** The standard error of the ratio is dominated by the first-stage precision.
 
-**Answer.** instrumental-variable estimate $0.5$.
+**Answer.** instrumental-variable estimate 0.5.
 
 **Check.** The estimate is the ratio of two covariances, and if the first stage were zero the ratio would be undefined, which is the relevance condition.
 

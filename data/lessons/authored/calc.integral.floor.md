@@ -32,12 +32,12 @@ Split \([m,n]\) at the integers. On \([k,k+1]\) the function equals \(k\) except
 
 ## Worked example
 
-Compute \(\int_0^3 \lfloor t\rfloor\,dt\). The breakpoints are \(0,1,2,3\). On \([0,1)\) the value is \(0\), on \([1,2)\) it is \(1\) and on \([2,3)\) it is \(2\). The integral is \(0+1+2=3\).
+Compute \(\int_0^3 \lfloor t\rfloor\,dt\). The breakpoints are 0,1,2,3. On \([0,1)\) the value is 0, on \([1,2)\) it is 1 and on \([2,3)\) it is 2. The integral is \(0+1+2=3\).
 
-**Answer.** \(3\).
+**Answer.** 3.
 
-**Check.** The formula gives \(3\cdot2/2=3\). The graph is three unit-width steps of heights \(0,1,2\).
+**Check.** The formula gives \(3\cdot2/2=3\). The graph is three unit-width steps of heights 0,1,2.
 
 ### Common mistake
 
-The floor function is not continuous, but that does not prevent it from being integrable: it has only jump discontinuities at integers. A common error is to keep the value \(3\) on the last interval; \(\lfloor t\rfloor = 2\) on \([2,3)\). For a negative interval, \(\int_{-1}^{0}\lfloor t\rfloor\,dt = -1\), because the value there is \(-1\).
+The floor function is not continuous, but that does not prevent it from being integrable: it has only jump discontinuities at integers. A common error is to keep the value 3 on the last interval; \(\lfloor t\rfloor = 2\) on \([2,3)\). For a negative interval, \(\int_{-1}^{0}\lfloor t\rfloor\,dt = -1\), because the value there is \(-1\).

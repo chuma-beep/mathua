@@ -30,7 +30,7 @@ Count the paths from $(0,0)$ to $(5,3)$ that avoid the point $(2,2)$.
 
 **Step 1.** Total paths: $\binom{8}{5}=56$.
 
-**Step 2.** Paths through $(2,2)$: $\binom{4}{2}=6$ ways to reach it, times $\binom{4}{3}=4$ ways to finish, so $24$.
+**Step 2.** Paths through $(2,2)$: $\binom{4}{2}=6$ ways to reach it, times $\binom{4}{3}=4$ ways to finish, so 24.
 
 **Step 3.** Subtract: $56-24=32$.
 

@@ -32,7 +32,7 @@ The Fourier amplification factor is $g=1/(1+4r\sin^2(\theta/2))$, whose modulus 
 
 ## Worked example
 
-**Step 1.** $h=0.1$, $k=0.05$, so $r=5$, far beyond the explicit limit $0.5$.
+**Step 1.** $h=0.1$, $k=0.05$, so $r=5$, far beyond the explicit limit 0.5.
 **Step 2.** With two interior points the system is $(1+2r)U_i-rU_{i\pm1}=\text{old}$.
 **Step 3.** The amplitude factor is $1/(1+4\cdot5\cdot0.02447)=1/1.4894=0.6714$, stable.
 

@@ -231,7 +231,7 @@ Bound $\oint_{|z|=2}\frac{e^z}{z}\,dz$.
 
 **Answer.** The integral has modulus at most $2\pi e^2$.
 
-**Check.** The exact value is $2\pi i$ times the residue of $e^z/z$ at $0$, which is $2\pi i$ with modulus $2\pi\approx6.28$, comfortably below $48.4$; the estimate is valid but not sharp.
+**Check.** The exact value is $2\pi i$ times the residue of $e^z/z$ at 0, which is $2\pi i$ with modulus $2\pi\approx6.28$, comfortably below 48.4; the estimate is valid but not sharp.
 
 ### Common mistake
 

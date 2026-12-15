@@ -28,9 +28,9 @@ Write $I_h=I+ch^p$ and $I_{h/2}=I+c(h/2)^p$. Subtracting, $I_{h/2}-I_h=c h^p(2^{
 **Step 2.** The estimate is $(1.72722-1.75393)/3=-0.00890$.
 **Step 3.** The true error of $T_4$ is $1.72722-1.71828=0.00894$.
 
-**Answer.** estimate $0.00890$ against a true error $0.00894$, a $0.5\%$ discrepancy.
+**Answer.** estimate 0.00890 against a true error 0.00894, a $0.5\%$ discrepancy.
 
-**Check.** The estimate improves on refinement because the neglected term is $O(h^4)$, and using it corrects $T_4$ to $1.71832$.
+**Check.** The estimate improves on refinement because the neglected term is $O(h^4)$, and using it corrects $T_4$ to 1.71832.
 
 ### Common mistake
 

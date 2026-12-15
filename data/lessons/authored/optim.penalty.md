@@ -22,13 +22,13 @@ Approximate "minimise \(x^2\) subject to \(x\ge1\)" with the quadratic penalty \
 
 **Step 1. Minimise for \(x<1\).** \(f=x^2+\mu(1-x)^2\) has derivative \(2x-2\mu(1-x)=0\), so \(x=\mu/(1+\mu)\).
 
-**Step 2. Evaluate at two weights.** At \(\mu=9\), \(x=0.9\) and the violation is \(0.1\). At \(\mu=99\), \(x=0.99\).
+**Step 2. Evaluate at two weights.** At \(\mu=9\), \(x=0.9\) and the violation is 0.1. At \(\mu=99\), \(x=0.99\).
 
-**Step 3. Read the trend.** The minimiser approaches \(1\) from below and the value approaches \(1\).
+**Step 3. Read the trend.** The minimiser approaches 1 from below and the value approaches 1.
 
 **Answer.** The penalty method converges to the constrained solution as \(\mu\to\infty\), with a violation of order \(1/\mu\).
 
-**Check.** At \(\mu=9\) the penalised value is \(0.81+9(0.01)=0.90\), below \(1\), which shows the penalty is not exact at any finite weight.
+**Check.** At \(\mu=9\) the penalised value is \(0.81+9(0.01)=0.90\), below 1, which shows the penalty is not exact at any finite weight.
 
 ## Derivation
 

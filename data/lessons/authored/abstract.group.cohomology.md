@@ -26,7 +26,7 @@ For a group $G$ and a $G$-module $M$, the cohomology $H^n(G,M)$ is computed by t
 
 ## Proof
 
-The differential satisfies $d^2 = 0$ by a telescoping cancellation, exactly as in simplicial homology, so the cohomology is defined. A $0$-cochain is an element $m$, and $dm(g) = gm - m$, so vanishing means $G$-invariance. A $1$-cochain is a function $f$, and the cocycle condition is the derivation identity $f(gh) = f(g) + g f(h)$; coboundaries are the inner derivations. So $H^1$ measures the failure of derivations to be inner.
+The differential satisfies $d^2 = 0$ by a telescoping cancellation, exactly as in simplicial homology, so the cohomology is defined. A 0-cochain is an element $m$, and $dm(g) = gm - m$, so vanishing means $G$-invariance. A 1-cochain is a function $f$, and the cocycle condition is the derivation identity $f(gh) = f(g) + g f(h)$; coboundaries are the inner derivations. So $H^1$ measures the failure of derivations to be inner.
 
 ## Worked example
 

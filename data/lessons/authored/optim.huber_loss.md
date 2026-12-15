@@ -28,17 +28,17 @@ The Huber loss with threshold \(\delta = 1\) on residuals \(r = 0.5\) and \(r = 
 
 **Step 2.** For \(|r| > \delta\) the loss is linear with a quadratic cap: \(H(2) = \delta(|r| - \tfrac{\delta}{2}) = 1 \cdot (2 - 0.5) = 1.5\).
 
-**Step 3.** The squared loss would give \(2\) at \(r = 2\), so Huber pays \(0.5\) less, while both agree at \(r = 0.5\).
+**Step 3.** The squared loss would give 2 at \(r = 2\), so Huber pays 0.5 less, while both agree at \(r = 0.5\).
 
-**Step 4.** The derivative at \(r = 2\) is \(\delta = 1\), not \(2\) as the squared loss would give: one outlier contributes a bounded gradient.
+**Step 4.** The derivative at \(r = 2\) is \(\delta = 1\), not 2 as the squared loss would give: one outlier contributes a bounded gradient.
 
 **Answer.** \(H(0.5) = 0.125\), \(H(2) = 1.5\), with the transition at \(|r| = 1\).
 
-**Check.** Both pieces and their derivatives agree at \(r = 1\): the quadratic gives \(0.5\) and slope \(1\), the linear piece gives \(1(1 - 0.5) = 0.5\) and slope \(1\).
+**Check.** Both pieces and their derivatives agree at \(r = 1\): the quadratic gives 0.5 and slope 1, the linear piece gives \(1(1 - 0.5) = 0.5\) and slope 1.
 
 ## Derivation
 
-The Huber loss is the infimal convolution of the squared loss with the \(1\)-norm ball of radius \(\delta\):
+The Huber loss is the infimal convolution of the squared loss with the 1-norm ball of radius \(\delta\):
 \[
 H_\delta(r) = \min_{|s| \le \delta}\ \tfrac12 (r - s)^2 + \delta|s| .
 \]

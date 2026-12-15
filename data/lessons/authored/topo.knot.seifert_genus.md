@@ -34,8 +34,8 @@ disjoint oriented circles in the plane. Place a disc in space spanning each circ
 $\chi = s$ before any identification.
 
 Reconnect the discs along the original crossings with $c$ half-twisted bands, one per crossing,
-following the over-under data. Attaching a $1$-handle to a surface multiplies nothing but lowers
-the Euler characteristic by $1$, because it adds one $1$-cell and one $0$-cell boundary
+following the over-under data. Attaching a 1-handle to a surface multiplies nothing but lowers
+the Euler characteristic by 1, because it adds one 1-cell and one 0-cell boundary
 identification; after all bands, $\chi = s - c$.
 
 The result is connected (the knot is one component) with one boundary circle, so
@@ -55,14 +55,14 @@ inside the other.
 **Step 3.** $g = (3 - 2 + 1)/2 = 1$.
 
 **Step 4.** Check the Euler characteristic directly: two discs ($\chi = 2$) joined by three bands
-(each $-1$) give $\chi = -1$, and a genus $1$ surface with one boundary component has
+(each $-1$) give $\chi = -1$, and a genus 1 surface with one boundary component has
 $\chi = 1 - 2 = -1$.
 
 **Answer.** The trefoil bounds a once-punctured torus, so $g(\text{trefoil}) \le 1$, and since the
 trefoil is not trivial, $g = 1$.
 
 **Check.** The figure-eight knot has $c = 4$ and $s = 3$, so $g = 1$ as well, consistent with both
-knots having degree-$2$ Alexander polynomials and the bound $g \ge \deg \Delta / 2$.
+knots having degree-2 Alexander polynomials and the bound $g \ge \deg \Delta / 2$.
 
 ### Counterexample
 

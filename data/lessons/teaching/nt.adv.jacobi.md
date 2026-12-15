@@ -28,15 +28,15 @@ Multiplicativity in the numerator is immediate from multiplicativity of each Leg
 
 Take $a=2$ and $n=15=3\cdot 5$.
 
-**Step 1.** $\left(\frac{2}{3}\right)=-1$ since the squares mod $3$ are $0,1$.
+**Step 1.** $\left(\frac{2}{3}\right)=-1$ since the squares mod 3 are 0,1.
 
-**Step 2.** $\left(\frac{2}{5}\right)=-1$ since the squares mod $5$ are $0,1,4$.
+**Step 2.** $\left(\frac{2}{5}\right)=-1$ since the squares mod 5 are 0,1,4.
 
 **Step 3.** Multiply: $\left(\frac{2}{15}\right)=(-1)(-1)=1$.
 
-**Step 4.** List the squares mod $15$: $0,1,4,9,1,10,6,4,9,1$ — that is $\{0,1,4,6,9,10\}$. The value $2$ is absent.
+**Step 4.** List the squares mod 15: 0,1,4,9,1,10,6,4,9,1 — that is $\{0,1,4,6,9,10\}$. The value 2 is absent.
 
-**Answer.** $\left(\frac{2}{15}\right)=1$ although $2$ is not a square mod $15$.
+**Answer.** $\left(\frac{2}{15}\right)=1$ although 2 is not a square mod 15.
 
 **Check.** $\left(\frac{2}{15}\right)=\left(\frac{2}{3}\right)\left(\frac{2}{5}\right)=(-1)(-1)=1$ reproduces the value, and direct squaring confirms $2\notin\{x^{2}\bmod 15\}$.
 

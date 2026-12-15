@@ -28,13 +28,13 @@ The definition partitions the points by local density, so a cluster can be any s
 
 ## Worked example
 
-**Step 1.** Points on a line at $0,0.5,1,1.5$ and a far point at $10$; $\varepsilon=0.6$, $m=2$.
+**Step 1.** Points on a line at 0,0.5,1,1.5 and a far point at 10; $\varepsilon=0.6$, $m=2$.
 **Step 2.** Neighbourhoods: each of the first four contains two points, so all are core and connected.
-**Step 3.** The point at $10$ has no neighbour within $0.6$, so it is noise.
+**Step 3.** The point at 10 has no neighbour within 0.6, so it is noise.
 
 **Answer.** one cluster of four points and one noise point.
 
-**Check.** Lowering $\varepsilon$ to $0.3$ makes every point its own cluster of size one, below $m$, so all become noise; the result depends strongly on the parameters.
+**Check.** Lowering $\varepsilon$ to 0.3 makes every point its own cluster of size one, below $m$, so all become noise; the result depends strongly on the parameters.
 
 ### Common mistake
 

@@ -24,11 +24,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 For $|z| < 1$,
 $${}_2F_1(a,b;c;z) = \sum_{n\ge0}\frac{(a)_n(b)_n}{(c)_n\,n!}z^n, \qquad (a)_n = a(a+1)\cdots(a+n-1),$$
-satisfies $z(1-z)F'' + [c - (a+b+1)z]F' - abF = 0$, and the radius of convergence is $1$ unless $a$ or $b$ is a non-positive integer, in which case the series is a polynomial.
+satisfies $z(1-z)F'' + [c - (a+b+1)z]F' - abF = 0$, and the radius of convergence is 1 unless $a$ or $b$ is a non-positive integer, in which case the series is a polynomial.
 
 ## Proof
 
-Let $F = \sum c_n z^n$ with $c_n = \frac{(a)_n(b)_n}{(c)_n n!}$. Then $c_{n+1}/c_n = \frac{(a+n)(b+n)}{(c+n)(n+1)} \to 1$, so the radius is $1$. Substituting into the equation and collecting the coefficient of $z^n$ gives
+Let $F = \sum c_n z^n$ with $c_n = \frac{(a)_n(b)_n}{(c)_n n!}$. Then $c_{n+1}/c_n = \frac{(a+n)(b+n)}{(c+n)(n+1)} \to 1$, so the radius is 1. Substituting into the equation and collecting the coefficient of $z^n$ gives
 $$(n+1)(n+c)c_{n+1} - \big[n(n-1) + (a+b+1)n + ab\big]c_n,$$
 and the bracket factors as $(n+a)(n+b)$, which is exactly the recursion determining $c_{n+1}$.
 
@@ -44,8 +44,8 @@ Evaluate ${}_2F_1(1,1;2;z)$ and identify it.
 
 **Answer.** $-\dfrac{\ln(1-z)}{z}$, value $2\ln2$ at $z=1/2$.
 
-**Check.** Partial sums: $1 + 0.25 + 0.0833 + 0.03125 = 1.3646$, approaching $1.3863$.
+**Check.** Partial sums: $1 + 0.25 + 0.0833 + 0.03125 = 1.3646$, approaching 1.3863.
 
 ### Common mistake
 
-Assuming convergence beyond $|z| = 1$. The ratio tends to $1$, so the radius is exactly $1$; analytic continuation is a separate construction, not a property of the series.
+Assuming convergence beyond $|z| = 1$. The ratio tends to 1, so the radius is exactly 1; analytic continuation is a separate construction, not a property of the series.

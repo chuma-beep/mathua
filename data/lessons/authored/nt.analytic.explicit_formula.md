@@ -28,7 +28,7 @@ the sum running over the nontrivial zeros of $\zeta$ in conjugate pairs.
 
 ## Proof
 
-Apply the argument principle to $-\zeta'/\zeta$ on a rectangle cut off at height $T$ and shift the contour to $\Re s=-\infty$, collecting residues: the pole at $s=1$ contributes $x$, each zero $\rho$ contributes $-x^{\rho}/\rho$, the trivial zeros and the pole of $\Gamma$ at $0$ contribute the two logarithmic terms, and the horizontal edges vanish as $T\to\infty$. Each conjugate pair $\rho,\bar\rho$ contributes the real oscillation $-2\,\mathrm{Re}\left(x^{\rho}/\rho\right)$, which is why the primes oscillate around $x$.
+Apply the argument principle to $-\zeta'/\zeta$ on a rectangle cut off at height $T$ and shift the contour to $\Re s=-\infty$, collecting residues: the pole at $s=1$ contributes $x$, each zero $\rho$ contributes $-x^{\rho}/\rho$, the trivial zeros and the pole of $\Gamma$ at 0 contribute the two logarithmic terms, and the horizontal edges vanish as $T\to\infty$. Each conjugate pair $\rho,\bar\rho$ contributes the real oscillation $-2\,\mathrm{Re}\left(x^{\rho}/\rho\right)$, which is why the primes oscillate around $x$.
 
 ### Common mistake
 
@@ -36,7 +36,7 @@ Replacing $\psi(x)$ by $x$ and ignoring the zero sum: the zeros are small indivi
 
 ## Worked example
 
-**Step 1.** The prime powers at most $10$ are $2,4,8$, then $3,9$, then $5$ and $7$, so
+**Step 1.** The prime powers at most 10 are 2,4,8, then 3,9, then 5 and 7, so
 $$\psi(10)=3\log 2+2\log 3+\log 5+\log 7.$$
 
 **Step 2.** Numerically that is $2.0794+2.1972+1.6094+1.9459=7.8319$.

@@ -26,9 +26,9 @@ Expand $v_0=\sum c_iu_i$ in the eigenbasis. Then $A^kv_0=\sum c_i\lambda_i^ku_i=
 
 **Step 1.** $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $v_0=(1,0)$, eigenvalues 3 and 1.
 **Step 2.** $Av_0=(2,1)$ and the Rayleigh quotient is $\frac{(2,1)\cdot(5,4)}{5}=\frac{14}{5}=2.8$.
-**Step 3.** Next $w=(5,4)$ gives quotient $\frac{122}{41}=2.9756$, then $2.9973$.
+**Step 3.** Next $w=(5,4)$ gives quotient $\frac{122}{41}=2.9756$, then 2.9973.
 
-**Answer.** the quotients $2.8$, $2.9756$, $2.9973$ approach 3 with ratio about $1/9$ per step.
+**Answer.** the quotients 2.8, 2.9756, 2.9973 approach 3 with ratio about $1/9$ per step.
 
 **Check.** The ratio $|\lambda_2/\lambda_1|=1/3$ governs the eigenvector, and the Rayleigh quotient converges with its square, $1/9$, which is what the quotients show.
 

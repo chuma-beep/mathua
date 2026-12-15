@@ -53,4 +53,4 @@ Compute $\displaystyle\oint_{|z|=2} \frac{e^z}{z-1}\,dz$.
 
 ### Common mistake
 
-Using the formula when $a$ is outside. If $a$ lies outside $\gamma$, the integrand is analytic inside and the integral is $0$, not $2\pi i f(a)$.
+Using the formula when $a$ is outside. If $a$ lies outside $\gamma$, the integrand is analytic inside and the integral is 0, not $2\pi i f(a)$.

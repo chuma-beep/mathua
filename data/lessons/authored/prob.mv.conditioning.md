@@ -73,7 +73,7 @@ and condition on \(X_2=1\). Then
 4-\frac{2\cdot2}{3}=4-\frac43=\frac83=2.6667.
 \]
 
-**Answer.** Mean \(0.6667\) and variance \(2.6667\).
+**Answer.** Mean 0.6667 and variance 2.6667.
 
 **Check.** \(2/3=0.666667\); \(4-1.333333=2.666667\), which is \(8/3\).
 

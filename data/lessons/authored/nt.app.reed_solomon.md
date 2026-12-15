@@ -41,11 +41,11 @@ Take $q=7$, $k=3$, evaluation points $1,\dots,6$, and $f(x)=3+2x+x^{2}$.
 
 **Step 2.** Suppose the received word is $(6,4,4,6,3,5)$; the last entry is corrupted. Two errors are impossible to correct here, but $d=n-k+1=4$, so up to one error is correctable.
 
-**Step 3.** Interpolate from the first three positions: with $f=a+bx+cx^{2}$, the equations are $a+b+c=6$, $a+2b+4c=4$, $a+3b+9c=4$ mod $7$. Subtracting gives $b+3c\equiv5$ and $b+5c\equiv0$, so $2c\equiv2$ and $c=1$, then $b\equiv2$ and $a=3$.
+**Step 3.** Interpolate from the first three positions: with $f=a+bx+cx^{2}$, the equations are $a+b+c=6$, $a+2b+4c=4$, $a+3b+9c=4$ mod 7. Subtracting gives $b+3c\equiv5$ and $b+5c\equiv0$, so $2c\equiv2$ and $c=1$, then $b\equiv2$ and $a=3$.
 
-**Answer.** The interpolated polynomial $3+2x+x^{2}$ has $f(6)=2\ne5$, so position $6$ is the error and the corrected word is $(6,4,4,6,3,2)$.
+**Answer.** The interpolated polynomial $3+2x+x^{2}$ has $f(6)=2\ne5$, so position 6 is the error and the corrected word is $(6,4,4,6,3,2)$.
 
-**Check.** The recovered polynomial agrees with the other five positions, and $d=4$ means a single error cannot be confused with a codeword, since that would require distance at most $2$.
+**Check.** The recovered polynomial agrees with the other five positions, and $d=4$ means a single error cannot be confused with a codeword, since that would require distance at most 2.
 
 ### Common mistake
 

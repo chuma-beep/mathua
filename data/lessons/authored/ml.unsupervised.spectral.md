@@ -31,7 +31,7 @@ For a graph with $k$ disconnected components the Laplacian has eigenvalue 0 with
 ## Worked example
 
 **Step 1.** Two groups of three points with strong internal and weak external similarity.
-**Step 2.** The second smallest eigenvalue of the normalised Laplacian is $0.02$, close to zero.
+**Step 2.** The second smallest eigenvalue of the normalised Laplacian is 0.02, close to zero.
 **Step 3.** Its eigenvector takes values near $+0.5$ on one group and $-0.5$ on the other.
 
 **Answer.** the Fiedler vector separates the two clusters by sign.

@@ -26,11 +26,11 @@ An inverse function's graph is the reflection of the restricted original, becaus
 
 Sketch $\arccos x$ and identify its intercepts.
 
-**Step 1.** At $x = 1$ the value is $0$; at $x = -1$ it is $\pi$.
+**Step 1.** At $x = 1$ the value is 0; at $x = -1$ it is $\pi$.
 
 **Step 2.** At $x = 0$ the value is $\pi/2$.
 
-**Step 3.** The graph decreases from $\pi$ to $0$ over $[-1,1]$.
+**Step 3.** The graph decreases from $\pi$ to 0 over $[-1,1]$.
 
 **Answer.** The curve passes through $(-1,\pi)$, $(0,\pi/2)$ and $(1,0)$.
 

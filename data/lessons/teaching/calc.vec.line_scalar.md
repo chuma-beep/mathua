@@ -38,8 +38,8 @@ Compute $\int_C (x + y)\,ds$ along the straight segment from $(0,0)$ to $(1,1)$.
 
 **Answer.** $\sqrt2 \approx 1.4142$.
 
-**Check.** The segment has length $\sqrt2$ and $x + y$ runs linearly from $0$ to $2$, so its average along the segment is $1$; length times average gives $\sqrt2$. Reparametrising with $r(s) = (2s, 2s)$ on $0 \le s \le \tfrac12$ gives $|r'| = 2\sqrt2$ and $\int_0^{1/2} 4s \cdot 2\sqrt2\,ds = \sqrt2$, the same.
+**Check.** The segment has length $\sqrt2$ and $x + y$ runs linearly from 0 to 2, so its average along the segment is 1; length times average gives $\sqrt2$. Reparametrising with $r(s) = (2s, 2s)$ on $0 \le s \le \tfrac12$ gives $|r'| = 2\sqrt2$ and $\int_0^{1/2} 4s \cdot 2\sqrt2\,ds = \sqrt2$, the same.
 
 ### Common mistake
 
-Using $ds = dt$ instead of $ds = |r'|\,dt$, which drops the speed factor and makes the answer depend on the parametrisation. For this segment that error returns $1$ instead of $\sqrt2$.
+Using $ds = dt$ instead of $ds = |r'|\,dt$, which drops the speed factor and makes the answer depend on the parametrisation. For this segment that error returns 1 instead of $\sqrt2$.

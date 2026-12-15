@@ -146,4 +146,4 @@ Multiply $z_1=1+i$ and $z_2=\sqrt3-i$.
 
 ### Common mistake
 
-Adding moduli or multiplying arguments are the two standard slips. Arguments add and moduli multiply; so $i\cdot i=-1$ has modulus $1\cdot1=1$ and argument $\pi/2+\pi/2=\pi$, giving $-1$, not $1$. Arguments are also only defined modulo $2\pi$, so saying $\arg(z_1z_2)$ "equals" the sum is imprecise until a branch is chosen.
+Adding moduli or multiplying arguments are the two standard slips. Arguments add and moduli multiply; so $i\cdot i=-1$ has modulus $1\cdot1=1$ and argument $\pi/2+\pi/2=\pi$, giving $-1$, not 1. Arguments are also only defined modulo $2\pi$, so saying $\arg(z_1z_2)$ "equals" the sum is imprecise until a branch is chosen.

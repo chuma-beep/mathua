@@ -30,7 +30,7 @@ A $(k,1)$-colouring is a proper $k$-colouring, so $\chi_c\le\chi$. For the lower
 
 Compute $\chi_c(C_5)$.
 
-**Step 1.** With $k=5$, $d=2$, label the cycle $0,2,4,1,3$ around the five vertices; consecutive differences are $2$ or $-2\equiv3$, both at least 2.
+**Step 1.** With $k=5$, $d=2$, label the cycle 0,2,4,1,3 around the five vertices; consecutive differences are 2 or $-2\equiv3$, both at least 2.
 
 **Step 2.** So $\chi_c(C_5)\le5/2$.
 
@@ -38,7 +38,7 @@ Compute $\chi_c(C_5)$.
 
 **Answer.** $\chi_c(C_5)=5/2$, while $\chi(C_5)=3$.
 
-**Check.** At $k=5$, $d=2$ the ratio is $2.5$; any $d\ge3$ would need $k\ge8$ for the odd return, giving a larger ratio.
+**Check.** At $k=5$, $d=2$ the ratio is 2.5; any $d\ge3$ would need $k\ge8$ for the odd return, giving a larger ratio.
 
 ### Common mistake
 

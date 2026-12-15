@@ -28,7 +28,7 @@ Given $\rho$, define the action $(\sum a_g g)\cdot v = \sum a_g \rho(g)v$, which
 
 Describe the regular representation of $C_3$ over $\mathbb{C}$.
 
-**Step 1.** The group algebra $\mathbb{C}C_3$ has dimension $3$, with basis $e, g, g^2$.
+**Step 1.** The group algebra $\mathbb{C}C_3$ has dimension 3, with basis $e, g, g^2$.
 
 **Step 2.** The action is by left multiplication, permuting the basis cyclically.
 

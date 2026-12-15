@@ -20,11 +20,11 @@ Strong duality converts a bound into an equality. It is what lets a dual solutio
 
 Verify strong duality for "minimise \(x\) subject to \(x\ge 1\)".
 
-**Step 1. Primal.** The minimum is \(1\) at \(x=1\).
+**Step 1. Primal.** The minimum is 1 at \(x=1\).
 
-**Step 2. Dual.** The Lagrangian is \(x+\lambda(1-x)=(1-\lambda)x+\lambda\). The infimum over \(x\) is finite only when \(\lambda=1\), and then it equals \(1\).
+**Step 2. Dual.** The Lagrangian is \(x+\lambda(1-x)=(1-\lambda)x+\lambda\). The infimum over \(x\) is finite only when \(\lambda=1\), and then it equals 1.
 
-**Step 3. Compare.** The best dual value is \(1\).
+**Step 3. Compare.** The best dual value is 1.
 
 **Answer.** The gap is zero, and the dual optimum is attained at \(\lambda=1\).
 

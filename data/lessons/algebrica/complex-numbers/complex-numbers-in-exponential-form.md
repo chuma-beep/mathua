@@ -234,4 +234,4 @@ Evaluate $\exp(1+i\pi/4)$ and locate it.
 
 ### Common mistake
 
-The exponential is not injective on $\mathbb{C}$, because $\exp(z+2\pi i)=\exp(z)$. Values that share a modulus and differ by a multiple of $2\pi$ in argument coincide, so $\exp(1)=\exp(1+2\pi i)=e$; on the other hand $\exp$ never takes the value $0$, so an equation like $\exp(z)=0$ has no solution at all.
+The exponential is not injective on $\mathbb{C}$, because $\exp(z+2\pi i)=\exp(z)$. Values that share a modulus and differ by a multiple of $2\pi$ in argument coincide, so $\exp(1)=\exp(1+2\pi i)=e$; on the other hand $\exp$ never takes the value 0, so an equation like $\exp(z)=0$ has no solution at all.

@@ -30,7 +30,7 @@ Minimising $\|Ac-y\|=\|QRc-y\|$ and multiplying by the orthogonal $Q^{\mathsf T}
 
 **Answer.** $y=0.83333+1.5x$, identical to the normal-equation fit.
 
-**Check.** The residuals $-0.16667$, $0.33333$, $-0.16667$ are orthogonal to both columns of $A$, as least squares requires.
+**Check.** The residuals $-0.16667$, 0.33333, $-0.16667$ are orthogonal to both columns of $A$, as least squares requires.
 
 ### Common mistake
 

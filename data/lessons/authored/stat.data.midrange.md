@@ -23,7 +23,7 @@ For the sample \(3, 7, 8, 10, 22\) compute the midrange, the mean and the median
 1. The extremes are 3 and 22, so the midrange is \((3+22)/2=12.5\).
 2. The mean is \(50/5=10\) and the median is 8.
 3. Replacing 22 by 220 gives the midrange \((3+220)/2=111.5\), a change of 99 from one observation.
-4. The median stays at 8 and the mean rises to \(49.6\), so the midrange is by far the most sensitive of the three.
+4. The median stays at 8 and the mean rises to 49.6, so the midrange is by far the most sensitive of the three.
 
 ## Derivation
 

@@ -32,7 +32,7 @@ The class functions on $G$ form a vector space of dimension equal to the number 
 
 Count the irreducible complex representations of $D_4$.
 
-**Step 1.** $D_4$ has order $8$ and five conjugacy classes: $\{e\}$, $\{r^2\}$, two classes of reflections, and the rotations $\{r, r^3\}$.
+**Step 1.** $D_4$ has order 8 and five conjugacy classes: $\{e\}$, $\{r^2\}$, two classes of reflections, and the rotations $\{r, r^3\}$.
 
 **Step 2.** So there are five irreducibles.
 

@@ -22,11 +22,11 @@ AMSGrad is a reminder that a decaying average can hide the largest scale a coord
 
 Compare Adam and AMSGrad on a gradient sequence that spikes once and then vanishes.
 
-**Step 1. Spike.** A gradient of \(10\) makes the second moment large, and Adam's step on that gradient is bounded near the rate.
+**Step 1. Spike.** A gradient of 10 makes the second moment large, and Adam's step on that gradient is bounded near the rate.
 
-**Step 2. After the spike.** The gradients fall to \(0.01\) and the second moment decays quickly, so Adam's step on the tiny gradient becomes large again.
+**Step 2. After the spike.** The gradients fall to 0.01 and the second moment decays quickly, so Adam's step on the tiny gradient becomes large again.
 
-**Step 3. AMSGrad.** The second moment keeps its maximum, \(100\), so the step stays small and the parameters stop moving.
+**Step 3. AMSGrad.** The second moment keeps its maximum, 100, so the step stays small and the parameters stop moving.
 
 **Answer.** AMSGrad is more conservative and does not regain a large step after a spike.
 

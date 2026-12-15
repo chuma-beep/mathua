@@ -61,7 +61,7 @@ If $y$ and $y_p$ both solve the inhomogeneous equation, their difference solves 
 
 Solve $y''-3y'+2y=e^{3x}$.
 
-**Step 1.** Roots $1,2$; $3$ is not a root, so try $y_p=Ae^{3x}$.
+**Step 1.** Roots 1,2; 3 is not a root, so try $y_p=Ae^{3x}$.
 
 **Step 2.** Then $9A-9A+2A=2A=1$, so $A=\tfrac12$.
 
@@ -71,4 +71,4 @@ Solve $y''-3y'+2y=e^{3x}$.
 
 ### Common mistake
 
-Guessing $Ae^{3x}$ when $3$ is a root. Then the coefficients cancel and no $A$ solves it; the ansatz must be multiplied by $x$.
+Guessing $Ae^{3x}$ when 3 is a root. Then the coefficients cancel and no $A$ solves it; the ansatz must be multiplied by $x$.

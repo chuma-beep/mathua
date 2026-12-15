@@ -40,7 +40,7 @@ Express $v=(3,4)$ in the standard orthonormal basis of $\mathbb R^2$.
 
 **Step 3.** In the rotated basis $q_1=(1,1)/\sqrt2$, $q_2=(1,-1)/\sqrt2$: $c_1=7/\sqrt2=4.9497$, $c_2=-1/\sqrt2=-0.7071$.
 
-**Answer.** Coefficients $4.9497$ and $-0.7071$ in the rotated basis.
+**Answer.** Coefficients 4.9497 and $-0.7071$ in the rotated basis.
 
 **Check.** $c_1^2+c_2^2=24.5+0.5=25$, matching $\|v\|^2$ again.
 

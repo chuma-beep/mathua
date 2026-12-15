@@ -42,9 +42,9 @@ Let $M_1$ accept binary words with an even number of 1s (states $e,o$, start $e$
 
 **Step 3.** In the product the run ends at $(e,q)$, which lies in $F_1\times F_2$ and in the union set.
 
-**Answer.** $1010$ is accepted by both machines, so the product accepts it for union and intersection alike.
+**Answer.** 1010 is accepted by both machines, so the product accepts it for union and intersection alike.
 
-**Check.** The word $101$ ends in state $(o,p)$: $M_1$ rejects (odd) and $M_2$ rejects (ends in 1), so it is outside both the union and the intersection, as expected.
+**Check.** The word 101 ends in state $(o,p)$: $M_1$ rejects (odd) and $M_2$ rejects (ends in 1), so it is outside both the union and the intersection, as expected.
 
 ### Common mistake
 

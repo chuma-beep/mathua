@@ -32,10 +32,10 @@ Decide $\int_1^{\infty}\frac{1}{x^{1.5}}\,dx$.
 
 **Step 3.** The tail beyond $R$ is $\int_R^\infty x^{-1.5}dx = 2/\sqrt{R}$.
 
-**Answer.** The integral converges to $2$.
+**Answer.** The integral converges to 2.
 
-**Check.** The tail after $R = 100$ is $2/10 = 0.2$, and the integral from $1$ to $100$ is $2 - 0.2 = 1.8$, summing correctly.
+**Check.** The tail after $R = 100$ is $2/10 = 0.2$, and the integral from 1 to 100 is $2 - 0.2 = 1.8$, summing correctly.
 
 ### Counterexample
 
-Convergence is not the same as absolute convergence. The integral $\int_1^\infty \frac{\sin x}{x}\,dx$ converges by Dirichlet's test applied to the integrated form, since $\int_1^R \sin x\,dx$ is bounded and $1/x$ decreases to $0$. Yet $\int_1^\infty \left|\frac{\sin x}{x}\right|dx$ diverges, because $|\sin x| \ge 1/2$ on intervals of fixed proportion, producing harmonic-type divergence. Improper integrals therefore need their own conditional convergence theory.
+Convergence is not the same as absolute convergence. The integral $\int_1^\infty \frac{\sin x}{x}\,dx$ converges by Dirichlet's test applied to the integrated form, since $\int_1^R \sin x\,dx$ is bounded and $1/x$ decreases to 0. Yet $\int_1^\infty \left|\frac{\sin x}{x}\right|dx$ diverges, because $|\sin x| \ge 1/2$ on intervals of fixed proportion, producing harmonic-type divergence. Improper integrals therefore need their own conditional convergence theory.

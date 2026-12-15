@@ -32,7 +32,7 @@ Uniqueness: suppose $a$ and $b$ agree on the first $d$ values. Induct on $n \ge 
 
 Find the sequence with $a_n = 3a_{n-1} - 2a_{n-2}$, $a_0 = 1$, $a_1 = 2$.
 
-**Step 1.** Characteristic polynomial $r^2 - 3r + 2 = (r-1)(r-2)$, roots $1$ and $2$.
+**Step 1.** Characteristic polynomial $r^2 - 3r + 2 = (r-1)(r-2)$, roots 1 and 2.
 
 **Step 2.** General solution $a_n = A + B\cdot 2^n$.
 
@@ -40,7 +40,7 @@ Find the sequence with $a_n = 3a_{n-1} - 2a_{n-2}$, $a_0 = 1$, $a_1 = 2$.
 
 **Answer.** $a_n = 2^n$.
 
-**Check.** $a_2 = 3(2) - 2(1) = 4$, $a_3 = 3(4) - 2(2) = 8$, and $2^n$ gives $4$ and $8$.
+**Check.** $a_2 = 3(2) - 2(1) = 4$, $a_3 = 3(4) - 2(2) = 8$, and $2^n$ gives 4 and 8.
 
 ### Common mistake
 

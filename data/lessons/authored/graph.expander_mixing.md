@@ -31,13 +31,13 @@ Let $x,y$ be the indicator vectors of $S,T$. Decompose them in the orthonormal e
 
 ## Worked example
 
-**Step 1.** Take $G=K_{10}$, which is 9-regular with spectrum $9$ once and $-1$ nine times, so $\lambda=1$.
+**Step 1.** Take $G=K_{10}$, which is 9-regular with spectrum 9 once and $-1$ nine times, so $\lambda=1$.
 **Step 2.** The main term is $9|S||T|/10$, and the bound allows a deviation of at most $\sqrt{|S||T|}$.
-**Step 3.** For disjoint $S,T$ of size 5 every one of the 25 cross pairs is an edge, so $e(S,T)=25$ against the main term $22.5$: the deviation $2.5$ sits below $\sqrt{25}=5$.
+**Step 3.** For disjoint $S,T$ of size 5 every one of the 25 cross pairs is an edge, so $e(S,T)=25$ against the main term 22.5: the deviation 2.5 sits below $\sqrt{25}=5$.
 
 **Answer.** $\lambda=1$ makes the bound non-trivial, and the worst case is a set pair with deviation exactly $\sqrt{|S||T|}$.
 
-**Check.** For $S=T$ of size 5 the ordered count is $2\cdot10=20$ against $22.5$, a deviation of $2.5$ again below $5$, so the lemma holds for both choices.
+**Check.** For $S=T$ of size 5 the ordered count is $2\cdot10=20$ against 22.5, a deviation of 2.5 again below 5, so the lemma holds for both choices.
 
 ### Common mistake
 

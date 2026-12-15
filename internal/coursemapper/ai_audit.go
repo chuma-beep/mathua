@@ -146,7 +146,8 @@ func AIAuditTriageMessagesWithContext(
 }
 
 func parseAIAuditDecisions(text string, validIDs map[string]bool) []aiAuditDecision {
-	decisions, _ := parseAIAuditResponse(text, validIDs)
+	decisions, metaFixes := parseAIAuditResponse(text, validIDs)
+	_ = metaFixes
 	return decisions
 }
 

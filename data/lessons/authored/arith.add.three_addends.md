@@ -20,7 +20,7 @@ The three sections form one chain. The first names the object, the second perfor
 
 ## Worked example
 
-\(27 + 48 + 36\). Ones: \(7+8+6=21\), write 1, carry 2. Tens: \(2+4+3+2=11\), write 1, carry 1. The sum is \(111\). Estimate: \(30+50+40=120\), so 111 is reasonable.
+\(27 + 48 + 36\). Ones: \(7+8+6=21\), write 1, carry 2. Tens: \(2+4+3+2=11\), write 1, carry 1. The sum is 111. Estimate: \(30+50+40=120\), so 111 is reasonable.
 
 ### Common mistake
 

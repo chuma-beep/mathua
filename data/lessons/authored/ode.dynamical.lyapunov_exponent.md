@@ -36,7 +36,7 @@ The logistic map $x\mapsto4x(1-x)$ at $x_0=1/3$ has the closed form $x_n=\sin^2(
 
 **Answer.** $\lambda=\log 2>0$: sensitive dependence.
 
-**Check.** Two nearby starts differing by $10^{-6}$ separate to order 1 after about $20$ iterations, consistent with $e^{0.6931\cdot20}=2^{20}$.
+**Check.** Two nearby starts differing by $10^{-6}$ separate to order 1 after about 20 iterations, consistent with $e^{0.6931\cdot20}=2^{20}$.
 
 ### Common mistake
 

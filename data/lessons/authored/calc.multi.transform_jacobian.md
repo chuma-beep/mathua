@@ -41,7 +41,7 @@ $$\text{area}=\iint_S |J|\,du\,dv=\tfrac12\cdot 1=\tfrac12.$$
 
 **Answer.** The image has area $\tfrac12$.
 
-**Check.** The vertices of $S$ map to $(0,0)$, $(\tfrac12,\tfrac12)$, $(1,0)$, $(\tfrac12,-\tfrac12)$. These are the vertices of a diamond whose diagonals are both $1$, so its area is $\tfrac12\cdot1\cdot1=\tfrac12$, matching.
+**Check.** The vertices of $S$ map to $(0,0)$, $(\tfrac12,\tfrac12)$, $(1,0)$, $(\tfrac12,-\tfrac12)$. These are the vertices of a diamond whose diagonals are both 1, so its area is $\tfrac12\cdot1\cdot1=\tfrac12$, matching.
 
 ### Common mistake
 

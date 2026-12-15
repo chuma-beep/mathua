@@ -32,10 +32,10 @@ Find the radius for $\sum x^n/n$ and check the endpoints.
 
 **Step 3.** At $x = -1$ it is the alternating harmonic series and converges to $-\ln 2$.
 
-**Answer.** $R = 1$, with divergence at $1$ and conditional convergence at $-1$.
+**Answer.** $R = 1$, with divergence at 1 and conditional convergence at $-1$.
 
 **Check.** The partial sum at $x = -1$ with ten terms is $-1 + 1/2 - \cdots - 1/10 \approx -0.6456$, moving toward $-\ln 2 \approx -0.6931$.
 
 ### Counterexample
 
-Uniform convergence on $(-R,R)$ does not extend to the closed interval. For $\sum x^n$ the radius is $1$ and the sum is $1/(1-x)$ on $(-1,1)$, but the convergence is not uniform on $(-1,1)$: the tail at $x$ is $x^{N+1}/(1-x)$, which is unbounded as $x \to 1$. On the compact subinterval $[-r,r]$ it is uniform, and the failure is exactly at the boundary.
+Uniform convergence on $(-R,R)$ does not extend to the closed interval. For $\sum x^n$ the radius is 1 and the sum is $1/(1-x)$ on $(-1,1)$, but the convergence is not uniform on $(-1,1)$: the tail at $x$ is $x^{N+1}/(1-x)$, which is unbounded as $x \to 1$. On the compact subinterval $[-r,r]$ it is uniform, and the failure is exactly at the boundary.

@@ -30,7 +30,7 @@ Test $A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$.
 
 **Step 1.** $\Delta_1=2>0$ and $\Delta_2=6-1=5>0$.
 
-**Step 2.** The eigenvalues are $\tfrac{5\pm\sqrt{5}}{2}$, namely $1.382$ and $3.618$, both positive.
+**Step 2.** The eigenvalues are $\tfrac{5\pm\sqrt{5}}{2}$, namely 1.382 and 3.618, both positive.
 
 **Step 3.** The form $2x^2+2xy+3y^2$ is therefore positive definite.
 

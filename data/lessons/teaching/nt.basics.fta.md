@@ -22,7 +22,7 @@ Existence by strong induction: if $n$ is prime it is its own product; otherwise 
 
 ## Worked example
 
-**Step 1.** Factor $360$: $360 = 36\cdot 10 = (2^2\cdot 3^2)(2\cdot 5)$.
+**Step 1.** Factor 360: $360 = 36\cdot 10 = (2^2\cdot 3^2)(2\cdot 5)$.
 
 **Step 2.** Collect exponents: $360 = 2^3\cdot 3^2\cdot 5$.
 

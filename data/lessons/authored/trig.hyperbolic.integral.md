@@ -48,7 +48,7 @@ Compute $\int_0^2\sinh x\,dx$.
 
 **Answer.** The integral is $\cosh 2 - 1 \approx 2.762$.
 
-**Check.** $\cosh 2 = (e^2 + e^{-2})/2 \approx 3.7622$, and subtracting $1$ gives $2.7622$, consistent with the numerical area under the curve.
+**Check.** $\cosh 2 = (e^2 + e^{-2})/2 \approx 3.7622$, and subtracting 1 gives 2.7622, consistent with the numerical area under the curve.
 
 ### Counterexample
 

@@ -30,7 +30,7 @@ Outer: minimise \(F(\theta) = (z - 1)^2 + \theta^2\). Inner: \(z(\theta) = \arg\
 
 **Step 4.** Then \(z = 0.5\) and \(F = 0.25 + 0.25 = 0.5\).
 
-**Answer.** \(\theta^\star = 0.5\), \(z^\star = 0.5\), outer value \(0.5\).
+**Answer.** \(\theta^\star = 0.5\), \(z^\star = 0.5\), outer value 0.5.
 
 **Check.** The derivative of the outer objective at \(\theta = 0.5\) is \(4(0.5) - 2 = 0\), and moving to \(\theta = 0.6\) gives \(F = 0.16 + 0.36 = 0.52 > 0.5\).
 

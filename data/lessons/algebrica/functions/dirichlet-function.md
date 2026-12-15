@@ -96,7 +96,7 @@ Consequently, the Thomae function is Riemann integrable, with integral equal to 
 
 ## Theorem (the Dirichlet function is nowhere continuous)
 
-The function $D(x)=1$ for rational $x$ and $0$ for irrational $x$ is defined everywhere but continuous nowhere, and it has no limit at any point.
+The function $D(x)=1$ for rational $x$ and 0 for irrational $x$ is defined everywhere but continuous nowhere, and it has no limit at any point.
 
 ## Proof
 

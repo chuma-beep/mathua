@@ -35,7 +35,7 @@ Compute $\iiint_B xyz\,dV$ over $B=[0,1]\times[0,2]\times[0,3]$.
 **Step 1.** Because the integrand is a product and the box is a product, separate:
 $$\iiint_B xyz\,dV=\left(\int_0^1 x\,dx\right)\left(\int_0^2 y\,dy\right)\left(\int_0^3 z\,dz\right).$$
 
-**Step 2.** Evaluate the three factors: $\tfrac12$, $2$, $\tfrac92$.
+**Step 2.** Evaluate the three factors: $\tfrac12$, 2, $\tfrac92$.
 
 **Step 3.** Multiply: $\tfrac12\cdot 2\cdot\tfrac92=\tfrac92$.
 

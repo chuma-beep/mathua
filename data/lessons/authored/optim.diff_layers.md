@@ -32,7 +32,7 @@ A layer outputs \(z\) solving \(z = \tanh(0.5z + x)\). Find \(dz/dx\) at \(x = 0
 
 **Answer.** \(\dfrac{dz}{dx} = 2\) at the origin.
 
-**Check.** A small perturbation to \(x = 0.01\) gives \(z\) near \(0.02\) from the linearisation; solving the equation numerically gives \(z \approx 0.0199\), consistent with the slope.
+**Check.** A small perturbation to \(x = 0.01\) gives \(z\) near 0.02 from the linearisation; solving the equation numerically gives \(z \approx 0.0199\), consistent with the slope.
 
 ## Derivation
 

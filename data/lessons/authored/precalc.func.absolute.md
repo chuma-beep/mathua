@@ -34,13 +34,13 @@ Solve $|2x-5| < 3$.
 
 **Step 1.** Rewrite as a double inequality: $-3 < 2x-5 < 3$.
 
-**Step 2.** Add $5$ throughout: $2 < 2x < 8$.
+**Step 2.** Add 5 throughout: $2 < 2x < 8$.
 
-**Step 3.** Divide by the positive $2$: $1 < x < 4$.
+**Step 3.** Divide by the positive 2: $1 < x < 4$.
 
 **Answer.** $(1,4)$.
 
-**Check.** Test $x=2$: $|4-5| = 1 < 3$. Test $x=4$: $|8-5| = 3$, not less than $3$, so the endpoint is excluded. Both agree.
+**Check.** Test $x=2$: $|4-5| = 1 < 3$. Test $x=4$: $|8-5| = 3$, not less than 3, so the endpoint is excluded. Both agree.
 
 ### Common mistake
 

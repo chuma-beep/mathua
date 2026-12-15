@@ -26,9 +26,9 @@ Follow the central path for "minimise \(x\) subject to \(x\ge1\)" from \(t=1\) t
 
 **Step 2. Increase \(t\) by a factor of ten.** At \(t=10\) the target is \(x=1.1\); one Newton step on the barrier objective from \(x=2\) reaches it because the barrier problem is one-dimensional and smooth here.
 
-**Step 3. Increase again.** At \(t=100\) the target is \(1.01\), again one Newton step.
+**Step 3. Increase again.** At \(t=100\) the target is 1.01, again one Newton step.
 
-**Answer.** Two outer iterations take the gap from \(1\) to \(0.01\), with a Newton step at each parameter.
+**Answer.** Two outer iterations take the gap from 1 to 0.01, with a Newton step at each parameter.
 
 **Check.** The same geometric progression appears in higher dimensions, where each parameter increase costs a small constant number of Newton steps rather than one.
 

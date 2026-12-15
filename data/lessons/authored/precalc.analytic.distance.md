@@ -39,13 +39,13 @@ Find the distance from $P(3,-2)$ to $Q(-1,5)$.
 
 **Step 1.** The horizontal change is $-1-3 = -4$ and the vertical change is $5-(-2) = 7$.
 
-**Step 2.** Square both: $16$ and $49$.
+**Step 2.** Square both: 16 and 49.
 
 **Step 3.** Add and take the root: $|PQ| = \sqrt{16+49} = \sqrt{65}$.
 
 **Answer.** $\sqrt{65} \approx 8.062$.
 
-**Check.** The estimate by eye: the point is about four left and seven up, and $\sqrt{4^2+7^2}$ is a little over seven, consistent with $8.06$.
+**Check.** The estimate by eye: the point is about four left and seven up, and $\sqrt{4^2+7^2}$ is a little over seven, consistent with 8.06.
 
 ### Common mistake
 

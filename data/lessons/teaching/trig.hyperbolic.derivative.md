@@ -38,4 +38,4 @@ Differentiate $f(x) = \sinh(x^2)$.
 
 ### Counterexample
 
-The circular derivatives have alternating signs, and copying that pattern for hyperbolic functions produces errors. The second derivative of $\cosh$ is $+\cosh$, not $-\cosh$; at $x = 0$ this is $1$, while the circular analogue would be $-1$. The missing sign change is exactly the difference between oscillation and exponential growth.
+The circular derivatives have alternating signs, and copying that pattern for hyperbolic functions produces errors. The second derivative of $\cosh$ is $+\cosh$, not $-\cosh$; at $x = 0$ this is 1, while the circular analogue would be $-1$. The missing sign change is exactly the difference between oscillation and exponential growth.

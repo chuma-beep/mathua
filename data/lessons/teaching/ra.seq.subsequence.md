@@ -32,7 +32,7 @@ Take $x_n = 1/n$ and the subsequence of squares $x_{k^2}$.
 
 **Step 3.** $x_{k^2} = 1/k^2$, and $1/k^2 \le 1/k \to 0$.
 
-**Answer.** The subsequence converges to $0$.
+**Answer.** The subsequence converges to 0.
 
 **Check.** At $k = 100$ the term is $10^{-4}$, while the original sequence needs $n = 10^4$ to reach the same value, consistent with the subsequence being sparser but sharing the limit.
 

@@ -32,7 +32,7 @@ Verify $x_n = (3n - 1)/(n + 2)$ is Cauchy directly.
 
 **Step 3.** For $m,n \ge N$ this is at most $14/(N+2)$, which is below $\varepsilon$ once $N > 14/\varepsilon$.
 
-**Answer.** The sequence is Cauchy, with limit $3$.
+**Answer.** The sequence is Cauchy, with limit 3.
 
 **Check.** $|x_n - 3| = 7/(n+2) < \varepsilon$ for $n > 7/\varepsilon$, and the Cauchy bound $14/(N+2)$ is twice that, as expected.
 

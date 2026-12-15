@@ -30,7 +30,7 @@ Verify the first step numerically.
 
 **Step 1.** $\arctan(1/5) \approx 0.19740$.
 
-**Step 2.** Doubling gives $0.39479$, and $\arctan(5/12) \approx 0.39479$.
+**Step 2.** Doubling gives 0.39479, and $\arctan(5/12) \approx 0.39479$.
 
 **Step 3.** The agreement confirms the addition formula in this range.
 

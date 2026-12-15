@@ -20,11 +20,11 @@ Regret is the right lens for online and stochastic optimisation because it compa
 
 ## Worked example
 
-Apply the AdaGrad regret bound to a sequence of a thousand gradients bounded by \(2\) in a box of diameter \(1\).
+Apply the AdaGrad regret bound to a sequence of a thousand gradients bounded by 2 in a box of diameter 1.
 
 **Step 1. Bound.** Regret is at most \(D\sqrt{\sum \|g_t\|^2}=1\cdot\sqrt{1000\cdot4}\approx63\).
 
-**Step 2. Average.** The per-step regret is about \(0.063\).
+**Step 2. Average.** The per-step regret is about 0.063.
 
 **Step 3. Compare.** A fixed-rate method has a similar order, and the adaptive bound sharpens when the gradients are sparse.
 

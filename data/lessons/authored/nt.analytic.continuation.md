@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (meromorphic continuation with a pole of residue one)
 
-$\zeta$ has a meromorphic continuation to $\mathbb C$ with a single simple pole at $s=1$ of residue $1$, and $\zeta(0)=-\tfrac12$, $\zeta(-1)=-\tfrac1{12}$.
+$\zeta$ has a meromorphic continuation to $\mathbb C$ with a single simple pole at $s=1$ of residue 1, and $\zeta(0)=-\tfrac12$, $\zeta(-1)=-\tfrac1{12}$.
 
 ## Proof
 

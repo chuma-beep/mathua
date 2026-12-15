@@ -28,11 +28,11 @@ Uniqueness: if $n_1h_1 = n_2h_2$ then $n_2^{-1}n_1 = h_2h_1^{-1} \in N \cap H = 
 
 Show $S_3 \cong C_3 \rtimes C_2$.
 
-**Step 1.** Take $N = A_3$ of order $3$, normal, and $H = \{e, (12)\}$ of order $2$.
+**Step 1.** Take $N = A_3$ of order 3, normal, and $H = \{e, (12)\}$ of order 2.
 
-**Step 2.** $N \cap H = \{e\}$ and $NH$ has order $6$, so $NH = S_3$.
+**Step 2.** $N \cap H = \{e\}$ and $NH$ has order 6, so $NH = S_3$.
 
-**Step 3.** The action of the order-$2$ group on $N$ is inversion, since $(12)(123)(12)^{-1} = (132)$.
+**Step 3.** The action of the order-2 group on $N$ is inversion, since $(12)(123)(12)^{-1} = (132)$.
 
 **Answer.** $S_3 \cong C_3 \rtimes C_2$ with the nontrivial action, which is $D_3$.
 

@@ -30,7 +30,7 @@ Decide membership for \(x = (3,4)\), \(y = (5,4)\) in \(Q^2\), and for \(A = \be
 
 **Step 3.** For \(A\), attempt a Cholesky factorisation: \(A = LL^\top\) needs \(L_{11} = \sqrt2\), \(L_{21} = 1/\sqrt2\), then \(L_{22}^2 = 2 - 1/2 = 3/2 > 0\). The factorisation succeeds, so \(A \succ 0\).
 
-**Step 4.** For \(B\), the same attempt needs \(L_{22}^2 = 1 - 4 = -3\), which is negative, so the factorisation fails and \(B\) is not positive semidefinite. Its eigenvalues are \(3\) and \(-1\).
+**Step 4.** For \(B\), the same attempt needs \(L_{22}^2 = 1 - 4 = -3\), which is negative, so the factorisation fails and \(B\) is not positive semidefinite. Its eigenvalues are 3 and \(-1\).
 
 **Answer.** \((3,4) \notin Q^2\), \((5,4) \in Q^2\), \(A \succ 0\), \(B \not\succeq 0\).
 

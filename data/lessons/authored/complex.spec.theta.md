@@ -46,4 +46,4 @@ Evaluate $\vartheta_3(i)$ from the series and verify the fixed-point consequence
 
 ### Common mistake
 
-Treating $q = e^{2\pi i\tau}$. The theta nome is $q = e^{\pi i\tau}$, and the missing factor of $2$ changes every coefficient and destroys the modular weight.
+Treating $q = e^{2\pi i\tau}$. The theta nome is $q = e^{\pi i\tau}$, and the missing factor of 2 changes every coefficient and destroys the modular weight.

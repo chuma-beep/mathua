@@ -32,7 +32,7 @@ Write each $f(n)$ as a decimal $0.d_{n1}d_{n2}d_{n3}\dots$, choosing the expansi
 
 Let the list begin $0.5000\ldots$, $0.3141\ldots$, $0.9990\ldots$.
 
-**Step 1.** Diagonal digits: $5$, $1$, $9$.
+**Step 1.** Diagonal digits: 5, 1, 9.
 
 **Step 2.** Replace each: $5\to1$, $1\to1$, $9\to1$.
 

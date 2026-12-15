@@ -28,7 +28,7 @@ The sorted sample
 
 $$3,\ 5,\ 7,\ 8,\ 10,\ 12,\ 15,\ 40$$
 
-has median $(8+10)/2 = 9$. The lower half is $3,5,7,8$ with median $6$, and the upper half is $10,12,15,40$ with median $13.5$. Hence
+has median $(8+10)/2 = 9$. The lower half is 3,5,7,8 with median 6, and the upper half is 10,12,15,40 with median 13.5. Hence
 
 $$IQR = 13.5 - 6 = 7.5,$$
 
@@ -36,9 +36,9 @@ and the fences are
 
 $$6 - 1.5(7.5) = -5.25, \qquad 13.5 + 1.5(7.5) = 24.75.$$
 
-The value $40$ lies above the upper fence, so it is flagged. The value $15$ is inside the fence and is not flagged, even though it is the second largest.
+The value 40 lies above the upper fence, so it is flagged. The value 15 is inside the fence and is not flagged, even though it is the second largest.
 
-Flagging is not a verdict. Before removing $40$, check whether it is a recording error, a different population, or a genuine extreme case. If it is genuine, it may be the most informative observation in the sample.
+Flagging is not a verdict. Before removing 40, check whether it is a recording error, a different population, or a genuine extreme case. If it is genuine, it may be the most informative observation in the sample.
 
 ## Derivation
 

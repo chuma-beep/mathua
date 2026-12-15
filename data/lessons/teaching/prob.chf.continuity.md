@@ -24,7 +24,7 @@ One direction is immediate from the definition of weak convergence and the bound
 
 ## Worked example
 
-Binomial variables $X_n$ with $n$ trials and success probability $2/n$ converge in distribution to a Poisson variable with mean $2$. Verify the limit numerically at zero.
+Binomial variables $X_n$ with $n$ trials and success probability $2/n$ converge in distribution to a Poisson variable with mean 2. Verify the limit numerically at zero.
 
 **Step 1.** $\varphi_n(t)=(1-\tfrac2n+\tfrac2ne^{it})^n\to e^{2(e^{it}-1)}$, the Poisson transform.
 
@@ -32,7 +32,7 @@ Binomial variables $X_n$ with $n$ trials and success probability $2/n$ converge 
 
 **Step 3.** The Poisson limit gives $e^{-2}=0.1353$.
 
-**Answer.** The masses at zero agree to two decimal places, $0.1351$ against $0.1353$.
+**Answer.** The masses at zero agree to two decimal places, 0.1351 against 0.1353.
 
 **Check.** The transform limit $e^{2(e^{it}-1)}$ is continuous at zero and equals one there, so the continuity hypothesis holds and the convergence in distribution is justified rather than merely plausible.
 

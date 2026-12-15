@@ -22,13 +22,13 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Compute the proximal operator of \(f(x)=|x|\) with step \(1\) at \(v=3\) and \(v=0.5\).
+Compute the proximal operator of \(f(x)=|x|\) with step 1 at \(v=3\) and \(v=0.5\).
 
 **Step 1. Definition.** \(\mathrm{prox}(v)=\arg\min_x\tfrac12(x-v)^2+|x|\).
 
-**Step 2. At \(v=3\).** The minimum over \(x\ge0\) is at \(x=2\), with value \(0.5+2=2.5\), and over \(x\le0\) at \(x=0\) with value \(4.5\). So \(\mathrm{prox}(3)=2\).
+**Step 2. At \(v=3\).** The minimum over \(x\ge0\) is at \(x=2\), with value \(0.5+2=2.5\), and over \(x\le0\) at \(x=0\) with value 4.5. So \(\mathrm{prox}(3)=2\).
 
-**Step 3. At \(v=0.5\).** The positive branch gives \(x=-0.5\), inadmissible, and the negative branch gives \(x=0\) with value \(0.125\), better than \(0.5\). So \(\mathrm{prox}(0.5)=0\).
+**Step 3. At \(v=0.5\).** The positive branch gives \(x=-0.5\), inadmissible, and the negative branch gives \(x=0\) with value 0.125, better than 0.5. So \(\mathrm{prox}(0.5)=0\).
 
 **Answer.** \(\mathrm{prox}(3)=2\) and \(\mathrm{prox}(0.5)=0\).
 

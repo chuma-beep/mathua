@@ -30,7 +30,7 @@ A proper colouring can be refined by splitting any class that has no edge to ano
 
 ## Worked example
 
-**Step 1.** $P_4$ with vertices $1,2,3,4$.
+**Step 1.** $P_4$ with vertices 1,2,3,4.
 **Step 2.** The proper 2-colouring $\{1,3\},\{2,4\}$ has edges between the classes.
 **Step 3.** The 3-colouring $\{1\},\{3\},\{2,4\}$ fails completeness because 1 and 3 have no edge.
 

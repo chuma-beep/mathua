@@ -26,13 +26,13 @@ Fix $x$ not a node and let $g(t)=f(t)-p(t)-K\prod(t-x_i)$, choosing $K$ so that 
 
 ## Worked example
 
-**Step 1.** Interpolate $e^x$ at $0$ and $1$ linearly, evaluate at $0.5$.
+**Step 1.** Interpolate $e^x$ at 0 and 1 linearly, evaluate at 0.5.
 **Step 2.** $p(0.5)=0.5(1+e)=1.8591$, and $e^{0.5}=1.6487$.
-**Step 3.** The error is $0.2104$, while the bound is $\frac{e^{1}}{2}\cdot0.25=0.3398$.
+**Step 3.** The error is 0.2104, while the bound is $\frac{e^{1}}{2}\cdot0.25=0.3398$.
 
-**Answer.** error $0.2104$, inside the bound $0.3398$.
+**Answer.** error 0.2104, inside the bound 0.3398.
 
-**Check.** The exact value $1.6487$ lies between $p(0.5)$ and the bound, as the formula requires.
+**Check.** The exact value 1.6487 lies between $p(0.5)$ and the bound, as the formula requires.
 
 ### Common mistake
 

@@ -20,7 +20,7 @@ When the domain and codomain have the same finite dimension $n$, injective, surj
 
 ## Theorem (invertibility criteria)
 
-For a square $A$ the following are equivalent: $A$ is invertible; $\det A\neq0$; $\ker A=\{0\}$; the columns are linearly independent; the rows are linearly independent; $0$ is not an eigenvalue; $Ax=b$ has a unique solution for every $b$.
+For a square $A$ the following are equivalent: $A$ is invertible; $\det A\neq0$; $\ker A=\{0\}$; the columns are linearly independent; the rows are linearly independent; 0 is not an eigenvalue; $Ax=b$ has a unique solution for every $b$.
 
 ## Proof
 
@@ -34,7 +34,7 @@ Compare two matrices.
 
 **Step 2.** $B=\begin{pmatrix}1&2\\0&3\end{pmatrix}$ has $\det=3\neq0$, so it is invertible with $B^{-1}=\tfrac13\begin{pmatrix}3&-2\\0&1\end{pmatrix}$.
 
-**Step 3.** $B$'s eigenvalues $1,3$ are both nonzero, consistent with the criterion.
+**Step 3.** $B$'s eigenvalues 1,3 are both nonzero, consistent with the criterion.
 
 **Answer.** $A$ is singular, $B$ invertible.
 

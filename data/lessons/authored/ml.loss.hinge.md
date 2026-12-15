@@ -32,9 +32,9 @@ The function is piecewise linear with a kink at $yf=1$: for $yf<1$ the derivativ
 
 **Step 1.** $y=1$, scores $f=0.5$ and $f=2$.
 **Step 2.** First: $\max(0,1-0.5)=0.5$; second: $\max(0,1-2)=0$.
-**Step 3.** A point with $y=-1$, $f=0.3$ has margin $-0.3$ and loss $1.3$.
+**Step 3.** A point with $y=-1$, $f=0.3$ has margin $-0.3$ and loss 1.3.
 
-**Answer.** losses $0.5$, $0$, $1.3$.
+**Answer.** losses 0.5, 0, 1.3.
 
 **Check.** Only the first and third points have nonzero loss, so only they appear in the SVM dual, which is the sparsity the algorithm exploits.
 

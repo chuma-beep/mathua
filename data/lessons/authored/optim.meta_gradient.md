@@ -26,13 +26,13 @@ One-dimensional MAML with task loss \(L_{\text{train}}(\theta) = \tfrac12(\theta
 
 **Step 2.** The meta-gradient is \(\dfrac{\partial L_{\text{val}}(\theta')}{\partial \theta} = (1 - \alpha L''_{\text{train}}(\theta)) L'_{\text{val}}(\theta')\).
 
-**Step 3.** Here \(L''_{\text{train}} = 1\), so the factor is \(0.9\), and \(L'_{\text{val}}(0.1) = 0.1 - 2 = -1.9\).
+**Step 3.** Here \(L''_{\text{train}} = 1\), so the factor is 0.9, and \(L'_{\text{val}}(0.1) = 0.1 - 2 = -1.9\).
 
 **Step 4.** The meta-gradient is \(0.9 \times (-1.9) = -1.71\), compared with \(-1.9\) if the inner step were ignored.
 
-**Answer.** The meta-gradient includes the factor \(0.9\), which accounts for how the inner step itself changes with \(\theta\).
+**Answer.** The meta-gradient includes the factor 0.9, which accounts for how the inner step itself changes with \(\theta\).
 
-**Check.** A finite difference with \(\theta = 0.01\) gives \(\theta' = 0.109\), validation loss \(0.5(1.891)^2 = 1.788\); at \(\theta = 0\) the loss is \(0.5(1.9)^2 = 1.805\), a change of \(-0.017\) over \(0.01\), matching \(-1.71\) to two digits.
+**Check.** A finite difference with \(\theta = 0.01\) gives \(\theta' = 0.109\), validation loss \(0.5(1.891)^2 = 1.788\); at \(\theta = 0\) the loss is \(0.5(1.9)^2 = 1.805\), a change of \(-0.017\) over 0.01, matching \(-1.71\) to two digits.
 
 ## Derivation
 

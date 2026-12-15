@@ -25,7 +25,7 @@ $$ \sum_{k=1}^{n}k=\frac{n(n+1)}{2},\qquad \sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}
 
 ## Proof
 
-The telescoping identity $(k+1)^2-k^2=2k+1$ summed from $1$ to $n$ gives $2\sum k+n=(n+1)^2-1$, hence $\sum k=n(n+1)/2$. Likewise $(k+1)^3-k^3=3k^2+3k+1$ summed gives $3\sum k^2+3\sum k+n=(n+1)^3-1$; substituting $\sum k$ and simplifying gives $\sum k^2=n(n+1)(2n+1)/6$. For cubes, $(k+1)^4-k^4=4k^3+6k^2+4k+1$ summed and simplified gives $\sum k^3=\left[n(n+1)/2\right]^2$.
+The telescoping identity $(k+1)^2-k^2=2k+1$ summed from 1 to $n$ gives $2\sum k+n=(n+1)^2-1$, hence $\sum k=n(n+1)/2$. Likewise $(k+1)^3-k^3=3k^2+3k+1$ summed gives $3\sum k^2+3\sum k+n=(n+1)^3-1$; substituting $\sum k$ and simplifying gives $\sum k^2=n(n+1)(2n+1)/6$. For cubes, $(k+1)^4-k^4=4k^3+6k^2+4k+1$ summed and simplified gives $\sum k^3=\left[n(n+1)/2\right]^2$.
 
 ## Worked example
 
@@ -37,9 +37,9 @@ Evaluate $\sum_{k=1}^{4}k$, $\sum_{k=1}^{4}k^2$ and $\sum_{k=1}^{4}k^3$ both way
 
 **Step 3.** Note the cube identity predicts $\sum k^3=\left(\sum k\right)^2$, which the numbers confirm.
 
-**Answer.** The three sums are $10$, $30$ and $100$.
+**Answer.** The three sums are 10, 30 and 100.
 
-**Check.** At $n=1$ every formula gives $1$; at $n=2$ they give $3$, $5$ and $9=3^2$.
+**Check.** At $n=1$ every formula gives 1; at $n=2$ they give 3, 5 and $9=3^2$.
 
 ### Common mistake
 

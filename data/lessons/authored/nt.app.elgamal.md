@@ -41,9 +41,9 @@ Take $p=23$, $g=5$, private key $x=6$, message $m=7$, random $k=3$.
 
 **Step 3.** $h^{k}=8^{3}=512=22\cdot23+6$, so $h^{k}\equiv6$. Then $c_2=mh^{k}=7\cdot6=42\equiv19$.
 
-**Step 4.** Decrypt: $c_1^{x}=10^{6}$. Now $10^{2}\equiv8$ and $10^{4}\equiv18$, so $10^{6}\equiv18\cdot8=144\equiv6$. The inverse of $6$ mod $23$ is $4$, since $6\cdot4=24\equiv1$. Hence $m\equiv19\cdot4=76\equiv7$.
+**Step 4.** Decrypt: $c_1^{x}=10^{6}$. Now $10^{2}\equiv8$ and $10^{4}\equiv18$, so $10^{6}\equiv18\cdot8=144\equiv6$. The inverse of 6 mod 23 is 4, since $6\cdot4=24\equiv1$. Hence $m\equiv19\cdot4=76\equiv7$.
 
-**Answer.** Ciphertext $(10,19)$ decrypts to $7$.
+**Answer.** Ciphertext $(10,19)$ decrypts to 7.
 
 **Check.** $g^{kx}=5^{18}$: since $5^{6}\equiv8$, $5^{18}\equiv8^{3}\equiv6$, matching $c_1^{x}$, as the proof requires.
 

@@ -26,7 +26,7 @@ For $|z|<1$ the series $\sum_{n\ge0}z^n$ converges absolutely to $1/(1-z)$, and 
 
 ## Proof
 
-The partial sum identity $(1-z)\sum_{n=0}^{N}z^n=1-z^{N+1}$ gives $\sum_{n=0}^{N}z^n=(1-z^{N+1})/(1-z)$ for $z\ne1$. If $|z|<1$ then $|z|^{N+1}\to0$, so the partial sums converge to $1/(1-z)$; absolute convergence follows from $\sum|z|^n$ being a convergent real geometric series. If $|z|>1$ then $|z|^n\to\infty$ and the terms do not tend to zero, so the series diverges. On $|z|=1$ the terms have modulus $1$ and again do not tend to zero.
+The partial sum identity $(1-z)\sum_{n=0}^{N}z^n=1-z^{N+1}$ gives $\sum_{n=0}^{N}z^n=(1-z^{N+1})/(1-z)$ for $z\ne1$. If $|z|<1$ then $|z|^{N+1}\to0$, so the partial sums converge to $1/(1-z)$; absolute convergence follows from $\sum|z|^n$ being a convergent real geometric series. If $|z|>1$ then $|z|^n\to\infty$ and the terms do not tend to zero, so the series diverges. On $|z|=1$ the terms have modulus 1 and again do not tend to zero.
 
 ## Worked example
 
@@ -40,7 +40,7 @@ Sum $\sum_{n\ge0}\left(\frac{1+i}{2}\right)^n$.
 
 **Answer.** $\sum_{n\ge0}\left(\frac{1+i}{2}\right)^n=1+i$.
 
-**Check.** The first terms are $1+\frac{1+i}{2}+\frac{i}{2}+\cdots=1+0.5+0.5i+0.5i+\cdots$, whose real parts approach $1$ and imaginary parts $1$, consistent with $1+i$; and $|z|<1$ guarantees convergence.
+**Check.** The first terms are $1+\frac{1+i}{2}+\frac{i}{2}+\cdots=1+0.5+0.5i+0.5i+\cdots$, whose real parts approach 1 and imaginary parts 1, consistent with $1+i$; and $|z|<1$ guarantees convergence.
 
 ### Common mistake
 

@@ -49,8 +49,8 @@ Find the area of the triangle with sides $5, 6, 7$.
 
 **Answer.** The area is $6\sqrt6$ square units.
 
-**Check.** The angle opposite $7$ has $\cos C = (25+36-49)/60 = 0.2$, so $\sin C = \sqrt{0.96}$ and the area is $\frac12\cdot5\cdot6\cdot\sqrt{0.96} = 15\sqrt{0.96} \approx 14.697$, agreeing.
+**Check.** The angle opposite 7 has $\cos C = (25+36-49)/60 = 0.2$, so $\sin C = \sqrt{0.96}$ and the area is $\frac12\cdot5\cdot6\cdot\sqrt{0.96} = 15\sqrt{0.96} \approx 14.697$, agreeing.
 
 ### Counterexample
 
-Heron's formula requires the sides to form a triangle, and the radicand turns negative otherwise. For sides $1, 2, 4$ the semiperimeter is $3.5$ and the product $3.5\cdot2.5\cdot1.5\cdot(-0.5)$ is negative, so no real area exists. This reflects the triangle inequality failing; a computation that takes the absolute value would invent a triangle that cannot exist.
+Heron's formula requires the sides to form a triangle, and the radicand turns negative otherwise. For sides $1, 2, 4$ the semiperimeter is 3.5 and the product $3.5\cdot2.5\cdot1.5\cdot(-0.5)$ is negative, so no real area exists. This reflects the triangle inequality failing; a computation that takes the absolute value would invent a triangle that cannot exist.

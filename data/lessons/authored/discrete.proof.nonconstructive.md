@@ -30,15 +30,15 @@ Two standard routes: (i) show $\neg\exists x\,P(x)$ leads to a contradiction, th
 
 ## Worked example
 
-Show that among any $367$ people two share a birthday.
+Show that among any 367 people two share a birthday.
 
-**Step 1.** There are $366$ possible birthdays in a leap year.
+**Step 1.** There are 366 possible birthdays in a leap year.
 
-**Step 2.** Assigning $367$ people to $366$ dates means some date receives at least $\lceil 367/366\rceil=2$ people.
+**Step 2.** Assigning 367 people to 366 dates means some date receives at least $\lceil 367/366\rceil=2$ people.
 
 **Answer.** Two people share a birthday, although the argument names none of them.
 
-**Check.** With $366$ people the conclusion can fail, so the bound is exact.
+**Check.** With 366 people the conclusion can fail, so the bound is exact.
 
 ### Common mistake
 

@@ -139,17 +139,17 @@ Show that $f_n(x)=x^n$ converges pointwise on $[0,1]$ but not uniformly.
 **Step 1.** For $0\le x<1$, $x^n\to0$. At $x=1$, $x^n=1$ for every $n$. So the
 pointwise limit is $f(x)=0$ for $x<1$ and $f(1)=1$.
 
-**Step 2.** $f$ is discontinuous at $1$, although every $f_n$ is continuous.
+**Step 2.** $f$ is discontinuous at 1, although every $f_n$ is continuous.
 By the theorem, the convergence cannot be uniform.
 
 **Step 3.** Confirm directly: $\sup_{[0,1]}|f_n-f|=1$ for every $n$, because
 $f_n(1)-f(1)=0$ but $f_n(x)\to1$ as $x\to1^-$, so the supremum of the error
-is $1$.
+is 1.
 
-**Answer.** Pointwise limit $f=\mathbf 1_{\{1\}}$; the sup-norm error is $1$
+**Answer.** Pointwise limit $f=\mathbf 1_{\{1\}}$; the sup-norm error is 1
 for all $n$, so the convergence is not uniform.
 
-**Check.** For uniform convergence the sup error must go to $0$. It does not.
+**Check.** For uniform convergence the sup error must go to 0. It does not.
 
 ### Common mistake
 

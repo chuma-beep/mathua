@@ -18,7 +18,7 @@ The trust-region subproblem is where curvature and the radius meet. Its multipli
 
 ## Worked example
 
-Solve \(\min \tfrac12p^\top Ap+g^\top p\) with \(A=\mathrm{diag}(1,4)\), \(g=(2,4)\), radius \(1\).
+Solve \(\min \tfrac12p^\top Ap+g^\top p\) with \(A=\mathrm{diag}(1,4)\), \(g=(2,4)\), radius 1.
 
 **Step 1. Try the unconstrained minimiser.** It is \(p=-A^{-1}g=(-2,-1)\), whose norm \(\sqrt5\approx2.24\) exceeds the radius.
 
@@ -28,7 +28,7 @@ Solve \(\min \tfrac12p^\top Ap+g^\top p\) with \(A=\mathrm{diag}(1,4)\), \(g=(2,
 
 **Step 4. Record the step.** \(p\approx(-0.72,-0.69)\), on the boundary.
 
-**Answer.** The constrained minimiser lies on the trust-region boundary with multiplier about \(1.77\).
+**Answer.** The constrained minimiser lies on the trust-region boundary with multiplier about 1.77.
 
 **Check.** At \(\lambda=0\) the Newton point is outside the ball, so the boundary case applies, and the multiplier is positive as the boundary solution requires.
 

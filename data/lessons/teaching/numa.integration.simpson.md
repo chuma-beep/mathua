@@ -25,9 +25,9 @@ Fit the quadratic through the three points and integrate it exactly. The quadrat
 
 ## Worked example
 
-**Step 1.** Approximate $\int_0^1e^x\,dx$ with $h=0.5$ and the points $0,0.5,1$.
+**Step 1.** Approximate $\int_0^1e^x\,dx$ with $h=0.5$ and the points 0,0.5,1.
 **Step 2.** $S=\frac{0.5}{3}(1+4\cdot1.64872+2.71828)=\frac{0.5}{3}(10.31317)$.
-**Step 3.** $S=1.71886$, against $1.71828$.
+**Step 3.** $S=1.71886$, against 1.71828.
 
 **Answer.** $S=1.71886$, error $5.8\times10^{-4}$.
 

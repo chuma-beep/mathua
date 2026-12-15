@@ -36,7 +36,7 @@ $A=\begin{pmatrix}1&0\\0&10^{-3}\end{pmatrix}$, $\kappa=10^{3}$, relative pertur
 
 **Step 1.** The bound gives $10^{3}\cdot10^{-6}=10^{-3}$, since $\kappa\|\delta A\|/\|A\|=10^{-3}\ll1$.
 
-**Step 2.** A $10^{-2}$ perturbation would predict $10$, that is a complete loss of accuracy.
+**Step 2.** A $10^{-2}$ perturbation would predict 10, that is a complete loss of accuracy.
 
 **Answer.** Relative forward error at most $10^{-3}$ for a $10^{-6}$ relative change.
 

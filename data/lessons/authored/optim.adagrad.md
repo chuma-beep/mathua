@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Run three Adagrad steps on a constant gradient of \(2\), with rate \(0.5\).
+Run three Adagrad steps on a constant gradient of 2, with rate 0.5.
 
-**Step 1. First step.** The accumulated square is \(4\), so the step is \(0.5\cdot2/\sqrt4=0.5\).
+**Step 1. First step.** The accumulated square is 4, so the step is \(0.5\cdot2/\sqrt4=0.5\).
 
-**Step 2. Second step.** The accumulated square is \(8\), so the step is \(0.5\cdot2/\sqrt8=0.354\).
+**Step 2. Second step.** The accumulated square is 8, so the step is \(0.5\cdot2/\sqrt8=0.354\).
 
-**Step 3. Third step.** The accumulated square is \(12\), so the step is \(0.5\cdot2/\sqrt{12}=0.289\).
+**Step 3. Third step.** The accumulated square is 12, so the step is \(0.5\cdot2/\sqrt{12}=0.289\).
 
 **Answer.** The steps shrink even though the gradient is unchanged, because the denominator grows.
 
-**Check.** After \(100\) steps the step is about \(0.05\), so the progression is slow but still moving, and a coordinate that has seen tiny gradients retains a large effective step.
+**Check.** After 100 steps the step is about 0.05, so the progression is slow but still moving, and a coordinate that has seen tiny gradients retains a large effective step.
 
 ## Derivation
 

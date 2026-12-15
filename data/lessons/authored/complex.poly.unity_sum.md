@@ -27,7 +27,7 @@ $$\sum_{k=0}^{n-1}\zeta^{k} = 0 \quad (n \ge 2), \qquad \prod_{k=0}^{n-1}\zeta^k
 
 ## Proof
 
-The roots are the zeros of $z^n - 1$. By Vieta the sum of the roots is minus the coefficient of $z^{n-1}$, which is $0$ for $n \ge 2$, and the product is $(-1)^n\cdot(-1) = (-1)^{n+1}$. Alternatively, the sum is a geometric series with ratio $\zeta \ne 1$: $\frac{\zeta^n - 1}{\zeta - 1} = 0$.
+The roots are the zeros of $z^n - 1$. By Vieta the sum of the roots is minus the coefficient of $z^{n-1}$, which is 0 for $n \ge 2$, and the product is $(-1)^n\cdot(-1) = (-1)^{n+1}$. Alternatively, the sum is a geometric series with ratio $\zeta \ne 1$: $\frac{\zeta^n - 1}{\zeta - 1} = 0$.
 
 ## Worked example
 
@@ -45,4 +45,4 @@ Show that $1 + \zeta + \zeta^2 + \zeta^3 + \zeta^4 = 0$ for $\zeta = e^{2\pi i/5
 
 ### Common mistake
 
-Assuming the sum vanishes for $n = 1$. There the single root is $1$ and the sum is $1$; the geometric-series proof divides by $\zeta - 1$, which is zero exactly in that case.
+Assuming the sum vanishes for $n = 1$. There the single root is 1 and the sum is 1; the geometric-series proof divides by $\zeta - 1$, which is zero exactly in that case.

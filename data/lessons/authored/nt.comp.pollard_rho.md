@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (a repeated value produces a factor)
 
-Run $x_{k+1}=f(x_k)\bmod n$ from $x_0$ and compare $x_k$ with $x_{2k}$. If $\gcd(|x_k-x_{2k}|,n)$ lies strictly between $1$ and $n$, it is a proper factor. The walk collides after about $\sqrt{\pi n/2}$ steps by the birthday paradox, so the expected discovery time is $O(n^{1/4})$ when $f(x)=x^2+c$ behaves randomly mod each prime factor.
+Run $x_{k+1}=f(x_k)\bmod n$ from $x_0$ and compare $x_k$ with $x_{2k}$. If $\gcd(|x_k-x_{2k}|,n)$ lies strictly between 1 and $n$, it is a proper factor. The walk collides after about $\sqrt{\pi n/2}$ steps by the birthday paradox, so the expected discovery time is $O(n^{1/4})$ when $f(x)=x^2+c$ behaves randomly mod each prime factor.
 
 ## Proof
 

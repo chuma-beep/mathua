@@ -30,13 +30,13 @@ The AUROC is the Mann-Whitney statistic, so it is threshold-free and measures th
 
 ## Worked example
 
-**Step 1.** In-distribution scores $0.9,0.8,0.7$; OOD scores $0.6,0.4,0.2$.
+**Step 1.** In-distribution scores 0.9,0.8,0.7; OOD scores 0.6,0.4,0.2.
 **Step 2.** Every in-distribution score exceeds every OOD score.
 **Step 3.** The AUROC is 1.
 
 **Answer.** AUROC 1 for this separated case.
 
-**Check.** If one OOD point scored $0.95$, eight of the nine pairs would still be correctly ordered, giving AUROC $8/9=0.889$.
+**Check.** If one OOD point scored 0.95, eight of the nine pairs would still be correctly ordered, giving AUROC $8/9=0.889$.
 
 ### Common mistake
 

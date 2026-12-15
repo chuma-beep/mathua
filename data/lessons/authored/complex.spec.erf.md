@@ -38,11 +38,11 @@ Estimate $\operatorname{erf}(1)$ from the series and compare with the known valu
 
 **Step 2.** The bracket is $1 - 0.33333 + 0.1 - 0.02381 + 0.00463 = 0.74749$.
 
-**Step 3.** Times $2/\sqrt\pi \approx 1.12838$ gives $0.84345$.
+**Step 3.** Times $2/\sqrt\pi \approx 1.12838$ gives 0.84345.
 
-**Answer.** $\approx 0.8434$, against the true $0.84270$.
+**Answer.** $\approx 0.8434$, against the true 0.84270.
 
-**Check.** The next term $-\frac{1}{1320} \approx -0.00076$ times $1.128$ is $-0.00086$, which moves the estimate to $0.8426$, matching the reference value.
+**Check.** The next term $-\frac{1}{1320} \approx -0.00076$ times 1.128 is $-0.00086$, which moves the estimate to 0.8426, matching the reference value.
 
 ### Common mistake
 

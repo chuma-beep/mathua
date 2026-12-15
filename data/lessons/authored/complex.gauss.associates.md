@@ -32,7 +32,7 @@ List the associates of $2 + i$ and decide whether $2 + i$ and $2 - i$ are associ
 
 **Answer.** The associates are $2 + i$, $-1 + 2i$, $-2 - i$, $1 - 2i$; $2 - i$ is a distinct prime, the conjugate.
 
-**Check.** All four associates have norm $5$, and $2-i$ also has norm $5$ yet differs: equal norm does not imply association.
+**Check.** All four associates have norm 5, and $2-i$ also has norm 5 yet differs: equal norm does not imply association.
 
 ## Derivation
 

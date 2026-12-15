@@ -36,7 +36,7 @@ Orthogonalising $Aq_j$ against all previous vectors would cost $O(kn)$ per step,
 
 **Answer.** $T_2=\begin{pmatrix}4&1\\1&3\end{pmatrix}$.
 
-**Check.** Its eigenvalues $4.618$ and $2.382$ match those of $A$, as the exact-termination case requires.
+**Check.** Its eigenvalues 4.618 and 2.382 match those of $A$, as the exact-termination case requires.
 
 ### Common mistake
 

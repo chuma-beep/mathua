@@ -41,11 +41,11 @@ If every value on that circle had modulus $< M$, the integral's modulus would be
 **Step 1.** Take $f(z) = z^2 - 2z$ on the unit disc and compute $|f|$ on the boundary. With $z = e^{i\theta}$,
 $$|f(e^{i\theta})| = |e^{i\theta}|\,|e^{i\theta} - 2| = \sqrt{5 - 4\cos\theta}.$$
 
-**Step 2.** This is largest when $\cos\theta = -1$, giving $\sqrt{9} = 3$ at $z = -1$, and smallest at $\theta = 0$, giving $1$ at $z = 1$.
+**Step 2.** This is largest when $\cos\theta = -1$, giving $\sqrt{9} = 3$ at $z = -1$, and smallest at $\theta = 0$, giving 1 at $z = 1$.
 
 **Step 3.** Check an interior point: $f(1/2) = 1/4 - 1 = -3/4$, so $|f| = 0.75 < 3$.
 
-**Step 4.** Note $f(1) = -1$ has $|f| = 1$, which equals the boundary minimum but is interior; the theorem constrains the maximum, not the minimum. In fact $f$ has a zero at $z = 0$, so the minimum modulus inside is $0$.
+**Step 4.** Note $f(1) = -1$ has $|f| = 1$, which equals the boundary minimum but is interior; the theorem constrains the maximum, not the minimum. In fact $f$ has a zero at $z = 0$, so the minimum modulus inside is 0.
 
 **Answer.** $\max_{|z|\le 1}|f| = 3$, attained only at $z = -1$; $\min_{|z|\le1}|f| = 0$, attained at $z=0$.
 

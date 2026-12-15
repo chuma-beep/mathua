@@ -210,7 +210,7 @@ plays an analogous role (it acts as an inner product). When this integral vanish
 
 ## Theorem (The sine and cosine functions and their graphs)
 
-Define $\cos\theta$ and $\sin\theta$ as the $x$ and $y$ coordinates of the point on the unit circle at angle $\theta$ measured counterclockwise from $(1,0)$. Then $\sin^2\theta + \cos^2\theta = 1$, both functions are $2\pi$-periodic, $\sin$ is odd and $\cos$ is even, and their graphs are the standard waves with amplitude $1$ and period $2\pi$.
+Define $\cos\theta$ and $\sin\theta$ as the $x$ and $y$ coordinates of the point on the unit circle at angle $\theta$ measured counterclockwise from $(1,0)$. Then $\sin^2\theta + \cos^2\theta = 1$, both functions are $2\pi$-periodic, $\sin$ is odd and $\cos$ is even, and their graphs are the standard waves with amplitude 1 and period $2\pi$.
 
 ## Proof
 

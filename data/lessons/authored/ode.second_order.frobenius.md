@@ -30,9 +30,9 @@ Solve $4xy''+2y'+y=0$ for $x>0$.
 
 **Step 1.** Write as $y''+\frac{1}{2x}y'+\frac{1}{4x}y=0$, so $p_0=\tfrac12$, $q_0=0$ and the indicial equation is $r(r-1)+\tfrac12r=r(r-\tfrac12)=0$.
 
-**Step 2.** Roots $0$ and $\tfrac12$ differ by a half, so both branches are plain series.
+**Step 2.** Roots 0 and $\tfrac12$ differ by a half, so both branches are plain series.
 
-**Step 3.** The root $\tfrac12$ gives $y=\cos\sqrt x$; the root $0$ gives $y=\sin\sqrt x/\sqrt x$.
+**Step 3.** The root $\tfrac12$ gives $y=\cos\sqrt x$; the root 0 gives $y=\sin\sqrt x/\sqrt x$.
 
 **Answer.** $y=C_1\cos\sqrt x+C_2\frac{\sin\sqrt x}{\sqrt x}$.
 

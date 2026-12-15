@@ -71,10 +71,10 @@ Take $p : \mathbb{R} \to S^1$, $p(t) = e^{2\pi i t}$.
 
 **Step 3.** Check directly at $b = 1$: $p^{-1}(1) = \mathbb{Z}$, infinite.
 
-**Answer.** Every fibre is countably infinite, and each point of $S^1$ has a small arc evenly covered by intervals of length $1$.
+**Answer.** Every fibre is countably infinite, and each point of $S^1$ has a small arc evenly covered by intervals of length 1.
 
 **Check.** The restriction of $p$ to $(s - 1/4, s + 1/4) + k$ maps homeomorphically onto the arc of points within angle $\pi/2$ of $b$, and these arcs over all $k$ are disjoint and cover $p^{-1}$ of that arc.
 
 ### Counterexample
 
-A local homeomorphism need not be a covering, so the fibre argument does not apply. The restriction $q : (0,2) \to S^1$, $q(t) = e^{2\pi i t}$, is a local homeomorphism. The fibre over $1$ is $\{1\}$ inside $(0,2)$, of size one, while the fibre over $-1$ is $\{1/2, 3/2\}$, of size two. The domain $(0,2)$ is connected but $q$ is not a covering: points near $1$ on the circle have an arc whose preimage includes a piece near $0$ that is not in the domain.
+A local homeomorphism need not be a covering, so the fibre argument does not apply. The restriction $q : (0,2) \to S^1$, $q(t) = e^{2\pi i t}$, is a local homeomorphism. The fibre over 1 is $\{1\}$ inside $(0,2)$, of size one, while the fibre over $-1$ is $\{1/2, 3/2\}$, of size two. The domain $(0,2)$ is connected but $q$ is not a covering: points near 1 on the circle have an arc whose preimage includes a piece near 0 that is not in the domain.

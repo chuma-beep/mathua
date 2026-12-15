@@ -57,7 +57,7 @@ func NewEnvKeyring(raw string, current int) (*FileKeyring, error) {
 		}
 		key, err := decodeAES256Key(encoded)
 		if err != nil {
-			return nil, fmt.Errorf("%w: version %d: %v", ErrKey, version, err)
+			return nil, fmt.Errorf("%w: version %d: %w", ErrKey, version, err)
 		}
 		keys[version] = key
 	}

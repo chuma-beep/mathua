@@ -30,4 +30,4 @@ A standard normal divided by the square root of an independent chi-square over i
 
 $$f(t) = \frac{\Gamma(n/2)}{\sqrt{(n-1)\pi}\,\Gamma((n-1)/2)} \left(1 + \frac{t^2}{n-1}\right)^{-n/2}.$$
 
-The heavy tails come from the random denominator: a small $s$ inflates the ratio. The variance of the distribution is $df/(df - 2)$ for $df > 2$, which exceeds $1$ and approaches $1$ as $n$ grows. This is why the same numerical value is less surprising under t than under the normal, and why the difference matters most for small samples.
+The heavy tails come from the random denominator: a small $s$ inflates the ratio. The variance of the distribution is $df/(df - 2)$ for $df > 2$, which exceeds 1 and approaches 1 as $n$ grows. This is why the same numerical value is less surprising under t than under the normal, and why the difference matters most for small samples.

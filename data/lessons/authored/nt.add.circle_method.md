@@ -36,11 +36,11 @@ Estimate $r(100)$.
 
 **Step 1.** Compute $n/(\log n)^2=100/(4.60517)^2=100/21.208=4.715$.
 
-**Step 2.** Compute the singular series. Here $100=2^2\cdot5^2$, so the factor for $p=5$ is $(5-1)/(5-2)=4/3$, while the global product $\prod_{p>2}(1-(p-1)^{-2})\approx0.6601$ with the $5$-factor removed and replaced, giving $\mathfrak S(100)\approx1.32$.
+**Step 2.** Compute the singular series. Here $100=2^2\cdot5^2$, so the factor for $p=5$ is $(5-1)/(5-2)=4/3$, while the global product $\prod_{p>2}(1-(p-1)^{-2})\approx0.6601$ with the 5-factor removed and replaced, giving $\mathfrak S(100)\approx1.32$.
 
-**Step 3.** Multiply: the factor $2$ in the asymptotic counts ordered pairs, so the prediction is $2\cdot1.32\cdot4.715\approx12.4$ ordered, that is $6.2$ unordered.
+**Step 3.** Multiply: the factor 2 in the asymptotic counts ordered pairs, so the prediction is $2\cdot1.32\cdot4.715\approx12.4$ ordered, that is 6.2 unordered.
 
-**Answer.** About $6$ unordered representations, matching the true count $6$: $3+97$, $11+89$, $17+83$, $29+71$, $41+59$, $47+53$.
+**Answer.** About 6 unordered representations, matching the true count 6: $3+97$, $11+89$, $17+83$, $29+71$, $41+59$, $47+53$.
 
 **Check.** The listed representations are six, and each is a genuine pair of primes summing to 100.
 

@@ -30,11 +30,11 @@ Correlated predictors complicate interpretation in the same way they do in ordin
 
 A fitted model has $\hat{b}_1 = 0.7$ for a one-unit increase in $x$. The odds ratio is $e^{0.7} = 2.014$: the odds of success roughly double.
 
-The change in probability is not constant. At $x = 0$ suppose the fitted probability is $0.3$, with log-odds $\ln(0.3/0.7) = -0.847$. After a one-unit increase the log-odds become $-0.147$, so
+The change in probability is not constant. At $x = 0$ suppose the fitted probability is 0.3, with log-odds $\ln(0.3/0.7) = -0.847$. After a one-unit increase the log-odds become $-0.147$, so
 
 $$p = \frac{1}{1+e^{0.147}} = 0.463.$$
 
-The probability rises by $0.163$, not by $0.7$. Starting instead from $p = 0.7$ would give a much smaller rise, because the sigmoid flattens near the extremes. The coefficient lives on the log-odds scale; the probability effect depends on where on the curve the change happens.
+The probability rises by 0.163, not by 0.7. Starting instead from $p = 0.7$ would give a much smaller rise, because the sigmoid flattens near the extremes. The coefficient lives on the log-odds scale; the probability effect depends on where on the curve the change happens.
 
 ## Derivation
 

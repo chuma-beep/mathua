@@ -26,7 +26,7 @@ Let \((b_{n})\) be strictly increasing and unbounded, and suppose
 \[
 \lim_{n \to \infty} \frac{a_{n+1} - a_{n}}{b_{n+1} - b_{n}} = L
 \]
-in the extended reals. Then \(\lim_{n \to \infty} a_{n}/b_{n} = L\). A second form applies when both sequences tend to \(0\), \(b_{n}\) is strictly decreasing, and the same ratio limit exists.
+in the extended reals. Then \(\lim_{n \to \infty} a_{n}/b_{n} = L\). A second form applies when both sequences tend to 0, \(b_{n}\) is strictly decreasing, and the same ratio limit exists.
 
 ## Proof
 

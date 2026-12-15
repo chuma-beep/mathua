@@ -28,7 +28,7 @@ Continuity alone does not let a function on a dense subset extend to the closure
 
 A map is Lipschitz with constant \(L\) when \(d_Y(f(x),f(y)) \le L\,d_X(x,y)\) for all \(x,y\). Every Lipschitz map is uniformly continuous: take \(\delta = \varepsilon/L\) for \(L > 0\), and any \(\delta\) for \(L = 0\).
 
-**Example.** The sine function is Lipschitz with constant \(1\), because \(|\sin x - \sin y| \le |x - y|\). It is uniformly continuous on \(\mathbb{R}\) with \(\delta = \varepsilon\).
+**Example.** The sine function is Lipschitz with constant 1, because \(|\sin x - \sin y| \le |x - y|\). It is uniformly continuous on \(\mathbb{R}\) with \(\delta = \varepsilon\).
 
 **Example (uniform continuity without Lipschitz).** On \([0,1]\), \(f(x) = \sqrt{x}\) is uniformly continuous. For \(x,y \ge 0\),
 

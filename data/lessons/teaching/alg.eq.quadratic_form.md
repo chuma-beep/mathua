@@ -26,7 +26,7 @@ Solve $x^2-5x+6=0$.
 
 **Step 1.** $a=1$, $b=-5$, $c=6$, so the discriminant is $25-24=1$.
 
-**Step 2.** $x=(5\pm1)/2$, giving $3$ and $2$.
+**Step 2.** $x=(5\pm1)/2$, giving 3 and 2.
 
 **Answer.** $x=2$ or $x=3$.
 

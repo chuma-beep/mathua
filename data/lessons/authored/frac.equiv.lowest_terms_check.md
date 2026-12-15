@@ -19,5 +19,5 @@ Lowest terms is a statement about shared factors and one division by the greates
 ### Common mistake
 
 Neither part being prime does not prevent lowest terms. The fraction \(\frac{15}{28}\) has a
-composite numerator and a composite denominator, yet \(15\) and \(28\) share no factor, so it is
+composite numerator and a composite denominator, yet 15 and 28 share no factor, so it is
 already reduced. Test the shared factors directly; primality of the parts is irrelevant.

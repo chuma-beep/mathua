@@ -56,9 +56,9 @@ A cone has \(H=10\) m and \(R=4\) m. Water enters at \(Q=3\ \text{m}^3/\text{min
 \frac{dh}{dt}=\frac{3(100)}{\pi(16)(25)}=\frac{300}{400\pi}\approx0.2387\ \text{m/min}.
 \]
 
-**Answer.** \(\frac{dh}{dt}\approx0.2387\) m/min, about \(23.9\) cm per minute.
+**Answer.** \(\frac{dh}{dt}\approx0.2387\) m/min, about 23.9 cm per minute.
 
-**Check.** At \(h=5\) the surface radius is \(2\) m and the surface area is \(4\pi\ \text{m}^2\). Dividing the inflow by the area gives \(3/(4\pi)\approx0.239\), the same rate.
+**Check.** At \(h=5\) the surface radius is 2 m and the surface area is \(4\pi\ \text{m}^2\). Dividing the inflow by the area gives \(3/(4\pi)\approx0.239\), the same rate.
 
 ### Common mistake
 

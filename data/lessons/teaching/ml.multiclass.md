@@ -31,10 +31,10 @@ Normalising the exponentials makes the outputs positive and sum to one, so they 
 ## Worked example
 
 **Step 1.** Logits $(2,1,0)$.
-**Step 2.** $e^z=(7.389,2.718,1)$, sum $11.107$, so $p=(0.665,0.245,0.090)$.
+**Step 2.** $e^z=(7.389,2.718,1)$, sum 11.107, so $p=(0.665,0.245,0.090)$.
 **Step 3.** For the true class 1 the loss is $-\log0.245=1.406$.
 
-**Answer.** $p=(0.665,0.245,0.090)$, loss $1.406$.
+**Answer.** $p=(0.665,0.245,0.090)$, loss 1.406.
 
 **Check.** The gradient is $p-e_1=(0.665,-0.755,0.090)$, summing to zero as the shift invariance requires.
 

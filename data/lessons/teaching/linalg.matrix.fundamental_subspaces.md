@@ -36,7 +36,7 @@ Take $A=\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$.
 
 **Step 3.** $N(A)$ has dimension $3-1=2$, spanned by $(-2,1,0)$ and $(-3,0,1)$; $N(A^{\mathsf T})$ has dimension $2-1=1$, spanned by $(-2,1)$ since $(1,2)\cdot(-2,1)=0$.
 
-**Answer.** Dimensions $1,2,1,1$ summing correctly.
+**Answer.** Dimensions 1,2,1,1 summing correctly.
 
 **Check.** $A(-2,1,0)^{\mathsf T}=(-2+2,\,-4+4)=(0,0)$.
 

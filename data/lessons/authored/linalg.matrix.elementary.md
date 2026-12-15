@@ -20,7 +20,7 @@ A complete answer names the relation, substitutes the given values and states th
 
 ## Theorem (elementary matrices perform row operations)
 
-Left multiplication by an elementary matrix performs one row operation: swapping rows $i,j$, multiplying row $i$ by $c\neq0$, or adding $c$ times row $j$ to row $i$. The determinant is $-1$, $c$, and $1$ respectively.
+Left multiplication by an elementary matrix performs one row operation: swapping rows $i,j$, multiplying row $i$ by $c\neq0$, or adding $c$ times row $j$ to row $i$. The determinant is $-1$, $c$, and 1 respectively.
 
 ## Proof
 
@@ -28,7 +28,7 @@ An elementary matrix $E$ is the identity with that one operation applied to its 
 
 ## Worked example
 
-Let $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and add $2$ times row 1 to row 2.
+Let $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and add 2 times row 1 to row 2.
 
 **Step 1.** $E=\begin{pmatrix}1&0\\2&1\end{pmatrix}$.
 

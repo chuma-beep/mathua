@@ -34,7 +34,7 @@ Work in $F_5$, whose terms between $\frac13$ and $\frac23$ are $\frac13,\frac25,
 
 **Step 2.** The mediant is $\frac{1+2}{3+5}=\frac38$.
 
-**Step 3.** $\frac38\approx0.375$ lies between $0.333$ and $0.4$, and its denominator 8 exceeds 5, so it is not in $F_5$.
+**Step 3.** $\frac38\approx0.375$ lies between 0.333 and 0.4, and its denominator 8 exceeds 5, so it is not in $F_5$.
 
 **Answer.** $\frac13$ and $\frac25$ are consecutive with determinant 1, and the smallest fraction between them has denominator $3+5=8$.
 

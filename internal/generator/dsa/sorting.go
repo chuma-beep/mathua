@@ -138,7 +138,8 @@ func mergeSortProblem(kp int) generator.Problem {
 		default:
 			left := sortedRun(pick(2, 4))
 			right := sortedRun(pick(2, 4))
-			merged, _ := mergeCount(left, right)
+			merged, inversions := mergeCount(left, right)
+			_ = inversions
 			return tupleProblem(
 				fmt.Sprintf("Merge L = [%s] and R = [%s] stably, taking the left front when the keys are equal. Give the result separated by commas.", nums(left), nums(right)),
 				nums(merged),

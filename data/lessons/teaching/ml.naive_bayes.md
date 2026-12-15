@@ -30,13 +30,13 @@ Bayes' rule gives $P(y\mid x)=P(y)P(x\mid y)/P(x)$, and the denominator does not
 
 ## Worked example
 
-**Step 1.** Prior $P(\text{spam})=0.4$; word counts give $P(\text{free}\mid\text{spam})=0.5$, $P(\text{free}\mid\text{ham})=0.1$; other features contribute factors $0.2$ and $0.3$.
+**Step 1.** Prior $P(\text{spam})=0.4$; word counts give $P(\text{free}\mid\text{spam})=0.5$, $P(\text{free}\mid\text{ham})=0.1$; other features contribute factors 0.2 and 0.3.
 **Step 2.** Spam score $0.4\cdot0.5\cdot0.2=0.04$; ham score $0.6\cdot0.1\cdot0.3=0.018$.
 **Step 3.** Normalising: $P(\text{spam}\mid x)=0.04/0.058=0.690$.
 
-**Answer.** spam with posterior $0.69$.
+**Answer.** spam with posterior 0.69.
 
-**Check.** The unnormalised scores stand in ratio $2.22$ and the posteriors in the same ratio, as the normalisation step preserves it.
+**Check.** The unnormalised scores stand in ratio 2.22 and the posteriors in the same ratio, as the normalisation step preserves it.
 
 ### Common mistake
 

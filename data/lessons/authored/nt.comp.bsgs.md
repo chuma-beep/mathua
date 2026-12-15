@@ -32,11 +32,11 @@ Every $x<N$ has a unique representation $im+j$ with $0\le i,j<m$ because $m^2\ge
 
 Solve $2^{x}\equiv 13\pmod{23}$.
 
-**Step 1.** The group has order $22$, so $m=5$. Baby steps: $2^{0..4}\equiv 1,2,4,8,16$.
+**Step 1.** The group has order 22, so $m=5$. Baby steps: $2^{0..4}\equiv 1,2,4,8,16$.
 
 **Step 2.** $g^{-5}\equiv 32^{-1}\equiv 9^{-1}\equiv 18\pmod{23}$.
 
-**Step 3.** Giant steps from $h=13$: $13$, then $13\cdot 18\equiv 4$. The value $4$ is the baby step $j=2$.
+**Step 3.** Giant steps from $h=13$: 13, then $13\cdot 18\equiv 4$. The value 4 is the baby step $j=2$.
 
 **Step 4.** $i=1$, $j=2$, so $x=1\cdot 5+2=7$.
 

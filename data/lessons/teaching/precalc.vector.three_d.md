@@ -39,13 +39,13 @@ Take $P=(1,2,3)$ and $Q=(4,-2,5)$.
 
 **Step 1.** Differences: $\Delta x=3$, $\Delta y=-4$, $\Delta z=2$.
 
-**Step 2.** Squares: $9$, $16$, $4$.
+**Step 2.** Squares: 9, 16, 4.
 
 **Step 3.** Sum and root: $\sqrt{29}\approx5.385$.
 
 **Answer.** $|PQ|=\sqrt{29}\approx5.385$.
 
-**Check.** The planar part alone is $5$, and the vertical rise $2$ gives $\sqrt{25+4}=\sqrt{29}$, as required.
+**Check.** The planar part alone is 5, and the vertical rise 2 gives $\sqrt{25+4}=\sqrt{29}$, as required.
 
 ### Common mistake
 

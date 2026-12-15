@@ -26,7 +26,7 @@ Let $z_0 \in D$ and let $w_0 = f(z_0)$. Because the zeros of $f(z) - w_0$ are is
 $$f(z) - f(z_0) = (z - z_0)^k h(z).$$
 Choose $\delta > 0$ so that $|h(z) - h(z_0)| < |h(z_0)|/2$ on $|z - z_0| \le \delta$; then $|h|$ is bounded below there by $|h(z_0)|/2$ and above by $2|h(z_0)|$.
 
-For small $w$ the equation $f(z) = w_0 + w$ becomes $(z-z_0)^k = w/h(z)$, which has $k$ distinct roots near $z_0$ by the argument principle applied on the small circle: the count of solutions of $f(z) = w_0 + w$ inside $|z-z_0| = \delta$ is the winding number of $f - w_0 - w$ around $0$, which is $k$ for every sufficiently small $w$. Hence every $w$ near $0$ is attained, so $f(z_0)$ is an interior point of $f(D)$, and $f(D)$ is open.
+For small $w$ the equation $f(z) = w_0 + w$ becomes $(z-z_0)^k = w/h(z)$, which has $k$ distinct roots near $z_0$ by the argument principle applied on the small circle: the count of solutions of $f(z) = w_0 + w$ inside $|z-z_0| = \delta$ is the winding number of $f - w_0 - w$ around 0, which is $k$ for every sufficiently small $w$. Hence every $w$ near 0 is attained, so $f(z_0)$ is an interior point of $f(D)$, and $f(D)$ is open.
 
 ## Worked example
 
@@ -40,7 +40,7 @@ For small $w$ the equation $f(z) = w_0 + w$ becomes $(z-z_0)^k = w/h(z)$, which 
 
 **Answer.** $z^2$ maps the unit disc onto the unit disc, an open set; the real-part map is not analytic and its image has empty interior in $\mathbb{C}$.
 
-**Check.** Openness is a local statement: near $z=0$ the map $z^2$ is $2$-to-$1$ but still sends small discs onto small discs, because the two branches cover the image disc twice.
+**Check.** Openness is a local statement: near $z=0$ the map $z^2$ is 2-to-1 but still sends small discs onto small discs, because the two branches cover the image disc twice.
 
 ### Common mistake
 

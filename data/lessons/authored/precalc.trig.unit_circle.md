@@ -26,7 +26,7 @@ The point at angle $\theta$ measured counterclockwise from the positive $x$-axis
 
 ## Proof
 
-In the right triangle with hypotenuse $1$ from the origin to that point, the horizontal leg is $\cos\theta$ and the vertical leg is $\sin\theta$ by the right-triangle definitions, extended to all quadrants by the sign of the coordinates. Pythagoras gives $\cos^2\theta+\sin^2\theta=1$. The signs follow from the quadrant: $x<0$ in quadrants II and III, $y<0$ in III and IV.
+In the right triangle with hypotenuse 1 from the origin to that point, the horizontal leg is $\cos\theta$ and the vertical leg is $\sin\theta$ by the right-triangle definitions, extended to all quadrants by the sign of the coordinates. Pythagoras gives $\cos^2\theta+\sin^2\theta=1$. The signs follow from the quadrant: $x<0$ in quadrants II and III, $y<0$ in III and IV.
 
 ## Worked example
 

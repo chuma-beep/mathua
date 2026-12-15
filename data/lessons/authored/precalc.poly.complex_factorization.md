@@ -38,7 +38,7 @@ The fundamental theorem of algebra gives a full factorisation over $\mathbb C$. 
 
 **Answer.** $x^4+4=(x^2-2x+2)(x^2+2x+2)$, with no real roots.
 
-**Check.** At $x=0$ both sides give $4$; at $x=1$ the right side is $(1)(5)=5$ and the left is $5$.
+**Check.** At $x=0$ both sides give 4; at $x=1$ the right side is $(1)(5)=5$ and the left is 5.
 
 ### Common mistake
 

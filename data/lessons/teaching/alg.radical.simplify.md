@@ -38,4 +38,4 @@ Simplify $\sqrt{72}$.
 
 ### Common mistake
 
-Pulling out a factor that is not a perfect square, such as writing $\sqrt{72}=2\sqrt{18}$; that is true but not simplest, since $18$ still contains $9$.
+Pulling out a factor that is not a perfect square, such as writing $\sqrt{72}=2\sqrt{18}$; that is true but not simplest, since 18 still contains 9.

@@ -35,12 +35,12 @@ Counting the trivial zeros at the negative even integers: $N(T)$ counts only zer
 
 ## Worked example
 
-**Step 1.** For $T=30$ the zeros with $0<\gamma\le 30$ are $14.1347$, $21.0220$, $25.0109$, so $N(30)=3$.
+**Step 1.** For $T=30$ the zeros with $0<\gamma\le 30$ are 14.1347, 21.0220, 25.0109, so $N(30)=3$.
 
 **Step 2.** The main term is $\dfrac{T}{2\pi}\log\dfrac{T}{2\pi e}=\dfrac{30}{6.2832}\cdot\log\dfrac{30}{17.0793}=4.7746\cdot0.5633=2.6903$.
 
 **Step 3.** The error is bounded by a multiple of $\log T=\log 30=3.4012$, and $2.6903+O(\log T)$ contains the exact count 3.
 
-**Answer.** $N(30)=3$ matches the formula's main term $2.69$ to within the stated error.
+**Answer.** $N(30)=3$ matches the formula's main term 2.69 to within the stated error.
 
-**Check.** At $T=50$ the zeros add $30.4249$, $32.9351$, $37.5862$, $40.9187$, $43.3271$, $48.0052$, $49.7738$, so $N(50)=10$; the main term is $7.9577\cdot\log(50/17.0793)=7.9577\cdot1.0740=8.546$, and the $O(\log T)$ correction of about $1.5$ closes the gap.
+**Check.** At $T=50$ the zeros add 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738, so $N(50)=10$; the main term is $7.9577\cdot\log(50/17.0793)=7.9577\cdot1.0740=8.546$, and the $O(\log T)$ correction of about 1.5 closes the gap.

@@ -39,17 +39,17 @@ Existence: let $G$ act on the set of $p^a$-element subsets by left multiplicatio
 
 ## Worked example
 
-Show every group of order $15$ is cyclic.
+Show every group of order 15 is cyclic.
 
-**Step 1.** $n_5 \equiv 1 \pmod 5$ divides $3$, so $n_5 = 1$.
+**Step 1.** $n_5 \equiv 1 \pmod 5$ divides 3, so $n_5 = 1$.
 
-**Step 2.** $n_3 \equiv 1 \pmod 3$ divides $5$, so $n_3 \in \{1\}$ since $4 \nmid 5$.
+**Step 2.** $n_3 \equiv 1 \pmod 3$ divides 5, so $n_3 \in \{1\}$ since $4 \nmid 5$.
 
 **Step 3.** Both Sylow subgroups are normal, intersect trivially, and generate $G$, so $G \cong C_3 \times C_5 \cong C_{15}$.
 
-**Answer.** Every group of order $15$ is cyclic.
+**Answer.** Every group of order 15 is cyclic.
 
-**Check.** $C_{15}$ indeed has a unique subgroup of order $3$ and a unique one of order $5$, matching the counts $n_3 = n_5 = 1$.
+**Check.** $C_{15}$ indeed has a unique subgroup of order 3 and a unique one of order 5, matching the counts $n_3 = n_5 = 1$.
 
 ### Counterexample
 

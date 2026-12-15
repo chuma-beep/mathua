@@ -33,12 +33,12 @@ At a fixed point of the velocity recursion $v=\beta v+g$ gives $v=g/(1-\beta)$, 
 ## Worked example
 
 **Step 1.** $\beta=0.9$, constant gradient 1, $\eta=0.1$.
-**Step 2.** Velocities $1,1.9,2.71$, approaching $10$.
-**Step 3.** Steady step $0.1\cdot10=1$ instead of $0.1$.
+**Step 2.** Velocities 1,1.9,2.71, approaching 10.
+**Step 3.** Steady step $0.1\cdot10=1$ instead of 0.1.
 
 **Answer.** effective step 1, ten times the plain gradient step.
 
-**Check.** The formula $1/(1-0.9)=10$ matches the ratio of the steady step to $\eta g$, and the velocity reaches $2.71$ within three steps, most of the way.
+**Check.** The formula $1/(1-0.9)=10$ matches the ratio of the steady step to $\eta g$, and the velocity reaches 2.71 within three steps, most of the way.
 
 ### Common mistake
 

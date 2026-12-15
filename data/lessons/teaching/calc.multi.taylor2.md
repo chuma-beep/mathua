@@ -34,7 +34,7 @@ with $0<\theta<1$. The chain rule gives $g'(0)=\nabla f(a)\cdot h$ and $g''(t)=h
 
 Expand $f(x,y)=e^x\cos y$ at the origin.
 
-**Step 1.** $f(0,0)=1$; $f_x=e^x\cos y$ gives $1$; $f_y=-e^x\sin y$ gives $0$.
+**Step 1.** $f(0,0)=1$; $f_x=e^x\cos y$ gives 1; $f_y=-e^x\sin y$ gives 0.
 
 **Step 2.** $f_{xx}=e^x\cos y=1$, $f_{xy}=-e^x\sin y=0$, $f_{yy}=-e^x\cos y=-1$.
 
@@ -44,7 +44,7 @@ Expand $f(x,y)=e^x\cos y$ at the origin.
 
 **Answer.** $f\approx1+x+\tfrac12x^2-\tfrac12y^2$ near the origin.
 
-**Check.** The true value is $e^{0.1}\cos0.1=1.10517\cdot0.995004=1.09965$, and the cubic terms, of size about $10^{-3}/6$, explain the $0.00035$ gap.
+**Check.** The true value is $e^{0.1}\cos0.1=1.10517\cdot0.995004=1.09965$, and the cubic terms, of size about $10^{-3}/6$, explain the 0.00035 gap.
 
 ### Common mistake
 

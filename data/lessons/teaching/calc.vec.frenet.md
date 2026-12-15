@@ -39,11 +39,11 @@ Build the Frenet frame of the helix $r(t) = (\cos t, \sin t, t)$ at $t = 0$.
 
 **Step 3.** $B = T \times N = \left(0,\ -1/\sqrt2,\ 1/\sqrt2\right)$.
 
-**Step 4.** Check the frame: $T \cdot N = 0$, $T \cdot B = -1/2 + 1/2 = 0$, $N \cdot B = 0$, and each vector has length $1$.
+**Step 4.** Check the frame: $T \cdot N = 0$, $T \cdot B = -1/2 + 1/2 = 0$, $N \cdot B = 0$, and each vector has length 1.
 
 **Answer.** $T = (0, 1, 1)/\sqrt2$, $N = (-1,0,0)$, $B = (0,-1,1)/\sqrt2$.
 
-**Check.** $\kappa = |T'|/|r'| = (1/\sqrt2)/\sqrt2 = 1/2$, which matches the circle of radius $1$ the helix projects onto; $\tau = 1/2$ as computed separately, and the two values agree because this helix has $a = b = 1$.
+**Check.** $\kappa = |T'|/|r'| = (1/\sqrt2)/\sqrt2 = 1/2$, which matches the circle of radius 1 the helix projects onto; $\tau = 1/2$ as computed separately, and the two values agree because this helix has $a = b = 1$.
 
 ### Common mistake
 

@@ -32,7 +32,7 @@ Both sides are alternating and multilinear in the combined arguments, so it suff
 
 In $\mathbb R^2$ compute $(\alpha\wedge\beta)(e_1,e_2)$ with $\alpha=dx$, $\beta=dy$.
 
-**Step 1.** $\alpha\wedge\beta=dx\wedge dy$ gives $1$ on $(e_1,e_2)$.
+**Step 1.** $\alpha\wedge\beta=dx\wedge dy$ gives 1 on $(e_1,e_2)$.
 
 **Step 2.** $\beta\wedge\alpha=dy\wedge dx$ gives $-1$, consistent with $(-1)^{1\cdot1}=-1$.
 

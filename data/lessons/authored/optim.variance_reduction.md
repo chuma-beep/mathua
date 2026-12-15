@@ -26,7 +26,7 @@ Apply the SVRG estimator to \(f_i(w)=\tfrac12(w-x_i)^2\) with \(x=(1,5)\) at \(w
 
 **Step 1. Snapshot gradient.** \(\nabla f(1)=\tfrac12(0)+\tfrac12(2(1-5))=-4\).
 
-**Step 2. Pick sample 1.** Its gradient at \(w=2\) is \(2\), and at \(\tilde w=1\) it is \(0\).
+**Step 2. Pick sample 1.** Its gradient at \(w=2\) is 2, and at \(\tilde w=1\) it is 0.
 
 **Step 3. Correct.** The estimator is \(2-0+(-4)=-2\).
 

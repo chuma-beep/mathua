@@ -40,7 +40,7 @@ Let $F=(2xy,\;x^2,\;0)$ on $\mathbb{R}^3$.
 
 **Answer.** $F=\nabla(x^2y)$, and $\int_{(0,0,0)}^{(1,2,0)}F\cdot dr=1^2\cdot2-0=2$.
 
-**Check.** $f(1,2,0)=2$ and $f(0,0,0)=0$; the difference is $2$.
+**Check.** $f(1,2,0)=2$ and $f(0,0,0)=0$; the difference is 2.
 
 ### Common mistake
 

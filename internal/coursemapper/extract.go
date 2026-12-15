@@ -463,9 +463,9 @@ func parseOutlinePages(pages []PageText) []ExtractedTopic {
 			// A section number that has already been listed is the body
 			// heading, not a second entry.
 			if m := unitSectionRE.FindStringSubmatch(t); m != nil && !strings.HasSuffix(t, "-") {
-				full := m[1] + "." + m[2]
+				full := strings.Join([]string{m[1], m[2]}, ".")
 				if m[3] != "" {
-					full += "." + m[3]
+					full = strings.Join([]string{m[1], m[2], m[3]}, ".")
 				}
 				// A repeated number only marks the body when the line sits at the
 				// margin. Guides sometimes print the same section number twice in

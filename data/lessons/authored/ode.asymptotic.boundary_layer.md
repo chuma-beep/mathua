@@ -36,7 +36,7 @@ Solve $\varepsilon y''+y'+y=0$, $y(0)=0$, $y(1)=1$, with $\varepsilon=0.01$.
 
 **Step 3.** Matching $y_i(\infty)=A$ to $y_o(0)=e$ gives $A=e$, so $y=e^{1-x}-e^{1-x/\varepsilon}$.
 
-**Answer.** $y\approx e^{1-x}-e\,e^{-x/0.01}$, a layer of thickness $0.01$.
+**Answer.** $y\approx e^{1-x}-e\,e^{-x/0.01}$, a layer of thickness 0.01.
 
 **Check.** At $x=0$ both terms give $e-e=0$; at $x=0.05$ the second term is $e\cdot e^{-5}=0.0183$, already small against $e^{0.95}=2.586$.
 

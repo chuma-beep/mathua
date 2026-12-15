@@ -56,9 +56,9 @@ Take \(m=100\) balls and \(n=100\) boxes. The expected number of empty boxes is
 100\left(1-\frac{1}{100}\right)^{100} = 100\cdot 0.99^{100}.
 \]
 Now \(\ln 0.99=-0.0100503\), so \(100\ln 0.99=-1.00503\) and
-\(0.99^{100}=e^{-1.00503}=0.36603\). Multiplying by 100 gives \(36.603\).
+\(0.99^{100}=e^{-1.00503}=0.36603\). Multiplying by 100 gives 36.603.
 
-**Answer.** About \(36.6\) empty boxes out of 100. The Poisson\((1)\) approximation gives
+**Answer.** About 36.6 empty boxes out of 100. The Poisson\((1)\) approximation gives
 \(100e^{-1}=36.79\), which is close.
 
 **Check.** \(0.99^{100}=0.36603\) and \(100\cdot 0.36603=36.603\). Equivalently

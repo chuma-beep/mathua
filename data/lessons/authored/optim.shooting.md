@@ -20,7 +20,7 @@ Shooting is simple to state and hard to condition, and the conditioning is a pro
 
 ## Worked example
 
-Minimise \((1+u_0)^2 + u_0^2 + (1+u_0+u_1)^2 + u_1^2\) by single shooting, starting from \(u = (0,0)\) with step \(0.2\).
+Minimise \((1+u_0)^2 + u_0^2 + (1+u_0+u_1)^2 + u_1^2\) by single shooting, starting from \(u = (0,0)\) with step 0.2.
 
 **Step 1.** The gradient is \(\partial_{u_0} = 2 + 3u_0 + u_1\) and \(\partial_{u_1} = 1 + u_0 + 2u_1\).
 

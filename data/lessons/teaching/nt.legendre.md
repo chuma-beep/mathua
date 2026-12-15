@@ -39,7 +39,7 @@ where $\left(\frac{a}{p}\right)=1$ when $a$ is a quadratic residue mod $p$ and $
 
 The group $(\mathbb Z/p)^\times$ is cyclic of order $p-1$; let $g$ be a generator and write $a\equiv g^k$. Then
 $$a^{(p-1)/2}\equiv g^{k(p-1)/2}=\left(g^{(p-1)/2}\right)^{k}\equiv(-1)^k,$$
-because $g^{(p-1)/2}$ has order $2$ and the only element of order $2$ in a field is $-1$. A unit is a square exactly when its discrete logarithm $k$ is even, since the squares are $g^{2},g^{4},\dots$ Hence $a^{(p-1)/2}\equiv 1$ iff $a$ is a residue and $\equiv-1$ iff it is not.
+because $g^{(p-1)/2}$ has order 2 and the only element of order 2 in a field is $-1$. A unit is a square exactly when its discrete logarithm $k$ is even, since the squares are $g^{2},g^{4},\dots$ Hence $a^{(p-1)/2}\equiv 1$ iff $a$ is a residue and $\equiv-1$ iff it is not.
 
 ## Worked example
 
@@ -49,11 +49,11 @@ Take $p=13$ and $a=3$.
 
 **Step 2.** $3^{2}=9$, $3^{4}=81\equiv 3$, hence $3^{6}=3^{4}\cdot 3^{2}\equiv 3\cdot 9=27\equiv 1$.
 
-**Step 3.** Criterion gives $\left(\frac{3}{13}\right)=1$, so $3$ is a square mod $13$.
+**Step 3.** Criterion gives $\left(\frac{3}{13}\right)=1$, so 3 is a square mod 13.
 
-**Answer.** $3$ is a quadratic residue mod $13$, and indeed $4^{2}=16\equiv 3$.
+**Answer.** 3 is a quadratic residue mod 13, and indeed $4^{2}=16\equiv 3$.
 
-**Check.** The residues mod $13$ are $1,4,9,3,12,10$ (from $1^2,\dots,6^2$); $3$ appears and $2$ does not. For $a=2$: $2^{6}=64\equiv 12\equiv-1$, correctly predicting a non-residue.
+**Check.** The residues mod 13 are 1,4,9,3,12,10 (from $1^2,\dots,6^2$); 3 appears and 2 does not. For $a=2$: $2^{6}=64\equiv 12\equiv-1$, correctly predicting a non-residue.
 
 ### Common mistake
 

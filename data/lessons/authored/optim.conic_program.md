@@ -30,9 +30,9 @@ Write "minimise \(x+y\) subject to \(x+y=1\), \(x,y\ge0\)" as a conic program.
 
 **Step 3. State the program.** Minimise \(c^\top z\) with \(c=(1,1)\) over \(z\in(\{x+y=1\})\cap\mathbb{R}^2_+\).
 
-**Answer.** The optimum is \(1\), attained at any feasible point because the objective is constant on the affine set.
+**Answer.** The optimum is 1, attained at any feasible point because the objective is constant on the affine set.
 
-**Check.** Any point \((t,1-t)\) with \(t\in[0,1]\) gives value \(1\), so the optimal set is a segment, and that is the translation of the nonnegative orthant.
+**Check.** Any point \((t,1-t)\) with \(t\in[0,1]\) gives value 1, so the optimal set is a segment, and that is the translation of the nonnegative orthant.
 
 ## Theorem
 

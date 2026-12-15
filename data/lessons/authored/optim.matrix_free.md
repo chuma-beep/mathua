@@ -24,7 +24,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 Compare forming and not forming a \(10^4\times10^4\) matrix.
 
-**Step 1. Dense storage.** \(10^8\) entries, about \(800\) MB.
+**Step 1. Dense storage.** \(10^8\) entries, about 800 MB.
 
 **Step 2. Matrix-free product.** A fast transform computes the product in about \(10^4\log_2 10^4\approx1.3\cdot10^5\) operations using \(O(10^4)\) memory.
 

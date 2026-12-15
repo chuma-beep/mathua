@@ -54,11 +54,11 @@ where $d_n$ is the boundary map of the triple, given on a cell by the degrees of
 
 ## Worked example
 
-Compute $H_*(\mathbb{RP}^2)$ from its cell structure: one $0$-cell, one $1$-cell attached by a degree $2$ map, one $2$-cell attached by the degree $1$ map $S^1 \to \mathbb{RP}^1$.
+Compute $H_*(\mathbb{RP}^2)$ from its cell structure: one 0-cell, one 1-cell attached by a degree 2 map, one 2-cell attached by the degree 1 map $S^1 \to \mathbb{RP}^1$.
 
 **Step 1.** $C_0 = \mathbb{Z}$, $C_1 = \mathbb{Z}$, $C_2 = \mathbb{Z}$.
 
-**Step 2.** $d_1 = 0$ because the $1$-cell has both endpoints at the $0$-cell with opposite orientations cancelling. $d_2$ is multiplication by the degree of the attaching map, which is $2$.
+**Step 2.** $d_1 = 0$ because the 1-cell has both endpoints at the 0-cell with opposite orientations cancelling. $d_2$ is multiplication by the degree of the attaching map, which is 2.
 
 **Step 3.** $H_0 = \mathbb{Z}/\mathrm{im}\,d_1 = \mathbb{Z}$, $H_1 = \ker d_1 / \mathrm{im}\, d_2 = \mathbb{Z}/2\mathbb{Z}$, $H_2 = \ker d_2 = 0$.
 

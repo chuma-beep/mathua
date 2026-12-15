@@ -37,11 +37,11 @@ Verify the identity for $f(z) = \dfrac{z^2}{z-1}$.
 
 **Step 2.** Expand: $\dfrac{z^2}{z-1} = z + 1 + \dfrac{1}{z-1}$, so the coefficient of $1/z$ at infinity is $-1$ in the sense that $\operatorname{Res}(f,\infty) = -(\text{coefficient of } 1/z) = -1$.
 
-**Step 3.** Compute directly: $\dfrac{1}{w^2}f\!\left(\dfrac1w\right) = \dfrac{1}{w^2}\cdot\dfrac{1/w^2}{1/w - 1} = \dfrac{1}{w^3(1-w)}$. Since $\dfrac{1}{1-w} = 1 + w + w^2 + \cdots$, the coefficient of $w^{-1}$ in $w^{-3}(1+w+w^2+\cdots)$ is $1$, so $\operatorname{Res}(f,\infty) = -1$.
+**Step 3.** Compute directly: $\dfrac{1}{w^2}f\!\left(\dfrac1w\right) = \dfrac{1}{w^2}\cdot\dfrac{1/w^2}{1/w - 1} = \dfrac{1}{w^3(1-w)}$. Since $\dfrac{1}{1-w} = 1 + w + w^2 + \cdots$, the coefficient of $w^{-1}$ in $w^{-3}(1+w+w^2+\cdots)$ is 1, so $\operatorname{Res}(f,\infty) = -1$.
 
 **Answer.** $1 + (-1) = 0$.
 
-**Check.** The total is zero as required, and the residue at infinity is nonzero even though $f$ has no pole there: the point at infinity is a pole of order $1$ for $z^2/(z-1)$ after compactification.
+**Check.** The total is zero as required, and the residue at infinity is nonzero even though $f$ has no pole there: the point at infinity is a pole of order 1 for $z^2/(z-1)$ after compactification.
 
 ### Common mistake
 

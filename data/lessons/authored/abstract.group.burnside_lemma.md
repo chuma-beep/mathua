@@ -34,14 +34,14 @@ Count the necklaces with four beads, each black or white, up to rotation.
 
 **Step 1.** The group is $C_4$ acting on $2^4 = 16$ colourings.
 
-**Step 2.** Fixed points: identity $16$, rotation by one or three $2$ each, rotation by two $4$.
+**Step 2.** Fixed points: identity 16, rotation by one or three 2 each, rotation by two 4.
 
 **Step 3.** The average is $(16 + 2 + 4 + 2)/4 = 24/4 = 6$.
 
-**Answer.** There are $6$ necklaces of length four in two colours.
+**Answer.** There are 6 necklaces of length four in two colours.
 
-**Check.** Listing by period: the two constant ones, the alternating one, and three patterns of period four, totalling $6$, matching the average.
+**Check.** Listing by period: the two constant ones, the alternating one, and three patterns of period four, totalling 6, matching the average.
 
 ### Counterexample
 
-The lemma counts orbits, not fixed points, so replacing the average by a sum gives nonsense. For $C_4$ acting on four beads the sum $\sum_g|X^g| = 24$ is not the number of orbits $6$; dividing by the group order is essential. Similarly, applying the formula to a non-group action, such as a set of maps closed only under a semigroup, breaks the orbit–stabiliser step.
+The lemma counts orbits, not fixed points, so replacing the average by a sum gives nonsense. For $C_4$ acting on four beads the sum $\sum_g|X^g| = 24$ is not the number of orbits 6; dividing by the group order is essential. Similarly, applying the formula to a non-group action, such as a set of maps closed only under a semigroup, breaks the orbit–stabiliser step.

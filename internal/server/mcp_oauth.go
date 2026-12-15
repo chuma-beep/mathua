@@ -22,13 +22,13 @@ import (
 )
 
 const (
-	mcpOAuthCodeTTL           = 5 * time.Minute
-	mcpOAuthMaxCodes          = 256
-	mcpOAuthClientIDPrefix    = "mth_cli_"
-	mcpOAuthMaxRedirectURIs   = 5
-	mcpOAuthMaxClientNameLen  = 80
-	mcpOAuthMaxBodyBytes      = 8 << 10
-	mcpOAuthScopeReadStudy    = "read:study"
+	mcpOAuthCodeTTL          = 5 * time.Minute
+	mcpOAuthMaxCodes         = 256
+	mcpOAuthClientIDPrefix   = "mth_cli_"
+	mcpOAuthMaxRedirectURIs  = 5
+	mcpOAuthMaxClientNameLen = 80
+	mcpOAuthMaxBodyBytes     = 8 << 10
+	mcpOAuthScopeReadStudy   = "read:study"
 )
 
 type mcpOAuthClientPayload struct {
@@ -215,8 +215,7 @@ func validPKCEVerifier(raw string) bool {
 	if len(raw) < 43 || len(raw) > 128 {
 		return false
 	}
-	for i := 0; i < len(raw); i++ {
-		c := raw[i]
+	for _, c := range raw {
 		if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' || c == '~' {
 			continue
 		}

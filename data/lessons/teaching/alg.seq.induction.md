@@ -34,7 +34,7 @@ Prove $\sum_{k=1}^n k^2=\dfrac{n(n+1)(2n+1)}6$.
 
 **Answer.** The last expression is the formula at $n+1$, so induction closes.
 
-**Check.** At $n=2$ the formula gives $5$ and $1+4=5$.
+**Check.** At $n=2$ the formula gives 5 and $1+4=5$.
 
 ### Common mistake
 

@@ -30,7 +30,7 @@ The encoder is a linear time-invariant system whose state is the last $K-1$ inpu
 
 ## Worked example
 
-Rate $1/2$, constraint length $K=3$, generators $g_1=1+D+D^2$ and $g_2=1+D^2$; input $u=1+D^2+D^3$ (bits $1011$).
+Rate $1/2$, constraint length $K=3$, generators $g_1=1+D+D^2$ and $g_2=1+D^2$; input $u=1+D^2+D^3$ (bits 1011).
 
 **Step 1.** Compute $u g_1$: $(1+D^2+D^3)(1+D+D^2)=1+D+D^2+D^2+D^3+D^4+D^3+D^4+D^5$, and mod 2 the pairs cancel, leaving $1+D+D^5$.
 

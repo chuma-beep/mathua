@@ -32,7 +32,7 @@ Compare a shear and a scaling on the unit square.
 
 **Step 1.** Shear $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$: $\det A=1$, so area is preserved; the square becomes a parallelogram with base 1 and height 1.
 
-**Step 2.** Scaling $B=\mathrm{diag}(2,3)$: $\det B=6$, so area $1$ becomes $6$.
+**Step 2.** Scaling $B=\mathrm{diag}(2,3)$: $\det B=6$, so area 1 becomes 6.
 
 **Step 3.** Reflection $C=\mathrm{diag}(-1,1)$: $\det C=-1$, area preserved but orientation reversed.
 

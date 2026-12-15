@@ -38,9 +38,9 @@ Compare $\pi(100)$ with the asymptotic estimate.
 
 **Step 3.** The logarithmic integral $\mathrm{li}(100)\approx30.1$.
 
-**Answer.** $\pi(100)=25$, between $21.7$ and $30.1$, and much closer to the truth than either.
+**Answer.** $\pi(100)=25$, between 21.7 and 30.1, and much closer to the truth than either.
 
-**Check.** $\pi(1000)=168$ against $1000/6.90776\approx144.8$ and $\mathrm{li}(1000)\approx177.6$; the ratio $\pi(x)\ln x/x$ moves from $1.15$ at 100 to $1.16$ at 1000, tending to 1.
+**Check.** $\pi(1000)=168$ against $1000/6.90776\approx144.8$ and $\mathrm{li}(1000)\approx177.6$; the ratio $\pi(x)\ln x/x$ moves from 1.15 at 100 to 1.16 at 1000, tending to 1.
 
 ### Common mistake
 

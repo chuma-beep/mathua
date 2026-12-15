@@ -30,7 +30,7 @@ Similar sectors have arc length proportional to radius, so $s/r$ depends only on
 
 ## Worked example
 
-Convert $150^\circ$ to radians and find the arc it cuts on a circle of radius $4$.
+Convert $150^\circ$ to radians and find the arc it cuts on a circle of radius 4.
 
 **Step 1.** $150^\circ \cdot \frac{\pi}{180^\circ}=\frac{5\pi}{6}\approx 2.6180$.
 
@@ -42,4 +42,4 @@ Convert $150^\circ$ to radians and find the arc it cuts on a circle of radius $4
 
 ### Common mistake
 
-Using degrees where radians are required: writing $s=4\cdot150=600$. The formula $s=r\theta$ holds only in radians, and the same angle gives $10.47$, not $600$.
+Using degrees where radians are required: writing $s=4\cdot150=600$. The formula $s=r\theta$ holds only in radians, and the same angle gives 10.47, not 600.

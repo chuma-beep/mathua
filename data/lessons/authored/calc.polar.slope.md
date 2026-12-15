@@ -48,9 +48,9 @@ Find the slope of the cardioid $r=1+\cos\theta$ at $\theta=\pi/2$.
 
 **Step 5.** Divide: $(-1)/(-1)=1$.
 
-**Answer.** The tangent slope at $(0,1)$ is $1$.
+**Answer.** The tangent slope at $(0,1)$ is 1.
 
-**Check.** Near $\theta=\pi/2$ the cardioid passes through $(0,1)$ moving with $dx/d\theta=-1$ and $dy/d\theta=-1$, so it heads down and to the left at $45^\circ$; a line of slope $1$ through the same point has direction $(1,1)$, which is opposite to $(-1,-1)$ and therefore the same line. The geometry agrees.
+**Check.** Near $\theta=\pi/2$ the cardioid passes through $(0,1)$ moving with $dx/d\theta=-1$ and $dy/d\theta=-1$, so it heads down and to the left at $45^\circ$; a line of slope 1 through the same point has direction $(1,1)$, which is opposite to $(-1,-1)$ and therefore the same line. The geometry agrees.
 
 ### Common mistake
 

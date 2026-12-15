@@ -141,9 +141,9 @@ Sum $1+2+\cdots+100$ and decide whether the infinite series converges.
 
 **Step 3.** Growth: $S_n=\dfrac{n(n+1)}{2}$, which is unbounded, so the infinite series diverges.
 
-**Answer.** The finite sum is $5050$; the infinite series diverges.
+**Answer.** The finite sum is 5050; the infinite series diverges.
 
-**Check.** The same via Gauss pairing: $50$ pairs each summing to $101$, total $5050$.
+**Check.** The same via Gauss pairing: 50 pairs each summing to 101, total 5050.
 
 ### Common mistake
 

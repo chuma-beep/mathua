@@ -22,15 +22,15 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Decide whether $90$ and $45$ are sums of two squares, and exhibit a representation.
+Decide whether 90 and 45 are sums of two squares, and exhibit a representation.
 
-**Step 1.** $90 = 2 \cdot 3^2 \cdot 5$. The prime $3 \equiv 3 \pmod 4$ appears to exponent $2$, which is even; $2$ and $5$ cause no obstruction.
+**Step 1.** $90 = 2 \cdot 3^2 \cdot 5$. The prime $3 \equiv 3 \pmod 4$ appears to exponent 2, which is even; 2 and 5 cause no obstruction.
 
 **Step 2.** Build it from Gaussian factors: $90 = (1+i)(1-i)\cdot 3^2 \cdot (2+i)(2-i)$.
 
 **Step 3.** Combine into one Gaussian integer: $(1+i)(2+i) \cdot 3 = (1 + 3i)\cdot 3 = 3 + 9i$, so $90 = 3^2 + 9^2$.
 
-**Step 4.** $45 = 3^2 \cdot 5$ also has even exponent on $3$, so it should be representable: $45 = 3(2+i)(2-i)$ giving $(3+6i)$? Check $3^2 + 6^2 = 45$.
+**Step 4.** $45 = 3^2 \cdot 5$ also has even exponent on 3, so it should be representable: $45 = 3(2+i)(2-i)$ giving $(3+6i)$? Check $3^2 + 6^2 = 45$.
 
 **Answer.** $90 = 3^2 + 9^2$ and $45 = 3^2 + 6^2$; both are sums of two squares.
 

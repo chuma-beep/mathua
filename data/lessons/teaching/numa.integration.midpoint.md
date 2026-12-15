@@ -28,7 +28,7 @@ Expand $f$ about $c$: $f(c+t)=f(c)+tf'(c)+\frac{t^2}{2}f''(c)+O(t^3)$. Integrati
 
 **Step 1.** Approximate $\int_0^1e^x\,dx$ with two subintervals, $h=0.5$.
 **Step 2.** $M=0.5(e^{0.25}+e^{0.75})=0.5(1.28403+2.11700)=1.70051$.
-**Step 3.** The error is $-0.01777$, while the two-interval trapezoid gives $1.75393$, error $+0.03565$.
+**Step 3.** The error is $-0.01777$, while the two-interval trapezoid gives 1.75393, error $+0.03565$.
 
 **Answer.** $M=1.70051$, error $-0.01777$.
 

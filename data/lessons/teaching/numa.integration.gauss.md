@@ -30,7 +30,7 @@ Let $q$ be the degree-$(n-1)$ interpolant of $f$ at the $n$ nodes and write $f=q
 **Step 2.** Approximate $\int_{-1}^1e^x\,dx=2.35040$: the rule gives $e^{-0.57735}+e^{0.57735}=0.56146+1.78127=2.34270$.
 **Step 3.** The error is $-0.00771$, while the two-panel trapezoid errs by $+0.02675$.
 
-**Answer.** $2.34270$ with error $-0.00771$, three times better than the trapezoid with the same node count.
+**Answer.** 2.34270 with error $-0.00771$, three times better than the trapezoid with the same node count.
 
 **Check.** The rule is exact on $x^2$ and $x^3$: $\int_{-1}^1x^2=2/3$ and the rule gives $2(1/3)=2/3$.
 

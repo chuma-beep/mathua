@@ -54,15 +54,15 @@ V_a^b(f) = |f(b) - f(a)|,
 
 because the absolute values can be dropped for an increasing function and the sum telescopes. For a decreasing function the same computation gives \(f(a)-f(b)\).
 
-**Example.** Let \(f(x) = \sin x\) on \([0,2\pi]\). It increases from \(0\) to \(1\) on \([0,\pi/2]\), decreases from \(1\) to \(-1\) on \([\pi/2,3\pi/2]\), and increases from \(-1\) to \(0\) on \([3\pi/2,2\pi]\). The total variation is
+**Example.** Let \(f(x) = \sin x\) on \([0,2\pi]\). It increases from 0 to 1 on \([0,\pi/2]\), decreases from 1 to \(-1\) on \([\pi/2,3\pi/2]\), and increases from \(-1\) to 0 on \([3\pi/2,2\pi]\). The total variation is
 
 \[
 1 + 2 + 1 = 4.
 \]
 
-The variation is not the range of the function, which is \([-1,1]\) and has length \(2\). It counts the travel, including the return trip.
+The variation is not the range of the function, which is \([-1,1]\) and has length 2. It counts the travel, including the return trip.
 
-**Example.** A step function with jumps of sizes \(2\), \(3\) and \(1\) at three interior points has total variation \(2+3+1=6\) if all jumps go upward. If the middle jump is downward, the absolute value makes its contribution \(3\) again, so the total variation is the sum of the absolute jump sizes.
+**Example.** A step function with jumps of sizes 2, 3 and 1 at three interior points has total variation \(2+3+1=6\) if all jumps go upward. If the middle jump is downward, the absolute value makes its contribution 3 again, so the total variation is the sum of the absolute jump sizes.
 
 **Counterexample (continuous does not imply bounded variation).** Define
 
@@ -74,7 +74,7 @@ x \sin(1/x), & 0 < x \le 1.
 \end{cases}
 \]
 
-The function is continuous at \(0\) because \(|x\sin(1/x)| \le |x| \to 0\). It is not of bounded variation. At the points
+The function is continuous at 0 because \(|x\sin(1/x)| \le |x| \to 0\). It is not of bounded variation. At the points
 
 \[
 x_k = \frac{1}{\pi/2 + k\pi}, \qquad k = 0, 1, 2, \dots,
@@ -93,7 +93,7 @@ Using the partition \(0 < x_N < x_{N-1} < \dots < x_0 < 1\), the variation sum i
 \ge \frac{2}{\pi} \sum_{k=0}^{N-1} \frac{1}{k+1},
 \]
 
-which diverges as \(N \to \infty\). The variation is unbounded. Continuity controls the size of the oscillations near \(0\), not their number.
+which diverges as \(N \to \infty\). The variation is unbounded. Continuity controls the size of the oscillations near 0, not their number.
 
 ## The Jordan decomposition
 
@@ -210,7 +210,7 @@ Boundedness of both factors is not enough. Take \(f = 1\) and \(g(x) = x\sin(1/x
 \int_a^b f \, dg
 \]
 
-exists. The bounded variation of the integrator is a sufficient condition, and it is the standard hypothesis because it controls the sums against every continuous integrand. It is not necessary for a particular integrand: if \(f \equiv 0\), the integral is \(0\) against any integrator \(g\). A statement that the integrator "must" have bounded variation is therefore wrong unless it is quantified over all continuous integrands.
+exists. The bounded variation of the integrator is a sufficient condition, and it is the standard hypothesis because it controls the sums against every continuous integrand. It is not necessary for a particular integrand: if \(f \equiv 0\), the integral is 0 against any integrator \(g\). A statement that the integrator "must" have bounded variation is therefore wrong unless it is quantified over all continuous integrands.
 
 **Norm and completeness.** The total variation is a seminorm: it vanishes on constants. Adding the value at the left endpoint gives a norm,
 

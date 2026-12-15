@@ -64,7 +64,7 @@ Raising to the power \(\mu=50\) gives
 **Answer.** \(\Pr(X\ge75)\le0.00447\).
 
 **Check.** \(\ln 0.897446=-0.108198\), and \(50\cdot(-0.108198)=-5.40988\), whose
-exponential is \(0.004469\).
+exponential is 0.004469.
 
 ### Common mistake
 

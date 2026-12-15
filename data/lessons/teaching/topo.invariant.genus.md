@@ -24,11 +24,11 @@ For a closed non-orientable surface the formula becomes $\chi = 2 - k$, where $k
 
 ## Proof
 
-Triangulate the surface. Because it is a closed surface, it is a compact $2$-manifold and admits a finite triangulation; choose one with the fewest triangles. If some edge borders the same triangle on both sides, the surface is a sphere or a projective plane and the classification is immediate, so assume every edge has two distinct incident triangles.
+Triangulate the surface. Because it is a closed surface, it is a compact 2-manifold and admits a finite triangulation; choose one with the fewest triangles. If some edge borders the same triangle on both sides, the surface is a sphere or a projective plane and the classification is immediate, so assume every edge has two distinct incident triangles.
 
-If some vertex has link a cycle of length $3$, the star of that vertex is a disc bounded by a $3$-cycle, and removing that vertex and its incident triangles yields a smaller triangulation of the same surface, contradicting minimality. Hence every vertex link has length at least $4$.
+If some vertex has link a cycle of length 3, the star of that vertex is a disc bounded by a 3-cycle, and removing that vertex and its incident triangles yields a smaller triangulation of the same surface, contradicting minimality. Hence every vertex link has length at least 4.
 
-Now split into cases. If there is an edge whose two incident triangles form a neighbourhood that is not a disc, the surface contains a Möbius band, and cutting along the boundary circle of that band and capping produces a surface with smaller $\chi$ and one crosscap removed; iterating leaves either a sphere or a sphere with crosscaps. If every edge neighbourhood is a disc, the surface is orientable and cutting along a non-separating simple closed curve and capping reduces the genus by one; iterating leaves the sphere. Each cut-and-cap changes $\chi$ by exactly $2$ in the orientable case and by $1$ in the non-orientable case, giving the stated formulae, and the sequences terminate because $\chi$ is bounded above by $2$.
+Now split into cases. If there is an edge whose two incident triangles form a neighbourhood that is not a disc, the surface contains a Möbius band, and cutting along the boundary circle of that band and capping produces a surface with smaller $\chi$ and one crosscap removed; iterating leaves either a sphere or a sphere with crosscaps. If every edge neighbourhood is a disc, the surface is orientable and cutting along a non-separating simple closed curve and capping reduces the genus by one; iterating leaves the sphere. Each cut-and-cap changes $\chi$ by exactly 2 in the orientable case and by 1 in the non-orientable case, giving the stated formulae, and the sequences terminate because $\chi$ is bounded above by 2.
 
 ## Worked example
 
@@ -38,9 +38,9 @@ Determine the genus of a surface triangulated with $V = 7$, $E = 21$, $F = 14$.
 
 **Step 2.** If the surface is orientable, $2 - 2g = 0$ gives $g = 1$.
 
-**Step 3.** Check consistency: a genus-one surface, the torus, has a triangulation with $7$ vertices, $21$ edges and $14$ faces, the minimal one.
+**Step 3.** Check consistency: a genus-one surface, the torus, has a triangulation with 7 vertices, 21 edges and 14 faces, the minimal one.
 
-**Answer.** The surface is a torus, of genus $1$, provided it is orientable.
+**Answer.** The surface is a torus, of genus 1, provided it is orientable.
 
 **Check.** The same counts are also consistent with $2 - k = 0$, which would say $k = 2$ crosscaps, namely the Klein bottle. The counts alone do not decide orientability, which is why the theorem's uniqueness is per orientability class.
 

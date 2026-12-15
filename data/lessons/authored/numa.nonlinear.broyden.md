@@ -36,7 +36,7 @@ Applying the update to $s_k$: $B_{k+1}s_k=B_ks_k+(y_k-B_ks_k)(s_k^{\mathsf T}s_k
 **Step 2.** $s_0=-f(x_0)/B_0=0.5$, $x_1=1.5$, $y_0=f(1.5)-f(1)=1.25$.
 **Step 3.** $B_1=2+(1.25-2\cdot0.5)\cdot0.5/0.25=2+0.5=2.5$.
 
-**Answer.** $B_1=2.5$ against the true slope $3$ at $x_1$.
+**Answer.** $B_1=2.5$ against the true slope 3 at $x_1$.
 
 **Check.** The secant condition holds: $B_1s_0=2.5\cdot0.5=1.25=y_0$.
 

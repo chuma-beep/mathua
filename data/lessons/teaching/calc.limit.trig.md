@@ -44,7 +44,7 @@ Divide by \(\sin x > 0\) to get \(1 \le x/\sin x \le 1/\cos x\). As \(x \to 0^{+
 \[
 \frac{1 - \cos x}{x} = \frac{2 \sin^{2}(x/2)}{x} = \sin(x/2) \cdot \frac{\sin(x/2)}{x/2},
 \]
-and both factors tend to \(0\) and \(1\). For the third, \(\tan x / x = (\sin x / x)(1/\cos x) \to 1\).
+and both factors tend to 0 and 1. For the third, \(\tan x / x = (\sin x / x)(1/\cos x) \to 1\).
 
 ## Worked example
 
@@ -56,7 +56,7 @@ Write the quotient as
 \[
 \frac{\sin 5x}{3x} = \frac{5}{3} \cdot \frac{\sin 5x}{5x}.
 \]
-As \(x \to 0\), also \(5x \to 0\), so the second factor tends to \(1\). The limit is \(5/3\).
+As \(x \to 0\), also \(5x \to 0\), so the second factor tends to 1. The limit is \(5/3\).
 
 **Answer.** \(5/3\).
 

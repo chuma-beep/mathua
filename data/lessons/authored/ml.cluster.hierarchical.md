@@ -28,8 +28,8 @@ Each linkage defines a dissimilarity between clusters that is monotone under mer
 
 ## Worked example
 
-**Step 1.** Points $0,1,4,5$ on a line, single linkage.
-**Step 2.** Merge $0$ and $1$ at height 1, and $4$ and $5$ at height 1.
+**Step 1.** Points 0,1,4,5 on a line, single linkage.
+**Step 2.** Merge 0 and 1 at height 1, and 4 and 5 at height 1.
 **Step 3.** Merge the two pairs at height 3, giving clusters $\{0,1\}$ and $\{4,5\}$.
 
 **Answer.** two clusters at cut height 2, one cluster above 3.

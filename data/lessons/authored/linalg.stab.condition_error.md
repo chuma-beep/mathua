@@ -38,7 +38,7 @@ $A=\begin{pmatrix}1&0\\0&10^{-3}\end{pmatrix}$, $b=(1,10^{-3})$, $\delta b=(0,\v
 
 **Answer.** Amplification is $10^{3}=\kappa$, independent of the size of $\varepsilon$.
 
-**Check.** The singular values are $1$ and $10^{-3}$, so $\kappa=10^{3}$, as used.
+**Check.** The singular values are 1 and $10^{-3}$, so $\kappa=10^{3}$, as used.
 
 ### Common mistake
 

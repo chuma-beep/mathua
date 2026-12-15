@@ -27,9 +27,9 @@ The rule is the integral of the linear interpolant. The interpolation error on $
 
 **Step 1.** Approximate $\int_0^1e^x\,dx$ with $h=1$.
 **Step 2.** $T=\frac12(1+e)=0.5\cdot3.71828=1.85914$.
-**Step 3.** The exact value is $e-1=1.71828$, so the error is $0.14086$.
+**Step 3.** The exact value is $e-1=1.71828$, so the error is 0.14086.
 
-**Answer.** $T=1.85914$ against $1.71828$.
+**Answer.** $T=1.85914$ against 1.71828.
 
 **Check.** The error formula predicts $-\frac{1}{12}e^{\xi}$ with $\xi\in(0,1)$, that is between $-0.2265$ and $-0.0833$; the observed $-0.1409$ lies inside.
 

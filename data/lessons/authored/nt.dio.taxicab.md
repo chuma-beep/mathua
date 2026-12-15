@@ -22,11 +22,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (the taxicab number 1729)
 
-$1729$ is the smallest positive integer expressible as a sum of two positive cubes in two different ways.
+1729 is the smallest positive integer expressible as a sum of two positive cubes in two different ways.
 
 ## Proof
 
-The two expressions are $1729=1^3+12^3=9^3+10^3$, both verified by arithmetic. Minimality is a finite check: for each $c<1729$, list the cubes $1,8,27,64,125,216,343,512,729,1000,1331$ below $c$ and test whether $c$ minus a cube is a cube, counting representations. The check shows no smaller $c$ has two representations.
+The two expressions are $1729=1^3+12^3=9^3+10^3$, both verified by arithmetic. Minimality is a finite check: for each $c<1729$, list the cubes 1,8,27,64,125,216,343,512,729,1000,1331 below $c$ and test whether $c$ minus a cube is a cube, counting representations. The check shows no smaller $c$ has two representations.
 
 ## Worked example
 
@@ -36,4 +36,4 @@ $1^3+12^3=1+1728=1729$ and $9^3+10^3=729+1000=1729$. Neighbouring candidates fai
 
 ### Common mistake
 
-Confusing the taxicab condition with distinct ordered pairs versus unordered. $1^3+12^3$ and $12^3+1^3$ are the same representation, and a count that treats them as different would wrongly make $1728$ or even $2=1^3+1^3$ a taxicab number.
+Confusing the taxicab condition with distinct ordered pairs versus unordered. $1^3+12^3$ and $12^3+1^3$ are the same representation, and a count that treats them as different would wrongly make 1728 or even $2=1^3+1^3$ a taxicab number.

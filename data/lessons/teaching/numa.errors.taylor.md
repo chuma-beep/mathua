@@ -29,11 +29,11 @@ Apply the mean value theorem to the remainder function $R(t)=f(t)-\sum_{k\le n}f
 Approximate $e^{0.1}$ by $1+x+x^2/2$.
 **Step 1.** $1+0.1+0.005=1.105$.
 **Step 2.** The next term is $x^3/6=1.6667\times10^{-4}$, so the error should be at most that with $\xi\le0.1$, that is $e^{0.1}x^3/6=1.84\times10^{-4}$.
-**Step 3.** The true value $1.1051702$ differs from $1.105$ by $1.70\times10^{-4}$.
+**Step 3.** The true value 1.1051702 differs from 1.105 by $1.70\times10^{-4}$.
 
 **Answer.** error $1.70\times10^{-4}$, within the $1.84\times10^{-4}$ bound.
 
-**Check.** Adding the cubic term gives $1.1051667$, error $3.5\times10^{-6}$, smaller by the factor $x/4$.
+**Check.** Adding the cubic term gives 1.1051667, error $3.5\times10^{-6}$, smaller by the factor $x/4$.
 
 ### Common mistake
 

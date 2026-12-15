@@ -40,8 +40,8 @@ Decompose the tensor square of the standard representation of $S_3$.
 
 **Answer.** $V \otimes V \cong 1 \oplus \text{sign} \oplus V$.
 
-**Check.** The symmetric square is $1 \oplus V$ of dimension $3$ and the exterior square is the sign, consistent with $\binom{3}{2} = 3$ and $\binom{3}{1} = 3$.
+**Check.** The symmetric square is $1 \oplus V$ of dimension 3 and the exterior square is the sign, consistent with $\binom{3}{2} = 3$ and $\binom{3}{1} = 3$.
 
 ### Counterexample
 
-The tensor product of two irreducibles need not be irreducible, and assuming it is gives wrong dimension counts. For $S_3$ the tensor square above splits into three pieces, and the product character has norm $(16 + 0 + 4)/6 = 10/3$, not an integer — a signal that the character is not a genuine character of a representation, which it is not, because the tensor square of a real character still needs the correct inner product. The norm computation must use the actual values, and misreading it as $1$ would be an error.
+The tensor product of two irreducibles need not be irreducible, and assuming it is gives wrong dimension counts. For $S_3$ the tensor square above splits into three pieces, and the product character has norm $(16 + 0 + 4)/6 = 10/3$, not an integer — a signal that the character is not a genuine character of a representation, which it is not, because the tensor square of a real character still needs the correct inner product. The norm computation must use the actual values, and misreading it as 1 would be an error.

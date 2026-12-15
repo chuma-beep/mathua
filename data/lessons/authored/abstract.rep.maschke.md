@@ -36,7 +36,7 @@ Decompose the permutation representation of $C_3$ on $\mathbb{C}^3$ by cyclic co
 
 **Answer.** $\mathbb{C}^3 = \langle(1,1,1)\rangle \oplus \{x_1+x_2+x_3 = 0\}$, with the trivial character and the 2-dimensional one.
 
-**Check.** Over $\mathbb{C}$ the characteristic is $0$, so $3 \nmid 0$ in the required sense, and the decomposition is confirmed by the character degrees $1 + 2 = 3$.
+**Check.** Over $\mathbb{C}$ the characteristic is 0, so $3 \nmid 0$ in the required sense, and the decomposition is confirmed by the character degrees $1 + 2 = 3$.
 
 ### Counterexample
 

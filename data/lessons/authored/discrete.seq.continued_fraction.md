@@ -44,10 +44,10 @@ Compute the convergents of $\sqrt2 = [1; 2, 2, 2, \dots]$.
 
 **Step 4.** $p_3 = 2(7) + 3 = 17$, $q_3 = 2(5) + 2 = 12$, so $17/12 \approx 1.416667$.
 
-**Answer.** The convergent $17/12$ approximates $\sqrt2 \approx 1.414214$ with error $0.002453$.
+**Answer.** The convergent $17/12$ approximates $\sqrt2 \approx 1.414214$ with error 0.002453.
 
 **Check.** The bound gives $1/(q_3q_4)$ with $q_4 = 2(12) + 5 = 29$, so $1/348 \approx 0.002874$, which is larger than the actual error as claimed.
 
 ### Common mistake
 
-Reusing $a_n$ for the numerator update but the previous partial quotient for the denominator, or starting the index at $1$. Both recurrences use the same $a_n$; a mismatch produces convergents that do not alternate around the value.
+Reusing $a_n$ for the numerator update but the previous partial quotient for the denominator, or starting the index at 1. Both recurrences use the same $a_n$; a mismatch produces convergents that do not alternate around the value.

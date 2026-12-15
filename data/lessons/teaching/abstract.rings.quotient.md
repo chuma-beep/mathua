@@ -44,7 +44,7 @@ Apply the first theorem to $\varphi : \mathbb{Z} \to \mathbb{Z}_5$.
 
 **Answer.** The quotient is the field with five elements.
 
-**Check.** The kernel is maximal, so the quotient is a field, consistent with $5$ being prime.
+**Check.** The kernel is maximal, so the quotient is a field, consistent with 5 being prime.
 
 ### Counterexample
 

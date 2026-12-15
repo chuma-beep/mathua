@@ -40,7 +40,7 @@ $A=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, $b=(1,2)$, $x_0=0$.
 
 **Answer.** $x=(0.0909,0.6364)$ after two iterations.
 
-**Check.** The residual norm decreases monotonically: $2.2361$, then $0.5547$, then $0$.
+**Check.** The residual norm decreases monotonically: 2.2361, then 0.5547, then 0.
 
 ### Common mistake
 

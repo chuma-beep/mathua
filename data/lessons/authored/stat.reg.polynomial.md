@@ -18,11 +18,11 @@ The choice between the two is a claim about mechanism, so it should be made from
 
 ## Worked example
 
-A quadratic fit to $20$ points gives $\hat{b}_2 = -0.8$ with standard error $0.25$. The test of $H_0: \beta_2 = 0$ has
+A quadratic fit to 20 points gives $\hat{b}_2 = -0.8$ with standard error 0.25. The test of $H_0: \beta_2 = 0$ has
 
 $$t = \frac{-0.8}{0.25} = -3.2$$
 
-on $17$ degrees of freedom, with a two-sided p-value of about $0.005$. There is evidence that the curve bends, so the squared term earns its place.
+on 17 degrees of freedom, with a two-sided p-value of about 0.005. There is evidence that the curve bends, so the squared term earns its place.
 
 At $x = 4$ the fitted curve is $\hat{y} = 3 + 2(4) - 0.8(16) = 3 + 8 - 12.8 = -1.8$. The negative quadratic eventually turns the fitted values down, which may be sensible inside the data range and nonsense outside it. A quadratic always has a turning point, whether or not the data support one.
 

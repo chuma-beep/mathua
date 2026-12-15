@@ -25,11 +25,11 @@ The absolute error in each of $a$ and $b$ is about $u|a|$ and $u|b|$, so the dif
 ## Worked example
 
 Compute $1-\cos x$ at $x=10^{-8}$ two ways.
-**Step 1.** Directly: $\cos(10^{-8})=0.99999999999999995$ stored as $1$, so the difference is $0$.
+**Step 1.** Directly: $\cos(10^{-8})=0.99999999999999995$ stored as 1, so the difference is 0.
 **Step 2.** By the identity $1-\cos x=2\sin^2(x/2)$: $2(5\times10^{-9})^2=5\times10^{-17}$.
 **Step 3.** The true value is $x^2/2=5\times10^{-17}$, so the second route is exact to working precision.
 
-**Answer.** $5\times10^{-17}$ from the stable form, $0$ from the naive one.
+**Answer.** $5\times10^{-17}$ from the stable form, 0 from the naive one.
 
 **Check.** The series $x^2/2-x^4/24=5\times10^{-17}-1.04\times10^{-34}$ agrees with the trigonometric form.
 

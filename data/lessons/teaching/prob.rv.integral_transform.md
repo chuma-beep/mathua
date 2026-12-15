@@ -40,7 +40,7 @@ which is the uniform distribution function. The second statement is the same com
 
 ## Worked example
 
-Let $X$ be exponential with rate $2$, so $F(x)=1-e^{-2x}$ for $x\ge0$. Find the draw that corresponds to $u=0.5$.
+Let $X$ be exponential with rate 2, so $F(x)=1-e^{-2x}$ for $x\ge0$. Find the draw that corresponds to $u=0.5$.
 
 **Step 1.** Solve $1-e^{-2x}=0.5$, so $e^{-2x}=0.5$.
 
@@ -54,4 +54,4 @@ Let $X$ be exponential with rate $2$, so $F(x)=1-e^{-2x}$ for $x\ge0$. Find the 
 
 ### Common mistake
 
-applying the transform to a discrete variable. If $X$ takes the values 0 and 1 with probability one half each, then $F(X)$ takes only the values $0.5$ and $1$, which is not uniform on the unit interval.
+applying the transform to a discrete variable. If $X$ takes the values 0 and 1 with probability one half each, then $F(X)$ takes only the values 0.5 and 1, which is not uniform on the unit interval.

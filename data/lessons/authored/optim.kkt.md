@@ -28,7 +28,7 @@ Solve "minimise \(x^2+y^2\) subject to \(x+y\ge2\)" by the KKT conditions.
 
 **Step 4. Recover the multiplier.** \(\lambda=2\).
 
-**Answer.** The minimum is \(2\) at \((1,1)\) with multiplier \(2\).
+**Answer.** The minimum is 2 at \((1,1)\) with multiplier 2.
 
 **Check.** The projection of the unconstrained minimiser \((0,0)\) onto the line \(x+y=2\) is \((1,1)\), and \(\lambda=2\) is twice the distance, as the multiplier rule predicts.
 

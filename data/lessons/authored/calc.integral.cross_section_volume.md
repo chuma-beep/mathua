@@ -40,7 +40,7 @@ inequality is squeezed to equality.
 
 ## Worked example
 
-Find the volume of the square pyramid with base $3\times3$ and height $4$,
+Find the volume of the square pyramid with base $3\times3$ and height 4,
 apex above the centre of the base.
 
 **Step 1.** Place the apex at height $y=0$ and the base at $y=4$. At height

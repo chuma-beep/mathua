@@ -32,7 +32,7 @@ Check the multiobjective condition at \(x=1.5\) for \(f_1=x\) and \(f_2=(x-2)^2\
 
 **Answer.** The point satisfies the necessary condition and is Pareto optimal.
 
-**Check.** At \(x=0.5\) the gradients are \(1\) and \(-3\), and no nonnegative combination of those two numbers vanishes, which is the certificate that the point is dominated.
+**Check.** At \(x=0.5\) the gradients are 1 and \(-3\), and no nonnegative combination of those two numbers vanishes, which is the certificate that the point is dominated.
 
 ## Theorem
 

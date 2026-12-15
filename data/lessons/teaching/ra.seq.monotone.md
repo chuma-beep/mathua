@@ -28,14 +28,14 @@ Show $x_n = \sum_{k=0}^{n} 2^{-k}$ converges and find the limit.
 
 **Step 1.** $x_{n+1} - x_n = 2^{-(n+1)} > 0$, so the sequence is increasing.
 
-**Step 2.** The identity $x_n = 2 - 2^{-n}$ shows $x_n < 2$ for every $n$, so $2$ is an upper bound.
+**Step 2.** The identity $x_n = 2 - 2^{-n}$ shows $x_n < 2$ for every $n$, so 2 is an upper bound.
 
-**Step 3.** The sequence is increasing and bounded above, so it converges to $\sup_n x_n$; since $2^{-n} \to 0$ by the Archimedean property, the supremum is $2$.
+**Step 3.** The sequence is increasing and bounded above, so it converges to $\sup_n x_n$; since $2^{-n} \to 0$ by the Archimedean property, the supremum is 2.
 
 **Answer.** $\sum_{k=0}^{\infty} 2^{-k} = 2$.
 
-**Check.** $x_{20} = 2 - 2^{-20} = 1.999999046\ldots$, within $10^{-6}$ of $2$.
+**Check.** $x_{20} = 2 - 2^{-20} = 1.999999046\ldots$, within $10^{-6}$ of 2.
 
 ### Counterexample
 
-Monotonicity is essential and cannot be replaced by boundedness. The sequence $x_n = (-1)^n$ is bounded but neither nondecreasing nor nonincreasing, and it does not converge: its even terms are $1$ and its odd terms are $-1$. Bounded oscillation is the standard obstruction, and the monotone convergence theorem works precisely because monotonicity removes the oscillation.
+Monotonicity is essential and cannot be replaced by boundedness. The sequence $x_n = (-1)^n$ is bounded but neither nondecreasing nor nonincreasing, and it does not converge: its even terms are 1 and its odd terms are $-1$. Bounded oscillation is the standard obstruction, and the monotone convergence theorem works precisely because monotonicity removes the oscillation.

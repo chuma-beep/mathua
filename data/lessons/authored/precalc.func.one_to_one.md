@@ -38,7 +38,7 @@ Show that $f(x)=x^{3}+x$ is one-to-one, and that $g(x)=x^{2}$ is not.
 
 **Answer.** $f$ is one-to-one on $\mathbb{R}$; $g$ is not one-to-one on $\mathbb{R}$, though it is on $[0,\infty)$.
 
-**Check.** The horizontal line $y=4$ meets $g$ twice and meets $f$ once, since $x^{3}+x=4$ has the single real root near $1.38$.
+**Check.** The horizontal line $y=4$ meets $g$ twice and meets $f$ once, since $x^{3}+x=4$ has the single real root near 1.38.
 
 ### Common mistake
 

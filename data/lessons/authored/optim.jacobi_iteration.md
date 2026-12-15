@@ -38,7 +38,7 @@ Solve \(4x_1 + x_2 = 1\), \(x_1 + 3x_2 = 2\) by Jacobi iteration.
 
 ## Derivation
 
-Split \(A = D + L + U\) into diagonal, strictly lower and strictly upper parts. Jacobi uses \(D x^{k+1} = b - (L+U)x^k\), so the error \(e^k = x^k - x^\star\) satisfies \(e^{k+1} = -D^{-1}(L+U)e^k\). Convergence for every starting point is equivalent to the spectral radius of \(D^{-1}(L+U)\) being below one. Here that matrix is \(\begin{pmatrix}0&-1/4\\-1/3&0\end{pmatrix}\), with eigenvalues \(\pm\sqrt{1/12} \approx 0.289\), so each sweep reduces the error by roughly \(0.29\). A sufficient condition is strict diagonal dominance, which holds here since \(4 > 1\) and \(3 > 1\).
+Split \(A = D + L + U\) into diagonal, strictly lower and strictly upper parts. Jacobi uses \(D x^{k+1} = b - (L+U)x^k\), so the error \(e^k = x^k - x^\star\) satisfies \(e^{k+1} = -D^{-1}(L+U)e^k\). Convergence for every starting point is equivalent to the spectral radius of \(D^{-1}(L+U)\) being below one. Here that matrix is \(\begin{pmatrix}0&-1/4\\-1/3&0\end{pmatrix}\), with eigenvalues \(\pm\sqrt{1/12} \approx 0.289\), so each sweep reduces the error by roughly 0.29. A sufficient condition is strict diagonal dominance, which holds here since \(4 > 1\) and \(3 > 1\).
 
 ### Common mistake
 

@@ -153,4 +153,4 @@ Find the arc length and sector area for $r = 3$ and $\theta = 2\pi/3$.
 
 ### Counterexample
 
-Degrees and radians are not interchangeable in these formulas. Using $\theta = 120$ instead of $2\pi/3$ would give arc length $360$ and area $540\pi$ for the same sector, absurd sizes. The radian measure is the dimensionless ratio of arc to radius, which is exactly why the formulas carry no conversion factor.
+Degrees and radians are not interchangeable in these formulas. Using $\theta = 120$ instead of $2\pi/3$ would give arc length 360 and area $540\pi$ for the same sector, absurd sizes. The radian measure is the dimensionless ratio of arc to radius, which is exactly why the formulas carry no conversion factor.

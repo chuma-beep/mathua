@@ -28,7 +28,7 @@ Solvability depends on the Galois group rather than on the degree alone. Compute
 
 ## Theorem (Solvability by radicals and the Galois group)
 
-Let $f \in K[x]$ have splitting field $L$ over a field $K$ of characteristic $0$. Then $f$ is solvable by radicals if and only if $\operatorname{Gal}(L/K)$ is a solvable group.
+Let $f \in K[x]$ have splitting field $L$ over a field $K$ of characteristic 0. Then $f$ is solvable by radicals if and only if $\operatorname{Gal}(L/K)$ is a solvable group.
 
 ## Proof
 

@@ -30,7 +30,7 @@ Compute $\sup$ and $\inf$ of $S = \mathbb{N}$ in $\overline{\mathbb{R}}$.
 
 **Step 2.** So the only upper bound is $+\infty$, and $\sup S = +\infty$.
 
-**Step 3.** The least element of $\mathbb{N}$ is $1$, so $\inf S = 1$.
+**Step 3.** The least element of $\mathbb{N}$ is 1, so $\inf S = 1$.
 
 **Answer.** $\sup \mathbb{N} = +\infty$, $\inf \mathbb{N} = 1$.
 

@@ -33,7 +33,7 @@ Near $r$ write $p(x)=(x-r)^mq(x)$ with $q(r)\neq0$. For small $h\neq0$, $p(r+h)=
 ## Worked example
 
 **Step 1.** $p(x)=(x-1)^2(x+3)$.
-**Step 2.** At $1$ the multiplicity is 2, even: touch.
+**Step 2.** At 1 the multiplicity is 2, even: touch.
 **Step 3.** At $-3$ the multiplicity is 1, odd: cross.
 
 **Answer.** touch at 1, cross at $-3$.

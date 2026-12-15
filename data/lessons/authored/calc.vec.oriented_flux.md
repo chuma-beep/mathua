@@ -28,7 +28,7 @@ The flux is $\iint_S F\cdot n\,dS$; replacing $n$ by $-n$ multiplies the integra
 
 Let $F=(0,0,1)$ and $S$ the unit square $0\le x,y\le1$ in the plane $z=0$.
 
-**Step 1.** With $n=(0,0,1)$ upward, $F\cdot n=1$ and the flux is $1$.
+**Step 1.** With $n=(0,0,1)$ upward, $F\cdot n=1$ and the flux is 1.
 
 **Step 2.** With $n=(0,0,-1)$ downward, $F\cdot n=-1$ and the flux is $-1$.
 

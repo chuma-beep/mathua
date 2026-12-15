@@ -50,4 +50,4 @@ Determine the signs of $\sin$, $\cos$ and $\tan$ at $200^\circ$.
 
 ### Counterexample
 
-Angles on an axis are not in any quadrant, and assigning a quadrant to them produces false signs. At $90^\circ$ the point is $(0,1)$: the sine is $1$, the cosine is $0$, and the tangent is undefined rather than "positive". A rule that placed $90^\circ$ in quadrant II and concluded $\tan > 0$ would contradict the division by zero.
+Angles on an axis are not in any quadrant, and assigning a quadrant to them produces false signs. At $90^\circ$ the point is $(0,1)$: the sine is 1, the cosine is 0, and the tangent is undefined rather than "positive". A rule that placed $90^\circ$ in quadrant II and concluded $\tan > 0$ would contradict the division by zero.

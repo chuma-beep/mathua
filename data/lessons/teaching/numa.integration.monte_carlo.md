@@ -36,13 +36,13 @@ Each $f(X_i)$ has mean $I/V$ and variance $\sigma_f^2$, so the average is unbias
 
 ## Worked example
 
-**Step 1.** Estimate $\int_0^1e^x\,dx$ with $N=10^4$ uniform samples; the integrand has mean $1.71828$ and standard deviation about $0.49$.
+**Step 1.** Estimate $\int_0^1e^x\,dx$ with $N=10^4$ uniform samples; the integrand has mean 1.71828 and standard deviation about 0.49.
 **Step 2.** The standard error is $0.49/100=0.0049$.
-**Step 3.** Four times the samples give $0.00245$.
+**Step 3.** Four times the samples give 0.00245.
 
-**Answer.** standard error $0.0049$ at $N=10^4$, halving only at $N=4\times10^4$.
+**Answer.** standard error 0.0049 at $N=10^4$, halving only at $N=4\times10^4$.
 
-**Check.** A typical run lands within $0.01$ of $1.71828$, consistent with two standard errors.
+**Check.** A typical run lands within 0.01 of 1.71828, consistent with two standard errors.
 
 ### Common mistake
 

@@ -32,7 +32,7 @@ The matrix $A$ is $h^{-2}$ times the discrete Laplacian, whose eigenvalues are $
 
 **Step 1.** $h=0.01$, so the grid has 100 interior points.
 **Step 2.** $|\lambda_{\max}|\approx4/h^2=40{,}000$ and $|\lambda_{\min}|\approx\pi^2=9.87$.
-**Step 3.** Stiffness ratio $4053$; an explicit method needs $k\le2/40{,}000=5\times10^{-5}$.
+**Step 3.** Stiffness ratio 4053; an explicit method needs $k\le2/40{,}000=5\times10^{-5}$.
 
 **Answer.** stiffness ratio $4.05\times10^{3}$, explicit step limit $5\times10^{-5}$.
 

@@ -34,7 +34,7 @@ Factor $\sin 70^\circ + \sin 10^\circ$.
 
 **Answer.** The sum equals $2\sin 40^\circ\cos 30^\circ = \sqrt3\sin 40^\circ$.
 
-**Check.** Directly, $\sin 70^\circ \approx 0.940$ and $\sin 10^\circ \approx 0.174$, summing to $1.114$, consistent.
+**Check.** Directly, $\sin 70^\circ \approx 0.940$ and $\sin 10^\circ \approx 0.174$, summing to 1.114, consistent.
 
 ### Counterexample
 

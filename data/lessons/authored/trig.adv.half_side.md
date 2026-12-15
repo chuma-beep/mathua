@@ -26,7 +26,7 @@ The incenter lies at distance $r$ from each side, and the two tangents from a ve
 
 ## Worked example
 
-For the triangle with sides $5, 6, 7$, find $\tan(A/2)$ where $A$ is opposite $5$.
+For the triangle with sides $5, 6, 7$, find $\tan(A/2)$ where $A$ is opposite 5.
 
 **Step 1.** $s = 9$, so $s - a = 4$.
 

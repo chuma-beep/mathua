@@ -40,16 +40,16 @@ The cardinality is immediate from counting pairs. Normality: $(h',k')(h,e)(h',k'
 
 Identify the order and structure of $\mathbb{Z}_4 \times \mathbb{Z}_6$.
 
-**Step 1.** The order is $24$.
+**Step 1.** The order is 24.
 
 **Step 2.** The element $(1,1)$ has order $\operatorname{lcm}(4,6) = 12$.
 
-**Step 3.** The group is abelian of order $24$ but not cyclic, since no element has order $24$.
+**Step 3.** The group is abelian of order 24 but not cyclic, since no element has order 24.
 
 **Answer.** $\mathbb{Z}_4 \times \mathbb{Z}_6 \cong \mathbb{Z}_{12} \times \mathbb{Z}_2$.
 
-**Check.** Both sides have order $24$ and share the invariant factor decomposition, and the largest element order on each side is $12$, confirming the isomorphism.
+**Check.** Both sides have order 24 and share the invariant factor decomposition, and the largest element order on each side is 12, confirming the isomorphism.
 
 ### Counterexample
 
-A group with normal subgroups $H, K$ intersecting trivially and generating $G$ need not be their direct product. In $S_3$ take $H = A_3$ and $K = \{e, (12)\}$; they intersect trivially and generate $S_3$, but $K$ is not normal and the group is not $A_3 \times K$, which would be cyclic of order $6$. The isomorphism $G \cong H \times K$ needs both factors normal, and this example is the standard obstruction.
+A group with normal subgroups $H, K$ intersecting trivially and generating $G$ need not be their direct product. In $S_3$ take $H = A_3$ and $K = \{e, (12)\}$; they intersect trivially and generate $S_3$, but $K$ is not normal and the group is not $A_3 \times K$, which would be cyclic of order 6. The isomorphism $G \cong H \times K$ needs both factors normal, and this example is the standard obstruction.

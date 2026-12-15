@@ -28,19 +28,19 @@ Existence is by the greedy algorithm: choose the largest Fibonacci number $F_k \
 
 ## Worked example
 
-Represent $100$.
+Represent 100.
 
 **Step 1.** Fibonacci numbers up to 100: $1, 2, 3, 5, 8, 13, 21, 34, 55, 89$.
 
-**Step 2.** Largest is $89$; the remainder is $11$.
+**Step 2.** Largest is 89; the remainder is 11.
 
-**Step 3.** Largest Fibonacci at most $11$ is $8$ (skipping $13$); the remainder is $3$.
+**Step 3.** Largest Fibonacci at most 11 is 8 (skipping 13); the remainder is 3.
 
-**Step 4.** Largest at most $3$ is $3$; the remainder is $0$.
+**Step 4.** Largest at most 3 is 3; the remainder is 0.
 
 **Answer.** $100 = 89 + 8 + 3$.
 
-**Check.** The indices are those of $F_{11}, F_6, F_4$, with gaps of at least two, so the representation is legal; summing gives $100$.
+**Check.** The indices are those of $F_{11}, F_6, F_4$, with gaps of at least two, so the representation is legal; summing gives 100.
 
 ### Common mistake
 

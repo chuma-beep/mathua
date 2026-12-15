@@ -30,7 +30,7 @@ For intervals, any two points can be labelled by choosing an interval covering e
 
 ## Worked example
 
-**Step 1.** Points $1,2,3$ on the line, labels $+,-,+$.
+**Step 1.** Points 1,2,3 on the line, labels $+,-,+$.
 **Step 2.** An interval containing 1 and 3 contains 2.
 **Step 3.** So the labelling is not realisable and three points are not shattered.
 

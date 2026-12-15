@@ -44,4 +44,4 @@ Compute $g(x+P/|k|)=f(kx+kP/|k|)=f(kx\pm P)=f(kx)=g(x)$, so $P/|k|$ is a period.
 
 ### Common mistake
 
-Reading the coefficient as the period. A coefficient $k=2$ doubles the frequency, so the period halves; it does not become $2$.
+Reading the coefficient as the period. A coefficient $k=2$ doubles the frequency, so the period halves; it does not become 2.

@@ -26,7 +26,7 @@ Division follows the same rule after replacing the divisor by its reciprocal. Th
 
 Compute \(-\frac{3}{4} + \frac{5}{6}\).
 
-Use the common denominator \(12\):
+Use the common denominator 12:
 
 \[
 -\frac{3}{4} = -\frac{9}{12}, \qquad \frac{5}{6} = \frac{10}{12}.

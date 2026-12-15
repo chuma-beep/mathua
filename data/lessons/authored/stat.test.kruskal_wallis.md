@@ -40,7 +40,7 @@ The test is a rank-based analogue of one-way ANOVA, so the same design logic app
 
 ## Worked example
 
-Three groups of three give $A: 1,4,7$, $B: 2,5,8$ and $C: 3,6,9$. Pooling and ranking from $1$ to $9$ gives group rank sums
+Three groups of three give $A: 1,4,7$, $B: 2,5,8$ and $C: 3,6,9$. Pooling and ranking from 1 to 9 gives group rank sums
 
 $$R_A = 1+4+7 = 12, \qquad R_B = 2+5+8 = 15, \qquad R_C = 3+6+9 = 18.$$
 
@@ -48,7 +48,7 @@ With $N = 9$ and $k = 3$,
 
 $$H = \frac{12}{9\cdot 10}\left(\frac{12^2}{3} + \frac{15^2}{3} + \frac{18^2}{3}\right) - 3(10) = \frac{12}{90}(231) - 30 = 30.8 - 30 = 0.8.$$
 
-On $2$ degrees of freedom, $H = 0.8$ is small and gives no evidence against the null. The groups are perfectly interleaved, so their ranks are about as even as possible.
+On 2 degrees of freedom, $H = 0.8$ is small and gives no evidence against the null. The groups are perfectly interleaved, so their ranks are about as even as possible.
 
 ## Derivation
 

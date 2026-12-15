@@ -36,7 +36,7 @@ Fix $P=2\pi$.
 
 **Step 3.** The bound $P^2/(4\pi)=4\pi^2/(4\pi)=\pi$ is attained only by the circle.
 
-**Answer.** The circle wins by $0.67$ square units over the square of the same perimeter.
+**Answer.** The circle wins by 0.67 square units over the square of the same perimeter.
 
 **Check.** $A/P^2=1/(4\pi)=0.0796$ for the circle, and $2.4674/(4\pi^2)=0.0625$ for the square, both below the bound.
 

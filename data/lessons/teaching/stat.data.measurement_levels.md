@@ -22,11 +22,11 @@ Ratios of values are meaningful only at the ratio level. Saying one Celsius temp
 
 ## Worked example
 
-A data set records the finish order of a race and each runner's time. State the level of measurement of each variable and explain which comparisons are legitimate for a temperature of \(10\) degrees Celsius and \(20\) degrees Celsius.
+A data set records the finish order of a race and each runner's time. State the level of measurement of each variable and explain which comparisons are legitimate for a temperature of 10 degrees Celsius and 20 degrees Celsius.
 
 1. Finish order is ordinal: first, second and third are ordered, but the gap between first and second need not equal the gap between second and third.
 2. Time in seconds is ratio: it has a true zero and equal intervals, so 40 seconds is twice 20 seconds.
-3. Temperature in degrees Celsius is interval: \(20-10=10\) degrees is the same difference as \(30-20\), but \(20\) degrees is not twice as warm as \(10\) degrees, because \(0\) degrees is an arbitrary point.
+3. Temperature in degrees Celsius is interval: \(20-10=10\) degrees is the same difference as \(30-20\), but 20 degrees is not twice as warm as 10 degrees, because 0 degrees is an arbitrary point.
 4. On the Kelvin scale, which has a true zero, the ratio statement becomes meaningful.
 
 ## Derivation

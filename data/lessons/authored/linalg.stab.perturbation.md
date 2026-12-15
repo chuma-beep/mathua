@@ -32,13 +32,13 @@ Write $A+\delta A=V(\Lambda+V^{-1}\delta A\,V)V^{-1}$, so the perturbed matrix i
 
 $A=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ and $\delta A=\begin{pmatrix}0&\varepsilon\\0&0\end{pmatrix}$.
 
-**Step 1.** The eigenvalues of $A+\delta A$ solve $(\lambda-1)(\lambda-2)=0$, so they remain $1$ and $2$ for this triangular perturbation.
+**Step 1.** The eigenvalues of $A+\delta A$ solve $(\lambda-1)(\lambda-2)=0$, so they remain 1 and 2 for this triangular perturbation.
 
 **Step 2.** With $\delta A=\begin{pmatrix}0&\varepsilon\\ \varepsilon&0\end{pmatrix}$ instead, the eigenvalues move to $1.5\pm\sqrt{0.25+\varepsilon^2}$, a shift of about $2\varepsilon^2$ for small $\varepsilon$.
 
 **Answer.** Symmetric perturbations move eigenvalues by at most $\|\delta A\|_2=\varepsilon$.
 
-**Check.** At $\varepsilon=0.1$, the symmetric perturbed eigenvalues are $1.4000$ and $1.6000$, within $0.1$ of $1$ and $2$.
+**Check.** At $\varepsilon=0.1$, the symmetric perturbed eigenvalues are 1.4000 and 1.6000, within 0.1 of 1 and 2.
 
 ### Common mistake
 

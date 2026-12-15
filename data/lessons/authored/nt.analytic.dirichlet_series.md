@@ -43,6 +43,6 @@ Multiplying coefficients pointwise, $c_n=a_nb_n$, instead of convolving: the pro
 
 **Step 3.** Sum the first five terms: $1+\tfrac{2}{4}+\tfrac{2}{9}+\tfrac{3}{16}+\tfrac{2}{25}=1+0.5+0.2222+0.1875+0.08=1.9897$.
 
-**Answer.** The partial sum is $1.9897$ against $\zeta(2)^2=(1.6449)^2=2.7058$; convergence is slow because $d(n)$ grows.
+**Answer.** The partial sum is 1.9897 against $\zeta(2)^2=(1.6449)^2=2.7058$; convergence is slow because $d(n)$ grows.
 
 **Check.** Convolving the two coefficient lists directly: $(a*a)(4)=a_1a_4+a_2a_3+a_4a_1=1+1+1=3=d(4)$, which is the identity the theorem predicts.

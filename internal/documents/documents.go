@@ -171,7 +171,7 @@ func (s *Service) Import(ctx context.Context, req ImportRequest) (Document, erro
 	}
 	quarantine := blobs.Key{TenantID: req.StudentID, State: blobs.StateQuarantine, ID: id}
 	if err := quarantine.Validate(); err != nil {
-		return Document{}, fmt.Errorf("%w: %v", ErrInvalid, err)
+		return Document{}, fmt.Errorf("%w: %w", ErrInvalid, err)
 	}
 	// A provider's declared type is advisory. The importer states the type it
 	// will store, and the guard rejects anything outside the allowlist.

@@ -34,7 +34,7 @@ Take $\varepsilon=0.1$, evaluate at $x=0.1$.
 
 **Step 2.** $e^{-1}=0.36788$, so $y=0.1-1+0.36788=-0.53212$.
 
-**Step 3.** The outer value at that point is $x-1=-0.9$; the layer contributes $0.36788$, so neglecting it is a $40\%$ error.
+**Step 3.** The outer value at that point is $x-1=-0.9$; the layer contributes 0.36788, so neglecting it is a $40\%$ error.
 
 **Answer.** $y(0.1)=-0.53212$ with $\varepsilon=0.1$.
 

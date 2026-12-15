@@ -28,7 +28,7 @@ Sort \((1,4)\), \((2,3)\), \((3,1)\), \((2,2)\), \((4,4)\) into fronts.
 
 **Step 2. Remove them.** Only \((4,4)\) remains, and it is dominated by \((2,3)\) since \(2\le4\) and \(3\le4\).
 
-**Step 3. Assign ranks.** The first four get rank \(1\), and \((4,4)\) gets rank \(2\).
+**Step 3. Assign ranks.** The first four get rank 1, and \((4,4)\) gets rank 2.
 
 **Answer.** Front 1 is \(\{(1,4),(2,3),(3,1),(2,2)\}\) and front 2 is \(\{(4,4)\}\).
 

@@ -65,7 +65,7 @@ $\sec x = 1/\cos x$ has period $2\pi$, is even, satisfies $\sec x \ge 1$ or $\se
 
 ## Proof
 
-The reciprocal of an even function is even, and the period of the cosine carries over. Since $|\cos x| \le 1$, the reciprocal has magnitude at least $1$, with equality at multiples of $\pi$. The derivative follows from the chain rule applied to $(\cos x)^{-1}$, and the asymptotes occur where the cosine vanishes.
+The reciprocal of an even function is even, and the period of the cosine carries over. Since $|\cos x| \le 1$, the reciprocal has magnitude at least 1, with equality at multiples of $\pi$. The derivative follows from the chain rule applied to $(\cos x)^{-1}$, and the asymptotes occur where the cosine vanishes.
 
 ## Worked example
 
@@ -75,11 +75,11 @@ Find the derivative of $\sec x$ at $x = \pi/4$.
 
 **Step 2.** The derivative is $\sqrt2\cdot1 = \sqrt2$.
 
-**Step 3.** Numerically about $1.414$.
+**Step 3.** Numerically about 1.414.
 
 **Answer.** $(\sec)'(\pi/4) = \sqrt2$.
 
-**Check.** The difference quotient from $\pi/4 - 0.001$ to $\pi/4 + 0.001$ gives about $1.414$, consistent with the formula.
+**Check.** The difference quotient from $\pi/4 - 0.001$ to $\pi/4 + 0.001$ gives about 1.414, consistent with the formula.
 
 ### Counterexample
 

@@ -26,7 +26,7 @@ Classify the stationary points of \(f(x)=x^4\).
 
 **Step 3. Note that the test is silent.** The second derivative is neither positive nor negative at the point, so the test gives no verdict.
 
-**Step 4. Use the definition.** \(f(x)=x^4>0=f(0)\) for every \(x\ne 0\), so \(0\) is a strict global minimum.
+**Step 4. Use the definition.** \(f(x)=x^4>0=f(0)\) for every \(x\ne 0\), so 0 is a strict global minimum.
 
 **Answer.** \(x=0\) is a minimum, with \(f''(0)=0\), which is exactly the case the second-order test cannot settle.
 

@@ -26,16 +26,16 @@ Suppose $s = \sup S$. It is an upper bound by definition. If some $\varepsilon >
 
 Show $\sup\{1 - 1/n : n \ge 1\} = 1$.
 
-**Step 1.** Every $1 - 1/n < 1$, so $1$ is an upper bound.
+**Step 1.** Every $1 - 1/n < 1$, so 1 is an upper bound.
 
 **Step 2.** Given $\varepsilon > 0$ choose $n > 1/\varepsilon$; then $1 - 1/n > 1 - \varepsilon$.
 
-**Step 3.** The $\varepsilon$ condition holds, so the supremum is $1$.
+**Step 3.** The $\varepsilon$ condition holds, so the supremum is 1.
 
 **Answer.** $\sup S = 1$, and $1 \notin S$.
 
-**Check.** The set is $\{0, 1/2, 2/3, 3/4, \ldots\}$, all strictly below $1$, and the gaps $1/n$ shrink without bound.
+**Check.** The set is $\{0, 1/2, 2/3, 3/4, \ldots\}$, all strictly below 1, and the gaps $1/n$ shrink without bound.
 
 ### Counterexample
 
-A supremum need not be attained, so $\sup$ and $\max$ are different operations. For $S = (0,1)$ the supremum is $1$, but no element of $S$ equals $1$, so the maximum does not exist. Confusing the two produces the false claim that a bounded set always has a greatest element, which fails for every open interval.
+A supremum need not be attained, so $\sup$ and $\max$ are different operations. For $S = (0,1)$ the supremum is 1, but no element of $S$ equals 1, so the maximum does not exist. Confusing the two produces the false claim that a bounded set always has a greatest element, which fails for every open interval.

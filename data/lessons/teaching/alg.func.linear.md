@@ -174,7 +174,7 @@ Compute the quotient: $\dfrac{(mx_2+b)-(mx_1+b)}{x_2-x_1}=\dfrac{m(x_2-x_1)}{x_2
 
 **Step 1.** $f(x)=-2x+7$.
 **Step 2.** Between $x=1$ and $x=4$: $\dfrac{(-8+7)-(-2+7)}{3}=\dfrac{-1-5}{3}=-2$.
-**Step 3.** The $y$-intercept is 7 and the $x$-intercept is $3.5$.
+**Step 3.** The $y$-intercept is 7 and the $x$-intercept is 3.5.
 
 **Answer.** slope $-2$, intercepts $(0,7)$ and $(3.5,0)$.
 

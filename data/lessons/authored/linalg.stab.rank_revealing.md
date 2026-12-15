@@ -34,7 +34,7 @@ $A=\mathrm{diag}(1,\,10^{-3},\,0)$ with $\tau=10^{-6}$.
 
 **Step 1.** $\sigma=(1,10^{-3},0)$, so the numerical rank is 2.
 
-**Step 2.** Truncating to $k=1$ gives error $\sigma_2=10^{-3}$; to $k=2$ gives $0$.
+**Step 2.** Truncating to $k=1$ gives error $\sigma_2=10^{-3}$; to $k=2$ gives 0.
 
 **Answer.** Numerical rank 2, exact rank 2, stable for perturbations below $10^{-3}$.
 

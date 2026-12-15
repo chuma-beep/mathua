@@ -59,9 +59,9 @@ P\left(|\bar X-p|\ge0.1\right)
 \le\frac{0.25}{100(0.01)}=0.25.
 \]
 
-**Answer.** The Chebyshev bound is \(0.25\); the estimator is consistent because the bound tends to zero as \(n\to\infty\).
+**Answer.** The Chebyshev bound is 0.25; the estimator is consistent because the bound tends to zero as \(n\to\infty\).
 
-**Check.** The bound uses \(p(1-p)\le1/4\), with equality at \(p=1/2\). The actual probability at \(p=1/2\) is about \(0.0455\) by the normal approximation, so Chebyshev is valid but loose. The conclusion of consistency needs only the limit, not a sharp constant.
+**Check.** The bound uses \(p(1-p)\le1/4\), with equality at \(p=1/2\). The actual probability at \(p=1/2\) is about 0.0455 by the normal approximation, so Chebyshev is valid but loose. The conclusion of consistency needs only the limit, not a sharp constant.
 
 ### Common mistake
 

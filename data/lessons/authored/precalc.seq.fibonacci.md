@@ -44,8 +44,8 @@ using the defining recursion. By induction the identity holds for every $n \ge 1
 
 **Answer.** $\sum_{k=1}^{6} F_k = 20$, and the identity gives the same value.
 
-**Check.** Summing the first three by hand gives $4$, and $F_5 - 1 = 5 - 1 = 4$; summing the first four gives $7$, and $F_6 - 1 = 8 - 1 = 7$.
+**Check.** Summing the first three by hand gives 4, and $F_5 - 1 = 5 - 1 = 4$; summing the first four gives 7, and $F_6 - 1 = 8 - 1 = 7$.
 
 ### Common mistake
 
-Guessing $\sum_{k=1}^{n} F_k = F_{n+1}$, which is short by one. For $n = 6$ that guess gives $13$ against the true $20$. The correct shift is $F_{n+2} - 1$; a pattern read from only the first two cases ($1 = F_2$ and $1+1 = F_3$) invites exactly this error.
+Guessing $\sum_{k=1}^{n} F_k = F_{n+1}$, which is short by one. For $n = 6$ that guess gives 13 against the true 20. The correct shift is $F_{n+2} - 1$; a pattern read from only the first two cases ($1 = F_2$ and $1+1 = F_3$) invites exactly this error.

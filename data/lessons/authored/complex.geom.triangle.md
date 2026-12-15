@@ -27,19 +27,19 @@ $$z_1^{2}+z_2^{2}+z_3^{2}=z_1z_2+z_2z_3+z_3z_1 .$$
 
 ## Proof
 
-After translating and scaling, put $z_1=0$ and $z_2=1$. The third vertex of an equilateral triangle on the segment from $0$ to $1$ is $\omega=e^{i\pi/3}=\tfrac12+\tfrac{\sqrt3}{2}i$ or $\omega^{2}$. Substituting $0,1,\omega$: the left side is $1+\omega^{2}$ and the right side is $\omega$, and $\omega$ satisfies $\omega^{2}-\omega+1=0$, so the identity holds; the other orientation satisfies the same identity with $\omega^{2}$. Conversely the identity rearranges to $(z_1-z_2)^{2}+(z_2-z_3)^{2}+(z_3-z_1)^{2}=0$, which forces the three squared side vectors to be the three cube roots of one common value and thus the three side lengths to be equal.
+After translating and scaling, put $z_1=0$ and $z_2=1$. The third vertex of an equilateral triangle on the segment from 0 to 1 is $\omega=e^{i\pi/3}=\tfrac12+\tfrac{\sqrt3}{2}i$ or $\omega^{2}$. Substituting $0,1,\omega$: the left side is $1+\omega^{2}$ and the right side is $\omega$, and $\omega$ satisfies $\omega^{2}-\omega+1=0$, so the identity holds; the other orientation satisfies the same identity with $\omega^{2}$. Conversely the identity rearranges to $(z_1-z_2)^{2}+(z_2-z_3)^{2}+(z_3-z_1)^{2}=0$, which forces the three squared side vectors to be the three cube roots of one common value and thus the three side lengths to be equal.
 
 ## Worked example
 
 Test $z_1=0$, $z_2=1$, $z_3=\tfrac12+\tfrac{\sqrt3}{2}i$.
 
-**Step 1.** Squares: $0$, $1$, and $\omega^{2}=-\tfrac12+\tfrac{\sqrt3}{2}i$; the sum is $\tfrac12+\tfrac{\sqrt3}{2}i=\omega$.
+**Step 1.** Squares: 0, 1, and $\omega^{2}=-\tfrac12+\tfrac{\sqrt3}{2}i$; the sum is $\tfrac12+\tfrac{\sqrt3}{2}i=\omega$.
 
-**Step 2.** Products: $0$, $\omega$, $0$; the sum is $\omega$.
+**Step 2.** Products: 0, $\omega$, 0; the sum is $\omega$.
 
 **Answer.** The identity holds, so the triangle is equilateral.
 
-**Check.** All three sides are $1$ in modulus. Agreement.
+**Check.** All three sides are 1 in modulus. Agreement.
 
 ### Common mistake
 

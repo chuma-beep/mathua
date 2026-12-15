@@ -40,11 +40,11 @@ so an \(\varepsilon\)-neighbourhood for \(f\) gives one for \(|f|\). The equival
 
 ## Worked example
 
-Investigate \(\lim_{x\to 0}|x|/x\). For \(x>0\) the quotient is \(1\), and for \(x<0\) it is \(-1\), so the two-sided limit does not exist. Its absolute value is identically \(1\), so \(\lim_{x\to0}\bigl||x|/x\bigr|=1\).
+Investigate \(\lim_{x\to 0}|x|/x\). For \(x>0\) the quotient is 1, and for \(x<0\) it is \(-1\), so the two-sided limit does not exist. Its absolute value is identically 1, so \(\lim_{x\to0}\bigl||x|/x\bigr|=1\).
 
-**Answer.** The limit of the quotient does not exist; the limit of its absolute value is \(1\).
+**Answer.** The limit of the quotient does not exist; the limit of its absolute value is 1.
 
-**Check.** The one-sided limits are \(1\) and \(-1\), which differ. The absolute value erases that difference.
+**Check.** The one-sided limits are 1 and \(-1\), which differ. The absolute value erases that difference.
 
 ### Common mistake
 

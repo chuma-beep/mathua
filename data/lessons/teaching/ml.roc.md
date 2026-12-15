@@ -34,13 +34,13 @@ At a threshold $t$ the point is $(FPR(t),TPR(t))$. As $t$ decreases the curve mo
 
 ## Worked example
 
-**Step 1.** Positive scores $0.9,0.6$; negative scores $0.7,0.4$.
+**Step 1.** Positive scores 0.9,0.6; negative scores 0.7,0.4.
 **Step 2.** Pairs: $0.9>0.7$, $0.9>0.4$, $0.6>0.4$ correct; $0.6<0.7$ wrong.
 **Step 3.** $\mathrm{AUC}=3/4=0.75$.
 
 **Answer.** $\mathrm{AUC}=0.75$.
 
-**Check.** The threshold sweep gives the points $(0,0)$ at $t>0.9$, $(0.5,0.5)$ at $t=0.65$, $(0.5,1)$ at $t=0.5$ and $(1,1)$ below $0.4$; the area under that staircase is $0.5(0.5)+0.5(1)=0.75$.
+**Check.** The threshold sweep gives the points $(0,0)$ at $t>0.9$, $(0.5,0.5)$ at $t=0.65$, $(0.5,1)$ at $t=0.5$ and $(1,1)$ below 0.4; the area under that staircase is $0.5(0.5)+0.5(1)=0.75$.
 
 ### Common mistake
 

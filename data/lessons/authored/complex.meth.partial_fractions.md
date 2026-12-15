@@ -28,7 +28,7 @@ where the coefficients are the negative-index Laurent coefficients. If $\deg P \
 
 ## Proof
 
-Let $S_k$ be the principal part at $a_k$, the finite sum of the negative-index terms. Then $f - \sum_k S_k$ has no poles anywhere in $\mathbb{C}$, so it is entire, and since every term decays at infinity (as $\deg P<\deg Q$) it tends to $0$. An entire function that is bounded and tends to zero is zero, so $f = \sum_k S_k$. For $\deg P \ge \deg Q$, polynomial division writes $f = p + P_1/Q$ with $\deg P_1 < \deg Q$ and the same argument applies to $P_1/Q$.
+Let $S_k$ be the principal part at $a_k$, the finite sum of the negative-index terms. Then $f - \sum_k S_k$ has no poles anywhere in $\mathbb{C}$, so it is entire, and since every term decays at infinity (as $\deg P<\deg Q$) it tends to 0. An entire function that is bounded and tends to zero is zero, so $f = \sum_k S_k$. For $\deg P \ge \deg Q$, polynomial division writes $f = p + P_1/Q$ with $\deg P_1 < \deg Q$ and the same argument applies to $P_1/Q$.
 
 ## Worked example
 
@@ -36,7 +36,7 @@ Decompose $f(z) = \dfrac{z^2+1}{z(z-1)}$.
 
 **Step 1.** Degrees are equal, so divide: $z^2+1 = (z^2 - z) + (z + 1)$, giving $f = 1 + \dfrac{z+1}{z(z-1)}$.
 
-**Step 2.** Residue at $0$: $\lim_{z\to0} z\,f(z) = \dfrac{0+1}{0-1} = -1$. Residue at $1$: $\lim_{z\to1}(z-1)f(z) = \dfrac{1+1}{1} = 2$.
+**Step 2.** Residue at 0: $\lim_{z\to0} z\,f(z) = \dfrac{0+1}{0-1} = -1$. Residue at 1: $\lim_{z\to1}(z-1)f(z) = \dfrac{1+1}{1} = 2$.
 
 **Step 3.** $f(z) = 1 - \dfrac{1}{z} + \dfrac{2}{z-1}$.
 
@@ -46,4 +46,4 @@ Decompose $f(z) = \dfrac{z^2+1}{z(z-1)}$.
 
 ### Common mistake
 
-Omitting the polynomial part when $\deg P \ge \deg Q$. Without the leading $1$, the terms $-1/z + 2/(z-1)$ tend to $0$ at infinity and cannot represent a function tending to $1$.
+Omitting the polynomial part when $\deg P \ge \deg Q$. Without the leading 1, the terms $-1/z + 2/(z-1)$ tend to 0 at infinity and cannot represent a function tending to 1.

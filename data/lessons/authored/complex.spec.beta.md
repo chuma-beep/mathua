@@ -44,4 +44,4 @@ Compute $B(3,2)$ two ways.
 
 ### Common mistake
 
-Forgetting the normalising $\Gamma(p+q)$. The raw product $\Gamma(p)\Gamma(q)$ is not the Beta integral; for $p=3,q=2$ that product is $2$, six times too large.
+Forgetting the normalising $\Gamma(p+q)$. The raw product $\Gamma(p)\Gamma(q)$ is not the Beta integral; for $p=3,q=2$ that product is 2, six times too large.

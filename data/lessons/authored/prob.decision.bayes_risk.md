@@ -47,7 +47,7 @@ R^{*} = \tfrac12\cdot0.1+\tfrac12\cdot0.2 = 0.15.
 \]
 For comparison, always deciding 0 has error \(\Pr(Y=1)=0.5\cdot0.9+0.5\cdot0.2=0.55\).
 
-**Answer.** \(R^{*}=0.15\), against \(0.55\) for the constant rule.
+**Answer.** \(R^{*}=0.15\), against 0.55 for the constant rule.
 
 **Check.** \(\mathbb{E}|2\eta-1|=0.5\cdot0.8+0.5\cdot0.6=0.7\), so
 \(R^{*}=0.5(1-0.7)=0.15\).

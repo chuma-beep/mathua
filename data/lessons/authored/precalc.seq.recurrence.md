@@ -50,4 +50,4 @@ because $rL + c = L$ by the definition of $L$. So $(b_n)$ is geometric with rati
 
 ### Common mistake
 
-Applying the geometric sum formula directly to $(a_n)$ and forgetting the constant term. For $a_1 = 1$ that error predicts $a_4 = 16$, while the true value is $29$; the shift by the fixed point is what converts the recurrence into a geometric one.
+Applying the geometric sum formula directly to $(a_n)$ and forgetting the constant term. For $a_1 = 1$ that error predicts $a_4 = 16$, while the true value is 29; the shift by the fixed point is what converts the recurrence into a geometric one.

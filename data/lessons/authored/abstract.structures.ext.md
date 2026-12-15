@@ -34,12 +34,12 @@ Classify extensions of $\mathbb{Z}/2$ by $\mathbb{Z}/2$ over $\mathbb{Z}$.
 
 **Step 2.** The two classes are the split $C_2 \times C_2$ and the nonsplit $C_4$.
 
-**Step 3.** Both have order $4$ with a normal $C_2$ quotient.
+**Step 3.** Both have order 4 with a normal $C_2$ quotient.
 
 **Answer.** There are exactly two extensions, as the two-element Ext group predicts.
 
-**Check.** The split one has a subgroup of order $2$ mapping isomorphically to the quotient, and $C_4$ does not, distinguishing the classes concretely.
+**Check.** The split one has a subgroup of order 2 mapping isomorphically to the quotient, and $C_4$ does not, distinguishing the classes concretely.
 
 ### Counterexample
 
-Extensions are not classified by the middle group alone, and non-isomorphic extensions can share it. Both $C_4$ and $C_2\times C_2$ have order $4$, but the classification is by equivalence classes of short exact sequences, not by the isomorphism type of $E$; two different classes could in principle produce isomorphic middles with different embeddings. The invariant is the class, and reading it as the middle group loses information.
+Extensions are not classified by the middle group alone, and non-isomorphic extensions can share it. Both $C_4$ and $C_2\times C_2$ have order 4, but the classification is by equivalence classes of short exact sequences, not by the isomorphism type of $E$; two different classes could in principle produce isomorphic middles with different embeddings. The invariant is the class, and reading it as the middle group loses information.

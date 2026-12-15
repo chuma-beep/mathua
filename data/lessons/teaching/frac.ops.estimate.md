@@ -34,10 +34,10 @@ Replace each fraction by its nearest benchmark:
 
 The estimate is \(1 + \frac{1}{2} + 0 = 1.5\).
 
-**Answer.** About \(1.5\).
+**Answer.** About 1.5.
 
-**Check.** The exact sum is \(0.875 + 0.444\ldots + 0.166\ldots \approx 1.486\), close to \(1.5\).
+**Check.** The exact sum is \(0.875 + 0.444\ldots + 0.166\ldots \approx 1.486\), close to 1.5.
 
 ### Common mistake
 
-Benchmarking is not rounding every fraction to a whole number. \(\frac{4}{9}\) is near one half, and calling it \(0\) or \(1\) moves the estimate by nearly half a unit each time. Use the nearest of the three benchmarks, not the nearest integer.
+Benchmarking is not rounding every fraction to a whole number. \(\frac{4}{9}\) is near one half, and calling it 0 or 1 moves the estimate by nearly half a unit each time. Use the nearest of the three benchmarks, not the nearest integer.

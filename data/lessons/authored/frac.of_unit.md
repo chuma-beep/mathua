@@ -24,9 +24,9 @@ Knowing the conversion factor is the first step of any such problem, and the fra
 
 ## Worked example
 
-Express \(45\) minutes as a fraction of an hour.
+Express 45 minutes as a fraction of an hour.
 
-One hour is \(60\) minutes, so the fraction is
+One hour is 60 minutes, so the fraction is
 
 \[
 \frac{45}{60} = \frac{3}{4}.

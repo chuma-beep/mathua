@@ -26,11 +26,11 @@ Then $\Delta\Phi = \delta_0$ in the distributional sense: $\Phi$ is harmonic awa
 
 ## Proof
 
-Away from the origin both formulas are harmonic by direct differentiation, so the only possible contribution is at $0$. Integrate $\Delta\Phi$ over a ball $B(0,r)$: by the divergence theorem the integral equals the flux of $\nabla\Phi$ through the sphere. In three dimensions $\nabla\Phi = \frac{1}{4\pi|x|^2}\hat{x}$ (the sign convention chosen makes $\Phi$ negative and the flux positive), and the flux is $\frac{1}{4\pi r^2}\cdot 4\pi r^2 = 1$. In two dimensions $\nabla\Phi = \frac{1}{2\pi r}\hat{x}$ and the flux is $\frac{1}{2\pi r}\cdot 2\pi r = 1$. The value is independent of $r$ and equals $1$, which is the defining property of $\delta_0$.
+Away from the origin both formulas are harmonic by direct differentiation, so the only possible contribution is at 0. Integrate $\Delta\Phi$ over a ball $B(0,r)$: by the divergence theorem the integral equals the flux of $\nabla\Phi$ through the sphere. In three dimensions $\nabla\Phi = \frac{1}{4\pi|x|^2}\hat{x}$ (the sign convention chosen makes $\Phi$ negative and the flux positive), and the flux is $\frac{1}{4\pi r^2}\cdot 4\pi r^2 = 1$. In two dimensions $\nabla\Phi = \frac{1}{2\pi r}\hat{x}$ and the flux is $\frac{1}{2\pi r}\cdot 2\pi r = 1$. The value is independent of $r$ and equals 1, which is the defining property of $\delta_0$.
 
 ## Worked example
 
-In three dimensions let $u = \Phi$ and compute the flux through the sphere of radius $2$ centred at the origin.
+In three dimensions let $u = \Phi$ and compute the flux through the sphere of radius 2 centred at the origin.
 
 **Step 1.** On that sphere $|x| = 2$ and $\hat{x} = x/|x|$.
 
@@ -38,9 +38,9 @@ In three dimensions let $u = \Phi$ and compute the flux through the sphere of ra
 
 **Step 3.** Multiply by the area $4\pi\cdot 4 = 16\pi$.
 
-**Answer.** The flux is $1$, as the theorem requires, and the same computation at radius $r$ gives $1$ for every $r$.
+**Answer.** The flux is 1, as the theorem requires, and the same computation at radius $r$ gives 1 for every $r$.
 
-**Check.** The potential of a unit point charge in electrostatics is exactly $-4\pi\Phi = 1/|x|$, whose flux is $1$; the identity here is the same statement with a sign convention.
+**Check.** The potential of a unit point charge in electrostatics is exactly $-4\pi\Phi = 1/|x|$, whose flux is 1; the identity here is the same statement with a sign convention.
 
 ### Common mistake
 

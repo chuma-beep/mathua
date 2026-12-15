@@ -26,7 +26,7 @@ When they are not, precision and recall separate the two error types and let the
 
 ## Theorem (accuracy is the wrong summary under imbalance)
 
-$\mathrm{accuracy}=\frac{TP+TN}{N}$; for a classifier that always predicts the majority class it equals the majority prevalence, so on data with $1\%$ positives a trivial rule already scores $0.99$.
+$\mathrm{accuracy}=\frac{TP+TN}{N}$; for a classifier that always predicts the majority class it equals the majority prevalence, so on data with $1\%$ positives a trivial rule already scores 0.99.
 
 ## Proof
 
@@ -35,10 +35,10 @@ Counting the correct predictions and dividing by the total gives the formula. If
 ## Worked example
 
 **Step 1.** $1\%$ positives among $10{,}000$ examples, so 100 positives.
-**Step 2.** Always-negative gives $9900$ correct, accuracy $0.99$.
+**Step 2.** Always-negative gives 9900 correct, accuracy 0.99.
 **Step 3.** A model with $80\%$ recall and $20\%$ precision has TP 80, FN 20, FP 320, TN 9580, so accuracy $9660/10000=0.966$.
 
-**Answer.** always-negative scores $0.99$, the useful model $0.966$.
+**Answer.** always-negative scores 0.99, the useful model 0.966.
 
 **Check.** The metric ranks the useless rule above the useful one, which is why class-balanced metrics are needed.
 

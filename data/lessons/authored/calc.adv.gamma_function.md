@@ -41,7 +41,7 @@ For the functional equation, integrate by parts with $u=t^{z}$,
 $dv=e^{-t}dt$:
 $$ \int_\epsilon^{R} t^{z}e^{-t}dt=\Big[-t^{z}e^{-t}\Big]_\epsilon^{R}
    +z\int_\epsilon^{R}t^{z-1}e^{-t}dt . $$
-The boundary term tends to $0$ as $\epsilon\to0$ and $R\to\infty$, because
+The boundary term tends to 0 as $\epsilon\to0$ and $R\to\infty$, because
 $t^{z}e^{-t}\to0$ at both ends ($|t^{z}|e^{-t}\le t^{a}e^{-t}/|t|^{0}$ with
 $a=\operatorname{Re}z$). Hence $\Gamma(z+1)=z\Gamma(z)$.
 

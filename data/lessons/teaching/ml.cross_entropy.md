@@ -40,7 +40,7 @@ Substituting $p=\sigma(z)$ and differentiating: $\frac{d\ell}{dz}=-\frac{y}{\sig
 **Step 2.** $p=0.5$: $\ell=0.69315$; $p=0.1$: $\ell=2.30259$.
 **Step 3.** Gradient at $p=0.9$ is $0.9-1=-0.1$, small because the prediction is nearly right.
 
-**Answer.** $\ell=0.105$ at $p=0.9$, rising to $2.303$ at $p=0.1$.
+**Answer.** $\ell=0.105$ at $p=0.9$, rising to 2.303 at $p=0.1$.
 
 **Check.** The loss is minimised at $p=y$ and diverges as $p\to1-y$, which is the behaviour a proper scoring rule needs.
 

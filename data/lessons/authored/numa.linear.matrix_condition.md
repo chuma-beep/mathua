@@ -40,7 +40,7 @@ From $A\delta x=\delta b$ we get $\|\delta x\|\le\|A^{-1}\|\|\delta b\|$, while 
 
 **Step 1.** $A=\mathrm{diag}(1,10^{-3})$, $b=(1,0)$.
 **Step 2.** $\|A\|=1$, $\|A^{-1}\|=10^{3}$, so $\kappa=10^{3}$.
-**Step 3.** Perturb $\delta b=(0,10^{-4})$: relative $10^{-4}$; then $\delta x=(0,0.1)$, relative $0.1$.
+**Step 3.** Perturb $\delta b=(0,10^{-4})$: relative $10^{-4}$; then $\delta x=(0,0.1)$, relative 0.1.
 
 **Answer.** amplification $1000=\kappa(A)$.
 

@@ -24,18 +24,18 @@ The two readings, multiply, or share and take, are the arithmetic and the model,
 
 ## Worked example
 
-Find \(\frac{3}{7}\) of \(56\).
+Find \(\frac{3}{7}\) of 56.
 
-Split \(56\) into \(7\) equal groups: \(56 \div 7 = 8\). Take \(3\) of them:
+Split 56 into 7 equal groups: \(56 \div 7 = 8\). Take 3 of them:
 
 \[
 3 \times 8 = 24.
 \]
 
-**Answer.** \(24\).
+**Answer.** 24.
 
-**Check.** \(\frac{24}{56} = \frac{3}{7}\) after dividing both parts by \(8\).
+**Check.** \(\frac{24}{56} = \frac{3}{7}\) after dividing both parts by 8.
 
 ### Common mistake
 
-The numerator is not the number of groups the whole is split into. In \(\frac{3}{7}\) of \(56\) the split is seven groups of eight and three are taken, giving \(24\). Taking three groups from the whole \(56\) would give \(168\), far too large.
+The numerator is not the number of groups the whole is split into. In \(\frac{3}{7}\) of 56 the split is seven groups of eight and three are taken, giving 24. Taking three groups from the whole 56 would give 168, far too large.

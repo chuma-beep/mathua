@@ -35,7 +35,7 @@ Find $\Gamma(1/2)$ and $\Gamma(5/2)$.
 
 **Answer.** $\Gamma(1/2)=\sqrt\pi\approx1.7725$ and $\Gamma(5/2)=\frac{3\sqrt\pi}{4}\approx1.3293$.
 
-**Check.** $\Gamma(5/2)=\frac32\cdot\frac12\cdot\Gamma(1/2)=\frac{3}{4}\sqrt\pi$, matching; numerically $1.3293$ lies between $\Gamma(2)=1$ and $\Gamma(3)=2$, as interpolation of a convex function requires.
+**Check.** $\Gamma(5/2)=\frac32\cdot\frac12\cdot\Gamma(1/2)=\frac{3}{4}\sqrt\pi$, matching; numerically 1.3293 lies between $\Gamma(2)=1$ and $\Gamma(3)=2$, as interpolation of a convex function requires.
 
 ### Common mistake
 

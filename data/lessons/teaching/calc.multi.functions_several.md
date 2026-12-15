@@ -39,7 +39,7 @@ $$f_x=\frac{2x}{x^2+y^2-1}.$$
 
 **Answer.** $\nabla f(2,1)=(1,\tfrac12)$, and the directional derivative in the unit direction $u=(3/5,4/5)$ is $1\cdot\tfrac35+\tfrac12\cdot\tfrac45=\tfrac{3}{5}+\tfrac{2}{5}=1$.
 
-**Check.** Moving from $(2,1)$ by $0.01u$ changes $f$ by about $0.01$; directly, $f(2.006,1.008)=\ln(4.012036+1.016064-1)=\ln 4.0281\approx1.39315$ against $f(2,1)=\ln4\approx1.38629$, a change of $0.00686$, and the second-order term accounts for the difference.
+**Check.** Moving from $(2,1)$ by $0.01u$ changes $f$ by about 0.01; directly, $f(2.006,1.008)=\ln(4.012036+1.016064-1)=\ln 4.0281\approx1.39315$ against $f(2,1)=\ln4\approx1.38629$, a change of 0.00686, and the second-order term accounts for the difference.
 
 ### Common mistake
 

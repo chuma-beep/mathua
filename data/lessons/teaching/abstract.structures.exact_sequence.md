@@ -38,7 +38,7 @@ Use exactness to identify a quotient.
 
 **Step 1.** The sequence $0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$ is exact.
 
-**Step 2.** Exactness at the middle says the image of multiplication by $2$ is the kernel of the reduction.
+**Step 2.** Exactness at the middle says the image of multiplication by 2 is the kernel of the reduction.
 
 **Step 3.** Exactness at the right says the reduction is onto.
 
@@ -48,4 +48,4 @@ Use exactness to identify a quotient.
 
 ### Counterexample
 
-A sequence can be exact at every spot except one, and a single failure breaks the conclusions. The sequence $0 \to \mathbb{Z} \xrightarrow{4} \mathbb{Z} \xrightarrow{2} \mathbb{Z}/2 \to 0$ fails exactness in the middle, since the image of multiplication by $4$ is $4\mathbb{Z}$ while the kernel of reduction mod $2$ is $2\mathbb{Z}$; the cokernel of the first map has order $4$ but the kernel of the second has order $2$. Partial exactness is not enough for the isomorphism theorems.
+A sequence can be exact at every spot except one, and a single failure breaks the conclusions. The sequence $0 \to \mathbb{Z} \xrightarrow{4} \mathbb{Z} \xrightarrow{2} \mathbb{Z}/2 \to 0$ fails exactness in the middle, since the image of multiplication by 4 is $4\mathbb{Z}$ while the kernel of reduction mod 2 is $2\mathbb{Z}$; the cokernel of the first map has order 4 but the kernel of the second has order 2. Partial exactness is not enough for the isomorphism theorems.

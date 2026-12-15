@@ -38,7 +38,7 @@ Check the inequality for $u=(1,2)$, $v=(3,-1)$.
 
 **Step 1.** $u\cdot v=3-2=1$.
 
-**Step 2.** $\|u\|=\sqrt5=2.2361$, $\|v\|=\sqrt{10}=3.1623$, product $7.0711$.
+**Step 2.** $\|u\|=\sqrt5=2.2361$, $\|v\|=\sqrt{10}=3.1623$, product 7.0711.
 
 **Step 3.** $|1|\le7.0711$ holds, and the cosine of the angle is $1/7.0711=0.1414$, so the angle is $81.87^\circ$.
 

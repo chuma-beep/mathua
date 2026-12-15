@@ -22,7 +22,7 @@ Let $f$ and $g$ be analytic inside and on a closed contour $\gamma$, with $|g(z)
 
 ## Proof
 
-On $\gamma$ we have $|g/f| < 1$, so the closed curve $\Gamma(t) = 1 + g(\gamma(t))/f(\gamma(t))$ lies in the disc of centre $1$ and radius $1$, hence never winds around $0$: its winding number about the origin is $0$.
+On $\gamma$ we have $|g/f| < 1$, so the closed curve $\Gamma(t) = 1 + g(\gamma(t))/f(\gamma(t))$ lies in the disc of centre 1 and radius 1, hence never winds around 0: its winding number about the origin is 0.
 
 The argument principle applied to $f+g$ and to $f$ gives
 $$N_{f+g} - N_f = \frac{1}{2\pi i}\oint_\gamma \frac{(f+g)'}{f+g} - \frac{1}{2\pi i}\oint_\gamma \frac{f'}{f} = \frac{1}{2\pi i}\oint_\gamma \frac{\Gamma'}{\Gamma} = \operatorname{wind}(\Gamma, 0) = 0 .$$
@@ -36,13 +36,13 @@ So the zero counts agree.
 $$|f(z)| = 5, \qquad |g(z)| \le |z|^4 + 3 = 4 .$$
 The strict inequality $4 < 5$ holds, so Rouché applies.
 
-**Step 3.** $f(z) = 5z$ has exactly one zero inside the disc, at $z = 0$, with multiplicity $1$.
+**Step 3.** $f(z) = 5z$ has exactly one zero inside the disc, at $z = 0$, with multiplicity 1.
 
-**Step 4.** Since $p$ has degree $4$ and only one zero inside $|z|<1$, the other three lie in $|z| \ge 1$.
+**Step 4.** Since $p$ has degree 4 and only one zero inside $|z|<1$, the other three lie in $|z| \ge 1$.
 
-**Answer.** Exactly $1$ zero inside the unit disc.
+**Answer.** Exactly 1 zero inside the unit disc.
 
-**Check.** No zero lies on the circle: there $|z^4+3| \le 4 < 5 = |5z|$, so $p = 5z + (z^4+3) \ne 0$ on $|z| = 1$, and the count inside plus outside totals $4$.
+**Check.** No zero lies on the circle: there $|z^4+3| \le 4 < 5 = |5z|$, so $p = 5z + (z^4+3) \ne 0$ on $|z| = 1$, and the count inside plus outside totals 4.
 
 ### Common mistake
 

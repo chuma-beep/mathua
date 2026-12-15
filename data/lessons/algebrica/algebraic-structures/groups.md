@@ -162,13 +162,13 @@ Show that $H = \{0, 3, 6, 9\}$ is a subgroup of $\mathbb{Z}_{12}$ under addition
 
 **Step 1.** Write the operation additively, so the test is $a - b \in H$.
 
-**Step 2.** Differences of members: $3 - 0 = 3$, $6 - 3 = 3$, $9 - 6 = 3$, $0 - 9 = 3$ modulo $12$, all in $H$.
+**Step 2.** Differences of members: $3 - 0 = 3$, $6 - 3 = 3$, $9 - 6 = 3$, $0 - 9 = 3$ modulo 12, all in $H$.
 
-**Step 3.** So $H$ is a subgroup, of order $4$, with index $12/4 = 3$.
+**Step 3.** So $H$ is a subgroup, of order 4, with index $12/4 = 3$.
 
 **Answer.** $H \le \mathbb{Z}_{12}$ with $|H| = 4$.
 
-**Check.** $H$ is exactly the multiples of $3$ modulo $12$, closed under addition and negation, confirming the test rather than merely the size.
+**Check.** $H$ is exactly the multiples of 3 modulo 12, closed under addition and negation, confirming the test rather than merely the size.
 
 ### Counterexample
 

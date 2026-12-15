@@ -46,7 +46,7 @@ Take $X = \mathbb{CP}^2$ and $R = \mathbb{Z}$.
 
 **Step 3.** Because $\lvert x \rvert = 2$ is even, $x \smile x = (-1)^{4} x \smile x$ imposes no sign, consistent with graded commutativity.
 
-**Answer.** The cohomology ring is $\mathbb{Z}[x]/(x^3)$ truncated in degree $6$, and the cup product detects the nontriviality of $x^2$.
+**Answer.** The cohomology ring is $\mathbb{Z}[x]/(x^3)$ truncated in degree 6, and the cup product detects the nontriviality of $x^2$.
 
 **Check.** $\mathbb{CP}^2$ has Betti numbers $1, 0, 1, 0, 1$, matching the ranks of the graded pieces of $\mathbb{Z}[x]/(x^3)$.
 

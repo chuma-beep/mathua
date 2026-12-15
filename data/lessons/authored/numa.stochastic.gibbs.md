@@ -32,11 +32,11 @@ The Gibbs kernel is a composition of coordinate-wise kernels, each of which sati
 
 **Step 1.** Target a bivariate normal with unit variances and correlation $\rho=0.8$.
 **Step 2.** The conditional of $x_1$ given $x_2$ is $N(0.8x_2,\,1-0.64)=N(0.8x_2,0.36)$.
-**Step 3.** From $(0,0)$: draw $x_1\sim N(0,0.36)$ giving $-0.2$, then $x_2\sim N(0.8(-0.2),0.36)=N(-0.16,0.36)$ giving $0.1$.
+**Step 3.** From $(0,0)$: draw $x_1\sim N(0,0.36)$ giving $-0.2$, then $x_2\sim N(0.8(-0.2),0.36)=N(-0.16,0.36)$ giving 0.1.
 
 **Answer.** one sweep gives $(-0.2,\,0.1)$, moving toward the correlated ridge.
 
-**Check.** Repeating, the chain's covariance converges to the target with off-diagonal $0.8$, which is what the conditional means encode.
+**Check.** Repeating, the chain's covariance converges to the target with off-diagonal 0.8, which is what the conditional means encode.
 
 ### Common mistake
 

@@ -25,7 +25,7 @@ A small parameter rectangle of sides $\Delta u,\Delta v$ maps to a curvilinear p
 
 ## Worked example
 
-Compute $\displaystyle\iint_\Sigma z\,dS$ over the upper hemisphere of radius $1$.
+Compute $\displaystyle\iint_\Sigma z\,dS$ over the upper hemisphere of radius 1.
 
 **Step 1.** Parametrise by spherical angles: $\mathbf r(\varphi,\theta)=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi)$ with $0\le\varphi\le\pi/2$, $0\le\theta\le2\pi$.
 
@@ -40,4 +40,4 @@ $$\int_0^{2\pi}\!\!\int_0^{\pi/2}\cos\varphi\sin\varphi\,d\varphi\,d\theta=2\pi\
 
 ### Common mistake
 
-Using $dA$ from the projection instead of $dS$. Projecting the hemisphere onto the disc gives $\iint z\,dA$ over the unit disc, which is $0$ by symmetry, whereas the true integral is $\pi$; the projection loses the tilt factor $1/\cos$ of the surface to the plane.
+Using $dA$ from the projection instead of $dS$. Projecting the hemisphere onto the disc gives $\iint z\,dA$ over the unit disc, which is 0 by symmetry, whereas the true integral is $\pi$; the projection loses the tilt factor $1/\cos$ of the surface to the plane.

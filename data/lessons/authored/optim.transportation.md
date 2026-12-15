@@ -18,17 +18,17 @@ Transportation is the canonical structured linear program. Its table is a compac
 
 ## Worked example
 
-Ship supplies \(20\) and \(30\) to demands \(10\), \(25\) and \(15\), with unit costs \(\begin{pmatrix}2&3&1\\5&4&8\end{pmatrix}\).
+Ship supplies 20 and 30 to demands 10, 25 and 15, with unit costs \(\begin{pmatrix}2&3&1\\5&4&8\end{pmatrix}\).
 
-**Step 1. Start with a cheap allocation.** Send \(15\) from source 1 to destination 3, leaving \(5\) at source 1.
+**Step 1. Start with a cheap allocation.** Send 15 from source 1 to destination 3, leaving 5 at source 1.
 
-**Step 2. Fill destination 1.** Send \(5\) from source 1 and \(5\) from source 2, costing \(5\cdot2+5\cdot5=35\).
+**Step 2. Fill destination 1.** Send 5 from source 1 and 5 from source 2, costing \(5\cdot2+5\cdot5=35\).
 
-**Step 3. Fill destination 2.** Source 2 has \(25\) left, so send all of it, costing \(100\).
+**Step 3. Fill destination 2.** Source 2 has 25 left, so send all of it, costing 100.
 
 **Step 4. Total.** \(15+35+100=150\).
 
-**Answer.** The cost is \(150\), with flows \(x_{11}=5\), \(x_{13}=15\), \(x_{21}=5\), \(x_{22}=25\).
+**Answer.** The cost is 150, with flows \(x_{11}=5\), \(x_{13}=15\), \(x_{21}=5\), \(x_{22}=25\).
 
 **Check.** Potentials \(u=(0,3)\), \(v=(2,1,1)\) give reduced costs \(3-0-1=2\ge0\) and \(8-3-1=4\ge0\), so no improving cycle exists.
 

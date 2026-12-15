@@ -32,7 +32,7 @@ The multiplier is the ratio of the entry below the pivot to the pivot, and the p
 
 $A=\begin{pmatrix}10^{-20}&1\\1&1\end{pmatrix}$.
 
-**Step 1.** Column 1 has entries $10^{-20}$ and $1$; the pivot becomes $1$ after the swap.
+**Step 1.** Column 1 has entries $10^{-20}$ and 1; the pivot becomes 1 after the swap.
 
 **Step 2.** The multiplier is $10^{-20}$, and the second row becomes $(0,\,1-10^{-20})$, which rounds to $(0,1)$.
 

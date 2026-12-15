@@ -39,7 +39,7 @@ $$\int_0^2 e^{-r^2}r\,dr=\frac12(1-e^{-4}).$$
 
 **Answer.** $\pi(1-e^{-4})\approx3.1413$.
 
-**Check.** The integrand lies between $e^{-4}\approx0.0183$ and $1$ on the disc, whose area is $4\pi\approx12.566$. So the answer must lie in $[0.230,\,12.566]$; $3.141$ does. As the radius grows the value tends to $\pi$, which is the known Gaussian integral in two dimensions.
+**Check.** The integrand lies between $e^{-4}\approx0.0183$ and 1 on the disc, whose area is $4\pi\approx12.566$. So the answer must lie in $[0.230,\,12.566]$; 3.141 does. As the radius grows the value tends to $\pi$, which is the known Gaussian integral in two dimensions.
 
 ### Common mistake
 

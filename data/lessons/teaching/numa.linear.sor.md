@@ -36,11 +36,11 @@ For SPD $A$ the eigenvalues satisfy $|\lambda|^2=1-\omega(2-\omega)\mu$ with $\m
 
 **Step 1.** $A=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, $\rho_J=0.28868$.
 **Step 2.** $\omega_{\text{opt}}=2/(1+\sqrt{1-0.08333})=2/(1+0.95743)=1.02175$.
-**Step 3.** At the optimum the spectral radius is $\omega_{\text{opt}}-1=0.02175$, against $0.08333$ for Gauss-Seidel.
+**Step 3.** At the optimum the spectral radius is $\omega_{\text{opt}}-1=0.02175$, against 0.08333 for Gauss-Seidel.
 
-**Answer.** $\omega_{\text{opt}}=1.0218$ giving spectral radius $0.0218$.
+**Answer.** $\omega_{\text{opt}}=1.0218$ giving spectral radius 0.0218.
 
-**Check.** At $\omega=1$ the radius is $0.08333$, and at $\omega=2.1$ the factor $\omega(2-\omega)$ turns negative and an eigenvalue exceeds one, so the iteration diverges.
+**Check.** At $\omega=1$ the radius is 0.08333, and at $\omega=2.1$ the factor $\omega(2-\omega)$ turns negative and an eigenvalue exceeds one, so the iteration diverges.
 
 ### Common mistake
 

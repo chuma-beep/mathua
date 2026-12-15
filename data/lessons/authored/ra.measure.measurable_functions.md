@@ -42,4 +42,4 @@ Show the Dirichlet function is measurable.
 
 ### Counterexample
 
-Not every function is measurable, and the construction of a counterexample needs the axiom of choice. Let $V$ be a Vitali set of representatives of the cosets of $\mathbb{Q}$ in $\mathbb{R}$, and take $f = \mathbf{1}_V$. If $f$ were measurable, then $V$ would be measurable, and countable additivity over the rational translates $V + q$, which partition a bounded interval up to a null set, would force the measure of $V$ to satisfy both $0$-sum and a positive total. Since no such number exists, $f$ is not measurable.
+Not every function is measurable, and the construction of a counterexample needs the axiom of choice. Let $V$ be a Vitali set of representatives of the cosets of $\mathbb{Q}$ in $\mathbb{R}$, and take $f = \mathbf{1}_V$. If $f$ were measurable, then $V$ would be measurable, and countable additivity over the rational translates $V + q$, which partition a bounded interval up to a null set, would force the measure of $V$ to satisfy both 0-sum and a positive total. Since no such number exists, $f$ is not measurable.

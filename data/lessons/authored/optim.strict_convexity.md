@@ -33,7 +33,7 @@ f\!\left(\tfrac{x+y}{2}\right)=\left(\tfrac{x+y}{2}\right)^4
 
 **Answer.** The minimiser is unique, and here it is \(x=0\).
 
-**Check.** At \(x=1,y=-1\) the midpoint value is \(0\) while the average is \(1\), and the gap is the strict inequality in action.
+**Check.** At \(x=1,y=-1\) the midpoint value is 0 while the average is 1, and the gap is the strict inequality in action.
 
 ## Derivation
 

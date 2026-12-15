@@ -31,7 +31,7 @@ The last condition is **complementary slackness**. It says exactly what the open
 
 These conditions are necessary only under a constraint qualification. The one used most often is **linear independence constraint qualification** (LICQ): at the candidate \(x\), the gradients \(\nabla g_i(x)\) of the active constraints are linearly independent. Without it the stationarity equation may have no solution at a true optimum, or infinitely many.
 
-**Example (a degenerate feasible set).** In one variable, minimise \(x\) subject to \(x \ge 0\) and \(x \le 0\). In the \(g_i \le 0\) convention the constraints are \(g_1(x) = -x \le 0\) and \(g_2(x) = x \le 0\). The only feasible point is \(0\), and both constraints are active there. Their gradients are \(-1\) and \(1\), which are dependent, so LICQ fails. Stationarity reads \(1 - \lambda_1 + \lambda_2 = 0\), which has infinitely many nonnegative solutions. The optimum is still \(0\), but the multipliers do not identify which constraint is responsible, and an active-set method that assumes uniqueness will be unstable here.
+**Example (a degenerate feasible set).** In one variable, minimise \(x\) subject to \(x \ge 0\) and \(x \le 0\). In the \(g_i \le 0\) convention the constraints are \(g_1(x) = -x \le 0\) and \(g_2(x) = x \le 0\). The only feasible point is 0, and both constraints are active there. Their gradients are \(-1\) and 1, which are dependent, so LICQ fails. Stationarity reads \(1 - \lambda_1 + \lambda_2 = 0\), which has infinitely many nonnegative solutions. The optimum is still 0, but the multipliers do not identify which constraint is responsible, and an active-set method that assumes uniqueness will be unstable here.
 
 ## Testing a candidate
 
@@ -55,7 +55,7 @@ subject to
 x + 2y \le 4, \qquad 2x + y \le 5, \qquad x \ge 0, \qquad y \ge 0 .
 \]
 
-Write the last two as \(-x \le 0\) and \(-y \le 0\). The two resource lines meet where \(x + 2y = 4\) and \(2x + y = 5\). Subtracting the second equation from twice the first gives \(3y = 3\), so \(y = 1\) and \(x = 2\); the intersection is \((2,1)\) and it is feasible. The feasible region is the quadrilateral with vertices \((0,0)\), \((5/2,0)\), \((2,1)\) and \((0,2)\). Each of these is the intersection of two boundary lines. Two other pairwise intersections are not vertices of the feasible region: \((4,0)\), where \(x + 2y = 4\) meets \(y = 0\), violates \(2x + y \le 5\), and \((0,5)\), where \(2x + y = 5\) meets \(x = 0\), violates \(x + 2y \le 4\). The objective values at the four feasible vertices are \(0\), \(-5/2\), \(-3\) and \(-2\), so the minimum is \(-3\) at \((2,1)\), where both resource constraints are active.
+Write the last two as \(-x \le 0\) and \(-y \le 0\). The two resource lines meet where \(x + 2y = 4\) and \(2x + y = 5\). Subtracting the second equation from twice the first gives \(3y = 3\), so \(y = 1\) and \(x = 2\); the intersection is \((2,1)\) and it is feasible. The feasible region is the quadrilateral with vertices \((0,0)\), \((5/2,0)\), \((2,1)\) and \((0,2)\). Each of these is the intersection of two boundary lines. Two other pairwise intersections are not vertices of the feasible region: \((4,0)\), where \(x + 2y = 4\) meets \(y = 0\), violates \(2x + y \le 5\), and \((0,5)\), where \(2x + y = 5\) meets \(x = 0\), violates \(x + 2y \le 4\). The objective values at the four feasible vertices are 0, \(-5/2\), \(-3\) and \(-2\), so the minimum is \(-3\) at \((2,1)\), where both resource constraints are active.
 
 At \((2,1)\) both resource constraints are active and both bounds are inactive. Stationarity is
 
@@ -99,15 +99,15 @@ So the active set is the bridge between an inequality-constrained problem and an
 
 Minimise \((x-2)^2+(y-2)^2\) subject to \(x+y\le3\), \(x,y\ge0\).
 
-**Step 1. Try the unconstrained point.** \((2,2)\) gives the value \(0\) but \(2+2=4>3\), so it is infeasible.
+**Step 1. Try the unconstrained point.** \((2,2)\) gives the value 0 but \(2+2=4>3\), so it is infeasible.
 
 **Step 2. Guess the active set.** Only \(x+y=3\) can be active at the projection.
 
-**Step 3. Solve with that constraint.** Minimise \((x-2)^2+(y-2)^2\) on \(x+y=3\): the closest point to \((2,2)\) on that line is \((1.5,1.5)\), with value \(0.5\).
+**Step 3. Solve with that constraint.** Minimise \((x-2)^2+(y-2)^2\) on \(x+y=3\): the closest point to \((2,2)\) on that line is \((1.5,1.5)\), with value 0.5.
 
 **Step 4. Check the multiplier sign.** With \(L=(x-2)^2+(y-2)^2+\mu(x+y-3)\), stationarity gives \(2(x-2)=-\mu\) and \(2(y-2)=-\mu\), so \(x=y=1.5\) and \(\mu=1>0\).
 
-**Answer.** The constraint \(x+y\le3\) is active, \(x\ge0\) and \(y\ge0\) are inactive, and the minimum is \(0.5\).
+**Answer.** The constraint \(x+y\le3\) is active, \(x\ge0\) and \(y\ge0\) are inactive, and the minimum is 0.5.
 
 **Check.** The multiplier is positive, which is exactly the condition that the constraint is pushing the solution in the direction it resists.
 

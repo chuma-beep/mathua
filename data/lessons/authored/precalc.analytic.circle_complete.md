@@ -38,9 +38,9 @@ Describe the locus $x^2+y^2-6x+4y-12=0$.
 
 **Step 2.** Complete each square: $(x-3)^2 - 9$ and $(y+2)^2 - 4$, so $(x-3)^2+(y+2)^2 = 12+9+4 = 25$.
 
-**Step 3.** Read off centre $(3,-2)$ and radius $5$.
+**Step 3.** Read off centre $(3,-2)$ and radius 5.
 
-**Answer.** A circle of radius $5$ centred at $(3,-2)$.
+**Answer.** A circle of radius 5 centred at $(3,-2)$.
 
 **Check.** The point $(8,-2)$ lies on the circle, and substituting gives $64+4-48-8-12 = 0$. Correct.
 

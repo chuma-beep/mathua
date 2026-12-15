@@ -42,7 +42,7 @@ The Maclaurin series of \(e^x\) is \(\sum x^n/n!\), with radius infinity. At \(x
 \[
 1+0.5+0.125+0.020833+0.002604+0.000260=1.648698,
 \]
-against \(e^{0.5}=1.648721\), an error of \(2.3\times10^{-5}\). The series of \(\sin x\) is \(x-x^3/6+x^5/120-\cdots\), also with infinite radius, and at \(x=0.5\) the first two terms give \(0.479167\) against \(\sin0.5=0.479426\). The geometric series \(1/(1-x)=\sum x^n\) has radius one, its singularity at \(x=1\) setting the limit. The radius is a property of the function, not of the number of terms displayed.
+against \(e^{0.5}=1.648721\), an error of \(2.3\times10^{-5}\). The series of \(\sin x\) is \(x-x^3/6+x^5/120-\cdots\), also with infinite radius, and at \(x=0.5\) the first two terms give 0.479167 against \(\sin0.5=0.479426\). The geometric series \(1/(1-x)=\sum x^n\) has radius one, its singularity at \(x=1\) setting the limit. The radius is a property of the function, not of the number of terms displayed.
 
 ## Derivation
 

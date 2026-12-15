@@ -36,7 +36,7 @@ Express $x^2 + y^2$ in elementary symmetric functions.
 
 **Answer.** $x^2 + y^2 = (x+y)^2 - 2xy$.
 
-**Check.** At $x = 1, y = 2$: the left side is $5$ and the right side is $9 - 4 = 5$, confirming the identity.
+**Check.** At $x = 1, y = 2$: the left side is 5 and the right side is $9 - 4 = 5$, confirming the identity.
 
 ### Counterexample
 

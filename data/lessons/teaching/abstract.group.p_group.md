@@ -26,7 +26,7 @@ Let $G$ be a finite group of order $p^n$ with $n \ge 1$. Then $Z(G) \ne \{e\}$, 
 
 ## Proof
 
-Let $G$ act on itself by conjugation. Orbit sizes are powers of $p$, and the fixed points are exactly the centre. Since $|G|$ is divisible by $p$ and the noncentral orbits contribute multiples of $p$, the number of fixed points is divisible by $p$; it is at least $1$ because $e$ is central, hence at least $p$. Inductively $G/Z(G)$ is again a $p$-group, so its centre is nontrivial, giving a central series.
+Let $G$ act on itself by conjugation. Orbit sizes are powers of $p$, and the fixed points are exactly the centre. Since $|G|$ is divisible by $p$ and the noncentral orbits contribute multiples of $p$, the number of fixed points is divisible by $p$; it is at least 1 because $e$ is central, hence at least $p$. Inductively $G/Z(G)$ is again a $p$-group, so its centre is nontrivial, giving a central series.
 
 ## Worked example
 
@@ -44,4 +44,4 @@ Show every group of order $p^2$ is abelian.
 
 ### Counterexample
 
-Nilpotency does not follow from having a nontrivial centre alone. The group $D_4$ has order $8$ and centre $\{e, r^2\}$, hence is a $p$-group and nilpotent, but $S_3$ has trivial centre and is not nilpotent despite having order $2\cdot3$ with a nontrivial normal subgroup. Order $p^n$ is the hypothesis that drives the induction.
+Nilpotency does not follow from having a nontrivial centre alone. The group $D_4$ has order 8 and centre $\{e, r^2\}$, hence is a $p$-group and nilpotent, but $S_3$ has trivial centre and is not nilpotent despite having order $2\cdot3$ with a nontrivial normal subgroup. Order $p^n$ is the hypothesis that drives the induction.

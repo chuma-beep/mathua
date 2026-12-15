@@ -40,7 +40,7 @@ The failure form is often more natural in applications. A quality inspector who 
 
 ## Worked example
 
-A test is repeated until three successes are recorded, with success probability \(0.4\) on each independent trial. Find the probability that exactly six trials are needed and the expected number of trials.
+A test is repeated until three successes are recorded, with success probability 0.4 on each independent trial. Find the probability that exactly six trials are needed and the expected number of trials.
 
 1. The sixth trial must be the third success, and the first five trials must contain exactly two successes and three failures.
 2. The number of arrangements is \(\binom{5}{2}=10\).

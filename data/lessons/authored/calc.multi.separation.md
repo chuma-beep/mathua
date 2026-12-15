@@ -50,4 +50,4 @@ Solve $u_t=u_{xx}$ on $(0,1)$ with zero ends and $u(x,0)=\sin 2\pi x$.
 
 ### Common mistake
 
-Matching the initial data to eigenfunctions of the wrong interval. With ends at $0$ and $L$ the eigenvalues are $(n\pi/L)^2$; using $n\pi$ with $L\ne1$ gives the wrong decay rate and violates the boundary conditions.
+Matching the initial data to eigenfunctions of the wrong interval. With ends at 0 and $L$ the eigenvalues are $(n\pi/L)^2$; using $n\pi$ with $L\ne1$ gives the wrong decay rate and violates the boundary conditions.

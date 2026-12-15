@@ -34,9 +34,9 @@ A uniform-convergence bound says that with probability $1-\delta$ every hypothes
 
 ## Worked example
 
-**Step 1.** Polynomial fits to 20 noisy points from a quadratic: degree 1 has training error $1.8$, test $2.0$.
-**Step 2.** Degree 2: training $0.4$, test $0.5$.
-**Step 3.** Degree 15: training $0.001$, test $12.0$.
+**Step 1.** Polynomial fits to 20 noisy points from a quadratic: degree 1 has training error 1.8, test 2.0.
+**Step 2.** Degree 2: training 0.4, test 0.5.
+**Step 3.** Degree 15: training 0.001, test 12.0.
 
 **Answer.** degree 2 is best; degree 15 memorises the noise.
 

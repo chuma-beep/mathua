@@ -20,17 +20,17 @@ The pivot is the elementary step of the simplex method. One pivot, one ratio tes
 
 Run one pivot on max \(3x+2y\) subject to \(x+y+s_1=4\), \(x+s_2=3\).
 
-**Step 1. Choose the entering variable.** The reduced cost of \(x\) is \(3\), the largest, so \(x\) enters.
+**Step 1. Choose the entering variable.** The reduced cost of \(x\) is 3, the largest, so \(x\) enters.
 
-**Step 2. Ratio test.** \(4/1=4\) and \(3/1=3\), so \(s_2\) leaves at ratio \(3\).
+**Step 2. Ratio test.** \(4/1=4\) and \(3/1=3\), so \(s_2\) leaves at ratio 3.
 
 **Step 3. Pivot.** The row \(x=3-s_2\) replaces the second constraint, and substituting gives \(s_1=4-x-y=1-y+s_2\). The objective becomes \(3x+2y=9-3s_2+2y\).
 
 **Step 4. Test optimality.** The reduced cost of \(y\) is still \(2>0\), so the vertex is not optimal. Pivoting \(y\) against the ratio \(1/1\) gives \(y=1+s_2\), \(x=3-s_2\), and objective \(11-s_2\).
 
-**Answer.** The optimum is \(11\) at \((x,y)=(3,1)\).
+**Answer.** The optimum is 11 at \((x,y)=(3,1)\).
 
-**Check.** \(3\cdot 3+2\cdot 1=11\), the constraints give \(4\) and \(3\), and both reduced costs are now nonpositive.
+**Check.** \(3\cdot 3+2\cdot 1=11\), the constraints give 4 and 3, and both reduced costs are now nonpositive.
 
 ## Theorem
 

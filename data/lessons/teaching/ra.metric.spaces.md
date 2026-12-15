@@ -20,7 +20,7 @@ On any set $X$ the function $d(x,y) = 0$ when $x = y$ and $d(x,y) = 1$ otherwise
 
 ## Proof
 
-Positivity and symmetry are immediate. For the triangle inequality, if $x = z$ then $d(x,z) = 0 \le d(x,y) + d(y,z)$. Otherwise $d(x,z) = 1$, and at least one of $d(x,y)$, $d(y,z)$ equals $1$, since $y$ cannot equal both $x$ and $z$ when they differ. So the inequality holds. For openness, the ball of radius $1/2$ about $x$ is $\{x\}$, so every singleton is open; arbitrary unions give every subset.
+Positivity and symmetry are immediate. For the triangle inequality, if $x = z$ then $d(x,z) = 0 \le d(x,y) + d(y,z)$. Otherwise $d(x,z) = 1$, and at least one of $d(x,y)$, $d(y,z)$ equals 1, since $y$ cannot equal both $x$ and $z$ when they differ. So the inequality holds. For openness, the ball of radius $1/2$ about $x$ is $\{x\}$, so every singleton is open; arbitrary unions give every subset.
 
 ## Worked example
 

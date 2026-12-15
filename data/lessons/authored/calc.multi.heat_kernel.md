@@ -34,7 +34,7 @@ Let $K_t(x)=\frac{1}{\sqrt{4\pi t}}e^{-x^2/(4t)}$ for $t>0$. Then $\int_{\mathbb
 
 ## Proof
 
-The Gaussian integral $\int e^{-x^2/(4t)}dx=\sqrt{4\pi t}$ gives the normalisation. Differentiating $K_t$ gives $\partial_tK_t=\left(-\frac{1}{2t}+\frac{x^2}{4t^2}\right)K_t$ and $\partial_{xx}K_t=\left(-\frac{1}{2t}+\frac{x^2}{4t^2}\right)K_t$, so the two agree. For the semigroup, $\int K_s(y)K_t(x-y)dy$ is a Gaussian integral whose exponent completes the square to $-(x-z)^2/(4(s+t))$ after the substitution $z=y\,(s+t)/s$; the prefactor multiplies to $1/\sqrt{4\pi(s+t)}$. Convergence to $f$ follows because $K_t$ is an approximate identity: its mass concentrates at $0$ as $t\downarrow0$.
+The Gaussian integral $\int e^{-x^2/(4t)}dx=\sqrt{4\pi t}$ gives the normalisation. Differentiating $K_t$ gives $\partial_tK_t=\left(-\frac{1}{2t}+\frac{x^2}{4t^2}\right)K_t$ and $\partial_{xx}K_t=\left(-\frac{1}{2t}+\frac{x^2}{4t^2}\right)K_t$, so the two agree. For the semigroup, $\int K_s(y)K_t(x-y)dy$ is a Gaussian integral whose exponent completes the square to $-(x-z)^2/(4(s+t))$ after the substitution $z=y\,(s+t)/s$; the prefactor multiplies to $1/\sqrt{4\pi(s+t)}$. Convergence to $f$ follows because $K_t$ is an approximate identity: its mass concentrates at 0 as $t\downarrow0$.
 
 ## Worked example
 
@@ -46,9 +46,9 @@ Compute $u(0,1)$ when $f=\mathbf{1}_{[-1,1]}$.
 
 **Step 3.** With $\int_0^{1/2}e^{-s^2}ds\approx0.4613$, the value is $\frac{2(0.4613)}{\sqrt{\pi}}\approx\frac{0.9226}{1.77245}\approx0.5205$.
 
-**Answer.** $u(0,1)\approx0.5205$, already close to the initial value $1$ but visibly diffused.
+**Answer.** $u(0,1)\approx0.5205$, already close to the initial value 1 but visibly diffused.
 
-**Check.** As $t\to0$ the same formula tends to $1$; at $t=1$ some heat has left $[-1,1]$, so a value strictly between $0$ and $1$ is the only sensible answer.
+**Check.** As $t\to0$ the same formula tends to 1; at $t=1$ some heat has left $[-1,1]$, so a value strictly between 0 and 1 is the only sensible answer.
 
 ### Common mistake
 

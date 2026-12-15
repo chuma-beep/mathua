@@ -79,7 +79,7 @@ On the rightmost interval every factor is positive, so the sign is that of the c
 
 Analyse the sign of $f(x)=x(x-2)^2(x+1)$.
 
-**Step 1.** Zeros $-1$ (odd), $0$ (odd), $2$ (even); coefficient product positive.
+**Step 1.** Zeros $-1$ (odd), 0 (odd), 2 (even); coefficient product positive.
 
 **Step 2.** Rightmost interval $x>2$: positive. Crossing 2 does not flip, so $(0,2)$ is positive. Crossing 0 flips, so $(-1,0)$ is negative. Crossing $-1$ flips, so $x<-1$ is positive.
 

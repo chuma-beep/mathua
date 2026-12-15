@@ -42,4 +42,4 @@ Show the set of algebraic numbers has measure zero.
 
 ### Counterexample
 
-Null does not mean small in cardinality. The Cantor set is the intersection of sets of total length $(2/3)^n \to 0$, so it has measure zero, yet it is uncountable: its points correspond to ternary expansions using only digits $0$ and $2$, which is a bijection with $\{0,1\}^{\mathbb{N}}$. Measure and cardinality are different notions of size, and the Cantor set separates them sharply.
+Null does not mean small in cardinality. The Cantor set is the intersection of sets of total length $(2/3)^n \to 0$, so it has measure zero, yet it is uncountable: its points correspond to ternary expansions using only digits 0 and 2, which is a bijection with $\{0,1\}^{\mathbb{N}}$. Measure and cardinality are different notions of size, and the Cantor set separates them sharply.

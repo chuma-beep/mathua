@@ -36,7 +36,7 @@ The error satisfies $e_k=T^ke_0$, and for any $\varepsilon>0$ there is a norm wi
 
 **Step 1.** $\rho=0.5$, target reduction $10^{-6}$.
 **Step 2.** Need $0.5^k\le10^{-6}$, so $k\ge\log(10^{-6})/\log(0.5)=19.93$.
-**Step 3.** With $\rho=0.9$ the same target needs $131$ steps.
+**Step 3.** With $\rho=0.9$ the same target needs 131 steps.
 
 **Answer.** 20 steps at $\rho=0.5$, 131 at $\rho=0.9$.
 

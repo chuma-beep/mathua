@@ -26,16 +26,16 @@ Extend $f$ and $g$ by $f(a) = g(a) = 0$, which preserves continuity. By the gene
 
 Compute $\lim_{x \to 0}\frac{\sin x}{x}$.
 
-**Step 1.** Both numerator and denominator tend to $0$.
+**Step 1.** Both numerator and denominator tend to 0.
 
-**Step 2.** The derivatives are $\cos x$ and $1$, with quotient $\cos x \to 1$.
+**Step 2.** The derivatives are $\cos x$ and 1, with quotient $\cos x \to 1$.
 
-**Step 3.** L'Hôpital gives the limit $1$.
+**Step 3.** L'Hôpital gives the limit 1.
 
 **Answer.** $\lim_{x\to0}\frac{\sin x}{x} = 1$.
 
-**Check.** The Taylor expansion $\sin x = x - x^3/6 + \cdots$ gives the ratio $1 - x^2/6 + \cdots$, consistent with the limit $1$.
+**Check.** The Taylor expansion $\sin x = x - x^3/6 + \cdots$ gives the ratio $1 - x^2/6 + \cdots$, consistent with the limit 1.
 
 ### Counterexample
 
-The converse fails: the quotient of derivatives may have no limit while the original does. Take $f(x) = x^2\sin(1/x)$ and $g(x) = x$ near $0$, with $f(0) = g(0) = 0$. Then $f/g = x\sin(1/x) \to 0$, but $f'(x) = 2x\sin(1/x) - \cos(1/x)$ oscillates without a limit, so $f'/g'$ does not converge. L'Hôpital's rule is one-directional and cannot be used to prove non-existence.
+The converse fails: the quotient of derivatives may have no limit while the original does. Take $f(x) = x^2\sin(1/x)$ and $g(x) = x$ near 0, with $f(0) = g(0) = 0$. Then $f/g = x\sin(1/x) \to 0$, but $f'(x) = 2x\sin(1/x) - \cos(1/x)$ oscillates without a limit, so $f'/g'$ does not converge. L'Hôpital's rule is one-directional and cannot be used to prove non-existence.

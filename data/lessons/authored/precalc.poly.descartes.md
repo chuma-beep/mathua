@@ -28,13 +28,13 @@ Order the nonzero roots as $c_1 \le c_2 \le \cdots \le c_k$. Factoring $p$ over 
 
 ## Worked example
 
-**Step 1.** $p(x) = x^3 - 2x^2 - 5x + 6$. The signs are $+,-,-,+$, giving $2$ sign changes, so there are $2$ or $0$ positive roots.
+**Step 1.** $p(x) = x^3 - 2x^2 - 5x + 6$. The signs are $+,-,-,+$, giving 2 sign changes, so there are 2 or 0 positive roots.
 
-**Step 2.** $p(-x) = -x^3 - 2x^2 + 5x + 6$, signs $-,-,+,+$, giving $1$ sign change, so exactly $1$ negative root.
+**Step 2.** $p(-x) = -x^3 - 2x^2 + 5x + 6$, signs $-,-,+,+$, giving 1 sign change, so exactly 1 negative root.
 
 **Step 3.** Factor: $p(x) = (x-1)(x-3)(x+2)$.
 
-**Answer.** Two positive roots ($1$ and $3$) and one negative root ($-2$), consistent with both counts.
+**Answer.** Two positive roots (1 and 3) and one negative root ($-2$), consistent with both counts.
 
 **Check.** The signs of $p$ at $-3, 0, 2, 4$ are $-,\ +,\ -,\ +$, so by the intermediate value theorem there is a root in $(-3,0)$, in $(0,2)$ and in $(2,4)$.
 

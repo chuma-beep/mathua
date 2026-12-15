@@ -42,4 +42,4 @@ Compute a 2-form on $\mathbb{R}^3$ applied to two vectors.
 
 ### Counterexample
 
-In characteristic $2$ the exterior algebra loses its alternating character, so the sign matters. There $(x+y)\wedge(x+y) = 0$ gives $x\wedge y + y \wedge x = 0$, which in characteristic $2$ says $x\wedge y = y\wedge x$: the wedge product becomes symmetric. The determinant interpretation survives only through a different sign convention, and the algebra is not the one used in differential geometry.
+In characteristic 2 the exterior algebra loses its alternating character, so the sign matters. There $(x+y)\wedge(x+y) = 0$ gives $x\wedge y + y \wedge x = 0$, which in characteristic 2 says $x\wedge y = y\wedge x$: the wedge product becomes symmetric. The determinant interpretation survives only through a different sign convention, and the algebra is not the one used in differential geometry.

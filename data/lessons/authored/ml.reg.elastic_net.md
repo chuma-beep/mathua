@@ -34,7 +34,7 @@ The objective is strictly convex when $\lambda_2>0$, which makes the solution un
 
 **Answer.** elastic net shares the weight as $(1.25,1.25)$; the lasso gives $(2,0)$.
 
-**Check.** The elastic-net total weight $2.5$ exceeds the lasso's $2$ because the quadratic term shrinks each coordinate less sharply once both are active.
+**Check.** The elastic-net total weight 2.5 exceeds the lasso's 2 because the quadratic term shrinks each coordinate less sharply once both are active.
 
 ### Common mistake
 

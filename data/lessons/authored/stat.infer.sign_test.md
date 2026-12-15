@@ -26,7 +26,7 @@ The exact two-sided p-value is
 
 $$p = 2 \min\left\{P(K \le k),\, P(K \ge k)\right\},$$
 
-capped at $1$, where $k$ is the observed count. For large $n$ the binomial is approximately normal, and a continuity correction gives
+capped at 1, where $k$ is the observed count. For large $n$ the binomial is approximately normal, and a continuity correction gives
 
 $$z = \frac{|K - n/2| - 1/2}{\sqrt{n/4}}.$$
 

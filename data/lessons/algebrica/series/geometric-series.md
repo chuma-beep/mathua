@@ -130,7 +130,7 @@ For $a\neq0$ and $|r|<1$, $\displaystyle\sum_{k=0}^{\infty}ar^k=\frac{a}{1-r}$, 
 
 ## Proof
 
-The partial sum is $S_n=a\dfrac{1-r^{n+1}}{1-r}$ for $r\neq1$, obtained by multiplying $S_n$ by $r$ and subtracting. If $|r|<1$ then $r^{n+1}\to0$, so $S_n\to a/(1-r)$. If $|r|>1$ the terms $ar^k$ do not tend to $0$; if $r=1$ the partial sums are $(n+1)a$; if $r=-1$ they alternate between $a$ and $0$. In each divergent case the term test or the partial sums rule it out.
+The partial sum is $S_n=a\dfrac{1-r^{n+1}}{1-r}$ for $r\neq1$, obtained by multiplying $S_n$ by $r$ and subtracting. If $|r|<1$ then $r^{n+1}\to0$, so $S_n\to a/(1-r)$. If $|r|>1$ the terms $ar^k$ do not tend to 0; if $r=1$ the partial sums are $(n+1)a$; if $r=-1$ they alternate between $a$ and 0. In each divergent case the term test or the partial sums rule it out.
 
 ## Worked example
 
@@ -140,9 +140,9 @@ Sum $3+1.5+0.75+\cdots$.
 
 **Step 2.** Since $|r|<1$, the sum is $\dfrac{3}{1-\frac12}=6$.
 
-**Step 3.** Partial sums: $S_1=3$, $S_2=4.5$, $S_3=5.25$, $S_4=5.625$, approaching $6$.
+**Step 3.** Partial sums: $S_1=3$, $S_2=4.5$, $S_3=5.25$, $S_4=5.625$, approaching 6.
 
-**Answer.** The sum is $6$.
+**Answer.** The sum is 6.
 
 **Check.** The general partial sum formula gives $S_n=3\dfrac{1-(1/2)^n}{1/2}=6\left(1-2^{-n}\right)$, which is $6-6\cdot2^{-n}$, and $6\cdot2^{-n}\to0$.
 

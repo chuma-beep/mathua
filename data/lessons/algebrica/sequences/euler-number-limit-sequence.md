@@ -101,7 +101,7 @@ The following concepts, [Binomial Theorem](https://algebrica.org/binomial-theore
 ## Theorem (the sequence defining e)
 
 The sequence $a_n=\left(1+\frac1n\right)^n$ increases and is bounded above by
-$3$; hence it converges. Its limit is $e\approx2.71828$.
+3; hence it converges. Its limit is $e\approx2.71828$.
 
 ## Proof
 
@@ -109,7 +109,7 @@ Expand by the binomial theorem:
 $$ \left(1+\frac1n\right)^n=\sum_{k=0}^n\binom nk\frac1{n^k}
    =\sum_{k=0}^n\frac1{k!}\prod_{j=1}^{k-1}\left(1-\frac jn\right). $$
 Each product is positive and increases with $n$, so every term increases,
-hence $a_n$ increases. Bounding each product by $1$,
+hence $a_n$ increases. Bounding each product by 1,
 $$ a_n\le\sum_{k=0}^n\frac1{k!}\le1+1+\frac12+\frac14+\cdots<3 . $$
 A monotone bounded sequence converges. The limit is the sum
 $\sum_{k\ge0}1/k!$, which is $e$ by the power-series definition of $e^x$ at
@@ -123,7 +123,7 @@ Compare $a_{10}$, $a_{100}$ and $e$.
 $(1.1)^4=1.4641$, $(1.1)^5=1.61051$, $(1.1)^{10}=2.593742$.
 
 **Step 2.** $a_{100}=(1.01)^{100}$. Using $\ln a_{100}=100\ln1.01$, and
-$\ln1.01\approx0.00995033$, the exponent is $0.995033$, so
+$\ln1.01\approx0.00995033$, the exponent is 0.995033, so
 $a_{100}\approx e^{0.995033}\approx2.704814$.
 
 **Step 3.** Compare with $e\approx2.718282$. Both are below, and $a_{100}$ is
@@ -136,6 +136,6 @@ of the three values agree with the monotone increase.
 
 ### Common mistake
 
-Reporting the limit as $1$ by substituting $1/n\to0$ inside the base and
-ignoring the exponent, which treats $1^\infty$ as $1$. The exponent grows
-exactly as fast as the base approaches $1$, and the competition produces $e$.
+Reporting the limit as 1 by substituting $1/n\to0$ inside the base and
+ignoring the exponent, which treats $1^\infty$ as 1. The exponent grows
+exactly as fast as the base approaches 1, and the competition produces $e$.

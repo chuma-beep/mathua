@@ -16,11 +16,11 @@ Outerplanar graphs are characterised by forbidden minors: a graph is outerplanar
 
 ## Theorem (outerplanar graphs have a linear edge bound)
 
-A graph is outerplanar when it has a drawing with every vertex on the outer face. Then $m\le 2n-3$ for $n\ge2$, every outerplanar graph is $3$-colourable, and it is characterised by having no $K_4$ and no $K_{2,3}$ minor.
+A graph is outerplanar when it has a drawing with every vertex on the outer face. Then $m\le 2n-3$ for $n\ge2$, every outerplanar graph is 3-colourable, and it is characterised by having no $K_4$ and no $K_{2,3}$ minor.
 
 ## Proof
 
-Add a new vertex joined to all $n$ old ones; the result is planar with $n+1$ vertices and $m+n$ edges, so $m+n\le 3(n+1)-6=3n-3$, giving $m\le 2n-3$. A maximal outerplanar graph is a triangulation whose dual is a tree, hence $3$-colourable by induction on the tree, and every subgraph inherits a colouring. Both $K_4$ and $K_{2,3}$ violate the bound and are not outerplanar.
+Add a new vertex joined to all $n$ old ones; the result is planar with $n+1$ vertices and $m+n$ edges, so $m+n\le 3(n+1)-6=3n-3$, giving $m\le 2n-3$. A maximal outerplanar graph is a triangulation whose dual is a tree, hence 3-colourable by induction on the tree, and every subgraph inherits a colouring. Both $K_4$ and $K_{2,3}$ violate the bound and are not outerplanar.
 
 ## Worked example
 

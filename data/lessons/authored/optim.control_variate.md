@@ -20,13 +20,13 @@ Control variates explain why snapshot gradients work. The snapshot is the contro
 
 ## Worked example
 
-Estimate \(\mathbb E[X]\) with \(X\) noisy and a control variate \(Y\) of known mean \(1\).
+Estimate \(\mathbb E[X]\) with \(X\) noisy and a control variate \(Y\) of known mean 1.
 
 **Step 1. Sample.** One draw gives \(X=3.2\) and \(Y=1.4\).
 
 **Step 2. Correct with the known mean.** The estimate is \(X-c(Y-\mathbb E[Y])\approx3.2-c(0.4)\).
 
-**Step 3. Choose \(c\).** The variance-minimising coefficient is \(\mathrm{Cov}(X,Y)/\mathrm{Var}(Y)\). If the correlation is \(0.8\) and the variances are equal, \(c=0.8\) and the variance falls by \(1-0.8^2=0.36\), a \(36\) percent reduction.
+**Step 3. Choose \(c\).** The variance-minimising coefficient is \(\mathrm{Cov}(X,Y)/\mathrm{Var}(Y)\). If the correlation is 0.8 and the variances are equal, \(c=0.8\) and the variance falls by \(1-0.8^2=0.36\), a 36 percent reduction.
 
 **Answer.** The corrected estimate keeps the mean and loses variance in proportion to the squared correlation.
 

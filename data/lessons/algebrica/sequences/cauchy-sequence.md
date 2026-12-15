@@ -25,7 +25,7 @@ so \((1/n)\) is Cauchy. The same computation shows that any sequence with \(d(x_
 :::
 
 ::: example
-The sequence \(x_n=(-1)^n\) is not Cauchy. Consecutive terms differ by \(2\), so with \(\varepsilon = 1\) no tail has diameter below \(1\): for every \(N\), the pair \(m=N\), \(n=N+1\) violates the condition.
+The sequence \(x_n=(-1)^n\) is not Cauchy. Consecutive terms differ by 2, so with \(\varepsilon = 1\) no tail has diameter below 1: for every \(N\), the pair \(m=N\), \(n=N+1\) violates the condition.
 :::
 
 Boundedness is necessary, as the next section shows, but it is not sufficient: \((-1)^n\) is bounded and not Cauchy. Nor is it enough for the terms to get closer to each other in a loose sense. The harmonic partial sums
@@ -52,7 +52,7 @@ d(x_m,x_n)\le d(x_m,L)+d(L,x_n) < \frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\v
 So \((x_n)\) is Cauchy.
 :::
 
-The converse is not true in an arbitrary metric space. In \(X=(0,1)\) with the usual distance, the sequence \(x_n=1/n\) is Cauchy by the first example, but it has no limit in \(X\), because its only limit in \(\mathbb{R}\) is \(0\), which is not a point of \(X\). The sequence does not fail to converge because it misbehaves; the space is missing the point it approaches.
+The converse is not true in an arbitrary metric space. In \(X=(0,1)\) with the usual distance, the sequence \(x_n=1/n\) is Cauchy by the first example, but it has no limit in \(X\), because its only limit in \(\mathbb{R}\) is 0, which is not a point of \(X\). The sequence does not fail to converge because it misbehaves; the space is missing the point it approaches.
 
 ## Completeness and the converse
 

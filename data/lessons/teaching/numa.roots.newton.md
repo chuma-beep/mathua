@@ -32,7 +32,7 @@ Find $\sqrt2$ by Newton on $f(x)=x^2-2$ from $x_0=1$.
 
 **Answer.** $\sqrt2$ to five decimals after three steps.
 
-**Check.** The errors are $0.414$, $0.00245$, $1.5\times10^{-5}$, $5\times10^{-10}$: each is the square of the previous, as claimed.
+**Check.** The errors are 0.414, 0.00245, $1.5\times10^{-5}$, $5\times10^{-10}$: each is the square of the previous, as claimed.
 
 ### Common mistake
 

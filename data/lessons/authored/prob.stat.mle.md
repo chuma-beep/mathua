@@ -34,7 +34,7 @@ Maximising \(\tilde L\) over \(\varphi\) is the same as maximising \(L\) over \(
 
 ## Worked example
 
-A sample is \(2,4,6,8,10\) from a normal model with unknown mean and variance. Find the maximum likelihood estimates of \(\mu\) and \(\sigma^{2}\).
+A sample is 2,4,6,8,10 from a normal model with unknown mean and variance. Find the maximum likelihood estimates of \(\mu\) and \(\sigma^{2}\).
 
 The log likelihood is maximised by
 \[
@@ -48,8 +48,8 @@ The variance estimate is the average squared deviation from \(\bar x\):
 
 **Answer.** \(\hat\mu=6\) and \(\hat\sigma^{2}=8\). The unbiased estimate would be \(s^{2}=40/4=10\).
 
-**Check.** The deviations sum to zero: \((-4)+(-2)+0+2+4=0\). The squared deviations sum to \(40\), and dividing by \(n=5\) gives the MLE. The estimate is invariant under the reparameterisation to the standard deviation: \(\hat\sigma=\sqrt8\approx2.828\).
+**Check.** The deviations sum to zero: \((-4)+(-2)+0+2+4=0\). The squared deviations sum to 40, and dividing by \(n=5\) gives the MLE. The estimate is invariant under the reparameterisation to the standard deviation: \(\hat\sigma=\sqrt8\approx2.828\).
 
 ### Common mistake
 
-The maximum likelihood estimator is not always unbiased. Here \(\hat\sigma^{2}\) has expectation \(8\cdot(4/5)=6.4\) if the true variance were \(8\), so it is biased low by a factor \((n-1)/n\). Invariance concerns reparameterisation, not unbiasedness.
+The maximum likelihood estimator is not always unbiased. Here \(\hat\sigma^{2}\) has expectation \(8\cdot(4/5)=6.4\) if the true variance were 8, so it is biased low by a factor \((n-1)/n\). Invariance concerns reparameterisation, not unbiasedness.

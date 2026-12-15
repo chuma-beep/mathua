@@ -26,7 +26,7 @@ Minimise \(f(x) = |x|\) by the subgradient method from \(x_0 = 2\) with step \(t
 
 **Step 1.** At \(x_0 = 2\) a subgradient is \(g_0 = 1\), so \(x_1 = 2 - 1 = 1\).
 
-**Step 2.** At \(x_1 = 1\) the subgradient is \(1\), so \(x_2 = 1 - 1/2 = 0.5\).
+**Step 2.** At \(x_1 = 1\) the subgradient is 1, so \(x_2 = 1 - 1/2 = 0.5\).
 
 **Step 3.** At \(x_2 = 0.5\), \(x_3 = 0.5 - 1/3 = 0.1667\), then \(x_4 = 0.1667 - 0.25 = -0.0833\).
 
@@ -34,7 +34,7 @@ Minimise \(f(x) = |x|\) by the subgradient method from \(x_0 = 2\) with step \(t
 
 **Answer.** \(x_k \to 0\), the minimiser, but the function values converge like \(O(1/\sqrt{k})\), not linearly.
 
-**Check.** After four steps \(|x_4| = 0.083\), against the bound \(M/\sqrt{k}\) with \(M = |x_0 - x^\star| = 2\), which gives \(1\) at \(k = 4\): the bound is loose but correct.
+**Check.** After four steps \(|x_4| = 0.083\), against the bound \(M/\sqrt{k}\) with \(M = |x_0 - x^\star| = 2\), which gives 1 at \(k = 4\): the bound is loose but correct.
 
 ## Derivation
 

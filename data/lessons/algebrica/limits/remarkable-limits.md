@@ -202,7 +202,7 @@ For the second, multiply by the conjugate:
 =\frac{1-\cos^{2}x}{x^{2}(1+\cos x)}
 =\left(\frac{\sin x}{x}\right)^{2}\frac{1}{1+\cos x}.
 \]
-The first factor tends to \(1\) and the second to \(1/2\).
+The first factor tends to 1 and the second to \(1/2\).
 
 ## Worked example
 
@@ -214,14 +214,14 @@ Put \(u=3x\). Then \(x=u/3\) and
 \]
 As \(x\to 0\), also \(u\to 0\), so the limit is \(3\cdot 1=3\).
 
-**Answer.** \(3\).
+**Answer.** 3.
 
 **Check.** At \(x=0.001\), \(\sin(0.003)/0.001\approx 2.9999955\), which is within
-\(5\times 10^{-6}\) of \(3\).
+\(5\times 10^{-6}\) of 3.
 
 ### Common mistake
 
-\(\sin x/x\) does not tend to \(0\) because \(\sin x\) tends to \(0\). The
-numerator and denominator vanish together, and their ratio tends to \(1\). The
-value \(1\) also depends on measuring angles in radians; in degrees the same
+\(\sin x/x\) does not tend to 0 because \(\sin x\) tends to 0. The
+numerator and denominator vanish together, and their ratio tends to 1. The
+value 1 also depends on measuring angles in radians; in degrees the same
 quotient tends to \(\pi/180\).

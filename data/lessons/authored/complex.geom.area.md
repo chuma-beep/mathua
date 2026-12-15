@@ -36,7 +36,7 @@ Take the triangle $z_1=0$, $z_2=3+i$, $z_3=1+2i$.
 **Step 1.** Compute the three products.
 $\overline{z_1}z_2=0$, $\overline{z_2}z_3=(3-i)(1+2i)=5+5i$, and $\overline{z_3}z_1=0$.
 
-**Step 2.** Add them: $5+5i$, whose imaginary part is $5$.
+**Step 2.** Add them: $5+5i$, whose imaginary part is 5.
 
 **Step 3.** Halve it: Area $=\tfrac{5}{2}$.
 
@@ -46,4 +46,4 @@ $\overline{z_1}z_2=0$, $\overline{z_2}z_3=(3-i)(1+2i)=5+5i$, and $\overline{z_3}
 
 ### Common mistake
 
-Forgetting the conjugate. The sum $\sum z_k z_{k+1}$ is not real and its imaginary part is not the area. On this triangle $\sum z_k z_{k+1}=0+(3+i)(1+2i)+0=1+7i$, whose imaginary part $7$ is not $2\cdot\tfrac52$.
+Forgetting the conjugate. The sum $\sum z_k z_{k+1}$ is not real and its imaginary part is not the area. On this triangle $\sum z_k z_{k+1}=0+(3+i)(1+2i)+0=1+7i$, whose imaginary part 7 is not $2\cdot\tfrac52$.

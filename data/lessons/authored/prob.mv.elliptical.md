@@ -64,7 +64,7 @@ law scaled by a positive constant), with
 \operatorname{Var}(Y)=\operatorname{Var}(X_1)+\operatorname{Var}(X_2)
 +2\operatorname{Cov}(X_1,X_2)=1+1+2(0.6)=3.2.
 
-**Answer.** \(Y\) has mean 0 and variance \(3.2\).
+**Answer.** \(Y\) has mean 0 and variance 3.2.
 
 **Check.** \(1+1+1.2=3.2\), which is also
 \((1,1)\Sigma(1,1)^{\mathsf T}=1+0.6+0.6+1=3.2\).

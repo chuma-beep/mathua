@@ -20,7 +20,7 @@ Let $[a_n, b_n]$ be closed bounded intervals with $[a_{n+1}, b_{n+1}] \subseteq 
 
 ## Proof
 
-The sequence $(a_n)$ is nondecreasing and bounded above by $b_1$, so $a = \sup_n a_n$ exists by order completeness. For each $n$, $a_n \le a$ and $a \le b_n$, since every $b_n$ is an upper bound of $\{a_k\}$: for $k \le n$, $a_k \le a_n \le b_n$, and for $k > n$, $a_k \le b_k \le b_n$. Hence $a \in [a_n, b_n]$ for every $n$. If $a < a'$ both lay in the intersection then $b_n - a_n \ge a' - a > 0$ for all $n$, contradicting convergence of the lengths to $0$.
+The sequence $(a_n)$ is nondecreasing and bounded above by $b_1$, so $a = \sup_n a_n$ exists by order completeness. For each $n$, $a_n \le a$ and $a \le b_n$, since every $b_n$ is an upper bound of $\{a_k\}$: for $k \le n$, $a_k \le a_n \le b_n$, and for $k > n$, $a_k \le b_k \le b_n$. Hence $a \in [a_n, b_n]$ for every $n$. If $a < a'$ both lay in the intersection then $b_n - a_n \ge a' - a > 0$ for all $n$, contradicting convergence of the lengths to 0.
 
 ## Worked example
 
@@ -34,7 +34,7 @@ Take $a_n = 1 - 1/n$ and $b_n = 1 + 1/n$.
 
 **Answer.** $\bigcap_n [1 - 1/n, 1 + 1/n] = \{1\}$.
 
-**Check.** $1$ lies in every interval, and any $x \ne 1$ has $|x - 1| = \delta > 0$, so for $2/n < \delta$ it lies outside.
+**Check.** 1 lies in every interval, and any $x \ne 1$ has $|x - 1| = \delta > 0$, so for $2/n < \delta$ it lies outside.
 
 ### Counterexample
 

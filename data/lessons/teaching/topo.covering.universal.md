@@ -48,7 +48,7 @@ Let $X = S^1 \vee S^1$, the wedge of two circles at a point $x_0$.
 
 **Step 2.** Its fundamental group is free on two generators $a, b$.
 
-**Step 3.** The universal cover is the infinite $4$-valent tree: vertices are reduced words in $a^{\pm 1}, b^{\pm 1}$, and an edge joins $w$ to $wa$ or $wb^{\pm 1}$.
+**Step 3.** The universal cover is the infinite 4-valent tree: vertices are reduced words in $a^{\pm 1}, b^{\pm 1}$, and an edge joins $w$ to $wa$ or $wb^{\pm 1}$.
 
 **Answer.** The universal cover is that tree, it is contractible, hence simply connected, and the covering map sends each vertex to the base point and each edge to the corresponding circle.
 

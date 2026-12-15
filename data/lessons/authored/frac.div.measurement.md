@@ -19,6 +19,6 @@ Measurement division answers how many groups and multiplication by the group siz
 ### Common mistake
 
 Measurement division counts groups, so the quotient need not be a whole number.
-Asking how many groups of \(\frac{3}{4}\) fit into \(2\) gives \(2 \div \frac{3}{4} = \frac{8}{3}\),
-which means two full groups and two thirds of another. Truncating to \(2\) discards a real part
+Asking how many groups of \(\frac{3}{4}\) fit into 2 gives \(2 \div \frac{3}{4} = \frac{8}{3}\),
+which means two full groups and two thirds of another. Truncating to 2 discards a real part
 of the answer.

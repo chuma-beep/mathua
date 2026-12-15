@@ -45,7 +45,7 @@ For identical exponential components, \(R_i(t)=e^{-\lambda t}\) and \(1-R_i(t)=1
 \[
 R_{\text{sys}}^{\prime}(t)=n\lambda e^{-\lambda t}\left(1-e^{-\lambda t}\right)^{n-1},
 \]
-and the hazard is \(R_{\text{sys}}^{\prime}/R_{\text{sys}}\). As \(t\to\infty\) the numerator decays like \(n\lambda e^{-\lambda t}\) while the denominator tends to \(1\), so the hazard tends to zero.
+and the hazard is \(R_{\text{sys}}^{\prime}/R_{\text{sys}}\). As \(t\to\infty\) the numerator decays like \(n\lambda e^{-\lambda t}\) while the denominator tends to 1, so the hazard tends to zero.
 
 ## Worked example
 
@@ -61,7 +61,7 @@ The hazard is
 h_{\text{sys}}(10)=\frac{2(0.1)(0.3679)(0.6321)}{0.6004}
 =\frac{0.04651}{0.6004}\approx0.0775
 \]
-per hour, below the component hazard \(0.1\).
+per hour, below the component hazard 0.1.
 
 **Answer.** \(R_{\text{sys}}(10)=0.6004\) and \(h_{\text{sys}}(10)\approx0.0775\) per hour.
 
@@ -69,4 +69,4 @@ per hour, below the component hazard \(0.1\).
 
 ### Common mistake
 
-Adding a parallel component does not add a fixed amount of reliability. With component reliability \(0.9\), two components give \(0.99\) and three give \(0.999\); the gain falls from \(0.09\) to \(0.009\). The returns diminish because the remaining failure probability is multiplied by \(1-R_i\) each time.
+Adding a parallel component does not add a fixed amount of reliability. With component reliability 0.9, two components give 0.99 and three give 0.999; the gain falls from 0.09 to 0.009. The returns diminish because the remaining failure probability is multiplied by \(1-R_i\) each time.

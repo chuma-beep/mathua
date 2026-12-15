@@ -33,8 +33,8 @@ $\nabla$ and clearing the normalisation gives the Alexander polynomial.
 
 Existence is the Alexander polynomial's theory. For uniqueness, induct on the number of crossings
 of a diagram $D$. If $D$ has no crossings, it is a disjoint union of $k$ circles, and the skein
-relation applied to a crossing-free diagram forces $\nabla = 0^k$ normalised as $0$ for $k \ge 2$
-and $1$ for $k = 1$.
+relation applied to a crossing-free diagram forces $\nabla = 0^k$ normalised as 0 for $k \ge 2$
+and 1 for $k = 1$.
 
 For $c \ge 1$, pick a crossing. The relation determines $\nabla(D)$ from $\nabla(L_-)$ and
 $\nabla(L_0)$, and both have fewer crossings than $D$: changing a crossing alters no crossing

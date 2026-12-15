@@ -161,7 +161,7 @@ E[XY]=\frac{1\cdot 2+2\cdot 4+3\cdot 8}{3}=\frac{2+8+24}{3}=\frac{34}{3}.
 \[
 \operatorname{Cov}(X,Y)=\frac{34}{3}-2\cdot\frac{14}{3}=\frac{34-28}{3}=2.
 \]
-4. Directly, the centred products are \((1-2)(2-14/3)=2/3\), \((0)(-2/3)=0\) and \((1)(10/3)=10/3\), whose average is \(2\), in agreement.
+4. Directly, the centred products are \((1-2)(2-14/3)=2/3\), \((0)(-2/3)=0\) and \((1)(10/3)=10/3\), whose average is 2, in agreement.
 
 ## Derivation
 

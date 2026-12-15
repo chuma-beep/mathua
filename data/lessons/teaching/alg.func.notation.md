@@ -280,7 +280,7 @@ For $f$ defined near $x$, the difference quotient is $\\dfrac{f(x+h)-f(x)}{h}$; 
 
 **Answer.** The difference quotient is $2x+h$, so it tends to $2x$.
 
-**Check.** At $x=1$, $h=0.1$: $2.1$, and $\frac{1.21-1}{0.1}=2.1$.
+**Check.** At $x=1$, $h=0.1$: 2.1, and $\frac{1.21-1}{0.1}=2.1$.
 
 ### Common mistake
 

@@ -63,9 +63,9 @@ The determinant is \(4\cdot9-3\cdot3=27\), and the eigenvalues are
 \[
 \lambda=\frac{13\pm\sqrt{169-108}}{2}=\frac{13\pm\sqrt{61}}{2},
 \]
-that is \(10.4051\) and \(2.5949\).
+that is 10.4051 and 2.5949.
 
-**Answer.** \(\rho=0.5\), \(\det\Sigma=27\), eigenvalues \(10.4051\) and \(2.5949\), both
+**Answer.** \(\rho=0.5\), \(\det\Sigma=27\), eigenvalues 10.4051 and 2.5949, both
 positive.
 
 **Check.** \(3/(2\cdot3)=0.5\); \(36-9=27\); \(\sqrt{61}=7.81025\), so

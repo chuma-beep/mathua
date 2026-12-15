@@ -42,7 +42,7 @@ and \(\varphi_\mu'(x) = 1 - \mu/(x-1)\). Setting this to zero gives \(x - 1 = \m
 x_\mu = 1 + \mu .
 \]
 
-The path is the ray starting at \(2\) for \(\mu = 1\) and moving to \(1\) as \(\mu \to 0\). The objective value at the barrier point is \(1 + \mu\), while the constrained minimum is \(1\), so the objective gap equals \(\mu\) exactly. This is the gap bound in its smallest possible instance.
+The path is the ray starting at 2 for \(\mu = 1\) and moving to 1 as \(\mu \to 0\). The objective value at the barrier point is \(1 + \mu\), while the constrained minimum is 1, so the objective gap equals \(\mu\) exactly. This is the gap bound in its smallest possible instance.
 
 ## Strict feasibility and the gap bound
 
@@ -102,7 +102,7 @@ Approximate "minimise \(x\) subject to \(x\ge1\)" with the logarithmic barrier.
 
 **Answer.** The barrier minimiser approaches the constrained solution from above, with a gap of \(1/t\).
 
-**Check.** The gap \(f_t-f^*=\tfrac1t+\tfrac1t\ln t\) at \(t=10\) is \(0.1+0.230=0.330\), and indeed \(1.1\) exceeds the value \(1\) by \(0.1\) while the barrier term subtracts \(0.230\).
+**Check.** The gap \(f_t-f^*=\tfrac1t+\tfrac1t\ln t\) at \(t=10\) is \(0.1+0.230=0.330\), and indeed 1.1 exceeds the value 1 by 0.1 while the barrier term subtracts 0.230.
 
 ## Theorem
 

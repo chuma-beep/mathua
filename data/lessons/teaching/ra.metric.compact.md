@@ -30,9 +30,9 @@ Show $f(x) = x^2$ attains a maximum and minimum on $[-1,2]$.
 
 **Step 2.** $x^2$ is continuous, so its image is compact, hence closed and bounded, and therefore contains its supremum and infimum.
 
-**Step 3.** On $[-1,2]$ the values run from $0$ at $x = 0$ to $4$ at $x = 2$.
+**Step 3.** On $[-1,2]$ the values run from 0 at $x = 0$ to 4 at $x = 2$.
 
-**Answer.** The minimum is $0$ at $x = 0$ and the maximum is $4$ at $x = 2$.
+**Answer.** The minimum is 0 at $x = 0$ and the maximum is 4 at $x = 2$.
 
 **Check.** $f(-1) = 1 < 4 = f(2)$, and $f(0) = 0$ is the smallest square possible, so the extreme value theorem is confirmed concretely.
 

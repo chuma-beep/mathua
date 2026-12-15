@@ -30,11 +30,11 @@ and \(f'(0)\) does not exist. More generally, if \(g\) is differentiable at \(a\
 
 For \(x>0\) the function agrees with the identity on a neighbourhood of \(x\), so the derivative is \(1=x/|x|\). For \(x<0\) it agrees with \(-x\), so the derivative is \(-1=x/|x|\).
 
-At \(0\) the one-sided difference quotients are
+At 0 the one-sided difference quotients are
 \[
 \frac{|0+h|-|0|}{h}=\frac{|h|}{h}=1\ (h>0),\qquad -1\ (h<0).
 \]
-The two one-sided limits differ, so the two-sided limit does not exist and \(f\) is not differentiable at \(0\). For the composite case, apply the chain rule on each side of the set where \(g=0\) and note that differentiability of \(g\) with \(g(a)\neq 0\) keeps \(g\) of one sign near \(a\).
+The two one-sided limits differ, so the two-sided limit does not exist and \(f\) is not differentiable at 0. For the composite case, apply the chain rule on each side of the set where \(g=0\) and note that differentiability of \(g\) with \(g(a)\neq 0\) keeps \(g\) of one sign near \(a\).
 
 ## Worked example
 
@@ -46,7 +46,7 @@ x^2-1, & |x|\ge 1,\\
 1-x^2, & |x|<1.
 \end{cases}
 \]
-On the open pieces the chain rule gives \(F'(x)=2x\) for \(|x|>1\) and \(F'(x)=-2x\) for \(|x|<1\). At \(x=1\) the right quotient tends to \(2\) and the left quotient to \(-2\). At \(x=-1\) the right quotient tends to \(-2\) and the left quotient to \(2\).
+On the open pieces the chain rule gives \(F'(x)=2x\) for \(|x|>1\) and \(F'(x)=-2x\) for \(|x|<1\). At \(x=1\) the right quotient tends to 2 and the left quotient to \(-2\). At \(x=-1\) the right quotient tends to \(-2\) and the left quotient to 2.
 
 **Answer.** \(F'(x)=2x\) for \(|x|>1\), \(F'(x)=-2x\) for \(|x|<1\), and \(F'\) is undefined at \(x=\pm 1\).
 

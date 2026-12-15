@@ -30,7 +30,7 @@ Consider the bilinear problem \(\min_x \max_y\ xy\), whose saddle point is \((0,
 
 **Step 4.** The distance to the saddle fell from \(\sqrt{2} \approx 1.414\) to \(\sqrt{0.0625 + 1.5625} \approx 1.275\).
 
-**Answer.** One extragradient step reduces the distance to the saddle point, whereas a plain gradient step of the same size maps \((1,1)\) to \((0.5, 1.5)\) with distance \(1.581\), an increase.
+**Answer.** One extragradient step reduces the distance to the saddle point, whereas a plain gradient step of the same size maps \((1,1)\) to \((0.5, 1.5)\) with distance 1.581, an increase.
 
 **Check.** The plain gradient iteration for this problem multiplies the vector by the matrix \(\begin{pmatrix}1 & -\eta \\ \eta & 1\end{pmatrix}\), whose spectral radius is \(\sqrt{1 + \eta^2} > 1\), so it spirals outward; the extragradient step uses a matrix with spectral radius below one.
 

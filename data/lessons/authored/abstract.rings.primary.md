@@ -38,7 +38,7 @@ Decompose $(6)$ in $\mathbb{Z}$.
 
 **Answer.** $(6) = (2) \cap (3)$ is a primary decomposition with associated primes $(2)$ and $(3)$.
 
-**Check.** The intersection is exactly the multiples of $6$, and both components are prime, so the decomposition is minimal with no embedded primes.
+**Check.** The intersection is exactly the multiples of 6, and both components are prime, so the decomposition is minimal with no embedded primes.
 
 ### Counterexample
 

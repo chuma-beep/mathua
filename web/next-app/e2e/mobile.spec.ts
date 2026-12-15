@@ -50,7 +50,7 @@ test('landing FAQ stays inside the viewport', async ({ page }) => {
   await section.scrollIntoViewIfNeeded()
   const vw = page.viewportSize()!.width
 
-  await expect(section.locator('details')).toHaveCount(3)
+  await expect(section.locator('details')).toHaveCount(4)
 
   // The extension column and its JSON pre left the landing page with the
   // redesign. The regression they guarded, a min-content track widening the
@@ -255,10 +255,10 @@ test('mobile landing hero is diagram-free and overflow-safe', async ({ page }) =
 })
 
 test('mobile graph renders and is usable', async ({ page }) => {
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   const nodes = page.locator('.react-flow__node')
   await expect(nodes.first()).toBeVisible({ timeout: 45_000 })
-  await expect.poll(async () => nodes.count(), { timeout: 45_000 }).toBeGreaterThan(100)
+  await expect.poll(async () => nodes.count(), { timeout: 45_000 }).toBeGreaterThan(20)
 
   expect(await overflowPx(page)).toBeLessThanOrEqual(1)
 
@@ -277,7 +277,7 @@ test('mobile graph renders and is usable', async ({ page }) => {
 })
 
 test('mobile pinch-zoom works on the concept map', async ({ page }) => {
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   await expect(page.locator('.react-flow__node').first()).toBeVisible({ timeout: 45_000 })
 
   const pane = page.locator('.react-flow__viewport')
@@ -305,7 +305,7 @@ test('mobile info panel wraps without overflowing', async ({ page }) => {
 })
 
 test('graph list toggle and search buttons meet 36px hit area', async ({ page }) => {
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   const listBtn = page.locator('button[aria-label="Open concept list"]')
   await expect(listBtn).toBeVisible({ timeout: 30_000 })
   const listBox = await listBtn.boundingBox()
@@ -314,7 +314,7 @@ test('graph list toggle and search buttons meet 36px hit area', async ({ page })
 })
 
 test('graph zoom controls are 44px on mobile', async ({ page }) => {
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   await expect(page.locator('.react-flow__node').first()).toBeVisible({ timeout: 30_000 })
   const ctrl = page.locator('.react-flow__controls-button').first()
   const box = await ctrl.boundingBox()

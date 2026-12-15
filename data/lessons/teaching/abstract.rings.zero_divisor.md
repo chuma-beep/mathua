@@ -28,16 +28,16 @@ If $d = \gcd(a,n) > 1$, then $\bar a \cdot \overline{n/d} = \overline{an/d} = 0$
 
 Find the zero divisors and units of $\mathbb{Z}_{12}$.
 
-**Step 1.** Units are classes coprime to $12$: $1, 5, 7, 11$.
+**Step 1.** Units are classes coprime to 12: $1, 5, 7, 11$.
 
-**Step 2.** Zero divisors are classes sharing a factor with $12$: $2, 3, 4, 6, 8, 9, 10$.
+**Step 2.** Zero divisors are classes sharing a factor with 12: $2, 3, 4, 6, 8, 9, 10$.
 
-**Step 3.** Together with $0$ these account for all twelve classes.
+**Step 3.** Together with 0 these account for all twelve classes.
 
 **Answer.** Four units, seven zero divisors and zero.
 
-**Check.** $4 \cdot 3 = 12 \equiv 0$, confirming $4$ and $3$ are zero divisors, while $5 \cdot 5 = 25 \equiv 1$, so $5$ is its own inverse.
+**Check.** $4 \cdot 3 = 12 \equiv 0$, confirming 4 and 3 are zero divisors, while $5 \cdot 5 = 25 \equiv 1$, so 5 is its own inverse.
 
 ### Counterexample
 
-A ring can have units without being a field, and $\mathbb{Z}_{12}$ demonstrates it. The class $5$ is a unit with inverse $5$, but $2$ is a zero divisor, so not every nonzero element is invertible. Divisibility by a prime is what upgrades the ring to a field, and composite moduli always supply a zero divisor.
+A ring can have units without being a field, and $\mathbb{Z}_{12}$ demonstrates it. The class 5 is a unit with inverse 5, but 2 is a zero divisor, so not every nonzero element is invertible. Divisibility by a prime is what upgrades the ring to a field, and composite moduli always supply a zero divisor.

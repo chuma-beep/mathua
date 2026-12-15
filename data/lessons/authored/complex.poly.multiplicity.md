@@ -38,11 +38,11 @@ Find the multiplicity of $w = 1$ as a root of $p(z) = z^4 - 2z^3 + 2z - 1$.
 
 **Step 3.** $p''(z) = 12z^2 - 12z$, so $p''(1) = 0$.
 
-**Step 4.** $p^{(3)}(z) = 24z - 12$, so $p^{(3)}(1) = 12 \ne 0$. Multiplicity is $3$.
+**Step 4.** $p^{(3)}(z) = 24z - 12$, so $p^{(3)}(1) = 12 \ne 0$. Multiplicity is 3.
 
-**Answer.** Multiplicity $3$; indeed $p(z) = (z-1)^3(z+1)$, since expanding gives $z^4 - 2z^3 + 2z - 1$.
+**Answer.** Multiplicity 3; indeed $p(z) = (z-1)^3(z+1)$, since expanding gives $z^4 - 2z^3 + 2z - 1$.
 
-**Check.** $p'(1) = 12 - 12 = 0$ and $p$ changes sign at $1$ with a cubic flattening, consistent with odd multiplicity.
+**Check.** $p'(1) = 12 - 12 = 0$ and $p$ changes sign at 1 with a cubic flattening, consistent with odd multiplicity.
 
 ### Common mistake
 

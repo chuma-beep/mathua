@@ -36,7 +36,7 @@ For $z$ and $z+h$ close, the path to $z+h$ can be taken as the path to $z$ plus 
 $$F(z+h) - F(z) = \int_z^{z+h} f(\zeta)\,d\zeta .$$
 Subtracting $h f(z)$ and estimating,
 $$\left|\frac{F(z+h)-F(z)}{h} - f(z)\right| \le \frac{1}{|h|}\int_0^1 |f(z+th) - f(z)|\,|h|\,dt \le \sup_{|w-z|\le|h|}|f(w)-f(z)|,$$
-which tends to $0$ with $h$ by continuity. So $F' = f$. A function with a primitive is analytic, and the derivative of an analytic function is analytic, so $f = F'$ is analytic.
+which tends to 0 with $h$ by continuity. So $F' = f$. A function with a primitive is analytic, and the derivative of an analytic function is analytic, so $f = F'$ is analytic.
 
 ## Worked example
 
@@ -51,7 +51,7 @@ $$\oint_{|z|=1}\bar z\,dz = \int_0^{2\pi} e^{-i\theta}\, i e^{i\theta}\,d\theta 
 
 **Answer.** $\bar z$ is the standard example of a continuous function that Morera correctly refuses to certify; the hypothesis is genuinely needed.
 
-**Check.** On a triangle with vertices $0$, $1$, $i$, direct integration of $\bar z$ also gives a nonzero value, so the failure is not a quirk of the circle.
+**Check.** On a triangle with vertices 0, 1, $i$, direct integration of $\bar z$ also gives a nonzero value, so the failure is not a quirk of the circle.
 
 ### Common mistake
 

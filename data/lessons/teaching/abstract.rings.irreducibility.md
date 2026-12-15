@@ -38,9 +38,9 @@ Suppose $f = gh$ with $g, h \in \mathbb{Z}[x]$ by Gauss's lemma, of positive deg
 
 Show $x^5 - 6x + 3$ is irreducible over $\mathbb{Q}$.
 
-**Step 1.** Take $p = 3$: it divides $6$ and $3$, and does not divide the leading coefficient $1$.
+**Step 1.** Take $p = 3$: it divides 6 and 3, and does not divide the leading coefficient 1.
 
-**Step 2.** $p^2 = 9$ does not divide $3$.
+**Step 2.** $p^2 = 9$ does not divide 3.
 
 **Step 3.** Eisenstein applies.
 
@@ -50,4 +50,4 @@ Show $x^5 - 6x + 3$ is irreducible over $\mathbb{Q}$.
 
 ### Counterexample
 
-The criterion is sufficient but not necessary, and reading it backwards gives false negatives. The polynomial $x^2 + 1$ is irreducible over $\mathbb{Q}$, but no prime satisfies Eisenstein: for $p$ to divide the constant term $1$ is impossible. Irreducibility has other sources, and the failure of Eisenstein at every prime says nothing.
+The criterion is sufficient but not necessary, and reading it backwards gives false negatives. The polynomial $x^2 + 1$ is irreducible over $\mathbb{Q}$, but no prime satisfies Eisenstein: for $p$ to divide the constant term 1 is impossible. Irreducibility has other sources, and the failure of Eisenstein at every prime says nothing.

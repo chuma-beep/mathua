@@ -208,8 +208,8 @@ Compute kernel, image and quotient for $\varphi : \mathbb{Z} \to \mathbb{Z}_6$ w
 
 **Answer.** The first isomorphism theorem reads $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}_6$, which is the standard identification.
 
-**Check.** The map is onto and its kernel has index $6$, matching the order of the image, as the index formula requires.
+**Check.** The map is onto and its kernel has index 6, matching the order of the image, as the index formula requires.
 
 ### Counterexample
 
-The image of a normal subgroup need not be normal unless the target map is onto. Let $G = S_3$, let $N = A_3$ (normal), and let $H = S_4$ with $\varphi$ the inclusion into the subgroup fixing $4$. Then $\varphi(N) = A_3$ is a subgroup of $S_4$ but not normal there, since conjugating a 3-cycle by a 4-cycle produces $(1\,4\,2)$, outside $A_3$. Normality is preserved under surjections, and the inclusion is not one.
+The image of a normal subgroup need not be normal unless the target map is onto. Let $G = S_3$, let $N = A_3$ (normal), and let $H = S_4$ with $\varphi$ the inclusion into the subgroup fixing 4. Then $\varphi(N) = A_3$ is a subgroup of $S_4$ but not normal there, since conjugating a 3-cycle by a 4-cycle produces $(1\,4\,2)$, outside $A_3$. Normality is preserved under surjections, and the inclusion is not one.

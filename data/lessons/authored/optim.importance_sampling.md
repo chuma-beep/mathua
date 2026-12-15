@@ -22,9 +22,9 @@ Importance sampling is the general form of the reweighting idea. Variance reduct
 
 Estimate the mean of a function that is large only in a rare region.
 
-**Step 1. Uniform sampling.** If the region has probability \(0.01\) and the function is \(100\) there, a thousand samples see about ten useful draws.
+**Step 1. Uniform sampling.** If the region has probability 0.01 and the function is 100 there, a thousand samples see about ten useful draws.
 
-**Step 2. Weighted sampling.** Draw from a distribution that puts probability \(0.1\) on the region and weight each draw by \(p/q\).
+**Step 2. Weighted sampling.** Draw from a distribution that puts probability 0.1 on the region and weight each draw by \(p/q\).
 
 **Step 3. Effect.** A thousand samples now see about a hundred useful draws, and the weights restore the correct average.
 

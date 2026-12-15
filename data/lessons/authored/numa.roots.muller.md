@@ -37,7 +37,7 @@ Solving the quadratic interpolant exactly gives two candidate roots; choosing th
 ## Worked example
 
 Apply one step to $f(x)=x^2+1$ from $x_0=0$, $x_1=1$, $x_2=2$.
-**Step 1.** Values $1,2,5$; the divided differences give the parabola $x^2+1$ itself.
+**Step 1.** Values 1,2,5; the divided differences give the parabola $x^2+1$ itself.
 **Step 2.** Its roots are $\pm i$, so the method jumps to a complex value in one step.
 **Step 3.** Starting from reals, the iterates become complex and converge to $i$.
 

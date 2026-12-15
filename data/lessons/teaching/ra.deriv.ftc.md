@@ -38,4 +38,4 @@ Differentiate $F(x) = \int_0^{x^2} \sin t\,dt$.
 
 ### Counterexample
 
-The second part, that $F(b) - F(a) = \int_a^b F'$, fails without absolute continuity, even when $F$ is continuous and differentiable almost everywhere. The Cantor function rises from $0$ to $1$ on $[0,1]$, is continuous and nondecreasing, and has derivative $0$ at almost every point, so $\int_0^1 F' = 0$ while $F(1) - F(0) = 1$. Measure theory needs the extra hypothesis, and this function is the standard witness that differentiability almost everywhere is not enough.
+The second part, that $F(b) - F(a) = \int_a^b F'$, fails without absolute continuity, even when $F$ is continuous and differentiable almost everywhere. The Cantor function rises from 0 to 1 on $[0,1]$, is continuous and nondecreasing, and has derivative 0 at almost every point, so $\int_0^1 F' = 0$ while $F(1) - F(0) = 1$. Measure theory needs the extra hypothesis, and this function is the standard witness that differentiability almost everywhere is not enough.

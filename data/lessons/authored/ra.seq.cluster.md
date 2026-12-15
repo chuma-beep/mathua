@@ -30,14 +30,14 @@ Find the cluster points of $x_n = \cos(2\pi n/3)$.
 
 **Step 1.** The values cycle: $1, -1/2, -1/2, 1, -1/2, -1/2, \ldots$
 
-**Step 2.** The set $\{n : |x_n - 1| < 1/2\}$ consists of the multiples of $3$, an infinite set, so $1$ is a cluster point.
+**Step 2.** The set $\{n : |x_n - 1| < 1/2\}$ consists of the multiples of 3, an infinite set, so 1 is a cluster point.
 
-**Step 3.** Similarly $-1/2$ is a cluster point, and no other value is, since $|x_n - L| < 1/2$ for a third value $L$ would need $L$ within $1/2$ of both $1$ and $-1/2$, impossible.
+**Step 3.** Similarly $-1/2$ is a cluster point, and no other value is, since $|x_n - L| < 1/2$ for a third value $L$ would need $L$ within $1/2$ of both 1 and $-1/2$, impossible.
 
-**Answer.** The cluster points are $1$ and $-1/2$.
+**Answer.** The cluster points are 1 and $-1/2$.
 
 **Check.** The subsequence $x_{3k} = \cos(2\pi k) = 1$ confirms the first, and $x_{3k+1} = -1/2$ confirms the second.
 
 ### Counterexample
 
-An infinite index set is not enough if it is not realised by a subsequence in order. Take $x_n = 1/n$: for $\varepsilon > 0$ the set $\{n : |x_n| < \varepsilon\}$ is infinite, so $0$ is a cluster point by the theorem, correctly, and the corresponding subsequence is $x_n$ itself. But for $L = 2$ the set $\{n : |1/n - 2| < 1/2\}$ is empty, showing that the criterion really does discriminate rather than declaring every point a cluster point.
+An infinite index set is not enough if it is not realised by a subsequence in order. Take $x_n = 1/n$: for $\varepsilon > 0$ the set $\{n : |x_n| < \varepsilon\}$ is infinite, so 0 is a cluster point by the theorem, correctly, and the corresponding subsequence is $x_n$ itself. But for $L = 2$ the set $\{n : |1/n - 2| < 1/2\}$ is empty, showing that the criterion really does discriminate rather than declaring every point a cluster point.

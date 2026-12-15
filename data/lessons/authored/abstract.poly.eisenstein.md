@@ -30,9 +30,9 @@ Suppose $f = gh$ with positive degrees in $F[x]$; by Gauss's lemma take $g, h \i
 
 Show $x^3 - 3x^2 + 9x - 3$ is irreducible over $\mathbb{Q}$.
 
-**Step 1.** Take $p = 3$: it divides $-3$, $9$ and $-3$.
+**Step 1.** Take $p = 3$: it divides $-3$, 9 and $-3$.
 
-**Step 2.** It does not divide the leading coefficient $1$, and $9 \nmid 3$.
+**Step 2.** It does not divide the leading coefficient 1, and $9 \nmid 3$.
 
 **Step 3.** Eisenstein applies.
 
@@ -42,4 +42,4 @@ Show $x^3 - 3x^2 + 9x - 3$ is irreducible over $\mathbb{Q}$.
 
 ### Counterexample
 
-The criterion is not necessary, and its failure says nothing. The polynomial $x^2 + x + 1$ is irreducible over $\mathbb{Q}$, but at every prime $p$ either $p \nmid 1$ fails or the lower coefficient $1$ is not divisible by $p$; no prime satisfies the hypotheses. Irreducibility can hold for reasons Eisenstein cannot see, and the converse is false.
+The criterion is not necessary, and its failure says nothing. The polynomial $x^2 + x + 1$ is irreducible over $\mathbb{Q}$, but at every prime $p$ either $p \nmid 1$ fails or the lower coefficient 1 is not divisible by $p$; no prime satisfies the hypotheses. Irreducibility can hold for reasons Eisenstein cannot see, and the converse is false.

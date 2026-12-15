@@ -24,17 +24,17 @@ The arc travelled in time $t$ is $r\omega t$, so the speed is its derivative $r\
 
 ## Worked example
 
-A wheel of radius $0.3$ m spins at $600$ revolutions per minute. Find the linear speed of a point on its rim.
+A wheel of radius 0.3 m spins at 600 revolutions per minute. Find the linear speed of a point on its rim.
 
 **Step 1.** $\omega = 600\cdot2\pi/60 = 20\pi$ rad/s.
 
 **Step 2.** $v = r\omega = 0.3\cdot20\pi = 6\pi$ m/s.
 
-**Step 3.** That is about $18.85$ m/s.
+**Step 3.** That is about 18.85 m/s.
 
 **Answer.** The rim speed is $6\pi \approx 18.85$ m/s.
 
-**Check.** The circumference is $0.6\pi$ m and the wheel turns $10$ times per second, giving $6\pi$ m/s, consistent.
+**Check.** The circumference is $0.6\pi$ m and the wheel turns 10 times per second, giving $6\pi$ m/s, consistent.
 
 ### Counterexample
 

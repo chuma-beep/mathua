@@ -34,7 +34,7 @@ Take \(f(x) = |x|\) and \(\lambda = 1\). The envelope is \(e_1 f(x) = \min_z |z|
 
 **Answer.** The envelope is \(\tfrac12 x^2\) on \([-1,1]\) and \(|x| - \tfrac12\) outside it.
 
-**Check.** At \(x = 2\) the slope is \(1\), matching the subgradient of \(f\) at the proximal point \(z = 1\); at \(x = 0.5\) the slope is \(0.5\), and the proximal point is \(0\) with \(0 \in \partial f(0) = [-1,1]\).
+**Check.** At \(x = 2\) the slope is 1, matching the subgradient of \(f\) at the proximal point \(z = 1\); at \(x = 0.5\) the slope is 0.5, and the proximal point is 0 with \(0 \in \partial f(0) = [-1,1]\).
 
 ## Derivation
 

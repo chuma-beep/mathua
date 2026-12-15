@@ -32,7 +32,7 @@ The distance from $x_i$ to the plane is $|w^{\mathsf T}x_i+b|/\|w\|$. Rescaling 
 **Step 2.** The plane $x_1+x_2=0$ has $w=(1,1)$, $\|w\|=\sqrt2$, margin $2/\sqrt2=1.414$.
 **Step 3.** The constraints are satisfied with equality at both points.
 
-**Answer.** margin $1.414$ with $w=(1,1)$ and $b=0$.
+**Answer.** margin 1.414 with $w=(1,1)$ and $b=0$.
 
 **Check.** The distance from $(1,1)$ to the line $x_1+x_2=0$ is $2/\sqrt2=1.414$, which is the margin, and both points are support vectors.
 

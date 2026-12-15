@@ -24,7 +24,7 @@ For $\varepsilon y''+xy'+y=0$ near $x=0$, the two-term balance $\varepsilon y''\
 
 ## Proof
 
-Look for a scaling $x=\delta X$ with $y$ analytic in $X$. Then $y'\sim\delta^{-1}$ and $y''\sim\delta^{-2}$, so the three terms scale as $\varepsilon\delta^{-2}$, $\delta X\cdot\delta^{-1}=X$, and $1$. The term $\varepsilon y''$ can balance $xy'$ only if $\varepsilon\delta^{-2}\sim1$, that is $\delta\sim\sqrt\varepsilon$; with that choice the coefficient term $y$ is smaller, so the balance is consistent and gives $y_{XX}+\tfrac{X}{2}y_X+\cdots=0$.
+Look for a scaling $x=\delta X$ with $y$ analytic in $X$. Then $y'\sim\delta^{-1}$ and $y''\sim\delta^{-2}$, so the three terms scale as $\varepsilon\delta^{-2}$, $\delta X\cdot\delta^{-1}=X$, and 1. The term $\varepsilon y''$ can balance $xy'$ only if $\varepsilon\delta^{-2}\sim1$, that is $\delta\sim\sqrt\varepsilon$; with that choice the coefficient term $y$ is smaller, so the balance is consistent and gives $y_{XX}+\tfrac{X}{2}y_X+\cdots=0$.
 
 ## Worked example
 
@@ -34,11 +34,11 @@ Take $\varepsilon=0.01$, so $\delta=0.1$.
 
 **Step 2.** Then $y_X=Ce^{-X^2/4}$, so $y=A+B\int_0^Xe^{-s^2/4}ds$, bounded as $X\to\infty$ only if $B$ is chosen so the profile saturates.
 
-**Step 3.** The transition happens over $X$ of order one, that is $x$ of order $0.1$, not $0.01$.
+**Step 3.** The transition happens over $X$ of order one, that is $x$ of order 0.1, not 0.01.
 
 **Answer.** Layer width $\sqrt\varepsilon=0.1$.
 
-**Check.** At $x=0.3$, $X=3$, the profile is within $e^{-9/4}=0.105$ of its limit, while at $x=0.03$ the argument $0.3$ leaves it far from saturation.
+**Check.** At $x=0.3$, $X=3$, the profile is within $e^{-9/4}=0.105$ of its limit, while at $x=0.03$ the argument 0.3 leaves it far from saturation.
 
 ### Common mistake
 

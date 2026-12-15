@@ -133,11 +133,11 @@ The cosecant function \(f(x) = \csc(x)\) assigns to each angle \(x\), measured i
 
 ## Theorem (Secant and cosecant)
 
-Where $\cos\theta \ne 0$, $\sec\theta = 1/\cos\theta$; where $\sin\theta \ne 0$, $\csc\theta = 1/\sin\theta$. Both have period $2\pi$, satisfy $\sec^2\theta = 1 + \tan^2\theta$ and $\csc^2\theta = 1 + \cot^2\theta$, and their magnitudes are at least $1$.
+Where $\cos\theta \ne 0$, $\sec\theta = 1/\cos\theta$; where $\sin\theta \ne 0$, $\csc\theta = 1/\sin\theta$. Both have period $2\pi$, satisfy $\sec^2\theta = 1 + \tan^2\theta$ and $\csc^2\theta = 1 + \cot^2\theta$, and their magnitudes are at least 1.
 
 ## Proof
 
-Dividing $\sin^2\theta + \cos^2\theta = 1$ by $\cos^2\theta$ gives $\tan^2\theta + 1 = \sec^2\theta$, and dividing by $\sin^2\theta$ gives the cosecant form. Since $|\cos\theta| \le 1$, its reciprocal has magnitude at least $1$, and the period of the reciprocal is that of the function itself.
+Dividing $\sin^2\theta + \cos^2\theta = 1$ by $\cos^2\theta$ gives $\tan^2\theta + 1 = \sec^2\theta$, and dividing by $\sin^2\theta$ gives the cosecant form. Since $|\cos\theta| \le 1$, its reciprocal has magnitude at least 1, and the period of the reciprocal is that of the function itself.
 
 ## Worked example
 
@@ -147,12 +147,12 @@ Compute $\sec(\pi/3)$ and $\csc(5\pi/6)$.
 
 **Step 2.** $\sin(5\pi/6) = 1/2$, so $\csc(5\pi/6) = 2$.
 
-**Step 3.** Both exceed $1$ in magnitude, as the theorem requires.
+**Step 3.** Both exceed 1 in magnitude, as the theorem requires.
 
-**Answer.** Both values are $2$.
+**Answer.** Both values are 2.
 
 **Check.** $\tan^2(\pi/3) = 3$, and $1 + 3 = 4 = \sec^2(\pi/3)$, confirming the identity.
 
 ### Counterexample
 
-Reciprocal does not mean inverse: $\sec\theta \ne \arccos\theta$. At $\theta = 0$ the secant is $1$ while $\arccos 0 = \pi/2$, and confusing the two gives a wrong angle. The notation $\sec^{-1}$ is ambiguous for this reason, and $\arccos$ is the unambiguous inverse.
+Reciprocal does not mean inverse: $\sec\theta \ne \arccos\theta$. At $\theta = 0$ the secant is 1 while $\arccos 0 = \pi/2$, and confusing the two gives a wrong angle. The notation $\sec^{-1}$ is ambiguous for this reason, and $\arccos$ is the unambiguous inverse.

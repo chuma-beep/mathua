@@ -28,7 +28,7 @@ The limit exists because $(1+1/n)^n$ is increasing and bounded above (both prova
 
 **Answer.** $e\approx2.71828$; $e^{0.05}=1.05127$.
 
-**Check.** $1.05$ simple versus $1.05127$ continuous, the difference being the compounding.
+**Check.** 1.05 simple versus 1.05127 continuous, the difference being the compounding.
 
 ### Common mistake
 

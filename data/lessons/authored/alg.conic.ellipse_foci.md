@@ -42,7 +42,7 @@ Find the foci of $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$.
 
 **Answer.** $(\pm4,0)$, with focal sum $2a=10$.
 
-**Check.** At $(5,0)$ the distances are $1$ and $9$, summing to 10; at $(0,3)$ each is $\sqrt{16+9}=5$, summing to 10.
+**Check.** At $(5,0)$ the distances are 1 and 9, summing to 10; at $(0,3)$ each is $\sqrt{16+9}=5$, summing to 10.
 
 ### Common mistake
 

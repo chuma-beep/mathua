@@ -26,15 +26,15 @@ A critic \(D(x) = 2x\) on a one-dimensional input, gradient penalty coefficient 
 
 **Step 2.** The penalty term is \(\lambda (D'(\hat x) - 1)^2 = 10\,(2-1)^2 = 10\).
 
-**Step 3.** A critic with slope \(1\) would incur zero penalty, and one with slope \(0.5\) would incur \(10 \cdot 0.25 = 2.5\).
+**Step 3.** A critic with slope 1 would incur zero penalty, and one with slope 0.5 would incur \(10 \cdot 0.25 = 2.5\).
 
-**Answer.** The penalty is \(10\), pushing the critic's slope toward \(1\).
+**Answer.** The penalty is 10, pushing the critic's slope toward 1.
 
 **Check.** Adding the penalty to a critic loss \(L\) gives \(L + 10\); the gradient of the penalty with respect to the critic's linear coefficient \(c\) is \(20(c-1)\), which vanishes at \(c = 1\).
 
 ## Derivation
 
-The Wasserstein GAN objective is a supremum over \(1\)-Lipschitz critics, and enforcing the Lipschitz constraint by weight clipping distorts the critic. The gradient penalty replaces the constraint with a soft one: penalise the deviation of the gradient norm from one at points interpolated between real and generated samples,
+The Wasserstein GAN objective is a supremum over 1-Lipschitz critics, and enforcing the Lipschitz constraint by weight clipping distorts the critic. The gradient penalty replaces the constraint with a soft one: penalise the deviation of the gradient norm from one at points interpolated between real and generated samples,
 \[
 \lambda\, \mathbb{E}_{\hat x}\left[(\|\nabla_{\hat x} D(\hat x)\|_2 - 1)^2\right].
 \]

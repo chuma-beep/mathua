@@ -26,7 +26,7 @@ LaSalle extends the method to $dV/dt \le 0$ via invariant sets, and the converse
 
 ## Theorem (Lyapunov's direct method)
 
-Let $0$ be an equilibrium and $V$ a $C^1$ function with $V(0)=0$, $V>0$ nearby. If $\dot V\le0$ then $0$ is stable; if $\dot V<0$ off the equilibrium then $0$ is asymptotically stable; if $\dot V>0$ somewhere arbitrarily near $0$ then $0$ is unstable.
+Let 0 be an equilibrium and $V$ a $C^1$ function with $V(0)=0$, $V>0$ nearby. If $\dot V\le0$ then 0 is stable; if $\dot V<0$ off the equilibrium then 0 is asymptotically stable; if $\dot V>0$ somewhere arbitrarily near 0 then 0 is unstable.
 
 ## Proof
 

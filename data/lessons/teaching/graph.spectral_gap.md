@@ -24,7 +24,7 @@ The variational characterisation $\lambda_2=\min\{x^{\mathsf T}Lx/\|x\|^2: x\per
 
 ## Worked example
 
-**Step 1.** For $K_n$, $L=nI-J$, whose eigenvalues are $0$ and $n$ with multiplicity $n-1$.
+**Step 1.** For $K_n$, $L=nI-J$, whose eigenvalues are 0 and $n$ with multiplicity $n-1$.
 **Step 2.** So $\lambda_2=n=\frac{n}{n-1}(n-1)$.
 **Step 3.** For $P_n$ instead, $\lambda_2=2-2\cos(\pi/n)$, which is about $\pi^2/n^2$, far below the bound.
 

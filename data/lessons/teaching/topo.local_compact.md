@@ -44,14 +44,14 @@ Fix \(x \in X\). By local compactness there is a compact set \(K\) and an open s
 
 Take \(X = \mathbb{R}\) and \(x = 0\). The set \([-1,1]\) is compact and contains the open neighbourhood \((-1,1)\).
 
-**Step 1.** Given the smaller neighbourhood \((-1/2, 1/2)\), separate \(0\) from \([-1,1] \setminus (-1/2,1/2) = [-1,-1/2] \cup [1/2,1]\), which is compact and misses \(0\).
+**Step 1.** Given the smaller neighbourhood \((-1/2, 1/2)\), separate 0 from \([-1,1] \setminus (-1/2,1/2) = [-1,-1/2] \cup [1/2,1]\), which is compact and misses 0.
 
 **Step 2.** The open set \(W = (-1/2, 1/2)\) misses that compact set, and its closure \([-1/2,1/2]\) is compact and inside \((-1/2,1/2)\)'s superset \((-1,1)\).
 
-**Answer.** The intervals \([-1/n, 1/n]\) form a neighbourhood base of compact sets at \(0\).
+**Answer.** The intervals \([-1/n, 1/n]\) form a neighbourhood base of compact sets at 0.
 
 **Check.** Each \([-1/n,1/n]\) is closed and bounded in \(\mathbb{R}\), so compact by Heine-Borel, and their intersection is \(\{0\}\), which is what a neighbourhood base requires.
 
 ### Counterexample
 
-\(\mathbb{Q}\) with the subspace topology is not locally compact, even though it is a countable dense subspace of a locally compact space. Suppose \(0\) had a compact neighbourhood \(K \subseteq \mathbb{Q}\). Then \(K\) contains some \((-\varepsilon, \varepsilon) \cap \mathbb{Q}\), which is closed in \(\mathbb{Q}\) and contained in \(K\), hence compact. But choose rationals \(q_n \in (-\varepsilon,\varepsilon)\) with \(q_n \to \sqrt{2}\,\varepsilon/2 \notin \mathbb{Q}\); the sequence has no subsequence converging in \(\mathbb{Q}\), contradicting compactness. So a subspace of a locally compact space need not be locally compact, and "locally compact" is not inherited by arbitrary subsets.
+\(\mathbb{Q}\) with the subspace topology is not locally compact, even though it is a countable dense subspace of a locally compact space. Suppose 0 had a compact neighbourhood \(K \subseteq \mathbb{Q}\). Then \(K\) contains some \((-\varepsilon, \varepsilon) \cap \mathbb{Q}\), which is closed in \(\mathbb{Q}\) and contained in \(K\), hence compact. But choose rationals \(q_n \in (-\varepsilon,\varepsilon)\) with \(q_n \to \sqrt{2}\,\varepsilon/2 \notin \mathbb{Q}\); the sequence has no subsequence converging in \(\mathbb{Q}\), contradicting compactness. So a subspace of a locally compact space need not be locally compact, and "locally compact" is not inherited by arbitrary subsets.

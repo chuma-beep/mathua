@@ -20,11 +20,11 @@ The gap connects a continuous relaxation to a discrete answer. It is the number 
 
 Compute the integrality gap for "maximise \(5x+4y\) subject to \(6x+4y\le13\), \(x,y\ge0\) integers".
 
-**Step 1. Integer optimum.** Enumerating gives \(12\) at \((0,3)\).
+**Step 1. Integer optimum.** Enumerating gives 12 at \((0,3)\).
 
-**Step 2. Relaxation optimum.** The LP optimum is \(13\) at \((0,3.25)\).
+**Step 2. Relaxation optimum.** The LP optimum is 13 at \((0,3.25)\).
 
-**Step 3. Take the ratio and the difference.** The ratio is \(13/12\approx1.083\) and the difference is \(1\).
+**Step 3. Take the ratio and the difference.** The ratio is \(13/12\approx1.083\) and the difference is 1.
 
 **Answer.** Both measures are small here, which is a property of the instance, not of integer programming in general.
 

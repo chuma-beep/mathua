@@ -42,7 +42,7 @@ Insert one geometric mean between 4 and 25.
 
 **Step 2.** $b=\pm10$ over the reals, but positivity requires $b=10$.
 
-**Step 3.** The sequence is $4,10,25$ with ratio $2.5$.
+**Step 3.** The sequence is 4,10,25 with ratio 2.5.
 
 **Answer.** 10.
 

@@ -26,9 +26,9 @@ Count the pairs $(v,e)$ where $v$ is an endpoint of $e$. Counting by edges gives
 
 ## Worked example
 
-**Step 1.** A graph has degrees $3,3,2,2,2$.
+**Step 1.** A graph has degrees 3,3,2,2,2.
 
-**Step 2.** The degree sum is $12$.
+**Step 2.** The degree sum is 12.
 
 **Step 3.** The lemma gives $|E|=12/2=6$.
 

@@ -42,7 +42,7 @@ Vertices $s,a,b,c,d$ with edges $s\to a\,(2)$, $s\to b\,(5)$, $a\to b\,(1)$, $a\
 
 **Step 5.** Settle $d$ at 6.
 
-**Answer.** Distances $0,2,3,5,6$ for $s,a,b,c,d$; the shortest path to $d$ is $s\to a\to b\to c\to d$ of weight $6$.
+**Answer.** Distances 0,2,3,5,6 for $s,a,b,c,d$; the shortest path to $d$ is $s\to a\to b\to c\to d$ of weight 6.
 
 **Check.** Summing the path edges gives $2+1+2+1=6$, and no cheaper route exists: any path through $s\to b$ already costs 5 before reaching $d$.
 

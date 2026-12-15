@@ -30,16 +30,16 @@ Take a countable dense set $\{q_1, q_2, \ldots\}$ in $K$, which exists because $
 
 Apply the theorem to $f_n(x) = x^n$ on $[0, 1/2]$.
 
-**Step 1.** The family is uniformly bounded by $1$.
+**Step 1.** The family is uniformly bounded by 1.
 
 **Step 2.** $|f_n(x) - f_n(y)| = |x^n - y^n| \le n|x-y|$, so this crude bound grows with $n$; instead note $|x^n - y^n| \le |x - y|$ on $[0,1/2]$ since the derivative $nx^{n-1}$ is at most $n2^{1-n} \le 1$ for $n \ge 1$ except at small $n$, which can be checked directly.
 
 **Step 3.** So the family is equicontinuous, and a uniformly convergent subsequence exists.
 
-**Answer.** The full sequence converges uniformly to $0$ on $[0,1/2]$, and Arzelà–Ascoli guarantees at least a subsequence.
+**Answer.** The full sequence converges uniformly to 0 on $[0,1/2]$, and Arzelà–Ascoli guarantees at least a subsequence.
 
 **Check.** On $[0,1/2]$ the sup norm of $x^n$ is $2^{-n} \to 0$, consistent with the conclusion.
 
 ### Counterexample
 
-Boundedness alone does not give a convergent subsequence. The functions $f_n(x) = \sin(nx)$ on $[0, 2\pi]$ are uniformly bounded by $1$ but not equicontinuous: at $x = 0$ the derivative is $n$, so points $h$ and $0$ with $h = \pi/(2n)$ have $|f_n(h) - f_n(0)| = 1$ regardless of how small $h$ is. No subsequence converges uniformly, and the equicontinuity hypothesis is exactly what fails.
+Boundedness alone does not give a convergent subsequence. The functions $f_n(x) = \sin(nx)$ on $[0, 2\pi]$ are uniformly bounded by 1 but not equicontinuous: at $x = 0$ the derivative is $n$, so points $h$ and 0 with $h = \pi/(2n)$ have $|f_n(h) - f_n(0)| = 1$ regardless of how small $h$ is. No subsequence converges uniformly, and the equicontinuity hypothesis is exactly what fails.

@@ -26,7 +26,7 @@ Every group of order $p^a q^b$ for primes $p, q$ is solvable.
 
 ## Proof
 
-Using character theory: suppose $G$ is a minimal counterexample. One shows $G$ is simple by a character argument on induction from a proper subgroup, then that a simple group of order $p^a q^b$ has a nontrivial conjugacy class of size a prime power, and that an element whose class size is a prime power lies in the centre, contradicting simplicity. The key step uses the fact that a character value $\chi(g)/\chi(1)$ is an algebraic integer and that a sum of roots of unity of modulus $1$ with a nonzero algebraic integer value forces $\chi(g) = \chi(1)$, making $g$ central modulo the kernel.
+Using character theory: suppose $G$ is a minimal counterexample. One shows $G$ is simple by a character argument on induction from a proper subgroup, then that a simple group of order $p^a q^b$ has a nontrivial conjugacy class of size a prime power, and that an element whose class size is a prime power lies in the centre, contradicting simplicity. The key step uses the fact that a character value $\chi(g)/\chi(1)$ is an algebraic integer and that a sum of roots of unity of modulus 1 with a nonzero algebraic integer value forces $\chi(g) = \chi(1)$, making $g$ central modulo the kernel.
 
 ## Worked example
 
@@ -36,9 +36,9 @@ Apply the theorem to groups of order $12 = 2^2\cdot3$.
 
 **Step 2.** The theorem gives solvability.
 
-**Step 3.** Indeed the groups of order $12$ are $C_{12}$, $C_6\times C_2$, $A_4$, $D_6$ and the dicyclic group, all solvable.
+**Step 3.** Indeed the groups of order 12 are $C_{12}$, $C_6\times C_2$, $A_4$, $D_6$ and the dicyclic group, all solvable.
 
-**Answer.** Every group of order $12$ is solvable, with $A_4$ having derived length $2$.
+**Answer.** Every group of order 12 is solvable, with $A_4$ having derived length 2.
 
 **Check.** $A_4$ has the normal subgroup $V_4$ with abelian quotient $C_3$, matching a solvable series of length two.
 

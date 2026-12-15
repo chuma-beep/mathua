@@ -34,9 +34,9 @@ Decide $\sum_{n=1}^{\infty} n/2^n$.
 
 **Step 3.** The root test gives convergence, with $a_n \le r^n$ for any $r \in (1/2, 1)$ and large $n$.
 
-**Answer.** The series converges, with sum $2$.
+**Answer.** The series converges, with sum 2.
 
-**Check.** The partial sum at $n = 10$ is $1/2 + 2/4 + \cdots + 10/1024 = 1.988$, approaching $2$ as $\sum n x^n = x/(1-x)^2$ at $x = 1/2$ predicts.
+**Check.** The partial sum at $n = 10$ is $1/2 + 2/4 + \cdots + 10/1024 = 1.988$, approaching 2 as $\sum n x^n = x/(1-x)^2$ at $x = 1/2$ predicts.
 
 ### Counterexample
 

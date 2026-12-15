@@ -42,7 +42,7 @@ Let $u(x,y) = x^2 - y^2 + 3$ on the unit disc.
 
 **Step 3.** Average on the circle of radius $r$: $u(r\cos\theta, r\sin\theta) = r^2\cos 2\theta + 3$, and $\frac{1}{2\pi}\int_0^{2\pi}\cos 2\theta\,d\theta = 0$.
 
-**Answer.** The average is $3$ for every $r$, matching $u(0,0)$.
+**Answer.** The average is 3 for every $r$, matching $u(0,0)$.
 
 **Check.** At $r = 1$ the circle integral is $\int_0^{2\pi}(3 + \cos 2\theta)\,d\theta = 6\pi$, and $6\pi/2\pi = 3$.
 

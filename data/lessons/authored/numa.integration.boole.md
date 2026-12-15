@@ -39,10 +39,10 @@ The weights are those of the exact integral of the quartic interpolant through t
 ## Worked example
 
 **Step 1.** Approximate $\int_0^1e^x\,dx$ with $h=0.25$ and five points.
-**Step 2.** The weighted sum is $7+32(1.28403)+12(1.64872)+32(2.11700)+7(2.71828)$, giving $154.6456$.
-**Step 3.** Multiply by $2h/45=0.011111$: $1.71828$.
+**Step 2.** The weighted sum is $7+32(1.28403)+12(1.64872)+32(2.11700)+7(2.71828)$, giving 154.6456.
+**Step 3.** Multiply by $2h/45=0.011111$: 1.71828.
 
-**Answer.** $1.71828$ to six digits, error below $10^{-6}$.
+**Answer.** 1.71828 to six digits, error below $10^{-6}$.
 
 **Check.** With five points Simpson needed three intervals and erred by $5.8\times10^{-4}$; Boole's extra two orders show as roughly a thousandfold reduction.
 

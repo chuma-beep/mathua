@@ -34,7 +34,7 @@ Column $j$ of the Jacobian is approximated by $(F(x+he_j)-F(x))/h$, one extra ev
 **Step 2.** Finite-difference Jacobian: 100 evaluations, 0.1 s per step.
 **Step 3.** The $O(n^3)$ solve is about $6.7\times10^{5}$ flops, microseconds.
 
-**Answer.** about $0.1$ s per step, dominated entirely by the Jacobian.
+**Answer.** about 0.1 s per step, dominated entirely by the Jacobian.
 
 **Check.** A 10-step solve costs 1 s, of which the linear algebra accounts for well under $1\%$.
 

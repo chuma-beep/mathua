@@ -42,7 +42,7 @@ $4(n-1)=96$, so $n=25$.
 **Step 2.** Apply the formula:
 $$ S_{25}=\frac{25(3+99)}{2}=25\cdot51=1275 . $$
 
-**Answer.** The sum is $1275$.
+**Answer.** The sum is 1275.
 
 **Check.** The alternative form gives
 $\frac{25}{2}(2\cdot3+24\cdot4)=\frac{25}{2}(6+96)=25\cdot51=1275$, the same
@@ -50,6 +50,6 @@ value.
 
 ### Common mistake
 
-Counting the terms as $(a_n-a_1)/d$, which gives $24$ here and loses the last
+Counting the terms as $(a_n-a_1)/d$, which gives 24 here and loses the last
 term. The count is $(a_n-a_1)/d+1$. A second slip is inserting $n$ where
 $n-1$ belongs in $a_n=a_1+(n-1)d$.

@@ -30,7 +30,7 @@ Factor $p(r)=\prod(r-r_i)$ over $\mathbb C$ and expand. The coefficient of $r^{n
 
 Take $y''-3y'+2y=0$.
 
-**Step 1.** $p(r)=r^2-3r+2=(r-1)(r-2)$, roots $1$ and $2$.
+**Step 1.** $p(r)=r^2-3r+2=(r-1)(r-2)$, roots 1 and 2.
 
 **Step 2.** Sum $3=-a_1=3$; product $2=a_0=2$.
 

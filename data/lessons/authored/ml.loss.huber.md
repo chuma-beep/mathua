@@ -32,11 +32,11 @@ Both pieces match in value and first derivative at $|r|=\delta$: the quadratic g
 
 ## Worked example
 
-**Step 1.** $\delta=1$, residuals $0.2$ and $5$.
-**Step 2.** Small residual: $\frac12(0.2)^2=0.02$, gradient $0.2$.
-**Step 3.** Large residual: $1(5-0.5)=4.5$, gradient $1$.
+**Step 1.** $\delta=1$, residuals 0.2 and 5.
+**Step 2.** Small residual: $\frac12(0.2)^2=0.02$, gradient 0.2.
+**Step 3.** Large residual: $1(5-0.5)=4.5$, gradient 1.
 
-**Answer.** losses $0.02$ and $4.5$, gradients $0.2$ and $1$.
+**Answer.** losses 0.02 and 4.5, gradients 0.2 and 1.
 
 **Check.** The gradient never exceeds $\delta=1$, so a single outlier cannot dominate the update the way it does with MSE, where the gradient at residual 5 is 5.
 

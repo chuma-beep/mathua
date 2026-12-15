@@ -40,7 +40,7 @@ The target uses the maximum over actions at the next state, which is a sample of
 
 **Answer.** $Q$ moves from 2 to 3.75 on this update.
 
-**Check.** Repeating with the same transition drives $Q$ to the fixed point $5.5$, which solves $Q=1+0.9(5)$ given the next-state value.
+**Check.** Repeating with the same transition drives $Q$ to the fixed point 5.5, which solves $Q=1+0.9(5)$ given the next-state value.
 
 ### Common mistake
 

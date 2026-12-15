@@ -145,13 +145,13 @@ since \(B(2,3)=\Gamma(2)\Gamma(3)/\Gamma(5)=2/24=1/12\).
 \[
 \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}=\frac{6}{25\cdot6}=0.04,
 \]
-so the standard deviation is \(0.2\).
+so the standard deviation is 0.2.
 4. The probability of less than half is
 \[
 \int_0^{1/2}12x(1-x)^2\,dx=12\left[\frac{x^2}{2}-\frac{2x^3}{3}+\frac{x^4}{4}\right]_0^{1/2}
 =12\left(\frac18-\frac1{12}+\frac1{64}\right)=\frac{11}{16}.
 \]
-So the model puts probability \(0.6875\) on less than half the task being done.
+So the model puts probability 0.6875 on less than half the task being done.
 
 ## Derivation
 

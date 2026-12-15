@@ -36,9 +36,9 @@ Find the local extrema of $f(x)=x^3-3x$.
 
 **Step 2.** At $c=-1$ the second factor is $x^2-x-2 = (x-2)(x+1)$, so $f(x)-f(-1) = (x+1)^2(x-2)$, which is non-positive near $-1$ because $(x+1)^2 \ge 0$ and $x-2<0$. Local maximum, value $f(-1) = 2$.
 
-**Step 3.** At $c=1$ the second factor is $x^2+x-2 = (x+2)(x-1)$, so $f(x)-f(1) = (x-1)^2(x+2)$, non-negative near $1$. Local minimum, value $f(1) = -2$.
+**Step 3.** At $c=1$ the second factor is $x^2+x-2 = (x+2)(x-1)$, so $f(x)-f(1) = (x-1)^2(x+2)$, non-negative near 1. Local minimum, value $f(1) = -2$.
 
-**Answer.** Local maximum $2$ at $x=-1$; local minimum $-2$ at $x=1$.
+**Answer.** Local maximum 2 at $x=-1$; local minimum $-2$ at $x=1$.
 
 **Check.** For $x$ large positive the cubic is large positive, and for $x$ large negative it is large negative, so a rise then fall then rise is the only possible shape, matching one maximum and one minimum.
 

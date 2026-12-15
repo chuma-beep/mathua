@@ -20,7 +20,7 @@ Every theorem later in the subject is proved from the axioms alone, so a result 
 
 ## Theorem (the space of columns is a vector space)
 
-$\mathbb R^n$ with componentwise addition and scalar multiplication satisfies the ten vector-space axioms: associativity and commutativity of $+$, existence of $0$ and additive inverses, and the four distributive/associative scalar laws with $1v=v$.
+$\mathbb R^n$ with componentwise addition and scalar multiplication satisfies the ten vector-space axioms: associativity and commutativity of $+$, existence of 0 and additive inverses, and the four distributive/associative scalar laws with $1v=v$.
 
 ## Proof
 

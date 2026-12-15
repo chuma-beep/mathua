@@ -30,7 +30,7 @@ Work in $\mathbb Z[\sqrt{-2}]$, which is Euclidean for the norm $a^2+2b^2$ and t
 
 ## Worked example
 
-$x=3$: $27-2=25=5^2$, so $(3,5)$ and $(3,-5)$ are solutions. Test neighbours: $x=1$ gives $-1$, no square; $x=2$ gives $6$, not a square; $x=3$ gives $25$, a square; $x=4$ gives $62$; $x=5$ gives $123$; $x=11$ gives $1329$, not a square. The theorem says no later $x$ succeeds either.
+$x=3$: $27-2=25=5^2$, so $(3,5)$ and $(3,-5)$ are solutions. Test neighbours: $x=1$ gives $-1$, no square; $x=2$ gives 6, not a square; $x=3$ gives 25, a square; $x=4$ gives 62; $x=5$ gives 123; $x=11$ gives 1329, not a square. The theorem says no later $x$ succeeds either.
 
 **Check.** $5^2=25=3^3-2$, and the factorisation argument shows every solution of this curve is that one.
 

@@ -24,7 +24,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 Compute crowding distance for \((0,1)\), \((1,0.9)\), \((2,0.5)\), \((4,0.4)\) sorted by \(f_1\).
 
-**Step 1. Normalise the ranges.** \(f_1\) spans \(4\) and \(f_2\) spans \(0.6\).
+**Step 1. Normalise the ranges.** \(f_1\) spans 4 and \(f_2\) spans 0.6.
 
 **Step 2. Boundary points.** The first and last get infinite distance, so they are always kept.
 

@@ -38,8 +38,8 @@ Let $A = \{1,2,3\}$ and $B = \{x,y\}$.
 
 **Answer.** $|A\times B| = 6$, namely all of $(1,x),(1,y),(2,x),(2,y),(3,x),(3,y)$.
 
-**Check.** The reverse product $B\times A$ also has $6$ elements, and indeed $(x,1)$ is in it while $(1,x)$ is not, which shows the two products are different sets of the same size.
+**Check.** The reverse product $B\times A$ also has 6 elements, and indeed $(x,1)$ is in it while $(1,x)$ is not, which shows the two products are different sets of the same size.
 
 ### Common mistake
 
-Treating the pairs as unordered and dividing by two. That gives $3$, which is the number of two-element subsets of a four-element set, not the number of ordered pairs.
+Treating the pairs as unordered and dividing by two. That gives 3, which is the number of two-element subsets of a four-element set, not the number of ordered pairs.

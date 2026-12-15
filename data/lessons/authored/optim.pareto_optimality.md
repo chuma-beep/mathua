@@ -24,11 +24,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 Test \(x=0.5\) and \(x=1.5\) for \(f_1=x\) and \(f_2=(x-2)^2\).
 
-**Step 1. Directions at \(x=0.5\).** The derivative of \(f_1\) is \(1\) and of \(f_2\) is \(-3\). Increasing \(x\) improves both, so the point is dominated.
+**Step 1. Directions at \(x=0.5\).** The derivative of \(f_1\) is 1 and of \(f_2\) is \(-3\). Increasing \(x\) improves both, so the point is dominated.
 
-**Step 2. Directions at \(x=1.5\).** The derivatives are \(1\) and \(-1\). Any increase helps \(f_1\) and hurts \(f_2\), and any decrease does the reverse, so no direction improves both.
+**Step 2. Directions at \(x=1.5\).** The derivatives are 1 and \(-1\). Any increase helps \(f_1\) and hurts \(f_2\), and any decrease does the reverse, so no direction improves both.
 
-**Answer.** \(0.5\) is dominated, \(1.5\) is Pareto optimal.
+**Answer.** 0.5 is dominated, 1.5 is Pareto optimal.
 
 **Check.** A dominated point always has a direction with both directional derivatives negative, which is exactly the test applied here.
 

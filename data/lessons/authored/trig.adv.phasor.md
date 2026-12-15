@@ -28,16 +28,16 @@ By Euler's formula, $A\cos(\omega t + \phi) = \operatorname{Re}(A e^{i\phi}e^{i\
 
 Add $3\cos\omega t$ and $4\cos(\omega t + \pi/2)$.
 
-**Step 1.** Phasors $3$ and $4i$.
+**Step 1.** Phasors 3 and $4i$.
 
-**Step 2.** The sum is $3 + 4i$, with modulus $5$ and argument $\arctan(4/3) \approx 53.13^\circ$.
+**Step 2.** The sum is $3 + 4i$, with modulus 5 and argument $\arctan(4/3) \approx 53.13^\circ$.
 
 **Step 3.** The resultant is $5\cos(\omega t + 0.927)$.
 
-**Answer.** The sum has amplitude $5$ and phase $0.927$ rad.
+**Answer.** The sum has amplitude 5 and phase 0.927 rad.
 
 **Check.** At $t = 0$ the sum is $3 + 0 = 3$, and the model gives $5\cos(0.927) \approx 3$, consistent.
 
 ### Counterexample
 
-Phasors add only for a single frequency, and mixing frequencies destroys the representation. The sum $\cos t + \cos 2t$ is not a sinusoid at all, and treating $1$ and $1$ as phasors would wrongly give amplitude $2$ at some single frequency. The phasor method is a fixed-frequency tool, and its assumptions must be checked.
+Phasors add only for a single frequency, and mixing frequencies destroys the representation. The sum $\cos t + \cos 2t$ is not a sinusoid at all, and treating 1 and 1 as phasors would wrongly give amplitude 2 at some single frequency. The phasor method is a fixed-frequency tool, and its assumptions must be checked.

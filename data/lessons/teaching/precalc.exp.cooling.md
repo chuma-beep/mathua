@@ -38,7 +38,7 @@ A drink cools from $90^\circ$C to $60^\circ$C in 20 minutes in a $20^\circ$C roo
 
 **Step 4.** For $45^\circ$C: $25=70e^{-kt}$, so $e^{-kt}=\dfrac{25}{70}=\dfrac{5}{14}$ and $t=\dfrac{\ln(14/5)}{k}=\dfrac{1.029619}{0.0279808}\approx36.80$ minutes.
 
-**Answer.** $k\approx0.02798$ per minute and about $36.8$ minutes to reach $45^\circ$C.
+**Answer.** $k\approx0.02798$ per minute and about 36.8 minutes to reach $45^\circ$C.
 
 **Check.** At $t=20$ the formula returns $20+70\cdot\frac47=60$; at $t=36.80$ it returns $20+70\cdot\frac5{14}=45$.
 

@@ -34,7 +34,7 @@ Compute the measure of the Cantor set by complements.
 
 **Step 3.** After $n$ stages the measure is $(2/3)^n \to 0$.
 
-**Answer.** The Cantor set has measure $0$.
+**Answer.** The Cantor set has measure 0.
 
 **Check.** The removed intervals total $1/3 + 2/9 + 4/27 + \cdots = 1$, matching the complement, so nothing is left in measure.
 

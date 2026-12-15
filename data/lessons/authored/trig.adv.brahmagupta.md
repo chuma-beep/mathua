@@ -36,8 +36,8 @@ Find the area of a cyclic quadrilateral with sides $3, 4, 5, 6$.
 
 **Answer.** The area is $6\sqrt{10}$ square units.
 
-**Check.** A rectangle with sides $3, 4, 3, 4$ is cyclic, and the formula gives $\sqrt{7\cdot4\cdot4\cdot3} = \sqrt{336} \approx 18.33$, while the true area is $12$; the sides $3,4,5,6$ admit a different cyclic shape, so the comparison does not apply directly, but the formula's value is consistent with the largest area among quadrilaterals with those sides.
+**Check.** A rectangle with sides $3, 4, 3, 4$ is cyclic, and the formula gives $\sqrt{7\cdot4\cdot4\cdot3} = \sqrt{336} \approx 18.33$, while the true area is 12; the sides 3,4,5,6 admit a different cyclic shape, so the comparison does not apply directly, but the formula's value is consistent with the largest area among quadrilaterals with those sides.
 
 ### Counterexample
 
-The formula fails for a quadrilateral that is not cyclic, so the hypothesis is essential. A rectangle is cyclic, but a rhombus with sides $1$ and acute angle $30^\circ$ is not, and its area is $\sin 30^\circ = 0.5$, whereas the formula would give $1$ for sides all equal to $1$, which is the area only of the square. The cyclic condition is what makes the maximum case exact.
+The formula fails for a quadrilateral that is not cyclic, so the hypothesis is essential. A rectangle is cyclic, but a rhombus with sides 1 and acute angle $30^\circ$ is not, and its area is $\sin 30^\circ = 0.5$, whereas the formula would give 1 for sides all equal to 1, which is the area only of the square. The cyclic condition is what makes the maximum case exact.

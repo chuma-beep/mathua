@@ -38,8 +38,8 @@ Describe the two extensions of $C_2$ by $C_2$.
 
 **Answer.** There are exactly two extensions, $C_2 \times C_2$ and $C_4$, distinguished by the class in $H^2(C_2, C_2) \cong C_2$.
 
-**Check.** Both have order $4$ with a normal subgroup of order $2$ and quotient of order $2$, and they are non-isomorphic, so the classification is complete.
+**Check.** Both have order 4 with a normal subgroup of order 2 and quotient of order 2, and they are non-isomorphic, so the classification is complete.
 
 ### Counterexample
 
-An extension need not split, so the semidirect product is not the general case. The extension $0 \to C_2 \to C_4 \to C_2 \to 0$ has no subgroup mapping isomorphically onto the quotient: any such subgroup would give an element of order $2$ outside the kernel, but $C_4$ has a unique element of order $2$, which lies in the kernel. The factor set detects exactly this failure.
+An extension need not split, so the semidirect product is not the general case. The extension $0 \to C_2 \to C_4 \to C_2 \to 0$ has no subgroup mapping isomorphically onto the quotient: any such subgroup would give an element of order 2 outside the kernel, but $C_4$ has a unique element of order 2, which lies in the kernel. The factor set detects exactly this failure.

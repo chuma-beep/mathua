@@ -36,9 +36,9 @@ Descent lemma: $f(x-\eta g)\le f(x)-\eta\|g\|^2+\frac{L\eta^2}{2}\|g\|^2=f(x)-\e
 
 **Step 1.** $f(x)=\frac12x^{\mathsf T}Ax$ with $A=\mathrm{diag}(1,10)$, start $(1,1)$, $\eta=0.1$.
 **Step 2.** Gradient $(1,10)$, step gives $(0.9,\,0)$.
-**Step 3.** Next gradient $(0.9,0)$, step gives $(0.81,\,0)$, converging at rate $0.9$ in the first coordinate and $0$ in the second.
+**Step 3.** Next gradient $(0.9,0)$, step gives $(0.81,\,0)$, converging at rate 0.9 in the first coordinate and 0 in the second.
 
-**Answer.** converges in the stiff coordinate immediately, at rate $0.9$ in the flat one.
+**Answer.** converges in the stiff coordinate immediately, at rate 0.9 in the flat one.
 
 **Check.** The condition number is 10, so the contraction factor is $1-\mu/L=0.9$, exactly as observed.
 

@@ -57,4 +57,4 @@ $$ f'(z)=u_x+iv_x=e^x\cos y+ie^x\sin y=f(z). $$
 
 ### Common mistake
 
-The equations alone, without continuity of the partials, do not imply differentiability. The standard example is $f(z)=z^5/|z|^4$ for $z\ne0$ and $f(0)=0$, written in polar form as $f=(\cos5\theta+i\sin5\theta)r$; along every line through the origin it is linear, so all directional derivatives exist and Cauchy-Riemann holds at $0$, yet $f$ is not differentiable at $0$ because $|f(z)|=|z|$ is not $o(|z|)$.
+The equations alone, without continuity of the partials, do not imply differentiability. The standard example is $f(z)=z^5/|z|^4$ for $z\ne0$ and $f(0)=0$, written in polar form as $f=(\cos5\theta+i\sin5\theta)r$; along every line through the origin it is linear, so all directional derivatives exist and Cauchy-Riemann holds at 0, yet $f$ is not differentiable at 0 because $|f(z)|=|z|$ is not $o(|z|)$.

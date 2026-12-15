@@ -27,7 +27,7 @@ Split $\int_0^\infty$ into intervals $[kT,(k+1)T]$. On the $k$-th interval subst
 
 ## Worked example
 
-Take the square wave equal to $1$ on $[0,1)$ and $0$ on $[1,2)$, period $T=2$.
+Take the square wave equal to 1 on $[0,1)$ and 0 on $[1,2)$, period $T=2$.
 
 **Step 1.** $\int_0^2e^{-st}f\,dt=\int_0^1e^{-st}dt=\frac{1-e^{-s}}{s}$.
 

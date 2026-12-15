@@ -32,7 +32,7 @@ Write $p(x)=(x-r)q(x)+p(r)$ from the division algorithm with a constant remainde
 
 **Step 1.** $p(x)=2x^3-3x^2+4x-5$, divisor $x-2$.
 **Step 2.** $p(2)=16-12+8-5=7$.
-**Step 3.** Synthetic division of coefficients $2,-3,4,-5$ by 2 gives $2,1,6,7$: quotient $2x^2+x+6$, remainder 7.
+**Step 3.** Synthetic division of coefficients $2,-3,4,-5$ by 2 gives 2,1,6,7: quotient $2x^2+x+6$, remainder 7.
 
 **Answer.** remainder 7.
 

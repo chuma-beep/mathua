@@ -30,7 +30,7 @@ Minimise \((x-5)^2\) as a second-order cone program.
 
 **Step 3. Solve.** The left side is zero at \(x=5\), and then \(t\ge0\), so the optimum is \(t=0\).
 
-**Answer.** The minimum value is \(0\) at \(x=5\), matching the original problem.
+**Answer.** The minimum value is 0 at \(x=5\), matching the original problem.
 
 **Check.** The constraint needs \(t\ge-1\), and at \(x=5\) the condition is \(\|(0,t-1)\|\le t+1\), which holds for every \(t\ge-1\) and is tight at \(t=0\).
 

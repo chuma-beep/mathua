@@ -38,7 +38,7 @@ The ideal \(I\) is proper. If \(1 \in I\), then
 \[
 1 = \sum_{i=1}^{n} g_i \, f_i(x_{f_i})
 \]
-for finitely many \(f_i\) and some \(g_i \in R\). Let \(L\) be a splitting field of the product \(f_1 \cdots f_n\) over \(F\), and choose a root \(\alpha_i \in L\) of each \(f_i\). Evaluate the identity at \(x_{f_i} = \alpha_i\) and at every other \(x_f = 0\). The right-hand side becomes \(0\), while the left-hand side remains \(1\), a contradiction. Hence \(I \neq R\).
+for finitely many \(f_i\) and some \(g_i \in R\). Let \(L\) be a splitting field of the product \(f_1 \cdots f_n\) over \(F\), and choose a root \(\alpha_i \in L\) of each \(f_i\). Evaluate the identity at \(x_{f_i} = \alpha_i\) and at every other \(x_f = 0\). The right-hand side becomes 0, while the left-hand side remains 1, a contradiction. Hence \(I \neq R\).
 
 Take a maximal ideal \(\mathfrak{m} \supseteq I\) and set \(E = R/\mathfrak{m}\). The composite \(F \to R \to E\) is injective because \(F \cap \mathfrak{m} = 0\), so \(E\) is an extension of \(F\). In \(E\), the element \(x_f \bmod \mathfrak{m}\) is a root of \(f\) by construction of \(I\). \(\square\)
 

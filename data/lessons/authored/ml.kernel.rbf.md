@@ -34,9 +34,9 @@ Each polynomial kernel $(\gamma x\cdot y)^m/m!$ is positive semidefinite, and a 
 **Step 2.** $k=e^{-2}=0.1353$.
 **Step 3.** With $\gamma=0.1$ the same distance gives $e^{-0.2}=0.8187$.
 
-**Answer.** $0.1353$ at $\gamma=1$ and $0.8187$ at $\gamma=0.1$.
+**Answer.** 0.1353 at $\gamma=1$ and 0.8187 at $\gamma=0.1$.
 
-**Check.** The length scale is $1/\sqrt{2\gamma}$: $0.707$ at $\gamma=1$ and $2.24$ at $\gamma=0.1$, so the smaller $\gamma$ gives a smoother, longer-range kernel.
+**Check.** The length scale is $1/\sqrt{2\gamma}$: 0.707 at $\gamma=1$ and 2.24 at $\gamma=0.1$, so the smaller $\gamma$ gives a smoother, longer-range kernel.
 
 ### Common mistake
 

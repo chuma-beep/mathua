@@ -42,7 +42,7 @@ Take $G = \mathbb{Z}^2$ and $S = \{(1,0), (0,1)\}$.
 
 **Step 3.** The result is the square grid, in which every vertex has exactly four neighbours: $(m \pm 1, n)$ and $(m, n \pm 1)$.
 
-**Step 4.** Two vertices $(m,n)$ and $(p,q)$ are joined by a path of length $|m-p| + |q-p|$ and by no shorter path, since each edge changes exactly one coordinate by $1$.
+**Step 4.** Two vertices $(m,n)$ and $(p,q)$ are joined by a path of length $|m-p| + |q-p|$ and by no shorter path, since each edge changes exactly one coordinate by 1.
 
 **Answer.** $C(\mathbb{Z}^2, \{(1,0),(0,1)\})$ is the square grid, and the graph distance from $(0,0)$ to $(m,n)$ is the taxicab distance $|m| + |n|$.
 
@@ -50,4 +50,4 @@ Take $G = \mathbb{Z}^2$ and $S = \{(1,0), (0,1)\}$.
 
 ### Counterexample
 
-The Cayley graph depends on the generating set, not just on the group. For $G = \mathbb{Z}$ with $S = \{1\}$ the graph is a bi-infinite path: every vertex has degree $2$ and there are no cycles. For the same group with $S = \{2,3\}$ every vertex is joined to $n \pm 2$ and $n \pm 3$, so every vertex has degree $4$ and there is a cycle $0 \to 2 \to 5 \to 3 \to 0$, whose step differences are $+2, +3, -2, -3$. So "the" Cayley graph is defined only once a generating set is fixed, and degree and girth are generating-set artefacts while, by the growth theorem, the growth type is not.
+The Cayley graph depends on the generating set, not just on the group. For $G = \mathbb{Z}$ with $S = \{1\}$ the graph is a bi-infinite path: every vertex has degree 2 and there are no cycles. For the same group with $S = \{2,3\}$ every vertex is joined to $n \pm 2$ and $n \pm 3$, so every vertex has degree 4 and there is a cycle $0 \to 2 \to 5 \to 3 \to 0$, whose step differences are $+2, +3, -2, -3$. So "the" Cayley graph is defined only once a generating set is fixed, and degree and girth are generating-set artefacts while, by the growth theorem, the growth type is not.

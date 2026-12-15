@@ -28,7 +28,7 @@ Solve the quadratic program "minimise \((x-2)^2+(y-2)^2\) subject to \(x+y\le3\)
 
 **Step 4. Test.** The multiplier is nonnegative, so the constraint belongs in the working set and \((1.5,1.5)\) is optimal.
 
-**Answer.** The optimum is \((1.5,1.5)\) with value \(0.5\) and one active constraint.
+**Answer.** The optimum is \((1.5,1.5)\) with value 0.5 and one active constraint.
 
 **Check.** Moving along \(x+y=3\) in either direction increases the distance to \((2,2)\), so no feasible descent direction remains.
 

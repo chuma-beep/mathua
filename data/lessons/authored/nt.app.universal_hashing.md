@@ -53,9 +53,9 @@ Take $p=7$, $m=3$, and the pair $x=0$, $y=3$.
 
 **Step 4.** Check a colliding member: $a=1$, $b=0$ gives $h(0)=0$ and $h(3)=3\bmod3=0$, a collision.
 
-**Answer.** Collisions exist but are bounded by $1/3$; a count over the family confirms at most $14$ of the $42$ functions collide on this pair.
+**Answer.** Collisions exist but are bounded by $1/3$; a count over the family confirms at most 14 of the 42 functions collide on this pair.
 
-**Check.** The naive alternative $h(x)=x\bmod m$ collides on this pair for **every** choice of parameters, a rate of $1$ rather than $1/m$ — the reason the extra mod $p$ layer matters.
+**Check.** The naive alternative $h(x)=x\bmod m$ collides on this pair for **every** choice of parameters, a rate of 1 rather than $1/m$ — the reason the extra mod $p$ layer matters.
 
 ### Common mistake
 

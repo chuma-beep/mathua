@@ -39,7 +39,7 @@ Maximise $f(x,y)=xy$ subject to $x+y=10$, $x,y>0$.
 
 **Step 3.** The constraint then gives $x=y=5$, with $f=25$.
 
-**Answer.** The maximum is $25$ at $(5,5)$.
+**Answer.** The maximum is 25 at $(5,5)$.
 
 **Check.** Write $y=10-x$; then $f=x(10-x)=25-(x-5)^2\le25$, with equality only at $x=5$.
 

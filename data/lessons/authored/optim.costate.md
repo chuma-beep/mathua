@@ -30,7 +30,7 @@ For \(\min \int_0^1 (x^2+u^2)\) with \(\dot x = u\), \(x(0)=1\), free \(x(1)\), 
 
 **Step 4.** The costate is the shadow price of the state: increasing \(x(0)\) by \(\delta\) raises the optimal cost by approximately \(p(0)\delta\).
 
-**Answer.** \(p(0) = 2\tanh 1 \approx 1.523\), so a unit increase in the initial state costs about \(1.52\).
+**Answer.** \(p(0) = 2\tanh 1 \approx 1.523\), so a unit increase in the initial state costs about 1.52.
 
 **Check.** The optimal value as a function of \(x(0)\) is \(V(x_0) = x_0^2\tanh 1\), whose derivative at \(x_0=1\) is \(2\tanh 1\), matching \(p(0)\).
 

@@ -48,7 +48,7 @@ and the diagonal is
 
 $$R_{2,2}=R_{2,1}+\frac{R_{2,1}-R_{1,1}}{15}=1.718319+\frac{-0.000542}{15}=1.718283.$$
 
-The exact value is $1.718282$, so two extrapolations already give five correct decimal places.
+The exact value is 1.718282, so two extrapolations already give five correct decimal places.
 
 ## Derivation
 

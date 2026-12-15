@@ -36,8 +36,8 @@ Differentiating the sum of squares term by term gives the gradient. For the like
 
 ## Worked example
 
-**Step 1.** Targets $2,4,6$ with predictions $2.5,4.5,5.5$.
-**Step 2.** Residuals $0.5,0.5,-0.5$, squares $0.25,0.25,0.25$.
+**Step 1.** Targets 2,4,6 with predictions 2.5,4.5,5.5.
+**Step 2.** Residuals $0.5,0.5,-0.5$, squares 0.25,0.25,0.25.
 **Step 3.** MSE $=0.75/3=0.25$, RMSE $=0.5$.
 
 **Answer.** $\mathrm{MSE}=0.25$ and $\mathrm{RMSE}=0.5$.

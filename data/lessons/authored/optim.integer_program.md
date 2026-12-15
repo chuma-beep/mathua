@@ -20,11 +20,11 @@ Integer programming is where linear models meet combinatorial decisions. The mod
 
 Solve "maximise \(5x+4y\) subject to \(6x+4y\le13\), \(x,y\ge0\) integers".
 
-**Step 1. Enumerate \(x\).** If \(x=0\), \(y\le3.25\) so \(y=3\) with value \(12\). If \(x=1\), \(y\le1.75\) so \(y=1\) with value \(9\). If \(x=2\), \(y\le0.25\) so \(y=0\) with value \(10\).
+**Step 1. Enumerate \(x\).** If \(x=0\), \(y\le3.25\) so \(y=3\) with value 12. If \(x=1\), \(y\le1.75\) so \(y=1\) with value 9. If \(x=2\), \(y\le0.25\) so \(y=0\) with value 10.
 
 **Step 2. Stop.** \(x\ge3\) needs \(18>13\), so it is infeasible.
 
-**Answer.** The optimum is \((x,y)=(0,3)\) with value \(12\).
+**Answer.** The optimum is \((x,y)=(0,3)\) with value 12.
 
 **Check.** \(6\cdot0+4\cdot3=12\le13\), and every other candidate was evaluated, so no assignment does better.
 
@@ -34,4 +34,4 @@ An integer program with a bounded feasible set is solved exactly by enumeration,
 
 ### Common mistake
 
-Rounding the LP solution. Rounding \(x=2.17\) down to \(2\) is feasible here, but rounding up is not, and rounding in general can land outside the feasible set or far from the optimum.
+Rounding the LP solution. Rounding \(x=2.17\) down to 2 is feasible here, but rounding up is not, and rounding in general can land outside the feasible set or far from the optimum.

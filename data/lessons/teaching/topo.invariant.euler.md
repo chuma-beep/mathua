@@ -34,11 +34,11 @@ Compute $\chi$ of the torus $T^2 = S^1 \times S^1$.
 
 **Step 2.** $\chi(T^2) = \chi(S^1) \cdot \chi(S^1)$ by the product formula, so $0 \cdot 0 = 0$.
 
-**Step 3.** Check from cells: $T^2$ has $1$ vertex, $2$ edges, $1$ face, giving $1 - 2 + 1 = 0$.
+**Step 3.** Check from cells: $T^2$ has 1 vertex, 2 edges, 1 face, giving $1 - 2 + 1 = 0$.
 
 **Answer.** $\chi(T^2) = 0$, and the same formula gives $\chi(\mathbb{RP}^2) = 1$ and $\chi(S^2) = 2$.
 
-**Check.** The genus formula $\chi = 2 - 2g$ gives $0$ for $g = 1$, agreeing.
+**Check.** The genus formula $\chi = 2 - 2g$ gives 0 for $g = 1$, agreeing.
 
 ### Counterexample
 

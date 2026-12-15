@@ -40,15 +40,15 @@ For each $g \in G$ let $L_g : G \to G$ be left multiplication, $L_g(x) = gx$. It
 
 Embed $C_3 = \{0,1,2\}$ additively into $S_3$.
 
-**Step 1.** Translation by $0$ is the identity.
+**Step 1.** Translation by 0 is the identity.
 
-**Step 2.** Translation by $1$ sends $(0,1,2)$ to $(1,2,0)$, which is the cycle $(0\,1\,2)$.
+**Step 2.** Translation by 1 sends $(0,1,2)$ to $(1,2,0)$, which is the cycle $(0\,1\,2)$.
 
-**Step 3.** Translation by $2$ is $(0\,2\,1)$.
+**Step 3.** Translation by 2 is $(0\,2\,1)$.
 
 **Answer.** $\operatorname{im}\varphi = \{e, (012), (021)\} = A_3$.
 
-**Check.** The image has order $3$, matching $|C_3|$, and it is the subgroup of even permutations, which is the only subgroup of order $3$ in $S_3$.
+**Check.** The image has order 3, matching $|C_3|$, and it is the subgroup of even permutations, which is the only subgroup of order 3 in $S_3$.
 
 ### Counterexample
 

@@ -32,11 +32,11 @@ The restriction is a homomorphism $H \to GL(V)$ by composing with the inclusion,
 
 Restrict the standard representation of $S_3$ to $A_3$.
 
-**Step 1.** $A_3$ is cyclic of order $3$, and the restricted character takes values $2$ at the identity and $-1$ at the two 3-cycles.
+**Step 1.** $A_3$ is cyclic of order 3, and the restricted character takes values 2 at the identity and $-1$ at the two 3-cycles.
 
 **Step 2.** The characters of $A_3$ are the three linear ones with values on a generator $\omega, \omega^2, 1$.
 
-**Step 3.** The restriction is $\omega \oplus \omega^2$, of dimension $2$.
+**Step 3.** The restriction is $\omega \oplus \omega^2$, of dimension 2.
 
 **Answer.** The standard representation restricts to the sum of the two nontrivial characters of $A_3$.
 
@@ -44,4 +44,4 @@ Restrict the standard representation of $S_3$ to $A_3$.
 
 ### Counterexample
 
-Restriction need not stay irreducible, and the trivial representation restricted to a subgroup is still trivial, so irreducibility can persist; the failure is in the other direction. Restricting the 2-dimensional irreducible of $S_3$ to the order-2 subgroup gives two copies of the trivial character, since the transposition acts with trace $0$ and eigenvalues $1, -1$; two distinct eigenvalues mean the restriction splits completely. Clifford's theorem describes the general structure.
+Restriction need not stay irreducible, and the trivial representation restricted to a subgroup is still trivial, so irreducibility can persist; the failure is in the other direction. Restricting the 2-dimensional irreducible of $S_3$ to the order-2 subgroup gives two copies of the trivial character, since the transposition acts with trace 0 and eigenvalues $1, -1$; two distinct eigenvalues mean the restriction splits completely. Clifford's theorem describes the general structure.

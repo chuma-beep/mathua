@@ -45,4 +45,4 @@ $$ d(x_n,(0,1)) = \sqrt{(1/n)^2 + (1/n)^2} = \frac{\sqrt{2}}{n}. $$
 
 ### Counterexample
 
-With the discrete metric $d(x,y)=1$ for $x \ne y$, a sequence converges only if it is eventually constant. The sequence $1/n$ is Cauchy-looking but does not converge: for $\varepsilon = 1/2$ every tail contains two distinct points at distance $1$. Convergence is a statement about the topology, so changing the metric without changing the underlying set can destroy it.
+With the discrete metric $d(x,y)=1$ for $x \ne y$, a sequence converges only if it is eventually constant. The sequence $1/n$ is Cauchy-looking but does not converge: for $\varepsilon = 1/2$ every tail contains two distinct points at distance 1. Convergence is a statement about the topology, so changing the metric without changing the underlying set can destroy it.

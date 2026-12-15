@@ -20,21 +20,21 @@ The salesman relaxation is a degree problem plus cycle elimination, and the valu
 
 ## Worked example
 
-Four cities at the corners of a unit square, edges of length \(1\) along the sides and \(\sqrt2\) on the diagonals.
+Four cities at the corners of a unit square, edges of length 1 along the sides and \(\sqrt2\) on the diagonals.
 
-**Step 1.** The optimal tour uses the four sides and costs \(4\).
+**Step 1.** The optimal tour uses the four sides and costs 4.
 
-**Step 2.** The degree-constrained LP relaxation allows every edge weight \(x_{ij} \in [0,1]\) with each vertex degree \(2\). Setting \(x = 0.5\) on all four sides and \(0\) on the diagonals gives degree \(1\)? Each corner touches two sides, so \(0.5 + 0.5 = 1\), which is below \(2\).
+**Step 2.** The degree-constrained LP relaxation allows every edge weight \(x_{ij} \in [0,1]\) with each vertex degree 2. Setting \(x = 0.5\) on all four sides and 0 on the diagonals gives degree 1? Each corner touches two sides, so \(0.5 + 0.5 = 1\), which is below 2.
 
-**Step 3.** Instead set \(x = 1\) on all four sides: degree \(2\) at every vertex, cost \(4\), which is integral and optimal, so this instance has no gap.
+**Step 3.** Instead set \(x = 1\) on all four sides: degree 2 at every vertex, cost 4, which is integral and optimal, so this instance has no gap.
 
-**Step 4.** Now remove one side, leaving a path. The LP sets the removed side to \(0\), and the two endpoints need another unit each, supplied fractionally by the two diagonals at \(x = 0.5\) each: cost \(1 + 1 + 0.5\sqrt2 + 0.5\sqrt2 = 2 + \sqrt2 \approx 3.414\), below the true tour cost of \(4\).
+**Step 4.** Now remove one side, leaving a path. The LP sets the removed side to 0, and the two endpoints need another unit each, supplied fractionally by the two diagonals at \(x = 0.5\) each: cost \(1 + 1 + 0.5\sqrt2 + 0.5\sqrt2 = 2 + \sqrt2 \approx 3.414\), below the true tour cost of 4.
 
-**Answer.** The LP relaxation is fractional on the path instance and its value is \(3.414\).
+**Answer.** The LP relaxation is fractional on the path instance and its value is 3.414.
 
-**Step 5.** The subtour elimination constraint for the two endpoints says the total weight leaving that pair is at least \(2\), which the fractional solution violates, since it leaves through two half-diagonals totalling \(1.414\).
+**Step 5.** The subtour elimination constraint for the two endpoints says the total weight leaving that pair is at least 2, which the fractional solution violates, since it leaves through two half-diagonals totalling 1.414.
 
-**Check.** Adding that cut raises the LP value to \(4\), matching the tour.
+**Check.** Adding that cut raises the LP value to 4, matching the tour.
 
 ## Derivation
 

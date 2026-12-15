@@ -26,9 +26,9 @@ Precondition \(A=\mathrm{diag}(1,100)\) to reduce the condition number.
 
 **Step 1. Condition number.** \(\kappa=100\).
 
-**Step 2. Choose \(M^{-1}=\mathrm{diag}(1,1/100)\).** Then \(M^{-1}A=I\), with condition number \(1\).
+**Step 2. Choose \(M^{-1}=\mathrm{diag}(1,1/100)\).** Then \(M^{-1}A=I\), with condition number 1.
 
-**Step 3. Interpret.** Gradient descent on the preconditioned system converges in one step, while on the original it needs about \(100\) iterations for a fixed accuracy.
+**Step 3. Interpret.** Gradient descent on the preconditioned system converges in one step, while on the original it needs about 100 iterations for a fixed accuracy.
 
 **Answer.** A diagonal preconditioner removes the scale difference exactly.
 

@@ -28,7 +28,7 @@ Let $\Omega$ be simply connected and $0 \notin \Omega$. Then there is an analyti
 
 Fix $z_0 \in \Omega$ and set $L(z) = \int_{z_0}^{z} \frac{d\zeta}{\zeta}$. The integral is path independent because $1/\zeta$ is analytic on the simply connected $\Omega$, and $L'(z) = 1/z$. Then
 $$\frac{d}{dz}\left(\frac{e^{L(z)}}{z}\right) = \frac{e^{L(z)}L'(z) z - e^{L(z)}}{z^2} = 0,$$
-so $e^{L(z)}/z$ is constant, equal to $e^{L(z_0)}/z_0$; choose the additive constant so the value is $1$. Two branches differ by a function whose exponential is $1$, hence by $2\pi i k$.
+so $e^{L(z)}/z$ is constant, equal to $e^{L(z_0)}/z_0$; choose the additive constant so the value is 1. Two branches differ by a function whose exponential is 1, hence by $2\pi i k$.
 
 ## Worked example
 

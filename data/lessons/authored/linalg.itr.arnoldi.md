@@ -38,7 +38,7 @@ $A=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, $q=(1,0)$.
 
 **Answer.** $H_2=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, the matrix itself.
 
-**Check.** Eigenvalues $3.6972$ and $1.3028$ come from $H_2$ and match $\lambda^2-7\lambda+11=0$.
+**Check.** Eigenvalues 3.6972 and 1.3028 come from $H_2$ and match $\lambda^2-7\lambda+11=0$.
 
 ### Common mistake
 

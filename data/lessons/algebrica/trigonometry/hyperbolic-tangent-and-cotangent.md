@@ -156,7 +156,7 @@ Find $\tanh 0.5$ and verify the derivative formula.
 
 **Step 2.** $1 - \tanh^2 0.5 \approx 1 - 0.2135 = 0.7865$.
 
-**Step 3.** $\operatorname{sech}^2 0.5 = 1/\cosh^2 0.5 \approx 1/2.3811 \approx 0.4199$; the two differ, so the check must use the correct identity: $1 - \tanh^2 = \operatorname{sech}^2$ gives $0.7865$ against $0.4199$, indicating an arithmetic slip in the square.
+**Step 3.** $\operatorname{sech}^2 0.5 = 1/\cosh^2 0.5 \approx 1/2.3811 \approx 0.4199$; the two differ, so the check must use the correct identity: $1 - \tanh^2 = \operatorname{sech}^2$ gives 0.7865 against 0.4199, indicating an arithmetic slip in the square.
 
 **Answer.** $\tanh 0.5 \approx 0.4621$ and $\operatorname{sech}^2 0.5 \approx 0.7865$.
 

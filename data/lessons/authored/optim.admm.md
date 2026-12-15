@@ -58,7 +58,7 @@ x^1 = 2, \quad z^1 = 0, \quad u^1 = 2, \qquad
 x^2 = \tfrac{4}{3}, \quad z^2 = \tfrac{4}{9}, \quad u^2 = \tfrac{26}{9}.
 \]
 
-Each number is obtained by substituting into the update above: \(x^1 = (6+0-0)/3 = 2\), then \(z^1 = (2+0-2)/3 = 0\), then \(u^1 = 0+2-0 = 2\), and in the second sweep \(x^2 = (6+0-2)/3 = 4/3\), \(z^2 = (4/3+2-2)/3 = 4/9\), \(u^2 = 2+4/3-4/9 = 26/9\). The constraint residual after two sweeps is \(x^2 - z^2 = 8/9\), so the constraint is not yet satisfied exactly. The blocks move from \(2\) and \(0\) toward the common minimiser \(x = z = 1\), obtained by minimising \((x-3)^2 + (x+1)^2\).
+Each number is obtained by substituting into the update above: \(x^1 = (6+0-0)/3 = 2\), then \(z^1 = (2+0-2)/3 = 0\), then \(u^1 = 0+2-0 = 2\), and in the second sweep \(x^2 = (6+0-2)/3 = 4/3\), \(z^2 = (4/3+2-2)/3 = 4/9\), \(u^2 = 2+4/3-4/9 = 26/9\). The constraint residual after two sweeps is \(x^2 - z^2 = 8/9\), so the constraint is not yet satisfied exactly. The blocks move from 2 and 0 toward the common minimiser \(x = z = 1\), obtained by minimising \((x-3)^2 + (x+1)^2\).
 
 ## Residuals, stopping and convergence
 

@@ -30,11 +30,11 @@ The constant term of $\det(\lambda I-A)$ is $\det(-A)=(-1)^n\det A$ and also $(-
 
 For the upper triangular matrix $A=\begin{pmatrix}1&2&3\\0&2&4\\0&0&3\end{pmatrix}$.
 
-**Step 1.** A triangular matrix has its eigenvalues on the diagonal: $1,2,3$.
+**Step 1.** A triangular matrix has its eigenvalues on the diagonal: 1,2,3.
 
 **Step 2.** $\det A=1\cdot2\cdot3=6$ by the same triangularity.
 
-**Step 3.** $\det(A^2)=6^2=36$ and the eigenvalues of $A^2$ are $1,4,9$, whose product is 36.
+**Step 3.** $\det(A^2)=6^2=36$ and the eigenvalues of $A^2$ are 1,4,9, whose product is 36.
 
 **Answer.** $\det A=6=\prod\lambda_i$.
 

@@ -27,15 +27,15 @@ Expand $|\mathbf p+\mathbf q|^2=|\mathbf p|^2+2\mathbf p\cdot\mathbf q+|\mathbf 
 
 ## Worked example
 
-Add $5$ and $3$ at $60^\circ$.
+Add 5 and 3 at $60^\circ$.
 
-**Step 1.** Squares: $25$ and $9$.
+**Step 1.** Squares: 25 and 9.
 
 **Step 2.** Cross term: $2(5)(3)(0.5)=15$.
 
 **Step 3.** Sum and root: $\sqrt{49}=7$.
 
-**Answer.** The resultant is $7$.
+**Answer.** The resultant is 7.
 
 **Check.** It lies between $|5-3|=2$ and $5+3=8$, as any sum of these lengths must.
 

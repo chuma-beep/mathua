@@ -30,11 +30,11 @@ Write $p(x) = (x-c)^m q(x)$ with $q$ continuous and $q(c)\neq 0$. For $x$ close 
 
 **Step 1.** Take $f(x) = (x-1)^2(x+2)^3$.
 
-**Step 2.** At $x=1$ the multiplicity is $2$, which is even, so the graph touches the axis and turns back. On both sides the factor $(x-1)^2 > 0$ and $(x+2)^3 > 0$, so $f > 0$ near $1$.
+**Step 2.** At $x=1$ the multiplicity is 2, which is even, so the graph touches the axis and turns back. On both sides the factor $(x-1)^2 > 0$ and $(x+2)^3 > 0$, so $f > 0$ near 1.
 
-**Step 3.** At $x=-2$ the multiplicity is $3$, which is odd, so the graph crosses. For $x$ slightly greater than $-2$, $(x+2)^3 > 0$ and $f > 0$; slightly less, $(x+2)^3 < 0$ and $f < 0$.
+**Step 3.** At $x=-2$ the multiplicity is 3, which is odd, so the graph crosses. For $x$ slightly greater than $-2$, $(x+2)^3 > 0$ and $f > 0$; slightly less, $(x+2)^3 < 0$ and $f < 0$.
 
-**Step 4.** The degree is $5$, so the ends behave like $x^5$: down on the left, up on the right.
+**Step 4.** The degree is 5, so the ends behave like $x^5$: down on the left, up on the right.
 
 **Answer.** $f$ touches at $x=1$, crosses at $x=-2$, and has end behaviour of an odd-degree polynomial.
 

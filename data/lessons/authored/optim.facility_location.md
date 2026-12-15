@@ -20,17 +20,17 @@ Facility location is a fixed-charge model whose relaxation is weak until the ass
 
 ## Worked example
 
-Two clients at positions \(0\) and \(3\), two candidate facilities at the same positions, opening cost \(10\) each, assignment cost equal to distance.
+Two clients at positions 0 and 3, two candidate facilities at the same positions, opening cost 10 each, assignment cost equal to distance.
 
-**Step 1.** Open both facilities: cost \(20\), assignment cost \(0\), total \(20\).
+**Step 1.** Open both facilities: cost 20, assignment cost 0, total 20.
 
-**Step 2.** Open only the facility at \(0\): cost \(10\), and the client at \(3\) travels \(3\), total \(13\).
+**Step 2.** Open only the facility at 0: cost 10, and the client at 3 travels 3, total 13.
 
-**Step 3.** Open only the facility at \(3\): cost \(10\), and the client at \(0\) travels \(3\), total \(13\).
+**Step 3.** Open only the facility at 3: cost 10, and the client at 0 travels 3, total 13.
 
-**Answer.** The optimum is one facility, cost \(13\).
+**Answer.** The optimum is one facility, cost 13.
 
-**Check.** No plan costs less: opening zero facilities serves no client, and the two-facility plan costs \(20\).
+**Check.** No plan costs less: opening zero facilities serves no client, and the two-facility plan costs 20.
 
 ## Derivation
 

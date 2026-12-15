@@ -20,15 +20,15 @@ Separating the two views makes it clear why decoupled decay is preferred with ad
 
 ## Worked example
 
-Compare weight decay as a penalty and as a projection on \(w=1\) with \(\eta=0.1\), \(\lambda=0.01\), gradient \(0\).
+Compare weight decay as a penalty and as a projection on \(w=1\) with \(\eta=0.1\), \(\lambda=0.01\), gradient 0.
 
 **Step 1. Penalty view.** The objective gains \(\tfrac{\lambda}{2}w^2\), so the gradient is \(0.01\cdot1=0.01\) and the step is \(-0.001\).
 
-**Step 2. Projection view.** Multiply by \(1-\eta\lambda=0.999\), giving \(0.999\), the same result.
+**Step 2. Projection view.** Multiply by \(1-\eta\lambda=0.999\), giving 0.999, the same result.
 
 **Step 3. Note the agreement.** A quadratic penalty and a multiplicative shrink coincide for small steps.
 
-**Answer.** Both readings give \(0.999\), and they diverge only when the adaptive denominator is involved.
+**Answer.** Both readings give 0.999, and they diverge only when the adaptive denominator is involved.
 
 **Check.** With \(\eta\lambda\ge1\) the projection would flip the sign, which is why the step must be small relative to the decay.
 

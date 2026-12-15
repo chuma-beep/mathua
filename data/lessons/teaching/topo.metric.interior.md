@@ -31,15 +31,15 @@ For the complement identity, $x \in \operatorname{int} A$ iff some ball around $
 
 Compute the interior, closure and boundary of $A=[0,1)\cup\{2\}$ in $\mathbb{R}$.
 
-**Step 1.** Interior: points of $(0,1)$ have room on both sides inside $A$, so $(0,1)\subseteq\operatorname{int}A$. The point $0$ has no ball inside $A$ (every ball contains negative numbers), and $2$ is isolated, so $\operatorname{int}A=(0,1)$.
+**Step 1.** Interior: points of $(0,1)$ have room on both sides inside $A$, so $(0,1)\subseteq\operatorname{int}A$. The point 0 has no ball inside $A$ (every ball contains negative numbers), and 2 is isolated, so $\operatorname{int}A=(0,1)$.
 
-**Step 2.** Closure: $[0,1]$ is the closure of $[0,1)$, and $2$ is already closed, so $\overline{A}=[0,1]\cup\{2\}$.
+**Step 2.** Closure: $[0,1]$ is the closure of $[0,1)$, and 2 is already closed, so $\overline{A}=[0,1]\cup\{2\}$.
 
 **Step 3.** Boundary: $\overline{A}\setminus\operatorname{int}A = \{0,1,2\}$.
 
 **Answer.** Interior $(0,1)$, closure $[0,1]\cup\{2\}$, boundary $\{0,1,2\}$.
 
-**Check.** The boundary points are exactly those every ball around which meets both $A$ and its complement: near $1$, $A$ contains points below and the complement contains points above; near $2$, the complement fills the punctured ball.
+**Check.** The boundary points are exactly those every ball around which meets both $A$ and its complement: near 1, $A$ contains points below and the complement contains points above; near 2, the complement fills the punctured ball.
 
 ### Counterexample
 

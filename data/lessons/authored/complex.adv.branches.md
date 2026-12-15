@@ -49,7 +49,7 @@ use the same formula. For \(-1-i\), the point lies in the third quadrant and its
 L(e^{i\theta}) = i\theta + 2\pi i k(\theta)
 \]
 
-for a continuous integer-valued function \(k\). A continuous integer-valued function on the connected interval \([0, 2\pi]\) is constant, so \(L(e^{2\pi i}) - L(e^{0}) = 2\pi i\). But \(e^{2\pi i} = e^{0} = 1\), so the left side is \(0\). The contradiction is the winding of the circle around the origin.
+for a continuous integer-valued function \(k\). A continuous integer-valued function on the connected interval \([0, 2\pi]\) is constant, so \(L(e^{2\pi i}) - L(e^{0}) = 2\pi i\). But \(e^{2\pi i} = e^{0} = 1\), so the left side is 0. The contradiction is the winding of the circle around the origin.
 
 ## The branch cut and the jump
 
@@ -131,7 +131,7 @@ while
 \operatorname{Log}(-1) + \operatorname{Log}(-1) = i\pi + i\pi = 2\pi i.
 \]
 
-The sum is a logarithm of \(zw\), because its exponential is \(1\), but it is not the principal logarithm. The correct statement is
+The sum is a logarithm of \(zw\), because its exponential is 1, but it is not the principal logarithm. The correct statement is
 
 \[
 \operatorname{Log}(zw) = \operatorname{Log} z + \operatorname{Log} w + 2\pi i k

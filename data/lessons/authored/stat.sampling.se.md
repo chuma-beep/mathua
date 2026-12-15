@@ -24,11 +24,11 @@ A sample of $n = 36$ has standard deviation $s = 12$. The standard error of the 
 
 $$SE = \frac{12}{\sqrt{36}} = 2.$$
 
-A rough $95\%$ interval is the estimate plus or minus about two standard errors, so a mean of $50$ gives $(46, 54)$.
+A rough $95\%$ interval is the estimate plus or minus about two standard errors, so a mean of 50 gives $(46, 54)$.
 
 If the sample were four times larger, $n = 144$, the standard error would halve to $12/12 = 1$ and the interval would narrow to about $(48, 52)$. Quadrupling the sample is what doubling the precision costs.
 
-The same data have a standard deviation of $12$ regardless of the sample size. The standard deviation describes one observation; the standard error describes the estimate.
+The same data have a standard deviation of 12 regardless of the sample size. The standard deviation describes one observation; the standard error describes the estimate.
 
 ## Derivation
 

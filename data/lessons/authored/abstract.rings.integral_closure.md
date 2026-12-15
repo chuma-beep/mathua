@@ -36,7 +36,7 @@ Show $\sqrt2$ is integral over $\mathbb{Z}$ and $\frac12$ is not.
 
 **Step 2.** $\frac12$ would satisfy a monic $x^n + a_{n-1}x^{n-1} + \cdots = 0$ with integers; multiplying by $2^n$ gives $1 + 2a_{n-1} + \cdots = 0$.
 
-**Step 3.** That expresses $1$ as an even integer, a contradiction.
+**Step 3.** That expresses 1 as an even integer, a contradiction.
 
 **Answer.** $\sqrt2$ is integral, $\frac12$ is not, so the integral closure of $\mathbb{Z}$ in $\mathbb{Q}$ is $\mathbb{Z}$.
 

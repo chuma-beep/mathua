@@ -47,7 +47,7 @@ Show \((0,1)\) is not compact. Let \(U_n = (1/n, 1)\) for \(n \ge 2\). Each \(U_
 
 **Answer.** No finite subcover exists, so \((0,1)\) is not compact, while \([0,1]\) is closed and bounded hence compact.
 
-**Check.** The missing point is exactly \(0\): the cover creeps towards it and never reaches it, which is the standard way openness-to-the-boundary defeats compactness.
+**Check.** The missing point is exactly 0: the cover creeps towards it and never reaches it, which is the standard way openness-to-the-boundary defeats compactness.
 
 ### Counterexample
 

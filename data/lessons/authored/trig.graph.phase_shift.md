@@ -53,4 +53,4 @@ Find the phase shift of $y = \sin(3x - \pi/4)$.
 
 ### Counterexample
 
-The phase shift is not the constant term, and using $\pi/4$ instead of $\pi/12$ displaces the graph by three times too much. The constant is in the argument's scale, so it must be divided by $B$. This error is common when the coefficient is not $1$, and it changes every feature's position.
+The phase shift is not the constant term, and using $\pi/4$ instead of $\pi/12$ displaces the graph by three times too much. The constant is in the argument's scale, so it must be divided by $B$. This error is common when the coefficient is not 1, and it changes every feature's position.

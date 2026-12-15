@@ -34,8 +34,8 @@ Show $f(x) = x/2 + 1$ on $\mathbb{R}$ has exactly one fixed point.
 
 **Answer.** The unique fixed point is $x = 2$.
 
-**Check.** Iterating from $x_0 = 0$ gives $0, 1, 1.5, 1.75, 1.875, \ldots$ converging to $2$ with error halving each step.
+**Check.** Iterating from $x_0 = 0$ gives $0, 1, 1.5, 1.75, 1.875, \ldots$ converging to 2 with error halving each step.
 
 ### Counterexample
 
-The strict inequality $q < 1$ cannot be relaxed to $q \le 1$. The map $f(x) = x + 1$ is nonexpansive with $q = 1$ and has no fixed point at all, while $f(x) = x$ has every point fixed. Both are isometries, and both show that the contraction constant must be bounded away from $1$.
+The strict inequality $q < 1$ cannot be relaxed to $q \le 1$. The map $f(x) = x + 1$ is nonexpansive with $q = 1$ and has no fixed point at all, while $f(x) = x$ has every point fixed. Both are isometries, and both show that the contraction constant must be bounded away from 1.

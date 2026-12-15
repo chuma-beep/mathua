@@ -28,11 +28,11 @@ Expand the expected squared distance: $E\|w_{k+1}-w^*\|^2=\|w_k-w^*\|^2-2\eta_k(
 
 ## Worked example
 
-**Step 1.** Full-batch gradient has norm 2; minibatch of 32 estimates it with standard error $0.5$.
-**Step 2.** With $\eta=0.01$ the progress per step is $0.02$ and the noise contribution is $0.01^2\cdot0.25=2.5\times10^{-5}$.
+**Step 1.** Full-batch gradient has norm 2; minibatch of 32 estimates it with standard error 0.5.
+**Step 2.** With $\eta=0.01$ the progress per step is 0.02 and the noise contribution is $0.01^2\cdot0.25=2.5\times10^{-5}$.
 **Step 3.** Halving $\eta$ halves the progress but quarters the noise floor.
 
-**Answer.** progress $0.02$ per step against a noise floor of $2.5\times10^{-5}$.
+**Answer.** progress 0.02 per step against a noise floor of $2.5\times10^{-5}$.
 
 **Check.** At $\eta=0.001$ the noise floor falls to $2.5\times10^{-7}$, which is why the final phase of training uses a small step.
 

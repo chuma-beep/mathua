@@ -38,7 +38,7 @@ Take $M=\begin{pmatrix}4&2\\2&3\end{pmatrix}$.
 
 **Answer.** $S=2$ and $\det M=8$.
 
-**Check.** The eigenvalues $5.5616$ and $1.4384$ are positive, so $M$ is positive definite and $S=2>0$ as the theorem predicts.
+**Check.** The eigenvalues 5.5616 and 1.4384 are positive, so $M$ is positive definite and $S=2>0$ as the theorem predicts.
 
 ### Common mistake
 

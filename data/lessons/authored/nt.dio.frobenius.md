@@ -30,9 +30,9 @@ First, $ab-a-b$ is not expressible: if $ab-a-b=ax+by$ then $a(b-1-x)=b(y+1)$, an
 
 ## Worked example
 
-With $a=3$, $b=5$: the bound is $15-3-5=7$, and indeed $7$ is not a sum of $3$s and $5$s, while $8=3+5$, $9=3+3+3$, $10=5+5$, $11=3+3+5$, $12=3\cdot4$, $13=3+5+5$, $14=3\cdot3+5$, and every larger number follows by adding 3s. The count is $(2)(4)/2=4$: the failures are $1,2,4,7$.
+With $a=3$, $b=5$: the bound is $15-3-5=7$, and indeed 7 is not a sum of 3s and 5s, while $8=3+5$, $9=3+3+3$, $10=5+5$, $11=3+3+5$, $12=3\cdot4$, $13=3+5+5$, $14=3\cdot3+5$, and every larger number follows by adding 3s. The count is $(2)(4)/2=4$: the failures are 1,2,4,7.
 
-**Check.** $8,9,10$ are three consecutive representable numbers, so every larger one is representable by adding 3s; $7$ is the last gap.
+**Check.** 8,9,10 are three consecutive representable numbers, so every larger one is representable by adding 3s; 7 is the last gap.
 
 ### Common mistake
 

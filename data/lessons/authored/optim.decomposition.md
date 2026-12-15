@@ -32,7 +32,7 @@ Solve \(\min x_1^2+2x_2^2\) subject to \(x_1+x_2=10\) by decomposition.
 
 **Answer.** The decomposed solution matches the joint solve, with each block solved without seeing the other's variables.
 
-**Check.** Substituting into the constraint gives \(10\), and the objective is \(44.4+22.2=66.7\), the joint minimum.
+**Check.** Substituting into the constraint gives 10, and the objective is \(44.4+22.2=66.7\), the joint minimum.
 
 ## Theorem
 

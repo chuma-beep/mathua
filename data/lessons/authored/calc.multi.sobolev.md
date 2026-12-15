@@ -47,9 +47,9 @@ Decide whether $u(x)=|x|^{1/2}$ lies in $H^1(-1,1)$.
 
 **Step 1.** $u\in L^2$: $\int_{-1}^{1}|x|dx=1<\infty$.
 
-**Step 2.** Away from $0$, $u'=\frac{1}{2}|x|^{-1/2}\operatorname{sign}x$.
+**Step 2.** Away from 0, $u'=\frac{1}{2}|x|^{-1/2}\operatorname{sign}x$.
 
-**Step 3.** $\int_{-1}^{1}(u')^2dx=\frac14\int_{-1}^{1}|x|^{-1}dx$, which diverges at $0$.
+**Step 3.** $\int_{-1}^{1}(u')^2dx=\frac14\int_{-1}^{1}|x|^{-1}dx$, which diverges at 0.
 
 **Answer.** $u\notin H^1(-1,1)$: the function is too singular at the origin.
 

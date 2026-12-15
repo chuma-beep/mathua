@@ -24,7 +24,7 @@ By the Archimedean property choose $n \in \mathbb{N}$ with $1/n < b - a$. Then $
 
 ## Worked example
 
-Find a rational strictly between $0.1$ and $0.1001$.
+Find a rational strictly between 0.1 and 0.1001.
 
 **Step 1.** $b - a = 0.0001$, so $1/n < 0.0001$ needs $n > 10000$; take $n = 10001$.
 
@@ -32,7 +32,7 @@ Find a rational strictly between $0.1$ and $0.1001$.
 
 **Step 3.** $m/n = 1001/10001 = 0.1000899\ldots$
 
-**Answer.** $q = 1001/10001$ lies strictly between $0.1$ and $0.1001$.
+**Answer.** $q = 1001/10001$ lies strictly between 0.1 and 0.1001.
 
 **Check.** $1001/10001 - 0.1 = (1001 - 1000.1)/10001 = 0.9/10001 > 0$, and $0.1001 - 1001/10001 = (1001.1001 - 1001)/10001 > 0$.
 

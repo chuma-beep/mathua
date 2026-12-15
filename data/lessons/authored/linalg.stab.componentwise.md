@@ -34,7 +34,7 @@ $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, so $A^{-1}=\begin{pmatrix}1&-1\\-1&2\e
 
 **Step 1.** $|A^{-1}||\delta b|=(0.01,0.01)$.
 
-**Step 2.** Exact $\delta x=A^{-1}\delta b=(0.01,-0.01)$, so the components have magnitudes $0.01$ each.
+**Step 2.** Exact $\delta x=A^{-1}\delta b=(0.01,-0.01)$, so the components have magnitudes 0.01 each.
 
 **Answer.** $|\delta x|\le(0.01,0.01)$, attained.
 

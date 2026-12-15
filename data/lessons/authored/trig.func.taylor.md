@@ -32,7 +32,7 @@ $\sin x = \sum_{k\ge0}\frac{(-1)^k x^{2k+1}}{(2k+1)!}$ and $\cos x = \sum_{k\ge0
 
 ## Proof
 
-The derivatives of sine cycle through four values, so the Taylor coefficients at $0$ are $1, 0, -1, 0$ repeating, giving the odd series; the cosine series follows the same way with the even coefficients. Convergence everywhere follows from the ratio test, since factorials outgrow powers. The Lagrange remainder is bounded by the next term because all derivatives are bounded by $1$.
+The derivatives of sine cycle through four values, so the Taylor coefficients at 0 are $1, 0, -1, 0$ repeating, giving the odd series; the cosine series follows the same way with the even coefficients. Convergence everywhere follows from the ratio test, since factorials outgrow powers. The Lagrange remainder is bounded by the next term because all derivatives are bounded by 1.
 
 ## Worked example
 

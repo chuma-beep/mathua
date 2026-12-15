@@ -28,13 +28,13 @@ The total variance is the trace of $\Sigma$, which equals the sum of the eigenva
 
 ## Worked example
 
-**Step 1.** Covariance eigenvalues $4,1,0.5,0.5$.
-**Step 2.** Total $6$; the first component explains $4/6=66.7\%$.
+**Step 1.** Covariance eigenvalues 4,1,0.5,0.5.
+**Step 2.** Total 6; the first component explains $4/6=66.7\%$.
 **Step 3.** The first two explain $5/6=83.3\%$.
 
 **Answer.** $66.7\%$ for one component, $83.3\%$ for two.
 
-**Check.** Keeping two components leaves reconstruction variance $1$, which is the fourth eigenvalue plus the third, matching the complementary sum.
+**Check.** Keeping two components leaves reconstruction variance 1, which is the fourth eigenvalue plus the third, matching the complementary sum.
 
 ### Common mistake
 

@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (Krull's principal ideal theorem)
 
-Let $R$ be Noetherian and $x \in R$ neither a unit nor a zero divisor. Then every minimal prime ideal containing $x$ has height $1$: there is no prime strictly between $(0)$ and a minimal prime over $(x)$.
+Let $R$ be Noetherian and $x \in R$ neither a unit nor a zero divisor. Then every minimal prime ideal containing $x$ has height 1: there is no prime strictly between $(0)$ and a minimal prime over $(x)$.
 
 ## Proof
 
@@ -36,9 +36,9 @@ Apply the theorem to $k[x,y]/(xy)$.
 
 **Step 2.** The element $x$ lies in the minimal primes $(x)$ and $(y)$.
 
-**Step 3.** Each of these has height $1$, and no prime sits strictly between $(0)$ and $(x)$.
+**Step 3.** Each of these has height 1, and no prime sits strictly between $(0)$ and $(x)$.
 
-**Answer.** Both minimal primes over $x$ have height $1$, as the theorem predicts.
+**Answer.** Both minimal primes over $x$ have height 1, as the theorem predicts.
 
 **Check.** The ring has two components meeting at the origin, and each component contributes one height-one prime, matching the geometric picture.
 

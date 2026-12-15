@@ -28,7 +28,7 @@ Membership $L'\in\mathrm{NP}$ is assumed. For hardness, take any $A\in\mathrm{NP
 
 Independence number transfers from clique through the complement graph: $G$ has a clique of size $k$ exactly when $\overline G$ has an independent set of size $k$, because a set of vertices is pairwise adjacent in $G$ exactly when it is pairwise non-adjacent in $\overline G$. Building $\overline G$ takes $O(n^2)$ time, so CLIQUE $\le_p$ INDEPENDENT SET and INDEPENDENT SET is NP-complete.
 
-Take $P_3$ with vertices $1,2,3$ and edges $\{12,23\}$. Its largest clique is $\{1,2\}$, of size 2. The complement has the single edge $\{13\}$, so $\{1,2\}$ and $\{2,3\}$ are independent sets of size 2 and no set of size 3 is independent.
+Take $P_3$ with vertices 1,2,3 and edges $\{12,23\}$. Its largest clique is $\{1,2\}$, of size 2. The complement has the single edge $\{13\}$, so $\{1,2\}$ and $\{2,3\}$ are independent sets of size 2 and no set of size 3 is independent.
 
 **Answer.** $\omega(P_3)=2=\alpha(\overline{P_3})$, and INDEPENDENT SET is NP-complete by the transfer theorem.
 

@@ -37,7 +37,7 @@ Hooke's law gives $m x'' = -kx$, a linear differential equation whose solutions 
 
 ## Worked example
 
-A $0.5$ kg mass on a spring of constant $8$ N/m is pulled $0.1$ m and released.
+A 0.5 kg mass on a spring of constant 8 N/m is pulled 0.1 m and released.
 
 **Step 1.** $\omega = \sqrt{8/0.5} = 4$ rad/s.
 

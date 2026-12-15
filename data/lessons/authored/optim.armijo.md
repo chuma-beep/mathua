@@ -20,15 +20,15 @@ Sufficient decrease is the cheapest safeguard against a useless step. It is one 
 
 Test \(\alpha=1\) and then \(\alpha=0.5\) for \(f(x)=x^2\) at \(x=2\) with direction \(p=-4\) and \(c_1=0.1\).
 
-**Step 1. The sufficient decrease target.** Here \(f(2)=4\) and \(g^\top p=4\cdot(-4)=-16\). The Armijo bound is \(4+0.1\,\alpha\,(-16)\), which is \(2.4\) at \(\alpha=1\) and \(3.2\) at \(\alpha=0.5\).
+**Step 1. The sufficient decrease target.** Here \(f(2)=4\) and \(g^\top p=4\cdot(-4)=-16\). The Armijo bound is \(4+0.1\,\alpha\,(-16)\), which is 2.4 at \(\alpha=1\) and 3.2 at \(\alpha=0.5\).
 
-**Step 2. Trial at \(\alpha=1\).** \(x+p=-2\) and \(f(-2)=4\), which is not below \(2.4\). Reject.
+**Step 2. Trial at \(\alpha=1\).** \(x+p=-2\) and \(f(-2)=4\), which is not below 2.4. Reject.
 
-**Step 3. Trial at \(\alpha=0.5\).** \(x+0.5p=0\) and \(f(0)=0\), which is below \(3.2\). Accept.
+**Step 3. Trial at \(\alpha=0.5\).** \(x+0.5p=0\) and \(f(0)=0\), which is below 3.2. Accept.
 
-**Answer.** The step length \(0.5\) is accepted; the full step is rejected because the objective did not fall by the required fraction of the predicted fall.
+**Answer.** The step length 0.5 is accepted; the full step is rejected because the objective did not fall by the required fraction of the predicted fall.
 
-**Check.** The accepted decrease is \(4\), comfortably above the required \(0.8\).
+**Check.** The accepted decrease is 4, comfortably above the required 0.8.
 
 ## Derivation
 

@@ -34,7 +34,7 @@ Roll a fair die; if the result is $y$, toss $y$ fair coins and let $X$ be the nu
 
 **Answer.** $E[X]=1.75$.
 
-**Check.** The tower property gives the same value as the direct sum over the joint distribution, and the conditional means range from $0.5$ to $3$.
+**Check.** The tower property gives the same value as the direct sum over the joint distribution, and the conditional means range from 0.5 to 3.
 
 ### Common mistake
 

@@ -35,9 +35,9 @@ Both identities follow by induction on the number of terms. For the base case $n
 
 **Step 3.** Substitute the known sums: $2\cdot 10+4$.
 
-**Step 4.** Simplify: $24$.
+**Step 4.** Simplify: 24.
 
-**Answer.** The sum is $24$, agreeing with the direct count.
+**Answer.** The sum is 24, agreeing with the direct count.
 
 **Check.** Shifting the index by $c=2$ gives $\sum_{j=3}^{6}(2(j-2)+1)=1+3+5+7=16$ for the first four odd numbers, which is a different sum; the shift must be applied to the general term too.
 

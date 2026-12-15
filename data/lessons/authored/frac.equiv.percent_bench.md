@@ -20,5 +20,5 @@ The benchmarks are worth memorising because they convert a comparison into one s
 
 Scaling a fraction to a percent scales the numerator, not the denominator.
 \(\frac{1}{8} = 12.5\) percent, so \(\frac{3}{8} = 37.5\) percent. Multiplying the denominator
-by \(8\) and reporting \(3\) percent, or multiplying the numerator by \(8\) and reporting
-\(24\) percent, both lose the denominator of \(100\).
+by 8 and reporting 3 percent, or multiplying the numerator by 8 and reporting
+24 percent, both lose the denominator of 100.

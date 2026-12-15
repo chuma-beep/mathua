@@ -20,7 +20,7 @@ Inequalities such as $\sin x \le x$ for $x \ge 0$ and $\cos x \ge 1 - x^2/2$ are
 
 ## Proof
 
-For $\sin x \le x$, let $f(x) = x - \sin x$, so $f(0) = 0$ and $f'(x) = 1 - \cos x \ge 0$. Hence $f$ is nondecreasing on $[0,\infty)$ and nonnegative there. For the cosine bound, let $g(x) = \cos x - 1 + x^2/2$, with $g(0) = g'(0) = 0$ and $g''(x) = 1 - \cos x \ge 0$, so $g'$ increases from $0$ and $g$ increases from $0$.
+For $\sin x \le x$, let $f(x) = x - \sin x$, so $f(0) = 0$ and $f'(x) = 1 - \cos x \ge 0$. Hence $f$ is nondecreasing on $[0,\infty)$ and nonnegative there. For the cosine bound, let $g(x) = \cos x - 1 + x^2/2$, with $g(0) = g'(0) = 0$ and $g''(x) = 1 - \cos x \ge 0$, so $g'$ increases from 0 and $g$ increases from 0.
 
 ## Worked example
 
@@ -34,7 +34,7 @@ Show $\sin x \ge x - x^3/6$ for $x \ge 0$.
 
 **Answer.** The inequality holds for all $x \ge 0$.
 
-**Check.** At $x = 1$ both sides are about $0.8415$ and $0.8333$, and the difference is positive as required.
+**Check.** At $x = 1$ both sides are about 0.8415 and 0.8333, and the difference is positive as required.
 
 ### Counterexample
 

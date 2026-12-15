@@ -18,11 +18,11 @@ A complete answer states the governing relation, substitutes the given values an
 
 ## Theorem (Bessel functions)
 
-The equation $x^2y''+xy'+(x^2-n^2)y=0$ has the solution $J_n(x)=\sum_{k\ge0}\frac{(-1)^k}{k!\,\Gamma(k+n+1)}\bigl(\tfrac{x}{2}\bigr)^{2k+n}$, bounded at $0$ for integer $n\ge0$; a second independent solution $Y_n$ is unbounded at $0$. On $[0,1]$ the functions $J_n(j_{n,k}x)$ are orthogonal with weight $x$, where $j_{n,k}$ are the zeros of $J_n$.
+The equation $x^2y''+xy'+(x^2-n^2)y=0$ has the solution $J_n(x)=\sum_{k\ge0}\frac{(-1)^k}{k!\,\Gamma(k+n+1)}\bigl(\tfrac{x}{2}\bigr)^{2k+n}$, bounded at 0 for integer $n\ge0$; a second independent solution $Y_n$ is unbounded at 0. On $[0,1]$ the functions $J_n(j_{n,k}x)$ are orthogonal with weight $x$, where $j_{n,k}$ are the zeros of $J_n$.
 
 ## Proof
 
-Frobenius at $x=0$ gives indicial roots $\pm n$. The root $+n$ produces the displayed series by the recursion $a_k=-a_{k-1}/(k(k+2n))$, whose coefficients stay positive in sign alternating; the second root needs the logarithmic companion. Orthogonality follows from Sturm-Liouville form $(xy')'+ (x-\frac{n^2}{x})y=0$ with weight $x$, integrated over $[0,1]$ with the boundary conditions implied by regularity at $0$ and the chosen zero at $1$.
+Frobenius at $x=0$ gives indicial roots $\pm n$. The root $+n$ produces the displayed series by the recursion $a_k=-a_{k-1}/(k(k+2n))$, whose coefficients stay positive in sign alternating; the second root needs the logarithmic companion. Orthogonality follows from Sturm-Liouville form $(xy')'+ (x-\frac{n^2}{x})y=0$ with weight $x$, integrated over $[0,1]$ with the boundary conditions implied by regularity at 0 and the chosen zero at 1.
 
 ## Worked example
 

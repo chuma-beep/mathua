@@ -38,11 +38,11 @@ Sort $[5,2,8,1,9,3]$ and count comparisons.
 
 **Step 3.** Sort the pairs: $[2,8]$ costs one comparison, $[9,3]$ becomes $[3,9]$ with one comparison.
 
-**Step 4.** Merge $[5]$ with $[2,8]$: compare $5$ with $2$ (take $2$), then $5$ with $8$ (take $5$), then copy $8$. Two comparisons, result $[2,5,8]$.
+**Step 4.** Merge $[5]$ with $[2,8]$: compare 5 with 2 (take 2), then 5 with 8 (take 5), then copy 8. Two comparisons, result $[2,5,8]$.
 
-**Step 5.** Merge $[1]$ with $[3,9]$: compare $1$ with $3$ (take $1$), then copy $[3,9]$. One comparison, result $[1,3,9]$.
+**Step 5.** Merge $[1]$ with $[3,9]$: compare 1 with 3 (take 1), then copy $[3,9]$. One comparison, result $[1,3,9]$.
 
-**Step 6.** Merge $[2,5,8]$ with $[1,3,9]$: take $1$ (compare with $2$), take $2$ (compare with $3$), take $3$ (compare with $5$), take $5$ (compare with $9$), take $8$ (compare with $9$), copy $9$. Five comparisons.
+**Step 6.** Merge $[2,5,8]$ with $[1,3,9]$: take 1 (compare with 2), take 2 (compare with 3), take 3 (compare with 5), take 5 (compare with 9), take 8 (compare with 9), copy 9. Five comparisons.
 
 **Answer.** The sorted array is $[1,2,3,5,8,9]$ using $1+1+2+1+5=10$ comparisons.
 

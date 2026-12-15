@@ -40,7 +40,7 @@ Compute $T_3$ and evaluate it at $x = 1/2$.
 
 **Answer.** $T_3(x) = 4x^3 - 3x$ and $T_3(1/2) = -1$.
 
-**Check.** The roots of $T_3$ are $0$ and $\pm\sqrt3/2$, i.e. $\cos 90^\circ$, $\cos 30^\circ$, $\cos 150^\circ$, matching the formula $\cos\frac{(2k-1)\pi}{6}$.
+**Check.** The roots of $T_3$ are 0 and $\pm\sqrt3/2$, i.e. $\cos 90^\circ$, $\cos 30^\circ$, $\cos 150^\circ$, matching the formula $\cos\frac{(2k-1)\pi}{6}$.
 
 ### Common mistake
 

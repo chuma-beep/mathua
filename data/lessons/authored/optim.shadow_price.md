@@ -20,15 +20,15 @@ Shadow prices turn a solved model into advice. They say which constraint to rela
 
 Find the shadow price of the constraint \(x+y\le b\) in "maximise \(3x+2y\) subject to \(x+y\le b\), \(x\le3\), \(x,y\ge0\)" at \(b=4\).
 
-**Step 1. Solve at \(b=4\).** The optimum is \((3,1)\) with value \(11\).
+**Step 1. Solve at \(b=4\).** The optimum is \((3,1)\) with value 11.
 
-**Step 2. Solve at \(b=5\).** The optimum is \((3,2)\) with value \(13\).
+**Step 2. Solve at \(b=5\).** The optimum is \((3,2)\) with value 13.
 
-**Step 3. Take the difference.** One extra unit of \(b\) buys \(2\) units of objective.
+**Step 3. Take the difference.** One extra unit of \(b\) buys 2 units of objective.
 
-**Answer.** The shadow price is \(2\), and it stays \(2\) while the basis does not change.
+**Answer.** The shadow price is 2, and it stays 2 while the basis does not change.
 
-**Check.** At \(b=6\) the optimum is \((3,3)\) with value \(15\), again a gain of \(2\).
+**Check.** At \(b=6\) the optimum is \((3,3)\) with value 15, again a gain of 2.
 
 ## Derivation
 

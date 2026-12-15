@@ -24,13 +24,13 @@ Choose \(x\) to minimise the worst-case squared error \((x - a)^2\) over \(a \in
 
 **Step 1.** For fixed \(x\), the worst case is at the endpoint farther from \(x\): the maximum of \((x-1)^2\) and \((x-2)^2\).
 
-**Step 2.** The two are equal when \(x = 1.5\), and both equal \(0.25\).
+**Step 2.** The two are equal when \(x = 1.5\), and both equal 0.25.
 
 **Step 3.** For \(x < 1.5\) the right endpoint dominates and the value decreases as \(x\) grows; for \(x > 1.5\) the left endpoint dominates and the value increases.
 
-**Answer.** \(x^\star = 1.5\) with worst-case error \(0.25\), compared with \(0\) for the nominal centre \(a = 1.5\).
+**Answer.** \(x^\star = 1.5\) with worst-case error 0.25, compared with 0 for the nominal centre \(a = 1.5\).
 
-**Check.** At \(x = 1.5\), both endpoints give \(0.25\), so the maximum is \(0.25\); at \(x = 1\) the worst case \((1-2)^2 = 1\) is worse.
+**Check.** At \(x = 1.5\), both endpoints give 0.25, so the maximum is 0.25; at \(x = 1\) the worst case \((1-2)^2 = 1\) is worse.
 
 ## Derivation
 

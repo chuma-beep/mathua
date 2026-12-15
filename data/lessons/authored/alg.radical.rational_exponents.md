@@ -54,7 +54,7 @@ Evaluate $8^{2/3}$ and $16^{-3/4}$.
 
 **Step 3.** The negative exponent reciprocates: $16^{-3/4}=1/8$.
 
-**Answer.** $4$ and $0.125$.
+**Answer.** 4 and 0.125.
 
 **Check.** $4^{3/2}=(\sqrt4)^3=8$, consistent with $8^{2/3}\cdot8^{1/3}=8$.
 

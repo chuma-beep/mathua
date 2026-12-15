@@ -29,7 +29,7 @@ Dividing numerator and denominator by $x^n$ gives $f(x)\to a_n/b_n$ as $|x|\to\i
 
 **Step 1.** Take $f(x)=\dfrac{x^2+x}{x^2+1}$.
 
-**Step 2.** Read the asymptote: equal degrees, leading coefficients $1$ and $1$, so $y=1$.
+**Step 2.** Read the asymptote: equal degrees, leading coefficients 1 and 1, so $y=1$.
 
 **Step 3.** Solve $x^2+x=x^2+1$.
 

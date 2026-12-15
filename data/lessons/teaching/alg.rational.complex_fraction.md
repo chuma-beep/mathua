@@ -34,7 +34,7 @@ Simplify $\dfrac{\frac1x+\frac1y}{\frac1x-\frac1y}$.
 
 **Answer.** $\dfrac{x+y}{y-x}$.
 
-**Check.** At $x=2$, $y=6$: top $\frac12+\frac16=0.6667$, bottom $\frac12-\frac16=0.3333$, ratio $2$; and $\frac{8}{4}=2$.
+**Check.** At $x=2$, $y=6$: top $\frac12+\frac16=0.6667$, bottom $\frac12-\frac16=0.3333$, ratio 2; and $\frac{8}{4}=2$.
 
 ### Common mistake
 

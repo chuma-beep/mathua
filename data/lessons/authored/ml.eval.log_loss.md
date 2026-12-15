@@ -28,13 +28,13 @@ Write the expectation for a single example with true probability $q$: $-q\log p-
 
 ## Worked example
 
-**Step 1.** Predictions $0.9,0.8,0.3$ for labels $1,1,0$.
-**Step 2.** Terms $0.105,0.223,0.357$.
+**Step 1.** Predictions 0.9,0.8,0.3 for labels 1,1,0.
+**Step 2.** Terms 0.105,0.223,0.357.
 **Step 3.** Mean $=0.228$.
 
-**Answer.** log loss $0.228$.
+**Answer.** log loss 0.228.
 
-**Check.** A prediction of $0.99$ for a label of $0$ contributes $4.605$, more than ten times any term here, which shows the penalty for overconfidence.
+**Check.** A prediction of 0.99 for a label of 0 contributes 4.605, more than ten times any term here, which shows the penalty for overconfidence.
 
 ### Common mistake
 

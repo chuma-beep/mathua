@@ -15,14 +15,14 @@ import (
 
 // SymPyRuntimeStats exposes runtime metrics for Prometheus scraping.
 type SymPyRuntimeStats struct {
-	Mode              string
-	PoolSize          int
-	IdleWorkers       int
-	CircuitOpen       bool
-	GradedTotal       uint64
-	UnavailableTotal  uint64
-	QueueWaitNanos    uint64
-	RemoteFailures    int64
+	Mode             string
+	PoolSize         int
+	IdleWorkers      int
+	CircuitOpen      bool
+	GradedTotal      uint64
+	UnavailableTotal uint64
+	QueueWaitNanos   uint64
+	RemoteFailures   int64
 }
 
 var (
@@ -48,9 +48,9 @@ const (
 )
 
 var (
-	remoteSymPyMu       sync.Mutex
+	remoteSymPyMu        sync.Mutex
 	remoteSymPyCachedURL string
-	remoteSymPyInst     *remoteSymPyClient
+	remoteSymPyInst      *remoteSymPyClient
 )
 
 func getRemoteSymPyClient() *remoteSymPyClient {

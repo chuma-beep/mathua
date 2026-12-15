@@ -30,7 +30,7 @@ Verify Darboux for $f(x) = x^3$ on $[-1,1]$.
 
 **Step 2.** Take $\gamma = 0$, which lies between $f'(0) = 0$ and itself.
 
-**Step 3.** The value $0$ is attained at $x = 0$, and every value in $[0,3]$ is attained since $3x^2$ covers it.
+**Step 3.** The value 0 is attained at $x = 0$, and every value in $[0,3]$ is attained since $3x^2$ covers it.
 
 **Answer.** The derivative image is $[0,3]$, an interval, consistent with Darboux.
 
@@ -38,4 +38,4 @@ Verify Darboux for $f(x) = x^3$ on $[-1,1]$.
 
 ### Counterexample
 
-Having the intermediate value property does not make a function a derivative. Let $f(x) = |x|$ on $[-1,1]$; it has the intermediate value property by continuity, but it is not a derivative, because a derivative has the Darboux property and also, by a theorem of Baire, is a pointwise limit of continuous functions; more decisively, if $|x|$ were $g'$ then $g$ would be differentiable with $g'(x) = 1$ for $x > 0$ and $-1$ for $x < 0$, forcing $g$ to have a corner at $0$, contradicting differentiability. That is the correct direction: derivatives satisfy Darboux, but Darboux functions need not be derivatives.
+Having the intermediate value property does not make a function a derivative. Let $f(x) = |x|$ on $[-1,1]$; it has the intermediate value property by continuity, but it is not a derivative, because a derivative has the Darboux property and also, by a theorem of Baire, is a pointwise limit of continuous functions; more decisively, if $|x|$ were $g'$ then $g$ would be differentiable with $g'(x) = 1$ for $x > 0$ and $-1$ for $x < 0$, forcing $g$ to have a corner at 0, contradicting differentiability. That is the correct direction: derivatives satisfy Darboux, but Darboux functions need not be derivatives.

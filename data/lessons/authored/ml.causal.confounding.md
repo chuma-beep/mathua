@@ -81,11 +81,11 @@ Regressing $Y$ on $X$ alone gives coefficient $\tau+\beta\gamma$ when $Z$ is omi
 
 **Step 1.** True effect $\tau=2$, confounder effect on $Y$ is $\beta=3$, and $Z$ shifts $X$ by $\gamma=1$.
 **Step 2.** The crude comparison estimates $2+3(1)=5$.
-**Step 3.** Adjusting for $Z$ recovers $2$.
+**Step 3.** Adjusting for $Z$ recovers 2.
 
 **Answer.** crude estimate 5, adjusted estimate 2.
 
-**Check.** The bias $3$ equals $\beta\gamma$, which the formula predicts exactly.
+**Check.** The bias 3 equals $\beta\gamma$, which the formula predicts exactly.
 
 ### Common mistake
 

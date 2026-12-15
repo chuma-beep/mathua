@@ -31,7 +31,7 @@ So meromorphic functions on the sphere are exactly rational functions: poles of 
 
 ## Theorem (the Riemann sphere)
 
-The one-point compactification $\hat{\mathbb{C}} = \mathbb{C}\cup\{\infty\}$ is homeomorphic to $S^2$ via stereographic projection $\sigma(z) = \left(\frac{2x}{1+|z|^2}, \frac{2y}{1+|z|^2}, \frac{|z|^2-1}{1+|z|^2}\right)$ for $z = x+iy$ and $\sigma(\infty) = (0,0,1)$. Under $\sigma$ the map $z \mapsto 1/z$ extends to a homeomorphism of $\hat{\mathbb{C}}$ exchanging $0$ and $\infty$.
+The one-point compactification $\hat{\mathbb{C}} = \mathbb{C}\cup\{\infty\}$ is homeomorphic to $S^2$ via stereographic projection $\sigma(z) = \left(\frac{2x}{1+|z|^2}, \frac{2y}{1+|z|^2}, \frac{|z|^2-1}{1+|z|^2}\right)$ for $z = x+iy$ and $\sigma(\infty) = (0,0,1)$. Under $\sigma$ the map $z \mapsto 1/z$ extends to a homeomorphism of $\hat{\mathbb{C}}$ exchanging 0 and $\infty$.
 
 ## Proof
 
@@ -41,7 +41,7 @@ For $z \in \mathbb{C}$ one computes $|\sigma(z)|^2 = \frac{4|z|^2 + (|z|^2-1)^2}
 
 Map $z = 1$, $z = i$ and $z = \infty$ to the sphere and check the inversion.
 
-**Step 1.** $z=1$: $|z|^2 = 1$, so $\sigma(1) = (2/2, 0, 0) = (1,0,0)$, the equator point with longitude $0$.
+**Step 1.** $z=1$: $|z|^2 = 1$, so $\sigma(1) = (2/2, 0, 0) = (1,0,0)$, the equator point with longitude 0.
 
 **Step 2.** $z=i$: $\sigma(i) = (0, 2/2, 0) = (0,1,0)$, the equatorial point $90^\circ$ along.
 
@@ -53,4 +53,4 @@ Map $z = 1$, $z = i$ and $z = \infty$ to the sphere and check the inversion.
 
 ### Common mistake
 
-Placing $\infty$ at the south pole. The projection is from the north pole, so $0$ goes to the south pole and $\infty$ to the north; swapping them reverses the orientation of every statement about vanishing and poles at infinity.
+Placing $\infty$ at the south pole. The projection is from the north pole, so 0 goes to the south pole and $\infty$ to the north; swapping them reverses the orientation of every statement about vanishing and poles at infinity.

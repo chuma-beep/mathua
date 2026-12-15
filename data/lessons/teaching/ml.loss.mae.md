@@ -26,8 +26,8 @@ The derivative of $|r|$ is $\mathrm{sign}(r)$ for $r\neq0$, and any value in $[-
 
 ## Worked example
 
-**Step 1.** Targets $2,4,6,100$ with predictions all equal to 4.
-**Step 2.** Absolute residuals $2,0,2,96$, MAE $=100/4=25$.
+**Step 1.** Targets 2,4,6,100 with predictions all equal to 4.
+**Step 2.** Absolute residuals 2,0,2,96, MAE $=100/4=25$.
 **Step 3.** MSE $=(4+0+4+9216)/4=2306$, dominated by one point.
 
 **Answer.** MAE 25 against MSE 2306 on the same predictions.

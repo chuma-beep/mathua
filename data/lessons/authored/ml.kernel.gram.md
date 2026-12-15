@@ -32,9 +32,9 @@ Symmetry is the symmetry of $k$. For any $c$, $c^{\mathsf T}Kc=\sum_{i,j}c_ic_jk
 
 **Step 1.** $x_1=1$, $x_2=2$, linear kernel $k(x,y)=xy$.
 **Step 2.** $K=\begin{pmatrix}1&2\\2&4\end{pmatrix}$.
-**Step 3.** Eigenvalues $0$ and $5$, so the matrix is PSD but singular.
+**Step 3.** Eigenvalues 0 and 5, so the matrix is PSD but singular.
 
-**Answer.** $K$ PSD with eigenvalues $0$ and $5$.
+**Answer.** $K$ PSD with eigenvalues 0 and 5.
 
 **Check.** $\det K=4-4=0$, consistent with a zero eigenvalue; the two feature vectors are parallel.
 

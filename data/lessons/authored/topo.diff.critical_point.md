@@ -38,7 +38,7 @@ $f(x,y) = x^2 - y^2$ at the origin.
 
 **Answer.** The origin is a nondegenerate saddle and is the only critical point of $f$.
 
-**Check.** Along $y = 0$ the function is $x^2$, increasing away from $0$; along $x = 0$ it is $-y^2$, decreasing away; the two behaviours confirm a saddle, not an extremum.
+**Check.** Along $y = 0$ the function is $x^2$, increasing away from 0; along $x = 0$ it is $-y^2$, decreasing away; the two behaviours confirm a saddle, not an extremum.
 
 ### Counterexample
 

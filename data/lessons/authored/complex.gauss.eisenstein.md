@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-In $\mathbb{Z}[\omega]$ with $\omega = e^{2\pi i/3}$, compute $N(2 + \omega)$ and factor $7$.
+In $\mathbb{Z}[\omega]$ with $\omega = e^{2\pi i/3}$, compute $N(2 + \omega)$ and factor 7.
 
 **Step 1.** Using $\omega^2 + \omega + 1 = 0$, the norm is $N(a + b\omega) = a^2 - ab + b^2$.
 
 **Step 2.** $N(2 + \omega) = 4 - 2 + 1 = 3$.
 
-**Step 3.** $7 \equiv 1 \pmod 3$, so $7$ should split: $7 = (3 + \omega)(3 + \omega^2)$.
+**Step 3.** $7 \equiv 1 \pmod 3$, so 7 should split: $7 = (3 + \omega)(3 + \omega^2)$.
 
 **Step 4.** Check $N(3+\omega) = 9 - 3 + 1 = 7$.
 
-**Answer.** $N(2+\omega) = 3$ and $7 = (3+\omega)(3+\omega^2)$, with both factors of norm $7$.
+**Answer.** $N(2+\omega) = 3$ and $7 = (3+\omega)(3+\omega^2)$, with both factors of norm 7.
 
 **Check.** $(3+\omega)(3+\omega^2) = 9 + 3(\omega + \omega^2) + \omega^3 = 9 - 3 + 1 = 7$, using $\omega + \omega^2 = -1$ and $\omega^3 = 1$.
 
@@ -42,4 +42,4 @@ $\mathbb{Z}[\omega]$ is a Euclidean domain with norm $a^2 - ab + b^2$, has six u
 
 ## Derivation
 
-The norm is the squared distance from the origin in the triangular lattice spanned by $1$ and $\omega$, and the fundamental parallelogram of that lattice is a $60°$ rhombus whose covering radius is less than $1$, so the rounding argument for $\mathbb{Z}[i]$ carries over and gives a Euclidean function. Units are the elements of norm $1$, which are the six lattice points on the unit circle, the sixth roots of unity. The splitting law follows from $p = a^2 - ab + b^2$ having a solution exactly when $-3$ is a quadratic residue modulo $p$, which by quadratic reciprocity happens exactly for $p \equiv 1 \pmod 3$; $p = 3$ divides the discriminant $-3$, which is ramification.
+The norm is the squared distance from the origin in the triangular lattice spanned by 1 and $\omega$, and the fundamental parallelogram of that lattice is a $60°$ rhombus whose covering radius is less than 1, so the rounding argument for $\mathbb{Z}[i]$ carries over and gives a Euclidean function. Units are the elements of norm 1, which are the six lattice points on the unit circle, the sixth roots of unity. The splitting law follows from $p = a^2 - ab + b^2$ having a solution exactly when $-3$ is a quadratic residue modulo $p$, which by quadratic reciprocity happens exactly for $p \equiv 1 \pmod 3$; $p = 3$ divides the discriminant $-3$, which is ramification.

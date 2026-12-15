@@ -22,7 +22,7 @@ The three sections form one chain. The first names the object, the second perfor
 
 ## Worked example
 
-\(3.4 + 12.75\). Write 3.40 above 12.75 so the points line up. Hundredths: \(0+5=5\). Tenths: \(4+7=11\), write 1, carry 1. Ones: \(3+2+1=6\). Tens: 1. The sum is \(16.15\).
+\(3.4 + 12.75\). Write 3.40 above 12.75 so the points line up. Hundredths: \(0+5=5\). Tenths: \(4+7=11\), write 1, carry 1. Ones: \(3+2+1=6\). Tens: 1. The sum is 16.15.
 
 ### Common mistake
 

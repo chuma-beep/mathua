@@ -295,7 +295,7 @@ func (m *Manager) exchange(ctx context.Context, p *Pending, code string) (*Token
 func (m *Manager) postToken(ctx context.Context, form url.Values) (*Token, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, m.cfg.TokenURL, strings.NewReader(form.Encode()))
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrExchange, err)
+		return nil, fmt.Errorf("%w: %w", ErrExchange, err)
 	}
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Accept", "application/json")
@@ -307,12 +307,12 @@ func (m *Manager) postToken(ctx context.Context, form url.Values) (*Token, error
 	}
 	res, err := m.http.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrExchange, err)
+		return nil, fmt.Errorf("%w: %w", ErrExchange, err)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(res.Body, maxTokenBody))
 	if err != nil {
-		return nil, fmt.Errorf("%w: read response: %v", ErrExchange, err)
+		return nil, fmt.Errorf("%w: read response: %w", ErrExchange, err)
 	}
 	if res.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("%w: status %d", ErrExchange, res.StatusCode)

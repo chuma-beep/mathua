@@ -52,7 +52,7 @@ If $p\nmid m$ then Fermat gives $m^{p-1}\equiv1\pmod p$, hence
 \[
 m^{ed}=m^{1+k(p-1)(q-1)}=m\cdot\bigl(m^{p-1}\bigr)^{k(q-1)}\equiv m\pmod p .
 \]
-If $p\mid m$ then both sides are $0$ modulo $p$, so the congruence still holds. The same argument modulo $q$ gives $m^{ed}\equiv m\pmod q$.
+If $p\mid m$ then both sides are 0 modulo $p$, so the congruence still holds. The same argument modulo $q$ gives $m^{ed}\equiv m\pmod q$.
 
 Since $p$ and $q$ are coprime, the Chinese remainder theorem upgrades the two congruences to $m^{ed}\equiv m\pmod{pq}$.
 
@@ -70,8 +70,8 @@ Encrypt the message $m=7$ with $p=5$, $q=11$.
 
 **Answer.** $c=13$ and $m=7$ is recovered exactly.
 
-**Check.** $13\not\equiv7\pmod{55}$, so the ciphertext genuinely differs from the message; the recovery used $d$, which requires the factorisation of $55$.
+**Check.** $13\not\equiv7\pmod{55}$, so the ciphertext genuinely differs from the message; the recovery used $d$, which requires the factorisation of 55.
 
 ### Common mistake
 
-Choosing $e$ that is not coprime to $\varphi(n)$. Then $d$ does not exist, and the "decryption" exponent silently fails: with $e=4$ and $\varphi(n)=40$ no inverse exists because $\gcd(4,40)=4$. The second classic error is publishing a small $n$ and believing that keeps the message secret — here $55$ factors in one step.
+Choosing $e$ that is not coprime to $\varphi(n)$. Then $d$ does not exist, and the "decryption" exponent silently fails: with $e=4$ and $\varphi(n)=40$ no inverse exists because $\gcd(4,40)=4$. The second classic error is publishing a small $n$ and believing that keeps the message secret — here 55 factors in one step.

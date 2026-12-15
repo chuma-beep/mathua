@@ -22,7 +22,7 @@ The mean of $g$ is $\mu=1/2$. The left side is $f(\mu)=e^{1/2}\approx 1.6487$. T
 
 $$\int_0^1 e^x\,dx=e-1\approx 1.7183.$$
 
-The inequality holds with a gap of about $0.0696$. The gap is the average of the vertical distance between the convex exponential and its tangent line at $1/2$.
+The inequality holds with a gap of about 0.0696. The gap is the average of the vertical distance between the convex exponential and its tangent line at $1/2$.
 
 ## Derivation
 

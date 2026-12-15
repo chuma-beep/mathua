@@ -34,7 +34,7 @@ Solve $y'=-1000(y-\cos t)-\sin t$, whose exact solution is $\cos t$ plus a fast 
 
 **Step 2.** The trapezoidal rule has $R=-0.818$, so the transient alternates in sign while decaying only as $0.818^n$.
 
-**Step 3.** After ten steps that is $0.135$ of the initial amplitude: a visible sawtooth riding on the true solution.
+**Step 3.** After ten steps that is 0.135 of the initial amplitude: a visible sawtooth riding on the true solution.
 
 **Answer.** Implicit Euler suppresses the stiff mode; the trapezoidal rule leaves a slow alternating error.
 

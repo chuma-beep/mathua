@@ -22,11 +22,11 @@ Order and characteristic are different invariants: every finite field has order 
 
 ## Theorem (The prime subfield)
 
-Every field has characteristic $0$ or a prime $p$. In characteristic $p$, $(x + y)^p = x^p + y^p$ and the Frobenius map $x \mapsto x^p$ is an injective endomorphism.
+Every field has characteristic 0 or a prime $p$. In characteristic $p$, $(x + y)^p = x^p + y^p$ and the Frobenius map $x \mapsto x^p$ is an injective endomorphism.
 
 ## Proof
 
-The characteristic is the kernel of $\mathbb{Z} \to K$, an ideal, hence $0$ or $p\mathbb{Z}$; if $p$ were composite, say $p = ab$, then $ab\cdot1 = 0$ with both factors nonzero in a field of characteristic $p$, impossible for a domain. For the binomial expansion, all intermediate binomial coefficients $\binom{p}{k}$ are divisible by $p$ for $1 \le k \le p-1$, since $p$ divides the numerator and not the denominator, so they vanish in $K$. Injectivity follows because a field has no zero divisors and $x^p = 0$ implies $x = 0$.
+The characteristic is the kernel of $\mathbb{Z} \to K$, an ideal, hence 0 or $p\mathbb{Z}$; if $p$ were composite, say $p = ab$, then $ab\cdot1 = 0$ with both factors nonzero in a field of characteristic $p$, impossible for a domain. For the binomial expansion, all intermediate binomial coefficients $\binom{p}{k}$ are divisible by $p$ for $1 \le k \le p-1$, since $p$ divides the numerator and not the denominator, so they vanish in $K$. Injectivity follows because a field has no zero divisors and $x^p = 0$ implies $x = 0$.
 
 ## Worked example
 
@@ -38,9 +38,9 @@ Compute in $\mathbb{F}_3$: expand $(a + b)^3$.
 
 **Step 3.** Check with $a = 1, b = 1$: $(2)^3 = 8 \equiv 2$ and $1 + 1 = 2$.
 
-**Answer.** $(a+b)^3 = a^3 + b^3$ in characteristic $3$.
+**Answer.** $(a+b)^3 = a^3 + b^3$ in characteristic 3.
 
-**Check.** Both sides give $2$ at $a = b = 1$, confirming the collapse of the middle terms.
+**Check.** Both sides give 2 at $a = b = 1$, confirming the collapse of the middle terms.
 
 ### Counterexample
 

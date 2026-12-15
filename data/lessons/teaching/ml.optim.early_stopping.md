@@ -30,11 +30,11 @@ The equivalence comes from the fact that $k$ steps of gradient descent produce a
 
 **Step 1.** Validation loss falls for 12 epochs, then rises for 5.
 **Step 2.** With patience 3 the run stops at epoch 15.
-**Step 3.** The best checkpoint is epoch 12, whose validation loss is $0.31$ against $0.44$ at epoch 15.
+**Step 3.** The best checkpoint is epoch 12, whose validation loss is 0.31 against 0.44 at epoch 15.
 
 **Answer.** stop at epoch 15 and restore epoch 12.
 
-**Check.** Restoring the best checkpoint rather than the last one recovers $0.13$ of validation loss, which is larger than the gap between the two models' training losses.
+**Check.** Restoring the best checkpoint rather than the last one recovers 0.13 of validation loss, which is larger than the gap between the two models' training losses.
 
 ### Common mistake
 

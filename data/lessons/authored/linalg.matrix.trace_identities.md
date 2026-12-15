@@ -30,9 +30,9 @@ $\mathrm{tr}(AB)=\sum_i\sum_k a_{ik}b_{ki}=\sum_k\sum_i b_{ki}a_{ik}=\mathrm{tr}
 
 Let $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $B=\begin{pmatrix}5&6\\7&8\end{pmatrix}$.
 
-**Step 1.** $AB=\begin{pmatrix}19&22\\43&50\end{pmatrix}$, trace $69$.
+**Step 1.** $AB=\begin{pmatrix}19&22\\43&50\end{pmatrix}$, trace 69.
 
-**Step 2.** $BA=\begin{pmatrix}23&34\\31&46\end{pmatrix}$, trace $69$.
+**Step 2.** $BA=\begin{pmatrix}23&34\\31&46\end{pmatrix}$, trace 69.
 
 **Step 3.** So $\mathrm{tr}(AB)=\mathrm{tr}(BA)=69$ even though $AB\neq BA$.
 

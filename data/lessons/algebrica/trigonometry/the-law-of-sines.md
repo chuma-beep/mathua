@@ -125,15 +125,15 @@ Drop the altitude from $C$ to side $c$, dividing the base into parts $h/\tan A$ 
 
 ## Worked example
 
-Two angles of a triangle are $40^\circ$ and $60^\circ$, and the side opposite $40^\circ$ is $8$. Find the side opposite $60^\circ$.
+Two angles of a triangle are $40^\circ$ and $60^\circ$, and the side opposite $40^\circ$ is 8. Find the side opposite $60^\circ$.
 
 **Step 1.** The ratio is $8/\sin 40^\circ \approx 12.446$.
 
 **Step 2.** The required side is $12.446\sin 60^\circ \approx 10.778$.
 
-**Step 3.** Its opposite angle is the larger one, so the side is longer than $8$, consistent.
+**Step 3.** Its opposite angle is the larger one, so the side is longer than 8, consistent.
 
-**Answer.** The side is about $10.78$ units.
+**Answer.** The side is about 10.78 units.
 
 **Check.** The angles sum to $100^\circ$, leaving $80^\circ$ for the third, and the sides $8, 10.78$ and the third are in increasing order with the angles, as the law requires.
 

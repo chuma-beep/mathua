@@ -38,7 +38,7 @@ A culture grows from 200 cells to 500 cells in 3 hours. Find $k$ and the doublin
 
 **Step 3.** Doubling time solves $e^{kt}=2$, so $t=\ln 2/k=0.69315/0.30543=2.2694$ hours.
 
-**Answer.** $k\approx0.3054$ per hour and the doubling time is about $2.27$ hours.
+**Answer.** $k\approx0.3054$ per hour and the doubling time is about 2.27 hours.
 
 **Check.** $200e^{0.30543\cdot3}=200e^{0.91629}=200\cdot2.5=500$.
 

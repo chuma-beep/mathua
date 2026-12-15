@@ -118,10 +118,10 @@ A triangle has $a = 7$, $b = 9$ and included angle $C = 60^\circ$. Find $c$.
 
 **Step 3.** $c = \sqrt{67} \approx 8.185$.
 
-**Answer.** The third side is about $8.19$ units.
+**Answer.** The third side is about 8.19 units.
 
 **Check.** With an included angle below $90^\circ$ the side is shorter than it would be at $90^\circ$ (where $c = \sqrt{130} \approx 11.4$), and $\sqrt{67}$ is indeed shorter.
 
 ### Counterexample
 
-The law of cosines does not reduce to the Pythagorean theorem unless the angle is right, and using $c^2 = a^2 + b^2$ for an obtuse angle underestimates badly. At $C = 120^\circ$ the cross term is positive, giving $c^2 = a^2 + b^2 + ab$; for $a = b = 1$ this is $3$, so $c = \sqrt3$, not $\sqrt2$. The sign of the cosine encodes the obtuse case.
+The law of cosines does not reduce to the Pythagorean theorem unless the angle is right, and using $c^2 = a^2 + b^2$ for an obtuse angle underestimates badly. At $C = 120^\circ$ the cross term is positive, giving $c^2 = a^2 + b^2 + ab$; for $a = b = 1$ this is 3, so $c = \sqrt3$, not $\sqrt2$. The sign of the cosine encodes the obtuse case.

@@ -30,11 +30,11 @@ Compute $\sin 3\theta$ for $\sin\theta = 1/2$.
 
 **Step 2.** The formula gives $3/2 - 4/8 = 3/2 - 1/2 = 1$.
 
-**Step 3.** Since $\theta = \pi/6$, $3\theta = \pi/2$ with sine $1$.
+**Step 3.** Since $\theta = \pi/6$, $3\theta = \pi/2$ with sine 1.
 
 **Answer.** $\sin 3\theta = 1$, as expected.
 
-**Check.** The direct value at $\pi/2$ is $1$, matching the formula, which also shows the identity without needing the angle.
+**Check.** The direct value at $\pi/2$ is 1, matching the formula, which also shows the identity without needing the angle.
 
 ### Counterexample
 

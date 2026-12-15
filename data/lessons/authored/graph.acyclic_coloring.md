@@ -34,7 +34,7 @@ Show that $C_5$ needs three colours acyclically.
 
 **Step 1.** With two colours on an odd cycle, the colouring cannot alternate, so some two adjacent vertices share a colour, which is already improper.
 
-**Step 2.** Three colours suffice: colour the vertices $1,2,1,2,3$ around the cycle.
+**Step 2.** Three colours suffice: colour the vertices 1,2,1,2,3 around the cycle.
 
 **Step 3.** The only cycle is the whole $C_5$, which uses all three colours and is therefore not 2-coloured.
 

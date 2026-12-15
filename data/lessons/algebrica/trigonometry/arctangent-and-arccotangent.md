@@ -217,4 +217,4 @@ Compute $\arctan 1 + \arctan 2$.
 
 ### Counterexample
 
-Using the formula without the correction gives a negative answer for a positive sum. For $x = y = 2$ the uncorrected value is $\arctan(-4/3) \approx -0.927$ while both arctangents are positive and their sum is $2.214$. The branch correction is not an edge case, and $xy > 1$ happens readily.
+Using the formula without the correction gives a negative answer for a positive sum. For $x = y = 2$ the uncorrected value is $\arctan(-4/3) \approx -0.927$ while both arctangents are positive and their sum is 2.214. The branch correction is not an edge case, and $xy > 1$ happens readily.

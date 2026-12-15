@@ -18,7 +18,7 @@ An estimate of a quotient is only useful when its bracket contains the answer.
 
 ### Common mistake
 
-Division by a fraction below \(1\) enlarges the dividend, so the estimate can exceed it.
-Estimating \(\frac{7}{8} \div \frac{1}{4}\) as less than \(1\) because "division makes smaller"
-is wrong; the answer is \(3.5\). Only a divisor above \(1\) makes a quotient smaller than the
+Division by a fraction below 1 enlarges the dividend, so the estimate can exceed it.
+Estimating \(\frac{7}{8} \div \frac{1}{4}\) as less than 1 because "division makes smaller"
+is wrong; the answer is 3.5. Only a divisor above 1 makes a quotient smaller than the
 dividend.

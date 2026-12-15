@@ -24,7 +24,7 @@ Suppose $f$ is continuous at $a$ and $x_n \to a$. Given $\varepsilon > 0$ choose
 
 ## Worked example
 
-Show $f(x) = x^2$ is continuous at $2$ by the sequential criterion.
+Show $f(x) = x^2$ is continuous at 2 by the sequential criterion.
 
 **Step 1.** Let $x_n \to 2$.
 
@@ -32,10 +32,10 @@ Show $f(x) = x^2$ is continuous at $2$ by the sequential criterion.
 
 **Step 3.** Since $(x_n)$ converges it is bounded, say $|x_n| \le 3$; then $|x_n^2 - 4| \le 5|x_n - 2| \to 0$.
 
-**Answer.** $f(x_n) \to 4 = f(2)$, so $f$ is continuous at $2$.
+**Answer.** $f(x_n) \to 4 = f(2)$, so $f$ is continuous at 2.
 
-**Check.** The direct epsilon-delta route with $\delta = \min(1, \varepsilon/5)$ gives the same constant $5$ for $|x| \le 3$.
+**Check.** The direct epsilon-delta route with $\delta = \min(1, \varepsilon/5)$ gives the same constant 5 for $|x| \le 3$.
 
 ### Counterexample
 
-The criterion fails if the function is not continuous, and it identifies the obstruction. Let $f = 1$ on the rationals and $0$ on the irrationals, and take rationals $q_n \to 0$. Then $f(q_n) = 1$ for all $n$ while $f(0) = 1$, so this alone does not expose the failure; take instead irrationals $x_n \to 0$, where $f(x_n) = 0 \to 0 \ne 1 = f(0)$. Two sequences with the same limit and different image limits prove discontinuity.
+The criterion fails if the function is not continuous, and it identifies the obstruction. Let $f = 1$ on the rationals and 0 on the irrationals, and take rationals $q_n \to 0$. Then $f(q_n) = 1$ for all $n$ while $f(0) = 1$, so this alone does not expose the failure; take instead irrationals $x_n \to 0$, where $f(x_n) = 0 \to 0 \ne 1 = f(0)$. Two sequences with the same limit and different image limits prove discontinuity.

@@ -32,7 +32,7 @@ Non-emptiness: $a\sim a$ by reflexivity, so $a\in[a]$. Union: every $a$ lies in 
 
 Take $A = \{0,1,\dots,7\}$ with $a\sim b$ meaning $a\equiv b \pmod 3$.
 
-**Step 1.** Compute residues: $0,1,2,0,1,2,0,1$.
+**Step 1.** Compute residues: 0,1,2,0,1,2,0,1.
 
 **Step 2.** Group equal residues: $\{0,3,6\}$, $\{1,4,7\}$ and $\{2,5\}$.
 

@@ -28,13 +28,13 @@ Eight subjects are measured before and after a treatment, with differences (afte
 \[
 2,\ -1,\ 5,\ 8,\ -3,\ 4,\ 6,\ 1.
 \]
-Compute the paired \(t\) statistic and compare it with the 5 percent critical value \(2.365\) for seven degrees of freedom.
+Compute the paired \(t\) statistic and compare it with the 5 percent critical value 2.365 for seven degrees of freedom.
 
 1. The mean difference is
 \[
 \bar{d}=\frac{2-1+5+8-3+4+6+1}{8}=\frac{22}{8}=2.75.
 \]
-2. The deviations from 2.75 are \(-0.75,-3.75,2.25,5.25,-5.75,1.25,3.25,-1.75\), whose squares sum to \(95.5\).
+2. The deviations from 2.75 are \(-0.75,-3.75,2.25,5.25,-5.75,1.25,3.25,-1.75\), whose squares sum to 95.5.
 3. The sample variance is \(95.5/7\approx13.643\), so \(s_d\approx3.694\).
 4. The standard error is \(3.694/\sqrt{8}\approx1.306\).
 5. The statistic is

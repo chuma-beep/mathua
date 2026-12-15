@@ -34,9 +34,9 @@ The formula explains the slow convergence. To gain one more decimal digit of acc
 
 ## Worked example
 
-Estimate $\int_0^1 e^x\,dx$ with four uniform samples at $0.1,0.35,0.6,0.9$.
+Estimate $\int_0^1 e^x\,dx$ with four uniform samples at 0.1,0.35,0.6,0.9.
 
-The values are $1.105170$, $1.419068$, $1.822119$ and $2.459603$, whose sum is $6.805960$. The sample-mean estimate is
+The values are 1.105170, 1.419068, 1.822119 and 2.459603, whose sum is 6.805960. The sample-mean estimate is
 
 $$\frac{1-0}{4}(6.805960)=1.701490.$$
 

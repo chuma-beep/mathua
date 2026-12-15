@@ -42,9 +42,9 @@ Take $q(0)=1$, $p(0)=0$, $h=0.1$, so $H=0.5$.
 
 **Step 4.** Explicit Euler from the same data gives $q_1=1$, $p_1=-0.1$, $H_1=0.505$, and each later step multiplies the energy by $1+h^2=1.01$.
 
-**Answer.** Verlet holds $H$ at $0.5$ to five digits; Euler has already gained $1\%$ and compounds it.
+**Answer.** Verlet holds $H$ at 0.5 to five digits; Euler has already gained $1\%$ and compounds it.
 
-**Check.** After $n$ Euler steps $H_n=0.5(1.01)^n$; at $n=70$ that is $1.0$, twice the true energy, while Verlet's error stays below $0.0025$.
+**Check.** After $n$ Euler steps $H_n=0.5(1.01)^n$; at $n=70$ that is 1.0, twice the true energy, while Verlet's error stays below 0.0025.
 
 ### Common mistake
 

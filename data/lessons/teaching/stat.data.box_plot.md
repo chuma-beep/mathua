@@ -42,9 +42,9 @@ Construct the five-number summary and the outlier fences for
 \]
 Decide whether the largest value is an outlier and state where the whisker ends.
 
-1. With nine ordered values the median is the fifth, \(9\).
-2. The lower half is \(3,5,7,8\), whose median is \((5+7)/2=6=Q_1\).
-3. The upper half is \(11,13,15,40\), whose median is \((13+15)/2=14=Q_3\).
+1. With nine ordered values the median is the fifth, 9.
+2. The lower half is 3,5,7,8, whose median is \((5+7)/2=6=Q_1\).
+3. The upper half is 11,13,15,40, whose median is \((13+15)/2=14=Q_3\).
 4. The interquartile range is \(14-6=8\).
 5. The fences are
 \[
@@ -52,7 +52,7 @@ Q_1-1.5\,\mathrm{IQR}=6-12=-6,
 \qquad
 Q_3+1.5\,\mathrm{IQR}=14+12=26.
 \]
-6. The value \(40\) lies above \(26\), so it is plotted as an individual point, and the upper whisker ends at \(15\), the largest value inside the fence.
+6. The value 40 lies above 26, so it is plotted as an individual point, and the upper whisker ends at 15, the largest value inside the fence.
 
 ## Derivation
 

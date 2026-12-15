@@ -22,11 +22,11 @@ SAG shows the central idea of the family: remember past sample gradients, reuse 
 
 Use SAG on two samples with \(g_i(w)=w-x_i\), \(x=(1,5)\), table at \(w_0=3\).
 
-**Step 1. Table.** The stored gradients are \(2\) and \(-2\), with average \(0\).
+**Step 1. Table.** The stored gradients are 2 and \(-2\), with average 0.
 
-**Step 2. Sample 1 at \(w=2\).** The new gradient is \(1\), replacing \(2\), so the average becomes \(-0.5\).
+**Step 2. Sample 1 at \(w=2\).** The new gradient is 1, replacing 2, so the average becomes \(-0.5\).
 
-**Step 3. Step.** With rate \(0.5\) the update is \(w=2+0.25=2.25\).
+**Step 3. Step.** With rate 0.5 the update is \(w=2+0.25=2.25\).
 
 **Answer.** SAG uses the table average as the direction, so the variance falls as the table becomes accurate.
 

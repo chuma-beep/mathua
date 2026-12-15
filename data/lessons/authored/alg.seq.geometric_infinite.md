@@ -38,11 +38,11 @@ Evaluate $1+\tfrac12+\tfrac14+\cdots$.
 
 **Step 2.** $S=1/(1-\tfrac12)=2$.
 
-**Step 3.** The partial sums $1,1.5,1.75,1.875$ approach 2.
+**Step 3.** The partial sums 1,1.5,1.75,1.875 approach 2.
 
 **Answer.** 2.
 
-**Check.** The third partial sum is $1.75$, within $0.25$ of 2, matching the remaining tail $a r^3/(1-r)=0.25$.
+**Check.** The third partial sum is 1.75, within 0.25 of 2, matching the remaining tail $a r^3/(1-r)=0.25$.
 
 ### Common mistake
 

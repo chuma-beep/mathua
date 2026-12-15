@@ -22,7 +22,7 @@ H^k(X; G) = Z^k / B^k.
 \]
 An element of \(H^k\) is therefore an equivalence class of functions on \(k\)-chains, not a hole. A hole is detected by evaluating a cocycle on a cycle.
 
-**Example.** Take the simplicial circle with vertices \(0,1,2\) and edges \(e_{01}, e_{12}, e_{20}\), and no 2-simplices, with \(G = \mathbb{Z}\). A 0-cochain is a function \(f\) on vertices; its coboundary on an edge is \(\delta f(e_{ij}) = f(j) - f(i)\). The cocycle condition forces \(f(0)=f(1)=f(2)\), so \(H^0 \cong \mathbb{Z}\): one integer per connected component.
+**Example.** Take the simplicial circle with vertices 0,1,2 and edges \(e_{01}, e_{12}, e_{20}\), and no 2-simplices, with \(G = \mathbb{Z}\). A 0-cochain is a function \(f\) on vertices; its coboundary on an edge is \(\delta f(e_{ij}) = f(j) - f(i)\). The cocycle condition forces \(f(0)=f(1)=f(2)\), so \(H^0 \cong \mathbb{Z}\): one integer per connected component.
 
 There are no 2-simplices, so every 1-cochain \(\alpha = (a_{01}, a_{12}, a_{20})\) is a cocycle and \(Z^1 \cong \mathbb{Z}^3\). The coboundaries are the triples
 \[

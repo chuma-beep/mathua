@@ -55,7 +55,7 @@ Collecting terms gives \(\theta-\sigma^2/(2v)=0\) for the constant part and \(-\
 
 **Answer.** The stationary density is \(N(0,\sigma^2/(2	heta))\), so with \(	heta=1\), \(\sigma=2\) it is \(N(0,2)\).
 
-**Check.** The stationary variance \(2\) matches the direct computation: for \(dX=-X\,dt+2\,dB\), the variance obeys \(dv/dt=-2v+4\), whose fixed point is \(v=2\).
+**Check.** The stationary variance 2 matches the direct computation: for \(dX=-X\,dt+2\,dB\), the variance obeys \(dv/dt=-2v+4\), whose fixed point is \(v=2\).
 
 ### Common mistake
 

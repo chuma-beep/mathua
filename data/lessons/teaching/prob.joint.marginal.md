@@ -24,7 +24,7 @@ The events $\{X=x,Y=y\}$ over $y$ are disjoint with union $\{X=x\}$, so additivi
 
 ## Worked example
 
-A joint mass puts $0.1,0.2,0.3$ on $(0,0),(0,1),(1,0)$ and $0.4$ on $(1,1)$. Find the marginals and check independence.
+A joint mass puts 0.1,0.2,0.3 on $(0,0),(0,1),(1,0)$ and 0.4 on $(1,1)$. Find the marginals and check independence.
 
 **Step 1.** $p_X(0)=0.3$, $p_X(1)=0.7$.
 
@@ -38,4 +38,4 @@ A joint mass puts $0.1,0.2,0.3$ on $(0,0),(0,1),(1,0)$ and $0.4$ on $(1,1)$. Fin
 
 ### Common mistake
 
-assuming that matching marginals determine the joint. Here marginals $0.3,0.7$ and $0.4,0.6$ could also come from the independent table with entries $0.12,0.18,0.28,0.42$.
+assuming that matching marginals determine the joint. Here marginals 0.3,0.7 and 0.4,0.6 could also come from the independent table with entries 0.12,0.18,0.28,0.42.

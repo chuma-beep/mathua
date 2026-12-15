@@ -26,7 +26,7 @@ For $a_1=3$, $a_{n+1}=2a_n-1$, find $a_4$ and a closed form for this recursion.
 
 **Step 1.** $a_2=5$, $a_3=9$, $a_4=17$.
 
-**Step 2.** The pattern is $a_n=2^n+1$: at $n=1$, $3$; at $n=4$, $17$.
+**Step 2.** The pattern is $a_n=2^n+1$: at $n=1$, 3; at $n=4$, 17.
 
 **Step 3.** Verify the recurrence: $2(2^n+1)-1=2^{n+1}+1$.
 

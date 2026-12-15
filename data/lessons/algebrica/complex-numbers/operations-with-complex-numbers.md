@@ -216,4 +216,4 @@ Compute $(7 - 3i) - (2 + 5i) + (-1 + i)$.
 
 ## Derivation
 
-Addition is defined by $(a + bi) + (c + di) = (a + c) + (b + d)i$. Since $1$ and $i$ are fixed, every coefficient comparison is a computation in $\mathbb{R}$, so the operation is commutative, associative, has identity $0 + 0i$, and every $z$ has an inverse $-z$. Identifying $a + bi$ with the pair $(a, b)$ makes addition exactly vector addition in $\mathbb{R}^2$, which is the geometric reading: complex addition is translation.
+Addition is defined by $(a + bi) + (c + di) = (a + c) + (b + d)i$. Since 1 and $i$ are fixed, every coefficient comparison is a computation in $\mathbb{R}$, so the operation is commutative, associative, has identity $0 + 0i$, and every $z$ has an inverse $-z$. Identifying $a + bi$ with the pair $(a, b)$ makes addition exactly vector addition in $\mathbb{R}^2$, which is the geometric reading: complex addition is translation.

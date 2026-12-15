@@ -26,7 +26,7 @@ Linearity is clear, and the map from polynomials of degree $<k$ to codewords is 
 
 ## Worked example
 
-Take $q=7$, $n=6$ with points $1,2,3,4,5,6$, and $k=2$ with $f(x)=3+2x$.
+Take $q=7$, $n=6$ with points 1,2,3,4,5,6, and $k=2$ with $f(x)=3+2x$.
 
 **Step 1.** Evaluate: $f(1)=5$, $f(2)=0$, $f(3)=2$, $f(4)=4$, $f(5)=6$, $f(6)=1$, so the codeword is $(5,0,2,4,6,1)$.
 

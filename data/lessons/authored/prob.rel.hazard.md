@@ -40,7 +40,7 @@ Since \(f=-S^{\prime}\) on intervals where \(S\) is differentiable,
 h(t)=\frac{f(t)}{S(t)}=-\frac{S^{\prime}(t)}{S(t)}
 =-\frac{d}{dt}\log S(t).
 \]
-Integrating from \(0\) to \(t\),
+Integrating from 0 to \(t\),
 \[
 \log S(t)-\log S(0)=-\int_0^{t}h(u)\,du.
 \]
@@ -73,7 +73,7 @@ t=\sqrt{\ln2}\approx0.8326.
 
 **Answer.** \(S(t)=e^{-t^{2}}\), \(f(t)=2t e^{-t^{2}}\), median \(\sqrt{\ln2}\approx0.8326\).
 
-**Check.** The density integrates to one: \(\int_0^\infty2t e^{-t^{2}}dt=\left[-e^{-t^{2}}\right]_0^\infty=1\). At \(t=0\) the survival is \(1\), and \(S\) decreases because \(h>0\). The hazard at \(t=1\) is \(2\), consistent with \(f(1)/S(1)=2e^{-1}/e^{-1}=2\).
+**Check.** The density integrates to one: \(\int_0^\infty2t e^{-t^{2}}dt=\left[-e^{-t^{2}}\right]_0^\infty=1\). At \(t=0\) the survival is 1, and \(S\) decreases because \(h>0\). The hazard at \(t=1\) is 2, consistent with \(f(1)/S(1)=2e^{-1}/e^{-1}=2\).
 
 ### Common mistake
 

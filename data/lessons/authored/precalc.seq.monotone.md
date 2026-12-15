@@ -40,9 +40,9 @@ so the sequence is strictly increasing.
 
 **Step 3.** Bound it: $0 < a_n < 1$ for every $n$, and $a_n \to 1$ because $\frac{1}{n+1} \to 0$.
 
-**Answer.** $(a_n)$ increases and converges to $1$.
+**Answer.** $(a_n)$ increases and converges to 1.
 
-**Check.** $a_1 = 0.5$, $a_2 \approx 0.667$, $a_{10} \approx 0.909$, $a_{100} \approx 0.990$, climbing towards $1$ without exceeding it.
+**Check.** $a_1 = 0.5$, $a_2 \approx 0.667$, $a_{10} \approx 0.909$, $a_{100} \approx 0.990$, climbing towards 1 without exceeding it.
 
 ### Common mistake
 

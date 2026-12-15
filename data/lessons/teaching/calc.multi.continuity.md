@@ -20,7 +20,7 @@ Continuity is a local property, so a function can be continuous at some points a
 
 ## Theorem (sequential characterisation and the bounded-factor test)
 
-A function $f:\mathbb{R}^n\to\mathbb{R}$ is continuous at $a$ if and only if $f(x_k)\to f(a)$ for every sequence $x_k\to a$. Consequently, if $f(x)=g(x)h(x)$ with $g$ bounded near $a$ and $h(x)\to0$, then $f(x)\to0$ and $f$ is continuous at $a$ once $f(a)$ is set to $0$.
+A function $f:\mathbb{R}^n\to\mathbb{R}$ is continuous at $a$ if and only if $f(x_k)\to f(a)$ for every sequence $x_k\to a$. Consequently, if $f(x)=g(x)h(x)$ with $g$ bounded near $a$ and $h(x)\to0$, then $f(x)\to0$ and $f$ is continuous at $a$ once $f(a)$ is set to 0.
 
 ## Proof
 
@@ -34,7 +34,7 @@ Let $f(x,y)=\dfrac{x^2y}{x^2+y^2}$ for $(x,y)\neq(0,0)$ and $f(0,0)=0$.
 
 **Step 2.** As $(x,y)\to(0,0)$ we have $|y|\to0$, so $f\to0=f(0,0)$.
 
-**Step 3.** Every path therefore gives limit $0$: along $y=x$ the value is $x^3/(2x^2)=x/2\to0$, and along $x=0$ it is $0$.
+**Step 3.** Every path therefore gives limit 0: along $y=x$ the value is $x^3/(2x^2)=x/2\to0$, and along $x=0$ it is 0.
 
 **Answer.** $f$ is continuous at the origin.
 
@@ -42,4 +42,4 @@ Let $f(x,y)=\dfrac{x^2y}{x^2+y^2}$ for $(x,y)\neq(0,0)$ and $f(0,0)=0$.
 
 ### Common mistake
 
-Assuming that identical limits along the axes and along $y=x$ prove continuity. Those three paths are evidence only; a proof needs a bound or the sequential criterion, and $g(x,y)=xy/(x^2+y^2)$ shows why, since it equals $0$ on both axes yet $\tfrac12$ on $y=x$.
+Assuming that identical limits along the axes and along $y=x$ prove continuity. Those three paths are evidence only; a proof needs a bound or the sequential criterion, and $g(x,y)=xy/(x^2+y^2)$ shows why, since it equals 0 on both axes yet $\tfrac12$ on $y=x$.

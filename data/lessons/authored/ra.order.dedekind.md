@@ -32,7 +32,7 @@ Build $\sqrt{2}$ as a cut and check it is not rational.
 
 **Step 1.** Let $A = \{q \in \mathbb{Q} : q < 0\} \cup \{q \in \mathbb{Q} : q \ge 0,\ q^2 < 2\}$.
 
-**Step 2.** $A$ is nonempty ($0 \in A$) and proper ($2 \notin A$), closed downward, and has no greatest element: for $q \ge 0$ in $A$, $q + \frac{2 - q^2}{2q + 3}$ is larger and still has square below $2$.
+**Step 2.** $A$ is nonempty ($0 \in A$) and proper ($2 \notin A$), closed downward, and has no greatest element: for $q \ge 0$ in $A$, $q + \frac{2 - q^2}{2q + 3}$ is larger and still has square below 2.
 
 **Step 3.** Suppose $A = \{q : q < r\}$ for some rational $r$. Then $r^2 = 2$, impossible for a rational.
 
@@ -42,4 +42,4 @@ Build $\sqrt{2}$ as a cut and check it is not rational.
 
 ### Counterexample
 
-The rationals themselves show the construction is necessary: $S = \{q \in \mathbb{Q} : q^2 < 2\}$ is nonempty and bounded above in $\mathbb{Q}$ (by $2$, say) but has no least upper bound there. The cut version repairs this by adding the missing point as a set rather than as a number, which is exactly what order completeness asks for.
+The rationals themselves show the construction is necessary: $S = \{q \in \mathbb{Q} : q^2 < 2\}$ is nonempty and bounded above in $\mathbb{Q}$ (by 2, say) but has no least upper bound there. The cut version repairs this by adding the missing point as a set rather than as a number, which is exactly what order completeness asks for.

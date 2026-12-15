@@ -42,7 +42,7 @@ $\int_0^\infty e^{-st}\int_0^t f(\tau)g(t-\tau)\,d\tau\,dt=\iint_{0\le\tau\le t}
 
 Invert $F(s)=\frac{1}{s(s+1)}$ by convolution.
 
-**Step 1.** $\frac1{s(s+1)}=\frac1s\cdot\frac1{s+1}$, i.e. the transforms of $1$ and $e^{-t}$.
+**Step 1.** $\frac1{s(s+1)}=\frac1s\cdot\frac1{s+1}$, i.e. the transforms of 1 and $e^{-t}$.
 
 **Step 2.** $(1*e^{-t})(t)=\int_0^t e^{-(t-\tau)}\,d\tau=e^{-t}(e^{t}-1)=1-e^{-t}$.
 

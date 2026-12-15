@@ -29,7 +29,7 @@ $$dA=r\,dr\,d\theta,\qquad dV=r\,dr\,d\theta\,dz,\qquad dV=\rho^2\sin\varphi\,d\
 
 ## Proof
 
-Each is the absolute Jacobian determinant of the corresponding map. Polar: $x=r\cos\theta$, $y=r\sin\theta$, so $J=r\cos^2\theta+r\sin^2\theta=r$. Cylindrical adds $z=z$ as an unchanged coordinate, so the determinant multiplies by $1$ and remains $r$. Spherical: $x=\rho\sin\varphi\cos\theta$, $y=\rho\sin\varphi\sin\theta$, $z=\rho\cos\varphi$. Expanding the determinant along the $z$ row gives $J=\rho^2\sin\varphi$, which is non-negative for $0\le\varphi\le\pi$, so no absolute value is needed on that range. Change of variables then converts $\iiint f\,dV$ into the stated element.
+Each is the absolute Jacobian determinant of the corresponding map. Polar: $x=r\cos\theta$, $y=r\sin\theta$, so $J=r\cos^2\theta+r\sin^2\theta=r$. Cylindrical adds $z=z$ as an unchanged coordinate, so the determinant multiplies by 1 and remains $r$. Spherical: $x=\rho\sin\varphi\cos\theta$, $y=\rho\sin\varphi\sin\theta$, $z=\rho\cos\varphi$. Expanding the determinant along the $z$ row gives $J=\rho^2\sin\varphi$, which is non-negative for $0\le\varphi\le\pi$, so no absolute value is needed on that range. Change of variables then converts $\iiint f\,dV$ into the stated element.
 
 ## Worked example
 

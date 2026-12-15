@@ -22,21 +22,21 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Stock length \(10\). Item A has width \(3\) and demand \(6\); item B has width \(4\) and demand \(4\). A pattern is a vector \((a,b)\) with \(3a + 4b \le 10\).
+Stock length 10. Item A has width 3 and demand 6; item B has width 4 and demand 4. A pattern is a vector \((a,b)\) with \(3a + 4b \le 10\).
 
-**Step 1.** Start with two patterns, \(p_1 = (3,0)\) and \(p_2 = (0,2)\). The restricted master is \(\min p + q\) subject to \(3p \ge 6\) and \(2q \ge 4\), so \(p = 2\), \(q = 2\), value \(4\).
+**Step 1.** Start with two patterns, \(p_1 = (3,0)\) and \(p_2 = (0,2)\). The restricted master is \(\min p + q\) subject to \(3p \ge 6\) and \(2q \ge 4\), so \(p = 2\), \(q = 2\), value 4.
 
 **Step 2.** The duals are read from the tight rows: \(3y_A = 1\) gives \(y_A = 1/3\), and \(2y_B = 1\) gives \(y_B = 1/2\).
 
-**Step 3.** Price every pattern by solving \(\max \tfrac13 a + \tfrac12 b\) subject to \(3a + 4b \le 10\). The candidates score \(1\) for \((3,0)\), \(1\) for \((0,2)\) and \(\tfrac23 + \tfrac12 = \tfrac76\) for \((2,1)\).
+**Step 3.** Price every pattern by solving \(\max \tfrac13 a + \tfrac12 b\) subject to \(3a + 4b \le 10\). The candidates score 1 for \((3,0)\), 1 for \((0,2)\) and \(\tfrac23 + \tfrac12 = \tfrac76\) for \((2,1)\).
 
 **Step 4.** The pattern \((2,1)\) has reduced cost \(1 - \tfrac76 = -\tfrac16 < 0\), so it enters the master.
 
-**Step 5.** The enlarged master is \(\min p + q + r\) subject to \(3p + 2r \ge 6\) and \(2q + r \ge 4\). Taking \(r = 3\), \(q = \tfrac12\), \(p = 0\) gives value \(\tfrac72 = 3.5\), better than \(4\).
+**Step 5.** The enlarged master is \(\min p + q + r\) subject to \(3p + 2r \ge 6\) and \(2q + r \ge 4\). Taking \(r = 3\), \(q = \tfrac12\), \(p = 0\) gives value \(\tfrac72 = 3.5\), better than 4.
 
 **Step 6.** Re-solve the pricing at the new duals \(y_A = \tfrac14\), \(y_B = \tfrac12\). The best score is \(\max\{0.75, 1.0, 1.0\} = 1\), so every reduced cost is non-negative and no column improves the master.
 
-**Answer.** Value \(3.5\), from three of pattern \((2,1)\) and half of pattern \((0,2)\).
+**Answer.** Value 3.5, from three of pattern \((2,1)\) and half of pattern \((0,2)\).
 
 **Check.** Supply is A: \(2 \cdot 3 = 6\) and B: \(3 \cdot 1 + 0.5 \cdot 2 = 4\), both demands met exactly, at cost \(3 + 0.5 = 3.5\). The fractional quantity is expected; integrality needs a separate rounding or branch step.
 

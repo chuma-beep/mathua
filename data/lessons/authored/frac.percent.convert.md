@@ -30,7 +30,7 @@ Divide first:
 \frac{7}{8} = 0.875.
 \]
 
-Multiply by \(100\):
+Multiply by 100:
 
 \[
 0.875 \times 100 = 87.5.

@@ -34,7 +34,7 @@ Count the representations of 100 as a sum of two primes.
 
 **Step 2.** Pair each $p\le50$ with $100-p$ and test: $3+97$, $11+89$, $17+83$, $29+71$, $41+59$, $47+53$.
 
-**Step 3.** Exclude $p=2$: $98$ is not prime.
+**Step 3.** Exclude $p=2$: 98 is not prime.
 
 **Answer.** Six representations, all with both parts prime.
 

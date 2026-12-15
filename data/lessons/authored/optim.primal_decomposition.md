@@ -26,13 +26,13 @@ Two plants must together deliver \(T = 1\) unit. Plant \(i\) produces \(t_i\) at
 
 **Step 1.** The master's problem is \(\min t_1^2 + t_2^2\) subject to \(t_1 + t_2 = 1\), \(t_i \ge 0\).
 
-**Step 2.** By symmetry \(t_1 = t_2 = 0.5\), with total cost \(0.5\).
+**Step 2.** By symmetry \(t_1 = t_2 = 0.5\), with total cost 0.5.
 
 **Step 3.** Present it as a price mechanism: the master announces a price \(\lambda\) per unit, and plant \(i\) minimises \(c_i(t_i) - \lambda t_i\), giving \(2t_i = \lambda\), so \(t_i = \lambda/2\).
 
-**Step 4.** The master raises \(\lambda\) while supply falls short of \(1\): total supply is \(\lambda\), so \(\lambda = 1\) clears the market, giving \(t_i = 0.5\).
+**Step 4.** The master raises \(\lambda\) while supply falls short of 1: total supply is \(\lambda\), so \(\lambda = 1\) clears the market, giving \(t_i = 0.5\).
 
-**Answer.** \(t = (0.5,0.5)\), total cost \(0.5\), clearing price \(\lambda = 1\).
+**Answer.** \(t = (0.5,0.5)\), total cost 0.5, clearing price \(\lambda = 1\).
 
 **Check.** Each plant's marginal cost at \(t_i = 0.5\) is \(2t_i = 1\), equal to the clearing price, which is the first-order condition for the constrained optimum.
 

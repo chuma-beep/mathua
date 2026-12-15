@@ -38,10 +38,10 @@ Then add:
 \frac{1}{2} + \frac{1}{2} = 1.
 \]
 
-**Answer.** \(1\).
+**Answer.** 1.
 
 **Check.** Adding first would give \(\left(\frac{1}{2} + \frac{3}{4}\right) \times \frac{2}{3} = \frac{5}{4} \times \frac{2}{3} = \frac{5}{6}\), a different value.
 
 ### Common mistake
 
-Left-to-right reading is not the rule. In \(\frac{1}{2} + \frac{3}{4} \times \frac{2}{3}\) the multiplication happens first even though the addition stands to the left. The result is \(1\), not \(\frac{5}{6}\).
+Left-to-right reading is not the rule. In \(\frac{1}{2} + \frac{3}{4} \times \frac{2}{3}\) the multiplication happens first even though the addition stands to the left. The result is 1, not \(\frac{5}{6}\).

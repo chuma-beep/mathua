@@ -38,10 +38,10 @@ Compute the centre of $D_4$.
 
 **Step 3.** Hence $Z(D_4) = \{e, r^2\}$.
 
-**Answer.** $Z(D_4)$ has order $2$ and $D_4/Z(D_4) \cong V_4$, not cyclic, consistent with $D_4$ being nonabelian.
+**Answer.** $Z(D_4)$ has order 2 and $D_4/Z(D_4) \cong V_4$, not cyclic, consistent with $D_4$ being nonabelian.
 
 **Check.** $r^2$ is the half-turn, which commutes with every symmetry of the square, while a reflection does not commute with a rotation, confirming the computation.
 
 ### Counterexample
 
-A subgroup can be abelian and normal without being central. In $D_4$ the subgroup $N = \{e, s, r^2, r^2s\}$ is normal, since it is the preimage of a subgroup of the abelian quotient $D_4/\langle r^2\rangle$, and it is abelian, as every nonidentity element has order $2$. But $s$ is not central: $rs = sr^{-1} \ne sr$. Central means commuting with everything, not merely commuting inside a normal subgroup.
+A subgroup can be abelian and normal without being central. In $D_4$ the subgroup $N = \{e, s, r^2, r^2s\}$ is normal, since it is the preimage of a subgroup of the abelian quotient $D_4/\langle r^2\rangle$, and it is abelian, as every nonidentity element has order 2. But $s$ is not central: $rs = sr^{-1} \ne sr$. Central means commuting with everything, not merely commuting inside a normal subgroup.

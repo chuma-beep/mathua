@@ -21,7 +21,7 @@ export default function DocsIndexPage() {
         <span>Press Ctrl+K or / to search all docs</span>
       </div>
 
-      <header className="border-b border-mathua-border pb-6 mb-8">
+      <div className="border-b border-mathua-border pb-6 mb-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mathua-blue">
           Documentation
         </p>
@@ -31,7 +31,7 @@ export default function DocsIndexPage() {
         <p className="mt-2.5 max-w-2xl text-sm sm:text-base text-mathua-secondary leading-relaxed">
           Guides for typing mathematics and connecting external tools, alongside the engineering references generated directly from the repository Markdown.
         </p>
-      </header>
+      </div>
 
       <div className="space-y-9">
         {cardGroups.map((group) => (

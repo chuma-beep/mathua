@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Average the first four iterates of a noisy recursion that would settle near \(0\).
+Average the first four iterates of a noisy recursion that would settle near 0.
 
-**Step 1. Suppose the iterates are** \(1.2\), \(0.4\), \(-0.2\), \(0.6\).
+**Step 1. Suppose the iterates are** 1.2, 0.4, \(-0.2\), 0.6.
 
-**Step 2. Compute the running averages.** \(1.2\), \(0.8\), \(0.467\), \(0.5\).
+**Step 2. Compute the running averages.** 1.2, 0.8, 0.467, 0.5.
 
-**Step 3. Compare the variability.** The iterate standard deviation is about \(0.6\), while the average's is about \(0.3\), halving the noise.
+**Step 3. Compare the variability.** The iterate standard deviation is about 0.6, while the average's is about 0.3, halving the noise.
 
 **Answer.** Averaging the last iterates gives an estimate with variance reduced by the number of terms.
 
-**Check.** The average of the four values is \(0.5\), and the true limit is \(0\); the residual is noise, not bias, when the step decays.
+**Check.** The average of the four values is 0.5, and the true limit is 0; the residual is noise, not bias, when the step decays.
 
 ## Theorem
 

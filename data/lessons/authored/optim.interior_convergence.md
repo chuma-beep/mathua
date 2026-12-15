@@ -22,11 +22,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Estimate the outer iterations needed to reduce the duality gap from \(1\) to \(10^{-6}\) with a tenfold increase of \(t\) per step.
+Estimate the outer iterations needed to reduce the duality gap from 1 to \(10^{-6}\) with a tenfold increase of \(t\) per step.
 
 **Step 1. Relate gap to \(t\).** The gap is \(m/t\), so \(t\) must reach \(10^{6}m\).
 
-**Step 2. Count the steps.** Each step multiplies \(t\) by \(10\), so the count is \(\log_{10}(10^{6})=6\).
+**Step 2. Count the steps.** Each step multiplies \(t\) by 10, so the count is \(\log_{10}(10^{6})=6\).
 
 **Step 3. Add the per-step work.** With two or three Newton steps each, the total is under twenty Newton systems.
 

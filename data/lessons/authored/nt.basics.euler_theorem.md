@@ -34,7 +34,7 @@ Let $r_1,\dots,r_{\varphi(m)}$ be the residues coprime to $m$. Multiplication by
 
 **Answer.** $2^{100}\equiv 7\pmod 9$.
 
-**Check.** Powers of 2 modulo 9 cycle $2,4,8,7,5,1$ with period 6, and 100 has remainder 4 in that cycle, which is 7.
+**Check.** Powers of 2 modulo 9 cycle 2,4,8,7,5,1 with period 6, and 100 has remainder 4 in that cycle, which is 7.
 
 ### Common mistake
 

@@ -40,7 +40,7 @@ How many integers from 1 to 100 are divisible by neither 2 nor 3?
 
 **Answer.** 33 integers.
 
-**Check.** Counting the six residue classes mod 6 that survive leaves $1$ and $5$ in each block of 6: $16$ full blocks give 32, plus $97$ in the last block, total 33. Agrees.
+**Check.** Counting the six residue classes mod 6 that survive leaves 1 and 5 in each block of 6: 16 full blocks give 32, plus 97 in the last block, total 33. Agrees.
 
 ### Common mistake
 

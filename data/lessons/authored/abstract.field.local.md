@@ -40,7 +40,7 @@ Compute $e$ and $f$ for $\mathbb{Q}_p(\sqrt p)/\mathbb{Q}_p$ with $p$ odd.
 
 **Answer.** $e = 2$, $f = 1$, a totally ramified quadratic extension.
 
-**Check.** The uniformiser $\sqrt p$ has valuation $1/2$ in the normalised extension valuation, so the value group is $\frac12\mathbb{Z}$, of index $2$ in $\mathbb{Z}$.
+**Check.** The uniformiser $\sqrt p$ has valuation $1/2$ in the normalised extension valuation, so the value group is $\frac12\mathbb{Z}$, of index 2 in $\mathbb{Z}$.
 
 ### Counterexample
 

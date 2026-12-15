@@ -38,7 +38,7 @@ Take $r=1$.
 
 **Step 3.** Sanity: the rolling circle's circumference is $2\pi\approx6.28$, and one arch is longer because it rises and falls.
 
-**Answer.** Length $8$, area $3\pi$.
+**Answer.** Length 8, area $3\pi$.
 
 **Check.** At $t=\pi$ the point is $(\pi,2)$ and at $t=2\pi$ it is $(2\pi,0)$, so the arch spans $2\pi$ horizontally, matching one full rotation.
 

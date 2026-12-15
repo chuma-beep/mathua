@@ -44,7 +44,7 @@ Let $r(t) = (t,\ t^2,\ t^3)$ and find the velocity, the acceleration and the spe
 
 **Answer.** Velocity $(1,2,3)$, acceleration $(0,2,6)$, speed $\sqrt{14} \approx 3.742$.
 
-**Check.** The tangent line at $t=1$ is $r(1) + s r'(1) = (1,1,1) + s(1,2,3)$; at $s = 0.1$ this gives $(1.1, 1.2, 1.3)$, and the curve at $t=1.1$ is $(1.1, 1.21, 1.331)$, which is $0.01$ and $0.031$ away in the second and third coordinates — the mismatch is second order in $s$, as a first-order tangent approximation requires.
+**Check.** The tangent line at $t=1$ is $r(1) + s r'(1) = (1,1,1) + s(1,2,3)$; at $s = 0.1$ this gives $(1.1, 1.2, 1.3)$, and the curve at $t=1.1$ is $(1.1, 1.21, 1.331)$, which is 0.01 and 0.031 away in the second and third coordinates — the mismatch is second order in $s$, as a first-order tangent approximation requires.
 
 ### Common mistake
 

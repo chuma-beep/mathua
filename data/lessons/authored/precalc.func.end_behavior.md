@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (end behaviour of rational functions)
 
-For $f(x) = \frac{p(x)}{q(x)}$ with degrees $m$ and $n$ and leading coefficients $a$ and $b$: if $m<n$ the limit at infinity is $0$; if $m=n$ it is $\frac{a}{b}$; if $m>n$ the function grows without bound, and the polynomial quotient gives an asymptote when $m = n+1$.
+For $f(x) = \frac{p(x)}{q(x)}$ with degrees $m$ and $n$ and leading coefficients $a$ and $b$: if $m<n$ the limit at infinity is 0; if $m=n$ it is $\frac{a}{b}$; if $m>n$ the function grows without bound, and the polynomial quotient gives an asymptote when $m = n+1$.
 
 ## Proof
 
@@ -32,14 +32,14 @@ Divide numerator and denominator by $x^{n}$, the higher power appearing in the d
 
 Describe the end behaviour of $f(x) = \frac{3x^2-5}{2x^2+x}$.
 
-**Step 1.** Both degrees are $2$, so divide by $x^2$: $\frac{3 - 5/x^2}{2 + 1/x}$.
+**Step 1.** Both degrees are 2, so divide by $x^2$: $\frac{3 - 5/x^2}{2 + 1/x}$.
 
 **Step 2.** As $|x|$ grows, the small terms vanish and the ratio tends to $\frac{3}{2}$.
 
 **Answer.** Horizontal asymptote $y = \frac{3}{2}$ at both ends.
 
-**Check.** At $x=100$ the value is $\frac{29995}{20100} \approx 1.4923$, close to $1.5$ and approaching from below, as the negative constant in the numerator predicts.
+**Check.** At $x=100$ the value is $\frac{29995}{20100} \approx 1.4923$, close to 1.5 and approaching from below, as the negative constant in the numerator predicts.
 
 ### Common mistake
 
-Comparing degrees but not leading coefficients, and reporting an asymptote of $1$ because the degrees match. The ratio of leading coefficients is what survives.
+Comparing degrees but not leading coefficients, and reporting an asymptote of 1 because the degrees match. The ratio of leading coefficients is what survives.

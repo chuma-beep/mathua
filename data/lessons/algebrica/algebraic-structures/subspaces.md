@@ -180,7 +180,7 @@ Show $W=\{(x,y,z):x+y+z=0\}$ is a subspace of $\mathbb R^3$.
 
 **Answer.** $W$ is a subspace, the plane through the origin with normal $(1,1,1)$.
 
-**Check.** $u=(1,-2,1)$ and $v=(2,0,-2)$ both satisfy the equation; $u+v=(3,-2,-1)$ sums to $0$, and $3u=(3,-6,3)$ sums to $0$.
+**Check.** $u=(1,-2,1)$ and $v=(2,0,-2)$ both satisfy the equation; $u+v=(3,-2,-1)$ sums to 0, and $3u=(3,-6,3)$ sums to 0.
 
 ### Common mistake
 

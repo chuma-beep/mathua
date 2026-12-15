@@ -46,26 +46,26 @@ In every case $D$ is an unknot diagram. $\blacksquare$
 
 ## Worked example
 
-Show that the trefoil has crossing number exactly $3$.
+Show that the trefoil has crossing number exactly 3.
 
-**Step 1.** The standard alternating trefoil diagram has $3$ crossings, so $c(T) \le 3$.
+**Step 1.** The standard alternating trefoil diagram has 3 crossings, so $c(T) \le 3$.
 
-**Step 2.** By the theorem no diagram with $0$, $1$ or $2$ crossings is knotted, so a knotted
-diagram needs at least $3$.
+**Step 2.** By the theorem no diagram with 0, 1 or 2 crossings is knotted, so a knotted
+diagram needs at least 3.
 
 **Step 3.** The trefoil is knotted: its Alexander polynomial is $t^2 - t + 1 \ne 1$, and the
-Alexander polynomial of the unknot is $1$.
+Alexander polynomial of the unknot is 1.
 
-**Step 4.** Therefore the minimum is attained by the $3$-crossing diagram and not below it.
+**Step 4.** Therefore the minimum is attained by the 3-crossing diagram and not below it.
 
 **Answer.** $c(\text{trefoil}) = 3$, and the standard diagram is minimal.
 
-**Check.** The figure-eight knot needs $4$ crossings, and its reduced alternating diagram has
-exactly $4$; a reduced alternating diagram always realises the crossing number, which is why
+**Check.** The figure-eight knot needs 4 crossings, and its reduced alternating diagram has
+exactly 4; a reduced alternating diagram always realises the crossing number, which is why
 counting crossings in one good picture is enough for these two knots.
 
 ### Counterexample
 
 The number of crossings *in a diagram* is not the crossing number. Draw the unknot as a circle
-with two kinks: that diagram has $4$ crossings, yet $c(\text{unknot}) = 0$. A single picture gives
+with two kinks: that diagram has 4 crossings, yet $c(\text{unknot}) = 0$. A single picture gives
 an upper bound; only a minimality argument, such as the theorem above, gives the exact value.

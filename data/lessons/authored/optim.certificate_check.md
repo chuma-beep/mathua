@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Primal: minimise \(x_1 + x_2\) subject to \(x_1 + x_2 \ge 2\) with \(x \ge 0\). Claimed optimum \(x^\star = (2,0)\) with value \(2\).
+Primal: minimise \(x_1 + x_2\) subject to \(x_1 + x_2 \ge 2\) with \(x \ge 0\). Claimed optimum \(x^\star = (2,0)\) with value 2.
 
 **Step 1.** Put the problem in the form \(\min c^\top x\) with \(Ax \ge b\), \(x \ge 0\): here \(c = (1,1)\), \(A = (1,1)\), \(b = 2\).
 
@@ -30,7 +30,7 @@ Primal: minimise \(x_1 + x_2\) subject to \(x_1 + x_2 \ge 2\) with \(x \ge 0\). 
 
 **Step 3.** Take \(y = 1\). It is dual feasible because \(1 \le 1\) and \(1 \ge 0\).
 
-**Step 4.** Dual value \(2 \cdot 1 = 2\) equals the primal value \(2\).
+**Step 4.** Dual value \(2 \cdot 1 = 2\) equals the primal value 2.
 
 **Answer.** The certificate \(y = 1\) proves optimality of \(x^\star = (2,0)\).
 

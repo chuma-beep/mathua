@@ -24,7 +24,7 @@ The series \(1-1+1-1+\cdots\) has partial sums \(s_n=1,0,1,0,\ldots\), which hav
 \[
 \sigma_n=\frac{s_1+\cdots+s_n}{n}=1,\ \frac12,\ \frac23,\ \frac12,\ \frac35,\ \frac12,\ldots
 \]
-and \(\sigma_n\to 1/2\), because the odd \(n\) give \((n+1)/(2n)\to 1/2\) and the even \(n\) give exactly \(1/2\). The series is Cesaro summable to \(1/2\) although it is not convergent. For contrast, \(\sum 2^{-n}\) has \(s_n=1-2^{-n}\to 1\), and its Cesaro means also tend to \(1\).
+and \(\sigma_n\to 1/2\), because the odd \(n\) give \((n+1)/(2n)\to 1/2\) and the even \(n\) give exactly \(1/2\). The series is Cesaro summable to \(1/2\) although it is not convergent. For contrast, \(\sum 2^{-n}\) has \(s_n=1-2^{-n}\to 1\), and its Cesaro means also tend to 1.
 
 ## Derivation
 

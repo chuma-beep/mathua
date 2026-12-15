@@ -38,7 +38,7 @@ The model is affine in $u=\ln x$, so the least-squares line formulas apply with 
 
 Fit $y=a+b\ln x$ to $(1,3)$ and $(e,5)$.
 
-**Step 1.** $u$-values: $0$ and $1$.
+**Step 1.** $u$-values: 0 and 1.
 
 **Step 2.** Slope $b=(5-3)/(1-0)=2$.
 
@@ -46,7 +46,7 @@ Fit $y=a+b\ln x$ to $(1,3)$ and $(e,5)$.
 
 **Answer.** $y=3+2\ln x$.
 
-**Check.** At $x=e$: $3+2=5$; at $x=1$: $3$.
+**Check.** At $x=e$: $3+2=5$; at $x=1$: 3.
 
 ### Common mistake
 

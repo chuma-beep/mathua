@@ -22,13 +22,13 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Compare a constant rate \(0.1\) and a decay \(0.1/\sqrt{1+k}\) on a noisy quadratic.
+Compare a constant rate 0.1 and a decay \(0.1/\sqrt{1+k}\) on a noisy quadratic.
 
-**Step 1. Constant.** The error settles in a ball of radius proportional to \(0.1\).
+**Step 1. Constant.** The error settles in a ball of radius proportional to 0.1.
 
 **Step 2. Decay at \(k=100\).** The rate is \(0.1/10=0.01\), so the ball is ten times smaller.
 
-**Step 3. Decay at \(k=10^4\).** The rate is \(0.001\), and the approach is slower but the floor is lower still.
+**Step 3. Decay at \(k=10^4\).** The rate is 0.001, and the approach is slower but the floor is lower still.
 
 **Answer.** The decay trades speed for final accuracy, and the square-root form is a common compromise.
 

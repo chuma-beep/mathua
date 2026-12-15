@@ -30,7 +30,7 @@ Distances are well defined on each component by breadth-first search from any ve
 
 **Step 1.** For the cycle $C_6$, every vertex has eccentricity 3.
 **Step 2.** So radius $=$ diameter $=3$.
-**Step 3.** For a path $P_6$ the eccentricities run $5,4,3,3,4,5$, giving radius 3 and diameter 5.
+**Step 3.** For a path $P_6$ the eccentricities run 5,4,3,3,4,5, giving radius 3 and diameter 5.
 
 **Answer.** $C_6$: radius 3, diameter 3. $P_6$: radius 3, diameter 5.
 

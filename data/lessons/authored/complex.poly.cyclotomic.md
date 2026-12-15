@@ -34,7 +34,7 @@ Every $n$-th root of unity has a well-defined order $d \mid n$ (the least $d$ wi
 
 Compute $\Phi_{12}(z)$.
 
-**Step 1.** The divisors of $12$ are $1,2,3,4,6,12$, so $\Phi_{12} = (z^{12}-1)/(\Phi_1\Phi_2\Phi_3\Phi_4\Phi_6)$.
+**Step 1.** The divisors of 12 are 1,2,3,4,6,12, so $\Phi_{12} = (z^{12}-1)/(\Phi_1\Phi_2\Phi_3\Phi_4\Phi_6)$.
 
 **Step 2.** Known factors: $\Phi_1 = z-1$, $\Phi_2 = z+1$, $\Phi_3 = z^2+z+1$, $\Phi_4 = z^2+1$, $\Phi_6 = z^2-z+1$.
 

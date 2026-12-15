@@ -103,9 +103,9 @@ The observations \(4, 7, 9, 12, 18\) are recorded. Compute the mean, verify that
 \[
 \bar{x}=\frac{50}{5}=10.
 \]
-2. The deviations are \(-6,-3,-1,2,8\), whose sum is \(0\).
-3. The squared deviations are \(36,9,1,4,64\), summing to \(114\).
-4. Shifting the centre to \(c=11\) gives squared deviations \(49,16,4,1,49\), summing to \(119\), which is larger. The minimum is at the mean.
+2. The deviations are \(-6,-3,-1,2,8\), whose sum is 0.
+3. The squared deviations are 36,9,1,4,64, summing to 114.
+4. Shifting the centre to \(c=11\) gives squared deviations 49,16,4,1,49, summing to 119, which is larger. The minimum is at the mean.
 
 ## Derivation
 

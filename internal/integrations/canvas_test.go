@@ -260,7 +260,6 @@ func TestCanvasStripsMarkupAndKeepsOnlyHttpLinks(t *testing.T) {
 	}
 }
 
-
 func TestCanvasGetCourseSyllabusConvertsHTMLToMarkdown(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/api/v1/courses/42" || r.URL.RawQuery != "include[]=syllabus_body" {

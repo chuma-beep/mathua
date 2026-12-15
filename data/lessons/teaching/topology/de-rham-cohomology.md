@@ -46,13 +46,13 @@ The proof runs through a double complex. Smooth singular cochains refine to form
 
 ## Worked example
 
-Compute \(H^1_{\mathrm{dR}}(S^1)\). The form \(d\theta\) is well defined on \(S^1\) as the restriction of the \(1\)-form \(-y\,dx + x\,dy\) from \(\mathbb{R}^2\), and it is closed because every \(1\)-form on a one-dimensional manifold is.
+Compute \(H^1_{\mathrm{dR}}(S^1)\). The form \(d\theta\) is well defined on \(S^1\) as the restriction of the 1-form \(-y\,dx + x\,dy\) from \(\mathbb{R}^2\), and it is closed because every 1-form on a one-dimensional manifold is.
 
 **Step 1.** If \(d\theta = df\) for a smooth \(f : S^1 \to \mathbb{R}\), then \(\int_{S^1} d\theta = f(1) - f(1) = 0\) by the fundamental theorem, since the circle has no boundary.
 
 **Step 2.** But \(\int_{S^1} d\theta = 2\pi \neq 0\).
 
-**Answer.** \(d\theta\) is closed and not exact, so it represents a nonzero class; and every closed \(1\)-form on \(S^1\) is \(c\,d\theta + dg\), giving \(H^1_{\mathrm{dR}}(S^1) \cong \mathbb{R}\).
+**Answer.** \(d\theta\) is closed and not exact, so it represents a nonzero class; and every closed 1-form on \(S^1\) is \(c\,d\theta + dg\), giving \(H^1_{\mathrm{dR}}(S^1) \cong \mathbb{R}\).
 
 **Check.** \(H^1(S^1;\mathbb{R}) \cong \mathbb{R}\) by the theorem, so the dimensions agree.
 

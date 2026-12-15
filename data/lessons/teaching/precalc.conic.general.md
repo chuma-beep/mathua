@@ -32,11 +32,11 @@ Classify $4x^2+9y^2-16x+18y-11=0$.
 
 **Step 2.** Complete squares: $4(x^2-4x)+9(y^2+2y)=11$, that is $4(x-2)^2+9(y+1)^2=11+16+9=36$.
 
-**Step 3.** Divide by $36$: $\frac{(x-2)^2}{9}+\frac{(y+1)^2}{4}=1$, centre $(2,-1)$, $a=3$, $b=2$.
+**Step 3.** Divide by 36: $\frac{(x-2)^2}{9}+\frac{(y+1)^2}{4}=1$, centre $(2,-1)$, $a=3$, $b=2$.
 
-**Answer.** An ellipse with centre $(2,-1)$ and semiaxes $3$ and $2$.
+**Answer.** An ellipse with centre $(2,-1)$ and semiaxes 3 and 2.
 
-**Check.** The point $(5,-1)$ gives $4\cdot25+9\cdot1-16\cdot5+18(-1)-11=100+9-80-18-11=0$, and the standard form gives $(5-2)^2/9=1$ with $0$ in the $y$ term, so it is the right vertex.
+**Check.** The point $(5,-1)$ gives $4\cdot25+9\cdot1-16\cdot5+18(-1)-11=100+9-80-18-11=0$, and the standard form gives $(5-2)^2/9=1$ with 0 in the $y$ term, so it is the right vertex.
 
 ### Common mistake
 

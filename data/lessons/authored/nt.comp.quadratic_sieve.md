@@ -44,4 +44,4 @@ Factor $n=91$ with the factor base $\{2,3,5,7,13\}$.
 
 ### Common mistake
 
-Combining relations without tracking exponent parity, so the product is not a square and the gcd returns $n$ or $1$. Each column is reduced mod $2$ before the linear algebra.
+Combining relations without tracking exponent parity, so the product is not a square and the gcd returns $n$ or 1. Each column is reduced mod 2 before the linear algebra.

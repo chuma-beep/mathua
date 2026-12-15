@@ -28,14 +28,14 @@ Classify the discontinuities of $f(x) = \frac{\sin x}{x}$ extended by $f(0) = 2$
 
 **Step 1.** The limits from both sides are $\lim_{x\to0}\frac{\sin x}{x} = 1$.
 
-**Step 2.** Both one-sided limits exist and equal $1$.
+**Step 2.** Both one-sided limits exist and equal 1.
 
 **Step 3.** But $f(0) = 2$, so the value differs from the common limit.
 
-**Answer.** The point $0$ is a removable discontinuity of the first kind.
+**Answer.** The point 0 is a removable discontinuity of the first kind.
 
 **Check.** Redefining $f(0) = 1$ makes $f$ continuous, which is exactly what "removable" means.
 
 ### Counterexample
 
-A second-kind discontinuity cannot be repaired by changing one value. Let $f(x) = \sin(1/x)$ for $x \ne 0$ and $f(0) = 0$. As $x \to 0^+$ the values oscillate through $[-1,1]$ and no one-sided limit exists, so no choice of $f(0)$ makes $f$ continuous at $0$.
+A second-kind discontinuity cannot be repaired by changing one value. Let $f(x) = \sin(1/x)$ for $x \ne 0$ and $f(0) = 0$. As $x \to 0^+$ the values oscillate through $[-1,1]$ and no one-sided limit exists, so no choice of $f(0)$ makes $f$ continuous at 0.

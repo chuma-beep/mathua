@@ -34,13 +34,13 @@ A unit's output is $r\,a/q$ with $r\sim\mathrm{Bernoulli}(q)$, whose expectation
 
 ## Worked example
 
-**Step 1.** Keep probability $q=0.8$, so the scale is $1.25$.
-**Step 2.** An activation of $2$ becomes $2.5$ when kept and $0$ when dropped.
+**Step 1.** Keep probability $q=0.8$, so the scale is 1.25.
+**Step 2.** An activation of 2 becomes 2.5 when kept and 0 when dropped.
 **Step 3.** The mean over many draws is $0.8\cdot2.5=2$, matching the test-time value.
 
-**Answer.** training scale $1.25$, expected output $2$.
+**Answer.** training scale 1.25, expected output 2.
 
-**Check.** Without the scale the training mean would be $1.6$ and the test behaviour would shift by $20\%$ at every layer.
+**Check.** Without the scale the training mean would be 1.6 and the test behaviour would shift by $20\%$ at every layer.
 
 ### Common mistake
 

@@ -44,7 +44,7 @@ Build $\mathbb{Z}_6/\{0,3\}$.
 
 **Answer.** $\mathbb{Z}_6/N \cong \mathbb{Z}_3$.
 
-**Check.** Adding $\{1,4\}$ to itself gives $\{2,5\}$, and once more gives $\{0,3\} = N$, confirming order $3$.
+**Check.** Adding $\{1,4\}$ to itself gives $\{2,5\}$, and once more gives $\{0,3\} = N$, confirming order 3.
 
 ### Counterexample
 

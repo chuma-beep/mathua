@@ -36,8 +36,8 @@ Verify the criterion for an interval $E = (a,b)$ in $\mathbb{R}$.
 
 **Answer.** Every interval is Carathéodory measurable, with measure $b - a$.
 
-**Check.** For $A = (0,2)$ and $E = (0,1)$ the pieces are $(0,1)$ and $(1,2)$, of lengths $1$ and $1$, summing to $2 = m^*(A)$.
+**Check.** For $A = (0,2)$ and $E = (0,1)$ the pieces are $(0,1)$ and $(1,2)$, of lengths 1 and 1, summing to $2 = m^*(A)$.
 
 ### Counterexample
 
-The criterion is not automatic. With a nonmeasurable Vitali set $V$ built from one representative of each coset of $\mathbb{Q}$ in $[0,1]$, taking $A = [0,1]$ gives $m^*(A) = 1$ while $m^*(A \cap V) + m^*(A \cap V^c)$ cannot equal $1$ for every rational translate, because countable additivity would force a contradiction with the total length.
+The criterion is not automatic. With a nonmeasurable Vitali set $V$ built from one representative of each coset of $\mathbb{Q}$ in $[0,1]$, taking $A = [0,1]$ gives $m^*(A) = 1$ while $m^*(A \cap V) + m^*(A \cap V^c)$ cannot equal 1 for every rational translate, because countable additivity would force a contradiction with the total length.

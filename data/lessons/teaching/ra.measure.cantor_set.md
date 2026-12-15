@@ -20,7 +20,7 @@ The set is self-similar, and its Hausdorff dimension is log 2 divided by log 3, 
 
 ## Theorem (Properties of the Cantor set)
 
-Let $C$ be the set of $x \in [0,1]$ admitting a ternary expansion using only the digits $0$ and $2$. Then $C$ is closed, uncountable, has measure zero, is perfect, and is totally disconnected.
+Let $C$ be the set of $x \in [0,1]$ admitting a ternary expansion using only the digits 0 and 2. Then $C$ is closed, uncountable, has measure zero, is perfect, and is totally disconnected.
 
 ## Proof
 
@@ -28,13 +28,13 @@ $C$ is the complement of the open intervals removed in the construction, hence c
 
 ## Worked example
 
-Locate the point $0.1$ and verify it is not in $C$.
+Locate the point 0.1 and verify it is not in $C$.
 
 **Step 1.** Write $1/4$ in ternary: $1/4 = 0.020202\ldots_3$
 
-**Step 2.** Every digit is $0$ or $2$, so $1/4 \in C$.
+**Step 2.** Every digit is 0 or 2, so $1/4 \in C$.
 
-**Step 3.** By contrast $1/3 = 0.1_3 = 0.0222\ldots_3$ is an endpoint of a removed interval and lies in $C$, while $1/2 = 0.111\ldots_3$ uses the digit $1$ and is not in $C$.
+**Step 3.** By contrast $1/3 = 0.1_3 = 0.0222\ldots_3$ is an endpoint of a removed interval and lies in $C$, while $1/2 = 0.111\ldots_3$ uses the digit 1 and is not in $C$.
 
 **Answer.** $1/4$ and $1/3$ are in $C$, and $1/2$ is not.
 
@@ -42,4 +42,4 @@ Locate the point $0.1$ and verify it is not in $C$.
 
 ### Counterexample
 
-Measure zero does not force small cardinality, and the Cantor set is uncountable. Conversely a Cantor-like construction removing intervals of total length less than $1$ produces a fat Cantor set with positive measure yet the same topological structure, so the measure and the topology are independent. Neither property determines the other.
+Measure zero does not force small cardinality, and the Cantor set is uncountable. Conversely a Cantor-like construction removing intervals of total length less than 1 produces a fat Cantor set with positive measure yet the same topological structure, so the measure and the topology are independent. Neither property determines the other.

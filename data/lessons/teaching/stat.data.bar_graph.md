@@ -165,7 +165,7 @@ A survey records 12 responses for "bus", 7 for "cycle", 15 for "walk" and 5 for 
 
 1. The categories are nominal, so the bars may be placed in any order; here they follow the table.
 2. The total is \(12+7+15+5=39\).
-3. The heights are the counts \(12,7,15,5\). As percentages,
+3. The heights are the counts 12,7,15,5. As percentages,
 \[
 \frac{12}{39}\approx 30.8\%,\quad \frac{7}{39}\approx 17.9\%,\quad \frac{15}{39}\approx 38.5\%,\quad \frac{5}{39}\approx 12.8\%.
 \]
@@ -173,7 +173,7 @@ A survey records 12 responses for "bus", 7 for "cycle", 15 for "walk" and 5 for 
 
 ## Derivation
 
-A bar graph encodes a count by the height of a rectangle of fixed width, so the area of the bar is proportional to the count. If the vertical axis is cut off below zero, the visible height is the count minus the cut-off value, and the ratio of two visible heights is no longer the ratio of the counts. Truncating at 10, for instance, turns counts 12 and 15 into visible heights 2 and 5, a ratio of \(2.5\) instead of \(1.25\). The zero baseline is what keeps area, and therefore the visual comparison, faithful to the data. The same argument explains why the bars must have equal width: unequal widths would make area depend on two changes at once.
+A bar graph encodes a count by the height of a rectangle of fixed width, so the area of the bar is proportional to the count. If the vertical axis is cut off below zero, the visible height is the count minus the cut-off value, and the ratio of two visible heights is no longer the ratio of the counts. Truncating at 10, for instance, turns counts 12 and 15 into visible heights 2 and 5, a ratio of 2.5 instead of 1.25. The zero baseline is what keeps area, and therefore the visual comparison, faithful to the data. The same argument explains why the bars must have equal width: unequal widths would make area depend on two changes at once.
 
 ### Common mistake
 

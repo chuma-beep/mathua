@@ -25,7 +25,7 @@ For the Hamiltonian path, order vertices by outdegree and check that consecutive
 ## Worked example
 
 **Step 1.** Three vertices $1\to2$, $2\to3$, $1\to3$.
-**Step 2.** Scores $2,1,0$, transitive, Hamiltonian path $1,2,3$.
+**Step 2.** Scores 2,1,0, transitive, Hamiltonian path 1,2,3.
 **Step 3.** No Hamiltonian cycle, since vertex 3 has outdegree 0.
 
 **Answer.** Hamiltonian path exists; no Hamiltonian cycle.

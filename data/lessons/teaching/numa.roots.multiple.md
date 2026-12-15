@@ -26,7 +26,7 @@ Near $x^*$ write $f=(x-x^*)^mg$ with $g(x^*)\neq0$; then $f/f'=(x-x^*)/(m+(x-x^*
 
 Solve $(x-1)^2=0$ by Newton from $x_0=2$.
 **Step 1.** $f/f'=(x-1)^2/(2(x-1))=(x-1)/2$.
-**Step 2.** So $x_{k+1}=x_k-(x_k-1)/2$, giving $1.5$, $1.25$, $1.125$.
+**Step 2.** So $x_{k+1}=x_k-(x_k-1)/2$, giving 1.5, 1.25, 1.125.
 **Step 3.** The error halves each step, the ratio $(m-1)/m=1/2$ for $m=2$.
 
 **Answer.** linear convergence with ratio $1/2$, against quadratic for a simple root.

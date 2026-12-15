@@ -34,7 +34,7 @@ Randomisation gives $(Y(1),Y(0))\perp X$, so $E[Y\mid X=1]=E[Y(1)]$ and $E[Y\mid
 **Step 2.** Under randomisation the ATE estimate is $7-4=3$.
 **Step 3.** If treatment were given only to high-ability units, the same difference would mix the effect with the ability gap.
 
-**Answer.** ATE estimate $3$ under randomisation.
+**Answer.** ATE estimate 3 under randomisation.
 
 **Check.** The estimate is unbiased because both group means estimate the corresponding potential-outcome mean over the same population.
 

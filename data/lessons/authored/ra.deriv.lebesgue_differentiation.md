@@ -28,7 +28,7 @@ It suffices to prove the weak-type bound for the Hardy–Littlewood maximal func
 
 Check the theorem at a point of continuity of $f = \mathbf{1}_{[0,1]}$.
 
-**Step 1.** At $x = 1/2$ the average over $B(x,r)$ for small $r$ is exactly $1$, since the ball stays inside $[0,1]$.
+**Step 1.** At $x = 1/2$ the average over $B(x,r)$ for small $r$ is exactly 1, since the ball stays inside $[0,1]$.
 
 **Step 2.** The limit is $1 = f(1/2)$.
 

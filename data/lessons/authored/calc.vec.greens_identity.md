@@ -38,9 +38,9 @@ Take $\Omega = [0,1]^2$, $u = x$, $v = x^2$, and verify the first identity numer
 
 **Step 2.** Laplacian of $v$: $\Delta v = 2$, so $\int_\Omega u\Delta v = \int_0^1\int_0^1 2x\,dx\,dy = 1$.
 
-**Step 3.** Boundary integral. On $x = 1$ the outward normal is $(1,0)$, so $\partial_\nu v = 2$ and $u = 1$, contributing $2$ times the side length $1$. On $x = 0$, $u = 0$. On the two horizontal sides $\partial_\nu v = 0$ because $\nabla v$ has no $y$ component. The integral is $2$.
+**Step 3.** Boundary integral. On $x = 1$ the outward normal is $(1,0)$, so $\partial_\nu v = 2$ and $u = 1$, contributing 2 times the side length 1. On $x = 0$, $u = 0$. On the two horizontal sides $\partial_\nu v = 0$ because $\nabla v$ has no $y$ component. The integral is 2.
 
-**Answer.** Left side $1 + 1 = 2$, right side $2$.
+**Answer.** Left side $1 + 1 = 2$, right side 2.
 
 **Check.** Both sides match, and the identity holds despite $u$ not being harmonic on one side of the pair, since only $v$ needs a Laplacian there.
 

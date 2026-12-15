@@ -34,9 +34,9 @@ The average of two variables each with variance $\sigma^2$ has variance $\frac14
 **Step 2.** With $N=1000$ pairs the empirical correlation is $-0.97$.
 **Step 3.** The variance factor is $0.5(1-0.97)=0.015$ of a single sample's variance, equivalent to about 66 times as many independent draws.
 
-**Answer.** variance factor $0.015$, an efficiency gain of about 66.
+**Answer.** variance factor 0.015, an efficiency gain of about 66.
 
-**Check.** The two values $e^{0.1}=1.105$ and $e^{0.9}=2.460$ average to $1.782$, close to the truth $1.718$, showing that each pair brackets the answer.
+**Check.** The two values $e^{0.1}=1.105$ and $e^{0.9}=2.460$ average to 1.782, close to the truth 1.718, showing that each pair brackets the answer.
 
 ### Common mistake
 

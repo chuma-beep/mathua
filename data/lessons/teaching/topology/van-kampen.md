@@ -70,7 +70,7 @@ Let $X = S^1 \vee S^1$, with $U$ a neighbourhood of one circle plus a small arc 
 
 **Answer.** $\pi_1(S^1 \vee S^1) = \langle a, b \rangle$, free of rank two.
 
-**Check.** The universal cover is the infinite $4$-valent tree, whose deck group is free of rank two, matching the computation.
+**Check.** The universal cover is the infinite 4-valent tree, whose deck group is free of rank two, matching the computation.
 
 ### Counterexample
 

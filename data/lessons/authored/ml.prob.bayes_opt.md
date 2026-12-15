@@ -36,7 +36,7 @@ The improvement is $\max(0,f(x)-f^+)$, whose expectation under the Gaussian post
 **Step 2.** $\Phi(0.6)=0.7257$, $\phi(0.6)=0.3332$.
 **Step 3.** $\mathrm{EI}=0.3(0.7257)+0.5(0.3332)=0.2177+0.1666=0.3843$.
 
-**Answer.** expected improvement $0.3843$.
+**Answer.** expected improvement 0.3843.
 
 **Check.** At a point with $\sigma=0$ the second term vanishes and the improvement is $\max(0,\mu-f^+)$, which is the pure exploitation limit.
 

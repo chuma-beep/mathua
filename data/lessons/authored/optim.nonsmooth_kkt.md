@@ -32,7 +32,7 @@ Minimise \(f(x) = |x|\) subject to \(x \ge 1\).
 
 **Step 4.** At \(x = 2\) the normal cone is \(\{0\}\), so the condition would require \(0 \in \{1\}\), which fails.
 
-**Answer.** \(x^\star = 1\), value \(1\).
+**Answer.** \(x^\star = 1\), value 1.
 
 **Check.** Every feasible \(x\) has \(|x| \ge 1\), and \(x = 1\) attains it, so the condition identified the right point.
 

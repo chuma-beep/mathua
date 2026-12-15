@@ -32,11 +32,11 @@ The estimator is a weighted sum of independent stratum means, so its variance is
 
 **Step 1.** Estimate $\int_0^1e^xdx$ with two strata $[0,0.5]$ and $[0.5,1]$, 500 points each.
 **Step 2.** The stratum variances are small because $e^x$ varies little over each half; the between-stratum term is $0.25(e^{0.25}-e^{0.75})^2=0.25(1.284-2.117)^2=0.173$.
-**Step 3.** The total variance per unit sample falls from $0.242$ to $0.014$.
+**Step 3.** The total variance per unit sample falls from 0.242 to 0.014.
 
-**Answer.** variance $0.014$ against $0.242$ unstratified, a factor of 17.
+**Answer.** variance 0.014 against 0.242 unstratified, a factor of 17.
 
-**Check.** The decomposition checks: $0.014+0.173=0.187$, close to the unstratified $0.242$ up to the within-stratum approximation.
+**Check.** The decomposition checks: $0.014+0.173=0.187$, close to the unstratified 0.242 up to the within-stratum approximation.
 
 ### Common mistake
 

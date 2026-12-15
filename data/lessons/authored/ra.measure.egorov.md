@@ -28,7 +28,7 @@ For $k, j \ge 1$ let $E_{k,j} = \bigcup_{n \ge j}\{|f_n - f| > 1/k\}$. For fixed
 
 Apply Egorov to $f_n = x^n$ on $[0,1]$.
 
-**Step 1.** The limit is $0$ on $[0,1)$ and $1$ at $1$, so convergence holds almost everywhere.
+**Step 1.** The limit is 0 on $[0,1)$ and 1 at 1, so convergence holds almost everywhere.
 
 **Step 2.** Given $\varepsilon > 0$ remove the small interval $(1 - \delta, 1]$ with $\delta < \varepsilon$.
 
@@ -40,4 +40,4 @@ Apply Egorov to $f_n = x^n$ on $[0,1]$.
 
 ### Counterexample
 
-Finiteness of the measure is essential. On $\mathbb{R}$ take $f_n = \mathbf{1}_{[n, n+1]}$, which converges to $0$ pointwise, but the set where $f_n \ne 0$ has measure $1$ for every $n$, so no set of finite measure can remove all of them. The proof fails at the first step, where the decreasing sequence $E_{k,j}$ has infinite measure and continuity from above no longer applies.
+Finiteness of the measure is essential. On $\mathbb{R}$ take $f_n = \mathbf{1}_{[n, n+1]}$, which converges to 0 pointwise, but the set where $f_n \ne 0$ has measure 1 for every $n$, so no set of finite measure can remove all of them. The proof fails at the first step, where the decreasing sequence $E_{k,j}$ has infinite measure and continuity from above no longer applies.

@@ -31,17 +31,17 @@ Choosing $\lambda=t/(v+Mt/3)$ and simplifying the exponent gives $\exp(-t^2/(2(v
 
 ## Worked example
 
-Let $X_i$ be independent with mean zero, variance $0.25$ and $|X_i|\le1$, and let $n=100$. Bound $P(|S_{100}|\ge10)$ by Bernstein and compare with Hoeffding.
+Let $X_i$ be independent with mean zero, variance 0.25 and $|X_i|\le1$, and let $n=100$. Bound $P(|S_{100}|\ge10)$ by Bernstein and compare with Hoeffding.
 
 **Step 1.** $v=100\cdot0.25=25$ and $M=1$, so $v+Mt/3=25+10/3=28.333$.
 
 **Step 2.** The exponent is $-100/(2\cdot28.333)=-1.7647$, so Bernstein gives $2e^{-1.7647}=0.342$.
 
-**Step 3.** Hoeffding with range $2$ gives $2e^{-2\cdot100/(100\cdot4)}=2e^{-0.5}=1.213$, which is vacuous.
+**Step 3.** Hoeffding with range 2 gives $2e^{-2\cdot100/(100\cdot4)}=2e^{-0.5}=1.213$, which is vacuous.
 
-**Answer.** Bernstein gives $P(|S_{100}|\ge10)\le0.342$, while Hoeffding gives the weaker bound $1.213$.
+**Answer.** Bernstein gives $P(|S_{100}|\ge10)\le0.342$, while Hoeffding gives the weaker bound 1.213.
 
-**Check.** The true probability is small, since $10$ is two standard deviations of $S_{100}$ with $\operatorname{sd}=\sqrt{25}=5$, so $P\approx0.046$; both bounds are valid and Bernstein is far tighter because it uses the variance rather than only the range.
+**Check.** The true probability is small, since 10 is two standard deviations of $S_{100}$ with $\operatorname{sd}=\sqrt{25}=5$, so $P\approx0.046$; both bounds are valid and Bernstein is far tighter because it uses the variance rather than only the range.
 
 ### Common mistake
 

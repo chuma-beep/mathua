@@ -200,7 +200,6 @@ func TestMCPToolsRespectEntitlementsAndReturnLiveCourseGaps(t *testing.T) {
 	}
 }
 
-
 func TestMCPv2StudyGuideStudyPlanAndOAuthPKCE(t *testing.T) {
 	_, mux, _, jwtToken, _ := courseMapperServer(t)
 

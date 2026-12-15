@@ -34,9 +34,9 @@ For a linear function the two-point rule returns the exact integral, because the
 
 ## Worked example
 
-Apply the two-point rule to $\int_0^2 x^3\,dx$, whose exact value is $4$.
+Apply the two-point rule to $\int_0^2 x^3\,dx$, whose exact value is 4.
 
-The interval has midpoint $1$ and half-length $1$, so the nodes are $1\pm 1/\sqrt3$ and both weights are $1$. Hence
+The interval has midpoint 1 and half-length 1, so the nodes are $1\pm 1/\sqrt3$ and both weights are 1. Hence
 
 $$I\approx\left(1+\frac{1}{\sqrt3}\right)^3+\left(1-\frac{1}{\sqrt3}\right)^3.$$
 
@@ -44,7 +44,7 @@ Expanding, the odd powers of $1/\sqrt3$ cancel and
 
 $$I\approx 2+6\cdot\frac13=4.$$
 
-The rule is exact here because $x^3$ has degree $3$, the highest degree a two-point rule integrates exactly.
+The rule is exact here because $x^3$ has degree 3, the highest degree a two-point rule integrates exactly.
 
 ## Derivation
 

@@ -56,7 +56,7 @@ bits.
 **Answer.** \(D(p\Vert q)=0.2075\) bits.
 
 **Check.** \(0.5\cdot1=0.5\) and \(0.5\cdot(-0.584963)=-0.292481\); the sum is
-\(0.207519\), which is positive as Gibbs requires.
+0.207519, which is positive as Gibbs requires.
 
 ### Common mistake
 

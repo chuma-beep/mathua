@@ -32,7 +32,7 @@ The theorem is a model for classification results in higher dimensions. It is al
 
 Begin with a triangulation, which exists for every compact surface. Perform the following reductions, each preserving the homeomorphism type and each decreasing a well-founded complexity measure.
 
-First, if two triangles share two edges, their union is a disc with boundary a $3$-cycle, and the triangulation can be simplified. Second, if a vertex link is a $3$-cycle, remove the star of that vertex. After these, every vertex link has length at least $4$ and every edge neighbourhood is a disc or a Möbius band.
+First, if two triangles share two edges, their union is a disc with boundary a 3-cycle, and the triangulation can be simplified. Second, if a vertex link is a 3-cycle, remove the star of that vertex. After these, every vertex link has length at least 4 and every edge neighbourhood is a disc or a Möbius band.
 
 Third, apply the handle and crosscap moves: a pair of disjoint triangles sharing no edge can be replaced by a handle, and a Möbius band whose boundary circle bounds a disc can be replaced by a crosscap. Each move reduces the number of triangles or the genus count by one. Iterating, the surface reduces either to the sphere with handles or to the sphere with crosscaps, plus possibly boundary components, and two surfaces with different $(g, \text{orientability})$ counts are distinguished by their Euler characteristic and orientability, which are invariant under homeomorphism. Detailed combinatorial bookkeeping is in the standard proofs of Radó and of Thomassen for the smooth case.
 
@@ -52,4 +52,4 @@ Classify the connected sum $T^2 \# \mathbb{RP}^2$.
 
 ### Counterexample
 
-Compactness and connectedness are both needed for the clean list. The open Möbius band is a non-compact connected surface, and the long line is a connected $1$-manifold that is not a graph of the usual kind; neither fits the finite list, and the long line shows that even in dimension one the classification of connected manifolds needs second countability, not just paracompactness, to avoid order-theoretic monsters.
+Compactness and connectedness are both needed for the clean list. The open Möbius band is a non-compact connected surface, and the long line is a connected 1-manifold that is not a graph of the usual kind; neither fits the finite list, and the long line shows that even in dimension one the classification of connected manifolds needs second countability, not just paracompactness, to avoid order-theoretic monsters.

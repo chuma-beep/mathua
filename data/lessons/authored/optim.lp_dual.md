@@ -26,7 +26,7 @@ Form the dual of "minimise \(2x_1+3x_2\) subject to \(x_1+x_2\ge 4\), \(x_1+3x_2
 
 **Step 3. One dual constraint per primal variable.** \(y_1+y_2\le 2\) and \(y_1+3y_2\le 3\).
 
-**Step 4. Solve both.** The primal optimum is at \((3,1)\) with value \(9\). The dual optimum is at \((1.5,0.5)\) with value \(4(1.5)+6(0.5)=9\).
+**Step 4. Solve both.** The primal optimum is at \((3,1)\) with value 9. The dual optimum is at \((1.5,0.5)\) with value \(4(1.5)+6(0.5)=9\).
 
 **Answer.** The two values agree, as the duality theorem predicts.
 

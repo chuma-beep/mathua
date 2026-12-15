@@ -30,9 +30,9 @@ Maximise \(x\) subject to \(\begin{pmatrix}1&x\\x&1\end{pmatrix}\succeq0\).
 
 **Step 3. Read the optimum.** The largest feasible value is \(x=1\).
 
-**Answer.** The optimum is \(1\), where the matrix is \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\), singular with eigenvalues \(2\) and \(0\).
+**Answer.** The optimum is 1, where the matrix is \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\), singular with eigenvalues 2 and 0.
 
-**Check.** At \(x=2\) the eigenvalues are \(3\) and \(-1\), so the matrix is indefinite and the point is infeasible.
+**Check.** At \(x=2\) the eigenvalues are 3 and \(-1\), so the matrix is indefinite and the point is infeasible.
 
 ## Theorem
 

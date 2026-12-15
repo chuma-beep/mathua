@@ -48,7 +48,7 @@ Hence, the quadratic mean temperature is approximately:
 
 ## Worked example
 
-The deviations of a signal from zero are \(-3\) and \(4\). Compare the root mean square with the arithmetic mean and with the standard deviation of the two values.
+The deviations of a signal from zero are \(-3\) and 4. Compare the root mean square with the arithmetic mean and with the standard deviation of the two values.
 
 1. The arithmetic mean is
 \[
@@ -62,11 +62,11 @@ so the root mean square is
 \[
 \sqrt{12.5}\approx 3.54.
 \]
-3. The variance is the mean of the squared deviations from \(0.5\):
+3. The variance is the mean of the squared deviations from 0.5:
 \[
 \frac{(-3.5)^2+(3.5)^2}{2}=12.25,
 \]
-whose square root is \(3.5\). The identity \(3.54^2=12.5=12.25+0.25\) checks out.
+whose square root is 3.5. The identity \(3.54^2=12.5=12.25+0.25\) checks out.
 
 ## Derivation
 
@@ -83,4 +83,4 @@ The root mean square therefore combines two sources of size, the spread around t
 
 ### Common mistake
 
-Squaring removes the sign, so positive and negative values cannot cancel. Reporting the arithmetic mean of signed deviations as an average magnitude understates the size whenever the values straddle zero, as the example shows: the mean is \(0.5\) while the typical magnitude is \(3.5\).
+Squaring removes the sign, so positive and negative values cannot cancel. Reporting the arithmetic mean of signed deviations as an average magnitude understates the size whenever the values straddle zero, as the example shows: the mean is 0.5 while the typical magnitude is 3.5.

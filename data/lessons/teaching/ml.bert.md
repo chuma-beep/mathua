@@ -38,11 +38,11 @@ Predicting a masked token from both sides means the representation of position $
 
 **Step 1.** Sequence of 128 tokens, 15 masked, vocabulary 30,000.
 **Step 2.** The loss is an average of 15 cross entropies over 30,000 classes.
-**Step 3.** An untrained model gives $\log30000=10.31$ per token; a trained one reaches about $2$.
+**Step 3.** An untrained model gives $\log30000=10.31$ per token; a trained one reaches about 2.
 
-**Answer.** loss falls from $10.31$ to about $2$ per masked token.
+**Answer.** loss falls from 10.31 to about 2 per masked token.
 
-**Check.** The loss is bounded below by the entropy of the true conditional distribution, so a value near $2$ means the model assigns about $e^{-2}=0.135$ probability to the correct token among 30,000.
+**Check.** The loss is bounded below by the entropy of the true conditional distribution, so a value near 2 means the model assigns about $e^{-2}=0.135$ probability to the correct token among 30,000.
 
 ### Common mistake
 

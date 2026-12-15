@@ -130,7 +130,7 @@ Differentiate $\arcsin(x/2)$ at $x = 1$.
 
 **Step 2.** At $x = 1$ this is $\frac{1}{\sqrt{1 - 1/4}}\cdot\frac12 = \frac{1}{\sqrt{3/4}}\cdot\frac12 = \frac{1}{\sqrt3}$.
 
-**Step 3.** Numerically about $0.577$.
+**Step 3.** Numerically about 0.577.
 
 **Answer.** The derivative is $1/\sqrt3$.
 

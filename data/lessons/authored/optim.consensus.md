@@ -28,11 +28,11 @@ Two agents minimise \((x-1)^2\) and \((x-5)^2\) over a shared \(x\).
 
 **Step 2. Solve.** The minimiser of the sum is the average of the individual minimisers, \(x=3\).
 
-**Step 3. Check the value.** \(f_1(3)=4\) and \(f_2(3)=4\), so the total is \(8\), against \(0\) and \(16\) at the individual optima.
+**Step 3. Check the value.** \(f_1(3)=4\) and \(f_2(3)=4\), so the total is 8, against 0 and 16 at the individual optima.
 
 **Answer.** Consensus returns the point where the summed objective is lowest, not where any single agent is happiest.
 
-**Check.** Moving to \(x=2\) gives \(1+9=10\), higher than \(8\), so \(3\) is correct.
+**Check.** Moving to \(x=2\) gives \(1+9=10\), higher than 8, so 3 is correct.
 
 ## Theorem
 

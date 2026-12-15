@@ -28,11 +28,11 @@ Existence by repeated division: write $n=qb+r$ with $0\le r<b$; then $r=d_0$ and
 
 ## Worked example
 
-**Step 1.** Express $1000$ in base 7: $1000 = 2\cdot 343 + 314$.
+**Step 1.** Express 1000 in base 7: $1000 = 2\cdot 343 + 314$.
 
 **Step 2.** $314 = 6\cdot 49 + 20$, then $20 = 2\cdot 7+6$.
 
-**Step 3.** Read the digits bottom-up: $2,6,2,6$.
+**Step 3.** Read the digits bottom-up: 2,6,2,6.
 
 **Answer.** $1000 = 2626_7$.
 

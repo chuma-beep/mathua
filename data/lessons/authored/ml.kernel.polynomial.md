@@ -32,7 +32,7 @@ Expand $(x\cdot y+c)^d$ by the multinomial theorem: every term is a product of p
 
 **Step 1.** $x=(1,0)$, $y=(0,1)$, $c=1$, $d=2$.
 **Step 2.** $x\cdot y=0$, so $k=(0+1)^2=1$.
-**Step 3.** The explicit feature map gives $\phi(x)=(1,0,0,1.414,0,1)$ and $\phi(y)=(0,0,1,0,1.414,1)$, whose inner product is $1$.
+**Step 3.** The explicit feature map gives $\phi(x)=(1,0,0,1.414,0,1)$ and $\phi(y)=(0,0,1,0,1.414,1)$, whose inner product is 1.
 
 **Answer.** $k=1$, matching the explicit feature inner product.
 

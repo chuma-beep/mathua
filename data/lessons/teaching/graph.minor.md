@@ -24,7 +24,7 @@ Each operation is a special case of the others in the appropriate sense: contrac
 
 ## Worked example
 
-**Step 1.** $K_6$ has $15$ edges; delete any vertex to obtain $K_5$.
+**Step 1.** $K_6$ has 15 edges; delete any vertex to obtain $K_5$.
 **Step 2.** So $K_5$ is a minor of $K_6$, and both are nonplanar.
 **Step 3.** Contracting one edge of $C_6$ gives $C_5$, so $C_5$ is a minor of $C_6$ and both are planar.
 

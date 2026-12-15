@@ -32,9 +32,9 @@ For a metric space, sequential compactness implies compactness: if an open cover
 
 Take $X = [0,1]$ and the sequence $x_n = (-1)^n(1 + 1/n)$ truncated to $[0,1]$, say $x_n = 1/n$ for odd $n$ and $x_n = 1 - 1/n$ for even $n$.
 
-**Step 1.** The set of values is infinite and has limit points $0$ and $1$.
+**Step 1.** The set of values is infinite and has limit points 0 and 1.
 
-**Step 2.** The odd subsequence converges to $0$, the even one to $1$.
+**Step 2.** The odd subsequence converges to 0, the even one to 1.
 
 **Step 3.** Both limits lie in $X$, so the sequence has convergent subsequences in $X$.
 

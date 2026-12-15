@@ -26,7 +26,7 @@ using multiplicativity of $f$ and $g$ on coprime arguments. Commutativity follow
 
 **Step 1.** Let $f=g=d$, the divisor-counting function.
 
-**Step 2.** Divisors of 4 are $1,2,4$.
+**Step 2.** Divisors of 4 are 1,2,4.
 
 **Step 3.** Terms: $d(1)d(4)=1\cdot3$, $d(2)d(2)=2\cdot2$, $d(4)d(1)=3\cdot1$.
 
@@ -34,7 +34,7 @@ using multiplicativity of $f$ and $g$ on coprime arguments. Commutativity follow
 
 **Answer.** $(d*d)(4)=10$.
 
-**Check.** With $\varphi$ and the constant function $1$, $(\varphi*1)(12)=\sum_{d\mid12}\varphi(d)=12$, the identity function, exactly as the divisor-sum theorem predicts.
+**Check.** With $\varphi$ and the constant function 1, $(\varphi*1)(12)=\sum_{d\mid12}\varphi(d)=12$, the identity function, exactly as the divisor-sum theorem predicts.
 
 ### Common mistake
 

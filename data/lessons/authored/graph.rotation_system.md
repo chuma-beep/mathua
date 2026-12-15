@@ -30,7 +30,7 @@ Walking around a face means entering a vertex along an edge, then leaving along 
 
 ## Worked example
 
-**Step 1.** For the tetrahedron with vertices $1,2,3,4$, give each vertex the cyclic order of its three neighbours inherited from the embedding.
+**Step 1.** For the tetrahedron with vertices 1,2,3,4, give each vertex the cyclic order of its three neighbours inherited from the embedding.
 **Step 2.** The permutation has four face orbits, each a triangle.
 **Step 3.** Then $n-m+f=4-6+4=2$, so $g=0$.
 

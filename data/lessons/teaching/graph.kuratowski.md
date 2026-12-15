@@ -20,12 +20,12 @@ A finite graph is planar if and only if it contains neither $K_5$ nor $K_{3,3}$ 
 
 ## Proof
 
-Necessity: both $K_5$ and $K_{3,3}$ are nonplanar, and planarity is preserved by subdividing or deleting edges, so a planar graph cannot contain a subdivision of either. Sufficiency is Kuratowski's theorem: take a minimal nonplanar graph; a $3$-connected such graph has a unique embedding up to the sphere, and analysing the three available separations forces either $K_5$ or $K_{3,3}$ as a subdivision. The minor form follows because subdividing an edge of degree $2$ can be undone by contracting one of the two new edges.
+Necessity: both $K_5$ and $K_{3,3}$ are nonplanar, and planarity is preserved by subdividing or deleting edges, so a planar graph cannot contain a subdivision of either. Sufficiency is Kuratowski's theorem: take a minimal nonplanar graph; a 3-connected such graph has a unique embedding up to the sphere, and analysing the three available separations forces either $K_5$ or $K_{3,3}$ as a subdivision. The minor form follows because subdividing an edge of degree 2 can be undone by contracting one of the two new edges.
 
 ## Worked example
 
 **Step 1.** $K_{3,3}$ has $n=6$ vertices and $m=9$ edges, so the planar bound $m\le 3n-6=12$ does not exclude it.
-**Step 2.** But $K_{3,3}$ is bipartite, so every face in any drawing would have length at least $4$, giving $2m\ge 4f$ and, with $f=2-n+m=5$, the bound $18\ge 20$, a contradiction.
+**Step 2.** But $K_{3,3}$ is bipartite, so every face in any drawing would have length at least 4, giving $2m\ge 4f$ and, with $f=2-n+m=5$, the bound $18\ge 20$, a contradiction.
 **Step 3.** Hence $m\le 2n-4=8$ for bipartite planar graphs, and $9>8$ rules $K_{3,3}$ out.
 
 **Answer.** $K_{3,3}$ is nonplanar by the bipartite edge bound $m\le 2n-4=8$.

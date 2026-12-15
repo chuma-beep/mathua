@@ -30,7 +30,7 @@ Minimise \(f(x) = |x|\) with known optimal value \(f^\star = 0\), from \(x_0 = 3
 
 **Step 3.** The update is \(x_1 = 3 - 3 \cdot 1 = 0\), which is the minimiser.
 
-**Step 4.** At \(x_1 = 0\) the subgradient can be \(0\), giving \(t_1 = 0\) and no further movement.
+**Step 4.** At \(x_1 = 0\) the subgradient can be 0, giving \(t_1 = 0\) and no further movement.
 
 **Answer.** One step reaches \(x = 0\) exactly.
 

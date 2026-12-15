@@ -32,7 +32,7 @@ Count the discontinuities of the floor function on $[0,5]$.
 
 **Step 3.** Between integers the function is constant, hence continuous.
 
-**Answer.** There are four discontinuities, all jumps of size $1$, and a jump of size $1$ at $0$ and at $5$ depending on convention at the endpoints.
+**Answer.** There are four discontinuities, all jumps of size 1, and a jump of size 1 at 0 and at 5 depending on convention at the endpoints.
 
 **Check.** The rationals $n - 1/2$ separate the intervals $(n-1, n)$, confirming the injection used in the proof.
 

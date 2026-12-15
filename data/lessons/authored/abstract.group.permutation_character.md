@@ -32,13 +32,13 @@ The representation sends $g$ to the permutation matrix of its action on the basi
 
 Compute the permutation character of $S_4$ acting on the six edges of the complete graph $K_4$.
 
-**Step 1.** Cycle types in $S_4$ and fixed edges: identity fixes $6$, a transposition fixes $2$ (the edge between swapped points plus the opposite edge), a double transposition fixes $2$, a 3-cycle fixes $0$, a 4-cycle fixes $0$.
+**Step 1.** Cycle types in $S_4$ and fixed edges: identity fixes 6, a transposition fixes 2 (the edge between swapped points plus the opposite edge), a double transposition fixes 2, a 3-cycle fixes 0, a 4-cycle fixes 0.
 
 **Step 2.** The character values are $6, 2, 2, 0, 0$ on classes of sizes $1, 6, 3, 8, 6$.
 
 **Step 3.** The average is $(6 + 12 + 6)/24 = 1$.
 
-**Answer.** The action is transitive, and the inner product with the trivial character is $1$.
+**Answer.** The action is transitive, and the inner product with the trivial character is 1.
 
 **Check.** The graph $K_4$ is edge-transitive, so one orbit is the expected answer, and the computation confirms it.
 

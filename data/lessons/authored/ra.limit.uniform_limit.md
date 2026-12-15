@@ -36,8 +36,8 @@ Show $\sum_{n\ge1} \frac{\sin(nx)}{n^2}$ defines a continuous function.
 
 **Answer.** The sum is continuous on $\mathbb{R}$.
 
-**Check.** The tail after $100$ terms is below $1/100$ at every point, so the partial sums approximate the sum uniformly, which is exactly the hypothesis used.
+**Check.** The tail after 100 terms is below $1/100$ at every point, so the partial sums approximate the sum uniformly, which is exactly the hypothesis used.
 
 ### Counterexample
 
-Pointwise limits need not be continuous, and the standard family shows it. Let $f_n(x) = x^n$ on $[0,1]$. Each $f_n$ is continuous, and the pointwise limit is $0$ on $[0,1)$ and $1$ at $x = 1$, which is discontinuous. The convergence is not uniform: near $x = 1$ the graph drops from $1$ to $0$ over a shrinking interval, so the sup distance from the limit stays at $1$.
+Pointwise limits need not be continuous, and the standard family shows it. Let $f_n(x) = x^n$ on $[0,1]$. Each $f_n$ is continuous, and the pointwise limit is 0 on $[0,1)$ and 1 at $x = 1$, which is discontinuous. The convergence is not uniform: near $x = 1$ the graph drops from 1 to 0 over a shrinking interval, so the sup distance from the limit stays at 1.

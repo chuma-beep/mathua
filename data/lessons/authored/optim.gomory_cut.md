@@ -22,11 +22,11 @@ A Gomory cut is a rounding argument read off the tableau, and its weakness is nu
 
 The LP \(\max 5x_1 + 4x_2\) subject to \(6x_1 + 4x_2 + s = 13\) has a tableau row \(x_1 + \tfrac23 x_2 + \tfrac16 s = \tfrac{13}{6}\) with \(x_1\) basic.
 
-**Step 1.** Split each coefficient into integer and fractional part: \(x_1\) has fractional part \(0\), \(x_2\) has \(\tfrac23\), \(s\) has \(\tfrac16\), and the right-hand side has \(\tfrac16\).
+**Step 1.** Split each coefficient into integer and fractional part: \(x_1\) has fractional part 0, \(x_2\) has \(\tfrac23\), \(s\) has \(\tfrac16\), and the right-hand side has \(\tfrac16\).
 
 **Step 2.** The Gomory fractional cut is \(\tfrac23 x_2 + \tfrac16 s \ge \tfrac16\).
 
-**Step 3.** Multiply by \(6\): \(4x_2 + s \ge 1\).
+**Step 3.** Multiply by 6: \(4x_2 + s \ge 1\).
 
 **Step 4.** Check the integer feasible points. At \((x_1,x_2) = (2,0)\), \(s = 1\), so the left side is \(1 \ge 1\), satisfied. At \((1,1)\), \(s = 3\), left side \(7 \ge 1\), satisfied. The fractional point \(x_1 = 13/6\), \(x_2 = 0\), \(s = 0\) gives \(0 \ge 1\), violated.
 

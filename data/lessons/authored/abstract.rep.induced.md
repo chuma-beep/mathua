@@ -28,7 +28,7 @@ Induction is the tensor product $kG \otimes_{kH} W$, and the adjunction is the s
 
 Induce the trivial character from $H = \{e,(12)\}$ to $S_3$ and decompose.
 
-**Step 1.** The induced character at $g$ counts the cosets fixed by $g$: value $3$ at the identity, $1$ at a transposition, $0$ at a 3-cycle.
+**Step 1.** The induced character at $g$ counts the cosets fixed by $g$: value 3 at the identity, 1 at a transposition, 0 at a 3-cycle.
 
 **Step 2.** The inner product with the trivial character is $(3 + 3 + 0)/6 = 1$.
 

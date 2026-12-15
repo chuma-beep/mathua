@@ -42,7 +42,7 @@ Take $A=\begin{pmatrix}3&0\\0&2\\0&0\end{pmatrix}$.
 
 **Step 3.** Then $A=U\Sigma V^{\mathsf T}$ with $\Sigma=\operatorname{diag}(3,2,0)$ in the $3\times2$ shape.
 
-**Answer.** Singular values $3$ and $2$.
+**Answer.** Singular values 3 and 2.
 
 **Check.** $\|A\|_F^2=9+0+0+4+0+0=13$ and $\sigma_1^2+\sigma_2^2=9+4=13$.
 

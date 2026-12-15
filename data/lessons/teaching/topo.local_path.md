@@ -50,7 +50,7 @@ Let $X = \{(x,y) \in \mathbb{R}^2 : x \neq 0\}$, the plane with the $y$-axis rem
 
 **Step 2.** Any two points of a half-plane are joined by the straight segment inside it, and that segment misses the removed axis.
 
-**Step 3.** No path can cross from $x<0$ to $x>0$: the $x$-coordinate of a continuous path would have to take the value $0$, which is not in $X$.
+**Step 3.** No path can cross from $x<0$ to $x>0$: the $x$-coordinate of a continuous path would have to take the value 0, which is not in $X$.
 
 **Answer.** The path components are $H_+$ and $H_-$, they equal the components, and each is open in $X$.
 

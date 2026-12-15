@@ -30,11 +30,11 @@ Each classifier is a Bernoulli trial with success probability $p$, so the number
 
 ## Worked example
 
-**Step 1.** Three classifiers with accuracies $0.7$, independent.
+**Step 1.** Three classifiers with accuracies 0.7, independent.
 **Step 2.** Majority correct: $\binom32(0.7)^2(0.3)+\binom33(0.7)^3=0.441+0.343=0.784$.
-**Step 3.** With five classifiers the probability is $0.837$.
+**Step 3.** With five classifiers the probability is 0.837.
 
-**Answer.** $0.784$ for three and $0.837$ for five, against $0.7$ for one.
+**Answer.** 0.784 for three and 0.837 for five, against 0.7 for one.
 
 **Check.** The gain comes entirely from the independence assumption; if the classifiers share training data their errors correlate and the improvement shrinks.
 

@@ -30,16 +30,16 @@ The first sum is a fixed number $C$ divided by $n$, so it is below $\varepsilon/
 
 Compute the Cesàro means of $x_n = (-1)^{n+1}$, that is $1, -1, 1, -1, \ldots$
 
-**Step 1.** The partial sums are $1$ for odd $n$ and $0$ for even $n$.
+**Step 1.** The partial sums are 1 for odd $n$ and 0 for even $n$.
 
-**Step 2.** So $\sigma_n = 1/n$ for odd $n$ and $0$ for even $n$.
+**Step 2.** So $\sigma_n = 1/n$ for odd $n$ and 0 for even $n$.
 
-**Step 3.** Both branches tend to $0$.
+**Step 3.** Both branches tend to 0.
 
 **Answer.** $\sigma_n \to 0$, although $x_n$ does not converge.
 
-**Check.** $\sigma_{100} = 0$ and $\sigma_{101} = 1/101 \approx 0.0099$, so the means settle at $0$ while the terms keep oscillating with amplitude $1$.
+**Check.** $\sigma_{100} = 0$ and $\sigma_{101} = 1/101 \approx 0.0099$, so the means settle at 0 while the terms keep oscillating with amplitude 1.
 
 ### Counterexample
 
-The converse is false, and the alternating sequence is the witness: its Cesàro means converge to $0$ while the sequence itself has no limit. Averaging smooths oscillation away, which is why summability methods can assign values to divergent series; it also means a convergent Cesàro mean says nothing about convergence of the original sequence.
+The converse is false, and the alternating sequence is the witness: its Cesàro means converge to 0 while the sequence itself has no limit. Averaging smooths oscillation away, which is why summability methods can assign values to divergent series; it also means a convergent Cesàro mean says nothing about convergence of the original sequence.

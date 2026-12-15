@@ -38,7 +38,7 @@ almost surely. That limit is the long-run failure rate, and its reciprocal is th
 
 ## Worked example
 
-A repairable pump has mean uptime \(100\) hours and mean repair time \(4\) hours. Find the MTBF, the long-run failure rate and the availability.
+A repairable pump has mean uptime 100 hours and mean repair time 4 hours. Find the MTBF, the long-run failure rate and the availability.
 
 The mean cycle length is
 \[
@@ -53,9 +53,9 @@ The availability is the fraction of time the pump works:
 A=\frac{100}{104}\approx0.9615.
 \]
 
-**Answer.** \(\mathrm{MTBF}=104\) hours, failure rate \(0.009615\) per hour (about \(84.2\) failures per year), availability \(0.9615\).
+**Answer.** \(\mathrm{MTBF}=104\) hours, failure rate 0.009615 per hour (about 84.2 failures per year), availability 0.9615.
 
-**Check.** Over \(10400\) hours the expected number of failures is \(10400/104=100\). The availability and the failure rate are different ratios: \(0.9615\) is uptime over total time, while \(0.009615\) is failures per hour. Multiplying the rate by the availability would mix the two.
+**Check.** Over 10400 hours the expected number of failures is \(10400/104=100\). The availability and the failure rate are different ratios: 0.9615 is uptime over total time, while 0.009615 is failures per hour. Multiplying the rate by the availability would mix the two.
 
 ### Common mistake
 

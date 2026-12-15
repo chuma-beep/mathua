@@ -36,7 +36,7 @@ An event of magnitude 6.0 and one of 7.0.
 
 **Step 2.** Energy ratio $10^{1.5}=31.62$.
 
-**Step 3.** A magnitude 4.0 event against 6.0: $\Delta M=2$, amplitude ratio $100$, energy ratio $10^{3}=1000$.
+**Step 3.** A magnitude 4.0 event against 6.0: $\Delta M=2$, amplitude ratio 100, energy ratio $10^{3}=1000$.
 
 **Answer.** One magnitude is 10 times the amplitude and 31.6 times the energy.
 

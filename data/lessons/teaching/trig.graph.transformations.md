@@ -26,16 +26,16 @@ Evaluate the composed function: a point $x$ reaches $f$ only after the inner map
 
 Transform $y = \sin x$ into $y = 2\sin(3x - \pi) - 1$.
 
-**Step 1.** Write $3x - \pi = 3(x - \pi/3)$: shift right by $\pi/3$ after compressing by $3$.
+**Step 1.** Write $3x - \pi = 3(x - \pi/3)$: shift right by $\pi/3$ after compressing by 3.
 
-**Step 2.** Apply amplitude $2$ and vertical shift $-1$.
+**Step 2.** Apply amplitude 2 and vertical shift $-1$.
 
 **Step 3.** The period becomes $2\pi/3$ and the range $[-3, 1]$.
 
-**Answer.** The graph is compressed by $3$, shifted right $\pi/3$, stretched by $2$, shifted down $1$.
+**Answer.** The graph is compressed by 3, shifted right $\pi/3$, stretched by 2, shifted down 1.
 
-**Check.** The first zero moves from $0$ to $\pi/3$, and the maximum becomes $2 - 1 = 1$, both consistent.
+**Check.** The first zero moves from 0 to $\pi/3$, and the maximum becomes $2 - 1 = 1$, both consistent.
 
 ### Counterexample
 
-Reading left to right as the order of operations is wrong for the horizontal part. Applying the shift $\pi$ before the compression by $3$ would put the zero at $\pi$, three times too far. The argument must be factored before the shift is read off, and skipping that step is the standard transformation error.
+Reading left to right as the order of operations is wrong for the horizontal part. Applying the shift $\pi$ before the compression by 3 would put the zero at $\pi$, three times too far. The argument must be factored before the shift is read off, and skipping that step is the standard transformation error.

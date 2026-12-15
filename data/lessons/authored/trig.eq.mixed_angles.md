@@ -45,7 +45,7 @@ Solve $\sin 2\theta = \sin\theta$ for $\theta \in [0, 2\pi)$.
 
 **Answer.** $\theta \in \{0, \pi/3, \pi, 5\pi/3\}$.
 
-**Check.** At $\theta = \pi/3$ both sides are $\sqrt3/2$, and at $\theta = \pi$ both are $0$, confirming.
+**Check.** At $\theta = \pi/3$ both sides are $\sqrt3/2$, and at $\theta = \pi$ both are 0, confirming.
 
 ### Counterexample
 

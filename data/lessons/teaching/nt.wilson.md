@@ -52,7 +52,7 @@ An integer $n>1$ is prime if and only if $(n-1)!\equiv-1\pmod n$.
 
 ## Proof
 
-Suppose $n=p$ is prime. In the group $(\mathbb Z/p)^\times$ pair each $a$ with its inverse $a^{-1}$; the pairs multiply to $1$, and the only elements equal to their own inverse satisfy $a^{2}=1$, that is $a=\pm1$. Hence $(p-1)!\equiv 1\cdot(-1)\cdot 1\cdots 1\equiv-1$.
+Suppose $n=p$ is prime. In the group $(\mathbb Z/p)^\times$ pair each $a$ with its inverse $a^{-1}$; the pairs multiply to 1, and the only elements equal to their own inverse satisfy $a^{2}=1$, that is $a=\pm1$. Hence $(p-1)!\equiv 1\cdot(-1)\cdot 1\cdots 1\equiv-1$.
 
 Conversely let $n$ be composite with $1<d<n$ and $d\mid n$. Then $d$ is one of the factors of $(n-1)!$, so $d\mid (n-1)!$, and if also $(n-1)!\equiv-1\pmod n$ then $d\mid (n-1)!+1$, forcing $d\mid 1$ — impossible. Hence $(n-1)!\not\equiv-1$.
 
@@ -62,13 +62,13 @@ Take $n=13$.
 
 **Step 1.** Compute $12!$. $12!=479001600$.
 
-**Step 2.** Divide by $13$: $13\cdot 36846277=479001601$.
+**Step 2.** Divide by 13: $13\cdot 36846277=479001601$.
 
 **Step 3.** So $12!=479001600\equiv -1\equiv 12\pmod{13}$.
 
-**Answer.** $12!\equiv-1\pmod{13}$, consistent with $13$ prime.
+**Answer.** $12!\equiv-1\pmod{13}$, consistent with 13 prime.
 
-**Check.** Pairing: $2\cdot7=14\equiv1$, $3\cdot9=27\equiv1$, $4\cdot10=40\equiv1$, $5\cdot8=40\equiv1$, $6\cdot11=66\equiv1$, leaving $1$ and $12\equiv-1$; the product is $-1$. For contrast $n=4$: $(4-1)!=6\equiv 2\pmod 4$, not $-1$.
+**Check.** Pairing: $2\cdot7=14\equiv1$, $3\cdot9=27\equiv1$, $4\cdot10=40\equiv1$, $5\cdot8=40\equiv1$, $6\cdot11=66\equiv1$, leaving 1 and $12\equiv-1$; the product is $-1$. For contrast $n=4$: $(4-1)!=6\equiv 2\pmod 4$, not $-1$.
 
 ### Common mistake
 

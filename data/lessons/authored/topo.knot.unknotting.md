@@ -43,7 +43,7 @@ Hence $u(K_1 \# K_2) \le u(K_1) + u(K_2)$. $\blacksquare$
 
 Prove $u(\text{trefoil}) = 1$.
 
-**Step 1.** The trefoil is the closure of the $3$-braid $\sigma_1^3$: three crossings, all of the
+**Step 1.** The trefoil is the closure of the 3-braid $\sigma_1^3$: three crossings, all of the
 same sign.
 
 **Step 2.** Change one of those crossings. In braid language that replaces one $\sigma_1$ by

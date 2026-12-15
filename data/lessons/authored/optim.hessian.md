@@ -26,7 +26,7 @@ Classify the stationary point of \(f(x,y)=x^2+4xy+5y^2\).
 
 **Step 3. Test positive definiteness.** The leading minor is \(2>0\) and the determinant is \(20-16=4>0\), so \(H\) is positive definite.
 
-**Answer.** The origin is a strict local minimum; in fact \(f=(x+2y)^2+y^2\), so it is the global minimum with value \(0\).
+**Answer.** The origin is a strict local minimum; in fact \(f=(x+2y)^2+y^2\), so it is the global minimum with value 0.
 
 **Check.** \(f(1,-0.5)=1-2+1.25=0.25>0\), and the completed-square form explains why.
 
@@ -36,4 +36,4 @@ A symmetric matrix is positive definite exactly when every eigenvalue is positiv
 
 ### Common mistake
 
-Using the diagonal entries alone. \(H=\begin{pmatrix}1&3\\3&1\end{pmatrix}\) has positive diagonal and eigenvalues \(4\) and \(-2\), so it is indefinite and the point is a saddle.
+Using the diagonal entries alone. \(H=\begin{pmatrix}1&3\\3&1\end{pmatrix}\) has positive diagonal and eigenvalues 4 and \(-2\), so it is indefinite and the point is a saddle.

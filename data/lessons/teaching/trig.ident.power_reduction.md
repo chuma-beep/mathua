@@ -34,8 +34,8 @@ Rewrite $\sin^4\theta$ as a sum of cosines.
 
 **Answer.** $\sin^4\theta = \frac38 - \frac12\cos 2\theta + \frac18\cos 4\theta$.
 
-**Check.** At $\theta = 0$ both sides are $0$, and at $\theta = \pi/2$ the right side is $\frac38 + \frac12 + \frac18 = 1$, matching $\sin^4(\pi/2) = 1$.
+**Check.** At $\theta = 0$ both sides are 0, and at $\theta = \pi/2$ the right side is $\frac38 + \frac12 + \frac18 = 1$, matching $\sin^4(\pi/2) = 1$.
 
 ### Counterexample
 
-Reduction is not the same as replacing the function by its average, and a wrong constant shifts every integral. The average of $\sin^2$ is $1/2$, which the formula gives as the constant term, but $\sin^2\theta$ itself oscillates between $0$ and $1$; using $1/2$ as an identity is false at $\theta = \pi/2$, where the sine squared is $1$.
+Reduction is not the same as replacing the function by its average, and a wrong constant shifts every integral. The average of $\sin^2$ is $1/2$, which the formula gives as the constant term, but $\sin^2\theta$ itself oscillates between 0 and 1; using $1/2$ as an identity is false at $\theta = \pi/2$, where the sine squared is 1.

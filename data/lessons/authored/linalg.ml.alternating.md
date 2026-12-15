@@ -38,7 +38,7 @@ In $\mathbb R^3$ take $\omega=dx\wedge dy$ and evaluate on $(e_1,e_2)$, $(e_2,e_
 
 **Step 3.** $dx\wedge dy(e_1,e_1)=1\cdot0-0\cdot1=0$.
 
-**Answer.** $+1$, $-1$, $0$, matching alternation and vanishing.
+**Answer.** $+1$, $-1$, 0, matching alternation and vanishing.
 
 **Check.** $\binom32=3$ basis forms in degree 2 in $\mathbb R^3$: $dx\wedge dy$, $dx\wedge dz$, $dy\wedge dz$.
 

@@ -46,8 +46,8 @@ so the sequence decreases and is bounded below. A decreasing sequence bounded be
 
 **Answer.** \(L = \sqrt{2} \approx 1.41421\).
 
-**Check.** Starting from \(1\), the terms are \(1.5\), \(1.41667\), \(1.41422\), \(1.41421\), matching the limit to five decimals.
+**Check.** Starting from 1, the terms are 1.5, 1.41667, 1.41422, 1.41421, matching the limit to five decimals.
 
 ### Common mistake
 
-A fixed point equation does not prove convergence. For \(a_{n+1} = 2a_{n}\) the only fixed point is \(0\), yet the sequence diverges from every nonzero start. One must first show the sequence converges, for example by monotonicity and a bound.
+A fixed point equation does not prove convergence. For \(a_{n+1} = 2a_{n}\) the only fixed point is 0, yet the sequence diverges from every nonzero start. One must first show the sequence converges, for example by monotonicity and a bound.

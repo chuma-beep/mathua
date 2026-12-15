@@ -40,7 +40,7 @@ The proof is the de Rham theorem. One direction integrates forms over smooth sin
 
 Compute $H^1_{dR}(S^1)$.
 
-**Step 1.** Closed $1$-forms on the circle are $f(\theta)\, d\theta$ with $d(f\, d\theta) = 0$ automatically, since there is no $2$-form.
+**Step 1.** Closed 1-forms on the circle are $f(\theta)\, d\theta$ with $d(f\, d\theta) = 0$ automatically, since there is no 2-form.
 
 **Step 2.** Exact forms are $dg = g'(\theta)\, d\theta$ where $g$ is a smooth $2\pi$-periodic function, so their integral over the circle is zero.
 

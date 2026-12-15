@@ -42,4 +42,4 @@ Take $F(x, y) = (-y, x)$ on $\mathbb{R}^2$ and $p = (1, 0)$.
 
 ### Counterexample
 
-The scalar equation $\dot{x} = \sqrt{|x|}$ with $x(0) = 0$ has $x(t) = 0$ and $x(t) = t^2/4$ as two distinct solutions for $t \ge 0$. Both satisfy the equation, and $\sqrt{|x|}$ is continuous but not Lipschitz at $0$. There is no well-defined flow: the map $t \mapsto \varphi_t(0)$ is not determined by the data, and uniqueness, which the theorem obtains from the Lipschitz condition, genuinely fails.
+The scalar equation $\dot{x} = \sqrt{|x|}$ with $x(0) = 0$ has $x(t) = 0$ and $x(t) = t^2/4$ as two distinct solutions for $t \ge 0$. Both satisfy the equation, and $\sqrt{|x|}$ is continuous but not Lipschitz at 0. There is no well-defined flow: the map $t \mapsto \varphi_t(0)$ is not determined by the data, and uniqueness, which the theorem obtains from the Lipschitz condition, genuinely fails.

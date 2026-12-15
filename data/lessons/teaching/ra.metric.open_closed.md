@@ -26,7 +26,7 @@ Let $U = \bigcup_i U_i$ with each $U_i$ open and take $x \in U$. Then $x \in U_j
 
 Show $\bigcap_{n=1}^{\infty}(-1/n, 1/n) = \{0\}$ and explain why the result is not open.
 
-**Step 1.** $0$ lies in every interval, so it lies in the intersection.
+**Step 1.** 0 lies in every interval, so it lies in the intersection.
 
 **Step 2.** Any $x \ne 0$ has $|x| = \delta > 0$, and for $1/n < \delta$ we have $x \notin (-1/n, 1/n)$.
 
@@ -34,7 +34,7 @@ Show $\bigcap_{n=1}^{\infty}(-1/n, 1/n) = \{0\}$ and explain why the result is n
 
 **Answer.** The infinite intersection of open sets need not be open.
 
-**Check.** Every ball $(-\varepsilon, \varepsilon)$ about $0$ escapes $\{0\}$, so no ball lies inside the intersection, which is exactly the failure of openness.
+**Check.** Every ball $(-\varepsilon, \varepsilon)$ about 0 escapes $\{0\}$, so no ball lies inside the intersection, which is exactly the failure of openness.
 
 ### Counterexample
 

@@ -32,9 +32,9 @@ For the sum, $c^{\mathsf T}(K_1+K_2)c=c^{\mathsf T}K_1c+c^{\mathsf T}K_2c\ge0$. 
 
 **Step 1.** $k_1$ linear, $k_2$ RBF with $\gamma=1$; at $x=0$, $y=1$.
 **Step 2.** $k_1=0$ and $k_2=0.3679$.
-**Step 3.** The sum is $0.3679$ and the product is $0$.
+**Step 3.** The sum is 0.3679 and the product is 0.
 
-**Answer.** sum $0.3679$, product $0$.
+**Answer.** sum 0.3679, product 0.
 
 **Check.** Both remain PSD: the sum's Gram matrix is the sum of two PSD matrices, and the product's is the Hadamard product of two PSD matrices, which is PSD by the Schur product theorem.
 

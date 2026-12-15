@@ -24,7 +24,7 @@ The north direction is the reference axis, and the angle is measured clockwise f
 
 ## Worked example
 
-A walker goes $5$ km on bearing $030^\circ$ then $3$ km on bearing $120^\circ$.
+A walker goes 5 km on bearing $030^\circ$ then 3 km on bearing $120^\circ$.
 
 **Step 1.** First leg: $(2.5, 4.330)$ east and north.
 
@@ -32,7 +32,7 @@ A walker goes $5$ km on bearing $030^\circ$ then $3$ km on bearing $120^\circ$.
 
 **Step 3.** Resultant $(5.098, 2.830)$, distance $\sqrt{25.99 + 8.01} = \sqrt{34} \approx 5.83$ km, bearing $\arctan(5.098/2.830) \approx 061^\circ$.
 
-**Answer.** Net displacement $5.83$ km on bearing about $061^\circ$.
+**Answer.** Net displacement 5.83 km on bearing about $061^\circ$.
 
 **Check.** Both legs have positive east component and the resultant is northeast, consistent with the bearing between $30^\circ$ and $120^\circ$.
 

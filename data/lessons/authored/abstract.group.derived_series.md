@@ -38,10 +38,10 @@ Compute the derived series of $D_4$.
 
 **Step 3.** The series is $D_4 \trianglerighteq \langle r^2\rangle \trianglerighteq \{e\}$.
 
-**Answer.** $D_4$ has derived length $2$.
+**Answer.** $D_4$ has derived length 2.
 
-**Check.** The factors are $V_4$ and $C_2$, both abelian, and the length matches the class of the group being $2$ as well.
+**Check.** The factors are $V_4$ and $C_2$, both abelian, and the length matches the class of the group being 2 as well.
 
 ### Counterexample
 
-The derived series can be strictly shorter than the lower central series, so solvability does not bound nilpotency class. For $S_3$ the derived series is $S_3 \trianglerighteq A_3 \trianglerighteq \{e\}$, of length $2$, while the lower central series is $S_3 \trianglerighteq S_3 \trianglerighteq \cdots$ never reaching $\{e\}$, since $[S_3,S_3] = A_3$ and $[S_3,A_3] = A_3$. The two series measure different things.
+The derived series can be strictly shorter than the lower central series, so solvability does not bound nilpotency class. For $S_3$ the derived series is $S_3 \trianglerighteq A_3 \trianglerighteq \{e\}$, of length 2, while the lower central series is $S_3 \trianglerighteq S_3 \trianglerighteq \cdots$ never reaching $\{e\}$, since $[S_3,S_3] = A_3$ and $[S_3,A_3] = A_3$. The two series measure different things.

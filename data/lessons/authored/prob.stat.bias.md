@@ -61,7 +61,7 @@ so its bias is
 \]
 The unbiased estimator has \(E[S^{2}]=4\).
 
-**Answer.** \(E[\hat\sigma^{2}]=3.6\) with bias \(-0.4\); \(S^{2}\) is unbiased with expectation \(4\).
+**Answer.** \(E[\hat\sigma^{2}]=3.6\) with bias \(-0.4\); \(S^{2}\) is unbiased with expectation 4.
 
 **Check.** The bias is \(-\sigma^{2}/n=-4/10=-0.4\), and \(E[\hat\sigma^{2}]=\sigma^{2}(n-1)/n=4(0.9)=3.6\). As \(n\) grows the bias vanishes, so the plug-in estimator is asymptotically unbiased.
 

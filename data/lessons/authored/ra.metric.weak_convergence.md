@@ -26,7 +26,7 @@ For each $y$ the scalars $\langle x_n, y\rangle$ converge, hence are bounded. So
 
 ## Worked example
 
-Show the standard basis $e_n$ converges weakly to $0$ in $\ell^2$.
+Show the standard basis $e_n$ converges weakly to 0 in $\ell^2$.
 
 **Step 1.** For $y \in \ell^2$, $\langle e_n, y\rangle = y_n$.
 
@@ -40,4 +40,4 @@ Show the standard basis $e_n$ converges weakly to $0$ in $\ell^2$.
 
 ### Counterexample
 
-Weak convergence does not give norm convergence, and $e_n$ is the witness: every coordinate functional sees the sequence go to zero, yet the distance between consecutive terms is $\sqrt2$ and the norms stay at $1$. In finite dimensions the two notions coincide, so this gap is a genuinely infinite-dimensional phenomenon.
+Weak convergence does not give norm convergence, and $e_n$ is the witness: every coordinate functional sees the sequence go to zero, yet the distance between consecutive terms is $\sqrt2$ and the norms stay at 1. In finite dimensions the two notions coincide, so this gap is a genuinely infinite-dimensional phenomenon.

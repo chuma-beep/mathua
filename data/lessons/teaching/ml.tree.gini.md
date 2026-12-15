@@ -29,12 +29,12 @@ Drawing two labels independently, the probability they agree is $\sum_kp_k^2$, s
 ## Worked example
 
 **Step 1.** Parent with 50 positives and 50 negatives: $1-2(0.25)=0.5$.
-**Step 2.** Split into two pure leaves: weighted impurity $0$.
-**Step 3.** Split into $80/20$ and $20/80$: each child has $1-0.68=0.32$, weighted $0.32$.
+**Step 2.** Split into two pure leaves: weighted impurity 0.
+**Step 3.** Split into $80/20$ and $20/80$: each child has $1-0.68=0.32$, weighted 0.32.
 
-**Answer.** impurity $0.5$ at the root, $0.32$ after the imperfect split, $0$ after the perfect one.
+**Answer.** impurity 0.5 at the root, 0.32 after the imperfect split, 0 after the perfect one.
 
-**Check.** The perfect split has zero impurity because each leaf is pure, which is the maximum possible gain of $0.5$.
+**Check.** The perfect split has zero impurity because each leaf is pure, which is the maximum possible gain of 0.5.
 
 ### Common mistake
 

@@ -34,11 +34,11 @@ Approximate $f(x) = |x - 1/2|$ on $[0,1]$ by a low-degree Bernstein polynomial a
 
 **Step 2.** $B_2(x) = \frac12(1-x)^2 + \frac12 x^2 = x^2 - x + \frac12$.
 
-**Step 3.** The error is $|x^2 - x + 1/2 - |x - 1/2||$, whose maximum on $[0,1]$ is at the endpoints, $0$.
+**Step 3.** The error is $|x^2 - x + 1/2 - |x - 1/2||$, whose maximum on $[0,1]$ is at the endpoints, 0.
 
-**Answer.** $B_2$ agrees at the endpoints and at the centre; the maximum error is $0.25$ at $x = 1/4$.
+**Answer.** $B_2$ agrees at the endpoints and at the centre; the maximum error is 0.25 at $x = 1/4$.
 
-**Check.** At $x = 1/4$, $|x - 1/2| = 0.25$ and $B_2 = 1/16 - 1/4 + 1/2 = 0.3125$, so the error is $0.0625$, smaller than the crude $0.25$ bound.
+**Check.** At $x = 1/4$, $|x - 1/2| = 0.25$ and $B_2 = 1/16 - 1/4 + 1/2 = 0.3125$, so the error is 0.0625, smaller than the crude 0.25 bound.
 
 ### Counterexample
 

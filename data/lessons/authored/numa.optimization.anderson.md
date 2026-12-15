@@ -34,7 +34,7 @@ Writing $g_i=G(x_i)$ and $f_i=g_i-x_i$, the constraint $\sum\alpha_i=1$ makes th
 
 **Answer.** $x_2=2\cdot1.5-1\cdot1=2$, the fixed point, in one accelerated step.
 
-**Check.** Plain iteration from $0$ reaches $2$ only in the limit; the extrapolated weight $\alpha=2$ cancels the geometric tail exactly for this linear map.
+**Check.** Plain iteration from 0 reaches 2 only in the limit; the extrapolated weight $\alpha=2$ cancels the geometric tail exactly for this linear map.
 
 ### Common mistake
 

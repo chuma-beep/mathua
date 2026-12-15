@@ -25,7 +25,7 @@ Ten ordered measurements are
 Compute the 10 percent trimmed mean by removing one value from each end, and compare it with the untrimmed mean.
 
 1. Ten percent of ten is one, so remove the smallest value 2 and the largest value 40.
-2. The remaining eight values are \(5,6,7,8,9,10,11,12\), whose sum is 68.
+2. The remaining eight values are 5,6,7,8,9,10,11,12, whose sum is 68.
 3. The trimmed mean is \(68/8=8.5\).
 4. The untrimmed sum is 110, so the untrimmed mean is 11. The single value 40 has pulled the mean up by 2.5.
 

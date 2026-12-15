@@ -28,7 +28,7 @@ Near a preimage $x_k$ the boundary of the half-plane makes a straight angle $\pi
 
 ## Worked example
 
-Map the upper half-plane onto an equilateral triangle with vertices at the images of $0$, $1$ and $\infty$.
+Map the upper half-plane onto an equilateral triangle with vertices at the images of 0, 1 and $\infty$.
 
 **Step 1.** Each interior angle is $\pi/3$, so $\alpha_k=\tfrac13$ and each exponent is $\alpha_k-1=-\tfrac23$.
 
@@ -41,7 +41,7 @@ $$f(z)=\int_0^z\zeta^{-2/3}(1-\zeta)^{-2/3}\,d\zeta .$$
 
 **Answer.** $f$ maps the half-plane onto an equilateral triangle of side $2\pi/\sqrt3$, with $f(0)=0$, $f(1)=2\pi/\sqrt3$ and the third vertex at $f(\infty)=\tfrac{\pi}{\sqrt3}+i\pi$.
 
-**Check.** The three interior angles sum to $\pi$, as a triangle's must, and the reflection formula $\Gamma(\tfrac13)\Gamma(\tfrac23)=\pi/\sin(\pi/3)$ gives the side length $3.6276$; the altitude then measures $\tfrac{\sqrt3}{2}\cdot3.6276=3.1416=\pi$, matching the imaginary coordinate of the third vertex.
+**Check.** The three interior angles sum to $\pi$, as a triangle's must, and the reflection formula $\Gamma(\tfrac13)\Gamma(\tfrac23)=\pi/\sin(\pi/3)$ gives the side length 3.6276; the altitude then measures $\tfrac{\sqrt3}{2}\cdot3.6276=3.1416=\pi$, matching the imaginary coordinate of the third vertex.
 
 ### Common mistake
 

@@ -404,8 +404,7 @@ func validBYOKKey(key string) bool {
 	if len(key) < minBYOKKeyLen || len(key) > maxBYOKKeyLen {
 		return false
 	}
-	for i := 0; i < len(key); i++ {
-		c := key[i]
+	for _, c := range key {
 		if c <= 0x20 || c >= 0x7f {
 			return false
 		}
@@ -417,8 +416,7 @@ func validBYOKModel(model string) bool {
 	if len(model) == 0 || len(model) > maxBYOKModelLen {
 		return false
 	}
-	for i := 0; i < len(model); i++ {
-		c := model[i]
+	for _, c := range model {
 		ok := (c >= 'a' && c <= 'z') ||
 			(c >= 'A' && c <= 'Z') ||
 			(c >= '0' && c <= '9') ||

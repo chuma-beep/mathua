@@ -45,7 +45,7 @@ Solve $\sqrt{2}\sin\theta = \cos\theta$ by squaring and check.
 
 **Answer.** Half of the squared-equation candidates are extraneous, and the admissible ones satisfy the original.
 
-**Check.** At $\theta = \arcsin(1/\sqrt3) \approx 0.615$ both sides are about $0.816$, while at $\pi - 0.615$ the signs differ and the original fails.
+**Check.** At $\theta = \arcsin(1/\sqrt3) \approx 0.615$ both sides are about 0.816, while at $\pi - 0.615$ the signs differ and the original fails.
 
 ### Counterexample
 

@@ -30,7 +30,7 @@ E[\theta \mid s,f] = \frac{\alpha+s}{\alpha+\beta+s+f}.
 
 The prior mean \(\alpha/(\alpha+\beta)\) is a weighted average of itself and the observed success rate \(s/(s+f)\), with weights proportional to the prior strength \(\alpha+\beta\) and the sample size \(s+f\). This is not a shrinkage slogan: it is the arithmetic of the two parameter counts.
 
-**Example.** With prior \(\mathrm{Beta}(2,3)\), four successes and one failure give mean \(6/10 = 0.6\). The prior mean was \(0.4\) and the observed rate was \(0.8\). The sample size \(5\) equals the prior strength \(5\), so the posterior mean is exactly the midpoint of the two.
+**Example.** With prior \(\mathrm{Beta}(2,3)\), four successes and one failure give mean \(6/10 = 0.6\). The prior mean was 0.4 and the observed rate was 0.8. The sample size 5 equals the prior strength 5, so the posterior mean is exactly the midpoint of the two.
 
 The posterior parameters \(\alpha+s\) and \(\beta+f\) are positive integers. The posterior mean and the predictive probability are real numbers, usually rational and not integers.
 
@@ -48,7 +48,7 @@ For two future trials the trials are conditionally independent given \(\theta\),
 P(y_1 = y_2 = 1 \mid s,f) = \frac{(\alpha+s)(\alpha+s+1)}{(\alpha+\beta+s+f)(\alpha+\beta+s+f+1)}.
 \]
 
-**Example.** With \(\mathrm{Beta}(2,3)\) after four successes and one failure, one future success has probability \(0.6\), while two have probability \((6 \cdot 7)/(10 \cdot 11) = 42/110 \approx 0.3818\). Squaring \(0.6\) gives \(0.36\), which is the answer a plug-in rule would give and is not the predictive probability.
+**Example.** With \(\mathrm{Beta}(2,3)\) after four successes and one failure, one future success has probability 0.6, while two have probability \((6 \cdot 7)/(10 \cdot 11) = 42/110 \approx 0.3818\). Squaring 0.6 gives 0.36, which is the answer a plug-in rule would give and is not the predictive probability.
 
 Conjugacy is a computational convenience, not an assumption about the world: the model still has to match the data, and a conjugate prior can be a poor description. The next concept, the predictive distribution, separates the parameter uncertainty shown here from the observation model itself.
 

@@ -32,11 +32,11 @@ The row pointer is nondecreasing because the rows are stored consecutively, so t
 
 **Step 1.** $A=\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix}$.
 **Step 2.** values $=(4,-1,-1,4,-1,-1,4)$, columns $=(0,1,0,1,2,1,2)$, pointer $=(0,2,5,7)$.
-**Step 3.** Storage is $7+7+4=18$ integers and reals against $9$ for the dense matrix.
+**Step 3.** Storage is $7+7+4=18$ integers and reals against 9 for the dense matrix.
 
 **Answer.** 18 stored numbers for a $3\times3$ matrix with 7 nonzeros.
 
-**Check.** Row 1 of the product: $4x_0-x_1$, obtained from positions 0 and 1, which is what the pointer entries $0$ and $2$ delimit.
+**Check.** Row 1 of the product: $4x_0-x_1$, obtained from positions 0 and 1, which is what the pointer entries 0 and 2 delimit.
 
 ### Common mistake
 

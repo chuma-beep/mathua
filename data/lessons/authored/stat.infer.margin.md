@@ -22,7 +22,7 @@ That is why a reported interval is always worth reading together with how the da
 
 A survey of 100 people finds 60 in favour of a proposal. Compute the standard error, the 95 percent margin of error and the interval, then find the sample size that would halve the margin.
 
-1. The sample proportion is \(0.6\).
+1. The sample proportion is 0.6.
 2. The standard error is
 \[
 SE=\sqrt{\frac{0.6\cdot0.4}{100}}=\sqrt{0.0024}\approx0.0490.
@@ -31,7 +31,7 @@ SE=\sqrt{\frac{0.6\cdot0.4}{100}}=\sqrt{0.0024}\approx0.0490.
 \[
 1.96\cdot0.0490\approx0.096.
 \]
-4. The interval is \(0.6\pm0.096\), from \(0.504\) to \(0.696\).
+4. The interval is \(0.6\pm0.096\), from 0.504 to 0.696.
 5. Halving the margin requires four times the sample, about 400 people, because the standard error falls as \(1/\sqrt{n}\).
 
 ## Derivation

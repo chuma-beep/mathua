@@ -50,13 +50,13 @@ Let $r\neq0$ be a root of $p$. Then $p(1/(1/r))=p(r)=0$, so multiplying by $(1/r
 
 ## Worked example
 
-Take $p(x)=x^2-5x+6$ with roots $2$ and $3$.
+Take $p(x)=x^2-5x+6$ with roots 2 and 3.
 
 **Step 1.** Reverse the coefficients: $6x^2-5x+1$.
 
 **Step 2.** Its roots are $(5\pm1)/12$, namely $1/2$ and $1/3$.
 
-**Step 3.** These are the reciprocals of $2$ and $3$.
+**Step 3.** These are the reciprocals of 2 and 3.
 
 **Answer.** $6x^2-5x+1$ with roots $1/2$ and $1/3$.
 

@@ -54,8 +54,8 @@ Compute $\sin 75^\circ$ using $75^\circ = 45^\circ + 30^\circ$.
 
 **Answer.** $\sin 75^\circ = (\sqrt6 + \sqrt2)/4$.
 
-**Check.** The value is just below $1$, as expected for an angle near $90^\circ$, and the exact form squares to $(8 + 4\sqrt3)/16 = (2+\sqrt3)/4$, consistent with $\sin^2 75^\circ = (1 + \cos 150^\circ)/2$.
+**Check.** The value is just below 1, as expected for an angle near $90^\circ$, and the exact form squares to $(8 + 4\sqrt3)/16 = (2+\sqrt3)/4$, consistent with $\sin^2 75^\circ = (1 + \cos 150^\circ)/2$.
 
 ### Counterexample
 
-The signs in the cosine formula are crossed, and treating them as matching reverses the difference case. For $\cos(\alpha - \beta)$ the formula has a plus sign: $\cos 15^\circ = \cos(45^\circ - 30^\circ) = (\sqrt6 + \sqrt2)/4 \approx 0.966$, positive and large. Using the minus sign would give about $0.259$, which is $\sin 15^\circ$ instead.
+The signs in the cosine formula are crossed, and treating them as matching reverses the difference case. For $\cos(\alpha - \beta)$ the formula has a plus sign: $\cos 15^\circ = \cos(45^\circ - 30^\circ) = (\sqrt6 + \sqrt2)/4 \approx 0.966$, positive and large. Using the minus sign would give about 0.259, which is $\sin 15^\circ$ instead.

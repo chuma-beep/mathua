@@ -26,7 +26,7 @@ A repeating decimal is written with a bar over the block. Zero point three repea
 
 Write \(\frac{5}{12}\) as a decimal.
 
-The denominator is \(12 = 2^2 \times 3\). The factor \(3\) is neither \(2\) nor \(5\), so the decimal repeats.
+The denominator is \(12 = 2^2 \times 3\). The factor 3 is neither 2 nor 5, so the decimal repeats.
 
 \[
 \frac{5}{12} = 0.41666\ldots = 0.41\overline{6}.
@@ -38,4 +38,4 @@ The denominator is \(12 = 2^2 \times 3\). The factor \(3\) is neither \(2\) nor 
 
 ### Common mistake
 
-A denominator containing \(2\) and \(5\) does not terminate if it also contains another prime. \(12 = 4 \times 3\) repeats while \(20 = 4 \times 5\) terminates. Factor the denominator completely after simplifying, and look for any prime other than \(2\) or \(5\).
+A denominator containing 2 and 5 does not terminate if it also contains another prime. \(12 = 4 \times 3\) repeats while \(20 = 4 \times 5\) terminates. Factor the denominator completely after simplifying, and look for any prime other than 2 or 5.

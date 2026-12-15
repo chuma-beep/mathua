@@ -42,7 +42,7 @@ Differentiate \(\sum_{n\ge 0}x^n=1/(1-x)\) inside the unit interval:
 \[
 \sum_{n\ge 1}nx^{n-1}=\frac{1}{(1-x)^2}.
 \]
-At \(x=1/2\) the left side is \(\sum n/2^{n-1}=1+1+0.75+0.5+0.3125+\cdots=4\), and the right side is \(1/(1/2)^2=4\). Multiplying by \(x\) gives \(\sum nx^n=x/(1-x)^2\), which at \(x=1/2\) is \(2\). The radius is still one: the differentiated series diverges at \(x=1\), and at \(x=-1\) the original series diverges too, so the endpoint behaviour has not improved. Differentiating \(x/(1-x)^2\) again produces \(\sum n^2x^{n-1}\), still with radius one.
+At \(x=1/2\) the left side is \(\sum n/2^{n-1}=1+1+0.75+0.5+0.3125+\cdots=4\), and the right side is \(1/(1/2)^2=4\). Multiplying by \(x\) gives \(\sum nx^n=x/(1-x)^2\), which at \(x=1/2\) is 2. The radius is still one: the differentiated series diverges at \(x=1\), and at \(x=-1\) the original series diverges too, so the endpoint behaviour has not improved. Differentiating \(x/(1-x)^2\) again produces \(\sum n^2x^{n-1}\), still with radius one.
 
 ## Derivation
 

@@ -28,7 +28,7 @@ The objective is $\|Ac-y\|^2=c^{\mathsf T}A^{\mathsf T}Ac-2c^{\mathsf T}A^{\math
 **Step 2.** $A^{\mathsf T}A=\begin{pmatrix}3&3\\3&5\end{pmatrix}$, $A^{\mathsf T}y=(7,10)$.
 **Step 3.** $3a+3b=7$, $3a+5b=10$, so $b=1.5$, $a=0.8333$.
 
-**Answer.** $y=0.8333+1.5x$, residuals $-0.1667$, $0.3333$, $-0.1667$.
+**Answer.** $y=0.8333+1.5x$, residuals $-0.1667$, 0.3333, $-0.1667$.
 
 **Check.** Residuals sum to zero and their dot product with the $x$ column is $0+0.3333-0.3333=0$, the orthogonality condition.
 

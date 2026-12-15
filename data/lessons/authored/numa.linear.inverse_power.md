@@ -40,7 +40,7 @@ The matrix $(A-\sigma I)^{-1}$ has eigenvalues $1/(\lambda_i-\sigma)$. The domin
 **Step 2.** $(A-0.9I)^{-1}=1/(1.1^2-1)\begin{pmatrix}1.1&1\\1&1.1\end{pmatrix}=1/0.21\begin{pmatrix}1.1&1\\1&1.1\end{pmatrix}$.
 **Step 3.** The dominant eigenvalue is $1/(1-0.9)=10$, so one step from $(1,0)$ gives $(5.238,\,4.762)$, close to $(1,1)$.
 
-**Answer.** converges to $(1,1)/\sqrt2$ with eigenvalue $1$.
+**Answer.** converges to $(1,1)/\sqrt2$ with eigenvalue 1.
 
 **Check.** The convergence ratio is $0.1/1.1=0.0909$, so each step gains a decimal digit.
 

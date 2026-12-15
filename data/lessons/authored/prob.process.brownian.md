@@ -26,7 +26,7 @@ Then \(Q_n\to t\) in probability, and \(E[(Q_n-t)^{2}]\to0\).
 
 ## Proof
 
-The increments \(\Delta B_i=B_{t_i}-B_{t_{i-1}}\) are independent with mean \(0\) and variance \(\Delta t_i=t_i-t_{i-1}\). Hence
+The increments \(\Delta B_i=B_{t_i}-B_{t_{i-1}}\) are independent with mean 0 and variance \(\Delta t_i=t_i-t_{i-1}\). Hence
 \[
 E[Q_n]=\sum_{i=1}^{n}E[(\Delta B_i)^{2}]=\sum_{i=1}^{n}\Delta t_i=t.
 \]
@@ -48,9 +48,9 @@ Each increment has variance \(\Delta t=1/100\). The mean of the sum is \(100\cdo
 \]
 so the standard deviation is \(\sqrt{0.02}\approx0.1414\).
 
-**Answer.** Mean \(1\), standard deviation \(0.1414\). The sum concentrates near the length of the interval as the partition is refined.
+**Answer.** Mean 1, standard deviation 0.1414. The sum concentrates near the length of the interval as the partition is refined.
 
-**Check.** The variance formula uses the square of the increment variance: \(\operatorname{Var}(\Delta B^{2})=2(\Delta t)^{2}\), not \(2\Delta t\). With \(100\) terms of size \(10^{-4}\) the total is \(0.02\), and its square root is \(0.1414\).
+**Check.** The variance formula uses the square of the increment variance: \(\operatorname{Var}(\Delta B^{2})=2(\Delta t)^{2}\), not \(2\Delta t\). With 100 terms of size \(10^{-4}\) the total is 0.02, and its square root is 0.1414.
 
 ### Common mistake
 

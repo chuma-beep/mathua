@@ -28,11 +28,11 @@ Repeat the fit of \(y=ax\) to \((1,2)\) and \((2,3)\) with a ridge penalty \(\la
 
 **Step 2. Differentiate.** \(S'(a)=10a-16+2a=12a-16\).
 
-**Step 3. Solve.** \(a=4/3\approx1.333\), smaller than the unpenalised \(1.6\).
+**Step 3. Solve.** \(a=4/3\approx1.333\), smaller than the unpenalised 1.6.
 
 **Answer.** The penalty shrinks the slope towards zero, and the amount depends on the data scale.
 
-**Check.** As \(\lambda\to\infty\) the slope tends to \(0\), and as \(\lambda\to0\) it returns to \(1.6\).
+**Check.** As \(\lambda\to\infty\) the slope tends to 0, and as \(\lambda\to0\) it returns to 1.6.
 
 ## Derivation
 

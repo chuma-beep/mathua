@@ -38,8 +38,8 @@ Factor the ideal $(6)$ in $\mathbb{Z}[\sqrt{-5}]$.
 
 **Answer.** The ideal factors into four prime ideals, restoring uniqueness at the level of ideals.
 
-**Check.** The element $6$ has two distinct element factorisations, yet the ideal factorisation is unique, which is exactly how Dedekind domains repair the failure of unique factorisation of elements.
+**Check.** The element 6 has two distinct element factorisations, yet the ideal factorisation is unique, which is exactly how Dedekind domains repair the failure of unique factorisation of elements.
 
 ### Counterexample
 
-The element $6$ above shows that a Dedekind domain need not be a UFD, so ideal factorisation does not give element factorisation. In $\mathbb{Z}[\sqrt{-5}]$ the two factorisations $2\cdot3$ and $(1+\sqrt{-5})(1-\sqrt{-5})$ are both genuine, and the class group is of order $2$, measuring the obstruction. Dedekind's theorem is about ideals, and reading it as a statement about elements is a category error.
+The element 6 above shows that a Dedekind domain need not be a UFD, so ideal factorisation does not give element factorisation. In $\mathbb{Z}[\sqrt{-5}]$ the two factorisations $2\cdot3$ and $(1+\sqrt{-5})(1-\sqrt{-5})$ are both genuine, and the class group is of order 2, measuring the obstruction. Dedekind's theorem is about ideals, and reading it as a statement about elements is a category error.

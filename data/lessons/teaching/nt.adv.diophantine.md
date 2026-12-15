@@ -562,7 +562,7 @@ Two classical computations.
 $$x=\frac{1+2t^2}{1-2t^2},\qquad y=\frac{2t}{1-2t^2},$$
 so $t=1$ returns $(x,y)=(-3,-2)$ and $t=\tfrac12$ returns $\left(\tfrac{3}{?}\right)$ after simplification, generating infinitely many solutions.
 
-**Step 2 (modular obstruction).** For $x^2+y^2=3z^2$ with $z\ne0$, reduce mod 4: squares are $0$ or $1$, so $x^2+y^2\in\{0,1,2\}$ while $3z^2\in\{0,3\}$. The only compatible value is $0$, forcing $x,y,z$ all even; dividing by 2 gives a smaller solution, contradicting minimality.
+**Step 2 (modular obstruction).** For $x^2+y^2=3z^2$ with $z\ne0$, reduce mod 4: squares are 0 or 1, so $x^2+y^2\in\{0,1,2\}$ while $3z^2\in\{0,3\}$. The only compatible value is 0, forcing $x,y,z$ all even; dividing by 2 gives a smaller solution, contradicting minimality.
 
 **Answer.** $x^2-2y^2=1$ has infinitely many rational points via the parametrisation, while $x^2+y^2=3z^2$ has none with $z\ne0$.
 

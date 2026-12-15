@@ -56,7 +56,7 @@ Let \(X\sim N_3(0,\Sigma)\) with
 \]
 and set \(Y=X_1+X_2\). Find the law of \(Y\) and decide whether \(Y\) and \(X_3\) are independent.
 
-Write \(Y=a^{T}X\) with \(a=(1,1,0)^{T}\). The affine rule gives mean \(0\) and variance
+Write \(Y=a^{T}X\) with \(a=(1,1,0)^{T}\). The affine rule gives mean 0 and variance
 \[
 a^{T}\Sigma a = 2+2+2(1)=6.
 \]
@@ -68,7 +68,7 @@ The vector \((Y,X_3)\) is jointly normal because it is a linear image of \(X\).
 
 **Answer.** \(Y\sim N(0,6)\), and \(Y\) is independent of \(X_3\sim N(0,3)\) because their covariance is zero and they are jointly normal.
 
-**Check.** The variances add with the covariance twice: \(2+2+2\cdot1=6\). The third column of \(\Sigma\) is zero in its first two entries, so the covariance with \(X_3\) is zero. The \(2\times2\) block \(\begin{pmatrix}2&1\\1&2\end{pmatrix}\) has eigenvalues \(3\) and \(1\), both positive, so it is a valid covariance matrix.
+**Check.** The variances add with the covariance twice: \(2+2+2\cdot1=6\). The third column of \(\Sigma\) is zero in its first two entries, so the covariance with \(X_3\) is zero. The \(2\times2\) block \(\begin{pmatrix}2&1\\1&2\end{pmatrix}\) has eigenvalues 3 and 1, both positive, so it is a valid covariance matrix.
 
 ### Common mistake
 

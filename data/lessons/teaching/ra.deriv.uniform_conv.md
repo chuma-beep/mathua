@@ -34,8 +34,8 @@ Integrate the uniform limit $\sum_{n\ge1}\frac{\sin(nx)}{n^2}$ term by term over
 
 **Answer.** $\int_0^\pi f = \sum_{n\ \mathrm{odd}}\frac{2}{n^3} = \frac{7}{4}\zeta(3) \approx 2.1036$.
 
-**Check.** The first term alone contributes $2$, and the next odd term $2/27 \approx 0.074$, so the partial sums approach $2.10$ as computed.
+**Check.** The first term alone contributes 2, and the next odd term $2/27 \approx 0.074$, so the partial sums approach 2.10 as computed.
 
 ### Counterexample
 
-Pointwise convergence does not permit the interchange. On $[0,1]$ let $f_n$ be the triangle of height $n$ and base $2/n$ centred at $1/n$. Then $f_n \to 0$ pointwise but $\int f_n = 1$ for every $n$, so the limit of the integrals is $1$ while the integral of the limit is $0$. The convergence is not uniform because the peaks grow without bound.
+Pointwise convergence does not permit the interchange. On $[0,1]$ let $f_n$ be the triangle of height $n$ and base $2/n$ centred at $1/n$. Then $f_n \to 0$ pointwise but $\int f_n = 1$ for every $n$, so the limit of the integrals is 1 while the integral of the limit is 0. The convergence is not uniform because the peaks grow without bound.

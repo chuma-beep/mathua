@@ -24,16 +24,16 @@ That partial copy is worth pointing out, because it is the difference between a 
 
 ## Worked example
 
-How many lengths of \(3/8\) fit into \(6\)?
+How many lengths of \(3/8\) fit into 6?
 
 \[
 6 \div \frac{3}{8} = 6 \times \frac{8}{3} = \frac{48}{3} = 16.
 \]
 
-**Answer.** \(16\) pieces.
+**Answer.** 16 pieces.
 
 **Check.** \(16 \times \frac{3}{8} = \frac{48}{8} = 6\).
 
 ### Common mistake
 
-The count is not the reciprocal of the fraction on its own. Three eighths fits \(16\) times into \(6\), not \(8/3\) times. The whole number multiplies the reciprocal, so the answer grows with the whole.
+The count is not the reciprocal of the fraction on its own. Three eighths fits 16 times into 6, not \(8/3\) times. The whole number multiplies the reciprocal, so the answer grows with the whole.

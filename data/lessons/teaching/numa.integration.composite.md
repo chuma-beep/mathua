@@ -28,9 +28,9 @@ Apply the single-panel rule to each subinterval and add; the interior values app
 
 **Step 1.** Compute $T_2$ and $T_4$ for $\int_0^1e^x\,dx$.
 **Step 2.** $T_2=0.25(1+2\cdot1.64872+2.71828)=1.75393$; $T_4$ adds the two quarter points: $0.125(1+2(1.28403+1.64872+2.11700)+2.71828)=1.72722$.
-**Step 3.** The errors are $0.03565$ and $0.00894$, a ratio of $3.99$.
+**Step 3.** The errors are 0.03565 and 0.00894, a ratio of 3.99.
 
-**Answer.** $T_4=1.72722$ with error $0.00894$, one quarter of $T_2$'s.
+**Answer.** $T_4=1.72722$ with error 0.00894, one quarter of $T_2$'s.
 
 **Check.** Extrapolating with $p=2$: $T_4+(T_4-T_2)/3=1.72722-0.00890=1.71832$, accurate to $4\times10^{-5}$.
 

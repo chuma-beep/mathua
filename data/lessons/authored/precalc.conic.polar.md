@@ -33,7 +33,7 @@ Take $e=\frac12$ and $p=4$, so $r=\frac{2}{1+\frac12\cos\theta}$.
 
 **Step 2.** At $\theta=\pi$: $r=\frac{2}{0.5}=4$.
 
-**Step 3.** The vertices are at distances $\frac43$ and $4$ along the axis, so $2a=\frac{16}{3}$ and $a=\frac83$, while $c=ea=\frac43$.
+**Step 3.** The vertices are at distances $\frac43$ and 4 along the axis, so $2a=\frac{16}{3}$ and $a=\frac83$, while $c=ea=\frac43$.
 
 **Answer.** An ellipse with $a=\frac83$, $c=\frac43$, foci $\frac43$ from the centre; the pole is one focus.
 

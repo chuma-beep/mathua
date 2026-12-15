@@ -31,12 +31,12 @@ Averaging the post-update weights is linear, so with one local step the average 
 ## Worked example
 
 **Step 1.** Two clients with 100 and 300 examples, local weights differing by 0.1.
-**Step 2.** The weighted average weights the first by $0.25$ and the second by $0.75$.
+**Step 2.** The weighted average weights the first by 0.25 and the second by 0.75.
 **Step 3.** The aggregate moves three quarters of the way toward the larger client.
 
-**Answer.** weighted average with coefficients $0.25$ and $0.75$.
+**Answer.** weighted average with coefficients 0.25 and 0.75.
 
-**Check.** With equal client sizes the coefficients are $0.5$ each, which is the unweighted mean and can over-represent a client with little data.
+**Check.** With equal client sizes the coefficients are 0.5 each, which is the unweighted mean and can over-represent a client with little data.
 
 ### Common mistake
 

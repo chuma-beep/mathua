@@ -22,13 +22,13 @@ Find the range of the objective coefficient of \(x\) that keeps \((3,1)\) optima
 
 **Step 1. Solve the basis.** The binding constraints are \(x+y=4\) and \(x=3\), so \(y=1\) and the value is \(3c+2\).
 
-**Step 2. Ask when another vertex wins.** The competing vertex \((0,4)\) gives \(8\) and the vertex \((4,0)\) is infeasible because of \(x\le3\). The basis stays optimal while \(3c+2\ge8\), that is \(c\ge2\).
+**Step 2. Ask when another vertex wins.** The competing vertex \((0,4)\) gives 8 and the vertex \((4,0)\) is infeasible because of \(x\le3\). The basis stays optimal while \(3c+2\ge8\), that is \(c\ge2\).
 
 **Step 3. Compare with the right-side range.** The basis stays optimal while \(b\ge3\), because below that \(x=b\) is the best vertex.
 
 **Answer.** \(c\in[2,\infty)\) and \(b\in[3,\infty)\) leave the basis unchanged.
 
-**Check.** At \(c=2\) the two vertices tie at \(8\), which is the boundary of the range, and the basis is no longer unique.
+**Check.** At \(c=2\) the two vertices tie at 8, which is the boundary of the range, and the basis is no longer unique.
 
 ## Theorem
 

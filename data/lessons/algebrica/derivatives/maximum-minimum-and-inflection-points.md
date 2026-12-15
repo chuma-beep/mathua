@@ -218,10 +218,10 @@ Let \(f\) be differentiable on an open interval containing \(c\).
 ## Proof
 
 For (1), suppose \(c\) is a local maximum. For small positive \(h\),
-\(f(c+h)\le f(c)\), so the right difference quotient is at most \(0\) and its
-limit \(f'(c)\) is at most \(0\). For small negative \(h\), the numerator is at
-most \(0\) and the denominator is negative, so the quotient is at least \(0\)
-and \(f'(c)\) is at least \(0\). Hence \(f'(c)=0\). The minimum case is the
+\(f(c+h)\le f(c)\), so the right difference quotient is at most 0 and its
+limit \(f'(c)\) is at most 0. For small negative \(h\), the numerator is at
+most 0 and the denominator is negative, so the quotient is at least 0
+and \(f'(c)\) is at least 0. Hence \(f'(c)=0\). The minimum case is the
 same with the inequalities reversed.
 
 For (2), Taylor's formula with Peano remainder at \(c\), using \(f'(c)=0\),
@@ -237,7 +237,7 @@ bracket is negative and \(c\) is a local maximum.
 ### Common mistake
 
 A zero derivative is necessary, not sufficient. The function \(f(x)=x^{3}\)
-has \(f'(0)=0\) and no extremum at \(0\). The second derivative does not repair
+has \(f'(0)=0\) and no extremum at 0. The second derivative does not repair
 this: \(f''(0)=0\) leaves the test silent, and both \(x^{4}\) (a minimum) and
 \(x^{3}\) (no extremum) satisfy it. Check a sign change of \(f'\), or inspect
 higher derivatives, before naming an extremum.

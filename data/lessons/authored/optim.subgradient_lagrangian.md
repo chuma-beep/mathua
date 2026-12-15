@@ -28,11 +28,11 @@ Continue the knapsack with \(L(\lambda) = 5\lambda + \sum_i \max(0, c_i - \lambd
 
 **Step 3.** The subgradient step \(\lambda_1 = \lambda_0 - t_0(-2)\) with \(t_0 = 0.5\) gives \(\lambda_1 = 3\).
 
-**Step 4.** At \(\lambda = 3\) the relaxed solution is \(x = (1,1,0)\), with weight \(5\) exactly, so the subgradient is \(0\) and the bound \(17\) is certified.
+**Step 4.** At \(\lambda = 3\) the relaxed solution is \(x = (1,1,0)\), with weight 5 exactly, so the subgradient is 0 and the bound 17 is certified.
 
 **Answer.** \(\lambda = 3\) is optimal, and the relaxed solution is feasible, so the bound is attained.
 
-**Check.** The bound \(17\) equals the value of the feasible point \((1,1,0)\), which proves optimality without any branching.
+**Check.** The bound 17 equals the value of the feasible point \((1,1,0)\), which proves optimality without any branching.
 
 ## Derivation
 

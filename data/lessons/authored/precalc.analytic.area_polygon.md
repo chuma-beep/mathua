@@ -32,11 +32,11 @@ Find the area of the triangle with vertices $(0,0)$, $(4,0)$ and $(1,3)$.
 
 **Step 1.** List the products: $0\cdot0 - 4\cdot0 = 0$; $4\cdot3 - 1\cdot0 = 12$; $1\cdot0 - 0\cdot3 = 0$.
 
-**Step 2.** Sum: $12$.
+**Step 2.** Sum: 12.
 
-**Step 3.** Halve and take the absolute value: $6$.
+**Step 3.** Halve and take the absolute value: 6.
 
-**Answer.** $6$ square units.
+**Answer.** 6 square units.
 
 **Check.** The base is four and the height is three, so $\frac{1}{2}\cdot4\cdot3 = 6$ by the elementary formula.
 

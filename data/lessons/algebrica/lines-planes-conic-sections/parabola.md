@@ -197,7 +197,7 @@ Take $y^2=12x$, so $4p=12$ and $p=3$.
 
 **Answer.** The two distances agree, as the theorem requires.
 
-**Check.** The vertex $(0,0)$ is $3$ from the focus and $3$ from the directrix, and a second point $(1/3,2)$ gives $\sqrt{(1/3-3)^2+4}=\sqrt{64/9+36/9}=10/3$ against $1/3+3=10/3$.
+**Check.** The vertex $(0,0)$ is 3 from the focus and 3 from the directrix, and a second point $(1/3,2)$ gives $\sqrt{(1/3-3)^2+4}=\sqrt{64/9+36/9}=10/3$ against $1/3+3=10/3$.
 
 ### Common mistake
 

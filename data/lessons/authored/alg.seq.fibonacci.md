@@ -40,11 +40,11 @@ Both $\varphi$ and $\psi$ satisfy $x^2=x+1$, so each sequence $x^n$ obeys the re
 
 Compute $F_7$ and check the sum identity.
 
-**Step 1.** $1,1,2,3,5,8,13$, so $F_7=13$.
+**Step 1.** 1,1,2,3,5,8,13, so $F_7=13$.
 
-**Step 2.** $\varphi^7=29.0344$, $\psi^7=-0.0344$, difference $29.0689$.
+**Step 2.** $\varphi^7=29.0344$, $\psi^7=-0.0344$, difference 29.0689.
 
-**Step 3.** Divide by $\sqrt5=2.2361$: $13.0000$.
+**Step 3.** Divide by $\sqrt5=2.2361$: 13.0000.
 
 **Answer.** $F_7=13$; $\sum_{k=1}^7F_k=33=F_9-1=34-1$.
 

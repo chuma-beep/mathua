@@ -38,10 +38,10 @@ Take $f(z)=e^{1/z}$ near $z_0=0$ and the target $w=-3$.
 
 **Step 3.** As $|k|\to\infty$ the denominator has modulus $\sqrt{(\ln3)^2+(\pi+2\pi k)^2}\to\infty$, so $z_k\to0$.
 
-**Answer.** Values $e^{1/z_k}=-3$ occur arbitrarily close to $0$, so $-3$ is a limit of values of $f$ near the singularity.
+**Answer.** Values $e^{1/z_k}=-3$ occur arbitrarily close to 0, so $-3$ is a limit of values of $f$ near the singularity.
 
 **Check.** $|z_k|$ is proportional to $1/|k|$, so for $|k|\ge10^4$ we already have $|z_k|<10^{-4}$; and $e^{1/z_k}=w$ exactly by construction.
 
 ### Common mistake
 
-Density does not mean surjectivity or that every value is attained near the singularity. The function $e^{1/z}$ never takes the value $0$, since $e^{u}\ne0$ for every $u$, yet $0$ is a limit point of its values near $0$; concluding that $e^{1/z}=0$ has solutions near the origin confuses density with hitting.
+Density does not mean surjectivity or that every value is attained near the singularity. The function $e^{1/z}$ never takes the value 0, since $e^{u}\ne0$ for every $u$, yet 0 is a limit point of its values near 0; concluding that $e^{1/z}=0$ has solutions near the origin confuses density with hitting.

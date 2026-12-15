@@ -36,9 +36,9 @@ holds by expanding both sides, since every cross term cancels. Taking moduli and
 
 Take $z_1=0$, $z_2=1$, $z_3=1+i$, $z_4=i$, the vertices of a unit square.
 
-**Step 1.** $\lvert z_1-z_3\rvert=\sqrt2$ and $\lvert z_2-z_4\rvert=\sqrt2$, so the left side is $2$.
+**Step 1.** $\lvert z_1-z_3\rvert=\sqrt2$ and $\lvert z_2-z_4\rvert=\sqrt2$, so the left side is 2.
 
-**Step 2.** $\lvert z_1-z_2\rvert\lvert z_3-z_4\rvert=1\cdot1=1$ and $\lvert z_2-z_3\rvert\lvert z_1-z_4\rvert=1\cdot1=1$, so the right side is $2$.
+**Step 2.** $\lvert z_1-z_2\rvert\lvert z_3-z_4\rvert=1\cdot1=1$ and $\lvert z_2-z_3\rvert\lvert z_1-z_4\rvert=1\cdot1=1$, so the right side is 2.
 
 **Answer.** Equality holds at $2=2$.
 

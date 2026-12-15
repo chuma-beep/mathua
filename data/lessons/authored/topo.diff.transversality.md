@@ -26,7 +26,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Proof
 
-Transversality says that for each $p \in F^{-1}(Z)$ the sum $dF_p(T_pM) + T_{F(p)}Z$ equals $T_{F(p)}N$. Choose a local defining map $g \colon V \to \mathbb{R}^s$ for $Z$ near $F(p)$, with $s = \operatorname{codim} Z$ and $0$ a regular value. The composite $g \circ F$ has derivative $dg \circ dF_p$ of rank $s$ precisely because the image of $dF_p$ together with $\ker dg$ spans, and $\ker dg = TZ$. The preimage theorem then makes $(g \circ F)^{-1}(0) = F^{-1}(Z)$ a submanifold of codimension $s$.
+Transversality says that for each $p \in F^{-1}(Z)$ the sum $dF_p(T_pM) + T_{F(p)}Z$ equals $T_{F(p)}N$. Choose a local defining map $g \colon V \to \mathbb{R}^s$ for $Z$ near $F(p)$, with $s = \operatorname{codim} Z$ and 0 a regular value. The composite $g \circ F$ has derivative $dg \circ dF_p$ of rank $s$ precisely because the image of $dF_p$ together with $\ker dg$ spans, and $\ker dg = TZ$. The preimage theorem then makes $(g \circ F)^{-1}(0) = F^{-1}(Z)$ a submanifold of codimension $s$.
 
 ## Worked example
 
@@ -42,4 +42,4 @@ Let $F \colon \mathbb{R} \to \mathbb{R}^2$, $F(t) = (t, t^2)$ and $Z = \{(x,y) :
 
 ### Counterexample
 
-Let $G \colon \mathbb{R}^2 \to \mathbb{R}^2$, $G(s,t) = (s, st)$, and $Z = \{(x,y) : y = 0\}$. Then $G^{-1}(Z) = \{st = 0\}$, the union of the two coordinate axes, which is not a submanifold of $\mathbb{R}^2$. At the origin $dG$ has matrix with rows $(1,0)$ and $(0,0)$, rank $1$, so the image of $dG$ is the $x$-axis, which already equals $TZ$; the sum is not all of $\mathbb{R}^2$ and transversality fails. The preimage of a submanifold need not be a submanifold when the map is not transverse.
+Let $G \colon \mathbb{R}^2 \to \mathbb{R}^2$, $G(s,t) = (s, st)$, and $Z = \{(x,y) : y = 0\}$. Then $G^{-1}(Z) = \{st = 0\}$, the union of the two coordinate axes, which is not a submanifold of $\mathbb{R}^2$. At the origin $dG$ has matrix with rows $(1,0)$ and $(0,0)$, rank 1, so the image of $dG$ is the $x$-axis, which already equals $TZ$; the sum is not all of $\mathbb{R}^2$ and transversality fails. The preimage of a submanifold need not be a submanifold when the map is not transverse.

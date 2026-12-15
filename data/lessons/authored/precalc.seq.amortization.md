@@ -40,7 +40,7 @@ A \$20,000 loan at 6\% annual compounded monthly over 5 years.
 
 **Step 3.** $R=\dfrac{20{,}000\cdot0.005}{0.258628}=\dfrac{100}{0.258628}\approx386.66$.
 
-**Step 4.** First month: interest $100$, principal repaid $286.66$, balance $19{,}713.34$.
+**Step 4.** First month: interest 100, principal repaid 286.66, balance $19{,}713.34$.
 
 **Answer.** The monthly payment is about \$386.66.
 

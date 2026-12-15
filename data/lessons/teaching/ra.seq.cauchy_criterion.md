@@ -30,11 +30,11 @@ Show $x_n = \sum_{k=1}^{n} 2^{-k}$ converges without finding a closed form first
 
 **Step 2.** Given $\varepsilon > 0$ take $N > \log_2(1/\varepsilon)$; then $|x_m - x_n| < \varepsilon$ for $m, n \ge N$.
 
-**Step 3.** The sequence is Cauchy, hence convergent, and the limit is the supremum of the partial sums, namely $1$.
+**Step 3.** The sequence is Cauchy, hence convergent, and the limit is the supremum of the partial sums, namely 1.
 
-**Answer.** The series converges to $1$.
+**Answer.** The series converges to 1.
 
-**Check.** $x_{10} = 1 - 2^{-10} = 0.999023$, within $2^{-10}$ of $1$ as the estimate predicts.
+**Check.** $x_{10} = 1 - 2^{-10} = 0.999023$, within $2^{-10}$ of 1 as the estimate predicts.
 
 ### Counterexample
 

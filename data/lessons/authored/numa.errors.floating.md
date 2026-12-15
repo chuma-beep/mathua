@@ -32,7 +32,7 @@ Writing a number in binary normalised form fixes its leading bit at 1, leaving 5
 
 Find the gap at 1 and at 1000.
 **Step 1.** At $1=2^{0}$ the gap is $2^{-52}=2.2204\times10^{-16}$.
-**Step 2.** At $1000$, between $2^{9}=512$ and $2^{10}=1024$, the gap is $2^{9-52}=2^{-43}=1.1369\times10^{-13}$.
+**Step 2.** At 1000, between $2^{9}=512$ and $2^{10}=1024$, the gap is $2^{9-52}=2^{-43}=1.1369\times10^{-13}$.
 **Step 3.** The relative gaps are $2.22\times10^{-16}$ and $1.14\times10^{-16}$, both about $u$.
 
 **Answer.** gaps $2.22\times10^{-16}$ near 1 and $1.14\times10^{-13}$ near 1000.

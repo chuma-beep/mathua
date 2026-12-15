@@ -34,7 +34,7 @@ For $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ compute the three norms.
 
 **Step 3.** $\|A\|_1=6$ (largest column sum) and $\|A\|_\infty=7$ (largest row sum).
 
-**Answer.** $5.4772$, $5.1833$, $6$, $7$.
+**Answer.** 5.4772, 5.1833, 6, 7.
 
 **Check.** $5.1833\le5.4772\le\sqrt2\cdot5.1833=7.330$, and $5.1833\le\sqrt{42}=6.481$, both satisfied.
 

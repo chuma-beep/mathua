@@ -154,11 +154,11 @@ Differentiate $\arctan(3x)$ at $x = 1$.
 
 **Step 2.** At $x = 1$ this is $3/10$.
 
-**Step 3.** Numerically $0.3$.
+**Step 3.** Numerically 0.3.
 
-**Answer.** The derivative is $0.3$.
+**Answer.** The derivative is 0.3.
 
-**Check.** The difference quotient near $x = 1$ gives about $0.3$, consistent with the formula and with the bounded derivative.
+**Check.** The difference quotient near $x = 1$ gives about 0.3, consistent with the formula and with the bounded derivative.
 
 ### Counterexample
 

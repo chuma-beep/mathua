@@ -37,7 +37,7 @@ Show $C_4$ is 2-choosable on the lists $L_1=\{1,2\}$, $L_2=\{2,3\}$, $L_3=\{1,3\
 
 **Step 4.** $c_4=1$ differs from $c_3=3$ and from $c_1=1$ is not required because vertices 4 and 1 are not adjacent.
 
-**Answer.** The colouring $1,2,3,1$ is proper, so this instance is satisfiable.
+**Answer.** The colouring 1,2,3,1 is proper, so this instance is satisfiable.
 
 **Check.** Both endpoints of every edge differ: $1\ne2$, $2\ne3$, $3\ne1$, and the list membership holds at each vertex.
 

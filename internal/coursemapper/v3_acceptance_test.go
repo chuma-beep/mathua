@@ -330,7 +330,7 @@ func TestV3NoisyOutlinePromotesToMentionsWhileSmallSyllabusStaysOutline(t *testi
 			{
 				Page:    1,
 				EndPage: 1,
-				Text: "We define the chain rule, mean value theorem, integration by parts and Taylor series.",
+				Text:    "We define the chain rule, mean value theorem, integration by parts and Taylor series.",
 			},
 		},
 	}

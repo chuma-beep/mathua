@@ -26,17 +26,17 @@ By the law of sines, $a = 2R\sin A$ and similarly for the other sides with the s
 
 ## Worked example
 
-Verify the first equation for an equilateral triangle of side $1$.
+Verify the first equation for an equilateral triangle of side 1.
 
 **Step 1.** All angles are $60^\circ$, so $A - B = 0$ and the right side is $\cos 0/\sin 30^\circ = 2$.
 
 **Step 2.** The left side is $(1+1)/1 = 2$.
 
-**Step 3.** Both agree, and the second equation gives $0$ on both sides.
+**Step 3.** Both agree, and the second equation gives 0 on both sides.
 
-**Answer.** The equation holds with value $2$.
+**Answer.** The equation holds with value 2.
 
-**Check.** In an equilateral triangle $a + b = 2c$, and $\sin 30^\circ = 1/2$, so the ratio $2$ is forced.
+**Check.** In an equilateral triangle $a + b = 2c$, and $\sin 30^\circ = 1/2$, so the ratio 2 is forced.
 
 ### Counterexample
 

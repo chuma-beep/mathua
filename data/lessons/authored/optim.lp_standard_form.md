@@ -28,7 +28,7 @@ Write "maximise \(3x+2y\) subject to \(x+y\le 4\), \(x\le 3\), \(x,y\ge 0\)" in 
 
 **Answer.** Every variable is nonnegative and every constraint is an equality, so the simplex method applies directly.
 
-**Check.** The basic solution with slacks basic is \(s=(4,3)\), \(x=y=0\), feasible and objective \(0\), which is the starting vertex.
+**Check.** The basic solution with slacks basic is \(s=(4,3)\), \(x=y=0\), feasible and objective 0, which is the starting vertex.
 
 ## Theorem
 

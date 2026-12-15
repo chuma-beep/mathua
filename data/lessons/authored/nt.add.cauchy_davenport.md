@@ -32,7 +32,7 @@ Induct on $|B|$. For $|B|=1$ the sumset is a translate of $A$, so $|A+B|=|A|$. F
 
 Work in $\mathbb F_7$ with $A=\{0,1,3\}$ and $B=\{0,2\}$.
 
-**Step 1.** Form the sums: $0,1,3$ from $b=0$ and $2,3,5$ from $b=2$.
+**Step 1.** Form the sums: 0,1,3 from $b=0$ and 2,3,5 from $b=2$.
 
 **Step 2.** Collect distinct residues: $A+B=\{0,1,2,3,5\}$, so $|A+B|=5$.
 
@@ -40,7 +40,7 @@ Work in $\mathbb F_7$ with $A=\{0,1,3\}$ and $B=\{0,2\}$.
 
 **Answer.** $|A+B|=5$.
 
-**Check.** Note $3$ appears twice, which is why the sumset is not the full six elements one might expect. Modulo $7$ no wraparound occurred, so this is the same computation as over $\mathbb Z$.
+**Check.** Note 3 appears twice, which is why the sumset is not the full six elements one might expect. Modulo 7 no wraparound occurred, so this is the same computation as over $\mathbb Z$.
 
 ### Common mistake
 

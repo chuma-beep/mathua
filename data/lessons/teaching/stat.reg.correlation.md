@@ -28,7 +28,7 @@ Correlation also ignores curved relationships. A perfect parabola can have $r=0$
 
 ## Worked example
 
-Five pairs give $x = 1,2,3,4,5$ and $y = 2,4,5,4,5$. The means are $3$ and $4$. The centred products sum to
+Five pairs give $x = 1,2,3,4,5$ and $y = 2,4,5,4,5$. The means are 3 and 4. The centred products sum to
 
 $$S_{xy} = (-2)(-2) + (-1)(0) + 0 + (1)(0) + (2)(1) = 6,$$
 
@@ -36,7 +36,7 @@ with $S_{xx} = 10$ and $S_{yy} = 6$. Therefore
 
 $$r = \frac{6}{\sqrt{10 \cdot 6}} = \frac{6}{\sqrt{60}} = 0.775.$$
 
-The association is positive and fairly strong, but the points are not collinear: $r$ is well below $1$.
+The association is positive and fairly strong, but the points are not collinear: $r$ is well below 1.
 
 ## Derivation
 

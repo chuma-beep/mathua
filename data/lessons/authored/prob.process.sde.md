@@ -49,7 +49,7 @@ X_1=e^{0.08+0.1}=e^{0.18}\approx 1.1972 .
 
 **Answer.** \(X_t=\exp(0.08t+0.2B_t)\) and \(X_1\approx 1.1972\).
 
-**Check.** The expectation under the law is \(\mathbb{E}[X_1]=e^{0.1}\approx 1.1052\), because the \(-\sigma^2/2\) term is exactly what the exponential martingale needs. The path value \(1.1972\) lies above the mean, which is allowed: the distribution is lognormal and skewed.
+**Check.** The expectation under the law is \(\mathbb{E}[X_1]=e^{0.1}\approx 1.1052\), because the \(-\sigma^2/2\) term is exactly what the exponential martingale needs. The path value 1.1972 lies above the mean, which is allowed: the distribution is lognormal and skewed.
 
 ### Common mistake
 

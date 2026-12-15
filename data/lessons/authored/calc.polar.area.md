@@ -49,7 +49,7 @@ $$\int_0^{2\pi}1\,d\theta=2\pi,\qquad \int_0^{2\pi}2\cos\theta\,d\theta=0,\qquad
 
 **Answer.** $A=\dfrac{3\pi}{2}\approx4.7124$.
 
-**Check.** The cardioid lies inside the circle $r=2$ (area $4\pi\approx12.566$) and outside the origin, and it is visibly more than half that disc; $4.712$ is consistent. The known value for a cardioid is $\tfrac32\pi a^2$ with $a=1$.
+**Check.** The cardioid lies inside the circle $r=2$ (area $4\pi\approx12.566$) and outside the origin, and it is visibly more than half that disc; 4.712 is consistent. The known value for a cardioid is $\tfrac32\pi a^2$ with $a=1$.
 
 ### Common mistake
 

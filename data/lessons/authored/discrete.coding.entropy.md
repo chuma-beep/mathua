@@ -34,9 +34,9 @@ Take the dyadic source with probabilities $\tfrac12,\tfrac14,\tfrac18,\tfrac1{16
 
 **Step 1.** Entropy: $\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac1{16}(4)+\tfrac1{32}(5)+\tfrac1{32}(5)=0.5+0.5+0.375+0.25+0.15625+0.15625$.
 
-**Step 2.** Sum: $1.9375$ bits.
+**Step 2.** Sum: 1.9375 bits.
 
-**Step 3.** Huffman merges the two smallest repeatedly, producing code lengths $1,2,3,4,5,5$ for these probabilities, so $\bar L=1.9375$ as well.
+**Step 3.** Huffman merges the two smallest repeatedly, producing code lengths 1,2,3,4,5,5 for these probabilities, so $\bar L=1.9375$ as well.
 
 **Answer.** $H=\bar L=1.9375$ bits, and the upper bound $H+1=2.9375$ is loose here only because the source is exactly dyadic.
 

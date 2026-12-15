@@ -24,7 +24,7 @@ Monotonicity comes from $\{X\le x\}\subseteq\{X\le y\}$ for $x\le y$. Right-cont
 
 ## Worked example
 
-Let $X$ be 0 with probability $0.4$ and uniform on $(0,1]$ with probability $0.6$. Find $F$ and $P(0.5<X\le1)$.
+Let $X$ be 0 with probability 0.4 and uniform on $(0,1]$ with probability 0.6. Find $F$ and $P(0.5<X\le1)$.
 
 **Step 1.** For $x<0$, $F(x)=0$.
 
@@ -34,7 +34,7 @@ Let $X$ be 0 with probability $0.4$ and uniform on $(0,1]$ with probability $0.6
 
 **Step 4.** $P(0.5<X\le1)=F(1)-F(0.5)=1-(0.4+0.3)=0.3$.
 
-**Answer.** $F$ jumps by $0.4$ at $0$ and rises linearly with slope $0.6$ on $[0,1]$; $P(0.5<X\le1)=0.3$.
+**Answer.** $F$ jumps by 0.4 at 0 and rises linearly with slope 0.6 on $[0,1]$; $P(0.5<X\le1)=0.3$.
 
 **Check.** $F(0)-F(0^-)=0.4$, the point mass at 0, and $0.4+0.6\cdot0.5=0.7$ at $x=0.5$ as used.
 

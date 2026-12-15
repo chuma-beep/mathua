@@ -30,11 +30,11 @@ Count the pairs $(v,e)$ where $v$ is an endpoint of $e$. Summing over vertices g
 
 ## Worked example
 
-**Step 1.** The degree sequence $3,2,2,1$ has sum 8, so any graph realising it has $m=4$ edges.
+**Step 1.** The degree sequence 3,2,2,1 has sum 8, so any graph realising it has $m=4$ edges.
 
 **Step 2.** Two degrees are odd, so the count of odd-degree vertices is even.
 
-**Step 3.** $K_4$ has degrees $3,3,3,3$, sum 12, hence $m=6$.
+**Step 3.** $K_4$ has degrees 3,3,3,3, sum 12, hence $m=6$.
 
 **Answer.** $m=4$ for the first sequence and $m=6$ for $K_4$.
 
@@ -42,4 +42,4 @@ Count the pairs $(v,e)$ where $v$ is an endpoint of $e$. Summing over vertices g
 
 ### Common mistake
 
-concluding that every degree sequence with even sum is graphical: $3,3,1,1$ has even sum 8 but no simple graph realises it.
+concluding that every degree sequence with even sum is graphical: 3,3,1,1 has even sum 8 but no simple graph realises it.

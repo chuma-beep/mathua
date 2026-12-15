@@ -36,7 +36,7 @@ The first difference removes any time-invariant group effect, since it is subtra
 **Step 2.** Changes $+5$ and $+1$.
 **Step 3.** $\hat\tau=5-1=4$.
 
-**Answer.** effect estimate $4$.
+**Answer.** effect estimate 4.
 
 **Check.** If the control had also risen by 5 the estimate would be zero, which is the correct answer under a common trend with no treatment effect.
 

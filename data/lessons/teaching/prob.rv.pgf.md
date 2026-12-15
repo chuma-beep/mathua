@@ -48,7 +48,7 @@ because $s^X$ and $s^Y$ are independent functions of independent variables. Uniq
 
 ## Worked example
 
-Let $X$ be Poisson with mean $3$. Find its mean and variance from $G(s)=e^{3(s-1)}$.
+Let $X$ be Poisson with mean 3. Find its mean and variance from $G(s)=e^{3(s-1)}$.
 
 **Step 1.** $G'(s)=3e^{3(s-1)}$, so $G'(1)=3$.
 
@@ -62,4 +62,4 @@ Let $X$ be Poisson with mean $3$. Find its mean and variance from $G(s)=e^{3(s-1
 
 ### Common mistake
 
-reading $G''(1)$ as $E[X^2]$. It is the factorial moment $E[X(X-1)]$; for this Poisson, $E[X^2]$ is $12$, not $9$.
+reading $G''(1)$ as $E[X^2]$. It is the factorial moment $E[X(X-1)]$; for this Poisson, $E[X^2]$ is 12, not 9.

@@ -26,15 +26,15 @@ Minimise \(x + y\) subject to \(x + 2y \ge 4\), \(x \ge 0\), \(y \in \{0,1,2\}\)
 
 **Step 1.** For fixed integer \(y\) the subproblem is \(x = \max(0, 4 - 2y)\), with cost \(x + y\).
 
-**Step 2.** Enumerate: \(y = 0\) gives \(x = 4\), cost \(4\); \(y = 1\) gives \(x = 2\), cost \(3\); \(y = 2\) gives \(x = 0\), cost \(2\).
+**Step 2.** Enumerate: \(y = 0\) gives \(x = 4\), cost 4; \(y = 1\) gives \(x = 2\), cost 3; \(y = 2\) gives \(x = 0\), cost 2.
 
-**Step 3.** So the optimum is \(y = 2\), \(x = 0\), value \(2\). Run Benders on the same instance.
+**Step 3.** So the optimum is \(y = 2\), \(x = 0\), value 2. Run Benders on the same instance.
 
-**Step 4.** Master starts with no cuts and a lower bound of \(0\). Choose \(y = 0\). The subproblem returns \(x = 4\) with cost \(4\), so the upper bound becomes \(4\), and the dual of the subproblem is the multiplier \(1\) on the constraint, giving the optimality cut \(\theta \ge 4 - 2y\).
+**Step 4.** Master starts with no cuts and a lower bound of 0. Choose \(y = 0\). The subproblem returns \(x = 4\) with cost 4, so the upper bound becomes 4, and the dual of the subproblem is the multiplier 1 on the constraint, giving the optimality cut \(\theta \ge 4 - 2y\).
 
-**Step 5.** Master now minimises \(y + \theta\) subject to \(\theta \ge 4 - 2y\) and \(y \in \{0,1,2\}\). Evaluating the three values gives \(y = 2\), \(\theta = 0\), cost \(2\). The subproblem confirms \(x = 0\) with cost \(2\), so the upper bound is \(2\), equal to the lower bound.
+**Step 5.** Master now minimises \(y + \theta\) subject to \(\theta \ge 4 - 2y\) and \(y \in \{0,1,2\}\). Evaluating the three values gives \(y = 2\), \(\theta = 0\), cost 2. The subproblem confirms \(x = 0\) with cost 2, so the upper bound is 2, equal to the lower bound.
 
-**Answer.** \(y = 2\), \(x = 0\), value \(2\), proved after two master solves.
+**Answer.** \(y = 2\), \(x = 0\), value 2, proved after two master solves.
 
 **Check.** The cut is valid for every feasible \((x,y)\): for any \(y\), the best \(x\) costs \(4 - 2y\) when positive, so \(\theta\), which lower-bounds the subproblem cost, cannot fall below \(4 - 2y\).
 

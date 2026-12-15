@@ -59,7 +59,7 @@ Substituting $y=e^{rx}$ gives $(r^2+pr+q)e^{rx}=0$, so exponentials solve exactl
 
 Solve $y''-3y'+2y=0$, $y(0)=0$, $y'(0)=1$.
 
-**Step 1.** $r^2-3r+2=(r-1)(r-2)$, so roots $1,2$ and $y=C_1e^{x}+C_2e^{2x}$.
+**Step 1.** $r^2-3r+2=(r-1)(r-2)$, so roots 1,2 and $y=C_1e^{x}+C_2e^{2x}$.
 
 **Step 2.** $y(0)=C_1+C_2=0$; $y'(0)=C_1+2C_2=1$.
 

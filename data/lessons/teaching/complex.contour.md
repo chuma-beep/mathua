@@ -45,7 +45,7 @@ A closed curve has $z(1) = z(0)$.
 
 ## Worked example
 
-Compute $\displaystyle\int_\gamma z^2\,dz$ where $\gamma$ runs from $0$ to $1+i$.
+Compute $\displaystyle\int_\gamma z^2\,dz$ where $\gamma$ runs from 0 to $1+i$.
 
 **Step 1.** A primitive is $F(z) = z^3/3$.
 

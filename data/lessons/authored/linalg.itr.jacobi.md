@@ -38,7 +38,7 @@ For $A=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, $b=(1,2)$, start $x_0=0$.
 
 **Answer.** The iterates approach $(0.0909,\,0.6364)$.
 
-**Check.** $\rho(D^{-1}(L+U))=\sqrt{1/12}=0.2887$, so the error shrinks about $3.5$ times per step.
+**Check.** $\rho(D^{-1}(L+U))=\sqrt{1/12}=0.2887$, so the error shrinks about 3.5 times per step.
 
 ### Common mistake
 

@@ -32,16 +32,16 @@ The inequality $\dim R \le \dim_\kappa \mathfrak{m}/\mathfrak{m}^2$ is the funda
 
 Check that $k[x,y]_{(x,y)}$ is regular.
 
-**Step 1.** The maximal ideal is $(x,y)$ and $\mathfrak{m}/\mathfrak{m}^2$ has basis the images of $x$ and $y$, so its dimension is $2$.
+**Step 1.** The maximal ideal is $(x,y)$ and $\mathfrak{m}/\mathfrak{m}^2$ has basis the images of $x$ and $y$, so its dimension is 2.
 
-**Step 2.** The Krull dimension is $2$.
+**Step 2.** The Krull dimension is 2.
 
 **Step 3.** The two agree.
 
-**Answer.** The local ring is regular of dimension $2$, and its completion is $k[[x,y]]$.
+**Answer.** The local ring is regular of dimension 2, and its completion is $k[[x,y]]$.
 
 **Check.** The ring is a localisation of a polynomial ring, hence a domain, as regularity predicts, and the parameters $x, y$ form a regular sequence.
 
 ### Counterexample
 
-Regularity is strictly stronger than being a domain, so the converse fails. The ring $k[x,y]/(y^2 - x^3)$ is a domain, but at the maximal ideal $(x,y)$ the quotient $\mathfrak{m}/\mathfrak{m}^2$ has dimension $2$ while the ring has dimension $1$, so it is not regular. The curve has a cusp at the origin, and the singularity is detected by the excess dimension.
+Regularity is strictly stronger than being a domain, so the converse fails. The ring $k[x,y]/(y^2 - x^3)$ is a domain, but at the maximal ideal $(x,y)$ the quotient $\mathfrak{m}/\mathfrak{m}^2$ has dimension 2 while the ring has dimension 1, so it is not regular. The curve has a cusp at the origin, and the singularity is detected by the excess dimension.

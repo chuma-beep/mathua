@@ -26,11 +26,11 @@ If a cycle exists no linear order can point every edge forward, since going arou
 
 **Step 1.** Edges $1\to2$, $1\to3$, $2\to4$, $3\to4$.
 **Step 2.** Sources: vertex 1. Remove it, then 2 and 3 in either order, then 4.
-**Step 3.** Both $1,2,3,4$ and $1,3,2,4$ are topological orders.
+**Step 3.** Both 1,2,3,4 and 1,3,2,4 are topological orders.
 
 **Answer.** Two valid orders, since 2 and 3 are incomparable.
 
-**Check.** In both orders every edge points forward: $1$ precedes everything, and $4$ follows both 2 and 3.
+**Check.** In both orders every edge points forward: 1 precedes everything, and 4 follows both 2 and 3.
 
 ### Common mistake
 

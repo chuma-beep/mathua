@@ -22,17 +22,17 @@ Sharpness-aware minimisation is a minimax method whose adversary is a small ball
 
 Minimise \(L(\theta) = \theta^2\) with sharpness-aware minimisation, perturbation radius \(\rho = 0.1\) and learning rate \(\eta = 0.1\), starting at \(\theta = 1\).
 
-**Step 1.** The gradient is \(L'(\theta) = 2\theta = 2\), with norm \(2\).
+**Step 1.** The gradient is \(L'(\theta) = 2\theta = 2\), with norm 2.
 
 **Step 2.** The ascent step is \(\varepsilon = \rho \dfrac{g}{\|g\|} = 0.1\), so the perturbed point is \(\theta + \varepsilon = 1.1\).
 
-**Step 3.** The gradient at the perturbed point is \(2.2\).
+**Step 3.** The gradient at the perturbed point is 2.2.
 
-**Step 4.** The update is \(\theta \leftarrow 1 - 0.1 \times 2.2 = 0.78\), compared with \(0.8\) for plain gradient descent.
+**Step 4.** The update is \(\theta \leftarrow 1 - 0.1 \times 2.2 = 0.78\), compared with 0.8 for plain gradient descent.
 
 **Answer.** SAM takes a slightly larger step because it evaluates the gradient where the loss is worse.
 
-**Check.** The loss at \(0.78\) is \(0.608\), below the \(0.64\) reached by plain descent at \(0.8\).
+**Check.** The loss at 0.78 is 0.608, below the 0.64 reached by plain descent at 0.8.
 
 ## Derivation
 

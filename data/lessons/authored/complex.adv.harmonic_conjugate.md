@@ -22,7 +22,7 @@ Let $u$ be harmonic on a simply connected domain $U$. Then there is a harmonic $
 
 ## Proof
 
-Set $P=-u_y$ and $Q=u_x$. Then $P_y=-u_{yy}=u_{xx}=Q_x$ because $u$ is harmonic, so the $1$-form $P\,dx+Q\,dy$ is closed. On a simply connected domain every closed $1$-form is exact, so there is $v$ with $v_x=P=-u_y$ and $v_y=Q=u_x$. These are the Cauchy-Riemann equations for $u+iv$, which is therefore analytic; $v$ is harmonic as the imaginary part of an analytic function. Two such $v$ differ by a function with zero gradient on a connected set, hence by a constant.
+Set $P=-u_y$ and $Q=u_x$. Then $P_y=-u_{yy}=u_{xx}=Q_x$ because $u$ is harmonic, so the 1-form $P\,dx+Q\,dy$ is closed. On a simply connected domain every closed 1-form is exact, so there is $v$ with $v_x=P=-u_y$ and $v_y=Q=u_x$. These are the Cauchy-Riemann equations for $u+iv$, which is therefore analytic; $v$ is harmonic as the imaginary part of an analytic function. Two such $v$ differ by a function with zero gradient on a connected set, hence by a constant.
 
 ## Worked example
 

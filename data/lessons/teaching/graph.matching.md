@@ -27,7 +27,7 @@ If an augmenting path exists, flipping matched and unmatched edges along it keep
 
 ## Worked example
 
-**Step 1.** Path $P_4$ with vertices $1,2,3,4$ and matching $\{23\}$.
+**Step 1.** Path $P_4$ with vertices 1,2,3,4 and matching $\{23\}$.
 **Step 2.** The path $1-2-3-4$ alternates unmatched, matched, unmatched.
 **Step 3.** Augmenting gives $\{12,34\}$, size 2.
 

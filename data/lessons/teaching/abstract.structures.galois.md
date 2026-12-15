@@ -36,7 +36,7 @@ The fixed field $L^H$ has $[L:L^H] = |H|$ by the Artin lemma, and the extension 
 
 List the intermediate fields of $\mathbb{Q}(\sqrt2,\sqrt3)/\mathbb{Q}$.
 
-**Step 1.** $G \cong C_2\times C_2$ has three subgroups of order $2$.
+**Step 1.** $G \cong C_2\times C_2$ has three subgroups of order 2.
 
 **Step 2.** Their fixed fields are $\mathbb{Q}(\sqrt3)$, $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt6)$.
 
@@ -44,7 +44,7 @@ List the intermediate fields of $\mathbb{Q}(\sqrt2,\sqrt3)/\mathbb{Q}$.
 
 **Answer.** There are three quadratic intermediate fields, one per subgroup.
 
-**Check.** The degrees match: each fixed field has degree $[G:H] = 2$ over $\mathbb{Q}$, and the top field has degree $4$.
+**Check.** The degrees match: each fixed field has degree $[G:H] = 2$ over $\mathbb{Q}$, and the top field has degree 4.
 
 ### Counterexample
 

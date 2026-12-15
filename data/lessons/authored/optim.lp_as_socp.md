@@ -28,9 +28,9 @@ Minimise \(2x_1 + 3x_2\) subject to \(x_1 + x_2 = 5\) and \(x_1, x_2 \ge 0\).
 
 **Step 3.** The objective decreases as \(x_1\) grows, and \(x_2 \ge 0\) gives \(x_1 \le 5\). The optimum is \(x_1 = 5\), \(x_2 = 0\).
 
-**Answer.** \(x = (5, 0)\) with optimal value \(10\).
+**Answer.** \(x = (5, 0)\) with optimal value 10.
 
-**Check.** The constraint holds: \(5 + 0 = 5\). Any feasible point has \(2x_1 + 3x_2 \ge 2x_1 + 2x_2 = 10\), so \(10\) is a lower bound that is attained.
+**Check.** The constraint holds: \(5 + 0 = 5\). Any feasible point has \(2x_1 + 3x_2 \ge 2x_1 + 2x_2 = 10\), so 10 is a lower bound that is attained.
 
 ## Derivation
 

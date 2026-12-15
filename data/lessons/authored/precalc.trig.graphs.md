@@ -32,13 +32,13 @@ $\sin$ repeats when its argument advances by $2\pi$, so $\omega(x+T)=\omega x+2\
 
 Describe $y=3\sin\left(2x-\frac{\pi}{3}\right)$ and give its zeros.
 
-**Step 1.** Amplitude $3$; period $\frac{2\pi}{2}=\pi$; phase shift $\frac{\pi/3}{2}=\frac{\pi}{6}$ to the right; midline $y=0$.
+**Step 1.** Amplitude 3; period $\frac{2\pi}{2}=\pi$; phase shift $\frac{\pi/3}{2}=\frac{\pi}{6}$ to the right; midline $y=0$.
 
 **Step 2.** Zeros where $2x-\frac{\pi}{3}=k\pi$, that is $x=\frac{\pi}{6}+\frac{k\pi}{2}$.
 
-**Answer.** Amplitude $3$, period $\pi$, shift $\frac{\pi}{6}$ right, zeros at $x=\frac{\pi}{6}+\frac{k\pi}{2}$.
+**Answer.** Amplitude 3, period $\pi$, shift $\frac{\pi}{6}$ right, zeros at $x=\frac{\pi}{6}+\frac{k\pi}{2}$.
 
-**Check.** At $x=\frac{\pi}{6}$ the argument is $0$ and $y=0$, a zero as predicted; at $x=\frac{\pi}{6}+\frac{\pi}{4}$ the argument is $\frac{\pi}{2}$ and $y=3$, the maximum, which is a quarter period after the zero.
+**Check.** At $x=\frac{\pi}{6}$ the argument is 0 and $y=0$, a zero as predicted; at $x=\frac{\pi}{6}+\frac{\pi}{4}$ the argument is $\frac{\pi}{2}$ and $y=3$, the maximum, which is a quarter period after the zero.
 
 ### Common mistake
 

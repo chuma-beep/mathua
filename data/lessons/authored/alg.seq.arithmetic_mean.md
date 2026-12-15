@@ -44,10 +44,10 @@ Insert two arithmetic means between 5 and 20.
 
 **Step 3.** The means are 10 and 15.
 
-**Answer.** $5,10,15,20$.
+**Answer.** 5,10,15,20.
 
-**Check.** Each gap is 5, and the mean of 5 and 20 is $12.5$, midway between the two inserted terms.
+**Check.** Each gap is 5, and the mean of 5 and 20 is 12.5, midway between the two inserted terms.
 
 ### Common mistake
 
-Inserting the single mean $12.5$ when two means were asked for, which changes the count of intervals.
+Inserting the single mean 12.5 when two means were asked for, which changes the count of intervals.

@@ -62,9 +62,9 @@ Let $f(x)=\dfrac{x-3}{2}$ and compute $f^{-1}(4)$.
 
 **Step 1.** Solve $f(x)=4$: $\dfrac{x-3}{2}=4$.
 
-**Step 2.** Multiply by $2$: $x-3=8$.
+**Step 2.** Multiply by 2: $x-3=8$.
 
-**Step 3.** Add $3$: $x=11$.
+**Step 3.** Add 3: $x=11$.
 
 **Step 4.** Verify: $f(11)=\dfrac{11-3}{2}=4$.
 

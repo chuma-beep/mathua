@@ -48,7 +48,7 @@ The minimum area is \(6\pi r^2\approx 553.6\ \text{cm}^2\).
 
 **Answer.** \(r\approx 5.419\) cm, \(h\approx 10.839\) cm and \(A_{\min}\approx 553.6\ \text{cm}^2\).
 
-**Check.** At these dimensions \(2\pi r^2=184.5\) and \(2V/r=369.1\), whose sum is \(553.6\), matching \(6\pi r^2\). The height equals the diameter, the classical soda-can proportion.
+**Check.** At these dimensions \(2\pi r^2=184.5\) and \(2V/r=369.1\), whose sum is 553.6, matching \(6\pi r^2\). The height equals the diameter, the classical soda-can proportion.
 
 ### Common mistake
 

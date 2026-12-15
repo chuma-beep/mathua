@@ -22,9 +22,9 @@ The check loss at $\tau = 0.9$ is
 
 $$\rho_{0.9}(u) = \begin{cases} 0.9u, & u \ge 0, \\ -0.1u, & u < 0, \end{cases}$$
 
-where $u = y - \hat{y}$. A residual of $+2$, an under-prediction, costs $1.8$; a residual of $-2$, an over-prediction, costs $0.2$. The loss is nine times heavier on the under-prediction side, which is what pushes the fitted line up to the $90$th percentile of the conditional distribution.
+where $u = y - \hat{y}$. A residual of $+2$, an under-prediction, costs 1.8; a residual of $-2$, an over-prediction, costs 0.2. The loss is nine times heavier on the under-prediction side, which is what pushes the fitted line up to the 90th percentile of the conditional distribution.
 
-A fitted $0.9$ quantile line $\hat{y} = 5 + 2x$ says that at a given $x$ about $90\%$ of the responses are expected below the line. The mean slope for the same data might be $1.2$; the two slopes answer different questions and need not agree.
+A fitted 0.9 quantile line $\hat{y} = 5 + 2x$ says that at a given $x$ about $90\%$ of the responses are expected below the line. The mean slope for the same data might be 1.2; the two slopes answer different questions and need not agree.
 
 ## Derivation
 

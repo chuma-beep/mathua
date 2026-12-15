@@ -32,11 +32,11 @@ For any two value functions, $|(TV)(s)-(TU)(s)|\le\gamma\max_a\sum_{s'}P(s'\mid 
 
 **Step 1.** One state, reward 1 per step, $\gamma=0.9$.
 **Step 2.** $V=1+0.9V$ gives $V=10$.
-**Step 3.** Value iteration from 0 reaches $6.51$ after 10 steps, since $1-0.9^{10}=0.651$.
+**Step 3.** Value iteration from 0 reaches 6.51 after 10 steps, since $1-0.9^{10}=0.651$.
 
-**Answer.** $V^*=10$; after 10 iterations the estimate is $6.51$.
+**Answer.** $V^*=10$; after 10 iterations the estimate is 6.51.
 
-**Check.** The contraction bound predicts an error $10\cdot0.9^{10}=3.49$, and the actual error $3.49$ matches exactly.
+**Check.** The contraction bound predicts an error $10\cdot0.9^{10}=3.49$, and the actual error 3.49 matches exactly.
 
 ### Common mistake
 

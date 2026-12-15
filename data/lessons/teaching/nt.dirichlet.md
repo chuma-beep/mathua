@@ -43,18 +43,18 @@ The principal character contributes $\sum_{p\nmid q}p^{-s}$, which diverges as $
 
 Count primes in the two classes modulo 4 below 100.
 
-**Step 1.** Primes $\equiv1\pmod4$ up to 100: $5,13,17,29,37,41,53,61,73,89,97$, eleven of them.
+**Step 1.** Primes $\equiv1\pmod4$ up to 100: 5,13,17,29,37,41,53,61,73,89,97, eleven of them.
 
-**Step 2.** Primes $\equiv3\pmod4$ up to 100: $3,7,11,19,23,31,43,47,59,67,71,79,83$, thirteen of them.
+**Step 2.** Primes $\equiv3\pmod4$ up to 100: 3,7,11,19,23,31,43,47,59,67,71,79,83, thirteen of them.
 
-**Step 3.** Compare with the density prediction $1/\varphi(4)=\tfrac12$: the counts $11$ and $13$ are close, and the total is $24$ of the 25 odd primes below 100 with $2$ excluded.
+**Step 3.** Compare with the density prediction $1/\varphi(4)=\tfrac12$: the counts 11 and 13 are close, and the total is 24 of the 25 odd primes below 100 with 2 excluded.
 
 **Step 4.** Note the order: here the $3\bmod4$ class leads, which is the Chebyshev bias, not a contradiction of Dirichlet's theorem.
 
 **Answer.** $\pi(100;4,1)=11$ and $\pi(100;4,3)=13$, consistent with the equal-density prediction.
 
-**Check.** The two counts sum to $24$, and the primes below 100 number $25$; the missing one is $2$, which belongs to neither odd class.
+**Check.** The two counts sum to 24, and the primes below 100 number 25; the missing one is 2, which belongs to neither odd class.
 
 ### Common mistake
 
-Concluding from a finite count that one class has more primes. Equidistribution is asymptotic: the two counts differ by an unbounded error term, and their difference changes sign at $26861$.
+Concluding from a finite count that one class has more primes. Equidistribution is asymptotic: the two counts differ by an unbounded error term, and their difference changes sign at 26861.

@@ -34,10 +34,10 @@ Factor the denominators: \(6 = 2 \times 3\) and \(8 = 2^3\). The least common mu
 
 So \(5/6 = 20/24\) and \(3/8 = 9/24\).
 
-**Answer.** \(24\).
+**Answer.** 24.
 
 **Check.** \(24 \div 6 = 4\) and \(24 \div 8 = 3\), both exact.
 
 ### Common mistake
 
-The product of the denominators is a common denominator but seldom the least. For \(6\) and \(8\) the product \(48\) doubles every numerator compared with \(24\). Multiplying is a safe fallback, not the definition.
+The product of the denominators is a common denominator but seldom the least. For 6 and 8 the product 48 doubles every numerator compared with 24. Multiplying is a safe fallback, not the definition.

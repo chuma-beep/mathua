@@ -32,17 +32,17 @@ Let $p$ be prime, $t\le n$, and let $f$ be a uniformly random polynomial of degr
 
 ## Worked example
 
-Share the secret $s=7$ in a $2$-of-$3$ scheme over $\mathbb F_{23}$ with $f(x)=7+5x$.
+Share the secret $s=7$ in a 2-of-3 scheme over $\mathbb F_{23}$ with $f(x)=7+5x$.
 
 **Step 1.** Shares: $f(1)=12$, $f(2)=17$, $f(3)=22$.
 
-**Step 2.** Reconstruct from shares $1$ and $3$: the line through $(1,12)$ and $(3,22)$ has slope $(22-12)/(3-1)=10/2=5$, since $2^{-1}=12$ mod $23$ and $10\cdot12=120\equiv5$.
+**Step 2.** Reconstruct from shares 1 and 3: the line through $(1,12)$ and $(3,22)$ has slope $(22-12)/(3-1)=10/2=5$, since $2^{-1}=12$ mod 23 and $10\cdot12=120\equiv5$.
 
 **Step 3.** Then $f(0)=12-5\cdot1=7$.
 
 **Answer.** $s=7$, recovered from two shares.
 
-**Check.** The third share is consistent: $f(2)=7+10=17$. A single share, say $(3,22)$, is compatible with every secret $s'$, since $f(x)=s'+\bigl((22-s')/3\bigr)x$ is a valid degree-1 polynomial for each of the $23$ choices.
+**Check.** The third share is consistent: $f(2)=7+10=17$. A single share, say $(3,22)$, is compatible with every secret $s'$, since $f(x)=s'+\bigl((22-s')/3\bigr)x$ is a valid degree-1 polynomial for each of the 23 choices.
 
 ### Common mistake
 

@@ -35,18 +35,18 @@ The sum-to-product formula gives the factorisation directly. The first factor va
 
 ## Worked example
 
-Two tuning forks at $440$ Hz and $444$ Hz sound together. Find the beat frequency.
+Two tuning forks at 440 Hz and 444 Hz sound together. Find the beat frequency.
 
-**Step 1.** The difference is $4$ Hz.
+**Step 1.** The difference is 4 Hz.
 
 **Step 2.** The amplitude modulation completes a cycle at $|f_1 - f_2| = 4$ per second.
 
 **Step 3.** The perceived loudness pulses four times a second.
 
-**Answer.** The beat frequency is $4$ Hz.
+**Answer.** The beat frequency is 4 Hz.
 
-**Check.** The sum-to-product factor oscillates at $2$ Hz in its argument, and the audible pulse count is twice that, $4$ per second, consistent.
+**Check.** The sum-to-product factor oscillates at 2 Hz in its argument, and the audible pulse count is twice that, 4 per second, consistent.
 
 ### Counterexample
 
-The beat frequency is the difference, not half of it, and reporting the argument's rate doubles the error. For $440$ and $444$ Hz the modulation factor runs at $2$ Hz while the loudness maxima occur at $4$ Hz, because the cosine goes through a full loud-soft-loud cycle twice as fast as a full signed cycle. Careless reading of the formula gives $1$ beat per second instead of $2$ in the other convention.
+The beat frequency is the difference, not half of it, and reporting the argument's rate doubles the error. For 440 and 444 Hz the modulation factor runs at 2 Hz while the loudness maxima occur at 4 Hz, because the cosine goes through a full loud-soft-loud cycle twice as fast as a full signed cycle. Careless reading of the formula gives 1 beat per second instead of 2 in the other convention.

@@ -47,7 +47,7 @@ $y'=y$, $y(0)=1$, $h=0.1$, one step.
 
 **Answer.** $y_1=1.1051709$ against $e^{0.1}=1.1051702$, an error below $10^{-6}$.
 
-**Check.** Halving $h$ should cut the error by about $16$; at $h=0.05$ the error is $4\times10^{-8}$.
+**Check.** Halving $h$ should cut the error by about 16; at $h=0.05$ the error is $4\times10^{-8}$.
 
 ### Common mistake
 

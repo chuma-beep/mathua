@@ -42,7 +42,7 @@ Classify $x^2+4xy+y^2=1$.
 
 **Answer.** A hyperbolic cylinder whose rulings run along $(1,-1,0)$.
 
-**Check.** On the line $y=-x$ the form is $x^2-4x^2+x^2=-2x^2<0$, so that direction never meets the surface; on $y=x$ it is $6x^2$, which reaches $1$ at $x=\pm1/\sqrt6$.
+**Check.** On the line $y=-x$ the form is $x^2-4x^2+x^2=-2x^2<0$, so that direction never meets the surface; on $y=x$ it is $6x^2$, which reaches 1 at $x=\pm1/\sqrt6$.
 
 ### Common mistake
 

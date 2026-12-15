@@ -28,7 +28,7 @@ Minimise \(f(x)=|x|+|x-2|\).
 
 **Answer.** Every point of \([0,2]\) minimises \(f\), and the minimum value is \(f(0)=2\).
 
-**Check.** At \(x=1\), \(f=1+1=2\); at \(x=3\), \(f=3+1=4\); nothing beats \(2\).
+**Check.** At \(x=1\), \(f=1+1=2\); at \(x=3\), \(f=3+1=4\); nothing beats 2.
 
 ## Theorem
 

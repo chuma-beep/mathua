@@ -35,12 +35,12 @@ Each held-out fold is independent of the model fitted without it, so its error i
 ## Worked example
 
 **Step 1.** 1000 examples, 5-fold: each fold has 200 held out and 800 training.
-**Step 2.** Fold accuracies $0.81,0.79,0.83,0.80,0.82$.
-**Step 3.** Mean $0.81$, standard error $0.0075$.
+**Step 2.** Fold accuracies 0.81,0.79,0.83,0.80,0.82.
+**Step 3.** Mean 0.81, standard error 0.0075.
 
 **Answer.** cross-validated accuracy $0.810\pm0.008$.
 
-**Check.** The spread across folds is $0.015$, consistent with the binomial standard error $\sqrt{0.81\cdot0.19/200}=0.028$ over two standard errors.
+**Check.** The spread across folds is 0.015, consistent with the binomial standard error $\sqrt{0.81\cdot0.19/200}=0.028$ over two standard errors.
 
 ### Common mistake
 

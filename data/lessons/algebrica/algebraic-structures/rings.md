@@ -104,17 +104,17 @@ As an example, consider the map \(\varphi : \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z
 
 ## Theorem (Basic consequences of the ring axioms)
 
-In a ring $R$, $0a = a0 = 0$, $(-a)b = -(ab) = a(-b)$, and $(-a)(-b) = ab$ for all $a, b$. If $R$ has an identity $1$ then it is unique.
+In a ring $R$, $0a = a0 = 0$, $(-a)b = -(ab) = a(-b)$, and $(-a)(-b) = ab$ for all $a, b$. If $R$ has an identity 1 then it is unique.
 
 ## Proof
 
-$0a = (0+0)a = 0a + 0a$, and subtracting $0a$ gives $0a = 0$. Similarly $a0 = 0$. For negation, $ab + (-a)b = (a + (-a))b = 0b = 0$, so $(-a)b = -(ab)$, and the other side is symmetric. Then $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$. Uniqueness of identity: if $1$ and $1'$ both satisfy $1x = x1 = x$, then $1 = 1\cdot1' = 1'$.
+$0a = (0+0)a = 0a + 0a$, and subtracting $0a$ gives $0a = 0$. Similarly $a0 = 0$. For negation, $ab + (-a)b = (a + (-a))b = 0b = 0$, so $(-a)b = -(ab)$, and the other side is symmetric. Then $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$. Uniqueness of identity: if 1 and $1'$ both satisfy $1x = x1 = x$, then $1 = 1\cdot1' = 1'$.
 
 ## Worked example
 
 Verify the identities in $\mathbb{Z}_6$.
 
-**Step 1.** $0 \cdot 4 = 0$ modulo $6$.
+**Step 1.** $0 \cdot 4 = 0$ modulo 6.
 
 **Step 2.** $(-2)\cdot 3 = -6 \equiv 0$ and $2 \cdot (-3) = -6 \equiv 0$.
 
@@ -126,4 +126,4 @@ Verify the identities in $\mathbb{Z}_6$.
 
 ### Counterexample
 
-The usual sign rule depends on distributivity and fails in a structure lacking it. Take the set $\mathbb{R}$ with $a \oplus b = a + b$ and $a \otimes b = |ab|$. The product is commutative and has identity $1$, but $(-1)\otimes 1 = 1 \ne -1$, so negation does not distribute as a ring requires: in fact $(-1)\otimes(1 \oplus 1) = 2$ while $(-1)\otimes 1 \oplus (-1)\otimes1 = 2$ here, but $(-1)\otimes(-2) = 2$ while $-((-1)\otimes 2) = -2$, so the sign rule breaks and distributivity with it.
+The usual sign rule depends on distributivity and fails in a structure lacking it. Take the set $\mathbb{R}$ with $a \oplus b = a + b$ and $a \otimes b = |ab|$. The product is commutative and has identity 1, but $(-1)\otimes 1 = 1 \ne -1$, so negation does not distribute as a ring requires: in fact $(-1)\otimes(1 \oplus 1) = 2$ while $(-1)\otimes 1 \oplus (-1)\otimes1 = 2$ here, but $(-1)\otimes(-2) = 2$ while $-((-1)\otimes 2) = -2$, so the sign rule breaks and distributivity with it.

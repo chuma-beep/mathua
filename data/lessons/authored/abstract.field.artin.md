@@ -10,7 +10,7 @@ Artin's theorem runs the fundamental theorem of Galois theory backwards. Instead
 E^G = \{\, a \in E : \sigma(a) = a \text{ for every } \sigma \in G \,\}.
 \]
 
-The set \(E^G\) is a subfield. It contains \(0\) and \(1\), and if \(a, b \in E^G\) then \(\sigma(a \pm b) = \sigma(a) \pm \sigma(b) = a \pm b\) and \(\sigma(ab) = ab\) for every \(\sigma \in G\). When \(b \ne 0\),
+The set \(E^G\) is a subfield. It contains 0 and 1, and if \(a, b \in E^G\) then \(\sigma(a \pm b) = \sigma(a) \pm \sigma(b) = a \pm b\) and \(\sigma(ab) = ab\) for every \(\sigma \in G\). When \(b \ne 0\),
 
 \[
 \sigma(b^{-1}) = \sigma(b)^{-1} = b^{-1},
@@ -28,7 +28,7 @@ It is the subgroup of automorphisms that fix \(F\) pointwise. The degree \([E:F]
 
 A finite subgroup of \(\mathrm{Aut}(E)\) is a group of automorphisms by definition, so its action on \(E\) is faithful. This matters in the last section, where an arbitrary group action is allowed to have a kernel.
 
-**Example.** Let \(E = \mathbb{C}(x)\) and let \(\sigma\) be the automorphism induced by \(x \mapsto -x\), with \(\sigma\) fixing \(\mathbb{C}\). The group \(G = \{1, \sigma\}\) has order \(2\). Every element of \(\mathbb{C}(x^2)\) is fixed by \(\sigma\), so \(\mathbb{C}(x^2) \subseteq E^G\). Conversely, write a fixed rational function as \(f(x) = p(x)/q(x)\) with \(p\) and \(q\) coprime. The condition \(f(-x) = f(x)\) gives
+**Example.** Let \(E = \mathbb{C}(x)\) and let \(\sigma\) be the automorphism induced by \(x \mapsto -x\), with \(\sigma\) fixing \(\mathbb{C}\). The group \(G = \{1, \sigma\}\) has order 2. Every element of \(\mathbb{C}(x^2)\) is fixed by \(\sigma\), so \(\mathbb{C}(x^2) \subseteq E^G\). Conversely, write a fixed rational function as \(f(x) = p(x)/q(x)\) with \(p\) and \(q\) coprime. The condition \(f(-x) = f(x)\) gives
 
 \[
 p(-x)q(x) = p(x)q(-x).

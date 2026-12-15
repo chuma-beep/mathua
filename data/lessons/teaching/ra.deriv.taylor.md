@@ -26,18 +26,18 @@ Fix $x \ne a$ and let $P_n$ be the Taylor polynomial, with $R = f(x) - P_n(x)$. 
 
 ## Worked example
 
-Approximate $e^{0.1}$ with the second-order Taylor polynomial at $0$ and bound the error.
+Approximate $e^{0.1}$ with the second-order Taylor polynomial at 0 and bound the error.
 
-**Step 1.** $e^t \approx 1 + t + t^2/2$ at $t = 0.1$ gives $1.105$.
+**Step 1.** $e^t \approx 1 + t + t^2/2$ at $t = 0.1$ gives 1.105.
 
 **Step 2.** The remainder is $\frac{e^c}{6}(0.1)^3$ for some $c \in (0, 0.1)$, at most $\frac{e^{0.1}}{6}\cdot 10^{-3} \approx 1.84\times 10^{-4}$.
 
 **Step 3.** The true value is $1.1051709\ldots$
 
-**Answer.** The approximation $1.105$ is within $2\times10^{-4}$ of the true value.
+**Answer.** The approximation 1.105 is within $2\times10^{-4}$ of the true value.
 
 **Check.** The observed error is $1.709\times10^{-4}$, inside the bound, and the bound used $e^{0.1} < e^{1} < 3$ for a cruder estimate of $5\times10^{-4}$.
 
 ### Counterexample
 
-Smoothness does not give convergence of the Taylor series. The function $f(x) = e^{-1/x^2}$ for $x \ne 0$ and $f(0) = 0$ has every derivative equal to $0$ at the origin, so its Taylor series is identically zero, yet $f(x) > 0$ for $x \ne 0$. The remainder formula holds for each $n$ with some $c_n$, but those points do not cooperate as $n \to \infty$, so the series converges to the wrong function.
+Smoothness does not give convergence of the Taylor series. The function $f(x) = e^{-1/x^2}$ for $x \ne 0$ and $f(0) = 0$ has every derivative equal to 0 at the origin, so its Taylor series is identically zero, yet $f(x) > 0$ for $x \ne 0$. The remainder formula holds for each $n$ with some $c_n$, but those points do not cooperate as $n \to \infty$, so the series converges to the wrong function.

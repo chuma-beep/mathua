@@ -28,9 +28,9 @@ For \(L(x,y) = xy\) on \([-1,1]^2\), at the point \((x,y) = (1,1)\), compute the
 
 **Step 3.** The gap is \(1 - (-1) = 2\).
 
-**Step 4.** At the saddle point \((0,0)\), both terms are \(0\), so the gap is \(0\).
+**Step 4.** At the saddle point \((0,0)\), both terms are 0, so the gap is 0.
 
-**Answer.** Gap \(2\) at \((1,1)\), gap \(0\) at the saddle point.
+**Answer.** Gap 2 at \((1,1)\), gap 0 at the saddle point.
 
 **Check.** The gap is non-negative everywhere, because \(\inf_{x'} L(x',y) \le L(x,y) \le \sup_{y'} L(x,y')\), and it vanishes exactly when \(x\) minimises \(L(\cdot,y)\) and \(y\) maximises \(L(x,\cdot)\).
 

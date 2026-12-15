@@ -30,7 +30,7 @@ Write $A(h)=A+c_1h^p+O(h^{p+q})$ and $A(h/2)=A+c_1h^p2^{-p}+O(h^{p+q})$. Multipl
 **Step 2.** $p=2$, so the combination is $T(h/2)+(T(h/2)-T(h))/3=3.14145+0.00082=3.14227$.
 **Step 3.** The error falls from $2.6\times10^{-3}$ to $6.8\times10^{-4}$.
 
-**Answer.** $3.14227$, with the leading $h^2$ term removed.
+**Answer.** 3.14227, with the leading $h^2$ term removed.
 
 **Check.** Doubling again would reduce the remaining error by the next power, here $h^4$, consistent with the observed factor of about 4 for the original rule.
 

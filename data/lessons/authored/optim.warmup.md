@@ -20,11 +20,11 @@ Warmup is a safety measure for adaptive scaling rather than a convergence device
 
 ## Worked example
 
-Warm up a rate from zero over the first thousand steps to \(0.001\).
+Warm up a rate from zero over the first thousand steps to 0.001.
 
 **Step 1. Linear ramp.** The rate at step \(k\le1000\) is \(0.001k/1000\).
 
-**Step 2. Early steps.** At step \(100\) the rate is \(0.0001\), so the second-moment estimate has time to settle before large steps are taken.
+**Step 2. Early steps.** At step 100 the rate is 0.0001, so the second-moment estimate has time to settle before large steps are taken.
 
 **Step 3. After warmup.** The full rate applies and the usual schedule takes over.
 

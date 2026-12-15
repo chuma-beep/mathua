@@ -16,7 +16,7 @@ A complete answer names the relation, substitutes the data and states the result
 
 ## Worked example
 
-Show that \(a_n=(3n^2+2)/(n^2-n+1)\) tends to \(3\). Compute
+Show that \(a_n=(3n^2+2)/(n^2-n+1)\) tends to 3. Compute
 \[
 a_n-3=\frac{3n^2+2-3n^2+3n-3}{n^2-n+1}=\frac{3n-1}{n^2-n+1}.
 \]

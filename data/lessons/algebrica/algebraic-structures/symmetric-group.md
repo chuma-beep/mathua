@@ -124,12 +124,12 @@ Decompose $\sigma = (1\,2\,3\,4\,5)(1\,2)$ in $S_5$ and find its order.
 
 **Step 2.** The cycles are $(1\,3\,4\,5)$ and $(2)$, that is $(1\,3\,4\,5)$.
 
-**Step 3.** The order is $4$.
+**Step 3.** The order is 4.
 
-**Answer.** $\sigma = (1\,3\,4\,5)$, of order $4$ and odd since $5 - 1 = 4$ transpositions were used in the given form.
+**Answer.** $\sigma = (1\,3\,4\,5)$, of order 4 and odd since $5 - 1 = 4$ transpositions were used in the given form.
 
 **Check.** Applying $\sigma$ four times returns every element: $1 \to 3 \to 4 \to 5 \to 1$, confirming the order.
 
 ### Counterexample
 
-Cycle lengths do not determine the conjugacy class within a different symmetric group, and the lcm formula fails for non-disjoint cycles. Take $\sigma = (1\,2)(1\,3)$ in $S_3$: the cycles are not disjoint, and multiplying them gives $(1\,3\,2)$, of order $3$, not $\operatorname{lcm}(2,2) = 2$. Disjointness is the hypothesis that makes the order formula valid.
+Cycle lengths do not determine the conjugacy class within a different symmetric group, and the lcm formula fails for non-disjoint cycles. Take $\sigma = (1\,2)(1\,3)$ in $S_3$: the cycles are not disjoint, and multiplying them gives $(1\,3\,2)$, of order 3, not $\operatorname{lcm}(2,2) = 2$. Disjointness is the hypothesis that makes the order formula valid.

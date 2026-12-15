@@ -26,7 +26,7 @@ If $a_i<a_{i+1}$ for some $i$, swapping the two exponents leaves $d(n)=\prod(a_j
 
 ## Worked example
 
-Show that $360$ beats every smaller number on divisor count.
+Show that 360 beats every smaller number on divisor count.
 
 **Step 1.** Factor $360=2^{3}\cdot 3^{2}\cdot 5$, exponents $3\ge 2\ge 1$, the first three primes.
 
@@ -34,7 +34,7 @@ Show that $360$ beats every smaller number on divisor count.
 
 **Step 3.** The record holders below it: $120=2^{3}\cdot 3\cdot 5$ has $d=16$, $180=2^{2}\cdot 3^{2}\cdot 5$ has $d=18$, $240=2^{4}\cdot 3\cdot 5$ has $d=20$, $336=2^{4}\cdot 3\cdot 7$ has $d=20$.
 
-**Answer.** No number below $360$ reaches $24$ divisors, so $360$ is highly composite.
+**Answer.** No number below 360 reaches 24 divisors, so 360 is highly composite.
 
 **Check.** The exponent pattern is non-increasing, as the theorem requires; $720=2^{4}\cdot 3^{2}\cdot 5$ has $d=30$ and is the next record.
 

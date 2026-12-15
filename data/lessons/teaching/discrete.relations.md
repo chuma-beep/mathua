@@ -42,7 +42,7 @@ If $R$ is an equivalence relation, the three classes of its defining property ho
 
 **Answer.** $R$ is an equivalence relation with two classes.
 
-**Check.** Reflexive since $0$ is even, symmetric since $-(a-b)$ is even when $a-b$ is, transitive since the sum of two even differences is even.
+**Check.** Reflexive since 0 is even, symmetric since $-(a-b)$ is even when $a-b$ is, transitive since the sum of two even differences is even.
 
 ### Common mistake
 

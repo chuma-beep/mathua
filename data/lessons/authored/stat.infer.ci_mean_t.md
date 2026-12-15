@@ -62,8 +62,8 @@ E=2.131\cdot2.5=5.3275.
 \[
 52\pm5.3275,
 \]
-that is from \(46.6725\) to \(57.3275\).
-4. With the normal value 1.96 the margin would be \(4.9\), so using \(z\) would understate the margin by about 0.43.
+that is from 46.6725 to 57.3275.
+4. With the normal value 1.96 the margin would be 4.9, so using \(z\) would understate the margin by about 0.43.
 
 ## Derivation
 

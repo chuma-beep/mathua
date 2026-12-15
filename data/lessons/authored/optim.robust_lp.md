@@ -30,7 +30,7 @@ Minimise \(x_1 + x_2\) subject to \((2 \pm 0.2)x_1 + (3 \pm 0.2)x_2 \le 10\) and
 
 **Answer.** \(x_1 \approx 4.545\), \(x_2 = 0\), value \(\approx 4.545\).
 
-**Check.** The nominal instance would have allowed \(x_1 = 5\). The uncertainty costs \(0.455\) of objective, and the robust solution stays feasible at the worst coefficient pair \((2.2, 3.2)\).
+**Check.** The nominal instance would have allowed \(x_1 = 5\). The uncertainty costs 0.455 of objective, and the robust solution stays feasible at the worst coefficient pair \((2.2, 3.2)\).
 
 ## Derivation
 

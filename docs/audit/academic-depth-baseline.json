@@ -32,10 +32,11 @@
       "generator": "arithmetic",
       "kps": 360,
       "kps_aligned": 120,
-      "median_words": 348,
+      "median_words": 351,
       "proof_gap": 0,
       "verdicts": {
-        "strong": 120
+        "adequate": 1,
+        "strong": 119
       },
       "weak_example": 0
     },
@@ -369,12 +370,12 @@
       "missing": 1497
     },
     "misconceptions": {
-      "adequate": 2179,
-      "thin": 851
+      "adequate": 2178,
+      "thin": 852
     },
     "notation": {
-      "adequate": 2914,
-      "missing": 116
+      "adequate": 2908,
+      "missing": 122
     },
     "practice": {
       "adequate": 3030
@@ -409,7 +410,8 @@
   "rubric": "docs/academic-depth.md",
   "schema": 1,
   "status_counts": {
-    "strong": 3030
+    "adequate": 1,
+    "strong": 3029
   },
   "weak_examples": []
 }

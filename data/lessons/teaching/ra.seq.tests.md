@@ -34,7 +34,7 @@ Decide $\sum_{n=1}^{\infty} \frac{1}{n^2 + 1}$.
 
 **Answer.** The series converges.
 
-**Check.** The first four terms sum to $0.5 + 0.2 + 0.1 + 0.0588 = 0.8588$, consistent with a total near $1.07$.
+**Check.** The first four terms sum to $0.5 + 0.2 + 0.1 + 0.0588 = 0.8588$, consistent with a total near 1.07.
 
 ### Counterexample
 

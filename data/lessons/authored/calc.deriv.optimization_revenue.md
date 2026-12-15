@@ -52,10 +52,10 @@ R(p)=100p-2p^2,\qquad R'(p)=100-4p.
 \]
 The critical price is \(p=25\), giving \(q=50\) and \(R=1250\). At that price \(\varepsilon=-(25/50)(-2)=1\).
 
-**Answer.** The revenue-maximising price is \(p=25\), with quantity \(50\) and revenue \(1250\).
+**Answer.** The revenue-maximising price is \(p=25\), with quantity 50 and revenue 1250.
 
-**Check.** \(R''=-4<0\), so \(p=25\) is a maximum. Prices \(20\) and \(30\) both give revenue \(1200\), below \(1250\), as expected from a symmetric quadratic.
+**Check.** \(R''=-4<0\), so \(p=25\) is a maximum. Prices 20 and 30 both give revenue 1200, below 1250, as expected from a symmetric quadratic.
 
 ### Common mistake
 
-Revenue is not maximised by the highest price: at \(p=49\) the revenue is only \(98\). It is also wrong to maximise \(q(p)\) instead of \(p\,q(p)\), which would push the price to zero.
+Revenue is not maximised by the highest price: at \(p=49\) the revenue is only 98. It is also wrong to maximise \(q(p)\) instead of \(p\,q(p)\), which would push the price to zero.

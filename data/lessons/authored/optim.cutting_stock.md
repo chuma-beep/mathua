@@ -20,19 +20,19 @@ Cutting stock is the textbook column generation problem: the master is easy, the
 
 ## Worked example
 
-Stock length \(10\), item A of width \(3\) with demand \(6\), item B of width \(4\) with demand \(4\). Patterns satisfying \(3a + 4b \le 10\) include \((3,0)\), \((2,1)\), \((1,1)\), \((0,2)\) and \((0,1)\).
+Stock length 10, item A of width 3 with demand 6, item B of width 4 with demand 4. Patterns satisfying \(3a + 4b \le 10\) include \((3,0)\), \((2,1)\), \((1,1)\), \((0,2)\) and \((0,1)\).
 
 **Step 1.** The LP over all patterns is \(\min \sum_p x_p\) subject to \(\sum_p a_p x_p \ge 6\) and \(\sum_p b_p x_p \ge 4\).
 
-**Step 2.** Its optimum is \(3.5\), from \(x_{(2,1)} = 3\) and \(x_{(0,2)} = 0.5\), as computed in the column-generation lesson.
+**Step 2.** Its optimum is 3.5, from \(x_{(2,1)} = 3\) and \(x_{(0,2)} = 0.5\), as computed in the column-generation lesson.
 
-**Step 3.** Rounding up gives \(4\) rolls, for example \(3\) of pattern \((2,1)\) and \(1\) of pattern \((0,2)\).
+**Step 3.** Rounding up gives 4 rolls, for example 3 of pattern \((2,1)\) and 1 of pattern \((0,2)\).
 
-**Step 4.** That integer plan supplies A: \(6\) and B: \(3 + 2 = 5\), meeting both demands with \(4\) rolls.
+**Step 4.** That integer plan supplies A: 6 and B: \(3 + 2 = 5\), meeting both demands with 4 rolls.
 
-**Answer.** The integer optimum is \(4\), against an LP bound of \(3.5\): an integrality gap of \(0.5\).
+**Answer.** The integer optimum is 4, against an LP bound of 3.5: an integrality gap of 0.5.
 
-**Check.** Three rolls cannot work, because \(3\) of pattern \((2,1)\) give only \(3\) B's and any other mix of three patterns meets at most one demand; so \(4\) is optimal.
+**Check.** Three rolls cannot work, because 3 of pattern \((2,1)\) give only 3 B's and any other mix of three patterns meets at most one demand; so 4 is optimal.
 
 ## Derivation
 

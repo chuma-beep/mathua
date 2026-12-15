@@ -106,8 +106,8 @@ To graph a line by its $x$-intercept and $y$-intercept, it might help to first s
 
 |  | $x$ | $y$ |
 | --- | --- | --- |
-| $x$-intercept | $-3$ | $0$ |
-| $y$-intercept | $0$ | $2$ |
+| $x$-intercept | $-3$ | 0 |
+| $y$-intercept | 0 | 2 |
 
 A table like this might help you stay focused on searching for *two* points. As To find an $x$-intercept, $y$ must be 0. This is why we put 0 in the $y$-value cell of the $x$-intercept row. Similarly, a line's $y$-intercept has $x=0$, and we put 0 into the $x$-value cell of the $y$-intercept row.
 

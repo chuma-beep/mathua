@@ -24,13 +24,13 @@ For continuous boundary data $f$ on the unit circle there is exactly one harmoni
 
 ## Proof
 
-Existence is the Poisson integral formula: $u$ defined by the Poisson kernel is harmonic and has the right boundary limit. For uniqueness, let $u_1, u_2$ be two solutions and set $w = u_1 - u_2$. Then $w$ is harmonic and tends to $0$ at every boundary point, so for $\epsilon > 0$ the function $w - \epsilon$ has no interior maximum by the maximum principle; letting $\epsilon \to 0$ gives $w \le 0$, and the same argument with $-w$ gives $w \ge 0$. Hence $w = 0$. $\square$
+Existence is the Poisson integral formula: $u$ defined by the Poisson kernel is harmonic and has the right boundary limit. For uniqueness, let $u_1, u_2$ be two solutions and set $w = u_1 - u_2$. Then $w$ is harmonic and tends to 0 at every boundary point, so for $\epsilon > 0$ the function $w - \epsilon$ has no interior maximum by the maximum principle; letting $\epsilon \to 0$ gives $w \le 0$, and the same argument with $-w$ gives $w \ge 0$. Hence $w = 0$. $\square$
 
 ## Worked example
 
 Solve $\Delta u = 0$ in the unit disc with $u(1,\theta) = 3 + 2\cos\theta$.
 
-**Step 1.** Read the boundary data as a Fourier series: the constant term is $3$ and the first harmonic coefficient is $2$.
+**Step 1.** Read the boundary data as a Fourier series: the constant term is 3 and the first harmonic coefficient is 2.
 
 **Step 2.** Extend each term harmonically: a constant stays constant, and $\cos\theta$ extends to $r\cos\theta = x$. So $u = 3 + 2x$.
 

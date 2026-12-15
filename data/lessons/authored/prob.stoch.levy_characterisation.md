@@ -52,7 +52,7 @@ P(M_1\le 2)=P(B_1\le1)=\Phi(1)\approx0.8413 .
 
 **Answer.** \(M/2\) is a standard Brownian motion, \(M_1\sim N(0,4)\), and \(P(M_1\le2)\approx0.8413\).
 
-**Check.** The variance check is immediate: \(\mathrm{Var}(M_1)=[M]_1=4\). The probability follows after dividing by the standard deviation \(2\), since \(2/2=1\).
+**Check.** The variance check is immediate: \(\mathrm{Var}(M_1)=[M]_1=4\). The probability follows after dividing by the standard deviation 2, since \(2/2=1\).
 
 ### Common mistake
 

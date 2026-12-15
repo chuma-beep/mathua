@@ -30,7 +30,7 @@ Differentiate under the integral sign twice in $z$: $\operatorname{Ai}''(z) = -\
 
 ## Worked example
 
-Find the power series of $\operatorname{Ai}$ about $0$ up to $z^3$ and locate the first zero numerically.
+Find the power series of $\operatorname{Ai}$ about 0 up to $z^3$ and locate the first zero numerically.
 
 **Step 1.** Write $\operatorname{Ai}(z) = \sum a_n z^n$; the equation gives $(n+2)(n+1)a_{n+2} = a_{n-1}$ with $a_{-1}=0$.
 
@@ -38,7 +38,7 @@ Find the power series of $\operatorname{Ai}$ about $0$ up to $z^3$ and locate th
 
 **Step 3.** $\operatorname{Ai}(z) \approx 0.35503 - 0.25882z + 0.05917z^3$; solving numerically gives the first zero at $z \approx 2.33811$.
 
-**Answer.** $\operatorname{Ai}(z) = 0.35503 - 0.25882z + 0.05917z^3 + O(z^4)$, first zero $2.3381$.
+**Answer.** $\operatorname{Ai}(z) = 0.35503 - 0.25882z + 0.05917z^3 + O(z^4)$, first zero 2.3381.
 
 **Check.** $\operatorname{Ai}(2.3381)$ from a numerical solver is $\approx 0$ and $\operatorname{Ai}'' = z\operatorname{Ai} \approx 0$ there, consistent with an inflection at the zero.
 

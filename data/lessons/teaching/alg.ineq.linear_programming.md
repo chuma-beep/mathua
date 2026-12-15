@@ -26,7 +26,7 @@ Maximise $z=3x+2y$ subject to $x+y\le4$, $x\ge0$, $y\ge0$.
 
 **Step 1.** Vertices: $(0,0)$, $(4,0)$, $(0,4)$.
 
-**Step 2.** Values: $0$, $12$, $8$.
+**Step 2.** Values: 0, 12, 8.
 
 **Step 3.** The largest is 12 at $(4,0)$.
 

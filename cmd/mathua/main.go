@@ -914,109 +914,109 @@ func main() {
 	var notifyWG sync.WaitGroup
 	if runWorker {
 		if notifyStore, ok := repo.(storage.NotificationStore); ok {
-		notifyCtx, cancel := context.WithCancel(context.Background())
-		notifyCancel = cancel
-		mail := mailer.New()
-		generator := notifications.NewGenerator(notifications.GeneratorOptions{
-			Store:          notifyStore,
-			Due:            eng,
-			EmailAvailable: mailer.Configured(),
-			PushAvailable:  pushConfigured,
-		})
-		notifyWG.Add(1)
-		go func() {
-			defer notifyWG.Done()
-			run := func() {
-				result, err := generator.RunOnce()
-				if err != nil {
-					log.Printf("notifications: generate: %v", err)
-					return
-				}
-				if result.Notifications > 0 || result.EmailPending > 0 || result.PushPending > 0 || result.Failed > 0 || result.Capped > 0 {
-					log.Printf("notifications: generated %d, email pending %d, push pending %d, suppressed %d, capped %d, failed %d",
-						result.Notifications, result.EmailPending, result.PushPending,
-						result.EmailSuppressed+result.PushSuppressed, result.Capped, result.Failed)
-				}
-			}
-			run()
-			ticker := time.NewTicker(15 * time.Minute)
-			defer ticker.Stop()
-			for {
-				select {
-				case <-notifyCtx.Done():
-					return
-				case <-ticker.C:
-					run()
-				}
-			}
-		}()
-
-		var pushSender notifications.PushSender
-		if pushConfigured {
-			built, err := notifications.NewWebPushSender(pushOpts)
-			if err != nil {
-				log.Printf("notifications: browser push disabled: %v", err)
-			} else {
-				pushSender = built
-			}
-		}
-		if mailer.Configured() || pushSender != nil {
-			delivery := notifications.NewDelivery(notifications.DeliveryOptions{
-				Store:            notifyStore,
-				Sender:           mail,
-				Push:             pushSender,
-				FrontendURL:      os.Getenv("FRONTEND_URL"),
-				UnsubscribeToken: auth.NotificationUnsubscribeToken,
+			notifyCtx, cancel := context.WithCancel(context.Background())
+			notifyCancel = cancel
+			mail := mailer.New()
+			generator := notifications.NewGenerator(notifications.GeneratorOptions{
+				Store:          notifyStore,
+				Due:            eng,
+				EmailAvailable: mailer.Configured(),
+				PushAvailable:  pushConfigured,
 			})
 			notifyWG.Add(1)
 			go func() {
 				defer notifyWG.Done()
-				ticker := time.NewTicker(30 * time.Second)
+				run := func() {
+					result, err := generator.RunOnce()
+					if err != nil {
+						log.Printf("notifications: generate: %v", err)
+						return
+					}
+					if result.Notifications > 0 || result.EmailPending > 0 || result.PushPending > 0 || result.Failed > 0 || result.Capped > 0 {
+						log.Printf("notifications: generated %d, email pending %d, push pending %d, suppressed %d, capped %d, failed %d",
+							result.Notifications, result.EmailPending, result.PushPending,
+							result.EmailSuppressed+result.PushSuppressed, result.Capped, result.Failed)
+					}
+				}
+				run()
+				ticker := time.NewTicker(15 * time.Minute)
 				defer ticker.Stop()
 				for {
 					select {
 					case <-notifyCtx.Done():
 						return
 					case <-ticker.C:
-						result, err := delivery.RunOnce()
-						if err != nil {
-							log.Printf("notifications: deliver: %v", err)
-							continue
-						}
-						if result.Sent > 0 || result.Failed > 0 {
-							log.Printf("notifications: delivered %d, retried %d, suppressed %d, failed %d",
-								result.Sent, result.Retried, result.Suppressed, result.Failed)
-						}
+						run()
 					}
 				}
 			}()
-		}
-		// Retention runs once a day. A notification feed is a reminder surface,
-		// not an archive, and a push endpoint that has failed ten times is gone.
-		notifyWG.Add(1)
-		go func() {
-			defer notifyWG.Done()
-			run := func() {
-				result, err := notifications.RunRetention(notifyStore, time.Now().UTC())
+
+			var pushSender notifications.PushSender
+			if pushConfigured {
+				built, err := notifications.NewWebPushSender(pushOpts)
 				if err != nil {
-					log.Printf("notifications: retention: %v", err)
-					return
-				}
-				if result.Notifications > 0 || result.Deliveries > 0 || result.PushSubscriptions > 0 {
-					log.Printf("notifications: pruned %d notifications, %d deliveries, %d push devices",
-						result.Notifications, result.Deliveries, result.PushSubscriptions)
+					log.Printf("notifications: browser push disabled: %v", err)
+				} else {
+					pushSender = built
 				}
 			}
-			run()
-			ticker := time.NewTicker(24 * time.Hour)
-			defer ticker.Stop()
-			for {
-				select {
-				case <-notifyCtx.Done():
-					return
-				case <-ticker.C:
-					run()
+			if mailer.Configured() || pushSender != nil {
+				delivery := notifications.NewDelivery(notifications.DeliveryOptions{
+					Store:            notifyStore,
+					Sender:           mail,
+					Push:             pushSender,
+					FrontendURL:      os.Getenv("FRONTEND_URL"),
+					UnsubscribeToken: auth.NotificationUnsubscribeToken,
+				})
+				notifyWG.Add(1)
+				go func() {
+					defer notifyWG.Done()
+					ticker := time.NewTicker(30 * time.Second)
+					defer ticker.Stop()
+					for {
+						select {
+						case <-notifyCtx.Done():
+							return
+						case <-ticker.C:
+							result, err := delivery.RunOnce()
+							if err != nil {
+								log.Printf("notifications: deliver: %v", err)
+								continue
+							}
+							if result.Sent > 0 || result.Failed > 0 {
+								log.Printf("notifications: delivered %d, retried %d, suppressed %d, failed %d",
+									result.Sent, result.Retried, result.Suppressed, result.Failed)
+							}
+						}
+					}
+				}()
+			}
+			// Retention runs once a day. A notification feed is a reminder surface,
+			// not an archive, and a push endpoint that has failed ten times is gone.
+			notifyWG.Add(1)
+			go func() {
+				defer notifyWG.Done()
+				run := func() {
+					result, err := notifications.RunRetention(notifyStore, time.Now().UTC())
+					if err != nil {
+						log.Printf("notifications: retention: %v", err)
+						return
+					}
+					if result.Notifications > 0 || result.Deliveries > 0 || result.PushSubscriptions > 0 {
+						log.Printf("notifications: pruned %d notifications, %d deliveries, %d push devices",
+							result.Notifications, result.Deliveries, result.PushSubscriptions)
+					}
 				}
+				run()
+				ticker := time.NewTicker(24 * time.Hour)
+				defer ticker.Stop()
+				for {
+					select {
+					case <-notifyCtx.Done():
+						return
+					case <-ticker.C:
+						run()
+					}
 				}
 			}()
 		}

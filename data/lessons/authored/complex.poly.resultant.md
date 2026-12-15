@@ -32,11 +32,11 @@ The product is zero exactly when some $\alpha_i = \beta_j$. As a polynomial in t
 
 Decide whether $f(z) = z^2 - 3z + 2$ and $g(z) = z^2 - 4z + 4$ share a root.
 
-**Step 1.** Roots of $f$: $1$ and $2$. Roots of $g$: $2$ with multiplicity $2$.
+**Step 1.** Roots of $f$: 1 and 2. Roots of $g$: 2 with multiplicity 2.
 
-**Step 2.** The common root is $2$; the product $\prod(\alpha_i - \beta_j)$ contains the factor $(2-2) = 0$.
+**Step 2.** The common root is 2; the product $\prod(\alpha_i - \beta_j)$ contains the factor $(2-2) = 0$.
 
-**Step 3.** Hence the resultant is $0$.
+**Step 3.** Hence the resultant is 0.
 
 **Answer.** Yes, at $z = 2$.
 

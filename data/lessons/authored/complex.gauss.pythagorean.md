@@ -28,11 +28,11 @@ Generate the primitive Pythagorean triple from the Gaussian factorisation of $5 
 
 **Step 2.** Its norm is $N(3 + 4i) = 9 + 16 = 25 = 5^2$.
 
-**Step 3.** Reading $3 + 4i$ as legs $3, 4$ and hypotenuse $5$ gives the triple $(3, 4, 5)$.
+**Step 3.** Reading $3 + 4i$ as legs $3, 4$ and hypotenuse 5 gives the triple $(3, 4, 5)$.
 
 **Step 4.** Try $(3 + 2i)^2 = 9 + 12i - 4 = 5 + 12i$, giving $N = 25 + 144 = 169 = 13^2$, the triple $(5, 12, 13)$.
 
-**Answer.** $(3,4,5)$ and $(5,12,13)$ both come from squaring a Gaussian integer of norm $5$ and $13$.
+**Answer.** $(3,4,5)$ and $(5,12,13)$ both come from squaring a Gaussian integer of norm 5 and 13.
 
 **Check.** $3^2 + 4^2 = 25 = 5^2$ and $5^2 + 12^2 = 169 = 13^2$.
 

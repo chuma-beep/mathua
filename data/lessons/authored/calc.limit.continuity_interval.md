@@ -38,8 +38,8 @@ The denominator vanishes at \(x = 2\) and \(x = -2\), so the domain is \((-\inft
 
 **Answer.** Continuous on \((-\infty,-2)\), on \((-2,2)\) and on \((2,\infty)\).
 
-**Check.** At \(x = 1.9\) the value is \(1/(3.61 - 4) = -2.564\ldots\) and at \(x = 2.1\) it is \(1/(4.41 - 4) = 2.439\ldots\), a sign change across the excluded point but no value at \(2\).
+**Check.** At \(x = 1.9\) the value is \(1/(3.61 - 4) = -2.564\ldots\) and at \(x = 2.1\) it is \(1/(4.41 - 4) = 2.439\ldots\), a sign change across the excluded point but no value at 2.
 
 ### Common mistake
 
-A point outside the domain is not a discontinuity of the function. Writing that \(1/x\) is discontinuous at \(0\) confuses an undefined point with a failure of continuity. Also, on \([0,1]\) the square root \(\sqrt{x}\) is continuous, but only from the right at \(0\); demanding a two-sided limit there would wrongly exclude it.
+A point outside the domain is not a discontinuity of the function. Writing that \(1/x\) is discontinuous at 0 confuses an undefined point with a failure of continuity. Also, on \([0,1]\) the square root \(\sqrt{x}\) is continuous, but only from the right at 0; demanding a two-sided limit there would wrongly exclude it.

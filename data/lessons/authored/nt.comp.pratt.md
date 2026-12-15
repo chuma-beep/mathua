@@ -26,7 +26,7 @@ Every prime $p$ has a certificate consisting of a primitive root $g$ such that $
 
 ## Proof
 
-If $g$ has order $p-1$ modulo $p$ then the powers of $g$ give $p-1$ distinct non-zero residues, so the unit group has size $p-1$ and $p$ is prime. The order is $p-1$ exactly when $g^{p-1}\equiv 1$ and no proper divisor $(p-1)/q$ already returns $1$. Verification only exponentiates and compares, and the recursion bottoms out at $2$.
+If $g$ has order $p-1$ modulo $p$ then the powers of $g$ give $p-1$ distinct non-zero residues, so the unit group has size $p-1$ and $p$ is prime. The order is $p-1$ exactly when $g^{p-1}\equiv 1$ and no proper divisor $(p-1)/q$ already returns 1. Verification only exponentiates and compares, and the recursion bottoms out at 2.
 
 ## Worked example
 
@@ -36,11 +36,11 @@ Certify $p=31$.
 
 **Step 2.** Take $g=3$: $3^{30}\equiv 1$, $3^{15}\equiv 30\equiv -1$, $3^{10}\equiv 25\ne 1$, $3^{6}\equiv 16\ne 1\pmod{31}$.
 
-**Step 3.** Recursively certify $2$, $3$ and $5$; for $5$ take $g=2$ and check $2^{4}\equiv 16\equiv 1$ with $2^{2}\equiv 4\ne 1\pmod 5$.
+**Step 3.** Recursively certify 2, 3 and 5; for 5 take $g=2$ and check $2^{4}\equiv 16\equiv 1$ with $2^{2}\equiv 4\ne 1\pmod 5$.
 
-**Answer.** $31$ is prime, with certificate $(3;\ 2,3,5)$.
+**Answer.** 31 is prime, with certificate $(3;\ 2,3,5)$.
 
-**Check.** All three exclusion conditions hold, so the order of $3$ is $30$, which equals $p-1$.
+**Check.** All three exclusion conditions hold, so the order of 3 is 30, which equals $p-1$.
 
 ### Common mistake
 

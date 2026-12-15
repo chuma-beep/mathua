@@ -37,11 +37,11 @@ $$S = \{(z,w) \in \mathbb{C}^2 : z = w^2\}.$$
 
 **Step 3.** Describe two sheets over $z \ne 0$: the preimages of $z$ are $w = \pm\sqrt z$. Follow the loop $z(\theta) = e^{i\theta}$ from $\theta=0$ to $2\pi$, starting on the sheet $w=1$ at $\theta = 0$.
 
-**Step 4.** Continuity forces $w(\theta) = e^{i\theta/2}$. At $\theta = 2\pi$ this gives $w = e^{i\pi} = -1$, the other sheet, and a second turn returns to $w=1$. So $z=0$ is a branch point of order $2$.
+**Step 4.** Continuity forces $w(\theta) = e^{i\theta/2}$. At $\theta = 2\pi$ this gives $w = e^{i\pi} = -1$, the other sheet, and a second turn returns to $w=1$. So $z=0$ is a branch point of order 2.
 
 **Answer.** $\sqrt z$ becomes the single-valued map $w \mapsto (w^2, w)$ on the surface $S \cong \mathbb{C}$; the two branches are the two halves of the parameter $w$, joined at $w = 0$.
 
-**Check.** The monodromy around the branch point is multiplication by $-1$, of order $2$, matching a two-sheeted cover and the fact that two turns are needed to return.
+**Check.** The monodromy around the branch point is multiplication by $-1$, of order 2, matching a two-sheeted cover and the fact that two turns are needed to return.
 
 ### Common mistake
 

@@ -34,7 +34,7 @@ Compute $\int_0^1 x e^x\,dx$.
 
 **Answer.** $\int_0^1 x e^x dx = 1$.
 
-**Check.** Differentiating $x e^x - e^x = (x-1)e^x$ gives $xe^x$, so the antiderivative is correct, and its values at $0$ and $1$ differ by $0 - (-1) = 1$.
+**Check.** Differentiating $x e^x - e^x = (x-1)e^x$ gives $xe^x$, so the antiderivative is correct, and its values at 0 and 1 differ by $0 - (-1) = 1$.
 
 ### Counterexample
 

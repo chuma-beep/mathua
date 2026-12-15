@@ -46,4 +46,4 @@ Estimate $p(100)$.
 
 ### Common mistake
 
-Using the asymptotic at $n=10$ and expecting accuracy: $p(10)=42$ while the formula gives about $48$. The asymptotic is for large $n$ and the error is of relative size $e^{-c\sqrt n}$.
+Using the asymptotic at $n=10$ and expecting accuracy: $p(10)=42$ while the formula gives about 48. The asymptotic is for large $n$ and the error is of relative size $e^{-c\sqrt n}$.

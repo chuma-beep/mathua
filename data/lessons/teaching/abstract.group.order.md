@@ -50,18 +50,18 @@ The cyclic subgroup $\langle g\rangle$ has order equal to the order of $g$, and 
 
 ## Worked example
 
-Show that a group of order $15$ has an element of order $3$ and one of order $5$.
+Show that a group of order 15 has an element of order 3 and one of order 5.
 
-**Step 1.** By Cauchy's theorem, applied to the primes $3$ and $5$ dividing $15$, such elements exist.
+**Step 1.** By Cauchy's theorem, applied to the primes 3 and 5 dividing 15, such elements exist.
 
-**Step 2.** An element of order $3$ generates a subgroup of index $5$.
+**Step 2.** An element of order 3 generates a subgroup of index 5.
 
 **Step 3.** The orders available are $1, 3, 5, 15$ by the divisor theorem.
 
-**Answer.** Elements of orders $3$ and $5$ exist, and no element has order $2$, $4$ or $6$.
+**Answer.** Elements of orders 3 and 5 exist, and no element has order 2, 4 or 6.
 
-**Check.** The divisors of $15$ are exactly $1, 3, 5, 15$, so the conclusion is a constraint the order already forces, independently of the group's structure.
+**Check.** The divisors of 15 are exactly $1, 3, 5, 15$, so the conclusion is a constraint the order already forces, independently of the group's structure.
 
 ### Counterexample
 
-The converse fails: a divisor of $|G|$ need not occur as an element order. The alternating group $A_4$ has order $12$, and $6$ divides $12$, yet $A_4$ has no element of order $6$: a 3-cycle $(123)$ and a double transposition $(12)(34)$ generate a subgroup of order $12$ but no element combines them into a 6-cycle, because a 6-cycle would be odd. Cauchy's theorem guarantees primes, not composite divisors.
+The converse fails: a divisor of $|G|$ need not occur as an element order. The alternating group $A_4$ has order 12, and 6 divides 12, yet $A_4$ has no element of order 6: a 3-cycle $(123)$ and a double transposition $(12)(34)$ generate a subgroup of order 12 but no element combines them into a 6-cycle, because a 6-cycle would be odd. Cauchy's theorem guarantees primes, not composite divisors.

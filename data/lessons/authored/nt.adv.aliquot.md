@@ -26,17 +26,17 @@ Every divisor of $n$ is either $n$ itself or a proper divisor, so $\sigma(n)=n+s
 
 ## Worked example
 
-Classify $12$ and $16$.
+Classify 12 and 16.
 
-**Step 1.** Divisors of $12$: $1,2,3,4,6,12$.
+**Step 1.** Divisors of 12: 1,2,3,4,6,12.
 
 **Step 2.** Proper divisors sum to $1+2+3+4+6=16$.
 
 **Step 3.** Compare: $16>12$.
 
-**Answer.** $s(12)=16>12$, so $12$ is abundant; its abundance is $4$.
+**Answer.** $s(12)=16>12$, so 12 is abundant; its abundance is 4.
 
-**Check.** $\sigma(12)=28=2\cdot 12+4$, agreeing with $s(12)=\sigma(12)-12=16$. For $16$ the proper divisors $1,2,4,8$ sum to $15<16$, so $16$ is deficient.
+**Check.** $\sigma(12)=28=2\cdot 12+4$, agreeing with $s(12)=\sigma(12)-12=16$. For 16 the proper divisors 1,2,4,8 sum to $15<16$, so 16 is deficient.
 
 ### Common mistake
 

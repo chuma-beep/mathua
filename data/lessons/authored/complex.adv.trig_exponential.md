@@ -31,7 +31,7 @@ $$\sin z=\sin x\cosh y+i\cos x\sinh y,\qquad |\sin z|^2=\sin^2x+\sinh^2y .$$
 
 Expand both exponentials in power series:
 $$e^{iz}-e^{-iz}=\sum_{n\ge0}\frac{(iz)^n-(-iz)^n}{n!}=2\sum_{n\ \mathrm{odd}}\frac{i^n z^n}{n!}.$$
-For odd $n=2m+1$, $i^{2m+1}=i(-1)^m$, so the sum equals $2i\sum_m(-1)^m z^{2m+1}/(2m+1)!$, which is $2i\sin z$. The cosine identity is the same computation over even $n$. The Pythagorean relation follows by multiplying out $(\frac{e^{iz}-e^{-iz}}{2i})^2+(\frac{e^{iz}+e^{-iz}}{2})^2$, where the mixed terms cancel and the squares combine to $1$. The real-and-imaginary form uses $e^{i(x+iy)}=e^{-y}(\cos x+i\sin x)$ and $e^{-i(x+iy)}=e^{y}(\cos x-i\sin x)$, then collects real and imaginary parts and identifies $\cosh y=(e^y+e^{-y})/2$, $\sinh y=(e^y-e^{-y})/2$.
+For odd $n=2m+1$, $i^{2m+1}=i(-1)^m$, so the sum equals $2i\sum_m(-1)^m z^{2m+1}/(2m+1)!$, which is $2i\sin z$. The cosine identity is the same computation over even $n$. The Pythagorean relation follows by multiplying out $(\frac{e^{iz}-e^{-iz}}{2i})^2+(\frac{e^{iz}+e^{-iz}}{2})^2$, where the mixed terms cancel and the squares combine to 1. The real-and-imaginary form uses $e^{i(x+iy)}=e^{-y}(\cos x+i\sin x)$ and $e^{-i(x+iy)}=e^{y}(\cos x-i\sin x)$, then collects real and imaginary parts and identifies $\cosh y=(e^y+e^{-y})/2$, $\sinh y=(e^y-e^{-y})/2$.
 
 ## Worked example
 
@@ -45,7 +45,7 @@ Evaluate $\sin(1+i)$.
 
 **Answer.** $\sin(1+i)\approx1.29846+0.63496i$.
 
-**Check.** $|\sin(1+i)|^2=\sin^21+\sinh^21=0.70807+1.38110=2.08917$, so the modulus is $1.44539$, and indeed $1.29846^2+0.63496^2=1.68600+0.40317=2.08917$.
+**Check.** $|\sin(1+i)|^2=\sin^21+\sinh^21=0.70807+1.38110=2.08917$, so the modulus is 1.44539, and indeed $1.29846^2+0.63496^2=1.68600+0.40317=2.08917$.
 
 ### Common mistake
 

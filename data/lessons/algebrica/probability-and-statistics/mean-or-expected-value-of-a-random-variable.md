@@ -123,7 +123,7 @@ Let $Y = aX + b$. Grouping the outcomes by the value of $X$,
 
 $$E[Y] = \sum_x (ax+b)p(x) = a\sum_x x p(x) + b\sum_x p(x) = aE[X] + b,$$
 
-since the probabilities sum to $1$. For two variables with joint pmf $p(x,y)$,
+since the probabilities sum to 1. For two variables with joint pmf $p(x,y)$,
 
 $$E[X + Y] = \sum_x\sum_y (x+y)p(x,y) = \sum_x x\sum_y p(x,y) + \sum_y y\sum_x p(x,y) = E[X] + E[Y].$$
 

@@ -49,7 +49,7 @@ The chain rule gives $\partial\ell/\partial z^l_j=\sum_k\partial\ell/\partial z^
 
 **Answer.** gradients 20 and 30 for the two weights.
 
-**Check.** A step of $0.01$ along the negative gradients lowers the loss from 25 to about $25-0.01(20\cdot2+30\cdot1)=24.3$ to first order, which the next forward pass confirms.
+**Check.** A step of 0.01 along the negative gradients lowers the loss from 25 to about $25-0.01(20\cdot2+30\cdot1)=24.3$ to first order, which the next forward pass confirms.
 
 ### Common mistake
 

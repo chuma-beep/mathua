@@ -26,8 +26,8 @@ The sample \(1, 2, 2, 3, 9\) is right-skewed. Compute its mean, median and momen
 
 1. The mean is \(17/5=3.4\) and the median is 2, so the mean lies to the right, as expected for a right tail.
 2. The deviations from the mean are \(-2.4,-1.4,-1.4,-0.4,5.6\).
-3. Their squares sum to \(41.2\), so the variance is \(41.2/5=8.24\) and the standard deviation is about \(2.871\).
-4. Their cubes sum to \(156.24\), so the third moment is \(31.248\).
+3. Their squares sum to 41.2, so the variance is \(41.2/5=8.24\) and the standard deviation is about 2.871.
+4. Their cubes sum to 156.24, so the third moment is 31.248.
 5. The moment skewness is
 \[
 \frac{31.248}{2.871^3}\approx\frac{31.248}{23.66}\approx1.32,

@@ -32,22 +32,22 @@ If a prime $p$ divides $|G|$, then $G$ has an element of order $p$.
 
 ## Proof
 
-Consider $X = \{(g_1, \ldots, g_p) : g_1\cdots g_p = e\}$, of size $|G|^{p-1}$, divisible by $p$. The cyclic group $C_p$ acts by cyclic rotation of the entries, and rotation preserves the product condition. Orbits have size $1$ or $p$; those of size $1$ are constant tuples $(g,\ldots,g)$ with $g^p = e$. Since $p$ divides $|X|$ and the size-$p$ orbits contribute multiples of $p$, the number of fixed points is divisible by $p$, so besides $(e,\ldots,e)$ there is another, giving $g \ne e$ with $g^p = e$.
+Consider $X = \{(g_1, \ldots, g_p) : g_1\cdots g_p = e\}$, of size $|G|^{p-1}$, divisible by $p$. The cyclic group $C_p$ acts by cyclic rotation of the entries, and rotation preserves the product condition. Orbits have size 1 or $p$; those of size 1 are constant tuples $(g,\ldots,g)$ with $g^p = e$. Since $p$ divides $|X|$ and the size-$p$ orbits contribute multiples of $p$, the number of fixed points is divisible by $p$, so besides $(e,\ldots,e)$ there is another, giving $g \ne e$ with $g^p = e$.
 
 ## Worked example
 
-Use Cauchy to show a group of order $6$ has elements of orders $2$ and $3$.
+Use Cauchy to show a group of order 6 has elements of orders 2 and 3.
 
-**Step 1.** The primes $2$ and $3$ divide $6$.
+**Step 1.** The primes 2 and 3 divide 6.
 
 **Step 2.** Cauchy gives $a$ with $a^2 = e$ and $b$ with $b^3 = e$, both nonidentity.
 
-**Step 3.** The subgroup $\langle b\rangle$ has index $2$, hence is normal.
+**Step 3.** The subgroup $\langle b\rangle$ has index 2, hence is normal.
 
-**Answer.** Any group of order $6$ has a normal subgroup of order $3$ and an element of order $2$.
+**Answer.** Any group of order 6 has a normal subgroup of order 3 and an element of order 2.
 
-**Check.** Both $C_6$ and $S_3$ satisfy this, and in $S_3$ the normal subgroup of order $3$ is $A_3$ with the transpositions providing the order-$2$ elements.
+**Check.** Both $C_6$ and $S_3$ satisfy this, and in $S_3$ the normal subgroup of order 3 is $A_3$ with the transpositions providing the order-2 elements.
 
 ### Counterexample
 
-Cauchy's theorem is special to primes. A divisor of $|G|$ that is composite need not be realised: $A_4$ has order $12$ and no element of order $6$, even though $6$ divides $12$. A hypothetical element of order $6$ would be a 6-cycle, which is odd, so it cannot lie in $A_4$; the prime case survives because the proof uses only the cyclic action of $C_p$.
+Cauchy's theorem is special to primes. A divisor of $|G|$ that is composite need not be realised: $A_4$ has order 12 and no element of order 6, even though 6 divides 12. A hypothetical element of order 6 would be a 6-cycle, which is odd, so it cannot lie in $A_4$; the prime case survives because the proof uses only the cyclic action of $C_p$.

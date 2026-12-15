@@ -25,10 +25,10 @@ Give each panel the budget $\tau(b_i-a_i)/(b-a)$ so the budgets sum to $\tau$. O
 ## Worked example
 
 **Step 1.** $\int_0^1\sqrt x\,dx=2/3$; the integrand has infinite derivative at 0, so a uniform rule converges slowly.
-**Step 2.** A Simpson panel on $[0,1]$ gives $0.63807$, error $0.02860$; its error estimate is above the tolerance $10^{-3}$.
+**Step 2.** A Simpson panel on $[0,1]$ gives 0.63807, error 0.02860; its error estimate is above the tolerance $10^{-3}$.
 **Step 3.** Bisecting repeatedly concentrates panels near 0, and after 40 panels the error falls below $10^{-3}$.
 
-**Answer.** about 40 panels, most of them clustered in the first $0.01$ of the interval.
+**Answer.** about 40 panels, most of them clustered in the first 0.01 of the interval.
 
 **Check.** A uniform grid with the same 40 panels leaves an error of $3\times10^{-3}$, three times the tolerance, because it wastes panels where the integrand is smooth.
 

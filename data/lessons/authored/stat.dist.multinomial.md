@@ -44,7 +44,7 @@ With three equally likely categories and counts 2, 1 and 0 in three trials, the 
 
 ## Worked example
 
-Eight independent trials each land in one of three categories with probabilities \(0.5\), \(0.3\) and \(0.2\). Find the probability of the count vector \((4,3,1)\) and the expected count in each category.
+Eight independent trials each land in one of three categories with probabilities 0.5, 0.3 and 0.2. Find the probability of the count vector \((4,3,1)\) and the expected count in each category.
 
 1. The multinomial coefficient is
 \[

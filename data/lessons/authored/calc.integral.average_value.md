@@ -47,10 +47,10 @@ Find the average of $f(x)=x^2$ on $[0,3]$ and a point where it is attained.
 
 **Step 3.** Solve $f(c)=3$: $c^2=3$, so $c=\sqrt3\approx1.7320$.
 
-**Answer.** The average value is $3$, attained at $c=\sqrt3$.
+**Answer.** The average value is 3, attained at $c=\sqrt3$.
 
 **Check.** $\sqrt3\approx1.732$ lies in $[0,3]$, and $f(\sqrt3)=3$ by
-construction. Also $3$ lies between $f(0)=0$ and $f(3)=9$, as the proof
+construction. Also 3 lies between $f(0)=0$ and $f(3)=9$, as the proof
 requires.
 
 ### Common mistake
@@ -58,4 +58,4 @@ requires.
 Dividing by the wrong length, for instance computing $9/1$ or $9/2$, or
 reporting the average as the point where $f$ is largest. A second slip is
 assuming $c$ is always the midpoint: for $f=x^2$ on $[0,3]$ the midpoint
-$1.5$ gives $2.25\neq3$.
+1.5 gives $2.25\neq3$.

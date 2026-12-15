@@ -24,11 +24,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 Compare storage for a \(3\times1000\) matrix with three nonzeros per row.
 
-**Step 1. Dense storage.** Three thousand entries, eight bytes each, about \(24\) kB.
+**Step 1. Dense storage.** Three thousand entries, eight bytes each, about 24 kB.
 
-**Step 2. Sparse storage.** Nine values, nine column indices and three row pointers, about \(200\) bytes.
+**Step 2. Sparse storage.** Nine values, nine column indices and three row pointers, about 200 bytes.
 
-**Step 3. Compare the product cost.** A matrix-vector product costs \(3000\) multiplications densely and \(9\) sparsely.
+**Step 3. Compare the product cost.** A matrix-vector product costs 3000 multiplications densely and 9 sparsely.
 
 **Answer.** The sparse form is over a hundred times smaller here and the product over three hundred times cheaper.
 

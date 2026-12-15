@@ -26,7 +26,7 @@ with $a_0=\frac1\pi\int f$; the partial sums converge to $f$ in mean square, and
 
 ## Proof
 
-Orthogonality is the product-to-sum formula: $\int\cos nx\cos mx\,dx$ is $\pi$ when $n=m\ne0$ and $0$ otherwise, and similarly for sines, while every sine-cosine product integrates to zero over a full period. Multiplying the series by $\cos mx$ and integrating term by term therefore isolates $a_m$; the same argument with $\sin mx$ isolates $b_m$. Mean-square convergence is the completeness of this orthogonal system in $L^2[-\pi,\pi]$.
+Orthogonality is the product-to-sum formula: $\int\cos nx\cos mx\,dx$ is $\pi$ when $n=m\ne0$ and 0 otherwise, and similarly for sines, while every sine-cosine product integrates to zero over a full period. Multiplying the series by $\cos mx$ and integrating term by term therefore isolates $a_m$; the same argument with $\sin mx$ isolates $b_m$. Mean-square convergence is the completeness of this orthogonal system in $L^2[-\pi,\pi]$.
 
 ## Worked example
 
@@ -40,9 +40,9 @@ Expand the square wave $f=1$ on $(0,\pi)$ and $f=-1$ on $(-\pi,0)$.
 
 **Step 4.** At $x=\pi/2$, $\sin((2k+1)\pi/2)=(-1)^k$, so the series is $\frac{4}{\pi}\left(1-\frac13+\frac15-\cdots\right)=\frac{4}{\pi}\cdot\frac{\pi}{4}=1$.
 
-**Answer.** $f(x)=\frac{4}{\pi}\sum_{k\ge0}\frac{\sin((2k+1)x)}{2k+1}$ on $(-\pi,\pi)$, with value $0$ at $0$ and $\pm\pi$.
+**Answer.** $f(x)=\frac{4}{\pi}\sum_{k\ge0}\frac{\sin((2k+1)x)}{2k+1}$ on $(-\pi,\pi)$, with value 0 at 0 and $\pm\pi$.
 
-**Check.** The Leibniz series $\sum(-1)^k/(2k+1)=\pi/4$ reproduces the jump value $1$ exactly, and the coefficients decay like $1/n$ as a jump demands.
+**Check.** The Leibniz series $\sum(-1)^k/(2k+1)=\pi/4$ reproduces the jump value 1 exactly, and the coefficients decay like $1/n$ as a jump demands.
 
 ### Common mistake
 

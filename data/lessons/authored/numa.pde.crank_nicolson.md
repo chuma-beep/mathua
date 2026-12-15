@@ -32,9 +32,9 @@ Expanding about $t_{n+1/2}$ makes the two half-step evaluations combine into the
 
 ## Worked example
 
-**Step 1.** Same $h=0.1$, $k=0.001$: the discrete eigenvalue is $9.789$.
+**Step 1.** Same $h=0.1$, $k=0.001$: the discrete eigenvalue is 9.789.
 **Step 2.** $g=(1-0.004894)/(1+0.004894)=0.99026$.
-**Step 3.** Exact $e^{-0.009789}=0.99026$, explicit $0.99021$, backward Euler $0.99031$.
+**Step 3.** Exact $e^{-0.009789}=0.99026$, explicit 0.99021, backward Euler 0.99031.
 
 **Answer.** $g=0.99026$, matching the exact factor to five digits.
 

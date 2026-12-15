@@ -36,12 +36,12 @@ The function
 \[
 f(x) = \frac{x^{2} - 9}{x - 3}
 \]
-is undefined at \(3\). For \(x \neq 3\), \(f(x) = x + 3\), so \(\lim_{x \to 3} f(x) = 6\). The continuous extension is \(F(3) = 6\), and then \(F(x) = x + 3\) on all of \(\mathbb{R}\).
+is undefined at 3. For \(x \neq 3\), \(f(x) = x + 3\), so \(\lim_{x \to 3} f(x) = 6\). The continuous extension is \(F(3) = 6\), and then \(F(x) = x + 3\) on all of \(\mathbb{R}\).
 
 **Answer.** \(F(3) = 6\).
 
-**Check.** Values near \(3\) confirm the limit: \(f(2.99) = 5.99\) and \(f(3.01) = 6.01\). The extension fills a single point, not a gap in the graph.
+**Check.** Values near 3 confirm the limit: \(f(2.99) = 5.99\) and \(f(3.01) = 6.01\). The extension fills a single point, not a gap in the graph.
 
 ### Common mistake
 
-A removable discontinuity is not a jump. The function \(g(x) = |x|/x\) has one-sided limits \(-1\) and \(1\) at \(0\), so no single value at \(0\) makes it continuous; that discontinuity is a jump, not removable. Simplifying a formula also does not make the original function continuous at the excluded point.
+A removable discontinuity is not a jump. The function \(g(x) = |x|/x\) has one-sided limits \(-1\) and 1 at 0, so no single value at 0 makes it continuous; that discontinuity is a jump, not removable. Simplifying a formula also does not make the original function continuous at the excluded point.

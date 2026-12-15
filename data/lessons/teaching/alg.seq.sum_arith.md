@@ -286,7 +286,7 @@ Sum $3+7+11+\cdots+43$.
 
 **Step 3.** $S_{11}=253$.
 
-**Answer.** $253$.
+**Answer.** 253.
 
 **Check.** The middle term is 23, and $11\cdot23=253$, consistent with the average-term formula.
 

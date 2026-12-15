@@ -18,7 +18,7 @@ Rounding a mixed number moves the whole part, so the error is easier to see.
 
 ### Common mistake
 
-Rounding a fraction near \(1\) changes the whole part. The fraction \(\frac{7}{8}\) rounds to
-\(1\), so \(4\frac{7}{8}\) estimates as \(5\), not \(4\). Dropping \(\frac{7}{8}\) and keeping
+Rounding a fraction near 1 changes the whole part. The fraction \(\frac{7}{8}\) rounds to
+1, so \(4\frac{7}{8}\) estimates as 5, not 4. Dropping \(\frac{7}{8}\) and keeping
 the whole number moves the estimate down by almost a whole unit, which is a larger error than
 the rounding was meant to save.

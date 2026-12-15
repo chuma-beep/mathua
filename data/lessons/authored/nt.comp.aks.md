@@ -30,11 +30,11 @@ For prime $n$ every binomial coefficient $\binom nk$ with $0<k<n$ is divisible b
 
 **Worked example.** Test $n=7$ and $n=4$.
 
-**Step 1.** For $n=7$, $(x+1)^7=x^7+7x^6+21x^5+35x^4+35x^3+21x^2+7x+1$, and every middle coefficient is divisible by $7$, so the polynomial is $x^7+1$ in $\mathbb F_7[x]$.
+**Step 1.** For $n=7$, $(x+1)^7=x^7+7x^6+21x^5+35x^4+35x^3+21x^2+7x+1$, and every middle coefficient is divisible by 7, so the polynomial is $x^7+1$ in $\mathbb F_7[x]$.
 
 **Step 2.** For $n=4$, $(x+1)^4=x^4+4x^3+6x^2+4x+1\equiv x^4+2x^2+1\pmod 4$, which is not $x^4+1$.
 
-**Answer.** The test certifies $7$ prime and rejects $4$ composite.
+**Answer.** The test certifies 7 prime and rejects 4 composite.
 
 **Check.** $2x^2$ has coefficient $6\equiv 2\pmod 4$, and $2\ne 0$ is exactly what a composite $n$ produces.
 

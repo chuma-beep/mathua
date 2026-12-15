@@ -22,13 +22,13 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Certify that \(1\) is optimal for "minimise \(x+y\) subject to \(x+y=1\)" using a dual point.
+Certify that 1 is optimal for "minimise \(x+y\) subject to \(x+y=1\)" using a dual point.
 
 **Step 1. Pick a multiplier.** Take \(\lambda=1\) for the equality.
 
-**Step 2. Check dual feasibility.** The dual function is \(g(\lambda)=\inf_{x,y}\{x+y+\lambda(1-x-y)\}\), which equals \(1\) when \(\lambda=1\) and \(-\infty\) otherwise.
+**Step 2. Check dual feasibility.** The dual function is \(g(\lambda)=\inf_{x,y}\{x+y+\lambda(1-x-y)\}\), which equals 1 when \(\lambda=1\) and \(-\infty\) otherwise.
 
-**Step 3. Compare.** \(g(1)=1\) and the primal feasible point \((0.5,0.5)\) gives \(1\). The two values meet.
+**Step 3. Compare.** \(g(1)=1\) and the primal feasible point \((0.5,0.5)\) gives 1. The two values meet.
 
 **Answer.** \(\lambda=1\) is a dual certificate of optimality for every feasible point.
 

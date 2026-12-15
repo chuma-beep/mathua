@@ -257,9 +257,9 @@ Evaluate $\sinh 1$ and $\cosh 1$ and check the identity.
 
 **Step 1.** $\sinh 1 \approx 1.1752$ and $\cosh 1 \approx 1.5431$.
 
-**Step 2.** Their squares are $1.3811$ and $2.3811$.
+**Step 2.** Their squares are 1.3811 and 2.3811.
 
-**Step 3.** The difference is $1.0000$.
+**Step 3.** The difference is 1.0000.
 
 **Answer.** $\cosh^2 1 - \sinh^2 1 = 1$.
 
@@ -267,4 +267,4 @@ Evaluate $\sinh 1$ and $\cosh 1$ and check the identity.
 
 ### Counterexample
 
-The hyperbolic identity has a minus sign where the circular one has a plus, and copying the circular form gives a false equation. Writing $\cosh^2 x + \sinh^2 x = 1$ fails at $x = 1$, where the sum is $3.762$. The sign is the entire difference between the hyperbola and the circle.
+The hyperbolic identity has a minus sign where the circular one has a plus, and copying the circular form gives a false equation. Writing $\cosh^2 x + \sinh^2 x = 1$ fails at $x = 1$, where the sum is 3.762. The sign is the entire difference between the hyperbola and the circle.

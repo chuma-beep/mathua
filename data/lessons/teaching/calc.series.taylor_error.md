@@ -26,7 +26,7 @@ Approximate \(e^x\) by its degree-five Maclaurin polynomial on \([0,1]\):
 \[
 P_5(x)=1+x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}+\frac{x^5}{120}.
 \]
-At \(x=1\), \(P_5(1)=2.716667\) while \(e=2.718282\), so the error is \(0.001615\). The Lagrange bound is
+At \(x=1\), \(P_5(1)=2.716667\) while \(e=2.718282\), so the error is 0.001615. The Lagrange bound is
 \[
 |R_5(1)|\le\frac{e^1}{(5+1)!}=\frac{2.718282}{720}=0.003775,
 \]
@@ -38,7 +38,7 @@ Integrate the derivative \(n+1\) times to write the remainder as an integral:
 \[
 f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(0)}{k!}x^k+\frac1{n!}\int_0^x f^{(n+1)}(t)(x-t)^n\,dt.
 \]
-This follows by induction on \(n\): the case \(n=0\) is the fundamental theorem of calculus, and integrating by parts in the remainder increases \(n\) by one. Bound the integral by replacing \(|f^{(n+1)}(t)|\) with its maximum \(M\) on the interval between \(0\) and \(x\):
+This follows by induction on \(n\): the case \(n=0\) is the fundamental theorem of calculus, and integrating by parts in the remainder increases \(n\) by one. Bound the integral by replacing \(|f^{(n+1)}(t)|\) with its maximum \(M\) on the interval between 0 and \(x\):
 \[
 |R_n(x)|\le\frac{M}{n!}\int_0^x(x-t)^n\,dt=\frac{M}{(n+1)!}x^{n+1}.
 \]

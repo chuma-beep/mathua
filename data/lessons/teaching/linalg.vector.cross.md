@@ -34,7 +34,7 @@ Take $a=(1,2,3)$, $b=(4,5,6)$.
 
 **Step 3.** $\|a\|\|b\|=\sqrt{14}\sqrt{77}=3.7417\cdot8.7750=32.833$, so $\sin\theta=7.3485/32.833=0.22381$ and $\theta=12.93^\circ$.
 
-**Answer.** $a\times b=(-3,6,-3)$, area of the parallelogram $7.3485$.
+**Answer.** $a\times b=(-3,6,-3)$, area of the parallelogram 7.3485.
 
 **Check.** $(-3,6,-3)\cdot(1,2,3)=-3+12-9=0$ and $(-3,6,-3)\cdot(4,5,6)=-12+30-18=0$.
 

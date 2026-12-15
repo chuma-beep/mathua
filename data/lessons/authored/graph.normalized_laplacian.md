@@ -31,7 +31,7 @@ Writing $\mathcal L=D^{-1/2}LD^{-1/2}$ exhibits it as a congruence of the Laplac
 ## Worked example
 
 **Step 1.** For $C_4$ every degree is 2, so $\mathcal L=I-\tfrac12A$.
-**Step 2.** The eigenvalues of $A$ are $2,0,-2,0$, so those of $\mathcal L$ are $0,1,2,1$.
+**Step 2.** The eigenvalues of $A$ are $2,0,-2,0$, so those of $\mathcal L$ are 0,1,2,1.
 **Step 3.** All lie in $[0,2]$, with 0 of multiplicity one and 2 of multiplicity one, the bipartite extreme.
 
 **Answer.** Spectrum $\{0,1,1,2\}$ for $C_4$.

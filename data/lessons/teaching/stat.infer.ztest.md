@@ -22,7 +22,7 @@ Let $X_1, \dots, X_n$ be independent with mean $\mu$ and known variance $\sigma^
 
 $$Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}$$
 
-has mean $0$ and variance $1$. If the data are normal, $Z$ is exactly standard normal. If they are not, the central limit theorem makes $Z$ approximately standard normal for large $n$, which is the usual justification for the test in large samples.
+has mean 0 and variance 1. If the data are normal, $Z$ is exactly standard normal. If they are not, the central limit theorem makes $Z$ approximately standard normal for large $n$, which is the usual justification for the test in large samples.
 
 A two-sided test rejects when $|Z| > z_{1-\alpha/2}$, and its p-value is
 

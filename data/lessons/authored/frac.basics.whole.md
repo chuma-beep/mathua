@@ -19,6 +19,6 @@ A whole number is a fraction whose denominator divides its numerator exactly.
 ### Common mistake
 
 Every whole number can be written as a fraction, but writing it does not change its size.
-The whole number \(5\) equals \(15/3\), not \(5/5\), and not \(5/3\). The test is whether
+The whole number 5 equals \(15/3\), not \(5/5\), and not \(5/3\). The test is whether
 the denominator divides the numerator exactly: \(6/2 = 3\) is a whole number, \(7/2 = 3.5\)
 is not.

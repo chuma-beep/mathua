@@ -34,13 +34,13 @@ Let $f(x)=\sqrt{x-1}$ and $g(x)=x^{2}$.
 
 **Step 2.** Apply the outer function: $f(4)=\sqrt{3}$.
 
-**Step 3.** Compute the domain: $g(x)=x^{2}$ is defined everywhere, and $f$ requires its input to be at least $1$, so $x^{2}\ge 1$, that is $|x|\ge 1$.
+**Step 3.** Compute the domain: $g(x)=x^{2}$ is defined everywhere, and $f$ requires its input to be at least 1, so $x^{2}\ge 1$, that is $|x|\ge 1$.
 
 **Step 4.** Compare the other order: $(g\circ f)(x)=\bigl(\sqrt{x-1}\bigr)^{2}=x-1$ on $[1,\infty)$, which is a different function with a different domain and a different formula.
 
 **Answer.** $(f\circ g)(2)=\sqrt{3}\approx 1.732$ with domain $(-\infty,-1]\cup[1,\infty)$.
 
-**Check.** $g(2)=4\ge 1$, so the composite is legal at $2$; at $x=0$ the value $g(0)=0<1$ is outside the outer domain, so the composite is undefined there, matching the computed domain.
+**Check.** $g(2)=4\ge 1$, so the composite is legal at 2; at $x=0$ the value $g(0)=0<1$ is outside the outer domain, so the composite is undefined there, matching the computed domain.
 
 ### Common mistake
 

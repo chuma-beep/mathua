@@ -36,7 +36,7 @@ Show that a linear $T : \mathbb{R}^2 \to \mathbb{R}^2$ with closed graph is boun
 
 **Answer.** Every such $T$ is bounded with the Frobenius bound, consistent with the theorem.
 
-**Check.** For $T = \mathrm{id}$ the bound is $\sqrt2$, while the true norm is $1$, so the bound holds with room to spare.
+**Check.** For $T = \mathrm{id}$ the bound is $\sqrt2$, while the true norm is 1, so the bound holds with room to spare.
 
 ### Counterexample
 

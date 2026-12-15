@@ -37,7 +37,7 @@ The characteristic equation has complex roots when $c^2 < 4mk$, with real part $
 
 ## Worked example
 
-Take $m = 1$, $k = 4$, $c = 0.4$ and initial displacement $1$.
+Take $m = 1$, $k = 4$, $c = 0.4$ and initial displacement 1.
 
 **Step 1.** $\omega_d = \sqrt{4 - 0.04} \approx 1.99$.
 

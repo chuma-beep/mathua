@@ -41,15 +41,15 @@ for some \(c\) between \(a\) and \(a+h\). Bounding \(|f''(c)|\) by \(M\) gives t
 
 ## Worked example
 
-The volume of a sphere is \(V(r)=\frac{4}{3}\pi r^3\). A radius of \(5\) cm is measured with an error of at most \(0.02\) cm. Here \(V'(r)=4\pi r^2\), so
+The volume of a sphere is \(V(r)=\frac{4}{3}\pi r^3\). A radius of 5 cm is measured with an error of at most 0.02 cm. Here \(V'(r)=4\pi r^2\), so
 \[
 \Delta V\approx V'(5)(0.02)=4\pi(25)(0.02)=2\pi\approx 6.283\ \text{cm}^3 .
 \]
-The relative error is about \(3(0.02/5)=0.012\), that is \(1.2\) percent.
+The relative error is about \(3(0.02/5)=0.012\), that is 1.2 percent.
 
-**Answer.** The volume error is about \(6.283\ \text{cm}^3\), or \(1.2\) percent of \(V(5)=523.6\ \text{cm}^3\).
+**Answer.** The volume error is about \(6.283\ \text{cm}^3\), or 1.2 percent of \(V(5)=523.6\ \text{cm}^3\).
 
-**Check.** The exact volume at \(r=5.02\) is \(529.9\ \text{cm}^3\), a change of \(6.3\ \text{cm}^3\), within \(0.05\) of the linear estimate. The second-order term is \(\frac{1}{2}V''(5)(0.02)^2=\frac{1}{2}(8\pi(5))(0.0004)\approx 0.025\).
+**Check.** The exact volume at \(r=5.02\) is \(529.9\ \text{cm}^3\), a change of \(6.3\ \text{cm}^3\), within 0.05 of the linear estimate. The second-order term is \(\frac{1}{2}V''(5)(0.02)^2=\frac{1}{2}(8\pi(5))(0.0004)\approx 0.025\).
 
 ### Common mistake
 

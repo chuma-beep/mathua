@@ -24,15 +24,15 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 Compute the first coefficients of the theta series $\theta(q) = \sum_{z \in \mathbb{Z}[i]} q^{N(z)}$.
 
-**Step 1.** The elements of norm $0$: one, the origin, contributing $1$.
+**Step 1.** The elements of norm 0: one, the origin, contributing 1.
 
-**Step 2.** Norm $1$: the four units, contributing $4q$.
+**Step 2.** Norm 1: the four units, contributing $4q$.
 
-**Step 3.** Norm $2$: $\pm1 \pm i$, four elements, contributing $4q^2$.
+**Step 3.** Norm 2: $\pm1 \pm i$, four elements, contributing $4q^2$.
 
-**Step 4.** Norm $4$: $\pm2$ and $\pm2i$, four elements, contributing $4q^4$.
+**Step 4.** Norm 4: $\pm2$ and $\pm2i$, four elements, contributing $4q^4$.
 
-**Step 5.** Norm $5$: $\pm2 \pm i$ and $\pm1 \pm 2i$, eight elements, contributing $8q^5$.
+**Step 5.** Norm 5: $\pm2 \pm i$ and $\pm1 \pm 2i$, eight elements, contributing $8q^5$.
 
 **Answer.** $\theta(q) = 1 + 4q + 4q^2 + 4q^4 + 8q^5 + \cdots$.
 
@@ -40,8 +40,8 @@ Compute the first coefficients of the theta series $\theta(q) = \sum_{z \in \mat
 
 ## Theorem (Theta series is a modular form)
 
-$\theta(q) = \sum_{m,n \in \mathbb{Z}} q^{m^2 + n^2}$ is a modular form of weight $1$ for the congruence subgroup $\Gamma_0(4)$ with a character, and its coefficients satisfy $r_2(n) = 4(d_1(n) - d_3(n))$, the difference between the counts of divisors congruent to $1$ and $3$ modulo $4$.
+$\theta(q) = \sum_{m,n \in \mathbb{Z}} q^{m^2 + n^2}$ is a modular form of weight 1 for the congruence subgroup $\Gamma_0(4)$ with a character, and its coefficients satisfy $r_2(n) = 4(d_1(n) - d_3(n))$, the difference between the counts of divisors congruent to 1 and 3 modulo 4.
 
 ## Derivation
 
-The Poisson summation formula applied to the Gaussian $e^{-\pi t(x^2+y^2)}$ shows $\theta$ transforms under $q \mapsto e^{2\pi i \tau}$ with $\tau \mapsto -1/\tau$ up to the factor $\sqrt{\tau/i}$, which is the weight-$1$ transformation law; the level $4$ and character come from the behaviour of the lattice under $\tau \mapsto \tau + 1$. The divisor formula follows by comparing $\theta$ with the Eisenstein series of weight $1$ and level $4$: both are modular forms in a two-dimensional space, and matching the constant term forces equality, whose Fourier coefficients are the divisor counts.
+The Poisson summation formula applied to the Gaussian $e^{-\pi t(x^2+y^2)}$ shows $\theta$ transforms under $q \mapsto e^{2\pi i \tau}$ with $\tau \mapsto -1/\tau$ up to the factor $\sqrt{\tau/i}$, which is the weight-1 transformation law; the level 4 and character come from the behaviour of the lattice under $\tau \mapsto \tau + 1$. The divisor formula follows by comparing $\theta$ with the Eisenstein series of weight 1 and level 4: both are modular forms in a two-dimensional space, and matching the constant term forces equality, whose Fourier coefficients are the divisor counts.

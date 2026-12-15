@@ -34,7 +34,7 @@ Composition of automorphisms is an automorphism and the inverse of a bijective a
 
 **Step 3.** $|\operatorname{Aut}(K_4)|=24$ and $|\operatorname{Aut}(P_4)|=2$.
 
-**Answer.** $8$, $24$ and $2$ respectively.
+**Answer.** 8, 24 and 2 respectively.
 
 **Check.** The identity and the reversal are the only path automorphisms; a reflection of the path would move the endpoints, which have degree 1 and must map to degree-1 vertices.
 

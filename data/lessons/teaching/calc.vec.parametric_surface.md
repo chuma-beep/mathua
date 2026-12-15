@@ -43,4 +43,4 @@ $$r_u \times r_v = \begin{vmatrix} i & j & k \\ 1 & 0 & 2u \\ 0 & 1 & 2v\end{vma
 
 ### Common mistake
 
-Using $|r_u|\,|r_v|$ for the area element. That product equals $|r_u \times r_v|$ only when the parameter directions are perpendicular; for this paraboloid at $(1,1)$ it gives $\sqrt5 \cdot \sqrt5 = 5$ instead of $3$, overstating the area by two thirds.
+Using $|r_u|\,|r_v|$ for the area element. That product equals $|r_u \times r_v|$ only when the parameter directions are perpendicular; for this paraboloid at $(1,1)$ it gives $\sqrt5 \cdot \sqrt5 = 5$ instead of 3, overstating the area by two thirds.

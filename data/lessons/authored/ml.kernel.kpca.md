@@ -30,7 +30,7 @@ In feature space PCA requires the eigenvectors of the covariance $\frac1n\sum_i\
 
 ## Worked example
 
-**Step 1.** Three points in one dimension, $0,1,2$, RBF with $\gamma=1$.
+**Step 1.** Three points in one dimension, 0,1,2, RBF with $\gamma=1$.
 **Step 2.** $K$ has rows $(1,0.6065,0.1353)$, $(0.6065,1,0.6065)$, $(0.1353,0.6065,1)$.
 **Step 3.** After centring, the first eigenvector is proportional to $(1,0,-1)$, capturing the curvature that linear PCA cannot.
 

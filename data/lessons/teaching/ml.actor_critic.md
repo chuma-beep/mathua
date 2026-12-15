@@ -38,7 +38,7 @@ The advantage is the difference between the action's value and the state's value
 **Step 2.** The advantage is $1+0.9(3)-2=1.7$.
 **Step 3.** The Monte Carlo advantage with return 4 would be $4-2=2$, differing by the critic's error.
 
-**Answer.** advantage $1.7$ from the bootstrapped estimate.
+**Answer.** advantage 1.7 from the bootstrapped estimate.
 
 **Check.** If the critic were exact the two estimates would coincide, so the gap measures the critic's bias.
 

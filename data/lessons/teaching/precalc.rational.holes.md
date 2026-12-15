@@ -32,11 +32,11 @@ Write $p=(x-c)\tilde p$ and $q=(x-c)\tilde q$. For $x\ne c$ the factors cancel a
 
 **Step 3.** Cancel for $x\ne 3$: $f(x)=x+3$.
 
-**Step 4.** Evaluate the limit at $3$: $3+3=6$.
+**Step 4.** Evaluate the limit at 3: $3+3=6$.
 
 **Answer.** The graph is the line $y=x+3$ with a hole at $(3,6)$.
 
-**Check.** $f(2.9)=5.9$ and $f(3.1)=6.1$, approaching $6$ from both sides.
+**Check.** $f(2.9)=5.9$ and $f(3.1)=6.1$, approaching 6 from both sides.
 
 ### Common mistake
 

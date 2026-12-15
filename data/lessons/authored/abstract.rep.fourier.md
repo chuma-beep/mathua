@@ -30,17 +30,17 @@ The characters are homomorphisms to the circle group and form a group under poin
 
 ## Worked example
 
-Compute the Fourier transform of the delta function at $0$ on $\mathbb{Z}_n$.
+Compute the Fourier transform of the delta function at 0 on $\mathbb{Z}_n$.
 
 **Step 1.** $\hat f(\chi) = \sum_g f(g)\overline{\chi(g)} = \overline{\chi(0)} = 1$ for every character.
 
-**Step 2.** The inverse formula gives $f(g) = \frac{1}{n}\sum_\chi \chi(g)$, which equals $1$ at $g = 0$ and $0$ elsewhere by orthogonality.
+**Step 2.** The inverse formula gives $f(g) = \frac{1}{n}\sum_\chi \chi(g)$, which equals 1 at $g = 0$ and 0 elsewhere by orthogonality.
 
 **Step 3.** Parseval reads $1 = \frac{1}{n}\cdot n$, consistent.
 
-**Answer.** The delta function transforms to the constant function $1$.
+**Answer.** The delta function transforms to the constant function 1.
 
-**Check.** Both sides of Parseval are $1$, confirming the normalisation with the $1/|G|$ factor.
+**Check.** Both sides of Parseval are 1, confirming the normalisation with the $1/|G|$ factor.
 
 ### Counterexample
 

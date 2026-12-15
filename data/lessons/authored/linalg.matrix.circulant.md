@@ -36,9 +36,9 @@ Take $n=3$ and first row $(1,2,3)$.
 
 **Step 3.** $\lambda_1=1+2\omega+3\omega^2=1+2(-0.5+0.8660i)+3(-0.5-0.8660i)=1-1+1.7320i-1.5-2.5981i=-1.5-0.8660i$.
 
-**Answer.** Eigenvalues $6$, $-1.5-0.8660i$ and $-1.5+0.8660i$.
+**Answer.** Eigenvalues 6, $-1.5-0.8660i$ and $-1.5+0.8660i$.
 
-**Check.** The trace is the sum of the diagonal entries, each equal to $c_0=1$, so it is $3$; and $6-1.5-1.5=3$, consistent with the sum of the eigenvalues.
+**Check.** The trace is the sum of the diagonal entries, each equal to $c_0=1$, so it is 3; and $6-1.5-1.5=3$, consistent with the sum of the eigenvalues.
 
 ### Common mistake
 

@@ -36,12 +36,12 @@ Take $p=4$, $h=0.1$, $\mathrm{err}=10\,\mathrm{tol}$.
 
 **Step 2.** $0.1^{1/5}=10^{-0.2}=0.631$.
 
-**Step 3.** So $h_{\text{new}}=0.0631$, and with a safety factor of $0.9$ about $0.057$.
+**Step 3.** So $h_{\text{new}}=0.0631$, and with a safety factor of 0.9 about 0.057.
 
-**Answer.** The step shrinks to roughly $0.057$ to bring the error within tolerance.
+**Answer.** The step shrinks to roughly 0.057 to bring the error within tolerance.
 
 **Check.** At the new step the predicted error is $10\,\mathrm{tol}\cdot(0.631)^{5}=10\cdot0.1=1.0\,\mathrm{tol}$, as designed.
 
 ### Common mistake
 
-Using the exponent $1/p$. With $p=4$ that gives $0.316$ instead of $0.631$, cutting the step three times harder than necessary and wasting work.
+Using the exponent $1/p$. With $p=4$ that gives 0.316 instead of 0.631, cutting the step three times harder than necessary and wasting work.

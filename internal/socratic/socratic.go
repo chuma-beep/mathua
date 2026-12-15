@@ -51,14 +51,14 @@ type ReasoningContext struct {
 // CourseTopicContext carries the learner's real syllabus topic, canonical
 // concept details and unmastered prerequisites from the Mathua DAG.
 type CourseTopicContext struct {
-	CourseTitle      string
-	TopicName        string
-	UnitName         string
-	SyllabusSnippet  string
-	ConceptLabel     string
-	KnowledgePoints  []string
-	MissingPrereqs   []string
-	ExamDate         string
+	CourseTitle     string
+	TopicName       string
+	UnitName        string
+	SyllabusSnippet string
+	ConceptLabel    string
+	KnowledgePoints []string
+	MissingPrereqs  []string
+	ExamDate        string
 }
 
 // SanitizeHistory filters client-supplied history to user/assistant roles,

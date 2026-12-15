@@ -24,7 +24,7 @@ Let $f=p/q$ with $\deg p=\deg q+1$. Divide $p$ by $q$ to get $p(x)=q(x)s(x)+r(x)
 
 ## Proof
 
-The division algorithm gives the identity. Dividing by $q$ yields $f=s+r/q$, and since $\deg r<\deg q$, the quotient $r/q$ tends to $0$ as $|x|\to\infty$. Hence the graph approaches the line $y=s(x)$, which is not horizontal because $\deg s=1$.
+The division algorithm gives the identity. Dividing by $q$ yields $f=s+r/q$, and since $\deg r<\deg q$, the quotient $r/q$ tends to 0 as $|x|\to\infty$. Hence the graph approaches the line $y=s(x)$, which is not horizontal because $\deg s=1$.
 
 ## Worked example
 
@@ -36,7 +36,7 @@ The division algorithm gives the identity. Dividing by $q$ yields $f=s+r/q$, and
 
 **Step 4.** Read the asymptote: $y=2x+1$.
 
-**Step 5.** Check one value: $f(4)=2(4)+1+3/2=10.5$, and the line gives $9$.
+**Step 5.** Check one value: $f(4)=2(4)+1+3/2=10.5$, and the line gives 9.
 
 **Answer.** The slant asymptote is $y=2x+1$, approached from above for $x>2$.
 

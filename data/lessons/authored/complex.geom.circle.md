@@ -32,7 +32,7 @@ $\lvert z-c\rvert^{2}=(z-c)(\overline z-\overline c)=z\overline z-\overline c z-
 
 ## Worked example
 
-Find the circle through $0$, $1$ and $i$.
+Find the circle through 0, 1 and $i$.
 
 **Step 1.** A circle through the origin has the form $z\overline z-\overline c z-c\overline z=0$.
 

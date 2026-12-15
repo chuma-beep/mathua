@@ -20,7 +20,7 @@ Those checks are worth running because a formula with two conditions is easy to 
 
 ## Theorem (which numbers are hypotenuses)
 
-An integer $c>1$ is the hypotenuse of a right triangle with integer legs if and only if $c$ has a prime factor congruent to $1$ modulo $4$.
+An integer $c>1$ is the hypotenuse of a right triangle with integer legs if and only if $c$ has a prime factor congruent to 1 modulo 4.
 
 ## Proof
 
@@ -29,9 +29,9 @@ $$(k(r^{2}-s^{2}))^{2}+(2krs)^{2}=k^{2}(r^{2}+s^{2})^{2}=(kp)^{2}=c^{2}.$$
 
 ## Worked example
 
-Show $65$ is a hypotenuse and find a triangle.
+Show 65 is a hypotenuse and find a triangle.
 
-**Step 1.** $65=5\cdot 13$ has the prime $5\equiv 1\pmod 4$, so $65$ qualifies.
+**Step 1.** $65=5\cdot 13$ has the prime $5\equiv 1\pmod 4$, so 65 qualifies.
 
 **Step 2.** Use $p=5=1^{2}+2^{2}$ and $k=13$.
 
@@ -39,7 +39,7 @@ Show $65$ is a hypotenuse and find a triangle.
 
 **Answer.** $(39,52,65)$ is a right triangle, since $39^{2}+52^{2}=1521+2704=4225=65^{2}$.
 
-**Check.** The hypotenuse rule also predicts $15$ works: $15=3\cdot 5$, and $(9,12,15)$ has $81+144=225=15^{2}$. For $c=21=3\cdot 7$ there is no prime $1\bmod 4$, and indeed no triangle exists.
+**Check.** The hypotenuse rule also predicts 15 works: $15=3\cdot 5$, and $(9,12,15)$ has $81+144=225=15^{2}$. For $c=21=3\cdot 7$ there is no prime $1\bmod 4$, and indeed no triangle exists.
 
 ### Common mistake
 

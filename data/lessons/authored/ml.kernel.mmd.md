@@ -31,8 +31,8 @@ Expanding the squared norm of the difference of means gives the three expectatio
 ## Worked example
 
 **Step 1.** Samples $X=\{0,1\}$, $Y=\{0.5,1.5\}$, RBF with $\gamma=1$.
-**Step 2.** $E k(X,X')$ averages $k(0,0)=1$, $k(0,1)=0.6065$, $k(1,1)=1$, giving $0.8683$; similarly $0.8683$ for $Y$.
-**Step 3.** The cross term averages $k(0,0.5)=0.8825$, $k(0,1.5)=0.3247$, $k(1,0.5)=0.8825$, $k(1,1.5)=0.8825$, giving $0.7431$.
+**Step 2.** $E k(X,X')$ averages $k(0,0)=1$, $k(0,1)=0.6065$, $k(1,1)=1$, giving 0.8683; similarly 0.8683 for $Y$.
+**Step 3.** The cross term averages $k(0,0.5)=0.8825$, $k(0,1.5)=0.3247$, $k(1,0.5)=0.8825$, $k(1,1.5)=0.8825$, giving 0.7431.
 
 **Answer.** $\mathrm{MMD}^2=0.8683+0.8683-2(0.7431)=0.2504$.
 

@@ -30,7 +30,7 @@ $N_G(H)$ contains $H$ and is a subgroup: if $gHg^{-1} = H$ and $kHk^{-1} = H$ th
 
 ## Worked example
 
-Count the Sylow $3$-subgroups of $S_3$ via the normaliser.
+Count the Sylow 3-subgroups of $S_3$ via the normaliser.
 
 **Step 1.** $H = A_3$ is normal in $S_3$, so $N_G(H) = S_3$.
 
@@ -44,4 +44,4 @@ Count the Sylow $3$-subgroups of $S_3$ via the normaliser.
 
 ### Counterexample
 
-The normaliser can be strictly larger than the centraliser, and conflating them gives wrong counts. For $H = \{e, (12)\}$ in $S_3$ the centraliser is $H$ itself of order $2$, while the normaliser is also $H$, since conjugating by $(13)$ gives $\{e,(13)\} \ne H$. Taking $G = S_4$ with $H = \langle(12)\rangle$ shows the gap: the normaliser has order $4$ (permuting the pair and swapping within it), but the centraliser has order $2$, so the two subgroups differ.
+The normaliser can be strictly larger than the centraliser, and conflating them gives wrong counts. For $H = \{e, (12)\}$ in $S_3$ the centraliser is $H$ itself of order 2, while the normaliser is also $H$, since conjugating by $(13)$ gives $\{e,(13)\} \ne H$. Taking $G = S_4$ with $H = \langle(12)\rangle$ shows the gap: the normaliser has order 4 (permuting the pair and swapping within it), but the centraliser has order 2, so the two subgroups differ.

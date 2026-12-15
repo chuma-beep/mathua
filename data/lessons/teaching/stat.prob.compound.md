@@ -6,7 +6,7 @@ A compound event is built from simpler events with the words "and" or "or". The 
 
 One card is drawn from a standard deck. What is the probability that it is a heart or a king?
 
-There are $13$ hearts and $4$ kings, but the king of hearts was counted twice. The overlap is one card, so
+There are 13 hearts and 4 kings, but the king of hearts was counted twice. The overlap is one card, so
 
 $$P(\text{heart} \cup \text{king}) = \frac{13}{52} + \frac{4}{52} - \frac{1}{52} = \frac{16}{52} = \frac{4}{13} \approx 0.308.$$
 

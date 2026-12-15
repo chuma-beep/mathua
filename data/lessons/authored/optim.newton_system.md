@@ -36,7 +36,7 @@ J=\begin{pmatrix}1&-1&0\\0&0&-1\\s&x&0\end{pmatrix}
 
 **Answer.** The system is \(3\times3\) here, and it grows as \(3m\) for \(m\) inequalities, which is why structure and sparsity matter.
 
-**Check.** At a smaller \(\mu\), say \(0.25\), the residual \(r_c\) is nonzero and the same Jacobian produces a nonzero step that reduces it.
+**Check.** At a smaller \(\mu\), say 0.25, the residual \(r_c\) is nonzero and the same Jacobian produces a nonzero step that reduces it.
 
 ## Theorem
 

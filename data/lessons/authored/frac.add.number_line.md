@@ -20,11 +20,11 @@ The three sections form one chain. The first names the object, the second perfor
 
 ## Worked example
 
-Add \(\tfrac25+\tfrac15\) on a number line marked in fifths. Start at \(0\), move two fifths to the right to reach \(\tfrac25\), then move one more fifth. The final point is three fifths from zero, so the sum is \(\tfrac35\).
+Add \(\tfrac25+\tfrac15\) on a number line marked in fifths. Start at 0, move two fifths to the right to reach \(\tfrac25\), then move one more fifth. The final point is three fifths from zero, so the sum is \(\tfrac35\).
 
 **Answer.** \(\tfrac35\).
 
-**Check.** In decimals, \(0.4+0.2=0.6=\tfrac35\), and the final point lies between \(\tfrac12\) and \(1\), as the picture shows.
+**Check.** In decimals, \(0.4+0.2=0.6=\tfrac35\), and the final point lies between \(\tfrac12\) and 1, as the picture shows.
 
 ### Common mistake
 

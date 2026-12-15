@@ -32,7 +32,7 @@ Take a cycle $z \in C_n$, so $\partial z = 0$. Then $f(z) - g(z) = \partial h(z)
 
 Show the identity and a projection are homotopic on a contractible complex.
 
-**Step 1.** Let $C_1 = \langle e\rangle$ with $\partial e = v - u$ in degree $0$, and $C_0 = \langle u, v\rangle$.
+**Step 1.** Let $C_1 = \langle e\rangle$ with $\partial e = v - u$ in degree 0, and $C_0 = \langle u, v\rangle$.
 
 **Step 2.** The projection sending $v$ to $u$ and the identity differ on $v - u$, a boundary.
 
@@ -40,8 +40,8 @@ Show the identity and a projection are homotopic on a contractible complex.
 
 **Answer.** The maps are homotopic and induce the same map on homology, both being the identity on $H_0 \cong \mathbb{Z}$.
 
-**Check.** $H_0$ has rank $1$ and both maps act as the identity there, and $H_1 = 0$, consistent with the homotopy.
+**Check.** $H_0$ has rank 1 and both maps act as the identity there, and $H_1 = 0$, consistent with the homotopy.
 
 ### Counterexample
 
-Chain homotopy is stronger than equal induced maps, so the converse fails. On a complex with $H_n = 0$ all maps induce zero on homology, but not every pair of chain maps is homotopic: the degree maps on a circle scaled by $2$ and by $3$ induce multiplication by $2$ and $3$ on $H_1$, which differ; two maps that both killed $H_1$ would still fail to be homotopic if their difference were not a boundary at the chain level. Equal homology action does not produce a homotopy.
+Chain homotopy is stronger than equal induced maps, so the converse fails. On a complex with $H_n = 0$ all maps induce zero on homology, but not every pair of chain maps is homotopic: the degree maps on a circle scaled by 2 and by 3 induce multiplication by 2 and 3 on $H_1$, which differ; two maps that both killed $H_1$ would still fail to be homotopic if their difference were not a boundary at the chain level. Equal homology action does not produce a homotopy.

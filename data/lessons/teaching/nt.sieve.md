@@ -41,18 +41,18 @@ If $m\le n$ is composite, write $m=ab$ with $1<a\le b<m$. Then $a\le\sqrt m\le\s
 
 Sieve $2\le m\le 30$.
 
-**Step 1.** $\sqrt{30}\approx 5.477$, so the only primes to use are $2,3,5$.
+**Step 1.** $\sqrt{30}\approx 5.477$, so the only primes to use are 2,3,5.
 
-**Step 2.** Strike multiples of $2$ from $4$: $4,6,8,10,12,14,16,18,20,22,24,26,28,30$.
+**Step 2.** Strike multiples of 2 from 4: 4,6,8,10,12,14,16,18,20,22,24,26,28,30.
 
-**Step 3.** Strike multiples of $3$ from $9$: $9,15,21,27$ (the rest were already struck).
+**Step 3.** Strike multiples of 3 from 9: 9,15,21,27 (the rest were already struck).
 
-**Step 4.** Strike multiples of $5$ from $25$: $25$.
+**Step 4.** Strike multiples of 5 from 25: 25.
 
-**Answer.** The survivors are $2,3,5,7,11,13,17,19,23,29$, exactly ten primes.
+**Answer.** The survivors are 2,3,5,7,11,13,17,19,23,29, exactly ten primes.
 
-**Check.** $49>30$, so no multiple of $7$ needs striking; and $\pi(30)=10$ matches the known table.
+**Check.** $49>30$, so no multiple of 7 needs striking; and $\pi(30)=10$ matches the known table.
 
 ### Common mistake
 
-Sifting up to $n$ instead of $\sqrt n$ (wasteful but harmless), or starting the marking at $2p$ rather than $p^{2}$ and thereby "striking" the prime $p$ itself; also forgetting that $1$ is not prime.
+Sifting up to $n$ instead of $\sqrt n$ (wasteful but harmless), or starting the marking at $2p$ rather than $p^{2}$ and thereby "striking" the prime $p$ itself; also forgetting that 1 is not prime.

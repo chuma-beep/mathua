@@ -36,7 +36,7 @@ At step $k$ choose a reflector $P_k$ acting on coordinates $k+1,\dots,n$ that ma
 
 **Answer.** $H$ is upper Hessenberg with zeros below the subdiagonal.
 
-**Check.** Trace $8$ and determinant $4(3)-1(1)+2(-6)=12-1-12=-1$ are unchanged, as an orthogonal similarity requires.
+**Check.** Trace 8 and determinant $4(3)-1(1)+2(-6)=12-1-12=-1$ are unchanged, as an orthogonal similarity requires.
 
 ### Common mistake
 

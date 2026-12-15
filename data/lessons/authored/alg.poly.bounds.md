@@ -38,11 +38,11 @@ Suppose $|r|>1$. From $a_nr^n=-\sum_{i<n}a_ir^i$ we get $|a_n||r|^n\le M\sum_{i<
 
 Bound the roots of $x^3-2x^2-5x+6$.
 
-**Step 1.** $a_n=1$ and the largest coefficient modulus among the others is $6$.
+**Step 1.** $a_n=1$ and the largest coefficient modulus among the others is 6.
 
 **Step 2.** The bound is $1+6=7$.
 
-**Step 3.** The roots are $1$, $3$, $-2$, all below 7.
+**Step 3.** The roots are 1, 3, $-2$, all below 7.
 
 **Answer.** $|r|\le7$.
 

@@ -26,8 +26,8 @@ A sample of 25 observations is binned into intervals of width 10 with counts \(4
 0.016,\quad 0.028,\quad 0.036,\quad 0.020
 \]
 per unit.
-3. Each bar area is density times width, so the areas are \(0.16,0.28,0.36,0.20\).
-4. They sum to \(1\), as a density must.
+3. Each bar area is density times width, so the areas are 0.16,0.28,0.36,0.20.
+4. They sum to 1, as a density must.
 
 ## Derivation
 

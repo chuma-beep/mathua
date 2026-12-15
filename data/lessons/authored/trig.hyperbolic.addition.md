@@ -39,7 +39,7 @@ Expand the exponentials as in the circular case, with the absence of an imaginar
 
 ## Worked example
 
-Verify $\tanh(x+y)$ with $x$ and $y$ chosen from a $3$-$4$-$5$ hyperbolic triple.
+Verify $\tanh(x+y)$ with $x$ and $y$ chosen from a 3-4-5 hyperbolic triple.
 
 **Step 1.** Take $\sinh x = 3/4$, $\cosh x = 5/4$.
 

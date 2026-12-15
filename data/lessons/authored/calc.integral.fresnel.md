@@ -42,7 +42,7 @@ because the $n$-th term is $(-1)^n(\pi/2)^{2n+1}x^{4n+3}/((2n+1)!(4n+3))$. At $x
 
 $$S(1)=0.523599-0.092281+0.007245-0.000312=0.438251,$$
 
-and the next term is smaller than $10^{-5}$. The numerical value is $0.438259$, so truncating after four terms already gives five correct digits. The same computation for $C(1)$ gives $0.779893$.
+and the next term is smaller than $10^{-5}$. The numerical value is 0.438259, so truncating after four terms already gives five correct digits. The same computation for $C(1)$ gives 0.779893.
 
 ## Derivation
 

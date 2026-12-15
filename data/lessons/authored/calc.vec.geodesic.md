@@ -36,7 +36,7 @@ On the unit sphere, take $u=\theta$, $v=\varphi$ with $E=1$, $F=0$, $G=\sin^2\th
 
 **Step 2.** The first equation is $\theta''-\sin\theta\cos\theta\,\varphi'^2=0$, so $\theta''=0$ and $\theta=at+b$.
 
-**Step 3.** With $\theta$ from $0$ to $\pi$ and $a=1$: the curve is a meridian, and its length is $\int_0^\pi d\theta=\pi$.
+**Step 3.** With $\theta$ from 0 to $\pi$ and $a=1$: the curve is a meridian, and its length is $\int_0^\pi d\theta=\pi$.
 
 **Answer.** Every meridian is a geodesic, with length $\pi$ between poles on the unit sphere.
 

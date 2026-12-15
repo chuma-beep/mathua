@@ -36,7 +36,7 @@ component, which are not mixed and so do not enter the sum.
 *Vanishing.* Suppose $J$ bounds an oriented surface $S$ with $S \cap K = \varnothing$. Push $J$ off
 itself along $S$; the pushoff $J'$ is disjoint from $J$ and from $K$. The linking number equals the
 intersection number of $J'$ with any surface spanning $K$, and $J'$ can be chosen to miss that
-surface as well, so the intersection number is $0$. $\blacksquare$
+surface as well, so the intersection number is 0. $\blacksquare$
 
 ## Worked example
 

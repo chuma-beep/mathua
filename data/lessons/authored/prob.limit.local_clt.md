@@ -58,7 +58,7 @@ Take \(n=100\) fair coin flips, so \(S_{100}\) is Binomial\((100,1/2)\) with
 Now \(\sqrt{2\pi}=2.506628\), so the value is \(1/12.53314=0.079789\).
 
 **Answer.** \(\Pr(S_{100}=50)\approx0.07979\). The exact value is
-\(\binom{100}{50}/2^{100}=0.079589\), so the error is about \(0.0002\).
+\(\binom{100}{50}/2^{100}=0.079589\), so the error is about 0.0002.
 
 **Check.** \(\sigma\sqrt n=0.5\cdot10=5\), and \(1/(5\cdot2.506628)=1/12.53314=0.079789\).
 

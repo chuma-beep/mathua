@@ -36,8 +36,8 @@ Bound the outer measure of $\mathbb{Q} \cap [0,1]$.
 
 **Answer.** $m^*(\mathbb{Q} \cap [0,1]) = 0$.
 
-**Check.** The bound holds for every $\varepsilon > 0$, and outer measure is nonnegative, so the value is exactly $0$.
+**Check.** The bound holds for every $\varepsilon > 0$, and outer measure is nonnegative, so the value is exactly 0.
 
 ### Counterexample
 
-Outer measure is not additive, which is why the Carathéodory condition is needed. Splitting $[0,1]$ into the rationals and the irrationals, both pieces have outer measure $1$: the irrationals contain an interval-like bulk, and the rationals can be shifted by a rational to sit inside any interval. Yet $m^*([0,1]) = 1$, so $1 \ne 1 + 1$. Subadditivity holds while additivity fails.
+Outer measure is not additive, which is why the Carathéodory condition is needed. Splitting $[0,1]$ into the rationals and the irrationals, both pieces have outer measure 1: the irrationals contain an interval-like bulk, and the rationals can be shifted by a rational to sit inside any interval. Yet $m^*([0,1]) = 1$, so $1 \ne 1 + 1$. Subadditivity holds while additivity fails.

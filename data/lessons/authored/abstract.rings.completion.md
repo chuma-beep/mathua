@@ -36,7 +36,7 @@ Compute the $p$-adic completion of $\mathbb{Z}$.
 
 **Step 2.** The inverse limit consists of compatible residue sequences, the $p$-adic integers.
 
-**Step 3.** The map $\mathbb{Z} \to \mathbb{Z}_p$ is injective because only $0$ is divisible by every power of $p$.
+**Step 3.** The map $\mathbb{Z} \to \mathbb{Z}_p$ is injective because only 0 is divisible by every power of $p$.
 
 **Answer.** $\hat{\mathbb{Z}} = \mathbb{Z}_p$, the ring of $p$-adic integers.
 

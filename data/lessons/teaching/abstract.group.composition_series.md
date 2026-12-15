@@ -32,7 +32,7 @@ Give a composition series of $S_4$ and its factors.
 
 **Step 1.** $\{e\} \trianglelefteq V \trianglelefteq A_4 \trianglelefteq S_4$.
 
-**Step 2.** The factors are $V$ of order $4$, $A_4/V \cong C_3$, $S_4/A_4 \cong C_2$.
+**Step 2.** The factors are $V$ of order 4, $A_4/V \cong C_3$, $S_4/A_4 \cong C_2$.
 
 **Step 3.** $V$ is not simple, so refine it to $\{e\} \trianglelefteq C_2 \trianglelefteq V$.
 
@@ -42,4 +42,4 @@ Give a composition series of $S_4$ and its factors.
 
 ### Counterexample
 
-Composition series do not see the extension structure, so groups with the same factors can differ. Both $C_4$ and $C_2 \times C_2$ have order $4$; the first has a composition series with factors $C_2, C_2$ and the second the same factors, yet the groups are not isomorphic. Jordan–Hölder gives an invariant, not a classification.
+Composition series do not see the extension structure, so groups with the same factors can differ. Both $C_4$ and $C_2 \times C_2$ have order 4; the first has a composition series with factors $C_2, C_2$ and the second the same factors, yet the groups are not isomorphic. Jordan–Hölder gives an invariant, not a classification.

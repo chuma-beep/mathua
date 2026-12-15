@@ -37,7 +37,7 @@ func NewFileKeyring(dir string, current int) (*FileKeyring, error) {
 	}
 	info, err := os.Lstat(dir)
 	if err != nil {
-		return nil, fmt.Errorf("%w: read key directory: %v", ErrKey, err)
+		return nil, fmt.Errorf("%w: read key directory: %w", ErrKey, err)
 	}
 	if info.Mode()&os.ModeSymlink != 0 || !info.IsDir() {
 		return nil, fmt.Errorf("%w: key directory must be a real directory", ErrKey)
@@ -47,7 +47,7 @@ func NewFileKeyring(dir string, current int) (*FileKeyring, error) {
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		return nil, fmt.Errorf("%w: list key directory: %v", ErrKey, err)
+		return nil, fmt.Errorf("%w: list key directory: %w", ErrKey, err)
 	}
 	keys := make(map[int][]byte)
 	for _, entry := range entries {
@@ -64,7 +64,7 @@ func NewFileKeyring(dir string, current int) (*FileKeyring, error) {
 		}
 		fileInfo, err := entry.Info()
 		if err != nil {
-			return nil, fmt.Errorf("%w: stat key file %s: %v", ErrKey, entry.Name(), err)
+			return nil, fmt.Errorf("%w: stat key file %s: %w", ErrKey, entry.Name(), err)
 		}
 		if !fileInfo.Mode().IsRegular() {
 			return nil, fmt.Errorf("%w: key file %s must be a regular file", ErrKey, entry.Name())
@@ -74,7 +74,7 @@ func NewFileKeyring(dir string, current int) (*FileKeyring, error) {
 		}
 		key, err := os.ReadFile(filepath.Join(dir, entry.Name()))
 		if err != nil {
-			return nil, fmt.Errorf("%w: read key file %s: %v", ErrKey, entry.Name(), err)
+			return nil, fmt.Errorf("%w: read key file %s: %w", ErrKey, entry.Name(), err)
 		}
 		if len(key) != 32 {
 			return nil, fmt.Errorf("%w: key file %s must hold exactly 32 bytes", ErrKey, entry.Name())

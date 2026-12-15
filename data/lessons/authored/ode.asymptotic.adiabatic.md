@@ -28,7 +28,7 @@ With $x=a\cos\theta$ and $\theta'=\omega$, the energy $E=\tfrac12(\dot x^2+\omeg
 
 ## Worked example
 
-A pendulum whose length shortens so that $\omega$ rises from $2$ to $1$; the amplitude starts at $1$.
+A pendulum whose length shortens so that $\omega$ rises from 2 to 1; the amplitude starts at 1.
 
 **Step 1.** $J=E/\omega$ constant with $E=\tfrac12\omega^2a^2$, so $a^2\omega$ is constant.
 
@@ -36,7 +36,7 @@ A pendulum whose length shortens so that $\omega$ rises from $2$ to $1$; the amp
 
 **Step 3.** At fixed $J=E/\omega$ the energy scales like $\omega$, so $E_1=\tfrac12(2^2)(1)=2$ and $E_2=\tfrac12(1^2)(2)=1$: the energy halves while the amplitude grows by $\sqrt2$.
 
-**Answer.** Amplitude $1.4142$ when the frequency halves.
+**Answer.** Amplitude 1.4142 when the frequency halves.
 
 **Check.** $J_1=2/2=1$ and $J_2=1/1=1$: equal, as required.
 

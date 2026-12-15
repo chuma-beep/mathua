@@ -30,9 +30,9 @@ Fill the diagram by repeatedly placing the largest number $n$ into a corner cell
 
 Count the standard Young tableaux of shape $\lambda=(3,2)$, so $n=5$.
 
-**Step 1.** Draw the hooks. Top row: cell $(1,1)$ has hook length $4$ (two to the right plus one below), $(1,2)$ has $3$, $(1,3)$ has $1$.
+**Step 1.** Draw the hooks. Top row: cell $(1,1)$ has hook length 4 (two to the right plus one below), $(1,2)$ has 3, $(1,3)$ has 1.
 
-**Step 2.** Bottom row: $(2,1)$ has $2$ (one below? no—one to the right), $(2,2)$ has $1$.
+**Step 2.** Bottom row: $(2,1)$ has 2 (one below? no—one to the right), $(2,2)$ has 1.
 
 **Step 3.** The hook product is $4\cdot3\cdot1\cdot2\cdot1=24$.
 

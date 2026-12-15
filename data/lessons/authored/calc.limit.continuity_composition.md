@@ -35,7 +35,7 @@ Evaluate
 \[
 \lim_{x \to 0} \cos\!\left(\frac{\sin x}{x}\right).
 \]
-The inner function \(g(x) = \sin x / x\) is continuous at \(0\) once defined by \(g(0) = 1\), and its limit is \(1\). The cosine is continuous everywhere, so
+The inner function \(g(x) = \sin x / x\) is continuous at 0 once defined by \(g(0) = 1\), and its limit is 1. The cosine is continuous everywhere, so
 \[
 \lim_{x \to 0} \cos(g(x)) = \cos(1).
 \]

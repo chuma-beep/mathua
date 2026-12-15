@@ -26,7 +26,7 @@ A shortest walk without repeated vertices has at most $n-1$ edges, so after $k$ 
 
 ## Worked example
 
-**Step 1.** Edges $s-a$ 4, $s-b$ 5, $a-b$ $-3$, $b-t$ 3.
+**Step 1.** Edges $s-a4,s-b5,a-b$ $-3$, $b-t$ 3.
 **Step 2.** Pass one: $a=4$, $b=1$, $t=4$. Pass two: no change.
 **Step 3.** A negative cycle $b\to a\to b$ with total $-6$ would be detected by a third relaxation.
 

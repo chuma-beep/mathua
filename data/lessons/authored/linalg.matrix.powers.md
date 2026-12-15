@@ -28,7 +28,7 @@ The diagonal case follows by telescoping: $(PDP^{-1})(PDP^{-1})=PD(P^{-1}P)DP^{-
 
 Find $A^n$ for $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$.
 
-**Step 1.** Eigenvalues $2,3$; eigenvectors $(1,0)$ for $2$ and $(1,1)$ for $3$, so $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+**Step 1.** Eigenvalues 2,3; eigenvectors $(1,0)$ for 2 and $(1,1)$ for 3, so $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 
 **Step 2.** Then $A^n=P\begin{pmatrix}2^n&0\\0&3^n\end{pmatrix}P^{-1}$ with $P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$.
 
@@ -40,4 +40,4 @@ Find $A^n$ for $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$.
 
 ### Common mistake
 
-Raising entries to powers instead of the matrix: $\begin{pmatrix}2^n&1\\0&3^n\end{pmatrix}$ is wrong, because the coupling term feeds from $2$ into $3$.
+Raising entries to powers instead of the matrix: $\begin{pmatrix}2^n&1\\0&3^n\end{pmatrix}$ is wrong, because the coupling term feeds from 2 into 3.

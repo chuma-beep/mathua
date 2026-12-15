@@ -40,13 +40,13 @@ The solution set of $Ax=0$ is a subspace of $\mathbb R^n$ of dimension $n-\mathr
 
 ## Proof
 
-If $Ax=0$ and $Ay=0$ then $A(x+y)=0$ and $A(cx)=0$, and $0$ is a solution, so the set is nonempty and closed under the operations: by the subspace test it is a subspace. Its dimension is the nullity $n-\mathrm{rank}(A)$ by rank–nullity. For $b\ne0$, if $x_p$ is one solution then every solution is $x_p+z$ with $Az=0$, and $0$ is not a solution, so the set is not a subspace.
+If $Ax=0$ and $Ay=0$ then $A(x+y)=0$ and $A(cx)=0$, and 0 is a solution, so the set is nonempty and closed under the operations: by the subspace test it is a subspace. Its dimension is the nullity $n-\mathrm{rank}(A)$ by rank–nullity. For $b\ne0$, if $x_p$ is one solution then every solution is $x_p+z$ with $Az=0$, and 0 is not a solution, so the set is not a subspace.
 
 ## Worked example
 
 Solve $x+2y+3z=0$.
 
-**Step 1.** One pivot and two free variables, so the null space has dimension $2$.
+**Step 1.** One pivot and two free variables, so the null space has dimension 2.
 
 **Step 2.** Basis: $y=1,z=0$ gives $(-2,1,0)$; $z=1,y=0$ gives $(-3,0,1)$.
 
@@ -58,4 +58,4 @@ Solve $x+2y+3z=0$.
 
 ### Common mistake
 
-Describing the solutions of $x+2y+3z=6$ as a subspace. That set is an affine plane not through the origin, and it fails closure since $0$ is not a solution.
+Describing the solutions of $x+2y+3z=6$ as a subspace. That set is an affine plane not through the origin, and it fails closure since 0 is not a solution.

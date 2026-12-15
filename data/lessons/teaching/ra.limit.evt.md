@@ -32,9 +32,9 @@ Find the extrema of $f(x) = x^3 - 3x$ on $[-2,2]$.
 
 **Step 3.** Evaluate $f(-2) = -2$, $f(-1) = 2$, $f(1) = -2$, $f(2) = 2$.
 
-**Answer.** The maximum is $2$, attained at $x = -1$ and $x = 2$; the minimum is $-2$, attained at $x = -2$ and $x = 1$.
+**Answer.** The maximum is 2, attained at $x = -1$ and $x = 2$; the minimum is $-2$, attained at $x = -2$ and $x = 1$.
 
-**Check.** The critical values and the endpoint values together cover all candidates, and the largest is $2$, consistent with the theorem promising attainment.
+**Check.** The critical values and the endpoint values together cover all candidates, and the largest is 2, consistent with the theorem promising attainment.
 
 ### Counterexample
 

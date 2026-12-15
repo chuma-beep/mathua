@@ -30,7 +30,7 @@ Compute $\sinh(x + y)$ for $\sinh x = 3/5$, $\cosh x = 4/5$, $\sinh y = 5/13$, $
 
 **Step 2.** That is $\frac{36}{65} + \frac{20}{65} = \frac{56}{65}$.
 
-**Step 3.** The result is less than $1$, consistent with a moderate sum.
+**Step 3.** The result is less than 1, consistent with a moderate sum.
 
 **Answer.** $\sinh(x+y) = 56/65$.
 

@@ -18,7 +18,7 @@ A complete answer states the governing relation, substitutes the given values an
 
 ## Worked example
 
-Two groups of four: $A = 2,5,8,9$ and $B = 1,3,6,7$. Pooling and ranking gives $A$ ranks $2,4,7,8$ with sum $21$, and $B$ ranks $1,3,5,6$ with sum $15$.
+Two groups of four: $A = 2,5,8,9$ and $B = 1,3,6,7$. Pooling and ranking gives $A$ ranks 2,4,7,8 with sum 21, and $B$ ranks 1,3,5,6 with sum 15.
 
 $$U_A = R_A - \frac{n_A(n_A+1)}{2} = 21 - 10 = 11, \qquad U_B = 16 - 11 = 5.$$
 

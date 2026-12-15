@@ -40,7 +40,7 @@ Check separability of $x^3 - 2$ over $\mathbb{Q}$.
 
 **Step 1.** $f' = 3x^2$.
 
-**Step 2.** $\gcd(x^3 - 2, 3x^2) = 1$, since $0$ is not a root of $f$.
+**Step 2.** $\gcd(x^3 - 2, 3x^2) = 1$, since 0 is not a root of $f$.
 
 **Step 3.** Hence $f$ is separable.
 

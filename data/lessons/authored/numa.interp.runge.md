@@ -38,9 +38,9 @@ The error is bounded by the $(n+1)$-st derivative times the node polynomial over
 
 **Step 1.** Ten equal subintervals on $[-1,1]$, so the nodes are $-1,-0.8,\dots,1$.
 **Step 2.** At $x=0.95$ the node polynomial has magnitude $\left|\prod_k(1.95-0.2k)\right|=0.00845$.
-**Step 3.** Near the middle, at $x=0.05$, the same product has magnitude $6.7\times10^{-5}$, about $126$ times smaller.
+**Step 3.** Near the middle, at $x=0.05$, the same product has magnitude $6.7\times10^{-5}$, about 126 times smaller.
 
-**Answer.** the node polynomial is $126$ times larger at $x=0.95$ than at $x=0.05$.
+**Answer.** the node polynomial is 126 times larger at $x=0.95$ than at $x=0.05$.
 
 **Check.** That growth is what the derivatives of $1/(1+25x^2)$ multiply, so the error at the ends outgrows the factorial in the denominator and the interpolant diverges there.
 

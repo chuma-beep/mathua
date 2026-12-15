@@ -28,13 +28,13 @@ Compute the closure of $A = \{1/n : n \ge 1\}$ in $\mathbb{R}$.
 
 **Step 1.** Every $1/n$ lies in $A$, so it lies in the closure.
 
-**Step 2.** For $x = 0$ and any $\varepsilon > 0$ some $1/n < \varepsilon$, so every ball about $0$ meets $A$.
+**Step 2.** For $x = 0$ and any $\varepsilon > 0$ some $1/n < \varepsilon$, so every ball about 0 meets $A$.
 
 **Step 3.** For $x \ne 0$ not of the form $1/n$, the distance to $A$ is positive, so some ball misses $A$.
 
 **Answer.** $\overline{A} = A \cup \{0\}$.
 
-**Check.** $A \cup \{0\}$ is closed: its complement is a union of open intervals, and $0$ is the only limit point not already in $A$.
+**Check.** $A \cup \{0\}$ is closed: its complement is a union of open intervals, and 0 is the only limit point not already in $A$.
 
 ### Counterexample
 

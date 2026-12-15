@@ -38,7 +38,7 @@ Evaluate $\displaystyle\sum_{n\ge1}\frac{1}{n^2}$ and check the first two terms.
 
 **Step 2.** Numerically $\pi^2/6 \approx 1.644934$.
 
-**Step 3.** Partial sums: $1 + 0.25 = 1.25$, $+0.1111 = 1.3611$, $+0.0625 = 1.4236$, approaching $1.6449$.
+**Step 3.** Partial sums: $1 + 0.25 = 1.25$, $+0.1111 = 1.3611$, $+0.0625 = 1.4236$, approaching 1.6449.
 
 **Answer.** $\pi^2/6$.
 

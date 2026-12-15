@@ -26,7 +26,7 @@ The same choice of \(\delta\) works at every \(x_0\), so \(f\) is continuous on 
 |f(x) - f(0)| = |0 - 1| = 1 \ge \varepsilon .
 \]
 
-No \(\delta\) can work, so the map is not continuous at \(0\). A single bad point is enough to fail continuity of the whole map.
+No \(\delta\) can work, so the map is not continuous at 0. A single bad point is enough to fail continuity of the whole map.
 
 ## Open Set Definition
 
@@ -88,6 +88,6 @@ The pointwise limit of a sequence of continuous functions need not be continuous
 \[
 f(x) = \begin{cases} 0 & 0 \le x < 1,\\ 1 & x = 1,\end{cases}
 \]
-which is not continuous at \(1\), because \(f^{-1}((1/2, 2)) = \{1\}\) is not open in \([0,1]\).
+which is not continuous at 1, because \(f^{-1}((1/2, 2)) = \{1\}\) is not open in \([0,1]\).
 
 **Check.** The failure is exactly a failure of uniform convergence: \(\sup_x \lvert f_n(x) - f(x)\rvert = 1\) for every \(n\), so the limit is not uniform, and the theorem that a uniform limit of continuous functions is continuous is not contradicted.

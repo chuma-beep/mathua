@@ -751,4 +751,4 @@ Convert $135^\circ$ to radians and $5\pi/4$ to degrees.
 
 ### Counterexample
 
-Treating a radian value as degrees changes every trigonometric output. The expression $\sin(2)$ in radians is about $0.909$, whereas $\sin(2^\circ)$ is about $0.0349$. A calculator left in the wrong mode returns the second value, and any derivative or integral computed in degrees carries the spurious factor $\pi/180$.
+Treating a radian value as degrees changes every trigonometric output. The expression $\sin(2)$ in radians is about 0.909, whereas $\sin(2^\circ)$ is about 0.0349. A calculator left in the wrong mode returns the second value, and any derivative or integral computed in degrees carries the spurious factor $\pi/180$.

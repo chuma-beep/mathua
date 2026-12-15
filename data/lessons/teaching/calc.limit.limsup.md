@@ -28,7 +28,7 @@ Each \(s_{n}\) is a supremum over a smaller set than \(s_{n-1}\), so \(s_{n} \le
 
 ## Worked example
 
-For \(x_{n} = (-1)^{n}\left(1 + \frac{1}{n}\right)\), the even terms are \(1 + 1/n\) and the odd terms are \(-(1 + 1/n)\). Every tail contains values arbitrarily close to \(1\) from below and values close to \(-1\) from above, so
+For \(x_{n} = (-1)^{n}\left(1 + \frac{1}{n}\right)\), the even terms are \(1 + 1/n\) and the odd terms are \(-(1 + 1/n)\). Every tail contains values arbitrarily close to 1 from below and values close to \(-1\) from above, so
 \[
 \limsup_{n \to \infty} x_{n} = 1, \qquad \liminf_{n \to \infty} x_{n} = -1 .
 \]
@@ -36,8 +36,8 @@ The two differ, so the sequence does not converge.
 
 **Answer.** \(\limsup x_{n} = 1\) and \(\liminf x_{n} = -1\); the sequence diverges by oscillation.
 
-**Check.** The even subsequence \(x_{2m} = 1 + 1/(2m)\) decreases to \(1\) and the odd subsequence \(x_{2m+1} = -1 - 1/(2m+1)\) increases to \(-1\), which confirms both extended limits.
+**Check.** The even subsequence \(x_{2m} = 1 + 1/(2m)\) decreases to 1 and the odd subsequence \(x_{2m+1} = -1 - 1/(2m+1)\) increases to \(-1\), which confirms both extended limits.
 
 ### Common mistake
 
-\(\limsup\) is not the supremum of the set of values. For \(x_{n} = 1/n\) the supremum is \(1\), attained at \(n = 1\), while \(\limsup x_{n} = 0\). The limit superior describes the eventual behaviour of every tail, not the largest value ever taken.
+\(\limsup\) is not the supremum of the set of values. For \(x_{n} = 1/n\) the supremum is 1, attained at \(n = 1\), while \(\limsup x_{n} = 0\). The limit superior describes the eventual behaviour of every tail, not the largest value ever taken.

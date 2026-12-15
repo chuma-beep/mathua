@@ -28,18 +28,18 @@ Take a nontrivial normal $N \trianglelefteq A_n$ and $e \ne \sigma \in N$. If $\
 
 ## Worked example
 
-Use simplicity of $A_5$ to show $S_5$ has no subgroup of order $60$ other than $A_5$.
+Use simplicity of $A_5$ to show $S_5$ has no subgroup of order 60 other than $A_5$.
 
-**Step 1.** A subgroup of index $2$ is normal.
+**Step 1.** A subgroup of index 2 is normal.
 
 **Step 2.** The only normal subgroups of $S_5$ are $\{e\}$, $A_5$ and $S_5$ by simplicity of $A_5$.
 
-**Step 3.** An index-$2$ subgroup has order $60$ and must be $A_5$.
+**Step 3.** An index-2 subgroup has order 60 and must be $A_5$.
 
-**Answer.** $A_5$ is the unique subgroup of order $60$ in $S_5$.
+**Answer.** $A_5$ is the unique subgroup of order 60 in $S_5$.
 
-**Check.** $|S_5| = 120$ and $|A_5| = 60 = 120/2$, so the index is $2$, consistent with $A_5 \trianglelefteq S_5$.
+**Check.** $|S_5| = 120$ and $|A_5| = 60 = 120/2$, so the index is 2, consistent with $A_5 \trianglelefteq S_5$.
 
 ### Counterexample
 
-Simplicity fails at $n = 4$, and the failure is visible. $A_4$ has order $12$ and contains the Klein four group $V = \{e, (12)(34), (13)(24), (14)(23)\}$ as a nontrivial proper normal subgroup, so $A_4$ is not simple. The proof above breaks at the conjugacy step: for $n = 4$ the 3-cycles split into two conjugacy classes, so containing one 3-cycle no longer forces containing all of them.
+Simplicity fails at $n = 4$, and the failure is visible. $A_4$ has order 12 and contains the Klein four group $V = \{e, (12)(34), (13)(24), (14)(23)\}$ as a nontrivial proper normal subgroup, so $A_4$ is not simple. The proof above breaks at the conjugacy step: for $n = 4$ the 3-cycles split into two conjugacy classes, so containing one 3-cycle no longer forces containing all of them.

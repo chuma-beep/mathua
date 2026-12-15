@@ -41,10 +41,10 @@ Count the zeros of $f(z) = z^4 - 1$ in $|z| < \tfrac32$.
 
 **Step 3.** $Z = 4$.
 
-**Answer.** $4$.
+**Answer.** 4.
 
 **Check.** Rouché with $z^4$ against $-1$: on $|z| = 1.5$ we have $|-1| = 1 < |z|^4 = 5.0625$, so $z^4-1$ has as many zeros inside as $z^4$, namely four.
 
 ### Common mistake
 
-Counting distinct zeros instead of multiplicities. For $f(z) = (z-1)^2(z+2)$ inside a large circle the answer is $3$: the double zero at $1$ contributes twice, which is exactly what the residue $m_k = 2$ records.
+Counting distinct zeros instead of multiplicities. For $f(z) = (z-1)^2(z+2)$ inside a large circle the answer is 3: the double zero at 1 contributes twice, which is exactly what the residue $m_k = 2$ records.

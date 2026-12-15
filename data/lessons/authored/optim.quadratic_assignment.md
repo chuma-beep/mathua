@@ -26,7 +26,7 @@ Two facilities and two locations, flow matrix \(F = \begin{pmatrix}0&1\\4&0\end{
 
 **Step 2.** Swap assignment: \(1 \to 2\) and \(2 \to 1\). Cost is \(F_{12}D_{21} + F_{21}D_{12} = 1 \cdot 2 + 4 \cdot 1 = 6\).
 
-**Answer.** The swap is optimal, with cost \(6\).
+**Answer.** The swap is optimal, with cost 6.
 
 **Check.** Only two permutations exist for two facilities, so comparing them is a complete search.
 

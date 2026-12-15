@@ -30,15 +30,15 @@ The supremum definition makes independence of approximations immediate. For agre
 
 Compute the Lebesgue integral of the Dirichlet function on $[0,1]$.
 
-**Step 1.** $D = \mathbf{1}_{\mathbb{Q}}$ is bounded by $1$ and measurable.
+**Step 1.** $D = \mathbf{1}_{\mathbb{Q}}$ is bounded by 1 and measurable.
 
-**Step 2.** Any simple function below $D$ is supported on a null set, so its integral is $0$.
+**Step 2.** Any simple function below $D$ is supported on a null set, so its integral is 0.
 
-**Step 3.** The supremum is therefore $0$.
+**Step 3.** The supremum is therefore 0.
 
 **Answer.** $\int_0^1 D = 0$, although $D$ is not Riemann integrable.
 
-**Check.** The upper Riemann sums equal $1$ and the lower equal $0$, so Riemann integration fails while the Lebesgue integral sees the rationals as negligible.
+**Check.** The upper Riemann sums equal 1 and the lower equal 0, so Riemann integration fails while the Lebesgue integral sees the rationals as negligible.
 
 ### Counterexample
 

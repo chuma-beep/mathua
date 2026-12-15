@@ -52,9 +52,9 @@ Take $\alpha=\sqrt2=[1;2,2,2,\dots]$.
 
 **Step 3.** $p_3=2\cdot7+3=17$, $q_3=2\cdot5+2=12$, so $17/12$.
 
-**Step 4.** Compare: $\sqrt2\approx1.41421356$ and $17/12\approx1.41666667$, an error of about $0.002453$.
+**Step 4.** Compare: $\sqrt2\approx1.41421356$ and $17/12\approx1.41666667$, an error of about 0.002453.
 
-**Answer.** The convergents are $1,\ \frac32,\ \frac75,\ \frac{17}{12}$, and the best of them is off by $0.00245$.
+**Answer.** The convergents are $1,\ \frac32,\ \frac75,\ \frac{17}{12}$, and the best of them is off by 0.00245.
 
 **Check.** The theorem promises an error below $1/q_3^2=1/144\approx0.00694$, and $0.00245<0.00694$.
 

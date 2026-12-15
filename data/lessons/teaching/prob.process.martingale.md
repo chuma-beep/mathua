@@ -55,4 +55,4 @@ E[M_{n+1}^{2}-(n+1)\mid\mathcal{F}_n]=M_n^{2}+1-n-1=M_n^{2}-n.
 
 ### Common mistake
 
-A martingale has constant expectation, but it need not return to its starting value. The product of independent variables that equal \(2\) or \(0\) with probability one half each is a martingale with mean \(1\) that converges to \(0\) almost surely. Constant expectation does not prevent the paths from drifting away; it only prevents the average from doing so.
+A martingale has constant expectation, but it need not return to its starting value. The product of independent variables that equal 2 or 0 with probability one half each is a martingale with mean 1 that converges to 0 almost surely. Constant expectation does not prevent the paths from drifting away; it only prevents the average from doing so.

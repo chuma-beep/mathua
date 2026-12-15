@@ -31,7 +31,7 @@ The product rule is immediate from the definition:
 \[
 \frac{f(x)h(x)}{g(x)k(x)} = \frac{f(x)}{g(x)} \cdot \frac{h(x)}{k(x)} \to 1 \cdot 1 = 1 .
 \]
-For the consequence, write \(f h = (f/g)\, g h\). The first factor tends to \(1\), the product \(g h\) tends to \(L\), so the algebra of limits gives \(f h \to L\). The same argument with \(k\) in place of \(h\) handles a quotient of two equivalences. The relation is symmetric and transitive but not compatible with addition: \(x \sim x + x^{2}\) near \(0\), yet \(x - x = 0\) is not equivalent to \((x + x^{2}) - x = x^{2}\).
+For the consequence, write \(f h = (f/g)\, g h\). The first factor tends to 1, the product \(g h\) tends to \(L\), so the algebra of limits gives \(f h \to L\). The same argument with \(k\) in place of \(h\) handles a quotient of two equivalences. The relation is symmetric and transitive but not compatible with addition: \(x \sim x + x^{2}\) near 0, yet \(x - x = 0\) is not equivalent to \((x + x^{2}) - x = x^{2}\).
 
 ## Worked example
 
@@ -47,7 +47,7 @@ so the limit is \(1/2\).
 
 **Answer.** \(1/2\).
 
-**Check.** At \(x = 0.1\) the quotient is \((1 - 0.995004\ldots)/0.01 = 0.49958\ldots\), close to \(0.5\), and at \(x = 0.01\) it is \(0.4999958\ldots\).
+**Check.** At \(x = 0.1\) the quotient is \((1 - 0.995004\ldots)/0.01 = 0.49958\ldots\), close to 0.5, and at \(x = 0.01\) it is \(0.4999958\ldots\).
 
 ### Common mistake
 

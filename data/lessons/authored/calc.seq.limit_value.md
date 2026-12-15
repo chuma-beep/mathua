@@ -36,9 +36,9 @@ Find $\lim_{n \to \infty} \dfrac{3n^2 + n}{n^2 + 1}$.
 
 **Step 3.** By the quotient rule for limits (the denominator tends to $1 \neq 0$), the limit is $3/1 = 3$.
 
-**Answer.** The limit is $3$.
+**Answer.** The limit is 3.
 
-**Check.** For $n = 100$ the ratio is $(30000 + 100)/(10000 + 1) = 30100/10001 \approx 3.0097$, within $0.01$ of $3$; for $n = 1000$ it is $3.000999$, so the error is of order $1/n$, consistent with the expansion $\frac{3 + 1/n}{1 + 1/n^2} = 3 - \frac{3}{n} + O(n^{-2})$.
+**Check.** For $n = 100$ the ratio is $(30000 + 100)/(10000 + 1) = 30100/10001 \approx 3.0097$, within 0.01 of 3; for $n = 1000$ it is 3.000999, so the error is of order $1/n$, consistent with the expansion $\frac{3 + 1/n}{1 + 1/n^2} = 3 - \frac{3}{n} + O(n^{-2})$.
 
 ### Common mistake
 

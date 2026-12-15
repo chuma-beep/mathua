@@ -26,7 +26,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Proof
 
-One direction: in a $\delta$-hyperbolic Cayley $2$-complex, take a word $w$ of length $n$ representing the identity and a van Kampen diagram for it, a planar $2$-complex whose boundary is the closed curve $w$ and whose faces are relators. If the diagram has a "bulge", a vertex deep inside at distance more than $\delta$ from the boundary, the boundary curve would contain a geodesic triangle that is not $\delta$-thin, so every point of the diagram lies within $\delta$ of the boundary. Cutting along the boundary and using that the diagram is a disc, one shows by induction on the number of faces that the area is at most a constant times the length, since each face inside the $\delta$-band can be charged to a boundary segment; this gives $\delta(n) \le Cn$.
+One direction: in a $\delta$-hyperbolic Cayley 2-complex, take a word $w$ of length $n$ representing the identity and a van Kampen diagram for it, a planar 2-complex whose boundary is the closed curve $w$ and whose faces are relators. If the diagram has a "bulge", a vertex deep inside at distance more than $\delta$ from the boundary, the boundary curve would contain a geodesic triangle that is not $\delta$-thin, so every point of the diagram lies within $\delta$ of the boundary. Cutting along the boundary and using that the diagram is a disc, one shows by induction on the number of faces that the area is at most a constant times the length, since each face inside the $\delta$-band can be charged to a boundary segment; this gives $\delta(n) \le Cn$.
 
 Converse: if $\delta(n) \le Cn$, then any loop of length $n$ bounds a disc made of at most $Cn$ relator tiles, so every point of the loop is joined to a fixed basepoint by a path that stays within $O(n)$ of the loop, and a thin-triangle condition follows with $\delta$ proportional to $C$. This is the standard equivalence; the essential content for computation is the linear bound.
 
@@ -44,7 +44,7 @@ Compute the Dehn function of $\mathbb{Z}^2 = \langle a, b \mid [a,b] \rangle$.
 
 **Answer.** $\delta_{\mathbb{Z}^2}(n) \asymp n^2$.
 
-**Check.** For $n = 1$: $w_1 = aba^{-1}b^{-1}$ is the relator itself, area $1 = n^2$. For $n = 2$: the word has length $8$ and the diagram has $4$ faces.
+**Check.** For $n = 1$: $w_1 = aba^{-1}b^{-1}$ is the relator itself, area $1 = n^2$. For $n = 2$: the word has length 8 and the diagram has 4 faces.
 
 ### Counterexample
 

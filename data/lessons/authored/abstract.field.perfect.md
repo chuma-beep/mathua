@@ -22,11 +22,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (Perfect fields)
 
-A field $K$ is perfect if every algebraic extension is separable, equivalently every irreducible polynomial is separable. Fields of characteristic $0$ are perfect, and a field of characteristic $p$ is perfect exactly when every element is a $p$-th power.
+A field $K$ is perfect if every algebraic extension is separable, equivalently every irreducible polynomial is separable. Fields of characteristic 0 are perfect, and a field of characteristic $p$ is perfect exactly when every element is a $p$-th power.
 
 ## Proof
 
-Over characteristic $0$ every irreducible polynomial has distinct roots because its derivative is nonzero and shares no factor with it. In characteristic $p$, an irreducible $f$ is inseparable exactly when $f(x) = g(x^p)$, that is all exponents are multiples of $p$; this happens exactly when some coefficient is not a $p$-th power, so $K$ is perfect iff $K = K^p$. Finite fields are perfect because the Frobenius map is injective on a finite field, hence surjective.
+Over characteristic 0 every irreducible polynomial has distinct roots because its derivative is nonzero and shares no factor with it. In characteristic $p$, an irreducible $f$ is inseparable exactly when $f(x) = g(x^p)$, that is all exponents are multiples of $p$; this happens exactly when some coefficient is not a $p$-th power, so $K$ is perfect iff $K = K^p$. Finite fields are perfect because the Frobenius map is injective on a finite field, hence surjective.
 
 ## Worked example
 
@@ -44,4 +44,4 @@ Check that $\mathbb{F}_p$ is perfect and find the Frobenius.
 
 ### Counterexample
 
-Not every field of characteristic $p$ is perfect, and the standard example is a function field. In $K = \mathbb{F}_p(t)$ the element $t$ is not a $p$-th power: a $p$-th power of a rational function has numerator and denominator with degrees divisible by $p$, while $t$ has degree $1$. The polynomial $x^p - t$ is irreducible but inseparable, since its derivative $px^{p-1}$ vanishes.
+Not every field of characteristic $p$ is perfect, and the standard example is a function field. In $K = \mathbb{F}_p(t)$ the element $t$ is not a $p$-th power: a $p$-th power of a rational function has numerator and denominator with degrees divisible by $p$, while $t$ has degree 1. The polynomial $x^p - t$ is irreducible but inseparable, since its derivative $px^{p-1}$ vanishes.

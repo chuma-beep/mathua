@@ -38,11 +38,11 @@ Check the claim on $N=28$.
 
 **Step 1.** Factor $28=2^{2}\cdot 7$, so here $p=3$ and $2^{3}-1=7$ is prime.
 
-**Step 2.** List the divisors: $1,2,4,7,14,28$.
+**Step 2.** List the divisors: 1,2,4,7,14,28.
 
 **Step 3.** Add them: $1+2+4+7+14+28=56$.
 
-**Answer.** $\sigma(28)=56=2\cdot 28$, so $28$ is perfect.
+**Answer.** $\sigma(28)=56=2\cdot 28$, so 28 is perfect.
 
 **Check.** The formula gives $\sigma=(2^{3}-1)(1+7)=7\cdot 8=56$, agreeing; the next perfect number is $2^{4}\cdot 31=496$ with $\sigma=31\cdot 32=992$.
 

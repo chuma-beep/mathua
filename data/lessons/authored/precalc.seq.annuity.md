@@ -37,7 +37,7 @@ Find the present value of \$500 paid monthly for 5 years at 6\% annual interest 
 
 **Step 2.** $(1.005)^{60}=1.348850$, so $(1.005)^{-60}=0.741372$.
 
-**Step 3.** $1-0.741372=0.258628$; divide by $0.005$: $51.7256$.
+**Step 3.** $1-0.741372=0.258628$; divide by 0.005: 51.7256.
 
 **Step 4.** Multiply by $R=500$: $PV\approx25{,}862.80$.
 
@@ -47,4 +47,4 @@ Find the present value of \$500 paid monthly for 5 years at 6\% annual interest 
 
 ### Common mistake
 
-Using the annual rate in place of the monthly rate, or counting $n=5$ periods instead of $60$. The rate and the count must share the same period.
+Using the annual rate in place of the monthly rate, or counting $n=5$ periods instead of 60. The rate and the count must share the same period.

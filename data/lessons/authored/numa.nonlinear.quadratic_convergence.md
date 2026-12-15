@@ -34,7 +34,7 @@ Iterating the inequality gives $\|e_k\|\le C^{-1}(C\|e_0\|)^{2^k}$ by induction:
 **Step 2.** Then $e_1=0.01$, $e_2=10^{-4}$, $e_3=10^{-8}$.
 **Step 3.** To reach $10^{-16}$ takes four more squarings, that is four steps.
 
-**Answer.** errors $0.1$, $0.01$, $10^{-4}$, $10^{-8}$, $10^{-16}$: four steps from $0.1$ to machine precision.
+**Answer.** errors 0.1, 0.01, $10^{-4}$, $10^{-8}$, $10^{-16}$: four steps from 0.1 to machine precision.
 
 **Check.** The digit count doubles: 1, 2, 4, 8, 16, which is what squaring the error means.
 

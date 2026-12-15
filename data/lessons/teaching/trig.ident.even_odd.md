@@ -48,4 +48,4 @@ Evaluate $\sin(-5\pi/6)$, $\cos(-5\pi/6)$ and $\tan(-5\pi/6)$.
 
 ### Counterexample
 
-Parity is not shared by all functions, and applying an even rule to sine gives wrong signs. $\sin(-x) = \sin x$ would make sine even, yet at $x = \pi/2$ the values are $-1$ and $1$. Only cosine and secant are even, and the mixed list is a frequent source of sign errors in symmetric integrals.
+Parity is not shared by all functions, and applying an even rule to sine gives wrong signs. $\sin(-x) = \sin x$ would make sine even, yet at $x = \pi/2$ the values are $-1$ and 1. Only cosine and secant are even, and the mixed list is a frequent source of sign errors in symmetric integrals.

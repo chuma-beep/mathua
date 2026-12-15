@@ -24,7 +24,7 @@ The three sections form one chain. The first names the object, the second perfor
 
 Order \(\frac{5}{6}\), \(\frac{7}{9}\) and \(\frac{11}{15}\) from smallest to largest.
 
-The least common denominator is \(90\):
+The least common denominator is 90:
 
 \[
 \frac{5}{6} = \frac{75}{90}, \qquad \frac{7}{9} = \frac{70}{90}, \qquad \frac{11}{15} = \frac{66}{90}.

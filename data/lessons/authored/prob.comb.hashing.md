@@ -54,10 +54,10 @@ pairs is
 The load factor is \(m/n=0.1\), so a successful lookup probes
 \(1+999/10000=1.0999\) keys on average.
 
-**Answer.** \(49.95\) colliding pairs and about \(1.10\) probes per lookup.
+**Answer.** 49.95 colliding pairs and about 1.10 probes per lookup.
 
-**Check.** \(1000\cdot 999=999000\), half of that is \(499500\), and dividing by \(10000\)
-gives \(49.95\). The probe count is \(1+0.0999=1.0999\).
+**Check.** \(1000\cdot 999=999000\), half of that is 499500, and dividing by 10000
+gives 49.95. The probe count is \(1+0.0999=1.0999\).
 
 ### Common mistake
 

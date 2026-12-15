@@ -20,7 +20,7 @@ The case \(p=2\) converges and \(p=1\) diverges, and the partial sums show the d
 \[
 \sum_{n=1}^{10}\frac1{n^2}=1.549768,\qquad \sum_{n=1}^{100}\frac1{n^2}=1.634984,
 \]
-closing on \(\pi^2/6=1.644934\); the tail after \(N\) terms is below \(1/N\), which is \(0.1\) at \(N=10\). For \(p=1\) the harmonic partial sums are \(H_{10}=2.928968\), \(H_{100}=5.187378\) and \(H_{1000}=7.485471\), growing without bound. The growth is logarithmic: \(H_N\approx\ln N+0.577216\), and at \(N=1000\) that is \(7.485471\). A series whose terms shrink to zero can still diverge.
+closing on \(\pi^2/6=1.644934\); the tail after \(N\) terms is below \(1/N\), which is 0.1 at \(N=10\). For \(p=1\) the harmonic partial sums are \(H_{10}=2.928968\), \(H_{100}=5.187378\) and \(H_{1000}=7.485471\), growing without bound. The growth is logarithmic: \(H_N\approx\ln N+0.577216\), and at \(N=1000\) that is 7.485471. A series whose terms shrink to zero can still diverge.
 
 ## Derivation
 

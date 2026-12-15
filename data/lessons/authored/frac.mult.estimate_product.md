@@ -18,7 +18,7 @@ An estimate is a size and a bracket is a guarantee.
 
 ### Common mistake
 
-Multiplying does not always enlarge. When both factors lie between \(0\) and \(1\) the product
+Multiplying does not always enlarge. When both factors lie between 0 and 1 the product
 is smaller than either one: \(\frac{7}{8} \times \frac{5}{6} = \frac{35}{48}\), about
-\(0.729\), which is below both \(\frac{7}{8}\) and \(\frac{5}{6}\). An estimate near \(1.7\)
+0.729, which is below both \(\frac{7}{8}\) and \(\frac{5}{6}\). An estimate near 1.7
 comes from adding the factors instead of multiplying them.

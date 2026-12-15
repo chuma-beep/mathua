@@ -26,13 +26,13 @@ With targets cost \(\le100\) and risk \(\le5\), minimise \(3d_1^+ + d_2^+\) wher
 
 **Step 1. Write the deviations.** Cost \(=100-d_1^++d_1^-\) and risk \(=5-d_2^++d_2^-\), all deviations nonnegative.
 
-**Step 2. Score a candidate.** A design with cost \(120\) and risk \(6\) has \(d_1^+=20\) and \(d_2^+=1\), scoring \(61\).
+**Step 2. Score a candidate.** A design with cost 120 and risk 6 has \(d_1^+=20\) and \(d_2^+=1\), scoring 61.
 
-**Step 3. Compare.** A design with cost \(95\) and risk \(7\) scores \(0+2=2\), so the second is preferred despite missing the risk target more in absolute terms.
+**Step 3. Compare.** A design with cost 95 and risk 7 scores \(0+2=2\), so the second is preferred despite missing the risk target more in absolute terms.
 
 **Answer.** The weights decide, and here the cost overshoot is penalised three times as heavily.
 
-**Check.** Setting the cost weight to \(0.5\) would reverse the choice, which shows that the weights carry the decision.
+**Check.** Setting the cost weight to 0.5 would reverse the choice, which shows that the weights carry the decision.
 
 ## Theorem
 

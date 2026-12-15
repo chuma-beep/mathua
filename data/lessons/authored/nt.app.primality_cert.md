@@ -44,9 +44,9 @@ Certify $n=31$ with $F=30=2\cdot3\cdot5$ and $a=3$.
 
 **Step 3.** Check each prime $q\mid30$: $q=2$ gives $\gcd(3^{15}-1,31)=\gcd(29,31)=1$; $q=3$ gives $3^{10}\equiv25$, so $\gcd(24,31)=1$; $q=5$ gives $3^{6}\equiv16$ and $\gcd(15,31)=1$.
 
-**Answer.** All conditions hold, so $31$ is prime.
+**Answer.** All conditions hold, so 31 is prime.
 
-**Check.** The certificate is short — one base and three gcds — and it can be verified in about $\log n$ multiplications, whereas trial division would test every prime up to $5$.
+**Check.** The certificate is short — one base and three gcds — and it can be verified in about $\log n$ multiplications, whereas trial division would test every prime up to 5.
 
 ### Common mistake
 

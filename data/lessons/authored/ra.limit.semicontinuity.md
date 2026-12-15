@@ -28,7 +28,7 @@ Suppose $f$ is upper semicontinuous at every point, meaning $\limsup_{y \to x} f
 
 Check that the indicator of a closed set is upper semicontinuous.
 
-**Step 1.** Let $F \subseteq \mathbb{R}$ be closed and $f = 1$ on $F$, $0$ off $F$.
+**Step 1.** Let $F \subseteq \mathbb{R}$ be closed and $f = 1$ on $F$, 0 off $F$.
 
 **Step 2.** For $\alpha \le 0$ the set $\{f < \alpha\}$ is empty; for $0 < \alpha \le 1$ it is $\mathbb{R} \setminus F$; for $\alpha > 1$ it is $\mathbb{R}$.
 
@@ -36,7 +36,7 @@ Check that the indicator of a closed set is upper semicontinuous.
 
 **Answer.** $f$ is upper semicontinuous, though not continuous unless $F$ is also open.
 
-**Check.** At a boundary point of $F$ the value is $1$ and nearby values off $F$ are $0$, so the limsup is at most $1 = f$, as upper semicontinuity requires.
+**Check.** At a boundary point of $F$ the value is 1 and nearby values off $F$ are 0, so the limsup is at most $1 = f$, as upper semicontinuity requires.
 
 ### Counterexample
 

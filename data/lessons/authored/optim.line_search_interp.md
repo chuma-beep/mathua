@@ -30,7 +30,7 @@ A line search evaluates \(\phi(0) = 10\), \(\phi'(0) = -6\) and \(\phi(1) = 5\) 
 
 **Step 4.** Since \(\phi\) is this quadratic, \(\alpha = 3\) is the exact minimiser, with \(\phi(3) = 9 - 18 + 10 = 1\).
 
-**Answer.** The interpolated step is \(3\), and it reduces \(\phi\) from \(10\) to \(1\).
+**Answer.** The interpolated step is 3, and it reduces \(\phi\) from 10 to 1.
 
 **Check.** \(\phi'(3) = 2(3) - 6 = 0\), confirming the minimum.
 
@@ -40,7 +40,7 @@ A line search chooses a step \(\alpha\) along a descent direction \(p\), with \(
 \[
 \alpha^\star = \frac{-\phi'(0)\,\alpha_0^2}{2\left(\phi(\alpha_0) - \phi(0) - \phi'(0)\alpha_0\right)} ,
 \]
-which for the example gives \(3\). The step is accepted when it satisfies the Wolfe conditions, sufficient decrease and curvature, and otherwise the bracket is updated and a new interpolant is fitted. Interpolation converges faster than bisection because it uses the slope as well as the value.
+which for the example gives 3. The step is accepted when it satisfies the Wolfe conditions, sufficient decrease and curvature, and otherwise the bracket is updated and a new interpolant is fitted. Interpolation converges faster than bisection because it uses the slope as well as the value.
 
 ### Common mistake
 

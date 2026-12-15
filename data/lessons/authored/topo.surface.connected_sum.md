@@ -30,7 +30,7 @@ and $M \# N$ is orientable if and only if both $M$ and $N$ are orientable.
 
 ## Proof
 
-Remove an open disc from each surface. Removing an open disc lowers the Euler characteristic by exactly one, because the disc is an open cell of Euler characteristic $1$: $\chi(M \setminus D^2) = \chi(M) - 1$.
+Remove an open disc from each surface. Removing an open disc lowers the Euler characteristic by exactly one, because the disc is an open cell of Euler characteristic 1: $\chi(M \setminus D^2) = \chi(M) - 1$.
 
 Now glue the two punctured surfaces along their boundary circles. Apply the inclusion–exclusion formula for Euler characteristics of a union $A \cup B$ with $A \cap B$ a nice subspace:
 \[
@@ -55,7 +55,7 @@ Compute $\chi(\mathbb{T}^2 \# \mathbb{T}^2)$.
 
 **Answer.** The sum is the genus-2 orientable surface with $\chi = -2$.
 
-**Check.** $\mathbb{RP}^2 \# \mathbb{RP}^2$ should be the Klein bottle: $1 + 1 - 2 = 0$ and $2 - k$ with $k = 2$ gives $0$, matching the Klein bottle.
+**Check.** $\mathbb{RP}^2 \# \mathbb{RP}^2$ should be the Klein bottle: $1 + 1 - 2 = 0$ and $2 - k$ with $k = 2$ gives 0, matching the Klein bottle.
 
 ### Counterexample
 

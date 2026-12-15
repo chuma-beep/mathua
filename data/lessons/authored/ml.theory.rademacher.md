@@ -32,9 +32,9 @@ The proof uses McDiarmid's inequality to show the worst-case deviation concentra
 
 **Step 1.** A class of two hypotheses on $n=4$ points, one constant and one matching the signs.
 **Step 2.** The sup over the class of $\frac14\sum\sigma_ih(x_i)$ is $\max(0,\frac14\sum\sigma_i)$.
-**Step 3.** Averaged over signs, the complexity is about $0.125$.
+**Step 3.** Averaged over signs, the complexity is about 0.125.
 
-**Answer.** empirical Rademacher complexity about $0.125$.
+**Answer.** empirical Rademacher complexity about 0.125.
 
 **Check.** A singleton class has complexity zero, since the sign average of a fixed vector is zero, which matches the intuition that one hypothesis cannot fit noise.
 

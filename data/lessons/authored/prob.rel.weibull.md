@@ -45,7 +45,7 @@ The factor \(t^{k-1}\) decreases for \(k<1\), is constant for \(k=1\) and increa
 
 ## Worked example
 
-A bearing lifetime is Weibull with scale \(\lambda=1000\) hours and shape \(k=2\). Find the hazard at \(1000\) hours, the survival at \(1000\) hours and the median lifetime.
+A bearing lifetime is Weibull with scale \(\lambda=1000\) hours and shape \(k=2\). Find the hazard at 1000 hours, the survival at 1000 hours and the median lifetime.
 
 At \(t=\lambda\),
 \[

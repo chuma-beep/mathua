@@ -27,13 +27,13 @@ A = \begin{pmatrix} 3 & -1 \\ -2 & 4 \end{pmatrix}.
 
 **Step 1.** Suppose the row player mixes with probability \(p\) on row 1. The payoff against column 1 is \(3p - 2(1-p) = 5p - 2\), and against column 2 it is \(-p + 4(1-p) = 4 - 5p\).
 
-**Step 2.** The row player maximises the worst case, so set the two equal: \(5p - 2 = 4 - 5p\), giving \(p = 0.6\) and value \(1\).
+**Step 2.** The row player maximises the worst case, so set the two equal: \(5p - 2 = 4 - 5p\), giving \(p = 0.6\) and value 1.
 
-**Step 3.** Let the column player mix with probability \(q\) on column 1. Row 1 pays \(3q - (1-q) = 4q - 1\), and row 2 pays \(-2q + 4(1-q) = 4 - 6q\). Equating gives \(q = 0.5\) and value \(1\).
+**Step 3.** Let the column player mix with probability \(q\) on column 1. Row 1 pays \(3q - (1-q) = 4q - 1\), and row 2 pays \(-2q + 4(1-q) = 4 - 6q\). Equating gives \(q = 0.5\) and value 1.
 
-**Answer.** Value \(1\), with row mix \((0.6, 0.4)\) and column mix \((0.5, 0.5)\).
+**Answer.** Value 1, with row mix \((0.6, 0.4)\) and column mix \((0.5, 0.5)\).
 
-**Check.** Against the row mix, column 1 gives \(1\) and column 2 gives \(1\); against the column mix, row 1 gives \(1\) and row 2 gives \(1\). Neither player can improve by deviating alone.
+**Check.** Against the row mix, column 1 gives 1 and column 2 gives 1; against the column mix, row 1 gives 1 and row 2 gives 1. Neither player can improve by deviating alone.
 
 ## Theorem
 

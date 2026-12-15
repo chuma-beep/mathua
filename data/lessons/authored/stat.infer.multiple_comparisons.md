@@ -24,7 +24,7 @@ Six hypotheses are tested and the ordered p-values are
 \]
 Apply the Bonferroni rule and the Benjamini-Hochberg step-up at a target rate of 0.05 and compare the rejections.
 
-1. Bonferroni divides 0.05 by 6, giving a threshold of \(0.00833\). The p-values at most that threshold are 0.001, 0.004 and 0.008, so three hypotheses are rejected.
+1. Bonferroni divides 0.05 by 6, giving a threshold of 0.00833. The p-values at most that threshold are 0.001, 0.004 and 0.008, so three hypotheses are rejected.
 2. For Benjamini-Hochberg the thresholds \(i(0.05)/6\) are
 \[
 0.0083,\ 0.0167,\ 0.0250,\ 0.0333,\ 0.0417,\ 0.0500.

@@ -18,11 +18,11 @@ A complete answer names the relation, substitutes the data and states the result
 
 Apply the three-eighths rule to $\int_0^3 x^4\,dx$ with $h=1$ and compare with the exact value.
 
-The nodes are $0,1,2,3$ and the values are $0,1,16,81$. The rule gives
+The nodes are 0,1,2,3 and the values are 0,1,16,81. The rule gives
 
 $$I\approx\frac{3}{8}(0+3\cdot1+3\cdot16+81)=\frac{3}{8}(132)=49.5.$$
 
-The exact value is $243/5=48.6$, so the error is $0.9$. The rule is exact for cubics but not for quartics, and the error is exactly the prediction $-(b-a)h^4f''''(\xi)/80=-(3)(1)(24)/80=-0.9$.
+The exact value is $243/5=48.6$, so the error is 0.9. The rule is exact for cubics but not for quartics, and the error is exactly the prediction $-(b-a)h^4f''''(\xi)/80=-(3)(1)(24)/80=-0.9$.
 
 ## Derivation
 
@@ -30,4 +30,4 @@ Fit the cubic through $(0,f_0),(1,f_1),(2,f_2),(3,f_3)$ and integrate it over $[
 
 $$\int_0^3 l_0=\frac38,\qquad \int_0^3 l_1=\frac98,\qquad \int_0^3 l_2=\frac98,\qquad \int_0^3 l_3=\frac38.$$
 
-The moment checks confirm them: the weights sum to $3$, and they reproduce $\int_0^3 x\,dx=9/2$, $\int_0^3 x^2\,dx=9$ and $\int_0^3 x^3\,dx=81/4$. Because the rule integrates every cubic exactly, its error functional annihilates cubics and is a multiple of the fourth derivative at some interior point. Summing the panels with $h=(b-a)/n$ multiplies the local error by $n$ and gives the composite bound quoted above.
+The moment checks confirm them: the weights sum to 3, and they reproduce $\int_0^3 x\,dx=9/2$, $\int_0^3 x^2\,dx=9$ and $\int_0^3 x^3\,dx=81/4$. Because the rule integrates every cubic exactly, its error functional annihilates cubics and is a multiple of the fourth derivative at some interior point. Summing the panels with $h=(b-a)/n$ multiplies the local error by $n$ and gives the composite bound quoted above.

@@ -50,9 +50,9 @@ if \( \underset{x \to x_0^-}{\lim} f{\prime}(x) = \underset{x \to x_0^+}{\lim} f
 ## Theorem (Classifying points of non-differentiability)
 
 If \(f\) is differentiable at \(a\), then \(f\) is continuous at \(a\). The converse fails, and the standard failures are:
-a corner, where the one-sided derivatives exist and differ, as with \(|x|\) at \(0\);
-a cusp, where the one-sided derivatives are infinite with opposite signs, as with \(x^{2/3}\) at \(0\);
-a vertical tangent, where both one-sided derivatives are infinite with the same sign, as with \(x^{1/3}\) at \(0\);
+a corner, where the one-sided derivatives exist and differ, as with \(|x|\) at 0;
+a cusp, where the one-sided derivatives are infinite with opposite signs, as with \(x^{2/3}\) at 0;
+a vertical tangent, where both one-sided derivatives are infinite with the same sign, as with \(x^{1/3}\) at 0;
 a jump, where \(f\) is not continuous, as with the floor function at an integer.
 
 ## Proof
@@ -61,17 +61,17 @@ Differentiability at \(a\) gives
 \[
 f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\,h\to f'(a)\cdot 0=0,
 \]
-so \(f\) is continuous at \(a\). For \(|x|\) the one-sided quotients at \(0\) are \(1\) and \(-1\), which differ. For \(x^{2/3}\) the quotient is \(h^{-1/3}\), which tends to \(+\infty\) from the right and \(-\infty\) from the left. For \(x^{1/3}\) the quotient is \(h^{-2/3}\), which tends to \(+\infty\) from both sides. The floor function jumps by \(1\) at each integer.
+so \(f\) is continuous at \(a\). For \(|x|\) the one-sided quotients at 0 are 1 and \(-1\), which differ. For \(x^{2/3}\) the quotient is \(h^{-1/3}\), which tends to \(+\infty\) from the right and \(-\infty\) from the left. For \(x^{1/3}\) the quotient is \(h^{-2/3}\), which tends to \(+\infty\) from both sides. The floor function jumps by 1 at each integer.
 
 ## Worked example
 
-Examine \(f(x)=x^{2/3}\) at \(0\). The difference quotient is
+Examine \(f(x)=x^{2/3}\) at 0. The difference quotient is
 \[
 \frac{h^{2/3}-0}{h}=h^{-1/3},
 \]
 which tends to \(+\infty\) as \(h\to0^+\) and to \(-\infty\) as \(h\to0^-\). Both one-sided derivatives are infinite and their signs differ.
 
-**Answer.** \(f\) has a cusp at \(0\): it is continuous there, and the two one-sided derivatives are infinite with opposite signs.
+**Answer.** \(f\) has a cusp at 0: it is continuous there, and the two one-sided derivatives are infinite with opposite signs.
 
 **Check.** The graph of \(x^{2/3}\) is symmetric about the vertical axis and has a sharp downward point at the origin, which matches the sign change of the infinite slopes.
 

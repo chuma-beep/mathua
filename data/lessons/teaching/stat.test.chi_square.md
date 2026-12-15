@@ -18,7 +18,7 @@ For $k$ categories the statistic has $k - 1$ degrees of freedom, because the cou
 
 ## Derivation of the Pearson statistic
 
-Suppose $N$ independent observations fall into $k$ categories with probabilities $p_1, \dots, p_k$ summing to $1$. The observed counts $(O_1, \dots, O_k)$ follow a multinomial distribution, with $E[O_i] = Np_i$ and $\operatorname{Var}(O_i) = Np_i(1-p_i)$.
+Suppose $N$ independent observations fall into $k$ categories with probabilities $p_1, \dots, p_k$ summing to 1. The observed counts $(O_1, \dots, O_k)$ follow a multinomial distribution, with $E[O_i] = Np_i$ and $\operatorname{Var}(O_i) = Np_i(1-p_i)$.
 
 Each standardised count
 

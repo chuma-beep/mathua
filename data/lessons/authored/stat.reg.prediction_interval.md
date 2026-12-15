@@ -44,15 +44,15 @@ The standard error of the mean is smallest near the centre of the predictor data
 
 ## Worked example
 
-A regression with $8$ degrees of freedom has residual standard error $s_e = 2$ and standard error of the fitted mean $s_{\text{mean}} = 1.5$ at a chosen $x$. The standard error of prediction is
+A regression with 8 degrees of freedom has residual standard error $s_e = 2$ and standard error of the fitted mean $s_{\text{mean}} = 1.5$ at a chosen $x$. The standard error of prediction is
 
 $$s_{\text{pred}} = \sqrt{2^2 + 1.5^2} = \sqrt{6.25} = 2.5.$$
 
-With $t^* = 2.306$ for $95\%$ confidence, the half-width is $2.306 \times 2.5 = 5.765$. If the fitted value is $40$, the prediction interval is
+With $t^* = 2.306$ for $95\%$ confidence, the half-width is $2.306 \times 2.5 = 5.765$. If the fitted value is 40, the prediction interval is
 
 $$40 \pm 5.765 = (34.24,\ 45.77).$$
 
-A confidence interval for the mean at the same point would use only $s_{\text{mean}} = 1.5$, giving a half-width of $3.46$ and the much narrower interval $(36.54,\ 43.46)$. The difference is the new observation's own noise, which no amount of data can remove.
+A confidence interval for the mean at the same point would use only $s_{\text{mean}} = 1.5$, giving a half-width of 3.46 and the much narrower interval $(36.54,\ 43.46)$. The difference is the new observation's own noise, which no amount of data can remove.
 
 ## Derivation
 

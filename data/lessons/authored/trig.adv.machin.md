@@ -30,9 +30,9 @@ Use Machin's formula to get $\pi$ to six digits.
 
 **Step 1.** $\arctan(1/5) \approx 0.1973955598$.
 
-**Step 2.** $4$ times that is $0.7895822393$.
+**Step 2.** 4 times that is 0.7895822393.
 
-**Step 3.** $\arctan(1/239) \approx 0.0041840760$, and the difference times $4$ is $3.1415926536$.
+**Step 3.** $\arctan(1/239) \approx 0.0041840760$, and the difference times 4 is 3.1415926536.
 
 **Answer.** The formula reproduces $\pi$ to the shown digits.
 

@@ -39,11 +39,11 @@ On one interval write $f(t)=p(t)+\frac{f''(\xi_t)}{2}(t-x_i)(t-x_{i+1})$ by the 
 
 **Step 1.** Interpolate $\sin x$ on $[0,\pi/2]$ with one interval.
 **Step 2.** $h=\pi/2=1.5708$, $\max|f''|=1$, so the bound is $h^2/8=0.3084$.
-**Step 3.** At the midpoint the actual error is $1-2/\pi\cdot\frac{\sqrt2}{2}$... computed directly, $p(\pi/4)=0.5(0+1)=0.5$ and $\sin(\pi/4)=0.7071$, error $0.2071$.
+**Step 3.** At the midpoint the actual error is $1-2/\pi\cdot\frac{\sqrt2}{2}$... computed directly, $p(\pi/4)=0.5(0+1)=0.5$ and $\sin(\pi/4)=0.7071$, error 0.2071.
 
-**Answer.** error $0.2071$ against the bound $0.3084$.
+**Answer.** error 0.2071 against the bound 0.3084.
 
-**Check.** Halving $h$ should quarter the error: with two intervals the midpoint value is $0.5(\sin0+\sin\pi/4)=0.3536$ at $\pi/8$, against $\sin(\pi/8)=0.3827$, error $0.0291$, about $1/7$ of the coarse error.
+**Check.** Halving $h$ should quarter the error: with two intervals the midpoint value is $0.5(\sin0+\sin\pi/4)=0.3536$ at $\pi/8$, against $\sin(\pi/8)=0.3827$, error 0.0291, about $1/7$ of the coarse error.
 
 ### Common mistake
 

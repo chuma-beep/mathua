@@ -121,18 +121,18 @@ Variance| \( p(1-p) \)| \( np(1-p) \)
 
 ## Worked example
 
-A quality check passes with probability \(0.92\). Model one check as a Bernoulli variable, find its mean and variance, and interpret the variance as the spread of the pass indicator.
+A quality check passes with probability 0.92. Model one check as a Bernoulli variable, find its mean and variance, and interpret the variance as the spread of the pass indicator.
 
 1. Let \(X=1\) for a pass and \(X=0\) for a failure, with \(P(X=1)=0.92\).
 2. The mean is
 \[
 E[X]=1(0.92)+0(0.08)=0.92.
 \]
-3. Since \(X^2=X\), the second moment is also \(0.92\), so
+3. Since \(X^2=X\), the second moment is also 0.92, so
 \[
 \operatorname{Var}(X)=E[X^2]-(E[X])^2=0.92-0.92^2=0.92(0.08)=0.0736.
 \]
-4. The standard deviation is about \(0.271\), so a single check typically sits about 0.27 away from the pass rate, which is most of the distance to either possible value.
+4. The standard deviation is about 0.271, so a single check typically sits about 0.27 away from the pass rate, which is most of the distance to either possible value.
 
 ## Derivation
 

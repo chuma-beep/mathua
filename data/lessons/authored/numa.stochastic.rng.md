@@ -31,7 +31,7 @@ The map is affine on $\mathbb Z_m$, so its iterates are $x_n=a^nx_0+c(a^n-1)/(a-
 ## Worked example
 
 **Step 1.** $m=16$, $a=5$, $c=3$, $x_0=1$.
-**Step 2.** The iterates are $8,11,10,5,12,15,14,9,0,3,2,13,4,7,6,1$.
+**Step 2.** The iterates are 8,11,10,5,12,15,14,9,0,3,2,13,4,7,6,1.
 **Step 3.** The period is 16, all residues, as the conditions predict: $\gcd(3,16)=1$, the only prime 2 divides $a-1=4$, and 4 divides 4.
 
 **Answer.** full period 16.

@@ -48,7 +48,7 @@ Evaluate $e^{i\pi}$.
 
 **Step 2.** Euler's formula gives $e^{i\pi}=-1+0i$.
 
-**Step 3.** Rearranged, $e^{i\pi}+1=0$, linking $e$, $i$, $\pi$, $1$ and $0$.
+**Step 3.** Rearranged, $e^{i\pi}+1=0$, linking $e$, $i$, $\pi$, 1 and 0.
 
 **Answer.** $e^{i\pi}=-1$.
 

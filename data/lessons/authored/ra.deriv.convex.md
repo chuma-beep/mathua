@@ -36,8 +36,8 @@ Check convexity of $f(x) = x^2 - 2x$ and locate its minimum.
 
 **Answer.** $f$ is convex with minimum $f(1) = -1$.
 
-**Check.** $f(0) = 0$ and $f(2) = 0$, both above $-1$, and the chord between them lies at height $0$ above the vertex, as convexity requires.
+**Check.** $f(0) = 0$ and $f(2) = 0$, both above $-1$, and the chord between them lies at height 0 above the vertex, as convexity requires.
 
 ### Counterexample
 
-Positive slope is not convexity. The function $f(x) = x^3$ is increasing on $\mathbb{R}$ yet $f''(x) = 6x$ is negative for $x < 0$, and it fails the convexity inequality there: with $x = -1$ and $y = 1$ the midpoint value $f(0) = 0$ is above the chord midpoint $0$, so that case is inconclusive, but with $x = -1$ and $y = 0$ the midpoint $f(-1/2) = -1/8$ against the chord value $-1/2$ shows the failure, since $-1/8 > -1/2$.
+Positive slope is not convexity. The function $f(x) = x^3$ is increasing on $\mathbb{R}$ yet $f''(x) = 6x$ is negative for $x < 0$, and it fails the convexity inequality there: with $x = -1$ and $y = 1$ the midpoint value $f(0) = 0$ is above the chord midpoint 0, so that case is inconclusive, but with $x = -1$ and $y = 0$ the midpoint $f(-1/2) = -1/8$ against the chord value $-1/2$ shows the failure, since $-1/8 > -1/2$.

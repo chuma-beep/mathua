@@ -38,10 +38,10 @@ Write $3\cos t+4\sin t$ as a single cosine and evaluate it at $t=0$.
 
 **Step 3.** $3\cos t+4\sin t=5\cos(t-0.9273)$.
 
-**Answer.** Amplitude $5$, phase $0.9273$; at $t=0$ the value is $5\cos(0.9273)=3$.
+**Answer.** Amplitude 5, phase 0.9273; at $t=0$ the value is $5\cos(0.9273)=3$.
 
-**Check.** $5\cos\varphi=5\cdot\frac35=3$ and $5\sin\varphi=5\cdot\frac45=4$, so the coefficients match, and directly at $t=0$ the original expression is $3$.
+**Check.** $5\cos\varphi=5\cdot\frac35=3$ and $5\sin\varphi=5\cdot\frac45=4$, so the coefficients match, and directly at $t=0$ the original expression is 3.
 
 ### Common mistake
 
-Taking the amplitude as $A+B=7$. The amplitude is the length $\sqrt{A^2+B^2}$, which is $5$ here; the value $7$ is never attained, since the maximum of $3\cos t+4\sin t$ is $5$.
+Taking the amplitude as $A+B=7$. The amplitude is the length $\sqrt{A^2+B^2}$, which is 5 here; the value 7 is never attained, since the maximum of $3\cos t+4\sin t$ is 5.

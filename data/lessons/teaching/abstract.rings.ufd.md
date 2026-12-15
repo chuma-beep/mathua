@@ -34,7 +34,7 @@ Existence: if some element admitted no factorisation into irreducibles, one coul
 
 ## Worked example
 
-Factor $60$ and $x^2 - 1$ and check uniqueness.
+Factor 60 and $x^2 - 1$ and check uniqueness.
 
 **Step 1.** $60 = 2^2\cdot3\cdot5$, with the primes as irreducibles.
 
@@ -44,8 +44,8 @@ Factor $60$ and $x^2 - 1$ and check uniqueness.
 
 **Answer.** Both factorisations are unique up to units and ordering.
 
-**Check.** $60$ has four prime factors counted with multiplicity, and the two factors of $x^2-1$ are irreducible since neither has an integer root.
+**Check.** 60 has four prime factors counted with multiplicity, and the two factors of $x^2-1$ are irreducible since neither has an integer root.
 
 ### Counterexample
 
-Unique factorisation can fail, and $\mathbb{Z}[\sqrt{-5}]$ is the standard witness. There $6 = 2\cdot3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$, and all four factors are irreducible: their norms are $4$, $9$, $6$ and $6$, and a nontrivial factor would need norm $2$ or $3$, which no element has since $a^2 + 5b^2$ represents neither. The two factorisations are genuinely different, so the ring is not a UFD.
+Unique factorisation can fail, and $\mathbb{Z}[\sqrt{-5}]$ is the standard witness. There $6 = 2\cdot3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$, and all four factors are irreducible: their norms are 4, 9, 6 and 6, and a nontrivial factor would need norm 2 or 3, which no element has since $a^2 + 5b^2$ represents neither. The two factorisations are genuinely different, so the ring is not a UFD.

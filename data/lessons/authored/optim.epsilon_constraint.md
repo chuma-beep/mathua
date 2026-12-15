@@ -28,7 +28,7 @@ Minimise \(f_2(x)=(x-2)^2\) subject to \(f_1(x)=x\le\epsilon\) on \([0,2]\), for
 
 **Step 2. Evaluate.** \(f_2(1)=1\).
 
-**Step 3. Sweep.** At \(\epsilon=0.5\) the answer is \(f_2=2.25\); at \(\epsilon=1.5\) it is \(0.25\); at \(\epsilon=2\) it is \(0\).
+**Step 3. Sweep.** At \(\epsilon=0.5\) the answer is \(f_2=2.25\); at \(\epsilon=1.5\) it is 0.25; at \(\epsilon=2\) it is 0.
 
 **Answer.** The sweep produces the front, including points no weighted sum can reach.
 

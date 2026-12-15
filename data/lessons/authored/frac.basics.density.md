@@ -19,6 +19,6 @@ Because no fraction is smallest, every measurement is an approximation to a chos
 ### Common mistake
 
 Density is a property of the whole set of fractions, not of one fixed grid. Between \(1/4\)
-and \(1/2\) there is no fraction with denominator \(4\), yet \(3/8\) lies between them.
+and \(1/2\) there is no fraction with denominator 4, yet \(3/8\) lies between them.
 The claim is that some fraction lies between any two distinct fractions, and the witness may
 need a denominator larger than either one.

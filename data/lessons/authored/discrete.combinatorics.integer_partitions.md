@@ -27,7 +27,7 @@ A partition using $m_k$ copies of the part $k$ contributes $k m_k$ to the total,
 
 List the partitions of 6 and count them.
 
-**Step 1.** Partitions with largest part 6: $6$.
+**Step 1.** Partitions with largest part 6: 6.
 
 **Step 2.** Largest part 5: $5+1$.
 

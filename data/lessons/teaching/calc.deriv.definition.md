@@ -54,10 +54,10 @@ The difference quotient is
 \[
 \frac{(3+h)^{2}-9}{h}=\frac{9+6h+h^{2}-9}{h}=6+h.
 \]
-For \(h\neq0\) this equals \(6+h\), and as \(h\to0\) it tends to \(6\). Hence
+For \(h\neq0\) this equals \(6+h\), and as \(h\to0\) it tends to 6. Hence
 \(f'(3)=6\).
 
-**Answer.** \(6\).
+**Answer.** 6.
 
 **Check.** The power rule gives \(f'(x)=2x\), so \(f'(3)=6\), in agreement. The
 tangent line at \((3,9)\) is \(y=9+6(x-3)\).
@@ -65,6 +65,6 @@ tangent line at \((3,9)\) is \(y=9+6(x-3)\).
 ### Common mistake
 
 The derivative is a limit of slopes, not the slope of a particular
-secant. Choosing \(h=0.01\) gives \(6.01\), which is close to but not equal to
+secant. Choosing \(h=0.01\) gives 6.01, which is close to but not equal to
 \(f'(3)\). Also \(f'(3)\) is a rate, not the value \(f(3)=9\); the two numbers
 answer different questions.

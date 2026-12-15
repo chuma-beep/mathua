@@ -32,7 +32,7 @@ The skip-gram objective makes the dot product of a word and its observed context
 **Step 2.** $\cos(u,v)=4/5=0.8$; $\cos(u,w)=-1/\sqrt5=-0.447$.
 **Step 3.** The first pair is similar, the second opposed.
 
-**Answer.** cosine $0.8$ and $-0.447$.
+**Answer.** cosine 0.8 and $-0.447$.
 
 **Check.** The norms are $\sqrt5$ each, so the normalisation matters: without it the dot products would be 4 and $-1$, a different ranking only by accident.
 

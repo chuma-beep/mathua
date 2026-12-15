@@ -26,18 +26,18 @@ The area of a spherical lune with angle $A$ is $2AR^2$, since a full turn gives 
 
 ## Worked example
 
-A spherical triangle has angles $70^\circ$, $80^\circ$ and $90^\circ$ on a sphere of radius $1$.
+A spherical triangle has angles $70^\circ$, $80^\circ$ and $90^\circ$ on a sphere of radius 1.
 
-**Step 1.** Converting, the sum is $4.1888$ rad.
+**Step 1.** Converting, the sum is 4.1888 rad.
 
 **Step 2.** The excess is $4.1888 - \pi \approx 1.0472$ rad, that is $60^\circ$.
 
 **Step 3.** The area is $1^2\cdot1.0472 \approx 1.047$ square units.
 
-**Answer.** The area is about $1.047$ on the unit sphere.
+**Answer.** The area is about 1.047 on the unit sphere.
 
 **Check.** The value is $1/12$ of the sphere's area $4\pi \approx 12.566$, consistent with an excess of $60^\circ$ out of $720^\circ$.
 
 ### Counterexample
 
-The excess is not the difference from $180^\circ$ in degrees applied directly to the area formula, and mixing units corrupts the result. Using $E = 60$ instead of $60\pi/180$ gives an area $60$ times too large. The formula requires radians, because the lune area $2AR^2$ uses the angle in radians.
+The excess is not the difference from $180^\circ$ in degrees applied directly to the area formula, and mixing units corrupts the result. Using $E = 60$ instead of $60\pi/180$ gives an area 60 times too large. The formula requires radians, because the lune area $2AR^2$ uses the angle in radians.

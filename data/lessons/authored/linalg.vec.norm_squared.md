@@ -46,4 +46,4 @@ Compute the length of $v=(3,-1,2)$.
 
 ### Common mistake
 
-Using $\sum|v_i|$ instead of the square root of the sum of squares; for this vector that would give $6$, which does not satisfy the parallelogram law.
+Using $\sum|v_i|$ instead of the square root of the sum of squares; for this vector that would give 6, which does not satisfy the parallelogram law.

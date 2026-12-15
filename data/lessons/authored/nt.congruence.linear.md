@@ -32,11 +32,11 @@ Solve $6x\equiv 9\pmod{15}$.
 
 **Step 1.** $g=\gcd(6,15)=3$ and $3\mid 9$, so solutions exist.
 
-**Step 2.** Divide the congruence and the modulus by $3$: $2x\equiv 3\pmod 5$.
+**Step 2.** Divide the congruence and the modulus by 3: $2x\equiv 3\pmod 5$.
 
 **Step 3.** $2^{-1}\equiv 3\pmod 5$, so $x\equiv 9\equiv 4\pmod 5$.
 
-**Step 4.** Lift to modulus $15$: $x\equiv 4,9,14$.
+**Step 4.** Lift to modulus 15: $x\equiv 4,9,14$.
 
 **Answer.** $x\equiv 4,9,14\pmod{15}$, exactly three solutions.
 

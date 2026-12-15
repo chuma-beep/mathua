@@ -32,11 +32,11 @@ Take $u=(1,2)^T$, $v=(3,4)^T$.
 
 **Step 1.** $uv^T=\begin{pmatrix}3&4\\6&8\end{pmatrix}$.
 
-**Step 2.** Row 2 is twice row 1, so the rank is one; the trace is $11$ and the determinant is $24-24=0$.
+**Step 2.** Row 2 is twice row 1, so the rank is one; the trace is 11 and the determinant is $24-24=0$.
 
 **Step 3.** The single nonzero eigenvalue is $v^Tu=11$, with eigenvector $u$.
 
-**Answer.** Rank one, trace 11, eigenvalues $11$ and $0$.
+**Answer.** Rank one, trace 11, eigenvalues 11 and 0.
 
 **Check.** $uv^Tu=(1,2)^T\cdot11=11u$, so $u$ is an eigenvector with eigenvalue 11.
 

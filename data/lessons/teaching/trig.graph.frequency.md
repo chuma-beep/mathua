@@ -37,7 +37,7 @@ The argument advances by $2\pi f$ per unit time, so it advances by $2\pi$ — on
 
 ## Worked example
 
-A wave has period $0.02$ s. Find its frequency and angular frequency.
+A wave has period 0.02 s. Find its frequency and angular frequency.
 
 **Step 1.** $f = 1/T = 50$ Hz.
 
@@ -45,10 +45,10 @@ A wave has period $0.02$ s. Find its frequency and angular frequency.
 
 **Step 3.** The model is $y = A\sin(100\pi t + \phi)$.
 
-**Answer.** Frequency $50$ Hz, angular frequency $100\pi$ rad/s.
+**Answer.** Frequency 50 Hz, angular frequency $100\pi$ rad/s.
 
-**Check.** In $0.02$ s the argument advances by $100\pi\cdot0.02 = 2\pi$, one full cycle, as required.
+**Check.** In 0.02 s the argument advances by $100\pi\cdot0.02 = 2\pi$, one full cycle, as required.
 
 ### Counterexample
 
-Frequency and angular frequency differ by $2\pi$, and substituting one for the other changes the period by that factor. A wave with $\omega = 6$ rad/s has frequency $6/(2\pi) \approx 0.955$ Hz, not $6$ Hz. Mixing the two units is a common error in signal problems and shifts every predicted timing.
+Frequency and angular frequency differ by $2\pi$, and substituting one for the other changes the period by that factor. A wave with $\omega = 6$ rad/s has frequency $6/(2\pi) \approx 0.955$ Hz, not 6 Hz. Mixing the two units is a common error in signal problems and shifts every predicted timing.

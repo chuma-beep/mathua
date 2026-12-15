@@ -32,9 +32,9 @@ Run the Euclidean algorithm in $\mathbb{Z}[i]$ with the norm $N(a+bi) = a^2 + b^
 
 **Step 2.** Divide $2 + i$ by $1 + i$: quotient $(3+i)/2$ rounds to $1 + i$ with $r = -i$.
 
-**Step 3.** Divide $1+i$ by $-i$: exactly $-1 + i$, remainder $0$.
+**Step 3.** Divide $1+i$ by $-i$: exactly $-1 + i$, remainder 0.
 
-**Answer.** The gcd is the last nonzero remainder up to units, here $1$, so $7+3i$ and $2+i$ are coprime.
+**Answer.** The gcd is the last nonzero remainder up to units, here 1, so $7+3i$ and $2+i$ are coprime.
 
 **Check.** $N(1+i) = 2 < N(2+i) = 5$ and $N(-i) = 1 < 2$, so the norms decrease as the algorithm requires.
 

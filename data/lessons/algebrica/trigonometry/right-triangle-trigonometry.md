@@ -111,11 +111,11 @@ Place the triangle with the angle at the origin and hypotenuse along the ray, sc
 
 ## Worked example
 
-A right triangle has hypotenuse $13$ and one leg $5$. Find the angles.
+A right triangle has hypotenuse 13 and one leg 5. Find the angles.
 
 **Step 1.** The other leg is $\sqrt{169 - 25} = 12$.
 
-**Step 2.** If $\theta$ is opposite the side $5$, then $\sin\theta = 5/13$.
+**Step 2.** If $\theta$ is opposite the side 5, then $\sin\theta = 5/13$.
 
 **Step 3.** So $\theta = \arcsin(5/13) \approx 22.6^\circ$, and the other angle is $67.4^\circ$.
 
@@ -125,4 +125,4 @@ A right triangle has hypotenuse $13$ and one leg $5$. Find the angles.
 
 ### Counterexample
 
-The ratios require a right angle, and applying them to an oblique triangle is a category error. In a triangle with sides $3, 4, 5$ but with the angle $3$-$4$ obtuse, the ratio $3/5$ is not the sine of the opposite angle, because the altitude falls outside the triangle; the law of cosines is needed instead. The right-triangle definitions presuppose the right angle that the unit circle generalises.
+The ratios require a right angle, and applying them to an oblique triangle is a category error. In a triangle with sides $3, 4, 5$ but with the angle 3-4 obtuse, the ratio $3/5$ is not the sine of the opposite angle, because the altitude falls outside the triangle; the law of cosines is needed instead. The right-triangle definitions presuppose the right angle that the unit circle generalises.

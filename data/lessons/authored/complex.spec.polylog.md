@@ -34,14 +34,14 @@ Evaluate $\operatorname{Li}_2(1/2)$ from the series and compare with the identit
 
 **Step 1.** Terms: $0.5 + 0.125 + 0.05556 + 0.03125 + 0.02 + \cdots$.
 
-**Step 2.** Summing twenty terms gives $0.58224$.
+**Step 2.** Summing twenty terms gives 0.58224.
 
 **Step 3.** The identity gives $\dfrac{9.8696}{12} - \dfrac{0.48045}{2} = 0.82247 - 0.24023 = 0.58224$.
 
-**Answer.** $0.58224$.
+**Answer.** 0.58224.
 
 **Check.** The two independent routes agree to five decimals, and the value lies below $\zeta(2)$ as expected since all terms are positive and $1/2 < 1$.
 
 ### Common mistake
 
-Using $\operatorname{Li}_2(z) = -\ln(1-z)$ (that is $\operatorname{Li}_1$). The dilogarithm is the integral of $-\ln(1-z)/z$; at $z=1/2$ the mistake would give $\ln 2 = 0.693$, not $0.582$.
+Using $\operatorname{Li}_2(z) = -\ln(1-z)$ (that is $\operatorname{Li}_1$). The dilogarithm is the integral of $-\ln(1-z)/z$; at $z=1/2$ the mistake would give $\ln 2 = 0.693$, not 0.582.

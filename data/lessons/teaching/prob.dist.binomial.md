@@ -46,7 +46,7 @@ A fair coin is tossed 10 times. Find $P(X=7)$ and the mean.
 
 **Answer.** $P(X=7)=0.1172$ and the mean is 5.
 
-**Check.** The masses for $k=0$ to $10$ sum to 1, and the distribution is symmetric about 5 because $p=0.5$.
+**Check.** The masses for $k=0$ to 10 sum to 1, and the distribution is symmetric about 5 because $p=0.5$.
 
 ### Common mistake
 

@@ -28,17 +28,17 @@ Stratification can improve precision when the strata are more homogeneous than t
 
 ## Worked example
 
-A population of $2000$ splits into $1200$ urban and $800$ rural residents. A proportional stratified sample of $100$ takes
+A population of 2000 splits into 1200 urban and 800 rural residents. A proportional stratified sample of 100 takes
 
 $$n_{\text{urban}} = 100\cdot\frac{1200}{2000} = 60, \qquad n_{\text{rural}} = 100\cdot\frac{800}{2000} = 40.$$
 
-A cluster design instead lists $40$ villages of $25$ residents each and selects $6$ villages, studying all $150$ residents in them. If the intraclass correlation within a village is $\rho = 0.1$, the design effect is
+A cluster design instead lists 40 villages of 25 residents each and selects 6 villages, studying all 150 residents in them. If the intraclass correlation within a village is $\rho = 0.1$, the design effect is
 
 $$1 + (m-1)\rho = 1 + 24(0.1) = 3.4,$$
 
-so the $150$ clustered observations carry about as much information as $150/3.4 \approx 44$ independent ones.
+so the 150 clustered observations carry about as much information as $150/3.4 \approx 44$ independent ones.
 
-A systematic sample from a list of $500$ with $n = 25$ uses interval $k = 500/25 = 20$. A random start of $7$ selects units $7, 27, 47, \dots, 487$.
+A systematic sample from a list of 500 with $n = 25$ uses interval $k = 500/25 = 20$. A random start of 7 selects units $7, 27, 47, \dots, 487$.
 
 ## Derivation
 

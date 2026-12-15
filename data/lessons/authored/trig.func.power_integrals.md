@@ -52,7 +52,7 @@ Compute $\int_0^{\pi/2}\sin^4 x\,dx$.
 
 **Answer.** The integral is $3\pi/16 \approx 0.589$.
 
-**Check.** The integrand is at most $1$ on an interval of length $\pi/2 \approx 1.571$, and $0.589$ is a plausible fraction of that area.
+**Check.** The integrand is at most 1 on an interval of length $\pi/2 \approx 1.571$, and 0.589 is a plausible fraction of that area.
 
 ### Counterexample
 

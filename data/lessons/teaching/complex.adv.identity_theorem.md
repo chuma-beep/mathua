@@ -44,8 +44,8 @@ Find every entire $f$ with $f(1/n)=1/n^2$ for all $n\ge1$.
 
 **Answer.** $f(z)=z^2$ is the only entire solution.
 
-**Check.** Any other candidate, say $f(z)=z^2+z\sin(\pi/z)$ (not entire at $0$), fails to be entire; and $f(z)=z^2$ satisfies every prescribed value exactly.
+**Check.** Any other candidate, say $f(z)=z^2+z\sin(\pi/z)$ (not entire at 0), fails to be entire; and $f(z)=z^2$ satisfies every prescribed value exactly.
 
 ### Common mistake
 
-The accumulation point must lie inside the domain. On the punctured plane $\mathbb{C}\setminus\{0\}$ the function $f(z)=\sin(\pi/z)$ is analytic and vanishes at $z=1/n$, whose only accumulation point is $0$, which is not in the domain; so $f$ is not identically zero and the theorem is not violated. Forgetting the domain condition turns a correct theorem into a false one.
+The accumulation point must lie inside the domain. On the punctured plane $\mathbb{C}\setminus\{0\}$ the function $f(z)=\sin(\pi/z)$ is analytic and vanishes at $z=1/n$, whose only accumulation point is 0, which is not in the domain; so $f$ is not identically zero and the theorem is not violated. Forgetting the domain condition turns a correct theorem into a false one.

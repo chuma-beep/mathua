@@ -38,7 +38,7 @@ Decide whether the three-state DFA over $\{0,1\}$ with states $q_0,q_1,q_2$, sta
 
 **Answer.** The run ends in $q_1\notin\{q_2\}$, so the word is rejected; the decision procedure halts after four steps.
 
-**Check.** The same machine accepts $010$ (ending in $q_2$) and accepts $110$ (run $q_0,q_1,q_0,q_2$), which shows the decision is not trivial and depends on the whole word.
+**Check.** The same machine accepts 010 (ending in $q_2$) and accepts 110 (run $q_0,q_1,q_0,q_2$), which shows the decision is not trivial and depends on the whole word.
 
 ### Common mistake
 

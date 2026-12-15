@@ -31,7 +31,7 @@ Take \(a_n=(-1)^{n-1}/n\), whose series converges by the alternating test, and \
 \sum_{n\ge 1}(-1)^{n-1}\frac{2+1/n}{n}
 =2\sum_{n\ge 1}\frac{(-1)^{n-1}}{n}+\sum_{n\ge 1}\frac{(-1)^{n-1}}{n^2}.
 \]
-Both pieces on the right converge, so the product converges, with value \(2\ln 2+\pi^2/12=1.386294+0.822467=2.208761\). The partial sums confirm the size: \(3\), \(1.75\), \(2.527778\), \(1.965278\), \(2.405278\), and by the tenth term \(2.109233\), closing on \(2.208761\) from both sides.
+Both pieces on the right converge, so the product converges, with value \(2\ln 2+\pi^2/12=1.386294+0.822467=2.208761\). The partial sums confirm the size: 3, 1.75, 2.527778, 1.965278, 2.405278, and by the tenth term 2.109233, closing on 2.208761 from both sides.
 
 ## Derivation
 

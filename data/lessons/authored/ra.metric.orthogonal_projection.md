@@ -22,7 +22,7 @@ Let $H$ be a Hilbert space and $M \subseteq H$ a closed linear subspace. For eve
 
 ## Proof
 
-Let $d = \inf_{m \in M}\|x - m\|$ and choose $m_n$ with $\|x - m_n\| \to d$. The parallelogram law applied to $x - m_n$ and $x - m_k$ gives $\|m_n - m_k\|^2 = 2\|x - m_n\|^2 + 2\|x - m_k\|^2 - 4\|x - (m_n+m_k)/2\|^2 \le 2\|x-m_n\|^2 + 2\|x-m_k\|^2 - 4d^2$, which tends to $0$, so $(m_n)$ is Cauchy; closedness puts its limit $m$ in $M$ and continuity gives $\|x - m\| = d$. Uniqueness follows from the same identity. If $\langle x - m, u\rangle = c \ne 0$ for some unit $u \in M$, then $m + \frac{c}{2}u$ is closer to $x$, since the squared distance drops by $|c|^2/4$.
+Let $d = \inf_{m \in M}\|x - m\|$ and choose $m_n$ with $\|x - m_n\| \to d$. The parallelogram law applied to $x - m_n$ and $x - m_k$ gives $\|m_n - m_k\|^2 = 2\|x - m_n\|^2 + 2\|x - m_k\|^2 - 4\|x - (m_n+m_k)/2\|^2 \le 2\|x-m_n\|^2 + 2\|x-m_k\|^2 - 4d^2$, which tends to 0, so $(m_n)$ is Cauchy; closedness puts its limit $m$ in $M$ and continuity gives $\|x - m\| = d$. Uniqueness follows from the same identity. If $\langle x - m, u\rangle = c \ne 0$ for some unit $u \in M$, then $m + \frac{c}{2}u$ is closer to $x$, since the squared distance drops by $|c|^2/4$.
 
 ## Worked example
 
@@ -40,4 +40,4 @@ Project $x = (1,2,3)$ onto $M = \{(t,t,0)\}$ in $\mathbb{R}^3$.
 
 ### Counterexample
 
-Closedness is required. In $\ell^2$ let $M$ be the subspace of finitely supported sequences, which is not closed. Take $x = (1, 1/2, 1/3, \ldots)$, which lies in $\ell^2$. Every truncation $m_n$ gives $\|x - m_n\|$ decreasing to $0$, so $d = 0$, yet no finitely supported sequence equals $x$, and the infimum is not attained. The nearest point exists only because a closed subspace contains its limits.
+Closedness is required. In $\ell^2$ let $M$ be the subspace of finitely supported sequences, which is not closed. Take $x = (1, 1/2, 1/3, \ldots)$, which lies in $\ell^2$. Every truncation $m_n$ gives $\|x - m_n\|$ decreasing to 0, so $d = 0$, yet no finitely supported sequence equals $x$, and the infimum is not attained. The nearest point exists only because a closed subspace contains its limits.

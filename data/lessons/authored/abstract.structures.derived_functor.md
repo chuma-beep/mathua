@@ -34,13 +34,13 @@ Compute $\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/3)$.
 
 **Step 1.** Resolve $\mathbb{Z}/2$ by $0 \to \mathbb{Z} \xrightarrow{2}\mathbb{Z} \to 0$.
 
-**Step 2.** Tensor with $\mathbb{Z}/3$: the map becomes multiplication by $2$ on $\mathbb{Z}/3$, which is invertible.
+**Step 2.** Tensor with $\mathbb{Z}/3$: the map becomes multiplication by 2 on $\mathbb{Z}/3$, which is invertible.
 
 **Step 3.** The homology at the left is the kernel of an isomorphism, hence zero.
 
-**Answer.** $\operatorname{Tor}_1 = 0$, matching the coprimality of $2$ and $3$.
+**Answer.** $\operatorname{Tor}_1 = 0$, matching the coprimality of 2 and 3.
 
-**Check.** The general formula $\operatorname{Tor}_1(\mathbb{Z}/m,\mathbb{Z}/n) \cong \mathbb{Z}/\gcd(m,n)$ gives $0$ for coprime moduli, agreeing.
+**Check.** The general formula $\operatorname{Tor}_1(\mathbb{Z}/m,\mathbb{Z}/n) \cong \mathbb{Z}/\gcd(m,n)$ gives 0 for coprime moduli, agreeing.
 
 ### Counterexample
 

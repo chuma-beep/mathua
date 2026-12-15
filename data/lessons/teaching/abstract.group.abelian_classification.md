@@ -40,15 +40,15 @@ Induct on $|G|$. If $G$ has a proper nontrivial subgroup $H$ with $G \cong H \ti
 
 Classify abelian groups of order $72 = 2^3 \cdot 3^2$.
 
-**Step 1.** Partitions of $3$: $3$, $2+1$, $1+1+1$; partitions of $2$: $2$, $1+1$.
+**Step 1.** Partitions of 3: 3, $2+1$, $1+1+1$; partitions of 2: 2, $1+1$.
 
 **Step 2.** This gives $3 \times 2 = 6$ combinations.
 
 **Step 3.** They are $C_8 \times C_9$, $C_8 \times C_3 \times C_3$, $C_4 \times C_2 \times C_9$, $C_4 \times C_2 \times C_3^2$, $C_2^3 \times C_9$, $C_2^3 \times C_3^2$.
 
-**Answer.** There are exactly six abelian groups of order $72$, up to isomorphism.
+**Answer.** There are exactly six abelian groups of order 72, up to isomorphism.
 
-**Check.** Each has order $72$ and the partition counts $p(3)p(2) = 3\cdot2 = 6$ match the enumeration, confirming completeness.
+**Check.** Each has order 72 and the partition counts $p(3)p(2) = 3\cdot2 = 6$ match the enumeration, confirming completeness.
 
 ### Counterexample
 

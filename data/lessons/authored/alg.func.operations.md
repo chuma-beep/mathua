@@ -38,7 +38,7 @@ For $f,g$ with domains $D_f,D_g$, the domain of $f+g$, $f-g$ and $fg$ is $D_f\\c
 
 **Answer.** Domain $[0,2)\cup(2,\infty)$.
 
-**Check.** At $x=4$: $f=2$, $g=1/2$, sum $2.5$; at $x=2$ the sum is undefined.
+**Check.** At $x=4$: $f=2$, $g=1/2$, sum 2.5; at $x=2$ the sum is undefined.
 
 ### Common mistake
 

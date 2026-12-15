@@ -30,9 +30,9 @@ Show that $L=\{0^n1^n:n\ge0\}$ is not regular.
 
 **Step 1.** Suppose $L$ is regular with pumping length $p$, and take $w=0^p1^p\in L$.
 
-**Step 2.** The lemma gives $w=xyz$ with $|xy|\le p$ and $|y|\ge1$, so $y$ consists only of $0$s, say $y=0^t$ with $t\ge1$.
+**Step 2.** The lemma gives $w=xyz$ with $|xy|\le p$ and $|y|\ge1$, so $y$ consists only of 0s, say $y=0^t$ with $t\ge1$.
 
-**Step 3.** Pump with $k=2$: the word $xy^2z=0^{p+t}1^p$ has more $0$s than $1$s.
+**Step 3.** Pump with $k=2$: the word $xy^2z=0^{p+t}1^p$ has more 0s than 1s.
 
 **Step 4.** That word is not in $L$, contradicting the lemma.
 

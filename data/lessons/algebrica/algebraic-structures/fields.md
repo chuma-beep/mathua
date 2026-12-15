@@ -105,7 +105,7 @@ A commutative ring $R$ is a field if and only if its only ideals are $(0)$ and $
 
 ## Proof
 
-If $R$ is a field and $I \ne 0$ an ideal, take $0 \ne a \in I$; then $a$ is a unit, so $1 = a^{-1}a \in I$ and $I = R$. Conversely if the only ideals are the two, take $0 \ne a$; the ideal $(a)$ is nonzero, hence all of $R$, so $1 = ra$ for some $r$ and $a$ is a unit. So every nonzero element is invertible. Simplicity of $R$ as a module over itself means the only submodules, that is ideals, are $0$ and $R$.
+If $R$ is a field and $I \ne 0$ an ideal, take $0 \ne a \in I$; then $a$ is a unit, so $1 = a^{-1}a \in I$ and $I = R$. Conversely if the only ideals are the two, take $0 \ne a$; the ideal $(a)$ is nonzero, hence all of $R$, so $1 = ra$ for some $r$ and $a$ is a unit. So every nonzero element is invertible. Simplicity of $R$ as a module over itself means the only submodules, that is ideals, are 0 and $R$.
 
 ## Worked example
 
@@ -113,13 +113,13 @@ Determine the simple modules over a field $k$.
 
 **Step 1.** Submodules of a $k$-vector space are subspaces.
 
-**Step 2.** A space has no proper nonzero subspace exactly when its dimension is $1$.
+**Step 2.** A space has no proper nonzero subspace exactly when its dimension is 1.
 
 **Step 3.** So the simple modules are the one-dimensional spaces.
 
 **Answer.** Every simple $k$-module is isomorphic to $k$ itself.
 
-**Check.** A one-dimensional space has exactly two subspaces, $0$ and the whole space, matching the definition of simplicity.
+**Check.** A one-dimensional space has exactly two subspaces, 0 and the whole space, matching the definition of simplicity.
 
 ### Counterexample
 

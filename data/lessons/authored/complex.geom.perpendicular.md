@@ -34,7 +34,7 @@ Decide whether $z=2+i$ and $w=1-2i$ are perpendicular.
 
 **Step 1.** $\overline z w=(2-i)(1-2i)=2-4i-i+2i^{2}=0-5i$.
 
-**Step 2.** The real part is $0$.
+**Step 2.** The real part is 0.
 
 **Answer.** They are perpendicular.
 

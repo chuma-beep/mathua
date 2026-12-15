@@ -26,9 +26,9 @@ Interpret the map $f(z) = (1 + i)z + (2 - i)$ geometrically and find the image o
 
 **Step 1.** $1 + i = \sqrt2 e^{i\pi/4}$: scale by $\sqrt2$ and rotate by $\pi/4$.
 
-**Step 2.** Translation by $2 - i$ moves the centre from $0$ to $2 - i$.
+**Step 2.** Translation by $2 - i$ moves the centre from 0 to $2 - i$.
 
-**Step 3.** The unit circle has radius $1$, so its image is a circle of radius $\sqrt2$ centred at $2 - i$.
+**Step 3.** The unit circle has radius 1, so its image is a circle of radius $\sqrt2$ centred at $2 - i$.
 
 **Answer.** The image is $\{w : |w - (2 - i)| = \sqrt2\}$.
 

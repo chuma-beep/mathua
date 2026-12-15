@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (the Hopf bifurcation)
 
-Suppose $x'=F(x,\mu)$ has an equilibrium at $0$ with linearisation having eigenvalues $\alpha(\mu)\pm i\beta(\mu)$, that $\alpha(\mu_0)=0$, $\beta(\mu_0)\neq0$, and $\alpha'(\mu_0)\neq0$. Then a branch of periodic orbits emerges at $\mu_0$, supercritical (stable) when the first Lyapunov coefficient is negative.
+Suppose $x'=F(x,\mu)$ has an equilibrium at 0 with linearisation having eigenvalues $\alpha(\mu)\pm i\beta(\mu)$, that $\alpha(\mu_0)=0$, $\beta(\mu_0)\neq0$, and $\alpha'(\mu_0)\neq0$. Then a branch of periodic orbits emerges at $\mu_0$, supercritical (stable) when the first Lyapunov coefficient is negative.
 
 ## Proof
 
@@ -38,7 +38,7 @@ $x'=\mu x-y-x(x^2+y^2)$, $y'=x+\mu y-y(x^2+y^2)$.
 
 **Answer.** Supercritical Hopf at $\mu=0$ with amplitude $\sqrt\mu$ and period $2\pi$.
 
-**Check.** At $\mu=0.04$, $r=0.2$; linearising in $r$ about $0.2$ gives $\dot r\approx-0.08(r-0.2)$, stable.
+**Check.** At $\mu=0.04$, $r=0.2$; linearising in $r$ about 0.2 gives $\dot r\approx-0.08(r-0.2)$, stable.
 
 ### Common mistake
 

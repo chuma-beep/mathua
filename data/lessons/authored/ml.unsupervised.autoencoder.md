@@ -28,11 +28,11 @@ For linear maps the objective is $\|x-DEx\|^2$, minimised over all rank-$k$ fact
 
 ## Worked example
 
-**Step 1.** Data with covariance eigenvalues $4,1,0.5$, bottleneck 1.
-**Step 2.** The optimal reconstruction error is $1.5$, the sum of the discarded eigenvalues.
+**Step 1.** Data with covariance eigenvalues 4,1,0.5, bottleneck 1.
+**Step 2.** The optimal reconstruction error is 1.5, the sum of the discarded eigenvalues.
 **Step 3.** PCA with one component has exactly the same error.
 
-**Answer.** reconstruction error $1.5$, equal to PCA's.
+**Answer.** reconstruction error 1.5, equal to PCA's.
 
 **Check.** The equality is forced by Eckart-Young; the two methods differ only in whether the latent coordinate is the principal direction or a rotation of it.
 

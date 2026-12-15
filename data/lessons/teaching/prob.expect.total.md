@@ -34,7 +34,7 @@ A two-stage experiment: a coin with success probability $p$ is chosen uniformly 
 
 **Answer.** $E[X]=1$.
 
-**Check.** Both routes agree: the mixture success probability is the average of $0.3$ and $0.7$, so two trials give mean 1.
+**Check.** Both routes agree: the mixture success probability is the average of 0.3 and 0.7, so two trials give mean 1.
 
 ### Common mistake
 

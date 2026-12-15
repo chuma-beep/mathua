@@ -44,4 +44,4 @@ Compute $|6|_2$, $|6|_3$ and $|6|_5$.
 
 ### Counterexample
 
-The $p$-adic absolute value is not Archimedean, so familiar bounds fail. In $\mathbb{Q}_p$ the sequence $p^n$ tends to $0$ while $n$ does not, and $\sum p^n$ converges even though the terms do not tend to zero in the usual sense — they do tend to zero $p$-adically, which is what matters. Any argument importing the Archimedean triangle inequality into $\mathbb{Q}_p$ breaks at the ultrametric step.
+The $p$-adic absolute value is not Archimedean, so familiar bounds fail. In $\mathbb{Q}_p$ the sequence $p^n$ tends to 0 while $n$ does not, and $\sum p^n$ converges even though the terms do not tend to zero in the usual sense — they do tend to zero $p$-adically, which is what matters. Any argument importing the Archimedean triangle inequality into $\mathbb{Q}_p$ breaks at the ultrametric step.

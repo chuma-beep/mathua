@@ -40,7 +40,7 @@ Take $p=11$ and $a=9$.
 
 **Answer.** The roots of $x^{2}\equiv 9\pmod{11}$ are $x\equiv 3$ and $x\equiv 8$.
 
-**Check.** $3^{2}=9$ and $8^{2}=64=55+9\equiv 9\pmod{11}$, and no other residue squares to $9$ because a quadratic has at most two roots mod a prime.
+**Check.** $3^{2}=9$ and $8^{2}=64=55+9\equiv 9\pmod{11}$, and no other residue squares to 9 because a quadratic has at most two roots mod a prime.
 
 ### Common mistake
 

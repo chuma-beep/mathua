@@ -37,7 +37,7 @@ From $\tan\theta = \sinh x$ with $\theta = \operatorname{gd} x$, the identity $1
 
 ## Worked example
 
-Find the Gudermannian of $1$ and verify both relations.
+Find the Gudermannian of 1 and verify both relations.
 
 **Step 1.** $\sinh 1 \approx 1.1752$, so $\theta = \arctan 1.1752 \approx 0.8658$.
 

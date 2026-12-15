@@ -4,7 +4,7 @@ Adadelta adapts the step size per coordinate and removes the global learning rat
 
 ## Running averages
 
-Write \(g_t = \nabla f(x_{t-1})\) for the gradient at the current point, let \(\rho \in (0,1)\) be the decay rate, usually \(0.9\) or \(0.95\), and let \(\varepsilon > 0\) be a small constant, usually \(10^{-6}\). The two accumulators are
+Write \(g_t = \nabla f(x_{t-1})\) for the gradient at the current point, let \(\rho \in (0,1)\) be the decay rate, usually 0.9 or 0.95, and let \(\varepsilon > 0\) be a small constant, usually \(10^{-6}\). The two accumulators are
 
 \[
 E[g^2]_t = \rho\, E[g^2]_{t-1} + (1-\rho)\, g_t^2,
@@ -33,10 +33,10 @@ Taking the quotient of the two root mean squares is a units argument. The numera
 Worked three steps on \(f(x) = x^2\), starting with \(\rho = 0.5\), \(\varepsilon = 0\), and the accumulators already warmed to \(E[g^2]_{t-1} = 4\) and \(E[\Delta x^2]_{t-1} = 1\).
 
 1. At the current point \(g_t = 3\). The quotient is \(\sqrt{1}/\sqrt{4} = 0.5\), so \(\Delta x = -1.5\). The new averages are \(E[g^2] = 0.5 \cdot 4 + 0.5 \cdot 9 = 6.5\) and \(E[\Delta x^2] = 0.5 \cdot 1 + 0.5 \cdot 2.25 = 1.625\).
-2. Suppose the next gradient is \(0.5\). The quotient is \(\sqrt{1.625}/\sqrt{6.5} = 1.2748/2.5495 = 0.5\), so \(\Delta x = -0.25\). The averages become \(E[g^2] = 3.375\) and \(E[\Delta x^2] = 0.844\).
-3. Suppose the next gradient is \(0.1\). The quotient is \(\sqrt{0.844}/\sqrt{3.375} = 0.9187/1.8371 = 0.5\), so \(\Delta x = -0.05\).
+2. Suppose the next gradient is 0.5. The quotient is \(\sqrt{1.625}/\sqrt{6.5} = 1.2748/2.5495 = 0.5\), so \(\Delta x = -0.25\). The averages become \(E[g^2] = 3.375\) and \(E[\Delta x^2] = 0.844\).
+3. Suppose the next gradient is 0.1. The quotient is \(\sqrt{0.844}/\sqrt{3.375} = 0.9187/1.8371 = 0.5\), so \(\Delta x = -0.05\).
 
-The quotient is stable at about \(0.5\) here because the ratio of accumulated step and gradient scales is stable; with a real gradient sequence it drifts as one average outruns the other.
+The quotient is stable at about 0.5 here because the ratio of accumulated step and gradient scales is stable; with a real gradient sequence it drifts as one average outruns the other.
 
 ## Behaviour
 
@@ -48,11 +48,11 @@ The accumulators can also be read as a memory of step size. Early in training bo
 
 ## Worked example
 
-Run one Adadelta step with decay \(0.9\) on a gradient of \(2\), starting from zero accumulators.
+Run one Adadelta step with decay 0.9 on a gradient of 2, starting from zero accumulators.
 
-**Step 1. Gradient accumulator.** \(E_g=0.9(0)+0.1(4)=0.4\), so the root is \(0.632\).
+**Step 1. Gradient accumulator.** \(E_g=0.9(0)+0.1(4)=0.4\), so the root is 0.632.
 
-**Step 2. Parameter accumulator.** \(E_x=0\) at the first step, so its root is \(0\) and the update is \(0\cdot2/0.632=0\).
+**Step 2. Parameter accumulator.** \(E_x=0\) at the first step, so its root is 0 and the update is \(0\cdot2/0.632=0\).
 
 **Step 3. Consequence.** The first step does nothing and the accumulators have to build before movement starts.
 

@@ -30,9 +30,9 @@ Solve \(\min\tfrac12(\theta-3)^2+|\theta|\).
 
 **Step 3. Compare with a small value.** For \(y=0.5\) the same computation gives \(\theta=0.5-1=-0.5\), which contradicts the positive assumption; the correct answer is \(\theta=0\).
 
-**Answer.** The lasso solution is the soft threshold \(\mathrm{soft}(y,\lambda)\): \(2\) for \(y=3\) and \(0\) for \(y=0.5\).
+**Answer.** The lasso solution is the soft threshold \(\mathrm{soft}(y,\lambda)\): 2 for \(y=3\) and 0 for \(y=0.5\).
 
-**Check.** At \(\theta=2\) the objective is \(0.5+2=2.5\), and at \(\theta=3\) it is \(3\), so the thresholded point is indeed lower.
+**Check.** At \(\theta=2\) the objective is \(0.5+2=2.5\), and at \(\theta=3\) it is 3, so the thresholded point is indeed lower.
 
 ## Derivation
 

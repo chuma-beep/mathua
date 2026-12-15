@@ -38,7 +38,7 @@ So countable base is essential: without it, regularity plus Hausdorff cannot pro
 
 ## Proof sketch with the essential steps.
 
-Let $\mathcal{B}=\{B_n\}$ be a countable base. For each pair $(m,n)$ with $\overline{B_m}\subseteq B_n$, regularity and Urysohn's lemma give a continuous $g_{mn} : X \to [0,1]$ that is $1$ on $\overline{B_m}$ and $0$ outside $B_n$. There are countably many such pairs, so enumerate the resulting functions as $g_1,g_2,\dots$ and define
+Let $\mathcal{B}=\{B_n\}$ be a countable base. For each pair $(m,n)$ with $\overline{B_m}\subseteq B_n$, regularity and Urysohn's lemma give a continuous $g_{mn} : X \to [0,1]$ that is 1 on $\overline{B_m}$ and 0 outside $B_n$. There are countably many such pairs, so enumerate the resulting functions as $g_1,g_2,\dots$ and define
 $$ G : X \to [0,1]^{\mathbb{N}}, \qquad G(x) = (g_1(x)/1,\, g_2(x)/2,\, g_3(x)/3,\dots). $$
 The series converges uniformly, so $G$ is continuous into the Hilbert cube. It is injective: if $x \ne y$, choose $B_n$ containing $x$ with $y \notin B_n$, then $B_m$ with $x \in B_m$ and $\overline{B_m}\subseteq B_n$, and the corresponding $g_{mn}$ separates $x$ from $y$.
 

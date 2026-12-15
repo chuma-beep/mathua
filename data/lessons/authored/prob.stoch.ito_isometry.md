@@ -45,7 +45,7 @@ Take \(f_s=s\) on \([0,T]\). Then
 \]
 With \(T=2\) the variance is \(8/3\approx2.6667\) and the standard deviation is \(\sqrt{8/3}\approx1.6330\).
 
-**Answer.** The variance is \(T^3/3\); for \(T=2\) it is \(8/3\) and the standard deviation is about \(1.6330\).
+**Answer.** The variance is \(T^3/3\); for \(T=2\) it is \(8/3\) and the standard deviation is about 1.6330.
 
 **Check.** The direct computation agrees: \(X_T=\int_0^T s\,dB_s\) is Gaussian with mean zero, and its variance is \(T^3/3\) by the isometry. For \(T=1\) this gives \(1/3\), which is also \(\mathrm{Var}(B_1^2/2-B_1/2)\) after integration by parts.
 

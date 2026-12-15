@@ -48,7 +48,7 @@ When \(f'(a)\neq0\) this gives \(m=-1/f'(a)\). When \(f'(a)=0\), the tangent is 
 
 ## Worked example
 
-Find the normal line to \(y=x^2\) at \((2,4)\). The derivative is \(2x\), so the tangent slope is \(4\) and the normal slope is \(-1/4\). The line is
+Find the normal line to \(y=x^2\) at \((2,4)\). The derivative is \(2x\), so the tangent slope is 4 and the normal slope is \(-1/4\). The line is
 \[
 y-4=-\frac{1}{4}(x-2).
 \]

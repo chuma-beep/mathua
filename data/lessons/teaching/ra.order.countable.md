@@ -30,7 +30,7 @@ Show $\mathbb{Q}$ is countable.
 
 **Step 2.** The diagonal enumeration of $\mathbb{N}^2$ lists $(1,1),(1,2),(2,1),(1,3),(2,2),(3,1),\ldots$, giving an enumeration of $\mathbb{Q}^+$ after duplicates are dropped.
 
-**Step 3.** Adjoin $0$ and the negatives by interleaving.
+**Step 3.** Adjoin 0 and the negatives by interleaving.
 
 **Answer.** $\mathbb{Q}$ is the union of three countable sets, hence countable.
 

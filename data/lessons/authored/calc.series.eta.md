@@ -20,7 +20,7 @@ At \(s=2\),
 \[
 \eta(2)=1-\frac14+\frac19-\frac1{16}+\frac1{25}-\cdots
 \]
-The partial sums are \(1\), \(0.75\), \(0.861111\), \(0.798611\), \(0.838611\), \(0.810833\), and they close on \(0.822467\). The factor \(1-2^{1-s}\) at \(s=2\) is \(1/2\), so the closed form gives
+The partial sums are 1, 0.75, 0.861111, 0.798611, 0.838611, 0.810833, and they close on 0.822467. The factor \(1-2^{1-s}\) at \(s=2\) is \(1/2\), so the closed form gives
 \[
 \eta(2)=\frac12\zeta(2)=\frac12\cdot\frac{\pi^2}{6}=\frac{\pi^2}{12}=0.822467.
 \]

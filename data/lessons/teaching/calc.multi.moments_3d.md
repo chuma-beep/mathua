@@ -30,7 +30,7 @@ The moment of inertia about an axis is the sum over mass elements of mass times 
 
 ## Worked example
 
-A solid cylinder has radius $1$, height $2$, density $\rho=1$, and sits on $z=0$. Find its mass, $\bar z$ and $I_z$.
+A solid cylinder has radius 1, height 2, density $\rho=1$, and sits on $z=0$. Find its mass, $\bar z$ and $I_z$.
 
 **Step 1.** Mass: volume times density, $V=\pi\cdot1^2\cdot2=2\pi$, so $m=2\pi$.
 

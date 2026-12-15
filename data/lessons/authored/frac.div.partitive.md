@@ -19,6 +19,6 @@ Sharing division asks for the size of one share and multiplication by the number
 ### Common mistake
 
 Sharing among \(n\) people divides the amount; it does not multiply it. For \(\frac{3}{4}\)
-shared among \(3\) the share is \(\frac{3}{4} \times \frac{1}{3} = \frac{1}{4}\), not
+shared among 3 the share is \(\frac{3}{4} \times \frac{1}{3} = \frac{1}{4}\), not
 \(\frac{3}{4} \times 3 = \frac{9}{4}\). Multiplying by the number of shares runs the problem
 backwards.

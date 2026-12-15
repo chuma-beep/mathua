@@ -23,7 +23,7 @@ The series \(\sum_{n\ge 1}(-1)^{n-1}/n\) converges to \(\ln 2\), so Abel's theor
 \[
 \lim_{x\to 1^-}\sum_{n\ge 1}\frac{(-1)^{n-1}}{n}x^n=\ln 2.
 \]
-Inside the radius the sum is \(\ln(1+x)\), and \(\ln(1+1)=\ln 2\). At \(x=0.9\) the series gives \(\ln 1.9=0.641854\), and the tenth partial sum is \(0.641854\) to six places, while at \(x=0.99\) the sum is \(0.688134=\ln 1.99\). The interior sums approach the boundary value from below.
+Inside the radius the sum is \(\ln(1+x)\), and \(\ln(1+1)=\ln 2\). At \(x=0.9\) the series gives \(\ln 1.9=0.641854\), and the tenth partial sum is 0.641854 to six places, while at \(x=0.99\) the sum is \(0.688134=\ln 1.99\). The interior sums approach the boundary value from below.
 
 ## Derivation
 

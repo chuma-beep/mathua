@@ -38,7 +38,7 @@ The Lagrangian of the constrained problem is the penalised objective with a mult
 **Step 2.** $\lambda=0$: $w=2$; $\lambda=1$: $w=1$; $\lambda=3$: $w=0.5$.
 **Step 3.** As $\lambda\to\infty$, $w\to0$.
 
-**Answer.** shrinkage $2,1,0.5$ for $\lambda=0,1,3$.
+**Answer.** shrinkage 2,1,0.5 for $\lambda=0,1,3$.
 
 **Check.** The ratio $w(\lambda)=2/(1+\lambda)$ traces the whole path, decreasing monotonically.
 

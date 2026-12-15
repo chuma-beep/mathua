@@ -48,4 +48,4 @@ Given \(\varepsilon=0.01\), the choice \(\delta=0.001\) gives \(h^2\le 0.001|h|<
 
 ### Common mistake
 
-The epsilon-delta condition for the derivative is strictly stronger than continuity: continuity controls \(|f(a+h)-f(a)|\), while differentiability controls the deviation from a line. The function \(|x|\) is continuous at \(0\) and fails the derivative condition there. Another error is to let \(\delta\) depend on \(h\); it may depend on \(\varepsilon\) and \(a\) only.
+The epsilon-delta condition for the derivative is strictly stronger than continuity: continuity controls \(|f(a+h)-f(a)|\), while differentiability controls the deviation from a line. The function \(|x|\) is continuous at 0 and fails the derivative condition there. Another error is to let \(\delta\) depend on \(h\); it may depend on \(\varepsilon\) and \(a\) only.

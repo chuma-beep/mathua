@@ -43,7 +43,7 @@ $$\iiint_E z\,dV=\iint_D\frac{(1-x-y)^2}{2}\,dA=\int_0^1\frac{(1-x)^3}{6}\,dx=\f
 
 **Answer.** $V=\tfrac16$ and $\bar z=\tfrac14$; by symmetry $\bar x=\bar y=\tfrac14$ as well.
 
-**Check.** The tetrahedron is the standard simplex scaled by $1$; its centroid is the average of its four vertices, $\frac{(0,0,0)+(1,0,0)+(0,1,0)+(0,0,1)}{4}=(\tfrac14,\tfrac14,\tfrac14)$, matching Step 4.
+**Check.** The tetrahedron is the standard simplex scaled by 1; its centroid is the average of its four vertices, $\frac{(0,0,0)+(1,0,0)+(0,1,0)+(0,0,1)}{4}=(\tfrac14,\tfrac14,\tfrac14)$, matching Step 4.
 
 ### Common mistake
 

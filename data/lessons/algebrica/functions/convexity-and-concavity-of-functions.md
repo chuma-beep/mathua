@@ -122,7 +122,7 @@ the two equations, cancels the linear terms:
 f(a)+f(b)=2f(c)+\tfrac12\left(f''(\xi_{1})+f''(\xi_{2})\right)
 \left(\frac{b-a}{2}\right)^{2}.
 \]
-Since both second derivatives are at least \(0\),
+Since both second derivatives are at least 0,
 \(f(c)\le\bigl(f(a)+f(b)\bigr)/2\), which is the midpoint form of convexity.
 Midpoint convexity together with continuity gives the full chord inequality:
 repeated bisection proves it for dyadic weights, and continuity extends it to

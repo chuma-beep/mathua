@@ -40,7 +40,7 @@ Reidemeister's theorem states that two diagrams of the same link are related by 
 
 Compute $V$ of the trefoil using the skein relation and the known value for the Hopf link.
 
-**Step 1.** For the Hopf link $H$ with linking number $1$, the bracket computation gives $V_H = -t^{-5/2} - t^{-1/2}$.
+**Step 1.** For the Hopf link $H$ with linking number 1, the bracket computation gives $V_H = -t^{-5/2} - t^{-1/2}$.
 
 **Step 2.** Apply the skein relation to one crossing of the trefoil: the $L_+$ diagram is the trefoil, the $L_-$ is the unknot, and the $L_0$ is the Hopf link.
 

@@ -34,14 +34,14 @@ Compute the exponent of $S_3$ and of $D_4$.
 
 **Step 1.** In $S_3$ the element orders are $1, 2, 3$, so the exponent is $6 = |S_3|$.
 
-**Step 2.** In $D_4$ the orders are $1, 2, 4$, so the exponent is $4$, while $|D_4| = 8$.
+**Step 2.** In $D_4$ the orders are $1, 2, 4$, so the exponent is 4, while $|D_4| = 8$.
 
 **Step 3.** Both exponents divide the group order.
 
 **Answer.** $\exp(S_3) = 6$ and $\exp(D_4) = 4$.
 
-**Check.** The element $r$ of $D_4$ has order $4$, so the exponent is at least $4$, and every element satisfies $g^4 = e$, so it is exactly $4$.
+**Check.** The element $r$ of $D_4$ has order 4, so the exponent is at least 4, and every element satisfies $g^4 = e$, so it is exactly 4.
 
 ### Counterexample
 
-The exponent can be a proper divisor of the order, so it does not detect the group size. Every nonidentity element of $C_2 \times C_2$ has order $2$, giving exponent $2$ for a group of order $4$; the same exponent occurs for $C_2$ of order $2$. Exponent and order together give more information than either alone, which is why both appear in the classification of groups of small order.
+The exponent can be a proper divisor of the order, so it does not detect the group size. Every nonidentity element of $C_2 \times C_2$ has order 2, giving exponent 2 for a group of order 4; the same exponent occurs for $C_2$ of order 2. Exponent and order together give more information than either alone, which is why both appear in the classification of groups of small order.

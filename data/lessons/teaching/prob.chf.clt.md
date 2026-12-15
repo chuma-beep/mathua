@@ -40,7 +40,7 @@ A fair coin is tossed 100 times. Estimate $P(S_{100}\le45)$ by the normal approx
 
 **Answer.** $P(S_{100}\le45)\approx0.1841$.
 
-**Check.** The exact binomial probability is $0.1841$ to four places, so the approximation is accurate at $n=100$; without the correction the estimate would be $\Phi(-1)=0.1587$, which is further from the truth.
+**Check.** The exact binomial probability is 0.1841 to four places, so the approximation is accurate at $n=100$; without the correction the estimate would be $\Phi(-1)=0.1587$, which is further from the truth.
 
 ### Common mistake
 

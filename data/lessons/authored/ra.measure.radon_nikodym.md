@@ -40,4 +40,4 @@ Find the density of $\nu(E) = \int_E 3x^2\,dx$ with respect to Lebesgue measure.
 
 ### Counterexample
 
-Absolute continuity cannot be dropped. Let $\nu = \delta_0$, the point mass at the origin, and $\mu$ Lebesgue measure. Then $\mu(\{0\}) = 0$ while $\nu(\{0\}) = 1$, so $\nu$ is not absolutely continuous and no density exists: a density $f$ would give $\int_{\{0\}}f = 0$, never $1$. The Lebesgue decomposition separates such a measure into an absolutely continuous part and a singular part.
+Absolute continuity cannot be dropped. Let $\nu = \delta_0$, the point mass at the origin, and $\mu$ Lebesgue measure. Then $\mu(\{0\}) = 0$ while $\nu(\{0\}) = 1$, so $\nu$ is not absolutely continuous and no density exists: a density $f$ would give $\int_{\{0\}}f = 0$, never 1. The Lebesgue decomposition separates such a measure into an absolutely continuous part and a singular part.

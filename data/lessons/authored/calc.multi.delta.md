@@ -53,10 +53,10 @@ $\varphi(x)=x^2+1$.
 **Step 3.** Sanity check with the scaling rule: $\delta(2(x-1))=\frac12\delta(x-1)$, whose action
 on $\varphi$ is $\frac12\varphi(1)=\frac12\cdot2=1$, matching $\int\delta(y)(y/2+1)\frac{dy}{2}$.
 
-**Answer.** The integral equals $5$.
+**Answer.** The integral equals 5.
 
-**Check.** Using $\int\delta(x-2)f(x)dx=f(2)$ with a constant $f\equiv1$ gives $1$; the extra
-$x^2$ contributes $4$, and indeed $1+4=5$.
+**Check.** Using $\int\delta(x-2)f(x)dx=f(2)$ with a constant $f\equiv1$ gives 1; the extra
+$x^2$ contributes 4, and indeed $1+4=5$.
 
 ### Common mistake
 

@@ -32,9 +32,9 @@ The means are $\bar{x} = 3$ and $\bar{y} = 6.0$. The centred sums are $S_{xx} = 
 
 $$S_{xy} = (-2)(-3.9) + (-1)(-2.0) + 0 + (1)(2.2) + (2)(3.9) = 19.8.$$
 
-So the fitted slope is $b_1 = 19.8/10 = 1.98$ and the intercept is $0.06$.
+So the fitted slope is $b_1 = 19.8/10 = 1.98$ and the intercept is 0.06.
 
-The fitted values are $2.04, 4.02, 6.00, 7.98, 9.96$, so the residuals are $0.06, -0.02, -0.20, 0.22, -0.06$. Their squares sum to $0.096$, and
+The fitted values are $2.04, 4.02, 6.00, 7.98, 9.96$, so the residuals are $0.06, -0.02, -0.20, 0.22, -0.06$. Their squares sum to 0.096, and
 
 $$s^2 = \frac{0.096}{5 - 2} = 0.032.$$
 
@@ -42,7 +42,7 @@ The standard error of the slope is
 
 $$SE(b_1) = \sqrt{\frac{s^2}{S_{xx}}} = \sqrt{\frac{0.032}{10}} = 0.0566.$$
 
-The test statistic is $t = 1.98/0.0566 = 35.0$ on $3$ degrees of freedom, far beyond the $5\%$ critical value $3.182$. The data are not consistent with a zero slope.
+The test statistic is $t = 1.98/0.0566 = 35.0$ on 3 degrees of freedom, far beyond the $5\%$ critical value 3.182. The data are not consistent with a zero slope.
 
 ## Derivation
 

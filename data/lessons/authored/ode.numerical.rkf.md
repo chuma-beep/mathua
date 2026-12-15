@@ -28,7 +28,7 @@ Both formulas evaluate $f$ at the same stage points $c_i$ and combine them with 
 
 The Fehlberg 4(5) pair on $y'=y$, $y(0)=1$, $h=0.1$.
 
-**Step 1.** The shared stages are the six standard ones; the fourth-order combination gives $1.10517037$ and the fifth-order $1.10517092$.
+**Step 1.** The shared stages are the six standard ones; the fourth-order combination gives 1.10517037 and the fifth-order 1.10517092.
 
 **Step 2.** The difference is $5.5\times10^{-7}$, close to the true fourth-order error $1.5\times10^{-7}$ in magnitude.
 

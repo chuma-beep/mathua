@@ -18,19 +18,19 @@ Projected gradient is the cheapest way to add constraints when projection is eas
 
 ## Worked example
 
-Minimise \((x-3)^2\) subject to \(0\le x\le1\) by projected gradient with step \(0.5\), from \(x_0=0.5\).
+Minimise \((x-3)^2\) subject to \(0\le x\le1\) by projected gradient with step 0.5, from \(x_0=0.5\).
 
 **Step 1. Gradient.** \(f'(x)=2(x-3)\), so at \(x=0.5\) it is \(-5\).
 
 **Step 2. Take the step.** \(0.5-0.5(-5)=3\).
 
-**Step 3. Project.** The projection of \(3\) onto \([0,1]\) is \(1\).
+**Step 3. Project.** The projection of 3 onto \([0,1]\) is 1.
 
-**Step 4. Repeat.** At \(x=1\) the gradient is \(-4\), the step goes to \(3\) again, and the projection returns \(1\), so the method has converged.
+**Step 4. Repeat.** At \(x=1\) the gradient is \(-4\), the step goes to 3 again, and the projection returns 1, so the method has converged.
 
-**Answer.** The minimum is at \(x=1\), the boundary the gradient pushes towards, with value \(4\).
+**Answer.** The minimum is at \(x=1\), the boundary the gradient pushes towards, with value 4.
 
-**Check.** The unconstrained minimiser is \(3\), which is outside the interval, so the constrained optimum lies on the boundary, and the multiplier is \(2(3-1)=4\), matching the gradient.
+**Check.** The unconstrained minimiser is 3, which is outside the interval, so the constrained optimum lies on the boundary, and the multiplier is \(2(3-1)=4\), matching the gradient.
 
 ## Theorem
 

@@ -34,7 +34,7 @@ Take $\lambda_{\max}=-10^{4}$ and an explicit method with stability interval $[-
 
 **Step 2.** Accuracy at tolerance $10^{-6}$ would allow $h\approx10^{-2}$.
 
-**Step 3.** So the step is forced $36$ times smaller than accuracy needs, and a stiff solver would remove that restriction.
+**Step 3.** So the step is forced 36 times smaller than accuracy needs, and a stiff solver would remove that restriction.
 
 **Answer.** $h\approx2.8\times10^{-4}$, set by stability rather than accuracy.
 

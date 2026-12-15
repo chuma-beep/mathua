@@ -24,7 +24,7 @@ has order 2 and its stability region is the lens-shaped set where $|\,1+\tfrac32
 
 ## Proof
 
-Integrating the interpolating polynomial through $(t_{n-1},f_{n-1})$ and $(t_n,f_n)$ over $[t_n,t_{n+1}]$ gives the weights $\tfrac32,-\tfrac12$ and a remainder of order $h^3\ddot f$, hence order 2. The convergence statement is the Dahlquist equivalence theorem: consistency gives the local error, zero-stability prevents error amplification, and their combination yields convergence; for this method the characteristic polynomial is $\rho(\zeta)=\zeta^2-\zeta$, with roots $0$ and $1$, the latter simple, so it is zero-stable.
+Integrating the interpolating polynomial through $(t_{n-1},f_{n-1})$ and $(t_n,f_n)$ over $[t_n,t_{n+1}]$ gives the weights $\tfrac32,-\tfrac12$ and a remainder of order $h^3\ddot f$, hence order 2. The convergence statement is the Dahlquist equivalence theorem: consistency gives the local error, zero-stability prevents error amplification, and their combination yields convergence; for this method the characteristic polynomial is $\rho(\zeta)=\zeta^2-\zeta$, with roots 0 and 1, the latter simple, so it is zero-stable.
 
 ## Worked example
 
@@ -34,7 +34,7 @@ $y'=-2y$, $h=0.1$, exact start $y_1=0.81873$, one further step.
 
 **Step 2.** $y_2=0.81873+0.05(3(-1.63746)-(-2))=0.81873+0.05(-2.91238)=0.67311$.
 
-**Step 3.** The exact $e^{-0.4}=0.67032$, so the error is $0.0028$, comparable to Heun's.
+**Step 3.** The exact $e^{-0.4}=0.67032$, so the error is 0.0028, comparable to Heun's.
 
 **Answer.** $y_2=0.67311$.
 

@@ -32,13 +32,13 @@ Solve $x = \cos x$ by iteration and bound the error.
 
 **Step 1.** $\cos$ maps $[0,1]$ into $[0,1]$ and $|\cos x - \cos y| \le \sin(1)|x - y|$ with $\sin 1 \approx 0.8415$.
 
-**Step 2.** The constant is below $1$, so there is a unique solution, and from $x_0 = 0.7$ the sequence is $0.7648, 0.7215, 0.7504, 0.7314, \ldots$
+**Step 2.** The constant is below 1, so there is a unique solution, and from $x_0 = 0.7$ the sequence is $0.7648, 0.7215, 0.7504, 0.7314, \ldots$
 
 **Step 3.** After eight steps $d(x_8, x_0) \approx 0.031$, so the error is at most $\frac{0.8415^8}{1 - 0.8415}\cdot 0.031 \approx 0.0098$.
 
 **Answer.** The fixed point is $x^* \approx 0.739085$, and eight iterations give about two correct decimals.
 
-**Check.** $\cos(0.739085) = 0.739085$ to six places, and the bound $0.0098$ covers the observed error of about $0.0001$.
+**Check.** $\cos(0.739085) = 0.739085$ to six places, and the bound 0.0098 covers the observed error of about 0.0001.
 
 ### Counterexample
 

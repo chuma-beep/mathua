@@ -32,7 +32,7 @@ A die is rolled until a 6 appears; you have already rolled three non-6s. Find $P
 
 **Step 3.** The three wasted rolls contribute nothing, which is the content of the property.
 
-**Answer.** $0.5787$, the same as the probability of at least three rolls at the start.
+**Answer.** 0.5787, the same as the probability of at least three rolls at the start.
 
 **Check.** The conditional probability equals $P(X>3)$ computed directly, and the ratio $P(X>6)/P(X>3)=q^6/q^3=q^3$ confirms it.
 

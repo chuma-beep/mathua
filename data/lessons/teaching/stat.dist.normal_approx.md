@@ -29,7 +29,7 @@ When an exact answer is required, compute the binomial sum directly. Use the nor
 A fair coin is tossed 100 times. Use the normal approximation with a continuity correction to estimate \(P(X\le45)\), where \(X\) is the number of heads.
 
 1. The mean is \(np=50\) and the variance is \(np(1-p)=25\), so \(\sigma=5\).
-2. With the continuity correction the boundary is \(45.5\).
+2. With the continuity correction the boundary is 45.5.
 3. Standardising,
 \[
 z=\frac{45.5-50}{5}=-0.9.
@@ -38,7 +38,7 @@ z=\frac{45.5-50}{5}=-0.9.
 \[
 P(X\le45)\approx\Phi(-0.9)\approx0.1841.
 \]
-5. The exact binomial sum is about \(0.1841\) as well, so the approximation is accurate to four decimal places here.
+5. The exact binomial sum is about 0.1841 as well, so the approximation is accurate to four decimal places here.
 
 ## Derivation
 

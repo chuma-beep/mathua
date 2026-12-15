@@ -39,9 +39,9 @@ Independence makes the probability of each inner event \(\prod_{i\in P_j}R_i\). 
 
 ## Worked example
 
-A majority system of three independent components works when at least two work. Each component has reliability \(0.9\). Give the exact reliability and the path-set bounds.
+A majority system of three independent components works when at least two work. Each component has reliability 0.9. Give the exact reliability and the path-set bounds.
 
-The minimal path sets are \(\{1,2\}\), \(\{1,3\}\) and \(\{2,3\}\), each with reliability \(0.81\). Hence
+The minimal path sets are \(\{1,2\}\), \(\{1,3\}\) and \(\{2,3\}\), each with reliability 0.81. Hence
 \[
 0.81\le R_{\text{sys}}\le 2.43.
 \]

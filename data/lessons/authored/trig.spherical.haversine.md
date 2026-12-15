@@ -34,10 +34,10 @@ Find the distance between $(\phi_1, \lambda_1) = (0^\circ, 0^\circ)$ and $(0^\ci
 
 **Step 3.** So $\Delta\sigma \approx 2\arcsin(\sqrt{7.615\times10^{-5}}) \approx 0.017453$ rad.
 
-**Answer.** The distance is about $111.19$ km.
+**Answer.** The distance is about 111.19 km.
 
 **Check.** One degree of latitude at the equator is $2\pi R/360 \approx 111.19$ km, matching.
 
 ### Counterexample
 
-The planar distance formula does not approximate well over long distances, and using it for large separations fails. Between the equator and the pole, the planar difference of latitudes suggests $111.19$ km per degree as usual, but the true great-circle quarter circumference is $\pi R/2 \approx 10007$ km for $90^\circ$. The formula is only a local approximation, and the haversine remains exact.
+The planar distance formula does not approximate well over long distances, and using it for large separations fails. Between the equator and the pole, the planar difference of latitudes suggests 111.19 km per degree as usual, but the true great-circle quarter circumference is $\pi R/2 \approx 10007$ km for $90^\circ$. The formula is only a local approximation, and the haversine remains exact.

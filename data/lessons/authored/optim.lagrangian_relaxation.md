@@ -27,15 +27,15 @@ Maximise \(10x_1 + 7x_2 + 4x_3\) subject to \(3x_1 + 2x_2 + 2x_3 \le 5\) with \(
 L(\lambda) = 5\lambda + \sum_i \max(0,\ c_i - \lambda w_i).
 \]
 
-**Step 2.** At \(\lambda = 2\) the terms are \(4\), \(3\) and \(0\), so \(L = 10 + 7 = 17\).
+**Step 2.** At \(\lambda = 2\) the terms are 4, 3 and 0, so \(L = 10 + 7 = 17\).
 
-**Step 3.** At \(\lambda = 3\) the terms are \(1\), \(1\) and \(0\), so \(L = 15 + 2 = 17\).
+**Step 3.** At \(\lambda = 3\) the terms are 1, 1 and 0, so \(L = 15 + 2 = 17\).
 
-**Step 4.** At \(\lambda = 2.5\) the terms are \(2.5\), \(2\) and \(0\), so \(L = 12.5 + 4.5 = 17\).
+**Step 4.** At \(\lambda = 2.5\) the terms are 2.5, 2 and 0, so \(L = 12.5 + 4.5 = 17\).
 
-**Answer.** The Lagrangian bound is \(17\), attained at \(\lambda = 3\) where the relaxed solution is \(x = (1,1,0)\), which is feasible and optimal.
+**Answer.** The Lagrangian bound is 17, attained at \(\lambda = 3\) where the relaxed solution is \(x = (1,1,0)\), which is feasible and optimal.
 
-**Check.** The feasible set has \((1,1,0)\) with value \(17\); no binary point beats it, since \((1,1,1)\) is infeasible and dropping any chosen item lowers the value.
+**Check.** The feasible set has \((1,1,0)\) with value 17; no binary point beats it, since \((1,1,1)\) is infeasible and dropping any chosen item lowers the value.
 
 ## Derivation
 

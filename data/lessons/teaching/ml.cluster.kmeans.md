@@ -26,13 +26,13 @@ For fixed centroids the optimal assignment is independently per point, so choosi
 
 ## Worked example
 
-**Step 1.** Points $1,2,3,10$ on a line, $k=2$, initial centroids $1$ and $10$.
+**Step 1.** Points 1,2,3,10 on a line, $k=2$, initial centroids 1 and 10.
 **Step 2.** Assignment: $\{1,2,3\}$ and $\{10\}$.
-**Step 3.** New centroids $2$ and $10$; the assignment is unchanged, so the algorithm stops.
+**Step 3.** New centroids 2 and 10; the assignment is unchanged, so the algorithm stops.
 
-**Answer.** clusters $\{1,2,3\}$ and $\{10\}$ with centroids $2$ and $10$.
+**Answer.** clusters $\{1,2,3\}$ and $\{10\}$ with centroids 2 and 10.
 
-**Check.** The objective is $(1-2)^2+0+(1)^2+0=2$, a local minimum for this initialisation; starting from $2$ and $3$ would give the same partition.
+**Check.** The objective is $(1-2)^2+0+(1)^2+0=2$, a local minimum for this initialisation; starting from 2 and 3 would give the same partition.
 
 ### Common mistake
 

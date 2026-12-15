@@ -50,7 +50,7 @@ A fitted model is $\hat{y} = 12 + 3x_1 - 2x_2$. At $x_1 = 4$ and $x_2 = 5$ the p
 
 $$\hat{y} = 12 + 12 - 10 = 14.$$
 
-An observed response of $17$ at that point has residual $e = 17 - 14 = 3$: the model under-predicts by three units.
+An observed response of 17 at that point has residual $e = 17 - 14 = 3$: the model under-predicts by three units.
 
 Suppose the same model has $R^2 = 0.80$ on $n = 50$ observations with $k = 2$ predictors. Then
 

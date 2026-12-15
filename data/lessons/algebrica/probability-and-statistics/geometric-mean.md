@@ -115,8 +115,8 @@ Therefore, after applying the chosen weights, Tesla’s weighted average monthly
 
 An investment rises 20 percent in one year and falls 20 percent in the next. Find the constant annual rate that would produce the same final value, and compare it with the arithmetic mean of the two yearly factors.
 
-1. The yearly factors are \(1.20\) and \(0.80\).
-2. Their product is \(0.96\), so after two years the investment is worth 96 percent of its starting value.
+1. The yearly factors are 1.20 and 0.80.
+2. Their product is 0.96, so after two years the investment is worth 96 percent of its starting value.
 3. The geometric mean factor is
 \[
 \sqrt{1.20\cdot 0.80}=\sqrt{0.96}\approx 0.9798.

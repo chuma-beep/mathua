@@ -30,11 +30,11 @@ Run two iterations of L-BFGS with memory \(m = 2\) on \(f(x) = \tfrac12 x^2\) fr
 
 **Answer.** The quasi-Newton direction is \(p \approx -x\), and the step reaches the minimum in one move for an exact line search.
 
-**Check.** For a quadratic the secant pairs recover the curvature exactly, so the two-loop recursion reproduces the inverse Hessian \(1\) and the step is \(x - x = 0\).
+**Check.** For a quadratic the secant pairs recover the curvature exactly, so the two-loop recursion reproduces the inverse Hessian 1 and the step is \(x - x = 0\).
 
 ## Derivation
 
-L-BFGS keeps the last \(m\) displacement-gradient pairs and applies the two-loop recursion to compute \(H_k g_k\) without forming \(H_k\). The pairs satisfy the secant equation \(B_{k} s_k = y_k\), and the recursion is the compact representation of the inverse update. The initial scaling \(\gamma = s^\top y / y^\top y\) makes the first direction well scaled, and the memory \(m\) trades accuracy for storage, with \(m\) between \(5\) and \(20\) typical.
+L-BFGS keeps the last \(m\) displacement-gradient pairs and applies the two-loop recursion to compute \(H_k g_k\) without forming \(H_k\). The pairs satisfy the secant equation \(B_{k} s_k = y_k\), and the recursion is the compact representation of the inverse update. The initial scaling \(\gamma = s^\top y / y^\top y\) makes the first direction well scaled, and the memory \(m\) trades accuracy for storage, with \(m\) between 5 and 20 typical.
 
 ### Common mistake
 

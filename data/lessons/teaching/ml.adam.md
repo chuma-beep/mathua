@@ -35,10 +35,10 @@ Both recursions start at zero, so after $k$ steps $m_k=(1-\beta_1^k)$ times the 
 ## Worked example
 
 **Step 1.** $g=1$, $\beta_1=0.9$, $\beta_2=0.999$, $\eta=0.001$.
-**Step 2.** $m_1=0.1$, $v_1=0.001$; $\hat m=1$, $\hat v=1$; step $0.001$.
-**Step 3.** $m_2=0.19$, $v_2=0.001999$; $\hat m=0.19/0.19=1$, $\hat v=0.001999/0.001999=1$; step $0.001$.
+**Step 2.** $m_1=0.1$, $v_1=0.001$; $\hat m=1$, $\hat v=1$; step 0.001.
+**Step 3.** $m_2=0.19$, $v_2=0.001999$; $\hat m=0.19/0.19=1$, $\hat v=0.001999/0.001999=1$; step 0.001.
 
-**Answer.** a constant step of $0.001$ for a constant gradient.
+**Answer.** a constant step of 0.001 for a constant gradient.
 
 **Check.** Without bias correction the first step would be $0.1/\sqrt{0.001}=3.16$ times too large, which is the failure the correction prevents.
 

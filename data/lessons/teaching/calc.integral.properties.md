@@ -48,11 +48,11 @@ Evaluate \(\int_0^1 (3x^2-2x+1)\,dx\). By linearity,
 \[
 3\int_0^1 x^2\,dx - 2\int_0^1 x\,dx + \int_0^1 1\,dx = 3\cdot\frac13 - 2\cdot\frac12 + 1 = 1.
 \]
-The antiderivative \(x^3-x^2+x\) gives the same value \(1\) at \(x=1\).
+The antiderivative \(x^3-x^2+x\) gives the same value 1 at \(x=1\).
 
-**Answer.** \(1\).
+**Answer.** 1.
 
-**Check.** At \(x=1\), \(x^3-x^2+x=1\); at \(x=0\) it is \(0\).
+**Check.** At \(x=1\), \(x^3-x^2+x=1\); at \(x=0\) it is 0.
 
 ### Common mistake
 

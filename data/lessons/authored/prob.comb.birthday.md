@@ -55,11 +55,11 @@ which is \(\ln 2\) to five places. The bound gives
 \(\Pr(\text{all distinct})\le e^{-\ln 2}=0.5\), so 23 people give at least even odds
 of a shared birthday.
 
-**Answer.** \(\Pr(\text{shared})\ge 0.5\). The exact product is \(0.4927\), so the true
+**Answer.** \(\Pr(\text{shared})\ge 0.5\). The exact product is 0.4927, so the true
 probability is \(1-0.4927=0.5073\), just over one half.
 
 **Check.** \(23\cdot 22 = 506\), \(506/730 = 0.69315\), and \(e^{-0.69315}=0.5000\). The
-exact value \(0.4927\) comes from \(365\cdot 364\cdots 343/365^{23}\).
+exact value 0.4927 comes from \(365\cdot 364\cdots 343/365^{23}\).
 
 ### Common mistake
 

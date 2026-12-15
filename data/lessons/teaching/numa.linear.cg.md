@@ -31,7 +31,7 @@ $$\|x_k-x^*\|_A\le2\Bigl(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\Bigr)^k\|x_0-x^*\|_
 
 ## Proof
 
-The search directions are chosen $A$-orthogonal, which makes the minimisation separable along each direction and yields the short recurrence for the residual. The Krylov spaces are nested, so the iterates minimise over an increasing family of subspaces and must reach the exact solution when the space fills $\mathbb R^n$. The bound follows by comparing with the best polynomial approximation of degree $k$ to $1$ on the spectrum, whose extremal is a shifted Chebyshev polynomial.
+The search directions are chosen $A$-orthogonal, which makes the minimisation separable along each direction and yields the short recurrence for the residual. The Krylov spaces are nested, so the iterates minimise over an increasing family of subspaces and must reach the exact solution when the space fills $\mathbb R^n$. The bound follows by comparing with the best polynomial approximation of degree $k$ to 1 on the spectrum, whose extremal is a shifted Chebyshev polynomial.
 
 ## Worked example
 

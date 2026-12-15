@@ -121,12 +121,12 @@ Let $f(x)=x^{2}$ for $x<1$ and $f(x)=2x-1$ for $x\ge 1$.
 
 **Step 3.** Evaluate beyond it: $f(3)=6-1=5$.
 
-**Step 4.** Test continuity at $1$: the left limit is $1^{2}=1$ and the right limit is $2-1=1$, and both equal $f(1)$, so $f$ is continuous at $1$.
+**Step 4.** Test continuity at 1: the left limit is $1^{2}=1$ and the right limit is $2-1=1$, and both equal $f(1)$, so $f$ is continuous at 1.
 
 **Answer.** $f$ is continuous everywhere; at $x=1$ the two rules agree.
 
-**Check.** Replacing the second rule by $3x-2$ gives $f(1)=1$ but a left limit of $1$ and values approaching $1$ from the right, while $f(1.5)=2.5$ jumps away from the left branch value $2.25$; the jump shows which rule choice breaks continuity.
+**Check.** Replacing the second rule by $3x-2$ gives $f(1)=1$ but a left limit of 1 and values approaching 1 from the right, while $f(1.5)=2.5$ jumps away from the left branch value 2.25; the jump shows which rule choice breaks continuity.
 
 ### Common mistake
 
-Deciding the branch by the value rather than by the input. At $x=1$ the rule is the one whose interval contains $1$ under the stated inequality, not the one that happens to give the smaller output; and a piecewise function is not automatically continuous at a breakpoint just because both pieces are polynomials.
+Deciding the branch by the value rather than by the input. At $x=1$ the rule is the one whose interval contains 1 under the stated inequality, not the one that happens to give the smaller output; and a piecewise function is not automatically continuous at a breakpoint just because both pieces are polynomials.

@@ -21,7 +21,7 @@ From \(\Gamma(1/2)=\sqrt\pi=1.772454\) and the recurrence,
 \Gamma\left(\frac52\right)=\frac32\Gamma\left(\frac32\right)
 =\frac32\cdot\frac12\Gamma\left(\frac12\right)=\frac34\sqrt\pi=1.329340.
 \]
-The integral definition agrees: \(\Gamma(5/2)=\int_0^\infty t^{3/2}e^{-t}\,dt\), and numerical quadrature gives \(1.329340\) to six places. At the integers the recurrence starts from \(\Gamma(1)=1\) and gives \(\Gamma(n+1)=n!\), so \(\Gamma(5)=24\) and \(\Gamma(6)=120\). The function has poles at \(0,-1,-2,\dots\), where the recurrence divides by zero when run backwards.
+The integral definition agrees: \(\Gamma(5/2)=\int_0^\infty t^{3/2}e^{-t}\,dt\), and numerical quadrature gives 1.329340 to six places. At the integers the recurrence starts from \(\Gamma(1)=1\) and gives \(\Gamma(n+1)=n!\), so \(\Gamma(5)=24\) and \(\Gamma(6)=120\). The function has poles at \(0,-1,-2,\dots\), where the recurrence divides by zero when run backwards.
 
 ## Derivation
 

@@ -42,15 +42,15 @@ Compute the winding number of $\gamma(t)=2e^{it}+e^{2it}$, $0\le t\le2\pi$, abou
 
 **Step 1.** Factor the curve: $\gamma(t)=P(e^{it})$ with $P(z)=2z+z^2=z(z+2)$. So $\gamma$ is the image of the unit circle under $P$, and by the argument principle its winding number about $a$ equals the number of solutions of $P(z)=a$ inside $|z|<1$, counted with multiplicity.
 
-**Step 2.** For $a=1.5$ solve $z^2+2z-1.5=0$, giving $z=-1\pm\sqrt{2.5}$, that is $z=0.58114$ or $z=-2.58114$. Only $0.58114$ lies inside the unit disc, and $P'(z)=2+2z\neq0$ there.
+**Step 2.** For $a=1.5$ solve $z^2+2z-1.5=0$, giving $z=-1\pm\sqrt{2.5}$, that is $z=0.58114$ or $z=-2.58114$. Only 0.58114 lies inside the unit disc, and $P'(z)=2+2z\neq0$ there.
 
-**Step 3.** For $a=4$ solve $z^2+2z-4=0$, giving $z=-1\pm\sqrt5$, that is $1.23607$ or $-3.23607$. Neither lies inside the unit disc.
+**Step 3.** For $a=4$ solve $z^2+2z-4=0$, giving $z=-1\pm\sqrt5$, that is 1.23607 or $-3.23607$. Neither lies inside the unit disc.
 
 **Step 4.** Hence the preimage counts are 1 and 0 respectively.
 
 **Answer.** $n(\gamma,1.5)=1$ and $n(\gamma,4)=0$.
 
-**Check.** Directly, $\gamma(t)=e^{it}(2+e^{it})$ and the second factor has $\operatorname{Re}(2+e^{it})=2+\cos t\ge1>0$, so it never winds about the origin and contributes no net change of argument; the first factor contributes exactly $2\pi$. That gives winding 1 about each point enclosed once, such as $1.5$, while 4 lies outside the curve, whose maximum modulus is 3 at $t=0$.
+**Check.** Directly, $\gamma(t)=e^{it}(2+e^{it})$ and the second factor has $\operatorname{Re}(2+e^{it})=2+\cos t\ge1>0$, so it never winds about the origin and contributes no net change of argument; the first factor contributes exactly $2\pi$. That gives winding 1 about each point enclosed once, such as 1.5, while 4 lies outside the curve, whose maximum modulus is 3 at $t=0$.
 
 ### Common mistake
 

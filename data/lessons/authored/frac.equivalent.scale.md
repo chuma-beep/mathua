@@ -24,15 +24,15 @@ The idea runs in both directions: the same operation makes a fraction easier to 
 
 ## Worked example
 
-Write \(3/5\) with denominator \(20\).
+Write \(3/5\) with denominator 20.
 
-The scale factor is \(20 \div 5 = 4\). Multiply numerator and denominator by \(4\):
+The scale factor is \(20 \div 5 = 4\). Multiply numerator and denominator by 4:
 
 \[
 \frac{3}{5} = \frac{3 \times 4}{5 \times 4} = \frac{12}{20}.
 \]
 
-Both fractions equal \(0.6\), so the value is unchanged.
+Both fractions equal 0.6, so the value is unchanged.
 
 **Answer.** \(12/20\).
 
@@ -40,4 +40,4 @@ Both fractions equal \(0.6\), so the value is unchanged.
 
 ### Common mistake
 
-Scaling is not adding. Adding \(2\) to the numerator and denominator of \(3/5\) gives \(5/7 \approx 0.714\), not \(0.6\). Only multiplication by the same nonzero factor preserves the value.
+Scaling is not adding. Adding 2 to the numerator and denominator of \(3/5\) gives \(5/7 \approx 0.714\), not 0.6. Only multiplication by the same nonzero factor preserves the value.

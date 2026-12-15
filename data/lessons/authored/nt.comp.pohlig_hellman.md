@@ -32,11 +32,11 @@ The map $x\mapsto g^{x}$ is an isomorphism $\mathbb Z/N\to\langle g\rangle$. Red
 
 Solve $3^{x}\equiv 13\pmod{31}$.
 
-**Step 1.** $N=30=2\cdot 3\cdot 5$. Mod $2$: $3^{15}\equiv -1$ and $13^{15}\equiv -1$, so $x\equiv 1\pmod 2$.
+**Step 1.** $N=30=2\cdot 3\cdot 5$. Mod 2: $3^{15}\equiv -1$ and $13^{15}\equiv -1$, so $x\equiv 1\pmod 2$.
 
-**Step 2.** Mod $3$: the subgroup generator is $3^{10}\equiv 25$, and $13^{10}\equiv 5\equiv 25^{2}$, so $x\equiv 2\pmod 3$.
+**Step 2.** Mod 3: the subgroup generator is $3^{10}\equiv 25$, and $13^{10}\equiv 5\equiv 25^{2}$, so $x\equiv 2\pmod 3$.
 
-**Step 3.** Mod $5$: the generator is $3^{6}\equiv 16$, and $13^{6}\equiv 16\equiv 16^{1}$, so $x\equiv 1\pmod 5$.
+**Step 3.** Mod 5: the generator is $3^{6}\equiv 16$, and $13^{6}\equiv 16\equiv 16^{1}$, so $x\equiv 1\pmod 5$.
 
 **Step 4.** CRT on $1\bmod 2$, $2\bmod 3$, $1\bmod 5$ gives $x=11$.
 

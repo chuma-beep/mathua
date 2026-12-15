@@ -30,7 +30,7 @@ Factor $h$ into a constant times a product of powers of $(x-c_i)$ with integer e
 
 ## Worked example
 
-**Step 1.** Take $h(x)=\dfrac{(x-1)(x+2)}{x-3}$ with critical points $-2$, $1$, $3$.
+**Step 1.** Take $h(x)=\dfrac{(x-1)(x+2)}{x-3}$ with critical points $-2$, 1, 3.
 
 **Step 2.** Test one point per interval, keeping the signs of each factor separate.
 

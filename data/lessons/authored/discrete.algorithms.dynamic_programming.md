@@ -10,7 +10,7 @@ The third requirement is an order. The state graph must be acyclic, or at least 
 
 **Why the recurrence is valid (cut argument).** Let \(d(t)\) be the fewest coins that make amount \(t\) from denominations \(c_1,\dots,c_k\). Suppose an optimal solution for \(t\) uses coin \(c\) first. The remaining coins make \(t-c\). If some other solution made \(t-c\) with fewer coins, replacing that part would give a smaller solution for \(t\), contradicting optimality. Hence the remainder is solved optimally, which is exactly what the recurrence assumes.
 
-**Example (greedy fails).** Greedy choice, always taking the largest coin that fits, fails. With denominations \(\{1,3,4\}\) and target \(6\), greedy takes \(4\), then \(1\), then \(1\), using three coins, while \(3+3\) uses two. The greedy choice is locally largest and globally wrong, so the recurrence must compare alternatives rather than commit to one.
+**Example (greedy fails).** Greedy choice, always taking the largest coin that fits, fails. With denominations \(\{1,3,4\}\) and target 6, greedy takes 4, then 1, then 1, using three coins, while \(3+3\) uses two. The greedy choice is locally largest and globally wrong, so the recurrence must compare alternatives rather than commit to one.
 
 ## The coin-change recurrence
 
@@ -22,7 +22,7 @@ d(t) = 1 + \min_{\,c_i \le t\,} d(t-c_i), \qquad d(t) = \infty \text{ if no } c_
 
 The base case is the empty sum. Each candidate charges one coin and asks for the best way to make the remainder, which is the cut argument in formula form.
 
-**Worked table** for \(\{1,3,4\}\) up to \(6\):
+**Worked table** for \(\{1,3,4\}\) up to 6:
 
 | \(t\) | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ The state is only the amount, so the table has one row. A problem whose state mu
 
 ## Reconstruction and counting
 
-Filling the value table answers "how many" or "how much", not "which". To reconstruct one optimal solution, store in a second table which coin achieved the minimum at each amount, then walk backwards from the target. At amount \(6\) the recorded coin can be \(3\), giving \(6 \to 3 \to 0\) and the solution \(3+3\).
+Filling the value table answers "how many" or "how much", not "which". To reconstruct one optimal solution, store in a second table which coin achieved the minimum at each amount, then walk backwards from the target. At amount 6 the recorded coin can be 3, giving \(6 \to 3 \to 0\) and the solution \(3+3\).
 
 Ties are the subtle case. Suppose two coins both achieve the minimum at some amount; then several optimal solutions exist. A single recorded choice still reconstructs one of them, and the reconstructed solution is optimal because it follows transitions that achieved the recorded values. What a single choice column cannot do is enumerate all optima, and a reconstruction routine that reads it as unique is wrong about the solution set even when it is right about the value.
 
@@ -68,7 +68,7 @@ Edit distance from "kitten" to "sitting" with unit costs for insert, delete and 
 
 **Step 3.** Filling the table row by row gives $d(6,7)$, with the diagonal matches "i","t","t" contributing no cost at positions 2, 4 and 5.
 
-**Answer.** The distance is $3$: substitute "k"$\to$"s", substitute "e"$\to$"i", insert "g".
+**Answer.** The distance is 3: substitute "k"$\to$"s", substitute "e"$\to$"i", insert "g".
 
 **Check.** Three operations are needed because a lower bound is available: "kitten" and "sitting" differ in length by one (so at least one insertion) and share only three positions in place, so at least two substitutions are required, giving $1+2=3$.
 

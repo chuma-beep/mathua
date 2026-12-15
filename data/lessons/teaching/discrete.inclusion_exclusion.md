@@ -30,11 +30,11 @@ $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$.
 
 ## Proof
 
-Count each element's contribution. An element in exactly one set contributes $1$ on the left and $1$ on the right. An element in exactly two sets contributes $1$ on the left and $2-1=1$ on the right. An element in all three contributes $3-3+1=1$. Elements outside contribute nothing.
+Count each element's contribution. An element in exactly one set contributes 1 on the left and 1 on the right. An element in exactly two sets contributes 1 on the left and $2-1=1$ on the right. An element in all three contributes $3-3+1=1$. Elements outside contribute nothing.
 
 ## Worked example
 
-**Step 1.** Among $1..100$ count numbers divisible by 2, 3 or 5.
+**Step 1.** Among 1..100 count numbers divisible by 2, 3 or 5.
 
 **Step 2.** Singles: 50, 33, 20. Pairs: 16, 10, 6. Triple: 3.
 
@@ -42,7 +42,7 @@ Count each element's contribution. An element in exactly one set contributes $1$
 
 **Answer.** 74 numbers.
 
-**Check.** The complement has $26$: numbers coprime to 30 below 100 number $\lfloor 100\cdot\varphi(30)/30\rfloor=26$, and $74+26=100$.
+**Check.** The complement has 26: numbers coprime to 30 below 100 number $\lfloor 100\cdot\varphi(30)/30\rfloor=26$, and $74+26=100$.
 
 ### Common mistake
 

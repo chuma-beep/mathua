@@ -38,16 +38,16 @@ Near a zero of order $m$, write $f=(z-z_0)^m h$ with $h$ non-zero and analytic. 
 
 Take $f(z)=z^3(z-1)$ and $\gamma$ the circle $|z|=2$ traversed once.
 
-**Step 1.** Zeros inside: $z=0$ of order $3$ and $z=1$ of order $1$, so $N=3+1=4$.
+**Step 1.** Zeros inside: $z=0$ of order 3 and $z=1$ of order 1, so $N=3+1=4$.
 
 **Step 2.** Poles: none, so $P=0$.
 
 **Step 3.** Therefore $\frac{1}{2\pi i}\oint_\gamma f'/f\,dz=4$.
 
-**Answer.** The winding number of $f\circ\gamma$ about $0$ is $4$, and the integral equals $8\pi i$.
+**Answer.** The winding number of $f\circ\gamma$ about 0 is 4, and the integral equals $8\pi i$.
 
-**Check.** On $|z|=2$ the term $z^3$ dominates and contributes winding $3$; the factor $z-1$ has one zero inside and contributes $1$; the sum is $4$, matching.
+**Check.** On $|z|=2$ the term $z^3$ dominates and contributes winding 3; the factor $z-1$ has one zero inside and contributes 1; the sum is 4, matching.
 
 ### Common mistake
 
-Zeros and poles outside the contour do not count, and a zero on the contour makes the integral improper. For $f(z)=z-1$ integrated over $|z|=1$ the formula needs no zeros inside and predicts $0$; applying it as if $z=1$ counted would give $1$, which is wrong because $z=1$ lies on the contour where $f$ vanishes.
+Zeros and poles outside the contour do not count, and a zero on the contour makes the integral improper. For $f(z)=z-1$ integrated over $|z|=1$ the formula needs no zeros inside and predicts 0; applying it as if $z=1$ counted would give 1, which is wrong because $z=1$ lies on the contour where $f$ vanishes.

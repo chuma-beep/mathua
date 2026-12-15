@@ -45,4 +45,4 @@ Let $a=5$, $b=7$ and $C=60^\circ$. Find $c$.
 
 ### Common mistake
 
-Using $c^2=a^2+b^2+2ab\cos C$. The sign matters: with a plus the formula gives $109$ and $c\approx10.44$, longer than either given side, which is impossible for a $60^\circ$ angle opposite $c$.
+Using $c^2=a^2+b^2+2ab\cos C$. The sign matters: with a plus the formula gives 109 and $c\approx10.44$, longer than either given side, which is impossible for a $60^\circ$ angle opposite $c$.

@@ -38,7 +38,7 @@ Disprove: "for every integer $n\ge 0$, the number $n^2+n+41$ is prime".
 
 **Step 3.** $1681=41\cdot 41$.
 
-**Answer.** $n=40$ gives a composite value, so the claim is false. It happens to be prime for every $n$ from $0$ to $39$, which is why testing alone is not proof.
+**Answer.** $n=40$ gives a composite value, so the claim is false. It happens to be prime for every $n$ from 0 to 39, which is why testing alone is not proof.
 
 **Check.** $41\cdot 41=1681$ and $1681-1600-40=41$. Consistent.
 

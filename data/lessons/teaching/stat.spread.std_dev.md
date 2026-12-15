@@ -32,7 +32,7 @@ The five values $3, 4, 7, 9, 12$ have mean $35/5 = 7$. The deviations are $-4, -
 
 $$16 + 9 + 0 + 4 + 25 = 54.$$
 
-The sample variance is $54/(5-1) = 13.5$ and the sample standard deviation is $\sqrt{13.5} = 3.67$. Treating the five values as a population instead gives variance $54/5 = 10.8$ and standard deviation $3.29$. The sample value is larger because dividing by $n-1$ corrects the downward bias of deviations measured from the sample mean.
+The sample variance is $54/(5-1) = 13.5$ and the sample standard deviation is $\sqrt{13.5} = 3.67$. Treating the five values as a population instead gives variance $54/5 = 10.8$ and standard deviation 3.29. The sample value is larger because dividing by $n-1$ corrects the downward bias of deviations measured from the sample mean.
 
 ## Derivation
 

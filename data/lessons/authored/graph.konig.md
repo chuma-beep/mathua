@@ -28,7 +28,7 @@ Take a maximum matching and build the alternating tree from the unmatched vertic
 
 ## Worked example
 
-**Step 1.** $C_4$ with vertices $1,2$ on one side and $a,b$ on the other, all four edges present.
+**Step 1.** $C_4$ with vertices 1,2 on one side and $a,b$ on the other, all four edges present.
 **Step 2.** Maximum matching size 2.
 **Step 3.** The cover $\{1,a\}$ has size 2 and meets every edge.
 

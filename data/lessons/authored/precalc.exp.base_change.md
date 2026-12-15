@@ -36,7 +36,7 @@ Evaluate $\log_5 17$ using natural logarithms and check the answer by exponentia
 
 **Step 2.** $\ln 17=2.833213$ and $\ln 5=1.609438$.
 
-**Step 3.** The quotient is $1.760374$.
+**Step 3.** The quotient is 1.760374.
 
 **Step 4.** Check: $5^{1.760374}=e^{1.760374\cdot1.609438}=e^{2.833213}=17.000$.
 

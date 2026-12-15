@@ -22,13 +22,13 @@ Finite differences are the fallback when no analytic derivative exists, and thei
 
 Approximate \(f'(1)\) for \(f(x) = x^2\) with \(h = 0.1\).
 
-**Step 1.** Forward difference: \((f(1.1) - f(1))/0.1 = (1.21 - 1)/0.1 = 2.1\), an error of \(0.1\).
+**Step 1.** Forward difference: \((f(1.1) - f(1))/0.1 = (1.21 - 1)/0.1 = 2.1\), an error of 0.1.
 
 **Step 2.** Central difference: \((f(1.1) - f(0.9))/0.2 = (1.21 - 0.81)/0.2 = 2.0\), exact because the second-order term cancels for a quadratic.
 
-**Step 3.** Backward difference: \((1 - 0.81)/0.1 = 1.9\). The three brackets straddle the true value \(2\).
+**Step 3.** Backward difference: \((1 - 0.81)/0.1 = 1.9\). The three brackets straddle the true value 2.
 
-**Step 4.** Halving \(h\) to \(0.05\) reduces the forward error to \(0.05\), so the error is first order in \(h\).
+**Step 4.** Halving \(h\) to 0.05 reduces the forward error to 0.05, so the error is first order in \(h\).
 
 **Answer.** Forward difference error \(O(h)\), central difference error \(O(h^2)\).
 

@@ -58,4 +58,4 @@ E[T]=\frac12\int_0^{\infty}u^{-1/2}e^{-u}\,du
 
 ### Common mistake
 
-The mean is not the time at which the survival curve crosses one half. That crossing is the median, and here the median \(0.8326\) differs from the mean \(0.8862\). The identity \(E[T]=\int S\) computes the mean, while \(S(t)=1/2\) computes the median.
+The mean is not the time at which the survival curve crosses one half. That crossing is the median, and here the median 0.8326 differs from the mean 0.8862. The identity \(E[T]=\int S\) computes the mean, while \(S(t)=1/2\) computes the median.

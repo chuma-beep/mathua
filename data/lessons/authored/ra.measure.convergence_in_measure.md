@@ -32,11 +32,11 @@ Examine $f_n = \mathbf{1}_{[k/n, (k+1)/n)}$ on $[0,1]$ as $n$ runs and $k$ range
 
 **Step 2.** Every point of $[0,1]$ lies in infinitely many of the moving indicators, so the full sequence does not converge pointwise anywhere.
 
-**Step 3.** The subsequence taking one indicator per scale, say the leftmost, converges to $0$ everywhere.
+**Step 3.** The subsequence taking one indicator per scale, say the leftmost, converges to 0 everywhere.
 
 **Answer.** Convergence in measure holds, full pointwise convergence fails, and a subsequence recovers it.
 
-**Check.** The diagonal choice $k = 0$ for each $n$ gives the intervals $[0, 1/n)$, whose indicators decrease to $0$ pointwise.
+**Check.** The diagonal choice $k = 0$ for each $n$ gives the intervals $[0, 1/n)$, whose indicators decrease to 0 pointwise.
 
 ### Counterexample
 

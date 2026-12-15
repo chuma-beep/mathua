@@ -159,7 +159,7 @@ Splitting the middle term does not change the expression. Grouping the four term
 
 Factor $6x^2+11x-10$.
 
-**Step 1.** $ac=-60$ and $b=11$; the pair $15$ and $-4$ works.
+**Step 1.** $ac=-60$ and $b=11$; the pair 15 and $-4$ works.
 
 **Step 2.** $6x^2+15x-4x-10=3x(2x+5)-2(2x+5)$.
 

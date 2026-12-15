@@ -34,9 +34,9 @@ $y'=-200(y-\sin t)+\cos t$, exact $\sin t$ plus a fast transient, $h=0.05$, $z=-
 
 **Step 1.** $R=(1-5)/(1+5)=-0.6667$.
 
-**Step 2.** The transient after one step is $-0.667$ of its size, then $0.444$, then $-0.296$: alternating and slowly decaying.
+**Step 2.** The transient after one step is $-0.667$ of its size, then 0.444, then $-0.296$: alternating and slowly decaying.
 
-**Step 3.** After ten steps $0.0173$ remains, visible as a sawtooth of that amplitude.
+**Step 3.** After ten steps 0.0173 remains, visible as a sawtooth of that amplitude.
 
 **Answer.** The trapezoidal rule stays bounded but preserves the fast mode as an alternating artefact.
 

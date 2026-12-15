@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Estimate a population mean from a random tenth of a data set of ten thousand points with standard deviation \(2\).
+Estimate a population mean from a random tenth of a data set of ten thousand points with standard deviation 2.
 
 **Step 1. Sample size.** One thousand points.
 
@@ -30,9 +30,9 @@ Estimate a population mean from a random tenth of a data set of ten thousand poi
 
 **Step 3. Compare with the full pass.** The full pass would have no sampling error but costs ten times as much.
 
-**Answer.** The estimate is within about \(0.13\) with high probability, at a tenth of the cost.
+**Answer.** The estimate is within about 0.13 with high probability, at a tenth of the cost.
 
-**Check.** Quadrupling the sample to four thousand halves the error to about \(0.03\), the expected square-root rate.
+**Check.** Quadrupling the sample to four thousand halves the error to about 0.03, the expected square-root rate.
 
 ## Theorem
 

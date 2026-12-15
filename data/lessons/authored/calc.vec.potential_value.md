@@ -36,7 +36,7 @@ Let $F=(yz,\;xz,\;xy)$ and compute a potential, then its value at $(1,2,3)$.
 
 **Step 4.** Take $f=xyz$; then $f(1,2,3)=6$ and $f(0,0,0)=0$.
 
-**Answer.** $f=xyz+C$, and the potential difference from the origin is $6$.
+**Answer.** $f=xyz+C$, and the potential difference from the origin is 6.
 
 **Check.** $\nabla(xyz)=(yz,xz,xy)=F$.
 

@@ -33,7 +33,7 @@ For $\mathbf{v} = (x,y)$, the magnitude is $\|\mathbf{v}\| = \sqrt{x^2+y^2}$, an
 
 ## Proof
 
-The magnitude is the distance from the origin by the distance formula. Dividing by a positive scalar leaves the direction unchanged and scales the length to $1$. Multiplicativity follows from $\|c\mathbf{v}\| = |c|\|\mathbf{v}\|$, and the triangle inequality is the statement that a straight path is shortest, proved by squaring and applying Cauchy–Schwarz.
+The magnitude is the distance from the origin by the distance formula. Dividing by a positive scalar leaves the direction unchanged and scales the length to 1. Multiplicativity follows from $\|c\mathbf{v}\| = |c|\|\mathbf{v}\|$, and the triangle inequality is the statement that a straight path is shortest, proved by squaring and applying Cauchy–Schwarz.
 
 ## Worked example
 
@@ -51,4 +51,4 @@ Find the unit vector in the direction of $(3, -4)$.
 
 ### Counterexample
 
-The magnitude is not additive, and summing magnitudes overestimates any resultant. Two unit vectors at right angles have a resultant of length $\sqrt2$, not $2$; treating magnitudes as additive would double the answer. The triangle inequality is the correct statement, and it is strict except when the vectors are parallel.
+The magnitude is not additive, and summing magnitudes overestimates any resultant. Two unit vectors at right angles have a resultant of length $\sqrt2$, not 2; treating magnitudes as additive would double the answer. The triangle inequality is the correct statement, and it is strict except when the vectors are parallel.

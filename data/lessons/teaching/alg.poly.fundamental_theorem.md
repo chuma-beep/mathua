@@ -18,7 +18,7 @@ Every nonconstant polynomial with complex coefficients has a complex root, hence
 
 ## Proof
 
-A nonconstant polynomial is a nonconstant entire function, and $|p(z)|\to\infty$ as $|z|\to\infty$, so $|p|$ attains a minimum at some $z_0$. If $p(z_0)\neq0$, expanding $p$ about $z_0$ gives $p(z_0+w)=p(z_0)(1+cw^m+\cdots)$ with $c\neq0$ and $m\ge1$, and a small $w$ chosen so that $cw^m$ points opposite to $1$ reduces $|p|$, a contradiction. Hence $p(z_0)=0$; dividing by $x-z_0$ and iterating gives the factorisation. For real coefficients, conjugating $p(r)=0$ gives $p(\bar r)=0$.
+A nonconstant polynomial is a nonconstant entire function, and $|p(z)|\to\infty$ as $|z|\to\infty$, so $|p|$ attains a minimum at some $z_0$. If $p(z_0)\neq0$, expanding $p$ about $z_0$ gives $p(z_0+w)=p(z_0)(1+cw^m+\cdots)$ with $c\neq0$ and $m\ge1$, and a small $w$ chosen so that $cw^m$ points opposite to 1 reduces $|p|$, a contradiction. Hence $p(z_0)=0$; dividing by $x-z_0$ and iterating gives the factorisation. For real coefficients, conjugating $p(r)=0$ gives $p(\bar r)=0$.
 
 ## Worked example
 

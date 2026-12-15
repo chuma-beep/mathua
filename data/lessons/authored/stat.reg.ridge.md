@@ -30,7 +30,7 @@ Ridge with $\lambda = 2$ solves $(X^\top X + 2I)\beta = X^\top y$. The new matri
 
 $$\hat{\beta}_{ridge} = \frac{1}{26}\begin{pmatrix} 5 & -2 \\ -2 & 6 \end{pmatrix}\begin{pmatrix} 3 \\ 2 \end{pmatrix} = \begin{pmatrix} 0.423 \\ 0.231 \end{pmatrix}.$$
 
-Both coefficients shrank toward zero, the larger one by more. The penalty buys a reduction in variance at the cost of a bias of about $0.2$ on the first coefficient.
+Both coefficients shrank toward zero, the larger one by more. The penalty buys a reduction in variance at the cost of a bias of about 0.2 on the first coefficient.
 
 ## Derivation
 

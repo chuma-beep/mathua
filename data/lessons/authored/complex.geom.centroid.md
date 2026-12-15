@@ -43,4 +43,4 @@ Vertices $z_1=0$, $z_2=3+i$, $z_3=1+2i$.
 
 ### Common mistake
 
-Dividing by the number of distinct values instead of three when a vertex is zero. Three vertices contribute three terms; $0$ is one of them.
+Dividing by the number of distinct values instead of three when a vertex is zero. Three vertices contribute three terms; 0 is one of them.

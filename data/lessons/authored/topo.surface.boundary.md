@@ -43,7 +43,7 @@ The pair of pants: a sphere with three open discs removed.
 
 **Step 2.** Verify by cells: take a hexagon and pair three alternating edges to form the three boundary circles. Then $V = 1$, $E = 3$, $F = 1$, giving $1 - 3 + 1 = -1$.
 
-**Step 3.** Check the doubling formula: gluing two pairs of pants along all three boundary circles gives a closed orientable surface with $\chi = 2 \cdot (-1) = -2$, hence genus $2$.
+**Step 3.** Check the doubling formula: gluing two pairs of pants along all three boundary circles gives a closed orientable surface with $\chi = 2 \cdot (-1) = -2$, hence genus 2.
 
 **Answer.** $\chi(\text{pair of pants}) = -1$, and its double is the genus-2 surface.
 

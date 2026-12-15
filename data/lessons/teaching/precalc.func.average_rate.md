@@ -48,9 +48,9 @@ The secant line has slope $(y_2-y_1)/(x_2-x_1)$ with $y_1=f(a)$ and $y_2=f(b)$. 
 
 **Step 4.** Divide: $8/2=4$.
 
-**Answer.** The average rate of change is $4$.
+**Answer.** The average rate of change is 4.
 
-**Check.** The secant through $(1,1)$ and $(3,9)$ has slope $(9-1)/(3-1)=4$, and the tangent slope $2x$ equals $4$ at $x=2$, inside the interval.
+**Check.** The secant through $(1,1)$ and $(3,9)$ has slope $(9-1)/(3-1)=4$, and the tangent slope $2x$ equals 4 at $x=2$, inside the interval.
 
 ### Common mistake
 

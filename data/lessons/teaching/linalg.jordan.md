@@ -36,7 +36,7 @@ For each eigenvalue take the generalised eigenspace $E_\lambda=\ker(A-\lambda I)
 
 Take $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$.
 
-**Step 1.** Characteristic polynomial $(2-t)^2$, eigenvalue $2$ with algebraic multiplicity 2.
+**Step 1.** Characteristic polynomial $(2-t)^2$, eigenvalue 2 with algebraic multiplicity 2.
 
 **Step 2.** $\dim\ker(A-2I)=\dim\ker\begin{pmatrix}0&1\\0&0\end{pmatrix}=1$, so there is one block of size 2.
 

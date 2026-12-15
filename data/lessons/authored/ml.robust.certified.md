@@ -35,7 +35,7 @@ The argument is a Neyman-Pearson bound: a perturbation that changes the most lik
 **Step 2.** $\Phi^{-1}(0.9)=1.2816$, $\Phi^{-1}(0.05)=-1.6449$.
 **Step 3.** $R=0.25(1.2816+1.6449)=0.7316$.
 
-**Answer.** certified radius $0.73$ in $\ell_2$.
+**Answer.** certified radius 0.73 in $\ell_2$.
 
 **Check.** At $p_1=0.99$ the radius grows to $0.25(2.326+1.645)=0.993$, so a more confident smoothed classifier certifies further.
 

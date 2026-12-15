@@ -48,7 +48,7 @@ The left side is \(-\ln(1-x)\), so
 \[
 -\ln(1-x)=x+\frac{x^2}{2}+\frac{x^3}{3}+\cdots
 \]
-for \(|x|<1\). At \(x=1/2\) the series is \(0.5+0.125+0.041667+0.015625+0.00625+\cdots\), whose first four terms total \(0.682292\) and whose limit is \(\ln 2=0.693147\). Integrating added one power to every term and divided each coefficient by the new exponent; it did not change the radius, which is still one.
+for \(|x|<1\). At \(x=1/2\) the series is \(0.5+0.125+0.041667+0.015625+0.00625+\cdots\), whose first four terms total 0.682292 and whose limit is \(\ln 2=0.693147\). Integrating added one power to every term and divided each coefficient by the new exponent; it did not change the radius, which is still one.
 
 ## Derivation
 

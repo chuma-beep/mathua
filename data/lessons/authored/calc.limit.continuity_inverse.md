@@ -28,11 +28,11 @@ Suppose \(f\) is strictly increasing, the decreasing case being similar. Fix \(y
 
 ## Worked example
 
-The function \(f(x) = x^{2}\) is continuous and strictly increasing on \([0,2]\), with range \([0,4]\). Its inverse is \(f^{-1}(y) = \sqrt{y}\). Continuity of the inverse at \(y = 0\) is one-sided: for \(y \ge 0\), \(\sqrt{y} \to 0\) as \(y \to 0^{+}\). At an interior point such as \(y = 1\), the inverse is continuous from both sides, and \(\sqrt{1.01} = 1.004987\ldots\) stays close to \(1\).
+The function \(f(x) = x^{2}\) is continuous and strictly increasing on \([0,2]\), with range \([0,4]\). Its inverse is \(f^{-1}(y) = \sqrt{y}\). Continuity of the inverse at \(y = 0\) is one-sided: for \(y \ge 0\), \(\sqrt{y} \to 0\) as \(y \to 0^{+}\). At an interior point such as \(y = 1\), the inverse is continuous from both sides, and \(\sqrt{1.01} = 1.004987\ldots\) stays close to 1.
 
-**Answer.** \(f^{-1}(y) = \sqrt{y}\) is continuous on \([0,4]\), with one-sided continuity at the endpoint \(0\).
+**Answer.** \(f^{-1}(y) = \sqrt{y}\) is continuous on \([0,4]\), with one-sided continuity at the endpoint 0.
 
-**Check.** The inverse maps \(y = 0.99\) to \(0.994987\ldots\) and \(y = 1.01\) to \(1.004987\ldots\); both are within \(0.005\) of \(1\) when \(y\) is within \(0.01\) of \(1\).
+**Check.** The inverse maps \(y = 0.99\) to \(0.994987\ldots\) and \(y = 1.01\) to \(1.004987\ldots\); both are within 0.005 of 1 when \(y\) is within 0.01 of 1.
 
 ### Common mistake
 

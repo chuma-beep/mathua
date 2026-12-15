@@ -192,7 +192,7 @@ where \( S^2 \) is the sample variance, \( \overline{X} \) is the sample mean, a
 
 ## Worked example
 
-The values \(2, 4, 6, 8\) have mean \(5\). Compute the variance from the definition and from the identity \(\sigma^2=E[X^2]-(E[X])^2\), and check that both agree.
+The values \(2, 4, 6, 8\) have mean 5. Compute the variance from the definition and from the identity \(\sigma^2=E[X^2]-(E[X])^2\), and check that both agree.
 
 1. From the definition,
 \[
@@ -203,7 +203,7 @@ The values \(2, 4, 6, 8\) have mean \(5\). Compute the variance from the definit
 \[
 \frac{4+16+36+64}{4}=30,
 \]
-and the square of the mean is \(25\), so the identity gives \(30-25=5\).
+and the square of the mean is 25, so the identity gives \(30-25=5\).
 3. Both routes agree.
 
 ## Derivation

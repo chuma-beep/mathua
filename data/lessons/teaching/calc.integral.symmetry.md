@@ -48,8 +48,8 @@ The total is \(16/3\).
 
 **Answer.** \(16/3\).
 
-**Check.** An antiderivative is \(x^4/4+x^3/3\); at \(2\) it is \(4+8/3\), at \(-2\) it is \(4-8/3\), and the difference is \(16/3\).
+**Check.** An antiderivative is \(x^4/4+x^3/3\); at 2 it is \(4+8/3\), at \(-2\) it is \(4-8/3\), and the difference is \(16/3\).
 
 ### Common mistake
 
-Symmetry applies only to a symmetric interval. Also, an even integrand doubles rather than vanishes: \(\int_{-1}^{1}|x|\,dx=1\), not \(0\). A function need not be even or odd, in which case neither shortcut applies.
+Symmetry applies only to a symmetric interval. Also, an even integrand doubles rather than vanishes: \(\int_{-1}^{1}|x|\,dx=1\), not 0. A function need not be even or odd, in which case neither shortcut applies.

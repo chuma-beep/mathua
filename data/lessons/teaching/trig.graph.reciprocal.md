@@ -20,7 +20,7 @@ The graph of $\csc x$ has vertical asymptotes where $\sin x = 0$, touches $\pm1$
 
 ## Proof
 
-Where the sine is small, its reciprocal is large in magnitude, giving the asymptotes at the zeros. Where the sine equals $\pm1$ the reciprocal equals $\pm1$, giving the extreme points that touch the lines $y = \pm1$. Between those, the reciprocal has magnitude greater than $1$, so the graph stays outside the strip.
+Where the sine is small, its reciprocal is large in magnitude, giving the asymptotes at the zeros. Where the sine equals $\pm1$ the reciprocal equals $\pm1$, giving the extreme points that touch the lines $y = \pm1$. Between those, the reciprocal has magnitude greater than 1, so the graph stays outside the strip.
 
 ## Worked example
 
@@ -28,13 +28,13 @@ Sketch $y = \csc x$ on $(0, 2\pi)$.
 
 **Step 1.** Asymptotes at $x = 0, \pi, 2\pi$.
 
-**Step 2.** The minimum on $(0,\pi)$ is $1$ at $x = \pi/2$.
+**Step 2.** The minimum on $(0,\pi)$ is 1 at $x = \pi/2$.
 
 **Step 3.** On $(\pi,2\pi)$ the maximum is $-1$ at $x = 3\pi/2$.
 
 **Answer.** Two branches, each opening away from the axis, joined by asymptotes at multiples of $\pi$.
 
-**Check.** At $x = \pi/6$ the value is $2$, above the asymptote-side branch, consistent with the shape.
+**Check.** At $x = \pi/6$ the value is 2, above the asymptote-side branch, consistent with the shape.
 
 ### Counterexample
 

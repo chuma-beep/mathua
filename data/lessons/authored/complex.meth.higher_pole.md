@@ -35,7 +35,7 @@ Differentiating $m-1$ times kills all powers below $m-1$ and multiplies the $c_{
 
 Find $\operatorname{Res}\!\left(\dfrac{e^z}{(z-1)^3}, 1\right)$.
 
-**Step 1.** The pole has order $m = 3$, since $e^z$ is nonzero at $1$.
+**Step 1.** The pole has order $m = 3$, since $e^z$ is nonzero at 1.
 
 **Step 2.** $(z-1)^3 f(z) = e^z$, whose second derivative is $e^z$.
 

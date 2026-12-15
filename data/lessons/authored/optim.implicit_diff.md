@@ -28,9 +28,9 @@ A layer computes the fixed point \(z = f(z,\theta) = 0.5 z + \theta\). Find \(dz
 
 **Step 3.** Solve: \(dz/d\theta (1 - 0.5) = 1\), so \(dz/d\theta = 2\).
 
-**Answer.** A unit increase in \(\theta\) raises the fixed point by \(2\).
+**Answer.** A unit increase in \(\theta\) raises the fixed point by 2.
 
-**Check.** Finitely perturbing \(\theta\) to \(2.1\) gives \(z = 4.2\), a change of \(0.2\) for a change of \(0.1\) in \(\theta\), matching the derivative.
+**Check.** Finitely perturbing \(\theta\) to 2.1 gives \(z = 4.2\), a change of 0.2 for a change of 0.1 in \(\theta\), matching the derivative.
 
 ## Derivation
 

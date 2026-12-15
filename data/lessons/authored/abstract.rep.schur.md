@@ -24,7 +24,7 @@ Let $V, W$ be irreducible $kG$-modules over an algebraically closed field $k$. A
 
 ## Proof
 
-The kernel of $T$ is a submodule of $V$, so it is $0$ or $V$; the image is a submodule of $W$, so it is $0$ or $W$. A nonzero map therefore has zero kernel and full image, hence is an isomorphism. If $V = W$, then $T$ has an eigenvector because $k$ is algebraically closed; the corresponding eigenspace is a nonzero submodule, hence all of $V$, so $T = \lambda I$.
+The kernel of $T$ is a submodule of $V$, so it is 0 or $V$; the image is a submodule of $W$, so it is 0 or $W$. A nonzero map therefore has zero kernel and full image, hence is an isomorphism. If $V = W$, then $T$ has an eigenvector because $k$ is algebraically closed; the corresponding eigenspace is a nonzero submodule, hence all of $V$, so $T = \lambda I$.
 
 ## Worked example
 
@@ -36,7 +36,7 @@ Count the equivariant endomorphisms of an irreducible complex representation.
 
 **Step 3.** So $\operatorname{End}_{kG}(V) \cong \mathbb{C}$.
 
-**Answer.** The endomorphism ring is $\mathbb{C}$ itself, and its dimension is $1$.
+**Answer.** The endomorphism ring is $\mathbb{C}$ itself, and its dimension is 1.
 
 **Check.** This matches the orthogonality relation $\langle\chi,\chi\rangle = 1$ for an irreducible character, since the endomorphism dimension equals that inner product.
 

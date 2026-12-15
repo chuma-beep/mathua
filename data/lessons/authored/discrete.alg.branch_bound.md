@@ -32,15 +32,15 @@ Every complete solution below a node has cost at least the node's bound, by the 
 
 Maximise $10x_1+7x_2+4x_3$ subject to $3x_1+2x_2+2x_3\le 5$ with $x_i\in\{0,1\}$; branch on $x_1$ first.
 
-**Step 1.** Root LP relaxation: the best ratio is $x_1$ at $10/3\approx3.33$ per unit, so fill $x_1=1$, remaining capacity 2, then $x_2=1$ uses it: LP bound $17$ at $(1,1,0)$, which is integral, and no branch is needed for the upper bound. Take the incumbent $17$.
+**Step 1.** Root LP relaxation: the best ratio is $x_1$ at $10/3\approx3.33$ per unit, so fill $x_1=1$, remaining capacity 2, then $x_2=1$ uses it: LP bound 17 at $(1,1,0)$, which is integral, and no branch is needed for the upper bound. Take the incumbent 17.
 
-**Step 2.** To see pruning in action, force $x_1=0$. The relaxation now fills $x_2=1$ ($2$ units) and then half of $x_3$ ($1$ unit): bound $7+2=9<17$, so the whole subtree is pruned.
+**Step 2.** To see pruning in action, force $x_1=0$. The relaxation now fills $x_2=1$ (2 units) and then half of $x_3$ (1 unit): bound $7+2=9<17$, so the whole subtree is pruned.
 
 **Step 3.** Force $x_1=1$, $x_3=1$: capacity used $3+2=5$, $x_2=0$, value $14<17$, pruned by the bound.
 
-**Answer.** The optimum is $17$ at $(1,1,0)$, reached without enumerating the eight feasible points.
+**Answer.** The optimum is 17 at $(1,1,0)$, reached without enumerating the eight feasible points.
 
-**Check.** Enumerating all feasible points confirms $17$ is maximal: $(1,1,0)$ gives 17, $(1,0,1)$ gives 14, $(0,1,1)$ gives 11, and every single-item solution is $10,7,4$.
+**Check.** Enumerating all feasible points confirms 17 is maximal: $(1,1,0)$ gives 17, $(1,0,1)$ gives 14, $(0,1,1)$ gives 11, and every single-item solution is 10,7,4.
 
 ### Common mistake
 

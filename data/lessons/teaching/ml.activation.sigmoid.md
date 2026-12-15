@@ -24,15 +24,15 @@ $\sigma(z)=1/(1+e^{-z})$ is increasing, maps to $(0,1)$, has derivative $\sigma(
 
 ## Proof
 
-The derivative follows from the quotient rule: $\sigma'(z)=e^{-z}/(1+e^{-z})^2=\sigma(1-\sigma)$. The maximum of $\sigma(1-\sigma)$ over $\sigma\in(0,1)$ is at $\sigma=1/2$ with value $1/4$. Solving $\sigma(1-\sigma)=0.1$ gives $\sigma\approx0.887$ or $0.113$, corresponding to $z\approx\pm2.2$.
+The derivative follows from the quotient rule: $\sigma'(z)=e^{-z}/(1+e^{-z})^2=\sigma(1-\sigma)$. The maximum of $\sigma(1-\sigma)$ over $\sigma\in(0,1)$ is at $\sigma=1/2$ with value $1/4$. Solving $\sigma(1-\sigma)=0.1$ gives $\sigma\approx0.887$ or 0.113, corresponding to $z\approx\pm2.2$.
 
 ## Worked example
 
-**Step 1.** $z=0$: $\sigma=0.5$, derivative $0.25$.
-**Step 2.** $z=2$: $\sigma=0.8808$, derivative $0.105$.
-**Step 3.** $z=6$: $\sigma=0.9975$, derivative $0.0025$.
+**Step 1.** $z=0$: $\sigma=0.5$, derivative 0.25.
+**Step 2.** $z=2$: $\sigma=0.8808$, derivative 0.105.
+**Step 3.** $z=6$: $\sigma=0.9975$, derivative 0.0025.
 
-**Answer.** derivatives $0.25$, $0.105$, $0.0025$.
+**Answer.** derivatives 0.25, 0.105, 0.0025.
 
 **Check.** The gradient at $z=6$ is a hundredth of its maximum, which is the vanishing-gradient mechanism in a single line.
 

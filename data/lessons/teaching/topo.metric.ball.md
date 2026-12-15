@@ -34,7 +34,7 @@ Take $X=\mathbb{R}^2$ with $d_1((x_1,y_1),(x_2,y_2)) = |x_1-x_2|+|y_1-y_2|$ and 
 
 **Step 2.** That inequality describes the open diamond with corners $(1,0)$, $(0,1)$, $(-1,0)$ and $(0,-1)$.
 
-**Step 3.** Check the proof on a boundary-ish point: take $y=(0.6,0.3)$. Then $d(0,y)=0.9$, so $\varepsilon = 0.1$, and every point within $0.1$ of $y$ still satisfies $|x|+|y|<1$.
+**Step 3.** Check the proof on a boundary-ish point: take $y=(0.6,0.3)$. Then $d(0,y)=0.9$, so $\varepsilon = 0.1$, and every point within 0.1 of $y$ still satisfies $|x|+|y|<1$.
 
 **Answer.** The unit ball of $d_1$ is the open diamond, and it is open because each of its points has room to spare.
 
@@ -42,4 +42,4 @@ Take $X=\mathbb{R}^2$ with $d_1((x_1,y_1),(x_2,y_2)) = |x_1-x_2|+|y_1-y_2|$ and 
 
 ### Counterexample
 
-Closed balls are not the closures of open balls in general. On $\mathbb{R}$ let $d(x,y)=\min(|x-y|,1)$. Then $B(0,1)=(-1,1)$, whose closure is $[-1,1]$, but the closed ball $\{y : d(0,y)\le 1\}$ is all of $\mathbb{R}$, since $d$ never exceeds $1$. So "closed ball" is a metric notion that does not agree with "closure of the open ball" unless the metric has extra structure.
+Closed balls are not the closures of open balls in general. On $\mathbb{R}$ let $d(x,y)=\min(|x-y|,1)$. Then $B(0,1)=(-1,1)$, whose closure is $[-1,1]$, but the closed ball $\{y : d(0,y)\le 1\}$ is all of $\mathbb{R}$, since $d$ never exceeds 1. So "closed ball" is a metric notion that does not agree with "closure of the open ball" unless the metric has extra structure.

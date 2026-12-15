@@ -46,7 +46,7 @@ Let $y=\log_bx$, so $b^y=x$. Taking $\log_a$ of both sides gives $y\log_ab=\log_
 
 **Step 1.** $\log_3 20=\dfrac{\ln20}{\ln3}$.
 **Step 2.** $\ln20=2.9957$ and $\ln3=1.0986$.
-**Step 3.** The quotient is $2.7268$.
+**Step 3.** The quotient is 2.7268.
 
 **Answer.** $\log_3 20\approx2.7268$.
 

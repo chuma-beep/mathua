@@ -32,11 +32,11 @@ Show $\sum_{n=1}^{\infty} 1/n^2$ converges.
 
 **Step 2.** $\int_1^{N} x^{-2}\,dx = 1 - 1/N \to 1$.
 
-**Step 3.** The integral converges, so the series converges; the inequality gives $\sum_{n\ge2} 1/n^2 \le 1$, hence a total below $2$.
+**Step 3.** The integral converges, so the series converges; the inequality gives $\sum_{n\ge2} 1/n^2 \le 1$, hence a total below 2.
 
 **Answer.** The series converges to $\pi^2/6 \approx 1.6449$.
 
-**Check.** The sum of the first ten terms is $1.5498$, and the tail is below $\int_{10}^{\infty} x^{-2}dx = 0.1$, so the total lies in $(1.5498, 1.6498)$.
+**Check.** The sum of the first ten terms is 1.5498, and the tail is below $\int_{10}^{\infty} x^{-2}dx = 0.1$, so the total lies in $(1.5498, 1.6498)$.
 
 ### Counterexample
 

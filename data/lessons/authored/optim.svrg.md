@@ -24,13 +24,13 @@ One SVRG epoch on two samples with gradients \(g_i(w)=w-x_i\), \(x=(1,5)\), snap
 
 **Step 1. Snapshot gradient.** \(\nabla f(3)=\tfrac12(2)+\tfrac12(-2)=0\).
 
-**Step 2. First step.** Sample \(x=1\): the estimator is \((w-1)-(3-1)+0=w-3\). At \(w=3\) this is \(0\), so no step is taken on this sample.
+**Step 2. First step.** Sample \(x=1\): the estimator is \((w-1)-(3-1)+0=w-3\). At \(w=3\) this is 0, so no step is taken on this sample.
 
 **Step 3. Second step.** Sample \(x=5\): the estimator is \((w-5)-(3-5)+0=w-3\), again zero at \(w=3\).
 
-**Answer.** At the snapshot the method sees no direction, because \(3\) already minimises the average.
+**Answer.** At the snapshot the method sees no direction, because 3 already minimises the average.
 
-**Check.** Start at \(w=1\) instead: the snapshot gradient is still \(0\), and the estimator at \(w=1\) for sample 5 is \((1-5)-(-2)=-2\), which moves \(w\) upward.
+**Check.** Start at \(w=1\) instead: the snapshot gradient is still 0, and the estimator at \(w=1\) for sample 5 is \((1-5)-(-2)=-2\), which moves \(w\) upward.
 
 ## Theorem
 

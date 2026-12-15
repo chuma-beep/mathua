@@ -44,4 +44,4 @@ Check orthogonality for the character table of $S_3$.
 
 ### Counterexample
 
-Orthogonality fails over a field of positive characteristic dividing the group order, which is why the theorem is over $\mathbb{C}$. For $C_2$ over $\mathbb{F}_2$ the only simple module is the trivial one, since the group algebra is $\mathbb{F}_2[x]/(x^2-1) = \mathbb{F}_2[x]/(x+1)^2$, and the squared dimension $1$ does not sum to $|G| = 2$. The group algebra is not semisimple, and character theory collapses.
+Orthogonality fails over a field of positive characteristic dividing the group order, which is why the theorem is over $\mathbb{C}$. For $C_2$ over $\mathbb{F}_2$ the only simple module is the trivial one, since the group algebra is $\mathbb{F}_2[x]/(x^2-1) = \mathbb{F}_2[x]/(x+1)^2$, and the squared dimension 1 does not sum to $|G| = 2$. The group algebra is not semisimple, and character theory collapses.

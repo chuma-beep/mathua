@@ -191,7 +191,7 @@ Take $\mathbf v=(3,-4)$.
 
 **Answer.** $|\mathbf v|=5$.
 
-**Check.** The triangle with legs $3$ and $4$ is the $3$-$4$-$5$ triangle, closed exactly when the hypotenuse is $5$.
+**Check.** The triangle with legs 3 and 4 is the 3-4-5 triangle, closed exactly when the hypotenuse is 5.
 
 ### Common mistake
 

@@ -32,16 +32,16 @@ The relation is an equivalence because the index set is directed, so any two ind
 
 Compute the direct limit of $\mathbb{Z} \xrightarrow{2}\mathbb{Z} \xrightarrow{2}\mathbb{Z} \to \cdots$.
 
-**Step 1.** The maps are multiplication by $2$, which are injective.
+**Step 1.** The maps are multiplication by 2, which are injective.
 
-**Step 2.** The limit identifies each element with its double, so $2$ becomes invertible.
+**Step 2.** The limit identifies each element with its double, so 2 becomes invertible.
 
 **Step 3.** The resulting group is $\mathbb{Z}[1/2]$, the dyadic rationals.
 
 **Answer.** $\varinjlim \mathbb{Z} = \mathbb{Z}[1/2]$.
 
-**Check.** Every dyadic rational $a/2^n$ is the image of $a$ at stage $n$, and two integers become equal exactly when they agree after multiplying by a common power of $2$.
+**Check.** Every dyadic rational $a/2^n$ is the image of $a$ at stage $n$, and two integers become equal exactly when they agree after multiplying by a common power of 2.
 
 ### Counterexample
 
-Inverse limits are not exact in the same way, which is why the two constructions differ. The inverse system $\mathbb{Z} \xleftarrow{2}\mathbb{Z} \xleftarrow{2}\cdots$ has inverse limit $0$, since an element must be divisible by all powers of $2$, while each term is $\mathbb{Z}$; the derived functor $\varprojlim^1$ detects the loss. Exactness of inverse limits requires a Mittag-Leffler condition.
+Inverse limits are not exact in the same way, which is why the two constructions differ. The inverse system $\mathbb{Z} \xleftarrow{2}\mathbb{Z} \xleftarrow{2}\cdots$ has inverse limit 0, since an element must be divisible by all powers of 2, while each term is $\mathbb{Z}$; the derived functor $\varprojlim^1$ detects the loss. Exactness of inverse limits requires a Mittag-Leffler condition.

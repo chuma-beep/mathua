@@ -26,7 +26,7 @@ For a cyclic quadrilateral, choose a point on the diagonal $AC$ dividing it so t
 
 ## Worked example
 
-A cyclic quadrilateral has sides $3, 4, 5, 6$ in order and one diagonal $7$. Find the other.
+A cyclic quadrilateral has sides $3, 4, 5, 6$ in order and one diagonal 7. Find the other.
 
 **Step 1.** Ptolemy reads $7\cdot d = 3\cdot5 + 4\cdot6 = 15 + 24 = 39$.
 

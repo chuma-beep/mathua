@@ -30,9 +30,9 @@ Fit \(\theta\) by minimising \(\sum_i (\theta - a_i)^2\) over two points \(a = (
 
 **Step 4.** The exact refit is \(\theta(\varepsilon) = \dfrac{1 + 3 + 5\varepsilon}{2 + \varepsilon}\), whose derivative at zero is \(\dfrac{5 \cdot 2 - 4}{4} = 1.5\).
 
-**Answer.** The influence is \(1.5\), matching the exact derivative.
+**Answer.** The influence is 1.5, matching the exact derivative.
 
-**Check.** With \(\varepsilon = 0.1\), the exact estimate is \(\dfrac{4.5}{2.1} \approx 2.143\), a change of \(0.143\), and \(1.5 \times 0.1 = 0.15\) is a close approximation.
+**Check.** With \(\varepsilon = 0.1\), the exact estimate is \(\dfrac{4.5}{2.1} \approx 2.143\), a change of 0.143, and \(1.5 \times 0.1 = 0.15\) is a close approximation.
 
 ## Derivation
 

@@ -30,7 +30,7 @@ By the factorisation theorem, $p$ is a nonzero constant times a product of power
 
 **Step 2.** Factor: $(x-3)(x+2)<0$.
 
-**Step 3.** Roots are $-2$ and $3$; test $x=0$: $(-3)(2)=-6<0$.
+**Step 3.** Roots are $-2$ and 3; test $x=0$: $(-3)(2)=-6<0$.
 
 **Step 4.** The product is negative exactly between the roots, so the solution is $-2<x<3$.
 

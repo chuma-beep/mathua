@@ -26,7 +26,7 @@ Reflection in the line through the origin making angle $\theta$ with the real ax
 
 ## Proof
 
-Write $z=re^{i\varphi}$. Reflection fixes the direction $\theta$ and negates the angle offset, sending $\varphi$ to $2\theta-\varphi$. Then $e^{2i\theta}\overline z=e^{2i\theta}re^{-i\varphi}=re^{i(2\theta-\varphi)}$, matching the reflected argument. Two points on the line, $0$ and $e^{i\theta}$, are fixed, and angles are preserved, so the map is the reflection.
+Write $z=re^{i\varphi}$. Reflection fixes the direction $\theta$ and negates the angle offset, sending $\varphi$ to $2\theta-\varphi$. Then $e^{2i\theta}\overline z=e^{2i\theta}re^{-i\varphi}=re^{i(2\theta-\varphi)}$, matching the reflected argument. Two points on the line, 0 and $e^{i\theta}$, are fixed, and angles are preserved, so the map is the reflection.
 
 ## Worked example
 

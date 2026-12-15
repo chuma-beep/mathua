@@ -28,7 +28,7 @@ Give the general solution of $\sin(2\theta) = 1/2$.
 
 **Step 1.** $2\theta = \pi/6 + 2k\pi$ or $2\theta = 5\pi/6 + 2k\pi$.
 
-**Step 2.** Divide by $2$: $\theta = \pi/12 + k\pi$ or $\theta = 5\pi/12 + k\pi$.
+**Step 2.** Divide by 2: $\theta = \pi/12 + k\pi$ or $\theta = 5\pi/12 + k\pi$.
 
 **Step 3.** The step halves because the argument was doubled.
 

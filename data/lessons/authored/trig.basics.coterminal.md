@@ -42,7 +42,7 @@ Reduce $-100^\circ$ to its positive coterminal representative.
 
 **Step 1.** Add $360^\circ$: $260^\circ$.
 
-**Step 2.** $260^\circ$ lies between $0$ and $360^\circ$, so it is the representative.
+**Step 2.** $260^\circ$ lies between 0 and $360^\circ$, so it is the representative.
 
 **Step 3.** Both angles are in the third quadrant relative to the same ray.
 

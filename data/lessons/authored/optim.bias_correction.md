@@ -20,9 +20,9 @@ Bias correction is a small factor with a large effect on the first hundred steps
 
 ## Worked example
 
-Compute the first Adam step on gradient \(1\) without and with bias correction.
+Compute the first Adam step on gradient 1 without and with bias correction.
 
-**Step 1. Second moment.** \(v=0.001(1)=0.001\), so the root is \(0.0316\).
+**Step 1. Second moment.** \(v=0.001(1)=0.001\), so the root is 0.0316.
 
 **Step 2. Without correction.** The step is \(0.1\cdot0.1/0.0316\approx0.316\), over three times the rate.
 

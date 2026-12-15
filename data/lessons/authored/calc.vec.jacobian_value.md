@@ -39,11 +39,11 @@ Let $T(u,v)=(u^2-v^2,\;2uv)$ and compute the area factor at $(1,1)$.
 
 **Step 3.** At $(1,1)$ this is $4\cdot2=8$.
 
-**Step 4.** So a tiny square of area $0.01$ near $(1,1)$ maps to a region of area about $0.08$.
+**Step 4.** So a tiny square of area 0.01 near $(1,1)$ maps to a region of area about 0.08.
 
 **Answer.** $|\det DT(1,1)|=8$.
 
-**Check.** The map is $z\mapsto z^2$ in complex form, whose derivative $2z$ has modulus $2\sqrt2$ and squares to $8$; consistent.
+**Check.** The map is $z\mapsto z^2$ in complex form, whose derivative $2z$ has modulus $2\sqrt2$ and squares to 8; consistent.
 
 ### Common mistake
 

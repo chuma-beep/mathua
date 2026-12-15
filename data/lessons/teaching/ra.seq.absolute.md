@@ -34,7 +34,7 @@ Show $\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}$ converges absolutely.
 
 **Answer.** The series converges, with $|S| \le \sum 1/n^2 = \pi^2/6 \approx 1.6449$.
 
-**Check.** The partial sum at $n = 10$ is $-1 + 0.25 - 0.111 + 0.0625 - \cdots \approx -0.818$, well inside the bound $1.6449$.
+**Check.** The partial sum at $n = 10$ is $-1 + 0.25 - 0.111 + 0.0625 - \cdots \approx -0.818$, well inside the bound 1.6449.
 
 ### Counterexample
 

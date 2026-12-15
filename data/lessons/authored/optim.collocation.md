@@ -30,7 +30,7 @@ One step of the system \(\dot x = u\), horizon \(h = 0.5\), with trapezoidal col
 
 **Step 4.** Add the cost contributions \(\tfrac{h}{2}(x_0^2 + x_1^2) = 0.25(1 + 0.3906) = 0.3477\).
 
-**Answer.** \(x_1 = 0.625\), stage cost \(0.3477\).
+**Answer.** \(x_1 = 0.625\), stage cost 0.3477.
 
 **Check.** Substituting into the differential equation at the midpoint gives \(\dot x = -0.75\), while the secant slope is \((0.625-1)/0.5 = -0.75\), so the collocation condition holds at both ends.
 

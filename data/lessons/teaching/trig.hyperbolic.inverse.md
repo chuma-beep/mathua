@@ -38,4 +38,4 @@ Compute $\operatorname{arsinh} 1$ exactly.
 
 ### Counterexample
 
-The logarithmic form of arsinh has no real issue, but artanh diverges at $|x| = 1$, and using it beyond that range takes the logarithm of a negative number. At $x = 2$ the expression $\frac12\ln(-3)$ is undefined over the reals, matching the fact that $\tanh$ never equals $2$. The domain $(-1,1)$ is forced by the range of the hyperbolic tangent.
+The logarithmic form of arsinh has no real issue, but artanh diverges at $|x| = 1$, and using it beyond that range takes the logarithm of a negative number. At $x = 2$ the expression $\frac12\ln(-3)$ is undefined over the reals, matching the fact that $\tanh$ never equals 2. The domain $(-1,1)$ is forced by the range of the hyperbolic tangent.

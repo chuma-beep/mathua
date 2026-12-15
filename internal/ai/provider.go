@@ -36,8 +36,8 @@ type Request struct {
 
 // Response is a completion.
 type Response struct {
-	Text         string
-	Model        string
+	Text  string
+	Model string
 	// UnderlyingProvider carries the actual upstream provider returned by an
 	// aggregator (such as OpenRouter) when reported.
 	UnderlyingProvider string

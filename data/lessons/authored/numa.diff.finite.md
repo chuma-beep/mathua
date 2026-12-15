@@ -36,13 +36,13 @@ Taylor expansion gives $f(x+h)-f(x)=hf'+\frac{h^2}{2}f''+\cdots$, so dividing by
 
 ## Worked example
 
-**Step 1.** Estimate $f'(\pi/4)$ for $f=\sin$, exact value $0.7071068$.
+**Step 1.** Estimate $f'(\pi/4)$ for $f=\sin$, exact value 0.7071068.
 **Step 2.** With $h=0.1$, the central difference gives $\frac{\sin(0.8854)-\sin(0.6854)}{0.2}=0.705929$.
 **Step 3.** The error is $-1.178\times10^{-3}$, matching $-h^2/6=-1.667\times10^{-3}$ in magnitude to within the $h^4$ correction.
 
-**Answer.** $0.705929$, error $-1.178\times10^{-3}$.
+**Answer.** 0.705929, error $-1.178\times10^{-3}$.
 
-**Check.** Halving $h$ to $0.05$ gives $0.706812$, error $-2.946\times10^{-4}$: the ratio is exactly $4.00$, the signature of second order.
+**Check.** Halving $h$ to 0.05 gives 0.706812, error $-2.946\times10^{-4}$: the ratio is exactly 4.00, the signature of second order.
 
 ### Common mistake
 

@@ -34,7 +34,7 @@ A Poisson variable with mean $\lambda$ has $p(k)=e^{-\lambda}\lambda^k/k!$. Chec
 
 **Answer.** $P(X=2)=0.2240$ and $P(X\ge1)=0.9502$.
 
-**Check.** The masses $0.0498,0.1494,0.2240,0.2240,0.1680$ for $k=0$ to $4$ sum to $0.8152$, consistent with the remaining tail mass $0.1848$.
+**Check.** The masses 0.0498,0.1494,0.2240,0.2240,0.1680 for $k=0$ to 4 sum to 0.8152, consistent with the remaining tail mass 0.1848.
 
 ### Common mistake
 

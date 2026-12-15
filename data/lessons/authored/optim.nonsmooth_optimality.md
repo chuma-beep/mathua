@@ -28,9 +28,9 @@ Minimise \(f(x)=|x|+|x-1|\).
 
 **Step 2. Apply the subgradient test.** Zero belongs to \(\partial f(x)\) exactly on \([0,1]\).
 
-**Answer.** Every point of \([0,1]\) is optimal, with value \(1\).
+**Answer.** Every point of \([0,1]\) is optimal, with value 1.
 
-**Check.** At \(x=2\) the value is \(3\), and at \(x=0.5\) it is \(0.5+0.5=1\), so the interval is indeed flat.
+**Check.** At \(x=2\) the value is 3, and at \(x=0.5\) it is \(0.5+0.5=1\), so the interval is indeed flat.
 
 ## Theorem
 

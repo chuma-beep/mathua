@@ -32,7 +32,7 @@ Minimise \(f(x,y)=x^2+y^2\) subject to \(x+y=4\) and \(x\ge 0\).
 
 ## Theorem
 
-A continuous objective on a nonempty closed bounded feasible set attains its minimum. This is the extreme value theorem applied to the feasible set. It fails when the set is unbounded, as \(f(x)=e^{-x}\) on \(x\ge 0\) shows: the infimum \(0\) is never reached.
+A continuous objective on a nonempty closed bounded feasible set attains its minimum. This is the extreme value theorem applied to the feasible set. It fails when the set is unbounded, as \(f(x)=e^{-x}\) on \(x\ge 0\) shows: the infimum 0 is never reached.
 
 ### Common mistake
 

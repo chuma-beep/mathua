@@ -36,7 +36,7 @@ The eigenvectors are the sine modes, and applying the second difference to $\sin
 
 **Answer.** $\kappa_2=40.86$ for $n=10$.
 
-**Check.** Halving $h$ to $0.05$ gives $\lambda_{\max}=1600$ and $\lambda_{\min}=9.849$, so $\kappa=162.4$, four times larger.
+**Check.** Halving $h$ to 0.05 gives $\lambda_{\max}=1600$ and $\lambda_{\min}=9.849$, so $\kappa=162.4$, four times larger.
 
 ### Common mistake
 

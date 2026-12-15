@@ -106,7 +106,7 @@ change of velocity, that is, acceleration.
 
 Velocity and speed are not the same quantity. On a line, velocity carries
 a sign and speed is \(|v|\). A particle with \(v=-3\) is moving in the negative
-direction at speed \(3\). Also, the average velocity over an interval is not
+direction at speed 3. Also, the average velocity over an interval is not
 usually the instantaneous velocity at an endpoint; it equals the instantaneous
 velocity at some interior point only under the hypotheses of the mean value
 theorem.

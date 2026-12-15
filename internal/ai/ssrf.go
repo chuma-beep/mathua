@@ -31,7 +31,7 @@ func ValidateEndpointURL(rawURL string, allowLocal bool) (string, error) {
 	}
 	u, err := url.Parse(trimmed)
 	if err != nil {
-		return "", fmt.Errorf("%w: %v", ErrInvalidEndpointURL, err)
+		return "", fmt.Errorf("%w: %w", ErrInvalidEndpointURL, err)
 	}
 	if u.User != nil {
 		return "", fmt.Errorf("%w: embedded credentials are not allowed", ErrInvalidEndpointURL)

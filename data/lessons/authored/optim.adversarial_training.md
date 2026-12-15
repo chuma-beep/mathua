@@ -26,13 +26,13 @@ A linear model \(f(x) = wx\) with \(w = 1\), a single example \(x = 0\), label \
 
 **Step 2.** The fast gradient sign attack takes \(\delta = \epsilon \operatorname{sign}(\nabla_x \ell) = -0.2\).
 
-**Step 3.** The perturbed input is \(x + \delta = -0.2\), and the loss becomes \(\tfrac12(-0.2 - 1)^2 = 0.72\), against \(0.5\) at the clean input.
+**Step 3.** The perturbed input is \(x + \delta = -0.2\), and the loss becomes \(\tfrac12(-0.2 - 1)^2 = 0.72\), against 0.5 at the clean input.
 
 **Step 4.** Training on the perturbed example pushes \(w\) to reduce that larger loss, which is the adversarial training update.
 
-**Answer.** The worst-case perturbation within the budget raises the loss from \(0.5\) to \(0.72\), and the training step uses the perturbed gradient.
+**Answer.** The worst-case perturbation within the budget raises the loss from 0.5 to 0.72, and the training step uses the perturbed gradient.
 
-**Check.** No perturbation of size at most \(0.2\) produces a larger loss, because the loss is convex in \(x\) and the maximiser over the interval sits at the endpoint in the direction of the gradient.
+**Check.** No perturbation of size at most 0.2 produces a larger loss, because the loss is convex in \(x\) and the maximiser over the interval sits at the endpoint in the direction of the gradient.
 
 ## Derivation
 

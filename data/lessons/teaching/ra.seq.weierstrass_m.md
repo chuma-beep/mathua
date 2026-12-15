@@ -24,7 +24,7 @@ Let $f_n : X \to \mathbb{R}$ satisfy $|f_n(x)| \le M_n$ for all $x \in X$, with 
 
 ## Proof
 
-For $x \in X$ and $n > m$, $\left|\sum_{k=m+1}^{n} f_k(x)\right| \le \sum_{k=m+1}^{n} M_k$, which is independent of $x$ and tends to $0$ as $m \to \infty$ because $\sum M_k$ converges. So the partial sums are uniformly Cauchy, and a uniformly Cauchy sequence of real-valued functions has a uniform limit: at each $x$ it converges, and the same bound makes the convergence uniform.
+For $x \in X$ and $n > m$, $\left|\sum_{k=m+1}^{n} f_k(x)\right| \le \sum_{k=m+1}^{n} M_k$, which is independent of $x$ and tends to 0 as $m \to \infty$ because $\sum M_k$ converges. So the partial sums are uniformly Cauchy, and a uniformly Cauchy sequence of real-valued functions has a uniform limit: at each $x$ it converges, and the same bound makes the convergence uniform.
 
 ## Worked example
 
@@ -38,7 +38,7 @@ Show $\sum_{n=1}^{\infty} \frac{\sin(nx)}{n^2}$ converges uniformly on $\mathbb{
 
 **Answer.** The series converges uniformly, and its sum is continuous.
 
-**Check.** The tail after $N = 100$ is at most $0.01$ at every $x$, whereas pointwise convergence alone would only promise a bound depending on $x$.
+**Check.** The tail after $N = 100$ is at most 0.01 at every $x$, whereas pointwise convergence alone would only promise a bound depending on $x$.
 
 ### Counterexample
 

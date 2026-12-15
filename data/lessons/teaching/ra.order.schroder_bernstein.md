@@ -38,7 +38,7 @@ Let $A = [0,1]$ and $B = [0,2]$ with $f(x) = x/2$ and $g(y) = y/2$.
 
 **Answer.** $h(x) = 2x$ is a bijection $[0,1] \to [0,2]$.
 
-**Check.** $h$ is strictly increasing and hits every $y \in [0,2]$ as $y/2 \in [0,1]$, agreeing with the interval lengths $1$ and $2$.
+**Check.** $h$ is strictly increasing and hits every $y \in [0,2]$ as $y/2 \in [0,1]$, agreeing with the interval lengths 1 and 2.
 
 ### Counterexample
 

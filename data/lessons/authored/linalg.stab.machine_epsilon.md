@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (machine epsilon and unit roundoff)
 
-In binary floating point with $p$ bits of significand, $\varepsilon_{\text{mach}}=2^{-p}$ is the gap between $1$ and the next representable number, and the unit roundoff is $u=2^{-p-1}$. For IEEE double, $p=53$, so $\varepsilon_{\text{mach}}\approx2.22\times10^{-16}$ and $u\approx1.11\times10^{-16}$; for any real $x$ in range, $\mathrm{fl}(x)=x(1+\delta)$ with $|\delta|\le u$.
+In binary floating point with $p$ bits of significand, $\varepsilon_{\text{mach}}=2^{-p}$ is the gap between 1 and the next representable number, and the unit roundoff is $u=2^{-p-1}$. For IEEE double, $p=53$, so $\varepsilon_{\text{mach}}\approx2.22\times10^{-16}$ and $u\approx1.11\times10^{-16}$; for any real $x$ in range, $\mathrm{fl}(x)=x(1+\delta)$ with $|\delta|\le u$.
 
 ## Proof
 
@@ -32,13 +32,13 @@ Numbers in $[1,2)$ are spaced by $2^{-(p-1)}$ relative to a leading bit of weigh
 
 Compute $0.1+0.2$ in double precision.
 
-**Step 1.** $0.1$ and $0.2$ are not exactly representable; each carries a relative error below $u$.
+**Step 1.** 0.1 and 0.2 are not exactly representable; each carries a relative error below $u$.
 
-**Step 2.** The sum rounds to $0.30000000000000004$, differing from $0.3$ by $4.44\times10^{-17}$.
+**Step 2.** The sum rounds to 0.30000000000000004, differing from 0.3 by $4.44\times10^{-17}$.
 
 **Answer.** The discrepancy is about $0.2u$, within the allowed $u$ per operation.
 
-**Check.** $1+10^{-17}$ compares equal to $1$ in double, since $10^{-17}<u$.
+**Check.** $1+10^{-17}$ compares equal to 1 in double, since $10^{-17}<u$.
 
 ### Common mistake
 

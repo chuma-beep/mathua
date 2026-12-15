@@ -20,7 +20,7 @@ A continuous random variable has density $f\ge0$ with $F(x)=\int_{-\infty}^{x}f(
 
 ## Proof
 
-The distribution function increases to $1$ as $x\to\infty$, so its limit is $\int_{\mathbb R}f$. For an interval, $P(a<X\le b)=F(b)-F(a)=\int_a^bf$ by additivity over the disjoint pieces $(-\infty,a]$ and $(a,b]$. A single point has probability $F(x)-F(x^-)=0$ because $F$ is continuous when a density exists.
+The distribution function increases to 1 as $x\to\infty$, so its limit is $\int_{\mathbb R}f$. For an interval, $P(a<X\le b)=F(b)-F(a)=\int_a^bf$ by additivity over the disjoint pieces $(-\infty,a]$ and $(a,b]$. A single point has probability $F(x)-F(x^-)=0$ because $F$ is continuous when a density exists.
 
 ## Worked example
 

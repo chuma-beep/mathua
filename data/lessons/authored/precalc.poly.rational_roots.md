@@ -32,7 +32,7 @@ Substitute and clear denominators: $a_n r^n + a_{n-1}r^{n-1}s + \cdots + a_0 s^n
 
 ## Worked example
 
-**Step 1.** Factor $p(x) = 2x^3 - 3x^2 - 8x + 12$. Here $a_0 = 12$ and $a_n = 2$, so any rational root is $\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12$ over $1$ or $2$.
+**Step 1.** Factor $p(x) = 2x^3 - 3x^2 - 8x + 12$. Here $a_0 = 12$ and $a_n = 2$, so any rational root is $\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12$ over 1 or 2.
 
 **Step 2.** Test the simplest candidate $x=2$: $16 - 12 - 16 + 12 = 0$, so $x-2$ is a factor.
 
@@ -46,4 +46,4 @@ Substitute and clear denominators: $a_n r^n + a_{n-1}r^{n-1}s + \cdots + a_0 s^n
 
 ### Common mistake
 
-Testing only integer candidates and declaring the polynomial irreducible. With a leading coefficient of $2$ the fraction $\tfrac32$ is a genuine root, and it only appears when the divisors of $a_n$ are included.
+Testing only integer candidates and declaring the polynomial irreducible. With a leading coefficient of 2 the fraction $\tfrac32$ is a genuine root, and it only appears when the divisors of $a_n$ are included.

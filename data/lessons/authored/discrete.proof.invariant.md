@@ -30,17 +30,17 @@ By induction on the number of moves: $I$ equals its initial value after zero mov
 
 ## Worked example
 
-An $8\times 8$ board has two opposite corners removed, leaving 62 squares. Can it be tiled by $31$ dominoes?
+An $8\times 8$ board has two opposite corners removed, leaving 62 squares. Can it be tiled by 31 dominoes?
 
 **Step 1.** Colour the board like a chessboard: 32 light and 32 dark squares.
 
 **Step 2.** Every domino covers one light and one dark square, so any tiling of a region with $L$ light and $D$ dark squares needs $L=D$.
 
-**Step 3.** Opposite corners have the same colour, so removing them leaves $30$ of one colour and $32$ of the other.
+**Step 3.** Opposite corners have the same colour, so removing them leaves 30 of one colour and 32 of the other.
 
 **Answer.** $30\neq32$, so no tiling exists. The colour count is the invariant.
 
-**Check.** Adjacent corners (different colours) would leave $31$ and $31$, and such a board is in fact tileable, which shows the invariant is sharp.
+**Check.** Adjacent corners (different colours) would leave 31 and 31, and such a board is in fact tileable, which shows the invariant is sharp.
 
 ### Common mistake
 

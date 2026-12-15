@@ -40,4 +40,4 @@ Let $\alpha = dx + dy$ and $\beta = dx \wedge dz$ in $\mathbb{R}^3$.
 
 ### Common mistake
 
-Assuming forms commute. A $1$-form and a $2$-form anticommute, and two $1$-forms anticommute; only even-degree forms commute with everything.
+Assuming forms commute. A 1-form and a 2-form anticommute, and two 1-forms anticommute; only even-degree forms commute with everything.

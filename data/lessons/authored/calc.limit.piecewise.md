@@ -34,7 +34,7 @@ Find the constant \(a\) that makes
 \[
 f(x) = \begin{cases} x^{2} + 1, & x < 1, \\ ax + 3, & x \ge 1 \end{cases}
 \]
-continuous at \(1\). From the left, \(x^{2} + 1 \to 2\). From the right, \(ax + 3 \to a + 3\). Continuity requires both to equal \(f(1) = a + 3\), so \(a + 3 = 2\), hence \(a = -1\).
+continuous at 1. From the left, \(x^{2} + 1 \to 2\). From the right, \(ax + 3 \to a + 3\). Continuity requires both to equal \(f(1) = a + 3\), so \(a + 3 = 2\), hence \(a = -1\).
 
 **Answer.** \(a = -1\).
 

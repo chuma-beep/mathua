@@ -27,7 +27,7 @@ The definition compares successive errors through a power law, and the constants
 Compare the step counts to reach $10^{-9}$ from error $10^{-1}$.
 **Step 1.** Bisection: each step multiplies the error by $1/2$, needing $\log_2(10^{8})=26.6$, so 27 steps.
 **Step 2.** Newton: errors $10^{-2},10^{-4},10^{-8},10^{-16}$, so four steps.
-**Step 3.** Secant: order $1.618$ gives digit growth by that factor, about 8 steps.
+**Step 3.** Secant: order 1.618 gives digit growth by that factor, about 8 steps.
 
 **Answer.** 27 bisections, 4 Newton steps, 8 secant steps for the same target.
 

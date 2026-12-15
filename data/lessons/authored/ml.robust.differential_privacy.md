@@ -32,7 +32,7 @@ The ratio of Laplace densities at two points differing by at most $\Delta f$ is 
 
 **Step 1.** Count query, sensitivity 1, $\varepsilon=1$.
 **Step 2.** Noise scale $b=1$; the density ratio bound is $e^1=2.718$.
-**Step 3.** For $\varepsilon=0.1$ the scale becomes $10$ and the ratio $1.105$.
+**Step 3.** For $\varepsilon=0.1$ the scale becomes 10 and the ratio 1.105.
 
 **Answer.** noise scale 1 at $\varepsilon=1$ and 10 at $\varepsilon=0.1$.
 

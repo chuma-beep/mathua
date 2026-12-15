@@ -132,7 +132,7 @@ For $x \in [-1,1]$, $\arcsin x + \arccos x = \pi/2$; for all real $x$, $\arctan 
 
 ## Proof
 
-The first identity holds because $\cos(\pi/2 - \alpha) = \sin\alpha$, so $\pi/2 - \arcsin x$ is an angle in $[0,\pi]$ with cosine $x$, which is exactly $\arccos x$ by uniqueness on the branch. The second follows from the tangent addition formula with $y = 1/x$, whose product with $x$ is $1$, placing the sum at a pole of tangent, and the sign is set by the signs of the two arctangents.
+The first identity holds because $\cos(\pi/2 - \alpha) = \sin\alpha$, so $\pi/2 - \arcsin x$ is an angle in $[0,\pi]$ with cosine $x$, which is exactly $\arccos x$ by uniqueness on the branch. The second follows from the tangent addition formula with $y = 1/x$, whose product with $x$ is 1, placing the sum at a pole of tangent, and the sign is set by the signs of the two arctangents.
 
 ## Worked example
 
@@ -146,7 +146,7 @@ Evaluate $\arctan 2 + \arctan(1/2)$.
 
 **Answer.** The sum is $\pi/2$.
 
-**Check.** The two reference angles of a $2$-by-$1$ right triangle are complementary, and their arctangents are exactly those angles.
+**Check.** The two reference angles of a 2-by-1 right triangle are complementary, and their arctangents are exactly those angles.
 
 ### Counterexample
 

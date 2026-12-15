@@ -20,13 +20,13 @@ That is why a z-score of three is worth commenting on and a z-score of a half is
 
 ## Worked example
 
-A test has mean $70$ and standard deviation $8$. A score of $86$ has
+A test has mean 70 and standard deviation 8. A score of 86 has
 
 $$z = \frac{86 - 70}{8} = 2,$$
 
-and a score of $62$ has $z = (62-70)/8 = -1$. The first is two standard deviations above the mean, the second one below.
+and a score of 62 has $z = (62-70)/8 = -1$. The first is two standard deviations above the mean, the second one below.
 
-Now compare a height of $185$ cm in a group with mean $170$ cm and standard deviation $10$ cm with a score of $86$ on the test. The height has $z = 1.5$, the score has $z = 2$. The score is the more unusual value relative to its own group, even though $185$ is a larger number than $86$. Standardising removes the units and the scale, which is the whole point.
+Now compare a height of 185 cm in a group with mean 170 cm and standard deviation 10 cm with a score of 86 on the test. The height has $z = 1.5$, the score has $z = 2$. The score is the more unusual value relative to its own group, even though 185 is a larger number than 86. Standardising removes the units and the scale, which is the whole point.
 
 ## Derivation
 

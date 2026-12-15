@@ -32,9 +32,9 @@ Each prediction falls into exactly one cell, determined by the true label and th
 **Step 2.** The matrix is $\begin{pmatrix}40&20\\10&930\end{pmatrix}$ with rows true positive and negative.
 **Step 3.** Accuracy $(40+930)/1000=0.97$.
 
-**Answer.** accuracy $0.97$ on a dataset with $6\%$ positives.
+**Answer.** accuracy 0.97 on a dataset with $6\%$ positives.
 
-**Check.** Predicting all negative would give $0.95$ accuracy while catching nothing, which the matrix shows immediately as TP $=0$.
+**Check.** Predicting all negative would give 0.95 accuracy while catching nothing, which the matrix shows immediately as TP $=0$.
 
 ### Common mistake
 

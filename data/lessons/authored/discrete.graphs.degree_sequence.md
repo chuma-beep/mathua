@@ -46,7 +46,7 @@ Test $(3,3,2,2,1,1)$ and $(3,3,3,1)$.
 
 **Answer.** $(3,3,2,2,1,1)$ is graphical; $(3,3,3,1)$ is not.
 
-**Check.** The sum of $(3,3,2,2,1,1)$ is 12, even, and a realising graph exists with edges $1-2,1-3,1-4,2-3,2-5,3-6$, giving degrees $3,3,3,1,1,1$? Recount: vertex 1 has 3, vertex 2 has 3, vertex 3 has 3, which does not match; the correct realisation is $1-2,1-3,1-4,2-3,2-4,5-6$, giving $3,3,2,2,1,1$.
+**Check.** The sum of $(3,3,2,2,1,1)$ is 12, even, and a realising graph exists with edges $1-2,1-3,1-4,2-3,2-5,3-6$, giving degrees 3,3,3,1,1,1? Recount: vertex 1 has 3, vertex 2 has 3, vertex 3 has 3, which does not match; the correct realisation is $1-2,1-3,1-4,2-3,2-4,5-6$, giving 3,3,2,2,1,1.
 
 ### Common mistake
 

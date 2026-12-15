@@ -65,9 +65,9 @@ The Jacobian is $DF=\begin{pmatrix}P_x&P_y&P_z\\Q_x&Q_y&Q_z\\R_x&R_y&R_z\end{pma
 
 Let $F(x,y,z)=(x^2,\;xy,\;z)$ and $p=(2,1,3)$.
 
-**Step 1.** $P_x=2x$, so at $p$ it is $4$.
+**Step 1.** $P_x=2x$, so at $p$ it is 4.
 
-**Step 2.** $Q_y=x$, so at $p$ it is $2$.
+**Step 2.** $Q_y=x$, so at $p$ it is 2.
 
 **Step 3.** $R_z=1$.
 
@@ -75,7 +75,7 @@ Let $F(x,y,z)=(x^2,\;xy,\;z)$ and $p=(2,1,3)$.
 
 **Answer.** $\nabla\cdot F(2,1,3)=7$, the flux density leaving a small ball there.
 
-**Check.** A cube of side $0.1$ has volume $10^{-3}$, so the net flux should be near $0.007$. Each face pair contributes $(\text{face area})\times(\text{change across the side})$, that is $0.01\times0.1\times\partial_iF_i$: the $x$ pair gives $0.004$, the $y$ pair $0.002$ and the $z$ pair $0.001$, totalling $0.007$.
+**Check.** A cube of side 0.1 has volume $10^{-3}$, so the net flux should be near 0.007. Each face pair contributes $(\text{face area})\times(\text{change across the side})$, that is $0.01\times0.1\times\partial_iF_i$: the $x$ pair gives 0.004, the $y$ pair 0.002 and the $z$ pair 0.001, totalling 0.007.
 
 ### Common mistake
 

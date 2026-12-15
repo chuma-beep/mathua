@@ -19,5 +19,5 @@ The missing number is the one that keeps both cross products equal.
 ### Common mistake
 
 The scale factor is a ratio, not a difference. Growing the denominator of \(\frac{3}{5}\) to
-\(20\) multiplies it by \(4\), so the numerator becomes \(12\). Adding the difference \(15\) to
-the numerator gives \(18\), and \(\frac{18}{20}\) is not equal to \(\frac{3}{5}\).
+20 multiplies it by 4, so the numerator becomes 12. Adding the difference 15 to
+the numerator gives 18, and \(\frac{18}{20}\) is not equal to \(\frac{3}{5}\).

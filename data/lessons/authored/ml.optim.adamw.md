@@ -30,11 +30,11 @@ With L2, the gradient becomes $g+\lambda w$; after the adaptive scaling the upda
 
 ## Worked example
 
-**Step 1.** $\eta=0.001$, $\lambda=0.1$, so the decay factor per step is $0.9999$.
+**Step 1.** $\eta=0.001$, $\lambda=0.1$, so the decay factor per step is 0.9999.
 **Step 2.** A weight of 10 decays to $10(0.9999)^{1000}=9.05$ after a thousand steps.
-**Step 3.** Under coupled L2 with $\hat v=0.01$ the decay term would be $100$ times larger.
+**Step 3.** Under coupled L2 with $\hat v=0.01$ the decay term would be 100 times larger.
 
-**Answer.** decay to $9.05$ after 1000 steps, uniform across coordinates.
+**Answer.** decay to 9.05 after 1000 steps, uniform across coordinates.
 
 **Check.** The factor $(1-\eta\lambda)^k$ is independent of the gradients, which is exactly the property the coupled form loses.
 

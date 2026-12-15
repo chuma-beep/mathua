@@ -31,7 +31,7 @@ The variance of $f-\beta(g-Eg)$ is $\sigma_f^2-2\beta\mathrm{Cov}(f,g)+\beta^2\s
 ## Worked example
 
 **Step 1.** Estimate $E[e^U]$ for $U\sim\mathrm{Unif}(0,1)$, true value $e-1=1.71828$.
-**Step 2.** Use $g=U$ with known mean $0.5$; the correlation between $e^U$ and $U$ is $0.979$.
+**Step 2.** Use $g=U$ with known mean 0.5; the correlation between $e^U$ and $U$ is 0.979.
 **Step 3.** The variance falls by the factor $1-0.958=0.042$.
 
 **Answer.** variance reduced by a factor of 24.

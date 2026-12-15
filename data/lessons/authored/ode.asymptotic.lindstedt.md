@@ -32,13 +32,13 @@ Take $a=1$, $\varepsilon=0.1$.
 
 **Step 1.** $\omega_1=3/8=0.375$, so $\omega=1+0.0375=1.0375$.
 
-**Step 2.** Period $2\pi/\omega=6.0561$ against the linear $6.2832$.
+**Step 2.** Period $2\pi/\omega=6.0561$ against the linear 6.2832.
 
 **Step 3.** The $O(\varepsilon)$ correction to the orbit is $x_1=-\tfrac{a^3}{32}(\cos3\tau-\cos\tau)$.
 
-**Answer.** Period $6.0561$, about $3.6\%$ shorter than linear.
+**Answer.** Period 6.0561, about $3.6\%$ shorter than linear.
 
-**Check.** Direct numerical integration of the conservative oscillator with these data gives $6.05$, and energy $\tfrac12\dot x^2+\tfrac12x^2+\tfrac{\varepsilon}{4}x^4$ is conserved throughout.
+**Check.** Direct numerical integration of the conservative oscillator with these data gives 6.05, and energy $\tfrac12\dot x^2+\tfrac12x^2+\tfrac{\varepsilon}{4}x^4$ is conserved throughout.
 
 ### Common mistake
 

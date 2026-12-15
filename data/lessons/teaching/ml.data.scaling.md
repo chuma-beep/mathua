@@ -30,9 +30,9 @@ The transformation is affine in the statistics, so a held-out value influences t
 
 **Step 1.** Training mean 10, standard deviation 2; a test point at 14.
 **Step 2.** Standardised with training statistics: $(14-10)/2=2$.
-**Step 3.** Using full-data statistics with mean 10.5 and deviation 2.1 gives $1.667$, a different value.
+**Step 3.** Using full-data statistics with mean 10.5 and deviation 2.1 gives 1.667, a different value.
 
-**Answer.** the same point maps to $2$ or $1.667$ depending on where the statistics came from.
+**Answer.** the same point maps to 2 or 1.667 depending on where the statistics came from.
 
 **Check.** The difference is $17\%$ here, which is enough to change a nearest-neighbour decision.
 

@@ -16,7 +16,7 @@ The producer surplus is the mirror area between the price line and the supply cu
 
 ## Derivation
 
-Let $D(q)$ be the inverse demand curve, the price at which consumers buy quantity $q$, and let $p^*$ be the market price with quantity $q^*$, so $D(q^*)=p^*$. A consumer who values the good at $D(q)$ but pays $p^*$ gains $D(q)-p^*$ on the $q$-th unit. Summing the gains over units from $0$ to $q^*$ gives the surplus as a Riemann sum,
+Let $D(q)$ be the inverse demand curve, the price at which consumers buy quantity $q$, and let $p^*$ be the market price with quantity $q^*$, so $D(q^*)=p^*$. A consumer who values the good at $D(q)$ but pays $p^*$ gains $D(q)-p^*$ on the $q$-th unit. Summing the gains over units from 0 to $q^*$ gives the surplus as a Riemann sum,
 
 $$\sum_{i=1}^n\big(D(q_i)-p^*\big)\Delta q_i,$$
 

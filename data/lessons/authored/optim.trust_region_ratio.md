@@ -32,7 +32,7 @@ Compute the trust-region ratio for \(f(x)=x^2\) at \(x=1\) with the model \(m(p)
 
 ## Theorem
 
-If the model is a second-order Taylor expansion, the ratio tends to \(1\) as the step tends to zero. A ratio near one therefore certifies that the model is trustworthy at that scale, which is the evidence the radius update acts on.
+If the model is a second-order Taylor expansion, the ratio tends to 1 as the step tends to zero. A ratio near one therefore certifies that the model is trustworthy at that scale, which is the evidence the radius update acts on.
 
 ### Common mistake
 

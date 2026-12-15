@@ -41,7 +41,7 @@ Find $\arg(-3 + 3i)$ in $(-\pi, \pi]$.
 
 **Answer.** $\arg(-3 + 3i) = 3\pi/4$.
 
-**Check.** $\cos(3\pi/4) = -\sqrt2/2$ and $\sin(3\pi/4) = \sqrt2/2$; multiplying by $|z| = 3\sqrt2$ gives $-3$ and $3$, the original coordinates.
+**Check.** $\cos(3\pi/4) = -\sqrt2/2$ and $\sin(3\pi/4) = \sqrt2/2$; multiplying by $|z| = 3\sqrt2$ gives $-3$ and 3, the original coordinates.
 
 ## Derivation
 

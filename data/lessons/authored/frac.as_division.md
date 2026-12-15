@@ -22,7 +22,7 @@ The connection is worth stating because it explains two things at once: why a fr
 
 ## Worked example
 
-Write \(\tfrac74\) as a division and as a mixed number. Dividing, \(7\div4=1\) with remainder \(3\), so
+Write \(\tfrac74\) as a division and as a mixed number. Dividing, \(7\div4=1\) with remainder 3, so
 \[
 \tfrac74=1+\tfrac34=1.75 .
 \]
@@ -34,4 +34,4 @@ The decimal comes from continuing the division: \(3\div4=0.75\).
 
 ### Common mistake
 
-The fraction bar is not a decoration between two unrelated numbers. Reading \(\tfrac74\) as "seven and four" loses the division. The value is the single number \(1.75\), not a pair of digits.
+The fraction bar is not a decoration between two unrelated numbers. Reading \(\tfrac74\) as "seven and four" loses the division. The value is the single number 1.75, not a pair of digits.

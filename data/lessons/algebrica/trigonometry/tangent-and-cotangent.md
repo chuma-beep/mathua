@@ -186,7 +186,7 @@ For $\cos\theta \ne 0$, $\tan\theta = \sin\theta/\cos\theta$ has period $\pi$ an
 
 ## Proof
 
-Replacing $\theta$ by $\theta + \pi$ negates both $\sin$ and $\cos$, so the ratio is unchanged and the period divides $\pi$; it is exactly $\pi$ because $\tan$ is strictly increasing on $(-\pi/2, \pi/2)$ and takes all real values once. The asymptotes occur exactly where the denominator vanishes. The triangle ratio is the unit-circle definition scaled to a triangle similar to the one with hypotenuse $1$.
+Replacing $\theta$ by $\theta + \pi$ negates both $\sin$ and $\cos$, so the ratio is unchanged and the period divides $\pi$; it is exactly $\pi$ because $\tan$ is strictly increasing on $(-\pi/2, \pi/2)$ and takes all real values once. The asymptotes occur exactly where the denominator vanishes. The triangle ratio is the unit-circle definition scaled to a triangle similar to the one with hypotenuse 1.
 
 ## Worked example
 
@@ -200,7 +200,7 @@ Compute $\tan(\pi/4)$ and $\cot(\pi/6)$.
 
 **Answer.** $\tan(\pi/4) = 1$ and $\cot(\pi/6) = \sqrt3$.
 
-**Check.** The triangle with legs $1,1$ has angle $\pi/4$ and ratio $1$, and the $30$-$60$-$90$ triangle has $\cot 30^\circ = \sqrt3$.
+**Check.** The triangle with legs 1,1 has angle $\pi/4$ and ratio 1, and the 30-60-90 triangle has $\cot 30^\circ = \sqrt3$.
 
 ### Counterexample
 

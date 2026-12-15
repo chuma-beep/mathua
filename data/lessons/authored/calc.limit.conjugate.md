@@ -52,7 +52,7 @@ for \(x \neq 3\). Substituting \(x = 3\) gives \(1/(2+2) = 1/4\).
 
 **Answer.** \(1/4\).
 
-**Check.** At \(x = 3.01\) the quotient is \((2.002498\ldots - 2)/0.01 = 0.2498\ldots\), and at \(x = 2.99\) it is \(0.2502\ldots\). Both sides approach \(0.25\).
+**Check.** At \(x = 3.01\) the quotient is \((2.002498\ldots - 2)/0.01 = 0.2498\ldots\), and at \(x = 2.99\) it is \(0.2502\ldots\). Both sides approach 0.25.
 
 ### Common mistake
 

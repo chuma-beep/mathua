@@ -28,11 +28,11 @@ A smoothed dual has accuracy \(\mu \log 2\) and smoothness constant \(1/\mu\). A
 
 **Step 2.** Take \(\mu = 0.01\). Then \(L = 100\) and the outer iteration count scales as \(\sqrt{100/0.01} = 100\).
 
-**Step 3.** A smaller \(\mu = 0.001\) gives smoothing error \(0.0007\) but \(L = 1000\) and about \(316\) iterations: more accuracy, three times the work.
+**Step 3.** A smaller \(\mu = 0.001\) gives smoothing error 0.0007 but \(L = 1000\) and about 316 iterations: more accuracy, three times the work.
 
-**Answer.** With a budget of about \(100\) iterations, \(\mu = 0.01\) is the balanced choice.
+**Answer.** With a budget of about 100 iterations, \(\mu = 0.01\) is the balanced choice.
 
-**Check.** The two error sources are \(0.0069\) from smoothing and roughly \(\sqrt{L/\varepsilon}\) inner accuracy; the second exceeds the first at this \(\mu\), so reducing \(\mu\) further buys nothing in total error.
+**Check.** The two error sources are 0.0069 from smoothing and roughly \(\sqrt{L/\varepsilon}\) inner accuracy; the second exceeds the first at this \(\mu\), so reducing \(\mu\) further buys nothing in total error.
 
 ## Derivation
 

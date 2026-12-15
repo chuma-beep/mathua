@@ -46,7 +46,7 @@ Take \(X = S^1\), \(A = S^1 \setminus \{N\}\), \(B = S^1 \setminus \{S\}\), so \
 \[
 0 \to H_1(S^1) \to H_0(A\cap B) \to H_0(A) \oplus H_0(B) \to H_0(S^1) \to 0.
 \]
-Numerically, with \(H_0(A \cap B) \cong \mathbb{Z}^2\), \(H_0(A) \oplus H_0(B) \cong \mathbb{Z}^2\), \(H_0(S^1) \cong \mathbb{Z}\), the middle map sends \((1,0) \mapsto (1,-1)\) and \((0,1) \mapsto (-1,1)\) in the basis where each arc contributes its two endpoints. Its matrix has rank \(1\), so its kernel is \(\mathbb{Z}\).
+Numerically, with \(H_0(A \cap B) \cong \mathbb{Z}^2\), \(H_0(A) \oplus H_0(B) \cong \mathbb{Z}^2\), \(H_0(S^1) \cong \mathbb{Z}\), the middle map sends \((1,0) \mapsto (1,-1)\) and \((0,1) \mapsto (-1,1)\) in the basis where each arc contributes its two endpoints. Its matrix has rank 1, so its kernel is \(\mathbb{Z}\).
 
 **Answer.** \(H_1(S^1) \cong \ker \cong \mathbb{Z}\), and \(H_0(S^1) \cong \mathbb{Z}\) with the cokernel of rank-one image contributing the expected single component.
 

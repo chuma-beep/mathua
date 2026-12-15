@@ -26,9 +26,9 @@ Compute the dual function for "minimise \(x^2\) subject to \(x\ge 1\)".
 
 **Step 3. Maximise over \(\lambda\ge0\).** \(g'(\lambda)=1-\lambda/2\), so \(\lambda=2\) and \(g(2)=2-1=1\).
 
-**Answer.** The best dual value is \(1\), equal to the primal minimum \(f(1)=1\).
+**Answer.** The best dual value is 1, equal to the primal minimum \(f(1)=1\).
 
-**Check.** At \(\lambda=1\) the dual value is \(0.75\), and at \(\lambda=3\) it is \(0.75\), both below \(1\) as weak duality requires.
+**Check.** At \(\lambda=1\) the dual value is 0.75, and at \(\lambda=3\) it is 0.75, both below 1 as weak duality requires.
 
 ## Theorem
 

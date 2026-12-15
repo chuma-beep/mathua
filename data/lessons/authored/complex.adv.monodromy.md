@@ -34,13 +34,13 @@ Agreement on overlaps propagates: the set of $s$ for which the continuation alon
 
 **Step 2.** On the simply connected cut plane $\mathbb{C}\setminus(-\infty,0]$ the principal branch is single-valued, so continuation along any arc of the circle avoiding the cut is forced: $F(\theta) = i\theta$.
 
-**Step 3.** At $\theta = 2\pi$ the point returns to $1$, and the continued value is $2\pi i$, not $0$.
+**Step 3.** At $\theta = 2\pi$ the point returns to 1, and the continued value is $2\pi i$, not 0.
 
 **Step 4.** Repeat: after $k$ turns the value is $2k\pi i$, so the monodromy homomorphism sends the generator $[\gamma]$ of $\pi_1(\mathbb{C}^\times) \cong \mathbb{Z}$ to translation by $2\pi i$.
 
 **Answer.** The monodromy of $\log$ is $\mathbb{Z} \to \mathbb{C}$, $k \mapsto 2k\pi i$; on the universal cover the logarithm is the single-valued function $\theta \mapsto i\theta$ plus a constant.
 
-**Check.** The monodromy is nontrivial exactly because $\mathbb{C}^\times$ is not simply connected: the loop around $0$ is not null-homotopic, and the value changed.
+**Check.** The monodromy is nontrivial exactly because $\mathbb{C}^\times$ is not simply connected: the loop around 0 is not null-homotopic, and the value changed.
 
 ### Common mistake
 

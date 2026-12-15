@@ -34,13 +34,13 @@ Compute $\pi_2(S^1 \vee S^1)$.
 
 **Step 1.** $\pi_2$ of a graph is trivial: the universal cover is a tree, which is contractible, and $\pi_2$ of a contractible space vanishes.
 
-**Step 2.** $S^1 \vee S^1$ has the infinite $4$-valent tree as universal cover.
+**Step 2.** $S^1 \vee S^1$ has the infinite 4-valent tree as universal cover.
 
 **Step 3.** By the covering theorem, $\pi_2(S^1 \vee S^1) \cong \pi_2(\text{tree}) = 0$.
 
-**Answer.** $\pi_2(S^1 \vee S^1) = 0$, while $\pi_1$ is free of rank two, so the space has homology only in dimensions $0$ and $1$.
+**Answer.** $\pi_2(S^1 \vee S^1) = 0$, while $\pi_1$ is free of rank two, so the space has homology only in dimensions 0 and 1.
 
-**Check.** The universal coefficient sequence and $H_2 = 0$ for a graph agree with $\pi_2 = 0$ by Hurewicz in degree $2$.
+**Check.** The universal coefficient sequence and $H_2 = 0$ for a graph agree with $\pi_2 = 0$ by Hurewicz in degree 2.
 
 ### Counterexample
 

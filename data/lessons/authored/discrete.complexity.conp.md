@@ -40,7 +40,7 @@ Take $\varphi=(x)\wedge(\neg x)$ over one variable.
 
 **Answer.** The instance belongs to UNSAT, and its image under the reduction belongs to TAUT.
 
-**Check.** $\neg x\vee x$ has the truth table $1,1$, a tautology, matching Step 3. A formula in TAUT that is not trivially so is $(x\to y)\vee(y\to x)$, true in all four rows.
+**Check.** $\neg x\vee x$ has the truth table 1,1, a tautology, matching Step 3. A formula in TAUT that is not trivially so is $(x\to y)\vee(y\to x)$, true in all four rows.
 
 ### Common mistake
 

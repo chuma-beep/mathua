@@ -28,15 +28,15 @@ A primitive root has order $p-1$, so the map $x\mapsto g^{x}$ from $\mathbb Z/(p
 
 Take $p=13$, $g=2$, and solve $2^{x}\equiv 3\pmod{13}$.
 
-**Step 1.** Confirm $2$ is primitive by listing powers: $2,4,8,3,6,12,11,9,5,10,7,1$ — $12$ distinct values before returning to $1$.
+**Step 1.** Confirm 2 is primitive by listing powers: 2,4,8,3,6,12,11,9,5,10,7,1 — 12 distinct values before returning to 1.
 
-**Step 2.** Locate $3$ in that list: it is the fourth power, at index $x=4$.
+**Step 2.** Locate 3 in that list: it is the fourth power, at index $x=4$.
 
 **Step 3.** Verify: $2^{4}=16\equiv 3\pmod{13}$.
 
 **Answer.** $x\equiv 4\pmod{12}$, so the solutions are $x=4,16,28,\dots$
 
-**Check.** $2^{16}=(2^{4})^{4}\equiv 3^{4}=81\equiv 3\pmod{13}$, confirming the period $12$.
+**Check.** $2^{16}=(2^{4})^{4}\equiv 3^{4}=81\equiv 3\pmod{13}$, confirming the period 12.
 
 ### Common mistake
 

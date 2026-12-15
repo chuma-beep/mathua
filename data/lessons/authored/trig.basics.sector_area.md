@@ -37,13 +37,13 @@ The full disc has area $\pi r^2$ and angle $2\pi$, so proportionality gives the 
 
 ## Worked example
 
-Find the area of a sector of radius $6$ with angle $150^\circ$.
+Find the area of a sector of radius 6 with angle $150^\circ$.
 
 **Step 1.** Convert: $150^\circ = 5\pi/6$.
 
 **Step 2.** Area $= \frac12\cdot36\cdot5\pi/6 = 15\pi$.
 
-**Step 3.** Numerically about $47.1$ square units.
+**Step 3.** Numerically about 47.1 square units.
 
 **Answer.** The sector area is $15\pi$.
 

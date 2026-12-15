@@ -67,7 +67,7 @@ The likelihood is the sum, \(0.312+0.048=0.36\).
 
 **Answer.** \(P(Y_1=1,Y_2=1)=0.36\). The posterior over the hidden state at time 2 is \((0.312,0.048)/0.36\approx(0.867,0.133)\).
 
-**Check.** Enumerate the two paths directly: starting in state 1 gives \(0.5\cdot0.8\cdot(0.9\cdot0.8+0.1\cdot0.3)=0.5\cdot0.8\cdot0.75=0.30\); starting in state 2 gives \(0.5\cdot0.3\cdot(0.2\cdot0.8+0.8\cdot0.3)=0.5\cdot0.3\cdot0.40=0.06\). The total \(0.36\) matches the recursion.
+**Check.** Enumerate the two paths directly: starting in state 1 gives \(0.5\cdot0.8\cdot(0.9\cdot0.8+0.1\cdot0.3)=0.5\cdot0.8\cdot0.75=0.30\); starting in state 2 gives \(0.5\cdot0.3\cdot(0.2\cdot0.8+0.8\cdot0.3)=0.5\cdot0.3\cdot0.40=0.06\). The total 0.36 matches the recursion.
 
 ### Common mistake
 

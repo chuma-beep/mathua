@@ -34,7 +34,7 @@ Colour $C_5$ defectively with $k=2$ and $d=1$.
 
 **Step 1.** $\Delta=2$, $d=1$, so the bound is $\lceil3/2\rceil=2$ classes.
 
-**Step 2.** Colour the vertices $1,2,1,2,1$ around the cycle.
+**Step 2.** Colour the vertices 1,2,1,2,1 around the cycle.
 
 **Step 3.** Class 1 is $\{1,3,5\}$ inducing the single edge $5-1$, so its maximum degree is 1; class 2 is $\{2,4\}$ with no edge.
 

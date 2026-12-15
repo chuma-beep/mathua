@@ -24,7 +24,7 @@ After each interval of length $h$ the amount halves, so after $m$ intervals it i
 
 **Step 1.** Carbon-14 has $h=5730$ years and a sample has $N/N_0=0.6$.
 **Step 2.** $0.6=0.5^{t/5730}$, so $t=5730\ln0.6/\ln0.5$.
-**Step 3.** $\ln0.6=-0.5108$, $\ln0.5=-0.6931$, ratio $0.7370$, so $t=4223$ years.
+**Step 3.** $\ln0.6=-0.5108$, $\ln0.5=-0.6931$, ratio 0.7370, so $t=4223$ years.
 
 **Answer.** about 4223 years old.
 

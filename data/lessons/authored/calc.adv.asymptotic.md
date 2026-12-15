@@ -57,8 +57,8 @@ $$ \sum_{k>n}\frac1{k^2}\le\int_n^\infty x^{-2}dx=\frac1n . $$
 **Step 3.** Compare with the true tail: $R_{10}=\pi^2/6-H_{10}^{(2)}$.
 Using $\sum_{k\le10}k^{-2}\approx1.549768$, $R_{10}\approx0.095166$.
 
-**Answer.** $R_{10}\approx0.095166$, bounded by $0.1$; the error of the
-bound is about $0.0048$.
+**Answer.** $R_{10}\approx0.095166$, bounded by 0.1; the error of the
+bound is about 0.0048.
 
 **Check.** The bound is the integral test's error term, so it is automatic
 that the estimate is slightly larger; the true tail is smaller than $1/n$

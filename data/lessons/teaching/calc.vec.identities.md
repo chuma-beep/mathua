@@ -37,7 +37,7 @@ Verify both identities for $f(x,y,z) = x^2 y z$.
 
 **Step 3.** That is $(x^2 - x^2,\ 2xy - 2xy,\ 2xz - 2xz) = (0,0,0)$.
 
-**Step 4.** Now take $F = (yz,\ xz,\ xy)$, whose curl is $(x - x,\ y - y,\ z - z) = 0$, hence its divergence is $0$ as well; a field with zero curl is a gradient, and the divergence of a gradient is the Laplacian, here $0 + 0 + 0$.
+**Step 4.** Now take $F = (yz,\ xz,\ xy)$, whose curl is $(x - x,\ y - y,\ z - z) = 0$, hence its divergence is 0 as well; a field with zero curl is a gradient, and the divergence of a gradient is the Laplacian, here $0 + 0 + 0$.
 
 **Answer.** Both identities hold; $\operatorname{curl}\nabla f = 0$ and $\operatorname{div}\operatorname{curl}F = 0$.
 

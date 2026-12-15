@@ -227,7 +227,6 @@ func TestBYOKAnthropicChainUsedWhenServerChainAbsent(t *testing.T) {
 	}
 }
 
-
 func TestBYOKGeminiAndOpenRouterCatalogAndRouting(t *testing.T) {
 	s, mux, _, aliceToken, aliceID, _ := newBYOKTestServer(t)
 

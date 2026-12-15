@@ -18,7 +18,7 @@ The three sections are one chain. The first names the object, the second perform
 
 ## Theorem (the period of a decimal expansion)
 
-Let $q\ge2$ with $\gcd(10,q)=1$. The decimal expansion of $1/q$ is purely periodic, and its period is the multiplicative order of $10$ modulo $q$; in particular the period divides $\varphi(q)$.
+Let $q\ge2$ with $\gcd(10,q)=1$. The decimal expansion of $1/q$ is purely periodic, and its period is the multiplicative order of 10 modulo $q$; in particular the period divides $\varphi(q)$.
 
 ## Proof
 

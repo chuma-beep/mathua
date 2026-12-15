@@ -138,7 +138,7 @@ Suppose some $n$ fails and let $n_0$ be the least failure, which exists by well-
 
 Prove $\sum_{k=1}^{n}k=\dfrac{n(n+1)}{2}$ by induction.
 
-**Step 1 (base).** $n=1$: left side $1$, right side $\dfrac{1\cdot2}{2}=1$.
+**Step 1 (base).** $n=1$: left side 1, right side $\dfrac{1\cdot2}{2}=1$.
 
 **Step 2 (hypothesis).** Assume $\sum_{k=1}^{n}k=\dfrac{n(n+1)}{2}$.
 
@@ -148,7 +148,7 @@ Prove $\sum_{k=1}^{n}k=\dfrac{n(n+1)}{2}$ by induction.
 
 **Answer.** The identity is proved.
 
-**Check.** At $n=5$ the formula gives $15$, matching $1+2+3+4+5$.
+**Check.** At $n=5$ the formula gives 15, matching $1+2+3+4+5$.
 
 ### Common mistake
 

@@ -43,7 +43,7 @@ $$r' \times r'' = \begin{vmatrix} i & j & k \\ -\sin t & \cos t & 1 \\ -\cos t &
 
 **Answer.** $\tau = \tfrac12$, constant.
 
-**Check.** A helix of radius $a$ and pitch parameter $b$ has $\tau = b/(a^2 + b^2)$; here $a = b = 1$, giving $1/2$. For $b = 0$ the curve is a circle, the formula gives $0$ and the curve is planar, as it must be.
+**Check.** A helix of radius $a$ and pitch parameter $b$ has $\tau = b/(a^2 + b^2)$; here $a = b = 1$, giving $1/2$. For $b = 0$ the curve is a circle, the formula gives 0 and the curve is planar, as it must be.
 
 ### Common mistake
 

@@ -34,15 +34,15 @@ For \(x=\cosh y\) with \(y>0\), \(dx/dy=\sinh y=\sqrt{\cosh^2 y-1}=\sqrt{x^2-1}\
 
 ## Worked example
 
-Differentiate \(g(x)=\operatorname{arsinh}(2x)\). The outer derivative at \(u=2x\) is \(1/\sqrt{1+u^2}\), and the inner derivative is \(2\), so
+Differentiate \(g(x)=\operatorname{arsinh}(2x)\). The outer derivative at \(u=2x\) is \(1/\sqrt{1+u^2}\), and the inner derivative is 2, so
 \[
 g'(x)=\frac{2}{\sqrt{1+4x^2}}.
 \]
-At \(x=0\) this equals \(2\); at \(x=1\) it equals \(2/\sqrt{5}\approx 0.8944\).
+At \(x=0\) this equals 2; at \(x=1\) it equals \(2/\sqrt{5}\approx 0.8944\).
 
 **Answer.** \(g'(x)=2/\sqrt{1+4x^2}\), with \(g'(0)=2\) and \(g'(1)=2/\sqrt{5}\).
 
-**Check.** For large \(x\), \(g'(x)\approx 1/x\), which matches the slow logarithmic growth of \(\operatorname{arsinh}(2x)\). At \(x=0\) the tangent has slope \(2\), the same as the linearisation \(\operatorname{arsinh}(2x)\approx 2x\).
+**Check.** For large \(x\), \(g'(x)\approx 1/x\), which matches the slow logarithmic growth of \(\operatorname{arsinh}(2x)\). At \(x=0\) the tangent has slope 2, the same as the linearisation \(\operatorname{arsinh}(2x)\approx 2x\).
 
 ### Common mistake
 

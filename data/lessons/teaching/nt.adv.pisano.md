@@ -18,19 +18,19 @@ The Fibonacci recurrence is deterministic on the finite set of pairs modulo $n$,
 
 ## Theorem (the Fibonacci sequence is periodic modulo $n$)
 
-For every $n\ge 1$ the pair $(F_{k},F_{k+1})$ is eventually periodic mod $n$, and because the recursion is invertible ($F_{k-1}=F_{k+1}-F_{k}$) the sequence returns to $(0,1)$; the Pisano period $\pi(n)$ is that return time. For a prime $p\neq 5$, $\pi(p)$ divides $p-1$ when $5$ is a quadratic residue mod $p$ and divides $2(p+1)$ otherwise.
+For every $n\ge 1$ the pair $(F_{k},F_{k+1})$ is eventually periodic mod $n$, and because the recursion is invertible ($F_{k-1}=F_{k+1}-F_{k}$) the sequence returns to $(0,1)$; the Pisano period $\pi(n)$ is that return time. For a prime $p\neq 5$, $\pi(p)$ divides $p-1$ when 5 is a quadratic residue mod $p$ and divides $2(p+1)$ otherwise.
 
 ## Proof
 
-There are only $n^{2}$ pairs mod $n$, so some pair repeats; by invertibility the sequence is purely periodic from the start, and the first repeat of $(0,1)$ defines $\pi(n)$. For the prime case, Binet's formula $F_{k}=(A^{k}-B^{k})/\sqrt5$ holds in $\mathbb F_{p^{2}}$ with $A,B$ the roots of $x^{2}=x+1$; when $5$ is a square the roots lie in $\mathbb F_{p}$ and have orders dividing $p-1$, and when it is not they are conjugate over $\mathbb F_{p^{2}}$ with $AB=-1$, giving period dividing $2(p+1)$.
+There are only $n^{2}$ pairs mod $n$, so some pair repeats; by invertibility the sequence is purely periodic from the start, and the first repeat of $(0,1)$ defines $\pi(n)$. For the prime case, Binet's formula $F_{k}=(A^{k}-B^{k})/\sqrt5$ holds in $\mathbb F_{p^{2}}$ with $A,B$ the roots of $x^{2}=x+1$; when 5 is a square the roots lie in $\mathbb F_{p}$ and have orders dividing $p-1$, and when it is not they are conjugate over $\mathbb F_{p^{2}}$ with $AB=-1$, giving period dividing $2(p+1)$.
 
 ## Worked example
 
 Compute $\pi(10)$.
 
-**Step 1.** Reduce Fibonacci mod $10$: $0,1,1,2,3,5,8,3,1,4,5,9,4,3,7,0,7,7,4,1,5,6,1,7,8,5,3,8,1,9,0,9,9,8,7,5,2,7,9,6,5,1,6,7,3,0,3,3,6,9,5,4,9,3,2,5,7,2,9,1,0,1$.
+**Step 1.** Reduce Fibonacci mod 10: 0,1,1,2,3,5,8,3,1,4,5,9,4,3,7,0,7,7,4,1,5,6,1,7,8,5,3,8,1,9,0,9,9,8,7,5,2,7,9,6,5,1,6,7,3,0,3,3,6,9,5,4,9,3,2,5,7,2,9,1,0,1.
 
-**Step 2.** The pair $(0,1)$ first recurs at index $60$; the entries $F_{60}\equiv 0$ and $F_{61}\equiv 1$ confirm it.
+**Step 2.** The pair $(0,1)$ first recurs at index 60; the entries $F_{60}\equiv 0$ and $F_{61}\equiv 1$ confirm it.
 
 **Answer.** $\pi(10)=60$.
 
@@ -38,4 +38,4 @@ Compute $\pi(10)$.
 
 ### Common mistake
 
-Assuming $\pi(n)=n$; for $n=10$ the period is $60$, and for $n=6$ it is $24$, far larger than $n$. Another error is ignoring that the very first repeat of a single term need not align with the pair.
+Assuming $\pi(n)=n$; for $n=10$ the period is 60, and for $n=6$ it is 24, far larger than $n$. Another error is ignoring that the very first repeat of a single term need not align with the pair.

@@ -32,7 +32,7 @@ The queue invariant is that distances are assigned in nondecreasing order: when 
 **Step 2.** BFS labels $a=1$, $c$ is reached from $a$ at 2, and $b=2$ from $a$.
 **Step 3.** The edge $a-c$ would suggest $c=2$, which is already the label, so no update occurs.
 
-**Answer.** Distances $0,1,2,3$ along the path and $c=2$, the true minimum.
+**Answer.** Distances 0,1,2,3 along the path and $c=2$, the true minimum.
 
 **Check.** The edge $b-c$ joins distance 2 to distance 2, confirming distances differ by at most one across every edge.
 

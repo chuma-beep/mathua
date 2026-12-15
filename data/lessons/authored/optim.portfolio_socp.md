@@ -20,7 +20,7 @@ The weights must sum to one, so the model carries an equality row as well as the
 
 ## Worked example
 
-Two assets with volatilities \(0.20\) and \(0.10\), zero correlation, expected returns \(8\%\) and \(5\%\). Weights are non-negative and sum to one, and the target return is \(6\%\).
+Two assets with volatilities 0.20 and 0.10, zero correlation, expected returns \(8\%\) and \(5\%\). Weights are non-negative and sum to one, and the target return is \(6\%\).
 
 **Step 1.** The return constraint is \(0.08w_1 + 0.05w_2 \ge 0.06\) with \(w_2 = 1 - w_1\), so \(0.03w_1 + 0.05 \ge 0.06\), giving \(w_1 \ge \tfrac13\).
 

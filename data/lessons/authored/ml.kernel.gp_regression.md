@@ -35,7 +35,7 @@ The joint distribution of $y$ and $f_*$ is Gaussian with covariance blocks $K+\s
 **Step 2.** $k_*=0.6065$, $K+\sigma^2I=1.1$, so $\mu_*=0.6065/1.1=0.5514$.
 **Step 3.** $\Sigma_*=1-0.6065^2/1.1=1-0.3344=0.6656$.
 
-**Answer.** posterior mean $0.5514$ with variance $0.6656$.
+**Answer.** posterior mean 0.5514 with variance 0.6656.
 
 **Check.** Far from the data the mean returns to the prior 0 and the variance to 1, which the formula gives as $k_*\to0$.
 

@@ -36,7 +36,7 @@ Multiplying the Dirichlet density by the categorical likelihood $\prod_k\theta_k
 
 **Answer.** posterior mean $(0.643,0.214,0.143)$.
 
-**Check.** The total count $4$ is added to $\alpha_0=10$, giving $14$, and each mean is the updated parameter over 14.
+**Check.** The total count 4 is added to $\alpha_0=10$, giving 14, and each mean is the updated parameter over 14.
 
 ### Common mistake
 

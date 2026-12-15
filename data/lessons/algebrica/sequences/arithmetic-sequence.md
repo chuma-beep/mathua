@@ -83,16 +83,16 @@ Adding column by column, each of the $n$ columns contains the pair $a_1 + a_n$, 
 
 ## Worked example
 
-**Step 1.** Identify the first term, the common difference and the count. The sequence $3, 7, 11, \dots$ has $a_1 = 3$ and $d = 4$, and we want the sum of the first $25$ terms, so $n = 25$.
+**Step 1.** Identify the first term, the common difference and the count. The sequence $3, 7, 11, \dots$ has $a_1 = 3$ and $d = 4$, and we want the sum of the first 25 terms, so $n = 25$.
 
 **Step 2.** Compute the last term: $a_{25} = a_1 + 24d = 3 + 24\cdot 4 = 99$.
 
 **Step 3.** Apply the sum formula: $S_{25} = \frac{25\,(3 + 99)}{2} = \frac{25 \cdot 102}{2} = 1275$.
 
-**Answer.** The first $25$ terms sum to $1275$.
+**Answer.** The first 25 terms sum to 1275.
 
 **Check.** The average of the first and last term is $\frac{3+99}{2} = 51$, and $25 \cdot 51 = 1275$. A direct count of the number of terms: $99 = 3 + 4\cdot 24$, so there are $24+1 = 25$ terms, matching $n$.
 
 ### Common mistake
 
-Counting the terms as $\frac{a_n - a_1}{d} = 24$ instead of $24 + 1 = 25$. For $3,7,11,\dots,99$ the difference quotient measures the number of *steps*, and a list of $25$ terms has $24$ steps. Using $24$ in the formula gives $1224$, not $1275$.
+Counting the terms as $\frac{a_n - a_1}{d} = 24$ instead of $24 + 1 = 25$. For $3,7,11,\dots,99$ the difference quotient measures the number of *steps*, and a list of 25 terms has 24 steps. Using 24 in the formula gives 1224, not 1275.

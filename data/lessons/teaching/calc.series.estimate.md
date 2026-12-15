@@ -42,7 +42,7 @@ Estimate \(\sum_{n\ge 0}(-1)^n/n!=1/e\) to within \(10^{-4}\). The terms \(1/n!\
 \[
 1-1+\frac12-\frac16+\frac1{24}-\frac1{120}+\frac1{720}-\frac1{5040}=0.3678571.
 \]
-The true value is \(1/e=0.3678794\), and the error is \(2.23\times 10^{-5}\), below the bound \(1/8!=2.48\times 10^{-5}\). The partial sums bracket the limit: the sum through \(n=6\) is \(0.3680556\), above \(1/e\), and the sum through \(n=7\) is below it.
+The true value is \(1/e=0.3678794\), and the error is \(2.23\times 10^{-5}\), below the bound \(1/8!=2.48\times 10^{-5}\). The partial sums bracket the limit: the sum through \(n=6\) is 0.3680556, above \(1/e\), and the sum through \(n=7\) is below it.
 
 ## Derivation
 

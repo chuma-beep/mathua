@@ -189,4 +189,4 @@ When the sample is drawn without replacement from a finite population of size $N
 
 $$\operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n} \cdot \frac{N - n}{N - 1}.$$
 
-The correction is close to $1$ when $N$ is much larger than $n$, which is why it is usually omitted for large populations. The central limit theorem adds the shape: for large $n$ the standardised mean $(\bar{X} - \mu)/(\sigma/\sqrt{n})$ is approximately standard normal, so the same standard error serves for normal-theory intervals even when the data are not normal.
+The correction is close to 1 when $N$ is much larger than $n$, which is why it is usually omitted for large populations. The central limit theorem adds the shape: for large $n$ the standardised mean $(\bar{X} - \mu)/(\sigma/\sqrt{n})$ is approximately standard normal, so the same standard error serves for normal-theory intervals even when the data are not normal.

@@ -36,11 +36,11 @@ Count the set $S=\{(g,x): gx=x\}$ in two ways. Summing over $g$ gives $\sum_g|\m
 
 ## Worked example
 
-Count the necklaces of length $4$ over two colours, up to rotation. There are $2^4=16$ strings, and $G=C_4$ acts by cyclic shifts.
+Count the necklaces of length 4 over two colours, up to rotation. There are $2^4=16$ strings, and $G=C_4$ acts by cyclic shifts.
 
-**Step 1.** The identity fixes all $16$ strings.
+**Step 1.** The identity fixes all 16 strings.
 
-**Step 2.** A shift by one position fixes only the constant strings, $0000$ and $1111$: $2$ strings.
+**Step 2.** A shift by one position fixes only the constant strings, 0000 and 1111: 2 strings.
 
 **Step 3.** A shift by two positions fixes strings of the form $abab$: $2^2=4$ strings.
 
@@ -48,7 +48,7 @@ Count the necklaces of length $4$ over two colours, up to rotation. There are $2
 
 **Answer.** $\frac14(16+2+4+2)=6$ necklaces.
 
-**Check.** Listing them gives $0000$, $0001$, $0011$, $0101$, $0111$, $1111$, exactly six, and $0101$ is the one that is not a rotation of any of the others because its period is 2.
+**Check.** Listing them gives 0000, 0001, 0011, 0101, 0111, 1111, exactly six, and 0101 is the one that is not a rotation of any of the others because its period is 2.
 
 ### Common mistake
 

@@ -192,7 +192,7 @@ Find the eigenvalues of $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
 
 **Step 3.** Factoring, $(\lambda-1)(\lambda-3)=0$.
 
-**Answer.** Eigenvalues $1$ and $3$.
+**Answer.** Eigenvalues 1 and 3.
 
 **Check.** For $\lambda=3$, $A-3I=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}$ kills $(1,1)$; for $\lambda=1$ it kills $(1,-1)$. Both checks hold.
 

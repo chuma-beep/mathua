@@ -34,7 +34,7 @@ Evaluate the solution of $y'=y$, $y(0)=2$ at $t=1$.
 
 **Step 2.** $y(1)=2e=5.43656$.
 
-**Step 3.** A data change to $y(0)=2.01$ gives $5.46375$, a change of $0.0272=0.01e$, exactly the predicted factor $e^{L}=e$ for $L=1$.
+**Step 3.** A data change to $y(0)=2.01$ gives 5.46375, a change of $0.0272=0.01e$, exactly the predicted factor $e^{L}=e$ for $L=1$.
 
 **Answer.** $y(1)=5.43656$.
 

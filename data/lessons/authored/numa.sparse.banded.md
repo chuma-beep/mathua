@@ -32,9 +32,9 @@ Every nonzero satisfies $|i-j|\le\max(p,q)$, so only $p+q+1$ diagonals can be no
 
 **Step 1.** $n=1000$, tridiagonal so $p=q=1$.
 **Step 2.** Banded storage is $1000\cdot3=3000$ numbers against $10^6$ dense.
-**Step 3.** The factorisation costs about $1000$ operations instead of $6.7\times10^8$.
+**Step 3.** The factorisation costs about 1000 operations instead of $6.7\times10^8$.
 
-**Answer.** $3000$ stored numbers and $O(n)$ work.
+**Answer.** 3000 stored numbers and $O(n)$ work.
 
 **Check.** The count matches: three diagonals, each of length at most $n$, and no fill since $p=q=1$.
 

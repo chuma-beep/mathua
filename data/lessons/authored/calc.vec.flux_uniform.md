@@ -28,7 +28,7 @@ For constant $F$ the integrand $F\cdot n$ factors out when $n$ is constant. In t
 
 ## Worked example
 
-Let $F=(0,0,1)$ and $S$ the disc of radius $2$ in the plane $z=3$, oriented upward.
+Let $F=(0,0,1)$ and $S$ the disc of radius 2 in the plane $z=3$, oriented upward.
 
 **Step 1.** $n=(0,0,1)$ is constant and $F\cdot n=1$.
 

@@ -125,7 +125,11 @@ func TestWorkerContainsPanicAndUnknownKinds(t *testing.T) {
 			name: "panic",
 			kind: "demo",
 			handlers: map[string]Handler{
-				"demo": func(context.Context, Job) error { panic("bad handler") },
+				"demo": func(context.Context, Job) error {
+					empty := make([]int, 0)
+					_ = empty[len(empty)]
+					return nil
+				},
 			},
 			want: "panicked",
 		},

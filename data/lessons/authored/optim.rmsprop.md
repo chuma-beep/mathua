@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Run one RMSProp step on gradient \(2\) with decay \(0.9\), rate \(0.1\), accumulator starting at zero.
+Run one RMSProp step on gradient 2 with decay 0.9, rate 0.1, accumulator starting at zero.
 
 **Step 1. Accumulator.** \(v=0.9(0)+0.1(4)=0.4\).
 
 **Step 2. Step.** \(0.1\cdot2/\sqrt{0.4}\approx0.316\).
 
-**Step 3. Repeat.** A second identical gradient gives \(v=0.76\) and a step of \(0.23\), so the effective rate falls as the average grows.
+**Step 3. Repeat.** A second identical gradient gives \(v=0.76\) and a step of 0.23, so the effective rate falls as the average grows.
 
 **Answer.** RMSProp normalises by recent magnitude, so a persistently large gradient shrinks the step instead of overshooting.
 
-**Check.** With a tiny gradient \(0.01\) the step is \(0.1\cdot0.01/\sqrt{0.0001}\approx0.1\), the full rate, which is the intended effect.
+**Check.** With a tiny gradient 0.01 the step is \(0.1\cdot0.01/\sqrt{0.0001}\approx0.1\), the full rate, which is the intended effect.
 
 ## Derivation
 

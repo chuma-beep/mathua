@@ -242,7 +242,7 @@ close to \(a\) we have \(|g(x)|>|M|/2\), and
 \left|\frac{1}{g(x)}-\frac{1}{M}\right|
 =\frac{|M-g(x)|}{|g(x)M|}\le\frac{2}{|M|^{2}}|g(x)-M|,
 \]
-which tends to \(0\). Apply the product rule to \(f\cdot(1/g)\).
+which tends to 0. Apply the product rule to \(f\cdot(1/g)\).
 
 ## Worked example
 
@@ -254,15 +254,15 @@ be cancelled, leaving \(x+2\). Therefore
 \lim_{x\to 2}\frac{x^{2}-4}{x-2}=\lim_{x\to 2}(x+2)=4.
 \]
 
-**Answer.** \(4\).
+**Answer.** 4.
 
 **Check.** At \(x=1.99\) the quotient is \(3.9601-4=-0.0399\) divided by \(-0.01\),
-which is \(3.99\). At \(x=2.01\) it is \(0.0401/0.01=4.01\). Both values are
-close to \(4\).
+which is 3.99. At \(x=2.01\) it is \(0.0401/0.01=4.01\). Both values are
+close to 4.
 
 ### Common mistake
 
 Cancelling \((x-2)/(x-2)\) is valid only for \(x\neq 2\), and the limit
-never evaluates the function at \(2\). The conclusion is not that the original
-quotient equals \(4\) at \(x=2\); it is undefined there. A form \(0/0\) is
+never evaluates the function at 2. The conclusion is not that the original
+quotient equals 4 at \(x=2\); it is undefined there. A form \(0/0\) is
 indeterminate, not evidence that the limit fails to exist.

@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Apply soft thresholding with threshold \(1\) to the values \(3\), \(0.4\) and \(-2\).
+Apply soft thresholding with threshold 1 to the values 3, 0.4 and \(-2\).
 
 **Step 1. Shrink positives.** \(3\to2\) and \(0.4\to0\).
 

@@ -32,11 +32,11 @@ The denominator is fixed by the data, so recall changes only through TP. Lowerin
 
 ## Worked example
 
-**Step 1.** 60 positives, threshold 0.5 finds 40: recall $0.667$.
-**Step 2.** Threshold 0.3 finds 52: recall $0.867$.
-**Step 3.** At threshold 0 recall is 1 and precision equals the prevalence $0.06$.
+**Step 1.** 60 positives, threshold 0.5 finds 40: recall 0.667.
+**Step 2.** Threshold 0.3 finds 52: recall 0.867.
+**Step 3.** At threshold 0 recall is 1 and precision equals the prevalence 0.06.
 
-**Answer.** recall $0.667$ to $0.867$ as the threshold drops.
+**Answer.** recall 0.667 to 0.867 as the threshold drops.
 
 **Check.** The cost is 12 extra true positives accompanied by a large number of false positives, dragging precision down.
 

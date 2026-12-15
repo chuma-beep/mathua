@@ -30,7 +30,7 @@ Minimise \(\int_0^1 x\,dt\) subject to \(\dot x = u\), \(|u| \le 1\), \(x(0) = 1
 
 **Step 4.** The cost is \(\int_0^1 (1-t)\,dt = 0.5\).
 
-**Answer.** \(u \equiv -1\), \(x(t) = 1 - t\), cost \(0.5\).
+**Answer.** \(u \equiv -1\), \(x(t) = 1 - t\), cost 0.5.
 
 **Check.** Pontryagin's minimum condition holds with \(p(t) = c + 1 - t\) for any constant \(c\) making \(p > 0\), and the boundary conditions are satisfied exactly.
 

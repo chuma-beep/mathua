@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Run one Adam step with constant gradient \(0.5\), rate \(0.1\), \(\beta_1=0.9\), \(\beta_2=0.999\), starting from zero moments.
+Run one Adam step with constant gradient 0.5, rate 0.1, \(\beta_1=0.9\), \(\beta_2=0.999\), starting from zero moments.
 
 **Step 1. Moments.** \(m=0.9(0)+0.1(0.5)=0.05\) and \(v=0.999(0)+0.001(0.25)=0.00025\).
 
@@ -32,7 +32,7 @@ Run one Adam step with constant gradient \(0.5\), rate \(0.1\), \(\beta_1=0.9\),
 
 **Answer.** A constant gradient produces a step of about the learning rate, independent of the gradient's size.
 
-**Check.** With a gradient of \(5\), the same computation gives \(\hat m=5\), \(\hat v=25\) and a step of about \(0.1\), so the scale cancels.
+**Check.** With a gradient of 5, the same computation gives \(\hat m=5\), \(\hat v=25\) and a step of about 0.1, so the scale cancels.
 
 ## Derivation
 

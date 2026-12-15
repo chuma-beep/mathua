@@ -33,7 +33,7 @@ f\bigl((1-\lambda)x+\lambda y\bigr)\le(1-\lambda)f(x)+\lambda f(y)
 for \(0\le\lambda\le1\). Suppose the inequality holds for \(n-1\) weights.
 Write \(\mu=\lambda_{1}+\cdots+\lambda_{n-1}\). If \(\mu=0\) the claim is
 trivial. Otherwise set \(\lambda_{i}'=\lambda_{i}/\mu\) for \(i<n\), so these
-weights sum to \(1\), and put \(z=\sum_{i<n}\lambda_{i}'x_{i}\). Then
+weights sum to 1, and put \(z=\sum_{i<n}\lambda_{i}'x_{i}\). Then
 \[
 \sum_{i=1}^{n}\lambda_{i}x_{i}=\mu z+\lambda_{n}x_{n},
 \]
@@ -48,13 +48,13 @@ The induction hypothesis bounds \(f(z)\) by
 ## Worked example
 
 Take \(f(x)=x^{2}\), \(x_{1}=1\), \(x_{2}=3\) and \(\lambda_{1}=\lambda_{2}=1/2\).
-The weighted average of the inputs is \(2\), so the left side is \(f(2)=4\).
+The weighted average of the inputs is 2, so the left side is \(f(2)=4\).
 The weighted average of the outputs is \((1+9)/2=5\). Jensen predicts
 \(4\le5\).
 
 **Answer.** \(4\le5\).
 
-**Check.** The chord through \((1,1)\) and \((3,9)\) has value \(5\) at \(x=2\),
+**Check.** The chord through \((1,1)\) and \((3,9)\) has value 5 at \(x=2\),
 while the parabola passes through \((2,4)\), below the chord. Convexity places
 the graph below its chords, which is the inequality.
 

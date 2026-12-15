@@ -18,7 +18,7 @@ A complete answer states the governing relation, substitutes the given values an
 
 ## Theorem (Weierstrass factorization)
 
-Let $\{a_n\}$ be a sequence of nonzero complex numbers with $|a_n| \to \infty$, and let $m \ge 0$ be the order of the zero at $0$. Then there are integers $p_n \ge 0$ and an entire $g$ with
+Let $\{a_n\}$ be a sequence of nonzero complex numbers with $|a_n| \to \infty$, and let $m \ge 0$ be the order of the zero at 0. Then there are integers $p_n \ge 0$ and an entire $g$ with
 $$f(z) = z^{m} e^{g(z)} \prod_{n=1}^{\infty} \left(1 - \frac{z}{a_n}\right) E_{p_n}\!\left(\frac{z}{a_n}\right),$$
 where $E_p(w) = (1-w)\exp\left(w + w^2/2 + \cdots + w^p/p\right)$ are the elementary factors, and the product converges normally. Concretely, choosing $p_n$ so that $\sum |z/a_n|^{p_n+1}$ converges on each compact set makes the product converge.
 
@@ -30,7 +30,7 @@ Normal convergence of the logarithms gives a normally convergent product with ze
 
 ## Worked example
 
-**Step 1.** Take $f(z) = \sin(\pi z)/(\pi z)$, which is entire with simple zeros at every nonzero integer and value $1$ at $0$.
+**Step 1.** Take $f(z) = \sin(\pi z)/(\pi z)$, which is entire with simple zeros at every nonzero integer and value 1 at 0.
 
 **Step 2.** For simple zeros the natural choice is $p_n = 1$, and the product becomes
 $$\frac{\sin \pi z}{\pi z} = \prod_{n=1}^{\infty}\left(1 - \frac{z^2}{n^2}\right).$$
@@ -38,9 +38,9 @@ Convergence holds because $\sum |z|^2/n^2 < \infty$ on every compact set.
 
 **Step 3.** Check numerically at $z = 1/2$: the left side is $\dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.63662$.
 
-**Step 4.** The right side is $\prod_{n\ge1}\left(1 - \dfrac{1}{4n^2}\right)$. Truncating at $n = 3$ gives $\tfrac34\cdot\tfrac{15}{16}\cdot\tfrac{35}{36} = 0.6836$, at $n=10$ about $0.6397$, approaching $0.6366$ as the tail contributes a factor like $1 - 1/(4n^2)$.
+**Step 4.** The right side is $\prod_{n\ge1}\left(1 - \dfrac{1}{4n^2}\right)$. Truncating at $n = 3$ gives $\tfrac34\cdot\tfrac{15}{16}\cdot\tfrac{35}{36} = 0.6836$, at $n=10$ about 0.6397, approaching 0.6366 as the tail contributes a factor like $1 - 1/(4n^2)$.
 
-**Answer.** $\sin(\pi z)/(\pi z) = \prod_{n\ge1}(1 - z^2/n^2)$, with no exponential factor because the constant term is already $1$.
+**Answer.** $\sin(\pi z)/(\pi z) = \prod_{n\ge1}(1 - z^2/n^2)$, with no exponential factor because the constant term is already 1.
 
 **Check.** Setting $z = 1/2$ and using $\sin(\pi/2) = 1$ reproduces Wallis's product $\pi/2 = \prod 4n^2/(4n^2-1)$.
 

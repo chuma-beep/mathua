@@ -30,13 +30,13 @@ Show $\sum_{n=1}^{\infty} \frac{\sin n}{n}$ converges.
 
 **Step 1.** The partial sums of $\sin n$ are bounded: $2\sin(1/2)\sum_{k=1}^{n}\sin k = \cos(1/2) - \cos(n + 1/2)$, so the sum is at most $1/\sin(1/2) \approx 2.086$.
 
-**Step 2.** $a_n = 1/n$ is nonincreasing with limit $0$.
+**Step 2.** $a_n = 1/n$ is nonincreasing with limit 0.
 
 **Step 3.** Dirichlet applies, with the tail bound $2M/(m+1) \approx 4.17/m$.
 
 **Answer.** The series converges.
 
-**Check.** The partial sum at $n = 20$ is $0.841 + 0.909/2 + \cdots \approx 1.06$, and the tail after $20$ is bounded by $4.17/20 = 0.21$, so the limit lies in $(0.85, 1.27)$.
+**Check.** The partial sum at $n = 20$ is $0.841 + 0.909/2 + \cdots \approx 1.06$, and the tail after 20 is bounded by $4.17/20 = 0.21$, so the limit lies in $(0.85, 1.27)$.
 
 ### Counterexample
 

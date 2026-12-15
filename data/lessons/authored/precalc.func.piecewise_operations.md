@@ -28,17 +28,17 @@ Each intersection $I_j\cap J_k$ is an interval on which both $f$ and $g$ have a 
 
 ## Worked example
 
-**Step 1.** Let $f(x)=x$ for $x<1$ and $2$ for $x\ge 1$.
+**Step 1.** Let $f(x)=x$ for $x<1$ and 2 for $x\ge 1$.
 
 **Step 2.** Let $g(x)=1$ for $x<0$ and $x$ for $x\ge 0$.
 
-**Step 3.** Refine at the sorted breakpoints $0$ and $1$, giving three pieces.
+**Step 3.** Refine at the sorted breakpoints 0 and 1, giving three pieces.
 
 **Step 4.** Add on each piece: $x+1$ for $x<0$, $2x$ for $0\le x<1$, $2+x$ for $x\ge 1$.
 
 **Answer.** $(f+g)(x)=x+1$ on $(-\infty,0)$, $2x$ on $[0,1)$, and $x+2$ on $[1,\infty)$.
 
-**Check.** At $x=0.5$ both original branches are $x$ and $x$, so the sum $1$ equals $2(0.5)$.
+**Check.** At $x=0.5$ both original branches are $x$ and $x$, so the sum 1 equals $2(0.5)$.
 
 ### Common mistake
 

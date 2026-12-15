@@ -32,12 +32,12 @@ For \(C(q)=0.01q^2+5q+200\), the marginal cost at \(q=100\) is \(C'(100)=0.02(10
 \[
 C(101)-C(100)=7.01.
 \]
-The linear approximation \(C(100)+7\cdot 1\) understates the true cost by \(0.01\).
+The linear approximation \(C(100)+7\cdot 1\) understates the true cost by 0.01.
 
-**Answer.** Marginal cost \(7\), exact increment \(7.01\), and the approximation error is \(0.01\).
+**Answer.** Marginal cost 7, exact increment 7.01, and the approximation error is 0.01.
 
 **Check.** The error equals \(\frac{1}{2}C''(100)=\frac{1}{2}(0.02)=0.01\), which matches the second-order Taylor term for a step of one unit.
 
 ### Common mistake
 
-Marginal cost is not average cost. At \(q=100\) the average cost is \(C(100)/100=1205/100=12.05\), well above the marginal cost \(7\). A second error is to treat \(C'(q)\) as the exact cost of the next unit when the cost curve bends.
+Marginal cost is not average cost. At \(q=100\) the average cost is \(C(100)/100=1205/100=12.05\), well above the marginal cost 7. A second error is to treat \(C'(q)\) as the exact cost of the next unit when the cost curve bends.

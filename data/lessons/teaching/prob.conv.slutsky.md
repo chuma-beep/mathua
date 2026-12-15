@@ -24,7 +24,7 @@ The map $(x,y)\mapsto x+y$ is continuous, and the pair $(X_n,Y_n)$ converges in 
 
 ## Worked example
 
-A sample of size $100$ has mean $5.2$ and sample standard deviation $2.0$. Test the null hypothesis $\mu=5$ using the statistic $t=(\bar X-5)/(s/\sqrt{100})$.
+A sample of size 100 has mean 5.2 and sample standard deviation 2.0. Test the null hypothesis $\mu=5$ using the statistic $t=(\bar X-5)/(s/\sqrt{100})$.
 
 **Step 1.** The standard error is $s/\sqrt n=2.0/10=0.2$.
 
@@ -32,7 +32,7 @@ A sample of size $100$ has mean $5.2$ and sample standard deviation $2.0$. Test 
 
 **Step 3.** By Slutsky, $t$ has the same limit law as $(\bar X-5)/(\sigma/\sqrt n)$, which is standard normal, because $s\to\sigma$ in probability.
 
-**Answer.** $t=1.0$, referred to the standard normal distribution, giving a two-sided $p$-value near $0.32$.
+**Answer.** $t=1.0$, referred to the standard normal distribution, giving a two-sided $p$-value near 0.32.
 
 **Check.** The computation uses $s$ in place of $\sigma$ and still refers $t$ to the normal table, which is exactly the substitution the theorem licenses; the $t$ distribution would be the exact choice at finite $n$.
 

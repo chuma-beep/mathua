@@ -40,13 +40,13 @@ Prove there are infinitely many primes.
 
 **Step 2.** Let $N=p_1p_2\cdots p_k+1$.
 
-**Step 3.** Every $p_i$ divides the product, so dividing $N$ by $p_i$ leaves remainder $1$; hence no $p_i$ divides $N$.
+**Step 3.** Every $p_i$ divides the product, so dividing $N$ by $p_i$ leaves remainder 1; hence no $p_i$ divides $N$.
 
 **Step 4.** But $N>1$ has a prime factor, which must be some $p_i$. Contradiction.
 
 **Answer.** The primes are infinite.
 
-**Check.** For $p_1,p_2,p_3=2,3,5$ the construction gives $31$, itself prime, illustrating why the argument does not depend on $N$ being prime.
+**Check.** For $p_1,p_2,p_3=2,3,5$ the construction gives 31, itself prime, illustrating why the argument does not depend on $N$ being prime.
 
 ### Common mistake
 

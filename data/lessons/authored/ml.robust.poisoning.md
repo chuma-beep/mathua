@@ -31,10 +31,10 @@ The influence of a single training point on the parameters is $H^{-1}\nabla\ell_
 ## Worked example
 
 **Step 1.** $1\%$ of the training set poisoned with a trigger and label 0.
-**Step 2.** Clean accuracy stays at $0.99$, and the attack success rate on triggered inputs reaches $0.95$.
+**Step 2.** Clean accuracy stays at 0.99, and the attack success rate on triggered inputs reaches 0.95.
 **Step 3.** The trigger is a $3\times3$ patch occupying $0.1\%$ of the image.
 
-**Answer.** clean accuracy $0.99$, attack success $0.95$.
+**Answer.** clean accuracy 0.99, attack success 0.95.
 
 **Check.** The backdoor is invisible in the clean accuracy because the trigger is absent from clean inputs, which is why accuracy monitoring does not catch it.
 

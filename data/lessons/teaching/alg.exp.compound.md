@@ -28,7 +28,7 @@ Each compounding multiplies the balance by $1+\tfrac rn$, and there are $nt$ com
 **Step 2.** $A=1000\left(1.005\right)^{24}$.
 **Step 3.** $1.005^{24}=1.12716$, so $A=1127.16$.
 
-**Answer.** $1127.16$; continuous compounding gives $1000e^{0.12}=1127.50$.
+**Answer.** 1127.16; continuous compounding gives $1000e^{0.12}=1127.50$.
 
 **Check.** The two answers differ by 34 cents, as the $n\to\infty$ limit requires.
 

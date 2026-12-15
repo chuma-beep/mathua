@@ -22,7 +22,7 @@ With an intercept in the model, the fitted values and residuals satisfy two orth
 
 $$\sum_i \hat{e}_i = 0, \qquad \sum_i x_i \hat{e}_i = 0,$$
 
-where $\hat{e}_i = y_i - \hat{y}_i$. In particular $\sum_i \hat{y}_i \hat{e}_i = 0$, because $\hat{y}$ is a linear combination of $1$ and the predictors.
+where $\hat{e}_i = y_i - \hat{y}_i$. In particular $\sum_i \hat{y}_i \hat{e}_i = 0$, because $\hat{y}$ is a linear combination of 1 and the predictors.
 
 Start from the total sum of squares and insert $\hat{y}$:
 

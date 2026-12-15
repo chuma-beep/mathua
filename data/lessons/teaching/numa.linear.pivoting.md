@@ -25,10 +25,10 @@ The multiplier is the ratio of an entry to the pivot, and the pivot is the maxim
 ## Worked example
 
 **Step 1.** $A=\begin{pmatrix}10^{-20}&1\\1&1\end{pmatrix}$, no pivoting.
-**Step 2.** The multiplier is $10^{20}$ and the updated $(2,2)$ entry is $1-10^{20}$, which rounds to $-10^{20}$, losing the original $1$.
+**Step 2.** The multiplier is $10^{20}$ and the updated $(2,2)$ entry is $1-10^{20}$, which rounds to $-10^{20}$, losing the original 1.
 **Step 3.** The computed solution is $x=(0,1)$ instead of $(-1,1)$.
 
-**Answer.** growth factor $10^{20}$ without pivoting against $1$ with it.
+**Answer.** growth factor $10^{20}$ without pivoting against 1 with it.
 
 **Check.** With partial pivoting the rows are swapped first, the multiplier is $10^{-20}$, and the answer is recovered to full precision.
 

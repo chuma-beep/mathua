@@ -28,7 +28,7 @@ $$p(r) = r^d - c_1r^{d-1} - \cdots - c_{d-1}r - c_d.$$
 
 ## Proof
 
-Substituting $a_n = r^n$ gives $r^n = c_1r^{n-1} + \cdots + c_dr^{n-d}$. Divide by $r^{n-d}$, which is legitimate for $r \ne 0$, and collect: $r^d - c_1r^{d-1} - \cdots - c_d = 0$. Conversely, if $p(r) = 0$ then multiplying the same identity by $r^{n-d}$ returns the recurrence. The case $r = 0$ is excluded because $0^n$ is eventually zero and cannot carry an initial condition; it is handled separately when $0$ is a root.
+Substituting $a_n = r^n$ gives $r^n = c_1r^{n-1} + \cdots + c_dr^{n-d}$. Divide by $r^{n-d}$, which is legitimate for $r \ne 0$, and collect: $r^d - c_1r^{d-1} - \cdots - c_d = 0$. Conversely, if $p(r) = 0$ then multiplying the same identity by $r^{n-d}$ returns the recurrence. The case $r = 0$ is excluded because $0^n$ is eventually zero and cannot carry an initial condition; it is handled separately when 0 is a root.
 
 ## Worked example
 

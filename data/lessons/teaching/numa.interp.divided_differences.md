@@ -25,8 +25,8 @@ The recursion is exactly the coefficient condition that makes the Newton form re
 
 ## Worked example
 
-**Step 1.** Nodes $1,2,4$ with values $2,3,9$.
-**Step 2.** First differences: $1$ and $3$; second difference $(3-1)/(4-1)=2/3$.
+**Step 1.** Nodes 1,2,4 with values 2,3,9.
+**Step 2.** First differences: 1 and 3; second difference $(3-1)/(4-1)=2/3$.
 **Step 3.** $p(x)=2+1(x-1)+\frac23(x-1)(x-2)$.
 
 **Answer.** $p(x)=2+(x-1)+\frac23(x-1)(x-2)$, that is $\frac23x^2-\frac53x+3$.

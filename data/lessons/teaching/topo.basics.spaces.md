@@ -22,7 +22,7 @@ The definition says **finite** intersections, not arbitrary ones. This asymmetry
 
 and \(\{0\}\) is not open. The finite intersection clause is the strongest one that survives this example.
 
-**Example (discrete and indiscrete).** For any set \(X\), the **discrete topology** is \(\tau_{\mathrm{disc}} = \mathcal{P}(X)\), and the **indiscrete topology** is \(\tau_{\mathrm{ind}} = \{\varnothing, X\}\). Both satisfy the axioms. The discrete topology has \(2^{|X|}\) open sets. The indiscrete topology has two open sets when \(X \ne \varnothing\) and one open set when \(X = \varnothing\), because then \(\varnothing = X\). The count \(2\) for the indiscrete topology therefore has an edge case at the empty set.
+**Example (discrete and indiscrete).** For any set \(X\), the **discrete topology** is \(\tau_{\mathrm{disc}} = \mathcal{P}(X)\), and the **indiscrete topology** is \(\tau_{\mathrm{ind}} = \{\varnothing, X\}\). Both satisfy the axioms. The discrete topology has \(2^{|X|}\) open sets. The indiscrete topology has two open sets when \(X \ne \varnothing\) and one open set when \(X = \varnothing\), because then \(\varnothing = X\). The count 2 for the indiscrete topology therefore has an edge case at the empty set.
 
 **Example (particular point).** Fix \(p \in X\), with \(X \ne \varnothing\), and define
 
@@ -109,9 +109,9 @@ Compactness is a statement about open covers. A coarser topology has fewer open 
 |\tau_p| = |\tau^p| = 2^{n-1}+1.
 \]
 
-For \(n = 3\), the counts are \(8\), \(2\) and \(5\). The particular point topology sits strictly between the indiscrete and discrete topologies for \(n \ge 2\).
+For \(n = 3\), the counts are 8, 2 and 5. The particular point topology sits strictly between the indiscrete and discrete topologies for \(n \ge 2\).
 
-**Example (non-open set).** In \(\mathbb{R}\) with the usual topology, the interval \([0,1)\) is not open. The point \(0\) belongs to it, but every ball \((-\varepsilon,\varepsilon)\) about \(0\) contains negative numbers outside \([0,1)\). In the particular point topology on \(\{a,b,c\}\) with particular point \(a\), the set \(\{b,c\}\) is not open for the same kind of reason: it does not contain the particular point and it is not empty.
+**Example (non-open set).** In \(\mathbb{R}\) with the usual topology, the interval \([0,1)\) is not open. The point 0 belongs to it, but every ball \((-\varepsilon,\varepsilon)\) about 0 contains negative numbers outside \([0,1)\). In the particular point topology on \(\{a,b,c\}\) with particular point \(a\), the set \(\{b,c\}\) is not open for the same kind of reason: it does not contain the particular point and it is not empty.
 
 **Misconception.** A topology is not closed under arbitrary intersections, and a basis is not a topology. The family \(\{\{a\},\{b\}\}\) on \(\{a,b\}\) is a basis: it covers the set and the intersection condition is vacuous. It is not a topology, because \(\{a\} \cup \{b\} = \{a,b\}\) is missing, and it generates the discrete topology. Confusing a basis with the topology it generates loses exactly the unions that the topology adds.
 

@@ -38,7 +38,7 @@ Compute $\int_C F\cdot dr$ for $F=(x,y)$ along the parabola $y=x^2$ from $(0,0)$
 
 **Step 4.** Compare with the potential $f=\frac12(x^2+y^2)$: $f(1,1)-f(0,0)=1$.
 
-**Answer.** The integral is $1$, the same as along the straight segment.
+**Answer.** The integral is 1, the same as along the straight segment.
 
 **Check.** Agreement confirms path independence on this simply connected region.
 

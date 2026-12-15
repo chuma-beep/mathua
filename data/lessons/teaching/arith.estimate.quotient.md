@@ -26,4 +26,4 @@ An estimate rounded from the dividend and the divisor is not the quotient, and w
 
 ## Worked example
 
-\(623 \div 8\). Replace 623 with 640, a multiple of 8: \(640 \div 8 = 80\). The exact quotient is \(77.875\), so 80 is within about 3 percent.
+\(623 \div 8\). Replace 623 with 640, a multiple of 8: \(640 \div 8 = 80\). The exact quotient is 77.875, so 80 is within about 3 percent.

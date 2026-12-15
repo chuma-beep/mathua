@@ -36,7 +36,7 @@ Well order $\mathbb{N}$ and note what changes for $\mathbb{Z}$.
 
 **Answer.** $\mathbb{Z}$ is well orderable, but not by its usual order.
 
-**Check.** In the listed order the least element is $0$ and every nonempty subset, being a set of integers, has a member of least position in the list.
+**Check.** In the listed order the least element is 0 and every nonempty subset, being a set of integers, has a member of least position in the list.
 
 ### Counterexample
 

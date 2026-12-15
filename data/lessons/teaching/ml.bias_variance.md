@@ -29,11 +29,11 @@ Add and subtract $E\hat f$: $(y-\hat f)=(y-f)+(f-E\hat f)+(E\hat f-\hat f)$. The
 
 ## Worked example
 
-**Step 1.** Noise variance $0.1$, bias squared $0.2$, variance $0.3$.
+**Step 1.** Noise variance 0.1, bias squared 0.2, variance 0.3.
 **Step 2.** Expected error $0.1+0.2+0.3=0.6$.
-**Step 3.** A more complex model halves the bias to $0.1$ but doubles the variance to $0.6$, giving $0.8$.
+**Step 3.** A more complex model halves the bias to 0.1 but doubles the variance to 0.6, giving 0.8.
 
-**Answer.** $0.6$ for the simpler model, $0.8$ for the more complex one.
+**Answer.** 0.6 for the simpler model, 0.8 for the more complex one.
 
 **Check.** The optimum trades bias against variance, and here the simpler model wins despite its larger bias.
 

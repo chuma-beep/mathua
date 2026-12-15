@@ -36,9 +36,9 @@ Normality means $gNg^{-1} \subseteq N$ for all $g$; applying this to $g^{-1}$ gi
 
 Show $A_3$ is normal in $S_3$.
 
-**Step 1.** $A_3 = \{e, (123), (132)\}$ has index $2$.
+**Step 1.** $A_3 = \{e, (123), (132)\}$ has index 2.
 
-**Step 2.** Any subgroup of index $2$ is normal: its two cosets are $H$ and its complement, so left and right cosets coincide.
+**Step 2.** Any subgroup of index 2 is normal: its two cosets are $H$ and its complement, so left and right cosets coincide.
 
 **Step 3.** Directly, conjugating a 3-cycle gives a 3-cycle, and all 3-cycles lie in $A_3$.
 

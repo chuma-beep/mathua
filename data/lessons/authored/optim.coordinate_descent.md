@@ -20,9 +20,9 @@ Coordinate descent turns a multivariate problem into a sequence of scalar ones. 
 
 Run two sweeps of coordinate descent on \(f(x,y)=x^2+4xy+5y^2\) from \((1,1)\).
 
-**Step 1. Fix \(y=1\).** \(f(x,1)=x^2+4x+5\), minimised at \(x=-2\), with value \(1\).
+**Step 1. Fix \(y=1\).** \(f(x,1)=x^2+4x+5\), minimised at \(x=-2\), with value 1.
 
-**Step 2. Fix \(x=-2\).** \(f(-2,y)=4-8y+5y^2\), minimised where \(-8+10y=0\), so \(y=0.8\), with value \(0.8\).
+**Step 2. Fix \(x=-2\).** \(f(-2,y)=4-8y+5y^2\), minimised where \(-8+10y=0\), so \(y=0.8\), with value 0.8.
 
 **Step 3. Sweep again.** Fixing \(y=0.8\) gives \(x=-1.6\), and fixing \(x=-1.6\) gives \(y=0.64\).
 

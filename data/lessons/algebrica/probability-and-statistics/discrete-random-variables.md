@@ -108,7 +108,7 @@ A discrete random variable takes countably many values $x_1, x_2, \dots$ with pr
 
 $$p(x) = P(X = x), \qquad p(x) \ge 0, \qquad \sum_x p(x) = 1.$$
 
-The sum is $1$ because the events $\{X = x\}$ are disjoint and fill the sample space. The cumulative distribution is the step function
+The sum is 1 because the events $\{X = x\}$ are disjoint and fill the sample space. The cumulative distribution is the step function
 
 $$F(x) = P(X \le x) = \sum_{x_i \le x} p(x_i),$$
 

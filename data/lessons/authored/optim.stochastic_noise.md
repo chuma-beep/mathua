@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Estimate the noise floor for \(f(w)=\tfrac12\mu w^2\) with gradient variance \(\sigma^2=4\), step \(0.1\), \(\mu=1\).
+Estimate the noise floor for \(f(w)=\tfrac12\mu w^2\) with gradient variance \(\sigma^2=4\), step 0.1, \(\mu=1\).
 
-**Step 1. Write the recursion.** \(w_{k+1}=(1-\eta\mu)w_k-\eta\epsilon_k\), with \(\epsilon_k\) zero mean and variance \(4\).
+**Step 1. Write the recursion.** \(w_{k+1}=(1-\eta\mu)w_k-\eta\epsilon_k\), with \(\epsilon_k\) zero mean and variance 4.
 
 **Step 2. Take variances.** At stationarity \(V=(1-\eta\mu)^2V+\eta^2\sigma^2\), so \(V=\eta\sigma^2/(2\mu-\eta\mu^2)\).
 
-**Step 3. Substitute.** \(V=0.4/(2-0.1)=0.211\), giving a root-mean-square error of about \(0.46\).
+**Step 3. Substitute.** \(V=0.4/(2-0.1)=0.211\), giving a root-mean-square error of about 0.46.
 
 **Answer.** The iterate does not settle at the optimum; it fluctuates in a ball of that size.
 
-**Check.** Halving the step to \(0.05\) gives \(V=0.2/(1.9975)=0.10\), a smaller ball, which is the expected trade.
+**Check.** Halving the step to 0.05 gives \(V=0.2/(1.9975)=0.10\), a smaller ball, which is the expected trade.
 
 ## Theorem
 

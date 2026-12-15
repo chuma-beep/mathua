@@ -18,15 +18,15 @@ The step size is where stability lives. Understanding the quadratic case gives t
 
 ## Worked example
 
-Compare step sizes \(0.4\) and \(1.1\) on \(f(x)=x^2\) from \(x_0=1\).
+Compare step sizes 0.4 and 1.1 on \(f(x)=x^2\) from \(x_0=1\).
 
 **Step 1. Write the iteration.** \(x_{k+1}=x_k-2\eta x_k=(1-2\eta)x_k\).
 
-**Step 2. Substitute \(0.4\).** The factor is \(0.2\), so \(x_k=0.2^k\), and the iterates \(1,0.2,0.04,\dots\) converge.
+**Step 2. Substitute 0.4.** The factor is 0.2, so \(x_k=0.2^k\), and the iterates \(1,0.2,0.04,\dots\) converge.
 
-**Step 3. Substitute \(1.1\).** The factor is \(-1.2\), so \(x_k=(-1.2)^k\), and the iterates \(1,-1.2,1.44,\dots\) grow and alternate in sign.
+**Step 3. Substitute 1.1.** The factor is \(-1.2\), so \(x_k=(-1.2)^k\), and the iterates \(1,-1.2,1.44,\dots\) grow and alternate in sign.
 
-**Answer.** \(0.4\) converges, \(1.1\) diverges.
+**Answer.** 0.4 converges, 1.1 diverges.
 
 **Check.** The boundary is \(\eta=1/L=1\), where the factor is \(-1\) and the iterates oscillate forever without shrinking.
 

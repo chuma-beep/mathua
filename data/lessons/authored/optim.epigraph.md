@@ -20,9 +20,9 @@ The epigraph is the geometric form of convexity. It explains why sublevel sets o
 
 Decide convexity of \(f(x,y)=x^2+y^2-4\) from its sublevel set.
 
-**Step 1. Write the sublevel set at level zero.** \(f(x,y)\le 0\) means \(x^2+y^2\le 4\), a closed disk of radius \(2\).
+**Step 1. Write the sublevel set at level zero.** \(f(x,y)\le 0\) means \(x^2+y^2\le 4\), a closed disk of radius 2.
 
-**Step 2. Test the definition.** Take two points of the disk and a weight in \([0,1]\). The weighted combination has norm at most the weighted average of the two norms, which is at most \(2\).
+**Step 2. Test the definition.** Take two points of the disk and a weight in \([0,1]\). The weighted combination has norm at most the weighted average of the two norms, which is at most 2.
 
 **Step 3. Repeat for every level.** At level \(c\) the set is a disk of radius \(\sqrt{c+4}\) for \(c\ge -4\), and empty below.
 

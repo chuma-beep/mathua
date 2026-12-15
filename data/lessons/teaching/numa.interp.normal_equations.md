@@ -24,8 +24,8 @@ For the 2-norm the singular values of $A^{\mathsf T}A$ are $\sigma_i^2$, so the 
 
 ## Worked example
 
-**Step 1.** $A$ with singular values $1$ and $10^{-4}$, so $\kappa=10^{4}$.
-**Step 2.** $A^{\mathsf T}A$ has singular values $1$ and $10^{-8}$, so $\kappa=10^{8}$.
+**Step 1.** $A$ with singular values 1 and $10^{-4}$, so $\kappa=10^{4}$.
+**Step 2.** $A^{\mathsf T}A$ has singular values 1 and $10^{-8}$, so $\kappa=10^{8}$.
 **Step 3.** In double precision the small eigenvalue of $A^{\mathsf T}A$ is below the rounding level of the large one, so it is lost entirely.
 
 **Answer.** $\kappa(A^{\mathsf T}A)=10^{8}$ against $\kappa(A)=10^{4}$.

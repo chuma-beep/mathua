@@ -358,13 +358,13 @@ Each region is identified by which of $A,B,C$ contain it, giving $2^3=8$ regions
 
 ## Worked example
 
-**Step 1.** $|A|=20$, $|B|=15$, $|C|=12$; pairwise intersections $6,4,5$; triple intersection 2.
+**Step 1.** $|A|=20$, $|B|=15$, $|C|=12$; pairwise intersections 6,4,5; triple intersection 2.
 
 **Step 2.** $|A\cup B\cup C|=20+15+12-6-4-5+2=34$.
 
 **Step 3.** The region in $A$ and $B$ but not $C$ has $6-2=4$ elements; only $A$ has $20-4-3-2=11$.
 
-**Answer.** The union has 34 elements and the eight regions are $11,3,5,4,1,3,2,5$.
+**Answer.** The union has 34 elements and the eight regions are 11,3,5,4,1,3,2,5.
 
 **Check.** The regions sum to $11+3+5+4+1+3+2+5=34$.
 

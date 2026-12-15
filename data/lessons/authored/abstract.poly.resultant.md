@@ -30,7 +30,7 @@ The product formula is symmetric in the roots of each polynomial separately, so 
 
 Compute $\operatorname{Res}(x^2 - 2, x - 1)$.
 
-**Step 1.** The roots of $x^2 - 2$ are $\pm\sqrt2$, and of $x - 1$ is $1$.
+**Step 1.** The roots of $x^2 - 2$ are $\pm\sqrt2$, and of $x - 1$ is 1.
 
 **Step 2.** The product is $(1 - \sqrt2)(1 + \sqrt2) = 1 - 2 = -1$.
 

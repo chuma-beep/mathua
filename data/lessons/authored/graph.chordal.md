@@ -26,15 +26,15 @@ If a perfect elimination ordering exists, colour greedily in that order: the for
 
 ## Worked example
 
-Check a chordal graph on four vertices: the triangle $1,2,3$ with a pendant vertex 4 joined to 1.
+Check a chordal graph on four vertices: the triangle 1,2,3 with a pendant vertex 4 joined to 1.
 
-**Step 1.** The only 4-cycle would be $1,2,3,4$, but 3 and 4 are not adjacent and the pair 1,3 is a chord, so there is no induced 4-cycle.
+**Step 1.** The only 4-cycle would be 1,2,3,4, but 3 and 4 are not adjacent and the pair 1,3 is a chord, so there is no induced 4-cycle.
 
 **Step 2.** Vertex 4 has the single neighbour 1, so its neighbourhood is trivially a clique; 4 is simplicial.
 
-**Step 3.** Removing 4 leaves a triangle, which is chordal, so the graph has a perfect elimination ordering $4,1,2,3$.
+**Step 3.** Removing 4 leaves a triangle, which is chordal, so the graph has a perfect elimination ordering 4,1,2,3.
 
-**Answer.** The graph is chordal with $\chi=\omega=3$, and the ordering $4,1,2,3$ is a perfect elimination ordering.
+**Answer.** The graph is chordal with $\chi=\omega=3$, and the ordering 4,1,2,3 is a perfect elimination ordering.
 
 **Check.** Colouring in that order: 4 gets colour 1, 1 gets 2, 2 gets 3, and 3 is adjacent to both 1 and 2 so it takes 1, giving three colours for a clique of size three.
 

@@ -34,7 +34,7 @@ Count the poles of $\tan z = \dfrac{\sin z}{\cos z}$ in $|z| < 4$, with orders.
 
 **Step 1.** Poles occur where $\cos z = 0$, that is $z = \dfrac{\pi}{2} + k\pi$.
 
-**Step 2.** List those with modulus below $4$: $\pm\dfrac{\pi}{2} \approx \pm 1.571$ qualify; $\pm\dfrac{3\pi}{2} \approx \pm 4.712$ do not.
+**Step 2.** List those with modulus below 4: $\pm\dfrac{\pi}{2} \approx \pm 1.571$ qualify; $\pm\dfrac{3\pi}{2} \approx \pm 4.712$ do not.
 
 **Step 3.** At each, $\sin z = \pm 1 \ne 0$ and $(\cos z)' = -\sin z \ne 0$, so both poles are simple.
 
@@ -44,4 +44,4 @@ Count the poles of $\tan z = \dfrac{\sin z}{\cos z}$ in $|z| < 4$, with orders.
 
 ### Common mistake
 
-Including $3\pi/2$ because it is "in the same family". Its modulus $4.712$ exceeds $4$; the bound is the boundary of the question, not a suggestion.
+Including $3\pi/2$ because it is "in the same family". Its modulus 4.712 exceeds 4; the bound is the boundary of the question, not a suggestion.

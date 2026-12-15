@@ -237,7 +237,7 @@ func newSafeFetchClient(timeout time.Duration, maxRedirects int) *http.Client {
 				}
 				lastErr = err
 			}
-			return nil, fmt.Errorf("%w: %v", ErrFetchFailed, lastErr)
+			return nil, fmt.Errorf("%w: %w", ErrFetchFailed, lastErr)
 		},
 	}
 	return &http.Client{
@@ -285,7 +285,7 @@ func fetchDocumentWithClient(ctx context.Context, client *http.Client, target *u
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target.String(), nil)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrInvalidURL, err)
+		return nil, fmt.Errorf("%w: %w", ErrInvalidURL, err)
 	}
 	req.Header.Set("User-Agent", fetchUserAgent)
 	req.Header.Set("Accept", "application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, text/markdown, text/plain, text/html;q=0.9, */*;q=0.5")

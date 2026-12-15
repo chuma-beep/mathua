@@ -34,14 +34,14 @@ Find a Hall $\{2,3\}$-subgroup of $S_4$.
 
 **Step 1.** $|S_4| = 24 = 2^3\cdot3$, so the $\{2,3\}$-part is all of $|S_4|$.
 
-**Step 2.** The subgroup itself must have order $24$, so it is $S_4$.
+**Step 2.** The subgroup itself must have order 24, so it is $S_4$.
 
-**Step 3.** A more informative case: a Hall $\{2\}$-subgroup has order $8$, and $D_4 \le S_4$ is one.
+**Step 3.** A more informative case: a Hall $\{2\}$-subgroup has order 8, and $D_4 \le S_4$ is one.
 
-**Answer.** $S_4$ is its own Hall $\{2,3\}$-subgroup, and the Sylow $2$-subgroups are the Hall $\{2\}$-subgroups.
+**Answer.** $S_4$ is its own Hall $\{2,3\}$-subgroup, and the Sylow 2-subgroups are the Hall $\{2\}$-subgroups.
 
-**Check.** The index of $D_4$ in $S_4$ is $3$, coprime to $2$, so the Hall condition holds, and all Sylow $2$-subgroups are conjugate.
+**Check.** The index of $D_4$ in $S_4$ is 3, coprime to 2, so the Hall condition holds, and all Sylow 2-subgroups are conjugate.
 
 ### Counterexample
 
-Hall subgroups need not exist outside solvable groups, which is why solvability is the hypothesis. In $A_5$, of order $60$, take $\pi = \{3,5\}$; a Hall $\pi$-subgroup would have order $15$. But a group of order $15$ is cyclic, and $A_5$ has no element of order $15$, so no such subgroup exists. Simplicity of $A_5$ is the obstruction, and the theorem genuinely requires solvability.
+Hall subgroups need not exist outside solvable groups, which is why solvability is the hypothesis. In $A_5$, of order 60, take $\pi = \{3,5\}$; a Hall $\pi$-subgroup would have order 15. But a group of order 15 is cyclic, and $A_5$ has no element of order 15, so no such subgroup exists. Simplicity of $A_5$ is the obstruction, and the theorem genuinely requires solvability.

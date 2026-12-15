@@ -43,19 +43,19 @@ Both symbols equal $(-1)^{s}$ and $(-1)^{t}$ where $s$ is the number of $1\le j\
 
 Evaluate $\left(\frac{17}{61}\right)$.
 
-**Step 1.** Reduce $61$ mod $17$: $61=3\cdot17+10$, so $\left(\frac{17}{61}\right)=\left(\frac{10}{61}\right)$.
+**Step 1.** Reduce 61 mod 17: $61=3\cdot17+10$, so $\left(\frac{17}{61}\right)=\left(\frac{10}{61}\right)$.
 
 **Step 2.** Flip with reciprocity: $61\equiv 10\pmod{17}$, so $\left(\frac{10}{61}\right)=\left(\frac{61}{17}\right)=\left(\frac{10}{17}\right)$, and since $17\equiv 61\equiv 1\pmod 4$ there is no sign.
 
 **Step 3.** Factor $10=2\cdot 5$, giving $\left(\frac{2}{17}\right)\left(\frac{5}{17}\right)$.
 
-**Step 4.** The supplementary law for $2$ gives $\left(\frac{2}{p}\right)=(-1)^{(p^{2}-1)/8}$, and $17\equiv 1\pmod 8$ gives $+1$.
+**Step 4.** The supplementary law for 2 gives $\left(\frac{2}{p}\right)=(-1)^{(p^{2}-1)/8}$, and $17\equiv 1\pmod 8$ gives $+1$.
 
 **Step 5.** Flip $\left(\frac{5}{17}\right)=\left(\frac{17}{5}\right)=\left(\frac{2}{5}\right)=-1$ using $17\equiv 2\pmod 5$ and $\left(\frac{2}{5}\right)=-1$.
 
 **Answer.** $\left(\frac{17}{61}\right)=1\cdot(-1)=-1$.
 
-**Check.** Squaring $1,2,\dots,30$ modulo $61$ gives $1,4,9,16,25,36,49,3,20,39,60,22,47,13,42,12,45,19,56,34,14,57,41,27,15,5,58,52,48,46$; the value $17$ does not occur, confirming a non-residue.
+**Check.** Squaring $1,2,\dots,30$ modulo 61 gives 1,4,9,16,25,36,49,3,20,39,60,22,47,13,42,12,45,19,56,34,14,57,41,27,15,5,58,52,48,46; the value 17 does not occur, confirming a non-residue.
 
 ### Common mistake
 

@@ -20,7 +20,7 @@ The manifolds are the skeleton of the phase portrait, and the linear eigenspaces
 
 ## Theorem (stable and unstable manifolds are manifolds)
 
-Let $0$ be a hyperbolic equilibrium of $x'=F(x)$ with $F\in C^1$. Then there exist a local stable manifold $W^s$ tangent to the stable eigenspace and a local unstable manifold $W^u$ tangent to the unstable eigenspace, of the same dimensions as those subspaces.
+Let 0 be a hyperbolic equilibrium of $x'=F(x)$ with $F\in C^1$. Then there exist a local stable manifold $W^s$ tangent to the stable eigenspace and a local unstable manifold $W^u$ tangent to the unstable eigenspace, of the same dimensions as those subspaces.
 
 ## Proof
 

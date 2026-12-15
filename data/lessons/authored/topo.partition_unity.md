@@ -24,7 +24,7 @@ A complete answer names the relation, substitutes the data and states the result
 
 ## Proof
 
-Paracompactness and normality give, for each $i$, an open $V_i$ with $\overline{V_i} \subset U_i$ such that $\{V_i\}$ still covers $X$. By Urysohn's lemma there is $f_i \colon X \to [0,1]$ equal to $1$ on $\overline{V_i}$ and $0$ off $U_i$. Local finiteness of the cover makes $\sum_i f_i$ a finite sum near each point, hence continuous; it is positive everywhere because some $V_i$ contains the point. Set $\varphi_i = f_i / \sum_j f_j$.
+Paracompactness and normality give, for each $i$, an open $V_i$ with $\overline{V_i} \subset U_i$ such that $\{V_i\}$ still covers $X$. By Urysohn's lemma there is $f_i \colon X \to [0,1]$ equal to 1 on $\overline{V_i}$ and 0 off $U_i$. Local finiteness of the cover makes $\sum_i f_i$ a finite sum near each point, hence continuous; it is positive everywhere because some $V_i$ contains the point. Set $\varphi_i = f_i / \sum_j f_j$.
 
 ## Worked example
 

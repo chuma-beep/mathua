@@ -49,7 +49,7 @@ is a standard normal divided by the square root of an independent chi-square ove
 
 A normal sample has \(n=16\), \(\bar x=10\) and \(s=2\). Construct the \(95\%\) confidence interval for \(\mu\).
 
-The degrees of freedom are \(15\), and the \(97.5\%\) quantile is \(t_{15,0.975}=2.131\). The standard error is
+The degrees of freedom are 15, and the \(97.5\%\) quantile is \(t_{15,0.975}=2.131\). The standard error is
 \[
 \frac{s}{\sqrt n}=\frac{2}{4}=0.5,
 \]
@@ -59,7 +59,7 @@ so the half-width is \(2.131(0.5)=1.0655\). The interval is
 
 **Answer.** \((8.9345,\;11.0655)\) at \(95\%\) confidence.
 
-**Check.** The interval is centred on \(\bar x\) and symmetric. Its width is \(2(1.0655)=2.131\), which is \(t\) times the standard error doubled. Using the normal quantile \(1.96\) instead would give a slightly narrower interval and understate the uncertainty from estimating \(\sigma\).
+**Check.** The interval is centred on \(\bar x\) and symmetric. Its width is \(2(1.0655)=2.131\), which is \(t\) times the standard error doubled. Using the normal quantile 1.96 instead would give a slightly narrower interval and understate the uncertainty from estimating \(\sigma\).
 
 ### Common mistake
 

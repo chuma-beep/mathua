@@ -40,4 +40,4 @@ Reflect $x=(3,4)$ onto the first axis.
 
 ### Common mistake
 
-Forgetting the factor $2$ or using $v=x+\|x\|e_1$ without adjusting the sign for numerical stability; the two choices differ by a sign and the safer one avoids cancellation when $x_1>0$.
+Forgetting the factor 2 or using $v=x+\|x\|e_1$ without adjusting the sign for numerical stability; the two choices differ by a sign and the safer one avoids cancellation when $x_1>0$.

@@ -80,9 +80,9 @@ at \(x = 1\) gives
 n = \prod_{\substack{d \mid n \\ d > 1}} \Phi_d(1).
 \]
 
-Induct on \(n\). If \(n = p^k\), the divisors \(d > 1\) are \(p, p^2, \dots, p^k\). The induction hypothesis gives \(\Phi_{p^j}(1) = p\) for \(j < k\), so the product is \(p^{k-1}\Phi_{p^k}(1) = p^k\), hence \(\Phi_{p^k}(1) = p\). If \(n\) has at least two distinct prime factors, every proper divisor \(d > 1\) is either a prime power or has at least two distinct prime factors. By induction, the prime-power divisors \(p, p^2, \dots, p^{a_p}\) for each prime \(p \mid n\) contribute \(p^{a_p}\) in total, and every other proper divisor contributes \(1\). The product of the proper values is therefore \(\prod_{p \mid n} p^{a_p} = n\), so \(\Phi_n(1) = 1\). The case \(n = 1\) is immediate from \(\Phi_1 = x - 1\). \(\square\)
+Induct on \(n\). If \(n = p^k\), the divisors \(d > 1\) are \(p, p^2, \dots, p^k\). The induction hypothesis gives \(\Phi_{p^j}(1) = p\) for \(j < k\), so the product is \(p^{k-1}\Phi_{p^k}(1) = p^k\), hence \(\Phi_{p^k}(1) = p\). If \(n\) has at least two distinct prime factors, every proper divisor \(d > 1\) is either a prime power or has at least two distinct prime factors. By induction, the prime-power divisors \(p, p^2, \dots, p^{a_p}\) for each prime \(p \mid n\) contribute \(p^{a_p}\) in total, and every other proper divisor contributes 1. The product of the proper values is therefore \(\prod_{p \mid n} p^{a_p} = n\), so \(\Phi_n(1) = 1\). The case \(n = 1\) is immediate from \(\Phi_1 = x - 1\). \(\square\)
 
-**Example.** Factor \(x^{12} - 1\). The divisors of \(12\) are \(1, 2, 3, 4, 6, 12\), so
+**Example.** Factor \(x^{12} - 1\). The divisors of 12 are \(1, 2, 3, 4, 6, 12\), so
 
 \[
 x^{12} - 1 = \Phi_1 \Phi_2 \Phi_3 \Phi_4 \Phi_6 \Phi_{12}.
@@ -94,7 +94,7 @@ The first five factors are listed above, and the last is forced by the identity:
 \Phi_{12}(x) = x^4 - x^2 + 1.
 \]
 
-The value \(\Phi_{12}(1) = 1\) agrees with the proposition because \(12\) has two distinct prime factors. The degree count is \(1+1+2+2+2+4 = 12\).
+The value \(\Phi_{12}(1) = 1\) agrees with the proposition because 12 has two distinct prime factors. The degree count is \(1+1+2+2+2+4 = 12\).
 
 **Counterexample.** The cyclotomic polynomial \(\Phi_4 = x^2 + 1\) is not \(x^4 - 1\). The latter factors as
 
@@ -102,7 +102,7 @@ The value \(\Phi_{12}(1) = 1\) agrees with the proposition because \(12\) has tw
 x^4 - 1 = (x-1)(x+1)(x^2+1) = \Phi_1 \Phi_2 \Phi_4,
 \]
 
-so it contains the roots of order \(1\), \(2\) and \(4\), not only the primitive fourth roots. Replacing \(\Phi_n\) by \(x^n - 1\) would replace the degree \(\varphi(n)\) by \(n\), which for \(n = 12\) is the difference between \(4\) and \(12\).
+so it contains the roots of order 1, 2 and 4, not only the primitive fourth roots. Replacing \(\Phi_n\) by \(x^n - 1\) would replace the degree \(\varphi(n)\) by \(n\), which for \(n = 12\) is the difference between 4 and 12.
 
 ## Irreducibility over the rationals
 
@@ -169,19 +169,19 @@ The extension \(\mathbb{Q}(\zeta_{12})/\mathbb{Q}\) has degree \(\varphi(12) = 4
 \zeta_{12}^3 = i, \qquad \zeta_{12}^2 = \frac{1 + i\sqrt{3}}{2},
 \]
 
-so \(\mathbb{Q}(\zeta_{12}) = \mathbb{Q}(i, \sqrt{3})\), a biquadratic extension of degree \(4\). The group of units modulo \(12\) is
+so \(\mathbb{Q}(\zeta_{12}) = \mathbb{Q}(i, \sqrt{3})\), a biquadratic extension of degree 4. The group of units modulo 12 is
 
 \[
 (\mathbb{Z}/12\mathbb{Z})^{\times} = \{1, 5, 7, 11\},
 \]
 
-and every element has square \(1\), so the Galois group is \(C_2 \times C_2\), not the cyclic group \(C_4\). The factorisation
+and every element has square 1, so the Galois group is \(C_2 \times C_2\), not the cyclic group \(C_4\). The factorisation
 
 \[
 x^{12} - 1 = (x-1)(x+1)(x^2+x+1)(x^2+1)(x^2-x+1)(x^4-x^2+1)
 \]
 
-shows the six cyclotomic factors, one for each divisor of \(12\).
+shows the six cyclotomic factors, one for each divisor of 12.
 
 **Misconception.** A primitive \(n\)-th root of unity is not the same thing as a primitive root modulo \(n\). The first is a complex number whose order is exactly \(n\). The second is an integer whose powers generate the whole unit group \((\mathbb{Z}/n\mathbb{Z})^{\times}\). The exponent \(k\) in \(\zeta_n^k\) only has to be coprime to \(n\), while a primitive root modulo \(n\) generates every unit. For \(n = 8\), the primitive eighth roots are \(\zeta_8, \zeta_8^3, \zeta_8^5, \zeta_8^7\), but \((\mathbb{Z}/8\mathbb{Z})^{\times}\) is \(C_2 \times C_2\) and has no primitive root at all. The two phrases coincide only in special cases, such as prime \(n\).
 

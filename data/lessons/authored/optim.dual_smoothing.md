@@ -32,9 +32,9 @@ A dual function is \(f(y) = \max\{1, 2\}\) at a fixed \(y\), coming from two con
 
 **Step 4.** The error is \(f_1 - f = 0.0986\), below the bound \(\mu \log 2 \approx 0.693\).
 
-**Answer.** The smoothed function is within \(0.099\) of the true maximum and has a Lipschitz gradient of \(1/\mu = 1\).
+**Answer.** The smoothed function is within 0.099 of the true maximum and has a Lipschitz gradient of \(1/\mu = 1\).
 
-**Check.** With \(\mu = 0.1\) the value becomes \(2 + 0.1\log(1 + e^{-10}) \approx 2.000045\), and the error falls below \(0.0001\), matching the linear decrease in \(\mu\).
+**Check.** With \(\mu = 0.1\) the value becomes \(2 + 0.1\log(1 + e^{-10}) \approx 2.000045\), and the error falls below 0.0001, matching the linear decrease in \(\mu\).
 
 ## Derivation
 

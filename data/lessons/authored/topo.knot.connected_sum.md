@@ -48,13 +48,13 @@ Compute the invariants of $T \# T$, where $T$ is the trefoil.
 
 **Step 2.** Square it: $(t^2 - t + 1)^2 = t^4 - 2t^3 + 3t^2 - 2t + 1$.
 
-**Step 3.** Evaluate at $1$: $1 - 2 + 3 - 2 + 1 = 1$, a unit as required.
+**Step 3.** Evaluate at 1: $1 - 2 + 3 - 2 + 1 = 1$, a unit as required.
 
 **Step 4.** Genus: $1 + 1 = 2$, so $\deg \Delta = 4 = 2g$, consistent.
 
 **Answer.** $\Delta_{T\#T} = t^4 - 2t^3 + 3t^2 - 2t + 1$ and $g(T\#T) = 2$.
 
-**Check.** The crossing number of a connected sum is additive, $3 + 3 = 6$, so a $6$-crossing
+**Check.** The crossing number of a connected sum is additive, $3 + 3 = 6$, so a 6-crossing
 diagram exists, and the Seifert algorithm on its reduced alternating diagram gives
 $(6 - s + 1)/2$ with $s = 3$, that is $g = 2$, matching the additivity of genus.
 

@@ -36,9 +36,9 @@ Search for $x=23$ in the sorted array of fifteen entries $[2,5,7,11,14,17,19,23,
 
 **Step 2 (contrast).** Search for $x=30$ instead. $m=8$ gives $23<30$, so $lo=9$. Now $lo=9$, $hi=15$, $m=12$, $a_{12}=34>30$, so $hi=11$. Then $lo=9$, $hi=11$, $m=10$, $a_{10}=29<30$, so $lo=11$. Finally $lo=11$, $hi=11$, $m=11$, $a_{11}=31>30$, so $hi=10<lo$ and the search reports absence after four comparisons, within the bound $\lceil\log_2 16\rceil=4$.
 
-**Answer.** The target $23$ is found at index 8 in one comparison; a missing value costs at most four.
+**Answer.** The target 23 is found at index 8 in one comparison; a missing value costs at most four.
 
-**Check.** A linear scan for $23$ would have made eight comparisons, and for $30$ it would have made fifteen; halving is what produces the logarithm.
+**Check.** A linear scan for 23 would have made eight comparisons, and for 30 it would have made fifteen; halving is what produces the logarithm.
 
 ### Common mistake
 

@@ -42,7 +42,7 @@ Let $X = \mathbb{R} \setminus \{0\}$ with the subspace topology.
 
 **Step 2.** These two sets are disjoint and their union is $X$.
 
-**Step 3.** No connected set meets both: such a set would contain, by the intermediate value property of connected subsets of $\mathbb{R}$, a point mapping to $0$, which is not in $X$.
+**Step 3.** No connected set meets both: such a set would contain, by the intermediate value property of connected subsets of $\mathbb{R}$, a point mapping to 0, which is not in $X$.
 
 **Answer.** The components are $(-\infty,0)$ and $(0,\infty)$. Each is open and closed in $X$, and $X$ has exactly two components.
 

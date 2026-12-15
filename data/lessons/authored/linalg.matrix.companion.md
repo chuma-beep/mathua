@@ -34,9 +34,9 @@ Take $p(t)=t^3-6t^2+11t-6=(t-1)(t-2)(t-3)$.
 
 **Step 1.** $c_0=-6$, $c_1=11$, $c_2=-6$, so $C=\begin{pmatrix}0&0&6\\1&0&-11\\0&1&6\end{pmatrix}$.
 
-**Step 2.** Its trace is 6 and determinant $6$, consistent with the roots summing to 6 and multiplying to 6.
+**Step 2.** Its trace is 6 and determinant 6, consistent with the roots summing to 6 and multiplying to 6.
 
-**Step 3.** The eigenvalues are $1,2,3$, matching the factorisation.
+**Step 3.** The eigenvalues are 1,2,3, matching the factorisation.
 
 **Answer.** $C$ has spectrum $\{1,2,3\}$ and characteristic polynomial $p$.
 

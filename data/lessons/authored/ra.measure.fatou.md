@@ -28,9 +28,9 @@ Let $g_n = \inf_{k \ge n} f_k$, so $g_n$ increases to $g = \liminf f_n$. Each $g
 
 Apply Fatou to $f_n = \mathbf{1}_{[n, n+1]}$ on $\mathbb{R}$.
 
-**Step 1.** For every $x$ the value $f_n(x)$ is $0$ for all large $n$, so $\liminf f_n = 0$.
+**Step 1.** For every $x$ the value $f_n(x)$ is 0 for all large $n$, so $\liminf f_n = 0$.
 
-**Step 2.** Each integral is $1$.
+**Step 2.** Each integral is 1.
 
 **Step 3.** The inequality reads $0 \le 1$, strict.
 

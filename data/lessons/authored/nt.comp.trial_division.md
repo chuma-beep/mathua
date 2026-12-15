@@ -26,15 +26,15 @@ If $n>1$ is composite then $n$ has a prime factor $p\le\sqrt n$. Consequently tr
 
 ## Proof
 
-Write $n=ab$ with $1<a\le b<n$. Then $a^2\le ab=n$, so $a\le\sqrt n$. Let $p$ be the smallest prime factor of $a$; then $p\le a\le\sqrt n$ and $p\mid n$. If no such $p$ exists the only divisors are $1$ and $n$, so $n$ is prime.
+Write $n=ab$ with $1<a\le b<n$. Then $a^2\le ab=n$, so $a\le\sqrt n$. Let $p$ be the smallest prime factor of $a$; then $p\le a\le\sqrt n$ and $p\mid n$. If no such $p$ exists the only divisors are 1 and $n$, so $n$ is prime.
 
 ## Worked example
 
 Decide $n=91$.
 
-**Step 1.** $\lfloor\sqrt{91}\rfloor=9$, so only $2,3,5,7$ need testing.
+**Step 1.** $\lfloor\sqrt{91}\rfloor=9$, so only 2,3,5,7 need testing.
 
-**Step 2.** $91$ is odd, so $2$ fails. Digit sum $10$ is not a multiple of $3$, so $3$ fails. The last digit is not $0$ or $5$, so $5$ fails.
+**Step 2.** 91 is odd, so 2 fails. Digit sum 10 is not a multiple of 3, so 3 fails. The last digit is not 0 or 5, so 5 fails.
 
 **Step 3.** $91=7\cdot 13$.
 

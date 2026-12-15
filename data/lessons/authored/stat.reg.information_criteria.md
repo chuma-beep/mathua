@@ -20,13 +20,13 @@ A complete answer states the governing relation, substitutes the given values an
 
 Two models are fitted to the same response with $n = 100$ observations, so $\ln n = 4.605$.
 
-Model A uses $2$ parameters and has $-2\log L = 120$. Model B uses $4$ parameters and has $-2\log L = 112$.
+Model A uses 2 parameters and has $-2\log L = 120$. Model B uses 4 parameters and has $-2\log L = 112$.
 
 For model A, $AIC = 120 + 2(2) = 124$ and $BIC = 120 + 2(4.605) = 129.21$.
 
 For model B, $AIC = 112 + 2(4) = 120$ and $BIC = 112 + 4(4.605) = 130.42$.
 
-AIC prefers model B, because the gain of $8$ in fit outweighs the penalty of $4$. BIC prefers model A, because the larger penalty of $9.21$ per parameter outweighs the same gain. The two criteria disagree here, and that is the normal reason to report which one was used.
+AIC prefers model B, because the gain of 8 in fit outweighs the penalty of 4. BIC prefers model A, because the larger penalty of 9.21 per parameter outweighs the same gain. The two criteria disagree here, and that is the normal reason to report which one was used.
 
 ## Derivation
 

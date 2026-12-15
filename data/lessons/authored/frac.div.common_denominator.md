@@ -27,13 +27,13 @@ Practice should be answered without a calculator first. Write the relation, subs
 Evaluate \(\frac{3}{4}\div\frac{1}{8}\).
 
 1. Rewrite the dividend in eighths: \(\frac{3}{4}=\frac{6}{8}\).
-2. Now both fractions are counts of eighths: \(6\) eighths divided by \(1\) eighth.
-3. The eighths cancel, leaving \(6\).
+2. Now both fractions are counts of eighths: 6 eighths divided by 1 eighth.
+3. The eighths cancel, leaving 6.
 
 So \(\frac{3}{4}\div\frac{1}{8}=6\).
 
 ### Common mistake
 
 A matching denominator lets the denominators cancel; it does not let you ignore the
-reciprocal rule. The value is \(6\), not \(\frac{3}{4}\cdot\frac{1}{8}=\frac{3}{32}\). Dividing the
+reciprocal rule. The value is 6, not \(\frac{3}{4}\cdot\frac{1}{8}=\frac{3}{32}\). Dividing the
 denominators as well, \(4\div 8=\frac{1}{2}\), also loses the count of eighths.

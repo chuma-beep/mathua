@@ -36,7 +36,7 @@ A solution has $[\mathrm{H}^+]=2.5\times10^{-4}$.
 
 **Step 2.** $\mathrm{pH}=3.602$.
 
-**Step 3.** Diluting tenfold gives $[\mathrm{H}^+]=2.5\times10^{-5}$, pH $4.602$.
+**Step 3.** Diluting tenfold gives $[\mathrm{H}^+]=2.5\times10^{-5}$, pH 4.602.
 
 **Answer.** pH 3.60, and 4.60 after a tenfold dilution.
 

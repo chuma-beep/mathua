@@ -4,7 +4,7 @@ Objective: enforce a height bound so that search, insertion and deletion stay lo
 
 ## Balance factors
 
-An AVL tree stores, for each node, the difference between the heights of its left and right subtrees. The AVL invariant is that every balance factor is \(-1\), \(0\) or \(1\). After an insertion, only the nodes on the path to the root can change height, so the repair walks that path and applies a rotation at the first violation. A rotation is a local pointer change that preserves the inorder order of keys.
+An AVL tree stores, for each node, the difference between the heights of its left and right subtrees. The AVL invariant is that every balance factor is \(-1\), 0 or 1. After an insertion, only the nodes on the path to the root can change height, so the repair walks that path and applies a rotation at the first violation. A rotation is a local pointer change that preserves the inorder order of keys.
 
 ## Height bounds
 

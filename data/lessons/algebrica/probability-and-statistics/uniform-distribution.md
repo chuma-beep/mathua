@@ -179,7 +179,7 @@ A bus arrives uniformly at random in each 10-minute interval. Find the probabili
 P(X>7)=\frac{10-7}{10}=0.3.
 \]
 3. The mean is \((0+10)/2=5\) minutes.
-4. The variance is \((10-0)^2/12=100/12\approx8.33\), so the standard deviation is about \(2.89\) minutes.
+4. The variance is \((10-0)^2/12=100/12\approx8.33\), so the standard deviation is about 2.89 minutes.
 
 ## Derivation
 
@@ -195,4 +195,4 @@ The uniform distribution is the \(\mathrm{Beta}(1,1)\) case, and it is the maxim
 
 ### Common mistake
 
-The density is not a probability. For a uniform variable on \([0,10]\) the density is \(0.1\), which is not the probability of any value; only an interval has a probability, equal to its length times the density.
+The density is not a probability. For a uniform variable on \([0,10]\) the density is 0.1, which is not the probability of any value; only an interval has a probability, equal to its length times the density.

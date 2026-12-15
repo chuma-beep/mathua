@@ -25,7 +25,7 @@ Each basis polynomial $\ell_i$ is 1 at $x_i$ and 0 at every other node, so the s
 
 ## Worked example
 
-**Step 1.** Nodes $0,1,2$ with values $1,3,2$.
+**Step 1.** Nodes 0,1,2 with values 1,3,2.
 **Step 2.** $\ell_0=\frac{(x-1)(x-2)}{2}$, $\ell_1=-x(x-2)$, $\ell_2=\frac{x(x-1)}{2}$.
 **Step 3.** $p(x)=1\cdot\ell_0+3\ell_1+2\ell_2$, which expands to $-1.5x^2+3.5x+1$.
 

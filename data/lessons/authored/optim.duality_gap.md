@@ -22,9 +22,9 @@ Measure the gap for "minimise \(x^2\) subject to \(x\ge1\)" at two dual points.
 
 **Step 1. Dual function.** \(g(\lambda)=\lambda-\lambda^2/4\) for \(\lambda\ge0\).
 
-**Step 2. At \(\lambda=1\).** \(g=0.75\) against the primal optimum \(1\), so the gap is \(0.25\).
+**Step 2. At \(\lambda=1\).** \(g=0.75\) against the primal optimum 1, so the gap is 0.25.
 
-**Step 3. At \(\lambda=2\).** \(g=1\), so the gap is \(0\).
+**Step 3. At \(\lambda=2\).** \(g=1\), so the gap is 0.
 
 **Answer.** The gap is the distance from a dual value to the primal optimum, and it closes exactly at the dual optimum.
 

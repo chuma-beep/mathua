@@ -44,9 +44,9 @@ $$F : X \to [0,1]^{\mathbb{N}}, \qquad F(x) = (f_1(x)/1, f_2(x)/2, f_3(x)/3, \do
 
 The series of coordinates is bounded by $\sum 1/k$, and $F$ is continuous because each coordinate is and the product topology only constrains finitely many coordinates at a time.
 
-$F$ is injective: if $x \neq y$, choose $m$ with $x \in U_m$ and $y \notin \overline{U_m}$, possible because $X$ is regular and the base is countable; then some $f_{n,m}$ separates them with value $1$ at $x$ and $0$ at $y$.
+$F$ is injective: if $x \neq y$, choose $m$ with $x \in U_m$ and $y \notin \overline{U_m}$, possible because $X$ is regular and the base is countable; then some $f_{n,m}$ separates them with value 1 at $x$ and 0 at $y$.
 
-$F$ is an embedding because it is a continuous injection from a space with a countable base into a compact Hausdorff space and it separates points from closed sets: if $x \notin C$ with $C$ closed, a base element $U_m$ with $x \in U_m \subseteq X \setminus C$ and a function $f_{n,m}$ equal to $1$ at $x$ and $0$ on $C$ shows $F(x) \notin \overline{F(C)}$. A continuous injection that separates points from closed sets is a homeomorphism onto its image.
+$F$ is an embedding because it is a continuous injection from a space with a countable base into a compact Hausdorff space and it separates points from closed sets: if $x \notin C$ with $C$ closed, a base element $U_m$ with $x \in U_m \subseteq X \setminus C$ and a function $f_{n,m}$ equal to 1 at $x$ and 0 on $C$ shows $F(x) \notin \overline{F(C)}$. A continuous injection that separates points from closed sets is a homeomorphism onto its image.
 
 ## Worked example
 
@@ -54,7 +54,7 @@ Embed $X = (0,1)$ into the Hilbert cube.
 
 **Step 1.** A countable base is the family of open intervals with rational endpoints inside $(0,1)$.
 
-**Step 2.** Take $f_1(x) = x$ and for $k \ge 2$ let $f_k$ be a continuous bump that is $1$ on a chosen small closed interval and $0$ away from a slightly larger open interval, one bump for each pair of base elements with the smaller closure inside the larger.
+**Step 2.** Take $f_1(x) = x$ and for $k \ge 2$ let $f_k$ be a continuous bump that is 1 on a chosen small closed interval and 0 away from a slightly larger open interval, one bump for each pair of base elements with the smaller closure inside the larger.
 
 **Step 3.** The map $F(x) = (f_1(x), f_2(x)/2, \dots)$ is injective because $f_1$ already is, and it is a homeomorphism onto its image by the separation argument.
 

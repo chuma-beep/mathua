@@ -36,9 +36,9 @@ $y'=-2y$, $y(0)=1$, $h=0.1$, one step.
 
 **Step 3.** Corrector: $y_1=1+0.05(-3.6)=0.82$.
 
-**Answer.** $y_1=0.82$ against the exact $0.81873$, an error of $0.0013$ where Euler gave $0.019$.
+**Answer.** $y_1=0.82$ against the exact 0.81873, an error of 0.0013 where Euler gave 0.019.
 
-**Check.** The stability function $1+z+z^2/2$ at $z=-0.2$ gives $0.82$ exactly.
+**Check.** The stability function $1+z+z^2/2$ at $z=-0.2$ gives 0.82 exactly.
 
 ### Common mistake
 

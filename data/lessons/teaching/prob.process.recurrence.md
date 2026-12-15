@@ -68,7 +68,7 @@ E_1[T_1^{+}]=\frac{1}{5/6}=1.2,\qquad
 E_2[T_2^{+}]=\frac{1}{1/6}=6.
 \]
 
-**Answer.** \(\pi=(5/6,1/6)\), with expected return times \(1.2\) steps to state 1 and \(6\) steps to state 2.
+**Answer.** \(\pi=(5/6,1/6)\), with expected return times 1.2 steps to state 1 and 6 steps to state 2.
 
 **Check.** The weighted sum of return times is
 \[
@@ -78,4 +78,4 @@ the number of states, which is the general identity \(\sum_i\pi_iE_i[T_i^{+}]=|S
 
 ### Common mistake
 
-A large self-transition probability does not by itself imply a long return time. State 1 has probability \(0.9\) of staying put, yet it returns in \(1.2\) steps on average, because it is also the state the chain occupies most of the time. The return time is governed by the stationary mass \(1/\pi_i\), not by the diagonal entry alone.
+A large self-transition probability does not by itself imply a long return time. State 1 has probability 0.9 of staying put, yet it returns in 1.2 steps on average, because it is also the state the chain occupies most of the time. The return time is governed by the stationary mass \(1/\pi_i\), not by the diagonal entry alone.

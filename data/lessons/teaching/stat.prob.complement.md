@@ -27,6 +27,6 @@ so $P(A^c) = 1 - P(A)$. The identity holds for every event, and it is exact, not
 ## Practice
 
 1. A fair coin is tossed five times. Find the probability of at least one head.
-2. A weather model gives a $0.35$ probability of snow tomorrow. What is the probability that it does not snow?
+2. A weather model gives a 0.35 probability of snow tomorrow. What is the probability that it does not snow?
 
 Answers: (1) $1 - (1/2)^5 = 31/32$. (2) $1 - 0.35 = 0.65$.

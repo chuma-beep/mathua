@@ -32,9 +32,9 @@ Every simply connected proper domain $D \subsetneq \mathbb{C}$ is conformally eq
 
 Normalise a point $z_0 \in D$. The family
 $$\mathcal{F} = \{ f : D \to \mathbb{D} \text{ analytic, injective}, f(z_0) = 0 \}$$
-is nonempty, because $D$ omits some point $a$ and a branch of $\sqrt{z-a}$ separates points of $D$, after which a Möbius map sends $z_0$ to $0$.
+is nonempty, because $D$ omits some point $a$ and a branch of $\sqrt{z-a}$ separates points of $D$, after which a Möbius map sends $z_0$ to 0.
 
-Montel's theorem gives normal compactness of $\mathcal{F}$, since the family is uniformly bounded by $1$, and the limit of injective maps is injective or constant; it is not constant because $|f'(z_0)|$ is bounded below on a normalised subfamily. Choose $f \in \mathcal{F}$ maximising $|f'(z_0)|$.
+Montel's theorem gives normal compactness of $\mathcal{F}$, since the family is uniformly bounded by 1, and the limit of injective maps is injective or constant; it is not constant because $|f'(z_0)|$ is bounded below on a normalised subfamily. Choose $f \in \mathcal{F}$ maximising $|f'(z_0)|$.
 
 If $f$ were not surjective, pick $w_0 \in \mathbb{D}\setminus f(D)$ and form a square root of the disc automorphism vanishing at $w_0$; composing produces a member of $\mathcal{F}$ with strictly larger derivative at $z_0$, contradicting maximality. Hence $f$ is surjective, and an injective surjective analytic map has analytic inverse by the open mapping theorem.
 

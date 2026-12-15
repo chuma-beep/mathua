@@ -32,9 +32,9 @@ Simplify $(\sqrt5+2)(\sqrt5-2)$ and $(\sqrt3+\sqrt2)^2$.
 
 **Step 3.** Numerically $5+2(2.4495)=9.8990$, and $(\sqrt3+\sqrt2)^2=(3.1463)^2=9.8990$.
 
-**Answer.** $1$ and $5+2\sqrt6$.
+**Answer.** 1 and $5+2\sqrt6$.
 
-**Check.** The first product returning the integer $1$ is the conjugate property; the second keeps a radical because the two terms have different radicands.
+**Check.** The first product returning the integer 1 is the conjugate property; the second keeps a radical because the two terms have different radicands.
 
 ### Common mistake
 

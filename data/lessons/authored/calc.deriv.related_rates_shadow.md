@@ -39,14 +39,14 @@ so \(s=hx/(H-h)\). Differentiating with respect to \(t\) gives the shadow rate, 
 
 ## Worked example
 
-A \(6\) m lamp and a \(2\) m person walk apart at \(1.5\) m/s. Then \(s=\frac{2}{4}x=\frac{x}{2}\), so
+A 6 m lamp and a 2 m person walk apart at 1.5 m/s. Then \(s=\frac{2}{4}x=\frac{x}{2}\), so
 \[
 \frac{ds}{dt}=0.75\ \text{m/s},\qquad \frac{d(x+s)}{dt}=1.5+0.75=2.25\ \text{m/s}.
 \]
 
-**Answer.** The shadow lengthens at \(0.75\) m/s and its tip moves at \(2.25\) m/s.
+**Answer.** The shadow lengthens at 0.75 m/s and its tip moves at 2.25 m/s.
 
-**Check.** The ratio \(H/(H-h)=6/4=1.5\) multiplies the walking speed \(1.5\) to give the tip speed \(2.25\), matching the direct sum.
+**Check.** The ratio \(H/(H-h)=6/4=1.5\) multiplies the walking speed 1.5 to give the tip speed 2.25, matching the direct sum.
 
 ### Common mistake
 

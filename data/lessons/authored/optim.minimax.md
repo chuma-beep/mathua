@@ -24,11 +24,11 @@ Minimise \(\max(x^2,\ (x - 2)^2)\) over the real line.
 
 **Step 1.** The two quadratics are equal when \(x^2 = (x-2)^2\), so \(x = 1\).
 
-**Step 2.** At \(x = 1\) both values are \(1\).
+**Step 2.** At \(x = 1\) both values are 1.
 
 **Step 3.** For \(x < 1\) the second term dominates and is decreasing toward \(x = 1\), so the maximum falls as \(x\) rises; for \(x > 1\) the first term dominates and rises. Hence \(x = 1\) is the minimiser.
 
-**Answer.** \(x^\star = 1\) with minimax value \(1\).
+**Answer.** \(x^\star = 1\) with minimax value 1.
 
 **Check.** Any \(x\) has \(\max(x^2, (x-2)^2) \ge \tfrac12(x^2 + (x-2)^2) = (x-1)^2 + 1 \ge 1\), so no smaller value is possible.
 

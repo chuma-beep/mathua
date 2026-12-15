@@ -28,11 +28,11 @@ By Littlewood's principle one approximates $f$ by simple functions and then by s
 
 Apply Luzin to the Dirichlet function on $[0,1]$.
 
-**Step 1.** $D$ is $1$ on the rationals and $0$ elsewhere.
+**Step 1.** $D$ is 1 on the rationals and 0 elsewhere.
 
 **Step 2.** Take $F$ a closed set of measure below $\varepsilon$ containing no rationals, for instance a fat Cantor set inside the irrationals.
 
-**Step 3.** On $F$ the function is identically $0$, hence continuous.
+**Step 3.** On $F$ the function is identically 0, hence continuous.
 
 **Answer.** The restriction of $D$ to a closed set of almost full measure is continuous, though $D$ is discontinuous everywhere.
 

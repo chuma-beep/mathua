@@ -44,12 +44,12 @@ Apply Newton to \(f(x)=x^2-2\) from \(x_0=1\). Then
 \[
 x_1=1-\frac{-1}{2}=1.5,\qquad x_2=1.5-\frac{0.25}{3}=1.41667.
 \]
-The errors are \(0.4142\), \(0.0858\) and \(0.00245\), so each error is roughly the square of the previous one times a constant near \(0.5\).
+The errors are 0.4142, 0.0858 and 0.00245, so each error is roughly the square of the previous one times a constant near 0.5.
 
-**Answer.** \(x_2=1.41667\), with error \(0.00245\) against the root \(\sqrt2=1.41421\).
+**Answer.** \(x_2=1.41667\), with error 0.00245 against the root \(\sqrt2=1.41421\).
 
 **Check.** The ratio \(e_2/e_1^2=0.00245/0.00736\approx 0.333\), a bounded constant, which is the quadratic pattern. A linear method would keep a constant error ratio instead.
 
 ### Common mistake
 
-Newton's method does not converge from every starting point. For \(f(x)=x^2-2\) started at \(0\) the derivative vanishes and the first step is undefined. For \(f(x)=x^3-2x+2\) started at \(0\) the iterates cycle between \(0\) and \(1\). Quadratic convergence is a local statement.
+Newton's method does not converge from every starting point. For \(f(x)=x^2-2\) started at 0 the derivative vanishes and the first step is undefined. For \(f(x)=x^3-2x+2\) started at 0 the iterates cycle between 0 and 1. Quadratic convergence is a local statement.

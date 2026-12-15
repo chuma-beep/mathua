@@ -50,4 +50,4 @@ Fitting a straight line to $(t,N)$ and then exponentiating the result. A line th
 
 ## Theorem (the logarithmic scale compares ratios, not differences)
 
-On a base-$10$ logarithmic axis the distance between marks $a$ and $b$ measures $\log_{10}(b/a)$: one decade per factor of ten. The geometric midpoint of the interval has value $\sqrt{ab}$.
+On a base-10 logarithmic axis the distance between marks $a$ and $b$ measures $\log_{10}(b/a)$: one decade per factor of ten. The geometric midpoint of the interval has value $\sqrt{ab}$.

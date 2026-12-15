@@ -24,9 +24,9 @@ If such partitions exist for every $\varepsilon$, the lower and upper integrals 
 
 ## Worked example
 
-Check integrability of $f(x) = 1$ on the rationals and $0$ elsewhere on $[0,1]$.
+Check integrability of $f(x) = 1$ on the rationals and 0 elsewhere on $[0,1]$.
 
-**Step 1.** On every subinterval the supremum is $1$ and the infimum is $0$.
+**Step 1.** On every subinterval the supremum is 1 and the infimum is 0.
 
 **Step 2.** For any partition $U = 1$ and $L = 0$.
 
@@ -34,8 +34,8 @@ Check integrability of $f(x) = 1$ on the rationals and $0$ elsewhere on $[0,1]$.
 
 **Answer.** The Dirichlet function is not Riemann integrable.
 
-**Check.** The discontinuity set is all of $[0,1]$, of measure $1$, so the measure-zero characterisation agrees.
+**Check.** The discontinuity set is all of $[0,1]$, of measure 1, so the measure-zero characterisation agrees.
 
 ### Counterexample
 
-Integrability can survive infinitely many discontinuities. Thomae's function, equal to $1/q$ at $p/q$ in lowest terms and $0$ irrational, is discontinuous exactly at the rationals, a countable set of measure zero, so it is Riemann integrable with integral $0$. Countably many jumps are harmless; a set of positive measure of discontinuities is not.
+Integrability can survive infinitely many discontinuities. Thomae's function, equal to $1/q$ at $p/q$ in lowest terms and 0 irrational, is discontinuous exactly at the rationals, a countable set of measure zero, so it is Riemann integrable with integral 0. Countably many jumps are harmless; a set of positive measure of discontinuities is not.

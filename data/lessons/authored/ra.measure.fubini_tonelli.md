@@ -34,9 +34,9 @@ Evaluate $\int_0^1\int_0^1 (x + y)\,dx\,dy$ both ways.
 
 **Step 2.** Inner in $y$: $\int_0^1 (x+y)dy = x + 1/2$, then $\int_0^1(x + 1/2)dx = 1$.
 
-**Answer.** Both iterated integrals equal $1$.
+**Answer.** Both iterated integrals equal 1.
 
-**Check.** The integrand is nonnegative and continuous, so Tonelli applies without any integrability worry, and the geometric average value $1$ over the unit square is consistent.
+**Check.** The integrand is nonnegative and continuous, so Tonelli applies without any integrability worry, and the geometric average value 1 over the unit square is consistent.
 
 ### Counterexample
 

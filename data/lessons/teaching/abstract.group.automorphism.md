@@ -40,8 +40,8 @@ Compute $\operatorname{Aut}(C_n)$.
 
 **Answer.** $|\operatorname{Aut}(C_{12})| = \varphi(12) = 4$, with units $\{1,5,7,11\}$.
 
-**Check.** The four units are exactly the residues coprime to $12$, and they form a group under multiplication modulo $12$, isomorphic to $V_4$.
+**Check.** The four units are exactly the residues coprime to 12, and they form a group under multiplication modulo 12, isomorphic to $V_4$.
 
 ### Counterexample
 
-Not every automorphism is inner. For $C_3 \times C_3$ the map $(a,b) \mapsto (a, ab)$ is an automorphism, but every inner automorphism is trivial because the group is abelian, so $\operatorname{Inn}$ is trivial while $\operatorname{Aut} \cong GL_2(\mathbb{F}_3)$ has order $48$. Inner automorphisms measure nonabelianness, not the full symmetry of the group.
+Not every automorphism is inner. For $C_3 \times C_3$ the map $(a,b) \mapsto (a, ab)$ is an automorphism, but every inner automorphism is trivial because the group is abelian, so $\operatorname{Inn}$ is trivial while $\operatorname{Aut} \cong GL_2(\mathbb{F}_3)$ has order 48. Inner automorphisms measure nonabelianness, not the full symmetry of the group.

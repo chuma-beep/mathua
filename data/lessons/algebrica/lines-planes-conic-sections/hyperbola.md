@@ -83,11 +83,11 @@ $\frac{x^2}{9}-\frac{y^2}{16}=1$ gives $a=3$, $b=4$, $c=5$.
 
 **Step 1.** Foci $(\pm5,0)$; asymptotes $y=\pm\frac43x$.
 
-**Step 2.** Test the vertex $(3,0)$: distances $2$ and $8$, difference $6=2a$.
+**Step 2.** Test the vertex $(3,0)$: distances 2 and 8, difference $6=2a$.
 
 **Step 3.** Test $(5,16/3)$: it satisfies $25/9-256/144=25/9-16/9=1$, and the distances are $\sqrt{0+256/9}=16/3$ and $\sqrt{100+256/9}=34/3$, whose difference is $18/3=6$.
 
-**Answer.** The difference is $6$ at both points.
+**Answer.** The difference is 6 at both points.
 
 **Check.** The point $(5,0)$ is outside the curve and gives difference $10-0\neq6$, which is why only points on the branch qualify.
 

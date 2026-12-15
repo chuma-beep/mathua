@@ -19,11 +19,11 @@ The same three moves apply to every generated instance of this concept. Keep the
 
 ## Worked example
 
-Sum \(f(k)=1/k\) from \(k=1\) to \(10\). The formula gives
+Sum \(f(k)=1/k\) from \(k=1\) to 10. The formula gives
 \[
 \sum_{k=1}^{10}\frac1k=\ln 10+\frac12\left(1+\frac1{10}\right)+\frac1{12}\left(-\frac1{100}+1\right)-\frac1{720}\left(-\frac6{10^4}+6\right)+\cdots
 \]
-The terms are \(2.302585+0.55+0.0825-0.008332=2.926753\). Adding the next Bernoulli term, \(1/30240\) times the fifth-derivative difference, gives \(2.930721\). The true value is \(2.928968\), so the first four terms are already within \(0.0022\), and the alternating Bernoulli corrections bracket the answer. For a polynomial the series terminates and the formula becomes an identity.
+The terms are \(2.302585+0.55+0.0825-0.008332=2.926753\). Adding the next Bernoulli term, \(1/30240\) times the fifth-derivative difference, gives 2.930721. The true value is 2.928968, so the first four terms are already within 0.0022, and the alternating Bernoulli corrections bracket the answer. For a polynomial the series terminates and the formula becomes an identity.
 
 ## Derivation
 

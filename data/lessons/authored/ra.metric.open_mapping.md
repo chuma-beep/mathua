@@ -22,13 +22,13 @@ A bounded linear surjection $T : X \to Y$ between Banach spaces is an open map: 
 
 ## Proof
 
-It suffices to show $T$ maps the unit ball onto a set containing a ball about $0$, since translation and scaling then handle every open set. Let $B$ be the unit ball of $X$. By surjectivity and Baire's theorem applied to $Y = \bigcup_n \overline{T(nB)}$, some $\overline{T(nB)}$ has interior, so $\overline{T(B)}$ contains a ball $B(0, \delta)$. A nested-series argument upgrades this to $T(B) \supseteq B(0, \delta/2)$: given $y$ with $\|y\| < \delta/2$, choose $x_1 \in \frac12 B$ with $\|y - Tx_1\| < \delta/4$, then $x_2 \in \frac14 B$ correcting the remainder, and so on; the sum $x = \sum x_n$ converges with $\|x\| < 1$ and $Tx = y$.
+It suffices to show $T$ maps the unit ball onto a set containing a ball about 0, since translation and scaling then handle every open set. Let $B$ be the unit ball of $X$. By surjectivity and Baire's theorem applied to $Y = \bigcup_n \overline{T(nB)}$, some $\overline{T(nB)}$ has interior, so $\overline{T(B)}$ contains a ball $B(0, \delta)$. A nested-series argument upgrades this to $T(B) \supseteq B(0, \delta/2)$: given $y$ with $\|y\| < \delta/2$, choose $x_1 \in \frac12 B$ with $\|y - Tx_1\| < \delta/4$, then $x_2 \in \frac14 B$ correcting the remainder, and so on; the sum $x = \sum x_n$ converges with $\|x\| < 1$ and $Tx = y$.
 
 ## Worked example
 
 Check the conclusion for $T : \mathbb{R}^2 \to \mathbb{R}$, $T(x_1,x_2) = x_1$.
 
-**Step 1.** $T$ is bounded with norm $1$ and is surjective.
+**Step 1.** $T$ is bounded with norm 1 and is surjective.
 
 **Step 2.** The image of $B(0,1)$ is $(-1,1)$, which contains $B(0, 1/2)$.
 

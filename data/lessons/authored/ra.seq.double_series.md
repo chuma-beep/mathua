@@ -36,10 +36,10 @@ Evaluate $\sum_{m \ge 0}\sum_{n \ge 0} 2^{-(m+n)}$.
 
 **Step 3.** The outer sum is $2 \sum_m 2^{-m} = 4$.
 
-**Answer.** Both iterated sums equal $4$.
+**Answer.** Both iterated sums equal 4.
 
-**Check.** The sum over the triangle $m + n \le 5$ is $\sum_{k=0}^{5}(k+1)2^{-k} = 3.875$, approaching $4$ as more terms are added.
+**Check.** The sum over the triangle $m + n \le 5$ is $\sum_{k=0}^{5}(k+1)2^{-k} = 3.875$, approaching 4 as more terms are added.
 
 ### Counterexample
 
-Without absolute convergence the order matters. Take $a_{mn} = 1$ if $m = n$, $-1$ if $m = n+1$, and $0$ otherwise. Summing by rows, each row sums to zero, so the row-first iterated sum is $0$; summing by columns, the first column is $1$ and every other column is $0$, so the column-first sum is $1$. Neither iterated sum is absolutely convergent, and the two disagree by exactly the mass that escapes along the diagonal boundary.
+Without absolute convergence the order matters. Take $a_{mn} = 1$ if $m = n$, $-1$ if $m = n+1$, and 0 otherwise. Summing by rows, each row sums to zero, so the row-first iterated sum is 0; summing by columns, the first column is 1 and every other column is 0, so the column-first sum is 1. Neither iterated sum is absolutely convergent, and the two disagree by exactly the mass that escapes along the diagonal boundary.

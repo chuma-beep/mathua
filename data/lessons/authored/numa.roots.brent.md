@@ -32,12 +32,12 @@ The safety test compares the proposed step with half the previous bracket width;
 
 Run three steps on $f(x)=x^3-x-2$ with bracket $[1,2]$.
 **Step 1.** Inverse quadratic interpolation is unavailable with two points, so a secant step gives $c=1.3333$ and bracket $[1.3333,2]$.
-**Step 2.** With three points $2,1.3333$ and the new value, interpolation proposes $1.5442$; it lies inside and the bracket becomes $[1.3333,1.5442]$.
-**Step 3.** The next proposal $1.5217$ is accepted, giving four correct digits.
+**Step 2.** With three points 2,1.3333 and the new value, interpolation proposes 1.5442; it lies inside and the bracket becomes $[1.3333,1.5442]$.
+**Step 3.** The next proposal 1.5217 is accepted, giving four correct digits.
 
-**Answer.** root $1.5214$ to four digits in three accepted steps.
+**Answer.** root 1.5214 to four digits in three accepted steps.
 
-**Check.** The bracket shrank from $1$ to $0.21$ to $0.0003$, faster than the $2^{-n}$ of bisection.
+**Check.** The bracket shrank from 1 to 0.21 to 0.0003, faster than the $2^{-n}$ of bisection.
 
 ### Common mistake
 

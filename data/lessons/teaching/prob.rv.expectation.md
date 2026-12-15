@@ -34,7 +34,7 @@ A fair die is rolled and $X$ is its face. Find $E[X]$ and $E[X^2]$.
 
 **Answer.** $E[X]=3.5$, $E[X^2]=15.1667$, $\mathrm{Var}(X)=2.9167$.
 
-**Check.** The standard deviation is $1.7078$, and the support $[1,6]$ is symmetric about $3.5$, so the mean sits at the centre as it must.
+**Check.** The standard deviation is 1.7078, and the support $[1,6]$ is symmetric about 3.5, so the mean sits at the centre as it must.
 
 ### Common mistake
 

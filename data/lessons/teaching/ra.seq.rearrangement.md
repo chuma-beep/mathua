@@ -30,11 +30,11 @@ Sum $\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2}$ in a scrambled order and check 
 
 **Step 2.** Take the order $2, 1, 4, 3, 6, 5, \ldots$, that is, swap each consecutive pair.
 
-**Step 3.** The partial sums of the scrambled series differ from the original partial sums by at most the last two terms, which tend to $0$.
+**Step 3.** The partial sums of the scrambled series differ from the original partial sums by at most the last two terms, which tend to 0.
 
 **Answer.** The rearranged sum equals the original, $\sum_{n\ge1}(-1)^{n+1}/n^2 = \pi^2/12 \approx 0.8225$.
 
-**Check.** Pairing gives $1 - 1/4 + 1/9 - 1/16 + \cdots$, and the first four terms sum to $0.7986$, consistent with $0.8225$.
+**Check.** Pairing gives $1 - 1/4 + 1/9 - 1/16 + \cdots$, and the first four terms sum to 0.7986, consistent with 0.8225.
 
 ### Counterexample
 

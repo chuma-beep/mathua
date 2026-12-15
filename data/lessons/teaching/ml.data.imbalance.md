@@ -26,13 +26,13 @@ The weighted objective multiplies the minority term by $w$, so the classifier mi
 
 ## Worked example
 
-**Step 1.** Prevalence $1\%$, weights $1$ and $99$ so the classes contribute equally.
-**Step 2.** The effective prior becomes $0.5$.
-**Step 3.** The threshold that was $0.99$ under the true prior moves to $0.5$.
+**Step 1.** Prevalence $1\%$, weights 1 and 99 so the classes contribute equally.
+**Step 2.** The effective prior becomes 0.5.
+**Step 3.** The threshold that was 0.99 under the true prior moves to 0.5.
 
-**Answer.** threshold moves from $0.99$ to $0.5$.
+**Answer.** threshold moves from 0.99 to 0.5.
 
-**Check.** At threshold $0.5$ many more examples are flagged positive, which raises recall and lowers precision, exactly as the weighting intends.
+**Check.** At threshold 0.5 many more examples are flagged positive, which raises recall and lowers precision, exactly as the weighting intends.
 
 ### Common mistake
 

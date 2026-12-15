@@ -31,10 +31,10 @@ The E-step computes the posterior over the latent component labels, which is a l
 ## Worked example
 
 **Step 1.** Two components with $\pi_1=\pi_2=0.5$, means 0 and 4, variance 1; point $x=1$.
-**Step 2.** Densities $0.2420$ and $0.0044$; responsibilities $0.982$ and $0.018$.
+**Step 2.** Densities 0.2420 and 0.0044; responsibilities 0.982 and 0.018.
 **Step 3.** The point is assigned almost entirely to the first component.
 
-**Answer.** responsibility $0.982$ for the first component.
+**Answer.** responsibility 0.982 for the first component.
 
 **Check.** The densities stand in ratio $55:1$, so the posterior is dominated by the nearer component, as the formula gives.
 

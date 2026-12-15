@@ -28,15 +28,15 @@ The integrals increase to a limit $L \le \int f$. For the reverse inequality tak
 
 Compute $\lim_n \int_0^1 n\mathbf{1}_{(0,1/n)}$.
 
-**Step 1.** Each integrand is $n$ on an interval of length $1/n$, so its integral is $1$.
+**Step 1.** Each integrand is $n$ on an interval of length $1/n$, so its integral is 1.
 
-**Step 2.** For each fixed $x > 0$, eventually $x > 1/n$ and the integrand is $0$; at $x = 0$ it is also $0$.
+**Step 2.** For each fixed $x > 0$, eventually $x > 1/n$ and the integrand is 0; at $x = 0$ it is also 0.
 
-**Step 3.** The pointwise limit is $0$, so the monotone convergence theorem does not apply, since the sequence is not increasing.
+**Step 3.** The pointwise limit is 0, so the monotone convergence theorem does not apply, since the sequence is not increasing.
 
-**Answer.** The integrals are all $1$ while the limit function is $0$, a genuine failure for non-monotone sequences.
+**Answer.** The integrals are all 1 while the limit function is 0, a genuine failure for non-monotone sequences.
 
-**Check.** Monotonicity fails: $f_2(x) = 2$ on $(0,1/2)$ is $0$ where $f_1 = 1$ on $(0,1)$ was positive, so $f_1 \not\le f_2$.
+**Check.** Monotonicity fails: $f_2(x) = 2$ on $(0,1/2)$ is 0 where $f_1 = 1$ on $(0,1)$ was positive, so $f_1 \not\le f_2$.
 
 ### Counterexample
 

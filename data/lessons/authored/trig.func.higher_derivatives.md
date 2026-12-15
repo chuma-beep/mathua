@@ -36,18 +36,18 @@ Differentiating twice gives $\sin'' = -\sin$, so the fourth derivative returns t
 
 ## Worked example
 
-Find the $102$-nd derivative of $\sin x$.
+Find the 102-nd derivative of $\sin x$.
 
-**Step 1.** Divide $102$ by $4$: the remainder is $2$.
+**Step 1.** Divide 102 by 4: the remainder is 2.
 
-**Step 2.** The $102$-nd derivative is $-\sin x$.
+**Step 2.** The 102-nd derivative is $-\sin x$.
 
-**Step 3.** At $x = 0$ this is $0$.
+**Step 3.** At $x = 0$ this is 0.
 
-**Answer.** The $102$-nd derivative is $-\sin x$.
+**Answer.** The 102-nd derivative is $-\sin x$.
 
 **Check.** The pattern at $n = 2$ gives $-\sin$, and $102 \equiv 2 \pmod 4$, consistent.
 
 ### Counterexample
 
-The cycle belongs to the exact functions, and a shifted argument changes the answer. For $\sin(3x)$ the derivatives carry a factor $3^n$ by the chain rule, so the $102$-nd derivative is $3^{102}(-\sin 3x)$, not $-\sin 3x$. Omitting the inner derivative is the standard error in repeated differentiation.
+The cycle belongs to the exact functions, and a shifted argument changes the answer. For $\sin(3x)$ the derivatives carry a factor $3^n$ by the chain rule, so the 102-nd derivative is $3^{102}(-\sin 3x)$, not $-\sin 3x$. Omitting the inner derivative is the standard error in repeated differentiation.

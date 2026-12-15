@@ -18,7 +18,7 @@ For a launch at angle $\theta$, $v_x = v\cos\theta$ and $v_y = v\sin\theta$. The
 
 ## Theorem (range and maximum height)
 
-For launch speed $v_0$ at angle $\alpha$ from height $0$, with gravity $g$,
+For launch speed $v_0$ at angle $\alpha$ from height 0, with gravity $g$,
 $$R=\frac{v_0^2\sin2\alpha}{g},\qquad H=\frac{v_0^2\sin^2\alpha}{2g}.$$
 
 ## Proof
@@ -33,9 +33,9 @@ Launch at $v_0=20$ m/s, $\alpha=45^\circ$, $g=9.8$.
 
 **Step 2.** Height: $\sin^245^\circ=\frac12$, so $H=400(0.5)/19.6\approx10.20$ m.
 
-**Answer.** About $40.8$ m of range and $10.2$ m of height.
+**Answer.** About 40.8 m of range and 10.2 m of height.
 
-**Check.** Flight time $2(20)(0.7071)/9.8\approx2.89$ s, and horizontal speed $14.14$ m/s gives $2.89(14.14)\approx40.8$ m.
+**Check.** Flight time $2(20)(0.7071)/9.8\approx2.89$ s, and horizontal speed 14.14 m/s gives $2.89(14.14)\approx40.8$ m.
 
 ### Common mistake
 

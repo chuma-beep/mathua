@@ -32,12 +32,12 @@ Take $\mathbb{R}$ with $d(x,y) = |x - y|$ and the sequence $x_n = 1 + 1/n$.
 
 **Step 1.** For $m, n \ge N$, $|x_m - x_n| \le 2/N$, so the sequence is Cauchy.
 
-**Step 2.** The candidate limit is $1$, and $|x_n - 1| = 1/n \to 0$.
+**Step 2.** The candidate limit is 1, and $|x_n - 1| = 1/n \to 0$.
 
-**Answer.** The sequence converges to $1$, consistent with completeness of $\mathbb{R}$.
+**Answer.** The sequence converges to 1, consistent with completeness of $\mathbb{R}$.
 
 **Check.** The same sequence in the uniform space $(0,1]$ with the subspace uniformity has no limit, because $1 \notin (0,1]$; the subspace of a complete space need not be complete.
 
 ### Counterexample
 
-On $C[0,1]$ the uniformity of pointwise convergence has entourages determined by finitely many points. The functions $f_n$ that are $0$ on $[0, 1/2 - 1/n]$, rise linearly to $1$ at $1/2$, and stay $1$ afterwards are Cauchy pointwise but converge only to the discontinuous step function, which is not in $C[0,1]$. The sup-norm uniformity on the same set is complete. Completeness is a property of the uniformity, not of the underlying set.
+On $C[0,1]$ the uniformity of pointwise convergence has entourages determined by finitely many points. The functions $f_n$ that are 0 on $[0, 1/2 - 1/n]$, rise linearly to 1 at $1/2$, and stay 1 afterwards are Cauchy pointwise but converge only to the discontinuous step function, which is not in $C[0,1]$. The sup-norm uniformity on the same set is complete. Completeness is a property of the uniformity, not of the underlying set.

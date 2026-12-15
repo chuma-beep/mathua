@@ -30,11 +30,11 @@ The empirical distribution puts mass $1/n$ on each observation and is a consiste
 
 ## Worked example
 
-**Step 1.** Sample of 20 values with mean $4.2$ and standard deviation $1.8$.
+**Step 1.** Sample of 20 values with mean 4.2 and standard deviation 1.8.
 **Step 2.** The usual standard error of the mean is $1.8/\sqrt{20}=0.402$.
-**Step 3.** With $B=1000$ resamples the bootstrap standard error comes out at $0.41$, and the bootstrap percentile interval is $(3.4,\,5.0)$.
+**Step 3.** With $B=1000$ resamples the bootstrap standard error comes out at 0.41, and the bootstrap percentile interval is $(3.4,\,5.0)$.
 
-**Answer.** bootstrap standard error $0.41$ against the formula $0.402$.
+**Answer.** bootstrap standard error 0.41 against the formula 0.402.
 
 **Check.** The bootstrap makes no normality assumption, yet agrees with the formula here because the sample is not badly skewed.
 

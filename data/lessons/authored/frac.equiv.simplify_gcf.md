@@ -18,7 +18,7 @@ The greatest common factor is the largest single move toward lowest terms.
 
 ### Common mistake
 
-Stopping at any common factor leaves work undone. Dividing \(\frac{18}{24}\) by \(2\) gives
-\(\frac{9}{12}\), which is still reducible because \(9\) and \(12\) share \(3\). Dividing by the
-greatest common factor \(6\) reaches \(\frac{3}{4}\) in one step, and only that form is in
+Stopping at any common factor leaves work undone. Dividing \(\frac{18}{24}\) by 2 gives
+\(\frac{9}{12}\), which is still reducible because 9 and 12 share 3. Dividing by the
+greatest common factor 6 reaches \(\frac{3}{4}\) in one step, and only that form is in
 lowest terms.

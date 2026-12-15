@@ -40,7 +40,7 @@ For fixed $G$ the objective is $\int p_{\text{data}}\log D+p_g\log(1-D)$, maximi
 **Step 2.** Optimal $D=0.8/1.0=0.8$.
 **Step 3.** Substituting gives $0.8\log0.8+0.2\log0.2=-0.5004$, against $-\log2=-0.6931$ at equality.
 
-**Answer.** $D=0.8$ at that point, with the objective $0.193$ above its minimum.
+**Answer.** $D=0.8$ at that point, with the objective 0.193 above its minimum.
 
 **Check.** The gap to $-\log2$ is exactly twice the Jensen-Shannon divergence, which vanishes only when the distributions agree.
 

@@ -40,7 +40,7 @@ Find the conjugacy classes of $S_3$.
 
 **Answer.** The classes are $\{e\}$, $\{(12),(13),(23)\}$ and $\{(123),(132)\}$.
 
-**Check.** The centraliser of a transposition is $\{e, (12)\}$ of order $2$, giving class size $6/2 = 3$, matching the middle class.
+**Check.** The centraliser of a transposition is $\{e, (12)\}$ of order 2, giving class size $6/2 = 3$, matching the middle class.
 
 ### Counterexample
 

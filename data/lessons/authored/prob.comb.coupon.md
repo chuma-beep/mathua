@@ -61,14 +61,14 @@ The four phase means are \(4/4=1\), \(4/3=1.3333\), \(4/2=2\) and \(4/1=4\), whi
 sum to the same number. For the tail with \(c=1\), the bound is
 \(\Pr(T>4\ln 4+4)=\Pr(T>9.5454)\le e^{-1}=0.3679\).
 
-**Answer.** \(\mathbb{E}[T]=8.3333\) draws, and the tail bound is \(0.3679\).
+**Answer.** \(\mathbb{E}[T]=8.3333\) draws, and the tail bound is 0.3679.
 
 **Check.** \(1+0.5+0.333333+0.25=2.083333\) and \(4\cdot 2.083333=8.333333\); the phase
-means \(1+1.333333+2+4\) also give \(8.333333\).
+means \(1+1.333333+2+4\) also give 8.333333.
 
 ### Common mistake
 
 The expected time is not about \(n\) on the grounds that most draws bring a new
 coupon. Early phases are short, but the last coupon alone needs \(n\) draws on
-average. The phase means rise from \(1\) to \(n\), and the final phase dominates the
+average. The phase means rise from 1 to \(n\), and the final phase dominates the
 harmonic sum.

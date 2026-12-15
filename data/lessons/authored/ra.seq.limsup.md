@@ -28,11 +28,11 @@ The sequence $(s_n)$ is nonincreasing and bounded below (by any lower bound of t
 
 Compute $\limsup$ of $x_n = (-1)^n + 1/n$.
 
-**Step 1.** The tail suprema are $s_n = 1 + 1/n$ for even $n$ and $1 + 1/(n+1)$ for odd $n$, both tending to $1$.
+**Step 1.** The tail suprema are $s_n = 1 + 1/n$ for even $n$ and $1 + 1/(n+1)$ for odd $n$, both tending to 1.
 
 **Step 2.** Thus $\inf_n s_n = 1$.
 
-**Step 3.** The even subsequence converges to $1$, confirming $1$ is attained as a cluster point.
+**Step 3.** The even subsequence converges to 1, confirming 1 is attained as a cluster point.
 
 **Answer.** $\limsup x_n = 1$.
 

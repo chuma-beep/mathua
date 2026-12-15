@@ -40,4 +40,4 @@ Write $5\sin(2t) - 12\cos(2t)$ in amplitude-phase form.
 
 ### Counterexample
 
-Taking $\phi = \arctan(b/a)$ without the quadrant gives the wrong phase when $a < 0$. For $-\sin t - \cos t$ the ratio is $1$, suggesting $\phi = \pi/4$, but the correct phase is $5\pi/4$, giving a negative amplitude if the principal value is used. The quadrant of $(a,b)$ is essential, not optional.
+Taking $\phi = \arctan(b/a)$ without the quadrant gives the wrong phase when $a < 0$. For $-\sin t - \cos t$ the ratio is 1, suggesting $\phi = \pi/4$, but the correct phase is $5\pi/4$, giving a negative amplitude if the principal value is used. The quadrant of $(a,b)$ is essential, not optional.

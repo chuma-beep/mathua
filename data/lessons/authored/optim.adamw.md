@@ -44,7 +44,7 @@ The forms coincide exactly when \(\sqrt{\hat v_t}+\varepsilon = 1\), which is no
 
 ## The effect
 
-Take a one-step example with \(\eta = 0.1\), \(\lambda = 0.1\), \(\varepsilon = 0\), and suppose the bias-corrected first moment equals the gradient at the first step. For a coordinate whose gradient is \(1\), \(\hat v_1 = 1\), so the coupled decay factor is \(1 - 0.01/1 = 0.99\) and the decoupled factor is also \(0.99\): they agree. For a coordinate whose gradient is \(0.1\), \(\hat v_1 = 0.01\), so the coupled factor is \(1 - 0.01/0.1 = 0.9\), while the decoupled factor stays \(0.99\). The coupled form shrinks that coordinate ten times harder.
+Take a one-step example with \(\eta = 0.1\), \(\lambda = 0.1\), \(\varepsilon = 0\), and suppose the bias-corrected first moment equals the gradient at the first step. For a coordinate whose gradient is 1, \(\hat v_1 = 1\), so the coupled decay factor is \(1 - 0.01/1 = 0.99\) and the decoupled factor is also 0.99: they agree. For a coordinate whose gradient is 0.1, \(\hat v_1 = 0.01\), so the coupled factor is \(1 - 0.01/0.1 = 0.9\), while the decoupled factor stays 0.99. The coupled form shrinks that coordinate ten times harder.
 
 So the statement that decoupled decay is always stronger is false: the comparison reverses with the size of the second-moment estimate. What AdamW guarantees is that the decay does not depend on the gradient scale, which is why a large-gradient coordinate is not protected from decay and a small-gradient coordinate is not over-penalised.
 
@@ -52,11 +52,11 @@ Two practical consequences follow from the factors. First, the effective decay i
 
 ## Worked example
 
-Compare decay applied inside Adam and decoupled with \(w=1\), \(\eta=0.1\), decay \(0.01\), and a gradient of \(0\).
+Compare decay applied inside Adam and decoupled with \(w=1\), \(\eta=0.1\), decay 0.01, and a gradient of 0.
 
-**Step 1. Inside Adam.** The decay adds \(0.01\) to the gradient, and the adaptive denominator divides it, so the shrinkage becomes about \(0.1\) per step, far more than \(0.01\).
+**Step 1. Inside Adam.** The decay adds 0.01 to the gradient, and the adaptive denominator divides it, so the shrinkage becomes about 0.1 per step, far more than 0.01.
 
-**Step 2. Decoupled.** The weight is multiplied by \(1-\eta\lambda=0.999\), so the shrinkage is \(0.1\) percent per step.
+**Step 2. Decoupled.** The weight is multiplied by \(1-\eta\lambda=0.999\), so the shrinkage is 0.1 percent per step.
 
 **Answer.** The decoupled version applies exactly the shrinkage the coefficient names.
 

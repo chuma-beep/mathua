@@ -40,4 +40,4 @@ Apply Rolle to $f(x) = x^2 - 4x + 3$ on $[1,3]$.
 
 ### Counterexample
 
-Differentiability on the open interval is essential. On $[-1,1]$ the function $f(x) = |x|$ is continuous with $f(-1) = 1 = f(1)$, yet $f'(x) = 1$ for $x > 0$ and $-1$ for $x < 0$, so no interior point has zero derivative. The extremum at $0$ is a corner, and Fermat's theorem needs differentiability at that point.
+Differentiability on the open interval is essential. On $[-1,1]$ the function $f(x) = |x|$ is continuous with $f(-1) = 1 = f(1)$, yet $f'(x) = 1$ for $x > 0$ and $-1$ for $x < 0$, so no interior point has zero derivative. The extremum at 0 is a corner, and Fermat's theorem needs differentiability at that point.

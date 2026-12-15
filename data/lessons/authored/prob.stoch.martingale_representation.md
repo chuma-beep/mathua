@@ -42,7 +42,7 @@ Let \(X=B_T^2\). Since \(\mathbb{E}[B_T^2]=T\), the representation should be
 \[
 B_T^2=T+\int_0^T 2B_s\,dB_s .
 \]
-Indeed, Ito's formula applied to \(f(x)=x^2\) gives \(dB_t^2=2B_t\,dB_t+dt\), and integrating from \(0\) to \(T\) yields the display. With \(T=1\) and \(B_1=0.5\), the left side is \(0.25\); the right side is \(1\) plus the stochastic integral, which must equal \(-0.75\) along this path.
+Indeed, Ito's formula applied to \(f(x)=x^2\) gives \(dB_t^2=2B_t\,dB_t+dt\), and integrating from 0 to \(T\) yields the display. With \(T=1\) and \(B_1=0.5\), the left side is 0.25; the right side is 1 plus the stochastic integral, which must equal \(-0.75\) along this path.
 
 **Answer.** \(H_s=2B_s\), so \(B_T^2=T+\int_0^T2B_s\,dB_s\); at \(T=1\), \(B_1=0.5\) the integral equals \(-0.75\).
 

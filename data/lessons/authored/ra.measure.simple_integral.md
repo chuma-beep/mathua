@@ -30,14 +30,14 @@ Compute $\int_0^2 s$ for $s = 1$ on $[0,1)$ and $s = 3$ on $[1,2]$.
 
 **Step 1.** The canonical form is $s = 1\cdot\mathbf{1}_{[0,1)} + 3\cdot\mathbf{1}_{[1,2]}$.
 
-**Step 2.** The measures of the pieces are $1$ each.
+**Step 2.** The measures of the pieces are 1 each.
 
 **Step 3.** The integral is $1\cdot1 + 3\cdot1 = 4$.
 
 **Answer.** $\int_0^2 s = 4$.
 
-**Check.** The average value is $2$, and the trapezoid with heights $1$ and $3$ over length $2$ also gives $4$, as intuition suggests.
+**Check.** The average value is 2, and the trapezoid with heights 1 and 3 over length 2 also gives 4, as intuition suggests.
 
 ### Counterexample
 
-Additivity needs disjointness or the canonical form, and careless writing breaks it. If one writes $s = \mathbf{1}_{[0,2]} + \mathbf{1}_{[0,1]}$ and multiplies measures blindly, the result is $2 + 1 = 3$, but the true values are $2$ on $[0,1]$ and $1$ on $(1,2]$, whose integral is $2\cdot1 + 1\cdot1 = 3$. Here the answer agrees by luck; change the second interval to $[0,1.5]$ and the naive sum $2 + 1.5$ disagrees with the true $2\cdot1 + 1\cdot1 + 0\cdot0.5 = 3$. The canonical form is what makes the formula a theorem.
+Additivity needs disjointness or the canonical form, and careless writing breaks it. If one writes $s = \mathbf{1}_{[0,2]} + \mathbf{1}_{[0,1]}$ and multiplies measures blindly, the result is $2 + 1 = 3$, but the true values are 2 on $[0,1]$ and 1 on $(1,2]$, whose integral is $2\cdot1 + 1\cdot1 = 3$. Here the answer agrees by luck; change the second interval to $[0,1.5]$ and the naive sum $2 + 1.5$ disagrees with the true $2\cdot1 + 1\cdot1 + 0\cdot0.5 = 3$. The canonical form is what makes the formula a theorem.

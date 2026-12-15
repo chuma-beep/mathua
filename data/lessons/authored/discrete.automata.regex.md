@@ -34,7 +34,7 @@ Find a regular expression for binary strings with an even number of 1s.
 
 **Answer.** The language is $(0^*10^*1)^*0^*$.
 
-**Check.** The word $1010$ matches $(0^*10^*1)$ once with the trailing $0^*$ taking the final zero: $1$, $0$, $1$, then $0$, so it has two 1s and is accepted. The word $110$ also matches, and the word $111$ does not, since it needs an even number of 1s.
+**Check.** The word 1010 matches $(0^*10^*1)$ once with the trailing $0^*$ taking the final zero: 1, 0, 1, then 0, so it has two 1s and is accepted. The word 110 also matches, and the word 111 does not, since it needs an even number of 1s.
 
 ### Common mistake
 

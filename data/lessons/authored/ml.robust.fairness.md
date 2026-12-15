@@ -30,13 +30,13 @@ Under equalised odds the positive rate in each group is the base rate times the 
 
 ## Worked example
 
-**Step 1.** Group A has base rate $0.2$, group B has $0.5$.
-**Step 2.** With true positive rate $0.8$ and false positive rate $0.1$, the positive rates are $0.24$ and $0.45$.
+**Step 1.** Group A has base rate 0.2, group B has 0.5.
+**Step 2.** With true positive rate 0.8 and false positive rate 0.1, the positive rates are 0.24 and 0.45.
 **Step 3.** Demographic parity would require both to be equal, forcing different error rates.
 
-**Answer.** positive rates $0.24$ and $0.45$ under equalised odds.
+**Answer.** positive rates 0.24 and 0.45 under equalised odds.
 
-**Check.** Setting both positive rates to $0.35$ requires changing the error rates, which is the trade the impossibility theorem describes.
+**Check.** Setting both positive rates to 0.35 requires changing the error rates, which is the trade the impossibility theorem describes.
 
 ### Common mistake
 

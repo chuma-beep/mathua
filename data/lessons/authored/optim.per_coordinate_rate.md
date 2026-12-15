@@ -22,7 +22,7 @@ Per-coordinate scaling is the reason adaptive methods work well on sparse featur
 
 Compare a global and a per-coordinate rate when one coordinate has gradients a hundred times larger.
 
-**Step 1. Global rate.** A rate stable for the large coordinate is \(0.01\), which makes the small coordinate crawl.
+**Step 1. Global rate.** A rate stable for the large coordinate is 0.01, which makes the small coordinate crawl.
 
 **Step 2. Per-coordinate.** Dividing each coordinate by its own root-mean-square gives both coordinates a comparable effective step.
 

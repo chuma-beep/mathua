@@ -34,7 +34,7 @@ Decompose $\nu(E) = \int_E (x - 1)\,dx$ on $[0,2]$.
 
 **Step 3.** Then $\nu(P) = 1/2$ and $\nu(N) = -1/2$, so $|\nu|([0,2]) = 1$.
 
-**Answer.** The Hahn decomposition is $P = (1,2]$ and $N = [0,1]$, with total variation $1$.
+**Answer.** The Hahn decomposition is $P = (1,2]$ and $N = [0,1]$, with total variation 1.
 
 **Check.** The two parts have opposite signs and their measures sum to $0 = \nu([0,2])$, as required for a partition.
 

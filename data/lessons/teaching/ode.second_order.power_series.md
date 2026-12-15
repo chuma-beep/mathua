@@ -26,7 +26,7 @@ Write $P=\sum p_n(x-x_0)^n$ and similarly for $Q,f$, and substitute $y=\sum a_n(
 
 ## Worked example
 
-Solve $y''-xy=0$ near $0$ with $y(0)=1$, $y'(0)=0$ (Airy-type).
+Solve $y''-xy=0$ near 0 with $y(0)=1$, $y'(0)=0$ (Airy-type).
 
 **Step 1.** $y=\sum a_nx^n$ gives $\sum (n+2)(n+1)a_{n+2}x^n=\sum a_nx^{n+1}$.
 

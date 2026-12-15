@@ -198,7 +198,7 @@ func (c *canvasCourses) ListCourses(ctx context.Context, accessToken, pageToken 
 		HTMLURL       string      `json:"html_url"`
 	}
 	if err := json.Unmarshal(body, &raw); err != nil {
-		return CoursePage{}, fmt.Errorf("%w: canvas courses decode: %v", ErrCourseQuery, err)
+		return CoursePage{}, fmt.Errorf("%w: canvas courses decode: %w", ErrCourseQuery, err)
 	}
 	out := CoursePage{NextPageToken: next}
 	for _, course := range raw {
@@ -245,7 +245,7 @@ func (c *canvasCourses) ListCoursework(ctx context.Context, accessToken, courseI
 		Published   bool        `json:"published"`
 	}
 	if err := json.Unmarshal(body, &raw); err != nil {
-		return CourseworkPage{}, fmt.Errorf("%w: canvas assignments decode: %v", ErrCourseQuery, err)
+		return CourseworkPage{}, fmt.Errorf("%w: canvas assignments decode: %w", ErrCourseQuery, err)
 	}
 	out := CourseworkPage{NextPageToken: next}
 	for _, work := range raw {
@@ -293,7 +293,7 @@ func (c *canvasCourses) GetCourseSyllabus(ctx context.Context, accessToken, cour
 		SyllabusBody string `json:"syllabus_body"`
 	}
 	if err := json.Unmarshal(body, &raw); err != nil {
-		return "", fmt.Errorf("%w: canvas syllabus decode: %v", ErrCourseQuery, err)
+		return "", fmt.Errorf("%w: canvas syllabus decode: %w", ErrCourseQuery, err)
 	}
 	return truncateChars(htmlSyllabusToMarkdown(raw.SyllabusBody), maxCanvasSyllabusRunes), nil
 }
@@ -388,14 +388,14 @@ func (c *canvasCourses) get(ctx context.Context, accessToken, target string) ([]
 	}
 	parsed, err := url.Parse(target)
 	if err != nil {
-		return nil, "", fmt.Errorf("%w: %v", ErrCourseQuery, err)
+		return nil, "", fmt.Errorf("%w: %w", ErrCourseQuery, err)
 	}
 	if parsed.Scheme != "https" && parsed.Scheme != "http" {
 		return nil, "", fmt.Errorf("%w: scheme", ErrCourseQuery)
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target, nil)
 	if err != nil {
-		return nil, "", fmt.Errorf("%w: %v", ErrCourseQuery, err)
+		return nil, "", fmt.Errorf("%w: %w", ErrCourseQuery, err)
 	}
 	req.Header.Set("Authorization", "Bearer "+accessToken)
 	req.Header.Set("Accept", "application/json")

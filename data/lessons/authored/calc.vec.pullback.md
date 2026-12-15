@@ -30,7 +30,7 @@ Let $F(u,v) = (u, v, u+v)$ from $\mathbb{R}^2$ to $\mathbb{R}^3$ and $\omega = x
 
 **Step 1.** Pull back the coefficient: $F^*x = u$.
 
-**Step 2.** Pull back the $1$-forms: $F^*(dy) = dv$ and $F^*(dz) = d(u+v) = du + dv$.
+**Step 2.** Pull back the 1-forms: $F^*(dy) = dv$ and $F^*(dz) = d(u+v) = du + dv$.
 
 **Step 3.** Wedge them: $dv \wedge (du + dv) = dv \wedge du + dv \wedge dv = -\,du \wedge dv$.
 

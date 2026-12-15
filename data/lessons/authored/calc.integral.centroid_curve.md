@@ -54,7 +54,7 @@ Therefore
 
 $$\bar x=\bar y=\frac{4}{\pi}\approx 1.273.$$
 
-The centroid lies on the bisector at distance $4/\pi$ from each axis, which is less than the midpoint $1.414$ of the chord. The arc spends more of its length near the far point $(2,0)$ and $(0,2)$ than near the chord, so the balance point moves outward.
+The centroid lies on the bisector at distance $4/\pi$ from each axis, which is less than the midpoint 1.414 of the chord. The arc spends more of its length near the far point $(2,0)$ and $(0,2)$ than near the chord, so the balance point moves outward.
 
 ## Derivation
 

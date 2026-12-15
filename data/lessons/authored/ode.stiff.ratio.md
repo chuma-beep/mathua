@@ -46,4 +46,4 @@ Take $y_1'=-1000y_1$, $y_2'=-y_2$ with $y_1(0)=y_2(0)=1$.
 
 ### Common mistake
 
-Reading $R$ as a property of the solution's behaviour. The fast mode decays within $0.001$ and then contributes nothing; the ratio measures the numerical penalty, not the physics.
+Reading $R$ as a property of the solution's behaviour. The fast mode decays within 0.001 and then contributes nothing; the ratio measures the numerical penalty, not the physics.

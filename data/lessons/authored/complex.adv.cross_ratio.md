@@ -48,4 +48,4 @@ Map $z_1=0,z_2=1,z_3=\infty$ to $0,1,\infty$ and find where $z=i$ goes.
 
 ### Common mistake
 
-Order matters: $(z_1,z_2;z_3,z_4)$ is not symmetric in its four slots, and swapping two entries changes the value. With $0,1,2,3$ the cross ratio $(0,1;2,3)=\frac{(0-2)(1-3)}{(0-3)(1-2)}=\frac{4}{3}$, while $(1,0;2,3)=\frac{(1-2)(0-3)}{(1-3)(0-2)}=\frac{3}{4}$; treating the cross ratio as order-free produces contradictions when it is used to classify quadruples.
+Order matters: $(z_1,z_2;z_3,z_4)$ is not symmetric in its four slots, and swapping two entries changes the value. With 0,1,2,3 the cross ratio $(0,1;2,3)=\frac{(0-2)(1-3)}{(0-3)(1-2)}=\frac{4}{3}$, while $(1,0;2,3)=\frac{(1-2)(0-3)}{(1-3)(0-2)}=\frac{3}{4}$; treating the cross ratio as order-free produces contradictions when it is used to classify quadruples.

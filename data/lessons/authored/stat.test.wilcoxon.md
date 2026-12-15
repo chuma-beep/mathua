@@ -18,7 +18,7 @@ A complete answer states the governing relation, substitutes the given values an
 
 ## Worked example
 
-Six paired differences are $4, -2, 6, 1, -3, 5$. Their absolute values are $4,2,6,1,3,5$, which receive ranks $4,2,6,1,3,5$ because all are distinct. Attaching the signs gives signed ranks
+Six paired differences are $4, -2, 6, 1, -3, 5$. Their absolute values are 4,2,6,1,3,5, which receive ranks 4,2,6,1,3,5 because all are distinct. Attaching the signs gives signed ranks
 
 $$+4,\ -2,\ +6,\ +1,\ -3,\ +5.$$
 
@@ -36,6 +36,6 @@ Under the null hypothesis that the differences are symmetric about zero, each si
 
 $$E[W^+] = \frac{n(n+1)}{4}, \qquad \operatorname{Var}(W^+) = \frac{n(n+1)(2n+1)}{24}.$$
 
-The exact distribution is obtained by enumerating the $2^n$ sign patterns, which is feasible for small $n$; for larger $n$ the standardised $W^+$ is approximately normal, with a continuity correction of $0.5$.
+The exact distribution is obtained by enumerating the $2^n$ sign patterns, which is feasible for small $n$; for larger $n$ the standardised $W^+$ is approximately normal, with a continuity correction of 0.5.
 
 Zero differences are discarded, which reduces $n$. Ties among absolute values receive average ranks, and the variance needs a correction for them. The test assumes symmetry of the difference distribution, not normality, and it is sensitive to the median of the differences rather than the mean. It is the paired analogue of the Mann-Whitney test and the rank analogue of the paired t test.

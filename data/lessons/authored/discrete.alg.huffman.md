@@ -30,17 +30,17 @@ Let $x,y$ be the two least probable symbols, with probabilities $p_x\le p_y$, an
 
 ## Worked example
 
-Probabilities $0.4,0.2,0.2,0.1,0.1$.
+Probabilities 0.4,0.2,0.2,0.1,0.1.
 
-**Step 1.** Merge $0.1+0.1=0.2$. Set is $0.4,0.2,0.2,0.2$.
+**Step 1.** Merge $0.1+0.1=0.2$. Set is 0.4,0.2,0.2,0.2.
 
-**Step 2.** Merge two $0.2$s: $0.4$. Set is $0.4,0.4,0.2$.
+**Step 2.** Merge two 0.2s: 0.4. Set is 0.4,0.4,0.2.
 
-**Step 3.** Merge $0.2+0.4=0.6$. Set is $0.4,0.6$.
+**Step 3.** Merge $0.2+0.4=0.6$. Set is 0.4,0.6.
 
 **Step 4.** Merge $0.4+0.6=1.0$.
 
-**Answer.** Reading depths from the tree: lengths $1,2,3,4,4$ for the probabilities in decreasing order, so the expected length is $0.4(1)+0.2(2)+0.2(3)+0.1(4)+0.1(4)=0.4+0.4+0.6+0.4+0.4=2.2$ bits.
+**Answer.** Reading depths from the tree: lengths 1,2,3,4,4 for the probabilities in decreasing order, so the expected length is $0.4(1)+0.2(2)+0.2(3)+0.1(4)+0.1(4)=0.4+0.4+0.6+0.4+0.4=2.2$ bits.
 
 **Check.** The entropy is $-\sum p\log_2 p\approx0.4(1.322)+0.4(2.322)+0.2(3.322)=0.529+0.929+0.664=2.122$ bits, and $2.122\le2.2\le2.122+1$ is exactly Shannon's bound $H\le L<H+1$.
 

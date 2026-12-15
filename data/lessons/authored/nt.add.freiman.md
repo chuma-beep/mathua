@@ -26,13 +26,13 @@ If $A\subseteq\mathbb Z$ has $|A|=k\ge3$ and $|A+A|\le 3k-4$, then $A$ is contai
 
 ## Proof sketch
 
-Order $A=\{a_1<\cdots<a_k\}$ and put $d=\gcd\{a_{i+1}-a_i\}$; after scaling assume $d=1$. Small doubling forces all differences to be multiples of a single small quantity: writing $A+A$ as the union of the $k$ translates $A+a_i$, the pigeonhole principle applied to the intervals $[a_1+a_i,\ a_k+a_i]$ shows that consecutive gaps are either all equal to $1$ or confined to two values. Iterating that structure gives an arithmetic progression of length at most $2k-3$ containing $A$. The bound $3k-4$ is sharp: the set $\{0,1,3,4\}$ has $|A|=4$, $|A+A|=7=3\cdot4-5$, and $\{0,1,3\}$ achieves $3\cdot3-4=5$ with $|A+A|=5$.
+Order $A=\{a_1<\cdots<a_k\}$ and put $d=\gcd\{a_{i+1}-a_i\}$; after scaling assume $d=1$. Small doubling forces all differences to be multiples of a single small quantity: writing $A+A$ as the union of the $k$ translates $A+a_i$, the pigeonhole principle applied to the intervals $[a_1+a_i,\ a_k+a_i]$ shows that consecutive gaps are either all equal to 1 or confined to two values. Iterating that structure gives an arithmetic progression of length at most $2k-3$ containing $A$. The bound $3k-4$ is sharp: the set $\{0,1,3,4\}$ has $|A|=4$, $|A+A|=7=3\cdot4-5$, and $\{0,1,3\}$ achieves $3\cdot3-4=5$ with $|A+A|=5$.
 
 ## Worked example
 
 Let $A=\{1,2,3,5\}$, so $k=4$ and the threshold is $3k-4=8$.
 
-**Step 1.** Compute the sumset. Pairwise sums give $2,3,4,5,6,7,8$, so $A+A=\{2,3,4,5,6,7,8\}$ and $|A+A|=7$.
+**Step 1.** Compute the sumset. Pairwise sums give 2,3,4,5,6,7,8, so $A+A=\{2,3,4,5,6,7,8\}$ and $|A+A|=7$.
 
 **Step 2.** Since $7\le8$, the theorem applies.
 

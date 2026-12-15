@@ -36,7 +36,7 @@ Take $F(x,y) = (-y,\ x)$, the rotation field, and compute its divergence and sca
 
 **Step 3.** $Q_x = 1$ and $P_y = -1$, so $\operatorname{curl} F = 1 - (-1) = 2$.
 
-**Step 4.** The circulation around the unit circle is $\oint F \cdot dr = \int_0^{2\pi} (-\sin t,\ \cos t)\cdot(-\sin t,\ \cos t)\,dt = 2\pi$, which equals $2$ times the enclosed area $\pi$, matching Green's theorem.
+**Step 4.** The circulation around the unit circle is $\oint F \cdot dr = \int_0^{2\pi} (-\sin t,\ \cos t)\cdot(-\sin t,\ \cos t)\,dt = 2\pi$, which equals 2 times the enclosed area $\pi$, matching Green's theorem.
 
 **Answer.** $\operatorname{div} F = 0$, $\operatorname{curl} F = 2$, circulation $2\pi$.
 

@@ -22,7 +22,7 @@ Aggregation is the simplest variance reduction and the baseline against which sn
 
 Compare aggregating four sample gradients sequentially and in parallel.
 
-**Step 1. Sequential average.** Four gradients \(1,3,5,7\) average to \(4\), with variance \(\sigma^2/4\).
+**Step 1. Sequential average.** Four gradients 1,3,5,7 average to 4, with variance \(\sigma^2/4\).
 
 **Step 2. Parallel average.** The same average is computed on four workers in one round, with the same variance and a quarter of the wall-clock time.
 

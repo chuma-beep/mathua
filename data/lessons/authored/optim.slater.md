@@ -24,7 +24,7 @@ Check Slater's condition for "minimise \(x\) subject to \(x\ge1\)" and for "mini
 
 **Step 2. Second problem.** The only feasible point is \(x=1\), so no point satisfies an equality strictly. The strict part of Slater fails.
 
-**Step 3. Note what survives.** Affine constraints are exempt: they need only be feasible, and strong duality still holds here, with both values equal to \(1\).
+**Step 3. Note what survives.** Affine constraints are exempt: they need only be feasible, and strong duality still holds here, with both values equal to 1.
 
 **Answer.** Slater holds for the inequality problem and holds in its affine form for the equality problem.
 

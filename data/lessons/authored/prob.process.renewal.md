@@ -62,8 +62,8 @@ m(4)=u_1+u_2+u_3+u_4
 
 **Answer.** \(m(4)=148/81\approx1.827\), below the asymptotic value \(t/\mu=2\).
 
-**Check.** Each \(u_n\) is a probability, and \(m(4)\) is a sum of four probabilities, so it cannot exceed \(4\); it also cannot exceed \(2\) by the asymptotic rate at this horizon. The recursion uses \(u_0=1\) because a renewal occurs at time zero by convention. Recomputing \(u_3\) with the same three terms gives \(16/27\), so the later values are consistent.
+**Check.** Each \(u_n\) is a probability, and \(m(4)\) is a sum of four probabilities, so it cannot exceed 4; it also cannot exceed 2 by the asymptotic rate at this horizon. The recursion uses \(u_0=1\) because a renewal occurs at time zero by convention. Recomputing \(u_3\) with the same three terms gives \(16/27\), so the later values are consistent.
 
 ### Common mistake
 
-The renewal count is not exactly \(t/\mu\) at a finite time. Here the asymptotic rate predicts \(2\) renewals by time \(4\), while the exact mean is \(1.827\). The limit describes a long horizon, and the gap is the lattice effect of integer interarrival times.
+The renewal count is not exactly \(t/\mu\) at a finite time. Here the asymptotic rate predicts 2 renewals by time 4, while the exact mean is 1.827. The limit describes a long horizon, and the gap is the lattice effect of integer interarrival times.

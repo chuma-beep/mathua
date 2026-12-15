@@ -308,7 +308,7 @@ Differentiate the identity \(F(u(t),v(t))=0\) with respect to \(t\). The multiva
 \[
 \frac{d}{dt}F(u(t),v(t)) = F_u(u,v)\,\frac{du}{dt} + F_v(u,v)\,\frac{dv}{dt}.
 \]
-The left side is the derivative of the constant \(0\), so it vanishes, which is the stated relation. When \(v=g(u)\) the function \(F(u,v)=v-g(u)\) has \(F_u=-g'(u)\) and \(F_v=1\), and the relation becomes \(dv/dt = g'(u)\,du/dt\).
+The left side is the derivative of the constant 0, so it vanishes, which is the stated relation. When \(v=g(u)\) the function \(F(u,v)=v-g(u)\) has \(F_u=-g'(u)\) and \(F_v=1\), and the relation becomes \(dv/dt = g'(u)\,du/dt\).
 
 ### Common mistake
 

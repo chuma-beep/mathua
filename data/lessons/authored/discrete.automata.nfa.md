@@ -26,7 +26,7 @@ Let $N=(Q,\Sigma,\delta,q_0,F)$ with $\delta(q,a)\subseteq Q$. Build $D=(2^Q,\Si
 
 ## Worked example
 
-Let $N$ accept binary words ending in $ab$, over the alphabet $\{a,b\}$, with states $0,1,2$: from $0$ the letter $a$ goes to $\{0,1\}$ and $b$ to $\{0\}$; from $1$ the letter $b$ goes to $\{2\}$; state $2$ accepts and has no outgoing edges.
+Let $N$ accept binary words ending in $ab$, over the alphabet $\{a,b\}$, with states 0,1,2: from 0 the letter $a$ goes to $\{0,1\}$ and $b$ to $\{0\}$; from 1 the letter $b$ goes to $\{2\}$; state 2 accepts and has no outgoing edges.
 
 **Step 1.** Start set $\{0\}$.
 

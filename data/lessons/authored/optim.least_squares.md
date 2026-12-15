@@ -30,7 +30,7 @@ Fit \(y=ax\) to the points \((1,2)\) and \((2,3)\) by least squares.
 
 **Step 3. Solve.** \(a=1.6\).
 
-**Answer.** The fitted line is \(y=1.6x\), with residuals \(0.4\) and \(-0.2\).
+**Answer.** The fitted line is \(y=1.6x\), with residuals 0.4 and \(-0.2\).
 
 **Check.** The residuals are orthogonal to the input: \(1(0.4)+2(-0.2)=0\), which is the normal equation.
 

@@ -35,7 +35,7 @@ Maximise $f(x,y,z)=xyz$ subject to $x+y+z=9$ and $x=y$.
 
 **Step 4.** The first constraint gives $3x=9$, so $x=y=z=3$ and $f=27$.
 
-**Answer.** Maximum $27$ at $(3,3,3)$.
+**Answer.** Maximum 27 at $(3,3,3)$.
 
 **Check.** Substituting $y=x$ and $z=9-2x$ reduces the problem to $x^2(9-2x)$, whose derivative $18x-6x^2=6x(3-x)$ vanishes at $x=3$ and changes from positive to negative there.
 

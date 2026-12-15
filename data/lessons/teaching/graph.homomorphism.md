@@ -34,7 +34,7 @@ Composing homomorphisms is a homomorphism because adjacency is preserved at each
 
 **Answer.** $C_5$ and $K_3$ map to each other, showing homomorphism is not antisymmetric.
 
-**Check.** The map sending $1,3,5$ to distinct triangle vertices and $2,4$ to the first two colours keeps every edge mapped to an edge.
+**Check.** The map sending 1,3,5 to distinct triangle vertices and 2,4 to the first two colours keeps every edge mapped to an edge.
 
 ### Common mistake
 

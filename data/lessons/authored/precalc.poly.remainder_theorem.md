@@ -30,13 +30,13 @@ Substituting $x = c$ kills the first term, leaving $p(c) = 0\cdot q(c) + r = r$.
 
 **Step 1.** Take $p(x) = 2x^3 - 3x^2 + 4x - 5$ and $c = 2$.
 
-**Step 2.** Synthetic division with $2$: bring down $2$; multiply by $2$ to get $4$ and add to $-3$, giving $1$; multiply by $2$ to get $2$ and add to $4$, giving $6$; multiply by $2$ to get $12$ and add to $-5$, giving $7$. The bottom row is $2,\ 1,\ 6,\ 7$, so the remainder is $7$.
+**Step 2.** Synthetic division with 2: bring down 2; multiply by 2 to get 4 and add to $-3$, giving 1; multiply by 2 to get 2 and add to 4, giving 6; multiply by 2 to get 12 and add to $-5$, giving 7. The bottom row is $2,\ 1,\ 6,\ 7$, so the remainder is 7.
 
 **Step 3.** Check directly: $p(2) = 16 - 12 + 8 - 5 = 7$. The two agree.
 
-**Answer.** The remainder is $7$, so $p(x) = (x-2)(2x^2 + x + 6) + 7$.
+**Answer.** The remainder is 7, so $p(x) = (x-2)(2x^2 + x + 6) + 7$.
 
-**Check.** Expand $(x-2)(2x^2+x+6) = 2x^3 + x^2 + 6x - 4x^2 - 2x - 12 = 2x^3 - 3x^2 + 4x - 12$; adding $7$ recovers $p$.
+**Check.** Expand $(x-2)(2x^2+x+6) = 2x^3 + x^2 + 6x - 4x^2 - 2x - 12 = 2x^3 - 3x^2 + 4x - 12$; adding 7 recovers $p$.
 
 ### Common mistake
 

@@ -30,7 +30,7 @@ The inequality follows from $(\sqrt a - \sqrt b)^2 \ge 0$, which expands to $a -
 
 ## Worked example
 
-**Step 1.** A fund is worth $100$ at the start and $400$ after four years.
+**Step 1.** A fund is worth 100 at the start and 400 after four years.
 
 **Step 2.** The overall factor is $\frac{400}{100} = 4$, so the yearly factor is $4^{1/4} = \sqrt2 \approx 1.41421$.
 

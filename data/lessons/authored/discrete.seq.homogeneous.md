@@ -32,7 +32,7 @@ The map from a solution to its first $d$ values $(a_0, \dots, a_{d-1})$ is linea
 
 Solve $a_n = 5a_{n-1} - 6a_{n-2}$ with $a_0 = 1$, $a_1 = 2$.
 
-**Step 1.** Characteristic polynomial $r^2 - 5r + 6 = (r-2)(r-3)$, roots $2$ and $3$.
+**Step 1.** Characteristic polynomial $r^2 - 5r + 6 = (r-2)(r-3)$, roots 2 and 3.
 
 **Step 2.** General solution $a_n = A\cdot 2^n + B\cdot 3^n$.
 

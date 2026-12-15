@@ -36,9 +36,9 @@ Take $f(x,y)=x^2-y^2$.
 
 **Step 2.** $f_{xx}=2$, $f_{yy}=-2$, $f_{xy}=0$, so $D=-4<0$.
 
-**Step 3.** Along $y=0$ the function is $x^2$, increasing away from $0$; along $x=0$ it is $-y^2$, decreasing.
+**Step 3.** Along $y=0$ the function is $x^2$, increasing away from 0; along $x=0$ it is $-y^2$, decreasing.
 
-**Answer.** The origin is a saddle point with value $0$, not an extremum.
+**Answer.** The origin is a saddle point with value 0, not an extremum.
 
 **Check.** $f(0.1,0)=0.01>0$ and $f(0,0.1)=-0.01<0$, so every disc around the origin contains both larger and smaller values.
 

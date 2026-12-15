@@ -26,11 +26,11 @@ The iteration is $x_{k+1}=Tx_k+c$ with $T=D^{-1}(L+U)$, so the error satisfies $
 
 **Step 1.** $A=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, $b=(1,2)$, $x_0=0$.
 **Step 2.** $x_1=(0.25,\,0.66667)$; $x_2=(0.08333,\,0.58333)$.
-**Step 3.** The fixed point is $(0.09091,\,0.63636)$, approached with ratio about $0.2887$.
+**Step 3.** The fixed point is $(0.09091,\,0.63636)$, approached with ratio about 0.2887.
 
 **Answer.** $x_2=(0.08333,\,0.58333)$ against the exact $(0.09091,\,0.63636)$.
 
-**Check.** $\rho=\sqrt{1/12}=0.28868$, so the error falls by a factor of $3.46$ per step, matching the observed decrease.
+**Check.** $\rho=\sqrt{1/12}=0.28868$, so the error falls by a factor of 3.46 per step, matching the observed decrease.
 
 ### Common mistake
 

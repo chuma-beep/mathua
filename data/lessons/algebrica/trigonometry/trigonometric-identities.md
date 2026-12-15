@@ -278,8 +278,8 @@ Prove $\frac{1 - \cos^2\theta}{\sin\theta} = \sin\theta$ for $\sin\theta \ne 0$.
 
 **Answer.** The identity holds wherever the left side is defined.
 
-**Check.** At $\theta = \pi/2$ both sides are $1$, and at $\theta = \pi/6$ both are $1/2$.
+**Check.** At $\theta = \pi/2$ both sides are 1, and at $\theta = \pi/6$ both are $1/2$.
 
 ### Counterexample
 
-An identity proved by checking values is not proved at all, and the gap is real. The equation $\sin 2\theta = 2\sin\theta$ holds at $\theta = 0$ but fails at $\theta = \pi/4$, where the left side is $1$ and the right is $\sqrt2$. Sample checks can refute but never confirm, which is why the derivation must be symbolic.
+An identity proved by checking values is not proved at all, and the gap is real. The equation $\sin 2\theta = 2\sin\theta$ holds at $\theta = 0$ but fails at $\theta = \pi/4$, where the left side is 1 and the right is $\sqrt2$. Sample checks can refute but never confirm, which is why the derivation must be symbolic.

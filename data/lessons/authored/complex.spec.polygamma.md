@@ -46,4 +46,4 @@ Compute $\psi^{(1)}(1)$ and $\psi^{(2)}(1)$.
 
 ### Common mistake
 
-Dropping the $m!$ factor. For $m=2$ the coefficient is $2$, not $1$; without it the value at $1$ would be $-\zeta(3)$, half the correct magnitude.
+Dropping the $m!$ factor. For $m=2$ the coefficient is 2, not 1; without it the value at 1 would be $-\zeta(3)$, half the correct magnitude.

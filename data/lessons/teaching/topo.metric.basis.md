@@ -40,7 +40,7 @@ Show that $\mathbb{R}$ with the usual metric has a countable basis built from $\
 
 **Step 2.** The family $B(q,1/n)$ with $q \in \mathbb{Q}$ and $n \ge 1$ is therefore countable.
 
-**Step 3.** Test it on $(0.3,\,0.31)$. The point $0.305$ lies in it, so we need a basic ball inside the interval containing $0.305$. Take $n=1000$ and $q=0.305$: every point of $B(q,0.001)$ is within $0.001$ of $0.305$, hence inside $(0.3,0.31)$.
+**Step 3.** Test it on $(0.3,\,0.31)$. The point 0.305 lies in it, so we need a basic ball inside the interval containing 0.305. Take $n=1000$ and $q=0.305$: every point of $B(q,0.001)$ is within 0.001 of 0.305, hence inside $(0.3,0.31)$.
 
 **Answer.** $\mathbb{Q}$ together with rational radii gives a countable basis for $\mathbb{R}$.
 

@@ -36,7 +36,7 @@ A die is rolled and $y$ coins are tossed. Find $\mathrm{Var}(X)$ for the number 
 
 **Answer.** $\mathrm{Var}(X)=1.6042$.
 
-**Check.** The within-group part $0.875$ comes from the coin flips and the between-group part $0.7292$ from the varying number of coins; both are positive, as they must be.
+**Check.** The within-group part 0.875 comes from the coin flips and the between-group part 0.7292 from the varying number of coins; both are positive, as they must be.
 
 ### Common mistake
 

@@ -36,10 +36,10 @@ Recover the inner product on $\mathbb{R}^2$ from its Euclidean norm.
 
 **Step 3.** $\langle x,y\rangle = (32 - 20)/4 = 3$.
 
-**Answer.** The polarisation formula returns $3$, which is $3\cdot1 + 4\cdot0$.
+**Answer.** The polarisation formula returns 3, which is $3\cdot1 + 4\cdot0$.
 
 **Check.** $\|x\|^2 = 25$, $\|y\|^2 = 1$, and $25 + 1 = 26 = 18 + 8$, matching $2\|x\|^2 + 2\|y\|^2$ after the same expansion.
 
 ### Counterexample
 
-The $\ell^\infty$ norm on $\mathbb{R}^2$ fails the law. Take $x = (1,0)$ and $y = (0,1)$: then $\|x+y\|_\infty = 1$ and $\|x-y\|_\infty = 1$, so the left side is $2$, while the right side is $2\cdot1 + 2\cdot1 = 4$. The same computation rules out $\ell^1$, and both spaces are therefore normed but not inner product spaces.
+The $\ell^\infty$ norm on $\mathbb{R}^2$ fails the law. Take $x = (1,0)$ and $y = (0,1)$: then $\|x+y\|_\infty = 1$ and $\|x-y\|_\infty = 1$, so the left side is 2, while the right side is $2\cdot1 + 2\cdot1 = 4$. The same computation rules out $\ell^1$, and both spaces are therefore normed but not inner product spaces.

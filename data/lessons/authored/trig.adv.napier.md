@@ -40,4 +40,4 @@ A right spherical triangle has legs $a = 30^\circ$ and $b = 45^\circ$. Find the 
 
 ### Counterexample
 
-Napier's rules apply only to right spherical triangles, and using them for a plane triangle gives wrong values. In a plane right triangle with legs $30$ and $45$ units the hypotenuse is about $54.08$, not $52.24$ degrees, and the two quantities are not comparable at all. The rules are statements about angles on a sphere, and the units alone should prevent the confusion.
+Napier's rules apply only to right spherical triangles, and using them for a plane triangle gives wrong values. In a plane right triangle with legs 30 and 45 units the hypotenuse is about 54.08, not 52.24 degrees, and the two quantities are not comparable at all. The rules are statements about angles on a sphere, and the units alone should prevent the confusion.

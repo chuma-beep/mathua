@@ -18,6 +18,6 @@ One form for every entry is the whole method and an exact check protects the clo
 
 ### Common mistake
 
-Rounding too early can manufacture a tie. To two places \(\frac{7}{12}\) prints as \(0.58\), but
-it is larger than \(0.58\) by \(\frac{7}{12} - \frac{58}{100} = \frac{1}{300}\). Keep an extra
+Rounding too early can manufacture a tie. To two places \(\frac{7}{12}\) prints as 0.58, but
+it is larger than 0.58 by \(\frac{7}{12} - \frac{58}{100} = \frac{1}{300}\). Keep an extra
 place for a close pair, or compare the pair exactly as fractions, before fixing the order.

@@ -36,7 +36,7 @@ At step $j$ the vector $Av_j$ is orthogonalised against $v_1,\dots,v_j$, and the
 
 **Answer.** $H_2=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, the matrix itself, since $K_2=\mathbb R^2$.
 
-**Check.** Its eigenvalues $4.618$ and $2.382$ satisfy $\lambda^2-7\lambda+11=0$, matching those of $A$.
+**Check.** Its eigenvalues 4.618 and 2.382 satisfy $\lambda^2-7\lambda+11=0$, matching those of $A$.
 
 ### Common mistake
 

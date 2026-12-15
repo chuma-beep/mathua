@@ -20,7 +20,7 @@ A single vertex can absorb the whole obstruction, and that is what the apex boun
 
 ## Theorem (one apex vertex makes a graph planar)
 
-A graph is $k$-apex when removing at most $k$ vertices leaves a planar graph; the apex number is the least such $k$. Every $n$-vertex graph is $(n-5)$-apex, $K_5$ and $K_{3,3}$ are $1$-apex, and apex graphs are closed under taking minors.
+A graph is $k$-apex when removing at most $k$ vertices leaves a planar graph; the apex number is the least such $k$. Every $n$-vertex graph is $(n-5)$-apex, $K_5$ and $K_{3,3}$ are 1-apex, and apex graphs are closed under taking minors.
 
 ## Proof
 
@@ -28,11 +28,11 @@ Deleting all but five vertices leaves at most $K_5$ on five vertices, which is p
 
 ## Worked example
 
-**Step 1.** $K_6$ has apex number $2$: deleting one vertex leaves $K_5$, still nonplanar.
+**Step 1.** $K_6$ has apex number 2: deleting one vertex leaves $K_5$, still nonplanar.
 **Step 2.** Deleting two vertices leaves $K_4$, which is planar.
 **Step 3.** The bound $n-5=1$ is not attained here because $K_6$ needs two removals.
 
-**Answer.** $K_6$ is $2$-apex, while $K_5$ and $K_{3,3}$ are $1$-apex.
+**Answer.** $K_6$ is 2-apex, while $K_5$ and $K_{3,3}$ are 1-apex.
 
 **Check.** $K_6-v=K_5$ is nonplanar since $K_5$ has $m=10>3\\cdot5-6=9$, and $K_6-\\{u,v\\}=K_4$ is planar.
 

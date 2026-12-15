@@ -34,7 +34,7 @@ Use the Leray spectral sequence to compute $H^*(S^1 \times S^1)$.
 
 **Step 1.** The projection to the first factor gives $E_2^{p,q} = H^p(S^1, H^q(S^1))$.
 
-**Step 2.** Both cohomologies are $\mathbb{Z}$ in degrees $0,1$, so $E_2$ has four nonzero entries.
+**Step 2.** Both cohomologies are $\mathbb{Z}$ in degrees 0,1, so $E_2$ has four nonzero entries.
 
 **Step 3.** All differentials vanish, so $E_2 = E_\infty$.
 

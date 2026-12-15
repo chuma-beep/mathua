@@ -40,7 +40,7 @@ Let \(f(z) = z^2\) on the unit circle and take \(y = 1\). The preimages are \(z 
 
 **Answer.** \(\deg(z \mapsto z^2) = 1 + 1 = 2\), matching \(f_*\) doubling the generator of \(H_1(S^1)\).
 
-**Check.** The same count at \(y = -1\) gives the two preimages \(e^{i\pi/2}\) and \(e^{3i\pi/2}\), again both \(+1\), total \(2\). A degree computed at two different regular values must agree, and it does.
+**Check.** The same count at \(y = -1\) gives the two preimages \(e^{i\pi/2}\) and \(e^{3i\pi/2}\), again both \(+1\), total 2. A degree computed at two different regular values must agree, and it does.
 
 ### Counterexample
 

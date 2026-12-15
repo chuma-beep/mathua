@@ -28,7 +28,7 @@ Between consecutive zeros, neither $p$ nor $q$ vanishes, so both are continuous 
 
 ## Worked example
 
-**Step 1.** $r(x) = \dfrac{x-1}{(x+2)(x-3)}$. The critical points are $x = -2$, $x = 1$ and $x = 3$, all of multiplicity $1$.
+**Step 1.** $r(x) = \dfrac{x-1}{(x+2)(x-3)}$. The critical points are $x = -2$, $x = 1$ and $x = 3$, all of multiplicity 1.
 
 **Step 2.** Test one point in each interval. At $x = -3$: $\dfrac{-4}{(-1)(-6)} = -\dfrac{4}{6} < 0$. At $x = 0$: $\dfrac{-1}{(2)(-3)} = \dfrac{1}{6} > 0$. At $x = 2$: $\dfrac{1}{(4)(-1)} = -\dfrac14 < 0$. At $x = 4$: $\dfrac{3}{(6)(1)} = \dfrac12 > 0$.
 

@@ -52,7 +52,7 @@ Separate a point from a closed set in a metric space explicitly.
 
 **Step 3.** Then $f(1/2)=0$; on $F$, $|t-1/2| \ge 1/2$ so $f=1$.
 
-**Answer.** $f$ is continuous, vanishes at $x$ and equals $1$ on $F$.
+**Answer.** $f$ is continuous, vanishes at $x$ and equals 1 on $F$.
 
 **Check.** The level set $f^{-1}([0,1/2)) = (1/4,3/4)$ is an open neighbourhood of $x$ missing $F$, matching the regularity step of the proof.
 

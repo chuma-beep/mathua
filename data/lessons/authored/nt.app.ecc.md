@@ -34,15 +34,15 @@ Commutativity is immediate from the symmetry of the chord construction. Associat
 
 Work on $E:y^{2}=x^{3}+x+1$ over $\mathbb F_{5}$.
 
-**Step 1.** List points: squares mod $5$ are $0,1,4$. At $x=0$ the value is $1$, so $(0,\pm1)$; at $x=2$ it is $11\equiv1$, so $(2,\pm1)$; at $x=3$ it is $31\equiv1$, so $(3,\pm1)$; at $x=4$ it is $69\equiv4$, so $(4,\pm2)$. Nine points with $\mathcal O$.
+**Step 1.** List points: squares mod 5 are 0,1,4. At $x=0$ the value is 1, so $(0,\pm1)$; at $x=2$ it is $11\equiv1$, so $(2,\pm1)$; at $x=3$ it is $31\equiv1$, so $(3,\pm1)$; at $x=4$ it is $69\equiv4$, so $(4,\pm2)$. Nine points with $\mathcal O$.
 
-**Step 2.** Add $P=(0,1)$ and $Q=(2,1)$. The slope is $(1-1)/(2-0)=0$, so the line is $y=1$. Substituting into $y^{2}=x^{3}+x+1$ gives $x^{3}+x=0$, that is $x(x^{2}+1)=0$, with roots $0$, $2$, $3$ mod $5$. The third point is $(3,1)$, and the sum is its negative: $P+Q=(3,4)$.
+**Step 2.** Add $P=(0,1)$ and $Q=(2,1)$. The slope is $(1-1)/(2-0)=0$, so the line is $y=1$. Substituting into $y^{2}=x^{3}+x+1$ gives $x^{3}+x=0$, that is $x(x^{2}+1)=0$, with roots 0, 2, 3 mod 5. The third point is $(3,1)$, and the sum is its negative: $P+Q=(3,4)$.
 
-**Step 3.** Double $P$. The tangent slope is $(3x^{2}+a)/(2y)=(0+1)/2=3$ mod $5$. The tangent is $y=1+3x$; substituting gives $x^{3}+x^{2}=0$, with a double root at $0$ and a simple root at $x=4$. The third point is $(4,3)$, so $2P=(4,2)$.
+**Step 3.** Double $P$. The tangent slope is $(3x^{2}+a)/(2y)=(0+1)/2=3$ mod 5. The tangent is $y=1+3x$; substituting gives $x^{3}+x^{2}=0$, with a double root at 0 and a simple root at $x=4$. The third point is $(4,3)$, so $2P=(4,2)$.
 
 **Answer.** $P+Q=(3,4)$ and $2P=(4,2)$.
 
-**Check.** $(4,2)$ satisfies $y^{2}=4$ and $x^{3}+x+1=64+4+1=69\equiv4$ mod $5$, so it is on the curve, and Hasse's bound $|N-6|\le2\sqrt5\approx4.47$ allows the count $N=9$.
+**Check.** $(4,2)$ satisfies $y^{2}=4$ and $x^{3}+x+1=64+4+1=69\equiv4$ mod 5, so it is on the curve, and Hasse's bound $|N-6|\le2\sqrt5\approx4.47$ allows the count $N=9$.
 
 ### Common mistake
 

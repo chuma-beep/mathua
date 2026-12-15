@@ -40,10 +40,10 @@ $x^2+y^2+4x-6y-12=0$.
 
 **Step 3.** Test $(3,3)$: $25+0+12-18-12=7$; from the standard form, $(3+2)^2+0=25$, so the point is on the circle.
 
-**Answer.** Centre $(-2,3)$, radius $5$.
+**Answer.** Centre $(-2,3)$, radius 5.
 
 **Check.** The topmost point $(-2,8)$ satisfies $4+64-8-48-12=0$.
 
 ### Common mistake
 
-Taking the radius as $25$ instead of $5$: the standard form has $r^2$ on the right.
+Taking the radius as 25 instead of 5: the standard form has $r^2$ on the right.

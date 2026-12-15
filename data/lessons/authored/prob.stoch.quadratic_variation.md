@@ -46,9 +46,9 @@ Let \(X_t=B_t+t\). Here \(\mu_s=1\) and \(\sigma_s=1\), so \([X]_t=t\). Check di
 \[
 \sum_i(\Delta X_i)^2=\sum_i(\Delta B_i)^2+\frac{2}{n}\sum_i\Delta B_i+\frac1n .
 \]
-The first term tends to \(1\), the second is \((2/n)B_1\to0\), and the third is \(1/n\to0\). So \([X]_1=1\), which equals \(\int_0^1 1\,ds\).
+The first term tends to 1, the second is \((2/n)B_1\to0\), and the third is \(1/n\to0\). So \([X]_1=1\), which equals \(\int_0^1 1\,ds\).
 
-**Answer.** \([X]_t=t\), and on \([0,1]\) the partition sum converges to \(1\).
+**Answer.** \([X]_t=t\), and on \([0,1]\) the partition sum converges to 1.
 
 **Check.** Since \(X_1=B_1+1\sim N(1,1)\), \(\mathrm{Var}(X_1)=1=[X]_1\). The drift shifted the mean but not the variance, which is exactly the statement that finite variation does not enter the quadratic variation.
 

@@ -44,7 +44,7 @@ Let \(f(t)=t^2\) and \(a=0\). Then
 \[
 A(x)=\int_0^x t^2\,dt = \frac{x^3}{3}, \qquad A'(x)=x^2.
 \]
-At \(x=2\) the accumulation grows at rate \(4\) per unit of \(x\).
+At \(x=2\) the accumulation grows at rate 4 per unit of \(x\).
 
 **Answer.** \(A(x)=x^3/3\) and \(A'(2)=4\).
 

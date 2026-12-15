@@ -122,7 +122,7 @@ $\arccos : [-1,1] \to [0,\pi]$ is the inverse of the restriction of cosine to $[
 
 ## Proof
 
-Cosine decreases strictly from $1$ to $-1$ on $[0,\pi]$, so the inverse exists with the stated range. The complementarity identity follows because $\cos(\pi/2 - t) = \sin t$, so $\pi/2 - \arcsin x$ lies in $[0,\pi]$ and has cosine $x$. The derivative is the reciprocal of the derivative of cosine, which is $-\sin$, evaluated at the point with sine $\sqrt{1-x^2}$.
+Cosine decreases strictly from 1 to $-1$ on $[0,\pi]$, so the inverse exists with the stated range. The complementarity identity follows because $\cos(\pi/2 - t) = \sin t$, so $\pi/2 - \arcsin x$ lies in $[0,\pi]$ and has cosine $x$. The derivative is the reciprocal of the derivative of cosine, which is $-\sin$, evaluated at the point with sine $\sqrt{1-x^2}$.
 
 ## Worked example
 

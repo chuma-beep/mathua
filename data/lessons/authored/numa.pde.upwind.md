@@ -36,7 +36,7 @@ Taylor expanding the backward difference and the time step gives $u_t+au_x=-\fra
 **Step 2.** The numerical diffusion is $ah(1-C)/2=0.1\cdot0.5/2=0.025$.
 **Step 3.** Over a distance of 1 the front spreads by about $\sqrt{2\cdot0.025\cdot1}=0.2236$.
 
-**Answer.** diffusion coefficient $0.025$, front width about $0.22$.
+**Answer.** diffusion coefficient 0.025, front width about 0.22.
 
 **Check.** At $C=1$ the coefficient vanishes and the scheme is exact for the advection equation, which the modified equation predicts.
 

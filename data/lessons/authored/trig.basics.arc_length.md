@@ -37,13 +37,13 @@ The full circumference $2\pi r$ corresponds to angle $2\pi$, so proportionality 
 
 ## Worked example
 
-Find the arc length on a circle of radius $7$ cm subtended by $72^\circ$.
+Find the arc length on a circle of radius 7 cm subtended by $72^\circ$.
 
 **Step 1.** Convert: $72^\circ = 72\pi/180 = 2\pi/5$ radians.
 
 **Step 2.** $s = 7\cdot2\pi/5 = 14\pi/5$ cm.
 
-**Step 3.** Numerically about $8.80$ cm.
+**Step 3.** Numerically about 8.80 cm.
 
 **Answer.** The arc length is $14\pi/5 \approx 8.80$ cm.
 

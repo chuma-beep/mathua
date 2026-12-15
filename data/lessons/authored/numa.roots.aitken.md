@@ -39,7 +39,7 @@ Model $x_k=x^*+C\lambda^k$. Then the differences are $C\lambda^k(\lambda-1)$ and
 ## Worked example
 
 Accelerate the sequence $x_k=1+2^{-k}$ from $x_0=1.5$, $x_1=1.25$, $x_2=1.125$.
-**Step 1.** First differences are $-0.25$ and $-0.125$, so the second difference is $0.125$.
+**Step 1.** First differences are $-0.25$ and $-0.125$, so the second difference is 0.125.
 **Step 2.** The correction is $(-0.25)^2/0.125=0.0625/0.125=0.5$.
 **Step 3.** Then $\hat x_0=1.5-0.5=1.0$.
 

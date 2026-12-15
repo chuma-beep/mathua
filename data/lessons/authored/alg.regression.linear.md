@@ -39,9 +39,9 @@ Fit $(1,2)$, $(2,3)$, $(3,5)$.
 
 **Step 3.** $a=10/3-1.5(2)=3.3333-3=0.3333$.
 
-**Answer.** $y=0.3333+1.5x$, predicting $1.8333$, $3.3333$, $4.8333$.
+**Answer.** $y=0.3333+1.5x$, predicting 1.8333, 3.3333, 4.8333.
 
-**Check.** Residuals $0.1667$, $-0.3333$, $0.1667$ sum to zero and their dot product with $(1,2,3)$ is $0.1667-0.6667+0.5=0$, the orthogonality condition.
+**Check.** Residuals 0.1667, $-0.3333$, 0.1667 sum to zero and their dot product with $(1,2,3)$ is $0.1667-0.6667+0.5=0$, the orthogonality condition.
 
 ### Common mistake
 

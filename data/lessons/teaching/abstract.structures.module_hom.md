@@ -38,7 +38,7 @@ Apply the second theorem to $A = 2\mathbb{Z}$ and $B = 3\mathbb{Z}$ inside $\mat
 
 **Step 3.** Then $\mathbb{Z}/3\mathbb{Z} \cong 2\mathbb{Z}/6\mathbb{Z}$.
 
-**Answer.** Both sides have order $3$, and the map is multiplication by $2$ followed by reduction.
+**Answer.** Both sides have order 3, and the map is multiplication by 2 followed by reduction.
 
 **Check.** The image of $2\mathbb{Z}$ in $\mathbb{Z}/3\mathbb{Z}$ is all of it, and the kernel is $6\mathbb{Z}$, matching the isomorphism.
 

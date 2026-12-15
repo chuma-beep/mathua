@@ -16,7 +16,7 @@ The binomial series gives the expansions of square roots and other fractional po
 
 ## Worked example
 
-Expand \((1+x)^{1/2}\). The coefficients are \(1\), \(1/2\), \((1/2)(-1/2)/2=-1/8\), \((1/2)(-1/2)(-3/2)/6=1/16\), and \((1/2)(-1/2)(-3/2)(-5/2)/24=-5/128\). At \(x=0.1\) the first five terms give
+Expand \((1+x)^{1/2}\). The coefficients are 1, \(1/2\), \((1/2)(-1/2)/2=-1/8\), \((1/2)(-1/2)(-3/2)/6=1/16\), and \((1/2)(-1/2)(-3/2)(-5/2)/24=-5/128\). At \(x=0.1\) the first five terms give
 \[
 1+0.05-0.00125+0.0000625-0.000003906=1.048808594.
 \]

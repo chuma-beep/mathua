@@ -26,7 +26,7 @@ $\mathbb{Q}$ is countably infinite.
 
 ## Proof
 
-It suffices to enumerate the positive rationals: write each as $p/q$ in lowest terms and list it when the pair $(p,q)$ appears in the diagonal enumeration of $\mathbb{N}\times\mathbb{N}$, where the anti-diagonal $s = p+q$ is listed with $p$ increasing. The index of $(p,q)$ in that enumeration is $f(p,q) = \frac{(p+q-1)(p+q)}{2} + p$. Every pair occurs exactly once, so the rationals receive a surjection from $\mathbb{N}$; deleting repetitions gives a bijection with an infinite subset of $\mathbb{N}$. Handling signs by interleaving positive and negative values and including $0$ first finishes the argument.
+It suffices to enumerate the positive rationals: write each as $p/q$ in lowest terms and list it when the pair $(p,q)$ appears in the diagonal enumeration of $\mathbb{N}\times\mathbb{N}$, where the anti-diagonal $s = p+q$ is listed with $p$ increasing. The index of $(p,q)$ in that enumeration is $f(p,q) = \frac{(p+q-1)(p+q)}{2} + p$. Every pair occurs exactly once, so the rationals receive a surjection from $\mathbb{N}$; deleting repetitions gives a bijection with an infinite subset of $\mathbb{N}$. Handling signs by interleaving positive and negative values and including 0 first finishes the argument.
 
 ## Worked example
 

@@ -26,7 +26,7 @@ Write $\mathbf{v}$ as a multiple $c\mathbf{u}$ plus a remainder perpendicular to
 
 Project $(4,3)$ onto $(1,0)$ and onto $(1,1)$.
 
-**Step 1.** Onto $(1,0)$: the scalar is $4$ and the vector is $(4,0)$.
+**Step 1.** Onto $(1,0)$: the scalar is 4 and the vector is $(4,0)$.
 
 **Step 2.** Onto $(1,1)$: the scalar is $7/\sqrt2$ and the vector is $\frac72(1,1) = (3.5,3.5)$.
 

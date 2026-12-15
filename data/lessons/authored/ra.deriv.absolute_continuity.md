@@ -39,7 +39,7 @@ Hence \(f\) is absolutely continuous. \(\square\)
 
 **Example.** The function \(f(x) = x^2\) on \([0, 1]\) is absolutely continuous, with \(M = 2\) and \(\delta = \varepsilon/3\). The estimate is not sharp, and sharpness is not the point: absolute continuity asks only that some \(\delta\) exist.
 
-**Counterexample.** The Cantor function is uniformly continuous and not absolutely continuous. It is continuous on \([0, 1]\), hence uniformly continuous there, and it is differentiable with derivative \(0\) at every point outside the Cantor set. The Cantor set has measure zero, so the derivative vanishes almost everywhere. If the function were absolutely continuous, the fundamental theorem below would give
+**Counterexample.** The Cantor function is uniformly continuous and not absolutely continuous. It is continuous on \([0, 1]\), hence uniformly continuous there, and it is differentiable with derivative 0 at every point outside the Cantor set. The Cantor set has measure zero, so the derivative vanishes almost everywhere. If the function were absolutely continuous, the fundamental theorem below would give
 \[
 f(1) - f(0) = \int_0^1 f'(t)\, dt = 0,
 \]
@@ -53,7 +53,7 @@ The two propositions above place absolute continuity between continuous differen
 \[
 C^1 \;\Longrightarrow\; \text{absolutely continuous} \;\Longrightarrow\; \text{uniformly continuous}.
 \]
-Neither arrow reverses. The Cantor function shows the second fails to reverse. For the first, a function can be absolutely continuous without being differentiable everywhere: \(f(x) = |x|\) on \([-1, 1]\) is absolutely continuous, since it is Lipschitz with constant \(1\), and it is not differentiable at \(0\).
+Neither arrow reverses. The Cantor function shows the second fails to reverse. For the first, a function can be absolutely continuous without being differentiable everywhere: \(f(x) = |x|\) on \([-1, 1]\) is absolutely continuous, since it is Lipschitz with constant 1, and it is not differentiable at 0.
 
 **Proposition.** Every Lipschitz function is absolutely continuous.
 
@@ -63,7 +63,7 @@ Neither arrow reverses. The Cantor function shows the second fails to reverse. F
 \]
 so \(\delta = \varepsilon/L\) works when \(L > 0\), and any \(\delta\) works when \(L = 0\). \(\square\)
 
-**Example.** The function \(f(x) = \sqrt{x}\) on \([0, 1]\) is absolutely continuous. It is not Lipschitz near \(0\), because \((\sqrt{x} - 0)/(x - 0) = 1/\sqrt{x}\) is unbounded, but it is the integral of the integrable function \(1/(2\sqrt{t})\):
+**Example.** The function \(f(x) = \sqrt{x}\) on \([0, 1]\) is absolutely continuous. It is not Lipschitz near 0, because \((\sqrt{x} - 0)/(x - 0) = 1/\sqrt{x}\) is unbounded, but it is the integral of the integrable function \(1/(2\sqrt{t})\):
 \[
 \sqrt{x} = \int_0^x \frac{1}{2\sqrt{t}}\, dt.
 \]
@@ -86,7 +86,7 @@ The statement is stronger than the Riemann integral version: it names the exact 
 
 *Proof.* The argument has three steps.
 
-**Step 1: absolute continuity gives bounded variation.** Partition \([a, b]\) into finitely many intervals and apply the definition with \(\varepsilon = 1\). There is a \(\delta > 0\) such that any disjoint family of total length below \(\delta\) has total variation below \(1\). Cover \([a, b]\) by finitely many intervals of length below \(\delta\); on each, the variation is bounded by \(1\), so the total variation over \([a, b]\) is finite. A bounded-variation function is the difference of two monotone functions, and monotone functions are differentiable almost everywhere. Hence \(f'\) exists almost everywhere.
+**Step 1: absolute continuity gives bounded variation.** Partition \([a, b]\) into finitely many intervals and apply the definition with \(\varepsilon = 1\). There is a \(\delta > 0\) such that any disjoint family of total length below \(\delta\) has total variation below 1. Cover \([a, b]\) by finitely many intervals of length below \(\delta\); on each, the variation is bounded by 1, so the total variation over \([a, b]\) is finite. A bounded-variation function is the difference of two monotone functions, and monotone functions are differentiable almost everywhere. Hence \(f'\) exists almost everywhere.
 
 **Step 2: the derivative is integrable and the integral is well defined.** By the Jordan decomposition, \(f=p-q\) with \(p\) and \(q\) monotone increasing on \([a,b]\). A monotone function is differentiable almost everywhere, and its derivative is measurable and satisfies
 
@@ -112,7 +112,7 @@ g(x) = f(x) - f(a) - \int_a^x f'(t)\, dt.
 \]
 The function \(g\) is absolutely continuous, as a difference of absolutely continuous functions, and \(g' = 0\) almost everywhere. It remains to show that an absolutely continuous function with zero derivative almost everywhere is constant.
 
-Fix \(c < d\) in \([a, b]\) and \(\varepsilon > 0\). Choose \(\delta > 0\) from the absolute continuity of \(g\) for this \(\varepsilon\). Let \(E\) be the set of points of \((c, d)\) where \(g'\) exists and equals \(0\); its complement has measure zero. For each \(x \in E\), differentiability gives an \(h_x > 0\) with
+Fix \(c < d\) in \([a, b]\) and \(\varepsilon > 0\). Choose \(\delta > 0\) from the absolute continuity of \(g\) for this \(\varepsilon\). Let \(E\) be the set of points of \((c, d)\) where \(g'\) exists and equals 0; its complement has measure zero. For each \(x \in E\), differentiability gives an \(h_x > 0\) with
 
 \[
 |g(y) - g(x)| \le \varepsilon (y - x) \qquad \text{whenever } x \le y \le x + h_x .
@@ -150,7 +150,7 @@ Since \(\varepsilon > 0\) is arbitrary, \(g(d) = g(c)\). The interval was arbitr
 \[
 x^2 = 0 + \int_0^x 2t\, dt,
 \]
-which is the usual computation. For the Cantor function the hypothesis fails, and the conclusion fails with it: the derivative is zero almost everywhere but the function climbs from \(0\) to \(1\).
+which is the usual computation. For the Cantor function the hypothesis fails, and the conclusion fails with it: the derivative is zero almost everywhere but the function climbs from 0 to 1.
 
 **Corollary.** If \(f\) is absolutely continuous on \([a, b]\) and \(f' = 0\) almost everywhere, then \(f\) is constant.
 

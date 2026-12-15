@@ -26,7 +26,7 @@ For any $x$, $x^{\mathsf T}Lx=\sum_{ij\sim}(x_i-x_j)^2\ge0$, so $L$ is positive 
 
 **Step 1.** For the path $P_3$ on vertices 1-2-3, $L=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}$.
 **Step 2.** Row sums vanish, so $(1,1,1)$ is an eigenvector with eigenvalue 0.
-**Step 3.** The remaining eigenvalues solve the $2\times2$ reduction: $3$ and $1$, so the spectrum is $0,1,3$.
+**Step 3.** The remaining eigenvalues solve the $2\times2$ reduction: 3 and 1, so the spectrum is 0,1,3.
 
 **Answer.** Spectrum $\{0,1,3\}$ with nullity 1, matching the one component.
 

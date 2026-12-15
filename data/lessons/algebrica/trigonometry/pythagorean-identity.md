@@ -223,7 +223,7 @@ For every angle, $\sin^2\theta + \cos^2\theta = 1$. Hence $|\sin\theta| \le 1$ a
 
 ## Proof
 
-The point $(\cos\theta,\sin\theta)$ lies on the unit circle, whose equation is $x^2 + y^2 = 1$. Substituting the coordinates gives the identity. Both squares are nonnegative and sum to $1$, so neither exceeds $1$ in absolute value. Solving for one in terms of the other gives $\sin\theta = \pm\sqrt{1 - \cos^2\theta}$, with the sign fixed by the quadrant.
+The point $(\cos\theta,\sin\theta)$ lies on the unit circle, whose equation is $x^2 + y^2 = 1$. Substituting the coordinates gives the identity. Both squares are nonnegative and sum to 1, so neither exceeds 1 in absolute value. Solving for one in terms of the other gives $\sin\theta = \pm\sqrt{1 - \cos^2\theta}$, with the sign fixed by the quadrant.
 
 ## Worked example
 
@@ -241,4 +241,4 @@ Given $\cos\theta = 3/5$ with $\theta$ in quadrant IV, find $\sin\theta$.
 
 ### Counterexample
 
-The identity does not say $\sin\theta + \cos\theta = 1$, and that false version fails immediately. At $\theta = \pi/4$ the sum is $\sqrt2 \approx 1.414$, not $1$. The squares add to $1$ while the values themselves can be as large as $\sqrt2$ in sum, and conflating the two produces wrong bounds.
+The identity does not say $\sin\theta + \cos\theta = 1$, and that false version fails immediately. At $\theta = \pi/4$ the sum is $\sqrt2 \approx 1.414$, not 1. The squares add to 1 while the values themselves can be as large as $\sqrt2$ in sum, and conflating the two produces wrong bounds.

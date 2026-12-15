@@ -28,16 +28,16 @@ Write $i_n = \inf_{k \ge n} x_k$ and $s_n = \sup_{k \ge n} x_k$. Since $i_n \le 
 
 Decide convergence of $x_n = \frac{(-1)^n}{n} + \frac{1}{n^2}$.
 
-**Step 1.** $|x_n| \le 1/n + 1/n^2 \to 0$, so the sequence is squeezed to $0$.
+**Step 1.** $|x_n| \le 1/n + 1/n^2 \to 0$, so the sequence is squeezed to 0.
 
-**Step 2.** The tail infima are $-\frac{1}{n} + \frac{1}{n^2}$ up to parity, tending to $0$.
+**Step 2.** The tail infima are $-\frac{1}{n} + \frac{1}{n^2}$ up to parity, tending to 0.
 
-**Step 3.** The tail suprema are $\frac{1}{n} + \frac{1}{n^2}$, also tending to $0$.
+**Step 3.** The tail suprema are $\frac{1}{n} + \frac{1}{n^2}$, also tending to 0.
 
 **Answer.** $\liminf = \limsup = 0$, so $x_n \to 0$.
 
-**Check.** $x_{10} = 0.1 + 0.01 = 0.11$ and $x_{11} = -0.0909\ldots + 0.00826 = -0.0826$, both within $0.12$ of $0$, consistent with the squeeze.
+**Check.** $x_{10} = 0.1 + 0.01 = 0.11$ and $x_{11} = -0.0909\ldots + 0.00826 = -0.0826$, both within 0.12 of 0, consistent with the squeeze.
 
 ### Counterexample
 
-Equality of liminf and limsup is not automatic for bounded sequences. For $x_n = (-1)^n$ the tail infima are $-1$ and the tail suprema are $1$ for every $n$, so $\liminf = -1 < 1 = \limsup$ and the sequence diverges. The gap between them measures exactly the oscillation that convergence forbids.
+Equality of liminf and limsup is not automatic for bounded sequences. For $x_n = (-1)^n$ the tail infima are $-1$ and the tail suprema are 1 for every $n$, so $\liminf = -1 < 1 = \limsup$ and the sequence diverges. The gap between them measures exactly the oscillation that convergence forbids.

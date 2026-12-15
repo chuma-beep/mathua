@@ -146,7 +146,7 @@ The denominator is positive and increasing in $x$ because $e^{-x}$ decreases, so
 
 **Answer.** $\sigma(2)=0.8808$ and $\sigma(-2)=0.1192$.
 
-**Check.** The derivative at $0$ is $0.5\cdot0.5=0.25$, the maximum slope, consistent with the inflection at the centre.
+**Check.** The derivative at 0 is $0.5\cdot0.5=0.25$, the maximum slope, consistent with the inflection at the centre.
 
 ### Common mistake
 

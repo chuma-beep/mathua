@@ -34,7 +34,7 @@ $A=\begin{pmatrix}10^{-20}&1\\1&1\end{pmatrix}$ without pivoting.
 
 **Step 1.** The multiplier is $10^{20}$, and the second row becomes $(0,\,1-10^{20})$.
 
-**Step 2.** In floating point the $1$ is lost, so the computed second pivot is $-10^{20}$ and the solve returns $x_2=1$, $x_1=0$.
+**Step 2.** In floating point the 1 is lost, so the computed second pivot is $-10^{20}$ and the solve returns $x_2=1$, $x_1=0$.
 
 **Answer.** Growth $\rho=10^{20}$; the true solution is $x\approx(-1,1)$.
 

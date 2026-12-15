@@ -28,13 +28,13 @@ Fix $\epsilon>0$. Choose $\delta$ so that $0<\sqrt{(x-a)^2+(y-b)^2}<\delta$ impl
 
 Let $f(x,y)=\dfrac{xy}{x^2+y^2}$ for $(x,y)\neq(0,0)$.
 
-**Step 1.** For fixed $x\neq0$, $f\to0$ as $y\to0$, so the inner limit is $0$ and $\lim_{x\to0}\lim_{y\to0}f=0$.
+**Step 1.** For fixed $x\neq0$, $f\to0$ as $y\to0$, so the inner limit is 0 and $\lim_{x\to0}\lim_{y\to0}f=0$.
 
-**Step 2.** By symmetry the other order is also $0$.
+**Step 2.** By symmetry the other order is also 0.
 
 **Step 3.** Along $y=x$ the function equals $\tfrac12$ for every $x\neq0$, so the limit along that path is $\tfrac12$.
 
-**Answer.** Both iterated limits equal $0$, the simultaneous limit does not exist, and the two path limits disagree.
+**Answer.** Both iterated limits equal 0, the simultaneous limit does not exist, and the two path limits disagree.
 
 **Check.** Along $y=2x$ the value is $2x^2/(5x^2)=\tfrac25$, a third value, confirming that no single $L$ can work.
 

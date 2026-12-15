@@ -36,7 +36,7 @@ The denominator counts all positive predictions, each either correct or not, so 
 **Step 2.** Raising the threshold to 0.8 gives TP 25, FP 2: precision $25/27=0.926$.
 **Step 3.** Recall falls from $40/60=0.667$ to $25/60=0.417$.
 
-**Answer.** precision $0.8$ at threshold 0.5 and $0.926$ at 0.8.
+**Answer.** precision 0.8 at threshold 0.5 and 0.926 at 0.8.
 
 **Check.** The trade is explicit: 15 true positives lost to remove 8 false positives, which is usually a bad exchange but improves the ratio.
 

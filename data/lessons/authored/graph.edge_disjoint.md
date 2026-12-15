@@ -34,7 +34,7 @@ Assign capacity 1 to every edge and apply integral max-flow min-cut. An integral
 
 **Step 2.** The paths $1-2-3$ and $1-4-3$ are edge-disjoint, so the maximum is at least 2.
 
-**Step 3.** Every $1$--$3$ path uses one of the two edges at 1, so an edge cut of size 2 exists: the two edges at $s$.
+**Step 3.** Every 1--3 path uses one of the two edges at 1, so an edge cut of size 2 exists: the two edges at $s$.
 
 **Answer.** Two edge-disjoint paths, minimum edge cut 2, so $\lambda(1,3)=2=\lambda(C_4)$.
 

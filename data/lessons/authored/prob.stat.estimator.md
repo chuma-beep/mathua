@@ -49,7 +49,7 @@ The middle term vanishes because \(E[\hat\theta-E\hat\theta]=0\) and the second 
 
 ## Worked example
 
-Estimator \(A\) is unbiased with variance \(4\). Estimator \(B\) has bias \(1\) and variance \(1\). Compare their mean squared errors.
+Estimator \(A\) is unbiased with variance 4. Estimator \(B\) has bias 1 and variance 1. Compare their mean squared errors.
 
 For \(A\),
 \[
@@ -63,8 +63,8 @@ So \(B\) has the smaller mean squared error despite being biased.
 
 **Answer.** \(\operatorname{MSE}(B)=2<4=\operatorname{MSE}(A)\), so \(B\) is preferable under squared-error loss.
 
-**Check.** The decomposition gives \(1+1=2\) for \(B\), and \(4+0=4\) for \(A\). A small bias of \(1\) costs one unit of squared error, while the variance saving is three units. The comparison is specific to squared-error loss; absolute-error loss would rank them differently.
+**Check.** The decomposition gives \(1+1=2\) for \(B\), and \(4+0=4\) for \(A\). A small bias of 1 costs one unit of squared error, while the variance saving is three units. The comparison is specific to squared-error loss; absolute-error loss would rank them differently.
 
 ### Common mistake
 
-The smallest variance does not automatically give the best estimator. An unbiased estimator with variance \(4\) is worse in mean squared error than a biased estimator with variance \(1\) and bias \(1\). The choice of loss function decides the ranking, and unbiasedness is not a universal requirement.
+The smallest variance does not automatically give the best estimator. An unbiased estimator with variance 4 is worse in mean squared error than a biased estimator with variance 1 and bias 1. The choice of loss function decides the ranking, and unbiasedness is not a universal requirement.

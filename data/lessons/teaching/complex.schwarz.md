@@ -39,13 +39,13 @@ Since $f(0)=0$, the function $g(z) = f(z)/z$ extends analytically to $\mathbb{D}
 $$|g(z)| \le \frac{1}{r} \quad \text{for } |z| \le r .$$
 Letting $r \to 1$ gives $|g(z)| \le 1$ on $\mathbb{D}$, that is $|f(z)| \le |z|$, and at $z=0$ this reads $|f'(0)| \le 1$.
 
-For the equality case, if $|g(z_0)| = 1$ at some interior point then $|g|$ attains an interior maximum, so $g$ is constant of modulus $1$, and $f(z) = cz$.
+For the equality case, if $|g(z_0)| = 1$ at some interior point then $|g|$ attains an interior maximum, so $g$ is constant of modulus 1, and $f(z) = cz$.
 
 ## Worked example
 
 **Step 1.** Let $f(z) = z\cdot\dfrac{z + 1/2}{1 + \bar{a}z}$ with $a = 1/2$, that is
 $$f(z) = z\,\frac{z + \tfrac12}{1 + \tfrac12 z}.$$
-Then $f(0) = 0$ and the second factor is a Blaschke factor, of modulus $1$ on $|z| = 1$.
+Then $f(0) = 0$ and the second factor is a Blaschke factor, of modulus 1 on $|z| = 1$.
 
 **Step 2.** Compute the derivative at the origin. Writing $f = z B(z)$ with $B(0) = 1/2$,
 $$f'(0) = B(0) + 0\cdot B'(0) = \frac12 .$$
@@ -63,4 +63,4 @@ $$f\left(\tfrac12\right) = \tfrac12\cdot\frac{1}{1.25} = \frac{2}{5},\qquad \lef
 
 ### Common mistake
 
-Applying the lemma to a map that does not fix the origin, such as $f(z) = (z + 1/2)/(1 + z/2)$, which sends $0$ to $1/2$. The hypothesis $f(0)=0$ is what makes $f(z)/z$ analytic.
+Applying the lemma to a map that does not fix the origin, such as $f(z) = (z + 1/2)/(1 + z/2)$, which sends 0 to $1/2$. The hypothesis $f(0)=0$ is what makes $f(z)/z$ analytic.

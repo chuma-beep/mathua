@@ -18,7 +18,7 @@ The three sections are one chain. The first names the object, the second perform
 
 ## Theorem (nilpotent structure)
 
-If $N^k=0$ for some $k$, then all eigenvalues of $N$ are $0$, the characteristic polynomial is $t^n$, $\operatorname{tr}N=0$ and $\det N=0$. The least such $k$ is the index of nilpotency, at most $n$, and $N$ is similar to a block-diagonal of shift blocks.
+If $N^k=0$ for some $k$, then all eigenvalues of $N$ are 0, the characteristic polynomial is $t^n$, $\operatorname{tr}N=0$ and $\det N=0$. The least such $k$ is the index of nilpotency, at most $n$, and $N$ is similar to a block-diagonal of shift blocks.
 
 ## Proof
 

@@ -38,7 +38,7 @@ Let $f(x,y)=x^3y^2$ and compute $f_{xy}$ and $f_{yx}$ at $(1,2)$.
 
 **Step 3.** The other order: $f_y=2x^3y$, then $f_{yx}=6x^2y$.
 
-**Step 4.** At $(1,2)$ both equal $12$.
+**Step 4.** At $(1,2)$ both equal 12.
 
 **Answer.** $f_{xy}(1,2)=f_{yx}(1,2)=12$.
 

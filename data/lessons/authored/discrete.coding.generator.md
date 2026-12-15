@@ -32,11 +32,11 @@ Take $G=\begin{pmatrix}1&0&1&1\\0&1&1&0\end{pmatrix}$, so $k=2$, $n=4$ and $A=\b
 
 **Step 2.** Append the identity: $H=\begin{pmatrix}1&1&1&0\\1&0&0&1\end{pmatrix}$.
 
-**Step 3.** Check the codeword $1011$: first parity row gives $1+0+1+0=0$, second gives $1+0+0+1=0$ in $\mathbb F_2$.
+**Step 3.** Check the codeword 1011: first parity row gives $1+0+1+0=0$, second gives $1+0+0+1=0$ in $\mathbb F_2$.
 
-**Answer.** $H$ as displayed is a parity-check matrix, and $1011$ passes both checks.
+**Answer.** $H$ as displayed is a parity-check matrix, and 1011 passes both checks.
 
-**Check.** The non-codeword $1000$ fails: the first row gives $1$ and the second gives $1$, a nonzero syndrome $(1,1)$, so it is detected.
+**Check.** The non-codeword 1000 fails: the first row gives 1 and the second gives 1, a nonzero syndrome $(1,1)$, so it is detected.
 
 ### Common mistake
 

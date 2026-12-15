@@ -32,9 +32,9 @@ Hamiltonian dynamics preserve $H$ exactly, so the acceptance probability would b
 
 **Step 1.** Target $N(0,1)$, mass 1, step $\epsilon=0.25$, 10 leapfrog steps.
 **Step 2.** Starting at $q=0$, $p=1$: the trajectory traces a circle of radius 1 in $(q,p)$.
-**Step 3.** After 10 steps the energy error is about $10^{-3}$, so the acceptance probability is $0.999$.
+**Step 3.** After 10 steps the energy error is about $10^{-3}$, so the acceptance probability is 0.999.
 
-**Answer.** acceptance $0.999$ with a move of about one unit in $q$, against a random-walk proposal of the same size with acceptance near $0.5$.
+**Answer.** acceptance 0.999 with a move of about one unit in $q$, against a random-walk proposal of the same size with acceptance near 0.5.
 
 **Check.** The energy error is $O(\epsilon^2)$ per step for leapfrog, so halving the step quarters it.
 

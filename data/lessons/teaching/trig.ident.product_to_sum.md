@@ -34,8 +34,8 @@ Convert $\sin 75^\circ\cos 15^\circ$ to a sum.
 
 **Answer.** $\sin 75^\circ\cos 15^\circ = \frac12 + \frac{\sqrt3}{4}$.
 
-**Check.** Directly, $\sin 75^\circ \approx 0.966$ and $\cos 15^\circ \approx 0.966$, whose product is about $0.933$, matching.
+**Check.** Directly, $\sin 75^\circ \approx 0.966$ and $\cos 15^\circ \approx 0.966$, whose product is about 0.933, matching.
 
 ### Counterexample
 
-The product-to-sum identity is not the addition formula, and confusing the two loses a factor. $\sin A\cos B \ne \sin A + \sin B$: at $A = B = \pi/2$ the product is $0$ while the sum is $2$. The conversion goes through a sum of two sine terms with a factor $\frac12$, and dropping either detail changes the value.
+The product-to-sum identity is not the addition formula, and confusing the two loses a factor. $\sin A\cos B \ne \sin A + \sin B$: at $A = B = \pi/2$ the product is 0 while the sum is 2. The conversion goes through a sum of two sine terms with a factor $\frac12$, and dropping either detail changes the value.

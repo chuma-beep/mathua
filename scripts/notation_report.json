@@ -15,6 +15,48 @@
     "type": "log_ln_mix",
     "detail": "both \\log and \\ln in math",
     "line": 1,
+    "file": "data/lessons/authored/complex.adv.complex_powers.md"
+  },
+  {
+    "type": "log_ln_mix",
+    "detail": "both \\log and \\ln in math",
+    "line": 1,
+    "file": "data/lessons/authored/complex.adv.picard.md"
+  },
+  {
+    "type": "log_ln_mix",
+    "detail": "both \\log and \\ln in math",
+    "line": 1,
+    "file": "data/lessons/authored/discrete.alg.quicksort.md"
+  },
+  {
+    "type": "log_ln_mix",
+    "detail": "both \\log and \\ln in math",
+    "line": 1,
+    "file": "data/lessons/authored/discrete.sequences.growth_rates.md"
+  },
+  {
+    "type": "log_ln_mix",
+    "detail": "both \\log and \\ln in math",
+    "line": 1,
+    "file": "data/lessons/authored/precalc.exp.log_properties.md"
+  },
+  {
+    "type": "log_ln_mix",
+    "detail": "both \\log and \\ln in math",
+    "line": 1,
+    "file": "data/lessons/authored/stat.reg.information_criteria.md"
+  },
+  {
+    "type": "log_ln_mix",
+    "detail": "both \\log and \\ln in math",
+    "line": 1,
     "file": "data/lessons/teaching/ml.cross_entropy.md"
+  },
+  {
+    "type": "log_ln_mix",
+    "detail": "both \\log and \\ln in math",
+    "line": 1,
+    "file": "data/lessons/teaching/stat.reg.logistic.md"
   }
 ]

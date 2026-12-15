@@ -127,13 +127,13 @@ $\frac{x^2}{25}+\frac{y^2}{9}=1$ gives $a=5$, $b=3$, $c=\sqrt{25-9}=4$.
 
 **Step 1.** Foci $(\pm4,0)$; vertices $(\pm5,0)$; covertices $(0,\pm3)$.
 
-**Step 2.** Test $P=(0,3)$: distance to $(4,0)$ is $\sqrt{16+9}=5$, to $(-4,0)$ is $5$.
+**Step 2.** Test $P=(0,3)$: distance to $(4,0)$ is $\sqrt{16+9}=5$, to $(-4,0)$ is 5.
 
 **Step 3.** Sum $=10=2a$.
 
-**Answer.** The defining sum is $10$.
+**Answer.** The defining sum is 10.
 
-**Check.** $P=(5,0)$ gives $1+9=10$, and $P=(3,2.4)$ satisfies $9/25+5.76/9=0.36+0.64=1$ and gives distances $2.6$ and $7.4$.
+**Check.** $P=(5,0)$ gives $1+9=10$, and $P=(3,2.4)$ satisfies $9/25+5.76/9=0.36+0.64=1$ and gives distances 2.6 and 7.4.
 
 ### Common mistake
 

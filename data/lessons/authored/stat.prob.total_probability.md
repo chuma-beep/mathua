@@ -18,7 +18,7 @@ The law converts a question about the whole population into one question per par
 
 ## Worked example
 
-Two urns are available. Urn 1 is chosen with probability $0.4$ and holds $3$ red and $7$ blue balls; urn 2 is chosen with probability $0.6$ and holds $6$ red and $4$ blue balls. A ball is drawn at random from the chosen urn.
+Two urns are available. Urn 1 is chosen with probability 0.4 and holds 3 red and 7 blue balls; urn 2 is chosen with probability 0.6 and holds 6 red and 4 blue balls. A ball is drawn at random from the chosen urn.
 
 The probability of red is
 
@@ -28,7 +28,7 @@ The same calculation run backwards gives the posterior chance that urn 1 was use
 
 $$P(U_1 \mid R) = \frac{P(R \mid U_1)P(U_1)}{P(R)} = \frac{0.12}{0.48} = 0.25.$$
 
-Seeing red lowers the chance of urn 1 from $0.4$ to $0.25$, which is reasonable because urn 2 is the redder urn.
+Seeing red lowers the chance of urn 1 from 0.4 to 0.25, which is reasonable because urn 2 is the redder urn.
 
 ## Derivation
 

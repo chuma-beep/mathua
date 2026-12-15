@@ -38,7 +38,7 @@ Compute the discriminant of $x^2 + bx + c$.
 
 **Answer.** $\Delta = b^2 - 4c$, the familiar quadratic discriminant.
 
-**Check.** For $x^2 - 3x + 2$ the roots are $1$ and $2$, so $\Delta = 9 - 8 = 1 = (1-2)^2$, matching the product formula.
+**Check.** For $x^2 - 3x + 2$ the roots are 1 and 2, so $\Delta = 9 - 8 = 1 = (1-2)^2$, matching the product formula.
 
 ### Counterexample
 

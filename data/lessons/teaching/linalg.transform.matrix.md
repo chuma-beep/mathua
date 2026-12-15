@@ -40,7 +40,7 @@ Take $T(x,y)=(x+y,y)$ with the standard basis $B$.
 
 **Answer.** $[T]_B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $[T]_{B'}=\begin{pmatrix}2&1\\-1&0\end{pmatrix}$.
 
-**Check.** Both have trace $2$ and determinant $1$, as similar matrices must.
+**Check.** Both have trace 2 and determinant 1, as similar matrices must.
 
 ### Common mistake
 

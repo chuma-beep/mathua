@@ -18,7 +18,7 @@ A single step exposes the whole loop in miniature: gradient, scaling, update, ch
 
 ## Worked example
 
-Run three gradient descent steps on \(f(x)=x^2\) from \(x_0=3\) with step size \(0.1\).
+Run three gradient descent steps on \(f(x)=x^2\) from \(x_0=3\) with step size 0.1.
 
 **Step 1.** \(f'(3)=6\), so \(x_1=3-0.1\cdot 6=2.4\).
 
@@ -26,7 +26,7 @@ Run three gradient descent steps on \(f(x)=x^2\) from \(x_0=3\) with step size \
 
 **Step 3.** \(f'(1.92)=3.84\), so \(x_3=1.92-0.384=1.536\).
 
-**Answer.** The iterates approach \(0\), which is where \(f\) is minimised.
+**Answer.** The iterates approach 0, which is where \(f\) is minimised.
 
 **Check.** Each step multiplies the distance from zero by \(1-2\eta=0.8\): \(3\to 2.4\to 1.92\to 1.536\), which matches.
 

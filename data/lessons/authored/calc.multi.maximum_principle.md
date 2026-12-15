@@ -36,10 +36,10 @@ Let $u(x,y) = x$ on the unit disc $\Omega = \{x^2 + y^2 < 1\}$.
 
 **Step 3.** Look at the supremum on the closed disc: $\sup u = 1$, approached only as $x \to 1$, that is at the boundary point $(1,0)$.
 
-**Answer.** The maximum is $1$ and is attained on $\partial\Omega$, not inside it.
+**Answer.** The maximum is 1 and is attained on $\partial\Omega$, not inside it.
 
-**Check.** For any $\epsilon > 0$ the level set $x = 1 - \epsilon$ is an interior arc, and $u$ is not constant there, consistent with the interior values all lying below $1$.
+**Check.** For any $\epsilon > 0$ the level set $x = 1 - \epsilon$ is an interior arc, and $u$ is not constant there, consistent with the interior values all lying below 1.
 
 ### Common mistake
 
-The principle concerns harmonic functions. For $u = x^2 + y^2$ the maximum on the unit disc is at the boundary but the minimum $0$ is at the centre, because $\Delta u = 4 \neq 0$. Applying the principle to such a function produces a false conclusion.
+The principle concerns harmonic functions. For $u = x^2 + y^2$ the maximum on the unit disc is at the boundary but the minimum 0 is at the centre, because $\Delta u = 4 \neq 0$. Applying the principle to such a function produces a false conclusion.

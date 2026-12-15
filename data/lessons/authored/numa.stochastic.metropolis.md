@@ -32,9 +32,9 @@ The transition kernel is $P(x,dy)=q(y\mid x)\alpha(x,y)dy$ plus a point mass at 
 
 **Step 1.** Target $N(0,1)$, proposal $Y=x+Z$ with $Z\sim N(0,0.5^2)$, current $x=0$, proposed $y=0.7$.
 **Step 2.** The ratio is $\pi(0.7)/\pi(0)=\exp(-0.245)=0.7827$, and the proposal is symmetric.
-**Step 3.** Accept with probability $0.7827$; if $y=-0.4$ the ratio is $0.9231$.
+**Step 3.** Accept with probability 0.7827; if $y=-0.4$ the ratio is 0.9231.
 
-**Answer.** accept $y=0.7$ with probability $0.7827$.
+**Answer.** accept $y=0.7$ with probability 0.7827.
 
 **Check.** The chain's stationary distribution is $N(0,1)$ by detailed balance, so the empirical histogram converges to the target whatever the start.
 

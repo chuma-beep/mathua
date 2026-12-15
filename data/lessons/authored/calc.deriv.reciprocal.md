@@ -45,11 +45,11 @@ Differentiate \(f(x)=\frac{1}{x+2}\) at \(x=1\). Here \(u=x+2\) and \(u'=1\), so
 \[
 f'(x)=-\frac{1}{(x+2)^2},\qquad f'(1)=-\frac{1}{9}.
 \]
-A small increase of \(0.01\) in \(x\) lowers \(f\) by about \(0.00111\).
+A small increase of 0.01 in \(x\) lowers \(f\) by about 0.00111.
 
 **Answer.** \(f'(x)=-1/(x+2)^2\) and \(f'(1)=-1/9\approx-0.1111\).
 
-**Check.** Directly, \(f(1)=1/3\) and \(f(1.01)=1/3.01\approx0.33223\), a drop of \(0.00111\), matching \(-0.1111\cdot0.01\).
+**Check.** Directly, \(f(1)=1/3\) and \(f(1.01)=1/3.01\approx0.33223\), a drop of 0.00111, matching \(-0.1111\cdot0.01\).
 
 ### Common mistake
 

@@ -18,7 +18,7 @@ Knowing which side of 1 a fraction sits on prevents most estimation errors.
 
 ### Common mistake
 
-The classification compares the numerator with the denominator, not with the number \(1\).
-Both \(3/2\) and \(2/3\) have a numerator above \(1\), but only \(3/2\) is improper. Use the
+The classification compares the numerator with the denominator, not with the number 1.
+Both \(3/2\) and \(2/3\) have a numerator above 1, but only \(3/2\) is improper. Use the
 test \(a \ge b\) for \(a/b\): \(3/2\) is improper because \(3 \ge 2\), while \(2/3\) is
 proper because \(2 < 3\).

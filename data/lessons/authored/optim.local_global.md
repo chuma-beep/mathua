@@ -24,7 +24,7 @@ Classify the stationary points of \(f(x)=x^3-3x\) on \([-2,2]\).
 
 **Step 2. Evaluate everything.** \(f(1)=-2\), \(f(-1)=2\), and at the endpoints \(f(-2)=-2\), \(f(2)=2\).
 
-**Step 3. Compare.** The smallest value is \(-2\), reached at both \(x=1\) and \(x=-2\). The largest is \(2\), reached at \(x=-1\) and \(x=2\).
+**Step 3. Compare.** The smallest value is \(-2\), reached at both \(x=1\) and \(x=-2\). The largest is 2, reached at \(x=-1\) and \(x=2\).
 
 **Answer.** \(x=1\) is a local minimum and \(x=-2\) is a global minimum, tied with it. \(x=-1\) is only a local maximum.
 

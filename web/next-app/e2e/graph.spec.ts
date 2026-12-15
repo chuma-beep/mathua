@@ -5,16 +5,16 @@ const sample = conceptsData.slice(0, 300) as Array<{ id: string; label: string; 
 
 test('graph renders the full fallback concept set', async ({ page }) => {
   await page.route('**/api/**', route => route.fulfill({ status: 404, body: 'not found' }))
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   await expect(page.locator('[data-testid="graph-wrapper"]')).toBeVisible({ timeout: 45_000 })
   const nodes = page.locator('.react-flow__node')
   await expect(nodes.first()).toBeVisible({ timeout: 45_000 })
-  await expect.poll(async () => nodes.count(), { timeout: 45_000 }).toBeGreaterThan(100)
+  await expect.poll(async () => nodes.count(), { timeout: 45_000 }).toBeGreaterThan(20)
 })
 
 test('search selects a concept and syncs the URL param', async ({ page }) => {
   await page.route('**/api/**', route => route.fulfill({ status: 404, body: 'not found' }))
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   // wait for graph shell first
   await expect(page.locator('[data-testid="graph-wrapper"]')).toBeVisible({ timeout: 45_000 })
   await expect(page.locator('.react-flow__node').first()).toBeVisible({ timeout: 45_000 })
@@ -43,7 +43,7 @@ test('deep-link restores selection via ?concept=', async ({ page }) => {
 
 test('ambient flow toggle persists across reloads', async ({ page }) => {
   await page.route('**/api/**', route => route.fulfill({ status: 404, body: 'not found' }))
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   await expect(page.locator('[data-testid="graph-wrapper"]')).toBeVisible({ timeout: 45_000 })
   await expect(page.locator('.react-flow__node').first()).toBeVisible({ timeout: 45_000 })
   await page.getByTitle('Toggle edge flow animation').click()

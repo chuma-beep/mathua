@@ -29,10 +29,10 @@ A filter ignores interactions, so it can miss a feature that is useless alone bu
 ## Worked example
 
 **Step 1.** 500 features, 40 samples; a filter keeps the 20 with the largest absolute correlation with the target.
-**Step 2.** Cross-validated accuracy rises from $0.62$ with all features to $0.71$ with 20.
-**Step 3.** Keeping 100 features gives $0.68$, and keeping 5 gives $0.55$.
+**Step 2.** Cross-validated accuracy rises from 0.62 with all features to 0.71 with 20.
+**Step 3.** Keeping 100 features gives 0.68, and keeping 5 gives 0.55.
 
-**Answer.** 20 features is best, at $0.71$.
+**Answer.** 20 features is best, at 0.71.
 
 **Check.** The curve is a bias-variance trade: too few features underfit, too many add noise, and the minimum is interior.
 

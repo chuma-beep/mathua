@@ -177,7 +177,7 @@ n\frac{K}{N}=4\cdot\frac{5}{20}=1.
 n\frac{K}{N}\left(1-\frac{K}{N}\right)\frac{N-n}{N-1}
 =4(0.25)(0.75)\frac{16}{19}\approx0.75\cdot0.8421\approx0.6316.
 \]
-4. The binomial variance with the same \(n\) and \(p\) would be \(0.75\), so sampling without replacement reduces the spread by the factor \(16/19\).
+4. The binomial variance with the same \(n\) and \(p\) would be 0.75, so sampling without replacement reduces the spread by the factor \(16/19\).
 
 ## Derivation
 

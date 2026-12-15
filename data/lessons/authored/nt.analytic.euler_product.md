@@ -38,12 +38,12 @@ Assuming a finite product over small primes equals $\zeta(s)$: it omits every in
 
 ## Worked example
 
-**Step 1.** Take the primes $2,3,5,7,11,13$ and $s=2$, so each factor is $(1-p^{-2})^{-1}$.
+**Step 1.** Take the primes 2,3,5,7,11,13 and $s=2$, so each factor is $(1-p^{-2})^{-1}$.
 
 **Step 2.** Evaluate: $4/3=1.3333$, $9/8=1.125$, $25/24=1.0417$, $49/48=1.0208$, $121/120=1.0083$, $169/168=1.0060$.
 
 **Step 3.** Multiply: $1.3333\cdot1.125=1.5000$, then $\cdot1.0417=1.5625$, $\cdot1.0208=1.5952$, $\cdot1.0083=1.6084$, $\cdot1.0060=1.6180$.
 
-**Answer.** The six-factor product is $1.6180$, below $\zeta(2)=1.6449$.
+**Answer.** The six-factor product is 1.6180, below $\zeta(2)=1.6449$.
 
-**Check.** The missing tail must supply the difference $0.0269$: the next prime $17$ contributes a factor $1.0035$, and the remaining primes $19,23,\dots$ contribute the rest, so the product increases toward $\zeta(2)$ as more primes are included.
+**Check.** The missing tail must supply the difference 0.0269: the next prime 17 contributes a factor 1.0035, and the remaining primes $19,23,\dots$ contribute the rest, so the product increases toward $\zeta(2)$ as more primes are included.

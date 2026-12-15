@@ -28,7 +28,7 @@ and use it to find the median and the mode.
 \[
 2\mid 3\ 7,\qquad 3\mid 1\ 4\ 4\ 8,\qquad 4\mid 1\ 2\ 5,\qquad 5\mid 2.
 \]
-2. Reading the leaves in order gives \(23,27,31,34,34,38,41,42,45,52\), which is the sorted sample.
+2. Reading the leaves in order gives 23,27,31,34,34,38,41,42,45,52, which is the sorted sample.
 3. With ten values the median is the average of the fifth and sixth, \((34+38)/2=36\).
 4. The value 34 appears twice and every other value once, so the mode is 34.
 

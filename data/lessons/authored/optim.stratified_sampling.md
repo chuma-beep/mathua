@@ -20,9 +20,9 @@ Stratification is useful when the data has natural blocks, for example by class 
 
 ## Worked example
 
-Estimate a population mean with three strata of sizes \(500\), \(300\) and \(200\), with means \(2\), \(5\), \(8\) and standard deviations \(1\), \(4\), \(2\).
+Estimate a population mean with three strata of sizes 500, 300 and 200, with means 2, 5, 8 and standard deviations 1, 4, 2.
 
-**Step 1. Weights.** The strata are \(0.5\), \(0.3\) and \(0.2\) of the population.
+**Step 1. Weights.** The strata are 0.5, 0.3 and 0.2 of the population.
 
 **Step 2. Weighted mean.** \(0.5(2)+0.3(5)+0.2(8)=1+1.5+1.6=4.1\).
 

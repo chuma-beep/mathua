@@ -42,7 +42,7 @@ For $y''+\lambda y=0$ on $(0,1)$ with $y(0)=y(1)=0$, verify the first two eigenf
 
 **Step 2.** $\int_0^1\sin(\pi x)\sin(2\pi x)dx=\tfrac12\int_0^1\left[\cos(\pi x)-\cos(3\pi x)\right]dx$.
 
-**Step 3.** Each cosine integrates to zero over a whole number of periods on $[0,1]$, so the value is $0$.
+**Step 3.** Each cosine integrates to zero over a whole number of periods on $[0,1]$, so the value is 0.
 
 **Answer.** $y_1$ and $y_2$ are orthogonal, and $\|y_1\|^2=\int_0^1\sin^2\pi x\,dx=\tfrac12$.
 

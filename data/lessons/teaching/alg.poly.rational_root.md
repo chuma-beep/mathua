@@ -25,10 +25,10 @@ Substituting and multiplying by $s^n$ gives $a_np^n+\cdots+a_0s^n=0$. Reducing m
 ## Worked example
 
 **Step 1.** $p(x)=2x^3-3x^2-8x+12$.
-**Step 2.** Candidates: $\pm1,\pm2,\pm3,\pm4,\pm6,\pm12$ over $1,2$.
+**Step 2.** Candidates: $\pm1,\pm2,\pm3,\pm4,\pm6,\pm12$ over 1,2.
 **Step 3.** $p(2)=16-12-16+12=0$, and division gives $(x-2)(2x-3)(x+2)$.
 
-**Answer.** roots $2$, $3/2$, $-2$.
+**Answer.** roots 2, $3/2$, $-2$.
 
 **Check.** Sum of roots $=3/2=3/2$ matches $-(-3)/2$; product $=-6$ matches $-12/2$.
 

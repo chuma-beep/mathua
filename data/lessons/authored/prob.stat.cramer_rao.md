@@ -73,7 +73,7 @@ The bound is
 \]
 The estimator \(\bar X\) has variance \(p(1-p)/n=0.21/50=0.0042\), so it attains the bound.
 
-**Answer.** The bound is \(0.0042\) (standard deviation \(0.0648\)), and \(\bar X\) attains it.
+**Answer.** The bound is 0.0042 (standard deviation 0.0648), and \(\bar X\) attains it.
 
 **Check.** The bound can be written \(p(1-p)/n\), which equals \(0.3(0.7)/50=0.0042\). Equality in Cauchy-Schwarz requires the score to be proportional to \(\hat\theta-\theta\), and for a Bernoulli sample \(U=(S-np)/(p(1-p))\) is proportional to \(\bar X-p\).
 

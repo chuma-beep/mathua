@@ -48,7 +48,7 @@ Take the plane through $(1,1,1)$ with normal $(2,-1,3)$.
 
 **Step 3.** Distance from $(3,1,1)$: $|6-1+3-4|/\sqrt{14}=4/\sqrt{14}=1.0690$, so the point lies on the parallel plane at the same offset.
 
-**Answer.** $2x-y+3z=4$; distance $1.0690$ from the origin.
+**Answer.** $2x-y+3z=4$; distance 1.0690 from the origin.
 
 **Check.** $(1,1,1)$ satisfies $2-1+3=4$; and moving by $n$ from a point on the plane changes $n\cdot r$ by $\|n\|^2=14$, consistent with the normalisation.
 

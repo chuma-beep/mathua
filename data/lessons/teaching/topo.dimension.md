@@ -50,12 +50,12 @@ Take $n = 1$ and the cover of $[0,1]$ by $U_1 = [0, 0.6)$ and $U_2 = (0.4, 1]$.
 
 **Step 2.** Their intersection $(0.4, 0.6)$ is non-empty, so the cover has order $2 = n + 1$.
 
-**Step 3.** Refining to smaller intervals does not remove the overlap: a refinement of order $1$ would be a partition into disjoint open sets, which would disconnect $[0,1]$.
+**Step 3.** Refining to smaller intervals does not remove the overlap: a refinement of order 1 would be a partition into disjoint open sets, which would disconnect $[0,1]$.
 
-**Answer.** $\dim[0,1] = 1$, and the minimal order of a refinement is $2$.
+**Answer.** $\dim[0,1] = 1$, and the minimal order of a refinement is 2.
 
-**Check.** The nerve of $\{U_1, U_2\}$ is a single edge, of dimension $1$, matching $\dim[0,1]$.
+**Check.** The nerve of $\{U_1, U_2\}$ is a single edge, of dimension 1, matching $\dim[0,1]$.
 
 ### Counterexample
 
-Dimension zero does not mean discrete or countable. The Cantor set $C \subseteq [0,1]$ has covering dimension $0$: for every $\varepsilon > 0$ it is covered by finitely many clopen pieces of diameter below $\varepsilon$, obtained from the stages of its construction, so every cover refines to one of order $1$. Yet $C$ is uncountable and has no isolated points, so it is neither discrete nor a countable set of points.
+Dimension zero does not mean discrete or countable. The Cantor set $C \subseteq [0,1]$ has covering dimension 0: for every $\varepsilon > 0$ it is covered by finitely many clopen pieces of diameter below $\varepsilon$, obtained from the stages of its construction, so every cover refines to one of order 1. Yet $C$ is uncountable and has no isolated points, so it is neither discrete nor a countable set of points.

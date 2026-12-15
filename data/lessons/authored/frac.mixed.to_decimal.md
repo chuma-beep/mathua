@@ -32,10 +32,10 @@ Keep the whole part and divide the fraction:
 
 Join the parts: \(3 + 0.375 = 3.375\).
 
-**Answer.** \(3.375\).
+**Answer.** 3.375.
 
 **Check.** \(0.375 \times 8 = 3\), so \(3.375 = 27/8\).
 
 ### Common mistake
 
-The digits after the point are not the numerator. \(3\frac{3}{8}\) is \(3.375\), not \(3.38\) or \(3.3\). The fraction contributes \(3 \div 8\), which is \(0.375\), not the digit \(3\).
+The digits after the point are not the numerator. \(3\frac{3}{8}\) is 3.375, not 3.38 or 3.3. The fraction contributes \(3 \div 8\), which is 0.375, not the digit 3.

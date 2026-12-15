@@ -40,7 +40,7 @@ How many arrangements of the letters of LEVEL are there?
 
 **Answer.** 30 distinct arrangements.
 
-**Check.** Fixing the two L positions leaves $\binom{3}{2}=3$ ways to place the E's and 2 orders for V, giving $3\cdot2=6$ per L-placement and $5$ L-placement pairs: $5\cdot6=30$. Agrees.
+**Check.** Fixing the two L positions leaves $\binom{3}{2}=3$ ways to place the E's and 2 orders for V, giving $3\cdot2=6$ per L-placement and 5 L-placement pairs: $5\cdot6=30$. Agrees.
 
 ### Common mistake
 

@@ -26,23 +26,23 @@ A binary classifier with label \(y = +1\) scores \(s = 0.3\) on an example. The 
 
 **Step 1.** The margin is \(y s = 0.3\).
 
-**Step 2.** The loss is \(1 - 0.3 = 0.7\), since the margin is below \(1\).
+**Step 2.** The loss is \(1 - 0.3 = 0.7\), since the margin is below 1.
 
-**Step 3.** A second example has \(y = +1\) and \(s = 1.4\): the margin exceeds one, so the loss is \(0\).
+**Step 3.** A second example has \(y = +1\) and \(s = 1.4\): the margin exceeds one, so the loss is 0.
 
-**Step 4.** For the first example the subgradient with respect to \(s\) is \(-y = -1\), so a gradient step on \(w\) moves in the direction \(y x\). For the second example the subgradient is \(0\).
+**Step 4.** For the first example the subgradient with respect to \(s\) is \(-y = -1\), so a gradient step on \(w\) moves in the direction \(y x\). For the second example the subgradient is 0.
 
-**Answer.** Loss \(0.7\) on the first example, \(0\) on the second.
+**Answer.** Loss 0.7 on the first example, 0 on the second.
 
-**Check.** At margin exactly \(1\) the loss is \(0\) and the subdifferential is the interval \([-y, 0]\), so the point is on the boundary between the two regimes.
+**Check.** At margin exactly 1 the loss is 0 and the subdifferential is the interval \([-y, 0]\), so the point is on the boundary between the two regimes.
 
 ## Derivation
 
-The hinge is the pointwise maximum of two affine functions, \(0\) and \(1 - ys\), so it is convex and its subdifferential is the convex hull of the active pieces' gradients. Minimising the regularised empirical risk
+The hinge is the pointwise maximum of two affine functions, 0 and \(1 - ys\), so it is convex and its subdifferential is the convex hull of the active pieces' gradients. Minimising the regularised empirical risk
 \[
 \frac{1}{n}\sum_i \max(0, 1 - y_i w^\top x_i) + \lambda \|w\|^2
 \]
-produces a maximum-margin classifier: only points with margin below one contribute a gradient, and the optimum depends on those support vectors alone. The loss is an upper bound on the \(0\)-\(1\) misclassification loss, because a wrong sign always has margin at most zero and costs at least one, while a correct prediction with margin above one costs nothing.
+produces a maximum-margin classifier: only points with margin below one contribute a gradient, and the optimum depends on those support vectors alone. The loss is an upper bound on the 0-1 misclassification loss, because a wrong sign always has margin at most zero and costs at least one, while a correct prediction with margin above one costs nothing.
 
 ### Common mistake
 

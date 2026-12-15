@@ -39,7 +39,7 @@ For $p(z) = z^3 - 6z^2 + 11z - 6$, find the product of the roots.
 
 **Step 3.** The roots are $1, 2, 3$ (since $p(1) = 0$ and $p(z) = (z-1)(z-2)(z-3)$), and $1\cdot2\cdot3 = 6$.
 
-**Answer.** $6$.
+**Answer.** 6.
 
 **Check.** Expanding $(z-1)(z-2)(z-3) = z^3 - 6z^2 + 11z - 6$ reproduces $p$ exactly.
 

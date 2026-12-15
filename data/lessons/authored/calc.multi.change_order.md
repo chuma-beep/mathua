@@ -43,7 +43,7 @@ $$\int_0^1 y e^{y^2}\,dy=\frac12\left[e^{u}\right]_0^1=\frac{e-1}{2}.$$
 
 **Answer.** The integral equals $\dfrac{e-1}{2}\approx0.85914$.
 
-**Check.** The integrand is positive and the triangle has area $\tfrac12$, while $1\le e^{y^2}\le e$ on $D$, so the value must lie in $[\tfrac12,\tfrac{e}{2}]\approx[0.5,1.359]$; $0.859$ does.
+**Check.** The integrand is positive and the triangle has area $\tfrac12$, while $1\le e^{y^2}\le e$ on $D$, so the value must lie in $[\tfrac12,\tfrac{e}{2}]\approx[0.5,1.359]$; 0.859 does.
 
 ### Common mistake
 

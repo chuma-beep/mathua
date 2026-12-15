@@ -183,7 +183,7 @@ Solve $T(n) = T(n-1) + n$ with $T(1) = 1$.
 
 **Step 1.** Unroll: $T(n) = T(1) + 2 + 3 + \cdots + n$.
 
-**Step 2.** Add the missing $1$: $T(n) = 1 + 2 + \cdots + n$.
+**Step 2.** Add the missing 1: $T(n) = 1 + 2 + \cdots + n$.
 
 **Step 3.** Use the arithmetic sum: $T(n) = \frac{n(n+1)}{2}$.
 
@@ -193,4 +193,4 @@ Solve $T(n) = T(n-1) + n$ with $T(1) = 1$.
 
 ### Common mistake
 
-Unrolling to the base case but keeping the wrong endpoint, for example writing $T(n) = T(1) + (n-1)n$ for this recurrence. The added terms run from $2$ to $n$, not as a single product; the check at $n = 4$ exposes it immediately.
+Unrolling to the base case but keeping the wrong endpoint, for example writing $T(n) = T(1) + (n-1)n$ for this recurrence. The added terms run from 2 to $n$, not as a single product; the check at $n = 4$ exposes it immediately.

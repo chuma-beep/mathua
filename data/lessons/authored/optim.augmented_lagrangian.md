@@ -28,7 +28,7 @@ Apply the augmented Lagrangian to "minimise \(x^2\) subject to \(x\ge1\)" with \
 
 **Step 4. Re-solve.** Now \(2x-1.5-2+2x=0\), giving \(x=0.875\).
 
-**Answer.** The iterates \(0.75, 0.875, 0.9375\) approach the constrained solution while the multiplier approaches \(2\), the true KKT multiplier.
+**Answer.** The iterates \(0.75, 0.875, 0.9375\) approach the constrained solution while the multiplier approaches 2, the true KKT multiplier.
 
 **Check.** The multiplier update is the same step a dual ascent would take, and the finite penalty makes the subproblem well behaved at every stage.
 

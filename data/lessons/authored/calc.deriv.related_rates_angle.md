@@ -36,15 +36,15 @@ Since \(\sec^2\theta=1/\cos^2\theta\), multiplying by \(\cos^2\theta\) gives the
 
 ## Worked example
 
-A drone flies at a constant height of \(10\) m, directly away from an observer, at \(2\) m/s. When it is \(20\) m horizontally from the observer,
+A drone flies at a constant height of 10 m, directly away from an observer, at 2 m/s. When it is 20 m horizontally from the observer,
 \[
 \frac{d\theta}{dt}=-\frac{10}{400}\cdot\frac{400}{500}\cdot2=-0.04\ \text{rad/s}.
 \]
-The angle is shrinking at about \(0.04\) radians per second.
+The angle is shrinking at about 0.04 radians per second.
 
 **Answer.** \(\frac{d\theta}{dt}=-0.04\) rad/s, that is about \(-2.29\) degrees per second.
 
-**Check.** At \(x=20\) and \(h=10\), \(\tan\theta=0.5\) and \(\theta\approx0.4636\) rad. A step of \(0.1\) s changes \(x\) by \(0.2\) m and \(\theta\) by about \(-0.004\) rad, matching the rate.
+**Check.** At \(x=20\) and \(h=10\), \(\tan\theta=0.5\) and \(\theta\approx0.4636\) rad. A step of 0.1 s changes \(x\) by 0.2 m and \(\theta\) by about \(-0.004\) rad, matching the rate.
 
 ### Common mistake
 

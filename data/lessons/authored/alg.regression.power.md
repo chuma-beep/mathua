@@ -46,7 +46,7 @@ Fit $y=ax^b$ to $(1,2)$, $(2,8)$, $(4,32)$.
 
 **Answer.** $y=2x^2$.
 
-**Check.** At $x=4$: $2(16)=32$, and at $x=2$: $8$.
+**Check.** At $x=4$: $2(16)=32$, and at $x=2$: 8.
 
 ### Common mistake
 

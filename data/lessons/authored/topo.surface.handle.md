@@ -48,7 +48,7 @@ Build the torus from the sphere with one handle.
 
 **Step 2.** Remove two open discs: $\chi = 0$.
 
-**Step 3.** Glue in a cylinder along the two new circles, contributing $0$.
+**Step 3.** Glue in a cylinder along the two new circles, contributing 0.
 
 **Answer.** The result is $\mathbb{T}^2$ with $g = 1$ and $\chi = 2 - 2 = 0$.
 

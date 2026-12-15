@@ -32,7 +32,7 @@ The algorithm alternately size-reduces a vector against the earlier Gram-Schmidt
 
 Reduce the basis $(7,3),(2,5)$.
 
-**Step 1.** $\lVert b_1\rVert^2=58$, and the projection coefficient is $\mu=(2\cdot 7+5\cdot 3)/58=29/58=1/2$, so size reduction with the nearest integer $1$ replaces $b_2$ by $b_2-b_1=(-5,2)$.
+**Step 1.** $\lVert b_1\rVert^2=58$, and the projection coefficient is $\mu=(2\cdot 7+5\cdot 3)/58=29/58=1/2$, so size reduction with the nearest integer 1 replaces $b_2$ by $b_2-b_1=(-5,2)$.
 
 **Step 2.** $\lVert(-5,2)\rVert^2=29<58=\lVert b_1\rVert^2$, so swap: the new first vector is $(-5,2)$.
 

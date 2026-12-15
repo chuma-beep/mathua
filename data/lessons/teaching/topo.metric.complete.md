@@ -34,7 +34,7 @@ Decide whether $(0,1]$ with the usual metric is complete.
 
 **Step 1.** The sequence $a_n = 1/n$ lies in $(0,1]$ and is Cauchy.
 
-**Step 2.** In $\mathbb{R}$ it converges to $0$.
+**Step 2.** In $\mathbb{R}$ it converges to 0.
 
 **Step 3.** $0 \notin (0,1]$, so the sequence has no limit inside the space.
 

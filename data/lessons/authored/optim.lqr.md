@@ -30,7 +30,7 @@ The scalar system \(\dot x = u\) with cost \(\int_0^\infty (x^2 + u^2)\,dt\).
 
 **Step 4.** The closed loop \(\dot x = -x\) has value \(x(0)^2P = 1\) from \(x(0)=1\).
 
-**Answer.** \(P = 1\), \(K = 1\), \(u = -x\), optimal cost \(1\).
+**Answer.** \(P = 1\), \(K = 1\), \(u = -x\), optimal cost 1.
 
 **Check.** Direct integration with \(x = e^{-t}\) gives \(\int_0^\infty 2e^{-2t} = 1\), matching \(x(0)^\top P x(0)\).
 

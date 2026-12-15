@@ -31,12 +31,12 @@ With $c$ small the bound $f(x)+c\alpha\nabla f^{\mathsf T}d$ is close to $f(x)$,
 ## Worked example
 
 **Step 1.** $f(x)=x^2$ at $x=1$, $d=-2$, $\alpha=0.25$.
-**Step 2.** Actual value $f(0.5)=0.25$, decrease $0.75$.
-**Step 3.** Predicted decrease $\alpha|\nabla f^{\mathsf T}d|=0.25\cdot4=1$; the ratio is $0.75$.
+**Step 2.** Actual value $f(0.5)=0.25$, decrease 0.75.
+**Step 3.** Predicted decrease $\alpha|\nabla f^{\mathsf T}d|=0.25\cdot4=1$; the ratio is 0.75.
 
 **Answer.** the step achieves three quarters of the linear prediction, so it passes for any $c<0.75$.
 
-**Check.** With $c=10^{-4}$ the bound is $0.9999$; with $c=0.9$ it is $0.1$, and $0.25$ fails, forcing a smaller step.
+**Check.** With $c=10^{-4}$ the bound is 0.9999; with $c=0.9$ it is 0.1, and 0.25 fails, forcing a smaller step.
 
 ### Common mistake
 

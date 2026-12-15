@@ -24,7 +24,7 @@ The sorted sample
 
 $$1,\ 3,\ 4,\ 6,\ 8,\ 10,\ 11,\ 13$$
 
-has median $(6+8)/2 = 7$. The lower half is $1,3,4,6$ with median $3.5$, and the upper half is $8,10,11,13$ with median $10.5$. Therefore
+has median $(6+8)/2 = 7$. The lower half is 1,3,4,6 with median 3.5, and the upper half is 8,10,11,13 with median 10.5. Therefore
 
 $$IQR = Q_3 - Q_1 = 10.5 - 3.5 = 7.$$
 
@@ -42,4 +42,4 @@ For a normal distribution, $Q_1 = \mu - 0.6745\sigma$ and $Q_3 = \mu + 0.6745\si
 
 $$IQR = 1.349\sigma, \qquad \sigma \approx \frac{IQR}{1.349}.$$
 
-The $1.5\,IQR$ fence sits about $2.7$ standard deviations from the mean under normality, which is why it flags roughly $0.7\%$ of normal observations. That calibration is a convention for screening, not a test.
+The $1.5\,IQR$ fence sits about 2.7 standard deviations from the mean under normality, which is why it flags roughly $0.7\%$ of normal observations. That calibration is a convention for screening, not a test.

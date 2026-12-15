@@ -22,7 +22,7 @@ Let $U \subseteq \mathbb{R}^3$ be simply connected and let $B$ be a smooth field
 
 ## Proof
 
-Identify $B = (B_1,B_2,B_3)$ with the $2$-form $\beta = B_1\, dy\wedge dz + B_2\, dz\wedge dx + B_3\, dx\wedge dy$. A computation gives $d\beta = (\nabla \cdot B)\, dx\wedge dy\wedge dz$, so $\nabla\cdot B = 0$ is exactly $d\beta = 0$. By the Poincaré lemma on the simply connected $U$, $\beta = d\alpha$ for some $1$-form $\alpha = A_1 dx + A_2 dy + A_3 dz$. Computing $d\alpha$ and comparing coefficients against $\beta$ gives $\nabla \times A = B$.
+Identify $B = (B_1,B_2,B_3)$ with the 2-form $\beta = B_1\, dy\wedge dz + B_2\, dz\wedge dx + B_3\, dx\wedge dy$. A computation gives $d\beta = (\nabla \cdot B)\, dx\wedge dy\wedge dz$, so $\nabla\cdot B = 0$ is exactly $d\beta = 0$. By the Poincaré lemma on the simply connected $U$, $\beta = d\alpha$ for some 1-form $\alpha = A_1 dx + A_2 dy + A_3 dz$. Computing $d\alpha$ and comparing coefficients against $\beta$ gives $\nabla \times A = B$.
 
 ## Worked example
 

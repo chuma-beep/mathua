@@ -33,7 +33,7 @@ One step for $x^3-x-2$ on $[1,2]$.
 
 **Answer.** first iterate $c=1.3333$, bracket $[1.3333,2]$.
 
-**Check.** The estimate moved $0.33$ toward the root $1.5214$ in one step, where bisection moves $0.5$ but without using the values.
+**Check.** The estimate moved 0.33 toward the root 1.5214 in one step, where bisection moves 0.5 but without using the values.
 
 ### Common mistake
 

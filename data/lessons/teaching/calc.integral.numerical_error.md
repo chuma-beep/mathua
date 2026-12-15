@@ -26,7 +26,7 @@ The trapezoid estimate is
 
 $$T_4=\frac{1}{8}\left(1+2e^{1/4}+2e^{1/2}+2e^{3/4}+e\right)=1.727222.$$
 
-The exact value is $e-1=1.718282$, so the actual error is $0.008940$, inside the bound and about $63$ percent of it.
+The exact value is $e-1=1.718282$, so the actual error is 0.008940, inside the bound and about 63 percent of it.
 
 ## Derivation
 

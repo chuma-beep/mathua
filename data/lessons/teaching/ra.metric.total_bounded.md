@@ -38,7 +38,7 @@ Show the unit interval is totally bounded.
 
 **Answer.** $[0,1]$ is totally bounded, with nets of $n+1$ points for each $n$.
 
-**Check.** For $\varepsilon = 0.01$ the points $0, 0.01, \ldots, 1$ are $101$ points and every point of the interval is within $0.005$ of one of them.
+**Check.** For $\varepsilon = 0.01$ the points $0, 0.01, \ldots, 1$ are 101 points and every point of the interval is within 0.005 of one of them.
 
 ### Counterexample
 

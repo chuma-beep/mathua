@@ -32,7 +32,7 @@ Every element of $S$ is built by finitely many constructor applications from bas
 
 A full binary tree is one where every internal node has exactly two children. Show every full binary tree has an odd number of nodes.
 
-**Step 1.** Base: the single node has $1$ node, odd.
+**Step 1.** Base: the single node has 1 node, odd.
 
 **Step 2.** Step: if the left subtree has $2a+1$ nodes and the right has $2b+1$, the whole tree has $1+(2a+1)+(2b+1)=2(a+b+1)+1$ nodes.
 

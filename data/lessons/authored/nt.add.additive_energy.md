@@ -36,7 +36,7 @@ which is the first claim. The upper bound is the trivial $r(s)\le\min(|A|,|B|)$ 
 
 Let $A=B=\{0,1,2\}$ in $\mathbb Z$.
 
-**Step 1.** Count pairs by sum: $0$ occurs once, $1$ twice, $2$ three times, $3$ twice, $4$ once.
+**Step 1.** Count pairs by sum: 0 occurs once, 1 twice, 2 three times, 3 twice, 4 once.
 
 **Step 2.** Compute the energy: $E=1^2+2^2+3^2+2^2+1^2=1+4+9+4+1=19$.
 

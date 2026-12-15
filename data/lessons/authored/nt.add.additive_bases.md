@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (Lagrange's four-square basis)
 
-Every non-negative integer is a sum of four squares, so the squares form an additive basis of order $4$ for $\mathbb N_0$: writing $S=\{n^2\}$, every $n\in hS$ for $h=4$.
+Every non-negative integer is a sum of four squares, so the squares form an additive basis of order 4 for $\mathbb N_0$: writing $S=\{n^2\}$, every $n\in hS$ for $h=4$.
 
 ## Proof sketch
 
@@ -32,15 +32,15 @@ shows the set of sums of four squares is closed under multiplication. It remains
 
 ## Worked example
 
-Write $23$ as a sum of four squares.
+Write 23 as a sum of four squares.
 
-**Step 1.** Take the largest square not exceeding $23$: $4^2=16$, remainder $7$.
+**Step 1.** Take the largest square not exceeding 23: $4^2=16$, remainder 7.
 
-**Step 2.** Largest square not exceeding $7$: $2^2=4$, remainder $3$.
+**Step 2.** Largest square not exceeding 7: $2^2=4$, remainder 3.
 
-**Step 3.** Largest square not exceeding $3$: $1^2=1$, remainder $2$.
+**Step 3.** Largest square not exceeding 3: $1^2=1$, remainder 2.
 
-**Step 4.** Largest square not exceeding $2$: $1^2=1$, remainder $1$... which needs a fifth term, so backtrack: use $23=9+9+4+1$.
+**Step 4.** Largest square not exceeding 2: $1^2=1$, remainder 1... which needs a fifth term, so backtrack: use $23=9+9+4+1$.
 
 **Answer.** $23=3^2+3^2+2^2+1^2$.
 

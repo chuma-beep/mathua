@@ -59,10 +59,10 @@ D_4 = 24\left(1-1+\frac12-\frac16+\frac1{24}\right) = 24\cdot\frac{9}{24} = 9,
 \]
 so \(\Pr(\text{no fixed point})=9/24=0.375\).
 
-**Answer.** \(0.375\), against the limit \(1/e=0.3679\).
+**Answer.** 0.375, against the limit \(1/e=0.3679\).
 
 **Check.** \(1-1+0.5-0.166667+0.041667=0.375\), and \(24\cdot 0.375=9\). The ratio
-\(9/24\) is \(0.375\).
+\(9/24\) is 0.375.
 
 ### Common mistake
 

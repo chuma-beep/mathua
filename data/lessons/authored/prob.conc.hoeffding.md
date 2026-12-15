@@ -62,7 +62,7 @@ so the bound is \(2e^{-2}=2\cdot0.135335=0.270671\).
 **Answer.** \(\Pr(|S-50|\ge10)\le0.2707\).
 
 **Check.** \(2t^2=200\), \(200/100=2\), and \(2e^{-2}=0.270671\). The exact two-sided
-probability is about \(0.0569\), which is smaller, as an upper bound requires.
+probability is about 0.0569, which is smaller, as an upper bound requires.
 
 ### Common mistake
 

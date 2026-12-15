@@ -32,9 +32,9 @@ Gram-Schmidt writes $A=QR$ with $Q$ having orthonormal columns and $R$ upper tri
 
 Compare $A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and $B=\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
 
-**Step 1.** For $A$ each column has norm $\sqrt2$, so the product bound is $2$; $\det A=-2$, equality.
+**Step 1.** For $A$ each column has norm $\sqrt2$, so the product bound is 2; $\det A=-2$, equality.
 
-**Step 2.** For $B$ the bound is again $2$, but $\det B=0$: strict inequality because the columns coincide.
+**Step 2.** For $B$ the bound is again 2, but $\det B=0$: strict inequality because the columns coincide.
 
 **Step 3.** The ratio $|\det B|/\prod\|a_j\|=0$ measures the loss of volume from degeneracy.
 

@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Estimate the samples needed for expected error \(0.04\) on a \(\mu=1\) strongly convex problem with variance \(4\).
+Estimate the samples needed for expected error 0.04 on a \(\mu=1\) strongly convex problem with variance 4.
 
 **Step 1. Use the rate.** The per-sample error is about \(\sigma^2/(\mu n)\) for empirical risk minimisation.
 
 **Step 2. Set it to the target.** \(4/n=0.04\), so \(n=100\).
 
-**Step 3. Compare with the iteration route.** An optimisation route needs \(O(1/\epsilon)\) iterations, about \(25\) here, but each iteration is cheaper than a full data pass.
+**Step 3. Compare with the iteration route.** An optimisation route needs \(O(1/\epsilon)\) iterations, about 25 here, but each iteration is cheaper than a full data pass.
 
 **Answer.** A hundred samples bring the statistical error to the target; the optimisation error is a separate budget.
 
-**Check.** Doubling the target to \(0.08\) halves the requirement to \(50\), which is the expected inverse relation.
+**Check.** Doubling the target to 0.08 halves the requirement to 50, which is the expected inverse relation.
 
 ## Theorem
 

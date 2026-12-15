@@ -48,8 +48,8 @@ Each interior fraction appears once with a plus sign and once with a minus sign,
 
 **Answer.** $\sum_{k=1}^{4}\frac{1}{k(k+1)} = \frac45 = 0.8$.
 
-**Check.** The closed form $\frac{n}{n+1}$ gives $\frac45$ as well, and as $n \to \infty$ the sum approaches $1$, consistent with a positive series whose terms decay like $1/k^2$.
+**Check.** The closed form $\frac{n}{n+1}$ gives $\frac45$ as well, and as $n \to \infty$ the sum approaches 1, consistent with a positive series whose terms decay like $1/k^2$.
 
 ### Common mistake
 
-Leaving the intermediate fractions in the answer, or cancelling the wrong ones. In the split form only $1$ and $-\frac{1}{n+1}$ survive; a common slip is pairing $-\frac12$ with $-\frac12$ and losing the first term, which returns $\frac12 - \frac{1}{n+1}$ instead of $1 - \frac{1}{n+1}$.
+Leaving the intermediate fractions in the answer, or cancelling the wrong ones. In the split form only 1 and $-\frac{1}{n+1}$ survive; a common slip is pairing $-\frac12$ with $-\frac12$ and losing the first term, which returns $\frac12 - \frac{1}{n+1}$ instead of $1 - \frac{1}{n+1}$.

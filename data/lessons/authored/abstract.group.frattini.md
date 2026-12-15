@@ -44,4 +44,4 @@ Compute $\Phi(G)$ for a finite $p$-group and check the nongenerator property.
 
 ### Counterexample
 
-The nongenerator description fails for infinite groups, where it can be vacuous. In $(\mathbb{Z}, +)$ the maximal subgroups are the subgroups $p\mathbb{Z}$ for primes $p$, whose intersection is $\{0\}$, so $\Phi = \{0\}$; but the element $6$ is a nongenerator in the sense that $\langle 6, S\rangle = \mathbb{Z}$ can hold with $S$ not generating, since $\langle 6, 35\rangle = \mathbb{Z}$ and neither alone does. Finiteness is what makes the maximal-subgroup argument work.
+The nongenerator description fails for infinite groups, where it can be vacuous. In $(\mathbb{Z}, +)$ the maximal subgroups are the subgroups $p\mathbb{Z}$ for primes $p$, whose intersection is $\{0\}$, so $\Phi = \{0\}$; but the element 6 is a nongenerator in the sense that $\langle 6, S\rangle = \mathbb{Z}$ can hold with $S$ not generating, since $\langle 6, 35\rangle = \mathbb{Z}$ and neither alone does. Finiteness is what makes the maximal-subgroup argument work.

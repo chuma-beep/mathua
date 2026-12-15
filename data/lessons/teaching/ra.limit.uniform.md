@@ -20,7 +20,7 @@ If $f : K \to Y$ is continuous and $K$ is compact, then $f$ is uniformly continu
 
 ## Proof
 
-Suppose not. Then there is $\varepsilon > 0$ and sequences $x_n, y_n \in K$ with $d(x_n, y_n) < 1/n$ but $d(f(x_n), f(y_n)) \ge \varepsilon$. By compactness pass to a subsequence with $x_{n_k} \to x \in K$; then $y_{n_k} \to x$ as well, because $d(y_{n_k}, x) \le d(y_{n_k}, x_{n_k}) + d(x_{n_k}, x) \to 0$. Continuity at $x$ gives both $f(x_{n_k}) \to f(x)$ and $f(y_{n_k}) \to f(x)$, so their distance tends to $0$, contradicting the lower bound $\varepsilon$.
+Suppose not. Then there is $\varepsilon > 0$ and sequences $x_n, y_n \in K$ with $d(x_n, y_n) < 1/n$ but $d(f(x_n), f(y_n)) \ge \varepsilon$. By compactness pass to a subsequence with $x_{n_k} \to x \in K$; then $y_{n_k} \to x$ as well, because $d(y_{n_k}, x) \le d(y_{n_k}, x_{n_k}) + d(x_{n_k}, x) \to 0$. Continuity at $x$ gives both $f(x_{n_k}) \to f(x)$ and $f(y_{n_k}) \to f(x)$, so their distance tends to 0, contradicting the lower bound $\varepsilon$.
 
 ## Worked example
 

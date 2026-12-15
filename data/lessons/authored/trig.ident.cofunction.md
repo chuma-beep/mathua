@@ -48,7 +48,7 @@ Use a cofunction identity to evaluate $\sin(60^\circ)$.
 
 **Answer.** $\sin 60^\circ = \sqrt3/2$.
 
-**Check.** The standard $30$-$60$-$90$ triangle has the side opposite $60^\circ$ of length $\sqrt3$ and hypotenuse $2$, confirming $\sqrt3/2$.
+**Check.** The standard 30-60-90 triangle has the side opposite $60^\circ$ of length $\sqrt3$ and hypotenuse 2, confirming $\sqrt3/2$.
 
 ### Counterexample
 

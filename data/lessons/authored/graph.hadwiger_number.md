@@ -30,7 +30,7 @@ A proper $k$-colouring with $k=\\chi$ can be refined greedily, but the direct im
 
 ## Worked example
 
-**Step 1.** $\\chi(C_5)=3$ and $C_5$ has no $K_4$ minor because a $4$-vertex minor needs at least four branch sets.
+**Step 1.** $\\chi(C_5)=3$ and $C_5$ has no $K_4$ minor because a 4-vertex minor needs at least four branch sets.
 **Step 2.** Contracting two edges of $C_5$ gives a triangle, so $K_3$ is a minor.
 **Step 3.** Hence $\\mathrm{had}(C_5)=3=\\chi(C_5)$ and Hadwigers bound holds with equality.
 
@@ -40,4 +40,4 @@ A proper $k$-colouring with $k=\\chi$ can be refined greedily, but the direct im
 
 ### Common mistake
 
-Reading the Hadwiger number as the clique number: $C_5$ has clique number $2$ but Hadwiger number $3$.
+Reading the Hadwiger number as the clique number: $C_5$ has clique number 2 but Hadwiger number 3.

@@ -36,7 +36,7 @@ For \(a_n=1/n^2\) the condensed series is
 \[
 \sum_{k\ge 0}2^k\frac{1}{(2^k)^2}=\sum_{k\ge 0}2^{-k}=2.
 \]
-The original series sums to \(\pi^2/6=1.644934\). The condensed sum is not equal to it; the test only compares convergence. The block estimate shows why both converge: on the block \(2^k\le n<2^{k+1}\) there are \(2^k\) terms, each between \(1/2^{2k+2}\) and \(1/2^{2k}\), so the block lies between \(2^{-k-2}\) and \(2^{-k}\). Summing the upper bounds gives \(2\) and the lower bounds give \(1/2\), and both are finite geometric series.
+The original series sums to \(\pi^2/6=1.644934\). The condensed sum is not equal to it; the test only compares convergence. The block estimate shows why both converge: on the block \(2^k\le n<2^{k+1}\) there are \(2^k\) terms, each between \(1/2^{2k+2}\) and \(1/2^{2k}\), so the block lies between \(2^{-k-2}\) and \(2^{-k}\). Summing the upper bounds gives 2 and the lower bounds give \(1/2\), and both are finite geometric series.
 
 ## Derivation
 
@@ -48,7 +48,7 @@ The block has \(2^k\) terms, so
 \[
 2^ka_{2^{k+1}}\le \sum_{n=2^k}^{2^{k+1}-1}a_n\le 2^ka_{2^k}.
 \]
-Summing over \(k\) from \(0\) to \(K\) and dropping the first term,
+Summing over \(k\) from 0 to \(K\) and dropping the first term,
 \[
 \frac12\sum_{k=1}^{K+1}2^ka_{2^k}\le \sum_{n=1}^{2^{K+1}-1}a_n\le \sum_{k=0}^{K}2^ka_{2^k}.
 \]

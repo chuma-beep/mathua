@@ -36,7 +36,7 @@ Take $g=1$ and target $(0.5,0.5)$, and compare with the straight line $y=x$.
 
 **Step 3.** A direct estimate at the matching $\theta\approx2.0$ gives $T\approx1.24$.
 
-**Answer.** The cycloid descends in about $1.24$ against $1.41$ for the straight line, a $12\%$ saving.
+**Answer.** The cycloid descends in about 1.24 against 1.41 for the straight line, a $12\%$ saving.
 
 **Check.** A cycloid is steeper at the start, so the particle gains speed early, which is why it arrives sooner even though the path is longer.
 

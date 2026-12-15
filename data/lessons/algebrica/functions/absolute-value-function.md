@@ -76,11 +76,11 @@ The [indefinite integral](<../indefinite-integrals>) of the absolute value funct
 
 ## Theorem (the absolute value function is piecewise linear)
 
-$|x|=x$ for $x\ge0$ and $-x$ for $x<0$; the graph is a V with vertex at the origin, slope $1$ on the right and $-1$ on the left, and $|x|=\sqrt{x^2}$.
+$|x|=x$ for $x\ge0$ and $-x$ for $x<0$; the graph is a V with vertex at the origin, slope 1 on the right and $-1$ on the left, and $|x|=\sqrt{x^2}$.
 
 ## Proof
 
-The two branches agree at $0$, so the definition is consistent; each branch is linear with the stated slope. Squaring either branch gives $x^2$, and the nonnegative square root is $|x|$, which proves the identity.
+The two branches agree at 0, so the definition is consistent; each branch is linear with the stated slope. Squaring either branch gives $x^2$, and the nonnegative square root is $|x|$, which proves the identity.
 
 ## Worked example
 

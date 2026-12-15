@@ -26,9 +26,9 @@ Compare a constant step with \(\eta_k=0.1/(1+k/10)\) on a noisy quadratic.
 
 **Step 1. Constant step.** The iterates settle in a ball of radius proportional to \(0.1\sigma^2/(2\mu)\).
 
-**Step 2. Decaying step at \(k=10\).** The step is \(0.05\), halving the noise floor but doubling the time constant.
+**Step 2. Decaying step at \(k=10\).** The step is 0.05, halving the noise floor but doubling the time constant.
 
-**Step 3. Decaying step at \(k=90\).** The step is \(0.01\), so the floor falls by a factor of ten and convergence slows proportionally.
+**Step 3. Decaying step at \(k=90\).** The step is 0.01, so the floor falls by a factor of ten and convergence slows proportionally.
 
 **Answer.** The schedule trades convergence speed for a lower final error, and the trade is set by the decay rate.
 

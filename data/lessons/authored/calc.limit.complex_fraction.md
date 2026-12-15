@@ -48,12 +48,12 @@ Put the difference over the common denominator \((x-2)(x+2)\):
 \[
 \frac{x + 2 - 4}{(x-2)(x+2)} = \frac{x - 2}{(x-2)(x+2)} = \frac{1}{x+2}
 \]
-for \(x \neq 2\). The reduced expression is continuous at \(2\), so the limit is \(1/(2+2) = 1/4\).
+for \(x \neq 2\). The reduced expression is continuous at 2, so the limit is \(1/(2+2) = 1/4\).
 
 **Answer.** \(1/4\).
 
-**Check.** At \(x = 2.01\) the original difference is \(100 - 4/(0.0401) = 100 - 99.7506 = 0.2494\), close to \(0.25\).
+**Check.** At \(x = 2.01\) the original difference is \(100 - 4/(0.0401) = 100 - 99.7506 = 0.2494\), close to 0.25.
 
 ### Common mistake
 
-Do not cancel terms of a sum. In \((x + 2 - 4)/((x-2)(x+2))\) the \(x-2\) in the numerator cancels the factor \(x-2\) in the denominator only after the numerator is fully factored. Cancelling the \(2\) with the \(x+2\) is invalid.
+Do not cancel terms of a sum. In \((x + 2 - 4)/((x-2)(x+2))\) the \(x-2\) in the numerator cancels the factor \(x-2\) in the denominator only after the numerator is fully factored. Cancelling the 2 with the \(x+2\) is invalid.

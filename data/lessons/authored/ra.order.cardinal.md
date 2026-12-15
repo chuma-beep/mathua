@@ -26,7 +26,7 @@ The map $a \mapsto \{a\}$ is injective. Suppose $f : A \to \mathcal{P}(A)$ were 
 
 ## Worked example
 
-Take $A = \{1,2,3\}$ and the map $f(a) = \{a\}$ followed by every set containing $1$.
+Take $A = \{1,2,3\}$ and the map $f(a) = \{a\}$ followed by every set containing 1.
 
 **Step 1.** $|\mathcal{P}(A)| = 2^3 = 8$.
 

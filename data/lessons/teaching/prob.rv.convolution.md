@@ -38,7 +38,7 @@ Substituting $x=z-y$ turns this into the stated convolution. The discrete case i
 
 ## Worked example
 
-Let $X$ and $Y$ be independent exponential variables with rate $2$. Find the density of $Z=X+Y$ at $z=1$.
+Let $X$ and $Y$ be independent exponential variables with rate 2. Find the density of $Z=X+Y$ at $z=1$.
 
 **Step 1.** For $z>0$ the integrand is nonzero when $0<x<z$, so
 $$f_Z(z)=\int_0^z 4e^{-2x}e^{-2(z-x)}\,dx.$$

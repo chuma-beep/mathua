@@ -28,7 +28,7 @@ Show $x^3 + x - 1 = 0$ has a root in $(0,1)$.
 
 **Step 1.** $f(0) = -1 < 0$ and $f(1) = 1 > 0$.
 
-**Step 2.** $f$ is continuous and $0$ lies between the endpoint values.
+**Step 2.** $f$ is continuous and 0 lies between the endpoint values.
 
 **Step 3.** The theorem gives $c \in (0,1)$ with $f(c) = 0$.
 

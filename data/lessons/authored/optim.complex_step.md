@@ -32,7 +32,7 @@ Approximate \(f'(1)\) for \(f(x) = x^2\) by the complex step \(h = 10^{-20}\).
 
 **Answer.** \(f'(1) = 2\) exactly, with no step-size tuning.
 
-**Check.** For \(f(x) = \sin x\) at \(x = 0\), \(\operatorname{Im}\sin(ih)/h = \sinh(h)/h \approx 1 + h^2/6\), which is \(1\) to machine precision for \(h = 10^{-20}\).
+**Check.** For \(f(x) = \sin x\) at \(x = 0\), \(\operatorname{Im}\sin(ih)/h = \sinh(h)/h \approx 1 + h^2/6\), which is 1 to machine precision for \(h = 10^{-20}\).
 
 ## Derivation
 

@@ -26,9 +26,9 @@ Check the shape before using the rule. A histogram with a long tail or two peaks
 
 Heights in a population are approximately normal with mean 170 cm and standard deviation 8 cm. Use the empirical rule to give intervals containing about 68, 95 and 99.7 percent of the population, and estimate how many of 2000 people fall above 186 cm.
 
-1. One standard deviation gives \(170\pm8\), that is \(162\) to \(178\) cm, holding about 68 percent.
-2. Two standard deviations give \(170\pm16\), that is \(154\) to \(186\) cm, holding about 95 percent.
-3. Three standard deviations give \(170\pm24\), that is \(146\) to \(194\) cm, holding about 99.7 percent.
+1. One standard deviation gives \(170\pm8\), that is 162 to 178 cm, holding about 68 percent.
+2. Two standard deviations give \(170\pm16\), that is 154 to 186 cm, holding about 95 percent.
+3. Three standard deviations give \(170\pm24\), that is 146 to 194 cm, holding about 99.7 percent.
 4. The value 186 is two standard deviations above the mean. About 5 percent lies outside the two-sigma interval, and symmetry puts about 2.5 percent in each tail, so roughly \(0.025\times2000=50\) people exceed 186 cm.
 
 ## Derivation

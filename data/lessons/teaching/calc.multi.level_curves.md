@@ -40,7 +40,7 @@ Take $f(x,y)=x^2+4y^2$ and the level $c=4$, which is the ellipse $x^2/4+y^2=1$.
 
 **Step 3.** The ellipse's top point is $(0,1)$ and its tangent there is horizontal, as the normal-direction argument predicts.
 
-**Step 4.** At $p=(\sqrt2,\tfrac{1}{\sqrt2})$ we get $\nabla f=(2\sqrt2,4\sqrt2)$, a normal with slope $2$, so the tangent slope is $-\tfrac12$.
+**Step 4.** At $p=(\sqrt2,\tfrac{1}{\sqrt2})$ we get $\nabla f=(2\sqrt2,4\sqrt2)$, a normal with slope 2, so the tangent slope is $-\tfrac12$.
 
 **Answer.** The tangent at $(0,1)$ is $y=1$ and the tangent at $(\sqrt2,\tfrac{1}{\sqrt2})$ has slope $-\tfrac12$.
 

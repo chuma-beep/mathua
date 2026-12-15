@@ -34,7 +34,7 @@ A **metric space** is a pair \((X,d)\). The same set can carry many metrics, and
 d(x,y) = \begin{cases} 0 & x = y, \\ 1 & x \ne y. \end{cases}
 \]
 
-Identity and symmetry are immediate. For the triangle inequality, if \(x = z\) then the left side is \(0\) and there is nothing to prove. If \(x \ne z\), then \(y\) differs from at least one of \(x\) and \(z\), so the right side is at least \(1\), which equals the left side. Hence \(d\) is a metric. It is the metric of pure distinctness: every two different points are equally far apart.
+Identity and symmetry are immediate. For the triangle inequality, if \(x = z\) then the left side is 0 and there is nothing to prove. If \(x \ne z\), then \(y\) differs from at least one of \(x\) and \(z\), so the right side is at least 1, which equals the left side. Hence \(d\) is a metric. It is the metric of pure distinctness: every two different points are equally far apart.
 
 **The taxicab metric.** On \(\mathbb{R}^2\), define
 
@@ -60,7 +60,7 @@ The Euclidean metric gives \(d_2(P,Q) = \sqrt{3^2 + 4^2} = 5\) and the sup metri
 
 **Counterexample.** On \(X = \mathbb{R}\), the formula \(d(x,y) = (x-y)^2\) satisfies identity and symmetry, yet it fails the triangle inequality: \(d(0,2) = 4\) while \(d(0,1) + d(1,2) = 1 + 1 = 2\). Squaring the distance is not a relabelling of it, and the triangle inequality is exactly what rules the formula out.
 
-A weaker structure drops the identity axiom. On \(\mathbb{R}\), set \(d(x,y) = 0\) when \(\lfloor x \rfloor = \lfloor y \rfloor\) and \(d(x,y) = 1\) otherwise. Distinct points in the same unit interval, such as \(0.2\) and \(0.7\), then have distance \(0\). Symmetry holds and the triangle inequality holds because the value depends only on the integer part of each point. This is a **pseudometric**: two different points can be indistinguishable, and the open sets it defines identify them.
+A weaker structure drops the identity axiom. On \(\mathbb{R}\), set \(d(x,y) = 0\) when \(\lfloor x \rfloor = \lfloor y \rfloor\) and \(d(x,y) = 1\) otherwise. Distinct points in the same unit interval, such as 0.2 and 0.7, then have distance 0. Symmetry holds and the triangle inequality holds because the value depends only on the integer part of each point. This is a **pseudometric**: two different points can be indistinguishable, and the open sets it defines identify them.
 
 ## Open Balls and Why the Axioms Matter
 
@@ -70,7 +70,7 @@ For \(x \in X\) and \(r > 0\), the **open ball** of radius \(r\) about \(x\) is
 B(x,r) = \{\, y \in X : d(x,y) < r \,\}.
 \]
 
-In the discrete metric, \(B(x,1) = \{x\}\), because every other point is at distance \(1\), while \(B(x,2) = X\), because \(1 < 2\). In the taxicab plane, \(B((0,0),2)\) is the diamond with vertices \((2,0)\), \((0,2)\), \((-2,0)\) and \((0,-2)\); in the Euclidean plane the same radius gives a disk. The ball is where the metric becomes visible.
+In the discrete metric, \(B(x,1) = \{x\}\), because every other point is at distance 1, while \(B(x,2) = X\), because \(1 < 2\). In the taxicab plane, \(B((0,0),2)\) is the diamond with vertices \((2,0)\), \((0,2)\), \((-2,0)\) and \((0,-2)\); in the Euclidean plane the same radius gives a disk. The ball is where the metric becomes visible.
 
 Balls also show why the axioms are exactly the right ones. A sequence converges to \(x\) precisely when every ball about \(x\) contains all but finitely many terms:
 
@@ -86,4 +86,4 @@ A map \(f: X \to Y\) between metric spaces is continuous at \(x\) precisely when
 
 which says \(f(B_X(x,\delta)) \subseteq B_Y(f(x),\varepsilon)\). Both definitions use only the three axioms, through the ball. That is the sense in which the axioms generate the whole theory: open sets are unions of balls, closed sets are their complements and compactness is a covering by balls.
 
-The metric still carries more than topology needs. Replacing \(d\) by \(\min(d,1)\) keeps every ball of radius at most \(1\) and therefore keeps the same open sets, so the same continuous maps and the same convergent sequences, while changing every distance larger than \(1\). Topology is what survives that change: it keeps the open sets and forgets the scale.
+The metric still carries more than topology needs. Replacing \(d\) by \(\min(d,1)\) keeps every ball of radius at most 1 and therefore keeps the same open sets, so the same continuous maps and the same convergent sequences, while changing every distance larger than 1. Topology is what survives that change: it keeps the open sets and forgets the scale.

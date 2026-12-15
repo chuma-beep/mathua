@@ -44,7 +44,7 @@ Place four queens on a $4\times4$ board so that no two share a row, column or di
 
 **Answer.** There are two solutions for $n=4$, written as the column of the queen in each row.
 
-**Check.** For $(2,4,1,3)$ the differences row minus column are $1-2=-1$, $2-4=-2$, $3-1=2$, $4-3=1$, all distinct, and the sums are $3,6,4,7$, all distinct, so no two queens share a diagonal.
+**Check.** For $(2,4,1,3)$ the differences row minus column are $1-2=-1$, $2-4=-2$, $3-1=2$, $4-3=1$, all distinct, and the sums are 3,6,4,7, all distinct, so no two queens share a diagonal.
 
 ### Common mistake
 

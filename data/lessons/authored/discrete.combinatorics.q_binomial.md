@@ -30,7 +30,7 @@ after reindexing $i=k-j+1$. The value is a count, hence an integer, and the $q$-
 
 ## Worked example
 
-Count the $2$-dimensional subspaces of $\mathbb F_2^4$, that is $\binom42_2$.
+Count the 2-dimensional subspaces of $\mathbb F_2^4$, that is $\binom42_2$.
 
 **Step 1.** $\binom42_2=\dfrac{(2^{4-2+1}-1)(2^{4-2+2}-1)}{(2^1-1)(2^2-1)}=\dfrac{(2^3-1)(2^4-1)}{(2-1)(4-1)}$.
 
@@ -40,7 +40,7 @@ Count the $2$-dimensional subspaces of $\mathbb F_2^4$, that is $\binom42_2$.
 
 **Answer.** $\binom42_2=35$ two-dimensional subspaces.
 
-**Check.** Each of the $35$ planes contains $2^2-1=3$ nonzero vectors, and the $15$ nonzero vectors of $\mathbb F_2^4$ are covered exactly $35\cdot3/15=7$ times, so every nonzero vector lies in seven planes, which matches the duality $\binom42_2=\binom42_2$ and the number of planes through a line, $7$.
+**Check.** Each of the 35 planes contains $2^2-1=3$ nonzero vectors, and the 15 nonzero vectors of $\mathbb F_2^4$ are covered exactly $35\cdot3/15=7$ times, so every nonzero vector lies in seven planes, which matches the duality $\binom42_2=\binom42_2$ and the number of planes through a line, 7.
 
 ### Common mistake
 

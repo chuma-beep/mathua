@@ -31,7 +31,7 @@ Compute the expected count in each cell under independence and compare with the 
 2. Under independence the expected count in a cell is row total times column total divided by the grand total.
 3. For women who own: \(25\times30/60=12.5\).
 4. For women who do not: \(25\times30/60=12.5\).
-5. For men who own: \(35\times30/60=17.5\), and for men who do not: \(17.5\).
+5. For men who own: \(35\times30/60=17.5\), and for men who do not: 17.5.
 6. The observed 18 owners among women exceeds 12.5, and the observed 23 non-owners among men exceeds 17.5, so ownership and sex are associated in this sample.
 
 ## Derivation

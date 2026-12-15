@@ -38,7 +38,7 @@ Same $A=\begin{pmatrix}4&1\\1&3\end{pmatrix}$, $b=(1,2)$, $x_0=0$.
 
 **Answer.** One sweep gives $(0.25,\,0.5833)$ where Jacobi needed two.
 
-**Check.** $T_{GS}=\begin{pmatrix}0&-0.25\\0&0.0833\end{pmatrix}$ with $\rho=0.0833$, against Jacobi's $0.2887$; the exact solution is $(0.0909,0.6364)$.
+**Check.** $T_{GS}=\begin{pmatrix}0&-0.25\\0&0.0833\end{pmatrix}$ with $\rho=0.0833$, against Jacobi's 0.2887; the exact solution is $(0.0909,0.6364)$.
 
 ### Common mistake
 

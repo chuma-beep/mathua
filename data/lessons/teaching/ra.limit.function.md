@@ -30,11 +30,11 @@ Compute $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$.
 
 **Step 2.** For $x \ne 3$ the quotient equals $x + 3$.
 
-**Step 3.** As $x \to 3$ this tends to $6$.
+**Step 3.** As $x \to 3$ this tends to 6.
 
-**Answer.** The limit is $6$, and $f(3)$ is undefined, which does not matter for a limit.
+**Answer.** The limit is 6, and $f(3)$ is undefined, which does not matter for a limit.
 
-**Check.** At $x = 3.01$ the quotient is $6.01$ and at $x = 2.99$ it is $5.99$, both near $6$.
+**Check.** At $x = 3.01$ the quotient is 6.01 and at $x = 2.99$ it is 5.99, both near 6.
 
 ### Counterexample
 

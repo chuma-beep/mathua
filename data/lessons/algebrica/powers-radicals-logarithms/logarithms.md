@@ -296,7 +296,7 @@ The exponential $b^x$ is strictly monotone with range $(0,\infty)$, hence biject
 **Step 2.** $\log_{10}0.01=-2$ because $10^{-2}=0.01$.
 **Step 3.** $\log_5 1=0$ because $5^0=1$.
 
-**Answer.** $3$, $-2$ and $0$.
+**Answer.** 3, $-2$ and 0.
 
 **Check.** $2^{3}=8$, $10^{-2}=0.01$, $5^0=1$, each confirming the definition.
 

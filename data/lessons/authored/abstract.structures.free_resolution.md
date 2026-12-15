@@ -34,13 +34,13 @@ Build a free resolution of $\mathbb{Z}/2$ over $\mathbb{Z}$.
 
 **Step 1.** $F_0 = \mathbb{Z}$ maps onto $\mathbb{Z}/2$ by reduction.
 
-**Step 2.** The kernel is $2\mathbb{Z} \cong \mathbb{Z}$, so $F_1 = \mathbb{Z}$ with multiplication by $2$.
+**Step 2.** The kernel is $2\mathbb{Z} \cong \mathbb{Z}$, so $F_1 = \mathbb{Z}$ with multiplication by 2.
 
 **Step 3.** The map $F_1 \to F_0$ is injective, so the resolution terminates.
 
 **Answer.** $0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$ is a free resolution.
 
-**Check.** Exactness at the middle holds because the image of multiplication by $2$ is exactly the kernel of reduction mod $2$, and the other spots are exact by construction.
+**Check.** Exactness at the middle holds because the image of multiplication by 2 is exactly the kernel of reduction mod 2, and the other spots are exact by construction.
 
 ### Counterexample
 

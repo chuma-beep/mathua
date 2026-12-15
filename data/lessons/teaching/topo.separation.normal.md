@@ -36,7 +36,7 @@ Now $A$ and $B$ are disjoint and closed, so no point has $f(x)=g(x)=0$. Set
 $$ U = \{x : f(x) < g(x)\}, \qquad V = \{x : g(x) < f(x)\}. $$
 Both are open because $f-g$ is continuous. If $a \in A$ then $f(a)=0$ and $g(a)>0$ (as $a \notin B$), so $a \in U$; symmetrically $B \subseteq V$. And $U \cap V = \emptyset$ since no point can satisfy both strict inequalities. $\square$
 
-The same distance functions give Urysohn's lemma directly in metric spaces: $x \mapsto f(x)/(f(x)+g(x))$ is continuous, $0$ on $A$, $1$ on $B$.
+The same distance functions give Urysohn's lemma directly in metric spaces: $x \mapsto f(x)/(f(x)+g(x))$ is continuous, 0 on $A$, 1 on $B$.
 
 ## Worked example
 

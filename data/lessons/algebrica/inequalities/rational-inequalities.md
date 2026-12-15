@@ -156,7 +156,7 @@ On an interval containing no zero of $p$ or $q$, neither factor changes sign, so
 
 Solve $\dfrac{x-1}{x+2}\ge0$.
 
-**Step 1.** Critical points $1$ (numerator) and $-2$ (denominator, excluded).
+**Step 1.** Critical points 1 (numerator) and $-2$ (denominator, excluded).
 
 **Step 2.** Test $x=-3$: $(-4)/(-1)=4>0$; $x=0$: $-1/2<0$; $x=2$: $1/4>0$.
 

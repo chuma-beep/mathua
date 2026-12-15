@@ -23,7 +23,7 @@ $$ \log|f(0)|=\sum_{k=1}^{N}\log\frac{|a_k|}{R}+\frac{1}{2\pi}\int_0^{2\pi}\log|
 
 ## Proof
 
-Write $f(z)=B(z)g(z)$ where $B(z)=\prod_k\frac{R(z-a_k)}{R^2-\overline{a_k}z}$ is the finite Blaschke product and $g$ is analytic and zero-free on $|z|\le R$. Each factor of $B$ has modulus $1$ on $|z|=R$, so $\log|f|=\log|g|$ there, while at $0$ we have $|B(0)|=\prod|a_k|/R$. Since $g$ is zero-free, $\log|g|$ is harmonic, and the mean value property gives $\log|g(0)|=\frac{1}{2\pi}\int\log|g(Re^{i\theta})|d\theta$. Adding $\log|B(0)|$ gives the formula.
+Write $f(z)=B(z)g(z)$ where $B(z)=\prod_k\frac{R(z-a_k)}{R^2-\overline{a_k}z}$ is the finite Blaschke product and $g$ is analytic and zero-free on $|z|\le R$. Each factor of $B$ has modulus 1 on $|z|=R$, so $\log|f|=\log|g|$ there, while at 0 we have $|B(0)|=\prod|a_k|/R$. Since $g$ is zero-free, $\log|g|$ is harmonic, and the mean value property gives $\log|g(0)|=\frac{1}{2\pi}\int\log|g(Re^{i\theta})|d\theta$. Adding $\log|B(0)|$ gives the formula.
 
 ## Worked example
 
@@ -35,7 +35,7 @@ Apply the formula to $f(z)=z-\tfrac12$ on $|z|\le1$.
 
 **Step 3.** The formula predicts $\frac{1}{2\pi}\int_0^{2\pi}\log|e^{i\theta}-\tfrac12|\,d\theta=0$.
 
-**Answer.** The mean of $\log|e^{i\theta}-\tfrac12|$ over the unit circle is $0$, and $\log|f(0)|=-\log2$.
+**Answer.** The mean of $\log|e^{i\theta}-\tfrac12|$ over the unit circle is 0, and $\log|f(0)|=-\log2$.
 
 **Check.** Directly, $|e^{i\theta}-\frac12|^2=\frac54-\cos\theta$, and the identity $\frac{1}{2\pi}\int_0^{2\pi}\log(a-b\cos\theta)d\theta=\log\frac{a+\sqrt{a^2-b^2}}{2}$ with $a=\frac54$, $b=1$ gives $\log\frac{5/4+3/4}{2}=\log1=0$, confirming the formula.
 

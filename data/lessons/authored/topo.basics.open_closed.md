@@ -20,7 +20,7 @@ Finiteness is essential in the second statement. Each interval \((-1/n, 1/n)\) i
 \[
 \bigcap_{n \ge 1} \left(-\tfrac{1}{n}, \tfrac{1}{n}\right) = \{0\},
 \]
-and \(\{0\}\) is not open: every ball about \(0\) contains points other than \(0\).
+and \(\{0\}\) is not open: every ball about 0 contains points other than 0.
 
 An equivalent formulation is often easier to use. A set \(U\) is open exactly when every point of \(U\) is the centre of a ball contained in \(U\), which is the same sentence with the quantifiers written in a different order.
 
@@ -40,7 +40,7 @@ Taking complements turns the open-set proposition into its dual. Arbitrary inter
 \[
 \bigcup_{n \ge 1} \left[\tfrac{1}{n}, 1\right] = (0,1],
 \]
-and \((0,1]\) is not closed because the sequence \(1/n\) lies in it and converges to \(0 \notin (0,1]\). Its complement \((-\infty, 0] \cup (1,\infty)\) also fails to be open at \(0\).
+and \((0,1]\) is not closed because the sequence \(1/n\) lies in it and converges to \(0 \notin (0,1]\). Its complement \((-\infty, 0] \cup (1,\infty)\) also fails to be open at 0.
 
 ## Properties
 
@@ -48,7 +48,7 @@ Open and closed are independent labels, not opposites.
 
 - In any metric space, \(\varnothing\) and \(X\) are both open and closed. The empty set is open by vacuity, and its complement \(X\) is open; the same argument with the two exchanged gives the other two facts.
 - In the discrete metric, where \(d(x,y) = 1\) for \(x \ne y\), the ball \(B(x,1) = \{x\}\) lies inside every set containing \(x\), so every subset is open. Every subset is also closed, since its complement is another subset and therefore open.
-- In \(\mathbb{R}\) with the usual metric, \([0,1)\) is neither open nor closed. It is not open because no ball about \(0\) stays inside it, and it is not closed because \(1\) is the limit of the sequence \(1 - 1/n\) inside the set but \(1 \notin [0,1)\).
+- In \(\mathbb{R}\) with the usual metric, \([0,1)\) is neither open nor closed. It is not open because no ball about 0 stays inside it, and it is not closed because 1 is the limit of the sequence \(1 - 1/n\) inside the set but \(1 \notin [0,1)\).
 
 The logical relations are worth stating separately, because a common error is to read "not open" as "closed":
 

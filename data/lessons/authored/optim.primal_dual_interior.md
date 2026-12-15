@@ -24,7 +24,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 Solve the perturbed system for "minimise \(x\) subject to \(x-s=1\), \(s\ge0\)" at parameter \(\mu=1\).
 
-**Step 1. Write the conditions.** \(x-s=1\), the dual residual is satisfied with multiplier \(1\), and \(xs=\mu\).
+**Step 1. Write the conditions.** \(x-s=1\), the dual residual is satisfied with multiplier 1, and \(xs=\mu\).
 
 **Step 2. Eliminate \(s\).** \(s=x-1\), so \(x(x-1)=1\), giving \(x^2-x-1=0\).
 

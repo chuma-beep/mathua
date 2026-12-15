@@ -38,4 +38,4 @@ Simplify $3\sqrt2+5\sqrt2-\sqrt8$.
 
 ### Common mistake
 
-Writing $\sqrt2+\sqrt3=\sqrt5$. Radicals add only when the radicands match; $1.4142+1.7321=3.1463$, not $2.2361$.
+Writing $\sqrt2+\sqrt3=\sqrt5$. Radicals add only when the radicands match; $1.4142+1.7321=3.1463$, not 2.2361.

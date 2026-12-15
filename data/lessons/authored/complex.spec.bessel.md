@@ -43,7 +43,7 @@ Compute $J_0(1)$ from the series to four decimals.
 
 **Answer.** $J_0(1) \approx 0.7652$.
 
-**Check.** The known value is $0.7651976866$, and the differential equation at $z=1$ is consistent with $J_0''(1) = -J_0(1) - J_0'(1) \approx -0.7652 + 0.4401 = -0.3251$.
+**Check.** The known value is 0.7651976866, and the differential equation at $z=1$ is consistent with $J_0''(1) = -J_0(1) - J_0'(1) \approx -0.7652 + 0.4401 = -0.3251$.
 
 ### Common mistake
 

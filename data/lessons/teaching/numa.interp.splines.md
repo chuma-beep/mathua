@@ -24,7 +24,7 @@ Writing $M_i=s''(x_i)$ and integrating the piecewise linear $s''$ twice gives th
 
 ## Worked example
 
-**Step 1.** Nodes $0,1,2$ with values $0,1,0$, natural ends ($M_0=M_2=0$).
+**Step 1.** Nodes 0,1,2 with values 0,1,0, natural ends ($M_0=M_2=0$).
 **Step 2.** The single interior equation is $\frac16M_0+\frac23M_1+\frac16M_2=\frac{y_2-2y_1+y_0}{1}=-2$, so $M_1=-3$.
 **Step 3.** On $[0,1]$, $s(x)=\frac{M_1}{6}((x-0)^3-(x-0))+\frac{y_1-y_0}{1}x$... substituting: $s(x)=-\frac12(x^3-x)+x=-\frac12x^3+\frac32x$.
 

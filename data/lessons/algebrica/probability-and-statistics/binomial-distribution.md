@@ -225,18 +225,18 @@ When the number of trials \( n \) is large and the probability of success \( p \
 
 ## Worked example
 
-A machine produces a defective part with probability \(0.05\), independently from part to part. In a batch of 20 parts, find the probability of exactly two defectives, the mean and the variance.
+A machine produces a defective part with probability 0.05, independently from part to part. In a batch of 20 parts, find the probability of exactly two defectives, the mean and the variance.
 
 1. With \(n=20\), \(p=0.05\) and \(q=0.95\),
 \[
 P(X=2)=\binom{20}{2}(0.05)^2(0.95)^{18}.
 \]
-2. The coefficient is \(190\), the powers are \(0.0025\) and about \(0.3972\), so
+2. The coefficient is 190, the powers are 0.0025 and about 0.3972, so
 \[
 P(X=2)\approx190\cdot0.0025\cdot0.3972\approx0.1887.
 \]
 3. The mean is \(np=1\) defective part.
-4. The variance is \(npq=20\cdot0.05\cdot0.95=0.95\), so the standard deviation is about \(0.975\).
+4. The variance is \(npq=20\cdot0.05\cdot0.95=0.95\), so the standard deviation is about 0.975.
 
 ## Derivation
 

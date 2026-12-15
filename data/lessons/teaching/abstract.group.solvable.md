@@ -42,7 +42,7 @@ Show $S_4$ is solvable.
 
 **Step 3.** So all factors are abelian and $S_4$ is solvable.
 
-**Answer.** $S_4$ is solvable, with derived length $3$.
+**Answer.** $S_4$ is solvable, with derived length 3.
 
 **Check.** The derived series is $S_4 \trianglerighteq A_4 \trianglerighteq V \trianglerighteq \{e\}$, terminating as required, and no shorter series exists since $A_4$ is nonabelian.
 

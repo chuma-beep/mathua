@@ -26,7 +26,7 @@ Let $u=\log_{10} a$ and $v=\log_{10} b$. Then $v-u=\log_{10} b-\log_{10} a=\log_
 
 ## Worked example
 
-Place $3$ and $300$ on a base-$10$ log axis and find the distance between them and the halfway mark.
+Place 3 and 300 on a base-10 log axis and find the distance between them and the halfway mark.
 
 **Step 1.** Coordinates: $\log_{10} 3 \approx 0.4771$ and $\log_{10} 300 \approx 2.4771$.
 
@@ -34,10 +34,10 @@ Place $3$ and $300$ on a base-$10$ log axis and find the distance between them a
 
 **Step 3.** Midpoint coordinate: $(0.4771+2.4771)/2=1.4771$, so the mark is $10^{1.4771}\approx 30$.
 
-**Answer.** The marks are two decades apart and the halfway mark is $30$.
+**Answer.** The marks are two decades apart and the halfway mark is 30.
 
 **Check.** $\sqrt{3\cdot 300}=\sqrt{900}=30$, and $30/3=10^1$ while $300/30=10^1$, so each half is one decade.
 
 ### Common mistake
 
-Taking the arithmetic mean $151.5$ as the midpoint. That number is far to the right of centre: $\log_{10}151.5\approx 2.18$, which is $1.71$ decades above $3$ and only $0.29$ below $300$.
+Taking the arithmetic mean 151.5 as the midpoint. That number is far to the right of centre: $\log_{10}151.5\approx 2.18$, which is 1.71 decades above 3 and only 0.29 below 300.

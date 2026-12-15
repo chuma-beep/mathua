@@ -34,9 +34,9 @@ Linearising the loss, $\ell(x')\approx\ell(x)+\nabla_x\ell^{\mathsf T}(x'-x)$, w
 **Step 2.** The sign vector is $(1,-1,1)$.
 **Step 3.** The perturbation is $(0.03,-0.06,0.03)$ and the predicted loss increase is $0.03(3.5)=0.105$.
 
-**Answer.** increase $0.105$ from a perturbation of maximum size $0.03$.
+**Answer.** increase 0.105 from a perturbation of maximum size 0.03.
 
-**Check.** At $\varepsilon=0.3$ the predicted increase is $1.05$, which typically flips the prediction entirely.
+**Check.** At $\varepsilon=0.3$ the predicted increase is 1.05, which typically flips the prediction entirely.
 
 ### Common mistake
 

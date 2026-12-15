@@ -20,17 +20,17 @@ Branch and bound turns a relaxation into an exact algorithm. Its correctness is 
 
 Branch and bound "maximise \(5x+4y\) subject to \(6x+4y\le13\), \(x,y\ge0\) integers".
 
-**Step 1. Root relaxation.** The optimum is \((0,3.25)\) with value \(13\). The incumbent is unknown, so branch on \(y\).
+**Step 1. Root relaxation.** The optimum is \((0,3.25)\) with value 13. The incumbent is unknown, so branch on \(y\).
 
-**Step 2. Branch \(y\le3\).** The LP optimum is \((0,3)\) with value \(12\), integral, so the incumbent becomes \(12\).
+**Step 2. Branch \(y\le3\).** The LP optimum is \((0,3)\) with value 12, integral, so the incumbent becomes 12.
 
 **Step 3. Branch \(y\ge4\).** The constraint \(6x\le-3\) is infeasible, so the node is pruned.
 
-**Step 4. Test the incumbent.** No open node has a bound above \(12\), so the incumbent is optimal.
+**Step 4. Test the incumbent.** No open node has a bound above 12, so the incumbent is optimal.
 
-**Answer.** \(12\) at \((0,3)\), proved by the bound of the pruned sibling.
+**Answer.** 12 at \((0,3)\), proved by the bound of the pruned sibling.
 
-**Check.** The root bound \(13\) is above \(12\), which is why the second branch had to be examined before the result could be called optimal.
+**Check.** The root bound 13 is above 12, which is why the second branch had to be examined before the result could be called optimal.
 
 ## Theorem
 

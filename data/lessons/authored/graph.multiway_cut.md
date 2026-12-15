@@ -26,7 +26,7 @@ Separating $k$ terminals into distinct components costs at least half the sum of
 
 ## Proof
 
-For the lower bound, take an optimal multiway cut and, for each terminal, the boundary of its component: these $k$ cuts are pairwise edge-disjoint, so their total is at most $2$ times the cut, giving the factor two after summing pairwise values. The isolation heuristic computes $k$ separate minimum cuts isolating each terminal and takes the union, whose cost is at most the sum of the pairwise cuts, which is at most twice the optimum.
+For the lower bound, take an optimal multiway cut and, for each terminal, the boundary of its component: these $k$ cuts are pairwise edge-disjoint, so their total is at most 2 times the cut, giving the factor two after summing pairwise values. The isolation heuristic computes $k$ separate minimum cuts isolating each terminal and takes the union, whose cost is at most the sum of the pairwise cuts, which is at most twice the optimum.
 
 ## Worked example
 

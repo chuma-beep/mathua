@@ -30,10 +30,10 @@ Evaluate $\sqrt[3]{-8}$, $\sqrt[4]{16}$ and $\sqrt[4]{-16}$.
 
 **Step 3.** $\sqrt[4]{-16}$ has no real value, since a fourth power is never negative.
 
-**Answer.** $-2$, $2$ and undefined over the reals.
+**Answer.** $-2$, 2 and undefined over the reals.
 
 **Check.** $(-2)^3=-8$ and $2^4=16$ confirm the first two; no real fourth power is negative.
 
 ### Common mistake
 
-Writing $\sqrt{x^2}=x$. It equals $|x|$: at $x=-3$ the root is $3$, not $-3$.
+Writing $\sqrt{x^2}=x$. It equals $|x|$: at $x=-3$ the root is 3, not $-3$.

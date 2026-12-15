@@ -34,7 +34,7 @@ The position vector is the hypotenuse of a right triangle with legs the componen
 
 ## Worked example
 
-Resolve a force of $50$ N at $120^\circ$ into components.
+Resolve a force of 50 N at $120^\circ$ into components.
 
 **Step 1.** $\cos 120^\circ = -1/2$ and $\sin 120^\circ = \sqrt3/2$.
 
@@ -44,7 +44,7 @@ Resolve a force of $50$ N at $120^\circ$ into components.
 
 **Answer.** The force is $(-25, 43.30)$ N.
 
-**Check.** The negative $x$-component reflects the obtuse angle, and the magnitude returns the original $50$ N.
+**Check.** The negative $x$-component reflects the obtuse angle, and the magnitude returns the original 50 N.
 
 ### Counterexample
 

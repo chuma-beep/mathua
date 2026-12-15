@@ -34,11 +34,11 @@ For the worst case, let the pivot always be the smallest remaining key. Then the
 
 Sort $[3,6,1,8,2]$ by always choosing the last element as pivot.
 
-**Step 1.** Pivot $2$; compare $3,6,1,8$ with $2$ and move those smaller than $2$ to the left: $[1]$ and $[3,6,8]$. Total four comparisons.
+**Step 1.** Pivot 2; compare 3,6,1,8 with 2 and move those smaller than 2 to the left: $[1]$ and $[3,6,8]$. Total four comparisons.
 
-**Step 2.** Left part $[1]$ is sorted. Right part $[3,6,8]$ has pivot $8$: compare $3$ and $6$ with $8$, both smaller, giving $[3,6]$ and the empty right part. Two comparisons.
+**Step 2.** Left part $[1]$ is sorted. Right part $[3,6,8]$ has pivot 8: compare 3 and 6 with 8, both smaller, giving $[3,6]$ and the empty right part. Two comparisons.
 
-**Step 3.** Pivot $6$ in $[3,6]$: compare $3$ with $6$, smaller, giving $[3]$ and empty. One comparison.
+**Step 3.** Pivot 6 in $[3,6]$: compare 3 with 6, smaller, giving $[3]$ and empty. One comparison.
 
 **Answer.** The sorted array is $[1,2,3,6,8]$ using $4+2+1=7$ comparisons.
 

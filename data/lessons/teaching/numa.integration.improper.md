@@ -28,7 +28,7 @@ The substitution maps $dx=\frac{1}{1-\alpha}t^{\alpha/(1-\alpha)}dt$ and $x^{-\a
 **Step 2.** The transformed integral is $\int_0^1\frac{1}{t}\cdot2t\,dt=\int_0^12\,dt=2$.
 **Step 3.** Simpson on the transformed integrand with 2 panels gives exactly 2, since the integrand is constant.
 
-**Answer.** $2$, computed exactly after the substitution.
+**Answer.** 2, computed exactly after the substitution.
 
 **Check.** Sampling the original integrand at 0 is impossible, which is why the substitution is required; the transformed integrand is constant and any rule is exact.
 

@@ -50,7 +50,7 @@ The total is \(9/2 + 2 = 13/2\).
 
 **Answer.** \(13/2\).
 
-**Check.** The two triangles have heights \(3\) and \(2\) and bases \(3\) and \(2\), so their areas are \(9/2\) and \(2\).
+**Check.** The two triangles have heights 3 and 2 and bases 3 and 2, so their areas are \(9/2\) and 2.
 
 ### Common mistake
 

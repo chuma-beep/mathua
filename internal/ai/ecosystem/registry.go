@@ -44,27 +44,27 @@ type ModelMetadata struct {
 
 // ProviderManifest declaratively registers one AI provider or runtime.
 type ProviderManifest struct {
-	ID                    string           `json:"id"`
-	Name                  string           `json:"name"`
-	Priority              int              `json:"priority"` // 1, 2 or 3
-	Category              string           `json:"category"` // direct | aggregator | inference | local
-	ConnectionTypes       []string         `json:"connection_types"`
-	DefaultConnectionType string           `json:"default_connection_type"`
-	WireFormat            string           `json:"wire_format"` // openai | anthropic | replicate
-	Regions               []RegionEndpoint `json:"regions"`
-	DefaultModel          string           `json:"default_model"`
-	KeyPlaceholder        string           `json:"key_placeholder"`
-	RequiresAPIKey        bool             `json:"requires_api_key"`
-	SupportsCustomBaseURL bool             `json:"supports_custom_base_url"`
-	SupportsBrowserLocal  bool             `json:"supports_browser_local"`
-	SupportsDiscovery     bool             `json:"supports_discovery"`
-	DiscoveryPath         string           `json:"discovery_path,omitempty"`
+	ID                    string            `json:"id"`
+	Name                  string            `json:"name"`
+	Priority              int               `json:"priority"` // 1, 2 or 3
+	Category              string            `json:"category"` // direct | aggregator | inference | local
+	ConnectionTypes       []string          `json:"connection_types"`
+	DefaultConnectionType string            `json:"default_connection_type"`
+	WireFormat            string            `json:"wire_format"` // openai | anthropic | replicate
+	Regions               []RegionEndpoint  `json:"regions"`
+	DefaultModel          string            `json:"default_model"`
+	KeyPlaceholder        string            `json:"key_placeholder"`
+	RequiresAPIKey        bool              `json:"requires_api_key"`
+	SupportsCustomBaseURL bool              `json:"supports_custom_base_url"`
+	SupportsBrowserLocal  bool              `json:"supports_browser_local"`
+	SupportsDiscovery     bool              `json:"supports_discovery"`
+	DiscoveryPath         string            `json:"discovery_path,omitempty"`
 	ExtraHeaders          map[string]string `json:"-"`
-	DocsURL               string           `json:"docs_url"`
-	BillingNote           string           `json:"billing_note"`
-	PrivacyNote           string           `json:"privacy_note"`
-	RegionNotes           string           `json:"region_notes"`
-	CuratedModels         []ModelMetadata  `json:"curated_models"`
+	DocsURL               string            `json:"docs_url"`
+	BillingNote           string            `json:"billing_note"`
+	PrivacyNote           string            `json:"privacy_note"`
+	RegionNotes           string            `json:"region_notes"`
+	CuratedModels         []ModelMetadata   `json:"curated_models"`
 }
 
 func fptr(v float64) *float64 { return &v }
@@ -111,16 +111,16 @@ var registry = []ProviderManifest{
 		Regions: []RegionEndpoint{
 			{ID: "global", Label: "Global", BaseURL: "https://openrouter.ai/api/v1"},
 		},
-		DefaultModel:          "google/gemini-2.5-flash",
-		KeyPlaceholder:        "sk-or-...",
-		RequiresAPIKey:        true,
-		SupportsDiscovery:     true,
-		DiscoveryPath:         "/models",
-		ExtraHeaders:          map[string]string{"HTTP-Referer": "https://mathua.org", "X-Title": "Mathua"},
-		DocsURL:               "https://openrouter.ai/docs",
-		BillingNote:           "Aggregator credit balance billed by OpenRouter (not a direct subscription to underlying model vendors).",
-		PrivacyNote:           "Requests route through OpenRouter to the selected upstream provider. Actual model and provider are logged per turn.",
-		RegionNotes:           "Broad international card and crypto payment access; individual upstream models may enforce regional policies.",
+		DefaultModel:      "google/gemini-2.5-flash",
+		KeyPlaceholder:    "sk-or-...",
+		RequiresAPIKey:    true,
+		SupportsDiscovery: true,
+		DiscoveryPath:     "/models",
+		ExtraHeaders:      map[string]string{"HTTP-Referer": "https://mathua.org", "X-Title": "Mathua"},
+		DocsURL:           "https://openrouter.ai/docs",
+		BillingNote:       "Aggregator credit balance billed by OpenRouter (not a direct subscription to underlying model vendors).",
+		PrivacyNote:       "Requests route through OpenRouter to the selected upstream provider. Actual model and provider are logged per turn.",
+		RegionNotes:       "Broad international card and crypto payment access; individual upstream models may enforce regional policies.",
 		CuratedModels: []ModelMetadata{
 			textModel("openrouter", "google/gemini-2.5-flash", "Gemini 2.5 Flash (via OpenRouter)", 1000000, 65536, true, true, true, true, fptr(0.15), fptr(0.60), "USD"),
 			textModel("openrouter", "deepseek/deepseek-chat", "DeepSeek V3 (via OpenRouter)", 128000, 8192, true, true, false, false, fptr(0.27), fptr(1.10), "USD"),

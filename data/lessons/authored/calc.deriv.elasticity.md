@@ -43,7 +43,7 @@ For \(q(p)=100-2p\) at \(p=20\) we have \(q=60\) and \(q'=-2\). Hence
 \[
 \varepsilon(20)=-\frac{20}{60}(-2)=\frac{2}{3}.
 \]
-A one percent price increase lowers demand by about \(0.67\) percent.
+A one percent price increase lowers demand by about 0.67 percent.
 
 **Answer.** \(\varepsilon(20)=2/3\), so demand is inelastic at that price.
 
@@ -51,4 +51,4 @@ A one percent price increase lowers demand by about \(0.67\) percent.
 
 ### Common mistake
 
-Elasticity is not the slope \(q'(p)\). The slope of \(q=100-2p\) is \(-2\) at every price, while the elasticity changes with \(p\); at \(p=40\) it equals \(4\), which is elastic. A second error is dropping the minus sign and then misreading inelastic demand as elastic.
+Elasticity is not the slope \(q'(p)\). The slope of \(q=100-2p\) is \(-2\) at every price, while the elasticity changes with \(p\); at \(p=40\) it equals 4, which is elastic. A second error is dropping the minus sign and then misreading inelastic demand as elastic.

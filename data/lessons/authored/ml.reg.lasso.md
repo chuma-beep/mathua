@@ -32,7 +32,7 @@ For a single coordinate with the others fixed, the objective is a quadratic in $
 **Step 2.** $\rho=0.5$: $S(0.5,1)=0$.
 **Step 3.** $\rho=-4$: $S(-4,1)=-3$.
 
-**Answer.** coefficients $2$, $0$ and $-3$.
+**Answer.** coefficients 2, 0 and $-3$.
 
 **Check.** The middle coordinate is exactly zero, not $0.5-\lambda$, because the soft threshold clips at the kink.
 

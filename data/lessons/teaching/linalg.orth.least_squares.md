@@ -48,7 +48,7 @@ Fit $y=a+bx$ to $(0,1)$, $(1,2)$, $(2,4)$.
 
 **Step 3.** Solving: $3a+3b=7$, $3a+5b=10$, so $b=1.5$ and $a=7/3-1.5=0.8333$.
 
-**Answer.** $y=0.8333+1.5x$, predicting $0.8333$, $2.3333$, $3.8333$.
+**Answer.** $y=0.8333+1.5x$, predicting 0.8333, 2.3333, 3.8333.
 
 **Check.** Residuals $-0.1667,0.3333,-0.1667$ sum to zero and their dot with the column $(0,1,2)$ is $0+0.3333-0.3333=0$, the orthogonality condition.
 

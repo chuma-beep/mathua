@@ -30,7 +30,7 @@ For $\pi_n$, the same argument runs at the level of homotopy classes of maps of 
 
 Show that $[0,1)$ is not homeomorphic to $(0,1)$.
 
-**Step 1.** $[0,1)$ has a point, namely $0$, whose removal leaves a connected space: $[0,1) \setminus \{0\} = (0,1)$ is connected.
+**Step 1.** $[0,1)$ has a point, namely 0, whose removal leaves a connected space: $[0,1) \setminus \{0\} = (0,1)$ is connected.
 
 **Step 2.** In $(0,1)$, the removal of any point disconnects the space into two components.
 

@@ -32,11 +32,11 @@ A Bernoulli variable has $P(X=1)=p$ and $P(X=0)=1-p$. Compute its variance.
 
 **Step 3.** $\mathrm{Var}(X)=p-p^2=p(1-p)$.
 
-**Step 4.** At $p=0.5$ this is $0.25$, the largest value.
+**Step 4.** At $p=0.5$ this is 0.25, the largest value.
 
-**Answer.** $\mathrm{Var}(X)=p(1-p)$, maximal at $p=0.5$ with value $0.25$.
+**Answer.** $\mathrm{Var}(X)=p(1-p)$, maximal at $p=0.5$ with value 0.25.
 
-**Check.** For $p=0.2$ the variance is $0.16$ and the standard deviation $0.4$, and a sum of $n=25$ independent such variables has variance $25\cdot0.16=4$ by additivity.
+**Check.** For $p=0.2$ the variance is 0.16 and the standard deviation 0.4, and a sum of $n=25$ independent such variables has variance $25\cdot0.16=4$ by additivity.
 
 ### Common mistake
 

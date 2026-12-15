@@ -41,7 +41,7 @@ and in general \(\Delta^ka_0=1/(k+1)\), because \(a_n=1/(n+1)\) has the finite d
 \sum_{n\ge 0}\frac{(-1)^n}{n+1}=\sum_{k\ge 0}\frac{1}{(k+1)2^{k+1}}
 =\sum_{m\ge 1}\frac{1}{m2^m}=\ln 2.
 \]
-The transformed series converges geometrically, with ratio one half, while the original converges only like \(1/n\). Four transformed terms give \(0.5+0.125+0.041667+0.015625=0.682292\), within \(0.011\) of \(\ln 2\).
+The transformed series converges geometrically, with ratio one half, while the original converges only like \(1/n\). Four transformed terms give \(0.5+0.125+0.041667+0.015625=0.682292\), within 0.011 of \(\ln 2\).
 
 ## Derivation
 
@@ -55,4 +55,4 @@ The inner sum is evaluated by the negative binomial identity
 \[
 \sum_{k\ge j}\binom{k}{j}x^k=\frac{x^j}{(1-x)^{j+1}},
 \]
-which at \(x=1/2\) gives \(2\). Including the factor \(1/2\) outside the inner sum, the coefficient of \((-1)^ja_j\) is \(1\), so the transformed series equals the original. The manipulation is valid when the original series converges, and the transformed series often converges faster because its terms carry \(2^{-k}\). For a geometric sequence \(a_n=r^n\) the differences are \(\Delta^ka_0=(1-r)^k\), and the transform is a geometric series with ratio \((1-r)/2\), which converges faster than the original whenever \(r>0\).
+which at \(x=1/2\) gives 2. Including the factor \(1/2\) outside the inner sum, the coefficient of \((-1)^ja_j\) is 1, so the transformed series equals the original. The manipulation is valid when the original series converges, and the transformed series often converges faster because its terms carry \(2^{-k}\). For a geometric sequence \(a_n=r^n\) the differences are \(\Delta^ka_0=(1-r)^k\), and the transform is a geometric series with ratio \((1-r)/2\), which converges faster than the original whenever \(r>0\).

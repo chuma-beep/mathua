@@ -128,7 +128,9 @@ func extractPDFBookmarkSegments(reader *pdf.Reader, pages []PageText) []Segment 
 	}
 	var entries []bookmarkEntry
 	defer func() {
-		_ = recover()
+		if r := recover(); r != nil {
+			entries = nil
+		}
 	}()
 	outline := reader.Outline()
 	var walk func(node pdf.Outline, level int)
@@ -380,6 +382,7 @@ func parseBBoxLines(raw []byte) []bboxLine {
 	}
 
 	var curWord *word
+	var curText strings.Builder
 	for {
 		tok, err := dec.Token()
 		if err != nil {
@@ -406,18 +409,20 @@ func parseBBoxLines(raw []byte) []bboxLine {
 					}
 				}
 				curWord = w
+				curText.Reset()
 			}
 		case xml.CharData:
 			if curWord != nil {
-				curWord.text += string(t)
+				curText.Write(t)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "word" && curWord != nil {
-				curWord.text = strings.TrimSpace(curWord.text)
+				curWord.text = strings.TrimSpace(curText.String())
 				if curWord.text != "" {
 					pageWords = append(pageWords, *curWord)
 				}
 				curWord = nil
+				curText.Reset()
 			} else if t.Name.Local == "page" {
 				flushPage()
 			}

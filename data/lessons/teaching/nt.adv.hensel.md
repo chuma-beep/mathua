@@ -34,7 +34,7 @@ Lift a root of $x^2-2$ from mod 7.
 
 **Answer.** $108^2-2=11662=2\cdot7^4$, so 108 is a root mod 2401.
 
-**Check.** $108^2=11664$ and $11664-2=11662=2\cdot5831=2\cdot7^4$. The lifts $3,10,108$ reduce correctly to each other.
+**Check.** $108^2=11664$ and $11664-2=11662=2\cdot5831=2\cdot7^4$. The lifts 3,10,108 reduce correctly to each other.
 
 ### Common mistake
 

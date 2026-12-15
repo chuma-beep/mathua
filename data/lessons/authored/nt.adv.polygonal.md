@@ -22,7 +22,7 @@ The $n$-th $k$-gonal number is $P_k(n)=\frac{(k-2)n^{2}-(k-4)n}{2}$, and these a
 
 ## Proof
 
-The $k$-gonal numbers are defined so that consecutive differences grow by $k-2$: $P_k(1)=1$ and $P_k(n)-P_k(n-1)=1+(n-2)(k-2)$. Summing from $2$ to $n$,
+The $k$-gonal numbers are defined so that consecutive differences grow by $k-2$: $P_k(1)=1$ and $P_k(n)-P_k(n-1)=1+(n-2)(k-2)$. Summing from 2 to $n$,
 
 $$P_k(n)=1+\sum_{j=2}^{n}\bigl(1+(j-2)(k-2)\bigr)=1+(n-1)+(k-2)\frac{(n-1)(n-2)}{2},$$
 
@@ -36,7 +36,7 @@ Compute the fourth pentagonal and hexagonal numbers.
 
 **Step 2.** Hexagonal: $k=6$, so $P_6(4)=\frac{4\cdot 16-2\cdot 4}{2}=\frac{64-8}{2}=28$.
 
-**Step 3.** Check the differences for pentagonal: $1,5,12,22$ with gaps $4,7,10$, growing by $3=k-2$.
+**Step 3.** Check the differences for pentagonal: 1,5,12,22 with gaps 4,7,10, growing by $3=k-2$.
 
 **Answer.** $P_5(4)=22$ and $P_6(4)=28$.
 
@@ -44,4 +44,4 @@ Compute the fourth pentagonal and hexagonal numbers.
 
 ### Common mistake
 
-Using the index $n$ as the number of dots on a side without adding the extra dot of the figure. The formula already encodes that; substituting $k=5,n=4$ must give $22$, not $3\cdot 4+1=13$.
+Using the index $n$ as the number of dots on a side without adding the extra dot of the figure. The formula already encodes that; substituting $k=5,n=4$ must give 22, not $3\cdot 4+1=13$.

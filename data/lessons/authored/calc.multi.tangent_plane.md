@@ -48,7 +48,7 @@ Let $f(x,y)=x^2y$ at $a=(1,2)$.
 
 **Answer.** $z=4x+y-4$, with normal $(-4,-1,1)$.
 
-**Check.** Directly $f(1.01,2)=1.0201\cdot2=2.0402$, within $0.0002$ of the plane's value, and the error is quadratic in the $0.01$ step.
+**Check.** Directly $f(1.01,2)=1.0201\cdot2=2.0402$, within 0.0002 of the plane's value, and the error is quadratic in the 0.01 step.
 
 ### Common mistake
 

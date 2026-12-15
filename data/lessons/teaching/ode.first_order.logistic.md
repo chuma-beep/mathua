@@ -40,7 +40,7 @@ Take $r=1$, $K=10$, $y_0=1$.
 
 **Answer.** $y(t)=10/(1+9e^{-t})$, reaching 2.320 at $t=1$ and approaching 10.
 
-**Check.** $y'=90e^{-t}/(1+9e^{-t})^2$ and $ry(1-y/K)=y(1-y/10)$; at $t=1$, both equal $0.5397$.
+**Check.** $y'=90e^{-t}/(1+9e^{-t})^2$ and $ry(1-y/K)=y(1-y/10)$; at $t=1$, both equal 0.5397.
 
 ### Common mistake
 

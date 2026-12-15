@@ -34,7 +34,7 @@ The Koksma-Hlawka inequality bounds the quadrature error by the variation of $f$
 **Step 2.** For $N=8$ the points are evenly spread with a gap of at most $1/8$, so the discrepancy is $1/8$.
 **Step 3.** Eight independent uniform points typically leave a gap of about $\log 8/8=0.26$.
 
-**Answer.** discrepancy $0.125$ deterministic against a typical random gap of $0.26$.
+**Answer.** discrepancy 0.125 deterministic against a typical random gap of 0.26.
 
 **Check.** The sequence fills the interval systematically, so every prefix has discrepancy at most $1/N$ in one dimension, which is the optimal rate.
 

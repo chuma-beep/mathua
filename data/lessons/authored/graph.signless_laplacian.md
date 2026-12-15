@@ -30,9 +30,9 @@ The quadratic form identity shows positive semidefiniteness. A vector $x$ lies i
 
 ## Worked example
 
-**Step 1.** For $C_4$, $Q=D+A=2I+A$, with spectrum $4,2,0,2$.
+**Step 1.** For $C_4$, $Q=D+A=2I+A$, with spectrum 4,2,0,2.
 **Step 2.** The kernel is spanned by $(1,-1,1,-1)$, the bipartition signs.
-**Step 3.** For $C_5$ the same construction fails around the odd cycle, and $Q$ has spectrum $4,2.618,2.618,0.382,0.382$, all positive.
+**Step 3.** For $C_5$ the same construction fails around the odd cycle, and $Q$ has spectrum 4,2.618,2.618,0.382,0.382, all positive.
 
 **Answer.** Nullity 1 for $C_4$ and 0 for $C_5$, exactly as bipartiteness predicts.
 

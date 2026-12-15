@@ -59,16 +59,16 @@ For a finite Galois extension, the extension is normal and separable, so by the 
 
 Compute $\operatorname{Gal}(\mathbb{Q}(\sqrt2,\sqrt3)/\mathbb{Q})$.
 
-**Step 1.** The extension has degree $4$, with basis $1, \sqrt2, \sqrt3, \sqrt6$.
+**Step 1.** The extension has degree 4, with basis $1, \sqrt2, \sqrt3, \sqrt6$.
 
 **Step 2.** An automorphism sends $\sqrt2 \mapsto \pm\sqrt2$ and $\sqrt3 \mapsto \pm\sqrt3$, independently.
 
-**Step 3.** This gives four automorphisms, all of order $2$.
+**Step 3.** This gives four automorphisms, all of order 2.
 
 **Answer.** $G \cong C_2 \times C_2$, of order $4 = [L:K]$.
 
-**Check.** The group has three subgroups of index $2$, corresponding to the three intermediate quadratic fields $\mathbb{Q}(\sqrt2)$, $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(\sqrt6)$, as the Galois correspondence predicts.
+**Check.** The group has three subgroups of index 2, corresponding to the three intermediate quadratic fields $\mathbb{Q}(\sqrt2)$, $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(\sqrt6)$, as the Galois correspondence predicts.
 
 ### Counterexample
 
-The order formula fails for non-Galois extensions, so normality is essential. For $L = \mathbb{Q}(\sqrt[3]{2})$ over $\mathbb{Q}$ the degree is $3$, but any automorphism must send $\sqrt[3]{2}$ to a root of $x^3 - 2$, and the other two roots are complex, so no nontrivial automorphism exists: $|\operatorname{Gal}(L/K)| = 1 \ne 3$. The extension is not normal, and the Galois group is too small to detect the degree.
+The order formula fails for non-Galois extensions, so normality is essential. For $L = \mathbb{Q}(\sqrt[3]{2})$ over $\mathbb{Q}$ the degree is 3, but any automorphism must send $\sqrt[3]{2}$ to a root of $x^3 - 2$, and the other two roots are complex, so no nontrivial automorphism exists: $|\operatorname{Gal}(L/K)| = 1 \ne 3$. The extension is not normal, and the Galois group is too small to detect the degree.

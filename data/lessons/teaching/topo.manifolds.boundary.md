@@ -38,7 +38,7 @@ For the product formula, a point of $M \times N$ is a boundary point exactly whe
 
 Let $M = [0,1] \times [0,1]$.
 
-**Step 1.** Interior points have both coordinates strictly between $0$ and $1$, a neighbourhood homeomorphic to $\mathbb{R}^2$.
+**Step 1.** Interior points have both coordinates strictly between 0 and 1, a neighbourhood homeomorphic to $\mathbb{R}^2$.
 
 **Step 2.** Points with exactly one coordinate at an endpoint have a neighbourhood homeomorphic to $\mathbb{H}^2$, so they are boundary points.
 

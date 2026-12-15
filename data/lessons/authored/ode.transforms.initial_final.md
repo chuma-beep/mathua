@@ -24,7 +24,7 @@ the second provided every pole of $F$ lies in $\Re s<0$ (or at $s=0$ simply).
 
 ## Proof
 
-From $\mathcal L\{f'\}=sF-f(0^+)$ let $s\to\infty$: the left side tends to $0$ because the integrand $e^{-st}f'$ is dominated by $|f'|e^{-\sigma t}$ and the tail estimate gives $|sF-f(0^+)|\le C/\sigma$, hence the first identity. Letting $s\to0$ instead gives $\int_0^\infty f'=f(\infty)-f(0^+)$, and $sF\to f(0^+)$ at $s=0$, so the two agree; the pole condition ensures $f(t)$ has a limit as $t\to\infty$ rather than oscillating.
+From $\mathcal L\{f'\}=sF-f(0^+)$ let $s\to\infty$: the left side tends to 0 because the integrand $e^{-st}f'$ is dominated by $|f'|e^{-\sigma t}$ and the tail estimate gives $|sF-f(0^+)|\le C/\sigma$, hence the first identity. Letting $s\to0$ instead gives $\int_0^\infty f'=f(\infty)-f(0^+)$, and $sF\to f(0^+)$ at $s=0$, so the two agree; the pole condition ensures $f(t)$ has a limit as $t\to\infty$ rather than oscillating.
 
 ## Worked example
 
@@ -32,7 +32,7 @@ For $F(s)=\frac{1}{s(s+2)}$ find $f(0^+)$ and $f(\infty)$.
 
 **Step 1.** $\lim_{s\to\infty}\frac{s}{s(s+2)}=0=f(0^+)$.
 
-**Step 2.** $\lim_{s\to0}\frac{s}{s(s+2)}=\frac12$; the only poles are $0$ and $-2$, so the final value applies.
+**Step 2.** $\lim_{s\to0}\frac{s}{s(s+2)}=\frac12$; the only poles are 0 and $-2$, so the final value applies.
 
 **Step 3.** Indeed $\mathcal L^{-1}\{F\}=\frac12(1-e^{-2t})$, whose limit is $\frac12$.
 
@@ -42,4 +42,4 @@ For $F(s)=\frac{1}{s(s+2)}$ find $f(0^+)$ and $f(\infty)$.
 
 ### Common mistake
 
-Applying the final value theorem when a pole lies on the imaginary axis. For $F=\frac{s}{s^2+1}$ the formula would give $0$, but $f=\cos t$ has no limit.
+Applying the final value theorem when a pole lies on the imaginary axis. For $F=\frac{s}{s^2+1}$ the formula would give 0, but $f=\cos t$ has no limit.

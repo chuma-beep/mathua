@@ -27,9 +27,9 @@ The mean value theorem gives $|g(x)-g(y)|\le L|x-y|$, so $g$ is a contraction an
 Solve $x=\cos x$ starting at $x_0=1$.
 **Step 1.** $|g'|=|\sin x|\le0.8415<1$ on $[0,1]$, so the iteration converges.
 **Step 2.** $x_1=0.5403$, $x_2=0.8576$, $x_3=0.6543$, $x_4=0.7935$.
-**Step 3.** The contraction factor predicts about $0.84$ per step, so three decimals need about $\log(10^{-3})/\log(0.84)=40$ steps.
+**Step 3.** The contraction factor predicts about 0.84 per step, so three decimals need about $\log(10^{-3})/\log(0.84)=40$ steps.
 
-**Answer.** $x^*=0.7391$, contraction factor about $0.67$ near the fixed point.
+**Answer.** $x^*=0.7391$, contraction factor about 0.67 near the fixed point.
 
 **Check.** $\cos(0.7391)=0.7391$ to four decimals, and the iterates above approach it monotonically in pairs.
 

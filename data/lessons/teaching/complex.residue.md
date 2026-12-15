@@ -43,7 +43,7 @@ because the integral of $e^{ikt}$ over a full period vanishes for non-zero integ
 
 ## Worked example
 
-Find the residue at $0$ of $f(z)=e^{2z}/z^3$.
+Find the residue at 0 of $f(z)=e^{2z}/z^3$.
 
 **Step 1.** Expand the exponential: $e^{2z}=1+2z+\frac{(2z)^2}{2}+\frac{(2z)^3}{6}+\cdots=1+2z+2z^2+\frac{4}{3}z^3+\cdots$.
 
@@ -57,4 +57,4 @@ Find the residue at $0$ of $f(z)=e^{2z}/z^3$.
 
 ### Common mistake
 
-The residue is the coefficient of $z^{-1}$, not the value of the function at the pole or the coefficient of the highest negative power. For $f(z)=1/z^5$ the Laurent coefficient $a_{-5}=1$ looks prominent, but $a_{-1}=0$, so the residue is $0$ and the integral over any small circle vanishes, even though $f$ blows up violently there.
+The residue is the coefficient of $z^{-1}$, not the value of the function at the pole or the coefficient of the highest negative power. For $f(z)=1/z^5$ the Laurent coefficient $a_{-5}=1$ looks prominent, but $a_{-1}=0$, so the residue is 0 and the integral over any small circle vanishes, even though $f$ blows up violently there.

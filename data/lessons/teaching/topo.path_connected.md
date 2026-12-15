@@ -40,7 +40,7 @@ So path-connected is strictly stronger: this space is connected but not path-con
 
 Let $X$ be path-connected and suppose $X = U \cup V$ with $U, V$ disjoint, non-empty and open in $X$. Pick $u \in U$ and $v \in V$. By path-connectedness there is a continuous $\gamma : [0,1] \to X$ with $\gamma(0) = u$ and $\gamma(1) = v$.
 
-Then $\gamma^{-1}(U)$ and $\gamma^{-1}(V)$ are open in $[0,1]$, disjoint, cover $[0,1]$, and are non-empty because they contain $0$ and $1$ respectively. That is a separation of the connected interval $[0,1]$, which is impossible. Hence no such $U, V$ exist and $X$ is connected.
+Then $\gamma^{-1}(U)$ and $\gamma^{-1}(V)$ are open in $[0,1]$, disjoint, cover $[0,1]$, and are non-empty because they contain 0 and 1 respectively. That is a separation of the connected interval $[0,1]$, which is impossible. Hence no such $U, V$ exist and $X$ is connected.
 
 ## Worked example
 

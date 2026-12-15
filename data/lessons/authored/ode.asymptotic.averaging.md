@@ -36,7 +36,7 @@ Take $\ddot x+x+\varepsilon x^3=0$ with $x(0)=1$, $\dot x(0)=0$.
 
 **Step 2.** $\dot\phi=-\frac{\varepsilon}{2\pi a}\int a^3\cos^4\theta\,d\theta=-\frac{\varepsilon a^2}{2\pi}\cdot\frac{3\pi}{4}=-\frac{3\varepsilon a^2}{8}$.
 
-**Step 3.** With $\varepsilon=0.1$, $a=1$: frequency $1+\frac{3(0.1)}{8}=1.0375$, period $6.056$ against $2\pi$.
+**Step 3.** With $\varepsilon=0.1$, $a=1$: frequency $1+\frac{3(0.1)}{8}=1.0375$, period 6.056 against $2\pi$.
 
 **Answer.** $x\approx\cos(1.0375\,t)$ to first order.
 

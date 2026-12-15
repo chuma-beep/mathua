@@ -26,7 +26,7 @@ A funnel shape means the spread changes with the explanatory variable. A single 
 
 ## Worked example
 
-Five points lie exactly on the parabola $y = x^2$ at $x = -2,-1,0,1,2$, giving $y = 4,1,0,1,4$. The least-squares line through them is horizontal at $\hat{y} = 2$, because the mean response is $2$ and the symmetry makes the slope zero.
+Five points lie exactly on the parabola $y = x^2$ at $x = -2,-1,0,1,2$, giving $y = 4,1,0,1,4$. The least-squares line through them is horizontal at $\hat{y} = 2$, because the mean response is 2 and the symmetry makes the slope zero.
 
 The residuals are
 

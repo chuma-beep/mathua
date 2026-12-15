@@ -110,14 +110,14 @@ A single point has probability zero, because for any $h > 0$,
 
 $$P(X = x) \le P(x \le X \le x+h) = \int_x^{x+h} f(t)\,dt,$$
 
-and the integral tends to $0$ as $h \to 0$ when $f$ is integrable. Consequently $P(a \le X \le b) = P(a < X < b)$, and the endpoints do not matter.
+and the integral tends to 0 as $h \to 0$ when $f$ is integrable. Consequently $P(a \le X \le b) = P(a < X < b)$, and the endpoints do not matter.
 
 The cumulative distribution is
 
 $$F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt,$$
 
-so $F$ is nondecreasing, runs from $0$ to $1$, and $F'(x) = f(x)$ at every point where $f$ is continuous. The mean and variance are the continuous analogues of the weighted sums:
+so $F$ is nondecreasing, runs from 0 to 1, and $F'(x) = f(x)$ at every point where $f$ is continuous. The mean and variance are the continuous analogues of the weighted sums:
 
 $$E[X] = \int_{-\infty}^{\infty} x f(x)\,dx, \qquad \operatorname{Var}(X) = \int_{-\infty}^{\infty} (x - \mu)^2 f(x)\,dx = E[X^2] - \mu^2.$$
 
-The density itself is not a probability. It may exceed $1$ on a short interval, and only its integral over an interval has probability units.
+The density itself is not a probability. It may exceed 1 on a short interval, and only its integral over an interval has probability units.

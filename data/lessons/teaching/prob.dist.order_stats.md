@@ -38,4 +38,4 @@ Three independent uniforms on $(0,1)$ are drawn. Find $P(\max>0.8)$ and $E[\max]
 
 ### Common mistake
 
-using $F(x)^n$ for the minimum. The minimum needs $1-(1-F)^n$, which for the uniforms at $x=0.2$ gives $0.488$, not $0.008$.
+using $F(x)^n$ for the minimum. The minimum needs $1-(1-F)^n$, which for the uniforms at $x=0.2$ gives 0.488, not 0.008.

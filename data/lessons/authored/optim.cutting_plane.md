@@ -20,15 +20,15 @@ Cuts are how a solver learns global facts about the integer set. They reduce the
 
 Strengthen "maximise \(3x+2y\) subject to \(2x+2y\le5\), \(x,y\ge0\) integers" with a cut.
 
-**Step 1. Solve the relaxation.** The optimum is \((2.5,0)\) with value \(7.5\).
+**Step 1. Solve the relaxation.** The optimum is \((2.5,0)\) with value 7.5.
 
 **Step 2. Derive a valid cut.** Since \(x+y\le2.5\) and \(x+y\) is integral at every integer point, \(x+y\le2\) is valid and excludes \((2.5,0)\).
 
-**Step 3. Re-solve.** With the cut, the optimum is \((2,0)\) with value \(6\), already integral.
+**Step 3. Re-solve.** With the cut, the optimum is \((2,0)\) with value 6, already integral.
 
-**Answer.** The integer optimum is \(6\), obtained after one cut.
+**Answer.** The integer optimum is 6, obtained after one cut.
 
-**Check.** \((1,1)\) gives \(5\) and \((0,2)\) gives \(4\), both below \(6\), and the cut removes no integer point.
+**Check.** \((1,1)\) gives 5 and \((0,2)\) gives 4, both below 6, and the cut removes no integer point.
 
 ## Theorem
 

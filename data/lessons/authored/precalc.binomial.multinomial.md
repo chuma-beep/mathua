@@ -42,7 +42,7 @@ Count the distinct arrangements of the letters of MISSISSIPPI.
 
 **Answer.** $34{,}650$ distinct arrangements.
 
-**Check.** If all 11 letters were distinct the count would be $11!=39{,}916{,}800$; the repeated letters reduce it by the factor $1152$, and $39{,}916{,}800/34{,}650=1152$.
+**Check.** If all 11 letters were distinct the count would be $11!=39{,}916{,}800$; the repeated letters reduce it by the factor 1152, and $39{,}916{,}800/34{,}650=1152$.
 
 ### Common mistake
 

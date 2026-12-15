@@ -21,7 +21,7 @@ At \(n=10\) the approximation is
 \sqrt{20\pi}\left(\frac{10}{e}\right)^{10}
 =7.926655\times 453999.4=3598696,
 \]
-against \(10!=3628800\). The relative error is \(0.83\%\), and it falls as \(n\) grows. Including the first correction \(1+1/(12n)=1.008333\) gives \(3628685\), within \(0.0032\%\) of the exact value. The approximation is useful not because it is exact but because the relative error is small and controlled; for \(n=100\) the uncorrected formula is already within \(0.08\%\).
+against \(10!=3628800\). The relative error is \(0.83\%\), and it falls as \(n\) grows. Including the first correction \(1+1/(12n)=1.008333\) gives 3628685, within \(0.0032\%\) of the exact value. The approximation is useful not because it is exact but because the relative error is small and controlled; for \(n=100\) the uncorrected formula is already within \(0.08\%\).
 
 ## Derivation
 

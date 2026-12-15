@@ -24,9 +24,9 @@ Under the null hypothesis the four values are exchangeable, so the six ways of c
 
 $$-2,\ -1.5,\ -0.5,\ -0.5,\ 0.5,\ 2,$$
 
-for the assignments $\{1,2\}, \{1,3\}, \{1,4\}, \{2,3\}, \{2,4\}, \{3,4\}$. Two of the six have absolute difference at least $2$, so the exact two-sided p-value is $2/6 = 0.333$.
+for the assignments $\{1,2\}, \{1,3\}, \{1,4\}, \{2,3\}, \{2,4\}, \{3,4\}$. Two of the six have absolute difference at least 2, so the exact two-sided p-value is $2/6 = 0.333$.
 
-With larger samples the enumeration is replaced by random permutations. If $B = 10{,}000$ permutations are drawn, the Monte Carlo p-value has a standard error of about $\sqrt{p(1-p)/B}$, which is $0.005$ near $p = 0.5$ but only $0.001$ near $p = 0.01$.
+With larger samples the enumeration is replaced by random permutations. If $B = 10{,}000$ permutations are drawn, the Monte Carlo p-value has a standard error of about $\sqrt{p(1-p)/B}$, which is 0.005 near $p = 0.5$ but only 0.001 near $p = 0.01$.
 
 ## Derivation
 

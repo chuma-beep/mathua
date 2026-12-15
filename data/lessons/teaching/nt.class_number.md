@@ -54,7 +54,7 @@ Compute $h(-20)$.
 
 **Answer.** $h(-20)=2$, with reduced forms $[1,0,5]$ and $[2,2,3]$.
 
-**Check.** The formula gives $h(-20)=\frac{2\sqrt{20}}{2\pi}L(1,\chi_{-20})=\frac{4.4721}{3.1416}L(1,\chi_{-20})=1.4235\,L(1,\chi_{-20})$; with $L(1,\chi_{-20})\approx1.40496$ this is $2.0001$, matching the count.
+**Check.** The formula gives $h(-20)=\frac{2\sqrt{20}}{2\pi}L(1,\chi_{-20})=\frac{4.4721}{3.1416}L(1,\chi_{-20})=1.4235\,L(1,\chi_{-20})$; with $L(1,\chi_{-20})\approx1.40496$ this is 2.0001, matching the count.
 
 ### Common mistake
 

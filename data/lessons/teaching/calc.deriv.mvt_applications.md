@@ -36,8 +36,8 @@ for some \(c\), hence \(|\sin a-\sin b|\le|a-b|\).
 
 **Answer.** The inequality holds for every pair \(a,b\), with equality only where \(|\cos c|=1\).
 
-**Check.** At \(a=0\) and \(b=0.1\), \(\sin(0.1)=0.09983\), and the bound \(0.1\) is respected. The linear approximation \(\sin x\approx x\) is the same statement near zero.
+**Check.** At \(a=0\) and \(b=0.1\), \(\sin(0.1)=0.09983\), and the bound 0.1 is respected. The linear approximation \(\sin x\approx x\) is the same statement near zero.
 
 ### Common mistake
 
-The mean value theorem needs continuity on the closed interval and differentiability on the open interval. Applying it to \(f(x)=|x|\) on \([-1,1]\) fails: \(f\) is not differentiable at \(0\), and no \(c\) satisfies \(f'(c)=0\). Another error is to conclude \(f\) is constant from \(f'=0\) at a single point.
+The mean value theorem needs continuity on the closed interval and differentiability on the open interval. Applying it to \(f(x)=|x|\) on \([-1,1]\) fails: \(f\) is not differentiable at 0, and no \(c\) satisfies \(f'(c)=0\). Another error is to conclude \(f\) is constant from \(f'=0\) at a single point.

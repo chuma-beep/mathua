@@ -38,7 +38,7 @@ Conversely, suppose all degrees are even. Start at any vertex and walk without r
 
 Decide whether the Königsberg multigraph and $K_5$ are Eulerian.
 
-**Step 1.** Königsberg has four land masses with degrees $3,3,3,5$, so four vertices have odd degree.
+**Step 1.** Königsberg has four land masses with degrees 3,3,3,5, so four vertices have odd degree.
 
 **Step 2.** By the theorem, no Eulerian circuit exists; the odd vertices are exactly the ones an open Eulerian trail would have to start and end at, and there are four of them.
 

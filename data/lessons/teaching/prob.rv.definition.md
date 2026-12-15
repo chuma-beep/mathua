@@ -32,9 +32,9 @@ Let $X$ be the number of heads in two tosses, on $\Omega=\{HH,HT,TH,TT\}$ with e
 
 **Step 3.** $F(0)=0.25$, $F(1)=0.75$, $F(2)=1$.
 
-**Answer.** $X$ takes values $0,1,2$ with probabilities $0.25,0.5,0.25$, and $F$ is a step function with those jumps.
+**Answer.** $X$ takes values 0,1,2 with probabilities 0.25,0.5,0.25, and $F$ is a step function with those jumps.
 
-**Check.** $F$ is nondecreasing with right limits, jumping exactly at $0,1,2$ by the point masses.
+**Check.** $F$ is nondecreasing with right limits, jumping exactly at 0,1,2 by the point masses.
 
 ### Common mistake
 

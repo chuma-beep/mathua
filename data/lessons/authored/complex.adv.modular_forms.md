@@ -38,7 +38,7 @@ Verify the first Fourier coefficient of $\Delta$.
 
 **Step 4.** Divide by 1728: $\Delta=q+\cdots$, so $a_1=1$ and $\tau(i)=1$ for the normalised cusp form.
 
-**Answer.** $\Delta=q-24q^2+252q^3-\cdots$, with leading coefficient $1$.
+**Answer.** $\Delta=q-24q^2+252q^3-\cdots$, with leading coefficient 1.
 
 **Check.** The Euler product $\Delta=q\prod_{n\ge1}(1-q^n)^{24}$ has leading term $q$ and next coefficient $-24q^2$, matching the expansion, and the Ramanujan congruence $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$ holds at $n=2$ with $\tau(2)=-24$ and $\sigma_{11}(2)=2049\equiv -24 \pmod{691}$.
 

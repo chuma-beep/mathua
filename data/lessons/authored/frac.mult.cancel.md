@@ -26,7 +26,7 @@ Either way the answer is in lowest terms at the end, and a check with an estimat
 
 Compute \(\frac{4}{9} \times \frac{15}{8}\).
 
-Cancel \(4\) against \(8\): both divide by \(4\), leaving \(1\) and \(2\). Cancel \(15\) against \(9\): both divide by \(3\), leaving \(5\) and \(3\).
+Cancel 4 against 8: both divide by 4, leaving 1 and 2. Cancel 15 against 9: both divide by 3, leaving 5 and 3.
 
 \[
 \frac{4}{9} \times \frac{15}{8} = \frac{1}{3} \times \frac{5}{2} = \frac{5}{6}.
@@ -34,8 +34,8 @@ Cancel \(4\) against \(8\): both divide by \(4\), leaving \(1\) and \(2\). Cance
 
 **Answer.** \(\frac{5}{6}\).
 
-**Check.** Without cancelling, \(\frac{60}{72} = \frac{5}{6}\) after dividing by \(12\).
+**Check.** Without cancelling, \(\frac{60}{72} = \frac{5}{6}\) after dividing by 12.
 
 ### Common mistake
 
-Cancelling is not allowed across addition. A factor may be removed only when it multiplies the whole numerator or the whole denominator. In \(\frac{3+2}{6}\) the \(2\) is part of a sum and cannot be cancelled against the \(6\).
+Cancelling is not allowed across addition. A factor may be removed only when it multiplies the whole numerator or the whole denominator. In \(\frac{3+2}{6}\) the 2 is part of a sum and cannot be cancelled against the 6.

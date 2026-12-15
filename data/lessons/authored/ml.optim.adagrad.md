@@ -26,9 +26,9 @@ Dividing by $\sqrt{G_k}$ normalises each coordinate by the root-mean-square of i
 **Step 2.** Steps: $0.1/1=0.1$, then $0.1/\sqrt2=0.0707$, then $0.1/\sqrt3=0.0577$.
 **Step 3.** Sum of steps after 100 iterations is about $0.1\cdot2\sqrt{100}=2$.
 
-**Answer.** step decay $1/\sqrt k$, total displacement $2$ after 100 steps.
+**Answer.** step decay $1/\sqrt k$, total displacement 2 after 100 steps.
 
-**Check.** A plain gradient descent with the same $\eta$ would move $10$ units, so the accumulated normalisation has slowed the run by a factor of five.
+**Check.** A plain gradient descent with the same $\eta$ would move 10 units, so the accumulated normalisation has slowed the run by a factor of five.
 
 ### Common mistake
 

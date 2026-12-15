@@ -29,7 +29,7 @@ multiplication by $\pm t^k$), and for a connected sum $\Delta_{K_1 \# K_2} = \De
 
 ## Proof
 
-*Value at $1$.* $\Delta_K(1) = \det(V - V^{\mathsf T})$. The matrix $V - V^{\mathsf T}$ represents
+*Value at 1.* $\Delta_K(1) = \det(V - V^{\mathsf T})$. The matrix $V - V^{\mathsf T}$ represents
 the intersection form on $H_1(\Sigma)$ for the Seifert surface $\Sigma$. That form is
 skew-symmetric and unimodular on a surface with one boundary component (a basis of simple closed
 curves pairs integrally and the matrix has determinant $\pm 1$). Hence $\Delta_K(1) = \pm 1$.

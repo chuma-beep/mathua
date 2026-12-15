@@ -35,9 +35,9 @@ The proof uses the Chernoff method: for any $\lambda>0$, Markov's inequality giv
 **Step 2.** The exponent is $-2(100)(0.01)=-2$.
 **Step 3.** The bound is $2e^{-2}=0.2707$.
 
-**Answer.** deviation probability at most $0.271$.
+**Answer.** deviation probability at most 0.271.
 
-**Check.** For $t=0.05$ the exponent becomes $-0.5$ and the bound $1.213$, which is vacuous, showing the bound is loose for small samples.
+**Check.** For $t=0.05$ the exponent becomes $-0.5$ and the bound 1.213, which is vacuous, showing the bound is loose for small samples.
 
 ### Common mistake
 

@@ -26,7 +26,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Proof
 
-The signed count is the pairing of the fundamental class of $M$ with the pullback of the orientation class of $N$, so it depends only on the homology class of $f$; any two regular values are joined by a path avoiding critical values and the signed sum is constant along it. Homotopic maps induce the same map on homology, hence the same degree. If $f$ is not surjective, pick $y$ outside the image; then $f^{-1}(y) = \emptyset$ and the count is $0$.
+The signed count is the pairing of the fundamental class of $M$ with the pullback of the orientation class of $N$, so it depends only on the homology class of $f$; any two regular values are joined by a path avoiding critical values and the signed sum is constant along it. Homotopic maps induce the same map on homology, hence the same degree. If $f$ is not surjective, pick $y$ outside the image; then $f^{-1}(y) = \emptyset$ and the count is 0.
 
 ## Worked example
 
@@ -38,8 +38,8 @@ Let $f \colon S^1 \to S^1$, $f(z) = z^k$ with $k \ge 1$, and take the regular va
 
 **Answer.** $\deg f = k \cdot (+1) = k$.
 
-**Check.** For $k = 1$ the map is the identity and the count is one point with sign $+1$, giving degree $1$ as expected.
+**Check.** For $k = 1$ the map is the identity and the count is one point with sign $+1$, giving degree 1 as expected.
 
 ### Counterexample
 
-The constant map $f(z) = 1$ has degree $0$: every point is critical, and choosing any regular value other than $1$ gives an empty preimage. Yet $f$ is not surjective, so nothing is contradicted. The converse of the last clause fails: degree $0$ does not force $f$ to miss a point, since a map of degree $0$ can still be surjective, for example a map that wraps once positively and once negatively.
+The constant map $f(z) = 1$ has degree 0: every point is critical, and choosing any regular value other than 1 gives an empty preimage. Yet $f$ is not surjective, so nothing is contradicted. The converse of the last clause fails: degree 0 does not force $f$ to miss a point, since a map of degree 0 can still be surjective, for example a map that wraps once positively and once negatively.

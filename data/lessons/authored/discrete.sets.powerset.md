@@ -26,7 +26,7 @@ If $|A| = n$ then $|\mathcal{P}(A)| = 2^n$.
 
 ## Proof
 
-Induct on $n$. For $n=0$, $A=\varnothing$ and $\mathcal{P}(A) = \{\varnothing\}$, one subset. For the step, fix $a\in A$ and put $A' = A\setminus\{a\}$ with $|A'| = n$. Every subset of $A$ either omits $a$, and is then a subset of $A'$, or contains $a$, and is then $\{a\}\cup S$ for a unique $S\subseteq A'$. The two families are disjoint and each has $|\mathcal{P}(A')| = 2^n$ members by induction, so $|\mathcal{P}(A)| = 2\cdot 2^n = 2^{n+1}$. Equivalently, each element is independently in or out, giving $2$ choices $n$ times.
+Induct on $n$. For $n=0$, $A=\varnothing$ and $\mathcal{P}(A) = \{\varnothing\}$, one subset. For the step, fix $a\in A$ and put $A' = A\setminus\{a\}$ with $|A'| = n$. Every subset of $A$ either omits $a$, and is then a subset of $A'$, or contains $a$, and is then $\{a\}\cup S$ for a unique $S\subseteq A'$. The two families are disjoint and each has $|\mathcal{P}(A')| = 2^n$ members by induction, so $|\mathcal{P}(A)| = 2\cdot 2^n = 2^{n+1}$. Equivalently, each element is independently in or out, giving 2 choices $n$ times.
 
 ## Worked example
 
@@ -42,4 +42,4 @@ Let $A = \{1,2,3,4\}$.
 
 ### Common mistake
 
-Writing $2n$ instead of $2^n$. For $n=4$ that gives $8$, but the subsets of size two alone already number six.
+Writing $2n$ instead of $2^n$. For $n=4$ that gives 8, but the subsets of size two alone already number six.

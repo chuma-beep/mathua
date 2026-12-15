@@ -28,17 +28,17 @@ Substitute $u=t-\tau$ and apply Fubini to $\iint|f(\tau)g(t-\tau)|d\tau\,dt=\|f\
 
 ## Worked example
 
-Convolve the unit pulse $f=1$ on $[0,1]$ (and $0$ elsewhere) with itself.
+Convolve the unit pulse $f=1$ on $[0,1]$ (and 0 elsewhere) with itself.
 
 **Step 1.** For $t\in[0,1]$, the condition $0\le t-\tau\le1$ gives $\tau\in[0,t]$, so $(f*f)(t)=t$.
 
 **Step 2.** For $t\in[1,2]$, it gives $\tau\in[t-1,1]$, so $(f*f)(t)=2-t$.
 
-**Step 3.** Outside $[0,2]$ the overlap is empty and the value is $0$.
+**Step 3.** Outside $[0,2]$ the overlap is empty and the value is 0.
 
-**Answer.** $f*f$ is the triangle of height $1$ on $[0,2]$, with area $1$.
+**Answer.** $f*f$ is the triangle of height 1 on $[0,2]$, with area 1.
 
-**Check.** $\hat f(\xi)=(1-e^{-i\xi})/(i\xi)$, so $\widehat{f*f}=\hat f^2$, whose value at $\xi=0$ is $1$; the triangle's area is $\tfrac12\cdot2\cdot1=1$, consistent with $\widehat{f*f}(0)=\int(f*f)$.
+**Check.** $\hat f(\xi)=(1-e^{-i\xi})/(i\xi)$, so $\widehat{f*f}=\hat f^2$, whose value at $\xi=0$ is 1; the triangle's area is $\tfrac12\cdot2\cdot1=1$, consistent with $\widehat{f*f}(0)=\int(f*f)$.
 
 ### Common mistake
 

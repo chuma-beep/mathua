@@ -864,7 +864,7 @@ func w23Kummer(o int) generator.Problem {
 		return w23P(o, fmt.Sprintf("For the same Kummer extension with \\(K = %s\\), \\(n = %d\\) and \\(a = %s\\), the extension is Galois. How many elements does its Galois group have?", c.field, c.n, c.a), strconv.Itoa(c.deg),
 			fmt.Sprintf("\\(\\sigma \\mapsto \\sigma(\\alpha)/\\alpha\\) embeds the group into the %d-th roots of unity, and the extension is Galois, so the group order equals the degree, which is %d: %s.", c.n, c.deg, c.why), f)
 	default:
-		k := w23N(2, 9)
+		k := w23N(2, 20)
 		w23I(f, "k", k)
 		return w23P(o, fmt.Sprintf("Over a field of characteristic 0, \\(x^{%d} - a\\) is separable for nonzero \\(a\\). How many distinct roots does it have in a splitting field?", k), strconv.Itoa(k),
 			fmt.Sprintf("\\(x^{%d} - a\\) has %d distinct roots, \\(\\zeta^{i}\\alpha\\) for \\(0 \\le i < %d\\), because the characteristic does not divide %d. That is why the Kummer extension is the splitting field of a separable polynomial.", k, k, k, k), f)

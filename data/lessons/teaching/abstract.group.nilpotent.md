@@ -42,7 +42,7 @@ Check that $D_4$ is nilpotent.
 
 **Step 3.** So the upper central series reaches $D_4$ in two steps.
 
-**Answer.** $D_4$ is nilpotent of class $2$.
+**Answer.** $D_4$ is nilpotent of class 2.
 
 **Check.** The lower central series is $D_4 \trianglerighteq [D_4,D_4] = \langle r^2\rangle \trianglerighteq \{e\}$, terminating in two steps, matching the class.
 

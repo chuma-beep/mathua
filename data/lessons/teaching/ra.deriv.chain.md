@@ -34,8 +34,8 @@ Differentiate $F(x) = \sin(x^2 + 1)$.
 
 **Answer.** $F'(x) = 2x\cos(x^2+1)$.
 
-**Check.** At $x = 0$ the formula gives $0$, and directly $F(x) = \sin(1 + x^2) \approx \sin 1 + x^2\cos1$, whose linear term vanishes, consistent with $F'(0) = 0$.
+**Check.** At $x = 0$ the formula gives 0, and directly $F(x) = \sin(1 + x^2) \approx \sin 1 + x^2\cos1$, whose linear term vanishes, consistent with $F'(0) = 0$.
 
 ### Counterexample
 
-The inner derivative must exist, and when it does not the composition can still be differentiable, so the theorem cannot be read backwards. Take $g(x) = |x|$ and $f(y) = y^2$ at $a = 0$. Then $g$ is not differentiable at $0$, yet $f(g(x)) = x^2$ is differentiable with derivative $0$. The chain rule is a sufficient condition, and its failure at a point does not by itself preclude differentiability of the composite.
+The inner derivative must exist, and when it does not the composition can still be differentiable, so the theorem cannot be read backwards. Take $g(x) = |x|$ and $f(y) = y^2$ at $a = 0$. Then $g$ is not differentiable at 0, yet $f(g(x)) = x^2$ is differentiable with derivative 0. The chain rule is a sufficient condition, and its failure at a point does not by itself preclude differentiability of the composite.

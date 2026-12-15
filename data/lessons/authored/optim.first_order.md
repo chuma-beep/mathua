@@ -26,7 +26,7 @@ Find the stationary point of \(f(x,y)=x^2+2y^2-2x-8y+9\).
 
 **Step 3. Evaluate.** \(f(1,2)=1+8-2-16+9=0\).
 
-**Answer.** The only stationary point is \((1,2)\), with value \(0\).
+**Answer.** The only stationary point is \((1,2)\), with value 0.
 
 **Check.** Complete the square: \(f=(x-1)^2+2(y-2)^2\), which is nonnegative and vanishes exactly at \((1,2)\), so this stationary point is the global minimum.
 

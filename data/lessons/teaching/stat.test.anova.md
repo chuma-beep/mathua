@@ -34,6 +34,6 @@ So $MSW$ always estimates the noise variance, while $MSB$ estimates it plus a te
 
 $$F = \frac{MSB}{MSW}$$
 
-is therefore near $1$ under the null and larger when the group means differ. Under normality and the null hypothesis the ratio has an F distribution with $k-1$ and $N-k$ degrees of freedom, because it is a ratio of two independent chi-square variables each divided by its degrees of freedom.
+is therefore near 1 under the null and larger when the group means differ. Under normality and the null hypothesis the ratio has an F distribution with $k-1$ and $N-k$ degrees of freedom, because it is a ratio of two independent chi-square variables each divided by its degrees of freedom.
 
 A significant F rejects the hypothesis that all means are equal. It does not say which pairs differ, so it is followed by planned contrasts or a multiple-comparison procedure. The test assumes independent observations, normal errors and equal variances; the Welch correction relaxes the last one, and the Kruskal-Wallis test replaces the normality assumption with ranks.

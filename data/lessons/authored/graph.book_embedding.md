@@ -29,12 +29,12 @@ Edges in one page, together with the spine, form an outerplanar graph, which has
 ## Worked example
 
 **Step 1.** $K_4$ has $m=6$ and $2n-3=5$, so $\\mathrm{bt}(K_4)\\ge2$.
-**Step 2.** Put vertices in the order $1,2,3,4$: page one takes $12,14,23$ and page two takes $13,24,34$; neither page has a crossing.
+**Step 2.** Put vertices in the order 1,2,3,4: page one takes 12,14,23 and page two takes 13,24,34; neither page has a crossing.
 **Step 3.** Hence $\\mathrm{bt}(K_4)=2=\\lceil4/2\\rceil$.
 
 **Answer.** $\\mathrm{bt}(K_4)=2$ with the explicit two-page layout.
 
-**Check.** In page one the edges $12,14,23$ share vertex 2 or are nested without an interior vertex conflict, and page two is symmetric, so no crossing occurs.
+**Check.** In page one the edges 12,14,23 share vertex 2 or are nested without an interior vertex conflict, and page two is symmetric, so no crossing occurs.
 
 ### Common mistake
 

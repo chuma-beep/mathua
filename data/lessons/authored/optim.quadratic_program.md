@@ -30,9 +30,9 @@ Minimise \(x^2+y^2\) subject to \(x+y\ge1\).
 
 **Step 3. Evaluate.** \(f=0.25+0.25=0.5\).
 
-**Answer.** The optimum is \(0.5\) at \((0.5,0.5)\) with multiplier \(1\).
+**Answer.** The optimum is 0.5 at \((0.5,0.5)\) with multiplier 1.
 
-**Check.** The KKT stationarity \(2x=\lambda\) gives \(\lambda=1\), and the value \(0.5\) equals half the squared distance to the line.
+**Check.** The KKT stationarity \(2x=\lambda\) gives \(\lambda=1\), and the value 0.5 equals half the squared distance to the line.
 
 ## Theorem
 

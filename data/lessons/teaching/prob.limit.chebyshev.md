@@ -36,4 +36,4 @@ The second form follows by setting \(\varepsilon=k\sigma\), so \(k^2=\varepsilon
 
 ### Common mistake
 
-Chebyshev's bound is valid but usually loose. For \(k=1\) it only says that a probability is at most one, and for a normal variable the true value is about \(0.317\). It is used because it needs only the variance, not because it is sharp. Reporting the bound as though it were the probability overstates the tail.
+Chebyshev's bound is valid but usually loose. For \(k=1\) it only says that a probability is at most one, and for a normal variable the true value is about 0.317. It is used because it needs only the variance, not because it is sharp. Reporting the bound as though it were the probability overstates the tail.

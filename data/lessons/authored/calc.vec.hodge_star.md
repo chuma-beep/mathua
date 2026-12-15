@@ -36,7 +36,7 @@ The defining relation determines $\star$ uniquely, since $\alpha \wedge \star\be
 
 Let $f$ be smooth on $\mathbb{R}^3$ and compute $\Delta f = d\delta f + \delta d f$.
 
-**Step 1.** On a $0$-form, $\delta f$ vanishes: $\star f = f\,dx\wedge dy\wedge dz$, whose exterior derivative is zero, so $d(\star f) = 0$.
+**Step 1.** On a 0-form, $\delta f$ vanishes: $\star f = f\,dx\wedge dy\wedge dz$, whose exterior derivative is zero, so $d(\star f) = 0$.
 
 **Step 2.** Then $df = f_x\,dx + f_y\,dy + f_z\,dz$ and $\star df = f_x\,dy\wedge dz + f_y\,dz\wedge dx + f_z\,dx\wedge dy$.
 

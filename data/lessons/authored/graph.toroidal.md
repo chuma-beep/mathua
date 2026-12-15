@@ -22,11 +22,11 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Theorem (toroidal graphs are exactly the graphs of genus at most one)
 
-A graph is toroidal when it embeds on the torus, that is when its orientable genus is $0$ or $1$. $K_7$, $K_{3,3}$ and the Petersen graph are toroidal, while $K_8$ is not.
+A graph is toroidal when it embeds on the torus, that is when its orientable genus is 0 or 1. $K_7$, $K_{3,3}$ and the Petersen graph are toroidal, while $K_8$ is not.
 
 ## Proof
 
-Genus is monotone under subgraphs and the torus has genus $1$, so any subgraph of a toroidal graph is toroidal and any graph with a toroidal subgraph containing a forbidden minor for the sphere need not be planar. For $K_8$, $n=8$, $m=28$ and the face bound gives $2-2g\\le8-28+56/3$, so $g\\ge(28-24+6)/2=5$; since $5>1$, $K_8$ is not toroidal.
+Genus is monotone under subgraphs and the torus has genus 1, so any subgraph of a toroidal graph is toroidal and any graph with a toroidal subgraph containing a forbidden minor for the sphere need not be planar. For $K_8$, $n=8$, $m=28$ and the face bound gives $2-2g\\le8-28+56/3$, so $g\\ge(28-24+6)/2=5$; since $5>1$, $K_8$ is not toroidal.
 
 ## Worked example
 
@@ -36,7 +36,7 @@ Genus is monotone under subgraphs and the torus has genus $1$, so any subgraph o
 
 **Answer.** $K_7$ is toroidal and $K_8$ is not.
 
-**Check.** For $K_8$ the number $28-24+6=10$ is positive, and dividing by two gives the lower bound $5$ on the genus.
+**Check.** For $K_8$ the number $28-24+6=10$ is positive, and dividing by two gives the lower bound 5 on the genus.
 
 ### Common mistake
 

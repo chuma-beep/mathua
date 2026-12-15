@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Minimise \(\tfrac12(x-3)^2+|x|\) by proximal gradient with step \(1\) from \(x_0=0\).
+Minimise \(\tfrac12(x-3)^2+|x|\) by proximal gradient with step 1 from \(x_0=0\).
 
 **Step 1. Gradient step on the smooth part.** \(x=0-1(0-3)=3\).
 
 **Step 2. Proximal step.** \(\mathrm{prox}(3)=\mathrm{soft}(3,1)=2\).
 
-**Step 3. Repeat.** The gradient at \(2\) is \(-1\), so the trial is \(3\), and the proximal step returns \(2\) again.
+**Step 3. Repeat.** The gradient at 2 is \(-1\), so the trial is 3, and the proximal step returns 2 again.
 
 **Answer.** The method reaches the optimum \(x=2\) in one iteration.
 
-**Check.** At \(2\) the subgradient condition \(2-3+1=0\) holds, so the fixed point is the minimiser.
+**Check.** At 2 the subgradient condition \(2-3+1=0\) holds, so the fixed point is the minimiser.
 
 ## Theorem
 

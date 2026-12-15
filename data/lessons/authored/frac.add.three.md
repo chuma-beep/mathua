@@ -22,12 +22,12 @@ Estimating first is a good check: if the three fractions are each near a half, t
 
 ## Worked example
 
-Add \(\tfrac12+\tfrac13+\tfrac16\). The least common denominator of \(2\), \(3\) and \(6\) is \(6\). Rewrite each fraction: \(\tfrac12=\tfrac36\), \(\tfrac13=\tfrac26\), and \(\tfrac16\) is already in sixths. Then
+Add \(\tfrac12+\tfrac13+\tfrac16\). The least common denominator of 2, 3 and 6 is 6. Rewrite each fraction: \(\tfrac12=\tfrac36\), \(\tfrac13=\tfrac26\), and \(\tfrac16\) is already in sixths. Then
 \[
 \tfrac36+\tfrac26+\tfrac16=\tfrac{3+2+1}{6}=\tfrac66=1.
 \]
 
-**Answer.** \(1\).
+**Answer.** 1.
 
 **Check.** In decimals, \(0.5+0.3333+0.1667=1.0000\), and the three pieces together make one whole.
 

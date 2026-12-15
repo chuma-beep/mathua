@@ -61,8 +61,8 @@ K(\tfrac12,\tfrac34)=\tfrac12-\tfrac38=\tfrac18.
 =\frac1{16}\begin{pmatrix}3&2&1\\2&4&2\\1&2&3\end{pmatrix}.
 \]
 
-**Check.** The matrix is symmetric and its diagonal matches the computed variances. The endpoint \(t=1\) has \(K(1,1)=1-1=0\), consistent with \(X_1=B_1-B_1=0\). The row sums of the scaled matrix are \(6,8,6\), so \((1,1,1)\) is not in the kernel and the variances are not all degenerate.
+**Check.** The matrix is symmetric and its diagonal matches the computed variances. The endpoint \(t=1\) has \(K(1,1)=1-1=0\), consistent with \(X_1=B_1-B_1=0\). The row sums of the scaled matrix are 6,8,6, so \((1,1,1)\) is not in the kernel and the variances are not all degenerate.
 
 ### Common mistake
 
-Symmetry and a positive diagonal do not make a function a covariance. \(K(1,1)=K(2,2)=1\) with \(K(1,2)=2\) gives the matrix \(\begin{pmatrix}1&2\\2&1\end{pmatrix}\), whose eigenvalues are \(3\) and \(-1\); it is not positive semidefinite and no Gaussian vector has it. Covariances obey \(|K(s,t)|\le\sqrt{K(s,s)K(t,t)}\).
+Symmetry and a positive diagonal do not make a function a covariance. \(K(1,1)=K(2,2)=1\) with \(K(1,2)=2\) gives the matrix \(\begin{pmatrix}1&2\\2&1\end{pmatrix}\), whose eigenvalues are 3 and \(-1\); it is not positive semidefinite and no Gaussian vector has it. Covariances obey \(|K(s,t)|\le\sqrt{K(s,s)K(t,t)}\).

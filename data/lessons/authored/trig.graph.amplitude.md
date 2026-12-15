@@ -43,13 +43,13 @@ Describe $y = -3\sin(2x - \pi) + 1$.
 
 **Step 1.** Write it as $-3\sin(2(x - \pi/2)) + 1$.
 
-**Step 2.** Amplitude $3$, period $\pi$, phase shift $\pi/2$ right, vertical shift $1$.
+**Step 2.** Amplitude 3, period $\pi$, phase shift $\pi/2$ right, vertical shift 1.
 
 **Step 3.** The range is $[-2, 4]$.
 
-**Answer.** The graph oscillates between $-2$ and $4$ with period $\pi$.
+**Answer.** The graph oscillates between $-2$ and 4 with period $\pi$.
 
-**Check.** At $x = \pi/2$ the sine is $0$ so $y = 1$, the midline, and at $x = 3\pi/4$ the sine is $-1$ so $y = 4$, the maximum.
+**Check.** At $x = \pi/2$ the sine is 0 so $y = 1$, the midline, and at $x = 3\pi/4$ the sine is $-1$ so $y = 4$, the maximum.
 
 ### Counterexample
 

@@ -34,7 +34,7 @@ The ergodic theorem for Markov chains gives the almost-sure convergence, and the
 **Step 2.** Then $\tau=1+2(0.8+0.64+\cdots)=1+2(4)=9$.
 **Step 3.** The effective sample size is $10^4/9=1111$.
 
-**Answer.** effective sample size $1111$, so the standard error is three times that of independent draws.
+**Answer.** effective sample size 1111, so the standard error is three times that of independent draws.
 
 **Check.** The geometric sum $\sum_{k\ge1}0.8^k=4$ gives $\tau=9$, matching the formula exactly.
 

@@ -61,10 +61,10 @@ H_5^{(2)} = 1+\frac14+\frac19+\frac1{16}+\frac1{25} = 1.463611,
 so the variance is \(2.283333-1.463611=0.819722\) and the standard deviation is
 \(\sqrt{0.819722}=0.9054\).
 
-**Answer.** \(\mathbb{E}[R_5]=2.2833\) and the standard deviation is \(0.9054\).
+**Answer.** \(\mathbb{E}[R_5]=2.2833\) and the standard deviation is 0.9054.
 
 **Check.** \(1+0.5+0.333333+0.25+0.2=2.283333\), and
-\(1+0.25+0.111111+0.0625+0.04=1.463611\); their difference is \(0.819722\).
+\(1+0.25+0.111111+0.0625+0.04=1.463611\); their difference is 0.819722.
 
 ### Common mistake
 

@@ -34,7 +34,7 @@ Subtracting the batch mean and dividing by the batch standard deviation makes ea
 
 ## Worked example
 
-**Step 1.** Batch activations $1,3,5,7$: mean $4$, variance $5$.
+**Step 1.** Batch activations 1,3,5,7: mean 4, variance 5.
 **Step 2.** Normalised values $-1.342,-0.447,0.447,1.342$.
 **Step 3.** With $\gamma=2,\beta=1$ the outputs are $-1.683,0.106,1.894,3.683$.
 

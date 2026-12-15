@@ -4,13 +4,13 @@ Many probability questions reduce to counting. If a sample space has equally lik
 
 ## Worked example
 
-A access code consists of two letters followed by three digits, with repetition allowed. There are $26$ choices for each letter and $10$ for each digit, so the multiplication principle gives
+A access code consists of two letters followed by three digits, with repetition allowed. There are 26 choices for each letter and 10 for each digit, so the multiplication principle gives
 
 $$26 \cdot 26 \cdot 10 \cdot 10 \cdot 10 = 676{,}000$$
 
 codes. If the three digits must be distinct, the digit part becomes $10 \cdot 9 \cdot 8 = 720$, and the count drops to $676 \cdot 720 = 486{,}720$.
 
-A second case: from eight people, choose a chair, a secretary and a treasurer, with no one holding two offices. The chair has $8$ choices, the secretary $7$ and the treasurer $6$, so there are $8 \cdot 7 \cdot 6 = 336$ assignments. Order matters here because the offices differ.
+A second case: from eight people, choose a chair, a secretary and a treasurer, with no one holding two offices. The chair has 8 choices, the secretary 7 and the treasurer 6, so there are $8 \cdot 7 \cdot 6 = 336$ assignments. Order matters here because the offices differ.
 
 ## Derivation
 

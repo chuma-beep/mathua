@@ -29,10 +29,10 @@ The validation estimate is unbiased only if the fitted model is independent of t
 ## Worked example
 
 **Step 1.** A feature recording whether a loan was approved after the fact.
-**Step 2.** The model achieves $0.99$ validation accuracy using it.
+**Step 2.** The model achieves 0.99 validation accuracy using it.
 **Step 3.** At deployment the feature is unavailable and accuracy collapses to the base rate.
 
-**Answer.** validation $0.99$, deployment near the prevalence.
+**Answer.** validation 0.99, deployment near the prevalence.
 
 **Check.** The feature is a consequence of the label, so the model learned the labelling process rather than a predictive relationship.
 

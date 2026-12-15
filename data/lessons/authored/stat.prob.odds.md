@@ -18,11 +18,11 @@ The two languages describe the same uncertainty; the conversion is short enough 
 
 ## Worked example
 
-A team has probability $0.35$ of winning. The odds in favour are the ratio of winning to not winning:
+A team has probability 0.35 of winning. The odds in favour are the ratio of winning to not winning:
 
 $$0.35 : 0.65 = 7 : 13,$$
 
-because both sides were divided by $0.05$. The odds against are $13 : 7$.
+because both sides were divided by 0.05. The odds against are $13 : 7$.
 
 Going the other way, odds of $5 : 2$ in favour give
 
@@ -42,4 +42,4 @@ $$p = \frac{O}{1+O},$$
 
 so odds of $a : b$ in favour correspond to $p = a/(a+b)$. Odds against are the reciprocal, $b/a$, and correspond to the complementary probability $b/(a+b)$.
 
-Taking logarithms gives the log-odds $\log O = \log(p/(1-p))$, which maps the interval $(0,1)$ onto the whole real line and is symmetric under exchanging the event with its complement. That symmetry is why odds and log-odds are the natural scale for comparing probabilities near $0$ or $1$, where equal probability differences are not equally impressive. A probability change from $0.01$ to $0.02$ doubles the odds, while a change from $0.50$ to $0.51$ barely moves them.
+Taking logarithms gives the log-odds $\log O = \log(p/(1-p))$, which maps the interval $(0,1)$ onto the whole real line and is symmetric under exchanging the event with its complement. That symmetry is why odds and log-odds are the natural scale for comparing probabilities near 0 or 1, where equal probability differences are not equally impressive. A probability change from 0.01 to 0.02 doubles the odds, while a change from 0.50 to 0.51 barely moves them.

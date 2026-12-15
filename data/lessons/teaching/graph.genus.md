@@ -20,7 +20,7 @@ For a connected graph embedded on the orientable surface of genus $g$, $n-m+f=2-
 
 ## Proof
 
-The surface of genus $g$ is a sphere with $g$ handles, and each handle lowers the Euler characteristic by $2$ while leaving $n-m+f$ unchanged under subdivision and edge addition, so the sphere formula $n-m+f=2$ becomes $2-2g$. Since every face has length at least $3$, $2m\ge3f$, and substituting $f=2-2g-n+m$ gives $2m\\ge3(2-2g-n+m)$, which rearranges to the stated bound.
+The surface of genus $g$ is a sphere with $g$ handles, and each handle lowers the Euler characteristic by 2 while leaving $n-m+f$ unchanged under subdivision and edge addition, so the sphere formula $n-m+f=2$ becomes $2-2g$. Since every face has length at least 3, $2m\ge3f$, and substituting $f=2-2g-n+m$ gives $2m\\ge3(2-2g-n+m)$, which rearranges to the stated bound.
 
 ## Worked example
 
@@ -28,7 +28,7 @@ The surface of genus $g$ is a sphere with $g$ handles, and each handle lowers th
 **Step 2.** $K_7$ does embed on the torus, drawn as a regular heptagon with the appropriate edge identifications.
 **Step 3.** On the torus $n-m+f=7-21+14=0=2-2\\cdot1$.
 
-**Answer.** $K_7$ has genus $1$ and $14$ triangular faces.
+**Answer.** $K_7$ has genus 1 and 14 triangular faces.
 
 **Check.** The face count $14=2m/3=42/3$ is consistent with a triangulation, and $7-21+14=0$.
 

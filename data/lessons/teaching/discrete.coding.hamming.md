@@ -26,7 +26,7 @@ These counts let you compare codes by rate and by protection without listing eve
 
 ## Theorem (the Hamming code corrects one error)
 
-The $[7,4]$ Hamming code with parity-check columns equal to the binary labels $1,\dots,7$ has minimum distance $3$, corrects every single error, and its syndrome equals the position of that error.
+The $[7,4]$ Hamming code with parity-check columns equal to the binary labels $1,\dots,7$ has minimum distance 3, corrects every single error, and its syndrome equals the position of that error.
 
 ## Proof
 
@@ -34,7 +34,7 @@ A nonzero codeword of weight 1 would make a column of $H$ zero, and none is; wei
 
 ## Worked example
 
-Encode the data $1011$ in positions $3,5,6,7$ with parity bits in positions $1,2,4$.
+Encode the data 1011 in positions 3,5,6,7 with parity bits in positions 1,2,4.
 
 **Step 1.** $p_1=d_3+d_5+d_7=1+0+1=0$.
 
@@ -42,11 +42,11 @@ Encode the data $1011$ in positions $3,5,6,7$ with parity bits in positions $1,2
 
 **Step 3.** $p_4=d_5+d_6+d_7=0+1+1=0$.
 
-**Step 4.** The codeword is $(p_1,p_2,d_3,p_4,d_5,d_6,d_7)=(0,1,1,0,0,1,1)$, that is $0110011$.
+**Step 4.** The codeword is $(p_1,p_2,d_3,p_4,d_5,d_6,d_7)=(0,1,1,0,0,1,1)$, that is 0110011.
 
-**Step 5.** Flip position 5: the received word is $0110111$. The syndrome is $H$ applied mod 2, giving $(1,0,1)$.
+**Step 5.** Flip position 5: the received word is 0110111. The syndrome is $H$ applied mod 2, giving $(1,0,1)$.
 
-**Answer.** The syndrome $101$ is the binary label of position 5, so the decoder flips position 5 back and recovers $0110011$.
+**Answer.** The syndrome 101 is the binary label of position 5, so the decoder flips position 5 back and recovers 0110011.
 
 **Check.** Flipping the corrected word at position 5 returns the received word, and the syndrome of the corrected word is $(0,0,0)$, confirming it is a codeword.
 

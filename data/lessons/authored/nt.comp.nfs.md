@@ -30,7 +30,7 @@ Both sieves look for many smooth relations and solve a parity system. The quadra
 
 ## Worked example
 
-Estimate the two exponents for a $100$-digit $n$.
+Estimate the two exponents for a 100-digit $n$.
 
 **Step 1.** Take $n=10^{200}$, so $\log n\approx 460.5$, $\log\log n\approx 6.13$, $(\log n)^{1/2}\approx 21.46$ and $(\log n)^{1/3}\approx 7.72$.
 
@@ -44,4 +44,4 @@ Estimate the two exponents for a $100$-digit $n$.
 
 ### Common mistake
 
-Comparing the two only by the constant $1.923$ without the exponent class. The improvement is in the power of $\log n$, not in the constant alone.
+Comparing the two only by the constant 1.923 without the exponent class. The improvement is in the power of $\log n$, not in the constant alone.

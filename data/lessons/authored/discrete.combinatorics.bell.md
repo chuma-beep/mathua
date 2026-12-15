@@ -38,8 +38,8 @@ Find $B_4$ from the recurrence.
 
 **Answer.** $B_4=15$ partitions.
 
-**Check.** Direct enumeration of the 15 partitions of $\{1,2,3,4\}$: one block (1), two blocks ($7$), three blocks ($6$), four blocks (1), total $1+7+6+1=15$.
+**Check.** Direct enumeration of the 15 partitions of $\{1,2,3,4\}$: one block (1), two blocks (7), three blocks (6), four blocks (1), total $1+7+6+1=15$.
 
 ### Common mistake
 
-Using $\binom{n+1}{k}$ instead of $\binom{n}{k}$ in the recurrence, which counts the distinguished element twice and produces $52$ instead of $15$ at $n=4$.
+Using $\binom{n+1}{k}$ instead of $\binom{n}{k}$ in the recurrence, which counts the distinguished element twice and produces 52 instead of 15 at $n=4$.

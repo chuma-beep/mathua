@@ -106,7 +106,7 @@ def main():
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-            pass
+            raise SystemExit(0)
         finally:
             server.server_close()
 

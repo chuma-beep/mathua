@@ -38,10 +38,10 @@ Seat five people $A,B,C,D,E$ around a table.
 
 **Step 3.** If the table has a mirror symmetry (a bracelet), $A,B,C,D,E$ and $A,E,D,C,B$ are identified.
 
-**Answer.** $24$ seatings up to rotation, and $12$ up to rotation and reflection.
+**Answer.** 24 seatings up to rotation, and 12 up to rotation and reflection.
 
-**Check.** With $n=3$ the formula gives $(3-1)!=2$ up to rotation and $1$ up to reflection, which matches the two cyclic orders $ABC$ and $ACB$ being one class once mirror images are merged.
+**Check.** With $n=3$ the formula gives $(3-1)!=2$ up to rotation and 1 up to reflection, which matches the two cyclic orders $ABC$ and $ACB$ being one class once mirror images are merged.
 
 ### Common mistake
 
-Using $n!$ counts every rotation separately: the five rotations of one seating are five of the $120$ arrangements. A second error is applying the halving to $n=2$, where the reversal is the identity map and the count stays $(2-1)!=1$.
+Using $n!$ counts every rotation separately: the five rotations of one seating are five of the 120 arrangements. A second error is applying the halving to $n=2$, where the reversal is the identity map and the count stays $(2-1)!=1$.

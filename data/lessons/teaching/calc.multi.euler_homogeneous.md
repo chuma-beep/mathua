@@ -26,7 +26,7 @@ Fix $x \in U$ and differentiate the identity $g(t) = f(tx) - t^k f(x) = 0$ with 
 
 ## Worked example
 
-Let $f(x,y,z) = x^2 y + xyz$, which is homogeneous of degree $3$.
+Let $f(x,y,z) = x^2 y + xyz$, which is homogeneous of degree 3.
 
 **Step 1.** Partial derivatives: $f_x = 2xy + yz$, $f_y = x^2 + xz$, $f_z = xy$.
 
@@ -36,7 +36,7 @@ Let $f(x,y,z) = x^2 y + xyz$, which is homogeneous of degree $3$.
 
 **Answer.** $x\cdot\nabla f = 3 f$.
 
-**Check.** Evaluate at $(1,2,1)$: $f = 2 + 2 = 4$, so the right side is $12$. For the left side, $f_x = 6$, $f_y = 2$, $f_z = 2$, giving $1\cdot 6 + 2\cdot 2 + 1\cdot 2 = 12$. The two agree.
+**Check.** Evaluate at $(1,2,1)$: $f = 2 + 2 = 4$, so the right side is 12. For the left side, $f_x = 6$, $f_y = 2$, $f_z = 2$, giving $1\cdot 6 + 2\cdot 2 + 1\cdot 2 = 12$. The two agree.
 
 ### Common mistake
 

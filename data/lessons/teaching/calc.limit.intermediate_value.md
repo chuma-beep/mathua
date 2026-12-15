@@ -36,4 +36,4 @@ The polynomial is continuous on \([0,1]\), so the intermediate value theorem wit
 
 ### Common mistake
 
-The theorem needs continuity on the whole interval. The function \(f(x) = 1/x\) satisfies \(f(-1) = -1\) and \(f(1) = 1\), yet it never equals \(0\) on \([-1,1]\), because it is not continuous at \(0\). The value \(k\) must also lie between the endpoint values; continuity alone does not produce values outside that range.
+The theorem needs continuity on the whole interval. The function \(f(x) = 1/x\) satisfies \(f(-1) = -1\) and \(f(1) = 1\), yet it never equals 0 on \([-1,1]\), because it is not continuous at 0. The value \(k\) must also lie between the endpoint values; continuity alone does not produce values outside that range.

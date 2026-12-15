@@ -22,7 +22,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Trace the global decrease argument on the quadratic \(f(x)=(x-1)^2\) with radius \(0.5\) from \(x=0\).
+Trace the global decrease argument on the quadratic \(f(x)=(x-1)^2\) with radius 0.5 from \(x=0\).
 
 **Step 1. Model.** \(m(p)=1-2p+p^2\) with the step \(p=0.5\).
 

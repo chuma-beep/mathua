@@ -40,9 +40,9 @@ The even-indexed terms form a length-$N/2$ transform evaluated at $\omega^2$, an
 **Step 2.** The FFT needs $\frac N2\log_2N=512\cdot10=5120$ butterflies.
 **Step 3.** The ratio is 205.
 
-**Answer.** $5120$ butterflies against $1\,048\,576$ products, a factor of 205.
+**Answer.** 5120 butterflies against $1\,048\,576$ products, a factor of 205.
 
-**Check.** At $N=2048$ the FFT cost is $11264$, slightly more than double, while the direct cost quadruples to $4\,194\,304$.
+**Check.** At $N=2048$ the FFT cost is 11264, slightly more than double, while the direct cost quadruples to $4\,194\,304$.
 
 ### Common mistake
 

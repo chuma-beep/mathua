@@ -40,7 +40,7 @@ Dividing by $x^n$ shows $p(x)/x^n\to a_n$ as $|x|\to\infty$, so the sign of $p$ 
 
 **Step 3.** Ends: odd degree with negative leading coefficient, so $p\to+\infty$ as $x\to-\infty$ and $p\to-\infty$ as $x\to+\infty$.
 
-**Step 4.** Zeros: $x=1$ with multiplicity $2$ touches, $x=-3$ with multiplicity $1$ crosses.
+**Step 4.** Zeros: $x=1$ with multiplicity 2 touches, $x=-3$ with multiplicity 1 crosses.
 
 **Answer.** The graph rises on the left, falls on the right, touches at $x=1$ and crosses at $x=-3$.
 

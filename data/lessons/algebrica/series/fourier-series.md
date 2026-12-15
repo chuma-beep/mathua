@@ -93,7 +93,7 @@ Let $f$ have period $2L$ and suppose it is written as
 
 $$f(x)=\frac{a_0}{2}+\sum_{n=1}^\infty\left(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right).$$
 
-The functions $1$, $\cos(n\pi x/L)$ and $\sin(n\pi x/L)$ are orthogonal on $[-L,L]$:
+The functions 1, $\cos(n\pi x/L)$ and $\sin(n\pi x/L)$ are orthogonal on $[-L,L]$:
 
 $$\int_{-L}^L\cos\frac{n\pi x}{L}\cos\frac{m\pi x}{L}\,dx=L\delta_{nm},\qquad \int_{-L}^L\sin\frac{n\pi x}{L}\sin\frac{m\pi x}{L}\,dx=L\delta_{nm},$$
 

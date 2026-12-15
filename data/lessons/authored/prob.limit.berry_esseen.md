@@ -53,7 +53,7 @@ Take \(X_i\) Bernoulli\((1/2)\), so \(\mu=1/2\), \(\sigma^2=1/4\) and
 Then \(\sigma^3=(1/4)^{3/2}=1/8\), so \(\rho/\sigma^3=1\) and the bound is
 \(0.4748/\sqrt n\). For \(n=100\) it is \(0.4748/10=0.04748\).
 
-**Answer.** The normal approximation is within \(0.0475\) in distribution function at every
+**Answer.** The normal approximation is within 0.0475 in distribution function at every
 point when \(n=100\).
 
 **Check.** \(\rho=2\cdot(1/2)^4=1/8\) and \(\sigma^3=(0.25)^{1.5}=0.125\), so the ratio is

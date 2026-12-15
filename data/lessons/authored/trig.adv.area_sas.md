@@ -42,12 +42,12 @@ Find the area with $a = 6$, $b = 10$ and $C = 30^\circ$.
 
 **Step 2.** Area $= \frac12\cdot6\cdot10\cdot\frac12 = 15$.
 
-**Step 3.** The maximum for these sides would be at $90^\circ$, equal to $30$.
+**Step 3.** The maximum for these sides would be at $90^\circ$, equal to 30.
 
-**Answer.** The area is $15$ square units.
+**Answer.** The area is 15 square units.
 
-**Check.** Doubling the angle to $90^\circ$ doubles the sine and hence the area, so $30$ is consistent with the formula.
+**Check.** Doubling the angle to $90^\circ$ doubles the sine and hence the area, so 30 is consistent with the formula.
 
 ### Counterexample
 
-The sine is not monotone on $(0,\pi)$, so a larger angle does not always give a larger area. With $a = b = 1$, the area at $30^\circ$ is $0.25$ while at $150^\circ$ it is also $0.25$, because $\sin 150^\circ = \sin 30^\circ$. The maximum sits at $90^\circ$ and the function is symmetric about it, so angle comparisons alone do not order areas.
+The sine is not monotone on $(0,\pi)$, so a larger angle does not always give a larger area. With $a = b = 1$, the area at $30^\circ$ is 0.25 while at $150^\circ$ it is also 0.25, because $\sin 150^\circ = \sin 30^\circ$. The maximum sits at $90^\circ$ and the function is symmetric about it, so angle comparisons alone do not order areas.

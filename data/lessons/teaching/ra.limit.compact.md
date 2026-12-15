@@ -26,7 +26,7 @@ A compact subset is bounded because the balls of radius $k$ about the origin cov
 
 Decide whether $S = \{(x,y) : x^2 + y^2 \le 1\} \cup \{(2,0)\}$ is compact.
 
-**Step 1.** $S$ is bounded: every point has norm at most $2$.
+**Step 1.** $S$ is bounded: every point has norm at most 2.
 
 **Step 2.** $S$ is closed: it is the union of a closed disc and a point, both closed, and a finite union of closed sets is closed.
 

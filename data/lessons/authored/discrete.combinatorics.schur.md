@@ -28,9 +28,9 @@ because the numerator cancels the even-indexed factors of the denominator $\prod
 
 ## Worked example
 
-Partitions of $7$ into distinct parts.
+Partitions of 7 into distinct parts.
 
-**Step 1.** One part: $7$.
+**Step 1.** One part: 7.
 
 **Step 2.** Two parts: $6+1$, $5+2$, $4+3$.
 
@@ -38,7 +38,7 @@ Partitions of $7$ into distinct parts.
 
 **Answer.** Five partitions: $7;\ 6+1;\ 5+2;\ 4+3;\ 4+2+1$.
 
-**Check.** Partitions of $7$ into odd parts: $7$; $5+1+1$; $3+3+1$; $3+1+1+1+1$; $1+1+1+1+1+1+1$, again five, matching the theorem.
+**Check.** Partitions of 7 into odd parts: 7; $5+1+1$; $3+3+1$; $3+1+1+1+1$; $1+1+1+1+1+1+1$, again five, matching the theorem.
 
 ### Common mistake
 

@@ -28,7 +28,7 @@ On the middle third $(1/3, 2/3)$ set $F = 1/2$; on the removed thirds of the rem
 
 Evaluate the Cantor function at $1/4$ and $1/3$.
 
-**Step 1.** $1/4 = 0.020202\ldots_3$ lies in the Cantor set, and the ternary digits $0,2$ encode the binary digits of $F$: $0.010101\ldots_2 = 1/3$.
+**Step 1.** $1/4 = 0.020202\ldots_3$ lies in the Cantor set, and the ternary digits 0,2 encode the binary digits of $F$: $0.010101\ldots_2 = 1/3$.
 
 **Step 2.** $1/3 = 0.0222\ldots_3$ gives $0.0111\ldots_2 = 1/2$.
 

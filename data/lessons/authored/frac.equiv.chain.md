@@ -19,5 +19,5 @@ A chain is one value wearing several names and each name is a legal multiplicati
 ### Common mistake
 
 Adding the same number to both parts leaves the chain. The step \(\frac{2}{3} \to \frac{3}{4}\)
-changes the value from about \(0.667\) to \(0.75\), while \(\frac{2}{3} = \frac{4}{6}\) holds.
+changes the value from about 0.667 to 0.75, while \(\frac{2}{3} = \frac{4}{6}\) holds.
 Only multiplication or division of both parts by the same nonzero number preserves the value.

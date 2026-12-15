@@ -32,7 +32,7 @@ The recursion is an exponential moving average with mean lag $1/(1-\rho)$, so $v
 
 **Step 1.** $\rho=0.9$, constant gradient 1, $\eta=0.001$.
 **Step 2.** $v_1=0.1$, step $0.001/\sqrt{0.1}=0.00316$.
-**Step 3.** $v_2=0.19$, step $0.001/\sqrt{0.19}=0.00229$, and $v\to1$ with step $0.001$.
+**Step 3.** $v_2=0.19$, step $0.001/\sqrt{0.19}=0.00229$, and $v\to1$ with step 0.001.
 
 **Answer.** the step settles at $\eta=0.001$ once $v\to1$.
 

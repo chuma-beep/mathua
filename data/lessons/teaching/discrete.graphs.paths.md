@@ -62,7 +62,7 @@ Take vertices $s,a,b,c,d,e$ with edges $s-a,s-b,a-c,b-c,c-d,d-e$.
 
 **Step 4.** Layer 3: $\{d\}$; layer 4: $\{e\}$.
 
-**Answer.** Distances are $0,1,1,2,3,4$ for $s,a,b,c,d,e$; the diameter of this graph is 4, realised by $s$ to $e$.
+**Answer.** Distances are 0,1,1,2,3,4 for $s,a,b,c,d,e$; the diameter of this graph is 4, realised by $s$ to $e$.
 
 **Check.** An independent check by inspection: $s$ to $e$ needs $s-a-c-d-e$, four edges, and no shorter route exists because $e$ has only neighbour $d$.
 

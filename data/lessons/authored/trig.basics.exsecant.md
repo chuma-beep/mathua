@@ -22,13 +22,13 @@ The exsecant is $\operatorname{exsec}\theta = \sec\theta - 1$. For $0 \le \theta
 
 ## Proof
 
-On $[0,\pi/2)$ the cosine decreases from $1$ to $0$, so its reciprocal increases from $1$ to $+\infty$; subtracting $1$ preserves monotonicity and gives the values. The versine statement follows because the cosine ranges over $[0,1]$ there and over $[-1,1]$ in general, so $1 - \cos$ ranges over $[0,2]$.
+On $[0,\pi/2)$ the cosine decreases from 1 to 0, so its reciprocal increases from 1 to $+\infty$; subtracting 1 preserves monotonicity and gives the values. The versine statement follows because the cosine ranges over $[0,1]$ there and over $[-1,1]$ in general, so $1 - \cos$ ranges over $[0,2]$.
 
 ## Worked example
 
 Compute the exsecant and versine at $\theta = \pi/3$.
 
-**Step 1.** $\sec(\pi/3) = 2$, so the exsecant is $1$.
+**Step 1.** $\sec(\pi/3) = 2$, so the exsecant is 1.
 
 **Step 2.** $\cos(\pi/3) = 1/2$, so the versine is $1/2$.
 
@@ -40,4 +40,4 @@ Compute the exsecant and versine at $\theta = \pi/3$.
 
 ### Counterexample
 
-These functions were designed for numerical accuracy near zero, and their small-angle behaviour is the point. For $\theta = 0.001$ the secant rounds to $1.0000005$ in single precision, losing the information, while the exsecant is about $5\times10^{-7}$ and keeps it. Using them outside their small-angle purpose gains nothing and obscures the geometry.
+These functions were designed for numerical accuracy near zero, and their small-angle behaviour is the point. For $\theta = 0.001$ the secant rounds to 1.0000005 in single precision, losing the information, while the exsecant is about $5\times10^{-7}$ and keeps it. Using them outside their small-angle purpose gains nothing and obscures the geometry.

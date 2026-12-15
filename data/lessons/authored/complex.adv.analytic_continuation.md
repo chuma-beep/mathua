@@ -40,4 +40,4 @@ The geometric series $f(z)=\sum_{n\ge0}z^n$ converges to $1/(1-z)$ for $|z|<1$.
 
 ### Common mistake
 
-Uniqueness needs a connected domain and an accumulation point inside it. On the disconnected set $\{|z|<1\}\cup\{|z-5|<1\}$ the zero function and the function that is $0$ on the first disc and $z-5$ on the second are both analytic and agree on the first disc but differ elsewhere, so no uniqueness holds.
+Uniqueness needs a connected domain and an accumulation point inside it. On the disconnected set $\{|z|<1\}\cup\{|z-5|<1\}$ the zero function and the function that is 0 on the first disc and $z-5$ on the second are both analytic and agree on the first disc but differ elsewhere, so no uniqueness holds.

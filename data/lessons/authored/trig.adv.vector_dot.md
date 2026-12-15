@@ -52,4 +52,4 @@ Find the angle between $(1,2)$ and $(3,-1)$.
 
 ### Counterexample
 
-A zero dot product means perpendicular vectors only in Euclidean geometry, and the cancellation can occur for nonzero vectors. In $(1,0)$ and $(0,1)$ the dot product is $0$ and the angle is right, as expected; but a computation that treats a zero dot product as a zero vector confuses the two cases. Perpendicularity is a relation between directions, not a statement about magnitudes.
+A zero dot product means perpendicular vectors only in Euclidean geometry, and the cancellation can occur for nonzero vectors. In $(1,0)$ and $(0,1)$ the dot product is 0 and the angle is right, as expected; but a computation that treats a zero dot product as a zero vector confuses the two cases. Perpendicularity is a relation between directions, not a statement about magnitudes.

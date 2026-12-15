@@ -44,15 +44,15 @@ Divide by \(2y\), which is nonzero while the ladder touches the wall above the g
 
 ## Worked example
 
-A \(5\) m ladder has its foot \(3\) m from the wall and is pulled away at \(1\) m/s. Then \(y=\sqrt{25-9}=4\) m and
+A 5 m ladder has its foot 3 m from the wall and is pulled away at 1 m/s. Then \(y=\sqrt{25-9}=4\) m and
 \[
 \frac{dy}{dt}=-\frac{3}{4}(1)=-0.75\ \text{m/s}.
 \]
-The top descends at \(0.75\) m/s.
+The top descends at 0.75 m/s.
 
 **Answer.** \(\frac{dy}{dt}=-0.75\) m/s.
 
-**Check.** After \(0.1\) s the foot is at \(3.1\) m and the top at \(\sqrt{25-9.61}\approx3.923\) m, a drop of about \(0.077\) m, which matches \(0.75\cdot0.1\).
+**Check.** After 0.1 s the foot is at 3.1 m and the top at \(\sqrt{25-9.61}\approx3.923\) m, a drop of about 0.077 m, which matches \(0.75\cdot0.1\).
 
 ### Common mistake
 

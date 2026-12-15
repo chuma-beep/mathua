@@ -36,11 +36,11 @@ The Kronrod nodes and weights are chosen so that the rule is exact to degree $3n
 
 ## Worked example
 
-**Step 1.** For $n=2$ the Gauss value on $\int_{-1}^1e^x$ is $2.342696$.
-**Step 2.** The five-point Kronrod value is $2.350402$.
-**Step 3.** The difference $0.007706$ estimates the Gauss error, whose true value is $0.007706$ as well.
+**Step 1.** For $n=2$ the Gauss value on $\int_{-1}^1e^x$ is 2.342696.
+**Step 2.** The five-point Kronrod value is 2.350402.
+**Step 3.** The difference 0.007706 estimates the Gauss error, whose true value is 0.007706 as well.
 
-**Answer.** estimate $0.007706$ against a true Gauss error $0.007706$.
+**Answer.** estimate 0.007706 against a true Gauss error 0.007706.
 
 **Check.** The estimate is accurate to the digits quoted, so an adaptive routine comparing it with the tolerance decides correctly.
 

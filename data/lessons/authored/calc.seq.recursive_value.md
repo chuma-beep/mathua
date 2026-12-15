@@ -30,7 +30,7 @@ A bounded monotone sequence converges by the completeness of the reals: the supr
 
 Let $a_1 = \sqrt2$ and $a_{n+1} = \sqrt{2 + a_n}$. Find the limit.
 
-**Step 1.** Show boundedness above by $2$: $a_1 = 1.4142 < 2$, and if $a_n < 2$ then $a_{n+1} = \sqrt{2 + a_n} < \sqrt4 = 2$.
+**Step 1.** Show boundedness above by 2: $a_1 = 1.4142 < 2$, and if $a_n < 2$ then $a_{n+1} = \sqrt{2 + a_n} < \sqrt4 = 2$.
 
 **Step 2.** Show monotonicity: $a_{n+1}^2 - a_n^2 = 2 + a_n - a_n^2 = (2 - a_n)(1 + a_n) > 0$ because $a_n < 2$, so $a_{n+1} > a_n$.
 
@@ -44,4 +44,4 @@ Let $a_1 = \sqrt2$ and $a_{n+1} = \sqrt{2 + a_n}$. Find the limit.
 
 ### Common mistake
 
-Solving $L = g(L)$ and stopping there. The equation can have several roots (here $2$ and $-1$), and without the monotone-bounded argument nothing says the sequence converges at all — $a_{n+1} = a_n^2 + 1$ has no real fixed point and diverges.
+Solving $L = g(L)$ and stopping there. The equation can have several roots (here 2 and $-1$), and without the monotone-bounded argument nothing says the sequence converges at all — $a_{n+1} = a_n^2 + 1$ has no real fixed point and diverges.

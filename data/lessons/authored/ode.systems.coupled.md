@@ -32,7 +32,7 @@ Add the two equations: the coupling terms cancel, giving $m(x_1+x_2)''=-k(x_1+x_
 
 ## Worked example
 
-Take $m=1$, $k=1$, so frequencies $1$ and $\sqrt3$.
+Take $m=1$, $k=1$, so frequencies 1 and $\sqrt3$.
 
 **Step 1.** Symmetric mode $x_1=x_2=A\cos t$: both masses move together, coupling spring unchanged, $x''=-x$.
 

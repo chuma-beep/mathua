@@ -139,7 +139,7 @@ Use the criterion to show $\sum_{n \ge 1} 2^{-n}$ converges without summing it.
 
 **Step 3.** The partial sums form a Cauchy sequence, hence converge by completeness.
 
-**Answer.** The series converges, and the limit is $1$.
+**Answer.** The series converges, and the limit is 1.
 
 **Check.** The block bound at $m = 10$ is $2^{-10} \approx 0.00098$, matching the largest possible gain from all later terms.
 

@@ -22,17 +22,17 @@ Each section above supplies the reasoning for one practice family, so work a num
 
 ## Worked example
 
-Two facilities each have a convex cost curve described by two operating points. Facility 1 can run at \((1, 2)\) or \((3, 1)\), facility 2 at \((0, 3)\) or \((2, 2)\), where the pair is (output, cost). Demand is \(3\) units.
+Two facilities each have a convex cost curve described by two operating points. Facility 1 can run at \((1, 2)\) or \((3, 1)\), facility 2 at \((0, 3)\) or \((2, 2)\), where the pair is (output, cost). Demand is 3 units.
 
 **Step 1.** Write each facility's feasible set as the convex hull of its points, with weights \(\lambda_{ij} \ge 0\) summing to one. The master variable is the weight vector, and the facility's contribution is the corresponding convex combination.
 
-**Step 2.** Enumerate the combination that meets demand \(3\) at least cost. All of facility 1 at \((3,1)\) gives output \(3\), cost \(1\). Facility 2 at \((2,2)\) plus facility 1 at \((1,2)\) gives output \(3\), cost \(4\). Facility 2 at \((0,3)\) alone gives \(0\) output.
+**Step 2.** Enumerate the combination that meets demand 3 at least cost. All of facility 1 at \((3,1)\) gives output 3, cost 1. Facility 2 at \((2,2)\) plus facility 1 at \((1,2)\) gives output 3, cost 4. Facility 2 at \((0,3)\) alone gives 0 output.
 
-**Step 3.** So the master selects \(\lambda_{12} = 1\) for facility 1 and nothing from facility 2, giving cost \(1\).
+**Step 3.** So the master selects \(\lambda_{12} = 1\) for facility 1 and nothing from facility 2, giving cost 1.
 
-**Answer.** Facility 1 runs at its high-output point, cost \(1\), and facility 2 is idle.
+**Answer.** Facility 1 runs at its high-output point, cost 1, and facility 2 is idle.
 
-**Check.** Demand is met exactly: \(3 \ge 3\). Any mixture using facility 2 carries cost at least \(2\), so the choice is optimal.
+**Check.** Demand is met exactly: \(3 \ge 3\). Any mixture using facility 2 carries cost at least 2, so the choice is optimal.
 
 ## Derivation
 

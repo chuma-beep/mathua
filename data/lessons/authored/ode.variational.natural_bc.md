@@ -32,7 +32,7 @@ Minimise $J=\int_0^1y'^2dx$ with $y(0)=0$ and $y(1)$ free.
 
 **Step 1.** Euler–Lagrange gives $y''=0$, so $y=c_1x+c_2$.
 
-**Step 2.** $y(0)=0$ gives $c_2=0$; the natural condition at $1$ is $2y'(1)=0$, so $c_1=0$.
+**Step 2.** $y(0)=0$ gives $c_2=0$; the natural condition at 1 is $2y'(1)=0$, so $c_1=0$.
 
 **Answer.** $y\equiv0$ and $J_{\min}=0$.
 

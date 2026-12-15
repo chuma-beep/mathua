@@ -37,9 +37,9 @@ Decompose $\dfrac{x}{(x^2+1)(x-1)}$.
 
 **Step 3.** $x=1$: $1=2A$, so $A=\dfrac12$.
 
-**Step 4.** Compare $x^2$: left $0$, right $B+A$, so $B=-\dfrac12$. Compare constants: left $0$, right $-C+A$, so $C=\dfrac12$.
+**Step 4.** Compare $x^2$: left 0, right $B+A$, so $B=-\dfrac12$. Compare constants: left 0, right $-C+A$, so $C=\dfrac12$.
 
-**Step 5.** Check the $x$ coefficient: left $1$, right $-B+C=\dfrac12+\dfrac12=1$.
+**Step 5.** Check the $x$ coefficient: left 1, right $-B+C=\dfrac12+\dfrac12=1$.
 
 **Answer.** $\dfrac{x}{(x^2+1)(x-1)}=\dfrac{\tfrac12-\tfrac12x}{x^2+1}+\dfrac{\tfrac12}{x-1}$.
 

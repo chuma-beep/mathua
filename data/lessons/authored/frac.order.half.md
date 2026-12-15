@@ -26,7 +26,7 @@ Benchmarks are also what makes a fraction's size visible on a number line, since
 
 Compare \(\frac{7}{12}\) and \(\frac{3}{5}\) with the help of the one-half benchmark.
 
-For \(\frac{7}{12}\), twice the numerator is \(14\), and \(14 > 12\), so \(\frac{7}{12} > \frac{1}{2}\). For \(\frac{3}{5}\), twice the numerator is \(6\), and \(6 > 5\), so \(\frac{3}{5} > \frac{1}{2}\).
+For \(\frac{7}{12}\), twice the numerator is 14, and \(14 > 12\), so \(\frac{7}{12} > \frac{1}{2}\). For \(\frac{3}{5}\), twice the numerator is 6, and \(6 > 5\), so \(\frac{3}{5} > \frac{1}{2}\).
 
 Both lie above one half, so compare them directly: \(7 \times 5 = 35\) and \(3 \times 12 = 36\), hence \(\frac{7}{12} < \frac{3}{5}\).
 

@@ -20,7 +20,7 @@ After cancelling common factors, a rational function has a vertical asymptote at
 
 ## Proof
 
-At a zero $c$ of the reduced denominator the numerator is nonzero, so the magnitude grows without bound as $x\to c$. For large $x$ divide numerator and denominator by $x^n$: the ratio tends to the ratio of leading coefficients when $m=n$ and to $0$ when $m<n$; when $m>n$ it grows, and polynomial division exhibits the linear part as a slant asymptote.
+At a zero $c$ of the reduced denominator the numerator is nonzero, so the magnitude grows without bound as $x\to c$. For large $x$ divide numerator and denominator by $x^n$: the ratio tends to the ratio of leading coefficients when $m=n$ and to 0 when $m<n$; when $m>n$ it grows, and polynomial division exhibits the linear part as a slant asymptote.
 
 ## Worked example
 

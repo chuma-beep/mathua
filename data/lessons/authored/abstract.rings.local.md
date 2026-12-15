@@ -44,4 +44,4 @@ Show $\mathbb{Z}_{(p)}$ is local.
 
 ### Counterexample
 
-Finitely many maximal ideals do not make a ring local, and the distinction matters for Nakayama-type arguments. The ring $\mathbb{Z}/6\mathbb{Z}$ has exactly two maximal ideals, $(2)$ and $(3)$, so it is semilocal but not local. An element such as $2$ is neither a unit nor in a single maximal ideal, and the nonunits $\{0,2,3,4\}$ do not form an ideal since $2 + 3 = 5$ is a unit.
+Finitely many maximal ideals do not make a ring local, and the distinction matters for Nakayama-type arguments. The ring $\mathbb{Z}/6\mathbb{Z}$ has exactly two maximal ideals, $(2)$ and $(3)$, so it is semilocal but not local. An element such as 2 is neither a unit nor in a single maximal ideal, and the nonunits $\{0,2,3,4\}$ do not form an ideal since $2 + 3 = 5$ is a unit.

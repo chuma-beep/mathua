@@ -20,7 +20,7 @@ The three sections form one chain. The first names the object, the second perfor
 
 ## Worked example
 
-\(25 \times 16\). Double 25 to 50 and halve 16 to 8: \(50 \times 8 = 400\). Repeat: \(100 \times 4 = 400\). The product never changes because each step multiplies by \(2\) and divides by \(2\).
+\(25 \times 16\). Double 25 to 50 and halve 16 to 8: \(50 \times 8 = 400\). Repeat: \(100 \times 4 = 400\). The product never changes because each step multiplies by 2 and divides by 2.
 
 ### Common mistake
 

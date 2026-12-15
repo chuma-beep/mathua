@@ -21,9 +21,9 @@ Group the alternating harmonic series in pairs:
 \left(1-\frac12\right)+\left(\frac13-\frac14\right)+\left(\frac15-\frac16\right)+\cdots
 =\frac12+\frac1{12}+\frac1{30}+\cdots
 \]
-The grouped partial sums are \(0.5\), \(0.583333\), \(0.616667\), \(0.634524\), and they approach \(\ln 2=0.693147\). This is legitimate because the original series converges: the grouped partial sums are the original partial sums at the even indices, a subsequence of a convergent sequence, so they have the same limit. Grouping did not create the value, it only displayed the positive terms of the same sum.
+The grouped partial sums are 0.5, 0.583333, 0.616667, 0.634524, and they approach \(\ln 2=0.693147\). This is legitimate because the original series converges: the grouped partial sums are the original partial sums at the even indices, a subsequence of a convergent sequence, so they have the same limit. Grouping did not create the value, it only displayed the positive terms of the same sum.
 
-For contrast, \(1-1+1-1+\cdots\) diverges, yet grouping as \((1-1)+(1-1)+\cdots\) gives partial sums \(0,0,0,\dots\), which converge to \(0\). Grouping after convergence is safe; grouping before it is not.
+For contrast, \(1-1+1-1+\cdots\) diverges, yet grouping as \((1-1)+(1-1)+\cdots\) gives partial sums \(0,0,0,\dots\), which converge to 0. Grouping after convergence is safe; grouping before it is not.
 
 ## Derivation
 

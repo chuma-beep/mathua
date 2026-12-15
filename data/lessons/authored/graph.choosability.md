@@ -40,7 +40,7 @@ Test the path $P_4$ with lists $L_1=\{1,2\}$, $L_2=\{1,3\}$, $L_3=\{2,3\}$, $L_4
 
 **Step 4.** Vertex 4 avoids 2, so take 1.
 
-**Answer.** The colouring $1,3,2,1$ is proper and respects every list, so $P_4$ is 2-choosable.
+**Answer.** The colouring 1,3,2,1 is proper and respects every list, so $P_4$ is 2-choosable.
 
 **Check.** Each list contains two colours and each vertex avoided exactly one colour, which is why the greedy pass never got stuck.
 

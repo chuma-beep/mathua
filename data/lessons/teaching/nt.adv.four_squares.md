@@ -38,7 +38,7 @@ Write 23 as four squares.
 
 **Answer.** $23=16+4+1+1$, so $23=4^2+2^2+1^2+1^2$. Also $23=9+9+4+1$.
 
-**Check.** $16+4+1+1=23$ and each of $16,4,1,1$ is a square.
+**Check.** $16+4+1+1=23$ and each of 16,4,1,1 is a square.
 
 ### Common mistake
 

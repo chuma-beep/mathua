@@ -22,15 +22,15 @@ Branch and cut is branch and bound with a relaxation that keeps improving at eac
 
 Maximise \(5x + 4y\) subject to \(6x + 4y \le 13\), \(x, y \ge 0\) integer.
 
-**Step 1.** The LP relaxation has its optimum at \(x = 13/6 \approx 2.167\), \(y = 0\), with value \(10.833\).
+**Step 1.** The LP relaxation has its optimum at \(x = 13/6 \approx 2.167\), \(y = 0\), with value 10.833.
 
-**Step 2.** Add the valid cut \(x \le 2\), which every integer feasible point satisfies because \(6x \le 13\) forces \(x \le 2\). The LP becomes \(\max 5x+4y\) with \(6x+4y\le13\) and \(x\le2\), whose optimum is \(x = 2\), \(y = 0.25\), value \(11\).
+**Step 2.** Add the valid cut \(x \le 2\), which every integer feasible point satisfies because \(6x \le 13\) forces \(x \le 2\). The LP becomes \(\max 5x+4y\) with \(6x+4y\le13\) and \(x\le2\), whose optimum is \(x = 2\), \(y = 0.25\), value 11.
 
-**Step 3.** Branch on \(y\). With \(y \le 0\), the point \((2,0)\) gives value \(10\). With \(y \ge 1\), the constraint gives \(6x \le 9\), so \(x \le 1.5\), and the best is \(x = 1\), \(y = 1\) with value \(9\).
+**Step 3.** Branch on \(y\). With \(y \le 0\), the point \((2,0)\) gives value 10. With \(y \ge 1\), the constraint gives \(6x \le 9\), so \(x \le 1.5\), and the best is \(x = 1\), \(y = 1\) with value 9.
 
-**Answer.** The optimum is \(x = 2\), \(y = 0\) with value \(10\).
+**Answer.** The optimum is \(x = 2\), \(y = 0\) with value 10.
 
-**Check.** Both branches are exhausted and the incumbent \(10\) dominates the bound \(9\) of the other branch, so the tree is closed.
+**Check.** Both branches are exhausted and the incumbent 10 dominates the bound 9 of the other branch, so the tree is closed.
 
 ## Derivation
 

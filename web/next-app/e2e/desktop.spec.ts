@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures'
 
 test('graph controls are desktop-sized and minimap is readable at 1280px', async ({ page }) => {
-  await page.goto('/graph')
+  await page.goto('/graph?domain=abstract_algebra')
   await expect(page.locator('[data-testid="graph-wrapper"]')).toBeVisible({ timeout: 45_000 })
   await expect(page.locator('.react-flow__node').first()).toBeVisible({ timeout: 45_000 })
 

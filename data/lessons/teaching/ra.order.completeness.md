@@ -30,7 +30,7 @@ Show $x_n = 1 + (-1)^n/n$ converges.
 
 **Step 2.** Given $\varepsilon$ pick $N > 2/\varepsilon$; the sequence is Cauchy.
 
-**Step 3.** The tail suprema are $s_n = 1 + 1/n$ for even $n$ and $1 + 1/(n+1)$ for odd $n$, both decreasing to $1$.
+**Step 3.** The tail suprema are $s_n = 1 + 1/n$ for even $n$ and $1 + 1/(n+1)$ for odd $n$, both decreasing to 1.
 
 **Answer.** $x_n \to 1$.
 

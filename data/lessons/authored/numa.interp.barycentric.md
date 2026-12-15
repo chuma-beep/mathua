@@ -38,9 +38,9 @@ Multiply the Lagrange form by $\prod_j(x-x_j)/\prod_j(x-x_j)$: the $i$-th term b
 
 ## Worked example
 
-**Step 1.** Nodes $0,1,2$: weights $w_0=1/2$, $w_1=-1$, $w_2=1/2$.
+**Step 1.** Nodes 0,1,2: weights $w_0=1/2$, $w_1=-1$, $w_2=1/2$.
 **Step 2.** At $x=0.5$: $w_0/(x)=1$, $w_1/(x-1)=-2$, $w_2/(x-2)=-1/3$.
-**Step 3.** With values $1,3,2$: numerator $1-6-2/3=-5.6667$, denominator $1-2-1/3=-1.3333$.
+**Step 3.** With values 1,3,2: numerator $1-6-2/3=-5.6667$, denominator $1-2-1/3=-1.3333$.
 
 **Answer.** $p(0.5)=4.25$, matching $-\frac32(0.25)+\frac72(0.5)+1=4.25$.
 

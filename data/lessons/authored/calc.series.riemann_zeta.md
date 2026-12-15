@@ -16,7 +16,7 @@ A complete answer names the relation, substitutes the data and states the result
 
 ## Worked example
 
-At \(s=2\) the partial sums approach \(\zeta(2)=\pi^2/6=1.644934\). The first ten terms total \(1.549768\), so the tail is \(0.095166\), below the integral bound \(1/10=0.1\). At \(s=4\) the first ten terms give \(1.082037\) against \(\zeta(4)=\pi^4/90=1.082323\), with the tail below \(1/(3\cdot10^3)=0.000333\). At \(s=1\) the series is harmonic and diverges. The values at even integers are known in closed form, \(\zeta(2n)=\pi^{2n}\) times a rational number, while the odd values remain less tractable; \(\zeta(3)=1.2020569\) is Apéry's constant.
+At \(s=2\) the partial sums approach \(\zeta(2)=\pi^2/6=1.644934\). The first ten terms total 1.549768, so the tail is 0.095166, below the integral bound \(1/10=0.1\). At \(s=4\) the first ten terms give 1.082037 against \(\zeta(4)=\pi^4/90=1.082323\), with the tail below \(1/(3\cdot10^3)=0.000333\). At \(s=1\) the series is harmonic and diverges. The values at even integers are known in closed form, \(\zeta(2n)=\pi^{2n}\) times a rational number, while the odd values remain less tractable; \(\zeta(3)=1.2020569\) is Apéry's constant.
 
 ## Derivation
 

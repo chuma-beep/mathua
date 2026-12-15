@@ -26,7 +26,7 @@ The pooled degrees of freedom for the equal-variance form are $n_1 + n_2 - 2$. A
 
 ## Worked example
 
-Two independent groups of six give $\bar{x}_1 = 12.5$ with $s_1 = 2.1$ and $\bar{x}_2 = 10.0$ with $s_2 = 1.8$. The observed difference is $2.5$.
+Two independent groups of six give $\bar{x}_1 = 12.5$ with $s_1 = 2.1$ and $\bar{x}_2 = 10.0$ with $s_2 = 1.8$. The observed difference is 2.5.
 
 The pooled variance is
 
@@ -36,7 +36,7 @@ The standard error of the difference is
 
 $$SE = \sqrt{s_p^2\left(\frac{1}{6} + \frac{1}{6}\right)} = \sqrt{\frac{3.825}{3}} = 1.129.$$
 
-So $t = 2.5/1.129 = 2.214$ on $10$ degrees of freedom. The two-sided $5\%$ critical value is $2.228$, so the test does not quite reject at that level; the p-value is about $0.051$. A difference this large is borderline, which is a useful reminder that a fixed threshold turns a smooth p-value into a yes or no answer.
+So $t = 2.5/1.129 = 2.214$ on 10 degrees of freedom. The two-sided $5\%$ critical value is 2.228, so the test does not quite reject at that level; the p-value is about 0.051. A difference this large is borderline, which is a useful reminder that a fixed threshold turns a smooth p-value into a yes or no answer.
 
 ## Derivation
 

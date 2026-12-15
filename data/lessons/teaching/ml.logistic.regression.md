@@ -32,7 +32,7 @@ The log-odds are $\log\frac{p}{1-p}=w^{\mathsf T}x+b$, so the model is linear in
 **Step 2.** $z=1$, $p=0.7311$.
 **Step 3.** At $x=0$: $z=-1$, $p=0.2689$.
 
-**Answer.** $p=0.7311$ at $x=1$ and $0.2689$ at $x=0$.
+**Answer.** $p=0.7311$ at $x=1$ and 0.2689 at $x=0$.
 
 **Check.** The decision boundary where $p=0.5$ is $z=0$, that is $x=0.5$, and the probabilities are symmetric about it.
 

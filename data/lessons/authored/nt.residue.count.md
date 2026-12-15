@@ -30,7 +30,7 @@ Consider the map $x\mapsto x^2$ on the group $(\mathbb Z/p)^\times$ of order $p-
 
 **Step 1.** Take $p=17$; the nonzero classes are $1,\dots,16$.
 
-**Step 2.** Square $1,\dots,8$: $1,4,9,16,8,2,15,13$ (reducing mod 17: $25\equiv8$, $36\equiv2$, $49\equiv15$, $64\equiv13$).
+**Step 2.** Square $1,\dots,8$: 1,4,9,16,8,2,15,13 (reducing mod 17: $25\equiv8$, $36\equiv2$, $49\equiv15$, $64\equiv13$).
 
 **Step 3.** Squares of $9,\dots,16$ repeat the same eight values because $(17-x)^2\equiv x^2$.
 

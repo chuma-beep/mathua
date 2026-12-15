@@ -47,4 +47,4 @@ Find the residue of $f(z)=\dfrac{z+1}{z^2+1}$ at $z=i$.
 
 ### Common mistake
 
-The formula requires a simple pole; applying it at a double pole silently gives a wrong number. For $f(z)=1/(z-1)^2$ we have $g=1$, $h=(z-1)^2$, and $h'(1)=0$, so the formula is undefined; the residue is in fact $0$ because the Laurent expansion is $(z-1)^{-2}$ with no $z^{-1}$ term.
+The formula requires a simple pole; applying it at a double pole silently gives a wrong number. For $f(z)=1/(z-1)^2$ we have $g=1$, $h=(z-1)^2$, and $h'(1)=0$, so the formula is undefined; the residue is in fact 0 because the Laurent expansion is $(z-1)^{-2}$ with no $z^{-1}$ term.

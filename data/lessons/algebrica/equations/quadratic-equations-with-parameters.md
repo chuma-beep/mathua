@@ -207,7 +207,7 @@ Vieta holds for every quadratic by expanding $(x-r_1)(x-r_2)$, so real roots req
 **Step 2.** Repeated means $\Delta=k^2-36=0$.
 **Step 3.** $k=\pm6$, and the root is $-k/2=\mp3$.
 
-**Answer.** $k=6$ gives the double root $-3$; $k=-6$ gives $3$.
+**Answer.** $k=6$ gives the double root $-3$; $k=-6$ gives 3.
 
 **Check.** At $k=6$: $x^2+6x+9=(x+3)^2$, touching the axis once.
 

@@ -26,7 +26,7 @@ Since $10\equiv1\pmod 9$, we have $10^k\equiv1$, so a number with digits $d_k$ s
 
 ## Worked example
 
-**Step 1.** $n=9876$, digits $9,8,7,6$.
+**Step 1.** $n=9876$, digits 9,8,7,6.
 
 **Step 2.** Sum: $9+8+7+6=30$.
 

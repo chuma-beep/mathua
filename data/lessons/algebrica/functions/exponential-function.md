@@ -214,7 +214,7 @@ For $a>0$, $a\neq1$, the function $f(x)=a^x$ satisfies $f(x+y)=f(x)f(y)$, is str
 
 ## Proof
 
-The functional identity follows from the exponent law $a^{x+y}=a^xa^y$. Strict monotonicity follows because for $h>0$, $a^{x+h}=a^x\,a^h$ and $a^h>1$ when $a>1$, $a^h<1$ when $a<1$. Positivity holds for all real $x$, and every positive value is attained because $a^x$ is continuous with the two limits $0$ and $\infty$.
+The functional identity follows from the exponent law $a^{x+y}=a^xa^y$. Strict monotonicity follows because for $h>0$, $a^{x+h}=a^x\,a^h$ and $a^h>1$ when $a>1$, $a^h<1$ when $a<1$. Positivity holds for all real $x$, and every positive value is attained because $a^x$ is continuous with the two limits 0 and $\infty$.
 
 ## Worked example
 

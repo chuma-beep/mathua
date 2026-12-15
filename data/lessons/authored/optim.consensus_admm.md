@@ -34,7 +34,7 @@ Minimise \((x_1 - 1)^2 + (x_2 - 3)^2\), with no coupling constraint, by forcing 
 
 **Step 5.** Second iteration: \(x_1 = (1 + 1 + 0.5)/2 = 1.25\), \(x_2 = (3 + 1 - 0.5)/2 = 1.75\), \(z = 1.5\), \(u_1 = -0.75\), \(u_2 = 0.75\).
 
-**Answer.** The shared value moves \(0 \to 1 \to 1.5\) toward \(2\), with the duals growing to pull it there.
+**Answer.** The shared value moves \(0 \to 1 \to 1.5\) toward 2, with the duals growing to pull it there.
 
 **Check.** At the fixed point \(x_i = z = 2\) and the duals stop changing, since \(x_i - z = 0\).
 

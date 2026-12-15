@@ -257,7 +257,7 @@ type Server struct {
 	reasoningIndexCache     *preencodedJSON
 	anonDomainsCacheOnce    sync.Once
 	anonDomainsCache        *preencodedJSON
-	stars githubStarsCache
+	stars                   githubStarsCache
 	// turnstileSecret enables the Cloudflare Turnstile check on signup and
 	// password login. An empty value disables it, so a deployment without a
 	// widget keeps working. The URL and client are fields for tests.

@@ -26,7 +26,7 @@ Compute $\gcd(11 + 7i,\, 4 + i)$ in $\mathbb{Z}[i]$ by the Euclidean algorithm.
 
 **Step 1.** $\frac{11 + 7i}{4 + i} = \frac{(11 + 7i)(4 - i)}{17} = \frac{51 + 17i}{17} = 3 + i$, exactly.
 
-**Step 2.** The remainder is $0$, so the last nonzero divisor $4 + i$ is a gcd.
+**Step 2.** The remainder is 0, so the last nonzero divisor $4 + i$ is a gcd.
 
 **Step 3.** Check divisibility: $(4+i)(3+i) = 12 + 4i + 3i + i^2 = 11 + 7i$.
 

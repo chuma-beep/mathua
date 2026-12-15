@@ -24,10 +24,10 @@ Both quantities are nonnegative by construction and vanish exactly when $\hat x=
 
 ## Worked example
 
-Approximate $\sqrt2$ by $1.414$.
+Approximate $\sqrt2$ by 1.414.
 **Step 1.** $\sqrt2=1.41421356\ldots$, so the absolute error is $2.1356\times10^{-4}$.
-**Step 2.** Divide by $1.41421356$: relative error $1.510\times10^{-4}$.
-**Step 3.** Approximating $200\sqrt2$ by $282.8$ gives absolute error $0.0427$ but the same relative error.
+**Step 2.** Divide by 1.41421356: relative error $1.510\times10^{-4}$.
+**Step 3.** Approximating $200\sqrt2$ by 282.8 gives absolute error 0.0427 but the same relative error.
 
 **Answer.** absolute $2.14	imes10^{-4}$, relative $1.51	imes10^{-4}$.
 
@@ -35,4 +35,4 @@ Approximate $\sqrt2$ by $1.414$.
 
 ### Common mistake
 
-Reporting absolute error for data of wildly different sizes; $0.001$ is excellent for $10^{6}$ and catastrophic for $10^{-6}$.
+Reporting absolute error for data of wildly different sizes; 0.001 is excellent for $10^{6}$ and catastrophic for $10^{-6}$.

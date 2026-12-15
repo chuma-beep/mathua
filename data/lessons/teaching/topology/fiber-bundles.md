@@ -66,4 +66,4 @@ Let $E$ be the Möbius band and $p : E \to S^1$ the projection that collapses ea
 
 ### Counterexample
 
-A surjective submersion with all fibres diffeomorphic need not be a bundle. The map $p : \mathbb{R} \to \mathbb{R}$, $p(x) = x^2$, is smooth and surjective onto $[0,\infty)$ if restricted there, and its fibres are two points for $y > 0$ and one point for $y = 0$. The fibre type jumps, so no local product structure holds at $0$: $p^{-1}((-1,1)) \cap p^{-1}([0,1))$ is a neighbourhood of $0$ that is not homeomorphic to a product of an interval with two points.
+A surjective submersion with all fibres diffeomorphic need not be a bundle. The map $p : \mathbb{R} \to \mathbb{R}$, $p(x) = x^2$, is smooth and surjective onto $[0,\infty)$ if restricted there, and its fibres are two points for $y > 0$ and one point for $y = 0$. The fibre type jumps, so no local product structure holds at 0: $p^{-1}((-1,1)) \cap p^{-1}([0,1))$ is a neighbourhood of 0 that is not homeomorphic to a product of an interval with two points.

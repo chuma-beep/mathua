@@ -30,11 +30,11 @@ Let $h^*$ minimise the true risk. Then $R(\hat h)\le\hat R_n(\hat h)+\varepsilon
 
 ## Worked example
 
-**Step 1.** Uniform deviation $\varepsilon=0.02$, best true risk $0.10$.
+**Step 1.** Uniform deviation $\varepsilon=0.02$, best true risk 0.10.
 **Step 2.** The ERM risk is at most $0.10+0.04=0.14$.
-**Step 3.** With $\varepsilon=0.05$ the guarantee weakens to $0.20$.
+**Step 3.** With $\varepsilon=0.05$ the guarantee weakens to 0.20.
 
-**Answer.** ERM risk at most $0.14$.
+**Answer.** ERM risk at most 0.14.
 
 **Check.** The factor two is unavoidable in this argument, because both the selected hypothesis and the optimum must be controlled simultaneously.
 

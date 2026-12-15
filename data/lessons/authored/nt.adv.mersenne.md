@@ -28,13 +28,13 @@ Suppose $n=ab$ with $a>1$ and $b>1$. Then, using the factorisation of $x^{b}-1$ 
 
 $$2^{ab}-1=(2^{a})^{b}-1=(2^{a}-1)\bigl((2^{a})^{b-1}+(2^{a})^{b-2}+\cdots+1\bigr).$$
 
-Both factors exceed $1$, since $a>1$ and $b>1$, so $2^{n}-1$ is composite. Contrapositively, primality of $2^{n}-1$ forces $n$ to have no nontrivial factorisation.
+Both factors exceed 1, since $a>1$ and $b>1$, so $2^{n}-1$ is composite. Contrapositively, primality of $2^{n}-1$ forces $n$ to have no nontrivial factorisation.
 
 ## Worked example
 
 Test $n=11$.
 
-**Step 1.** $11$ is prime, so the theorem does not rule out a prime result.
+**Step 1.** 11 is prime, so the theorem does not rule out a prime result.
 
 **Step 2.** Compute $2^{11}-1=2048-1=2047$.
 

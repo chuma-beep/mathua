@@ -32,12 +32,12 @@ A Beta\((2,3)\) prior is placed on a success probability, and 10 trials produce 
 \[
 \frac{9\cdot6}{(15)^2(16)}=\frac{54}{3600}=0.015,
 \]
-so the posterior standard deviation is about \(0.1225\).
+so the posterior standard deviation is about 0.1225.
 4. A normal approximation to the posterior gives the equal-tailed 95 percent interval
 \[
 0.6\pm1.96(0.1225),
 \]
-roughly from \(0.36\) to \(0.84\). Exact beta quantiles from software would replace these endpoints.
+roughly from 0.36 to 0.84. Exact beta quantiles from software would replace these endpoints.
 
 ## Derivation
 

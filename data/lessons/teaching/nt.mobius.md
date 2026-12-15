@@ -40,7 +40,7 @@ For $n>1$ with $r$ distinct primes, the nonzero terms come from divisors built f
 
 ## Worked example
 
-**Step 1.** Divisors of 12: $1,2,3,4,6,12$.
+**Step 1.** Divisors of 12: 1,2,3,4,6,12.
 
 **Step 2.** Values: $\mu(1)=1$, $\mu(2)=-1$, $\mu(3)=-1$, $\mu(4)=0$ (square), $\mu(6)=1$ (two primes), $\mu(12)=0$.
 

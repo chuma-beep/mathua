@@ -198,7 +198,7 @@ Solve $x^2-x-6<0$.
 
 **Step 1.** Factor: $(x-3)(x+2)<0$.
 
-**Step 2.** Roots $-2$ and $3$; $a=1>0$, so the product is negative between them.
+**Step 2.** Roots $-2$ and 3; $a=1>0$, so the product is negative between them.
 
 **Step 3.** Solution $(-2,3)$.
 

@@ -31,7 +31,7 @@ Find the root of $x^2-2$ from $x_0=1$, $x_1=2$.
 
 **Answer.** converges to $\sqrt2$ in five steps, between bisection's linear and Newton's quadratic rate.
 
-**Check.** Error ratios: $0.0196$ then $0.00037$ then $4.2\times10^{-6}$; each is roughly the product of the two preceding errors to the power $\varphi$.
+**Check.** Error ratios: 0.0196 then 0.00037 then $4.2\times10^{-6}$; each is roughly the product of the two preceding errors to the power $\varphi$.
 
 ### Common mistake
 

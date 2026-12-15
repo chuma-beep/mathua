@@ -24,7 +24,7 @@ a set with one value when $\alpha$ is rational with denominator $q$ (exactly $q$
 
 ## Proof
 
-The branches of $\log z$ are $\ln|z|+i(\arg z+2\pi k)$. Exponentiating $\alpha$ times this and splitting off the $k=0$ term gives the displayed formula; the factor $e^{2\pi i k\alpha}$ depends only on $k\alpha\bmod 1$. If $\alpha=n$ then $e^{2\pi i k n}=1$ for all $k$. If $\alpha=p/q$ in lowest terms then $e^{2\pi i kp/q}$ takes exactly $q$ distinct values. If $\alpha$ is irrational the multiples $k\alpha$ are distinct mod $1$, giving infinitely many values.
+The branches of $\log z$ are $\ln|z|+i(\arg z+2\pi k)$. Exponentiating $\alpha$ times this and splitting off the $k=0$ term gives the displayed formula; the factor $e^{2\pi i k\alpha}$ depends only on $k\alpha\bmod 1$. If $\alpha=n$ then $e^{2\pi i k n}=1$ for all $k$. If $\alpha=p/q$ in lowest terms then $e^{2\pi i kp/q}$ takes exactly $q$ distinct values. If $\alpha$ is irrational the multiples $k\alpha$ are distinct mod 1, giving infinitely many values.
 
 ## Worked example
 

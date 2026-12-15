@@ -40,9 +40,9 @@ Choose a finite cover by oriented charts and a partition of unity subordinate to
 
 ## Worked example
 
-Let $M$ be the upper unit hemisphere $x^2 + y^2 + z^2 = 1$, $z \ge 0$, oriented by the outward normal, and let $\omega = x\, dy$, a $1$-form on $M$.
+Let $M$ be the upper unit hemisphere $x^2 + y^2 + z^2 = 1$, $z \ge 0$, oriented by the outward normal, and let $\omega = x\, dy$, a 1-form on $M$.
 
-**Step 1.** Compute $d\omega = dx \wedge dy$. Integrating a $2$-form over a surface uses the oriented area, and $dx\wedge dy$ measures the signed projection onto the $xy$-plane, so $\int_M d\omega$ is the signed area of the projection, the unit disc.
+**Step 1.** Compute $d\omega = dx \wedge dy$. Integrating a 2-form over a surface uses the oriented area, and $dx\wedge dy$ measures the signed projection onto the $xy$-plane, so $\int_M d\omega$ is the signed area of the projection, the unit disc.
 
 **Step 2.** The projection is one-to-one on the open hemisphere, so $\int_M dx\wedge dy = \pi$.
 
@@ -54,4 +54,4 @@ Let $M$ be the upper unit hemisphere $x^2 + y^2 + z^2 = 1$, $z \ge 0$, oriented 
 
 ### Common mistake
 
-Measuring a $3$-form on a $2$-dimensional surface. On a surface there is no nonzero $3$-form, so an expression such as $3\,dx\wedge dy\wedge dz$ cannot be the $d\omega$ of a form restricted to it; the correct $d\omega$ has degree one less than the dimension of $M$.
+Measuring a 3-form on a 2-dimensional surface. On a surface there is no nonzero 3-form, so an expression such as $3\,dx\wedge dy\wedge dz$ cannot be the $d\omega$ of a form restricted to it; the correct $d\omega$ has degree one less than the dimension of $M$.

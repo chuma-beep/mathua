@@ -27,11 +27,11 @@ Each step keeps the half whose endpoints have opposite signs, and that half cont
 Find the root of $x^3-x-2$ in $(1,2)$ to $10^{-2}$.
 **Step 1.** Need $\log_2(1/0.02)=5.64$, so 6 steps.
 **Step 2.** $f(1.5)=-0.125$, $f(1.75)=1.609$, bracket $(1.5,1.75)$.
-**Step 3.** Continuing: $f(1.625)=0.666$, bracket $(1.5,1.625)$; $f(1.5625)=0.252$, bracket $(1.5,1.5625)$; the midpoint estimate is $1.52$ to two decimals.
+**Step 3.** Continuing: $f(1.625)=0.666$, bracket $(1.5,1.625)$; $f(1.5625)=0.252$, bracket $(1.5,1.5625)$; the midpoint estimate is 1.52 to two decimals.
 
 **Answer.** root $\approx1.52$, six bisections for two decimals.
 
-**Check.** $1.5214^3-1.5214-2=0.0003$, and the true root is $1.52138$.
+**Check.** $1.5214^3-1.5214-2=0.0003$, and the true root is 1.52138.
 
 ### Common mistake
 

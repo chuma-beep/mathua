@@ -24,7 +24,7 @@ For $1 \le p < q \le \infty$, every sequence in $\ell^p$ lies in $\ell^q$, so $\
 
 ## Proof
 
-Let $x \in \ell^p$ with $\|x\|_p = 1$ after scaling. Split the index set into those $n$ with $|x_n| \le 1$ and the rest. On the first part $|x_n|^q \le |x_n|^p$, so the sum is at most $1$; on the second part there are at most finitely many terms of size above $1$, each contributing at most $\|x\|_p^p = 1$. So $\sum |x_n|^q \le 1 + $ a finite number of unit contributions, and more simply $\|x\|_q \le \|x\|_p$ for $q = \infty$ and $\|x\|_q^q \le \|x\|_p^p$ in general. Strictness: the sequence $x_n = n^{-1/p}$ satisfies $\sum |x_n|^q = \sum n^{-q/p} < \infty$ because $q/p > 1$, while $\sum |x_n|^p = \sum 1/n = \infty$.
+Let $x \in \ell^p$ with $\|x\|_p = 1$ after scaling. Split the index set into those $n$ with $|x_n| \le 1$ and the rest. On the first part $|x_n|^q \le |x_n|^p$, so the sum is at most 1; on the second part there are at most finitely many terms of size above 1, each contributing at most $\|x\|_p^p = 1$. So $\sum |x_n|^q \le 1 + $ a finite number of unit contributions, and more simply $\|x\|_q \le \|x\|_p$ for $q = \infty$ and $\|x\|_q^q \le \|x\|_p^p$ in general. Strictness: the sequence $x_n = n^{-1/p}$ satisfies $\sum |x_n|^q = \sum n^{-q/p} < \infty$ because $q/p > 1$, while $\sum |x_n|^p = \sum 1/n = \infty$.
 
 ## Worked example
 

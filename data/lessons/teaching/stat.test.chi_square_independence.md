@@ -37,15 +37,15 @@ The test requires expected counts that are not too small. A common rule is that 
 
 ## Worked example
 
-A sample of $100$ students is classified by whether they take mathematics and whether they take science. The counts are $30$ taking both, $10$ taking mathematics only, $20$ taking science only and $40$ taking neither.
+A sample of 100 students is classified by whether they take mathematics and whether they take science. The counts are 30 taking both, 10 taking mathematics only, 20 taking science only and 40 taking neither.
 
-The row totals are $40$ and $60$; the column totals are $50$ and $50$. Under independence the expected count in a cell is row total times column total divided by $100$, giving $20, 20, 30, 30$.
+The row totals are 40 and 60; the column totals are 50 and 50. Under independence the expected count in a cell is row total times column total divided by 100, giving $20, 20, 30, 30$.
 
 The contributions are
 
 $$\frac{(30-20)^2}{20} = 5, \quad \frac{(10-20)^2}{20} = 5, \quad \frac{(20-30)^2}{30} = 3.33, \quad \frac{(40-30)^2}{30} = 3.33,$$
 
-so $\chi^2 = 16.67$ on $(2-1)(2-1) = 1$ degree of freedom. The p-value is below $0.001$, strong evidence of association.
+so $\chi^2 = 16.67$ on $(2-1)(2-1) = 1$ degree of freedom. The p-value is below 0.001, strong evidence of association.
 
 ## Derivation
 
@@ -61,4 +61,4 @@ Each standardised cell residual $(O_{ij} - E_{ij})/\sqrt{E_{ij}}$ is approximate
 
 $$df = rc - (r-1) - (c-1) - 1 = (r-1)(c-1).$$
 
-The approximation needs adequate expected counts, commonly at least $5$ per cell. Small counts make the chi-square reference too light-tailed, and exact or Monte Carlo tests are safer. For a $2 \times 2$ table, Yates' continuity correction subtracts $0.5$ from each absolute gap before squaring.
+The approximation needs adequate expected counts, commonly at least 5 per cell. Small counts make the chi-square reference too light-tailed, and exact or Monte Carlo tests are safer. For a $2 \times 2$ table, Yates' continuity correction subtracts 0.5 from each absolute gap before squaring.

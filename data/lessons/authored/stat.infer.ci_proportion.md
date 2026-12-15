@@ -55,7 +55,7 @@ SE=\sqrt{\frac{0.55\cdot0.45}{400}}=\sqrt{\frac{0.2475}{400}}\approx0.02487.
 \[
 1.96\cdot0.02487\approx0.04875.
 \]
-4. The interval is \(0.55\pm0.04875\), from about \(0.5013\) to \(0.5988\).
+4. The interval is \(0.55\pm0.04875\), from about 0.5013 to 0.5988.
 5. The interval lies entirely above 0.5, so an even split is not compatible with these data at the 5 percent level.
 
 ## Derivation

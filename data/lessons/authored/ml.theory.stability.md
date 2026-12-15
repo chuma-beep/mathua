@@ -35,9 +35,9 @@ Use McDiarmid's inequality on the function that maps the sample to the generalis
 **Step 2.** The concentration term is $(40+1)\sqrt{2.996/2000}=41(0.0387)=1.587$.
 **Step 3.** The bound is $\hat R_n+0.02+1.587$.
 
-**Answer.** the bound is dominated by the concentration term, about $1.61$ above the empirical risk.
+**Answer.** the bound is dominated by the concentration term, about 1.61 above the empirical risk.
 
-**Check.** With $n=10^5$ the concentration term falls to $0.164$, so the bound becomes informative at scale.
+**Check.** With $n=10^5$ the concentration term falls to 0.164, so the bound becomes informative at scale.
 
 ### Common mistake
 

@@ -38,7 +38,7 @@ Find the slope of the line through $(2,5)$ and $(6,13)$.
 
 **Step 3.** Divide: $m = \frac{8}{4} = 2$.
 
-**Answer.** $2$.
+**Answer.** 2.
 
 **Check.** Moving four to the right raises the line by eight, so moving one right raises it by two; a slope of two means exactly that.
 

@@ -26,7 +26,7 @@ $$2,\ 4,\ 5,\ 7,\ 9,\ 11,\ 13,\ 15.$$
 
 The median is the average of the fourth and fifth values, $(7+9)/2 = 8$. The lower half is $2, 4, 5, 7$ and its median is $(4+5)/2 = 4.5$; the upper half is $9, 11, 13, 15$ and its median is $(11+13)/2 = 12$. So $Q_1 = 4.5$, $Q_2 = 8$ and $Q_3 = 12$, with interquartile range $Q_3 - Q_1 = 7.5$.
 
-About a quarter of the values lie below $4.5$ and about three quarters below $12$. The quartiles describe the middle half of the data, which is why they are resistant to the two extreme values at $2$ and $15$.
+About a quarter of the values lie below 4.5 and about three quarters below 12. The quartiles describe the middle half of the data, which is why they are resistant to the two extreme values at 2 and 15.
 
 ## Derivation
 

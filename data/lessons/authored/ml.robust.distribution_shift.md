@@ -32,11 +32,11 @@ The identity is a change of measure: integrating the loss against $q(x)p(y\mid x
 
 **Step 1.** Source has 20\% of a rare group, target has 50\%.
 **Step 2.** The density ratio for that group is $0.5/0.2=2.5$.
-**Step 3.** Reweighting multiplies that group's contribution by $2.5$ and the other by $0.5/0.8=0.625$.
+**Step 3.** Reweighting multiplies that group's contribution by 2.5 and the other by $0.5/0.8=0.625$.
 
-**Answer.** weights $2.5$ and $0.625$, normalised to sum to one over the sample.
+**Answer.** weights 2.5 and 0.625, normalised to sum to one over the sample.
 
-**Check.** The weighted proportions become $0.5$ and $0.5$, which is the target distribution by construction.
+**Check.** The weighted proportions become 0.5 and 0.5, which is the target distribution by construction.
 
 ### Common mistake
 
