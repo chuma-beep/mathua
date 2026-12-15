@@ -44,7 +44,11 @@ let completionHandler: (() => void) | null = null
 function initialize(paddle: PaddleInstance, token: string) {
   if (initialized) return
   initialized = true
-  paddle.Environment?.set(paddleEnvironment())
+  // Production is Paddle.js's built-in default; only set the environment
+  // explicitly when targeting sandbox.
+  if (paddleEnvironment() === 'sandbox') {
+    paddle.Environment?.set('sandbox')
+  }
   paddle.Initialize({
     token,
     eventCallback: (event: PaddleEvent) => {
