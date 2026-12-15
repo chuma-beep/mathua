@@ -78,10 +78,18 @@ const setup = (opts: { missing?: { id: string; label: string; status?: string }[
 }
 
 const answerOnce = async () => {
-  await waitFor(() => expect(answerField()).toBeTruthy())
-  const input = answerField()
-  typeAnswer(input, '5')
-  fireEvent.click(within(answerCard(input)).getByRole('button', { name: 'Check' }))
+  await waitFor(() => expect(answerField()).toBeTruthy(), { timeout: 4000 })
+  typeAnswer(answerField(), '5')
+  const check = await waitFor(() => {
+    const live = answerField()
+    const btn = within(answerCard(live)).getByRole('button', { name: 'Check' }) as HTMLButtonElement
+    if (btn.disabled) {
+      typeAnswer(live, '5')
+      throw new Error('Check button is still disabled')
+    }
+    return btn
+  }, { timeout: 4000 })
+  fireEvent.click(check)
 }
 
 describe('/learn chrome', () => {

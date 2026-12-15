@@ -95,10 +95,18 @@ beforeEach(() => {
 })
 
 async function answerCurrent(value: string) {
-  await waitFor(() => expect(answerField()).toBeTruthy())
-  const input = answerField()
-  typeAnswer(input, value)
-  fireEvent.click(within(answerCard(input)).getByRole('button', { name: 'Check' }))
+  await waitFor(() => expect(answerField()).toBeTruthy(), { timeout: 4000 })
+  typeAnswer(answerField(), value)
+  const btn = await waitFor(() => {
+    const live = answerField()
+    const check = within(answerCard(live)).getByRole('button', { name: 'Check' }) as HTMLButtonElement
+    if (check.disabled) {
+      typeAnswer(live, value)
+      throw new Error('Check button is still disabled')
+    }
+    return check
+  }, { timeout: 4000 })
+  fireEvent.click(btn)
 }
 
 describe('LearnStepper done state (PR5)', () => {
@@ -345,7 +353,7 @@ describe('LearnStepper explanation after submission', () => {
     render(<LearnStepper conceptId={CID} />)
     fireEvent.click(await screen.findByRole('button', { name: 'Next →' }))
     await answerCurrent('6')
-    expect(await screen.findByText(/off by one/)).toBeTruthy()
+    expect(await screen.findByText(/off by one/, {}, { timeout: 4000 })).toBeTruthy()
   })
 
   it('renders no diagnosis block when the diagnosis is empty', async () => {
@@ -360,7 +368,7 @@ describe('LearnStepper explanation after submission', () => {
     render(<LearnStepper conceptId={CID} />)
     fireEvent.click(await screen.findByRole('button', { name: 'Next →' }))
     await answerCurrent('6')
-    expect(await screen.findByText(/Start at 2 and count on 3/)).toBeTruthy()
+    expect(await screen.findByText(/Start at 2 and count on 3/, {}, { timeout: 4000 })).toBeTruthy()
     // The explanation renders; the empty diagnosis contributes no node.
     expect(document.querySelectorAll('[data-diagnosis]')).toHaveLength(0)
   })

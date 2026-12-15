@@ -179,6 +179,16 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
   const answerFocusRef = useRef<MathFocusHandle | null>(null)
   const practiceStartedRef = useRef(false)
   const reduceMotion = useRef(false)
+  const pendingTimersRef = useRef<number[]>([])
+
+  const clearPendingTimers = useCallback(() => {
+    for (const id of pendingTimersRef.current) {
+      window.clearTimeout(id)
+    }
+    pendingTimersRef.current = []
+  }, [])
+
+  useEffect(() => clearPendingTimers, [clearPendingTimers])
   const lastEntry = entries[entries.length - 1]
   const lastEntryKey = lastEntry?.key
   const lastEntryKind = lastEntry?.kind
@@ -249,6 +259,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
   }, [conceptId])
 
   const load = useCallback(async () => {
+    clearPendingTimers()
     practiceEpochRef.current += 1
     practiceStartedRef.current = false
     setStartingPractice(false)
@@ -279,7 +290,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
     } finally {
       setLoading(false)
     }
-  }, [conceptId])
+  }, [conceptId, clearPendingTimers])
 
   useEffect(() => {
     setEntries([])
@@ -392,7 +403,11 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
   }
 
   function appendAfter(ms: number, fn: () => void) {
-    window.setTimeout(fn, ms)
+    const id = window.setTimeout(() => {
+      pendingTimersRef.current = pendingTimersRef.current.filter(t => t !== id)
+      fn()
+    }, ms)
+    pendingTimersRef.current.push(id)
   }
 
   async function startPracticing() {

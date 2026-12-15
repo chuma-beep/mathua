@@ -83,12 +83,15 @@ export function typeAnswer(el: Field, value: string): void {
   // `act` on both paths. Assigning `.value` is a plain assignment rather than a
   // dispatched event, so React would not flush the resulting state update before
   // the next interaction, the click on Check would read a stale answer.
+  // Re-resolve the live field when the loading input has just swapped out for
+  // `<math-field>`, matching `answerCard`.
   act(() => {
-    if (isMathField(el)) {
-      ;(el as unknown as { value: string }).value = value
+    const live = document.contains(el) ? el : answerField()
+    if (isMathField(live)) {
+      ;(live as unknown as { value: string }).value = value
       return
     }
-    fireEvent.change(el, { target: { value } })
+    fireEvent.change(live, { target: { value } })
   })
 }
 

@@ -13,7 +13,9 @@
 // layout on focus, report the value upward, drive Enter to submit. Nothing here
 // decides anything about grading or holds answer state.
 
-import { useCallback, useEffect, useRef, type MutableRefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, type MutableRefObject } from 'react'
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 // Side-effect import: this is what registers the <math-field> custom element.
 import 'mathlive'
 // Type-only: the runtime class comes from the custom element registry below.
@@ -163,8 +165,9 @@ export default function MathLiveField({
   }, [])
 
   // Push an externally-owned value in, ChoiceOptions filling the field, or a
-  // reused card. Only when it genuinely differs from what we last emitted.
-  useEffect(() => {
+  // reused card. Runs in layout effect so the custom element carries any value
+  // typed into the loading input before the first paint or DOM query sees it.
+  useIsomorphicLayoutEffect(() => {
     const el = ref.current
     if (!el || value === lastPushed.current) return
     lastPushed.current = value

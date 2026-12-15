@@ -215,12 +215,13 @@ export default function MathInput({
 
   // An empty value from the host is the host taking the answer back: the next question
   // arrived, a retry wiped the box. Both local copies of what was typed go with it.
-  // `loadingText` used to stay, so a learner who typed into the loading input and
-  // pressed "I don't know" before the editor's chunk arrived found the same text in
-  // the next question's box, and anything typed after that was appended to it and
-  // handed to the editor on mount.
+  // Track the previous prop value so a late passive mount effect does not wipe text
+  // typed into the loading input before the first commit settles.
+  const prevValueRef = useRef(value)
   useEffect(() => {
-    if (!value) {
+    const prev = prevValueRef.current
+    prevValueRef.current = value
+    if (!value && prev) {
       setTypedLatex('')
       setLoadingText('')
     }
