@@ -717,8 +717,8 @@ func w3Goldbach(kp int) generator.Problem {
 			return w3P(kp, fmt.Sprintf("What is the largest prime in a Goldbach partition of %d? (enter a number)", n), "0",
 				fmt.Sprintf("No partition was found, which should not happen for this even number."), f)
 		}
-		return w3P(kp, fmt.Sprintf("What is the largest prime in a Goldbach partition of %d? (enter a number)", n), strconv.Itoa(pairs[len(pairs)-1][1]),
-			fmt.Sprintf("The largest prime in any Goldbach partition is %d, paired with %d.", pairs[len(pairs)-1][1], pairs[len(pairs)-1][0]), f)
+		return w3P(kp, fmt.Sprintf("What is the largest prime in a Goldbach partition of %d? (enter a number)", n), strconv.Itoa(pairs[0][1]),
+			fmt.Sprintf("The largest prime in any Goldbach partition of %d is %d, paired with %d.", n, pairs[0][1], pairs[0][0]), f)
 	}
 }
 

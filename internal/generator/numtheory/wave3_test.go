@@ -399,7 +399,7 @@ func w3TestNumberAnswer(t *testing.T, kind string, kp int, p generator.Problem) 
 		if kp == 2 {
 			return pairs[0][0]
 		}
-		return pairs[len(pairs)-1][1]
+		return pairs[0][1]
 	case "polygonal":
 		s := w3TestInt(t, p, "sides")
 		if kp == 1 || kp == 2 {
@@ -545,6 +545,28 @@ func TestWave3NumberQuestionDiversity(t *testing.T) {
 			if len(seen) < 5 {
 				t.Fatalf("%s kp%d: only %d distinct questions in 60 draws", kind, kp, len(seen))
 			}
+		}
+	}
+}
+
+// Report 552: pairs is sorted ascending by smaller prime p <= n/2, so pairs[0][1]
+// is the true largest prime in any Goldbach partition (e.g., 61 for 66 = 5 + 61).
+func TestGoldbachLargestPrimeIsMaximumAcrossAllPartitions(t *testing.T) {
+	for i := 0; i < 200; i++ {
+		p := w3Goldbach(3)
+		n := w3TestInt(t, p, "even")
+		got, err := strconv.Atoi(p.Answer)
+		if err != nil {
+			t.Fatalf("non-integer answer %q", p.Answer)
+		}
+		best := 0
+		for q := 2; q <= n/2; q++ {
+			if w3TestPrime(q) && w3TestPrime(n-q) && n-q > best {
+				best = n - q
+			}
+		}
+		if got != best {
+			t.Fatalf("even=%d: got largest prime %d, want %d (%q)", n, got, best, p.Question)
 		}
 	}
 }
