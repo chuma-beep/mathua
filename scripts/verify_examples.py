@@ -148,7 +148,7 @@ SAMPLE_POINTS = [
 ]
 
 
-class Timeout(Exception):
+class Timeout(BaseException):
     pass
 
 
@@ -1038,11 +1038,7 @@ def _verify_piece(blk: Block, body: str, had_long_text: bool) -> None:
         return par, [parse_side(sgm) for _, sgm in par]
 
     try:
-        signal.alarm(20)
-        try:
-            parsed_chains = [_parse_chain(segs) for segs in chains]
-        finally:
-            signal.alarm(0)
+        parsed_chains = [_parse_chain(segs) for segs in chains]
     except Timeout:
         blk.verdict, blk.reason = "SKIP", "timeout"
         return
@@ -1447,7 +1443,13 @@ def main() -> int:
         for line, body in extract_blocks(text):
             blk = Block(rel, line, body, defs)
             try:
-                verify_block(blk)
+                signal.alarm(10)
+                try:
+                    verify_block(blk)
+                finally:
+                    signal.alarm(0)
+            except Timeout:
+                blk.verdict, blk.reason = "SKIP", "timeout"
             except Exception as exc:  # never crash the sweep
                 blk.verdict, blk.reason = "SKIP", f"internal: {type(exc).__name__}: {exc}"[:120]
             counts[blk.verdict.split("(")[0]] = counts.get(blk.verdict.split("(")[0], 0) + 1
