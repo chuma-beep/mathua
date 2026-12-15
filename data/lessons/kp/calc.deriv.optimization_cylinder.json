@@ -13,8 +13,8 @@
     "section": "The constraint",
     "subgoals": [
       "State the relation used in the constraint",
-      "Identify the quantities in the the constraint step",
-      "Carry out the the constraint computation"
+      "Identify the quantities in the constraint step",
+      "Carry out the constraint computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The optimal dimensions",
     "subgoals": [
       "State the relation used in the optimal dimensions",
-      "Identify the quantities in the the optimal dimensions step",
-      "Carry out the the optimal dimensions computation"
+      "Identify the quantities in the optimal dimensions step",
+      "Carry out the optimal dimensions computation"
     ]
   }
 ]

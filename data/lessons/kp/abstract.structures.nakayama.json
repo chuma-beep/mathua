@@ -5,7 +5,7 @@
     "subgoals": [
       "State the relation behind nakayama's lemma",
       "Identify the data in the hypothesis",
-      "Carry out the the hypothesis step"
+      "Carry out the hypothesis step"
     ]
   },
   {
@@ -23,7 +23,7 @@
     "subgoals": [
       "State the relation behind nakayama's lemma",
       "Identify the data in the quotient",
-      "Carry out the the quotient step"
+      "Carry out the quotient step"
     ]
   }
 ]

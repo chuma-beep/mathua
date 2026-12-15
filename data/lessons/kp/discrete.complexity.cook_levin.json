@@ -4,7 +4,7 @@
     "section": "Tableau size",
     "subgoals": [
       "Identify the data for tableau size",
-      "Apply the the cook-levin theorem relation",
+      "Apply the cook-levin theorem relation",
       "State the resulting integer for tableau size"
     ]
   },
@@ -13,7 +13,7 @@
     "section": "Clause count",
     "subgoals": [
       "Identify the data for clause count",
-      "Apply the the cook-levin theorem relation",
+      "Apply the cook-levin theorem relation",
       "State the resulting integer for clause count"
     ]
   },
@@ -22,7 +22,7 @@
     "section": "Reduction gadget",
     "subgoals": [
       "Identify the data for reduction gadget",
-      "Apply the the cook-levin theorem relation",
+      "Apply the cook-levin theorem relation",
       "State the resulting integer for reduction gadget"
     ]
   }

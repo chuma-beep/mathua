@@ -4,8 +4,8 @@
     "section": "The Cholesky factor",
     "subgoals": [
       "State the governing relation for cholesky decomposition",
-      "Identify the quantities in the the cholesky factor step",
-      "Carry out the the cholesky factor computation"
+      "Identify the quantities in the cholesky factor step",
+      "Carry out the cholesky factor computation"
     ]
   },
   {

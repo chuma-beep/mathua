@@ -4,8 +4,8 @@
     "section": "The lower bound",
     "subgoals": [
       "Write the governing relation for fatou's lemma",
-      "Substitute the given values in the the lower bound step",
-      "Simplify and state the the lower bound result"
+      "Substitute the given values in the lower bound step",
+      "Simplify and state the lower bound result"
     ]
   },
   {

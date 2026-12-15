@@ -4,8 +4,8 @@
     "section": "The Cesaro mean",
     "subgoals": [
       "State the relation used in the cesaro mean",
-      "Identify the quantities in the the cesaro mean step",
-      "Carry out the the cesaro mean computation"
+      "Identify the quantities in the cesaro mean step",
+      "Carry out the cesaro mean computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The Cesaro sum",
     "subgoals": [
       "State the relation used in the cesaro sum",
-      "Identify the quantities in the the cesaro sum step",
-      "Carry out the the cesaro sum computation"
+      "Identify the quantities in the cesaro sum step",
+      "Carry out the cesaro sum computation"
     ]
   }
 ]

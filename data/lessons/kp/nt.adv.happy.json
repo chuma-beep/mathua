@@ -4,8 +4,8 @@
     "section": "The digit-square map",
     "subgoals": [
       "State the governing relation for happy numbers",
-      "Identify the quantities in the the digit-square map step",
-      "Carry out the the digit-square map computation"
+      "Identify the quantities in the digit-square map step",
+      "Carry out the digit-square map computation"
     ]
   },
   {

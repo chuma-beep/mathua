@@ -13,8 +13,8 @@
     "section": "The Dirichlet kernel",
     "subgoals": [
       "Write the governing relation for convergence of fourier series",
-      "Substitute the given values in the the dirichlet kernel step",
-      "Simplify and state the the dirichlet kernel result"
+      "Substitute the given values in the dirichlet kernel step",
+      "Simplify and state the dirichlet kernel result"
     ]
   },
   {

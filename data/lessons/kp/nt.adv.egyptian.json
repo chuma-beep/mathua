@@ -4,8 +4,8 @@
     "section": "The greedy algorithm",
     "subgoals": [
       "State the governing relation for egyptian fractions",
-      "Identify the quantities in the the greedy algorithm step",
-      "Carry out the the greedy algorithm computation"
+      "Identify the quantities in the greedy algorithm step",
+      "Carry out the greedy algorithm computation"
     ]
   },
   {
@@ -13,8 +13,8 @@
     "section": "The next denominator",
     "subgoals": [
       "State the governing relation for egyptian fractions",
-      "Identify the quantities in the the next denominator step",
-      "Carry out the the next denominator computation"
+      "Identify the quantities in the next denominator step",
+      "Carry out the next denominator computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The unit-fraction identity",
     "subgoals": [
       "State the governing relation for egyptian fractions",
-      "Identify the quantities in the the unit-fraction identity step",
-      "Carry out the the unit-fraction identity computation"
+      "Identify the quantities in the unit-fraction identity step",
+      "Carry out the unit-fraction identity computation"
     ]
   }
 ]

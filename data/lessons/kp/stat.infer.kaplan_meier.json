@@ -4,7 +4,7 @@
     "section": "Compute a survival step",
     "subgoals": [
       "State the governing relation for the kaplan-meier estimator",
-      "Identify the quantities in the compute a survival step step",
+      "Identify the quantities in the compute a survival step",
       "Carry out the compute a survival step computation"
     ]
   },

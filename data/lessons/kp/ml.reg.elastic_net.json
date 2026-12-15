@@ -5,7 +5,7 @@
     "subgoals": [
       "State the relation behind elastic net",
       "Identify the data in the mixing denominator",
-      "Carry out the the mixing denominator step"
+      "Carry out the mixing denominator step"
     ]
   },
   {
@@ -14,7 +14,7 @@
     "subgoals": [
       "State the relation behind elastic net",
       "Identify the data in the soft threshold",
-      "Carry out the the soft threshold step"
+      "Carry out the soft threshold step"
     ]
   },
   {
@@ -23,7 +23,7 @@
     "subgoals": [
       "State the relation behind elastic net",
       "Identify the data in the combined penalty",
-      "Carry out the the combined penalty step"
+      "Carry out the combined penalty step"
     ]
   }
 ]

@@ -4,8 +4,8 @@
     "section": "The L1 penalty",
     "subgoals": [
       "State the relation for lasso regression",
-      "Identify the quantities in the the l1 penalty step",
-      "Carry out the the l1 penalty computation"
+      "Identify the quantities in the l1 penalty step",
+      "Carry out the l1 penalty computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The objective",
     "subgoals": [
       "State the relation for lasso regression",
-      "Identify the quantities in the the objective step",
-      "Carry out the the objective computation"
+      "Identify the quantities in the objective step",
+      "Carry out the objective computation"
     ]
   }
 ]

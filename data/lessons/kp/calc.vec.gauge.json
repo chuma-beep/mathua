@@ -13,8 +13,8 @@
     "section": "The field is unchanged",
     "subgoals": [
       "Write the governing relation for gauge transformations",
-      "Substitute the given values in the the field is unchanged step",
-      "Simplify and state the the field is unchanged result"
+      "Substitute the given values in the field is unchanged step",
+      "Simplify and state the field is unchanged result"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The gauge function",
     "subgoals": [
       "Write the governing relation for gauge transformations",
-      "Substitute the given values in the the gauge function step",
-      "Simplify and state the the gauge function result"
+      "Substitute the given values in the gauge function step",
+      "Simplify and state the gauge function result"
     ]
   }
 ]

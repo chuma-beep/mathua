@@ -22,8 +22,8 @@
     "section": "The idempotent test",
     "subgoals": [
       "State the governing relation for idempotent matrices",
-      "Identify the quantities in the the idempotent test step",
-      "Carry out the the idempotent test computation"
+      "Identify the quantities in the idempotent test step",
+      "Carry out the idempotent test computation"
     ]
   }
 ]

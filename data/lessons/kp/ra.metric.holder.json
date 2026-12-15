@@ -4,8 +4,8 @@
     "section": "The inequality",
     "subgoals": [
       "Write the governing relation for holder's inequality",
-      "Substitute the given values in the the inequality step",
-      "Simplify and state the the inequality result"
+      "Substitute the given values in the inequality step",
+      "Simplify and state the inequality result"
     ]
   },
   {
@@ -13,8 +13,8 @@
     "section": "The equality case",
     "subgoals": [
       "Write the governing relation for holder's inequality",
-      "Substitute the given values in the the equality case step",
-      "Simplify and state the the equality case result"
+      "Substitute the given values in the equality case step",
+      "Simplify and state the equality case result"
     ]
   },
   {

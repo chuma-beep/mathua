@@ -4,8 +4,8 @@
     "section": "The Schur complement",
     "subgoals": [
       "State the governing relation for schur complements",
-      "Identify the quantities in the the schur complement step",
-      "Carry out the the schur complement computation"
+      "Identify the quantities in the schur complement step",
+      "Carry out the schur complement computation"
     ]
   },
   {

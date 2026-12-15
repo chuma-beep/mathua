@@ -5,7 +5,7 @@
     "subgoals": [
       "State the relation behind polynomial regression",
       "Identify the data in the design entry",
-      "Carry out the the design entry step"
+      "Carry out the design entry step"
     ]
   },
   {
@@ -14,7 +14,7 @@
     "subgoals": [
       "State the relation behind polynomial regression",
       "Identify the data in the degree",
-      "Carry out the the degree step"
+      "Carry out the degree step"
     ]
   },
   {
@@ -23,7 +23,7 @@
     "subgoals": [
       "State the relation behind polynomial regression",
       "Identify the data in the prediction",
-      "Carry out the the prediction step"
+      "Carry out the prediction step"
     ]
   }
 ]

@@ -4,7 +4,7 @@
     "section": "Apply the implicit step",
     "subgoals": [
       "State the governing relation for implicit euler and stiff equations",
-      "Identify the quantities in the apply the implicit step step",
+      "Identify the quantities in the apply the implicit step",
       "Carry out the apply the implicit step computation"
     ]
   },

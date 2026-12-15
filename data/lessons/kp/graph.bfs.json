@@ -33,8 +33,8 @@
     "section": "The queue order",
     "subgoals": [
       "State the governing relation for breadth-first search",
-      "Identify the quantities in the the queue order step",
-      "Carry out the the queue order computation"
+      "Identify the quantities in the queue order step",
+      "Carry out the queue order computation"
     ]
   },
   {

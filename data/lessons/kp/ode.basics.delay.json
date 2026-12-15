@@ -13,7 +13,7 @@
     "section": "Advance one delay step",
     "subgoals": [
       "State the governing relation for delay differential equations",
-      "Identify the quantities in the advance one delay step step",
+      "Identify the quantities in the advance one delay step",
       "Carry out the advance one delay step computation"
     ]
   },

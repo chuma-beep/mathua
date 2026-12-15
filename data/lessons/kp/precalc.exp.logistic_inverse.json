@@ -4,8 +4,8 @@
     "section": "The logit",
     "subgoals": [
       "State the relation used in the logit",
-      "Identify the quantities in the the logit step",
-      "Carry out the the logit computation"
+      "Identify the quantities in the logit step",
+      "Carry out the logit computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The restricted range",
     "subgoals": [
       "State the relation used in the restricted range",
-      "Identify the quantities in the the restricted range step",
-      "Carry out the the restricted range computation"
+      "Identify the quantities in the restricted range step",
+      "Carry out the restricted range computation"
     ]
   }
 ]

@@ -22,7 +22,7 @@
     "section": "Choose the next step",
     "subgoals": [
       "State the governing relation for runge-kutta-fehlberg methods",
-      "Identify the quantities in the choose the next step step",
+      "Identify the quantities in the choose the next step",
       "Carry out the choose the next step computation"
     ]
   }

@@ -4,8 +4,8 @@
     "section": "The classification",
     "subgoals": [
       "State the governing relation for perfect, abundant and deficient numbers",
-      "Identify the quantities in the the classification step",
-      "Carry out the the classification computation"
+      "Identify the quantities in the classification step",
+      "Carry out the classification computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The next perfect number",
     "subgoals": [
       "State the governing relation for perfect, abundant and deficient numbers",
-      "Identify the quantities in the the next perfect number step",
-      "Carry out the the next perfect number computation"
+      "Identify the quantities in the next perfect number step",
+      "Carry out the next perfect number computation"
     ]
   }
 ]

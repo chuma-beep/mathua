@@ -22,8 +22,8 @@
     "section": "The additive model",
     "subgoals": [
       "State the relation for gradient boosting",
-      "Identify the quantities in the the additive model step",
-      "Carry out the the additive model computation"
+      "Identify the quantities in the additive model step",
+      "Carry out the additive model computation"
     ]
   }
 ]

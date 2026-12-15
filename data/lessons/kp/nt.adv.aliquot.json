@@ -22,8 +22,8 @@
     "section": "The full divisor sum",
     "subgoals": [
       "State the governing relation for aliquot sums",
-      "Identify the quantities in the the full divisor sum step",
-      "Carry out the the full divisor sum computation"
+      "Identify the quantities in the full divisor sum step",
+      "Carry out the full divisor sum computation"
     ]
   }
 ]

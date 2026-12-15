@@ -4,8 +4,8 @@
     "section": "The Laplacian",
     "subgoals": [
       "Write the governing relation for the poisson equation",
-      "Substitute the given values in the the laplacian step",
-      "Simplify and state the the laplacian result"
+      "Substitute the given values in the laplacian step",
+      "Simplify and state the laplacian result"
     ]
   },
   {

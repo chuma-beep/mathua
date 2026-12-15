@@ -4,8 +4,8 @@
     "section": "The 1-norm",
     "subgoals": [
       "State the governing relation for matrix norms",
-      "Identify the quantities in the the 1-norm step",
-      "Carry out the the 1-norm computation"
+      "Identify the quantities in the 1-norm step",
+      "Carry out the 1-norm computation"
     ]
   },
   {
@@ -13,8 +13,8 @@
     "section": "The infinity norm",
     "subgoals": [
       "State the governing relation for matrix norms",
-      "Identify the quantities in the the infinity norm step",
-      "Carry out the the infinity norm computation"
+      "Identify the quantities in the infinity norm step",
+      "Carry out the infinity norm computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The Frobenius norm",
     "subgoals": [
       "State the governing relation for matrix norms",
-      "Identify the quantities in the the frobenius norm step",
-      "Carry out the the frobenius norm computation"
+      "Identify the quantities in the frobenius norm step",
+      "Carry out the frobenius norm computation"
     ]
   }
 ]

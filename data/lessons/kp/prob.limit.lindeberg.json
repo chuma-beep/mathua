@@ -4,7 +4,7 @@
     "section": "Condition check",
     "subgoals": [
       "Identify the data for condition check",
-      "Apply the the lindeberg condition relation",
+      "Apply the lindeberg condition relation",
       "State the resulting integer for condition check"
     ]
   },
@@ -13,7 +13,7 @@
     "section": "Triangular array",
     "subgoals": [
       "Identify the data for triangular array",
-      "Apply the the lindeberg condition relation",
+      "Apply the lindeberg condition relation",
       "State the resulting integer for triangular array"
     ]
   },
@@ -22,7 +22,7 @@
     "section": "CLT conclusion",
     "subgoals": [
       "Identify the data for CLT conclusion",
-      "Apply the the lindeberg condition relation",
+      "Apply the lindeberg condition relation",
       "State the resulting integer for CLT conclusion"
     ]
   }

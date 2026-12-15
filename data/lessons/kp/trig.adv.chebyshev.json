@@ -4,8 +4,8 @@
     "section": "The recurrence",
     "subgoals": [
       "State the relation for chebyshev polynomials of the first kind",
-      "Identify the quantities in the the recurrence step",
-      "Carry out the the recurrence computation"
+      "Identify the quantities in the recurrence step",
+      "Carry out the recurrence computation"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The leading coefficient",
     "subgoals": [
       "State the relation for chebyshev polynomials of the first kind",
-      "Identify the quantities in the the leading coefficient step",
-      "Carry out the the leading coefficient computation"
+      "Identify the quantities in the leading coefficient step",
+      "Carry out the leading coefficient computation"
     ]
   }
 ]

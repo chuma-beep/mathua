@@ -4,7 +4,7 @@
     "section": "Lattice correction",
     "subgoals": [
       "Identify the data for lattice correction",
-      "Apply the the local central limit theorem relation",
+      "Apply the local central limit theorem relation",
       "State the resulting integer for lattice correction"
     ]
   },
@@ -13,7 +13,7 @@
     "section": "Point probability",
     "subgoals": [
       "Identify the data for point probability",
-      "Apply the the local central limit theorem relation",
+      "Apply the local central limit theorem relation",
       "State the resulting integer for point probability"
     ]
   },
@@ -22,7 +22,7 @@
     "section": "Approximation",
     "subgoals": [
       "Identify the data for approximation",
-      "Apply the the local central limit theorem relation",
+      "Apply the local central limit theorem relation",
       "State the resulting integer for approximation"
     ]
   }

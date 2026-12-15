@@ -22,8 +22,8 @@
     "section": "The inverse transform",
     "subgoals": [
       "Write the governing relation for multivariable fourier transform",
-      "Substitute the given values in the the inverse transform step",
-      "Simplify and state the the inverse transform result"
+      "Substitute the given values in the inverse transform step",
+      "Simplify and state the inverse transform result"
     ]
   }
 ]

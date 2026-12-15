@@ -13,8 +13,8 @@
     "section": "The stable matching",
     "subgoals": [
       "State the governing relation for stable matching",
-      "Identify the quantities in the the stable matching step",
-      "Carry out the the stable matching computation"
+      "Identify the quantities in the stable matching step",
+      "Carry out the stable matching computation"
     ]
   },
   {

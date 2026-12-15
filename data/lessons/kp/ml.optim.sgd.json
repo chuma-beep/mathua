@@ -23,7 +23,7 @@
     "subgoals": [
       "State the relation behind stochastic gradient descent",
       "Identify the data in the learning rate",
-      "Carry out the the learning rate step"
+      "Carry out the learning rate step"
     ]
   }
 ]

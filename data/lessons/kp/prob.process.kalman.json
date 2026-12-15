@@ -4,7 +4,7 @@
     "section": "Predict step",
     "subgoals": [
       "Identify the data for predict step",
-      "Apply the the kalman filter relation",
+      "Apply the kalman filter relation",
       "State the resulting integer for predict step"
     ]
   },
@@ -13,7 +13,7 @@
     "section": "Update gain",
     "subgoals": [
       "Identify the data for update gain",
-      "Apply the the kalman filter relation",
+      "Apply the kalman filter relation",
       "State the resulting integer for update gain"
     ]
   },
@@ -22,7 +22,7 @@
     "section": "Posterior mean",
     "subgoals": [
       "Identify the data for posterior mean",
-      "Apply the the kalman filter relation",
+      "Apply the kalman filter relation",
       "State the resulting integer for posterior mean"
     ]
   }

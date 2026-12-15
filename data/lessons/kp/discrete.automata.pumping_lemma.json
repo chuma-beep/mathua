@@ -4,7 +4,7 @@
     "section": "Pumping length",
     "subgoals": [
       "Identify the data for pumping length",
-      "Apply the the pumping lemma for regular languages relation",
+      "Apply the pumping lemma for regular languages relation",
       "State the resulting integer for pumping length"
     ]
   },
@@ -13,7 +13,7 @@
     "section": "Decomposition",
     "subgoals": [
       "Identify the data for decomposition",
-      "Apply the the pumping lemma for regular languages relation",
+      "Apply the pumping lemma for regular languages relation",
       "State the resulting integer for decomposition"
     ]
   },
@@ -22,7 +22,7 @@
     "section": "Prove nonregular",
     "subgoals": [
       "Identify the data for prove nonregular",
-      "Apply the the pumping lemma for regular languages relation",
+      "Apply the pumping lemma for regular languages relation",
       "State the resulting integer for prove nonregular"
     ]
   }

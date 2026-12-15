@@ -4,8 +4,8 @@
     "section": "The closed test",
     "subgoals": [
       "Write the governing relation for closed and exact forms",
-      "Substitute the given values in the the closed test step",
-      "Simplify and state the the closed test result"
+      "Substitute the given values in the closed test step",
+      "Simplify and state the closed test result"
     ]
   },
   {
@@ -22,8 +22,8 @@
     "section": "The punctured plane",
     "subgoals": [
       "Write the governing relation for closed and exact forms",
-      "Substitute the given values in the the punctured plane step",
-      "Simplify and state the the punctured plane result"
+      "Substitute the given values in the punctured plane step",
+      "Simplify and state the punctured plane result"
     ]
   }
 ]

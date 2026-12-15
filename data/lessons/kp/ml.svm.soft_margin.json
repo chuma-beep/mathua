@@ -14,7 +14,7 @@
     "subgoals": [
       "State the relation behind soft-margin support vector machines",
       "Identify the data in the margin",
-      "Carry out the the margin step"
+      "Carry out the margin step"
     ]
   },
   {
@@ -23,7 +23,7 @@
     "subgoals": [
       "State the relation behind soft-margin support vector machines",
       "Identify the data in the effect of c",
-      "Carry out the the effect of c step"
+      "Carry out the effect of c step"
     ]
   }
 ]
