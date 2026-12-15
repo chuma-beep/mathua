@@ -502,32 +502,29 @@ func w7Cauchy(kp int) generator.Problem {
 }
 
 func w7Triangular(kp int) generator.Problem {
+	// Parameter convention matches the lesson: a = minimum, b = maximum, c = mode (a < c < b).
 	a := w7R(1, 10)
-	b := a + w7R(2, 12)
-	delta := 1
-	for i := 0; i < 12; i++ {
-		d := w7R(1, 12)
-		if (a+b+d)%3 == 0 {
-			delta = d
-			break
-		}
+	c := a + w7R(1, 10)
+	minB := c + 1
+	if rem := (a + c + minB) % 3; rem != 0 {
+		minB += 3 - rem
 	}
-	c := b + delta
+	b := minB + 3*w7R(0, 4)
 	mean := (a + b + c) / 3
 	f := map[string]string{}
-	for k, v := range map[string]int{"a": a, "b": b, "c": c, "mean": mean, "range": c - a, "mode": c} {
+	for k, v := range map[string]int{"a": a, "b": b, "c": c, "mean": mean, "range": b - a, "mode": c} {
 		w7I(f, k, v)
 	}
 	switch kp {
 	case 1:
-		return w7S(kp, fmt.Sprintf("A triangular distribution has minimum %d, maximum %d and mode %d. What is its mean? (enter a number)", a, c, c), strconv.Itoa(mean),
+		return w7S(kp, fmt.Sprintf("A triangular distribution has minimum %d, maximum %d and mode %d. What is its mean? (enter a number)", a, b, c), strconv.Itoa(mean),
 			fmt.Sprintf("The mean is (a+b+c)/3 = (%d+%d+%d)/3 = %d.", a, b, c, mean), f)
 	case 2:
-		return w7S(kp, fmt.Sprintf("A triangular distribution has minimum %d and maximum %d. What is the width of its support? (enter a number)", a, c), strconv.Itoa(c-a),
-			fmt.Sprintf("The support width is %d-%d = %d.", c, a, c-a), f)
+		return w7S(kp, fmt.Sprintf("A triangular distribution has minimum %d and maximum %d. What is the width of its support? (enter a number)", a, b), strconv.Itoa(b-a),
+			fmt.Sprintf("The support width is %d-%d = %d.", b, a, b-a), f)
 	default:
-		return w7S(kp, fmt.Sprintf("A triangular distribution has minimum %d, maximum %d and mean %d. What is its mode? (enter a number)", a, c, mean), strconv.Itoa(c),
-			fmt.Sprintf("The mode of this triangular distribution is the peak at %d.", c), f)
+		return w7S(kp, fmt.Sprintf("A triangular distribution has minimum %d, maximum %d and mean %d. What is its mode? (enter a number)", a, b, mean), strconv.Itoa(c),
+			fmt.Sprintf("Since the mean is (a+b+c)/3 = %d, the mode is 3(%d)-%d-%d = %d.", mean, mean, a, b, c), f)
 	}
 }
 

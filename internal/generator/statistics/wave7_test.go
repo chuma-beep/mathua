@@ -1,6 +1,7 @@
 package statistics
 
 import (
+	"fmt"
 	"sort"
 	"strconv"
 	"strings"
@@ -242,7 +243,7 @@ func w7Recompute(t *testing.T, p generator.Problem, kind string, kp int) int {
 		case 1:
 			return (a + b + c) / 3
 		case 2:
-			return c - a
+			return b - a
 		default:
 			return c
 		}
@@ -381,6 +382,29 @@ func TestWave7StatisticsDiversity(t *testing.T) {
 			if len(seen) < 5 {
 				t.Fatalf("%s kp%d: only %d distinct answers in 200 draws", kind, kp, len(seen))
 			}
+		}
+	}
+}
+
+// Reports 525-530: w7Triangular printed maximum and mode both as c while
+// computing the mean from a hidden b, and failed to guarantee (a+b+c)%3 == 0.
+func TestTriangularDistributionParametersAndExactMean(t *testing.T) {
+	for i := 0; i < 200; i++ {
+		p := w7Triangular(1)
+		var minV, maxV, modeV int
+		n, err := fmt.Sscanf(p.Question, "A triangular distribution has minimum %d, maximum %d and mode %d. What is its mean? (enter a number)", &minV, &maxV, &modeV)
+		if err != nil || n != 3 {
+			t.Fatalf("unexpected question format: %q (err=%v)", p.Question, err)
+		}
+		if !(minV < modeV && modeV < maxV) {
+			t.Fatalf("expected min < mode < max, got min=%d mode=%d max=%d", minV, modeV, maxV)
+		}
+		if (minV+maxV+modeV)%3 != 0 {
+			t.Fatalf("sum %d+%d+%d is not divisible by 3", minV, maxV, modeV)
+		}
+		want := strconv.Itoa((minV + maxV + modeV) / 3)
+		if p.Answer != want {
+			t.Fatalf("question %q answered %s, want %s", p.Question, p.Answer, want)
 		}
 	}
 }
