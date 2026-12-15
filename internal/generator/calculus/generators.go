@@ -2114,7 +2114,7 @@ func (g *bigOGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 		q, a, e string
 	}
 	table := []entry{
-		{"What does f(x)=O(g(x)) as x→∞ mean? (yes/no: |f| bounded by M|g| for large x)", "yes", "f=O(g) means there exists M>0 and x₀ such that |f(x)|≤M·|g(x)| for all x>x₀."},
+		{"Does $f(x) = O(g(x))$ as $x \\to \\infty$ mean there exist $M > 0$ and $x_0$ such that $|f(x)| \\le M|g(x)|$ for all $x > x_0$?", "yes", "f=O(g) means there exists M>0 and x₀ such that |f(x)|≤M·|g(x)| for all x>x₀."},
 		{"Is x²=O(x³) as x→∞?", "yes", "x² ≤ 1·x³ for x≥1, so x²=O(x³)."},
 		{"Is x³=O(x²) as x→∞?", "no", "x³/x² = x → ∞, so no constant M can bound x³ by x² for all large x."},
 		{"Is sin(x)=O(1) as x→∞?", "yes", "|sin(x)| ≤ 1, so sin(x)=O(1). In fact, any bounded function is O(1)."},
@@ -2131,7 +2131,7 @@ func (g *littleOGen) Generate(ctx generator.GeneratorContext) generator.Problem 
 		{question: "Is it true that f(x)=o(g(x)) as x→∞ means f(x)/g(x) tends to 0?", correct: "yes", reason: "f=o(g) means that f(x)/g(x) → 0 as x → ∞ (f grows strictly slower than g).", distractors: []string{"no"}},
 		{question: "Is x²=o(x³) as x→∞?", correct: "yes", reason: "x²/x³ = 1/x → 0, so x²=o(x³).", distractors: []string{"no"}},
 		{question: "Is x³=o(x³) as x→∞?", correct: "no", reason: "x³/x³ = 1 → 1, not 0, so x³≠o(x³). However, x³=O(x³).", distractors: []string{"yes"}},
-		{question: "What is the difference between O and o? (yes/no: o needs ratio → 0, O allows any bounded ratio)", correct: "yes", reason: "f=O(g) means |f|≤M·|g| for large x. f=o(g) means f/g → 0, which is a stricter requirement: o requires ratio → 0; O allows any bounded ratio.", distractors: []string{"no"}},
+		{question: "Does $f(x) = o(g(x))$ require $f(x)/g(x) \\to 0$ while $f(x) = O(g(x))$ only requires a bounded ratio?", correct: "yes", reason: "f=O(g) means |f|≤M·|g| for large x. f=o(g) means f/g → 0, which is a stricter requirement: o requires ratio → 0; O allows any bounded ratio.", distractors: []string{"no"}},
 	}
 	return conceptPickMC(append(claims, computedConceptClaims("calc.limit.little_o")...))
 }
@@ -2178,7 +2178,7 @@ type weierstrassLimitGen struct{}
 
 func (g *weierstrassLimitGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	claims := []conceptClaim{
-		{question: "What does the extreme value theorem (Weierstrass) state? (yes/no: continuous f on [a,b] attains max and min)", correct: "yes", reason: "If f is continuous on [a,b], then there exist c,d∈[a,b] such that f(c)≤f(x)≤f(d) for all x∈[a,b]: a continuous function on [a,b] attains its max and min.", distractors: []string{"no"}},
+		{question: "Does the extreme value theorem guarantee that every continuous function on a closed interval $[a, b]$ attains both a maximum and a minimum?", correct: "yes", reason: "If f is continuous on [a,b], then there exist c,d∈[a,b] such that f(c)≤f(x)≤f(d) for all x∈[a,b]: a continuous function on [a,b] attains its max and min.", distractors: []string{"no"}},
 		{question: "Does the extreme value theorem apply to f(x)=1/x on (0,1]?", correct: "no", reason: "The interval must be closed. (0,1] is not closed, and in fact 1/x → ∞ as x→0+.", distractors: []string{"yes"}},
 		{question: "Does the extreme value theorem apply to f(x)=x on [0,1]?", correct: "yes", reason: "f(x)=x is continuous on the closed bounded interval [0,1], so it attains max=1 at x=1 and min=0 at x=0.", distractors: []string{"no"}},
 		{question: "Does the extreme value theorem apply to f(x)={x for x<1, 2 for x=1} on [0,1]?", correct: "no", reason: "f is not continuous on [0,1] (jump at x=1), so the EVT does not apply.", distractors: []string{"yes"}},
