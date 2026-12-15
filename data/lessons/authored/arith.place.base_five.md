@@ -8,10 +8,10 @@ Just as base-ten places are 1, 10, 100, the base-five places grow by fives:
 
 | Place | Value | Power of five |
 |-------|-------|---------------|
-| ones  | 1     | 5^0           |
-| fives  | 5     | 5^1           |
-| twenty-fives | 25  | 5^2           |
-| one-twenty-fives | 125 | 5^3   |
+| ones  | 1     | \(5^0\)       |
+| fives  | 5     | \(5^1\)       |
+| twenty-fives | 25  | \(5^2\)       |
+| one-twenty-fives | 125 | \(5^3\)   |
 
 Each position to the left is worth five times the position to its right. The rightmost digit is always ones.
 
