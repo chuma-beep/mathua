@@ -206,7 +206,7 @@ CREATE TABLE IF NOT EXISTS concept_progress (
     last_reviewed    TEXT,
     next_review_due  TEXT,
     sm2_repetitions  INTEGER NOT NULL DEFAULT 0,
-    sm2_interval     INTEGER NOT NULL DEFAULT 0,
+    sm2_interval     BIGINT  NOT NULL DEFAULT 0,
     sm2_efactor      DOUBLE PRECISION NOT NULL DEFAULT 2.5,
     mastered_at      TEXT,
     weakness_score   DOUBLE PRECISION NOT NULL DEFAULT 0,
@@ -287,7 +287,7 @@ CREATE TABLE IF NOT EXISTS student_topic_speed (
     student_id    TEXT NOT NULL,
     concept_id    TEXT NOT NULL,
     efactor       REAL NOT NULL DEFAULT 2.5,
-    interval      INTEGER NOT NULL DEFAULT 0,
+    interval      BIGINT NOT NULL DEFAULT 0,
     repetitions   INTEGER NOT NULL DEFAULT 0,
     learning_speed DOUBLE PRECISION NOT NULL DEFAULT 1.0,
     updated_at    TEXT NOT NULL DEFAULT (now()::text),
@@ -1415,6 +1415,8 @@ func pgAuthMigrate(db *sql.DB) error {
 		// REAL is four bytes in Postgres and eight in SQLite, so 1.4 came back as
 		// 1.39999997 and a round trip stopped being equal to the value written.
 		"ALTER TABLE student_topic_speed ALTER COLUMN learning_speed TYPE DOUBLE PRECISION",
+		"ALTER TABLE concept_progress ALTER COLUMN sm2_interval TYPE BIGINT",
+		"ALTER TABLE student_topic_speed ALTER COLUMN interval TYPE BIGINT",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS course_id TEXT",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS xp_total INTEGER NOT NULL DEFAULT 0",
 		"ALTER TABLE students ADD COLUMN IF NOT EXISTS xp_today INTEGER NOT NULL DEFAULT 0",

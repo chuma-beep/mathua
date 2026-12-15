@@ -438,6 +438,35 @@ func copyTable(ctx context.Context, srcDB *sql.DB, dstTx *sql.Tx, table string, 
 		colNames[i] = quoteIdent(c.Name)
 	}
 	selectQuery := fmt.Sprintf("SELECT %s FROM %s", strings.Join(colNames, ", "), quoteIdent(table))
+	idIdx, userIdx := -1, -1
+	hasXP, hasCreated := false, false
+	if table == "students" {
+		for i, c := range cols {
+			switch c.Name {
+			case "id":
+				idIdx = i
+			case "username":
+				userIdx = i
+			case "xp_total":
+				hasXP = true
+			case "created_at":
+				hasCreated = true
+			}
+		}
+		// Order canonical students first (highest XP, earliest created_at) so any
+		// legacy SQLite duplicate username disambiguation preserves the primary account.
+		if idIdx >= 0 && userIdx >= 0 {
+			orderParts := make([]string, 0, 3)
+			if hasXP {
+				orderParts = append(orderParts, `"xp_total" DESC`)
+			}
+			if hasCreated {
+				orderParts = append(orderParts, `"created_at" ASC`)
+			}
+			orderParts = append(orderParts, `"id" ASC`)
+			selectQuery += " ORDER BY " + strings.Join(orderParts, ", ")
+		}
+	}
 	rows, err := srcDB.QueryContext(ctx, selectQuery)
 	if err != nil {
 		return 0, err
@@ -454,9 +483,13 @@ func copyTable(ctx context.Context, srcDB *sql.DB, dstTx *sql.Tx, table string, 
 	}
 
 	var (
-		totalCopied int64
-		batch       = make([][]any, 0, batchSize)
+		totalCopied   int64
+		batch         = make([][]any, 0, batchSize)
+		seenUsernames map[string]bool
 	)
+	if table == "students" && idIdx >= 0 && userIdx >= 0 {
+		seenUsernames = make(map[string]bool)
+	}
 
 	flush := func() error {
 		if len(batch) == 0 {
@@ -514,6 +547,12 @@ func copyTable(ctx context.Context, srcDB *sql.DB, dstTx *sql.Tx, table string, 
 			}
 			converted[i] = val
 		}
+		if seenUsernames != nil {
+			if uname, ok := converted[userIdx].(string); ok && uname != "" {
+				sid, _ := converted[idIdx].(string)
+				converted[userIdx] = disambiguateUsername(uname, sid, seenUsernames)
+			}
+		}
 		batch = append(batch, converted)
 		if len(batch) >= batchSize {
 			if err := flush(); err != nil {
@@ -528,6 +567,35 @@ func copyTable(ctx context.Context, srcDB *sql.DB, dstTx *sql.Tx, table string, 
 		return totalCopied, err
 	}
 	return totalCopied, nil
+}
+
+// disambiguateUsername guarantees case-insensitive uniqueness for Postgres's
+// uidx_students_username index when legacy SQLite rows contain duplicates.
+func disambiguateUsername(username, studentID string, seen map[string]bool) string {
+	key := strings.ToLower(username)
+	if !seen[key] {
+		seen[key] = true
+		return username
+	}
+	var suffix strings.Builder
+	for _, r := range strings.ToLower(studentID) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			suffix.WriteRune(r)
+			if suffix.Len() == 6 {
+				break
+			}
+		}
+	}
+	base := suffix.String()
+	if base == "" {
+		base = "dup"
+	}
+	candidate := username + "_" + base
+	for n := 2; seen[strings.ToLower(candidate)]; n++ {
+		candidate = fmt.Sprintf("%s_%s_%d", username, base, n)
+	}
+	seen[strings.ToLower(candidate)] = true
+	return candidate
 }
 
 func convertValue(v any, pgType string) (any, error) {

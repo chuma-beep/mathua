@@ -227,3 +227,16 @@ func TestMigrateSQLiteToPostgresRoundTrip(t *testing.T) {
 		t.Fatalf("expected 2 attempts after post-migration insert, got %d", attemptCount)
 	}
 }
+
+func TestDisambiguateUsername(t *testing.T) {
+	seen := make(map[string]bool)
+	if got := disambiguateUsername("wisdom", "cb69a601-a3c0", seen); got != "wisdom" {
+		t.Fatalf("first row should keep original username, got %q", got)
+	}
+	if got := disambiguateUsername("Wisdom", "e550affd-1c8a", seen); got != "Wisdom_e550af" {
+		t.Fatalf("case-insensitive duplicate should be suffixed, got %q", got)
+	}
+	if got := disambiguateUsername("wisdom", "e550af99-9999", seen); got != "wisdom_e550af_2" {
+		t.Fatalf("colliding suffix should increment counter, got %q", got)
+	}
+}
