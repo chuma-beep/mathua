@@ -172,7 +172,7 @@ func (g *conditionalGen) Generate(ctx generator.GeneratorContext) generator.Prob
 
 	p := generator.Problem{
 		Question: "A joint mass function on the four pairs (0,0), (0,1), (1,0) and (1,1) is proportional to the weights " +
-			strings.Join(parts, ", ") + " in that order. What is E[X | Y = " + strconv.Itoa(y) + "]? (enter a decimal)",
+			strings.Join(parts, ", ") + " in that order. What is $E[X \\mid Y = " + strconv.Itoa(y) + "]$? (enter a decimal)",
 		Answer: answer,
 		Facts: map[string]string{
 			"weights": strings.Join(parts, ","),
@@ -180,7 +180,7 @@ func (g *conditionalGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			"answer":  answer,
 		},
 	}
-	p.Explanation = fmt.Sprintf("Subgoal 1: State governing formula. Conditioning on Y = %d fixes the column Y = %d. For a binary indicator variable X ∈ {0, 1}, the conditional expectation is E[X | Y = %d] = P(X = 1 | Y = %d) = w_{1%d} / (w_{0%d} + w_{1%d}).\nSubgoal 2: Substitute parameters. For column Y = %d, the weights are w_{0%d} = %d and w_{1%d} = %d.\nSubgoal 3: Evaluate and simplify. E[X | Y = %d] = %d / (%d + %d) = %d/%d = %s.",
+	p.Explanation = fmt.Sprintf("Subgoal 1: State governing formula. Conditioning on $Y = %d$ fixes the column $Y = %d$. For a binary indicator variable $X \\in \\{0, 1\\}$, the conditional expectation is $E[X \\mid Y = %d] = P(X = 1 \\mid Y = %d) = w_{1%d} / (w_{0%d} + w_{1%d})$.\nSubgoal 2: Substitute parameters. For column $Y = %d$, the weights are $w_{0%d} = %d$ and $w_{1%d} = %d$.\nSubgoal 3: Evaluate and simplify. $E[X \\mid Y = %d] = %d / (%d + %d) = %d/%d = %s$.",
 		y, y, y, y, y, y, y, y, y, weights[y], y, num, y, num, weights[y], num, num, den, answer)
 	return p
 }
@@ -551,7 +551,7 @@ func (g *characteristicMomentsGen) Generate(ctx generator.GeneratorContext) gene
 	answer := decimal6(p * (1 - p))
 
 	pb := generator.Problem{
-		Question: fmt.Sprintf("A random variable X takes the value zero with probability 1 − p and one with probability p, so its characteristic function is (1 − p) + p e^{it}. For p = %d/%d, what is Var(X)? (enter a decimal)",
+		Question: fmt.Sprintf("A random variable $X$ takes the value zero with probability $1 - p$ and one with probability $p$, so its characteristic function is $(1 - p) + p e^{it}$. For $p = %d/%d$, what is $\\operatorname{Var}(X)$? (enter a decimal)",
 			pn, pd),
 		Answer: answer,
 		Facts: map[string]string{
@@ -632,7 +632,7 @@ func (g *markovChainGen) Generate(ctx generator.GeneratorContext) generator.Prob
 	answer := decimal6(v00*v01 + v01*v11)
 
 	p := generator.Problem{
-		Question: fmt.Sprintf("A two-state Markov chain has P(state 0 to state 0) = %s, P(state 0 to state 1) = %s and P(state 1 to state 1) = %s. What is the two-step probability P(X_2 = 1 | X_0 = 0)? (enter a decimal)",
+		Question: fmt.Sprintf("A two-state Markov chain has P(state 0 to state 0) = %s, P(state 0 to state 1) = %s and P(state 1 to state 1) = %s. What is the two-step probability $P(X_2 = 1 \\mid X_0 = 0)$? (enter a decimal)",
 			p00, p01, p11),
 		Answer: answer,
 		Facts: map[string]string{
@@ -691,7 +691,7 @@ func (g *transitionMatrixGen) Generate(ctx generator.GeneratorContext) generator
 	answer := decimal6(vPi0*v01 + vPi1*v11)
 
 	p := generator.Problem{
-		Question: fmt.Sprintf("A chain starts with P(X_0 = 0) = %s and P(X_0 = 1) = %s. Its one-step probabilities are P(state 0 to state 1) = %s and P(state 1 to state 1) = %s. What is P(X_1 = 1)? (enter a decimal)",
+		Question: fmt.Sprintf("A chain starts with $P(X_0 = 0) = %s$ and $P(X_0 = 1) = %s$. Its one-step probabilities are P(state 0 to state 1) = %s and P(state 1 to state 1) = %s. What is $P(X_1 = 1)$? (enter a decimal)",
 			pi0, pi1, p01, p11),
 		Answer: answer,
 		Facts: map[string]string{
@@ -791,7 +791,7 @@ func (g *randomWalkGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	answer := decimal6(4 * float64(n) * p * (1 - p))
 
 	pb := generator.Problem{
-		Question: fmt.Sprintf("A random walk takes a step of plus one with probability p = %d/%d and minus one otherwise. What is Var(S_n) after n = %d steps? (enter a decimal)",
+		Question: fmt.Sprintf("A random walk takes a step of plus one with probability $p = %d/%d$ and minus one otherwise. What is $\\operatorname{Var}(S_n)$ after $n = %d$ steps? (enter a decimal)",
 			pn, pd, n),
 		Answer: answer,
 		Facts: map[string]string{

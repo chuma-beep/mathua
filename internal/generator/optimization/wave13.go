@@ -194,7 +194,7 @@ var wave13Families = map[string][3]func() trio{
 			// The running average is the update the method actually performs, with
 			// rho = 1/2 and an even accumulator so the arithmetic stays exact.
 			old, g := 2*limit(1, 9), 2*limit(1, 5)
-			return mk(fmt.Sprintf("Adadelta with decay one half has accumulated squared gradient %d and sees gradient %d. The update is E = (1/2)E_old + (1/2)g^2. Enter the new E[g^2].", old, g), old/2+g*g/2,
+			return mk(fmt.Sprintf("Adadelta with decay one half has accumulated squared gradient %d and sees gradient %d. The update is $E = (1/2)E_{\\text{old}} + (1/2)g^2$. Enter the new $E[g^2]$.", old, g), old/2+g*g/2,
 				fmt.Sprintf("E = %d/2 + %d^2/2 = %d + %d = %d.", old, g, old/2, g*g/2, old/2+g*g/2))
 		},
 		func() trio {
@@ -202,12 +202,12 @@ var wave13Families = map[string][3]func() trio{
 			// square ratio gives the magnitude. Parameters divide exactly.
 			m, n, g := limit(1, 6), limit(1, 3), limit(1, 4)*limit(1, 3)
 			m *= n
-			return mk(fmt.Sprintf("An Adadelta step has sqrt(E[dx^2]) = %d, sqrt(E[g^2]) = %d and gradient %d. The update is dx = -(sqrt(E[dx^2])/sqrt(E[g^2]))·g. Enter dx, including its sign.", m, n, g), -(m/n)*g,
+			return mk(fmt.Sprintf("An Adadelta step has $\\sqrt{E[dx^2]} = %d$, $\\sqrt{E[g^2]} = %d$ and gradient %d. The update is $dx = -(\\sqrt{E[dx^2]}/\\sqrt{E[g^2]})\\cdot g$. Enter $dx$, including its sign.", m, n, g), -(m/n)*g,
 				fmt.Sprintf("dx = -(%d/%d)·%d = -%d. The ratio carries the units of a step size, so no global learning rate appears.", m, n, g, (m/n)*g))
 		},
 		func() trio {
 			old, dx := 2*limit(1, 8), 2*limit(1, 4)
-			return mk(fmt.Sprintf("After the step dx = %d, Adadelta updates the squared-update average E[dx^2] = (1/2)E_old + (1/2)dx^2 with E_old = %d. Enter the new E[dx^2].", dx, old), old/2+dx*dx/2,
+			return mk(fmt.Sprintf("After the step $dx = %d$, Adadelta updates the squared-update average $E[dx^2] = (1/2)E_{\\text{old}} + (1/2)dx^2$ with $E_{\\text{old}} = %d$. Enter the new $E[dx^2]$.", dx, old), old/2+dx*dx/2,
 				fmt.Sprintf("E = %d/2 + %d^2/2 = %d.", old, dx, old/2+dx*dx/2))
 		},
 	},
@@ -289,8 +289,8 @@ var wave13Families = map[string][3]func() trio{
 		},
 		func() trio {
 			steps := limit(1, 25)
-			return mk(fmt.Sprintf("A bias correction divides by 1 - (1/2)^t and 2^t is %d. Enter t.", 1<<steps), steps,
-				fmt.Sprintf("2^%d = %d.", steps, 1<<steps))
+			return mk(fmt.Sprintf("A bias correction divides by $1 - (1/2)^t$ and $2^t$ is %d. Enter $t$.", 1<<steps), steps,
+				fmt.Sprintf("$2^{%d} = %d$.", steps, 1<<steps))
 		},
 	},
 	"optim.learning_rate_decay": {
@@ -335,8 +335,8 @@ var wave13Families = map[string][3]func() trio{
 		},
 		func() trio {
 			exponent := limit(1, 25)
-			return mk(fmt.Sprintf("A regret bound is log T with T = 2^t. At t = %d, enter the bound.", exponent), exponent,
-				fmt.Sprintf("log of 2^%d is %d.", exponent, exponent))
+			return mk(fmt.Sprintf("A regret bound is $\\log T$ with $T = 2^t$. At $t = %d$, enter the bound.", exponent), exponent,
+				fmt.Sprintf("log of $2^{%d}$ is %d.", exponent, exponent))
 		},
 		func() trio {
 			constant, root := limit(2, 12), limit(2, 12)

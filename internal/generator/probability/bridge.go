@@ -120,9 +120,9 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			l2 := 1 + rand.Intn(5)
 			ans := l1 + l2
 			return generator.Problem{
-				Question:    fmt.Sprintf("X is Poisson with rate %d and Y is Poisson with rate %d, independently. The sum X + Y is Poisson with what rate? (enter a number)", l1, l2),
+				Question:    fmt.Sprintf("$X$ is Poisson with rate %d and $Y$ is Poisson with rate %d, independently. The sum $X + Y$ is Poisson with what rate? (enter a number)", l1, l2),
 				Answer:      strconv.Itoa(ans),
-				Explanation: fmt.Sprintf("Independent Poisson rates add, so the rate of X + Y is %d + %d = %d.", l1, l2, ans),
+				Explanation: fmt.Sprintf("Independent Poisson rates add, so the rate of $X + Y$ is %d + %d = %d.", l1, l2, ans),
 				Facts:       map[string]string{"l1": strconv.Itoa(l1), "l2": strconv.Itoa(l2), "answer": strconv.Itoa(ans)},
 			}
 		case 1:
@@ -130,7 +130,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			m2 := -3 + rand.Intn(7)
 			ans := m1 + m2
 			return generator.Problem{
-				Question:    fmt.Sprintf("X is normal with mean %d and Y is normal with mean %d, independently. What is the mean of X + Y? (enter a number)", m1, m2),
+				Question:    fmt.Sprintf("$X$ is normal with mean %d and $Y$ is normal with mean %d, independently. What is the mean of $X + Y$? (enter a number)", m1, m2),
 				Answer:      strconv.Itoa(ans),
 				Explanation: fmt.Sprintf("Means add regardless of dependence; here the mean is %d + %d = %d.", m1, m2, ans),
 				Facts:       map[string]string{"m1": strconv.Itoa(m1), "m2": strconv.Itoa(m2), "answer": strconv.Itoa(ans)},
@@ -140,9 +140,9 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			v2 := 1 + rand.Intn(6)
 			ans := v1 + v2
 			return generator.Problem{
-				Question:    fmt.Sprintf("Independent variables X and Y have variances %d and %d. What is the variance of X + Y? (enter a number)", v1, v2),
+				Question:    fmt.Sprintf("Independent variables $X$ and $Y$ have variances %d and %d. What is the variance of $X + Y$? (enter a number)", v1, v2),
 				Answer:      strconv.Itoa(ans),
-				Explanation: fmt.Sprintf("Variances add for independent variables, so Var(X + Y) = %d + %d = %d.", v1, v2, ans),
+				Explanation: fmt.Sprintf("Variances add for independent variables, so $\\operatorname{Var}(X + Y) = %d + %d = %d$.", v1, v2, ans),
 				Facts:       map[string]string{"v1": strconv.Itoa(v1), "v2": strconv.Itoa(v2), "answer": strconv.Itoa(ans)},
 			}
 		case 3:
@@ -150,16 +150,16 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			n2 := 2 + rand.Intn(8)
 			ans := n1 + n2
 			return generator.Problem{
-				Question:    fmt.Sprintf("X is binomial with %d trials and Y is binomial with %d trials, independently, and both use the same success probability. The sum X + Y is binomial with how many trials? (enter a number)", n1, n2),
+				Question:    fmt.Sprintf("$X$ is binomial with %d trials and $Y$ is binomial with %d trials, independently, and both use the same success probability. The sum $X + Y$ is binomial with how many trials? (enter a number)", n1, n2),
 				Answer:      strconv.Itoa(ans),
-				Explanation: fmt.Sprintf("The trials concatenate, so the trial count of X + Y is %d + %d = %d.", n1, n2, ans),
+				Explanation: fmt.Sprintf("The trials concatenate, so the trial count of $X + Y$ is %d + %d = %d.", n1, n2, ans),
 				Facts:       map[string]string{"n1": strconv.Itoa(n1), "n2": strconv.Itoa(n2), "answer": strconv.Itoa(ans)},
 			}
 		default:
 			m := 1 + rand.Intn(8)
 			ans := m
 			return generator.Problem{
-				Question:    fmt.Sprintf("X and Y are independent and each is uniformly distributed on the integers 1 through %d. The sum X + Y takes the value %d in how many ordered pairs? (enter a number)", m, m+1),
+				Question:    fmt.Sprintf("$X$ and $Y$ are independent and each is uniformly distributed on the integers 1 through %d. The sum $X + Y$ takes the value %d in how many ordered pairs? (enter a number)", m, m+1),
 				Answer:      strconv.Itoa(ans),
 				Explanation: fmt.Sprintf("The pairs that sum to %d are (1,%d), (2,%d), and so on through (%d,1), which is %d pairs.", m+1, m, m-1, m, ans),
 				Facts:       map[string]string{"m": strconv.Itoa(m), "answer": strconv.Itoa(ans)},
@@ -171,7 +171,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			p := pPool[rand.Intn(len(pPool))]
 			ans := decimal6(2 * p * (1 - p))
 			return generator.Problem{
-				Question:    fmt.Sprintf("X and Y are independent Bernoulli variables with success probability %s. What is P(X + Y = 1)? (enter a decimal)", decimal6(p)),
+				Question:    fmt.Sprintf("$X$ and $Y$ are independent Bernoulli variables with success probability %s. What is $P(X + Y = 1)$? (enter a decimal)", decimal6(p)),
 				Answer:      ans,
 				Explanation: fmt.Sprintf("The sum is 1 in the two orders (1,0) and (0,1), so the probability is 2(%s)(%s) = %s.", decimal6(p), decimal6(1-p), ans),
 				Facts:       map[string]string{"p": decimal6(p), "answer": ans},
@@ -180,7 +180,7 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		m := 4 + rand.Intn(7)
 		ans := decimal6(1 / float64(m))
 		return generator.Problem{
-			Question:    fmt.Sprintf("X and Y are independent and each is uniform on the integers 1 through %d. What is P(X + Y = %d)? (enter a decimal)", m, m+1),
+			Question:    fmt.Sprintf("$X$ and $Y$ are independent and each is uniform on the integers 1 through %d. What is $P(X + Y = %d)$? (enter a decimal)", m, m+1),
 			Answer:      ans,
 			Explanation: fmt.Sprintf("There are %d pairs in total and %d pairs sum to %d, so the probability is %d/%d = %s.", m*m, m, m+1, m, m*m, ans),
 			Facts:       map[string]string{"m": strconv.Itoa(m), "answer": ans},
@@ -191,9 +191,9 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			l := lPool[rand.Intn(len(lPool))]
 			ans := decimal6(l / math.E)
 			return generator.Problem{
-				Question:    fmt.Sprintf("X and Y are independent exponential variables with rate %s. Their sum has density f(z) = z e^{-z} scaled for the rate. What is the density at z = %s? (enter a decimal)", decimal6(l), decimal6(1/l)),
+				Question:    fmt.Sprintf("$X$ and $Y$ are independent exponential variables with rate %s. Their sum has density $f(z) = z e^{-z}$ scaled for the rate. What is the density at $z = %s$? (enter a decimal)", decimal6(l), decimal6(1/l)),
 				Answer:      ans,
-				Explanation: fmt.Sprintf("The sum is Gamma(2, rate %s), with density (rate^2) z e^(-rate z). At z = %s the value is %s.", decimal6(l), decimal6(1/l), ans),
+				Explanation: fmt.Sprintf("The sum is $\\operatorname{Gamma}(2, \\text{rate } %s)$, with density $\\text{rate}^{2} z e^{-\\text{rate} \\cdot z}$. At $z = %s$ the value is %s.", decimal6(l), decimal6(1/l), ans),
 				Facts:       map[string]string{"rate": decimal6(l), "z": decimal6(1 / l), "answer": ans},
 			}
 		}
@@ -208,9 +208,9 @@ func (g *convolutionGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		}
 		ansS := decimal6(ans)
 		return generator.Problem{
-			Question:    fmt.Sprintf("X and Y are independent uniform variables on the interval from 0 to 1. The density of X + Y at z = %s is what? (enter a decimal)", decimal6(z)),
+			Question:    fmt.Sprintf("$X$ and $Y$ are independent uniform variables on the interval from 0 to 1. The density of $X + Y$ at $z = %s$ is what? (enter a decimal)", decimal6(z)),
 			Answer:      ansS,
-			Explanation: fmt.Sprintf("The sum has a triangular density: f(z) = z below 1 and f(z) = 2 - z above 1. At z = %s the density is %s.", decimal6(z), ansS),
+			Explanation: fmt.Sprintf("The sum has a triangular density: $f(z) = z$ below 1 and $f(z) = 2 - z$ above 1. At $z = %s$ the density is %s.", decimal6(z), ansS),
 			Facts:       map[string]string{"z": decimal6(z), "answer": ansS},
 		}
 	}

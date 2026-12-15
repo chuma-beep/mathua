@@ -366,9 +366,9 @@ func (g *stoppingGen) Generate(ctx generator.GeneratorContext) generator.Problem
 	switch probBridgeOrdinal(ctx) {
 	case 1:
 		return generator.Problem{
-			Question:    fmt.Sprintf("A martingale starts at %d and is stopped at a bounded stopping time T. What is E[X_T]? (enter a number)", k),
+			Question:    fmt.Sprintf("A martingale starts at %d and is stopped at a bounded stopping time $T$. What is $E[X_T]$? (enter a number)", k),
 			Answer:      strconv.Itoa(k),
-			Explanation: fmt.Sprintf("Optional stopping gives E[X_T] = E[X_0] = %d when its hypotheses hold.", k),
+			Explanation: fmt.Sprintf("Optional stopping gives $E[X_T] = E[X_0] = %d$ when its hypotheses hold.", k),
 			Facts:       map[string]string{"start": strconv.Itoa(k), "answer": strconv.Itoa(k)},
 			KPOrdinal:   ctx.KPOrdinal,
 		}

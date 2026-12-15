@@ -318,7 +318,7 @@ func w18DirichletSeries(o int) generator.Problem {
 		w18I(f, "p", p)
 		w18I(f, "a", a)
 		w18I(f, "k", k)
-		return w18P(o, fmt.Sprintf("In the Dirichlet series for the k-th power of zeta with k=%d, what is the coefficient of n^{-s} when n is %d to the power %d?", k, p, a), strconv.Itoa(ans), fmt.Sprintf("The local factor is (1 + p^{-s} + p^{-2s} + ...)^k, so the coefficient at p^{-a s} is C(a+k-1, k-1) = %d.", ans), f)
+		return w18P(o, fmt.Sprintf("In the Dirichlet series for the $k$-th power of $\\zeta$ with $k=%d$, what is the coefficient of $n^{-s}$ when $n$ is %d to the power %d?", k, p, a), strconv.Itoa(ans), fmt.Sprintf("The local factor is $(1 + p^{-s} + p^{-2s} + \\cdots)^k$, so the coefficient at $p^{-as}$ is $\\binom{a+k-1}{k-1} = %d$.", ans), f)
 	case 2:
 		primes := []int{2, 3, 5, 7, 11}
 		p := primes[rand.Intn(len(primes))]
@@ -342,7 +342,7 @@ func w18DirichletSeries(o int) generator.Problem {
 		mu := w18Mobius(n)
 		f := map[string]string{}
 		w18I(f, "n", n)
-		return w18P(o, fmt.Sprintf("The coefficient of n^{-s} in 1/zeta(s) is the Mobius value mu(n). What is mu(%d)?", n), strconv.Itoa(mu), fmt.Sprintf("Factor %d and count its distinct primes; mu is zero on a repeated prime, otherwise minus one to the number of distinct primes.", n), f)
+		return w18P(o, fmt.Sprintf("The coefficient of $n^{-s}$ in $1/\\zeta(s)$ is the Mobius value $\\mu(n)$. What is $\\mu(%d)$?", n), strconv.Itoa(mu), fmt.Sprintf("Factor %d and count its distinct primes; mu is zero on a repeated prime, otherwise minus one to the number of distinct primes.", n), f)
 	default:
 		p := []int{2, 3, 5}[rand.Intn(3)]
 		a := w18N(1, 5)
@@ -351,7 +351,7 @@ func w18DirichletSeries(o int) generator.Problem {
 			ans := a + 1
 			f := map[string]string{}
 			w18I(f, "n", n)
-			return w18P(o, fmt.Sprintf("The coefficient of n^{-s} in the square of zeta is the divisor count d(n). What is d(%d)?", n), strconv.Itoa(ans), fmt.Sprintf("The divisor count of p^a is a+1, and here the exponent is %d.", a), f)
+			return w18P(o, fmt.Sprintf("The coefficient of $n^{-s}$ in the square of $\\zeta$ is the divisor count $d(n)$. What is $d(%d)$?", n), strconv.Itoa(ans), fmt.Sprintf("The divisor count of p^a is a+1, and here the exponent is %d.", a), f)
 		}
 		q := []int{3, 5, 7}[rand.Intn(3)]
 		if q == p {
@@ -362,7 +362,7 @@ func w18DirichletSeries(o int) generator.Problem {
 		ans := (a + 1) * (b + 1)
 		f := map[string]string{}
 		w18I(f, "n", n)
-		return w18P(o, fmt.Sprintf("The coefficient of n^{-s} in the square of zeta is the divisor count d(n). What is d(%d)?", n), strconv.Itoa(ans), fmt.Sprintf("Factor n and multiply one plus each prime exponent, giving %d.", ans), f)
+		return w18P(o, fmt.Sprintf("The coefficient of $n^{-s}$ in the square of $\\zeta$ is the divisor count $d(n)$. What is $d(%d)$?", n), strconv.Itoa(ans), fmt.Sprintf("Factor n and multiply one plus each prime exponent, giving %d.", ans), f)
 	}
 }
 
@@ -928,13 +928,13 @@ func w18ThreeSquares(o int) generator.Problem {
 		if m%8 == 7 {
 			ans = 0
 		}
-		return w18P(o, fmt.Sprintf("Legendre's theorem says %d is a sum of three squares unless its odd part is seven modulo eight. Is it representable? Answer 1 for yes and 0 for no.", n), strconv.Itoa(ans), fmt.Sprintf("Divide out powers of four, leaving %d, whose residue modulo eight is %d.", m, m%8), f)
+		return w18P(o, fmt.Sprintf("Legendre's theorem says %d is a sum of three squares unless it has the form four to the a times a number that is seven modulo eight. Is it representable? Answer 1 for yes and 0 for no.", n), strconv.Itoa(ans), fmt.Sprintf("Divide out powers of four, leaving %d, whose residue modulo eight is %d.", m, m%8), f)
 	default:
 		m := n
 		for m%4 == 0 {
 			m /= 4
 		}
-		return w18P(o, fmt.Sprintf("After removing every factor of four from %d, what is the remaining residue modulo eight?", n), strconv.Itoa(m%8), fmt.Sprintf("The odd part is %d, and its residue modulo eight is %d.", m, m%8), f)
+		return w18P(o, fmt.Sprintf("After removing every factor of four from %d, what is the remaining residue modulo eight?", n), strconv.Itoa(m%8), fmt.Sprintf("What remains is %d, and its residue modulo eight is %d.", m, m%8), f)
 	}
 }
 

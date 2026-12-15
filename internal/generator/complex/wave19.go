@@ -188,7 +188,7 @@ func w19GaussNorm(o int) generator.Problem {
 		w19I(f, "a", a)
 		w19I(f, "b", b)
 		return w19P(o, fmt.Sprintf("For z = %d+%di, what is N(z)? (enter an integer)", a, b),
-			strconv.Itoa(a*a+b*b), fmt.Sprintf("N(z)=a^2+b^2=%d^2+%d^2=%d.", a, b, a*a+b*b), f)
+			strconv.Itoa(a*a+b*b), fmt.Sprintf("$N(z)=a^2+b^2=%d^2+%d^2=%d$.", a, b, a*a+b*b), f)
 	case 2:
 		a, b, c, d := w19N(1, 9), w19N(1, 9), w19N(1, 9), w19N(1, 9)
 		w19I(f, "a", a)
@@ -218,13 +218,13 @@ func w19GaussUnits(o int) generator.Problem {
 	im := [4]int{b, a, -b, -a}
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("For z = %d+%di, what is the real part of i^%d z? (enter an integer)", a, b, k),
-			strconv.Itoa(re[k]), "Multiplication by i is a quarter turn, so apply it k times.", f)
+		return w19P(o, fmt.Sprintf("For $z = %d+%di$, what is the real part of $i^{%d}z$? (enter an integer)", a, b, k),
+			strconv.Itoa(re[k]), "Multiplication by $i$ is a quarter turn, so apply it $k$ times.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("For z = %d+%di, what is the imaginary part of i^%d z? (enter an integer)", a, b, k),
-			strconv.Itoa(im[k]), "Track the coordinates through k quarter turns.", f)
+		return w19P(o, fmt.Sprintf("For $z = %d+%di$, what is the imaginary part of $i^{%d}z$? (enter an integer)", a, b, k),
+			strconv.Itoa(im[k]), "Track the coordinates through $k$ quarter turns.", f)
 	default:
-		return w19P(o, fmt.Sprintf("What is the norm of i^%d(%d+%di)? (enter an integer)", k, a, b),
+		return w19P(o, fmt.Sprintf("What is the norm of $i^{%d}(%d+%di)$? (enter an integer)", k, a, b),
 			strconv.Itoa(a*a+b*b), "A unit has norm one, so multiplication by it preserves the norm.", f)
 	}
 }
@@ -380,7 +380,7 @@ func w19GaussPythagorean(o int) generator.Problem {
 			leg = -leg
 		}
 		return w19P(o, fmt.Sprintf("The square of %d+%di gives a Pythagorean triple. What is the absolute difference of the legs? (enter an integer)", a, b),
-			strconv.Itoa(leg), "One leg is |a^2-b^2| and the other is 2ab.", f)
+			strconv.Itoa(leg), "One leg is $|a^2-b^2|$ and the other is $2ab$.", f)
 	default:
 		leg := a*a - b*b
 		if leg < 0 {
@@ -398,19 +398,19 @@ func w19GaussTheta(o int) generator.Problem {
 	case 1:
 		k := w19N(1, 40)
 		w19I(f, "k", k)
-		return w19P(o, fmt.Sprintf("How many terms of the theta series have |n| <= %d? (enter an integer)", k),
-			strconv.Itoa(2*k+1), "The indices run from -k to k inclusive.", f)
+		return w19P(o, fmt.Sprintf("How many terms of the theta series have $|n| \\le %d$? (enter an integer)", k),
+			strconv.Itoa(2*k+1), "The indices run from $-k$ to $k$ inclusive.", f)
 	case 2:
 		n := w19N(1, 15)
 		w19I(f, "n", n)
-		return w19P(o, fmt.Sprintf("Which exponent of q does the term q^(n^2) carry when n = %d? (enter an integer)", n),
-			strconv.Itoa(n*n), "The theta series sums q^{n^2}.", f)
+		return w19P(o, fmt.Sprintf("Which exponent of $q$ does the term $q^{n^2}$ carry when $n = %d$? (enter an integer)", n),
+			strconv.Itoa(n*n), "The theta series sums $q^{n^2}$.", f)
 	default:
 		n := w19N(1, 200)
 		w19I(f, "n", n)
 		one, three := w19DivisorCounts(n)
-		return w19P(o, fmt.Sprintf("What is the coefficient of q^%d in the square-lattice theta series? (enter an integer)", n),
-			strconv.Itoa(4*(one-three)), "The coefficient is r2(n), computed from divisors modulo four.", f)
+		return w19P(o, fmt.Sprintf("What is the coefficient of $q^{%d}$ in the square-lattice theta series? (enter an integer)", n),
+			strconv.Itoa(4*(one-three)), "The coefficient is $r_2(n)$, computed from divisors modulo four.", f)
 	}
 }
 
@@ -426,7 +426,7 @@ func w19GaussEisenstein(o int) generator.Problem {
 	case 1:
 		n := a*a - a*b + b*b
 		return w19P(o, fmt.Sprintf("What is the norm of %d+%dω in the Eisenstein integers? (enter an integer)", a, b),
-			strconv.Itoa(n), "The norm is a^2-ab+b^2.", f)
+			strconv.Itoa(n), "The norm is $a^2-ab+b^2$.", f)
 	case 2:
 		return w19P(o, fmt.Sprintf("How many units does the Eisenstein ring have? (enter an integer) [a=%d, b=%d]", a, b),
 			"6", "The six units are the sixth roots of unity.", f)
@@ -434,7 +434,7 @@ func w19GaussEisenstein(o int) generator.Problem {
 		aa := w19N(1, 15)
 		w19I(f, "aa", aa)
 		return w19P(o, fmt.Sprintf("What is the norm of %d+%dω? (enter an integer)", aa, aa),
-			strconv.Itoa(aa*aa), "Substitute a=b in a^2-ab+b^2.", f)
+			strconv.Itoa(aa*aa), "Substitute $a=b$ in $a^2-ab+b^2$.", f)
 	}
 }
 
@@ -449,14 +449,14 @@ func w19GeomRotation(o int) generator.Problem {
 	im := [5]int{b, a, -b, -a, b}
 	switch o {
 	case 1:
-		return w19P(o, fmt.Sprintf("What is the real part of i^%d(%d+%di)? (enter an integer)", k, a, b),
+		return w19P(o, fmt.Sprintf("What is the real part of $i^{%d}(%d+%di)$? (enter an integer)", k, a, b),
 			strconv.Itoa(re[k]), "Each factor of i is a quarter turn.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("What is the imaginary part of i^%d(%d+%di)? (enter an integer)", k, a, b),
-			strconv.Itoa(im[k]), "Track the coordinates through k quarter turns.", f)
+		return w19P(o, fmt.Sprintf("What is the imaginary part of $i^{%d}(%d+%di)$? (enter an integer)", k, a, b),
+			strconv.Itoa(im[k]), "Track the coordinates through $k$ quarter turns.", f)
 	default:
 		return w19P(o, fmt.Sprintf("After %d quarter turns, what is the real part of the image of %d+%di? (enter an integer)", k, a, b),
-			strconv.Itoa(re[k]), "Four turns restore the point, so reduce k modulo four.", f)
+			strconv.Itoa(re[k]), "Four turns restore the point, so reduce $k$ modulo four.", f)
 	}
 }
 
@@ -585,10 +585,10 @@ func w19GeomPtolemy(o int) generator.Problem {
 	switch o {
 	case 1:
 		return w19P(o, fmt.Sprintf("A rectangle has sides %d and %d. What is the product of its diagonals? (enter an integer)", p, q),
-			strconv.Itoa(p*p+q*q), "Each diagonal has squared length p^2+q^2, so the product is that value.", f)
+			strconv.Itoa(p*p+q*q), "Each diagonal has squared length $p^2+q^2$, so the product is that value.", f)
 	case 2:
-		return w19P(o, fmt.Sprintf("A rectangle has sides %d and %d. What is AB*CD + BC*DA in Ptolemy's inequality? (enter an integer)", p, q),
-			strconv.Itoa(2*p*q), "The two adjacent products are each pq.", f)
+		return w19P(o, fmt.Sprintf("A rectangle has sides %d and %d. What is $AB \\cdot CD + BC \\cdot DA$ in Ptolemy's inequality? (enter an integer)", p, q),
+			strconv.Itoa(2*p*q), "The two adjacent products are each $pq$.", f)
 	default:
 		return w19P(o, fmt.Sprintf("For the same rectangle with sides %d and %d, what is the difference between the two sides of Ptolemy's relation? (enter an integer)", p, q),
 			strconv.Itoa((p-q)*(p-q)), "The equality gap is the squared difference of the sides.", f)

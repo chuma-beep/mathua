@@ -103,12 +103,12 @@ func TestBoundedVariationPoolVerdicts(t *testing.T) {
 		label string
 		want  bool
 	}{
-		{"x on [0, 1]", true},
-		{"tan x on (0, 1]", true},
-		{"tan x on (0, 1.6]", false},
-		{"x sin(1/x) on (0, 1]", false},
-		{"sin(1/x) on (0, 1]", false},
-		{"a step function with finitely many jumps on [0, 1]", true},
+		{"$x$ on $[0, 1]$", true},
+		{"$\\tan x$ on $(0, 1]$", true},
+		{"$\\tan x$ on $(0, 1.6]$", false},
+		{"$x \\sin(1/x)$ on $(0, 1]$", false},
+		{"$\\sin(1/x)$ on $(0, 1]$", false},
+		{"a step function with finitely many jumps on $[0, 1]$", true},
 	}
 	for _, c := range cases {
 		got, ok := verdicts[c.label]

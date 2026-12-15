@@ -56,13 +56,13 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			a := rand.Intn(7) - 3
 			b := a + 1 + rand.Intn(5)
 			ans := m * (b - a)
-			return algProb(o, fmt.Sprintf("For f(x) = %dx, what is the change in output f(b) - f(a) on the interval from x = %d to x = %d? (enter a number)", m, a, b), strconv.Itoa(ans), fmt.Sprintf("The outputs are %d and %d, so the change is %d.", m*a, m*b, ans))
+			return algProb(o, fmt.Sprintf("For $f(x) = %dx$, what is the change in output $f(b) - f(a)$ on the interval from $x = %d$ to $x = %d$? (enter a number)", m, a, b), strconv.Itoa(ans), fmt.Sprintf("The outputs are %d and %d, so the change is %d.", m*a, m*b, ans))
 		case 2:
 			m := 2 + rand.Intn(8)
 			c := rand.Intn(9) - 4
 			a := rand.Intn(7) - 3
 			b := a + 1 + rand.Intn(5)
-			return algProb(o, fmt.Sprintf("Find the average rate of change of f(x) = %dx + %d on the interval from x = %d to x = %d. (enter a number)", m, c, a, b), strconv.Itoa(m), fmt.Sprintf("A linear function has the same average rate on every interval, namely its slope %d.", m))
+			return algProb(o, fmt.Sprintf("Find the average rate of change of $f(x) = %dx + %d$ on the interval from $x = %d$ to $x = %d$. (enter a number)", m, c, a, b), strconv.Itoa(m), fmt.Sprintf("A linear function has the same average rate on every interval, namely its slope %d.", m))
 		default:
 			pairs := [][2]int{{120, 3}, {150, 5}, {240, 4}, {180, 6}, {200, 8}, {300, 5}, {90, 2}}
 			p := pairs[rand.Intn(len(pairs))]
@@ -74,7 +74,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			r1 := rand.Intn(9) - 4
 			r2 := r1 + 1 + rand.Intn(4)
 			r3 := r2 + 1 + rand.Intn(4)
-			return algProb(o, fmt.Sprintf("A polynomial has zeros at x = %d, x = %d and x = %d. What is the largest zero? (enter a number)", r1, r2, r3), strconv.Itoa(r3), fmt.Sprintf("The largest of the three zeros is %d.", r3))
+			return algProb(o, fmt.Sprintf("A polynomial has zeros at $x = %d$, $x = %d$ and $x = %d$. What is the largest zero? (enter a number)", r1, r2, r3), strconv.Itoa(r3), fmt.Sprintf("The largest of the three zeros is %d.", r3))
 		case 2:
 			r := rand.Intn(9) - 4
 			k := 1 + rand.Intn(4)
@@ -86,14 +86,14 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			if k%2 == 1 {
 				note = "odd, so the graph crosses the axis"
 			}
-			return algProb(o, fmt.Sprintf("A polynomial has the factor (x - %d)^%d. At x = %d, enter 1 if the graph crosses the axis and 0 if it touches and turns back. (enter a number)", r, k, r), strconv.Itoa(cross), fmt.Sprintf("The exponent %d is %s.", k, note))
+			return algProb(o, fmt.Sprintf("A polynomial has the factor $(x - %d)^{%d}$. At $x = %d$, enter 1 if the graph crosses the axis and 0 if it touches and turns back. (enter a number)", r, k, r), strconv.Itoa(cross), fmt.Sprintf("The exponent %d is %s.", k, note))
 		default:
 			r1 := rand.Intn(7) - 3
 			r2 := r1 + 1 + rand.Intn(4)
 			m1 := 1 + rand.Intn(3)
 			m2 := 1 + rand.Intn(3)
 			deg := m1 + m2
-			return algProb(o, fmt.Sprintf("A polynomial is written as (x - %d)^%d (x - %d)^%d. What is its degree? (enter a number)", r1, m1, r2, m2), strconv.Itoa(deg), fmt.Sprintf("Add the exponents: %d + %d = %d.", m1, m2, deg))
+			return algProb(o, fmt.Sprintf("A polynomial is written as $(x - %d)^{%d} (x - %d)^{%d}$. What is its degree? (enter a number)", r1, m1, r2, m2), strconv.Itoa(deg), fmt.Sprintf("Add the exponents: %d + %d = %d.", m1, m2, deg))
 		}
 	case "quadratic_form":
 		switch o {
@@ -105,13 +105,13 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			if k == c {
 				k++
 			}
-			return algProb(o, fmt.Sprintf("Write %dx^2 + %dx = %d in standard form. What is the constant term c? (enter a number)", a, b, k), strconv.Itoa(-k), fmt.Sprintf("Subtract %d from both sides, so c = %d.", k, -k))
+			return algProb(o, fmt.Sprintf("Write $%dx^2 + %dx = %d$ in standard form. What is the constant term $c$? (enter a number)", a, b, k), strconv.Itoa(-k), fmt.Sprintf("Subtract %d from both sides, so c = %d.", k, -k))
 		case 2:
 			a := 1 + rand.Intn(4)
 			b := rand.Intn(11) - 5
 			c := rand.Intn(7) - 3
 			ans := b*b - 4*a*c
-			return algProb(o, fmt.Sprintf("For %dx^2 + %dx + %d = 0, what is the discriminant b^2 - 4ac? (enter a number)", a, b, c), strconv.Itoa(ans), fmt.Sprintf("Substitute: (%d)^2 - 4(%d)(%d) = %d.", b, a, c, ans))
+			return algProb(o, fmt.Sprintf("For $%dx^2 + %dx + %d = 0$, what is the discriminant $b^2 - 4ac$? (enter a number)", a, b, c), strconv.Itoa(ans), fmt.Sprintf("Substitute: (%d)^2 - 4(%d)(%d) = %d.", b, a, c, ans))
 		default:
 			a := 1 + rand.Intn(4)
 			b := rand.Intn(11) - 5
@@ -123,7 +123,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			} else if d < 0 {
 				n = 0
 			}
-			return algProb(o, fmt.Sprintf("How many distinct real solutions does %dx^2 + %dx + %d = 0 have? (enter a number)", a, b, c), strconv.Itoa(n), fmt.Sprintf("The discriminant is %d, so there are %d distinct real solutions.", d, n))
+			return algProb(o, fmt.Sprintf("How many distinct real solutions does $%dx^2 + %dx + %d = 0$ have? (enter a number)", a, b, c), strconv.Itoa(n), fmt.Sprintf("The discriminant is %d, so there are %d distinct real solutions.", d, n))
 		}
 	case "linear_programming":
 		switch o {
@@ -134,14 +134,14 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 				d++
 			}
 			x := (s + d) / 2
-			return algProb(o, fmt.Sprintf("Two boundary lines are x + y = %d and x - y = %d. What is the x-coordinate of their intersection? (enter a number)", s, d), strconv.Itoa(x), fmt.Sprintf("Add the equations: 2x = %d, so x = %d.", s+d, x))
+			return algProb(o, fmt.Sprintf("Two boundary lines are $x + y = %d$ and $x - y = %d$. What is the $x$-coordinate of their intersection? (enter a number)", s, d), strconv.Itoa(x), fmt.Sprintf("Add the equations: 2x = %d, so x = %d.", s+d, x))
 		case 2:
 			x := 1 + rand.Intn(6)
 			y := 1 + rand.Intn(6)
 			a := 2 + rand.Intn(5)
 			b := 2 + rand.Intn(5)
 			ans := a*x + b*y
-			return algProb(o, fmt.Sprintf("A feasible region has a corner at (%d, %d). What is the value of P = %dx + %dy there? (enter a number)", x, y, a, b), strconv.Itoa(ans), fmt.Sprintf("Substitute: %d(%d) + %d(%d) = %d.", a, x, b, y, ans))
+			return algProb(o, fmt.Sprintf("A feasible region has a corner at $(%d, %d)$. What is the value of $P = %dx + %dy$ there? (enter a number)", x, y, a, b), strconv.Itoa(ans), fmt.Sprintf("Substitute: %d(%d) + %d(%d) = %d.", a, x, b, y, ans))
 		default:
 			n := 4 + rand.Intn(8)
 			a := 2 + rand.Intn(5)
@@ -151,21 +151,21 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 				best = b
 			}
 			ans := best * n
-			return algProb(o, fmt.Sprintf("Maximise P = %dx + %dy subject to x >= 0, y >= 0 and x + y <= %d. What is the maximum value? (enter a number)", a, b, n), strconv.Itoa(ans), fmt.Sprintf("The maximum is reached at the corner on the axis with the larger coefficient, giving %d x %d = %d.", best, n, ans))
+			return algProb(o, fmt.Sprintf("Maximise $P = %dx + %dy$ subject to $x \\ge 0$, $y \\ge 0$ and $x + y \\le %d$. What is the maximum value? (enter a number)", a, b, n), strconv.Itoa(ans), fmt.Sprintf("The maximum is reached at the corner on the axis with the larger coefficient, giving %d x %d = %d.", best, n, ans))
 		}
 	case "natural_base":
 		switch o {
 		case 1:
 			k := 1 + rand.Intn(9)
-			return algProb(o, fmt.Sprintf("What is ln(e^%d)? (enter a number)", k), strconv.Itoa(k), fmt.Sprintf("The natural logarithm undoes the natural exponential, so ln(e^%d) = %d.", k, k))
+			return algProb(o, fmt.Sprintf("What is $\\ln(e^{%d})$? (enter a number)", k), strconv.Itoa(k), fmt.Sprintf("The natural logarithm undoes the natural exponential, so ln(e^%d) = %d.", k, k))
 		case 2:
 			k := 2 + rand.Intn(3)
 			m := k * (2 + rand.Intn(4))
 			x := m / k
-			return algProb(o, fmt.Sprintf("Solve e^(%dx) = e^%d for x. (enter a number)", k, m), strconv.Itoa(x), fmt.Sprintf("Equal bases give equal exponents: %dx = %d, so x = %d.", k, m, x))
+			return algProb(o, fmt.Sprintf("Solve $e^{%dx} = e^{%d}$ for $x$. (enter a number)", k, m), strconv.Itoa(x), fmt.Sprintf("Equal bases give equal exponents: %dx = %d, so x = %d.", k, m, x))
 		default:
 			k := 2 + rand.Intn(8)
-			return algProb(o, fmt.Sprintf("What is e^(ln %d)? (enter a number)", k), strconv.Itoa(k), fmt.Sprintf("The natural exponential and the natural logarithm undo each other, so e^(ln %d) = %d.", k, k))
+			return algProb(o, fmt.Sprintf("What is $e^{\\ln %d}$? (enter a number)", k), strconv.Itoa(k), fmt.Sprintf("The natural exponential and the natural logarithm undo each other, so e^(ln %d) = %d.", k, k))
 		}
 	case "point_slope":
 		switch o {
@@ -173,20 +173,20 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			m := 2 + rand.Intn(7)
 			x1 := rand.Intn(7) - 3
 			y1 := rand.Intn(9) - 4
-			return algProb(o, fmt.Sprintf("A line is written as y - %d = %d(x - %d). What is its slope? (enter a number)", y1, m, x1), strconv.Itoa(m), fmt.Sprintf("Point-slope form is y - y1 = m(x - x1), so the slope is the coefficient %d.", m))
+			return algProb(o, fmt.Sprintf("A line is written as $y - %d = %d(x - %d)$. What is its slope? (enter a number)", y1, m, x1), strconv.Itoa(m), fmt.Sprintf("Point-slope form is y - y1 = m(x - x1), so the slope is the coefficient %d.", m))
 		case 2:
 			m := 1 + rand.Intn(5)
 			x1 := rand.Intn(5)
 			y1 := rand.Intn(7) - 2
 			x2 := x1 + 1 + rand.Intn(4)
 			ans := y1 + m*(x2-x1)
-			return algProb(o, fmt.Sprintf("A line passes through (%d, %d) with slope %d. What is its y-value at x = %d? (enter a number)", x1, y1, m, x2), strconv.Itoa(ans), fmt.Sprintf("Move %d steps in x and add %d each step: %d + %d x %d = %d.", x2-x1, m, y1, m, x2-x1, ans))
+			return algProb(o, fmt.Sprintf("A line passes through $(%d, %d)$ with slope %d. What is its $y$-value at $x = %d$? (enter a number)", x1, y1, m, x2), strconv.Itoa(ans), fmt.Sprintf("Move %d steps in x and add %d each step: %d + %d x %d = %d.", x2-x1, m, y1, m, x2-x1, ans))
 		default:
 			m := 2 + rand.Intn(5)
 			x1 := rand.Intn(5)
 			y1 := rand.Intn(9) - 3
 			b := y1 - m*x1
-			return algProb(o, fmt.Sprintf("The line y - %d = %d(x - %d) is rewritten as y = mx + b. What is b? (enter a number)", y1, m, x1), strconv.Itoa(b), fmt.Sprintf("Distribute and add: b = %d - %d x %d = %d.", y1, m, x1, b))
+			return algProb(o, fmt.Sprintf("The line $y - %d = %d(x - %d)$ is rewritten as $y = mx + b$. What is $b$? (enter a number)", y1, m, x1), strconv.Itoa(b), fmt.Sprintf("Distribute and add: b = %d - %d x %d = %d.", y1, m, x1, b))
 		}
 	case "seq_recursive":
 		switch o {
@@ -194,19 +194,19 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			a1 := 2 + rand.Intn(8)
 			k := 2 + rand.Intn(6)
 			ans := a1 + 4*k
-			return algProb(o, fmt.Sprintf("A sequence has a1 = %d and a(n+1) = a(n) + %d. What is a5? (enter a number)", a1, k), strconv.Itoa(ans), fmt.Sprintf("Four steps of size %d from %d give %d.", k, a1, ans))
+			return algProb(o, fmt.Sprintf("A sequence has $a_1 = %d$ and $a_{n+1} = a_n + %d$. What is $a_5$? (enter a number)", a1, k), strconv.Itoa(ans), fmt.Sprintf("Four steps of size %d from %d give %d.", k, a1, ans))
 		case 2:
 			a1 := 1 + rand.Intn(4)
 			r := 2 + rand.Intn(3)
 			ans := a1 * r * r * r
-			return algProb(o, fmt.Sprintf("A sequence has a1 = %d and a(n+1) = %d a(n). What is a4? (enter a number)", a1, r), strconv.Itoa(ans), fmt.Sprintf("Three multiplications by %d give %d x %d^3 = %d.", r, a1, r, ans))
+			return algProb(o, fmt.Sprintf("A sequence has $a_1 = %d$ and $a_{n+1} = %d \\cdot a_n$. What is $a_4$? (enter a number)", a1, r), strconv.Itoa(ans), fmt.Sprintf("Three multiplications by %d give %d x %d^3 = %d.", r, a1, r, ans))
 		default:
 			a1 := 1 + rand.Intn(4)
 			a2 := a1 + 1 + rand.Intn(4)
 			a3 := a1 + a2
 			a4 := a2 + a3
 			a5 := a3 + a4
-			return algProb(o, fmt.Sprintf("A sequence has a1 = %d, a2 = %d and a(n+2) = a(n+1) + a(n). What is a5? (enter a number)", a1, a2), strconv.Itoa(a5), fmt.Sprintf("The terms are %d, %d, %d, %d and %d.", a1, a2, a3, a4, a5))
+			return algProb(o, fmt.Sprintf("A sequence has $a_1 = %d$, $a_2 = %d$ and $a_{n+2} = a_{n+1} + a_n$. What is $a_5$? (enter a number)", a1, a2), strconv.Itoa(a5), fmt.Sprintf("The terms are %d, %d, %d, %d and %d.", a1, a2, a3, a4, a5))
 		}
 	case "nth_root":
 		switch o {
@@ -230,7 +230,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			for i := 0; i < m; i++ {
 				pow *= k
 			}
-			return algProb(o, fmt.Sprintf("Rewrite the expression %d^(%d/%d) as a whole number. (enter a number)", v, m, n), strconv.Itoa(pow), fmt.Sprintf("The denominator is the root and the numerator is the power: the %s root of %d is %d, and %d^%d = %d.", ordinal(n), v, k, k, m, pow))
+			return algProb(o, fmt.Sprintf("Rewrite the expression $%d^{%d/%d}$ as a whole number. (enter a number)", v, m, n), strconv.Itoa(pow), fmt.Sprintf("The denominator is the root and the numerator is the power: the %s root of %d is %d, and %d^%d = %d.", ordinal(n), v, k, k, m, pow))
 		default:
 			n := 3 + 2*rand.Intn(2)
 			k := 1 + rand.Intn(4)
@@ -253,7 +253,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		default:
 			a := 1 + rand.Intn(4)
 			b := 2 + rand.Intn(5)
-			return algProb(o, fmt.Sprintf("A real polynomial has the root %d + %di. What is the imaginary part of the other nonreal root? (enter a number)", a, b), strconv.Itoa(-b), fmt.Sprintf("Nonreal roots of a real polynomial come in conjugate pairs, so the other root is %d - %di.", a, b))
+			return algProb(o, fmt.Sprintf("A real polynomial has the root $%d + %di$. What is the imaginary part of the other nonreal root? (enter a number)", a, b), strconv.Itoa(-b), fmt.Sprintf("Nonreal roots of a real polynomial come in conjugate pairs, so the other root is %d - %di.", a, b))
 		}
 	case "half_life":
 		switch o {
@@ -283,7 +283,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			for i := 0; i < n; i++ {
 				x *= k
 			}
-			return algProb(o, fmt.Sprintf("Solve x^(1/%d) = %d for x. (enter a number)", n, k), strconv.Itoa(x), fmt.Sprintf("Raise both sides to the %d power: x = %d^%d = %d.", n, k, n, x))
+			return algProb(o, fmt.Sprintf("Solve $x^{1/%d} = %d$ for $x$. (enter a number)", n, k), strconv.Itoa(x), fmt.Sprintf("Raise both sides to the %d power: x = %d^%d = %d.", n, k, n, x))
 		case 2:
 			n := 2 + rand.Intn(3)
 			x := 2 + rand.Intn(4)
@@ -292,7 +292,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			for i := 0; i < m; i++ {
 				k *= x
 			}
-			return algProb(o, fmt.Sprintf("Solve the equation x^(%d/%d) = %d for x. (enter a number)", m, n, k), strconv.Itoa(x), fmt.Sprintf("Raise both sides to the %d/%d power: x = %d.", n, m, x))
+			return algProb(o, fmt.Sprintf("Solve the equation $x^{%d/%d} = %d$ for $x$. (enter a number)", m, n, k), strconv.Itoa(x), fmt.Sprintf("Raise both sides to the %d/%d power: x = %d.", n, m, x))
 		default:
 			n := 2 + rand.Intn(2)
 			k := 2 + rand.Intn(5)
@@ -300,7 +300,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 			for i := 0; i < n; i++ {
 				x *= k
 			}
-			return algProb(o, fmt.Sprintf("Solve x^(-1/%d) = 1/%d for x. (enter a number)", n, k), strconv.Itoa(x), fmt.Sprintf("A negative exponent is a reciprocal, so x^(1/%d) = %d and x = %d.", n, k, x))
+			return algProb(o, fmt.Sprintf("Solve $x^{-1/%d} = 1/%d$ for $x$. (enter a number)", n, k), strconv.Itoa(x), fmt.Sprintf("A negative exponent is a reciprocal, so x^(1/%d) = %d and x = %d.", n, k, x))
 		}
 	case "rational_word":
 		switch o {
@@ -318,7 +318,7 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 				b++
 				x = a * b / c
 			}
-			return algProb(o, fmt.Sprintf("The proportion x/%d = %d/%d is true. What is x? (enter a number)", a, b, c), strconv.Itoa(x), fmt.Sprintf("Cross multiply: %d x = %d x %d, so x = %d.", c, a, b, x))
+			return algProb(o, fmt.Sprintf("The proportion $x/%d = %d/%d$ is true. What is $x$? (enter a number)", a, b, c), strconv.Itoa(x), fmt.Sprintf("Cross multiply: %d x = %d x %d, so x = %d.", c, a, b, x))
 		default:
 			// Report 494: every pair here had the drain faster than the fill, so
 			// the net rate was negative and the tank never filled. The drain must
@@ -332,13 +332,13 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		switch o {
 		case 1:
 			a := rand.Intn(21) - 8 // -8..12
-			return algProb(o, fmt.Sprintf("Let f(x) = sqrt(x) and g(x) = x - %d. What is the smallest integer in the domain of f(g(x))? (enter a number)", a), strconv.Itoa(a), fmt.Sprintf("The composite needs x - %d >= 0, so the smallest integer is %d.", a, a))
+			return algProb(o, fmt.Sprintf("Let $f(x) = \\sqrt{x}$ and $g(x) = x - %d$. What is the smallest integer in the domain of $f(g(x))$? (enter a number)", a), strconv.Itoa(a), fmt.Sprintf("The composite needs x - %d >= 0, so the smallest integer is %d.", a, a))
 		case 2:
 			a := rand.Intn(15) // 0..14
-			return algProb(o, fmt.Sprintf("Let f(x) = sqrt(x) and g(x) = 1/(x - %d). What is the smallest integer in the domain of f(g(x))? (enter a number)", a), strconv.Itoa(a+1), fmt.Sprintf("The inner function needs x > %d and its output is positive there, so the smallest integer is %d.", a, a+1))
+			return algProb(o, fmt.Sprintf("Let $f(x) = \\sqrt{x}$ and $g(x) = 1/(x - %d)$. What is the smallest integer in the domain of $f(g(x))$? (enter a number)", a), strconv.Itoa(a+1), fmt.Sprintf("The inner function needs x > %d and its output is positive there, so the smallest integer is %d.", a, a+1))
 		default:
 			a := rand.Intn(21) - 8 // -8..12
-			return algProb(o, fmt.Sprintf("Let f(x) = ln(x) and g(x) = x - %d. What is the smallest integer in the domain of f(g(x))? (enter a number)", a), strconv.Itoa(a+1), fmt.Sprintf("The logarithm needs x - %d > 0, so the smallest integer is %d.", a, a+1))
+			return algProb(o, fmt.Sprintf("Let $f(x) = \\ln(x)$ and $g(x) = x - %d$. What is the smallest integer in the domain of $f(g(x))$? (enter a number)", a), strconv.Itoa(a+1), fmt.Sprintf("The logarithm needs x - %d > 0, so the smallest integer is %d.", a, a+1))
 		}
 	case "linear_word":
 		switch o {
@@ -369,16 +369,16 @@ func (g *algBridgeGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		case 1:
 			x := rand.Intn(9) - 4
 			y := rand.Intn(11) - 5
-			return algProb(o, fmt.Sprintf("A horizontal line passes through (%d, %d). What is its y-value at every point? (enter a number)", x, y), strconv.Itoa(y), fmt.Sprintf("A horizontal line keeps y constant, so the equation is y = %d.", y))
+			return algProb(o, fmt.Sprintf("A horizontal line passes through $(%d, %d)$. What is its $y$-value at every point? (enter a number)", x, y), strconv.Itoa(y), fmt.Sprintf("A horizontal line keeps y constant, so the equation is y = %d.", y))
 		case 2:
 			x := rand.Intn(9) - 4
 			y := rand.Intn(11) - 5
-			return algProb(o, fmt.Sprintf("A vertical line passes through (%d, %d). What is its x-value at every point? (enter a number)", x, y), strconv.Itoa(x), fmt.Sprintf("A vertical line keeps x constant, so the equation is x = %d.", x))
+			return algProb(o, fmt.Sprintf("A vertical line passes through $(%d, %d)$. What is its $x$-value at every point? (enter a number)", x, y), strconv.Itoa(x), fmt.Sprintf("A vertical line keeps x constant, so the equation is x = %d.", x))
 		default:
 			y := rand.Intn(9) - 4
 			x1 := rand.Intn(5)
 			x2 := x1 + 1 + rand.Intn(4)
-			return algProb(o, fmt.Sprintf("The points (%d, %d) and (%d, %d) lie on one line. Enter 0 if the line is horizontal and 1 if it is vertical. (enter a number)", x1, y, x2, y), "0", fmt.Sprintf("Both points have y = %d, so the line is horizontal.", y))
+			return algProb(o, fmt.Sprintf("The points $(%d, %d)$ and $(%d, %d)$ lie on one line. Enter 0 if the line is horizontal and 1 if it is vertical. (enter a number)", x1, y, x2, y), "0", fmt.Sprintf("Both points have y = %d, so the line is horizontal.", y))
 		}
 	}
 	return algProb(o, "Evaluate 2 + 2. (enter a number)", "4", "Two plus two is four.")

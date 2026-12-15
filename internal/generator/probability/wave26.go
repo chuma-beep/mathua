@@ -509,9 +509,9 @@ func w26Coupon(o int) generator.Problem {
 	case 1:
 		return w26P(o, fmt.Sprintf("A coupon collector seeks %d distinct coupons. How many distinct coupons must be collected?", n), strconv.Itoa(n), "All of them.", f)
 	case 2:
-		return w26P(o, fmt.Sprintf("The expected coupon collector time for %d coupons is n times the harmonic number H_n. What is the factor n?", n), strconv.Itoa(n), "The factor is the number of coupons.", f)
+		return w26P(o, fmt.Sprintf("The expected coupon collector time for %d coupons is $n$ times the harmonic number $H_n$. What is the factor $n$?", n), strconv.Itoa(n), "The factor is the number of coupons.", f)
 	default:
-		return w26P(o, fmt.Sprintf("The harmonic number H_n for %d coupons has how many terms?", n), strconv.Itoa(n), "One term per coupon.", f)
+		return w26P(o, fmt.Sprintf("The harmonic number $H_n$ for %d coupons has how many terms?", n), strconv.Itoa(n), "One term per coupon.", f)
 	}
 }
 
@@ -551,11 +551,11 @@ func w26Records(o int) generator.Problem {
 	w26I(f, "n", n)
 	switch o {
 	case 1:
-		return w26P(o, fmt.Sprintf("A sequence has %d observations. Expected records equal the harmonic number H_n. How many observations are there?", n), strconv.Itoa(n), "One observation per position.", f)
+		return w26P(o, fmt.Sprintf("A sequence has %d observations. Expected records equal the harmonic number $H_n$. How many observations are there?", n), strconv.Itoa(n), "One observation per position.", f)
 	case 2:
 		return w26P(o, fmt.Sprintf("A sequence has %d positions. How many record indicators are defined?", n), strconv.Itoa(n), "One indicator per position.", f)
 	default:
-		return w26P(o, fmt.Sprintf("In a sequence of %d observations, the expected number of records is H_n. What is the coefficient of the harmonic number?", n), "1", "The coefficient is one.", f)
+		return w26P(o, fmt.Sprintf("In a sequence of %d observations, the expected number of records is $H_n$. What is the coefficient of the harmonic number?", n), "1", "The coefficient is one.", f)
 	}
 }
 
@@ -567,7 +567,7 @@ func w26Permutation(o int) generator.Problem {
 	case 1:
 		return w26P(o, fmt.Sprintf("How many permutations does a set of %d elements have?", n), strconv.Itoa(w26Fact(n)), "Every ordering counts.", f)
 	case 2:
-		return w26P(o, fmt.Sprintf("A random permutation of %d elements has an expected number of cycles equal to H_n. How many elements are permuted?", n), strconv.Itoa(n), "One element per position.", f)
+		return w26P(o, fmt.Sprintf("A random permutation of %d elements has an expected number of cycles equal to $H_n$. How many elements are permuted?", n), strconv.Itoa(n), "One element per position.", f)
 	default:
 		return w26P(o, fmt.Sprintf("A random permutation of %d elements has what expected number of fixed points?", n), "1", "The expected fixed point count is one.", f)
 	}

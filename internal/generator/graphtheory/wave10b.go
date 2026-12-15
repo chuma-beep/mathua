@@ -106,9 +106,9 @@ func (g *w10gArboricityGen) Generate(ctx generator.GeneratorContext) generator.P
 	w10gI(facts, "c", bound)
 	switch o {
 	case 1:
-		return w10gP(o, fmt.Sprintf("A graph has %d vertices and %d edges. What is the arboricity lower bound ceil(m/(n-1))?", n, m), strconv.Itoa(bound), fmt.Sprintf("Divide edges by vertices minus one and round up: %d/%d rounds up to %d.", m, n-1, bound), facts)
+		return w10gP(o, fmt.Sprintf("A graph has %d vertices and %d edges. What is the arboricity lower bound $\\lceil m/(n-1) \\rceil$?", n, m), strconv.Itoa(bound), fmt.Sprintf("Divide edges by vertices minus one and round up: %d/%d rounds up to %d.", m, n-1, bound), facts)
 	case 2:
-		return w10gP(o, fmt.Sprintf("What is the arboricity of the complete graph K_%d?", n), strconv.Itoa(complete), fmt.Sprintf("The arboricity of K_n is ceil(n/2): ceil(%d/2) = %d.", n, complete), facts)
+		return w10gP(o, fmt.Sprintf("What is the arboricity of the complete graph $K_{%d}$?", n), strconv.Itoa(complete), fmt.Sprintf("The arboricity of $K_n$ is $\\lceil n/2 \\rceil$: $\\lceil %d/2 \\rceil = %d$.", n, complete), facts)
 	default:
 		return w10gP(o, fmt.Sprintf("A forest on %d vertices has how many edges at most?", n), strconv.Itoa(n-1), fmt.Sprintf("A forest with n vertices has at most n-1 edges: %d - 1 = %d.", n, n-1), facts)
 	}
@@ -134,11 +134,11 @@ func (g *w10gThicknessGen) Generate(ctx generator.GeneratorContext) generator.Pr
 	w10gI(facts, "c", bound)
 	switch o {
 	case 1:
-		return w10gP(o, fmt.Sprintf("A graph has %d vertices and %d edges. What is the planar thickness lower bound ceil(m/(3n-6))?", n, m), strconv.Itoa(bound), fmt.Sprintf("Use 3n-6 = %d and round the quotient up to %d.", 3*n-6, bound), facts)
+		return w10gP(o, fmt.Sprintf("A graph has %d vertices and %d edges. What is the planar thickness lower bound $\\lceil m/(3n-6) \\rceil$?", n, m), strconv.Itoa(bound), fmt.Sprintf("Use $3n-6 = %d$ and round the quotient up to %d.", 3*n-6, bound), facts)
 	case 2:
 		claimed := complete + rand.Intn(4)
 		facts["claimed"] = strconv.Itoa(claimed)
-		return w10gP(o, fmt.Sprintf("A claimed decomposition of K_%d uses %d planar layers. What is its thickness?", n, claimed), strconv.Itoa(complete), fmt.Sprintf("For this complete graph the thickness is %d, so the claimed decomposition is not minimal.", complete), facts)
+		return w10gP(o, fmt.Sprintf("A claimed decomposition of $K_{%d}$ uses %d planar layers. What is its thickness?", n, claimed), strconv.Itoa(complete), fmt.Sprintf("For this complete graph the thickness is %d, so the claimed decomposition is not minimal.", complete), facts)
 	default:
 		return w10gP(o, fmt.Sprintf("What is the maximum number of edges in a planar graph with %d vertices?", n), strconv.Itoa(3*n-6), fmt.Sprintf("Use 3n-6 = 3(%d) - 6 = %d.", n, 3*n-6), facts)
 	}
@@ -157,11 +157,11 @@ func (g *w10gCrossingGen) Generate(ctx generator.GeneratorContext) generator.Pro
 	w10gI(facts, "c", claimed)
 	switch o {
 	case 1:
-		return w10gP(o, fmt.Sprintf("A drawing of K_%d is claimed to have %d crossings. What is its crossing number?", n, claimed), strconv.Itoa(cr), fmt.Sprintf("The crossing number of K_%d is %d.", n, cr), facts)
+		return w10gP(o, fmt.Sprintf("A drawing of $K_{%d}$ is claimed to have %d crossings. What is its crossing number?", n, claimed), strconv.Itoa(cr), fmt.Sprintf("The crossing number of $K_{%d}$ is %d.", n, cr), facts)
 	case 2:
-		return w10gP(o, fmt.Sprintf("A drawing of K_{3,3} is claimed to have %d crossings. What is its crossing number?", claimed), "1", "K_{3,3} has crossing number 1, so the claimed drawing is not minimal.", facts)
+		return w10gP(o, fmt.Sprintf("A drawing of $K_{3,3}$ is claimed to have %d crossings. What is its crossing number?", claimed), "1", "$K_{3,3}$ has crossing number 1, so the claimed drawing is not minimal.", facts)
 	default:
-		return w10gP(o, fmt.Sprintf("A claimed drawing of K_%d has %d crossings. How many crossings above the minimum is that?", n, claimed), strconv.Itoa(claimed-cr), fmt.Sprintf("Subtract the crossing number %d: %d - %d = %d.", cr, claimed, cr, claimed-cr), facts)
+		return w10gP(o, fmt.Sprintf("A claimed drawing of $K_{%d}$ has %d crossings. How many crossings above the minimum is that?", n, claimed), strconv.Itoa(claimed-cr), fmt.Sprintf("Subtract the crossing number %d: %d - %d = %d.", cr, claimed, cr, claimed-cr), facts)
 	}
 }
 
@@ -176,10 +176,10 @@ func (g *w10gCliqueCoverGen) Generate(ctx generator.GeneratorContext) generator.
 	w10gI(facts, "b", m)
 	switch o {
 	case 1:
-		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of K_%d?", n), "1", "The whole complete graph is one clique, so the cover number is 1.", facts)
+		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of $K_{%d}$?", n), "1", "The whole complete graph is one clique, so the cover number is 1.", facts)
 	case 2:
 		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of the empty graph on %d vertices?", n), strconv.Itoa(n), "No two vertices are adjacent, so every vertex needs its own clique.", facts)
 	default:
-		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of the complete bipartite graph K_{%d,%d}?", m, n), "2", "Each side is an independent set, and the complement is two cliques, so the cover number is 2.", facts)
+		return w10gP(o, fmt.Sprintf("What is the minimum clique cover of the complete bipartite graph $K_{%d,%d}$?", m, n), "2", "Each side is an independent set, and the complement is two cliques, so the cover number is 2.", facts)
 	}
 }

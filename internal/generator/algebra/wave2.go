@@ -359,15 +359,15 @@ func (g *absoluteInequalityGraphGen) Generate(ctx generator.GeneratorContext) ge
 	switch kp {
 	case 1:
 		answer = h
-		question = fmt.Sprintf("The inequality \\(|%s| ≤ %d\\) has a solution interval. What is its center? (enter a number)", centerText, r)
+		question = fmt.Sprintf("The inequality \\(|%s| \\le %d\\) has a solution interval. What is its center? (enter a number)", centerText, r)
 		explanation = fmt.Sprintf("The inequality means the distance from \\(x\\) to %d is at most %d, so the interval is \\([%d, %d]\\) and its center is %d.", h, r, h-r, h+r, h)
 	case 2:
 		answer = r
-		question = fmt.Sprintf("The inequality \\(|%s| ≤ %d\\) has a solution interval. What is its radius? (enter a number)", centerText, r)
+		question = fmt.Sprintf("The inequality \\(|%s| \\le %d\\) has a solution interval. What is its radius? (enter a number)", centerText, r)
 		explanation = fmt.Sprintf("The bound %d is the distance from the center %d to either endpoint, so the radius is %d.", r, h, r)
 	default:
 		answer = 2*r + 1
-		question = fmt.Sprintf("How many integers satisfy the inequality \\(|%s| ≤ %d\\)? (enter a number)", centerText, r)
+		question = fmt.Sprintf("How many integers satisfy the inequality \\(|%s| \\le %d\\)? (enter a number)", centerText, r)
 		explanation = fmt.Sprintf("The interval is \\([%d, %d]\\), which contains \\(2(%d) + 1 = %d\\) integers.", h-r, h+r, r, 2*r+1)
 	}
 

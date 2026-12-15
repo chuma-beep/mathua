@@ -142,10 +142,10 @@ func (g *inverse2x2Gen) Generate(ctx generator.GeneratorContext) generator.Probl
 		}
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The inverse of an invertible 2x2 matrix A = [[a, b], [c, d]] is given by A^{-1} = (1 / det(A)) [[d, -b], [-c, a]]."
+	subgoal1 := "Subgoal 1: State governing formula. The inverse of an invertible 2x2 matrix \\(A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\) is given by \\(A^{-1} = \\frac{1}{\\det(A)} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}\\)."
 	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For matrix entries a = %d, b = %d, c = %d, d = %d and determinant det(A) = %d, the top-left entry of the adjugate matrix is d = %d.",
 		a, b, c, d, det, d)
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing by the determinant gives entry (A^{-1})_{11} = %d / %d = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing by the determinant gives entry \\((A^{-1})_{11} = %d / %d = %s\\).",
 		d, det, answer)
 
 	return generator.Problem{
@@ -201,10 +201,10 @@ func (g *eigenTraceGen) Generate(ctx generator.GeneratorContext) generator.Probl
 		}
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The trace of a square matrix equals the sum of its eigenvalues: tr(A) = \\sum \\lambda_i = \\lambda_1 + \\lambda_2."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. Given trace tr(A) = %d and first eigenvalue \\lambda_1 = %d, the relation is %d + \\lambda_2 = %d.",
+	subgoal1 := "Subgoal 1: State governing formula. The trace of a square matrix equals the sum of its eigenvalues: \\(\\operatorname{tr}(A) = \\sum \\lambda_i = \\lambda_1 + \\lambda_2\\)."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. Given trace \\(\\operatorname{tr}(A) = %d\\) and first eigenvalue \\(\\lambda_1 = %d\\), the relation is \\(%d + \\lambda_2 = %d\\).",
 		trace, l1, l1, trace)
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Subtracting yields the other eigenvalue \\lambda_2 = %d - %d = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Subtracting yields the other eigenvalue \\(\\lambda_2 = %d - %d = %s\\).",
 		trace, l1, answer)
 
 	return generator.Problem{
@@ -257,10 +257,10 @@ func (g *eigenDetProductGen) Generate(ctx generator.GeneratorContext) generator.
 		}
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The determinant of a square matrix equals the product of its eigenvalues: det(A) = \\prod \\lambda_i = \\lambda_1 \\lambda_2."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. Given determinant det(A) = %d and known eigenvalue \\lambda_1 = %d, the equation is (%d) * \\lambda_2 = %d.",
+	subgoal1 := "Subgoal 1: State governing formula. The determinant of a square matrix equals the product of its eigenvalues: \\(\\det(A) = \\prod \\lambda_i = \\lambda_1 \\lambda_2\\)."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. Given determinant \\(\\det(A) = %d\\) and known eigenvalue \\(\\lambda_1 = %d\\), the equation is \\((%d) \\cdot \\lambda_2 = %d\\).",
 		det, l1, l1, det)
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing gives other eigenvalue \\lambda_2 = %d / %d = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing gives other eigenvalue \\(\\lambda_2 = %d / %d = %s\\).",
 		det, l1, answer)
 
 	return generator.Problem{
@@ -317,10 +317,10 @@ func (g *projectionCoeffGen) Generate(ctx generator.GeneratorContext) generator.
 	}
 
 	dot := a1*b1 + a2*b2
-	subgoal1 := "Subgoal 1: State governing formula. The orthogonal projection coefficient c of vector a onto non-zero vector b is given by c = (a \\cdot b) / (b \\cdot b)."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For a = (%d,%d) and b = (%d,%d), the dot product is a \\cdot b = (%d)(%d) + (%d)(%d) = %d and squared norm is b \\cdot b = %d^2 + %d^2 = %d.",
+	subgoal1 := "Subgoal 1: State governing formula. The orthogonal projection coefficient \\(c\\) of vector \\(a\\) onto non-zero vector \\(b\\) is given by \\(c = (a \\cdot b) / (b \\cdot b)\\)."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For \\(a = (%d,%d)\\) and \\(b = (%d,%d)\\), the dot product is \\(a \\cdot b = (%d)(%d) + (%d)(%d) = %d\\) and squared norm is \\(b \\cdot b = (%d)^2 + (%d)^2 = %d\\).",
 		a1, a2, b1, b2, a1, b1, a2, b2, dot, b1, b2, bb)
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing yields scalar c = %d / %d = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Dividing yields scalar \\(c = %d / %d = %s\\).",
 		dot, bb, answer)
 
 	return generator.Problem{
@@ -388,10 +388,10 @@ func (g *normSquaredGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		facts[fmt.Sprintf("v%d", i+1)] = strconv.Itoa(v[i])
 	}
 
-	subgoal1 := "Subgoal 1: State governing formula. The squared Euclidean norm of a vector v is equal to the sum of its squared components: \\|v\\|^2 = \\sum v_i^2."
-	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For vector v = (%s), substituting components gives %s.",
+	subgoal1 := "Subgoal 1: State governing formula. The squared Euclidean norm of a vector \\(v\\) is equal to the sum of its squared components: \\(\\|v\\|^2 = \\sum v_i^2\\)."
+	subgoal2 := fmt.Sprintf("Subgoal 2: Substitute parameters. For vector \\(v = (%s)\\), substituting components gives \\(%s\\).",
 		strings.Join(vStrs, ", "), strings.Join(sqStrs, " + "))
-	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Evaluating the sum of squares yields \\|v\\|^2 = %s.",
+	subgoal3 := fmt.Sprintf("Subgoal 3: Evaluate and simplify. Evaluating the sum of squares yields \\(\\|v\\|^2 = %s\\).",
 		answer)
 
 	qStr := fmt.Sprintf("Find the squared length \\(\\|v\\|^2\\) of the vector \\(v = (%s)\\).", strings.Join(vStrs, ", "))

@@ -14,9 +14,9 @@ import (
 func TestBatch5PracticeRecomputes(t *testing.T) {
 	reg := wave11Registry(t)
 
-	xUpdate := regexp.MustCompile(`a = (\d+), z = (\d+) and u = (\d+)`)
-	dualUpdate := regexp.MustCompile(`u = (-?\d+), x = (-?\d+) and z = (-?\d+)`)
-	dualResidual := regexp.MustCompile(`ρ = (\d+), z_old = (-?\d+) and z_new = (-?\d+)`)
+	xUpdate := regexp.MustCompile(`\$?a = (\d+)\$?, \$?z = (\d+)\$? and \$?u = (\d+)\$?`)
+	dualUpdate := regexp.MustCompile(`\$?u = (-?\d+)\$?, \$?x = (-?\d+)\$? and \$?z = (-?\d+)\$?`)
+	dualResidual := regexp.MustCompile(`(?:ρ|\$\\rho) = (\d+)\$?, \$?z_(?:old|\{\\text\{old\}\}) = (-?\d+)\$? and \$?z_(?:new|\{\\text\{new\}\}) = (-?\d+)\$?`)
 
 	for i := 0; i < 200; i++ {
 		p, err := reg.GenerateContext("optim.admm", generator.GeneratorContext{KPOrdinal: 1})
@@ -70,7 +70,7 @@ func TestBatch5PracticeRecomputes(t *testing.T) {
 	}
 
 	stationarity := regexp.MustCompile(`derivative -(\d+) in x, .* derivative (\d+) in x`)
-	quadraticMultiplier := regexp.MustCompile(`Minimise \(x - (\d+)\)\^2 subject to x = (\d+)`)
+	quadraticMultiplier := regexp.MustCompile(`Minimise \$?\(x - (\d+)\)\^2\$? subject to \$?x = (\d+)\$?`)
 	for i := 0; i < 200; i++ {
 		p, err := reg.GenerateContext("optim.active_constraint", generator.GeneratorContext{KPOrdinal: 2})
 		if err != nil {
@@ -115,8 +115,8 @@ func TestBatch6PracticeRecomputes(t *testing.T) {
 	reg := wave11Registry(t)
 
 	ema := regexp.MustCompile(`accumulated squared gradient (\d+) and sees gradient (\d+)`)
-	step := regexp.MustCompile(`sqrt\(E\[dx\^2\]\) = (\d+), sqrt\(E\[g\^2\]\) = (\d+) and gradient (\d+)`)
-	newAvg := regexp.MustCompile(`step dx = (\d+), Adadelta updates the squared-update average E\[dx\^2\] = \(1/2\)E_old \+ \(1/2\)dx\^2 with E_old = (\d+)`)
+	step := regexp.MustCompile(`(?:sqrt\(E\[dx\^2\]\)|\$\\sqrt\{E\[dx\^2\]\}) = (\d+)\$?, (?:sqrt\(E\[g\^2\]\)|\$\\sqrt\{E\[g\^2\]\}) = (\d+)\$? and gradient (\d+)`)
+	newAvg := regexp.MustCompile(`step \$?dx = (\d+)\$?, Adadelta updates the squared-update average .*with \$?E_(?:old|\{\\text\{old\}\}) = (\d+)\$?`)
 	for i := 0; i < 200; i++ {
 		p, err := reg.GenerateContext("optim.adadelta", generator.GeneratorContext{KPOrdinal: 1})
 		if err != nil {

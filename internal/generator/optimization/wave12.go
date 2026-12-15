@@ -211,7 +211,7 @@ var wave12Families = map[string][3]func() trio{
 		},
 		func() trio {
 			mu, sigma := limit(4, 20), limit(1, 3)
-			return mk(fmt.Sprintf("A step sets μ_new = σ μ with σ = %d and μ = %d. Enter the reduction μ - μ_new.", sigma, mu), mu-sigma*mu,
+			return mk(fmt.Sprintf("A step sets $\\mu_{\\text{new}} = \\sigma\\mu$ with $\\sigma = %d$ and $\\mu = %d$. Enter the reduction $\\mu - \\mu_{\\text{new}}$.", sigma, mu), mu-sigma*mu,
 				fmt.Sprintf("%d - %d·%d = %d.", mu, sigma, mu, mu-sigma*mu))
 		},
 	},
@@ -221,7 +221,7 @@ var wave12Families = map[string][3]func() trio{
 	"optim.sgd": {
 		func() trio {
 			x, t, g := limit(1, 10), limit(1, 3), limit(1, 9)
-			return mk(fmt.Sprintf("Take one stochastic step x_new = x - t g with x = %d, step size %d and sampled gradient %d. Enter x_new.", x, t, g), x-t*g,
+			return mk(fmt.Sprintf("Take one stochastic step $x_{\\text{new}} = x - tg$ with $x = %d$, step size %d and sampled gradient %d. Enter $x_{\\text{new}}$.", x, t, g), x-t*g,
 				fmt.Sprintf("%d - %d·%d = %d.", x, t, g, x-t*g))
 		},
 		func() trio {
@@ -233,7 +233,7 @@ var wave12Families = map[string][3]func() trio{
 			x, t, g := limit(2, 12), limit(1, 2), limit(1, 6)
 			first := x - t*g
 			second := first - t*g
-			return mk(fmt.Sprintf("Apply the same step x_new = x - %d·%d twice from x = %d. Enter the value after two steps.", t, g, x), second,
+			return mk(fmt.Sprintf("Apply the same step $x_{\\text{new}} = x - %d \\cdot %d$ twice from $x = %d$. Enter the value after two steps.", t, g, x), second,
 				fmt.Sprintf("After one step x = %d, and after the second x = %d.", first, second))
 		},
 	},
@@ -274,7 +274,7 @@ var wave12Families = map[string][3]func() trio{
 	"optim.momentum": {
 		func() trio {
 			v, beta, g := limit(1, 9), limit(1, 3), limit(1, 9)
-			return mk(fmt.Sprintf("A momentum update is v_new = β v + g with β = %d, v = %d and g = %d. Enter v_new.", beta, v, g), beta*v+g,
+			return mk(fmt.Sprintf("A momentum update is $v_{\\text{new}} = \\beta v + g$ with $\\beta = %d$, $v = %d$ and $g = %d$. Enter $v_{\\text{new}}$.", beta, v, g), beta*v+g,
 				fmt.Sprintf("%d·%d + %d = %d.", beta, v, g, beta*v+g))
 		},
 		func() trio {
@@ -308,12 +308,12 @@ var wave12Families = map[string][3]func() trio{
 	"optim.adam": {
 		func() trio {
 			m, g, beta := limit(1, 9), limit(1, 9), limit(1, 4)
-			return mk(fmt.Sprintf("Adam's first moment updates as m_new = β m + (1 - β) g. With β = %d in quarters, m = %d and g = %d, enter 4·m_new.", beta, m, g), beta*m+(4-beta)*g,
-				fmt.Sprintf("4 m_new = %d·%d + (%d)·%d = %d.", beta, m, 4-beta, g, beta*m+(4-beta)*g))
+			return mk(fmt.Sprintf("Adam's first moment updates as $m_{\\text{new}} = \\beta m + (1 - \\beta) g$. With $\\beta = %d$ in quarters, $m = %d$ and $g = %d$, enter $4m_{\\text{new}}$.", beta, m, g), beta*m+(4-beta)*g,
+				fmt.Sprintf("$4m_{\\text{new}} = %d \\cdot %d + (%d) \\cdot %d = %d$.", beta, m, 4-beta, g, beta*m+(4-beta)*g))
 		},
 		func() trio {
 			m, step := limit(2, 9), limit(1, 4)
-			return mk(fmt.Sprintf("Bias correction divides the first moment %d by 1 - β^t with β = 1/2 and t = %d. Enter the corrected value, using integer division.", m, step), m*(1<<step)/((1<<step)-1),
+			return mk(fmt.Sprintf("Bias correction divides the first moment %d by $1 - \\beta^t$ with $\\beta = 1/2$ and $t = %d$. Enter the corrected value, using integer division.", m, step), m*(1<<step)/((1<<step)-1),
 				fmt.Sprintf("%d·%d/(%d - 1) = %d, using integer division.", m, 1<<step, 1<<step, m*(1<<step)/((1<<step)-1)))
 		},
 		func() trio {
@@ -380,7 +380,7 @@ var wave12Families = map[string][3]func() trio{
 	"optim.online_gradient": {
 		func() trio {
 			x, g, t := limit(1, 9), limit(1, 9), limit(1, 4)
-			return mk(fmt.Sprintf("An online update is x_new = x - g/t with x = %d, g = %d and t = %d. Enter x_new, using integer division.", x, g, t), x-g/t,
+			return mk(fmt.Sprintf("An online update is $x_{\\text{new}} = x - g/t$ with $x = %d$, $g = %d$ and $t = %d$. Enter $x_{\\text{new}}$, using integer division.", x, g, t), x-g/t,
 				fmt.Sprintf("%d - %d/%d = %d.", x, g, t, x-g/t))
 		},
 		func() trio {

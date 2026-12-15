@@ -434,8 +434,8 @@ func w12OrderExponents(kp int) generator.Problem {
 			p *= b
 		}
 		answer = a + p
-		q = fmt.Sprintf("What is %d + %d^%d? (enter a number)", a, b, c)
-		ex = fmt.Sprintf("The power first: %d^%d = %d. Then %d + %d = %d.", b, c, p, a, p, answer)
+		q = fmt.Sprintf("What is $%d + %d^{%d}$? (enter a number)", a, b, c)
+		ex = fmt.Sprintf("The power first: $%d^{%d} = %d$. Then $%d + %d = %d$.", b, c, p, a, p, answer)
 	case 2:
 		a, b, c, d = w12R(10, 40), w12R(2, 5), w12R(2, 3), w12R(2, 6)
 		p := 1
@@ -443,8 +443,8 @@ func w12OrderExponents(kp int) generator.Problem {
 			p *= b
 		}
 		answer = a + p*d
-		q = fmt.Sprintf("What is %d + %d^%d x %d? (enter a number)", a, b, c, d)
-		ex = fmt.Sprintf("The power first: %d^%d = %d. Then %d x %d = %d, and %d + %d = %d.", b, c, p, p, d, p*d, a, p*d, answer)
+		q = fmt.Sprintf("What is $%d + %d^{%d} \\times %d$? (enter a number)", a, b, c, d)
+		ex = fmt.Sprintf("The power first: $%d^{%d} = %d$. Then $%d \\times %d = %d$, and $%d + %d = %d$.", b, c, p, p, d, p*d, a, p*d, answer)
 	default:
 		a, b, c, d = w12R(2, 9), w12R(2, 9), w12R(2, 3), w12R(1, 50)
 		base := a + b
@@ -453,8 +453,8 @@ func w12OrderExponents(kp int) generator.Problem {
 			p *= base
 		}
 		answer = p - d
-		q = fmt.Sprintf("What is (%d + %d)^%d - %d? (enter a number)", a, b, c, d)
-		ex = fmt.Sprintf("Brackets first: %d + %d = %d. Then %d^%d = %d, and %d - %d = %d.", a, b, base, base, c, p, p, d, answer)
+		q = fmt.Sprintf("What is $(%d + %d)^{%d} - %d$? (enter a number)", a, b, c, d)
+		ex = fmt.Sprintf("Brackets first: $%d + %d = %d$. Then $%d^{%d} = %d$, and $%d - %d = %d$.", a, b, base, base, c, p, p, d, answer)
 	}
 	f := map[string]string{}
 	w12I(f, "a", a)

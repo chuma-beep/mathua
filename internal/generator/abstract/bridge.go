@@ -174,7 +174,7 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 		case 2:
 			n := 6 + rand.Intn(55)
 			count := len(abstractDivisors(n))
-			return abstractBridgeProblem(o, fmt.Sprintf("How many ideals does the ring Z_%d have? (enter a number)", n), strconv.Itoa(count), fmt.Sprintf("Ideals of Z_%d correspond to divisors of %d, and %d has %d divisors.", n, n, n, count))
+			return abstractBridgeProblem(o, fmt.Sprintf("How many ideals does the ring $\\mathbb{Z}_{%d}$ have? (enter a number)", n), strconv.Itoa(count), fmt.Sprintf("Ideals of Z_%d correspond to divisors of %d, and %d has %d divisors.", n, n, n, count))
 		default:
 			a := 4 + rand.Intn(17)
 			b := 4 + rand.Intn(17)
@@ -185,26 +185,26 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 		switch o {
 		case 1:
 			n := 3 + rand.Intn(5)
-			return abstractBridgeProblem(o, fmt.Sprintf("Cayley's theorem embeds a group of order %d into the symmetric group S_%d. What is the order of S_%d? (enter a number)", n, n, n), strconv.Itoa(abstractFactorial(n)), fmt.Sprintf("The symmetric group on %d symbols has %d! = %d elements.", n, n, abstractFactorial(n)))
+			return abstractBridgeProblem(o, fmt.Sprintf("Cayley's theorem embeds a group of order %d into the symmetric group $S_{%d}$. What is the order of $S_{%d}$? (enter a number)", n, n, n), strconv.Itoa(abstractFactorial(n)), fmt.Sprintf("The symmetric group on %d symbols has %d! = %d elements.", n, n, abstractFactorial(n)))
 		case 2:
 			m := 3 + rand.Intn(11)
-			return abstractBridgeProblem(o, fmt.Sprintf("A group of order %d is embedded by its regular action into a symmetric group S_m. What is m? (enter a number)", m), strconv.Itoa(m), fmt.Sprintf("The regular action uses the %d group elements as the symbols, so it lands in S_%d.", m, m))
+			return abstractBridgeProblem(o, fmt.Sprintf("A group of order %d is embedded by its regular action into a symmetric group $S_m$. What is $m$? (enter a number)", m), strconv.Itoa(m), fmt.Sprintf("The regular action uses the %d group elements as the symbols, so it lands in S_%d.", m, m))
 		default:
 			m := 3 + rand.Intn(5)
 			index := abstractFactorial(m) / m
-			return abstractBridgeProblem(o, fmt.Sprintf("Under Cayley's embedding, a group of order %d is a subgroup of S_%d. What is the index of the image in S_%d? (enter a number)", m, m, m), strconv.Itoa(index), fmt.Sprintf("The image has %d elements and S_%d has %d, so the index is %d/%d = %d.", m, m, abstractFactorial(m), abstractFactorial(m), m, index))
+			return abstractBridgeProblem(o, fmt.Sprintf("Under Cayley's embedding, a group of order %d is a subgroup of $S_{%d}$. What is the index of the image in $S_{%d}$? (enter a number)", m, m, m), strconv.Itoa(index), fmt.Sprintf("The image has %d elements and S_%d has %d, so the index is %d/%d = %d.", m, m, abstractFactorial(m), abstractFactorial(m), m, index))
 		}
 	case "direct_product":
 		switch o {
 		case 1:
 			m := 2 + rand.Intn(8)
 			n := 2 + rand.Intn(8)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the order of the direct product Z_%d x Z_%d? (enter a number)", m, n), strconv.Itoa(m*n), fmt.Sprintf("The order of a direct product is the product of the factor orders: %d x %d = %d.", m, n, m*n))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the order of the direct product $\\mathbb{Z}_{%d} \\times \\mathbb{Z}_{%d}$? (enter a number)", m, n), strconv.Itoa(m*n), fmt.Sprintf("The order of a direct product is the product of the factor orders: %d x %d = %d.", m, n, m*n))
 		case 2:
 			a := 2 + rand.Intn(7)
 			b := 2 + rand.Intn(7)
 			l := abstractLCM(a, b)
-			return abstractBridgeProblem(o, fmt.Sprintf("In Z_%d x Z_%d, what is the order of the element (1, 1)? (enter a number)", a, b), strconv.Itoa(l), fmt.Sprintf("The order is the least common multiple of the coordinate orders: lcm(%d, %d) = %d.", a, b, l))
+			return abstractBridgeProblem(o, fmt.Sprintf("In $\\mathbb{Z}_{%d} \\times \\mathbb{Z}_{%d}$, what is the order of the element $(1, 1)$? (enter a number)", a, b), strconv.Itoa(l), fmt.Sprintf("The order is the least common multiple of the coordinate orders: lcm(%d, %d) = %d.", a, b, l))
 		default:
 			m := 2 + rand.Intn(8)
 			n := 2 + rand.Intn(8)
@@ -212,19 +212,19 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			if abstractGCD(m, n) == 1 {
 				ans = 1
 			}
-			return abstractBridgeProblem(o, fmt.Sprintf("Is the direct product Z_%d x Z_%d cyclic? Enter 1 for yes or 0 for no.", m, n), strconv.Itoa(ans), fmt.Sprintf("A product of cyclic groups is cyclic exactly when the orders are coprime. gcd(%d, %d) = %d, so the answer is %d.", m, n, abstractGCD(m, n), ans))
+			return abstractBridgeProblem(o, fmt.Sprintf("Is the direct product $\\mathbb{Z}_{%d} \\times \\mathbb{Z}_{%d}$ cyclic? Enter 1 for yes or 0 for no.", m, n), strconv.Itoa(ans), fmt.Sprintf("A product of cyclic groups is cyclic exactly when the orders are coprime. gcd(%d, %d) = %d, so the answer is %d.", m, n, abstractGCD(m, n), ans))
 		}
 	case "irreducibility":
 		switch o {
 		case 1:
 			p := []int{2, 3, 5, 7, 11}[rand.Intn(5)]
 			count := p * (p - 1) / 2
-			return abstractBridgeProblem(o, fmt.Sprintf("How many monic irreducible quadratic polynomials are there over F_%d? (enter a number)", p), strconv.Itoa(count), fmt.Sprintf("There are p(p-1)/2 monic irreducible quadratics, so %d x %d / 2 = %d.", p, p-1, count))
+			return abstractBridgeProblem(o, fmt.Sprintf("How many monic irreducible quadratic polynomials are there over $\\mathbb{F}_{%d}$? (enter a number)", p), strconv.Itoa(count), fmt.Sprintf("There are p(p-1)/2 monic irreducible quadratics, so %d x %d / 2 = %d.", p, p-1, count))
 		case 2:
 			p := []int{2, 3, 5}[rand.Intn(3)]
 			n := 2 + rand.Intn(4)
 			count := abstractIrreducibleCount(p, n)
-			return abstractBridgeProblem(o, fmt.Sprintf("How many monic irreducible polynomials of degree %d are there over F_%d? (enter a number)", n, p), strconv.Itoa(count), fmt.Sprintf("The divisor formula gives %d monic irreducibles of degree %d over F_%d.", count, n, p))
+			return abstractBridgeProblem(o, fmt.Sprintf("How many monic irreducible polynomials of degree %d are there over $\\mathbb{F}_{%d}$? (enter a number)", n, p), strconv.Itoa(count), fmt.Sprintf("The divisor formula gives %d monic irreducibles of degree %d over F_%d.", count, n, p))
 		default:
 			p := []int{2, 3, 5, 7, 11, 13, 17, 19}[rand.Intn(8)]
 			ans := 0
@@ -237,14 +237,14 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			if ans == 0 {
 				word = "irreducible"
 			}
-			return abstractBridgeProblem(o, fmt.Sprintf("Is x^2 + 1 irreducible over F_%d? Enter 1 for yes or 0 for no.", p), strconv.Itoa(1-ans), fmt.Sprintf("A quadratic is irreducible exactly when it has no root. Over F_%d, x^2 + 1 is %s, so the answer is %d.", p, word, 1-ans))
+			return abstractBridgeProblem(o, fmt.Sprintf("Is $x^2 + 1$ irreducible over $\\mathbb{F}_{%d}$? Enter 1 for yes or 0 for no.", p), strconv.Itoa(1-ans), fmt.Sprintf("A quadratic is irreducible exactly when it has no root. Over F_%d, x^2 + 1 is %s, so the answer is %d.", p, word, 1-ans))
 		}
 	case "abelian_classification":
 		switch o {
 		case 1:
 			n := 1 + rand.Intn(10)
 			count := abstractPartitions(n)
-			return abstractBridgeProblem(o, fmt.Sprintf("How many abelian groups of order 2^%d are there, up to isomorphism? (enter a number)", n), strconv.Itoa(count), fmt.Sprintf("The number equals the number of partitions of %d, which is %d.", n, count))
+			return abstractBridgeProblem(o, fmt.Sprintf("How many abelian groups of order $2^{%d}$ are there, up to isomorphism? (enter a number)", n), strconv.Itoa(count), fmt.Sprintf("The number equals the number of partitions of %d, which is %d.", n, count))
 		case 2:
 			a := 1 + rand.Intn(4)
 			b := 1 + rand.Intn(4)
@@ -255,12 +255,12 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			for q == p {
 				q = ps[rand.Intn(len(ps))]
 			}
-			return abstractBridgeProblem(o, fmt.Sprintf("How many abelian groups of order %d^%d * %d^%d are there, up to isomorphism? (enter a number)", p, a, q, b), strconv.Itoa(count), fmt.Sprintf("Multiply the partition counts for the two prime exponents: %d x %d = %d.", abstractPartitions(a), abstractPartitions(b), count))
+			return abstractBridgeProblem(o, fmt.Sprintf("How many abelian groups of order $%d^{%d} \\cdot %d^{%d}$ are there, up to isomorphism? (enter a number)", p, a, q, b), strconv.Itoa(count), fmt.Sprintf("Multiply the partition counts for the two prime exponents: %d x %d = %d.", abstractPartitions(a), abstractPartitions(b), count))
 		default:
 			m := 2 + rand.Intn(11)
 			n := 2 + rand.Intn(11)
 			l := abstractLCM(m, n)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the exponent of the abelian group Z_%d x Z_%d? (enter a number)", m, n), strconv.Itoa(l), fmt.Sprintf("The exponent is the least common multiple of the factor orders: lcm(%d, %d) = %d.", m, n, l))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the exponent of the abelian group $\\mathbb{Z}_{%d} \\times \\mathbb{Z}_{%d}$? (enter a number)", m, n), strconv.Itoa(l), fmt.Sprintf("The exponent is the least common multiple of the factor orders: lcm(%d, %d) = %d.", m, n, l))
 		}
 	case "cyclotomic":
 		switch o {
@@ -269,21 +269,21 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			case 0:
 				n := 3 + rand.Intn(38)
 				phi := abstractPhi(n)
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("The cyclotomic polynomial Phi_%d has what degree? (enter a number)", n), strconv.Itoa(phi),
-					fmt.Sprintf("By definition Phi_%d has one factor for each primitive %d-th root, and there are phi(%d) = %d of them.", n, n, n, phi),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("The cyclotomic polynomial $\\Phi_{%d}$ has what degree? (enter a number)", n), strconv.Itoa(phi),
+					fmt.Sprintf("By definition $\\Phi_{%d}$ has one factor for each primitive %d-th root, and there are $\\varphi(%d) = %d$ of them.", n, n, n, phi),
 					map[string]string{"mode": "degree", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
 			case 1:
 				n := 4 + rand.Intn(33)
 				value := abstractCyclotomicValueAtOne(n)
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("What is Phi_%d(1)? (enter a number)", n), strconv.Itoa(value),
-					fmt.Sprintf("The identity 1 + x + ... + x^(%d-1) = product of Phi_d(x) over d dividing %d and d > 1 gives %d = product of the values at 1. Here Phi_%d(1) = %d.", n, n, n, n, value),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("What is $\\Phi_{%d}(1)$? (enter a number)", n), strconv.Itoa(value),
+					fmt.Sprintf("The identity $1 + x + \\dots + x^{%d-1} = \\prod_{d \\mid %d,\\, d > 1} \\Phi_d(x)$ gives $%d$ as the product of the values at $1$. Here $\\Phi_{%d}(1) = %d$.", n, n, n, n, value),
 					map[string]string{"mode": "value_at_one", "n": strconv.Itoa(n), "value": strconv.Itoa(value)})
 			default:
 				p := []int{2, 3, 5, 7}[rand.Intn(4)]
 				k := 2
 				n := abstractPow(p, k)
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("For n = %d, what is Phi_n(1)? (enter a number)", n), strconv.Itoa(p),
-					fmt.Sprintf("n = %d is the prime power %d^%d, and Phi_(p^k)(1) = p. So Phi_%d(1) = %d.", n, p, k, n, p),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("For $n = %d$, what is $\\Phi_n(1)$? (enter a number)", n), strconv.Itoa(p),
+					fmt.Sprintf("$n = %d$ is the prime power $%d^{%d}$, and $\\Phi_{p^k}(1) = p$. So $\\Phi_{%d}(1) = %d$.", n, p, k, n, p),
 					map[string]string{"mode": "prime_power", "n": strconv.Itoa(n), "p": strconv.Itoa(p)})
 			}
 		case 2:
@@ -291,21 +291,21 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			case 0:
 				n := 4 + rand.Intn(27)
 				count := len(abstractDivisors(n))
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many cyclotomic polynomials appear in the factorisation of x^%d - 1? (enter a number)", n), strconv.Itoa(count),
-					fmt.Sprintf("x^%d - 1 = product of Phi_d over the divisors d of %d, so there is one factor for each of the %d divisors.", n, n, count),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many cyclotomic polynomials appear in the factorisation of $x^{%d} - 1$? (enter a number)", n), strconv.Itoa(count),
+					fmt.Sprintf("$x^{%d} - 1 = \\prod_{d \\mid %d} \\Phi_d(x)$, so there is one factor for each of the %d divisors.", n, n, count),
 					map[string]string{"mode": "factor_count", "n": strconv.Itoa(n), "count": strconv.Itoa(count)})
 			case 1:
 				n := 4 + rand.Intn(27)
 				count := len(abstractDivisors(n))
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many monic irreducible factors does x^%d - 1 have over Q? (enter a number)", n), strconv.Itoa(count),
-					fmt.Sprintf("Each Phi_d is irreducible over Q, and x^%d - 1 is the product of the Phi_d over the %d divisors of %d.", n, count, n),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many monic irreducible factors does $x^{%d} - 1$ have over $\\mathbb{Q}$? (enter a number)", n), strconv.Itoa(count),
+					fmt.Sprintf("Each $\\Phi_d$ is irreducible over $\\mathbb{Q}$, and $x^{%d} - 1$ is the product of $\\Phi_d$ over the %d divisors of %d.", n, count, n),
 					map[string]string{"mode": "irreducible_count", "n": strconv.Itoa(n), "count": strconv.Itoa(count)})
 			default:
 				n := 4 + rand.Intn(27)
 				phi := abstractPhi(n)
 				count := len(abstractDivisors(n))
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("For n = %d, what is phi(n) + tau(n), where tau(n) is the number of positive divisors of n? (enter a number)", n), strconv.Itoa(phi+count),
-					fmt.Sprintf("phi(%d) = %d and tau(%d) = %d, so the sum is %d.", n, phi, n, count, phi+count),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("For $n = %d$, what is $\\varphi(n) + \\tau(n)$, where $\\tau(n)$ is the number of positive divisors of $n$? (enter a number)", n), strconv.Itoa(phi+count),
+					fmt.Sprintf("$\\varphi(%d) = %d$ and $\\tau(%d) = %d$, so the sum is %d.", n, phi, n, count, phi+count),
 					map[string]string{"mode": "phi_plus_tau", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi), "count": strconv.Itoa(count)})
 			}
 		default:
@@ -313,20 +313,20 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			case 0:
 				n := 3 + rand.Intn(38)
 				phi := abstractPhi(n)
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("What is [Q(zeta_%d):Q] for a primitive %d-th root of unity? (enter a number)", n, n), strconv.Itoa(phi),
-					fmt.Sprintf("The minimal polynomial of zeta_%d is Phi_%d, whose degree is phi(%d) = %d.", n, n, n, phi),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("What is $[\\mathbb{Q}(\\zeta_{%d}):\\mathbb{Q}]$ for a primitive %d-th root of unity? (enter a number)", n, n), strconv.Itoa(phi),
+					fmt.Sprintf("The minimal polynomial of $\\zeta_{%d}$ is $\\Phi_{%d}$, whose degree is $\\varphi(%d) = %d$.", n, n, n, phi),
 					map[string]string{"mode": "extension_degree", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
 			case 1:
 				n := 3 + rand.Intn(38)
 				phi := abstractPhi(n)
 				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many primitive %d-th roots of unity are there? (enter a number)", n), strconv.Itoa(phi),
-					fmt.Sprintf("The primitive roots are the powers zeta_%d^k with gcd(k, %d) = 1, and there are phi(%d) = %d of them.", n, n, n, phi),
+					fmt.Sprintf("The primitive roots are the powers $\\zeta_{%d}^k$ with $\\gcd(k, %d) = 1$, and there are $\\varphi(%d) = %d$ of them.", n, n, n, phi),
 					map[string]string{"mode": "primitive_root_count", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
 			default:
 				n := 3 + rand.Intn(38)
 				phi := abstractPhi(n)
-				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many elements does Gal(Q(zeta_%d)/Q) have? (enter a number)", n), strconv.Itoa(phi),
-					fmt.Sprintf("The Galois group is isomorphic to the units modulo %d, which number phi(%d) = %d.", n, n, phi),
+				return abstractBridgeProblemWithFacts(o, fmt.Sprintf("How many elements does $\\operatorname{Gal}(\\mathbb{Q}(\\zeta_{%d})/\\mathbb{Q})$ have? (enter a number)", n), strconv.Itoa(phi),
+					fmt.Sprintf("The Galois group is isomorphic to the units modulo %d, which number $\\varphi(%d) = %d$.", n, n, phi),
 					map[string]string{"mode": "galois_order", "n": strconv.Itoa(n), "phi": strconv.Itoa(phi)})
 			}
 		}
@@ -336,31 +336,31 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			q := []int{2, 3, 4, 5}[rand.Intn(4)]
 			n := 1 + rand.Intn(4)
 			size := abstractPow(q, n)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the size of the finite field F_(%d^%d)? (enter a number)", q, n), strconv.Itoa(size), fmt.Sprintf("The field F_(%d^%d) has %d^%d = %d elements.", q, n, q, n, size))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the size of the finite field $\\mathbb{F}_{%d^{%d}}$? (enter a number)", q, n), strconv.Itoa(size), fmt.Sprintf("The field F_(%d^%d) has %d^%d = %d elements.", q, n, q, n, size))
 		case 2:
 			q := []int{2, 3, 4, 5}[rand.Intn(4)]
 			m := 1 + rand.Intn(6)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the smallest degree d such that F_(%d^d) contains F_(%d^%d)? (enter a number)", q, q, m), strconv.Itoa(m), fmt.Sprintf("The subfield F_(%d^%d) sits inside F_(%d^d) exactly when %d divides d, so the smallest d is %d.", q, m, q, m, m))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the smallest degree $d$ such that $\\mathbb{F}_{%d^d}$ contains $\\mathbb{F}_{%d^{%d}}$? (enter a number)", q, q, m), strconv.Itoa(m), fmt.Sprintf("The subfield F_(%d^%d) sits inside F_(%d^d) exactly when %d divides d, so the smallest d is %d.", q, m, q, m, m))
 		default:
 			q := []int{2, 3}[rand.Intn(2)]
 			m := 1 + rand.Intn(3)
 			roots := abstractPow(q, m)
-			return abstractBridgeProblem(o, fmt.Sprintf("How many roots does x^(%d^%d) - x have in the algebraic closure of F_%d? (enter a number)", q, m, q), strconv.Itoa(roots), fmt.Sprintf("The polynomial is separable and has degree %d^%d = %d, so it has that many distinct roots.", q, m, roots))
+			return abstractBridgeProblem(o, fmt.Sprintf("How many roots does $x^{%d^{%d}} - x$ have in the algebraic closure of $\\mathbb{F}_{%d}$? (enter a number)", q, m, q), strconv.Itoa(roots), fmt.Sprintf("The polynomial is separable and has degree %d^%d = %d, so it has that many distinct roots.", q, m, roots))
 		}
 	case "fg_module":
 		switch o {
 		case 1:
 			n := 1 + rand.Intn(9)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the rank of Z^%d as a module over Z? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("The free module Z^%d has rank %d.", n, n))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the rank of $\\mathbb{Z}^{%d}$ as a module over $\\mathbb{Z}$? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("The free module Z^%d has rank %d.", n, n))
 		case 2:
 			a := 2 + rand.Intn(8)
 			b := 2 + rand.Intn(8)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the order of the torsion submodule of Z_%d x Z_%d? (enter a number)", a, b), strconv.Itoa(a*b), fmt.Sprintf("Every element is torsion and the group has order %d x %d = %d.", a, b, a*b))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the order of the torsion submodule of $\\mathbb{Z}_{%d} \\times \\mathbb{Z}_{%d}$? (enter a number)", a, b), strconv.Itoa(a*b), fmt.Sprintf("Every element is torsion and the group has order %d x %d = %d.", a, b, a*b))
 		default:
 			a := 2 + rand.Intn(11)
 			b := 2 + rand.Intn(11)
 			l := abstractLCM(a, b)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the largest invariant factor of Z_%d x Z_%d? (enter a number)", a, b), strconv.Itoa(l), fmt.Sprintf("The largest invariant factor is the least common multiple: lcm(%d, %d) = %d.", a, b, l))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the largest invariant factor of $\\mathbb{Z}_{%d} \\times \\mathbb{Z}_{%d}$? (enter a number)", a, b), strconv.Itoa(l), fmt.Sprintf("The largest invariant factor is the least common multiple: lcm(%d, %d) = %d.", a, b, l))
 		}
 	case "radicals":
 		switch o {
@@ -377,7 +377,7 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 			if n <= 4 {
 				ans = 1
 			}
-			return abstractBridgeProblem(o, fmt.Sprintf("Is the symmetric group S_%d solvable? Enter 1 for yes or 0 for no.", n), strconv.Itoa(ans), fmt.Sprintf("S_%d is solvable exactly when %d is at most four, so the answer is %d.", n, n, ans))
+			return abstractBridgeProblem(o, fmt.Sprintf("Is the symmetric group $S_{%d}$ solvable? Enter 1 for yes or 0 for no.", n), strconv.Itoa(ans), fmt.Sprintf("S_%d is solvable exactly when %d is at most four, so the answer is %d.", n, n, ans))
 		default:
 			n := 3 + rand.Intn(6)
 			return abstractBridgeProblem(o, fmt.Sprintf("A generic polynomial of degree %d has how many roots in its splitting field? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("A degree-%d polynomial has %d roots counted with multiplicity in its splitting field.", n, n))
@@ -386,10 +386,10 @@ func (g *abstractBridgeGen) Generate(ctx generator.GeneratorContext) generator.P
 		switch o {
 		case 1:
 			n := 3 + rand.Intn(8)
-			return abstractBridgeProblem(o, fmt.Sprintf("What is the degree of the formal derivative of x^%d + 5? (enter a number)", n), strconv.Itoa(n-1), fmt.Sprintf("The derivative is %d x^%d, whose degree is %d.", n, n-1, n-1))
+			return abstractBridgeProblem(o, fmt.Sprintf("What is the degree of the formal derivative of $x^{%d} + 5$? (enter a number)", n), strconv.Itoa(n-1), fmt.Sprintf("The derivative is %d x^%d, whose degree is %d.", n, n-1, n-1))
 		case 2:
 			n := 3 + rand.Intn(10)
-			return abstractBridgeProblem(o, fmt.Sprintf("How many distinct roots does x^%d - 1 have over the complex numbers? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("The polynomial is separable over the complex numbers, so it has %d distinct roots.", n))
+			return abstractBridgeProblem(o, fmt.Sprintf("How many distinct roots does $x^{%d} - 1$ have over the complex numbers? (enter a number)", n), strconv.Itoa(n), fmt.Sprintf("The polynomial is separable over the complex numbers, so it has %d distinct roots.", n))
 		default:
 			p := []int{2, 3, 5, 7, 11, 13, 17, 19}[rand.Intn(8)]
 			return abstractBridgeProblem(o, fmt.Sprintf("In characteristic %d, what is the degree of the purely inseparable extension generated by a %d-th root of an element outside the base field? (enter a number)", p, p), strconv.Itoa(p), fmt.Sprintf("The minimal polynomial is x^%d - a, whose degree is %d.", p, p))

@@ -630,19 +630,19 @@ func (g *w11bPowersOfTenGen) Generate(ctx generator.GeneratorContext) generator.
 			q = fmt.Sprintf("What is ten raised to the power %d? (enter a number)", n)
 		case 2:
 			n = 5 + rand.Intn(5)
-			q = fmt.Sprintf("Write 10^%d as an ordinary number. (enter a number)", n)
+			q = fmt.Sprintf("Write $10^{%d}$ as an ordinary number. (enter a number)", n)
 		default:
 			n = 10 + rand.Intn(5)
-			q = fmt.Sprintf("A power of ten is written 10^%d. What is its value? (enter a number)", n)
+			q = fmt.Sprintf("A power of ten is written $10^{%d}$. What is its value? (enter a number)", n)
 		}
 		ans := w11bPow(10, n)
 		facts := map[string]string{}
 		w11bI(facts, "exponent", n)
-		ex := fmt.Sprintf("10^%d is a 1 followed by %d zeros, which is %d.", n, n, ans)
+		ex := fmt.Sprintf("$10^{%d}$ is a 1 followed by %d zeros, which is %d.", n, n, ans)
 		if n == 0 {
 			ex = "Any nonzero number raised to the power 0 equals 1."
 		} else if n == 1 {
-			ex = "The first power of ten is ten itself, so 10^1 = 10."
+			ex = "The first power of ten is ten itself, so $10^1 = 10$."
 		}
 		return w11bP(o, q, strconv.Itoa(ans), ex, facts)
 	})
@@ -661,20 +661,20 @@ func (g *w11bExpandedFormGen) Generate(ctx generator.GeneratorContext) generator
 		switch o {
 		case 1:
 			base, exp = 2, 3+rand.Intn(5)
-			q = fmt.Sprintf("What is the value of 2^%d? (enter a number)", exp)
+			q = fmt.Sprintf("What is the value of $2^{%d}$? (enter a number)", exp)
 		case 2:
 			base, exp = 3, 2+rand.Intn(8)
-			q = fmt.Sprintf("A power is written 3^%d. What is its value? (enter a number)", exp)
+			q = fmt.Sprintf("A power is written $3^{%d}$. What is its value? (enter a number)", exp)
 		default:
 			base, exp = 4+rand.Intn(2), 2+rand.Intn(5)
-			q = fmt.Sprintf("Evaluate %d^%d. (enter a number)", base, exp)
+			q = fmt.Sprintf("Evaluate $%d^{%d}$. (enter a number)", base, exp)
 		}
 		ans := w11bPow(base, exp)
 		facts := map[string]string{}
 		w11bI(facts, "base", base)
 		w11bI(facts, "exponent", exp)
 		return w11bP(o, q, strconv.Itoa(ans),
-			fmt.Sprintf("The exponent says how many copies of %d to multiply: %d^%d = %d.", base, base, exp, ans), facts)
+			fmt.Sprintf("The exponent says how many copies of %d to multiply: $%d^{%d} = %d$.", base, base, exp, ans), facts)
 	})
 }
 

@@ -105,7 +105,7 @@ func (g *workGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	return generator.Problem{
 		Question: fmt.Sprintf("A constant force \\\\(\\mathbf{F} = (%d, %d)\\\\) acts on an object that moves in a straight line from \\\\((0,0)\\\\) to \\\\((%d,%d)\\\\). Find the work done.", a, b, p, q),
 		Answer:   fmt.Sprintf("%d", a*p+b*q),
-		Explanation: fmt.Sprintf("Work is the integral of F along the path, and along a straight displacement it is the dot product of the force with it: %d*%d + %d*%d = %d.",
+		Explanation: fmt.Sprintf("Work is the integral of \\(\\mathbf{F}\\) along the path, and along a straight displacement it is the dot product of the force with it: \\(%d \\cdot %d + %d \\cdot %d = %d\\).",
 			a, p, b, q, a*p+b*q),
 		Facts: map[string]string{"work": fmt.Sprintf("%d", a*p+b*q)},
 	}

@@ -335,7 +335,7 @@ func (g *lagrangeGen) Generate(ctx generator.GeneratorContext) generator.Problem
 			r2 := r * r
 			maxVal := a * r2
 			ansStr := strconv.Itoa(maxVal)
-			q := fmt.Sprintf("Use Lagrange multipliers to find the maximum value of \\(f(x, y) = %d x^2 + %d y^2\\) on the circle \\(x^2 + y^2 = %d\\).", a, b, r2)
+			q := fmt.Sprintf("Use Lagrange multipliers to find the maximum value of \\(f(x, y) = %dx^2 + %dy^2\\) on the circle \\(x^2 + y^2 = %d\\).", a, b, r2)
 			if containsWord(q, ansStr) {
 				continue
 			}
@@ -368,7 +368,7 @@ func (g *lagrangeGen) Generate(ctx generator.GeneratorContext) generator.Problem
 			r2 := r * r
 			maxVal := r * pt.c
 			ansStr := strconv.Itoa(maxVal)
-			q := fmt.Sprintf("Use Lagrange multipliers to find the maximum value of \\(f(x, y) = %d x + %d y\\) subject to \\(x^2 + y^2 = %d\\).", pt.a, pt.b, r2)
+			q := fmt.Sprintf("Use Lagrange multipliers to find the maximum value of \\(f(x, y) = %dx + %dy\\) subject to \\(x^2 + y^2 = %d\\).", pt.a, pt.b, r2)
 			if containsWord(q, ansStr) {
 				continue
 			}
@@ -395,11 +395,11 @@ func (g *lagrangeGen) Generate(ctx generator.GeneratorContext) generator.Problem
 			halfS := s / 2
 			maxVal := c * halfS * halfS
 			ansStr := strconv.Itoa(maxVal)
-			q := fmt.Sprintf("Use Lagrange multipliers to find the largest value of \\(%d xy\\) subject to \\(x + y = %d\\) with \\(x, y > 0\\).", c, s)
+			q := fmt.Sprintf("Use Lagrange multipliers to find the largest value of \\(%dxy\\) subject to \\(x + y = %d\\) with \\(x, y > 0\\).", c, s)
 			if containsWord(q, ansStr) {
 				continue
 			}
-			ex := fmt.Sprintf("The Lagrange system \\(\\nabla f = \\lambda \\nabla g\\) for \\(f(x,y) = %d xy\\) and \\(g(x,y) = x + y = %d\\) yields \\(%d y = \\lambda\\) and \\(%d x = \\lambda\\), giving \\(x = y\\). Substituting into the constraint gives \\(2x = %d\\), so \\(x = y = %d\\). The maximum value is \\(%d(%d)(%d) = %d\\).",
+			ex := fmt.Sprintf("The Lagrange system \\(\\nabla f = \\lambda \\nabla g\\) for \\(f(x,y) = %dxy\\) and \\(g(x,y) = x + y = %d\\) yields \\(%d y = \\lambda\\) and \\(%d x = \\lambda\\), giving \\(x = y\\). Substituting into the constraint gives \\(2x = %d\\), so \\(x = y = %d\\). The maximum value is \\(%d(%d)(%d) = %d\\).",
 				c, s, c, c, s, halfS, c, halfS, halfS, maxVal)
 			return generator.Problem{
 				Question:    q,

@@ -804,7 +804,7 @@ func (g *quadSolveFactorGen) Generate(ctx generator.GeneratorContext) generator.
 		explanation = fmt.Sprintf("Factors: \\((x %+d)^2 = 0\\), so \\(x = %d\\) is the only root", -r1, r1)
 	}
 	return generator.Problem{
-		Question:    fmt.Sprintf("Solve: %s = 0", q),
+		Question:    fmt.Sprintf("Solve: \\(%s = 0\\)", q),
 		Answer:      answer,
 		Explanation: explanation,
 		Facts:       map[string]string{"q": q, "r1": strconv.Itoa(r1), "r2": strconv.Itoa(r2)},
@@ -882,7 +882,7 @@ func (g *quadFormulaGen) Generate(ctx generator.GeneratorContext) generator.Prob
 		explanation = fmt.Sprintf("\\(x = \\frac{%d \\pm \\sqrt{0}}{2} = %d\\) twice: the root is repeated.", b, r1)
 	}
 	return generator.Problem{
-		Question:    fmt.Sprintf("Solve using quadratic formula: %s = 0", q),
+		Question:    fmt.Sprintf("Solve using quadratic formula: \\(%s = 0\\)", q),
 		Answer:      answer,
 		Explanation: explanation,
 		Facts:       map[string]string{"q": q, "b": strconv.Itoa(b), "c": strconv.Itoa(c), "b2": strconv.Itoa(b * b), "four_c": strconv.Itoa(4 * c), "disc": strconv.Itoa(b*b - 4*c), "r1": strconv.Itoa(r1), "r2": strconv.Itoa(r2)},
@@ -1541,7 +1541,7 @@ func (g *eqPolyGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	c := r1 * r2
 	q := formatQuadratic(b, c)
 	return generator.Problem{
-		Question:    fmt.Sprintf("Solve polynomial: %s = 0", q),
+		Question:    fmt.Sprintf("Solve polynomial: \\(%s = 0\\)", q),
 		Answer:      fmt.Sprintf("%d,%d", r1, r2),
 		Explanation: fmt.Sprintf("\\((x %+d)(x %+d) = 0\\) → \\(x = %d\\) or \\(x = %d\\)", -r1, -r2, r1, r2),
 		Facts:       map[string]string{"q": q, "r1": strconv.Itoa(r1), "r2": strconv.Itoa(r2)},
@@ -1647,9 +1647,9 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		}
 		r := rats[rand.Intn(len(rats))]
 		return generator.Problem{
-			Question:    fmt.Sprintf("For the Dirichlet function D(x) (1 on rationals, 0 on irrationals), what is D(%s)? (enter a number)", r.val),
+			Question:    fmt.Sprintf("For the Dirichlet function \\(D(x)\\) (1 on rationals, 0 on irrationals), what is \\(D(%s)\\)? (enter a number)", r.val),
 			Answer:      "1",
-			Explanation: fmt.Sprintf("%s is a rational number, so by definition D(%s) = 1.", r.val, r.val),
+			Explanation: fmt.Sprintf("%s is a rational number, so by definition \\(D(%s) = 1\\).", r.val, r.val),
 			Facts:       map[string]string{"input": r.val, "kind": "rational", "answer": "1"},
 		}
 	case 1:
@@ -1664,9 +1664,9 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		}
 		ir := irrats[rand.Intn(len(irrats))]
 		return generator.Problem{
-			Question:    fmt.Sprintf("For the Dirichlet function D(x) (1 on rationals, 0 on irrationals), what is D(%s)? (enter a number)", ir.val),
+			Question:    fmt.Sprintf("For the Dirichlet function \\(D(x)\\) (1 on rationals, 0 on irrationals), what is \\(D(%s)\\)? (enter a number)", ir.val),
 			Answer:      "0",
-			Explanation: fmt.Sprintf("%s is an irrational number, so by definition D(%s) = 0.", ir.val, ir.val),
+			Explanation: fmt.Sprintf("\\(%s\\) is an irrational number, so by definition \\(D(%s) = 0\\).", ir.val, ir.val),
 			Facts:       map[string]string{"input": ir.val, "kind": "irrational", "answer": "0"},
 		}
 	case 2:
@@ -1679,9 +1679,9 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 			val := rats[rand.Intn(len(rats))]
 			ans := strconv.Itoa(a + b)
 			return generator.Problem{
-				Question:    fmt.Sprintf("Let D(x) be the Dirichlet function. What is %d D(%s) + %d? (enter a number)", a, val, b),
+				Question:    fmt.Sprintf("Let \\(D(x)\\) be the Dirichlet function. What is \\(%d D(%s) + %d\\)? (enter a number)", a, val, b),
 				Answer:      ans,
-				Explanation: fmt.Sprintf("Since %s is rational, D(%s) = 1. Thus %d(1) + %d = %s.", val, val, a, b, ans),
+				Explanation: fmt.Sprintf("Since \\(%s\\) is rational, \\(D(%s) = 1\\). Thus \\(%d(1) + %d = %s\\).", val, val, a, b, ans),
 				Facts:       map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "input": val, "answer": ans},
 			}
 		}
@@ -1689,9 +1689,9 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		val := irrats[rand.Intn(len(irrats))]
 		ans := strconv.Itoa(b)
 		return generator.Problem{
-			Question:    fmt.Sprintf("Let D(x) be the Dirichlet function. What is %d D(%s) + %d? (enter a number)", a, val, b),
+			Question:    fmt.Sprintf("Let \\(D(x)\\) be the Dirichlet function. What is \\(%d D(%s) + %d\\)? (enter a number)", a, val, b),
 			Answer:      ans,
-			Explanation: fmt.Sprintf("Since %s is irrational, D(%s) = 0. Thus %d(0) + %d = %s.", val, val, a, b, ans),
+			Explanation: fmt.Sprintf("Since \\(%s\\) is irrational, \\(D(%s) = 0\\). Thus \\(%d(0) + %d = %s\\).", val, val, a, b, ans),
 			Facts:       map[string]string{"a": strconv.Itoa(a), "b": strconv.Itoa(b), "input": val, "answer": ans},
 		}
 	default:
@@ -1708,8 +1708,8 @@ func (g *funcDirichletGen) Generate(ctx generator.GeneratorContext) generator.Pr
 			{"Is the Dirichlet function Riemann integrable on [0, 1]? (yes/no)", "no", "Upper Darboux sums equal 1 and lower sums equal 0, so it is not Riemann integrable."},
 			{"Is the Dirichlet function Lebesgue integrable on [0, 1]? (yes/no)", "yes", "The rationals have Lebesgue measure 0, so the function equals 0 almost everywhere and is Lebesgue integrable."},
 			{"What is the Lebesgue integral of the Dirichlet function over [0, 1]? (enter a number)", "0", "Since rationals have measure 0, the Lebesgue integral over [0, 1] is exactly 0."},
-			{"Is the Dirichlet function an even function satisfying D(-x) = D(x)? (yes/no)", "yes", "-x is rational if and only if x is rational, so D(-x) = D(x)."},
-			{"Is the Dirichlet function bounded on the real line? (yes/no)", "yes", "The range of D(x) is {0, 1}, which is bounded."},
+			{"Is the Dirichlet function an even function satisfying D(-x) = D(x)? (yes/no)", "yes", "\\(-x\\) is rational if and only if \\(x\\) is rational, so \\(D(-x) = D(x)\\)."},
+			{"Is the Dirichlet function bounded on the real line? (yes/no)", "yes", "The range of \\(D(x)\\) is \\(\\{0, 1\\}\\), which is bounded."},
 		}
 		p := props[rand.Intn(len(props))]
 		return generator.Problem{
@@ -2411,7 +2411,7 @@ func (g *quadQuadraticGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		c := r1 * r2
 		lo := min(r1, r2)
 		return generator.Problem{
-			Question:    fmt.Sprintf("Solve with the quadratic formula: %s = 0. What is the smaller root? (enter a number)", formatQuadratic(b, c)),
+			Question:    fmt.Sprintf("Solve with the quadratic formula: \\(%s = 0\\). What is the smaller root? (enter a number)", formatQuadratic(b, c)),
 			Answer:      fmt.Sprintf("%d", lo),
 			Explanation: fmt.Sprintf("\\(x = [-b \\pm \\sqrt{b^{2}-4ac}]/(2a)\\) gives \\(x = %d\\) or \\(x = %d\\); the smaller root is %d. The formula solves \\(ax^{2} + bx + c = 0\\).", r1, r2, lo),
 			Facts:       map[string]string{"q": formatQuadratic(b, c), "r1": strconv.Itoa(r1), "r2": strconv.Itoa(r2), "lo": strconv.Itoa(lo)},

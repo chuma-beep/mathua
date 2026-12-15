@@ -1,6 +1,6 @@
 {
   "concept": "alg.quad.formula",
-  "setup": "You are solving [[q]] = 0 with the quadratic formula.",
+  "setup": "You are solving $[[q]] = 0$ with the quadratic formula.",
   "steps": [
     {
       "fact": "b",

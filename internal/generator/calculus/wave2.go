@@ -34,16 +34,16 @@ func (g *conjugateLimitGen) Generate(ctx generator.GeneratorContext) generator.P
 	switch kp {
 	case 1:
 		answer = m
-		question = fmt.Sprintf("The limit \\(\\lim_{x→%d}(\\sqrt{x + %d} - %d)/(x - %d)\\) equals \\(1/(2m)\\). What is m? (enter a number)", a, k, m, a)
+		question = fmt.Sprintf("The limit \\(\\lim_{x \\to %d}(\\sqrt{x + %d} - %d)/(x - %d)\\) equals \\(1/(2m)\\). What is m? (enter a number)", a, k, m, a)
 		explanation = fmt.Sprintf("Multiply by the conjugate. The limit is \\(1/(2\\sqrt{%d}) = 1/(2·%d)\\), so \\(m = %d\\).", m*m, m, m)
 	case 2:
 		answer = 2 * m
-		question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(\\sqrt{x + %d} - %d)/(x - %d)\\) in the form \\(1/k\\). What is k? (enter a number)", a, k, m, a)
+		question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(\\sqrt{x + %d} - %d)/(x - %d)\\) in the form \\(1/k\\). What is k? (enter a number)", a, k, m, a)
 		explanation = fmt.Sprintf("After multiplying by the conjugate, the limit is \\(1/(2·%d) = 1/%d\\), so \\(k = %d\\).", m, 2*m, 2*m)
 	default:
 		base = rand.Intn(5) + 2
 		answer = 2 * base
-		question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(x - %d)/(\\sqrt{x} - %d)\\). (enter a number)", base*base, base*base, base)
+		question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(x - %d)/(\\sqrt{x} - %d)\\). (enter a number)", base*base, base*base, base)
 		explanation = fmt.Sprintf("Factor \\(x - %d = (\\sqrt{x} - %d)(\\sqrt{x} + %d)\\). The quotient tends to \\(2·%d = %d\\).", base*base, base, base, base, answer)
 	}
 
@@ -72,14 +72,14 @@ func (g *complexFractionLimitGen) Generate(ctx generator.GeneratorContext) gener
 	switch kp {
 	case 1:
 		if rand.Intn(2) == 0 {
-			question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(1/x - 1/%d)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", a, a, a)
+			question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(1/x - 1/%d)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", a, a, a)
 			explanation = fmt.Sprintf("Combine the fractions: \\((1/x - 1/%d)/(x - %d) = -1/(%d x)\\), whose limit is \\(-1/%d\\).", a, a, a, a*a)
 		} else {
 			// A squared reciprocal has a steeper singular part, so the limit is
 			// -2/a^3. The denominator a is even, which keeps k = a^3/2 whole.
 			b = 2 * randRange(ctx.Difficulty, 1, 10)
 			answer = b * b * b / 2
-			question = fmt.Sprintf("Evaluate \\(\\lim_{x→%d}(1/x^2 - 1/%d^2)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", b, b, b)
+			question = fmt.Sprintf("Evaluate \\(\\lim_{x \\to %d}(1/x^2 - 1/%d^2)/(x - %d)\\). The limit is \\(-1/k\\). What is k? (enter a number)", b, b, b)
 			explanation = fmt.Sprintf("Factor \\(1/x^2 - 1/%d^2 = -(x - %d)(x + %d)/(%d^2x^2)\\). After cancelling \\(x - %d\\) the limit is \\(-2/%d^3 = -1/%d\\).", b, b, b, b, b, b, answer)
 		}
 	case 2:
@@ -139,7 +139,7 @@ func (g *absoluteValueLimitGen) Generate(ctx generator.GeneratorContext) generat
 		if mirrored {
 			form = "|x - %d|/(%d - x)"
 		}
-		question = fmt.Sprintf("For \\(f(x) = "+form+"\\), what is the left-hand limit as \\(x → %d\\)? (enter a number)", a, a, a)
+		question = fmt.Sprintf("For \\(f(x) = "+form+"\\), what is the left-hand limit as \\(x \\to %d\\)? (enter a number)", a, a, a)
 		if mirrored {
 			explanation = fmt.Sprintf("For \\(x < %d\\), \\(|x - %d| = %d - x\\), so the quotient is 1 throughout the left side.", a, a, a)
 		} else {
@@ -154,7 +154,7 @@ func (g *absoluteValueLimitGen) Generate(ctx generator.GeneratorContext) generat
 		if mirrored {
 			form = "|x - %d|/(%d - x)"
 		}
-		question = fmt.Sprintf("For \\(f(x) = "+form+"\\), what is the right-hand limit as \\(x → %d\\)? (enter a number)", a, a, a)
+		question = fmt.Sprintf("For \\(f(x) = "+form+"\\), what is the right-hand limit as \\(x \\to %d\\)? (enter a number)", a, a, a)
 		if mirrored {
 			explanation = fmt.Sprintf("For \\(x > %d\\), \\(|x - %d| = x - %d\\), so the quotient is -1 throughout the right side.", a, a, a)
 		} else {
@@ -164,21 +164,21 @@ func (g *absoluteValueLimitGen) Generate(ctx generator.GeneratorContext) generat
 		switch rand.Intn(3) {
 		case 0:
 			form = "jump"
-			question = fmt.Sprintf("For \\(f(x) = |x - %d|/(x - %d)\\), does the two-sided limit as \\(x → %d\\) exist? Enter 1 for yes and 0 for no.", a, a, a)
+			question = fmt.Sprintf("For \\(f(x) = |x - %d|/(x - %d)\\), does the two-sided limit as \\(x \\to %d\\) exist? Enter 1 for yes and 0 for no.", a, a, a)
 			explanation = "The left limit is -1 and the right limit is 1. They disagree, so the two-sided limit does not exist."
 		case 1:
 			// The absolute value itself is continuous, so this limit exists even
 			// though the quotient above jumps.
 			answer = 0
 			form = "continuous"
-			question = fmt.Sprintf("For \\(f(x) = |x - %d|\\), what is the two-sided limit as \\(x → %d\\)? (enter a number)", a, a)
+			question = fmt.Sprintf("For \\(f(x) = |x - %d|\\), what is the two-sided limit as \\(x \\to %d\\)? (enter a number)", a, a)
 			explanation = fmt.Sprintf("The absolute value is continuous at \\(x = %d\\), so the limit is \\(f(%d) = 0\\).", a, a)
 		default:
 			// Away from the corner the ratio of the two absolute values is
 			// identically one, so the hole does not affect the limit.
 			answer = 1
 			form = "ratio"
-			question = fmt.Sprintf("For \\(f(x) = |x - %d|/|x - %d|\\) with \\(x \\ne %d\\), what is the two-sided limit as \\(x → %d\\)? (enter a number)", a, a, a, a)
+			question = fmt.Sprintf("For \\(f(x) = |x - %d|/|x - %d|\\) with \\(x \\ne %d\\), what is the two-sided limit as \\(x \\to %d\\)? (enter a number)", a, a, a, a)
 			explanation = "For every point other than the corner both absolute values agree, so the quotient is 1 and the limit is 1."
 		}
 	}
@@ -272,17 +272,17 @@ func (g *piecewiseDerivativeGen) Generate(ctx generator.GeneratorContext) genera
 	switch kp {
 	case 1:
 		answer = a
-		question = fmt.Sprintf("For \\(f(x) = %s\\) when \\(x < %d\\), and \\(f(x) = %s\\) when \\(x ≥ %d\\), what is the left-hand derivative at \\(x = %d\\)? (enter a number)",
+		question = fmt.Sprintf("For \\(f(x) = %s\\) when \\(x < %d\\), and \\(f(x) = %s\\) when \\(x \\ge %d\\), what is the left-hand derivative at \\(x = %d\\)? (enter a number)",
 			formatCalcLine(a, b), boundary, formatCalcLine(c, d), boundary, boundary)
 		explanation = fmt.Sprintf("The left branch has slope %d, so the left-hand derivative is %d.", a, a)
 	case 2:
 		answer = c
-		question = fmt.Sprintf("For \\(f(x) = %s\\) when \\(x < %d\\), and \\(f(x) = %s\\) when \\(x ≥ %d\\), what is the right-hand derivative at \\(x = %d\\)? (enter a number)",
+		question = fmt.Sprintf("For \\(f(x) = %s\\) when \\(x < %d\\), and \\(f(x) = %s\\) when \\(x \\ge %d\\), what is the right-hand derivative at \\(x = %d\\)? (enter a number)",
 			formatCalcLine(a, b), boundary, formatCalcLine(c, d), boundary, boundary)
 		explanation = fmt.Sprintf("The right branch has slope %d, so the right-hand derivative is %d.", c, c)
 	case 3:
 		answer = b
-		question = fmt.Sprintf("For \\(f(x) = %s\\) when \\(x < %d\\), and \\(f(x) = %s + c\\) when \\(x ≥ %d\\), what value of c makes f differentiable at \\(x = %d\\)? (enter a number)",
+		question = fmt.Sprintf("For \\(f(x) = %s\\) when \\(x < %d\\), and \\(f(x) = %s + c\\) when \\(x \\ge %d\\), what value of \\(c\\) makes \\(f\\) differentiable at \\(x = %d\\)? (enter a number)",
 			formatCalcLine(a, b), boundary, formatCalcLine(a, 0), boundary, boundary)
 		explanation = fmt.Sprintf("At \\(x = %d\\) the branches must meet: \\(%d·%d + (%d) = %d·%d + c\\), so c = %d. Their slopes are already both %d.", boundary, a, boundary, b, a, boundary, b, a)
 	}
@@ -528,7 +528,7 @@ func (g *totalDistanceGen) Generate(ctx generator.GeneratorContext) generator.Pr
 		explanation = fmt.Sprintf("\\(v(t) = 0\\) at \\(t = %d\\), and the velocity changes sign there.", a)
 	case 2:
 		answer = left
-		question = fmt.Sprintf("A particle has velocity \\(v(t) = t - %d\\) on \\([0, %d]\\). What distance does it travel while \\(v ≤ 0\\)? (enter a number)", a, b)
+		question = fmt.Sprintf("A particle has velocity \\(v(t) = t - %d\\) on \\([0, %d]\\). What distance does it travel while \\(v \\le 0\\)? (enter a number)", a, b)
 		explanation = fmt.Sprintf("On \\([0, %d]\\) the speed is \\(%d - t\\), so the distance is \\(\\int_0^{%d}(%d - t)dt = %d\\).", a, a, a, a, left)
 	default:
 		answer = left + right
@@ -565,15 +565,15 @@ func (g *piecewiseIntegralGen) Generate(ctx generator.GeneratorContext) generato
 	switch kp {
 	case 1:
 		answer = left
-		question = fmt.Sprintf("For \\(f(x) = %d\\) when \\(x < %d\\) and \\(f(x) = %d\\) when \\(x ≥ %d\\), what is \\(\\int_0^{%d} f(x)dx\\)? (enter a number)", a, c, b, c, c)
+		question = fmt.Sprintf("For \\(f(x) = %d\\) when \\(x < %d\\) and \\(f(x) = %d\\) when \\(x \\ge %d\\), what is \\(\\int_0^{%d} f(x)dx\\)? (enter a number)", a, c, b, c, c)
 		explanation = fmt.Sprintf("On \\([0, %d]\\) the function is constantly %d, so the integral is \\(%d × %d = %d\\).", c, a, a, c, left)
 	case 2:
 		answer = right
-		question = fmt.Sprintf("For \\(f(x) = %d\\) when \\(x < %d\\) and \\(f(x) = %d\\) when \\(x ≥ %d\\), what is \\(\\int_%d^{%d} f(x)dx\\)? (enter a number)", a, c, b, c, c, d)
+		question = fmt.Sprintf("For \\(f(x) = %d\\) when \\(x < %d\\) and \\(f(x) = %d\\) when \\(x \\ge %d\\), what is \\(\\int_%d^{%d} f(x)dx\\)? (enter a number)", a, c, b, c, c, d)
 		explanation = fmt.Sprintf("On \\([%d, %d]\\) the function is constantly %d, so the integral is \\(%d × %d = %d\\).", c, d, b, b, d-c, right)
 	default:
 		answer = left + right
-		question = fmt.Sprintf("For \\(f(x) = %d\\) when \\(x < %d\\) and \\(f(x) = %d\\) when \\(x ≥ %d\\), what is \\(\\int_0^{%d} f(x)dx\\)? (enter a number)", a, c, b, c, d)
+		question = fmt.Sprintf("For \\(f(x) = %d\\) when \\(x < %d\\) and \\(f(x) = %d\\) when \\(x \\ge %d\\), what is \\(\\int_0^{%d} f(x)dx\\)? (enter a number)", a, c, b, c, d)
 		explanation = fmt.Sprintf("Split at %d: the left part is %d and the right part is %d, so the total is %d.", c, left, right, left+right)
 	}
 

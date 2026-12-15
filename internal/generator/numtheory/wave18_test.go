@@ -419,3 +419,65 @@ func TestWave18AnswersRecompute(t *testing.T) {
 		})
 	}
 }
+
+// Legendre's three-square theorem: n is a sum of three squares exactly when n
+// is not of the form 4^a(8b+7). Factors of four are divided out, not factors of
+// two, so 14 = 9 + 4 + 1 is a sum of three squares although its odd part is 7.
+func wave18IsThreeSquares(n int) bool {
+	for a := 0; a*a <= n; a++ {
+		for b := a; a*a+b*b <= n; b++ {
+			for c := b; a*a+b*b+c*c <= n; c++ {
+				if a*a+b*b+c*c == n {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// wave18ThreeSquaresDraws draws with fixed seeds until every n in [10, 200]
+// has appeared, and keeps one problem for each n.
+func wave18ThreeSquaresDraws(t *testing.T, ordinal int) map[int]generator.Problem {
+	t.Helper()
+	reg := wave18Registry(t)
+	byN := map[int]generator.Problem{}
+	for seed := int64(1); seed <= 20000 && len(byN) < 191; seed++ {
+		p, err := reg.GenerateContext("nt.dio.three_squares", generator.GeneratorContext{KPOrdinal: ordinal, Seed: seed})
+		if err != nil {
+			t.Fatalf("ordinal %d: %v", ordinal, err)
+		}
+		byN[wave18Fact(t, p, "n")] = p
+	}
+	if len(byN) != 191 {
+		t.Fatalf("ordinal %d: drew %d of the 191 values of n in [10, 200]", ordinal, len(byN))
+	}
+	return byN
+}
+
+func TestWave18ThreeSquaresStatesLegendre(t *testing.T) {
+	byN := wave18ThreeSquaresDraws(t, 2)
+	for n := 10; n <= 200; n++ {
+		p := byN[n]
+		want := "0"
+		if wave18IsThreeSquares(n) {
+			want = "1"
+		}
+		if p.Answer != want {
+			t.Fatalf("n = %d: answer = %q, brute force gives %s\n%s", n, p.Answer, want, p.Question)
+		}
+		if !strings.Contains(p.Question, "four to the a") || strings.Contains(p.Question, "odd part") {
+			t.Fatalf("n = %d: the question does not state the 4^a(8b+7) form\n%s", n, p.Question)
+		}
+	}
+}
+
+// Removing factors of four can leave an even number, so it is not the odd part.
+func TestWave18ThreeSquaresRemainderIsNotCalledOdd(t *testing.T) {
+	byN := wave18ThreeSquaresDraws(t, 3)
+	for n := 10; n <= 200; n++ {
+		if strings.Contains(byN[n].Explanation, "odd part") {
+			t.Fatalf("n = %d: %s", n, byN[n].Explanation)
+		}
+	}
+}

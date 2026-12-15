@@ -101,7 +101,7 @@ func w4TestComplexAnswer(t *testing.T, kind string, kp int, p generator.Problem)
 				return 1
 			case strings.Contains(p.Question, "on the branch cut"):
 				return w4TestInt(t, p, "on_cut")
-			case strings.Contains(p.Question, "multiples of pi i"):
+			case strings.Contains(p.Question, "multiples of $\\pi i$"):
 				return 2
 			default:
 				return 0
@@ -112,7 +112,7 @@ func w4TestComplexAnswer(t *testing.T, kind string, kp int, p generator.Problem)
 				return 0
 			case strings.Contains(p.Question, "negative real axis"):
 				return 1
-			case strings.Contains(p.Question, "Log(zw)"):
+			case strings.Contains(p.Question, "\\operatorname{Log}(zw)"):
 				return 0
 			default:
 				return w4TestInt(t, p, "k")

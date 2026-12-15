@@ -103,14 +103,14 @@ func conicClassifyProblem() generator.Problem {
 		switch class {
 		case "circle":
 			r := rand.Intn(7) + 2
-			return fmt.Sprintf("x^2 + y^2 = %d", r*r)
+			return fmt.Sprintf("\\(x^2 + y^2 = %d\\)", r*r)
 		case "ellipse":
 			p := rand.Intn(7) + 2
 			q := rand.Intn(7) + 2
 			for q == p {
 				q = rand.Intn(7) + 2
 			}
-			return fmt.Sprintf("x^2/%d + y^2/%d = 1", p*p, q*q)
+			return fmt.Sprintf("\\(x^2/%d + y^2/%d = 1\\)", p*p, q*q)
 		case "parabola":
 			a := rand.Intn(3) + 1
 			if rand.Intn(2) == 0 {
@@ -118,11 +118,11 @@ func conicClassifyProblem() generator.Problem {
 			}
 			b := rand.Intn(7) - 3
 			c := rand.Intn(11) - 5
-			return "y = " + formatPoly(polyTerm{a, 2}, polyTerm{b, 1}, polyTerm{c, 0})
+			return "\\(y = " + formatPoly(polyTerm{a, 2}, polyTerm{b, 1}, polyTerm{c, 0}) + "\\)"
 		default:
 			p := rand.Intn(7) + 2
 			q := rand.Intn(7) + 2
-			return fmt.Sprintf("x^2/%d - y^2/%d = 1", p*p, q*q)
+			return fmt.Sprintf("\\(x^2/%d - y^2/%d = 1\\)", p*p, q*q)
 		}
 	}
 	pool := make([]algVerdict, 0, 16)

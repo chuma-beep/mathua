@@ -55,10 +55,10 @@ type brouwerVariant struct {
 var brouwerVariants = []brouwerVariant{
 	{
 		kind:   proof.KindAssumption,
-		prompt: "The claim is: every continuous self-map of the closed unit ball in finite-dimensional R^n has a fixed point. Select the assumptions that are necessary for this claim.",
+		prompt: "The claim is: every continuous self-map of the closed unit ball in finite-dimensional $\\mathbb{R}^n$ has a fixed point. Select the assumptions that are necessary for this claim.",
 		assumptions: []string{
-			"The ambient space is finite-dimensional real Euclidean space R^n.",
-			"The domain is closed in R^n.",
+			"The ambient space is finite-dimensional real Euclidean space $\\mathbb{R}^n$.",
+			"The domain is closed in $\\mathbb{R}^n$.",
 			"The domain is bounded.",
 			"The map is continuous.",
 			"The map sends the closed unit ball into itself.",
@@ -104,15 +104,15 @@ var brouwerVariants = []brouwerVariant{
 	{
 		prompt: "Arrange these steps into the retraction proof of Brouwer's fixed point theorem, including the dimension-two and general no-retraction arguments.",
 		steps: []string{
-			"Assume f is a continuous self-map of the closed ball B^n with no fixed point.",
-			"For each x, let r(x) be the boundary point where the ray from f(x) through x meets the sphere S^{n-1}.",
+			"Assume $f$ is a continuous self-map of the closed ball $B^n$ with no fixed point.",
+			"For each $x$, let $r(x)$ be the boundary point where the ray from $f(x)$ through $x$ meets the sphere $S^{n-1}$.",
 			"Explicitly, r(x) = f(x) + t(x)(x - f(x)) where t(x) >= 0 is the larger root of ||f(x) + t(x)(x - f(x))|| = 1, the far intersection of the ray with the sphere; this is continuous because x - f(x) is never zero and that root depends continuously on x.",
 			"Every boundary point x satisfies r(x) = x, because the ray from f(x) through x meets the sphere at x itself.",
-			"Thus r is a continuous map from B^n onto S^{n-1} that fixes S^{n-1}, which is a retraction.",
-			"In dimension 2, pi_1(S^1) = Z and pi_1(D^2) = 0, so a retraction would force the identity on Z to factor through the zero group, which is impossible.",
-			"In dimension 1, the continuous image of the connected interval D^1 is connected, so it cannot be the two-point sphere S^0; no retraction exists.",
-			"In dimensions n >= 3, H_{n-1}(S^{n-1}) = Z and H_{n-1}(B^n) = 0, so a retraction would force the identity on Z to factor through the zero group, which is impossible.",
-			"Every n >= 1 falls under dimension 1, dimension 2 or n >= 3, so no retraction from B^n onto S^{n-1} exists.",
+			"Thus $r$ is a continuous map from $B^n$ onto $S^{n-1}$ that fixes $S^{n-1}$, which is a retraction.",
+			"In dimension 2, $\\pi_1(S^1) = \\mathbb{Z}$ and $\\pi_1(D^2) = 0$, so a retraction would force the identity on $\\mathbb{Z}$ to factor through the zero group, which is impossible.",
+			"In dimension 1, the continuous image of the connected interval $D^1$ is connected, so it cannot be the two-point sphere $S^0$; no retraction exists.",
+			"In dimensions $n \\ge 3$, $H_{n-1}(S^{n-1}) = \\mathbb{Z}$ and $H_{n-1}(B^n) = 0$, so a retraction would force the identity on $\\mathbb{Z}$ to factor through the zero group, which is impossible.",
+			"Every $n \\ge 1$ falls under dimension 1, dimension 2 or $n \\ge 3$, so no retraction from $B^n$ onto $S^{n-1}$ exists.",
 			"The assumption was false, so f has a fixed point.",
 		},
 		// The formula and the boundary-fixing fact both depend only on the ray

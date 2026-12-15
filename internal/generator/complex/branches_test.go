@@ -49,7 +49,7 @@ func TestBranchesPracticeMatchesTheLessonConvention(t *testing.T) {
 					if p.Answer != strconv.Itoa(onCut) {
 						t.Fatalf("branches kp2: answer = %s, want on_cut %d", p.Answer, onCut)
 					}
-				case strings.Contains(p.Question, "multiples of pi i"):
+				case strings.Contains(p.Question, "multiples of $\\pi i$"):
 					if p.Answer != "2" {
 						t.Fatalf("branches kp2: jump item must answer 2, got %s", p.Answer)
 					}
@@ -68,7 +68,7 @@ func TestBranchesPracticeMatchesTheLessonConvention(t *testing.T) {
 					if p.Answer != "1" {
 						t.Fatalf("branches kp3: slit plane has a branch, got %s", p.Answer)
 					}
-				case strings.Contains(p.Question, "Log(zw)"):
+				case strings.Contains(p.Question, "\\operatorname{Log}(zw)"):
 					if p.Answer != "0" {
 						t.Fatalf("branches kp3: principal Log does not distribute, got %s", p.Answer)
 					}
