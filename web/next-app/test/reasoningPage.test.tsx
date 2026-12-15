@@ -16,6 +16,10 @@ vi.mock('../hooks/useTheme', () => ({
   useTheme: () => ({ mounted: true, theme: 'light', toggleTheme: vi.fn() }),
 }))
 
+vi.mock('../components/app-shell', () => ({
+  default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+}))
+
 vi.mock('../lib/api', () => ({
   getErrorMessage: (err: unknown) => String(err),
   listReasoningExercises: (query?: unknown) => listExercises(query),

@@ -3,14 +3,17 @@
 import { type ReactNode } from 'react'
 import Link from 'next/link'
 import { useTheme } from '../../hooks/useTheme'
+import AppShell from '../app-shell'
 import {
   ChevronsLeft,
   ChevronsRight,
   Close,
   Layers,
+  PanelLeft,
   SunMoon,
 } from '../icons'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
+import { SidebarTrigger } from '../ui/sidebar'
 import AIModelButton from '../ai/AIModelButton'
 import type { ReasoningWorkspaceTab } from './types'
 
@@ -63,13 +66,22 @@ export default function ReasoningShell({
     }`
 
   return (
-    <div className="min-h-dvh flex flex-col bg-mathua-bg text-mathua-primary overflow-x-clip">
-      {/* Dedicated workspace top bar: 2 clean rows on mobile (< md), 1 sleek row on md+ */}
-      <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
-        <div className="flex h-12 md:h-14 items-center justify-between gap-2 px-3 sm:px-5">
-          {/* Left: Brand, back link and desktop list toggle */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <Link
+    <AppShell defaultSidebarOpen={false} hideMobileHeader hideBottomTabs>
+      <div className="min-h-dvh flex flex-col bg-mathua-bg text-mathua-primary overflow-x-clip">
+        {/* Dedicated workspace top bar: 2 clean rows on mobile (< md), 1 sleek row on md+ */}
+        <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
+          <div className="flex h-12 md:h-14 items-center justify-between gap-2 px-3 sm:px-5">
+            {/* Left: Sidebar toggle, Brand, back link and desktop list toggle */}
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              <SidebarTrigger
+                variant="outline"
+                aria-label="Toggle Mathua sidebar"
+                title="Toggle Mathua sidebar"
+                className="h-8 w-8 min-h-0 min-w-0 shrink-0 rounded-none border-mathua-border bg-mathua-bg text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
+              >
+                <PanelLeft size={14} isAnimated={false} />
+              </SidebarTrigger>
+              <Link
               href="/profile"
               className="inline-flex h-9 items-center gap-1.5 sm:gap-2 font-mono text-xs text-mathua-secondary hover:text-mathua-blue no-underline shrink-0"
               aria-label="Back to Mathua"
@@ -281,6 +293,7 @@ export default function ReasoningShell({
       <main className="flex-1 flex flex-col min-w-0">
         {children}
       </main>
-    </div>
+      </div>
+    </AppShell>
   )
 }

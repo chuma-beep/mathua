@@ -253,7 +253,8 @@ const SidebarTrigger = React.forwardRef<
   React.ElementRef<typeof Button>,
   React.ComponentProps<typeof Button>
 >(({ className, onClick, children, ...props }, ref) => {
-  const { toggleSidebar } = useSidebar()
+  const sidebar = React.useContext(SidebarContext)
+  if (!sidebar) return null
   return (
     <Button
       ref={ref}
@@ -263,7 +264,7 @@ const SidebarTrigger = React.forwardRef<
       className={cn('h-11 w-11 min-h-[44px] min-w-[44px]', className)}
       onClick={(event) => {
         onClick?.(event)
-        toggleSidebar()
+        sidebar.toggleSidebar()
       }}
       aria-label="Toggle sidebar"
       {...props}

@@ -15,13 +15,22 @@ import { resolveAvatar } from '../lib/dicebear'
 
 type AppShellProps = {
   children: React.ReactNode
+  defaultSidebarOpen?: boolean
+  hideMobileHeader?: boolean
+  hideBottomTabs?: boolean
 } & Partial<AppSidebarProps>
 
 // The product chrome. Public pages keep Header; the signed-in app uses the
 // sidebar that /profile already proved. Every page that adopts this shell gets
 // the same mobile trigger, the same rail and the same bottom tabs, so no branch
 // can quietly ship without navigation.
-export default function AppShell({ children, ...overrides }: AppShellProps) {
+export default function AppShell({
+  children,
+  defaultSidebarOpen,
+  hideMobileHeader = false,
+  hideBottomTabs = false,
+  ...overrides
+}: AppShellProps) {
   const { loggedIn, user } = useAuthState()
   const [dueReviews, setDueReviews] = useState<number | undefined>(undefined)
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined)
@@ -271,7 +280,7 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
 
   return (
     <>
-      <SidebarProvider>
+      <SidebarProvider defaultOpen={defaultSidebarOpen}>
         <AppSidebar
           name={overrides.name ?? user?.name ?? 'Guest'}
           studentId={overrides.studentId ?? user?.student_id ?? 'guest'}
@@ -296,32 +305,34 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
           }
         />
         <SidebarInset>
-          <div className="mb-2 flex items-center justify-between md:hidden px-4 sm:px-6 pt-8">
-            <SidebarTrigger variant="ghost" className="flex-col gap-0.5">
-              <span aria-hidden="true" className="font-mono text-sm text-mathua-blue">λ</span>
-              <ChevronsRight size={10} className="text-mathua-muted" />
-            </SidebarTrigger>
-            <Link
-              href="/my-reports"
-              aria-label={
-                notificationUnread === 0
-                  ? 'Notifications'
-                  : notificationUnread === 1
-                    ? '1 unread notification'
-                    : `${notificationUnread} unread notifications`
-              }
-              title="Open notifications"
-              className="relative flex h-11 w-11 items-center justify-center text-mathua-muted hover:text-mathua-blue"
-            >
-              <Bell />
-              {notificationUnread > 0 && (
-                <span
-                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-mathua-red"
-                  aria-hidden="true"
-                />
-              )}
-            </Link>
-          </div>
+          {!hideMobileHeader && (
+            <div className="mb-2 flex items-center justify-between md:hidden px-4 sm:px-6 pt-8">
+              <SidebarTrigger variant="ghost" className="flex-col gap-0.5">
+                <span aria-hidden="true" className="font-mono text-sm text-mathua-blue">λ</span>
+                <ChevronsRight size={10} className="text-mathua-muted" />
+              </SidebarTrigger>
+              <Link
+                href="/my-reports"
+                aria-label={
+                  notificationUnread === 0
+                    ? 'Notifications'
+                    : notificationUnread === 1
+                      ? '1 unread notification'
+                      : `${notificationUnread} unread notifications`
+                }
+                title="Open notifications"
+                className="relative flex h-11 w-11 items-center justify-center text-mathua-muted hover:text-mathua-blue"
+              >
+                <Bell />
+                {notificationUnread > 0 && (
+                  <span
+                    className="absolute right-2 top-2 h-2 w-2 rounded-full bg-mathua-red"
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            </div>
+          )}
           {/* A block child keeps page wrappers with mx-auto centred and full
               width. As flex items their auto margins would shrink-wrap them.
               It also fills the inset and pushes a direct footer to the bottom,
@@ -332,7 +343,7 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
           <div className="flex w-full min-w-0 flex-1 flex-col [&>*]:w-full [&>*:first-child:not(footer)]:grow">{children}</div>
         </SidebarInset>
       </SidebarProvider>
-      <BottomTabs />
+      {!hideBottomTabs && <BottomTabs />}
     </>
   )
 }

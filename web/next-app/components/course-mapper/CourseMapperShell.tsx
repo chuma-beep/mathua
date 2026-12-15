@@ -4,15 +4,18 @@ import { type ReactNode } from 'react'
 import Link from 'next/link'
 import { useTheme } from '../../hooks/useTheme'
 import AIModelButton from '../ai/AIModelButton'
+import AppShell from '../app-shell'
 import {
   ChevronsLeft,
   ChevronsRight,
   Close,
   Layers,
+  PanelLeft,
   Plus,
   SunMoon,
 } from '../icons'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
+import { SidebarTrigger } from '../ui/sidebar'
 
 export type CourseMapperTab = 'home' | 'overview' | 'review' | 'plan' | 'tutor' | 'dashboard'
 
@@ -82,13 +85,22 @@ export default function CourseMapperShell({
   ]
 
   return (
-    <div className="min-h-dvh flex flex-col overflow-x-clip bg-mathua-bg text-mathua-primary">
-      <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
-        {/* Row 1: Single-line nowrap workspace bar (never wraps on mobile) */}
-        <div className="flex h-12 sm:h-14 flex-nowrap items-center justify-between gap-2 px-3 sm:px-5">
-          {/* Left: Exit to Mathua + Course Mapper title / Course Switcher */}
-          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5 lg:flex-initial">
-            <Link
+    <AppShell defaultSidebarOpen={false} hideMobileHeader hideBottomTabs>
+      <div className="min-h-dvh flex flex-col overflow-x-clip bg-mathua-bg text-mathua-primary">
+        <header className="sticky top-0 z-30 shrink-0 border-b border-mathua-border bg-mathua-surface">
+          {/* Row 1: Single-line nowrap workspace bar (never wraps on mobile) */}
+          <div className="flex h-12 sm:h-14 flex-nowrap items-center justify-between gap-2 px-3 sm:px-5">
+            {/* Left: Sidebar toggle + Exit to Mathua + Course Mapper title / Course Switcher */}
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5 lg:flex-initial">
+              <SidebarTrigger
+                variant="outline"
+                aria-label="Toggle Mathua sidebar"
+                title="Toggle Mathua sidebar"
+                className="h-8 w-8 min-h-0 min-w-0 shrink-0 rounded-none border-mathua-border bg-mathua-bg text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
+              >
+                <PanelLeft size={14} isAnimated={false} />
+              </SidebarTrigger>
+              <Link
               href="/learn"
               aria-label="Back to Mathua"
               className="inline-flex h-8 shrink-0 items-center gap-1 font-mono text-xs text-mathua-secondary no-underline transition-colors hover:text-mathua-blue"
@@ -283,6 +295,7 @@ export default function CourseMapperShell({
       </header>
 
       <main className="flex flex-1 flex-col min-w-0">{children}</main>
-    </div>
+      </div>
+    </AppShell>
   )
 }
