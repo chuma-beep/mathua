@@ -22,6 +22,7 @@ type ProfileMenuProps = {
   avatarPreset?: number | null
   isAdmin?: boolean
   adminReports?: number
+  hasPlus?: boolean
 }
 
 // The profile photo is the account menu. Putting Admin here keeps it out of
@@ -38,6 +39,7 @@ export default function ProfileMenu({
   avatarPreset,
   isAdmin = false,
   adminReports = 0,
+  hasPlus,
 }: ProfileMenuProps) {
   return (
     <DropdownMenu>
@@ -73,12 +75,14 @@ export default function ProfileMenu({
             Settings
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className="rounded-none font-mono text-xs text-mathua-blue focus:bg-mathua-surface-elevated focus:text-mathua-blue">
-          <Link href="/upgrade">
-            <Plus size={15} aria-hidden="true" />
-            Mathua Plus
-          </Link>
-        </DropdownMenuItem>
+        {hasPlus !== true && (
+          <DropdownMenuItem asChild className="rounded-none font-mono text-xs text-mathua-blue focus:bg-mathua-surface-elevated focus:text-mathua-blue">
+            <Link href="/upgrade">
+              <Plus size={15} aria-hidden="true" />
+              Mathua Plus
+            </Link>
+          </DropdownMenuItem>
+        )}
         {isAdmin && (
           <>
             <DropdownMenuSeparator className="bg-mathua-border" />

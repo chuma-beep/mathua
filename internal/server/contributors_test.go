@@ -165,3 +165,36 @@ func TestContributorSelfApprovalByGitHubIdentityIsRefused(t *testing.T) {
 		t.Fatalf("self approval by linked GitHub id = %d: %s", rec.Code, rec.Body.String())
 	}
 }
+
+func TestOwnerReceivesPlusWithoutSubscription(t *testing.T) {
+	env := newAdminEnv(t)
+
+	// Owner resolves all Plus capabilities without a subscription or contributor row.
+	rec := env.do(t, "GET", "/api/entitlements", env.adminTok, "")
+	if rec.Code != 200 {
+		t.Fatalf("owner entitlements: %d %s", rec.Code, rec.Body.String())
+	}
+	var ent entitlements.Entitlement
+	if err := json.Unmarshal(rec.Body.Bytes(), &ent); err != nil {
+		t.Fatal(err)
+	}
+	if !ent.Premium || ent.Plan != entitlements.PlanPremium || ent.Status != entitlements.StatusOwner || ent.AccessSource != "owner" {
+		t.Fatalf("owner entitlement = %+v, want owner premium grant", ent)
+	}
+	if !ent.Allows(entitlements.CapabilityCourseMapper) || !ent.Allows(entitlements.CapabilityReasoningLab) {
+		t.Fatalf("owner missing Plus capabilities: %+v", ent.Capabilities)
+	}
+
+	// Billing status reports owner access clearly without prompting to subscribe.
+	rec = env.do(t, "GET", "/api/billing/status", env.adminTok, "")
+	if rec.Code != 200 {
+		t.Fatalf("owner billing status: %d %s", rec.Code, rec.Body.String())
+	}
+	var billing billingStatus
+	if err := json.Unmarshal(rec.Body.Bytes(), &billing); err != nil {
+		t.Fatal(err)
+	}
+	if billing.Plan != "premium" || billing.Status != "owner" || billing.Source != "owner" {
+		t.Fatalf("owner billing status = %+v", billing)
+	}
+}

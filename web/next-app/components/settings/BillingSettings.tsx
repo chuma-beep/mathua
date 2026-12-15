@@ -13,6 +13,8 @@ function billingDate(value?: string): string {
 }
 
 function billingStatusLabel(billing: BillingStatus): string {
+  if (billing.status === 'owner') return 'Owner access'
+  if (billing.status === 'contributor') return 'Contributor access'
   if (!billing.status || billing.status === 'unknown') {
     return billing.plan === 'premium' ? 'active' : 'No subscription'
   }
@@ -120,7 +122,11 @@ export default function BillingSettings({
 
             <p className="mt-3 font-mono text-[11px] leading-5 text-mathua-secondary">{billing.message}</p>
 
-            {billing.plan === 'premium' && billing.provider === 'paddle' && !billing.cancel_at ? (
+            {billing.plan === 'premium' &&
+            billing.provider === 'paddle' &&
+            billing.status !== 'owner' &&
+            billing.status !== 'contributor' &&
+            !billing.cancel_at ? (
               <div className="mt-4">
                 {confirmingCancel ? (
                   <div className="flex flex-wrap items-center gap-2">
@@ -187,14 +193,16 @@ export default function BillingSettings({
           </>
         )}
 
-        <div className="mt-4 border-t border-mathua-border pt-3">
-          <Link
-            href="/upgrade"
-            className="inline-flex min-h-[36px] items-center font-mono text-xs text-mathua-blue hover:text-mathua-blue-hover"
-          >
-            {billing?.plan === 'premium' ? 'See what Plus includes' : 'Compare Free and Plus'}
-          </Link>
-        </div>
+        {billing?.status !== 'owner' && billing?.status !== 'contributor' ? (
+          <div className="mt-4 border-t border-mathua-border pt-3">
+            <Link
+              href="/upgrade"
+              className="inline-flex min-h-[36px] items-center font-mono text-xs text-mathua-blue hover:text-mathua-blue-hover"
+            >
+              {billing?.plan === 'premium' ? 'See what Plus includes' : 'Compare Free and Plus'}
+            </Link>
+          </div>
+        ) : null}
       </SettingsCard>
     </div>
   )

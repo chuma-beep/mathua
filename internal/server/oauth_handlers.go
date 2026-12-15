@@ -383,7 +383,12 @@ func (s *Server) linkContributorIdentity(studentID string, profile auth.OAuthPro
 	if !ok {
 		return
 	}
-	if _, err := store.LinkContributor(studentID, profile.ProviderID, profile.Username); err != nil && !errors.Is(err, storage.ErrContributorLinked) {
+	linked, err := store.LinkContributor(studentID, profile.ProviderID, profile.Username)
+	if err != nil && !errors.Is(err, storage.ErrContributorLinked) {
 		log.Printf("contributor link for %s: %v", studentID, err)
+		return
+	}
+	if linked != nil {
+		s.invalidateEntitlementCache(studentID)
 	}
 }

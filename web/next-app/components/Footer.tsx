@@ -5,6 +5,8 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { DICEBEAR_VERSION } from '../lib/dicebear'
 import { CREATOR_LINKS, SUPPORT_URL } from '../lib/creatorLinks'
 import { SITE_URL } from '../lib/site'
+import { useAuthState } from '../hooks/useAuthState'
+import { getEntitlements } from '../lib/api'
 
 interface FooterProps {
   className?: string
@@ -143,7 +145,33 @@ function useFooterArt(): FooterArt {
 
 export default function Footer({ className = '' }: FooterProps) {
   const art = useFooterArt()
+  const { loggedIn, user } = useAuthState()
+  const [entitledPlus, setEntitledPlus] = useState(false)
   const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle')
+
+  useEffect(() => {
+    if (!loggedIn) {
+      setEntitledPlus(false)
+      return
+    }
+    if (user?.role === 'owner') {
+      setEntitledPlus(true)
+      return
+    }
+    let cancelled = false
+    getEntitlements()
+      .then((ent) => {
+        if (!cancelled) setEntitledPlus(Boolean(ent?.premium))
+      })
+      .catch(() => {
+        if (!cancelled) setEntitledPlus(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [loggedIn, user?.role])
+
+  const hasPlus = loggedIn && (user?.role === 'owner' || entitledPlus)
 
   useEffect(() => {
     if (shareStatus === 'idle') return
@@ -245,12 +273,14 @@ export default function Footer({ className = '' }: FooterProps) {
               Open-source adaptive math learning engine.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Link
-                href="/upgrade"
-                className="inline-flex min-h-[32px] items-center justify-center bg-mathua-blue px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-white transition-colors hover:bg-mathua-blue-hover"
-              >
-                Explore Mathua Plus
-              </Link>
+              {!hasPlus && (
+                <Link
+                  href="/upgrade"
+                  className="inline-flex min-h-[32px] items-center justify-center bg-mathua-blue px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-white transition-colors hover:bg-mathua-blue-hover"
+                >
+                  Explore Mathua Plus
+                </Link>
+              )}
               <a
                 href={SUPPORT_URL}
                 target="_blank"

@@ -187,6 +187,7 @@ export default function UpgradePage() {
 
   const hasPlus = entitlement?.premium ?? false
   const isContributor = entitlement?.contributor ?? false
+  const isOwner = entitlement?.access_source === 'owner' || entitlement?.status === 'owner'
   const checkoutAvailable = billing?.checkout_available ?? configCheckoutAvailable
   const checkout = async () => {
     setBusy(true)
@@ -236,12 +237,14 @@ export default function UpgradePage() {
         {loggedIn && hasPlus ? (
           <section className="mt-8 border border-mathua-blue bg-mathua-surface p-5">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-mathua-blue">
-              {isContributor ? 'Contributor access' : 'Plus is active'}
+              {isOwner ? 'Owner access' : isContributor ? 'Contributor access' : 'Plus is active'}
             </h2>
             <p className="mt-2 text-sm text-mathua-primary">
-              {isContributor
-                ? 'Your approved contributor record grants every Mathua Plus capability. There is no subscription and no charge.'
-                : 'Your Mathua Plus access is active across Course Mapper, Reasoning Lab, Socratic Tutor, Document Q&A and AI integrations.'}
+              {isOwner
+                ? 'Your owner account includes every Mathua Plus capability. There is no subscription and no charge.'
+                : isContributor
+                  ? 'Your approved contributor record grants every Mathua Plus capability. There is no subscription and no charge.'
+                  : 'Your Mathua Plus access is active across Course Mapper, Reasoning Lab, Socratic Tutor, Document Q&A and AI integrations.'}
             </p>
             <dl className="mt-4 grid gap-3 font-mono text-[11px] text-mathua-secondary sm:grid-cols-2">
               <div>

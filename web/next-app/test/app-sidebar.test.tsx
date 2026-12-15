@@ -304,5 +304,7 @@ describe('AppSidebar', () => {
     expect(sidebar.querySelector('a[href="/upgrade"]')).toBeNull()
     expect(within(sidebar).queryByText('Upgrade to Plus')).toBeNull()
     expect(within(sidebar).queryByText('Plus')).toBeNull()
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Ada, account menu' }), { button: 0 })
+    expect(screen.queryByRole('menuitem', { name: /Mathua Plus/ })).toBeNull()
   })
 })

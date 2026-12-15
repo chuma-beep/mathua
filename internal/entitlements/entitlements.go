@@ -47,6 +47,8 @@ const (
 	// StatusContributor is a non-billing grant. It is not a subscription
 	// lifecycle state and never comes from a provider.
 	StatusContributor Status = "contributor"
+	// StatusOwner is the non-billing grant for the platform owner account.
+	StatusOwner Status = "owner"
 )
 
 // Capability is one feature the server may enforce. Existing learning features
@@ -270,6 +272,22 @@ func ContributorGrant() Entitlement {
 		Premium:      true,
 		Contributor:  true,
 		AccessSource: "contributor",
+		Capabilities: caps,
+	}
+}
+
+// OwnerGrant is the entitlement of the platform owner account. It carries
+// every premium capability without a paid subscription or contributor record.
+func OwnerGrant() Entitlement {
+	caps := make([]Capability, 0, len(capabilityOrder))
+	for _, cap := range capabilityOrder {
+		caps = append(caps, cap)
+	}
+	return Entitlement{
+		Plan:         PlanPremium,
+		Status:       StatusOwner,
+		Premium:      true,
+		AccessSource: "owner",
 		Capabilities: caps,
 	}
 }

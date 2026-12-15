@@ -126,7 +126,13 @@ func (s *Server) handleBillingStatus(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	if ent.Premium {
+	if ent.Status == entitlements.StatusOwner {
+		status.Source = "owner"
+		status.Message = "Owner account includes every Mathua Plus capability. No subscription or payment is needed."
+	} else if ent.Contributor {
+		status.Source = "contributor"
+		status.Message = "Approved contributor access includes every Mathua Plus capability. No subscription or payment is needed."
+	} else if ent.Premium {
 		status.Message = "Mathua Plus is active. Access continues until the date shown."
 	}
 	writeJSON(w, status)

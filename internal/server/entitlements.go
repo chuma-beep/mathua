@@ -60,6 +60,11 @@ func (s *Server) entitlementForStudent(studentID string) entitlements.Entitlemen
 }
 
 func (s *Server) resolveEntitlementUncached(resolver *entitlements.Resolver, studentID string) entitlements.Entitlement {
+	// The owner account always receives every Plus capability without a paid
+	// subscription, so the owner is never gated or prompted to upgrade.
+	if s.isRegisteredOwner(studentID) {
+		return entitlements.OwnerGrant()
+	}
 	// A contributor grant is computed from the registry, never stored in the
 	// subscription row. A billing webhook therefore cannot cancel it, and a
 	// revoked contributor falls back to whatever paid state remains.
@@ -92,6 +97,14 @@ func (s *Server) resolveEntitlementUncached(resolver *entitlements.Resolver, stu
 		ValidUntil: record.ValidUntil,
 		GraceUntil: record.GraceUntil,
 	})
+}
+
+func (s *Server) isRegisteredOwner(studentID string) bool {
+	role, err := s.repo.GetStudentRole(studentID)
+	if err != nil || role != storage.RoleOwner {
+		return false
+	}
+	return s.registeredAccount(studentID)
 }
 
 // registeredAccount reports whether the learner has a durable credential or a

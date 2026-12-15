@@ -413,6 +413,7 @@ export function AppSidebar({
               avatarPreset={mounted ? avatarPreset : undefined}
               isAdmin={mounted ? isAdmin : false}
               adminReports={mounted ? adminReports : 0}
+              hasPlus={hasPlus}
             />
           </SidebarMenuItem>
           {mounted && (
