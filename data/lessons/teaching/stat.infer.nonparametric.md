@@ -18,11 +18,11 @@ The Wilcoxon signed-rank test ranks the absolute differences before comparing th
 
 $$2,\ -1,\ 5,\ 8,\ -3,\ 4,\ 6,\ -2.$$
 
-Their absolute values are 2, 1, 5, 8, 3, 4, 6 and 2. Ranking from smallest to largest gives the ranks 2, 1, 5, 8, 3, 4, 7 and 6 in the original order; the two differences of size 2 share the tied ranks 2 and 3, so each receives 2.5. The positive differences then contribute
+Their absolute values are 2, 1, 5, 8, 3, 4, 6 and 2. Sorting those absolute values from smallest to largest gives 1, 2, 2, 3, 4, 5, 6 and 8, with ranks 1 through 8; the two tied values of size 2 share ranks 2 and 3, so each receives the average rank 2.5. Assigning those ranks back to the original order gives 2.5, 1, 6, 8, 4, 5, 7 and 2.5. The five positive differences (2, 5, 8, 4 and 6) contribute
 
 $$2.5 + 6 + 8 + 5 + 7 = 28.5,$$
 
-and the negative differences contribute
+and the three negative differences (-1, -3 and -2) contribute
 
 $$1 + 4 + 2.5 = 7.5.$$
 

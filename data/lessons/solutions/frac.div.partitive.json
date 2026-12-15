@@ -1,19 +1,19 @@
 {
   "concept": "frac.div.partitive",
-  "setup": "A fraction is shared equally among a number of people.",
+  "setup": "Sharing [[a]]/[[b]] equally among [[c]] people divides the fraction by [[c]].",
   "steps": [
     {
       "fact": "a",
-      "say": "The amount shared is [[a]]/[[b]]."
+      "say": "Start with the amount [[a]]/[[b]]."
     },
     {
-      "fact": "c",
-      "say": "Sharing equally among [[c]] people divides the amount by [[c]]."
+      "fact": "raw_den",
+      "say": "Dividing by [[c]] multiplies the denominator by [[c]]: [[b]] × [[c]] = [[raw_den]], giving the unreduced share [[a]]/[[raw_den]]."
     },
     {
-      "fact": "b",
-      "say": "Dividing by a whole number multiplies the denominator, so [[b]] becomes [[b]] times [[c]] before any cancelling."
+      "fact": "reduced_num",
+      "say": "Reducing [[a]]/[[raw_den]] to lowest terms gives [[reduced_num]]/[[reduced_den]]."
     }
   ],
-  "answer": "So the value asked for is [[answer]]."
+  "answer": "Reading the requested part gives [[answer]]."
 }

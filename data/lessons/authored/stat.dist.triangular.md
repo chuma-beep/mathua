@@ -4,7 +4,17 @@ A triangular distribution is bounded on an interval with a single peak inside it
 
 ## Three parameters
 
-Write the parameters as a for the minimum, b for the maximum and c for the mode. The density rises linearly from a to c and falls linearly from c to b, reaching \(2/(b-a)\) at the mode. With a of 2, b of 8 and c of 5, the density at the peak is \(2/6 = 1/3\), while the density at 4 is \(2(4-2)/((5-2)(8-2)) = 4/18 = 2/9\).
+A triangular distribution is a continuous probability distribution supported on the closed interval \([a, b]\) with a single peak at the mode \(c\), where \(a \le c \le b\). Write \(a\) for the minimum, \(b\) for the maximum and \(c\) for the mode. Its probability density function \(f(x)\) is zero outside \([a, b]\), rises linearly from 0 at \(a\) to its peak \(2/(b-a)\) at \(c\), and falls linearly back to 0 at \(b\):
+
+\[
+f(x)=
+\begin{cases}
+\dfrac{2(x-a)}{(b-a)(c-a)}, & a \le x \le c,\\[1.2ex]
+\dfrac{2(b-x)}{(b-a)(b-c)}, & c \le x \le b,
+\end{cases}
+\]
+
+and \(f(x)=0\) otherwise. With \(a=2\), \(b=8\) and \(c=5\), the density at the peak is \(2/6 = 1/3\), while the density at \(x=4\) is \(2(4-2)/((8-2)(5-2)) = 4/18 = 2/9\).
 
 ## The mean
 
@@ -12,7 +22,9 @@ The mean is \((a+b+c)/3\), a blend that gives the mode a third of the weight. Fo
 
 ## A worked triangle
 
-A task takes between 4 and 10 minutes, most often 5. The mean is \(19/3\), about 6.33 minutes, which is below the interval midpoint of 7 because the mode sits near the low end. The variance is \((a^2+b^2+c^2-ab-ac-bc)/18 = (16+100+25-40-20-50)/18 = 31/18\), about 1.72, so the standard deviation is about 1.31 minutes.
+The variance of a triangular distribution with minimum \(a\), maximum \(b\) and mode \(c\) is \(\operatorname{Var}(X) = (a^2 + b^2 + c^2 - ab - ac - bc)/18\).
+
+Suppose a task takes between \(a=4\) and \(b=10\) minutes, most often \(c=5\). The mean is \((4+10+5)/3 = 19/3\), about 6.33 minutes, which is below the interval midpoint of 7 because the mode sits near the low end. Substituting into the variance formula gives \((16+100+25-40-20-50)/18 = 31/18\), about 1.72, so the standard deviation is about 1.31 minutes.
 
 The distribution is popular in project planning because three numbers that a practitioner can actually supply are enough to describe it.
 

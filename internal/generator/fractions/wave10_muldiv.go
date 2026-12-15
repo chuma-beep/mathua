@@ -339,13 +339,16 @@ func w10DivPartitive(kp int) generator.Problem {
 	switch kp {
 	case 1:
 		return w10Problem(kp, fmt.Sprintf("Share %d/%d equally among %d people and reduce. What is the numerator of one share?", a, b, c), num/g,
-			fmt.Sprintf("Each share is %d/(%d times %d), which is %d/%d, reducing to numerator %d.", a, b, c, num, den, num/g), "a", a, "b", b, "c", c)
+			fmt.Sprintf("Each share is %d/(%d × %d) = %d/%d, which reduces to %d/%d, so the numerator is %d.", a, b, c, num, den, num/g, den/g, num/g),
+			"a", a, "b", b, "c", c, "raw_den", den, "reduced_num", num/g, "reduced_den", den/g)
 	case 2:
 		return w10Problem(kp, fmt.Sprintf("Share %d/%d equally among %d people and reduce. What is the denominator of one share?", a, b, c), den/g,
-			fmt.Sprintf("One share is %d/%d, which reduces to denominator %d.", num, den, den/g), "a", a, "b", b, "c", c)
+			fmt.Sprintf("Each share is %d/(%d × %d) = %d/%d, which reduces to %d/%d, so the denominator is %d.", a, b, c, num, den, num/g, den/g, den/g),
+			"a", a, "b", b, "c", c, "raw_den", den, "reduced_num", num/g, "reduced_den", den/g)
 	default:
 		return w10Problem(kp, fmt.Sprintf("Share %d/%d equally among %d people using the unreduced denominator. What is the denominator of one share?", a, b, c), b*c,
-			fmt.Sprintf("Dividing by %d multiplies the denominator: %d times %d is %d.", c, b, c, b*c), "a", a, "b", b, "c", c)
+			fmt.Sprintf("Dividing %d/%d by %d multiplies the denominator by %d: %d × %d = %d, giving %d/%d before reducing.", a, b, c, c, b, c, den, num, den),
+			"a", a, "b", b, "c", c, "raw_den", den, "reduced_num", num/g, "reduced_den", den/g)
 	}
 }
 

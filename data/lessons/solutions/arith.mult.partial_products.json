@@ -1,6 +1,6 @@
 {
   "concept": "arith.mult.partial_products",
-  "setup": "Split both factors into tens and ones. The first factor is [[a]] = 10[[t]] + [[u]] and the second is [[b]] = 10[[v]] + [[w]].",
+  "setup": "Split both factors into tens and ones. The first factor is [[a]] = 10 × [[t]] + [[u]] and the second is [[b]] = 10 × [[v]] + [[w]].",
   "steps": [
     {
       "fact": "t",

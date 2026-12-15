@@ -6,17 +6,21 @@ Regrouping twice means the carry crosses two columns in a row, and that chain is
 
 ## The idea
 
-Addition with regrouping in two columns carries a ten and a hundred in the same sum. The lesson keeps every quantity exact, so the answer can be checked by recomputing it from the stated values. Read the question for the quantity that is requested before choosing a formula. The same concept appears with different numbers, so the method matters more than a remembered answer.
+Addition with regrouping in two columns means both the ones column and the tens column reach 10 or more, so you carry 1 ten into the tens column and then carry 1 hundred into the hundreds column. Every question asks for the exact sum of the two given numbers.
 
 ## The computation
 
-Add the units, write the carry above the tens, then add the tens and the carry above the hundreds. Work one small instance first, then repeat the same steps with the given values. Keep the units, signs and order of operations visible in the written work. If the calculation has a natural check, perform it before moving to the next question.
+Align the two numbers by place value and work from right to left:
+
+1. Add the ones digits. Write the ones digit of the sum and carry 1 to the tens column.
+2. Add the tens digits together with the carried 1. Write the ones digit of that sum in the tens place and carry 1 to the hundreds column.
+3. Add the hundreds digits together with the carried 1.
 
 ## Reading the result
 
-The sum should exceed each addend and each column should balance with its carry. A useful final step is to compare the answer with the original quantities and with any obvious bound. If the result is a count or a length, it should be nonnegative. If it is a fraction or a sine, it should lie in its usual range. Record the answer in the form the question requests.
+Check that the sum is larger than both addends and close to a quick rounded estimate. For instance, \(279 + 469\) is close to \(280 + 470 = 750\), which immediately confirms 748 and catches a missed carry that would produce 648 or 738.
 
-The three sections form one chain. The first names the object, the second performs the computation and the third checks the result. Practice asks one family from each section, so the three moves stay connected.
+The three sections form one chain. The first names the two carries, the second adds column by column and the third checks the result against a quick estimate. Practice asks for sums that trigger both carries.
 
 ## Worked example
 

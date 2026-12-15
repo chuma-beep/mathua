@@ -1,19 +1,19 @@
 {
   "concept": "arith.add.regroup_twice",
-  "setup": "This instance publishes [[a]] and [[b]].",
+  "setup": "Add [[a]] + [[b]] column by column from right to left, carrying across both the ones and tens columns.",
   "steps": [
     {
-      "fact": "a",
-      "say": "Read [[a]] from the generated instance."
+      "fact": "ones_sum",
+      "say": "Ones column: [[u1]] + [[u2]] = [[ones_sum]], so write [[ones_digit]] and carry 1 to the tens column."
     },
     {
-      "fact": "b",
-      "say": "Read [[b]] from the generated instance."
+      "fact": "tens_sum",
+      "say": "Tens column: [[t1]] + [[t2]] + 1 = [[tens_sum]], so write [[tens_digit]] and carry 1 to the hundreds column."
     },
     {
-      "fact": "answer",
-      "say": "Apply the stated relation to the published quantities. The requested value is [[answer]]."
+      "fact": "hundreds_sum",
+      "say": "Hundreds column: [[h1]] + [[h2]] + 1 = [[hundreds_sum]]."
     }
   ],
-  "answer": "The answer is [[answer]]."
+  "answer": "Combining the columns gives [[a]] + [[b]] = [[answer]]."
 }

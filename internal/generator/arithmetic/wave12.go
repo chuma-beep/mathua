@@ -187,8 +187,19 @@ func w12AddRegroup(kp int) generator.Problem {
 	f := map[string]string{}
 	w12I(f, "a", a)
 	w12I(f, "b", b)
+	w12I(f, "u1", u1)
+	w12I(f, "u2", u2)
+	w12I(f, "ones_sum", u1+u2)
+	w12I(f, "ones_digit", (u1+u2)%10)
+	w12I(f, "t1", t1)
+	w12I(f, "t2", t2)
+	w12I(f, "tens_sum", t1+t2+1)
+	w12I(f, "tens_digit", (t1+t2+1)%10)
+	w12I(f, "h1", h1)
+	w12I(f, "h2", h2)
+	w12I(f, "hundreds_sum", h1+h2+1)
 	return w12P(kp, fmt.Sprintf("What is %d + %d? (enter a number)", a, b),
-		strconv.Itoa(a+b), fmt.Sprintf("The units add to %d, so carry one ten. The tens add to %d plus the carry, so carry one hundred. The total is %d.", u1+u2, t1+t2, a+b), f)
+		strconv.Itoa(a+b), fmt.Sprintf("Ones: %d + %d = %d, write %d and carry 1 ten. Tens: %d + %d + 1 = %d, write %d and carry 1 hundred. Hundreds: %d + %d + 1 = %d. The sum is %d.", u1, u2, u1+u2, (u1+u2)%10, t1, t2, t1+t2+1, (t1+t2+1)%10, h1, h2, h1+h2+1, a+b), f)
 }
 
 func w12SubFour(kp int) generator.Problem {
