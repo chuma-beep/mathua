@@ -456,24 +456,45 @@ func w10MixedNegative(kp int) generator.Problem {
 }
 
 func w10MixedBorrowTwice(kp int) generator.Problem {
-	b := w10R(3, 9)
-	a := w10R(1, b-2)
-	d := w10R(a+2, a+b)
-	c := w10R(a+1, d-1)
+	b := w10R(3, 8)
+	d := w10R(3, 8)
+	if d == b {
+		d = b%6 + 3
+	}
+	lcm := b * d / mathutil.GCD(b, d)
+	a := w10R(1, b-1)
+	c := w10R(1, d-1)
+	na := a * (lcm / b)
+	nc := c * (lcm / d)
+	if na == nc {
+		if c < d-1 {
+			c++
+		} else {
+			a = 1
+		}
+		na = a * (lcm / b)
+		nc = c * (lcm / d)
+	}
+	if na > nc {
+		a, c = c, a
+		b, d = d, b
+		na, nc = nc, na
+	}
 	w2 := w10R(1, 5)
-	w1 := w2 + w10R(1, 3)
+	w1 := w2 + w10R(1, 4)
 	whole := w1 - w2 - 1
-	num := a + b - c
+	num := na + lcm - nc
+	totalNum := whole*lcm + num
 	switch kp {
 	case 1:
 		return w10Problem(kp, fmt.Sprintf("After borrowing one whole, what is the whole-number part of %d %d/%d - %d %d/%d?", w1, a, b, w2, c, d), whole,
-			fmt.Sprintf("Borrowing turns the fractional part into %d/%d, and the whole part becomes %d minus %d minus 1, which is %d.", a+b, b, w1, w2, whole), "w1", w1, "a", a, "b", b, "w2", w2, "c", c, "d", d)
+			fmt.Sprintf("Over the common denominator %d, %d/%d = %d/%d is smaller than %d/%d = %d/%d. Borrowing 1 whole leaves whole part %d - %d - 1 = %d.", lcm, a, b, na, lcm, c, d, nc, lcm, w1, w2, whole), "w1", w1, "a", a, "b", b, "w2", w2, "c", c, "d", d, "lcm", lcm)
 	case 2:
-		return w10Problem(kp, fmt.Sprintf("What is the numerator of the fractional part of %d %d/%d - %d %d/%d over the denominator %d?", w1, a, b, w2, c, d, b), num,
-			fmt.Sprintf("The borrowed numerator is %d, and subtracting %d gives %d.", a+b, c, num), "w1", w1, "a", a, "b", b, "w2", w2, "c", c, "d", d)
+		return w10Problem(kp, fmt.Sprintf("What is the numerator of the fractional part of %d %d/%d - %d %d/%d over the common denominator %d?", w1, a, b, w2, c, d, lcm), num,
+			fmt.Sprintf("Over %d, %d/%d = %d/%d and %d/%d = %d/%d. Borrowing 1 whole gives %d/%d, and %d - %d = %d.", lcm, a, b, na, lcm, c, d, nc, lcm, na+lcm, lcm, na+lcm, nc, num), "w1", w1, "a", a, "b", b, "w2", w2, "c", c, "d", d, "lcm", lcm)
 	default:
-		return w10Problem(kp, fmt.Sprintf("If %d %d/%d and %d %d/%d were written over the common denominator %d, what would the numerator difference be?", w1, a, b, w2, c, d, b), (w1-w2)*b+num,
-			fmt.Sprintf("The difference is %d whole units and %d/%d, giving numerator %d over %d.", whole, num, b, (w1-w2)*b+num, b), "w1", w1, "a", a, "b", b, "w2", w2, "c", c, "d", d)
+		return w10Problem(kp, fmt.Sprintf("If %d %d/%d and %d %d/%d are written over the common denominator %d, what is the numerator of their difference?", w1, a, b, w2, c, d, lcm), totalNum,
+			fmt.Sprintf("The difference is %d and %d/%d, giving numerator %d * %d + %d = %d over %d.", whole, num, lcm, whole, lcm, num, totalNum, lcm), "w1", w1, "a", a, "b", b, "w2", w2, "c", c, "d", d, "lcm", lcm)
 	}
 }
 

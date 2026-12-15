@@ -247,6 +247,35 @@ func w8MultAreaModel(kp int) generator.Problem {
 }
 
 func w8MissingFactor(kp int) generator.Problem {
+	if kp != 1 && kp != 2 {
+		// Construct an exact integer missing factor x so the question has one
+		// unambiguous whole-number answer regardless of cancellation order.
+		d := w8RPR(2, 9)
+		c := w8RPR(1, d-1)
+		for w8RPGCD(c, d) != 1 {
+			c = w8RPR(1, d-1)
+		}
+		x := w8RPR(2, 12)
+		prodNum := x * c
+		g0 := w8RPGCD(prodNum, d)
+		a := prodNum / g0
+		b := d / g0
+		if b == 1 {
+			a = prodNum
+			b = d
+		}
+		num := a * d
+		den := b * c
+		g := w8RPGCD(num, den)
+		f := map[string]string{}
+		w8RPI(f, "a", a)
+		w8RPI(f, "b", b)
+		w8RPI(f, "c", c)
+		w8RPI(f, "d", d)
+		w8RPI(f, "gcd", g)
+		return w8RP(kp, fmt.Sprintf("Solve \\(x\\times%d/%d=%d/%d\\). What is \\(x\\)? (enter a number)", c, d, a, b), strconv.Itoa(x),
+			fmt.Sprintf("Multiply both sides by \\(%d/%d\\): \\(x=(%d\\times%d)/(%d\\times%d)=%d\\).", d, c, a, d, b, c, x), f)
+	}
 	b := w8RPR(2, 9)
 	d := w8RPR(2, 9)
 	a := w8RPR(1, 12)
@@ -261,17 +290,12 @@ func w8MissingFactor(kp int) generator.Problem {
 	w8RPI(f, "c", c)
 	w8RPI(f, "d", d)
 	w8RPI(f, "gcd", g)
-	switch kp {
-	case 1:
+	if kp == 1 {
 		return w8RP(kp, fmt.Sprintf("Solve \\(x\\times%d/%d=%d/%d\\). What is the numerator of \\(x\\) in lowest terms? (enter a number)", c, d, a, b), strconv.Itoa(num/g),
 			fmt.Sprintf("\\(x=(%d\\times%d)/(%d\\times%d)=%d/%d\\), %s.", a, d, b, c, num, den, map[bool]string{true: "which is already in lowest terms", false: fmt.Sprintf("which simplifies by %d", g)}[g == 1]), f)
-	case 2:
-		return w8RP(kp, fmt.Sprintf("Solve \\(x\\times%d/%d=%d/%d\\). What is the denominator of \\(x\\) in lowest terms? (enter a number)", c, d, a, b), strconv.Itoa(den/g),
-			fmt.Sprintf("\\(x=(%d\\times%d)/(%d\\times%d)=%d/%d\\), %s.", a, d, b, c, num, den, map[bool]string{true: "which is already in lowest terms", false: fmt.Sprintf("which simplifies by %d", g)}[g == 1]), f)
-	default:
-		return w8RP(kp, fmt.Sprintf("In \\(x\\times%d/%d=%d/%d\\), what is the numerator of \\(x\\) before simplifying? (enter a number)", c, d, a, b), strconv.Itoa(num),
-			fmt.Sprintf("Multiply both sides by \\(%d/%d\\): the numerator is \\(%d\\times%d=%d\\).", d, c, a, d, num), f)
 	}
+	return w8RP(kp, fmt.Sprintf("Solve \\(x\\times%d/%d=%d/%d\\). What is the denominator of \\(x\\) in lowest terms? (enter a number)", c, d, a, b), strconv.Itoa(den/g),
+		fmt.Sprintf("\\(x=(%d\\times%d)/(%d\\times%d)=%d/%d\\), %s.", a, d, b, c, num, den, map[bool]string{true: "which is already in lowest terms", false: fmt.Sprintf("which simplifies by %d", g)}[g == 1]), f)
 }
 
 func w8MixedDecimal(kp int) generator.Problem {

@@ -113,7 +113,7 @@ func w8RemFracAnswer(t *testing.T, kind string, kp int, p generator.Problem) int
 		if kp == 2 {
 			return den / g
 		}
-		return num
+		return num / den
 	case "mixed_decimal":
 		w, n := w8RFInt(t, p, "whole"), w8RFInt(t, p, "numerator")
 		if kp == 1 {
