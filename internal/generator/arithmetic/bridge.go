@@ -172,7 +172,7 @@ func (g *arithBridgeGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			// division made the stated estimate disagree with its own
 			// explanation, which is what report 458 caught.
 			est := (a0 + b0/2) / b0
-			return arithProb(o, fmt.Sprintf("Estimate %d divided by %d by rounding the dividend to the nearest hundred and the divisor to the nearest ten. What quotient do you get? (enter a number)", a, b), strconv.Itoa(est), fmt.Sprintf("%d rounds to %d and %d rounds to %d, so the estimate is %d divided by %d, which is about %d.", a, a0, b, b0, a0, b0, est))
+			return arithProb(o, fmt.Sprintf("Estimate %d divided by %d by rounding the dividend to the nearest hundred and the divisor to the nearest ten. Round the resulting quotient to the nearest whole number. (enter a number)", a, b), strconv.Itoa(est), fmt.Sprintf("%d rounds to %d and %d rounds to %d, so the estimate is %d divided by %d, which is about %d.", a, a0, b, b0, a0, b0, est))
 		case 2:
 			b := 11 + rand.Intn(20)
 			q := 3 + rand.Intn(15)
@@ -183,7 +183,7 @@ func (g *arithBridgeGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			}
 			a0 := 10 * ((a + 5) / 10)
 			est := (a0 + b0/2) / b0
-			return arithProb(o, fmt.Sprintf("Estimate %d divided by %d by rounding both numbers to the nearest ten. What is the estimated quotient? (enter a number)", a, b), strconv.Itoa(est), fmt.Sprintf("Rounding gives %d and %d. Their quotient is about %d.", a0, b0, est))
+			return arithProb(o, fmt.Sprintf("Estimate %d divided by %d by rounding both numbers to the nearest ten. Round the resulting quotient to the nearest whole number. (enter a number)", a, b), strconv.Itoa(est), fmt.Sprintf("Rounding gives %d and %d. Their quotient is about %d.", a0, b0, est))
 		default:
 			b := 12 + rand.Intn(20)
 			q := 5 + rand.Intn(20)

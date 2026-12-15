@@ -174,8 +174,14 @@ func w8Binary(kp int) generator.Problem {
 }
 
 func w8MakingTen(kp int) generator.Problem {
-	a := w8AR(1, 10)
-	b := w8AR(11-a, 18)
+	a := w8AR(1, 9)
+	if kp != 1 {
+		a = w8AR(2, 9)
+	}
+	b := w8AR(11-a, 9)
+	if kp == 1 {
+		b = w8AR(11-a, 18)
+	}
 	f := map[string]string{}
 	w8AI(f, "a", a)
 	w8AI(f, "b", b)
@@ -187,8 +193,10 @@ func w8MakingTen(kp int) generator.Problem {
 		return w8A(kp, fmt.Sprintf("What is \\(%d+%d\\)? (enter a number)", a, b), strconv.Itoa(a+b),
 			fmt.Sprintf("Make ten first: \\(%d+%d=10\\), then add the remaining \\(%d-%d=%d\\). The total is %d.", a, 10-a, b, 10-a, b-(10-a), a+b), f)
 	default:
-		return w8A(kp, fmt.Sprintf("After making ten from %d, how much of %d remains above ten? (enter a number)", a, b), strconv.Itoa(a+b-10),
-			fmt.Sprintf("The amount above ten is \\(%d+%d-10=%d\\).", a, b, a+b-10), f)
+		need := 10 - a
+		rem := b - need
+		return w8A(kp, fmt.Sprintf("To add \\(%d+%d\\) by making ten, split %d to bring %d up to 10. How much of %d is left over? (enter a number)", a, b, b, a, b), strconv.Itoa(rem),
+			fmt.Sprintf("Adding %d to %d makes 10, leaving \\(%d-%d=%d\\) (equivalently \\(%d+%d-10=%d\\)).", need, a, b, need, rem, a, b, rem), f)
 	}
 }
 

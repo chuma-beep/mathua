@@ -19,3 +19,12 @@ func TestCountComplexVerdictsRendersOneStatementPerLine(t *testing.T) {
 		t.Fatalf("answer %q is not an integer", p.Answer)
 	}
 }
+
+func TestRiemannDomainsNameComplexPlane(t *testing.T) {
+	// Report 544: domain options referred to "the plane" without naming C.
+	for _, v := range riemannDomainsPool {
+		if strings.Contains(v.label, "the plane") || strings.Contains(v.label, "punctured plane") {
+			t.Fatalf("ambiguous plane phrasing in riemannDomainsPool: %q", v.label)
+		}
+	}
+}

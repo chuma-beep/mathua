@@ -326,3 +326,63 @@ func TestCompensationAlwaysLeavesSomethingToSubtract(t *testing.T) {
 		}
 	}
 }
+
+func TestLatticeDefinesDigitSymbolsInQuestion(t *testing.T) {
+	// Reports 515, 518, 547: lattice prompts asked for tw+uv or uw without
+	// naming t, u, v and w in the question text.
+	g := &w8ArithRemainingGen{kind: "lattice"}
+	for i := 0; i < 60; i++ {
+		p1 := g.Generate(generator.GeneratorContext{KPOrdinal: 1})
+		for _, want := range []string{"tens digit", "ones digit", `\(t\)`, `\(u\)`, `\(v\)`, `\(w\)`} {
+			if !strings.Contains(p1.Question, want) {
+				t.Fatalf("lattice kp1 missing %q: %q", want, p1.Question)
+			}
+		}
+		p2 := g.Generate(generator.GeneratorContext{KPOrdinal: 2})
+		for _, want := range []string{"ones digit", `\(u\)`, `\(w\)`} {
+			if !strings.Contains(p2.Question, want) {
+				t.Fatalf("lattice kp2 missing %q: %q", want, p2.Question)
+			}
+		}
+	}
+}
+
+func TestMakingTenStatesAdditionAndUsesSingleDigits(t *testing.T) {
+	// Reports 513, 520, 543: KP 3 omitted the sum and allowed a=10 or b>9.
+	g := &w8ArithGen{kind: "making_ten"}
+	for i := 0; i < 100; i++ {
+		p1 := g.Generate(generator.GeneratorContext{KPOrdinal: 1})
+		a1, _ := strconv.Atoi(p1.Facts["a"])
+		if a1 < 1 || a1 > 9 {
+			t.Fatalf("making_ten kp1 drew a=%d outside 1..9: %q", a1, p1.Question)
+		}
+		p3 := g.Generate(generator.GeneratorContext{KPOrdinal: 3})
+		a3, _ := strconv.Atoi(p3.Facts["a"])
+		b3, _ := strconv.Atoi(p3.Facts["b"])
+		if a3 < 2 || a3 > 9 || b3 < 2 || b3 > 9 || a3+b3 <= 10 {
+			t.Fatalf("making_ten kp3 drew invalid pair (%d,%d): %q", a3, b3, p3.Question)
+		}
+		if !strings.Contains(p3.Question, fmt.Sprintf(`To add \(%d+%d\)`, a3, b3)) {
+			t.Fatalf("making_ten kp3 does not state the addition: %q", p3.Question)
+		}
+	}
+}
+
+func TestEstimateQuotientStatesWholeNumberRounding(t *testing.T) {
+	// Report 523: prompt did not say to round the resulting quotient to the nearest whole number.
+	g := &arithBridgeGen{kind: "estimate_quotient"}
+	for kp := 1; kp <= 2; kp++ {
+		p := g.Generate(generator.GeneratorContext{KPOrdinal: kp})
+		if !strings.Contains(p.Question, "nearest whole number") {
+			t.Fatalf("estimate_quotient kp%d missing rounding instruction: %q", kp, p.Question)
+		}
+	}
+}
+
+func TestTriangularIndexExplanationShowsFloorSqrtMethod(t *testing.T) {
+	// Report 542: KP 2 explanation gave no method for finding n from T_n.
+	p := w8TriangularNumbers(2)
+	if !strings.Contains(p.Explanation, `\lfloor\sqrt{`) {
+		t.Fatalf("triangular kp2 explanation missing floor-sqrt method: %q", p.Explanation)
+	}
+}

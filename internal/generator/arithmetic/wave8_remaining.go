@@ -319,11 +319,11 @@ func w8Lattice(kp int) generator.Problem {
 	w8RI(f, "units", units)
 	switch kp {
 	case 1:
-		return w8R(kp, fmt.Sprintf("For lattice multiplication of %d by %d, what is the cross-diagonal sum \\(t w+u v\\)? (enter a number)", a, b), strconv.Itoa(cross),
-			fmt.Sprintf("The cross terms are \\(%d\\times%d+%d\\times%d=%d\\).", t, w, u, v, cross), f)
+		return w8R(kp, fmt.Sprintf("Write %d with tens digit \\(t\\) and ones digit \\(u\\), and %d with tens digit \\(v\\) and ones digit \\(w\\). In lattice multiplication, what is the cross-diagonal sum \\(tw+uv\\)? (enter a number)", a, b), strconv.Itoa(cross),
+			fmt.Sprintf("Here \\(t=%d, u=%d, v=%d, w=%d\\), so the cross-diagonal sum is \\(%d\\times%d+%d\\times%d=%d\\).", t, u, v, w, t, w, u, v, cross), f)
 	case 2:
-		return w8R(kp, fmt.Sprintf("For lattice multiplication of %d by %d, what is the units-diagonal sum \\(u w\\)? (enter a number)", a, b), strconv.Itoa(units),
-			fmt.Sprintf("The units term is \\(%d\\times%d=%d\\).", u, w, units), f)
+		return w8R(kp, fmt.Sprintf("Write %d with ones digit \\(u\\) and %d with ones digit \\(w\\). In lattice multiplication, what is the ones-diagonal product \\(uw\\)? (enter a number)", a, b), strconv.Itoa(units),
+			fmt.Sprintf("Here \\(u=%d\\) and \\(w=%d\\), so the ones-diagonal product is \\(%d\\times%d=%d\\).", u, w, u, w, units), f)
 	default:
 		return w8R(kp, fmt.Sprintf("Use lattice multiplication to compute \\(%d\\times%d\\). What is the product? (enter a number)", a, b), strconv.Itoa(a*b),
 			fmt.Sprintf("The lattice diagonals combine to \\(%d\\times%d=%d\\).", a, b, a*b), f)
@@ -347,20 +347,38 @@ func w8SquareNumbers(kp int) generator.Problem {
 	}
 }
 
+func w8Ordinal(n int) string {
+	switch n % 100 {
+	case 11, 12, 13:
+		return fmt.Sprintf("%dth", n)
+	}
+	switch n % 10 {
+	case 1:
+		return fmt.Sprintf("%dst", n)
+	case 2:
+		return fmt.Sprintf("%dnd", n)
+	case 3:
+		return fmt.Sprintf("%drd", n)
+	default:
+		return fmt.Sprintf("%dth", n)
+	}
+}
+
 func w8TriangularNumbers(kp int) generator.Problem {
 	n := w8RR(2, 20)
+	tri := n * (n + 1) / 2
 	f := map[string]string{}
 	w8RI(f, "n", n)
 	switch kp {
 	case 1:
-		return w8R(kp, fmt.Sprintf("What is the %dth triangular number \\(T_{%d}\\)? (enter a number)", n, n), strconv.Itoa(n*(n+1)/2),
-			fmt.Sprintf("Triangular numbers count the dots in a triangle with n rows: \\(T_n=n(n+1)/2=%d\\times%d/2=%d\\).", n, n+1, n*(n+1)/2), f)
+		return w8R(kp, fmt.Sprintf("What is the %s triangular number \\(T_{%d}\\)? (enter a number)", w8Ordinal(n), n), strconv.Itoa(tri),
+			fmt.Sprintf("Triangular numbers count the dots in a triangle with n rows: \\(T_n=n(n+1)/2=%d\\times%d/2=%d\\).", n, n+1, tri), f)
 	case 2:
-		return w8R(kp, fmt.Sprintf("The triangular number %d has which index? (enter a number)", n*(n+1)/2), strconv.Itoa(n),
-			fmt.Sprintf("Solve \\(k(k+1)/2=%d\\). The positive integer solution is %d.", n*(n+1)/2, n), f)
+		return w8R(kp, fmt.Sprintf("The triangular number %d has which index \\(n\\)? (enter a number)", tri), strconv.Itoa(n),
+			fmt.Sprintf("Double %d to get %d, then solve \\(n(n+1)=%d\\). Since \\(n^2 < n(n+1) < (n+1)^2\\), take \\(\\lfloor\\sqrt{%d}\\rfloor=%d\\) and verify \\(%d\\times%d=%d\\).", tri, 2*tri, 2*tri, 2*tri, n, n, n+1, 2*tri), f)
 	default:
-		return w8R(kp, fmt.Sprintf("What is the sum of the first %d positive integers? (enter a number)", n), strconv.Itoa(n*(n+1)/2),
-			fmt.Sprintf("The sum is the triangular number \\(T_{%d}=%d\\).", n, n*(n+1)/2), f)
+		return w8R(kp, fmt.Sprintf("What is the sum of the first %d positive integers? (enter a number)", n), strconv.Itoa(tri),
+			fmt.Sprintf("The sum is the triangular number \\(T_{%d}=%d\\).", n, tri), f)
 	}
 }
 

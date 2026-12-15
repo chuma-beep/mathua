@@ -110,13 +110,13 @@ var liouvilleFunctionsPool = complexPool(
 )
 
 var riemannDomainsPool = complexPool(
-	[]string{"the open unit disc", "the upper half-plane", "the open square $(0,1) \\times (0,1)$", "the strip $0 < \\operatorname{Im} z < 1$", "the plane slit along the negative real axis", "the interior of a triangle", "the half-plane $\\operatorname{Re} z > 0$", "the open ball of radius 2"},
-	[]string{"the punctured unit disc", "the annulus $1 < |z| < 2$", "the plane minus two points", "the unit disc minus 0", "the plane minus three points", "the annulus $2 < |z| < 5$", "the punctured plane", "the plane minus the integers"},
+	[]string{"the open unit disc", "the upper half-plane", "the open square $(0,1) \\times (0,1)$", "the strip $0 < \\operatorname{Im} z < 1$", "the complex plane $\\mathbb{C}$ slit along the negative real axis", "the interior of a triangle", "the half-plane $\\operatorname{Re} z > 0$", "the open ball of radius 2"},
+	[]string{"the punctured unit disc", "the annulus $1 < |z| < 2$", "the complex plane $\\mathbb{C}$ minus two points", "the unit disc minus 0", "the complex plane $\\mathbb{C}$ minus three points", "the annulus $2 < |z| < 5$", "the punctured complex plane $\\mathbb{C} \\setminus \\{0\\}$", "the complex plane $\\mathbb{C}$ minus the integers"},
 )
 
 var riemannStatementsPool = complexPool(
 	[]string{"Every simply connected proper domain is conformally equivalent to the unit disc", "The map is unique up to an automorphism of the disc", "Automorphisms of the disc are Mobius transformations", "The upper half-plane is conformally equivalent to the disc", "The theorem requires the domain to be simply connected", "A conformal map preserves angles", "The unit disc is simply connected", "A simply connected domain has no holes"},
-	[]string{"Every domain is conformally equivalent to the disc", "The map is unique without normalization", "An annulus is conformally equivalent to the disc", "The theorem applies to the whole plane", "Conformal maps need not be injective", "A punctured disc is simply connected", "The theorem gives an explicit formula for every domain", "Conformal equivalence preserves area"},
+	[]string{"Every domain is conformally equivalent to the disc", "The map is unique without normalization", "An annulus is conformally equivalent to the disc", "The theorem applies to the whole complex plane $\\mathbb{C}$", "Conformal maps need not be injective", "A punctured disc is simply connected", "The theorem gives an explicit formula for every domain", "Conformal equivalence preserves area"},
 )
 
 var identityFunctionsPool = complexPool(
