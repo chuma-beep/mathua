@@ -767,7 +767,7 @@ func w22Unbounded(kp int) generator.Problem {
 		return w22P(kp,
 			fmt.Sprintf("Evaluate the improper integral \\(\\int_0^1 x^{-%d/%d}\\,dx\\). (enter a number)", k-1, k),
 			strconv.Itoa(k),
-			fmt.Sprintf("With p = %d/%d, 1 - p = 1/%d, so the antiderivative is %d x^{1/%d}, which evaluates from 0 to 1 to %d.", k-1, k, k, k, k, k),
+			fmt.Sprintf("With \\(p = %d/%d\\), \\(1 - p = 1/%d\\), so the antiderivative is \\(%d x^{1/%d}\\), which evaluates from 0 to 1 to %d.", k-1, k, k, k, k, k),
 			f)
 	case 2:
 		m := w22N(1, 9)

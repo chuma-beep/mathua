@@ -392,7 +392,7 @@ func w20KnotAlexander(kp int) generator.Problem {
 		q := w20R(2, 13)
 		w20I(f, "q", q)
 		degree := q - 1
-		return w20T(kp, fmt.Sprintf("What is the degree of the Alexander polynomial of \\(T(2,%d)\\)?", q),
+		return w20T(kp, fmt.Sprintf("For the two-strand torus knot \\(T(2,%d)\\), what is the degree of its Alexander polynomial?", q),
 			strconv.Itoa(degree), fmt.Sprintf("With \\(p=2\\), the degree is \\((2-1)(%d-1)=%d\\).", q, degree), f)
 	default:
 		d1, d2 := w20R(1, 12), w20R(1, 12)
