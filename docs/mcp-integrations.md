@@ -56,16 +56,23 @@ Mathua supports two authentication methods for `/api/mcp`, both issuing scoped `
 
 All 10 tools declare `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` and `openWorldHint: false`. Mathua exposes zero write or account-mutating MCP tools.
 
+Connecting is part of Mathua Plus. `initialize`, `ping` and `tools/list` answer without a paid plan, so a
+client can attach and show the learner what exists; `tools/call` returns a tool result with
+`isError: true` naming Mathua Plus until the account has the `integrations` capability. The gate is
+one check in `internal/server/mcp.go` ahead of the tool dispatch, so a new tool cannot be added
+without inheriting it. The per-tool Course Mapper checks remain as a second line, because those
+tools read course content.
+
 | Tool | Tier | Description |
 |---|---|---|
-| `get_learning_profile` | Free and Plus | Display name, username, plan tier, daily XP goal, XP totals, diagnostic flag, active destination and mastery overview. Never returns email, password hash or tokens. |
-| `get_learning_progress` | Free and Plus | Mastery counts overall and by mathematical domain (optional `domain` filter). |
-| `get_due_reviews` | Free and Plus | Concepts currently due for FSRS-6 spaced-repetition review (`limit` 1 to 50, default 20). |
-| `get_weak_concepts` | Free and Plus | Attempted concepts with weakness score above 0.2, sorted descending (`domain` filter, `limit` 1 to 50). |
-| `get_learning_history` | Free and Plus | Sanitized recent learning events (answers recorded, mastery reached, quizzes, diagnostics, XP adjustments; zero hidden answers; `limit` 1 to 50). |
-| `explain_concept_prerequisites` | Free and Plus | Direct prerequisites and unlocked concepts in Mathua's curriculum DAG alongside the learner's mastery state. |
-| `get_concept_study_guide` | Free and Plus | Knowledge-point practice hints, worked examples and prerequisite readiness for a concept. |
-| `get_study_plan` | Free (destination) / Plus (`map_id`) | Active destination study plan (remaining XP, daily goal, deadline delta) or a specific Course Mapper study plan. |
+| `get_learning_profile` | Mathua Plus | Display name, username, plan tier, daily XP goal, XP totals, diagnostic flag, active destination and mastery overview. Never returns email, password hash or tokens. |
+| `get_learning_progress` | Mathua Plus | Mastery counts overall and by mathematical domain (optional `domain` filter). |
+| `get_due_reviews` | Mathua Plus | Concepts currently due for FSRS-6 spaced-repetition review (`limit` 1 to 50, default 20). |
+| `get_weak_concepts` | Mathua Plus | Attempted concepts with weakness score above 0.2, sorted descending (`domain` filter, `limit` 1 to 50). |
+| `get_learning_history` | Mathua Plus | Sanitized recent learning events (answers recorded, mastery reached, quizzes, diagnostics, XP adjustments; zero hidden answers; `limit` 1 to 50). |
+| `explain_concept_prerequisites` | Mathua Plus | Direct prerequisites and unlocked concepts in Mathua's curriculum DAG alongside the learner's mastery state. |
+| `get_concept_study_guide` | Mathua Plus | Knowledge-point practice hints, worked examples and prerequisite readiness for a concept. |
+| `get_study_plan` | Mathua Plus | Active destination study plan (remaining XP, daily goal, deadline delta) or a specific Course Mapper study plan. |
 | `list_course_maps` | Mathua Plus | Learner's Course Mapper courses with title, code, exam date, readiness counts and status. |
 | `get_course_map_gaps` | Mathua Plus | Unmastered topics, transitive missing prerequisites in topological DAG order, due reviews and unplaced syllabus lines. |
 

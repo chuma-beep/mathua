@@ -129,6 +129,9 @@ func (s *Server) handleBillingStatus(w http.ResponseWriter, r *http.Request) {
 	if ent.Status == entitlements.StatusOwner {
 		status.Source = "owner"
 		status.Message = "Owner account includes every Mathua Plus capability. No subscription or payment is needed."
+	} else if ent.Status == entitlements.StatusAdmin {
+		status.Source = "admin"
+		status.Message = "Admin account includes every Mathua Plus capability. No subscription or payment is needed."
 	} else if ent.Contributor {
 		status.Source = "contributor"
 		status.Message = "Approved contributor access includes every Mathua Plus capability. No subscription or payment is needed."

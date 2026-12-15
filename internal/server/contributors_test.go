@@ -198,3 +198,37 @@ func TestOwnerReceivesPlusWithoutSubscription(t *testing.T) {
 		t.Fatalf("owner billing status = %+v", billing)
 	}
 }
+
+func TestAdminReceivesPlusWithoutSubscription(t *testing.T) {
+	env := newAdminEnv(t)
+	if err := env.store.SetStudentRole(env.studentID, storage.RoleAdmin); err != nil {
+		t.Fatalf("promote admin: %v", err)
+	}
+
+	rec := env.do(t, "GET", "/api/entitlements", env.studentTok, "")
+	if rec.Code != 200 {
+		t.Fatalf("admin entitlements: %d %s", rec.Code, rec.Body.String())
+	}
+	var ent entitlements.Entitlement
+	if err := json.Unmarshal(rec.Body.Bytes(), &ent); err != nil {
+		t.Fatal(err)
+	}
+	if !ent.Premium || ent.Plan != entitlements.PlanPremium || ent.Status != entitlements.StatusAdmin || ent.AccessSource != "admin" {
+		t.Fatalf("admin entitlement = %+v, want admin premium grant", ent)
+	}
+	if !ent.Allows(entitlements.CapabilityCourseMapper) || !ent.Allows(entitlements.CapabilityReasoningLab) || !ent.Allows(entitlements.CapabilityIntegrations) {
+		t.Fatalf("admin missing Plus capabilities: %+v", ent.Capabilities)
+	}
+
+	rec = env.do(t, "GET", "/api/billing/status", env.studentTok, "")
+	if rec.Code != 200 {
+		t.Fatalf("admin billing status: %d %s", rec.Code, rec.Body.String())
+	}
+	var billing billingStatus
+	if err := json.Unmarshal(rec.Body.Bytes(), &billing); err != nil {
+		t.Fatal(err)
+	}
+	if billing.Plan != "premium" || billing.Status != "admin" || billing.Source != "admin" {
+		t.Fatalf("admin billing status = %+v", billing)
+	}
+}

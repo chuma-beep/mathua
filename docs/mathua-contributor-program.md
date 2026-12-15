@@ -11,7 +11,7 @@ record. The grant is computed at entitlement-read time from the contributor
 registry. It is not a fake subscription and a billing webhook cannot overwrite
 it.
 
-Capabilities today: Reasoning Lab, Readiness and Retention, Course Mapper.
+Capabilities today: Reasoning Lab, Readiness and Retention, Course Mapper and Integrations.
 Capabilities added later are included automatically because the grant is built
 from the same capability declaration the resolver uses.
 

@@ -154,7 +154,7 @@ export default function Footer({ className = '' }: FooterProps) {
       setEntitledPlus(false)
       return
     }
-    if (user?.role === 'owner') {
+    if (user?.role === 'owner' || user?.role === 'admin') {
       setEntitledPlus(true)
       return
     }
@@ -171,7 +171,7 @@ export default function Footer({ className = '' }: FooterProps) {
     }
   }, [loggedIn, user?.role])
 
-  const hasPlus = loggedIn && (user?.role === 'owner' || entitledPlus)
+  const hasPlus = loggedIn && (user?.role === 'owner' || user?.role === 'admin' || entitledPlus)
 
   useEffect(() => {
     if (shareStatus === 'idle') return

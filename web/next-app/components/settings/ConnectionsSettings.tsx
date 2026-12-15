@@ -68,7 +68,7 @@ export default function ConnectionsSettings({ highlightedId }: ConnectionsSettin
       <SettingsCard
         id="setting-ai-connectors"
         title="Connect external AI assistants (MCP)"
-        description="Connect ChatGPT, Claude, Mistral Le Chat, Gemini CLI, Qwen Code, Kimi Code CLI, Trae, Cursor, VS Code Copilot, OpenCode or another MCP client to read your Mathua profile, course maps, missing prerequisites, weak concepts, due reviews and study plan. Access is strictly read-only and revocable anytime."
+        description="Connect ChatGPT, Claude, Mistral Le Chat, Gemini CLI, Qwen Code, Kimi Code CLI, Trae, Cursor, VS Code Copilot, OpenCode or another MCP client to read your Mathua profile, course maps, missing prerequisites, weak concepts, due reviews and study plan. Access is strictly read-only and revocable anytime. Tool calls need Mathua Plus; the handshake works on Free so the client can list what is available."
         highlighted={highlightedId === 'setting-ai-connectors'}
       >
         <div className="space-y-4">

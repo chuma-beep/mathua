@@ -58,7 +58,7 @@ func TestCourseLibraryNeedsTheCourseMapperCapability(t *testing.T) {
 
 // grantPlus turns a guest into a registered account and gives it an active paid
 // plan. A paid plan belongs to an account, so the adoption is part of the grant.
-func grantPlus(t *testing.T, store *storage.SQLiteStore, studentID string) {
+func grantPlus(t *testing.T, store storage.Repository, studentID string) {
 	t.Helper()
 	_, _ = store.AdoptGuestAsUser(studentID, "Plus Learner", "plus-"+studentID, "hash")
 	seedPremium(t, store, studentID)
@@ -80,4 +80,39 @@ func freeGuest(t *testing.T, mux *http.ServeMux) (string, string) {
 		t.Fatal(err)
 	}
 	return res.Token, res.StudentID
+}
+
+// TestBringYourOwnAINeedsTheIntegrationsCapability proves connecting a learner's
+// own AI provider is Plus. The provider catalogue stays public so a Free learner
+// can see what Plus would connect, and the refusal happens on the server, so a
+// hidden settings section is not the only protection.
+func TestBringYourOwnAINeedsTheIntegrationsCapability(t *testing.T) {
+	t.Setenv("FRONTEND_URL", "")
+	mux, store, _, srv := newIntegrationTestServer(t)
+	alice, aliceID := freeGuest(t, mux)
+
+	for _, path := range []string{"/api/ai/connections", "/api/ai/routing", "/api/ai/usage"} {
+		rec := integrationRequest(t, mux, http.MethodGet, path, alice, "")
+		if rec.Code != http.StatusForbidden {
+			t.Errorf("GET %s on Free = %d, want 403", path, rec.Code)
+			continue
+		}
+		if !strings.Contains(rec.Body.String(), "capability not available") {
+			t.Errorf("GET %s body = %s", path, rec.Body.String())
+		}
+	}
+
+	catalogue := integrationRequest(t, mux, http.MethodGet, "/api/ai/providers", "", "")
+	if catalogue.Code != http.StatusOK {
+		t.Fatalf("provider catalogue = %d %s", catalogue.Code, catalogue.Body.String())
+	}
+
+	grantPlus(t, store, aliceID)
+	if got := srv.entitlementForStudent(aliceID); !got.Allows(entitlements.CapabilityIntegrations) {
+		t.Fatalf("seeded entitlement resolves to %+v", got)
+	}
+	list := integrationRequest(t, mux, http.MethodGet, "/api/ai/connections", alice, "")
+	if list.Code != http.StatusOK {
+		t.Fatalf("entitled connections = %d %s", list.Code, list.Body.String())
+	}
 }

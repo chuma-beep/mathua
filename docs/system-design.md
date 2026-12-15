@@ -656,6 +656,7 @@ server-enforced capabilities:
 | `reasoning_lab` | `/reasoning`, `/api/reasoning/*` | `authMiddleware(requireCapability(...))` |
 | `course_mapper` | `/course-mapper`, `/api/course-mapper/*` | `authMiddleware(requireCapability(...))` |
 | `readiness_retention` | Course Mapper dashboard | additional check inside the dashboard handler |
+| `integrations` | `/api/ai/connections`, `/api/ai/routing`, `/api/ai/usage` | `authMiddleware(requireCapability(...))` |
 
 The capability vocabulary and the resolver live in `internal/entitlements`. The resolver
 is fail-closed: a premium plan needs a future `ValidUntil` for active, trialing or

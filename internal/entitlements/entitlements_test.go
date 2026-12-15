@@ -164,6 +164,7 @@ func TestResolveActivePremium(t *testing.T) {
 				CapabilityReasoningLab,
 				CapabilityReadinessRetention,
 				CapabilityCourseMapper,
+				CapabilityIntegrations,
 			} {
 				if !e.Allows(cap) {
 					t.Errorf("premium does not allow %q", cap)

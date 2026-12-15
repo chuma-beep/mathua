@@ -49,6 +49,8 @@ const (
 	StatusContributor Status = "contributor"
 	// StatusOwner is the non-billing grant for the platform owner account.
 	StatusOwner Status = "owner"
+	// StatusAdmin is the non-billing grant for platform admin accounts.
+	StatusAdmin Status = "admin"
 )
 
 // Capability is one feature the server may enforce. Existing learning features
@@ -72,14 +74,14 @@ const (
 	CapabilityUnlimitedPractice Capability = "unlimited_practice"
 	CapabilityExport            Capability = "export"
 
-	// The three product capabilities of Mathua Plus. Course Mapper is enforced
-	// on its routes in this package. Reasoning Lab and Readiness & Retention are
-	// declared here so the product capability set has one vocabulary; their
-	// existing surfaces keep their current access until a separate product
-	// decision changes it.
+	// The product capabilities of Mathua Plus. Each one is enforced on its
+	// routes in internal/server. Integrations covers the learner's own AI
+	// provider connections, routing and usage, which the paid page sells as
+	// bring your own AI.
 	CapabilityReasoningLab       Capability = "reasoning_lab"
 	CapabilityReadinessRetention Capability = "readiness_retention"
 	CapabilityCourseMapper       Capability = "course_mapper"
+	CapabilityIntegrations       Capability = "integrations"
 )
 
 // capabilityOrder is the stable order the API and tests see. A map iteration
@@ -99,6 +101,7 @@ var capabilityOrder = []Capability{
 	CapabilityReasoningLab,
 	CapabilityReadinessRetention,
 	CapabilityCourseMapper,
+	CapabilityIntegrations,
 }
 
 // minimumPlan is the single place a capability's tier is declared. Adding a
@@ -118,6 +121,7 @@ var minimumPlan = map[Capability]Plan{
 	CapabilityReasoningLab:       PlanPremium,
 	CapabilityReadinessRetention: PlanPremium,
 	CapabilityCourseMapper:       PlanPremium,
+	CapabilityIntegrations:       PlanPremium,
 }
 
 // State is the server-side plan snapshot. ValidUntil is the end of the paid
@@ -288,6 +292,22 @@ func OwnerGrant() Entitlement {
 		Status:       StatusOwner,
 		Premium:      true,
 		AccessSource: "owner",
+		Capabilities: caps,
+	}
+}
+
+// AdminGrant is the entitlement of a platform admin account. It carries
+// every premium capability without a paid subscription or contributor record.
+func AdminGrant() Entitlement {
+	caps := make([]Capability, 0, len(capabilityOrder))
+	for _, cap := range capabilityOrder {
+		caps = append(caps, cap)
+	}
+	return Entitlement{
+		Plan:         PlanPremium,
+		Status:       StatusAdmin,
+		Premium:      true,
+		AccessSource: "admin",
 		Capabilities: caps,
 	}
 }

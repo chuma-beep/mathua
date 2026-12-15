@@ -60,10 +60,13 @@ func (s *Server) entitlementForStudent(studentID string) entitlements.Entitlemen
 }
 
 func (s *Server) resolveEntitlementUncached(resolver *entitlements.Resolver, studentID string) entitlements.Entitlement {
-	// The owner account always receives every Plus capability without a paid
-	// subscription, so the owner is never gated or prompted to upgrade.
-	if s.isRegisteredOwner(studentID) {
+	// Owner and admin accounts always receive every Plus capability without a
+	// paid subscription, so staff are never gated or prompted to upgrade.
+	switch s.registeredStaffPlusRole(studentID) {
+	case storage.RoleOwner:
 		return entitlements.OwnerGrant()
+	case storage.RoleAdmin:
+		return entitlements.AdminGrant()
 	}
 	// A contributor grant is computed from the registry, never stored in the
 	// subscription row. A billing webhook therefore cannot cancel it, and a
@@ -99,12 +102,15 @@ func (s *Server) resolveEntitlementUncached(resolver *entitlements.Resolver, stu
 	})
 }
 
-func (s *Server) isRegisteredOwner(studentID string) bool {
+func (s *Server) registeredStaffPlusRole(studentID string) storage.Role {
 	role, err := s.repo.GetStudentRole(studentID)
-	if err != nil || role != storage.RoleOwner {
-		return false
+	if err != nil || (role != storage.RoleOwner && role != storage.RoleAdmin) {
+		return ""
 	}
-	return s.registeredAccount(studentID)
+	if !s.registeredAccount(studentID) {
+		return ""
+	}
+	return role
 }
 
 // registeredAccount reports whether the learner has a durable credential or a

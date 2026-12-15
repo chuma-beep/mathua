@@ -21,7 +21,7 @@ func TestAIConnectionsMultiAccountNoSilentFallbackAndAttribution(t *testing.T) {
 	defer func() { _ = store.Close() }()
 
 	s, mux, _, aliceToken, aliceID := courseMapperServerOn(t, store, "aliceai", "Engine!n1")
-	bobToken, _, err := s.auth.Signup("Bob AI", "bobai", "Engine!n1")
+	bobToken, bobUser, err := s.auth.Signup("Bob AI", "bobai", "Engine!n1")
 	if err != nil {
 		t.Fatalf("signup bob: %v", err)
 	}
@@ -35,6 +35,12 @@ func TestAIConnectionsMultiAccountNoSilentFallbackAndAttribution(t *testing.T) {
 		t.Fatalf("NewVault: %v", err)
 	}
 	s.credVault = vault
+
+	// Connecting a provider is the Plus integrations capability, so both
+	// learners are paid. The assertions below are about routing and tenant
+	// isolation, not about plan.
+	seedPremium(t, store, aliceID)
+	seedPremium(t, store, bobUser.ID)
 
 	// Stub two providers: deepseek (fails with 503) and openrouter (succeeds with underlying provider attribution).
 	deepseekCalls := 0

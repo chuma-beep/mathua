@@ -129,7 +129,32 @@ func TestMCPToolsRespectEntitlementsAndReturnLiveCourseGaps(t *testing.T) {
 	}
 	_ = json.Unmarshal(createRec.Body.Bytes(), &created)
 
-	// Free learner can use get_learning_progress and explain_concept_prerequisites.
+	// The handshake and the tool list stay open on Free so a client can connect
+	// and see what Plus would unlock.
+	toolsFree := mcpCall(t, mux, created.Token, map[string]any{"jsonrpc": "2.0", "id": 9, "method": "tools/list"})
+	if toolsFree.Code != http.StatusOK || !strings.Contains(toolsFree.Body.String(), "get_learning_progress") {
+		t.Fatalf("free tools/list = %d %s", toolsFree.Code, toolsFree.Body.String())
+	}
+
+	// Every tool call needs Plus, not only the Course Mapper ones.
+	for _, call := range []struct {
+		id   int
+		name string
+	}{{10, "get_learning_progress"}, {12, "list_course_maps"}} {
+		rec := mcpCall(t, mux, created.Token, map[string]any{
+			"jsonrpc": "2.0",
+			"id":      call.id,
+			"method":  "tools/call",
+			"params":  map[string]any{"name": call.name, "arguments": map[string]any{}},
+		})
+		if !strings.Contains(rec.Body.String(), `"isError":true`) || !strings.Contains(rec.Body.String(), "Mathua Plus") {
+			t.Fatalf("expected Plus gate on %s, got %s", call.name, rec.Body.String())
+		}
+	}
+
+	// Upgrade learner to Plus, upload a syllabus and query via MCP.
+	seedPremium(t, store, sid)
+
 	progRec := mcpCall(t, mux, created.Token, map[string]any{
 		"jsonrpc": "2.0",
 		"id":      10,
@@ -150,20 +175,6 @@ func TestMCPToolsRespectEntitlementsAndReturnLiveCourseGaps(t *testing.T) {
 	if prereqRec.Code != http.StatusOK || strings.Contains(prereqRec.Body.String(), `"isError":true`) || !strings.Contains(prereqRec.Body.String(), sampleConcept.ID) {
 		t.Fatalf("explain_concept_prerequisites failed: %d %s", prereqRec.Code, prereqRec.Body.String())
 	}
-
-	// Free learner cannot call list_course_maps (Plus capability enforced).
-	freeMapsRec := mcpCall(t, mux, created.Token, map[string]any{
-		"jsonrpc": "2.0",
-		"id":      12,
-		"method":  "tools/call",
-		"params":  map[string]any{"name": "list_course_maps", "arguments": map[string]any{}},
-	})
-	if !strings.Contains(freeMapsRec.Body.String(), `"isError":true`) || !strings.Contains(freeMapsRec.Body.String(), "Mathua Plus") {
-		t.Fatalf("expected Plus gate on list_course_maps, got %s", freeMapsRec.Body.String())
-	}
-
-	// Upgrade learner to Plus, upload a syllabus and query via MCP.
-	seedPremium(t, store, sid)
 	syllabus := []byte("# MATH 201 Calculus\n- Chain rule\n- Integration by parts\n- Eigenvalues\n")
 	upRec := uploadNamedCourseMapperDoc(t, mux, jwtToken, "math201.md", syllabus)
 	if upRec.Code != http.StatusOK {
@@ -201,7 +212,8 @@ func TestMCPToolsRespectEntitlementsAndReturnLiveCourseGaps(t *testing.T) {
 }
 
 func TestMCPv2StudyGuideStudyPlanAndOAuthPKCE(t *testing.T) {
-	_, mux, _, jwtToken, _ := courseMapperServer(t)
+	_, mux, store, jwtToken, sid := courseMapperServer(t)
+	seedPremium(t, store, sid)
 
 	// Discovery metadata endpoints (RFC 9728 + RFC 8414).
 	prmRec := httptest.NewRecorder()

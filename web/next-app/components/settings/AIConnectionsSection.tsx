@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import {
   Check,
   ChevronDown,
@@ -34,6 +35,7 @@ export default function AIConnectionsSection() {
   const [verifiedAt, setVerifiedAt] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [plusRequired, setPlusRequired] = useState(false)
 
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [busyId, setBusyId] = useState<string | null>(null)
@@ -51,6 +53,7 @@ export default function AIConnectionsSection() {
 
   const loadAll = useCallback(async () => {
     setError(null)
+    setPlusRequired(false)
     try {
       const fetchRegistry = api.getAIProviderRegistry
       const fetchList = api.listAIConnections
@@ -77,6 +80,10 @@ export default function AIConnectionsSection() {
       setFallbackConsentChecked(Boolean(list.routing.fallback_consent_at))
       setFallbackIdsDraft(list.routing.fallback_connection_ids || [])
     } catch (err) {
+      if ((err as { status?: number }).status === 403) {
+        setPlusRequired(true)
+        return
+      }
       setError(err instanceof Error ? err.message : 'Could not load AI connections')
     } finally {
       setLoading(false)
@@ -270,6 +277,25 @@ export default function AIConnectionsSection() {
   function toggleFallbackCandidate(connId: string) {
     setFallbackIdsDraft((prev) =>
       prev.includes(connId) ? prev.filter((id) => id !== connId) : [...prev, connId],
+    )
+  }
+
+  if (plusRequired) {
+    return (
+      <div id="setting-byok-keys" className="space-y-3">
+        <div className="border border-mathua-border bg-mathua-surface p-5 space-y-3">
+          <p className="text-sm font-medium text-mathua-primary">Bring your own AI is part of Mathua Plus</p>
+          <p className="text-xs text-mathua-secondary leading-relaxed">
+            Mathua Plus connects your own provider keys, routes each task to the model you choose and keeps usage on your account.
+          </p>
+          <Link
+            href="/upgrade"
+            className="inline-flex min-h-[38px] items-center border border-mathua-blue px-3.5 py-1.5 font-mono text-xs text-mathua-blue no-underline hover:bg-mathua-blue-faint"
+          >
+            See what Plus includes
+          </Link>
+        </div>
+      </div>
     )
   }
 

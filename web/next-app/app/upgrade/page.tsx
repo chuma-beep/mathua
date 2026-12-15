@@ -188,6 +188,7 @@ export default function UpgradePage() {
   const hasPlus = entitlement?.premium ?? false
   const isContributor = entitlement?.contributor ?? false
   const isOwner = entitlement?.access_source === 'owner' || entitlement?.status === 'owner'
+  const isAdmin = entitlement?.access_source === 'admin' || entitlement?.status === 'admin'
   const checkoutAvailable = billing?.checkout_available ?? configCheckoutAvailable
   const checkout = async () => {
     setBusy(true)
@@ -237,14 +238,16 @@ export default function UpgradePage() {
         {loggedIn && hasPlus ? (
           <section className="mt-8 border border-mathua-blue bg-mathua-surface p-5">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-mathua-blue">
-              {isOwner ? 'Owner access' : isContributor ? 'Contributor access' : 'Plus is active'}
+              {isOwner ? 'Owner access' : isAdmin ? 'Admin access' : isContributor ? 'Contributor access' : 'Plus is active'}
             </h2>
             <p className="mt-2 text-sm text-mathua-primary">
               {isOwner
                 ? 'Your owner account includes every Mathua Plus capability. There is no subscription and no charge.'
-                : isContributor
-                  ? 'Your approved contributor record grants every Mathua Plus capability. There is no subscription and no charge.'
-                  : 'Your Mathua Plus access is active across Course Mapper, Reasoning Lab, Socratic Tutor, Document Q&A and AI integrations.'}
+                : isAdmin
+                  ? 'Your admin account includes every Mathua Plus capability. There is no subscription and no charge.'
+                  : isContributor
+                    ? 'Your approved contributor record grants every Mathua Plus capability. There is no subscription and no charge.'
+                    : 'Your Mathua Plus access is active across Course Mapper, Reasoning Lab, Socratic Tutor, Document Q&A and AI integrations.'}
             </p>
             <dl className="mt-4 grid gap-3 font-mono text-[11px] text-mathua-secondary sm:grid-cols-2">
               <div>

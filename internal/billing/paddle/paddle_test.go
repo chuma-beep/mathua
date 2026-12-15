@@ -320,6 +320,22 @@ func TestParseEventMapsScheduledCancellation(t *testing.T) {
 	}
 }
 
+func TestParseEventImmediateCancellationEndsAccess(t *testing.T) {
+	canceledAt := "2026-12-15T18:07:53Z"
+	raw := []byte(`{"event_id":"evt_cancel_now","event_type":"subscription.canceled","occurred_at":"` + canceledAt + `","data":{"id":"sub_1","status":"canceled","customer_id":"ctm_1","canceled_at":"` + canceledAt + `","current_billing_period":null}}`)
+	event, err := ParseEvent(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if event.Type != billing.EventSubscriptionCancel {
+		t.Fatalf("event type %s, want %s", event.Type, billing.EventSubscriptionCancel)
+	}
+	want, _ := time.Parse(time.RFC3339, canceledAt)
+	if !event.CurrentPeriodEnd.Equal(want) {
+		t.Fatalf("CurrentPeriodEnd = %s, want %s", event.CurrentPeriodEnd, want)
+	}
+}
+
 // NextBilledAt is the next charge, not the end of a trial.
 func TestParseEventDoesNotTreatNextBillingAsATrial(t *testing.T) {
 	raw := []byte(`{"event_id":"evt_no_trial","event_type":"subscription.updated","data":{"id":"sub_1","status":"active","customer_id":"ctm_1","next_billed_at":"2027-01-28T10:00:00Z","current_billing_period":{"ends_at":"2026-12-28T10:00:00Z"},"items":[{"price":{"id":"pri_monthly"}}]}}`)

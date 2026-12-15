@@ -497,6 +497,13 @@ func ParseEvent(raw []byte) (billing.Event, error) {
 		event.CustomerID = sub.CustomerID
 		event.StudentID = sub.CustomData["student_id"]
 		event.CurrentPeriodEnd = parseTime(sub.CurrentBillingPeriod.EndsAt, time.Time{})
+		if payload.EventType == "subscription.canceled" && event.CurrentPeriodEnd.IsZero() {
+			// Paddle clears current_billing_period once a cancellation actually takes
+			// effect (both on immediate cancel and at the end of a scheduled cancel).
+			// Use canceled_at so billing.Apply ends access instead of carrying forward
+			// the previous future billing period end.
+			event.CurrentPeriodEnd = parseTime(sub.CanceledAt, occurred)
+		}
 		// NextBilledAt is the next charge, not the end of a trial. Using it as a
 		// fallback stamped a paying subscriber's trial end into the future.
 		if len(sub.Items) > 0 {

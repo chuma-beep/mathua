@@ -79,6 +79,7 @@ and an unmatched topic remains visible for the learner to resolve.
 | `reasoning_lab` | no | yes | yes |
 | `readiness_retention` | no | yes | yes |
 | `course_mapper` | no | yes | yes |
+| `integrations` | no | yes | yes |
 | `advanced_analytics`, `unlimited_practice`, `export` | no | declared | declared |
 
 A contributor grant is computed at entitlement-read time from the contributor
@@ -94,6 +95,17 @@ plan without `course_mapper` has no use for them. The routes behind the rule are
 `/api/integrations/{provider}/import` and `/api/integrations/{provider}/import-batch`.
 Connecting an account and browsing a provider stay available, because a learner
 may connect before upgrading and the grant carries no course content.
+
+Bringing your own AI is enforced under `integrations`. The routes behind the
+rule are `/api/ai/connections`, `/api/ai/connections/`, `/api/ai/routing` and
+`/api/ai/usage`. The provider catalogue at `/api/ai/providers` stays public so a
+Free learner can see what Plus would connect. The settings section shows the
+plan by name when the gate refuses the first load. The MCP server at `/api/mcp`
+answers `initialize`, `ping` and `tools/list` without a plan and refuses every
+`tools/call` until `integrations` is granted; `docs/mcp-integrations.md` carries
+the tool table. The service that runs on a learner's own connection, such as
+Socratic Tutor, keeps working for a Free learner who connected before a plan
+change.
 
 A refusal is a server-side 403 and the pages name the plan rather than echoing
 the wire message. `TestCourseLibraryNeedsTheCourseMapperCapability` pins that a

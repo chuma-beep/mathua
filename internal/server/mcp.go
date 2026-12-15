@@ -363,6 +363,17 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 			})
 			return
 		}
+		// Handshake and discovery stay open so a client can connect and see the
+		// tools. Every call needs Plus, and the refusal is a tool result rather
+		// than a transport error, so an assistant can show the learner why.
+		if !s.entitlementForStudent(tok.StudentID).Allows(entitlements.CapabilityIntegrations) {
+			writeMCPJSON(w, mcpResponse{
+				JSONRPC: "2.0",
+				ID:      req.ID,
+				Result:  mcpToolError("Mathua Plus is required to call Mathua MCP tools. Upgrade in Settings, then retry."),
+			})
+			return
+		}
 		result, rpcErr := s.executeMCPTool(tok.StudentID, params.Name, params.Arguments, now)
 		if rpcErr != nil {
 			writeMCPJSON(w, mcpResponse{JSONRPC: "2.0", ID: req.ID, Error: rpcErr})
