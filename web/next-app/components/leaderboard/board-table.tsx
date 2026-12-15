@@ -4,6 +4,7 @@ import type { LeaderboardBoard, LeaderboardView } from '@/lib/api'
 import { avatarURL, nameOf } from '@/lib/leaderboard-display'
 import { scoreLabel } from '@/lib/leaderboard-period'
 import LeagueAvatar from '@/components/LeagueAvatar'
+import AccountBadge from '@/components/AccountBadge'
 import { LeaderboardTableSkeleton } from '@/components/skeletons/LeaderboardSkeleton'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
@@ -57,6 +58,7 @@ export default function BoardTable({
                     <span className="block truncate" title={nameOf(row)}>
                       {nameOf(row)}
                     </span>
+                    <AccountBadge kind={row.badge} compact />
                     {row.is_me && (
                       <span className="shrink-0 font-mono text-[10px] uppercase text-mathua-blue">you</span>
                     )}

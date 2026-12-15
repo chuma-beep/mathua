@@ -42,6 +42,7 @@ type LeagueMemberLine struct {
 	Name   string  `json:"name"`
 	Avatar *Avatar `json:"avatar,omitempty"`
 	XP     int     `json:"xp"`
+	Badge  string  `json:"badge,omitempty"`
 	IsMe   bool    `json:"is_me,omitempty"`
 }
 
@@ -158,6 +159,8 @@ func (c *Computer) MyLeagueAt(studentID, anchor string, now time.Time) (*MyLeagu
 		// seat through IsMe.
 		if IsAnonymous(r.Settings) {
 			line.ID, line.Name, line.Avatar = anonymousIdentity(r.StudentID)
+		} else {
+			line.Badge = c.publicBadgeFor(r.StudentID, r.Settings, now)
 		}
 		if r.StudentID == studentID {
 			line.IsMe = true

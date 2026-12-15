@@ -8,7 +8,8 @@ import BottomTabs from './BottomTabs'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from './ui/sidebar'
 import { useAuthState } from '../hooks/useAuthState'
 import { canOpenAdminConsole } from '../lib/auth'
-import { adminOverview, getConfig, getDueReviews, getEntitlements, getNotificationUnreadCount, getSettings, listAnnouncements, listMyReports } from '../lib/api'
+import { adminOverview, getConfig, getDueReviews, getEntitlements, getNotificationUnreadCount, getSettings, listAnnouncements, listMyReports, type AccountBadgeKind } from '../lib/api'
+import { resolveAccountBadge } from './AccountBadge'
 import { ensureGuestToken } from '../lib/auth'
 import { resolveAvatar } from '../lib/dicebear'
 
@@ -33,12 +34,15 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
   const [notificationUnread, setNotificationUnread] = useState(0)
   const [adminReports, setAdminReports] = useState(0)
   const [hasPlus, setHasPlus] = useState<boolean | undefined>(undefined)
+  const [rawBadge, setRawBadge] = useState<AccountBadgeKind | null>(null)
+  const [showBadges, setShowBadges] = useState(true)
 
   useEffect(() => {
     if (!loggedIn || !user) {
       setAvatarUrl(undefined)
       setAvatarPreset(null)
       setShowLeaderboards(true)
+      setShowBadges(true)
       return
     }
     let live = true
@@ -50,6 +54,7 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
           setAvatarPreset(resolved.preset ?? null)
           setAvatarUrl(resolved.url)
           setShowLeaderboards(settings.leaderboard_privacy !== 'hidden')
+          setShowBadges(settings.show_badges !== false)
         })
         .catch(() => {
           // The generated seed avatar is still a usable fallback, and a failed
@@ -102,12 +107,15 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
   useEffect(() => {
     if (!loggedIn) {
       setHasPlus(false)
+      setRawBadge(null)
       return
     }
     let live = true
     getEntitlements()
       .then((ent) => {
-        if (live) setHasPlus(Boolean(ent?.premium))
+        if (!live) return
+        setHasPlus(Boolean(ent?.premium))
+        setRawBadge(resolveAccountBadge(ent))
       })
       .catch(() => {
         // Leave undefined on transient failure so subscribers do not see upgrade chrome.
@@ -279,6 +287,13 @@ export default function AppShell({ children, ...overrides }: AppShellProps) {
           notificationUnread={overrides.notificationUnread ?? notificationUnread}
           adminReports={overrides.adminReports ?? adminReports}
           hasPlus={overrides.hasPlus !== undefined ? overrides.hasPlus : hasPlus}
+          accountBadge={
+            overrides.accountBadge !== undefined
+              ? overrides.accountBadge
+              : showBadges
+                ? rawBadge
+                : null
+          }
         />
         <SidebarInset>
           <div className="mb-2 flex items-center justify-between md:hidden px-4 sm:px-6 pt-8">

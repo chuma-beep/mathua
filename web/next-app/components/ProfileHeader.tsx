@@ -2,9 +2,10 @@
 
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import type { ConceptProgress, Scores } from '../lib/api'
+import type { AccountBadgeKind, ConceptProgress, Scores } from '../lib/api'
 import { countOverall, type CatalogueConcept } from '../lib/progress'
 import { LEVEL_NAMES } from './ProfileStats'
+import AccountBadge from './AccountBadge'
 import Avatar from './Avatar'
 import LeagueAvatar from './LeagueAvatar'
 
@@ -34,6 +35,7 @@ export default function ProfileHeader({
   footer,
   leagueTier,
   leagueWeeklyXp,
+  accountBadge,
 }: {
   name: string
   scores: Scores
@@ -47,6 +49,7 @@ export default function ProfileHeader({
   footer?: ReactNode
   leagueTier?: string | null
   leagueWeeklyXp?: number | null
+  accountBadge?: AccountBadgeKind | null
 }) {
   const counts = countOverall(catalogue, progress)
   if (counts.total === 0) return null
@@ -68,8 +71,9 @@ export default function ProfileHeader({
           />
         </div>
         <section id="position" aria-label="Where you are" className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-mathua-primary break-words [overflow-wrap:anywhere]">
-            {name} · LV {levelNum} {scores.level}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-mathua-primary break-words [overflow-wrap:anywhere]">
+            <span>{name} · LV {levelNum} {scores.level}</span>
+            <AccountBadge kind={accountBadge} />
           </p>
           <p className="mt-1.5 font-mono text-[11px] text-mathua-secondary break-words [overflow-wrap:anywhere]">
             {counts.mastered} of {counts.unlocked} you can reach · {scores.xp_total.toLocaleString()} XP all-time · {scores.xp_today}/{scores.daily_xp_goal} XP today (net) · {scores.current_streak} day{scores.current_streak !== 1 ? 's' : ''} streak

@@ -5,6 +5,7 @@ import type { MyLeague } from '@/lib/api'
 import { avatarURL, nameOf, shortDay } from '@/lib/leaderboard-display'
 import { shiftWeekKey, weekLabel, weekStartKey } from '@/lib/leaderboard-period'
 import LeagueAvatar from '@/components/LeagueAvatar'
+import AccountBadge from '@/components/AccountBadge'
 import { LeaderboardTableSkeleton } from '@/components/skeletons/LeaderboardSkeleton'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { PeriodArrows, WeekPicker } from './period-picker'
@@ -149,6 +150,7 @@ export default function LeagueBoard({
                     <span className="block truncate" title={nameOf(member)}>
                       {nameOf(member)}
                     </span>
+                    <AccountBadge kind={member.badge} compact />
                     {member.is_me && (
                       <span className="shrink-0 font-mono text-[10px] uppercase text-mathua-blue">you</span>
                     )}

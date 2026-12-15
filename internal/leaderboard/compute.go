@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/levels"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
@@ -44,6 +45,7 @@ type Entry struct {
 	// the week being ranked, so a stale tier never decorates an avatar.
 	League   string `json:"league,omitempty"`
 	LeagueXP int    `json:"league_xp,omitempty"`
+	Badge    string `json:"badge,omitempty"`
 	IsMe     bool   `json:"is_me,omitempty"`
 }
 
@@ -138,7 +140,9 @@ func (c *Computer) Board(studentID, view, anchor string, page, pageSize int, now
 		board.EarliestAnchor = earliest.Format("2006-01-02")
 	}
 	for i, r := range rows {
-		board.Entries = append(board.Entries, entryFromRow(r, offset+i+1, studentID))
+		entry := entryFromRow(r, offset+i+1, studentID)
+		entry.Badge = c.publicBadgeFor(r.StudentID, r.AvatarSettings, now)
+		board.Entries = append(board.Entries, entry)
 	}
 	if studentID != "" {
 		board.Me = c.position(studentID, view, period.Start, period.End, offset, pageSize)
@@ -213,6 +217,49 @@ var (
 // owned by the frontend, so unknown keys are ignored by encoding/json.
 type leaderboardSettings struct {
 	LeaderboardPrivacy string `json:"leaderboard_privacy"`
+	ShowBadges         *bool  `json:"show_badges"`
+}
+
+// ShowsBadges reports whether the learner wants their public account badge
+// (contributor or Plus) displayed. Missing or malformed settings default to
+// true; only an explicit false hides the badge.
+func ShowsBadges(raw string) bool {
+	if strings.TrimSpace(raw) == "" {
+		return true
+	}
+	var s leaderboardSettings
+	if err := json.Unmarshal([]byte(raw), &s); err != nil {
+		return true
+	}
+	if s.ShowBadges == nil {
+		return true
+	}
+	return *s.ShowBadges
+}
+
+func (c *Computer) publicBadgeFor(studentID, rawSettings string, now time.Time) string {
+	if studentID == "" || IsAnonymous(rawSettings) || !ShowsBadges(rawSettings) {
+		return ""
+	}
+	if cs, ok := c.repo.(storage.ContributorStore); ok {
+		if rec, err := cs.GetApprovedContributorByStudent(studentID); err == nil && rec != nil {
+			return "contributor"
+		}
+	}
+	if es, ok := c.repo.(storage.EntitlementStore); ok {
+		if rec, err := es.GetEntitlement(studentID); err == nil && rec != nil {
+			resolved := entitlements.NewResolverWithClock(func() time.Time { return now }).Resolve(&entitlements.State{
+				Plan:       entitlements.ParsePlan(rec.Plan),
+				Status:     entitlements.ParseStatus(rec.Status),
+				ValidUntil: rec.ValidUntil,
+				GraceUntil: rec.GraceUntil,
+			})
+			if resolved.Premium {
+				return "plus"
+			}
+		}
+	}
+	return ""
 }
 
 // Privacy normalises the leaderboard privacy mode held in a student's settings

@@ -159,6 +159,13 @@ export const SETTINGS_ITEMS: SettingsSearchItem[] = [
     keywords: ['friends', 'social', 'visibility', 'turn off friends'],
   },
   {
+    id: 'setting-account-badges',
+    tab: 'privacy',
+    title: 'Account badge',
+    description: 'Show or hide your Contributor or Plus mark on your profile and leaderboards.',
+    keywords: ['badge', 'badges', 'contributor', 'plus', 'symbol', 'hide badge', 'show badge'],
+  },
+  {
     id: 'setting-share-link',
     tab: 'privacy',
     title: 'Share with parent or teacher',

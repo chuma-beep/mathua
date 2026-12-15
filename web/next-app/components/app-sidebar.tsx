@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
+import type { AccountBadgeKind } from '../lib/api'
 import {
   Bell,
   BookOpen,
@@ -143,6 +144,8 @@ export interface AppSidebarProps {
    * upgrade chrome while entitlements are loading.
    */
   hasPlus?: boolean
+  /** Optional Contributor or Plus symbol shown beside the learner's name when enabled. */
+  accountBadge?: AccountBadgeKind | null
 }
 
 export function AppSidebar({
@@ -160,6 +163,7 @@ export function AppSidebar({
   notificationUnread = 0,
   adminReports = 0,
   hasPlus,
+  accountBadge,
 }: AppSidebarProps) {
   const pathname = usePathname()
   const isGuest = !studentId || studentId.startsWith('guest')
@@ -414,6 +418,7 @@ export function AppSidebar({
               isAdmin={mounted ? isAdmin : false}
               adminReports={mounted ? adminReports : 0}
               hasPlus={hasPlus}
+              accountBadge={mounted ? accountBadge : null}
             />
           </SidebarMenuItem>
           {mounted && (

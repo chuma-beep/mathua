@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import SettingsCard from './SettingsCard'
-import { cancelSubscription, getBillingPortal, getBillingStatus, type BillingStatus } from '../../lib/api'
+import AccountBadge from '../AccountBadge'
+import { cancelSubscription, getBillingPortal, getBillingStatus, type AccountBadgeKind, type BillingStatus, type UserSettings } from '../../lib/api'
 
 function billingDate(value?: string): string {
   if (!value) return ''
@@ -14,6 +15,7 @@ function billingDate(value?: string): string {
 
 function billingStatusLabel(billing: BillingStatus): string {
   if (billing.status === 'owner') return 'Owner access'
+  if (billing.status === 'admin') return 'Admin access'
   if (billing.status === 'contributor') return 'Contributor access'
   if (!billing.status || billing.status === 'unknown') {
     return billing.plan === 'premium' ? 'active' : 'No subscription'
@@ -24,14 +26,35 @@ function billingStatusLabel(billing: BillingStatus): string {
 interface BillingSettingsProps {
   billing: BillingStatus | null
   onBillingChange: (next: BillingStatus) => void
+  settings?: UserSettings
+  onShowBadges?: (show: boolean) => void
   highlightedId: string
+}
+
+function badgeFromBilling(billing: BillingStatus | null): AccountBadgeKind | null {
+  if (!billing) return null
+  if (
+    billing.status === 'owner' ||
+    billing.source === 'owner' ||
+    billing.status === 'admin' ||
+    billing.source === 'admin'
+  ) {
+    return null
+  }
+  if (billing.status === 'contributor' || billing.source === 'contributor') return 'contributor'
+  if (billing.plan === 'premium') return 'plus'
+  return null
 }
 
 export default function BillingSettings({
   billing,
   onBillingChange,
+  settings,
+  onShowBadges,
   highlightedId,
 }: BillingSettingsProps) {
+  const badgeKind = badgeFromBilling(billing)
+  const showBadges = settings?.show_badges !== false
   const [confirmingCancel, setConfirmingCancel] = useState(false)
   const [canceling, setCanceling] = useState(false)
   const [cancelMessage, setCancelMessage] = useState('')
@@ -125,6 +148,7 @@ export default function BillingSettings({
             {billing.plan === 'premium' &&
             billing.provider === 'paddle' &&
             billing.status !== 'owner' &&
+            billing.status !== 'admin' &&
             billing.status !== 'contributor' &&
             !billing.cancel_at ? (
               <div className="mt-4">
@@ -193,7 +217,45 @@ export default function BillingSettings({
           </>
         )}
 
-        {billing?.status !== 'owner' && billing?.status !== 'contributor' ? (
+        {badgeKind && onShowBadges ? (
+          <div className="mt-4 border-t border-mathua-border pt-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-mono text-xs text-mathua-primary">Account badge</p>
+              {showBadges ? <AccountBadge kind={badgeKind} showLabel /> : <span className="font-mono text-[10px] uppercase text-mathua-muted">Hidden</span>}
+            </div>
+            <p className="mt-1 font-mono text-[11px] leading-5 text-mathua-muted">
+              Choose whether to display your badge on your profile, sidebar and leaderboards.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                aria-pressed={showBadges}
+                onClick={() => onShowBadges(true)}
+                className={`border rounded-none px-4 h-9 text-xs font-mono transition-colors ${
+                  showBadges
+                    ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint'
+                    : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
+                }`}
+              >
+                Show my badge
+              </button>
+              <button
+                type="button"
+                aria-pressed={!showBadges}
+                onClick={() => onShowBadges(false)}
+                className={`border rounded-none px-4 h-9 text-xs font-mono transition-colors ${
+                  !showBadges
+                    ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint'
+                    : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
+                }`}
+              >
+                Hide my badge
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        {billing?.status !== 'owner' && billing?.status !== 'admin' && billing?.status !== 'contributor' ? (
           <div className="mt-4 border-t border-mathua-border pt-3">
             <Link
               href="/upgrade"

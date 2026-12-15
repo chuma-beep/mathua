@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import Avatar from './Avatar'
+import AccountBadge from './AccountBadge'
 import { Plus, Shield, Settings, User } from './icons'
+import type { AccountBadgeKind } from '../lib/api'
 import { SidebarMenuButton } from '@/components/ui/sidebar'
 import {
   DropdownMenu,
@@ -23,6 +25,7 @@ type ProfileMenuProps = {
   isAdmin?: boolean
   adminReports?: number
   hasPlus?: boolean
+  accountBadge?: AccountBadgeKind | null
 }
 
 // The profile photo is the account menu. Putting Admin here keeps it out of
@@ -40,6 +43,7 @@ export default function ProfileMenu({
   isAdmin = false,
   adminReports = 0,
   hasPlus,
+  accountBadge,
 }: ProfileMenuProps) {
   return (
     <DropdownMenu>
@@ -53,7 +57,10 @@ export default function ProfileMenu({
             preset={avatarPreset ?? undefined}
           />
           <span className="min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
-            <span className="block truncate font-mono text-xs text-mathua-primary">{name}</span>
+            <span className="flex items-center gap-1.5 min-w-0">
+              <span className="block truncate font-mono text-xs text-mathua-primary">{name}</span>
+              <AccountBadge kind={accountBadge} compact />
+            </span>
             <span className="block truncate font-mono text-[10px] text-mathua-muted">
               {[username ? `@${username}` : null, level, typeof streak === 'number' ? `${streak}d` : null]
                 .filter(Boolean)

@@ -1194,3 +1194,43 @@ select:focus {
     font-size: 16px !important;
   }
 }
+
+/* Account emblems: 3D isometric λ cube for Contributors and kinetic ∞ loop for Plus. */
+@keyframes mathua-badge-cube-rock {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(5deg);
+  }
+}
+
+@keyframes mathua-badge-infinity-comet {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.mathua-badge-cube {
+  animation: mathua-badge-cube-rock 4.6s ease-in-out infinite;
+  filter: drop-shadow(0 1.5px 4px rgba(16, 185, 129, 0.36));
+}
+
+.mathua-badge-infinity {
+  filter: drop-shadow(0 1.5px 4px rgba(37, 99, 235, 0.38));
+}
+
+.mathua-badge-comet {
+  stroke-dasharray: 22 78;
+  animation: mathua-badge-infinity-comet 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mathua-badge-cube,
+  .mathua-badge-comet {
+    animation: none;
+  }
+}

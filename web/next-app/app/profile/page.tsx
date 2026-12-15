@@ -6,7 +6,8 @@ import { useTheme } from '../../hooks/useTheme'
 import { getUserInfo, ensureGuestId, ensureGuestToken, getGuestId, isLoggedIn, isStaffRole, type UserInfo } from '../../lib/auth'
 import { ensureDicebearAvatar, resolveAvatar } from '../../lib/dicebear'
 import { getActivity, getProgress, getWeaknesses, getDueReviews, getEfficacy, getEntitlements, getScores, getSettings, getMe, getTimedQuiz, getConfig, getMyLeague } from '../../lib/api'
-import type { DailyActivity, Scores, WeaknessRes, ConceptProgress, EfficacyReport, TimedQuizSummaryRes } from '../../lib/api'
+import type { AccountBadgeKind, DailyActivity, Scores, WeaknessRes, ConceptProgress, EfficacyReport, TimedQuizSummaryRes } from '../../lib/api'
+import { resolveAccountBadge } from '../../components/AccountBadge'
 import ProfileHeader from '../../components/ProfileHeader'
 import ActivityHeatmap from '../../components/ActivityHeatmap'
 import StrugglesSection from '../../components/StrugglesSection'
@@ -100,6 +101,8 @@ export default function ProfilePage() {
   // AppShell page and vanished only here.
   const [friendsEnabled, setFriendsEnabled] = useState(false)
   const [hasPlus, setHasPlus] = useState<boolean | undefined>(undefined)
+  const [rawBadge, setRawBadge] = useState<AccountBadgeKind | null>(null)
+  const [showBadges, setShowBadges] = useState(true)
 
   // Guest daily-goal override (server default applies otherwise).
   useEffect(() => {
@@ -185,7 +188,9 @@ export default function ProfilePage() {
         setAvatarUrl(resolved.url)
       }
       getSettings().then(s => {
-        if (alive) hydrateAvatar(s)
+        if (!alive) return
+        hydrateAvatar(s)
+        setShowBadges(s.show_badges !== false)
       }).catch(() => {
         if (alive && info?.avatar_url) setAvatarUrl(info.avatar_url)
       })
@@ -239,6 +244,7 @@ export default function ProfilePage() {
           getEntitlements().then(ent => {
             if (!alive) return
             setHasPlus(Boolean(ent?.premium))
+            setRawBadge(resolveAccountBadge(ent))
           }).catch(() => {})
           // The recommendation is the engine's answer, not a re-ranking of the fetches above.
           // Fetched beside them rather than derived from them: the report's numbers and the
@@ -385,6 +391,7 @@ export default function ProfilePage() {
       isAdmin={isStaffRole(user.role)}
       showFriends={friendsEnabled}
       hasPlus={hasPlus}
+      accountBadge={showBadges ? rawBadge : null}
     >
         <a href="#profile-main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-mathua-surface focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-mathua-blue">
           Skip to profile content
@@ -401,6 +408,7 @@ export default function ProfilePage() {
           avatarPreset={avatarPreset}
           leagueTier={leagueTier}
           leagueWeeklyXp={(effScores ?? scores).xp_total}
+          accountBadge={showBadges ? rawBadge : null}
           catalogue={conceptCatalog}
           progress={progress}
           frontierLabel={frontierLabel}

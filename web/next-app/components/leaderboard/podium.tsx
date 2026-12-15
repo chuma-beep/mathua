@@ -3,6 +3,7 @@
 import type { LeaderboardEntry } from '@/lib/api'
 import { avatarURL, nameOf } from '@/lib/leaderboard-display'
 import LeagueAvatar from '@/components/LeagueAvatar'
+import AccountBadge from '@/components/AccountBadge'
 
 export default function Podium({ entries, score }: { entries: LeaderboardEntry[]; score: string }) {
   if (entries.length < 3) return null
@@ -26,8 +27,11 @@ export default function Podium({ entries, score }: { entries: LeaderboardEntry[]
             className="shrink-0"
           />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm text-mathua-primary" title={nameOf(row)}>
-              {nameOf(row)}
+            <span className="flex items-center gap-1.5 min-w-0">
+              <span className="block truncate text-sm text-mathua-primary" title={nameOf(row)}>
+                {nameOf(row)}
+              </span>
+              <AccountBadge kind={row.badge} compact />
             </span>
             <span className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
               {row.xp} XP {score}

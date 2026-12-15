@@ -23,6 +23,7 @@ interface PrivacySettingsProps {
   friendsEnabled: boolean
   onLeaderboardPrivacy: (value: LeaderboardPrivacy) => void
   onFriendsVisibility: (value: FriendsVisibility) => void
+  onShowBadges?: (show: boolean) => void
   highlightedId: string
 }
 
@@ -31,6 +32,7 @@ export default function PrivacySettings({
   friendsEnabled,
   onLeaderboardPrivacy,
   onFriendsVisibility,
+  onShowBadges,
   highlightedId,
 }: PrivacySettingsProps) {
   const [shareUrl, setShareUrl] = useState('')
@@ -48,6 +50,7 @@ export default function PrivacySettings({
 
   const leaderboardPrivacy = settings.leaderboard_privacy ?? 'named'
   const friendsVisibility = settings.friends_visibility ?? 'friends'
+  const showBadges = settings.show_badges !== false
 
   const handleShare = async (enable: boolean) => {
     setShareBusy(true)
@@ -160,7 +163,7 @@ export default function PrivacySettings({
         </SettingsCard>
       )}
 
-      <div className={friendsEnabled ? 'lg:col-span-2 min-w-0' : 'min-w-0'}>
+      <div className={friendsEnabled && !onShowBadges ? 'lg:col-span-2 min-w-0' : 'min-w-0'}>
       <SettingsCard
         id="setting-share-link"
         title="Share with parent or teacher"
@@ -216,6 +219,49 @@ export default function PrivacySettings({
         )}
       </SettingsCard>
       </div>
+
+      {onShowBadges && (
+        <SettingsCard
+          id="setting-account-badges"
+          highlighted={highlightedId === 'setting-account-badges'}
+        >
+          <h2 id="account-badges-label" className="font-mono text-sm text-mathua-primary">
+            Account badge
+          </h2>
+          <p id="account-badges-help" className="text-mathua-muted text-xs mt-1">
+            Show or hide your Contributor (λ) or Plus (∞) emblem on your profile, sidebar and leaderboards. Anonymous
+            leaderboard entries never show a badge.
+          </p>
+          <div
+            role="group"
+            aria-labelledby="account-badges-label"
+            aria-describedby="account-badges-help"
+            className="flex flex-wrap gap-2 mt-4"
+          >
+            {[
+              { value: true, label: 'Show my badge' },
+              { value: false, label: 'Hide my badge' },
+            ].map((choice) => {
+              const selected = showBadges === choice.value
+              return (
+                <button
+                  key={choice.label}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => onShowBadges(choice.value)}
+                  className={`border rounded-none px-4 h-9 text-xs font-mono transition-colors ${
+                    selected
+                      ? 'border-mathua-blue text-mathua-blue bg-mathua-blue-faint'
+                      : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue'
+                  }`}
+                >
+                  {choice.label}
+                </button>
+              )
+            })}
+          </div>
+        </SettingsCard>
+      )}
     </div>
   )
 }

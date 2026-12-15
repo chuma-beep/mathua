@@ -191,6 +191,8 @@ export type LeaderboardView = 'weekly' | 'monthly' | 'all_time'
 // No student id reaches the browser. `id` is a username (or a one-way
 // derivation of the account id), which is what the avatar route and React keys
 // use; a guest id would have been a credential on a public page.
+export type AccountBadgeKind = 'contributor' | 'plus'
+
 export interface LeaderboardEntry {
   rank: number
   id: string
@@ -202,6 +204,7 @@ export interface LeaderboardEntry {
   level: string
   league?: string
   league_xp?: number
+  badge?: AccountBadgeKind
   is_me?: boolean
 }
 
@@ -416,6 +419,7 @@ export interface LeagueMemberLine {
   name: string
   avatar?: LeaderboardAvatar
   xp: number
+  badge?: AccountBadgeKind
   is_me?: boolean
 }
 
@@ -1634,6 +1638,9 @@ export interface UserSettings {
 	// A missing key means "friends", the RFC default; `nobody` hides the
 	// learner from lists and revokes profile and graph access immediately.
 	friends_visibility?: 'friends' | 'nobody'
+	// Whether to show the account badge (Contributor or Plus) on profile,
+	// sidebar and leaderboard surfaces. Missing means true; explicit false hides it.
+	show_badges?: boolean
 }
 
 export async function getSettings(): Promise<UserSettings> {

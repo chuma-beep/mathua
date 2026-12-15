@@ -239,6 +239,25 @@ export default function SettingsPage() {
     }
   }
 
+  const handleShowBadges = async (show: boolean) => {
+    const previous = settings.show_badges !== false
+    if (previous === show) return
+    const next: UserSettings = { ...settings, show_badges: show }
+    setSettings(next)
+    setSaved(false)
+    try {
+      await updateSettings(next)
+      setSaved(true)
+      window.dispatchEvent(new Event('settings-changed'))
+      setTimeout(() => setSaved(false), 2000)
+    } catch {
+      console.error('updateSettings failed')
+      setSettings((current) => ({ ...current, show_badges: previous }))
+      setSaveError('Couldn\u2019t save, check your connection and try again.')
+      setTimeout(() => setSaveError(''), 3000)
+    }
+  }
+
   if (restricted) {
     return (
       <div className="min-h-screen bg-mathua-bg text-mathua-primary flex flex-col items-center justify-center px-4 text-center">
@@ -328,6 +347,7 @@ export default function SettingsPage() {
             friendsEnabled={friendsEnabled}
             onLeaderboardPrivacy={(value) => void handleLeaderboardPrivacy(value)}
             onFriendsVisibility={(value) => void handleFriendsVisibility(value)}
+            onShowBadges={(show) => void handleShowBadges(show)}
             highlightedId={highlightedId}
           />
         )}
@@ -347,6 +367,8 @@ export default function SettingsPage() {
           <BillingSettings
             billing={billing}
             onBillingChange={setBilling}
+            settings={settings}
+            onShowBadges={(show) => void handleShowBadges(show)}
             highlightedId={highlightedId}
           />
         )}

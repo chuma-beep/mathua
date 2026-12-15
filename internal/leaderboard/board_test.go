@@ -499,3 +499,87 @@ func TestDisplayNameAndAvatarFor(t *testing.T) {
 		t.Errorf("av3 = %+v", av3)
 	}
 }
+
+func TestLeaderboardAccountBadgesAndOptOut(t *testing.T) {
+	store := testRepo(t)
+	now := time.Now().UTC()
+
+	ownerID := seed(t, store, "Owner", "owner_u", 500)
+	if err := store.SetStudentRole(ownerID, storage.RoleOwner); err != nil {
+		t.Fatalf("set owner role: %v", err)
+	}
+
+	contribID := seed(t, store, "Contrib", "contrib_u", 400)
+	if _, err := store.ApproveContributor(storage.ContributorRecord{
+		GithubID:       "123456",
+		GithubUsername: "contrib_gh",
+		StudentID:      contribID,
+	}, ownerID, "merged PR"); err != nil {
+		t.Fatalf("approve contributor: %v", err)
+	}
+
+	hiddenContribID := seed(t, store, "Hidden Contrib", "hidden_u", 350)
+	if _, err := store.ApproveContributor(storage.ContributorRecord{
+		GithubID:       "654321",
+		GithubUsername: "hidden_gh",
+		StudentID:      hiddenContribID,
+	}, ownerID, "merged PR"); err != nil {
+		t.Fatalf("approve hidden contributor: %v", err)
+	}
+	setSettings(t, store, hiddenContribID, `{"show_badges":false}`)
+
+	anonContribID := seed(t, store, "Anon Contrib", "anon_u", 300)
+	if _, err := store.ApproveContributor(storage.ContributorRecord{
+		GithubID:       "999888",
+		GithubUsername: "anon_gh",
+		StudentID:      anonContribID,
+	}, ownerID, "merged PR"); err != nil {
+		t.Fatalf("approve anon contributor: %v", err)
+	}
+	setSettings(t, store, anonContribID, `{"leaderboard_privacy":"anonymous","show_badges":true}`)
+
+	plusID := seed(t, store, "Plus Learner", "plus_u", 200)
+	if _, err := store.SetEntitlement(storage.EntitlementRecord{
+		StudentID:  plusID,
+		Plan:       "premium",
+		Status:     "active",
+		ValidUntil: now.Add(30 * 24 * time.Hour),
+		UpdatedAt:  now,
+	}); err != nil {
+		t.Fatalf("set entitlement: %v", err)
+	}
+
+	freeID := seed(t, store, "Free Learner", "free_u", 100)
+	_ = freeID
+
+	board, err := NewComputer(store).Board("", ViewAllTime, "", 1, 25, now)
+	if err != nil {
+		t.Fatalf("board: %v", err)
+	}
+	badges := map[string]string{}
+	for _, entry := range board.Entries {
+		badges[entry.ID] = entry.Badge
+	}
+	if badges["owner_u"] != "" {
+		t.Errorf("owner badge = %q, want empty", badges["owner_u"])
+	}
+	if badges["contrib_u"] != "contributor" {
+		t.Errorf("contributor badge = %q, want contributor", badges["contrib_u"])
+	}
+	if badges["hidden_u"] != "" {
+		t.Errorf("opted-out contributor badge = %q, want empty", badges["hidden_u"])
+	}
+	if badges["plus_u"] != "plus" {
+		t.Errorf("plus badge = %q, want plus", badges["plus_u"])
+	}
+	if badges["free_u"] != "" {
+		t.Errorf("free badge = %q, want empty", badges["free_u"])
+	}
+	for _, entry := range board.Entries {
+		if entry.ID != "owner_u" && entry.ID != "contrib_u" && entry.ID != "hidden_u" && entry.ID != "plus_u" && entry.ID != "free_u" {
+			if entry.Badge != "" {
+				t.Errorf("anonymous row leaked badge %q", entry.Badge)
+			}
+		}
+	}
+}
