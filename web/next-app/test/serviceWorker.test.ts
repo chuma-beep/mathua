@@ -176,6 +176,36 @@ describe('the service worker and Cloudflare-injected pages', () => {
     expect(worker.store.has(request.url)).toBe(true)
   })
 
+  it('refreshes Next 16 segment payloads network-first so deploys do not serve stale chunks', async () => {
+    const worker = loadWorker(async () => new Response('fresh-payload', { status: 200 }))
+    const request = {
+      method: 'GET',
+      mode: 'cors',
+      url: 'https://mathua.com/learn/__next._full.txt',
+    }
+    worker.store.set(request.url, new Response('stale-payload', { status: 200 }))
+
+    const res = await worker.dispatchFetch(request)
+
+    expect(await res.text()).toBe('fresh-payload')
+    expect(worker.puts).toHaveLength(1)
+  })
+
+  it('never caches an HTML response under a static CSS or JS URL', async () => {
+    const worker = loadWorker(async () => htmlResponse('<html>challenge or 404</html>'))
+    const request = {
+      method: 'GET',
+      mode: 'no-cors',
+      url: 'https://mathua.com/_next/static/chunks/app.css',
+    }
+
+    const res = await worker.dispatchFetch(request)
+
+    expect(await res.text()).toContain('challenge')
+    expect(worker.puts).toHaveLength(0)
+    expect(worker.store.has(request.url)).toBe(false)
+  })
+
   it('serves the offline page rather than a cached challenged page', async () => {
     const worker = loadWorker(async () => {
       throw new TypeError('Failed to fetch')

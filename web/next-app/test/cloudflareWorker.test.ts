@@ -47,4 +47,42 @@ describe('Cloudflare Worker MCP and OAuth discovery routing', () => {
     expect(assetsFetch).toHaveBeenCalledTimes(1)
     expect(fetchSpy).not.toHaveBeenCalled()
   })
+
+  it('overrides Cache-Control to no-store on 404 static asset responses while preserving immutable on 200', async () => {
+    const assetsFetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response('<html>404</html>', {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/html',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response('body{}', {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/css',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+          },
+        }),
+      )
+    const env = { EDGE_SECRET: 'edge-test-secret', ASSETS: { fetch: assetsFetch } }
+
+    const missing = await worker.fetch(
+      new Request('https://mathua.com/_next/static/chunks/stale-hash.css', { method: 'GET' }),
+      env,
+    )
+    expect(missing.status).toBe(404)
+    expect(missing.headers.get('Cache-Control')).toBe('no-store')
+
+    const present = await worker.fetch(
+      new Request('https://mathua.com/_next/static/chunks/live-hash.css', { method: 'GET' }),
+      env,
+    )
+    expect(present.status).toBe(200)
+    expect(present.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable')
+  })
 })

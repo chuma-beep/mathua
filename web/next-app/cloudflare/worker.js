@@ -77,6 +77,21 @@ export default {
       return proxyAPI(request, env)
     }
 
-    return env.ASSETS.fetch(request)
+    const response = await env.ASSETS.fetch(request)
+    // public/_headers marks /_next/static/* as immutable for 1 year. Static asset
+    // hosting also applies _headers to 404 responses, so a suspended tab asking for
+    // a chunk from a prior deploy would otherwise cache a 404 HTML page for a year
+    // and render without CSS or JS on iOS Chrome and Safari. Never cache error
+    // responses for static assets.
+    if (response.status >= 400) {
+      const headers = new Headers(response.headers)
+      headers.set('Cache-Control', 'no-store')
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      })
+    }
+    return response
   },
 }

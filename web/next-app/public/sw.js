@@ -23,10 +23,26 @@ const ASSET_CACHE = `mathua-assets-${VERSION}`
 // redirected cached response is invalid for navigations.
 const PRECACHE_URLS = ['/', '/offline']
 
-// `.txt` covers the per-segment payloads Next 16 emits for client navigation
-// (`__next._full.txt`, `__next.learn.__PAGE__.txt`). They are static per build
-// and must be cached, or a link click fails offline even when its HTML is cached.
-const ASSET_PATTERN = /\/_next\/static\/|\/diagrams\/|\/icons\/|\.(?:png|jpe?g|gif|svg|ico|webp|woff2?|ttf|css|js|webmanifest|txt)$/i
+// Next 16 RSC segment payloads (`__next._full.txt`, `__next.learn.__PAGE__.txt`)
+// have stable paths across deploys, so they must use network-first rather than
+// cache-first. Serving a stale payload after a deploy points client navigation
+// at deleted CSS and JS chunks.
+const SEGMENT_PAYLOAD_PATTERN = /\.txt$/i
+
+const ASSET_PATTERN = /\/_next\/static\/|\/diagrams\/|\/icons\/|\.(?:png|jpe?g|gif|svg|ico|webp|woff2?|ttf|css|js|webmanifest)$/i
+
+const NON_HTML_ASSET_PATTERN = /\/_next\/static\/|\.(?:css|js|mjs|woff2?|ttf|json|webmanifest)$/i
+
+function isUnexpectedHtmlAsset(request, response) {
+  try {
+    const pathname = new URL(request.url).pathname
+    if (!NON_HTML_ASSET_PATTERN.test(pathname)) return false
+    const type = response.headers.get('content-type') || ''
+    return type.toLowerCase().includes('text/html')
+  } catch {
+    return false
+  }
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -113,9 +129,11 @@ async function navigationNetworkFirst(request) {
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName)
   const cached = await cache.match(request)
-  if (cached) return cached
+  if (cached && !isUnexpectedHtmlAsset(request, cached)) return cached
   const response = await fetch(request)
-  if (response.ok) cache.put(request, response.clone())
+  if (response.ok && !isUnexpectedHtmlAsset(request, response)) {
+    cache.put(request, response.clone())
+  }
   return response
 }
 
@@ -128,6 +146,11 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith(navigationNetworkFirst(request))
+    return
+  }
+
+  if (SEGMENT_PAYLOAD_PATTERN.test(url.pathname)) {
+    event.respondWith(networkFirst(request, SHELL_CACHE))
     return
   }
 
