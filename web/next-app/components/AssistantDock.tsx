@@ -308,7 +308,7 @@ export default function AssistantDock() {
 						panelSizeClass,
 					].join(' ')}
 				>
-					<header className="shrink-0 flex items-center justify-between gap-2 border-b border-mathua-border bg-mathua-surface/80 px-3.5 py-2.5">
+					<header className="shrink-0 flex items-center justify-between gap-2 border-b border-mathua-border bg-mathua-surface px-3.5 py-2.5">
 						<div className="flex min-w-0 items-center gap-2">
 							<span className={`h-2 w-2 shrink-0 rounded-full ${statusDotClass}`} aria-hidden="true" />
 							<p className="shrink-0 font-mono text-[11px] font-medium tracking-wider text-mathua-primary uppercase">
@@ -496,7 +496,7 @@ export default function AssistantDock() {
 														)
 													: t.content}
 												{t.role === 'assistant' && (
-													<div className="mt-2 flex items-center justify-between gap-2 border-t border-mathua-border/70 pt-1.5 font-mono text-[10px] text-mathua-muted">
+													<div className="mt-2 flex items-center justify-between gap-2 border-t border-mathua-border pt-1.5 font-mono text-[10px] text-mathua-muted">
 														<span className="truncate">{t.providerLabel ?? ''}</span>
 														<button
 															type="button"
@@ -520,7 +520,7 @@ export default function AssistantDock() {
 										</div>
 									)}
 									{error && (
-										<p className="border border-mathua-red/40 bg-mathua-surface px-3 py-2 text-[12px] text-mathua-red">
+										<p className="border border-mathua-red bg-mathua-surface px-3 py-2 text-[12px] text-mathua-red">
 											{error}
 										</p>
 									)}
@@ -533,7 +533,7 @@ export default function AssistantDock() {
 									void send(draft)
 								}}
 								className={[
-									'shrink-0 border-t border-mathua-border bg-mathua-surface/60',
+									'shrink-0 border-t border-mathua-border bg-mathua-surface',
 									expanded ? 'px-5 py-3' : 'px-2.5 py-2',
 								].join(' ')}
 							>
@@ -582,7 +582,7 @@ export default function AssistantDock() {
 					onClick={() => setOpen(v => !v)}
 					aria-expanded={open}
 					aria-label={open ? 'Close assistant' : 'Open assistant'}
-					className="flex h-11 w-11 items-center justify-center rounded-none border border-mathua-border bg-mathua-bg/95 text-mathua-primary shadow-lg backdrop-blur-sm hover:border-mathua-blue hover:text-mathua-blue"
+					className="flex h-11 w-11 items-center justify-center rounded-none border border-mathua-border bg-mathua-bg text-mathua-primary shadow-lg hover:border-mathua-blue hover:text-mathua-blue"
 				>
 					{open ? <Close size={18} /> : <MessagesSquare size={18} />}
 				</button>
@@ -594,7 +594,7 @@ export default function AssistantDock() {
 					onClick={() => void announcements.markRead(unreadAnnouncement.id)}
 					aria-label={`Unread announcement: ${unreadAnnouncement.title}`}
 					title={unreadAnnouncement.title}
-					className="relative flex h-11 w-11 items-center justify-center rounded-none border border-mathua-border bg-mathua-bg/95 text-mathua-muted shadow-lg backdrop-blur-sm hover:border-mathua-blue hover:text-mathua-blue"
+					className="relative flex h-11 w-11 items-center justify-center rounded-none border border-mathua-border bg-mathua-bg text-mathua-muted shadow-lg hover:border-mathua-blue hover:text-mathua-blue"
 				>
 					<Bell size={18} />
 					<span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-mathua-red" aria-hidden="true" />
