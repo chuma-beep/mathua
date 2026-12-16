@@ -146,4 +146,70 @@ func TestContributorRejectsNonNumericGitHubID(t *testing.T) {
 	if _, err := store.ApproveContributor(ContributorRecord{GithubID: "ada"}, "owner-1", "x"); err == nil {
 		t.Fatal("accepted a username as a GitHub identity key")
 	}
+	if _, err := store.ApproveContributor(ContributorRecord{Email: "not-an-email"}, "owner-1", "x"); err == nil {
+		t.Fatal("accepted an invalid email")
+	}
+	if _, err := store.ApproveContributor(ContributorRecord{}, "owner-1", "x"); err == nil {
+		t.Fatal("accepted a record with neither github_id nor email")
+	}
+}
+
+func TestContributorApprovalAndLinkByEmail(t *testing.T) {
+	repo := newTestStore(t)
+	store := contributorStoreFor(t, repo)
+	donor1, err := repo.CreateStudent("donor-one")
+	if err != nil {
+		t.Fatal(err)
+	}
+	donor2, err := repo.CreateStudent("donor-two")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Two separate email-only donor records must coexist without colliding on empty github_id.
+	r1, err := store.ApproveContributor(ContributorRecord{Email: "DonorOne@Example.COM"}, "owner-1", "donation")
+	if err != nil {
+		t.Fatalf("approve donor 1: %v", err)
+	}
+	if r1.Email != "donorone@example.com" || r1.GithubID != "" {
+		t.Fatalf("unexpected donor 1 record: %+v", r1)
+	}
+	r2, err := store.ApproveContributor(ContributorRecord{Email: "donor2@example.com"}, "owner-1", "donation")
+	if err != nil {
+		t.Fatalf("approve donor 2: %v", err)
+	}
+	if r2.ID == r1.ID {
+		t.Fatalf("expected distinct contributor records for distinct emails")
+	}
+
+	// Attaching an email to an existing GitHub record updates that record in place.
+	gh, err := store.ApproveContributor(ContributorRecord{GithubID: "5409503", GithubUsername: "phillipbess"}, "owner-1", "PR")
+	if err != nil {
+		t.Fatalf("approve github: %v", err)
+	}
+	ghWithEmail, err := store.ApproveContributor(ContributorRecord{GithubID: "5409503", Email: "BessPhillip@gmail.com"}, "owner-1", "PR and donation")
+	if err != nil {
+		t.Fatalf("attach email to github record: %v", err)
+	}
+	if ghWithEmail.ID != gh.ID || ghWithEmail.Email != "bessphillip@gmail.com" || ghWithEmail.GithubUsername != "phillipbess" {
+		t.Fatalf("unexpected updated record: %+v", ghWithEmail)
+	}
+
+	// Verified email login links the empty approved slot and refuses cross-account takeover.
+	linked, err := store.LinkContributorByEmail(donor1.ID, "donorone@example.com", "google_oauth")
+	if err != nil || linked == nil || linked.StudentID != donor1.ID {
+		t.Fatalf("link by email: %+v %v", linked, err)
+	}
+	if got, err := store.GetApprovedContributorByStudent(donor1.ID); err != nil || got == nil || got.ID != r1.ID {
+		t.Fatalf("approved lookup by student: %+v %v", got, err)
+	}
+	if _, err := store.LinkContributorByEmail(donor2.ID, "donorone@example.com", "google_oauth"); !errors.Is(err, ErrContributorLinked) {
+		t.Fatalf("cross-account email link = %v, want ErrContributorLinked", err)
+	}
+
+	// List search finds records by email.
+	matches, total, err := store.ListContributors("bessphillip@gmail.com", "approved", 20, 0)
+	if err != nil || total != 1 || len(matches) != 1 || matches[0].ID != gh.ID {
+		t.Fatalf("list by email: total=%d matches=%+v err=%v", total, matches, err)
+	}
 }

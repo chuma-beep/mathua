@@ -16,6 +16,7 @@ func contributorJSON(c storage.ContributorRecord) map[string]any {
 		"id":                c.ID,
 		"github_id":         c.GithubID,
 		"github_username":   c.GithubUsername,
+		"email":             c.Email,
 		"student_id":        c.StudentID,
 		"status":            c.Status,
 		"approved_at":       formatBillingTime(c.ApprovedAt),
@@ -67,6 +68,7 @@ func (s *Server) handleAdminContributors(w http.ResponseWriter, r *http.Request)
 		var req struct {
 			GithubID       string `json:"github_id"`
 			GithubUsername string `json:"github_username"`
+			Email          string `json:"email"`
 			StudentID      string `json:"student_id"`
 			Reason         string `json:"reason"`
 		}
@@ -75,12 +77,22 @@ func (s *Server) handleAdminContributors(w http.ResponseWriter, r *http.Request)
 			return
 		}
 		githubID := strings.TrimSpace(req.GithubID)
-		if githubID == "" || !numericID(githubID) {
+		if githubID != "" && !numericID(githubID) {
 			writeError(w, "github_id must be the numeric account id", http.StatusBadRequest)
 			return
 		}
+		email := strings.ToLower(strings.TrimSpace(req.Email))
+		if email != "" && !validContributorEmail(email) {
+			writeError(w, "email must be a valid email address", http.StatusBadRequest)
+			return
+		}
+		if githubID == "" && email == "" {
+			writeError(w, "github_id or email is required", http.StatusBadRequest)
+			return
+		}
+		actorID := actorFrom(r).ID
 		studentID := strings.TrimSpace(req.StudentID)
-		if studentID != "" && studentID == actorFrom(r).ID {
+		if studentID != "" && studentID == actorID {
 			writeError(w, "you cannot approve your own contributor record", http.StatusForbidden)
 			return
 		}
@@ -95,23 +107,43 @@ func (s *Server) handleAdminContributors(w http.ResponseWriter, r *http.Request)
 				return
 			}
 		}
-		// A contributor could otherwise approve a record for the GitHub account
-		// they already control. The identity list is the only server-side link
-		// between this actor and a provider id.
-		identities, _ := s.repo.ListIdentities(actorFrom(r).ID)
+		// A contributor could otherwise approve a record for a GitHub account
+		// or email they already control. The stored account and identity list
+		// are the server-side links between this actor and those identifiers.
+		if email != "" {
+			if actorStudent, err := s.repo.GetStudent(actorID); err == nil && actorStudent != nil {
+				if strings.EqualFold(strings.TrimSpace(actorStudent.Email), email) {
+					writeError(w, "you cannot approve your own contributor record", http.StatusForbidden)
+					return
+				}
+			}
+		}
+		identities, _ := s.repo.ListIdentities(actorID)
 		for _, id := range identities {
-			if id.Provider == "github" && id.ProviderID == githubID {
+			if githubID != "" && id.Provider == "github" && id.ProviderID == githubID {
 				writeError(w, "you cannot approve your own contributor record", http.StatusForbidden)
 				return
+			}
+			if email != "" && strings.EqualFold(strings.TrimSpace(id.Email), email) {
+				writeError(w, "you cannot approve your own contributor record", http.StatusForbidden)
+				return
+			}
+		}
+		// If an existing registered learner already verified this email, bind
+		// the grant right away so they do not need to log out and back in.
+		if studentID == "" && email != "" {
+			if existing, err := s.repo.FindByEmail(email); err == nil && existing != nil && existing.EmailVerified && existing.ID != actorID {
+				studentID = existing.ID
 			}
 		}
 		record, err := store.ApproveContributor(storage.ContributorRecord{
 			GithubID:       githubID,
 			GithubUsername: strings.TrimSpace(req.GithubUsername),
+			Email:          email,
 			StudentID:      studentID,
-		}, actorFrom(r).ID, strings.TrimSpace(req.Reason))
+		}, actorID, strings.TrimSpace(req.Reason))
 		if errors.Is(err, storage.ErrContributorLinked) {
-			writeError(w, "that GitHub id or Mathua account is linked to another contributor record", http.StatusConflict)
+			writeError(w, "that GitHub id, email or Mathua account is linked to another contributor record", http.StatusConflict)
 			return
 		}
 		if err != nil {
@@ -226,4 +258,18 @@ func numericID(s string) bool {
 		}
 	}
 	return true
+}
+
+func validContributorEmail(s string) bool {
+	s = strings.ToLower(strings.TrimSpace(s))
+	if s == "" || strings.ContainsAny(s, " \t\r\n") {
+		return false
+	}
+	at := strings.IndexByte(s, '@')
+	if at <= 0 || at != strings.LastIndexByte(s, '@') {
+		return false
+	}
+	domain := s[at+1:]
+	dot := strings.IndexByte(domain, '.')
+	return dot > 0 && dot < len(domain)-1 && !strings.HasPrefix(domain, ".") && !strings.HasSuffix(domain, ".")
 }

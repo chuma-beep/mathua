@@ -613,11 +613,12 @@ CREATE INDEX IF NOT EXISTS idx_billing_events_type_time
     ON billing_events(event_type, occurred_at);
 
 -- Contributor registry; see the SQLite schema comment for why student_id is not
--- a foreign key and why github_id is the identity key.
+-- a foreign key and why github_id and email use partial unique indexes.
 CREATE TABLE IF NOT EXISTS contributors (
     id                TEXT PRIMARY KEY,
-    github_id         TEXT NOT NULL UNIQUE,
+    github_id         TEXT NOT NULL DEFAULT '',
     github_username   TEXT NOT NULL DEFAULT '',
+    email             TEXT NOT NULL DEFAULT '',
     student_id        TEXT NOT NULL DEFAULT '',
     status            TEXT NOT NULL DEFAULT 'approved',
     approved_at       BIGINT NOT NULL DEFAULT 0,
@@ -633,6 +634,10 @@ CREATE TABLE IF NOT EXISTS contributors (
 
 CREATE INDEX IF NOT EXISTS idx_contributors_student ON contributors(student_id);
 CREATE INDEX IF NOT EXISTS idx_contributors_status ON contributors(status);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_github_id_unique
+    ON contributors(github_id) WHERE github_id != '';
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_email_unique
+    ON contributors(email) WHERE email != '';
 CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_student_unique
     ON contributors(student_id) WHERE student_id != '';
 
@@ -1623,6 +1628,11 @@ func pgAuthMigrate(db *sql.DB) error {
 			expires_at TEXT NOT NULL,
 			used INTEGER NOT NULL DEFAULT 0
 		)`,
+		"ALTER TABLE contributors ADD COLUMN IF NOT EXISTS email TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE contributors ALTER COLUMN github_id SET DEFAULT ''",
+		"ALTER TABLE contributors DROP CONSTRAINT IF EXISTS contributors_github_id_key",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_github_id_unique ON contributors(github_id) WHERE github_id != ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_email_unique ON contributors(email) WHERE email != ''",
 	}
 	for _, m := range migrations {
 		if _, err := db.Exec(m); err != nil {

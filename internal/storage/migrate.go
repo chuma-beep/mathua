@@ -831,15 +831,17 @@ CREATE INDEX IF NOT EXISTS idx_billing_events_student_time
 CREATE INDEX IF NOT EXISTS idx_billing_events_type_time
     ON billing_events(event_type, occurred_at);
 
--- Contributor registry. github_id is the immutable numeric GitHub account id,
--- never the username. student_id is deliberately not a foreign key: deleting a
--- Mathua account detaches and revokes the record, it does not delete the
--- evidence that the person contributed. A partial unique index allows at most
--- one approved record per linked learner while leaving detached records alone.
+-- Contributor registry. A record is keyed by immutable numeric GitHub id,
+-- verified email or both, never a username. student_id is deliberately not a
+-- foreign key: deleting a Mathua account detaches and revokes the record, it
+-- does not delete the evidence that the person contributed. Partial unique
+-- indexes allow at most one record per GitHub id, per email and per linked
+-- learner while allowing empty values to repeat.
 CREATE TABLE IF NOT EXISTS contributors (
     id                TEXT PRIMARY KEY,
-    github_id         TEXT NOT NULL UNIQUE,
+    github_id         TEXT NOT NULL DEFAULT '',
     github_username   TEXT NOT NULL DEFAULT '',
+    email             TEXT NOT NULL DEFAULT '',
     student_id        TEXT NOT NULL DEFAULT '',
     status            TEXT NOT NULL DEFAULT 'approved',
     approved_at       INTEGER NOT NULL DEFAULT 0,
@@ -855,6 +857,10 @@ CREATE TABLE IF NOT EXISTS contributors (
 
 CREATE INDEX IF NOT EXISTS idx_contributors_student ON contributors(student_id);
 CREATE INDEX IF NOT EXISTS idx_contributors_status ON contributors(status);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_github_id_unique
+    ON contributors(github_id) WHERE github_id != '';
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_email_unique
+    ON contributors(email) WHERE email != '';
 CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_student_unique
     ON contributors(student_id) WHERE student_id != '';
 
