@@ -24,11 +24,11 @@ export default function ChromeToggle() {
   // header nor a tab bar), so a control here would do nothing.
   if (!hasChrome) return null
 
-  // Above the tab bar when there is one and it is showing; at the bottom edge
-  // otherwise, which is both the no-bar case and the hidden case.
+  // Tucked right on the upper rim of the tab bar when visible (compact handle
+  // inside a full 44px touch target so it does not float up over card text).
   const chevronBottom = hasTabs && visible
-    ? `calc(${BAR_OFFSET} + ${BAR_HEIGHT + 2}px)`
-    : 'max(6px, env(safe-area-inset-bottom))'
+    ? `calc(${BAR_OFFSET} + ${BAR_HEIGHT - 12}px)`
+    : 'max(4px, env(safe-area-inset-bottom))'
 
   return (
     <>
@@ -50,14 +50,16 @@ export default function ChromeToggle() {
         aria-expanded={visible}
         aria-label={visible ? 'Hide navigation' : 'Show navigation'}
         data-testid="chrome-toggle"
-        className="lg:hidden fixed left-1/2 z-40 flex size-11 -translate-x-1/2 items-center justify-center rounded-full border border-mathua-border bg-transparent text-mathua-muted transition-[bottom] duration-300 ease-out active:text-mathua-blue motion-reduce:transition-none"
+        className="lg:hidden fixed left-1/2 z-40 flex h-11 w-12 -translate-x-1/2 items-end justify-center bg-transparent text-mathua-muted transition-[bottom] duration-300 ease-out active:text-mathua-blue motion-reduce:transition-none"
         style={{ bottom: chevronBottom }}
       >
-        {visible ? (
-          <ChevronDown size={18} />
-        ) : (
-          <ChevronUp size={18} />
-        )}
+        <span className="flex h-6 w-11 items-center justify-center rounded-full border border-mathua-border bg-mathua-surface shadow-sm">
+          {visible ? (
+            <ChevronDown size={15} />
+          ) : (
+            <ChevronUp size={15} />
+          )}
+        </span>
       </button>
     </>
   )

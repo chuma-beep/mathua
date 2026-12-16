@@ -11,26 +11,27 @@
        every element under the reader's finger. Desktop overrides it back to 0
        with `lg:pt-0`, where the header is always showing. */
     --chrome-top: 80px;
-    --bg: oklch(1 0 0);
-    --surface: oklch(0.95 0 0);
-    --surface-elevated: oklch(0.92 0 0);
-    --surface-highlight: oklch(0.89 0 0);
-    --text-primary: oklch(0.16 0.004 264);
-    --text-secondary: oklch(0.54 0 0);
-    --text-muted: oklch(0.54 0 0);
-    --accent-teal: oklch(0.68 0.15 250);
-    --accent-blue: oklch(0.6 0.16 255);
-    --accent-blue-hover: oklch(0.53 0.17 255);
+    /* sRGB fallbacks for older iOS Safari/Chrome (< 15.4); upgraded to oklch below. */
+    --bg: #ffffff;
+    --surface: #f2f2f2;
+    --surface-elevated: #e8e8e8;
+    --surface-highlight: #dedede;
+    --text-primary: #1a1b1e;
+    --text-secondary: #6e6e6e;
+    --text-muted: #6e6e6e;
+    --accent-teal: #3b96f0;
+    --accent-blue: #2d7be5;
+    --accent-blue-hover: #1d64c8;
     --accent-green: #059669;
     --accent-red: #dc2626;
     /* Admin analytics series. Separate from the accent tokens because two of
        those (blue and teal) are close enough to be indistinguishable in a
        stacked chart, and a categorical scale needs five distinct hues. */
-    --chart-1: oklch(0.6 0.16 255);
-    --chart-2: oklch(0.7 0.15 70);
+    --chart-1: #2d7be5;
+    --chart-2: #d98a2b;
     --chart-3: #059669;
     --chart-4: #dc2626;
-    --chart-5: oklch(0.58 0.18 300);
+    --chart-5: #8b5cf6;
 
     /* League frames. Geometry carries the tier first; these colours only
        reinforce it. Kept apart from the chart series, which encode data. */
@@ -85,11 +86,11 @@
     --heat-fg-2: #1F2328;
     --heat-fg-3: #FFFFFF;
     --heat-fg-4: #FFFFFF;
-    --border: oklch(0.85 0.02 264);
-    --border-strong: oklch(0.75 0.03 264);
-    --code-bg: oklch(0.95 0 0);
-    --division: oklch(0.85 0.02 264 / 0.45);
-    --graph-surface: oklch(0.95 0 0 / 0.7);
+    --border: #d0d4dc;
+    --border-strong: #adb4c2;
+    --code-bg: #f2f2f2;
+    --division: rgba(208, 212, 220, 0.45);
+    --graph-surface: rgba(242, 242, 242, 0.7);
     /* Sidebar (shadcn ui/sidebar), Mathua skin: square, mono, hairline borders */
     --sidebar-width: 16rem;
     --sidebar-width-mobile: 18rem;
@@ -97,7 +98,7 @@
     --sidebar-background: var(--surface);
     --sidebar-foreground: var(--text-muted);
     --sidebar-primary: var(--accent-blue);
-    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-primary-foreground: #ffffff;
     --sidebar-accent: var(--surface-elevated);
     --sidebar-accent-foreground: var(--text-primary);
     --sidebar-border: var(--border);
@@ -110,23 +111,23 @@
      same in both states. */
   .dark {
     color-scheme: dark;
-    --bg: oklch(0.16 0.004 264);
-    --surface: oklch(0.21 0 0 / 0.8);
-    --surface-elevated: oklch(0.24 0 0);
-    --surface-highlight: oklch(0.27 0 0);
-    --text-primary: oklch(1 0 0);
-    --text-secondary: oklch(0.66 0 0);
-    --text-muted: oklch(0.66 0 0);
-    --accent-teal: oklch(0.68 0.15 250);
-    --accent-blue: oklch(0.72 0.145 230);
-    --accent-blue-hover: oklch(0.79 0.14 230);
+    --bg: #16171a;
+    --surface: rgba(26, 26, 26, 0.8);
+    --surface-elevated: #222222;
+    --surface-highlight: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #999999;
+    --text-muted: #999999;
+    --accent-teal: #3b96f0;
+    --accent-blue: #49a6eb;
+    --accent-blue-hover: #6cc0f5;
     --accent-green: #10b981;
     --accent-red: #ef4444;
-    --chart-1: oklch(0.72 0.145 230);
-    --chart-2: oklch(0.78 0.14 75);
+    --chart-1: #49a6eb;
+    --chart-2: #e8a445;
     --chart-3: #10b981;
     --chart-4: #ef4444;
-    --chart-5: oklch(0.72 0.16 300);
+    --chart-5: #a78bfa;
 
     /* League frames. Bronze, silver and platinum separate on hue as well as
        luminance, so the three remain distinguishable in dark mode. */
@@ -181,11 +182,11 @@
     --heat-fg-2: #FFFFFF;
     --heat-fg-3: #0D1117;
     --heat-fg-4: #0D1117;
-    --border: oklch(0.35 0.02 264);
-    --border-strong: oklch(0.45 0.03 264);
-    --code-bg: oklch(0.21 0 0 / 0.8);
-    --division: oklch(0.35 0.02 264 / 0.45);
-    --graph-surface: oklch(0.21 0 0 / 0.65);
+    --border: #3a3d46;
+    --border-strong: #545966;
+    --code-bg: rgba(26, 26, 26, 0.8);
+    --division: rgba(58, 61, 70, 0.45);
+    --graph-surface: rgba(26, 26, 26, 0.65);
     /* Sidebar (shadcn ui/sidebar), Mathua skin: square, mono, hairline borders */
     --sidebar-width: 16rem;
     --sidebar-width-mobile: 18rem;
@@ -193,11 +194,57 @@
     --sidebar-background: var(--surface);
     --sidebar-foreground: var(--text-muted);
     --sidebar-primary: var(--accent-blue);
-    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-primary-foreground: #ffffff;
     --sidebar-accent: var(--surface-elevated);
     --sidebar-accent-foreground: var(--text-primary);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--accent-blue);
+  }
+
+  @supports (color: oklch(0 0 0)) {
+    :root {
+      --bg: oklch(1 0 0);
+      --surface: oklch(0.95 0 0);
+      --surface-elevated: oklch(0.92 0 0);
+      --surface-highlight: oklch(0.89 0 0);
+      --text-primary: oklch(0.16 0.004 264);
+      --text-secondary: oklch(0.54 0 0);
+      --text-muted: oklch(0.54 0 0);
+      --accent-teal: oklch(0.68 0.15 250);
+      --accent-blue: oklch(0.6 0.16 255);
+      --accent-blue-hover: oklch(0.53 0.17 255);
+      --chart-1: oklch(0.6 0.16 255);
+      --chart-2: oklch(0.7 0.15 70);
+      --chart-5: oklch(0.58 0.18 300);
+      --border: oklch(0.85 0.02 264);
+      --border-strong: oklch(0.75 0.03 264);
+      --code-bg: oklch(0.95 0 0);
+      --division: oklch(0.85 0.02 264 / 0.45);
+      --graph-surface: oklch(0.95 0 0 / 0.7);
+      --sidebar-primary-foreground: oklch(1 0 0);
+    }
+
+    .dark {
+      --bg: oklch(0.16 0.004 264);
+      --surface: oklch(0.21 0 0 / 0.8);
+      --surface-elevated: oklch(0.24 0 0);
+      --surface-highlight: oklch(0.27 0 0);
+      --text-primary: oklch(1 0 0);
+      --text-secondary: oklch(0.66 0 0);
+      --text-muted: oklch(0.66 0 0);
+      --accent-teal: oklch(0.68 0.15 250);
+      --accent-blue: oklch(0.72 0.145 230);
+      --accent-blue-hover: oklch(0.79 0.14 230);
+      --chart-1: oklch(0.72 0.145 230);
+      --chart-2: oklch(0.78 0.14 75);
+      --chart-5: oklch(0.72 0.16 300);
+      --border: oklch(0.35 0.02 264);
+      --border-strong: oklch(0.45 0.03 264);
+      --code-bg: oklch(0.21 0 0 / 0.8);
+      --division: oklch(0.35 0.02 264 / 0.45);
+      --graph-surface: oklch(0.21 0 0 / 0.65);
+      --sidebar-primary-foreground: oklch(1 0 0);
+    }
   }
 
   * {

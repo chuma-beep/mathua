@@ -62,11 +62,12 @@ export function fixExponentParens(s: string): string {
   return s.replace(EXPONENT_PARENS_RE, '^$1')
 }
 
-// Space between a name and its argument list or exponent.
-const SPACE_BEFORE_CALL_OR_POW = /(?<=[\w)])\s+(?=[(^])/g
+// Space between a name and its argument list or exponent. Written without a
+// lookbehind so older iOS WebKit (< 16.4) never throws a SyntaxError on parse.
+const SPACE_BEFORE_CALL_OR_POW = /([\w)])\s+(?=[(^])/g
 
 export function fixNameSpacing(s: string): string {
-  return s.replace(SPACE_BEFORE_CALL_OR_POW, '')
+  return s.replace(SPACE_BEFORE_CALL_OR_POW, '$1')
 }
 
 // A run of adjacent single letters separated by single spaces.

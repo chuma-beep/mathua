@@ -224,17 +224,52 @@ export function prepareLessonMath(input: string): string {
   return content
 }
 
+function stripDelimited(input: string, open: string, close: string, requireNonEmpty = false): string {
+  let out = ''
+  let i = 0
+  while (i < input.length) {
+    const escaped = i > 0 && input[i - 1] === '\\'
+    if (!escaped && input.startsWith(open, i)) {
+      const start = i + open.length
+      let j = start
+      let found = -1
+      while (j <= input.length - close.length) {
+        const closeEscaped = j > 0 && input[j - 1] === '\\'
+        if (!closeEscaped && input.startsWith(close, j)) {
+          if (!requireNonEmpty || j > start) {
+            found = j
+            break
+          }
+        }
+        j += 1
+      }
+      if (found !== -1) {
+        out += input.slice(start, found).trim()
+        i = found + close.length
+        continue
+      }
+    }
+    out += input[i]
+    i += 1
+  }
+  return out
+}
+
 // Plain-text rendering for math-bearing titles (KP labels, checklist items,
 // "In this lesson" nav): these render outside KatexContent, so delimiters
 // would show literally. Collapse the doubled Algebrica dialect first so inner
 // commands read single (`\\tan` → `\tan`), then strip each delimiter form to
-// trimmed inner text. `$` is non-alphanumeric in both sluggers, so anchor ids
-// keep matching KatexContent's heading ids. Escaped `\$` prices are left
-// untouched.
+// trimmed inner text without regex lookbehinds (safe on older iOS WebKit).
 export function stripMathDelimiters(s: string): string {
   const single = s.replace(/\\\\/g, '\\')
-  return single
-    .replace(/(?<!\\)\\\((.*?)(?<!\\)\\\)/g, (_, g: string) => g.trim())
-    .replace(/(?<!\\)\\\[(.*?)(?<!\\)\\\]/g, (_, g: string) => g.trim())
-    .replace(/(?<!\\)\$(.+?)(?<!\\)\$/g, (_, g: string) => g.trim())
+  return stripDelimited(
+    stripDelimited(
+      stripDelimited(single, '\\(', '\\)'),
+      '\\[',
+      '\\]',
+    ),
+    '$',
+    '$',
+    true,
+  )
 }
