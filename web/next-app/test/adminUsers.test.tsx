@@ -191,8 +191,21 @@ describe('the account list', () => {
     await screen.findByText('Grace')
 
     fireEvent.click(screen.getByRole('button', { name: 'Message' }))
-    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Hello Grace' } })
-    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Welcome aboard.' } })
+    const subjectInput = screen.getByLabelText('Subject')
+    subjectInput.focus()
+    expect(document.activeElement).toBe(subjectInput)
+    fireEvent.change(subjectInput, { target: { value: 'H' } })
+    expect(document.activeElement).toBe(subjectInput)
+    fireEvent.change(subjectInput, { target: { value: 'Hello Grace' } })
+    expect(document.activeElement).toBe(subjectInput)
+
+    const bodyInput = screen.getByLabelText('Message')
+    bodyInput.focus()
+    fireEvent.change(bodyInput, { target: { value: 'W' } })
+    expect(document.activeElement).toBe(bodyInput)
+    fireEvent.change(bodyInput, { target: { value: 'Welcome aboard.' } })
+    expect(document.activeElement).toBe(bodyInput)
+
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
 
     await waitFor(() => {

@@ -45,19 +45,27 @@ export default function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   const cancelRef = useRef<HTMLButtonElement>(null)
+  const onCancelRef = useRef(onCancel)
+  onCancelRef.current = onCancel
 
+  // Focus starts on Cancel only when the dialog opens, never on subsequent
+  // re-renders while the dialog stays open (for example while typing into a
+  // subject, message or audit-note field inside the dialog).
   useEffect(() => {
     if (!open) return
     cancelRef.current?.focus()
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
     const onKey = (e: KeyboardEvent) => {
-      // Escape cancels. Tab is left alone: the dialog has two controls, so the browser's own
-      // wrap-around is already correct, and trapping focus here would be more machinery than
-      // two buttons can justify.
-      if (e.key === 'Escape' && !busy) onCancel()
+      // Escape cancels. Tab is left alone: the browser's own wrap-around is
+      // already correct for this dialog.
+      if (e.key === 'Escape' && !busy) onCancelRef.current()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [open, busy, onCancel])
+  }, [open, busy])
 
   if (!open) return null
 
