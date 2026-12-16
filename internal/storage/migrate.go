@@ -1392,6 +1392,38 @@ CREATE TABLE IF NOT EXISTS personal_access_tokens (
 CREATE INDEX IF NOT EXISTS idx_personal_access_tokens_student
     ON personal_access_tokens(student_id, revoked_at, created_at DESC);
 
+-- Two-way direct message threads between Mathua staff and individual learners.
+-- Staff start threads from /admin/users or /admin/messages; learners reply from
+-- /messages while the thread is open.
+CREATE TABLE IF NOT EXISTS direct_threads (
+    id               TEXT PRIMARY KEY,
+    student_id       TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    subject          TEXT NOT NULL,
+    status           TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed')),
+    created_by       TEXT NOT NULL,
+    admin_unread     INTEGER NOT NULL DEFAULT 0,
+    student_unread   INTEGER NOT NULL DEFAULT 0,
+    last_message_at  INTEGER NOT NULL,
+    last_sender_role TEXT NOT NULL DEFAULT 'admin',
+    created_at       INTEGER NOT NULL,
+    updated_at       INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_direct_threads_student_updated
+    ON direct_threads(student_id, last_message_at DESC);
+CREATE INDEX IF NOT EXISTS idx_direct_threads_status_updated
+    ON direct_threads(status, last_message_at DESC);
+
+CREATE TABLE IF NOT EXISTS direct_messages (
+    id          TEXT PRIMARY KEY,
+    thread_id   TEXT NOT NULL REFERENCES direct_threads(id) ON DELETE CASCADE,
+    sender_id   TEXT NOT NULL,
+    sender_role TEXT NOT NULL CHECK (sender_role IN ('admin', 'student')),
+    body        TEXT NOT NULL,
+    created_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_direct_messages_thread_created
+    ON direct_messages(thread_id, created_at ASC);
+
 CREATE TABLE IF NOT EXISTS schema_migrations (
     version    INTEGER PRIMARY KEY,
     applied_at TEXT NOT NULL DEFAULT (datetime('now'))

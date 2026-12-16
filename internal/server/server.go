@@ -1052,6 +1052,8 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// The signed link in a reminder email is the credential here, so the route
 	// is public. It only disables email; it cannot read or change anything else.
 	mux.HandleFunc("/api/notifications/unsubscribe", logRequest(cors(s.writeLimiter.middleware(s.handleNotificationUnsubscribe))))
+	mux.HandleFunc("/api/messages", logRequest(cors(s.authMiddleware(s.handleDirectMessages))))
+	mux.HandleFunc("/api/messages/", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleDirectMessageThread)))))
 	// Friends. Every route is behind MATHUA_FRIENDS; the handlers answer 404
 	// rather than pretending the surface is empty when the flag is off.
 	mux.HandleFunc("/api/friends", logRequest(cors(s.authMiddleware(s.handleFriends))))
@@ -1075,6 +1077,8 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// grant as Users: it is an aggregate about accounts, not a new dataset.
 	mux.HandleFunc("/api/admin/locations", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminLocations))))
 	mux.HandleFunc("/api/admin/users/", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminUser))))
+	mux.HandleFunc("/api/admin/messages", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminMessages)))))
+	mux.HandleFunc("/api/admin/messages/", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminMessageThread)))))
 	// Leagues are read under the same grant as accounts because a league row is an account plus
 	// its week: an administrator who may not look an account up does not get to enumerate the
 	// same people by cohort instead.

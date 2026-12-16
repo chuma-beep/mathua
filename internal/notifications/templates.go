@@ -121,6 +121,8 @@ func defaultDigestTitle(kind string) string {
 		return "A milestone reached"
 	case InactivityKind:
 		return "Ready for a short session?"
+	case "direct_message":
+		return "Message from Mathua"
 	default:
 		return "Mathua update"
 	}
@@ -139,6 +141,8 @@ func ReminderActionLabel(kind string) string {
 		return "See your progress"
 	case InactivityKind:
 		return "Start a short session"
+	case "direct_message":
+		return "Read and reply"
 	default:
 		return "Open Mathua"
 	}

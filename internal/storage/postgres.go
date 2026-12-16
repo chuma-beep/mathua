@@ -1289,6 +1289,35 @@ CREATE TABLE IF NOT EXISTS personal_access_tokens (
 );
 CREATE INDEX IF NOT EXISTS idx_personal_access_tokens_student
     ON personal_access_tokens(student_id, revoked_at, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS direct_threads (
+    id               TEXT PRIMARY KEY,
+    student_id       TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    subject          TEXT NOT NULL,
+    status           TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed')),
+    created_by       TEXT NOT NULL,
+    admin_unread     INTEGER NOT NULL DEFAULT 0,
+    student_unread   INTEGER NOT NULL DEFAULT 0,
+    last_message_at  BIGINT NOT NULL,
+    last_sender_role TEXT NOT NULL DEFAULT 'admin',
+    created_at       BIGINT NOT NULL,
+    updated_at       BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_direct_threads_student_updated
+    ON direct_threads(student_id, last_message_at DESC);
+CREATE INDEX IF NOT EXISTS idx_direct_threads_status_updated
+    ON direct_threads(status, last_message_at DESC);
+
+CREATE TABLE IF NOT EXISTS direct_messages (
+    id          TEXT PRIMARY KEY,
+    thread_id   TEXT NOT NULL REFERENCES direct_threads(id) ON DELETE CASCADE,
+    sender_id   TEXT NOT NULL,
+    sender_role TEXT NOT NULL CHECK (sender_role IN ('admin', 'student')),
+    body        TEXT NOT NULL,
+    created_at  BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_direct_messages_thread_created
+    ON direct_messages(thread_id, created_at ASC);
 `
 
 func envPositiveInt(name string, fallback, maxVal int) int {
@@ -3021,6 +3050,8 @@ func (s *PostgresStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM friendships WHERE student_a = $1 OR student_b = $1", []interface{}{studentID}},
 		{"DELETE FROM friend_blocks WHERE blocker_id = $1 OR blocked_id = $1", []interface{}{studentID}},
 		{"DELETE FROM product_events WHERE student_id = $1", []interface{}{studentID}},
+		{"DELETE FROM direct_messages WHERE thread_id IN (SELECT id FROM direct_threads WHERE student_id = $1)", []interface{}{studentID}},
+		{"DELETE FROM direct_threads WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM entitlements WHERE student_id = $1", []interface{}{studentID}},
 		// Contributor status is evidence, not learner progress. Keep the record for
 		// audit, detach it from the deleted account and revoke it so a future GitHub

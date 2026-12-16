@@ -1774,6 +1774,8 @@ func (s *SQLiteStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM friendships WHERE student_a = ? OR student_b = ?", []interface{}{studentID, studentID}},
 		{"DELETE FROM friend_blocks WHERE blocker_id = ? OR blocked_id = ?", []interface{}{studentID, studentID}},
 		{"DELETE FROM product_events WHERE student_id = ?", []interface{}{studentID}},
+		{"DELETE FROM direct_messages WHERE thread_id IN (SELECT id FROM direct_threads WHERE student_id = ?)", []interface{}{studentID}},
+		{"DELETE FROM direct_threads WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM entitlements WHERE student_id = ?", []interface{}{studentID}},
 		// Contributor status is evidence, not learner progress. Keep the record for
 		// audit, detach it from the deleted account and revoke it so a future GitHub
