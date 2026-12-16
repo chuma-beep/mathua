@@ -1,8 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import Avatar from '../Avatar'
+import LeagueAvatar from '../LeagueAvatar'
 import Loading from '../Loading'
+import { useAuthState } from '../../hooks/useAuthState'
+import { useMyLeagueFrame } from '../../hooks/useMyLeagueFrame'
 import { Dices } from '../icons'
 import { Input } from '@/components/ui/input'
 import SettingsCard from './SettingsCard'
@@ -35,6 +37,8 @@ export default function ProfileSettings({
   onSettingsChange,
   highlightedId,
 }: ProfileSettingsProps) {
+  const { loggedIn, user } = useAuthState()
+  const leagueFrame = useMyLeagueFrame(loggedIn, user)
   const [displayName, setDisplayName] = useState(() => getUserInfo()?.name ?? '')
   const [recoveryEmail, setRecoveryEmail] = useState(() => getUserInfo()?.email ?? '')
   const [nameBusy, setNameBusy] = useState(false)
@@ -269,7 +273,9 @@ export default function ProfileSettings({
         highlighted={highlightedId === 'setting-avatar'}
       >
         <div className="flex items-center gap-4">
-          <Avatar
+          <LeagueAvatar
+            tier={leagueFrame.tier}
+            weeklyXp={leagueFrame.xp}
             seed={gridSeed}
             name={displayName || 'You'}
             size={56}

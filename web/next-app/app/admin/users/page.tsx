@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import SectionHeader from '../../../components/SectionHeader'
 import ConfirmDialog from '../../../components/ConfirmDialog'
-import Avatar from '../../../components/Avatar'
+import LeagueAvatar from '../../../components/LeagueAvatar'
 import { Skeleton } from '../../../components/ui/skeleton'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '../../../components/ui/table'
 import {
@@ -402,10 +402,12 @@ export default function AdminUsersPage() {
                     <TableRow key={u.id} className="block px-4 py-3 align-top md:table-row md:px-0 md:py-0" role="row">
                       <TableCell className="block p-0 md:table-cell md:px-4 md:py-3" role="cell">
                         <div className="flex items-start gap-3">
-                          <Avatar
+                          <LeagueAvatar
+                            tier={u.league_tier}
+                            weeklyXp={u.xp_total}
                             seed={u.id}
                             name={labelFor(u)}
-                            size={38}
+                            size={34}
                             url={avatarURL(u)}
                             preset={u.avatar?.avatar_preset ?? null}
                           />

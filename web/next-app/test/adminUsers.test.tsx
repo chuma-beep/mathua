@@ -54,6 +54,8 @@ beforeEach(() => {
       user({
         id: 's1',
         avatar: { avatar_dicebear: { style: 'notionists', seed: 'ada-seed' } },
+        league_tier: 'platinum',
+        xp_total: 420,
         last_seen_at: '2026-11-20T18:30:00Z',
         device: 'mobile',
         country: 'NG',
@@ -73,6 +75,8 @@ describe('the account list', () => {
 
     // No upload and no pick: the generated initial is still an avatar, not a gap.
     expect(screen.getByLabelText('Bob avatar')).toBeTruthy()
+    // Earned league border renders around the user's PFP in /admin/users too.
+    expect(document.querySelector('[data-league-frame="platinum"]')).toBeTruthy()
   })
 
   it('shows when the account joined without opening it', async () => {

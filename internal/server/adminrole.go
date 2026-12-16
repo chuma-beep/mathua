@@ -235,6 +235,8 @@ type adminUserListRow struct {
 	storage.AdminUser
 	Avatar     adminAccountAvatar `json:"avatar"`
 	Plus       adminUserPlusState `json:"plus"`
+	LeagueTier string             `json:"league_tier,omitempty"`
+	XPTotal    int                `json:"xp_total,omitempty"`
 	Country    string             `json:"country,omitempty"`
 	Device     string             `json:"device,omitempty"`
 	LastSeenAt string             `json:"last_seen_at,omitempty"`
@@ -292,16 +294,24 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 		log.Printf("admin user list activity: %v", err)
 		activity = nil
 	}
+	var leagueTiers map[string]string
+	if lookup, ok := s.repo.(storage.LeagueTierLookup); ok {
+		if tiers, err := lookup.LatestLeagueTiers(ids); err == nil {
+			leagueTiers = tiers
+		}
+	}
 	rows := make([]adminUserListRow, 0, len(users))
 	for _, u := range users {
 		row := adminUserListRow{
-			AdminUser: u,
-			Plus:      s.adminUserPlusSummary(u.ID),
+			AdminUser:  u,
+			Plus:       s.adminUserPlusSummary(u.ID),
+			LeagueTier: leagueTiers[u.ID],
 		}
 		student, err := s.repo.GetStudent(u.ID)
 		if err != nil {
 			log.Printf("admin user list avatar %s: %v", u.ID, err)
 		} else if student != nil {
+			row.XPTotal = student.XPTotal
 			row.Avatar.AvatarURL, row.Avatar.AvatarDicebear, row.Avatar.AvatarPreset =
 				adminAvatar(student.ID, student.AvatarURL, student.Settings)
 		}

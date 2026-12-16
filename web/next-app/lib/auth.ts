@@ -151,6 +151,8 @@ export interface UserInfo {
   concepts_mastered: number
   current_streak: number
   level: string
+  xp_total?: number
+  league_tier?: string
   diagnostic_completed: boolean
   avatar_url?: string
   email?: string
@@ -427,6 +429,8 @@ export async function fetchMe(token?: string): Promise<UserInfo | null> {
     }
     if (isAccountRole(me.role)) merged.role = me.role
     if (typeof me.name === 'string') merged.name = me.name
+    if (typeof me.xp_total === 'number') merged.xp_total = me.xp_total
+    if (typeof me.league_tier === 'string') merged.league_tier = me.league_tier
     setUserInfo(merged)
     return merged
   } catch {

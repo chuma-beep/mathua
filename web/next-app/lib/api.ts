@@ -1595,6 +1595,8 @@ const MeSchema = z.object({
 	 */
 	diagnostic_completed: z.boolean().optional(),
 	diagnostic_completed_at: z.string().optional(),
+	xp_total: z.number().optional(),
+	league_tier: z.string().optional(),
 })
 
 export type MeInfo = z.infer<typeof MeSchema>
@@ -3121,6 +3123,8 @@ const AdminUserSchema = z.object({
 	has_password: z.boolean(),
 	avatar: AdminUserAvatarSchema.optional(),
 	plus: AdminUserPlusSchema.optional(),
+	league_tier: z.string().optional(),
+	xp_total: z.number().optional(),
 	// Absent for an account that has not made a signed-in request since the
 	// activity capture shipped. The server sends a country code, a coarse
 	// device class and a day, never a raw address or user agent.
@@ -3418,6 +3422,8 @@ export interface AdminUserDetail {
 	user: AdminUser
 	avatar: AdminUserAvatar
 	plus?: AdminUserPlus
+	league_tier?: string
+	xp_total?: number
 	history: AdminAuditEvent[]
 	activity: AdminActivity
 	reports: AdminUserReport[]
@@ -3432,6 +3438,8 @@ export async function getAdminUser(id: string): Promise<AdminUserDetail> {
 			user: AdminUserSchema,
 			avatar: AdminUserAvatarSchema,
 			plus: AdminUserPlusSchema.optional(),
+			league_tier: z.string().optional(),
+			xp_total: z.number().optional(),
 			history: z.array(AdminAuditEventSchema),
 			activity: AdminActivitySchema,
 			reports: z.array(AdminUserReportSchema),

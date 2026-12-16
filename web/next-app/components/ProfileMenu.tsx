@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import Avatar from './Avatar'
+import LeagueAvatar from './LeagueAvatar'
 import AccountBadge from './AccountBadge'
 import { Plus, Shield, Settings, User } from './icons'
 import type { AccountBadgeKind } from '../lib/api'
@@ -22,6 +22,8 @@ type ProfileMenuProps = {
   streak?: number
   avatarUrl?: string
   avatarPreset?: number | null
+  leagueTier?: string | null
+  leagueWeeklyXp?: number | null
   isAdmin?: boolean
   adminReports?: number
   hasPlus?: boolean
@@ -40,6 +42,8 @@ export default function ProfileMenu({
   streak,
   avatarUrl,
   avatarPreset,
+  leagueTier,
+  leagueWeeklyXp,
   isAdmin = false,
   adminReports = 0,
   hasPlus,
@@ -49,10 +53,12 @@ export default function ProfileMenu({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <SidebarMenuButton size="lg" tooltip={name} aria-label={`${name}, account menu`}>
-          <Avatar
+          <LeagueAvatar
+            tier={leagueTier}
+            weeklyXp={leagueWeeklyXp}
             seed={studentId}
             name={name}
-            size={32}
+            size={26}
             url={avatarPreset !== null && avatarPreset !== undefined ? undefined : avatarUrl}
             preset={avatarPreset ?? undefined}
           />

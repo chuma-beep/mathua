@@ -6,12 +6,13 @@ import { useRouter, usePathname } from 'next/navigation'
 import { Compass, Github, SunMoon, type IconHandle } from './icons'
 import { useTheme } from '../hooks/useTheme'
 import { useAuthState } from '../hooks/useAuthState'
+import { useMyLeagueFrame } from '../hooks/useMyLeagueFrame'
 import { useChrome } from '../hooks/useChrome'
 import { useInertWhen } from '../hooks/useInertWhen'
 import { registerChromePart } from '../lib/chrome'
 import { canOpenAdminConsole, signOut } from '../lib/auth'
 import { resolveAvatar } from '../lib/dicebear'
-import Avatar from './Avatar'
+import LeagueAvatar from './LeagueAvatar'
 import ReportUpdatesBadge from './ReportUpdatesBadge'
 import { getSettings } from '../lib/api'
 import { formatStarCount, loadGitHubStars } from '../lib/githubStars'
@@ -29,6 +30,7 @@ const PRIMARY_HREFS = new Set(['/learn', '/review', '/graph', '/domains', '/lead
 export default function Header({ links }: HeaderProps) {
   const { mounted, toggleTheme } = useTheme()
   const { loggedIn, user } = useAuthState()
+  const leagueFrame = useMyLeagueFrame(loggedIn, user)
   const { visible: chromeVisible } = useChrome()
   const headerRef = useRef<HTMLElement>(null)
   useInertWhen(headerRef, !chromeVisible)
@@ -372,10 +374,12 @@ export default function Header({ links }: HeaderProps) {
                   aria-haspopup="menu"
                   className="rounded-full p-0.5 border border-transparent hover:border-mathua-border focus:outline-none focus:border-mathua-blue transition-colors"
                 >
-                  <Avatar
+                  <LeagueAvatar
+                    tier={leagueFrame.tier}
+                    weeklyXp={leagueFrame.xp}
                     seed={user.student_id}
                     name={user.name}
-                    size={32}
+                    size={28}
                     url={avatarPreset !== null ? undefined : avatarUrl}
                     preset={avatarPreset ?? undefined}
                   />

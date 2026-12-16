@@ -273,6 +273,68 @@ func rankInCohort(rows []LeagueRow) {
 	}
 }
 
+// LeagueTierLookup reads each student's most recent seated league tier in one
+// batch. Kept as a narrow interface so wrapped test stores degrade to no tier.
+type LeagueTierLookup interface {
+	LatestLeagueTiers(studentIDs []string) (map[string]string, error)
+}
+
+var _ LeagueTierLookup = (*SQLiteStore)(nil)
+var _ LeagueTierLookup = (*PostgresStore)(nil)
+
+func (s *SQLiteStore) LatestLeagueTiers(studentIDs []string) (map[string]string, error) {
+	return latestLeagueTiers(s.db, studentIDs, func(q string) string { return q })
+}
+
+func (s *PostgresStore) LatestLeagueTiers(studentIDs []string) (map[string]string, error) {
+	return latestLeagueTiers(s.db, studentIDs, rebindDollars)
+}
+
+func latestLeagueTiers(db *sql.DB, studentIDs []string, rebind func(string) string) (map[string]string, error) {
+	out := make(map[string]string, len(studentIDs))
+	if len(studentIDs) == 0 {
+		return out, nil
+	}
+	seen := make(map[string]struct{}, len(studentIDs))
+	placeholders := make([]string, 0, len(studentIDs))
+	args := make([]interface{}, 0, len(studentIDs))
+	for _, id := range studentIDs {
+		id = strings.TrimSpace(id)
+		if id == "" {
+			continue
+		}
+		if _, dup := seen[id]; dup {
+			continue
+		}
+		seen[id] = struct{}{}
+		placeholders = append(placeholders, "?")
+		args = append(args, id)
+	}
+	if len(args) == 0 {
+		return out, nil
+	}
+	// Latest week per student. Reading ordered by week ASC lets later weeks
+	// overwrite earlier ones in a single portable query across SQLite and Postgres.
+	q := `SELECT student_id, tier FROM league_members
+		WHERE student_id IN (` + strings.Join(placeholders, ",") + `)
+		ORDER BY week ASC`
+	rows, err := db.Query(rebind(q), args...)
+	if err != nil {
+		return nil, fmt.Errorf("latest league tiers: %w", err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id, tier string
+		if err := rows.Scan(&id, &tier); err != nil {
+			return nil, fmt.Errorf("scan latest league tier: %w", err)
+		}
+		if tier != "" {
+			out[id] = tier
+		}
+	}
+	return out, rows.Err()
+}
+
 // BackfillLeagueMemberships seats every non-guest account with positive
 // lifetime XP that has no row in week. It exists because membership used to be
 // created lazily by MyLeague, so an account that earned XP but never opened

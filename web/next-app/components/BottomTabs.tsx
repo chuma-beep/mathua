@@ -8,9 +8,10 @@ import { useChrome } from '../hooks/useChrome'
 import { useInertWhen } from '../hooks/useInertWhen'
 import { registerChromePart } from '../lib/chrome'
 import { useAuthState } from '../hooks/useAuthState'
+import { useMyLeagueFrame } from '../hooks/useMyLeagueFrame'
 import { resolveAvatar } from '../lib/dicebear'
 import { getSettings } from '../lib/api'
-import Avatar from './Avatar'
+import LeagueAvatar from './LeagueAvatar'
 
 // The tab bar is the mobile primary nav. Learn is the only tab that asks a
 // question, so it leads; Domains holds the orientation slot that the closed
@@ -33,6 +34,7 @@ export default function BottomTabs() {
   const navRef = useRef<HTMLElement>(null)
   useInertWhen(navRef, hidden)
   const { loggedIn, user } = useAuthState()
+  const leagueFrame = useMyLeagueFrame(loggedIn, user)
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined)
   const [avatarPreset, setAvatarPreset] = useState<number | null>(null)
 
@@ -93,10 +95,12 @@ export default function BottomTabs() {
           >
             {showAvatar ? (
               <span className={`rounded-full leading-none ${active ? 'ring-1 ring-mathua-blue ring-offset-1 ring-offset-mathua-surface' : ''}`}>
-                <Avatar
+                <LeagueAvatar
+                  tier={leagueFrame.tier}
+                  weeklyXp={leagueFrame.xp}
                   seed={user.student_id}
                   name={user.name}
-                  size={22}
+                  size={20}
                   url={avatarPreset !== null ? undefined : avatarUrl}
                   preset={avatarPreset ?? undefined}
                 />

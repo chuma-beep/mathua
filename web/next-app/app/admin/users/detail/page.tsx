@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import SectionHeader from '../../../../components/SectionHeader'
-import Avatar from '../../../../components/Avatar'
+import LeagueAvatar from '../../../../components/LeagueAvatar'
 import { dicebearUrl, isDicebearStyle } from '../../../../lib/dicebear'
 import {
   API_BASE,
@@ -49,14 +49,26 @@ function labelFor(user: { name?: string; username?: string; email?: string; id: 
 // The same precedence the sidebar and profile use: custom upload, Google
 // photo, DiceBear pick, then the generated initial. The server resolves the
 // custom-upload path because only it knows the account's photo version.
-function UserAvatar({ user, avatar }: { user: AdminUser; avatar: AdminUserAvatar }) {
+function UserAvatar({
+  user,
+  avatar,
+  leagueTier,
+  xpTotal,
+}: {
+  user: AdminUser
+  avatar: AdminUserAvatar
+  leagueTier?: string
+  xpTotal?: number
+}) {
   const pick = avatar.avatar_dicebear
   const storedURL = avatar.avatar_url
   const url = storedURL
     ? (storedURL.startsWith('/') ? `${API_BASE}${storedURL}` : storedURL)
     : (pick && isDicebearStyle(pick.style) ? dicebearUrl(pick.style, pick.seed) : undefined)
   return (
-    <Avatar
+    <LeagueAvatar
+      tier={leagueTier}
+      weeklyXp={xpTotal}
       seed={user.id}
       name={labelFor(user)}
       size={56}
@@ -223,7 +235,7 @@ function AccountDetail() {
           <>
             <section className="border border-mathua-border bg-mathua-surface p-4">
               <div className="flex items-center gap-3">
-                <UserAvatar user={data.user} avatar={data.avatar} />
+                <UserAvatar user={data.user} avatar={data.avatar} leagueTier={data.league_tier} xpTotal={data.xp_total} />
                 <h2 className="font-mono text-sm text-mathua-primary">{labelFor(data.user)}</h2>
               </div>
               <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px] text-mathua-secondary">

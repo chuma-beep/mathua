@@ -230,13 +230,20 @@ export default function ProfilePage() {
           // Placement from the server. The client must not infer diagnostic
           // completion from the displayed question or from local storage.
           getMe().then(me => {
-            if (alive) setPlacementCompleted(me.diagnostic_completed ?? false)
+            if (!alive) return
+            setPlacementCompleted(me.diagnostic_completed ?? false)
+            if (me.league_tier) {
+              setLeagueTier(prev => prev || me.league_tier || null)
+            }
           }).catch(() => {
             if (alive) setPlacementCompleted(info?.diagnostic_completed ?? false)
           })
           // The frame follows the current league. Lifetime XP is the
           // qualification: a learner who has earned nothing keeps the plain
           // avatar, and a demotion changes the tier on the next read.
+          if (info?.league_tier) {
+            setLeagueTier(info.league_tier)
+          }
           getMyLeague().then(league => {
             if (!alive || !league) return
             setLeagueTier(league.tier || null)
@@ -387,6 +394,8 @@ export default function ProfilePage() {
       streak={scores?.current_streak}
       avatarUrl={avatarUrl}
       avatarPreset={avatarPreset}
+      leagueTier={leagueTier}
+      leagueWeeklyXp={(effScores ?? scores)?.xp_total ?? null}
       dueReviews={dueReviews}
       isAdmin={isStaffRole(user.role)}
       showFriends={friendsEnabled}

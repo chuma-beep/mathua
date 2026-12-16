@@ -6354,6 +6354,17 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 	if t, ok, err := s.repo.DiagnosticCompletedAt(studentID); err == nil && ok {
 		diagnosticCompletedAt = t.UTC().Format(time.RFC3339)
 	}
+	var leagueTier string
+	if lookup, ok := s.repo.(storage.LeagueTierLookup); ok {
+		if tiers, err := lookup.LatestLeagueTiers([]string{studentID}); err == nil {
+			leagueTier = tiers[studentID]
+		}
+	}
+	if leagueTier == "" && scores.XPTotal > 0 && s.eng != nil {
+		if league, err := s.eng.GetMyLeagueWeek(studentID, ""); err == nil && league != nil {
+			leagueTier = league.Tier
+		}
+	}
 	writeJSON(w, map[string]interface{}{
 		"student_id":              st.ID,
 		"name":                    st.Name,
@@ -6361,6 +6372,8 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 		"concepts_mastered":       scores.ConceptsMastered,
 		"current_streak":          scores.CurrentStreak,
 		"level":                   scores.Level,
+		"xp_total":                scores.XPTotal,
+		"league_tier":             leagueTier,
 		"diagnostic_completed":    st.DiagnosticCompleted,
 		"diagnostic_completed_at": diagnosticCompletedAt,
 		"avatar_url":              st.AvatarURL,

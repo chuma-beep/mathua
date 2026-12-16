@@ -146,6 +146,9 @@ export interface AppSidebarProps {
   hasPlus?: boolean
   /** Optional Contributor or Plus symbol shown beside the learner's name when enabled. */
   accountBadge?: AccountBadgeKind | null
+  /** Current league tier and qualifying XP so the sidebar PFP shows the user's league frame. */
+  leagueTier?: string | null
+  leagueWeeklyXp?: number | null
 }
 
 export function AppSidebar({
@@ -164,6 +167,8 @@ export function AppSidebar({
   adminReports = 0,
   hasPlus,
   accountBadge,
+  leagueTier,
+  leagueWeeklyXp,
 }: AppSidebarProps) {
   const pathname = usePathname()
   const isGuest = !studentId || studentId.startsWith('guest')
@@ -415,6 +420,8 @@ export function AppSidebar({
               streak={mounted ? streak : 0}
               avatarUrl={mounted ? avatarUrl : undefined}
               avatarPreset={mounted ? avatarPreset : undefined}
+              leagueTier={mounted ? leagueTier : null}
+              leagueWeeklyXp={mounted ? leagueWeeklyXp : null}
               isAdmin={mounted ? isAdmin : false}
               adminReports={mounted ? adminReports : 0}
               hasPlus={hasPlus}

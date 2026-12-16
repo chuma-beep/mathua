@@ -7,6 +7,7 @@ import { Bell, ChevronsRight } from './icons'
 import BottomTabs from './BottomTabs'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from './ui/sidebar'
 import { useAuthState } from '../hooks/useAuthState'
+import { useMyLeagueFrame } from '../hooks/useMyLeagueFrame'
 import { canOpenAdminConsole } from '../lib/auth'
 import { adminOverview, getConfig, getDueReviews, getEntitlements, getNotificationUnreadCount, getSettings, listAnnouncements, listMyReports, type AccountBadgeKind } from '../lib/api'
 import { resolveAccountBadge } from './AccountBadge'
@@ -32,6 +33,7 @@ export default function AppShell({
   ...overrides
 }: AppShellProps) {
   const { loggedIn, user } = useAuthState()
+  const leagueFrame = useMyLeagueFrame(loggedIn, user)
   const [dueReviews, setDueReviews] = useState<number | undefined>(undefined)
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined)
   const [avatarPreset, setAvatarPreset] = useState<number | null>(null)
@@ -290,6 +292,8 @@ export default function AppShell({
           streak={overrides.streak ?? user?.current_streak}
           avatarUrl={overrides.avatarUrl ?? avatarUrl}
           avatarPreset={overrides.avatarPreset !== undefined ? overrides.avatarPreset : avatarPreset}
+          leagueTier={overrides.leagueTier !== undefined ? overrides.leagueTier : leagueFrame.tier}
+          leagueWeeklyXp={overrides.leagueWeeklyXp !== undefined ? overrides.leagueWeeklyXp : leagueFrame.xp}
           dueReviews={overrides.dueReviews ?? dueReviews}
           showLeaderboards={overrides.showLeaderboards ?? showLeaderboards}
           showFriends={overrides.showFriends ?? showFriends}
