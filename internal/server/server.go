@@ -6104,6 +6104,9 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "invalid username or password", 401)
 		return
 	}
+	if st != nil && st.EmailVerified && st.Email != "" {
+		s.linkContributorEmail(st.ID, st.Email, "verified_email")
+	}
 	writeJSON(w, authRes{Token: token, StudentID: st.ID, Name: st.Name, DiagnosticCompleted: st.DiagnosticCompleted})
 }
 
@@ -6394,6 +6397,9 @@ func (s *Server) handleGoogleOneTap(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		writeError(w, "google login failed: "+err.Error(), 500)
 		return
+	}
+	if profile.EmailVerified && profile.Email != "" {
+		s.linkContributorEmail(st.ID, profile.Email, "google_oauth")
 	}
 	writeJSON(w, authRes{Token: token, StudentID: st.ID, Name: st.Name, DiagnosticCompleted: st.DiagnosticCompleted})
 }

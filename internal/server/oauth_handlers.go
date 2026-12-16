@@ -323,13 +323,17 @@ func (s *Server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "invalid request", 400)
 		return
 	}
-	if _, err := s.auth.VerifyEmail(req.Token); err != nil {
+	verifiedStudentID, err := s.auth.VerifyEmail(req.Token)
+	if err != nil {
 		if errors.Is(err, auth.ErrEmailInUse) {
 			writeError(w, err.Error(), 409)
 			return
 		}
 		writeError(w, err.Error(), 400)
 		return
+	}
+	if st, err := s.repo.GetStudent(verifiedStudentID); err == nil && st != nil && st.EmailVerified && st.Email != "" {
+		s.linkContributorEmail(st.ID, st.Email, "email_verification")
 	}
 	writeJSON(w, map[string]interface{}{"ok": true})
 }
@@ -361,31 +365,52 @@ func (s *Server) handleGoogleConnect(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := s.auth.ConnectProvider(studentID, auth.OAuthProfile{
 		Provider: "google", ProviderID: profile.GoogleID,
-		Email: profile.Email, EmailVerified: profile.Email != "",
+		Email: profile.Email, EmailVerified: profile.EmailVerified,
 		Name: profile.Name, AvatarURL: profile.Picture,
 	}); err != nil {
 		writeError(w, err.Error(), 400)
 		return
 	}
+	if profile.EmailVerified && profile.Email != "" {
+		s.linkContributorEmail(studentID, profile.Email, "google_oauth")
+	}
 	writeJSON(w, map[string]interface{}{"ok": true})
 }
 
 // linkContributorIdentity links an approved contributor record to the account
-// that just proved control of the GitHub identity. GitHub's numeric account id
-// is the key; the username is only refreshed. A record linked to another
-// learner is never transferred, and a link conflict is logged rather than
-// failing the login, because losing a normal account would be worse.
+// that just proved control of a GitHub identity or verified OAuth email. A
+// record linked to another learner is never transferred, and a link conflict is
+// logged rather than failing the login, because losing a normal account would
+// be worse.
 func (s *Server) linkContributorIdentity(studentID string, profile auth.OAuthProfile) {
-	if profile.Provider != "github" {
+	store, ok := s.repo.(storage.ContributorStore)
+	if !ok {
+		return
+	}
+	if profile.Provider == "github" && strings.TrimSpace(profile.ProviderID) != "" {
+		linked, err := store.LinkContributor(studentID, profile.ProviderID, profile.Username)
+		if err != nil && !errors.Is(err, storage.ErrContributorLinked) {
+			log.Printf("contributor link for %s: %v", studentID, err)
+		} else if linked != nil {
+			s.invalidateEntitlementCache(studentID)
+		}
+	}
+	if profile.EmailVerified && strings.TrimSpace(profile.Email) != "" {
+		s.linkContributorEmail(studentID, profile.Email, profile.Provider+"_oauth")
+	}
+}
+
+func (s *Server) linkContributorEmail(studentID, email, source string) {
+	if strings.TrimSpace(studentID) == "" || strings.TrimSpace(email) == "" {
 		return
 	}
 	store, ok := s.repo.(storage.ContributorStore)
 	if !ok {
 		return
 	}
-	linked, err := store.LinkContributor(studentID, profile.ProviderID, profile.Username)
+	linked, err := store.LinkContributorByEmail(studentID, email, source)
 	if err != nil && !errors.Is(err, storage.ErrContributorLinked) {
-		log.Printf("contributor link for %s: %v", studentID, err)
+		log.Printf("contributor email link for %s: %v", studentID, err)
 		return
 	}
 	if linked != nil {
