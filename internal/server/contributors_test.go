@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/chuma-beep/mathua/internal/auth"
 	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
@@ -230,5 +231,60 @@ func TestAdminReceivesPlusWithoutSubscription(t *testing.T) {
 	}
 	if billing.Plan != "premium" || billing.Status != "admin" || billing.Source != "admin" {
 		t.Fatalf("admin billing status = %+v", billing)
+	}
+}
+
+func TestContributorApprovalByVerifiedEmailAndSelfApprovalGuard(t *testing.T) {
+	env := newAdminEnv(t)
+
+	// Self-approval by the admin's own email is refused.
+	if err := env.store.SetEmail(env.adminID, "owner@example.com"); err != nil {
+		t.Fatalf("set admin email: %v", err)
+	}
+	rec := env.do(t, "POST", "/api/admin/contributors", env.adminTok,
+		`{"email":"owner@example.com","reason":"self by email"}`)
+	if rec.Code != 403 {
+		t.Fatalf("self approval by email: %d %s", rec.Code, rec.Body.String())
+	}
+
+	// Pre-approving a donor by email succeeds before they have signed in.
+	rec = env.do(t, "POST", "/api/admin/contributors", env.adminTok,
+		`{"email":"BessPhillip@gmail.com","reason":"donation and contribution"}`)
+	if rec.Code != 200 {
+		t.Fatalf("approve by email: %d %s", rec.Code, rec.Body.String())
+	}
+	var created struct {
+		Contributor struct {
+			ID    string `json:"id"`
+			Email string `json:"email"`
+		} `json:"contributor"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &created); err != nil {
+		t.Fatal(err)
+	}
+	if created.Contributor.Email != "bessphillip@gmail.com" {
+		t.Fatalf("normalised email = %q, want bessphillip@gmail.com", created.Contributor.Email)
+	}
+
+	// An unverified OAuth email must NOT claim the record.
+	env.srv.linkContributorIdentity(env.studentID, auth.OAuthProfile{
+		Provider: "google", ProviderID: "g-unverified", Email: "bessphillip@gmail.com", EmailVerified: false,
+	})
+	rec = env.do(t, "GET", "/api/entitlements", env.studentTok, "")
+	var ent entitlements.Entitlement
+	_ = json.Unmarshal(rec.Body.Bytes(), &ent)
+	if ent.Contributor || ent.Premium {
+		t.Fatalf("unverified email claimed contributor grant: %+v", ent)
+	}
+
+	// A verified Google OAuth login links the account and unlocks every Plus capability.
+	env.srv.linkContributorIdentity(env.studentID, auth.OAuthProfile{
+		Provider: "google", ProviderID: "g-verified", Email: "BessPhillip@gmail.com", EmailVerified: true,
+	})
+	rec = env.do(t, "GET", "/api/entitlements", env.studentTok, "")
+	ent = entitlements.Entitlement{}
+	_ = json.Unmarshal(rec.Body.Bytes(), &ent)
+	if !ent.Contributor || !ent.Premium || ent.AccessSource != "contributor" {
+		t.Fatalf("verified email login did not unlock contributor Plus: %+v", ent)
 	}
 }

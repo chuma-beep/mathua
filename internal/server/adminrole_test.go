@@ -35,6 +35,7 @@ import (
 // adminEnv is a server with auth enabled and two accounts, one of each role.
 type adminEnv struct {
 	mux        *http.ServeMux
+	srv        *Server
 	store      storage.Repository
 	studentTok string
 	adminTok   string
@@ -62,7 +63,7 @@ func newAdminEnv(t *testing.T) *adminEnv {
 	mux := http.NewServeMux()
 	s.Register(mux)
 
-	env := &adminEnv{mux: mux, store: store}
+	env := &adminEnv{mux: mux, srv: s, store: store}
 
 	signup := func(name, username, email string) string {
 		t.Helper()

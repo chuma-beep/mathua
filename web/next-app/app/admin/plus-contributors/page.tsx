@@ -17,8 +17,8 @@ import {
 import { useAdminMe } from '../../../hooks/useAdminMe'
 
 // Plus contributor access is separate from staff roles. This page approves a
-// verified GitHub numeric account id, not a username, and every action is
-// written to the contributor audit trail.
+// verified GitHub numeric account id, a verified email address or both, never a
+// username alone, and every action is written to the contributor audit trail.
 export default function PlusContributorsPage() {
   const { can } = useAdminMe()
   const canManage = can('contributors.manage')
@@ -70,9 +70,10 @@ export default function PlusContributorsPage() {
       <main className="mx-auto w-full max-w-[1200px] min-w-0 px-4 py-8 sm:px-6 sm:py-12 overflow-x-hidden">
         <SectionHeader label="Administration" title="Plus contributors" />
         <p className="mt-3 max-w-3xl font-mono text-[11px] leading-6 text-mathua-secondary">
-          Approved contributors receive every Mathua Plus capability without a subscription or
-          payment. The identity key is the immutable numeric GitHub id. A username is display data
-          and may change. A record linked to one Mathua account is never transferred automatically.
+          Approved contributors and donors receive every Mathua Plus capability without a
+          subscription or payment. Match by immutable numeric GitHub id, verified email or both.
+          A username is display data and may change. A record linked to one Mathua account is
+          never transferred automatically.
         </p>
 
         {error ? <p role="alert" className="mt-4 border border-mathua-red bg-mathua-surface p-4 font-mono text-xs text-mathua-red">{error}</p> : null}
@@ -89,7 +90,7 @@ export default function PlusContributorsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="GitHub id, username or student id"
+              placeholder="GitHub id, username, email or student id"
               aria-label="Search contributors"
               className="h-11 flex-1 border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary"
             />
@@ -114,7 +115,7 @@ export default function PlusContributorsPage() {
                 <li key={record.id} className="flex flex-col gap-2 border border-mathua-border bg-mathua-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <button type="button" onClick={() => open(record)} className="text-left font-mono text-xs text-mathua-primary underline-offset-4 hover:underline">
-                      {record.github_username || 'GitHub user'} · {record.github_id}
+                      {[record.github_username || (record.github_id ? 'GitHub user' : ''), record.github_id, record.email].filter(Boolean).join(' · ') || record.id}
                     </button>
                     <p className="mt-1 break-all font-mono text-[10px] text-mathua-muted">
                       {record.status} · Mathua {record.student_id || 'not linked'} · {record.approval_reason || 'no reason recorded'}
@@ -142,7 +143,7 @@ export default function PlusContributorsPage() {
         {selected ? (
           <section className="mt-8 border border-mathua-border bg-mathua-surface p-4">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="font-serif text-lg text-mathua-primary">Audit · {selected.github_username || selected.github_id}</h2>
+              <h2 className="font-serif text-lg text-mathua-primary">Audit · {selected.github_username || selected.email || selected.github_id}</h2>
               <button type="button" onClick={() => setSelected(null)} className="h-8 border border-mathua-border px-2 font-mono text-[11px] text-mathua-secondary">Close</button>
             </div>
             {!audit ? <Loading label="LOADING AUDIT" /> : (
@@ -165,19 +166,26 @@ export default function PlusContributorsPage() {
 function ApproveForm({ onCreated }: { onCreated: () => void }) {
   const [githubID, setGithubID] = useState('')
   const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [studentID, setStudentID] = useState('')
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
+  const trimmedGithub = githubID.trim()
+  const trimmedEmail = email.trim()
+  const githubValid = trimmedGithub === '' || /^\d+$/.test(trimmedGithub)
+  const emailValid = trimmedEmail === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
+  const hasIdentity = trimmedGithub !== '' || trimmedEmail !== ''
+
   async function submit() {
     setBusy(true); setError('')
     try {
       await approveAdminContributor({
-        github_id: githubID.trim(), github_username: username.trim(),
-        student_id: studentID.trim(), reason: reason.trim(),
+        github_id: trimmedGithub, github_username: username.trim(),
+        email: trimmedEmail, student_id: studentID.trim(), reason: reason.trim(),
       })
-      setGithubID(''); setUsername(''); setStudentID(''); setReason('')
+      setGithubID(''); setUsername(''); setEmail(''); setStudentID(''); setReason('')
       onCreated()
     } catch (e) {
       setError(getErrorMessage(e))
@@ -188,10 +196,10 @@ function ApproveForm({ onCreated }: { onCreated: () => void }) {
 
   return (
     <section className="mt-6 border border-mathua-border bg-mathua-surface p-4">
-      <h2 className="font-serif text-lg text-mathua-primary">Approve a contributor</h2>
+      <h2 className="font-serif text-lg text-mathua-primary">Approve a contributor or donor</h2>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="block">
-          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">GitHub numeric id</span>
+          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">GitHub numeric id (optional if email set)</span>
           <input value={githubID} onChange={(e) => setGithubID(e.target.value)} inputMode="numeric" className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
         <label className="block">
@@ -199,10 +207,14 @@ function ApproveForm({ onCreated }: { onCreated: () => void }) {
           <input value={username} onChange={(e) => setUsername(e.target.value)} className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
         <label className="block">
+          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Verified email (optional if GitHub id set)</span>
+          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="name@gmail.com" className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
+        </label>
+        <label className="block">
           <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Mathua student id (optional)</span>
           <input value={studentID} onChange={(e) => setStudentID(e.target.value)} className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
-        <label className="block">
+        <label className="block sm:col-span-2">
           <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Reason</span>
           <input value={reason} onChange={(e) => setReason(e.target.value)} className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
@@ -210,7 +222,7 @@ function ApproveForm({ onCreated }: { onCreated: () => void }) {
       <button
         type="button"
         onClick={submit}
-        disabled={busy || !/^\d+$/.test(githubID.trim()) || !reason.trim()}
+        disabled={busy || !hasIdentity || !githubValid || !emailValid || !reason.trim()}
         className="mt-3 h-11 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue disabled:opacity-50"
       >
         {busy ? 'Approving' : 'Approve'}

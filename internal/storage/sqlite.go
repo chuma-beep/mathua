@@ -303,6 +303,9 @@ func authMigrate(db *sql.DB) error {
 		)`,
 		"CREATE INDEX IF NOT EXISTS idx_ai_usage_events_student_time ON ai_usage_events(student_id, created_at DESC)",
 		"CREATE INDEX IF NOT EXISTS idx_ai_usage_events_conn_time ON ai_usage_events(student_id, connection_id, created_at DESC)",
+		"ALTER TABLE contributors ADD COLUMN email TEXT NOT NULL DEFAULT ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_github_id_unique ON contributors(github_id) WHERE github_id != ''",
+		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_email_unique ON contributors(email) WHERE email != ''",
 	}
 	for _, m := range migrations {
 		if _, err := db.Exec(m); err != nil {
@@ -310,6 +313,9 @@ func authMigrate(db *sql.DB) error {
 				return err
 			}
 		}
+	}
+	if err := migrateContributorsEmailSQLite(db); err != nil {
+		return err
 	}
 	// Give existing accounts their stable public identity before the unique
 	// indexes below make either lookup key ambiguous.
