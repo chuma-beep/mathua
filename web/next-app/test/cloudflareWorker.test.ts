@@ -20,6 +20,8 @@ describe('Cloudflare Worker MCP and OAuth discovery routing', () => {
       '/.well-known/oauth-protected-resource',
       '/.well-known/oauth-protected-resource/api/mcp',
       '/.well-known/oauth-authorization-server',
+      '/.well-known/oauth-authorization-server/api/mcp',
+      '/.well-known/openid-configuration',
     ]
     for (const p of paths) {
       const req = new Request(`https://mathua.com${p}`, { method: 'GET' })

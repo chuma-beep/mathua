@@ -19,9 +19,8 @@ function isAPI(pathname) {
   return (
     pathname === '/api' ||
     pathname.startsWith('/api/') ||
-    pathname === '/.well-known/oauth-protected-resource' ||
-    pathname === '/.well-known/oauth-protected-resource/api/mcp' ||
-    pathname === '/.well-known/oauth-authorization-server'
+    pathname.startsWith('/.well-known/oauth-') ||
+    pathname === '/.well-known/openid-configuration'
   )
 }
 

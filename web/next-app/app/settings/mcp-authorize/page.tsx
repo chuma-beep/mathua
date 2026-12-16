@@ -43,7 +43,7 @@ export default function McpAuthorizePage() {
       redirectUri: params.get('redirect_uri') || '',
       state: params.get('state') || '',
       codeChallenge: params.get('code_challenge') || '',
-      codeChallengeMethod: params.get('code_challenge_method') || 'S256',
+      codeChallengeMethod: params.get('code_challenge_method') || (params.get('code_challenge') ? 'S256' : ''),
       scope: params.get('scope') || 'read:study',
       resource: params.get('resource') || '',
     }
