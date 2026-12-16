@@ -2207,13 +2207,15 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 	// Grade using concept's grading type via registry/router, skipped for
 	// admitted unknowns, which are forced misses (no XP, no rushing penalty).
 	gen := e.writeGeneration(studentID)
-	// A tapped option arrives as its letter, because the browser cannot send the
-	// option text back unchanged: the answer control rewrites what it renders.
-	// The attempt keeps the letter the learner chose; the grader needs the text
-	// the anchor stores.
-	gr := e.gradeAnswer(conceptID, itemGradingType, expected, resolveChoiceAnswer(questionText, answer))
+	var gr grader.Result
 	if dontKnow {
 		gr = grader.Result{Correct: false}
+	} else {
+		// A tapped option arrives as its letter, because the browser cannot send the
+		// option text back unchanged: the answer control rewrites what it renders.
+		// The attempt keeps the letter the learner chose; the grader needs the text
+		// the anchor stores.
+		gr = e.gradeAnswer(conceptID, itemGradingType, expected, resolveChoiceAnswer(questionText, answer))
 	}
 	if gr.Unavailable {
 		// Grader infrastructure fault, never a student miss; record nothing.

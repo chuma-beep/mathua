@@ -749,4 +749,39 @@ describe('QuizHost manual advance', () => {
       true,
     )
   })
+
+  it("QuizHost Retry after a failed I don't know re-submits as I don't know", async () => {
+    vi.mocked(submitQuizAnswer).mockClear()
+    vi.mocked(submitQuizAnswer)
+      .mockRejectedValueOnce(
+        Object.assign(new Error('Quiz answer failed: 503'), {
+          status: 503,
+          serverMessage: 'server busy',
+        }),
+      )
+      .mockResolvedValueOnce({
+        done: false,
+        correct: false,
+        xp: 0,
+        concept_id: 'c2',
+        concept_name: 'Q2 quiz',
+        question: 'Quiz Q2 text',
+        grading_type: 'numeric',
+        time_limit_seconds: 30,
+      })
+    render(<QuizHost />)
+    fireEvent.click(screen.getByRole('button', { name: 'Start quiz →' }))
+    await screen.findByText('Quiz Q1 text')
+
+    // Even if a partial draft sits in the input box, clicking Retry after a failed
+    // admission must retry the admission instead of grading the draft.
+    typeAnswer(await findAnswerField(), '42')
+    fireEvent.click(screen.getByRole('button', { name: "I don't know" }))
+    await screen.findByRole('alert')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+    expect(await screen.findByText('No answer')).toBeInTheDocument()
+    expect(vi.mocked(submitQuizAnswer)).toHaveBeenNthCalledWith(1, 'q1', 'c1', '', expect.any(Number), true)
+    expect(vi.mocked(submitQuizAnswer)).toHaveBeenNthCalledWith(2, 'q1', 'c1', '', expect.any(Number), true)
+  })
 })

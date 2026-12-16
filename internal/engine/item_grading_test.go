@@ -510,3 +510,29 @@ func TestAssumptionRolesGradeLogicalRoleNotVocabulary(t *testing.T) {
 		t.Fatalf("malformed assumption submission: %+v", malformed)
 	}
 }
+
+func TestDontKnowBypassesUnavailableProofGrader(t *testing.T) {
+	e := proofEngine(t)
+	st, err := e.CreateStudent("proof-dont-know")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const brokenEnvelope = `{"v":1,"public":{"v":1,"kind":"proof_order"}}`
+	diff := 0.5
+
+	quizRes, err := e.SubmitQuizDontKnow(st.ID, "p", brokenEnvelope, 0.5, "Order these steps.", &diff)
+	if err != nil {
+		t.Fatalf("SubmitQuizDontKnow: %v", err)
+	}
+	if quizRes.Ungraded || quizRes.Correct || quizRes.XP != 0 {
+		t.Fatalf("SubmitQuizDontKnow = %+v, want graded miss with 0 XP", quizRes)
+	}
+
+	timedRes, err := e.SubmitTimedQuizDontKnow(st.ID, "p", brokenEnvelope, 0.5, "Order these steps.", &diff, "sub-proof-dk")
+	if err != nil {
+		t.Fatalf("SubmitTimedQuizDontKnow: %v", err)
+	}
+	if timedRes.Ungraded || timedRes.Correct || timedRes.XP != 0 {
+		t.Fatalf("SubmitTimedQuizDontKnow = %+v, want graded miss with 0 XP", timedRes)
+	}
+}

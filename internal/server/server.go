@@ -5288,32 +5288,36 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 	}
 	// Grade via the canonical engine grader (custom GradedGenerator → router),
 	// the same dispatch SubmitQuizAnswer uses, so the response, the recorded
-	// answer, and the XP/mastery update can never disagree.
+	// answer and the XP/mastery update can never disagree. Admitted unknowns
+	// bypass the grader completely.
 	expected := sess.LastProblem.Answer
 	proofItem := s.proofGraded(req.ConceptID, sess.LastProblem.GradingType, expected)
-	gr := s.eng.GradeAnswerForItemQuestion(req.ConceptID, sess.LastProblem.GradingType, sess.LastProblem.Question, expected, req.Answer)
 	// The session already holds the explanation the generator produced for the
 	// question that was served. Send it on every verdict, a correct answer
 	// still needs the reasoning that made it right and fall back to the
 	// grader's status token only if it is somehow empty. Same contract as
 	// handleGoalDiagnosticAnswer, which was the one path already doing this.
 	explanation := sess.LastProblem.Explanation
-	feedback := gr.Feedback
-	if explanation == "" {
-		explanation = feedback
-	}
-	if proofItem && gr.Unavailable {
-		// A proof key that cannot be read is a server fault, never a learner
-		// miss: do not advance the quiz or record an attempt.
-		writeError(w, "grader is temporarily unavailable; try again", http.StatusServiceUnavailable)
-		return
-	}
+	var gr grader.Result
+	var feedback string
 	if req.DontKnow {
 		// Admitted unknown: forced miss, teaching content as feedback.
 		gr = grader.Result{Correct: false}
 		feedback = explanation
 		if feedback == "" {
 			feedback = "Not quite."
+		}
+	} else {
+		gr = s.eng.GradeAnswerForItemQuestion(req.ConceptID, sess.LastProblem.GradingType, sess.LastProblem.Question, expected, req.Answer)
+		feedback = gr.Feedback
+		if explanation == "" {
+			explanation = feedback
+		}
+		if proofItem && gr.Unavailable {
+			// A proof key that cannot be read is a server fault, never a learner
+			// miss: do not advance the quiz or record an attempt.
+			writeError(w, "grader is temporarily unavailable; try again", http.StatusServiceUnavailable)
+			return
 		}
 	}
 	// Record via quiz engine (advance index)

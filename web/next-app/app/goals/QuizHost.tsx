@@ -70,6 +70,9 @@ export default function QuizHost() {
   const quizShownAt = useRef<number | null>(null)
   const quizConceptId = useRef('')
   const quizGradingType = useRef('')
+  // Whether the last attempt was an admitted unknown so Retry replays the same
+  // kind of submission instead of grading a partial draft or ignoring an empty input.
+  const lastAttemptDontKnow = useRef(false)
 
   const [quizQuestion, setQuizQuestion] = useState('')
   const [quizConceptName, setQuizConceptName] = useState('')
@@ -190,9 +193,11 @@ export default function QuizHost() {
   }, [phase, quizLastResult, quizQuestion])
 
   async function submitQuizAnswerFn(dontKnow = false) {
+    if (loading || quizLastResult) return
     if (!dontKnow && !quizAnswerInput.trim()) return
     setLoading(true)
     setSubmitError(null)
+    lastAttemptDontKnow.current = dontKnow
     try {
       const answer = dontKnow ? '' : quizAnswerInput.trim()
       const elapsed = Math.max(0.5, (Date.now() - (quizShownAt.current ?? Date.now())) / 1000)
@@ -533,7 +538,7 @@ export default function QuizHost() {
           <div className="mb-6">
             <SubmitErrorBlock
               error={submitError}
-              onRetry={() => { void submitQuizAnswerFn(false) }}
+              onRetry={() => { void submitQuizAnswerFn(lastAttemptDontKnow.current) }}
               onSkip={skipQuiz}
               skipsLeft={MAX_SKIPS - skipCount}
               onRestart={restartQuiz}

@@ -1,12 +1,15 @@
 package server
 
 import (
+	"bytes"
 	"encoding/json"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/generator"
 	"github.com/chuma-beep/mathua/internal/proof"
 	"github.com/chuma-beep/mathua/internal/quiz"
@@ -155,5 +158,48 @@ func TestAssessmentVerdictKeepsProofScoreAndFeedbackTogether(t *testing.T) {
 	})
 	if _, ok := decodePayload(t, rec)[assessmentKeyGradingFeedback]; ok {
 		t.Fatal("grading feedback crossed without a graded proof")
+	}
+}
+
+func TestQuizDontKnowBypassesUnavailableProofGrader(t *testing.T) {
+	s := proofLabServer(t)
+	sess := &quiz.Session{
+		ID:            "q-proof-dk",
+		Order:         []*concepts.Concept{s.eng.GetDAG().Concept("p")},
+		Index:         0,
+		LastConceptID: "p",
+		LastProblem: &generator.Problem{
+			Question:    "Order the steps.",
+			Answer:      `{"v":1,"public":{"v":1,"kind":"proof_order"}}`,
+			Explanation: "Because.",
+			GradingType: "proof",
+		},
+		QuestionStarted: time.Now().Add(-5 * time.Second),
+	}
+	s.mu.Lock()
+	s.quizSessions[sess.ID] = sess
+	s.quizCreated[sess.ID] = time.Now()
+	s.mu.Unlock()
+
+	// Normal submission against an unreadable proof key fails closed with 503.
+	reqBad := httptest.NewRequest(http.MethodPost, "/api/quiz/answer", bytes.NewBufferString(`{"session_id":"q-proof-dk","concept_id":"p","answer":"x","elapsed":5,"dont_know":false}`))
+	reqBad.Header.Set("Content-Type", "application/json")
+	recBad := httptest.NewRecorder()
+	s.handleQuizAnswer(recBad, reqBad)
+	if recBad.Code != http.StatusServiceUnavailable {
+		t.Fatalf("graded answer on broken proof status = %d, want 503: %s", recBad.Code, recBad.Body.String())
+	}
+
+	// Admitted unknown bypasses the grader and records the miss cleanly.
+	reqDK := httptest.NewRequest(http.MethodPost, "/api/quiz/answer", bytes.NewBufferString(`{"session_id":"q-proof-dk","concept_id":"p","answer":"","elapsed":0.5,"dont_know":true}`))
+	reqDK.Header.Set("Content-Type", "application/json")
+	recDK := httptest.NewRecorder()
+	s.handleQuizAnswer(recDK, reqDK)
+	if recDK.Code != http.StatusOK {
+		t.Fatalf("dont_know on broken proof status = %d, want 200: %s", recDK.Code, recDK.Body.String())
+	}
+	body := decodePayload(t, recDK)
+	if body["done"] != true || body["correct"] != false {
+		t.Fatalf("dont_know verdict = %v, want done=true correct=false", body)
 	}
 }
