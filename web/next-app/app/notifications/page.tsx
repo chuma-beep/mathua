@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import AppShell from '@/components/app-shell'
 import {
+  listMyMessages,
   listNotifications,
   markAllNotificationsRead,
   reportNotificationOpen,
@@ -16,6 +17,7 @@ import { useAuthState } from '@/hooks/useAuthState'
 // page is where a learner can see what arrived last month and what kind it was.
 const KINDS: Array<{ value: string; label: string }> = [
   { value: '', label: 'All kinds' },
+  { value: 'direct_message', label: 'Messages' },
   { value: 'review', label: 'Reviews' },
   { value: 'study', label: 'Study' },
   { value: 'milestone', label: 'Milestones' },
@@ -50,6 +52,8 @@ export default function NotificationsArchivePage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [marking, setMarking] = useState(false)
+  const [dmThreadCount, setDmThreadCount] = useState(0)
+  const [dmUnread, setDmUnread] = useState(0)
   const requestRef = useRef(0)
 
   const load = useCallback(
@@ -83,6 +87,21 @@ export default function NotificationsArchivePage() {
     if (!loggedIn) return
     void load({ append: false, kind, unreadOnly })
   }, [loggedIn, kind, unreadOnly, load])
+
+  useEffect(() => {
+    if (!loggedIn) return
+    let live = true
+    listMyMessages()
+      .then(res => {
+        if (!live) return
+        setDmThreadCount(res.threads.length)
+        setDmUnread(res.unread)
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [loggedIn])
 
   function selectKind(next: string) {
     if (next === kind) return
@@ -148,14 +167,24 @@ export default function NotificationsArchivePage() {
               Every reminder, milestone and nudge Mathua sent you, newest first.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => void handleMarkAllRead()}
-            disabled={marking || unread === 0}
-            className="font-mono text-[11px] text-mathua-muted underline underline-offset-2 hover:text-mathua-blue disabled:opacity-40"
-          >
-            {marking ? 'Marking…' : 'Mark all read'}
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            {loggedIn && dmThreadCount > 0 ? (
+              <Link
+                href="/messages"
+                className="border border-mathua-blue bg-mathua-blue-faint px-3 py-1.5 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue hover:text-white"
+              >
+                Direct messages{dmUnread > 0 ? ` (${dmUnread} unread)` : ''}
+              </Link>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => void handleMarkAllRead()}
+              disabled={marking || unread === 0}
+              className="font-mono text-[11px] text-mathua-muted underline underline-offset-2 hover:text-mathua-blue disabled:opacity-40"
+            >
+              {marking ? 'Marking…' : 'Mark all read'}
+            </button>
+          </div>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">

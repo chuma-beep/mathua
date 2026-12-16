@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import AdminUsersPage from '../app/admin/users/page'
-import { grantAdminUserPlus, revokeAdminUserPlus, searchAdminUsers } from '../lib/api'
+import { createAdminMessage, grantAdminUserPlus, revokeAdminUserPlus, searchAdminUsers } from '../lib/api'
 import type { AdminUser } from '../lib/api'
 
 vi.mock('next/navigation', () => ({
@@ -14,6 +14,7 @@ vi.mock('../lib/api', async (importOriginal) => ({
   setUserRole: vi.fn(),
   grantAdminUserPlus: vi.fn(),
   revokeAdminUserPlus: vi.fn(),
+  createAdminMessage: vi.fn(),
 }))
 
 vi.mock('../hooks/useAdminMe', () => ({
@@ -154,5 +155,54 @@ describe('the account list', () => {
     await waitFor(() => {
       expect(revokeAdminUserPlus).toHaveBeenCalledWith('s4', '')
     })
+  })
+
+  it('lets an administrator send a direct message from the user list', async () => {
+    vi.mocked(searchAdminUsers).mockResolvedValue({
+      users: [
+        user({
+          id: 's3',
+          name: 'Grace',
+          username: 'grace',
+          email: 'grace@example.com',
+        }),
+      ],
+    })
+    vi.mocked(createAdminMessage).mockResolvedValue({
+      thread: {
+        id: 'thr_1',
+        student_id: 's3',
+        student_name: 'Grace',
+        subject: 'Hello Grace',
+        status: 'open',
+        admin_unread: 0,
+        student_unread: 1,
+        last_message_at: '2026-12-16T12:00:00Z',
+        last_sender_role: 'admin',
+        last_preview: 'Welcome aboard.',
+        message_count: 1,
+        created_at: '2026-12-16T12:00:00Z',
+        updated_at: '2026-12-16T12:00:00Z',
+      },
+      messages: [],
+    })
+
+    render(<AdminUsersPage />)
+    await screen.findByText('Grace')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Message' }))
+    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Hello Grace' } })
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Welcome aboard.' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+
+    await waitFor(() => {
+      expect(createAdminMessage).toHaveBeenCalledWith({
+        student_id: 's3',
+        subject: 'Hello Grace',
+        body: 'Welcome aboard.',
+        send_email: true,
+      })
+    })
+    expect(await screen.findByRole('link', { name: 'Open thread' })).toBeTruthy()
   })
 })

@@ -14,6 +14,7 @@ import {
   setUserRole,
   grantAdminUserPlus,
   revokeAdminUserPlus,
+  createAdminMessage,
   getErrorMessage,
   type AdminUser,
   type AdminUserPlus,
@@ -171,6 +172,11 @@ export default function AdminUsersPage() {
   const [pendingPlus, setPendingPlus] = useState<PendingPlus | null>(null)
   const [plusDurationDays, setPlusDurationDays] = useState(0)
   const [plusReason, setPlusReason] = useState('')
+  const [messageTarget, setMessageTarget] = useState<AdminUser | null>(null)
+  const [messageSubject, setMessageSubject] = useState('')
+  const [messageBody, setMessageBody] = useState('')
+  const [messageSendEmail, setMessageSendEmail] = useState(true)
+  const [sentThreadId, setSentThreadId] = useState('')
   const [busy, setBusy] = useState(false)
 
   const load = useCallback((q: string) => {
@@ -184,6 +190,37 @@ export default function AdminUsersPage() {
   const { can, isStaff, me } = useAdminMe()
   const canManage = can('admins.manage')
   const canManagePlus = can('contributors.manage')
+  const canMessage = can('users.read')
+
+  async function confirmSendMessage() {
+    if (!messageTarget) return
+    if (!messageSubject.trim() || !messageBody.trim()) {
+      setActionError('Enter both a subject and a message.')
+      return
+    }
+    setBusy(true)
+    setActionError('')
+    setNotice('')
+    setSentThreadId('')
+    try {
+      const res = await createAdminMessage({
+        student_id: messageTarget.id,
+        subject: messageSubject.trim(),
+        body: messageBody.trim(),
+        send_email: messageSendEmail,
+      })
+      setSentThreadId(res.thread.id)
+      setNotice(`Sent message to ${labelFor(messageTarget)}. They can reply from their inbox.`)
+      setMessageTarget(null)
+      setMessageSubject('')
+      setMessageBody('')
+    } catch (e) {
+      setActionError(getErrorMessage(e))
+      setMessageTarget(null)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   async function confirmPlusChange() {
     if (!pendingPlus) return
@@ -308,6 +345,14 @@ export default function AdminUsersPage() {
         {notice && (
           <p role="status" className="mb-4 border border-mathua-green-faint bg-mathua-surface p-4 font-mono text-xs text-mathua-green">
             {notice}
+            {sentThreadId ? (
+              <>
+                {' '}
+                <Link href={`/admin/messages?id=${encodeURIComponent(sentThreadId)}`} className="underline hover:text-mathua-blue">
+                  Open thread
+                </Link>
+              </>
+            ) : null}
           </p>
         )}
 
@@ -422,6 +467,23 @@ export default function AdminUsersPage() {
                       </TableCell>
                       <TableCell className="mt-3 block p-0 md:mt-0 md:table-cell md:px-4 md:py-3 md:text-right md:whitespace-nowrap" role="cell">
                         <div className="flex flex-col gap-2 md:inline-flex md:flex-row md:items-center md:justify-end">
+                          {canMessage && !self && (u.email || u.has_password) ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActionError('')
+                                setNotice('')
+                                setSentThreadId('')
+                                setMessageSubject('')
+                                setMessageBody('')
+                                setMessageSendEmail(true)
+                                setMessageTarget(u)
+                              }}
+                              className="h-11 border border-mathua-border px-3 font-mono text-[11px] text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue md:h-9"
+                            >
+                              Message
+                            </button>
+                          ) : null}
                           {canManagePlus && u.plus?.can_grant ? (
                             <button
                               type="button"
@@ -577,6 +639,60 @@ export default function AdminUsersPage() {
               />
             </div>
             <p className="text-mathua-muted">Recorded in the audit log.</p>
+          </div>
+        )}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={messageTarget !== null}
+        title={messageTarget ? `Message ${labelFor(messageTarget)}` : 'Message user'}
+        confirmLabel="Send message"
+        tone="default"
+        busy={busy}
+        onCancel={() => setMessageTarget(null)}
+        onConfirm={confirmSendMessage}
+      >
+        {messageTarget && (
+          <div className="space-y-3">
+            <p className="text-mathua-secondary">
+              Starts a two-way conversation in {labelFor(messageTarget)}&apos;s Mathua inbox. They can read and reply directly inside the app.
+            </p>
+            <div>
+              <label htmlFor="admin-msg-subject" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                Subject
+              </label>
+              <input
+                id="admin-msg-subject"
+                type="text"
+                maxLength={140}
+                value={messageSubject}
+                onChange={(e) => setMessageSubject(e.target.value)}
+                placeholder="e.g. Welcome to Mathua Plus"
+                className="mt-1 h-10 w-full border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+              />
+            </div>
+            <div>
+              <label htmlFor="admin-msg-body" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                Message
+              </label>
+              <textarea
+                id="admin-msg-body"
+                rows={4}
+                maxLength={4000}
+                value={messageBody}
+                onChange={(e) => setMessageBody(e.target.value)}
+                placeholder="Write your message…"
+                className="mt-1 w-full border border-mathua-border bg-mathua-bg p-2.5 text-sm text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+              />
+            </div>
+            <label className="flex items-center gap-2 font-mono text-[11px] text-mathua-secondary">
+              <input
+                type="checkbox"
+                checked={messageSendEmail}
+                onChange={(e) => setMessageSendEmail(e.target.checked)}
+              />
+              Also email learner if their address is verified
+            </label>
           </div>
         )}
       </ConfirmDialog>

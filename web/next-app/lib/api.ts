@@ -5795,3 +5795,157 @@ export async function getAIUsage(): Promise<AIUsageResponse> {
     events: Array.isArray(data.events) ? data.events : [],
   }
 }
+
+const DirectThreadSchema = z.object({
+  id: z.string(),
+  student_id: z.string(),
+  student_name: z.string().optional(),
+  student_username: z.string().optional(),
+  student_email: z.string().optional(),
+  subject: z.string(),
+  status: z.enum(['open', 'closed']),
+  admin_unread: z.number(),
+  student_unread: z.number(),
+  last_message_at: z.string(),
+  last_sender_role: z.string(),
+  last_preview: z.string(),
+  message_count: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+})
+
+const DirectMessageSchema = z.object({
+  id: z.string(),
+  thread_id: z.string(),
+  sender_role: z.enum(['admin', 'student']),
+  sender_name: z.string(),
+  body: z.string(),
+  created_at: z.string(),
+})
+
+export type DirectThread = z.infer<typeof DirectThreadSchema>
+export type DirectMessage = z.infer<typeof DirectMessageSchema>
+
+export async function listAdminMessages(opts: {
+  status?: 'open' | 'closed' | 'all'
+  studentId?: string
+  q?: string
+  limit?: number
+  offset?: number
+} = {}): Promise<{ threads: DirectThread[]; total: number; unread_threads: number }> {
+  const params = new URLSearchParams()
+  if (opts.status && opts.status !== 'all') params.set('status', opts.status)
+  if (opts.studentId) params.set('student_id', opts.studentId)
+  if (opts.q?.trim()) params.set('q', opts.q.trim())
+  if (opts.limit) params.set('limit', String(opts.limit))
+  if (opts.offset) params.set('offset', String(opts.offset))
+  const qs = params.toString()
+  const res = await authedFetch(`${API_BASE}/api/admin/messages${qs ? `?${qs}` : ''}`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load messages')
+  const data = (await res.json()) as { threads?: unknown; total?: unknown; unread_threads?: unknown }
+  return {
+    threads: validateResponse(z.array(DirectThreadSchema), data.threads ?? [], 'adminDirectThreads'),
+    total: typeof data.total === 'number' ? data.total : 0,
+    unread_threads: typeof data.unread_threads === 'number' ? data.unread_threads : 0,
+  }
+}
+
+export async function createAdminMessage(input: {
+  student_id: string
+  subject: string
+  body: string
+  send_email?: boolean
+}): Promise<{ thread: DirectThread; messages: DirectMessage[] }> {
+  const res = await authedFetch(`${API_BASE}/api/admin/messages`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not send message')
+  const data = (await res.json()) as { thread?: unknown; messages?: unknown }
+  return {
+    thread: validateResponse(DirectThreadSchema, data.thread, 'adminDirectThreadCreate'),
+    messages: validateResponse(z.array(DirectMessageSchema), data.messages ?? [], 'adminDirectMessagesCreate'),
+  }
+}
+
+export async function getAdminMessageThread(threadId: string): Promise<{ thread: DirectThread; messages: DirectMessage[] }> {
+  const res = await authedFetch(`${API_BASE}/api/admin/messages/${encodeURIComponent(threadId)}`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load conversation')
+  const data = (await res.json()) as { thread?: unknown; messages?: unknown }
+  return {
+    thread: validateResponse(DirectThreadSchema, data.thread, 'adminDirectThread'),
+    messages: validateResponse(z.array(DirectMessageSchema), data.messages ?? [], 'adminDirectMessages'),
+  }
+}
+
+export async function replyAdminMessageThread(
+  threadId: string,
+  body: string,
+  sendEmail = false,
+): Promise<{ thread: DirectThread; messages: DirectMessage[] }> {
+  const res = await authedFetch(`${API_BASE}/api/admin/messages/${encodeURIComponent(threadId)}/reply`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ body, send_email: sendEmail }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not send reply')
+  const data = (await res.json()) as { thread?: unknown; messages?: unknown }
+  return {
+    thread: validateResponse(DirectThreadSchema, data.thread, 'adminDirectThreadReply'),
+    messages: validateResponse(z.array(DirectMessageSchema), data.messages ?? [], 'adminDirectMessagesReply'),
+  }
+}
+
+export async function setAdminMessageThreadStatus(
+  threadId: string,
+  status: 'open' | 'closed',
+): Promise<{ thread: DirectThread }> {
+  const res = await authedFetch(`${API_BASE}/api/admin/messages/${encodeURIComponent(threadId)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not update conversation status')
+  const data = (await res.json()) as { thread?: unknown }
+  return {
+    thread: validateResponse(DirectThreadSchema, data.thread, 'adminDirectThreadStatus'),
+  }
+}
+
+export async function listMyMessages(): Promise<{ threads: DirectThread[]; unread: number }> {
+  const res = await authedFetch(`${API_BASE}/api/messages`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load messages')
+  const data = (await res.json()) as { threads?: unknown; unread?: unknown }
+  return {
+    threads: validateResponse(z.array(DirectThreadSchema), data.threads ?? [], 'learnerDirectThreads'),
+    unread: typeof data.unread === 'number' ? data.unread : 0,
+  }
+}
+
+export async function getMyMessageThread(threadId: string): Promise<{ thread: DirectThread; messages: DirectMessage[] }> {
+  const res = await authedFetch(`${API_BASE}/api/messages/${encodeURIComponent(threadId)}`, { cache: 'no-store' })
+  if (!res.ok) await throwWithResponse(res, 'Could not load conversation')
+  const data = (await res.json()) as { thread?: unknown; messages?: unknown }
+  return {
+    thread: validateResponse(DirectThreadSchema, data.thread, 'learnerDirectThread'),
+    messages: validateResponse(z.array(DirectMessageSchema), data.messages ?? [], 'learnerDirectMessages'),
+  }
+}
+
+export async function replyMyMessageThread(
+  threadId: string,
+  body: string,
+): Promise<{ thread: DirectThread; messages: DirectMessage[] }> {
+  const res = await authedFetch(`${API_BASE}/api/messages/${encodeURIComponent(threadId)}/reply`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ body }),
+  })
+  if (!res.ok) await throwWithResponse(res, 'Could not send reply')
+  const data = (await res.json()) as { thread?: unknown; messages?: unknown }
+  return {
+    thread: validateResponse(DirectThreadSchema, data.thread, 'learnerDirectThreadReply'),
+    messages: validateResponse(z.array(DirectMessageSchema), data.messages ?? [], 'learnerDirectMessagesReply'),
+  }
+}

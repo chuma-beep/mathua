@@ -12,6 +12,7 @@ import {
   getAdminUser,
   grantAdminUserPlus,
   revokeAdminUserPlus,
+  createAdminMessage,
   getErrorMessage,
   type AdminUser,
   type AdminUserAvatar,
@@ -98,13 +99,19 @@ function AccountDetail() {
   const id = params.get('id') ?? ''
   const { isStaff, can } = useAdminMe()
   const canManagePlus = can('contributors.manage')
+  const canMessage = can('users.read')
   const [data, setData] = useState<AdminUserDetail | null>(null)
   const [error, setError] = useState('')
   const [actionError, setActionError] = useState('')
   const [notice, setNotice] = useState('')
+  const [sentThreadId, setSentThreadId] = useState('')
   const [pendingPlusAction, setPendingPlusAction] = useState<'grant' | 'revoke' | null>(null)
   const [durationDays, setDurationDays] = useState(0)
   const [reason, setReason] = useState('')
+  const [messageOpen, setMessageOpen] = useState(false)
+  const [messageSubject, setMessageSubject] = useState('')
+  const [messageBody, setMessageBody] = useState('')
+  const [messageSendEmail, setMessageSendEmail] = useState(true)
   const [busy, setBusy] = useState(false)
 
   const refresh = () => {
@@ -147,6 +154,37 @@ function AccountDetail() {
       setActionError(getErrorMessage(e))
       setPendingPlusAction(null)
       refresh()
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function confirmSendMessage() {
+    if (!id) return
+    if (!messageSubject.trim() || !messageBody.trim()) {
+      setActionError('Enter both a subject and a message.')
+      return
+    }
+    setBusy(true)
+    setActionError('')
+    setNotice('')
+    setSentThreadId('')
+    try {
+      const res = await createAdminMessage({
+        student_id: id,
+        subject: messageSubject.trim(),
+        body: messageBody.trim(),
+        send_email: messageSendEmail,
+      })
+      setSentThreadId(res.thread.id)
+      setNotice('Message sent. The learner can reply directly from their inbox.')
+      setMessageOpen(false)
+      setMessageSubject('')
+      setMessageBody('')
+      refresh()
+    } catch (e) {
+      setActionError(getErrorMessage(e))
+      setMessageOpen(false)
     } finally {
       setBusy(false)
     }
@@ -200,21 +238,30 @@ function AccountDetail() {
                   <dd>{data.user.has_password ? 'Password' : 'OAuth provider, no password'}</dd>
                 </div>
               </dl>
-              {canManagePlus && (data.plus?.can_grant || data.plus?.can_revoke) ? (
+              {(canMessage && (data.user.email || data.user.has_password)) || (canManagePlus && (data.plus?.can_grant || data.plus?.can_revoke)) ? (
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mathua-border pt-3">
-                  {data.plus?.can_grant ? (
+                  {canMessage && (data.user.email || data.user.has_password) ? (
                     <button
                       type="button"
-                      onClick={() => { setActionError(''); setNotice(''); setDurationDays(0); setReason(''); setPendingPlusAction('grant') }}
+                      onClick={() => { setActionError(''); setNotice(''); setSentThreadId(''); setMessageSubject(''); setMessageBody(''); setMessageSendEmail(true); setMessageOpen(true) }}
+                      className="h-9 border border-mathua-border px-3 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue"
+                    >
+                      Message
+                    </button>
+                  ) : null}
+                  {canManagePlus && data.plus?.can_grant ? (
+                    <button
+                      type="button"
+                      onClick={() => { setActionError(''); setNotice(''); setSentThreadId(''); setDurationDays(0); setReason(''); setPendingPlusAction('grant') }}
                       className="h-9 border border-mathua-blue px-3 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
                     >
                       Grant Plus
                     </button>
                   ) : null}
-                  {data.plus?.can_revoke ? (
+                  {canManagePlus && data.plus?.can_revoke ? (
                     <button
                       type="button"
-                      onClick={() => { setActionError(''); setNotice(''); setReason(''); setPendingPlusAction('revoke') }}
+                      onClick={() => { setActionError(''); setNotice(''); setSentThreadId(''); setReason(''); setPendingPlusAction('revoke') }}
                       className="h-9 border border-mathua-red px-3 font-mono text-xs text-mathua-red hover:bg-mathua-surface-elevated"
                     >
                       Revoke Plus
@@ -230,6 +277,14 @@ function AccountDetail() {
               {notice && (
                 <p role="status" className="mt-3 border border-mathua-green-faint bg-mathua-bg p-3 font-mono text-xs text-mathua-green">
                   {notice}
+                  {sentThreadId ? (
+                    <>
+                      {' '}
+                      <Link href={`/admin/messages?id=${encodeURIComponent(sentThreadId)}`} className="underline hover:text-mathua-blue">
+                        Open thread
+                      </Link>
+                    </>
+                  ) : null}
                 </p>
               )}
               {!data.user.email && !data.user.has_password && (
@@ -355,6 +410,60 @@ function AccountDetail() {
               />
             </div>
             <p className="text-mathua-muted">Recorded in the audit log.</p>
+          </div>
+        )}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={messageOpen}
+        title={data ? `Message ${labelFor(data.user)}` : 'Message user'}
+        confirmLabel="Send message"
+        tone="default"
+        busy={busy}
+        onCancel={() => setMessageOpen(false)}
+        onConfirm={confirmSendMessage}
+      >
+        {data && (
+          <div className="space-y-3">
+            <p className="text-mathua-secondary">
+              Starts a two-way conversation in {labelFor(data.user)}&apos;s Mathua inbox. They can read and reply directly inside the app.
+            </p>
+            <div>
+              <label htmlFor="detail-msg-subject" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                Subject
+              </label>
+              <input
+                id="detail-msg-subject"
+                type="text"
+                maxLength={140}
+                value={messageSubject}
+                onChange={(e) => setMessageSubject(e.target.value)}
+                placeholder="e.g. Welcome to Mathua Plus"
+                className="mt-1 h-10 w-full border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+              />
+            </div>
+            <div>
+              <label htmlFor="detail-msg-body" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                Message
+              </label>
+              <textarea
+                id="detail-msg-body"
+                rows={4}
+                maxLength={4000}
+                value={messageBody}
+                onChange={(e) => setMessageBody(e.target.value)}
+                placeholder="Write your message…"
+                className="mt-1 w-full border border-mathua-border bg-mathua-bg p-2.5 text-sm text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+              />
+            </div>
+            <label className="flex items-center gap-2 font-mono text-[11px] text-mathua-secondary">
+              <input
+                type="checkbox"
+                checked={messageSendEmail}
+                onChange={(e) => setMessageSendEmail(e.target.checked)}
+              />
+              Also email learner if their address is verified
+            </label>
           </div>
         )}
       </ConfirmDialog>
