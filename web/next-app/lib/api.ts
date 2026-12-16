@@ -5232,6 +5232,7 @@ export interface AdminContributor {
   id: string
   github_id: string
   github_username: string
+  email: string
   student_id: string
   status: 'approved' | 'revoked'
   approved_at?: string
@@ -5265,8 +5266,9 @@ export async function listAdminContributors(query = '', status = ''): Promise<{ 
 }
 
 export async function approveAdminContributor(input: {
-  github_id: string
+  github_id?: string
   github_username?: string
+  email?: string
   student_id?: string
   reason: string
 }): Promise<AdminContributor> {
