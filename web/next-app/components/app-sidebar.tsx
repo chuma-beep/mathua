@@ -341,7 +341,7 @@ export function AppSidebar({
                           </SidebarMenuSubItem>
                           <SidebarMenuSubItem>
                             <SidebarMenuSubButton asChild>
-                              <a href="https://discord.gg/qXPeQ2jys" target="_blank" rel="noreferrer">
+                              <a href="https://discord.gg/hY3n36S3X" target="_blank" rel="noreferrer">
                                 <span>Discord server</span>
                               </a>
                             </SidebarMenuSubButton>

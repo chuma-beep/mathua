@@ -355,7 +355,7 @@ export default function Footer({ className = '' }: FooterProps) {
                 <li><Link href="/contact" className={linkClass}>Contact admins</Link></li>
                 <li>
                   <a
-                    href="https://discord.gg/qXPeQ2jys"
+                    href="https://discord.gg/hY3n36S3X"
                     target="_blank"
                     rel="noreferrer"
                     className={linkClass}

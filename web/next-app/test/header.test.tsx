@@ -181,7 +181,7 @@ describe('Header mobile nav menu', () => {
     // on mobile instead of hiding one level deep.
     expect(labels).toEqual(['Leaderboard', 'Glossary', 'Plus', 'Contact', 'Login', 'Discord', 'Star'])
     const hrefs = items.map(i => (i as HTMLAnchorElement).getAttribute('href'))
-    expect(hrefs).toEqual(['/leaderboard', '/glossary', '/upgrade', '/contact', '/login', 'https://discord.gg/qXPeQ2jys', 'https://github.com/chuma-beep/mathua'])
+    expect(hrefs).toEqual(['/leaderboard', '/glossary', '/upgrade', '/contact', '/login', 'https://discord.gg/hY3n36S3X', 'https://github.com/chuma-beep/mathua'])
     // The invariant behind the exact list: nothing appears twice on one screen.
     for (const href of hrefs) {
       expect(hrefs.filter(h => h === href)).toHaveLength(1)
@@ -248,7 +248,7 @@ describe('Header mobile nav menu', () => {
       '/reports',
       '/profile',
       '/settings',
-      'https://discord.gg/qXPeQ2jys',
+      'https://discord.gg/hY3n36S3X',
     ])
 
     fireEvent.click(items[0])

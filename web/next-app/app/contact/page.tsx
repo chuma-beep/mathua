@@ -91,7 +91,7 @@ export default function ContactPage() {
         <h2 style={h2Style}>Discord</h2>
         <p style={textStyle}>
           The{' '}
-          <a href="https://discord.gg/qXPeQ2jys" target="_blank" rel="noreferrer" style={linkStyle}>
+          <a href="https://discord.gg/hY3n36S3X" target="_blank" rel="noreferrer" style={linkStyle}>
             Mathua Discord server
           </a>{' '}
           is the fastest way to reach other learners and the administrator. Ask about a lesson,

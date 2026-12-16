@@ -249,7 +249,7 @@ export default function Header({ links }: HeaderProps) {
                 <span className="flex items-center gap-2">
                   <span className="font-mono text-xs text-mathua-blue select-none">|</span>
                   <a
-                    href="https://discord.gg/qXPeQ2jys"
+                    href="https://discord.gg/hY3n36S3X"
                     target="_blank"
                     rel="noreferrer"
                     className="link-underline font-mono text-xs text-mathua-muted hover:text-mathua-blue whitespace-nowrap transition-colors"
@@ -297,7 +297,7 @@ export default function Header({ links }: HeaderProps) {
                         )
                       })}
                       <a
-                        href="https://discord.gg/qXPeQ2jys"
+                        href="https://discord.gg/hY3n36S3X"
                         role="menuitem"
                         target="_blank"
                         rel="noreferrer"
@@ -420,7 +420,7 @@ export default function Header({ links }: HeaderProps) {
                         )
                       })}
                       <a
-                        href="https://discord.gg/qXPeQ2jys"
+                        href="https://discord.gg/hY3n36S3X"
                         role="menuitem"
                         target="_blank"
                         rel="noreferrer"
