@@ -51,7 +51,7 @@ func normalizeMetricRoute(rawPath string) string {
 		rawPath == "/api/reasoning/index" || rawPath == "/api/reasoning/attempts" ||
 		rawPath == "/api/reasoning/exercises" || rawPath == "/api/tokens":
 		return rawPath
-	case strings.HasPrefix(rawPath, "/.well-known/oauth-"):
+	case strings.HasPrefix(rawPath, "/.well-known/oauth-") || rawPath == "/.well-known/openid-configuration":
 		return "/.well-known/oauth-*"
 	case strings.HasPrefix(rawPath, "/api/mcp/oauth/"):
 		return "/api/mcp/oauth/*"

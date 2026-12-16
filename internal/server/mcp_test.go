@@ -653,3 +653,198 @@ func TestMCPProtocolNegotiationToolsTenantIsolationAndOAuthHardening(t *testing.
 		t.Fatalf("revoked OAuth token should return 401 invalid_token, got %d header=%q", afterRev.Code, afterRev.Header().Get("WWW-Authenticate"))
 	}
 }
+
+func TestMCPOAuthConfidentialClientRefreshAndDiscovery(t *testing.T) {
+	_, mux, _, aliceJWT, _ := courseMapperServer(t)
+
+	// Verify OIDC and path-inserted OAuth metadata discovery endpoints.
+	for _, path := range []string{
+		"/.well-known/oauth-authorization-server",
+		"/.well-known/oauth-authorization-server/api/mcp",
+		"/.well-known/openid-configuration",
+	} {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s = %d %s", path, rec.Code, rec.Body.String())
+		}
+		body := rec.Body.String()
+		for _, want := range []string{`"client_secret_post"`, `"client_secret_basic"`, `"refresh_token"`, `"authorization_response_iss_parameter_supported":true`} {
+			if !strings.Contains(body, want) {
+				t.Fatalf("%s missing %s: %s", path, want, body)
+			}
+		}
+	}
+
+	// Simulate Gemini registering 6 Google redirect URIs with client_secret_post and refresh_token.
+	redirectURIs := []string{
+		"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-prod-1",
+		"https://oauth-redirect-sandbox.googleusercontent.com/r/user_bound_custom-mcp-sbx-1",
+		"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-prod-2",
+		"https://oauth-redirect-sandbox.googleusercontent.com/r/user_bound_custom-mcp-sbx-2",
+		"https://vertexaisearch.cloud.google.com/oauth-redirect",
+		"https://gemini.google.com/oauth-redirect",
+	}
+	regPayload, _ := json.Marshal(map[string]any{
+		"client_name":                "Google Gemini",
+		"redirect_uris":              redirectURIs,
+		"grant_types":                []string{"authorization_code", "refresh_token"},
+		"response_types":             []string{"code"},
+		"token_endpoint_auth_method": "client_secret_post",
+	})
+	regReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/register", bytes.NewReader(regPayload))
+	regReq.Header.Set("Content-Type", "application/json")
+	regRec := httptest.NewRecorder()
+	mux.ServeHTTP(regRec, regReq)
+	if regRec.Code != http.StatusCreated {
+		t.Fatalf("confidential DCR = %d %s", regRec.Code, regRec.Body.String())
+	}
+	var regOut struct {
+		ClientID                string   `json:"client_id"`
+		ClientSecret            string   `json:"client_secret"`
+		TokenEndpointAuthMethod string   `json:"token_endpoint_auth_method"`
+		GrantTypes              []string `json:"grant_types"`
+	}
+	if err := json.Unmarshal(regRec.Body.Bytes(), &regOut); err != nil {
+		t.Fatalf("decode DCR response: %v", err)
+	}
+	if !strings.HasPrefix(regOut.ClientID, "mth_cli_") || !strings.HasPrefix(regOut.ClientSecret, "mth_sec_") {
+		t.Fatalf("unexpected credentials: id=%q secret=%q", regOut.ClientID, regOut.ClientSecret)
+	}
+	if len(regOut.ClientID) > 512 {
+		t.Fatalf("compressed client_id too long (%d chars): %q", len(regOut.ClientID), regOut.ClientID)
+	}
+	if regOut.TokenEndpointAuthMethod != "client_secret_post" || !containsString(regOut.GrantTypes, "refresh_token") {
+		t.Fatalf("unexpected DCR metadata: auth=%q grants=%v", regOut.TokenEndpointAuthMethod, regOut.GrantTypes)
+	}
+
+	// Issue an authorization code and verify RFC 9207 iss parameter in redirect_url.
+	verifier := "gemini-pkce-verifier-0123456789abcdefghijklmnopqrstuvwxyz"
+	sum := sha256.Sum256([]byte(verifier))
+	challenge := base64.RawURLEncoding.EncodeToString(sum[:])
+
+	issueCode := func() string {
+		t.Helper()
+		authBody, _ := json.Marshal(map[string]any{
+			"client_id":             regOut.ClientID,
+			"redirect_uri":          redirectURIs[0],
+			"state":                 "gem-state-1",
+			"code_challenge":        challenge,
+			"code_challenge_method": "S256",
+			"scope":                 "read:study",
+			"approve":               true,
+		})
+		req := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/authorize", bytes.NewReader(authBody))
+		req.Header.Set("Authorization", "Bearer "+aliceJWT)
+		req.Header.Set("Content-Type", "application/json")
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("authorize = %d %s", rec.Code, rec.Body.String())
+		}
+		var out struct {
+			RedirectURL string `json:"redirect_url"`
+		}
+		_ = json.Unmarshal(rec.Body.Bytes(), &out)
+		u, err := url.Parse(out.RedirectURL)
+		if err != nil {
+			t.Fatalf("parse redirect_url: %v", err)
+		}
+		if u.Query().Get("iss") != "https://example.com" {
+			t.Fatalf("RFC 9207 iss = %q, want https://example.com", u.Query().Get("iss"))
+		}
+		return u.Query().Get("code")
+	}
+
+	// Wrong client_secret must be rejected with 401 invalid_client.
+	badForm := url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {issueCode()},
+		"client_id":     {regOut.ClientID},
+		"client_secret": {"mth_sec_wrong"},
+		"redirect_uri":  {redirectURIs[0]},
+		"code_verifier": {verifier},
+	}
+	badTokReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/token", strings.NewReader(badForm.Encode()))
+	badTokReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	badTokRec := httptest.NewRecorder()
+	mux.ServeHTTP(badTokRec, badTokReq)
+	if badTokRec.Code != http.StatusUnauthorized || !strings.Contains(badTokRec.Body.String(), "invalid_client") {
+		t.Fatalf("wrong client_secret = %d %s, want 401 invalid_client", badTokRec.Code, badTokRec.Body.String())
+	}
+
+	// Valid client_secret_post exchange succeeds and returns access_token + refresh_token.
+	tokForm := url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {issueCode()},
+		"client_id":     {regOut.ClientID},
+		"client_secret": {regOut.ClientSecret},
+		"redirect_uri":  {redirectURIs[0]},
+		"code_verifier": {verifier},
+	}
+	tokReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/token", strings.NewReader(tokForm.Encode()))
+	tokReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	tokRec := httptest.NewRecorder()
+	mux.ServeHTTP(tokRec, tokReq)
+	if tokRec.Code != http.StatusOK {
+		t.Fatalf("confidential token exchange = %d %s", tokRec.Code, tokRec.Body.String())
+	}
+	var tokOut struct {
+		AccessToken  string `json:"access_token"`
+		RefreshToken string `json:"refresh_token"`
+	}
+	_ = json.Unmarshal(tokRec.Body.Bytes(), &tokOut)
+	if !strings.HasPrefix(tokOut.AccessToken, "mth_pat_") || !strings.HasPrefix(tokOut.RefreshToken, "mth_rft_") {
+		t.Fatalf("unexpected token response: %+v", tokOut)
+	}
+
+	// Refresh via HTTP Basic Auth (client_secret_basic) rotates both access and refresh tokens.
+	refForm := url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {tokOut.RefreshToken},
+	}
+	refReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/token", strings.NewReader(refForm.Encode()))
+	refReq.SetBasicAuth(regOut.ClientID, regOut.ClientSecret)
+	refReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	refRec := httptest.NewRecorder()
+	mux.ServeHTTP(refRec, refReq)
+	if refRec.Code != http.StatusOK {
+		t.Fatalf("refresh_token exchange = %d %s", refRec.Code, refRec.Body.String())
+	}
+	var refOut struct {
+		AccessToken  string `json:"access_token"`
+		RefreshToken string `json:"refresh_token"`
+	}
+	_ = json.Unmarshal(refRec.Body.Bytes(), &refOut)
+	if refOut.AccessToken == "" || refOut.AccessToken == tokOut.AccessToken {
+		t.Fatalf("refresh did not rotate access token: old=%q new=%q", tokOut.AccessToken, refOut.AccessToken)
+	}
+
+	// Old access token and old refresh token must both be rejected after rotation.
+	if oldCall := mcpCall(t, mux, tokOut.AccessToken, map[string]any{"jsonrpc": "2.0", "id": 1, "method": "ping"}); oldCall.Code != http.StatusUnauthorized {
+		t.Fatalf("rotated-out access token still worked: %d", oldCall.Code)
+	}
+	replayRefReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/token", strings.NewReader(refForm.Encode()))
+	replayRefReq.SetBasicAuth(regOut.ClientID, regOut.ClientSecret)
+	replayRefReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	replayRefRec := httptest.NewRecorder()
+	mux.ServeHTTP(replayRefRec, replayRefReq)
+	if replayRefRec.Code != http.StatusBadRequest {
+		t.Fatalf("replayed refresh token = %d %s, want 400", replayRefRec.Code, replayRefRec.Body.String())
+	}
+
+	// New access token works on /api/mcp, and revoking via the new refresh_token invalidates it.
+	if newCall := mcpCall(t, mux, refOut.AccessToken, map[string]any{"jsonrpc": "2.0", "id": 2, "method": "ping"}); newCall.Code != http.StatusOK {
+		t.Fatalf("rotated access token failed on /api/mcp: %d %s", newCall.Code, newCall.Body.String())
+	}
+	revReq := httptest.NewRequest(http.MethodPost, "/api/mcp/oauth/revoke", strings.NewReader(url.Values{"token": {refOut.RefreshToken}}.Encode()))
+	revReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	revRec := httptest.NewRecorder()
+	mux.ServeHTTP(revRec, revReq)
+	if revRec.Code != http.StatusOK {
+		t.Fatalf("revoke refresh_token = %d %s", revRec.Code, revRec.Body.String())
+	}
+	if afterRev := mcpCall(t, mux, refOut.AccessToken, map[string]any{"jsonrpc": "2.0", "id": 3, "method": "ping"}); afterRev.Code != http.StatusUnauthorized {
+		t.Fatalf("access token still worked after revoking its refresh token: %d", afterRev.Code)
+	}
+}

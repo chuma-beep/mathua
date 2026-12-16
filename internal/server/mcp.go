@@ -222,6 +222,9 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Pragma", "no-cache")
 	if r.Method != http.MethodPost && r.Method != http.MethodDelete {
 		w.Header().Set("Allow", "POST, DELETE")
+		if r.Method == http.MethodGet && extractBearerToken(r.Header.Get("Authorization")) == "" {
+			w.Header().Set("WWW-Authenticate", mcpWWWAuthenticateHeader(r, ""))
+		}
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
