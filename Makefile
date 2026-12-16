@@ -99,6 +99,9 @@ mastery-units:
 latex-normalize:
 	cd web/next-app && node scripts/normalize-latex.mjs
 
+verify-changed:
+	python3 scripts/verify_examples.py --changed $(or $(REF),HEAD)
+
 # The linter is a tool dependency in go.mod, not a `go run module@version`.
 # The versioned form resolves the tool's own requirements at run time, so a
 # checksum database or proxy hiccup fails this target on a commit that is fine.

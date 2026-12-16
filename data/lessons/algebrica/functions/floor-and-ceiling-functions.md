@@ -118,6 +118,7 @@ Adding $k$ to the three terms of $\lfloor x \rfloor \le x < \lfloor x \rfloor + 
 
 The condition $k \in \mathbb{Z}$ is necessary. For arbitrary real numbers $x$ and $y,$ the floor of the sum need not equal the sum of the floors. For $x = y = 1/2$ the sum $\lfloor x \rfloor + \lfloor y \rfloor$ equals 0 while $\lfloor x+y\rfloor=1.$ Writing $x=\lfloor x\rfloor+\{x\}$ and $y=\lfloor y\rfloor+\{y\}$ and using the translation rule gives:
 
+<!-- verify: fractional-part braces parse as sets rather than x - floor(x) -->
 $$
 \lfloor x + y \rfloor = \lfloor x \rfloor + \lfloor y \rfloor + \lfloor \{x\} + \{y\} \rfloor
 $$
@@ -221,6 +222,7 @@ The two halves differ by 1 when $n$ is odd and coincide when $n$ is even. For $n
 
 The ceiling of a quotient of integers also has an expression in terms of the floor. For an integer $n$ and a positive integer $m$ we have:
 
+<!-- verify: requires integer n and positive integer m hypotheses from prose -->
 $$
 \left\lceil \frac{n}{m} \right\rceil = \left\lfloor \frac{n + m - 1}{m} \right\rfloor
 $$

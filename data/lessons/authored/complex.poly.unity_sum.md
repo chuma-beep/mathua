@@ -23,6 +23,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 ## Theorem (sums over the roots of unity)
 
 Let $\zeta = e^{2\pi i/n}$ and let $1,\zeta,\dots,\zeta^{n-1}$ be the $n$-th roots of unity. Then
+<!-- verify: needs zeta = e^{2*pi*i/n} primitive n-th root of unity hypothesis -->
 $$\sum_{k=0}^{n-1}\zeta^{k} = 0 \quad (n \ge 2), \qquad \prod_{k=0}^{n-1}\zeta^k = (-1)^{n+1}.$$
 
 ## Proof

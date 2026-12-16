@@ -32,6 +32,7 @@ So reciprocity is a shortcut, not a new rule: small cases verify by hand.
 ## Theorem (quadratic reciprocity)
 
 For distinct odd primes $p$ and $q$,
+<!-- verify: Legendre symbols need distinct odd primes (blind sampling misfires) -->
 $$\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)=(-1)^{\frac{(p-1)(q-1)}{4}},$$
 so the two symbols agree unless both primes are $3\bmod 4$, in which case they are opposite.
 

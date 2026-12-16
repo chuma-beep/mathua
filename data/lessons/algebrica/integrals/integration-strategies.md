@@ -570,6 +570,7 @@ For a first-degree numerator, decompose it into a multiple of the derivative of 
 
 $$\int \frac{x}{x^2+2x+5} \ dx$$
 
+<!-- verify: Lagrange prime derivative notation is unparseable by scalar sampler -->
 $$(x^2+2x+5)' = 2x+2 \qquad x = \frac{1}{2}(2x+2) - 1$$
 
 $$

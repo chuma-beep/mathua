@@ -109,6 +109,7 @@ Since the denominator is positive, the second derivative has the sign of $x.$ Th
 
 For $|t| < 1,$ the derivative has a geometric series expansion with ratio $-t^2:$
 
+<!-- verify: geometric series needs |t| < 1 (sampler hits boundary t = 1) -->
 $$-\frac{1}{1 + t^2} = -\sum_{n=0}^{\infty} (-1)^n t^{2n}$$
 
 Inside its interval of convergence a power series may be integrated term by term. For $|x| < 1,$ integrating from 0 to $x$ and using $\mathrm{arccot}(0) = \pi/2$ gives the Maclaurin series, whose radius of convergence is $1:$

@@ -15,9 +15,11 @@ from __future__ import annotations  # lazy annotations: Block is used in
 # signatures (e.g. _has_contradiction_marker) before its class definition.
 # Required on Python <3.14 (CI pins 3.11), where annotations evaluate eagerly.
 
+import argparse
 import json
 import re
 import signal
+import subprocess
 import sys
 from pathlib import Path
 
@@ -61,65 +63,11 @@ def latex2sympy(seg: str):
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "scripts" / "verify_report.json"
 
-# (file suffix, latex prefix, reason). Correct claims whose hypotheses live in
-# prose (root-of-polynomial + max-coefficient + |z0|>1 here): sampling blind
-# points can only misfire, so they are waived explicitly instead.
-WAIVERS: list[tuple[str, str, str]] = [
-    ("fundamental-inequalities-for-complex-numbers.md", "|z_0| \\leq 1 + M",
-     "Cauchy root bound needs hypotheses (z_0 root, M=max coeff)"),
-    ("nt.quadratic_reciprocity.md", "\\left(\\frac{p}{q}\\right)",
-     "Legendre symbols need distinct odd primes (sampling p,q blind misfires)"),
-    ("powers-radicals-logarithms/logarithms.md", "\\log_b(a^y) = \\log_b(x)",
-     "change-of-base step under substitution y=log_a(x)"),
-    ("hyperbolic-sine-and-cosine.md", "\\sqrt{X^{2}-1} = e^{x} - X",
-     "isolation step under exponentiated hypothesis X+sqrt=e^x"),
-    ("integration-by-substitution.md", "\\sqrt{9(1-\\sin^2 u)}",
-     "needs cos u >= 0 (principal substitution range)"),
-    ("trigonometric-substitution-for-integrals.md", "\\begin{align} \\sqrt{x^2+a^2}",
-     "needs sec θ > 0 (acute substitution range)"),
-    ("trigonometric-substitution-for-integrals.md", "\\begin{align} \\sqrt{x^2-a^2}",
-     "needs sec/tan range hypothesis (acute substitution range)"),
-    ("probability-and-statistics/geometric-distribution.md", "\\sum_{k=1}^{\\infty} k",
-     "needs 0<p<1 for series convergence"),
-    ("sets-and-numbers/binomial-coefficient.md", "\\frac{1}{1+x} = \\sum_{k=0}^{\\infty}",
-     "needs |x|<1 for series convergence"),
-    ("sets-and-numbers/absolute-value.md", "|a + b| = a + b = |a| + |b|",
-     "nonnegative-sum case hypothesis (a+b>=0)"),
-    ("sets-and-numbers/absolute-value.md", "|a + b| = -(a + b)",
-     "negative-sum case hypothesis (a+b<=0)"),
-    ("differential-calculus-theorems/cauchy-theorem.md", "\\begin{align} \\frac{4c - 4}{2c}",
-     "solve-track for c (equation steps, not identities)"),
-    ("integrals/finding-areas-by-integration.md", "\\begin{aligned}\nx^3 - 3x",
-     "intersection solve-track (equations, not identities)"),
-    ("lines-planes-conic-sections/ellipse.md", "\\begin{align} &(x - 1)^2 + y^2 = 36",
-     "radical-isolation derivation (equation steps, not identities)"),
-    ("lines-planes-conic-sections/lines.md", "\\begin{align} &2x + 1 = -x + 4",
-     "intersection solve-track (solving the system)"),
-    ("functions/arccotangent-function.md", "-\\frac{1}{1 + t^2} = -\\sum",
-     "geometric series needs |t|<1 (sampled at boundary t=1)"),
-    ("functions/arctangent-function.md", "\\frac{1}{1 + t^2} = \\sum",
-     "geometric series needs |t|<1 (sampled at boundary t=1)"),
-    ("functions/floor-and-ceiling-functions.md", "\\lfloor x + y \\rfloor",
-     "braces parsed as sets; hypotheses n-integer/m-positive live in prose"),
-    ("functions/floor-and-ceiling-functions.md", "\\left\\lceil \\frac{n}{m}",
-     "braces parsed as sets; hypotheses n-integer/m-positive live in prose"),
-    ("integrals/integration-strategies.md", "(x^2+2x+5)' = 2x+2",
-     "Lagrange prime notation unparseable by scalar sampler (derivative is correct)"),
-    ("algebraic-structures/dihedral-groups.md", "(r^a s^i)(r^b s^j)",
-     "noncommutative dihedral generators (scalar sampling misfires)"),
-    ("algebraic-structures/dihedral-groups.md", "(r^ks)(r^ks)",
-     "noncommutative dihedral generators (scalar sampling misfires)"),
-    ("algebraic-structures/dihedral-groups.md", "r(r^ks)r^{-1}",
-     "noncommutative dihedral generators (scalar sampling misfires)"),
-    ("algebraic-structures/dihedral-groups.md", "(r^js)r^k",
-     "noncommutative dihedral generators (scalar sampling misfires)"),
-    ("algebraic-structures/dihedral-groups.md", "(r^js)(r^ks)",
-     "noncommutative dihedral generators (scalar sampling misfires)"),
-    ("complex.geom.triangle.md", "z_1^{2}+z_2^{2}+z_3^{2}=z_1z_2+z_2z_3+z_3z_1",
-     "equilateral triangle criterion (characterization, not an identity over arbitrary triples)"),
-    ("complex.poly.unity_sum.md", "\\sum_{k=0}^{n-1}\\zeta^{k} = 0",
-     "primitive n-th root of unity hypothesis (zeta = e^{2 pi i / n}) lives in prose"),
-]
+# Inline lesson waiver marker placed immediately above a display-math block:
+#   <!-- verify: needs zeta = e^{2*pi*i/n} primitive -->
+# Keeping the hypothesis beside the claim satisfies AGENTS.md §7 and avoids
+# brittle raw-LaTeX prefix matching inside this script.
+VERIFY_MARKER_RE = re.compile(r"^\s*<!--\s*verify:\s*(.*?)\s*-->\s*$")
 
 CONTRADICTION_RE = re.compile(r"contradiction|absurd|no solution|impossible", re.I)
 
@@ -348,9 +296,10 @@ def balanced_braces(seg: str) -> bool:
 
 
 class Block:
-    def __init__(self, file: str, line: int, tex: str, defs: dict | None = None):
+    def __init__(self, file: str, line: int, tex: str, defs: dict | None = None, waiver: str = ""):
         self.file, self.line, self.tex = file, line, tex
         self.defs = defs or {}
+        self.waiver = waiver
         self.verdict = ""
         self.reason = ""
 
@@ -702,16 +651,12 @@ def verify_block(blk: Block) -> None:
     # sampler has no conjugate/vector model: honest SKIP up front.
     # (Multi-letter `\overline{OA}` segment lengths are harmless either way,
     # but they ride along; their chains still SKIP as disjoint unknowns.)
+    if blk.waiver:
+        blk.verdict, blk.reason = "SKIP", f"waived: {blk.waiver}"
+        return
     if re.search(r"\\(?:overline|bar\b|bar\{|vec\b|vec\{)", blk.tex):
         blk.verdict, blk.reason = "SKIP", "conjugate/vector notation"
         return
-    # Waivers: correct lesson claims whose hypotheses live in prose. Checked
-    # here (before env routing) so whole aligned derivations can be waived;
-    # _verify_piece keeps a backstop check for split pieces.
-    for wfile, wtex, wreason in WAIVERS:
-        if blk.file.endswith(wfile) and blk.tex.strip().startswith(wtex):
-            blk.verdict, blk.reason = "SKIP", f"waived: {wreason}"
-            return
     tex = norm_latex(blk.tex)
     if "\\begin{" in tex:
         m = re.search(r"\\begin\{([a-zA-Z*]+)\}", tex)
@@ -972,12 +917,6 @@ def _verify_piece(blk: Block, body: str, had_long_text: bool) -> None:
         # (`Var(`, `ker(`), or out-of-scope defined name: never verifiable.
         blk.verdict, blk.reason = "SKIP", "unresolved function"
         return
-    # Waivers: correct lesson claims whose hypotheses live in prose, so no
-    # sampling can verify them. (file suffix, latex prefix, reason).
-    for wfile, wtex, wreason in WAIVERS:
-        if blk.file.endswith(wfile) and blk.tex.strip().startswith(wtex):
-            blk.verdict, blk.reason = "SKIP", f"waived: {wreason}"
-            return
     has_eq = "=" in body
     has_ineq = bool(re.search(r"\\leq|\\geq|\\neq|<|>", body))
     if not has_eq and not has_ineq and "\\lim" not in body:
@@ -1429,23 +1368,104 @@ def split_top_keep(s: str, seps: list[str]) -> list[str]:
 DISPLAY_RE = re.compile(r"\\\\\[([\s\S]*?)\\\\\]|(?<!\\)\$\$([\s\S]*?)\$\$")
 
 
+def extract_verify_markers(text: str) -> dict[int, str]:
+    """Return {line_number: reason} for every <!-- verify: ... --> line."""
+    markers: dict[int, str] = {}
+    for idx, line in enumerate(text.splitlines(), 1):
+        m = VERIFY_MARKER_RE.match(line)
+        if m:
+            markers[idx] = m.group(1).strip()
+    return markers
+
+
 def extract_blocks(text: str):
+    markers = extract_verify_markers(text)
     for m in DISPLAY_RE.finditer(text):
         body = (m.group(1) or m.group(2) or "").strip()
         line = text.count("\n", 0, m.start()) + 1
-        yield line, body
+        marker_line = line - 1 if (line - 1) in markers else None
+        waiver = markers[marker_line] if marker_line is not None else ""
+        yield line, body, waiver, marker_line
 
 
-def main() -> int:
-    files = sorted(glob for glob in [str(p) for p in Path(ROOT.joinpath("data/lessons")).rglob("*.md")])
+def _changed_lesson_files(ref: str) -> list[str]:
+    proc = subprocess.run(
+        ["git", "diff", "--name-only", ref, "--", "data/lessons"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    paths: set[Path] = set()
+    for line in proc.stdout.splitlines():
+        line = line.strip()
+        if not line.endswith(".md"):
+            continue
+        p = ROOT / line
+        if p.is_file():
+            paths.add(p)
+    # Also include untracked lesson files when checking the working tree against HEAD.
+    if ref == "HEAD":
+        untracked = subprocess.run(
+            ["git", "ls-files", "--others", "--exclude-standard", "--", "data/lessons"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        for line in untracked.stdout.splitlines():
+            line = line.strip()
+            if not line.endswith(".md"):
+                continue
+            p = ROOT / line
+            if p.is_file():
+                paths.add(p)
+    return sorted(str(p) for p in paths)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Verify display-math claims in data/lessons.")
+    parser.add_argument(
+        "--changed",
+        nargs="?",
+        const="HEAD",
+        default=None,
+        metavar="REF",
+        help="Verify only lesson files changed relative to REF (default: HEAD).",
+    )
+    parser.add_argument(
+        "paths",
+        nargs="*",
+        help="Optional specific lesson markdown files to verify.",
+    )
+    args = parser.parse_args(argv)
+
+    scoped = args.changed is not None or bool(args.paths)
+    if args.changed is not None:
+        files = _changed_lesson_files(args.changed)
+        if not files:
+            print("No changed lesson files to verify.")
+            return 0
+    elif args.paths:
+        files = sorted(str((ROOT / p).resolve() if not Path(p).is_absolute() else Path(p)) for p in args.paths)
+    else:
+        files = sorted(str(p) for p in Path(ROOT.joinpath("data/lessons")).rglob("*.md"))
+
     report = []
     counts: dict[str, int] = {}
+    all_markers: list[tuple[str, int, str]] = []
+    consumed: set[tuple[str, int]] = set()
     for f in files:
         rel = str(Path(f).relative_to(ROOT))
         text = Path(f).read_text(encoding="utf-8")
+        file_markers = extract_verify_markers(text)
+        for mline, mreason in file_markers.items():
+            all_markers.append((rel, mline, mreason))
         defs = collect_definitions(text)
-        for line, body in extract_blocks(text):
-            blk = Block(rel, line, body, defs)
+        for line, body, waiver, marker_line in extract_blocks(text):
+            if marker_line is not None:
+                consumed.add((rel, marker_line))
+            blk = Block(rel, line, body, defs, waiver=waiver)
             try:
                 signal.alarm(10)
                 try:
@@ -1463,9 +1483,25 @@ def main() -> int:
                     "verdict": blk.verdict, "reason": blk.reason[:200],
                     "latex": blk.tex.strip()[:300],
                 })
-    REPORT_PATH.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+
+    unused = [m for m in all_markers if (m[0], m[1]) not in consumed]
+    if unused:
+        print(f"{len(unused)} verify: markers matched no block", file=sys.stderr)
+        for rel, mline, mreason in unused[:20]:
+            print(f"  {rel}:{mline}: <!-- verify: {mreason} -->", file=sys.stderr)
+        return 1
+
+    if not scoped:
+        REPORT_PATH.write_text(json.dumps(report, indent=1, ensure_ascii=False))
     print(json.dumps(counts, sort_keys=True))
-    print(f"report: {REPORT_PATH} ({len(report)} non-OK entries)")
+    if not scoped:
+        print(f"report: {REPORT_PATH} ({len(report)} non-OK entries)")
+    else:
+        fails = [r for r in report if r["verdict"] == "FAIL"]
+        if fails:
+            for item in fails:
+                print(f"FAIL {item['file']}:{item['line']}: {item['reason']}", file=sys.stderr)
+            return 1
     return 0
 
 

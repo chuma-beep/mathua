@@ -23,6 +23,7 @@ Each section above supplies the reasoning for one practice family, so work a num
 ## Theorem (equilateral criterion)
 
 The triangle with vertices $z_1,z_2,z_3$ is equilateral exactly when
+<!-- verify: equilateral triangle criterion characterizes equilateral triples, not an identity over arbitrary triples -->
 $$z_1^{2}+z_2^{2}+z_3^{2}=z_1z_2+z_2z_3+z_3z_1 .$$
 
 ## Proof

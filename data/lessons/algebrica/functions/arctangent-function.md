@@ -111,6 +111,7 @@ Since the denominator is positive, the sign of the second derivative is that of 
 
 For $|t| < 1,$ the derivative of the arctangent has a geometric series expansion with ratio $-t^2:$
 
+<!-- verify: geometric series needs |t| < 1 (sampler hits boundary t = 1) -->
 $$\frac{1}{1 + t^2} = \sum_{n=0}^{\infty} (-1)^n t^{2n}$$
 
 Inside its interval of convergence a power series may be integrated term by term. Integrating over $[0, x]$ and using $\arctan(0) = 0$ gives the following series for $|x| < 1:$

@@ -30,4 +30,15 @@ describe('KatexContent markdown safety', () => {
     expect(container.querySelector('.math-fallback')).toBeNull()
     expect(container.querySelectorAll('.katex').length).toBe(2)
   })
+
+  it('keeps inline verify waiver comments invisible above display math', () => {
+    const md = String.raw`The triangle is equilateral when
+<!-- verify: equilateral triangle criterion characterizes equilateral triples, not an identity -->
+$$z_1^{2}+z_2^{2}+z_3^{2}=z_1z_2+z_2z_3+z_3z_1 .$$`
+    const { container } = render(<KatexContent>{md}</KatexContent>)
+    expect(container.querySelector('.math-fallback')).toBeNull()
+    expect(container.querySelector('.katex-display')).not.toBeNull()
+    expect(container.textContent).not.toContain('verify:')
+    expect(container.textContent).not.toContain('characterizes')
+  })
 })

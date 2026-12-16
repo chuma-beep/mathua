@@ -518,6 +518,41 @@ def main():
                       f"({len(enclosed)}); write (a), (b) instead:\n  "
                       + "\n  ".join(enclosed[:20]))
 
+    # 18. Inline verify: waiver markers must explain their hypothesis in at least
+    # four words and sit immediately above a display-math block ($$ or \\[).
+    # Keeps waivers honest and stops stale markers from drifting away from claims.
+    verify_marker_re = re.compile(r"^\s*<!--\s*verify:(.*?)-->\s*$")
+    display_open_re = re.compile(r"^\s*(?:\$\$|\\\\\[)")
+    bad_verify_markers = []
+    if os.path.isdir(LESSONS):
+        for root, _dirs, files in os.walk(LESSONS):
+            for name in sorted(files):
+                if not name.endswith(".md"):
+                    continue
+                p = os.path.join(root, name)
+                with open(p, encoding="utf-8") as f:
+                    lines = f.read().splitlines()
+                rel = os.path.relpath(p, ROOT)
+                for idx, line in enumerate(lines):
+                    if "<!--" in line and "verify:" in line:
+                        m = verify_marker_re.match(line)
+                        if not m:
+                            bad_verify_markers.append(
+                                f"{rel}:{idx + 1}: malformed verify: marker")
+                            continue
+                        reason = m.group(1).strip()
+                        if len(reason.split()) < 4:
+                            bad_verify_markers.append(
+                                f"{rel}:{idx + 1}: verify: reason needs at least four words ({reason!r})")
+                            continue
+                        next_line = lines[idx + 1] if idx + 1 < len(lines) else ""
+                        if not display_open_re.match(next_line):
+                            bad_verify_markers.append(
+                                f"{rel}:{idx + 1}: verify: marker must sit immediately above a display-math block")
+    if bad_verify_markers:
+        errors.append(f"invalid verify: markers ({len(bad_verify_markers)}):\n  "
+                      + "\n  ".join(bad_verify_markers[:20]))
+
     if errors:
         print("\n\n".join(errors))
         print(f"\nFAIL: {sum(1 for _ in errors)} categories with issues")
