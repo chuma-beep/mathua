@@ -563,8 +563,8 @@ func (g *integralPowerRuleGen) Generate(ctx generator.GeneratorContext) generato
 	c := k * (n + 1)
 	answer := coefStr(k) + varPow("x", n+1)
 	return generator.Problem{
-		Question:    fmt.Sprintf("Find \\(\\int %dx^{%d} \\, dx\\) (use power rule for integration, omit \\(+C\\)).", c, n),
-		Answer:      answer,
+		Question:    fmt.Sprintf("Find \\(\\int %dx^{%d} \\, dx\\) (use power rule for integration).", c, n),
+		Answer:      answer + "+C",
 		Explanation: fmt.Sprintf("∫%dx^%d dx = %d/(%d+1)·x^(%d+1)+C = %s+C.", c, n, c, n, n, answer),
 	}
 }
