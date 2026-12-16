@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/chuma-beep/mathua/internal/generator"
+	"github.com/chuma-beep/mathua/internal/solutions"
 )
 
 func w8RTInt(t *testing.T, p generator.Problem, k string) int {
@@ -50,18 +51,45 @@ func TestWave8RemainingArithmetic(t *testing.T) {
 	}
 }
 
+// The solution schema replaces the generator's explanation, and one schema
+// serves all three knowledge points, so each question must get its own method.
+func TestBaseFiveServesTheMethodOfItsKnowledgePoint(t *testing.T) {
+	l, err := solutions.Load("../../../data/lessons/solutions")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const id = "arith.place.base_five"
+	methods := map[int]string{1: "Multiply each digit", 2: "keep every remainder", 3: "regroup from the right"}
+	for kp := 1; kp <= 3; kp++ {
+		for range 40 {
+			p := (&w8ArithRemainingGen{kind: "base_five"}).Generate(generator.GeneratorContext{Difficulty: 0.5, KPOrdinal: kp})
+			served := l.Assemble(id, p.Facts, "schema not served")
+			for other, method := range methods {
+				if got := strings.Contains(served, method); got != (other == kp) {
+					t.Fatalf("kp%d: explanation contains %q = %v\nquestion: %s\nserved: %s", kp, method, got, p.Question, served)
+				}
+			}
+		}
+	}
+}
+
 func w8RemArithAnswer(t *testing.T, kind string, kp int, p generator.Problem) int {
 	t.Helper()
 	switch kind {
 	case "base_five":
-		n := w8RTInt(t, p, "n")
 		if kp == 1 {
-			return n
+			return w8RTInt(t, p, "n")
 		}
+		var value int
 		if kp == 2 {
-			return w8RTInt(t, p, "power")
+			value = w8RTInt(t, p, "n")
+		} else {
+			value = 25*w8RTInt(t, p, "twenty_fives") + 5*w8RTInt(t, p, "fives") + w8RTInt(t, p, "ones")
 		}
-		numeral, _ := strconv.Atoi(p.Facts["numeral"])
+		numeral, err := strconv.Atoi(strconv.FormatInt(int64(value), 5))
+		if err != nil {
+			t.Fatalf("%s: base-five form of %d is not a digit string: %v", p.Question, value, err)
+		}
 		return numeral
 	case "roman":
 		if kp == 1 {

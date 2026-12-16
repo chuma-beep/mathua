@@ -1,18 +1,31 @@
 {
   "concept": "arith.place.base_five",
-  "setup": "A number can be written in base five, using only the digits 0 through 4 and powers of five as place values.",
+  "setup": "Base five uses only the digits 0 to 4. Each place is worth five times the place to its right: ones, fives, twenty-fives and so on.",
   "steps": [
     {
-      "fact": "numeral",
-      "say": "The base-five numeral is [[numeral]]. Each digit is multiplied by its place value: ones, fives, twenty-fives and so on."
+      "fact": "expansion",
+      "optional": true,
+      "say": "Multiply each digit by its place value and add: [[expansion]] = [[n]]."
     },
     {
-      "fact": "n",
-      "say": "Expanding the places gives [[n]]."
+      "fact": "divisions",
+      "optional": true,
+      "say": "Divide by 5 until the quotient is 0 and keep every remainder: [[divisions]]."
     },
     {
-      "fact": "answer",
-      "say": "The requested value is [[answer]]."
+      "fact": "divisions",
+      "optional": true,
+      "say": "The remainders read from last to first are the digits of the numeral: [[numeral]]."
+    },
+    {
+      "fact": "ones_digit",
+      "optional": true,
+      "say": "No digit can be more than 4, so regroup from the right. Five of the [[ones]] ones make one more five. That leaves a ones digit of [[ones_digit]] and [[regrouped_fives]] fives."
+    },
+    {
+      "fact": "fives_digit",
+      "optional": true,
+      "say": "Five of those [[regrouped_fives]] fives make one more twenty-five. That leaves a fives digit of [[fives_digit]] and a twenty-fives digit of [[twenty_fives_digit]]."
     }
   ],
   "answer": "The answer is [[answer]]."
