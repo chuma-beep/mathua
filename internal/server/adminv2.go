@@ -803,8 +803,9 @@ func (s *Server) adminUserDetail(w http.ResponseWriter, r *http.Request, id stri
 	if reports == nil {
 		reports = []storage.QuestionReport{}
 	}
+	plus := s.adminUserPlusSummary(id)
 	writeJSON(w, map[string]interface{}{
-		"user": user, "avatar": avatar, "history": history, "activity": activity, "reports": reports,
+		"user": user, "avatar": avatar, "plus": plus, "history": history, "activity": activity, "reports": reports,
 	})
 }
 

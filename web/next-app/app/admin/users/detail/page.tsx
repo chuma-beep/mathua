@@ -10,12 +10,16 @@ import { dicebearUrl, isDicebearStyle } from '../../../../lib/dicebear'
 import {
   API_BASE,
   getAdminUser,
+  grantAdminUserPlus,
+  revokeAdminUserPlus,
   getErrorMessage,
   type AdminUser,
   type AdminUserAvatar,
   type AdminUserDetail,
+  type AdminUserPlus,
   type Role,
 } from '../../../../lib/api'
+import ConfirmDialog from '../../../../components/ConfirmDialog'
 import { useAdminMe } from '../../../../hooks/useAdminMe'
 
 // One account, as an administrator needs to see it while answering a report or a support
@@ -70,12 +74,45 @@ function Count({ label, value }: { label: string; value: number | string }) {
   )
 }
 
+function plusLabel(plus?: AdminUserPlus): string {
+  if (!plus || !plus.active) return 'Free'
+  switch (plus.access_source) {
+    case 'admin_grant':
+      return plus.valid_until ? `Mathua Plus (granted until ${plus.valid_until.slice(0, 10)})` : 'Mathua Plus (granted)'
+    case 'contributor':
+      return 'Mathua Plus (contributor)'
+    case 'owner':
+    case 'admin':
+      return 'Mathua Plus (staff)'
+    case 'trial':
+      return 'Mathua Plus (trial)'
+    case 'subscription':
+      return 'Mathua Plus (paid subscription)'
+    default:
+      return 'Mathua Plus'
+  }
+}
+
 function AccountDetail() {
   const params = useSearchParams()
   const id = params.get('id') ?? ''
-  const { isStaff } = useAdminMe()
+  const { isStaff, can } = useAdminMe()
+  const canManagePlus = can('contributors.manage')
   const [data, setData] = useState<AdminUserDetail | null>(null)
   const [error, setError] = useState('')
+  const [actionError, setActionError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [pendingPlusAction, setPendingPlusAction] = useState<'grant' | 'revoke' | null>(null)
+  const [durationDays, setDurationDays] = useState(0)
+  const [reason, setReason] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  const refresh = () => {
+    if (!id) return
+    getAdminUser(id)
+      .then((res) => { setData(res); setError('') })
+      .catch((e) => setError(getErrorMessage(e)))
+  }
 
   useEffect(() => {
     if (!id) {
@@ -88,6 +125,32 @@ function AccountDetail() {
       .catch((e) => { if (live) setError(getErrorMessage(e)) })
     return () => { live = false }
   }, [id])
+
+  async function confirmPlusAction() {
+    if (!id || !pendingPlusAction) return
+    setBusy(true)
+    setActionError('')
+    setNotice('')
+    try {
+      if (pendingPlusAction === 'grant') {
+        await grantAdminUserPlus(id, { duration_days: durationDays, reason })
+        setNotice(durationDays > 0 ? `Granted Mathua Plus for ${durationDays} days.` : 'Granted Mathua Plus access.')
+      } else {
+        await revokeAdminUserPlus(id, reason)
+        setNotice('Revoked Mathua Plus grant.')
+      }
+      setPendingPlusAction(null)
+      setReason('')
+      setDurationDays(0)
+      refresh()
+    } catch (e) {
+      setActionError(getErrorMessage(e))
+      setPendingPlusAction(null)
+      refresh()
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const activity = data?.activity
 
@@ -128,6 +191,7 @@ function AccountDetail() {
               <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px] text-mathua-secondary">
                 <div><dt className="text-mathua-muted">Account id</dt><dd className="break-all" title={data.user.id}>{data.user.id}</dd></div>
                 <div><dt className="text-mathua-muted">Role</dt><dd className={data.user.role === 'student' ? 'text-mathua-muted' : 'text-mathua-blue'}>{roleLabel(data.user.role)}</dd></div>
+                <div><dt className="text-mathua-muted">Plus access</dt><dd className={data.plus?.active ? 'text-mathua-blue' : 'text-mathua-muted'}>{plusLabel(data.plus)}</dd></div>
                 <div><dt className="text-mathua-muted">Email</dt><dd className="break-all">{data.user.email || ', '}</dd></div>
                 <div><dt className="text-mathua-muted">Username</dt><dd>{data.user.username ? `@${data.user.username}` : ', '}</dd></div>
                 <div><dt className="text-mathua-muted">Created</dt><dd>{data.user.created_at || ', '}</dd></div>
@@ -136,6 +200,38 @@ function AccountDetail() {
                   <dd>{data.user.has_password ? 'Password' : 'OAuth provider, no password'}</dd>
                 </div>
               </dl>
+              {canManagePlus && (data.plus?.can_grant || data.plus?.can_revoke) ? (
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mathua-border pt-3">
+                  {data.plus?.can_grant ? (
+                    <button
+                      type="button"
+                      onClick={() => { setActionError(''); setNotice(''); setDurationDays(0); setReason(''); setPendingPlusAction('grant') }}
+                      className="h-9 border border-mathua-blue px-3 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
+                    >
+                      Grant Plus
+                    </button>
+                  ) : null}
+                  {data.plus?.can_revoke ? (
+                    <button
+                      type="button"
+                      onClick={() => { setActionError(''); setNotice(''); setReason(''); setPendingPlusAction('revoke') }}
+                      className="h-9 border border-mathua-red px-3 font-mono text-xs text-mathua-red hover:bg-mathua-surface-elevated"
+                    >
+                      Revoke Plus
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+              {actionError && (
+                <p role="alert" className="mt-3 border border-mathua-red bg-mathua-bg p-3 font-mono text-xs text-mathua-red">
+                  {actionError}
+                </p>
+              )}
+              {notice && (
+                <p role="status" className="mt-3 border border-mathua-green-faint bg-mathua-bg p-3 font-mono text-xs text-mathua-green">
+                  {notice}
+                </p>
+              )}
               {!data.user.email && !data.user.has_password && (
                 <p className="mt-3 font-mono text-[11px] text-mathua-muted">
                   No address and no password: this is an unclaimed guest. Their reports and attempts
@@ -210,6 +306,58 @@ function AccountDetail() {
           </>
         )}
       </main>
+      <ConfirmDialog
+        open={pendingPlusAction !== null}
+        title={pendingPlusAction === 'revoke' ? 'Revoke Mathua Plus grant?' : 'Grant Mathua Plus access?'}
+        confirmLabel={pendingPlusAction === 'revoke' ? 'Revoke Plus' : 'Grant Plus'}
+        tone={pendingPlusAction === 'revoke' ? 'destructive' : 'default'}
+        busy={busy}
+        onCancel={() => setPendingPlusAction(null)}
+        onConfirm={confirmPlusAction}
+      >
+        {data && (
+          <div className="space-y-3">
+            <p>
+              {pendingPlusAction === 'grant'
+                ? `${labelFor(data.user)} will receive every Mathua Plus capability immediately, without a subscription or charge.`
+                : `${labelFor(data.user)} will return to the Free plan immediately. Their learning history stays intact.`}
+            </p>
+            {pendingPlusAction === 'grant' ? (
+              <div>
+                <label htmlFor="detail-plus-duration" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                  Duration
+                </label>
+                <select
+                  id="detail-plus-duration"
+                  value={durationDays}
+                  onChange={(e) => setDurationDays(Number(e.target.value))}
+                  className="mt-1 h-10 w-full border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                >
+                  <option value={0}>No expiry (until revoked)</option>
+                  <option value={30}>30 days</option>
+                  <option value={90}>90 days</option>
+                  <option value={365}>1 year</option>
+                </select>
+              </div>
+            ) : null}
+            <div>
+              <label htmlFor="detail-plus-reason" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                Audit note (optional)
+              </label>
+              <input
+                id="detail-plus-reason"
+                type="text"
+                maxLength={240}
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                placeholder={pendingPlusAction === 'grant' ? 'e.g. Donor, beta tester or scholarship' : 'e.g. Pilot ended'}
+                className="mt-1 h-10 w-full border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+              />
+            </div>
+            <p className="text-mathua-muted">Recorded in the audit log.</p>
+          </div>
+        )}
+      </ConfirmDialog>
     </AdminShell>
   )
 }

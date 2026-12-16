@@ -135,6 +135,16 @@ func (s *Server) handleBillingStatus(w http.ResponseWriter, r *http.Request) {
 	} else if ent.Contributor {
 		status.Source = "contributor"
 		status.Message = "Approved contributor access includes every Mathua Plus capability. No subscription or payment is needed."
+	} else if ent.AccessSource == adminPlusGrantSource {
+		status.Source = adminPlusGrantSource
+		if status.ValidUntil != "" && isIndefinitePlusGrant(status.ValidUntil) {
+			status.ValidUntil = ""
+		}
+		if status.ValidUntil != "" {
+			status.Message = "Mathua Plus access was granted by an administrator until the date shown. No subscription or payment is needed."
+		} else {
+			status.Message = "Mathua Plus access was granted by an administrator. No subscription or payment is needed."
+		}
 	} else if ent.Premium {
 		status.Message = "Mathua Plus is active. Access continues until the date shown."
 	}

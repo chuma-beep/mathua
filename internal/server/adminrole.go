@@ -3,7 +3,9 @@ package server
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
+	"io"
 	"log"
 	"net/http"
 	"strconv"
@@ -13,6 +15,21 @@ import (
 	"github.com/chuma-beep/mathua/internal/admin"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
+
+const adminPlusGrantSource = "admin_grant"
+
+// indefinitePlusGrantUntil is the sentinel expiry stored for a direct admin Plus
+// grant with no fixed end date. entitlements.Resolver stays fail-closed on zero
+// ValidUntil, while billing and admin surfaces hide dates >= 2090 as no-expiry.
+var indefinitePlusGrantUntil = time.Date(2099, 12, 31, 23, 59, 59, 0, time.UTC)
+
+func isIndefinitePlusGrant(rfc3339 string) bool {
+	t, err := time.Parse(time.RFC3339, rfc3339)
+	if err != nil {
+		return false
+	}
+	return t.UTC().Year() >= 2090
+}
 
 // Role-based administration. Every route under /api/admin is gated by requirePermission,
 // which reads the caller's role from the database on each request and checks it against the
@@ -198,6 +215,18 @@ func (s *Server) handleAdminOverview(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// adminUserPlusState is the operator-facing summary of an account's Mathua Plus
+// access. It is computed from the live entitlement resolver rather than copied
+// into storage.AdminUser so role-change audit snapshots stay focused on roles.
+type adminUserPlusState struct {
+	Active       bool   `json:"active"`
+	AccessSource string `json:"access_source"`
+	Status       string `json:"status,omitempty"`
+	ValidUntil   string `json:"valid_until,omitempty"`
+	CanGrant     bool   `json:"can_grant"`
+	CanRevoke    bool   `json:"can_revoke"`
+}
+
 // adminUserListRow is one account in the search list, with the same avatar
 // projection the account page uses. The picture is not part of storage.AdminUser
 // because that projection is also written into audit snapshots, and a role
@@ -205,9 +234,33 @@ func (s *Server) handleAdminOverview(w http.ResponseWriter, r *http.Request) {
 type adminUserListRow struct {
 	storage.AdminUser
 	Avatar     adminAccountAvatar `json:"avatar"`
+	Plus       adminUserPlusState `json:"plus"`
 	Country    string             `json:"country,omitempty"`
 	Device     string             `json:"device,omitempty"`
 	LastSeenAt string             `json:"last_seen_at,omitempty"`
+}
+
+func (s *Server) adminUserPlusSummary(studentID string) adminUserPlusState {
+	ent := s.entitlementForStudent(studentID)
+	out := adminUserPlusState{
+		Active:       ent.Premium,
+		AccessSource: ent.AccessSource,
+		Status:       string(ent.Status),
+		CanGrant:     !ent.Premium && s.registeredAccount(studentID),
+		CanRevoke:    ent.Premium && ent.AccessSource == adminPlusGrantSource,
+	}
+	if out.AccessSource == "" {
+		out.AccessSource = "free"
+	}
+	if store, ok := s.repo.(storage.EntitlementStore); ok && ent.Premium {
+		if rec, err := store.GetEntitlement(studentID); err == nil && rec != nil && !rec.ValidUntil.IsZero() {
+			formatted := rec.ValidUntil.UTC().Format(time.RFC3339)
+			if !isIndefinitePlusGrant(formatted) {
+				out.ValidUntil = formatted
+			}
+		}
+	}
+	return out
 }
 
 // GET /api/admin/users?q=&limit=&offset=, search and list accounts.
@@ -241,7 +294,10 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 	}
 	rows := make([]adminUserListRow, 0, len(users))
 	for _, u := range users {
-		row := adminUserListRow{AdminUser: u}
+		row := adminUserListRow{
+			AdminUser: u,
+			Plus:      s.adminUserPlusSummary(u.ID),
+		}
 		student, err := s.repo.GetStudent(u.ID)
 		if err != nil {
 			log.Printf("admin user list avatar %s: %v", u.ID, err)
@@ -259,19 +315,34 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, map[string]interface{}{"users": rows})
 }
 
-// PATCH /api/admin/users/{id} {"role":"admin"|"student"}, the only mutation V1 has.
+// PATCH /api/admin/users/{id} {"role":"admin"|"student"}, plus subroute
+// POST/DELETE /api/admin/users/{id}/plus for direct administrator Plus grants.
 //
-// The body contributes exactly one field. `role` is read and validated; every other key in the
+// The role body contributes exactly one field. `role` is read and validated; every other key in the
 // payload is ignored rather than applied, so a request carrying `{"role":"admin","xp_total":0,
 // "password_hash":"..."}` changes the role and nothing else. That is asserted by a test rather
 // than left to review, because mass assignment is the failure this endpoint is most able to
 // have: it already holds the ability to write to an arbitrary row.
 func (s *Server) handleAdminUser(w http.ResponseWriter, r *http.Request) {
-	id := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/admin/users/"), "/")
-	if id == "" {
+	rest := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/admin/users/"), "/")
+	if rest == "" {
 		writeError(w, "invalid user id", 400)
 		return
 	}
+	if id, ok := strings.CutSuffix(rest, "/plus"); ok {
+		id = strings.Trim(id, "/")
+		if id == "" || strings.Contains(id, "/") {
+			writeError(w, "invalid user id", 400)
+			return
+		}
+		s.handleAdminUserPlus(w, r, id)
+		return
+	}
+	if strings.Contains(rest, "/") {
+		writeError(w, "not found", 404)
+		return
+	}
+	id := rest
 	if r.Method == http.MethodGet {
 		s.adminUserDetail(w, r, id)
 		return
@@ -347,5 +418,181 @@ func (s *Server) handleAdminUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	s.invalidateEntitlementCache(id)
 	writeJSON(w, map[string]interface{}{"user": res.After, "changed": true})
+}
+
+func decodeOptionalJSON(w http.ResponseWriter, r *http.Request, dst interface{}) error {
+	if r.Body == nil {
+		return nil
+	}
+	err := decodeJSON(w, r, dst)
+	if errors.Is(err, io.EOF) {
+		return nil
+	}
+	return err
+}
+
+// POST /api/admin/users/{id}/plus grants direct complimentary Mathua Plus access.
+// DELETE /api/admin/users/{id}/plus revokes an active admin_grant without touching
+// paid subscriptions, contributor records or staff roles.
+func (s *Server) handleAdminUserPlus(w http.ResponseWriter, r *http.Request, id string) {
+	if r.Method != http.MethodPost && r.Method != http.MethodDelete {
+		writeError(w, "method not allowed", 405)
+		return
+	}
+	if !hasPermission(r, admin.ContributorsManage) {
+		writeError(w, "insufficient permission", 403)
+		return
+	}
+	store, ok := s.repo.(storage.EntitlementStore)
+	if !ok {
+		writeError(w, "entitlement store unavailable", 503)
+		return
+	}
+	target, err := s.repo.GetAdminUser(id)
+	if err != nil {
+		writeError(w, "failed to read user", 500)
+		return
+	}
+	if target == nil {
+		writeError(w, "user not found", 404)
+		return
+	}
+
+	a := actorFrom(r)
+	beforeSummary := s.adminUserPlusSummary(id)
+	beforeJSON, _ := json.Marshal(beforeSummary)
+
+	if r.Method == http.MethodPost {
+		var req struct {
+			DurationDays int    `json:"duration_days"`
+			Reason       string `json:"reason"`
+		}
+		if err := decodeOptionalJSON(w, r, &req); err != nil {
+			writeError(w, "invalid request", 400)
+			return
+		}
+		if req.DurationDays < 0 || req.DurationDays > 3650 {
+			writeError(w, "duration_days must be between 0 and 3650", 400)
+			return
+		}
+		reason := strings.TrimSpace(req.Reason)
+		if len(reason) > 240 {
+			reason = reason[:240]
+		}
+		if !s.registeredAccount(id) {
+			writeError(w, "cannot grant Plus to an unclaimed guest account", 400)
+			return
+		}
+		if beforeSummary.Active && beforeSummary.AccessSource != adminPlusGrantSource {
+			writeError(w, "account already has Plus access via "+beforeSummary.AccessSource, 409)
+			return
+		}
+
+		validUntil := indefinitePlusGrantUntil
+		if req.DurationDays > 0 {
+			validUntil = time.Now().UTC().Add(time.Duration(req.DurationDays) * 24 * time.Hour)
+		}
+		if _, err := store.SetEntitlement(storage.EntitlementRecord{
+			StudentID:  id,
+			Plan:       "premium",
+			Status:     "active",
+			Source:     adminPlusGrantSource,
+			ValidUntil: validUntil,
+			UpdatedAt:  time.Now().UTC(),
+		}); err != nil {
+			log.Printf("admin: plus grant for %s failed: %v", id, err)
+			writeError(w, "failed to grant Plus access", 500)
+			return
+		}
+		s.invalidateEntitlementCache(id)
+
+		afterSummary := s.adminUserPlusSummary(id)
+		afterJSON, _ := json.Marshal(map[string]interface{}{
+			"plus":          afterSummary,
+			"duration_days": req.DurationDays,
+			"reason":        reason,
+		})
+		if _, err := s.repo.RecordAdminAudit(storage.AdminAuditRecord{
+			ActorID:    a.ID,
+			Action:     "user.plus_grant",
+			EntityType: "user",
+			EntityID:   id,
+			BeforeJSON: string(beforeJSON),
+			AfterJSON:  string(afterJSON),
+		}); err != nil {
+			log.Printf("admin: audit plus grant for %s: %v", id, err)
+		}
+
+		writeJSON(w, map[string]interface{}{
+			"user_id": id,
+			"plus":    afterSummary,
+			"changed": true,
+		})
+		return
+	}
+
+	// DELETE: revoke a direct admin_grant only.
+	var req struct {
+		Reason string `json:"reason"`
+	}
+	if err := decodeOptionalJSON(w, r, &req); err != nil {
+		writeError(w, "invalid request", 400)
+		return
+	}
+	reason := strings.TrimSpace(req.Reason)
+	if len(reason) > 240 {
+		reason = reason[:240]
+	}
+
+	if beforeSummary.Active && beforeSummary.AccessSource != adminPlusGrantSource {
+		writeError(w, "Plus access comes from "+beforeSummary.AccessSource+" and cannot be revoked here", 409)
+		return
+	}
+	if !beforeSummary.Active {
+		writeJSON(w, map[string]interface{}{
+			"user_id": id,
+			"plus":    beforeSummary,
+			"changed": false,
+		})
+		return
+	}
+
+	now := time.Now().UTC()
+	if _, err := store.SetEntitlement(storage.EntitlementRecord{
+		StudentID:  id,
+		Plan:       "free",
+		Status:     "canceled",
+		Source:     adminPlusGrantSource,
+		ValidUntil: now,
+		UpdatedAt:  now,
+	}); err != nil {
+		log.Printf("admin: plus revoke for %s failed: %v", id, err)
+		writeError(w, "failed to revoke Plus access", 500)
+		return
+	}
+	s.invalidateEntitlementCache(id)
+
+	afterSummary := s.adminUserPlusSummary(id)
+	afterJSON, _ := json.Marshal(map[string]interface{}{
+		"plus":   afterSummary,
+		"reason": reason,
+	})
+	if _, err := s.repo.RecordAdminAudit(storage.AdminAuditRecord{
+		ActorID:    a.ID,
+		Action:     "user.plus_revoke",
+		EntityType: "user",
+		EntityID:   id,
+		BeforeJSON: string(beforeJSON),
+		AfterJSON:  string(afterJSON),
+	}); err != nil {
+		log.Printf("admin: audit plus revoke for %s: %v", id, err)
+	}
+
+	writeJSON(w, map[string]interface{}{
+		"user_id": id,
+		"plus":    afterSummary,
+		"changed": true,
+	})
 }

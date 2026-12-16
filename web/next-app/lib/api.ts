@@ -3100,6 +3100,17 @@ export type AdminUserAvatar = z.infer<typeof AdminUserAvatarSchema>
 // AdminUser mirrors the server's AdminUser projection. It has no field for a password hash, a
 // share token or learning state, and the schema is the reason: a response carrying a field this
 // type does not name cannot reach a page, whatever the server sends.
+const AdminUserPlusSchema = z.object({
+	active: z.boolean(),
+	access_source: z.string(),
+	status: z.string().optional(),
+	valid_until: z.string().optional(),
+	can_grant: z.boolean(),
+	can_revoke: z.boolean(),
+})
+
+export type AdminUserPlus = z.infer<typeof AdminUserPlusSchema>
+
 const AdminUserSchema = z.object({
 	id: z.string(),
 	name: z.string(),
@@ -3109,6 +3120,7 @@ const AdminUserSchema = z.object({
 	created_at: z.string(),
 	has_password: z.boolean(),
 	avatar: AdminUserAvatarSchema.optional(),
+	plus: AdminUserPlusSchema.optional(),
 	// Absent for an account that has not made a signed-in request since the
 	// activity capture shipped. The server sends a country code, a coarse
 	// device class and a day, never a raw address or user agent.
@@ -3405,6 +3417,7 @@ export type AdminActivity = z.infer<typeof AdminActivitySchema>
 export interface AdminUserDetail {
 	user: AdminUser
 	avatar: AdminUserAvatar
+	plus?: AdminUserPlus
 	history: AdminAuditEvent[]
 	activity: AdminActivity
 	reports: AdminUserReport[]
@@ -3418,6 +3431,7 @@ export async function getAdminUser(id: string): Promise<AdminUserDetail> {
 		z.object({
 			user: AdminUserSchema,
 			avatar: AdminUserAvatarSchema,
+			plus: AdminUserPlusSchema.optional(),
 			history: z.array(AdminAuditEventSchema),
 			activity: AdminActivitySchema,
 			reports: z.array(AdminUserReportSchema),
@@ -3716,6 +3730,45 @@ export async function setUserRole(userId: string, role: Role): Promise<{ user: A
 	const data = (await res.json()) as { user?: unknown; changed?: unknown }
 	return {
 		user: validateResponse(AdminUserSchema, data.user, 'adminUserRole'),
+		changed: data.changed === true,
+	}
+}
+
+export async function grantAdminUserPlus(
+	userId: string,
+	opts: { duration_days?: number; reason?: string } = {},
+): Promise<{ user_id: string; plus: AdminUserPlus; changed: boolean }> {
+	const res = await authedFetch(`${API_BASE}/api/admin/users/${encodeURIComponent(userId)}/plus`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({
+			duration_days: opts.duration_days ?? 0,
+			reason: opts.reason?.trim() ?? '',
+		}),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not grant Plus access')
+	const data = (await res.json()) as { user_id?: unknown; plus?: unknown; changed?: unknown }
+	return {
+		user_id: typeof data.user_id === 'string' ? data.user_id : userId,
+		plus: validateResponse(AdminUserPlusSchema, data.plus, 'adminUserPlus'),
+		changed: data.changed === true,
+	}
+}
+
+export async function revokeAdminUserPlus(
+	userId: string,
+	reason = '',
+): Promise<{ user_id: string; plus: AdminUserPlus; changed: boolean }> {
+	const res = await authedFetch(`${API_BASE}/api/admin/users/${encodeURIComponent(userId)}/plus`, {
+		method: 'DELETE',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ reason: reason.trim() }),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not revoke Plus access')
+	const data = (await res.json()) as { user_id?: unknown; plus?: unknown; changed?: unknown }
+	return {
+		user_id: typeof data.user_id === 'string' ? data.user_id : userId,
+		plus: validateResponse(AdminUserPlusSchema, data.plus, 'adminUserPlus'),
 		changed: data.changed === true,
 	}
 }

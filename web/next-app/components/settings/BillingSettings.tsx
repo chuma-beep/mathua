@@ -17,6 +17,7 @@ function billingStatusLabel(billing: BillingStatus): string {
   if (billing.status === 'owner') return 'Owner access'
   if (billing.status === 'admin') return 'Admin access'
   if (billing.status === 'contributor') return 'Contributor access'
+  if (billing.source === 'admin_grant' && billing.plan === 'premium') return 'Admin grant'
   if (!billing.status || billing.status === 'unknown') {
     return billing.plan === 'premium' ? 'active' : 'No subscription'
   }
@@ -147,6 +148,7 @@ export default function BillingSettings({
 
             {billing.plan === 'premium' &&
             billing.provider === 'paddle' &&
+            billing.source !== 'admin_grant' &&
             billing.status !== 'owner' &&
             billing.status !== 'admin' &&
             billing.status !== 'contributor' &&

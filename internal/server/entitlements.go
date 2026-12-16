@@ -94,12 +94,16 @@ func (s *Server) resolveEntitlementUncached(resolver *entitlements.Resolver, stu
 	if !s.registeredAccount(studentID) {
 		return resolver.Resolve(nil)
 	}
-	return resolver.Resolve(&entitlements.State{
+	resolved := resolver.Resolve(&entitlements.State{
 		Plan:       entitlements.ParsePlan(record.Plan),
 		Status:     entitlements.ParseStatus(record.Status),
 		ValidUntil: record.ValidUntil,
 		GraceUntil: record.GraceUntil,
 	})
+	if resolved.Premium && strings.EqualFold(strings.TrimSpace(record.Source), adminPlusGrantSource) {
+		resolved.AccessSource = adminPlusGrantSource
+	}
+	return resolved
 }
 
 func (s *Server) registeredStaffPlusRole(studentID string) storage.Role {

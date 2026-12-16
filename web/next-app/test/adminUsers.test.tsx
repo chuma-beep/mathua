@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import AdminUsersPage from '../app/admin/users/page'
-import { searchAdminUsers } from '../lib/api'
+import { grantAdminUserPlus, revokeAdminUserPlus, searchAdminUsers } from '../lib/api'
 import type { AdminUser } from '../lib/api'
 
 vi.mock('next/navigation', () => ({
@@ -12,6 +12,8 @@ vi.mock('../lib/api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/api')>()),
   searchAdminUsers: vi.fn(),
   setUserRole: vi.fn(),
+  grantAdminUserPlus: vi.fn(),
+  revokeAdminUserPlus: vi.fn(),
 }))
 
 vi.mock('../hooks/useAdminMe', () => ({
@@ -100,5 +102,57 @@ describe('the account list', () => {
     expect(seen?.textContent).not.toContain('2026-11-20T')
     expect(screen.getByText('mobile')).toBeTruthy()
     expect(screen.getByText('Nigeria')).toBeTruthy()
+  })
+
+  it('lets an administrator grant and revoke Plus directly from the user list', async () => {
+    vi.mocked(searchAdminUsers).mockResolvedValue({
+      users: [
+        user({
+          id: 's3',
+          name: 'Grace',
+          username: 'grace',
+          email: 'grace@example.com',
+          plus: { active: false, access_source: 'free', can_grant: true, can_revoke: false },
+        }),
+        user({
+          id: 's4',
+          name: 'Emmy',
+          username: 'emmy',
+          email: 'emmy@example.com',
+          plus: { active: true, access_source: 'admin_grant', can_grant: false, can_revoke: true },
+        }),
+      ],
+    })
+    vi.mocked(grantAdminUserPlus).mockResolvedValue({
+      user_id: 's3',
+      changed: true,
+      plus: { active: true, access_source: 'admin_grant', can_grant: false, can_revoke: true },
+    })
+    vi.mocked(revokeAdminUserPlus).mockResolvedValue({
+      user_id: 's4',
+      changed: true,
+      plus: { active: false, access_source: 'free', can_grant: true, can_revoke: false },
+    })
+
+    render(<AdminUsersPage />)
+    await screen.findByText('Grace')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Grant Plus' }))
+    fireEvent.change(screen.getByLabelText('Duration'), { target: { value: '90' } })
+    fireEvent.change(screen.getByLabelText('Audit note (optional)'), { target: { value: 'Supporter' } })
+    const confirmButtons = screen.getAllByRole('button', { name: 'Grant Plus' })
+    fireEvent.click(confirmButtons[confirmButtons.length - 1])
+
+    await waitFor(() => {
+      expect(grantAdminUserPlus).toHaveBeenCalledWith('s3', { duration_days: 90, reason: 'Supporter' })
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Revoke Plus' }))
+    const revokeButtons = screen.getAllByRole('button', { name: 'Revoke Plus' })
+    fireEvent.click(revokeButtons[revokeButtons.length - 1])
+
+    await waitFor(() => {
+      expect(revokeAdminUserPlus).toHaveBeenCalledWith('s4', '')
+    })
   })
 })

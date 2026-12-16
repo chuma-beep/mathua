@@ -8,7 +8,17 @@ import ConfirmDialog from '../../../components/ConfirmDialog'
 import Avatar from '../../../components/Avatar'
 import { Skeleton } from '../../../components/ui/skeleton'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '../../../components/ui/table'
-import { API_BASE, searchAdminUsers, setUserRole, getErrorMessage, type AdminUser, type Role } from '../../../lib/api'
+import {
+  API_BASE,
+  searchAdminUsers,
+  setUserRole,
+  grantAdminUserPlus,
+  revokeAdminUserPlus,
+  getErrorMessage,
+  type AdminUser,
+  type AdminUserPlus,
+  type Role,
+} from '../../../lib/api'
 import { dicebearUrl, isDicebearStyle } from '../../../lib/dicebear'
 import { useAuthState } from '../../../hooks/useAuthState'
 import { useAdminMe } from '../../../hooks/useAdminMe'
@@ -29,10 +39,59 @@ import { useAdminMe } from '../../../hooks/useAdminMe'
 // immediately-effective privilege change should not be one click away in a list of rows, and the
 // audit row is permanent even when the role is put back.
 
-/** One row's pending change. Held as the whole target so the dialog can name the account. */
+/** One row's pending role change. Held as the whole target so the dialog can name the account. */
 interface Pending {
   user: AdminUser
   next: Role
+}
+
+/** One row's pending Plus grant or revocation. */
+interface PendingPlus {
+  user: AdminUser
+  action: 'grant' | 'revoke'
+}
+
+const PLUS_DURATIONS: Array<{ days: number; label: string }> = [
+  { days: 0, label: 'No expiry (until revoked)' },
+  { days: 30, label: '30 days' },
+  { days: 90, label: '90 days' },
+  { days: 365, label: '1 year' },
+]
+
+function plusSummaryLabel(plus?: AdminUserPlus): string {
+  if (!plus || !plus.active) return 'Free'
+  switch (plus.access_source) {
+    case 'admin_grant':
+      return plus.valid_until ? `Plus until ${fmtJoined(plus.valid_until)}` : 'Plus · granted'
+    case 'contributor':
+      return 'Plus · contributor'
+    case 'owner':
+    case 'admin':
+      return 'Plus · staff'
+    case 'trial':
+      return 'Plus · trial'
+    case 'subscription':
+      return 'Plus · paid'
+    default:
+      return 'Plus'
+  }
+}
+
+function PlusBadge({ plus }: { plus?: AdminUserPlus }) {
+  const active = Boolean(plus?.active)
+  const tone = !active
+    ? 'border-mathua-border text-mathua-muted'
+    : plus?.access_source === 'admin_grant'
+      ? 'border-mathua-green-faint bg-mathua-surface text-mathua-green'
+      : 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+  return (
+    <span
+      className={`inline-flex items-center border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider ${tone}`}
+      title={plus?.valid_until ? `Valid until ${plus.valid_until}` : undefined}
+    >
+      {plusSummaryLabel(plus)}
+    </span>
+  )
 }
 
 function labelFor(u: AdminUser): string {
@@ -109,6 +168,9 @@ export default function AdminUsersPage() {
   const [actionError, setActionError] = useState('')
   const [notice, setNotice] = useState('')
   const [pending, setPending] = useState<Pending | null>(null)
+  const [pendingPlus, setPendingPlus] = useState<PendingPlus | null>(null)
+  const [plusDurationDays, setPlusDurationDays] = useState(0)
+  const [plusReason, setPlusReason] = useState('')
   const [busy, setBusy] = useState(false)
 
   const load = useCallback((q: string) => {
@@ -121,6 +183,45 @@ export default function AdminUsersPage() {
 
   const { can, isStaff, me } = useAdminMe()
   const canManage = can('admins.manage')
+  const canManagePlus = can('contributors.manage')
+
+  async function confirmPlusChange() {
+    if (!pendingPlus) return
+    setBusy(true)
+    setActionError('')
+    setNotice('')
+    try {
+      if (pendingPlus.action === 'grant') {
+        await grantAdminUserPlus(pendingPlus.user.id, {
+          duration_days: plusDurationDays,
+          reason: plusReason,
+        })
+        load(query)
+        setNotice(
+          plusDurationDays > 0
+            ? `Granted ${labelFor(pendingPlus.user)} Mathua Plus for ${plusDurationDays} days.`
+            : `Granted ${labelFor(pendingPlus.user)} Mathua Plus access.`,
+        )
+      } else {
+        const res = await revokeAdminUserPlus(pendingPlus.user.id, plusReason)
+        load(query)
+        setNotice(
+          res.changed
+            ? `Revoked Mathua Plus grant for ${labelFor(pendingPlus.user)}.`
+            : `${labelFor(pendingPlus.user)} did not have an active Plus grant.`,
+        )
+      }
+      setPendingPlus(null)
+      setPlusReason('')
+      setPlusDurationDays(0)
+    } catch (e) {
+      setActionError(getErrorMessage(e))
+      setPendingPlus(null)
+      load(query)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   async function confirmChange() {
     if (!pending) return
@@ -157,7 +258,7 @@ export default function AdminUsersPage() {
       <main className="mx-auto w-full max-w-[1200px] min-w-0 px-4 sm:px-6 py-8 sm:py-12 overflow-x-hidden">
         <SectionHeader label="Administration" title="Users" />
         <p className="-mt-3 mb-6 font-mono text-[11px] text-mathua-muted">
-          Find an account, check its role and change it. Every change is recorded at{' '}
+          Find an account, check its role or Plus access and update either. Every change is recorded at{' '}
           <Link href="/admin/audit" className="text-mathua-secondary hover:text-mathua-blue hover:underline">/admin/audit</Link>.
         </p>
 
@@ -245,6 +346,7 @@ export default function AdminUsersPage() {
                 <TableRow className="hover:bg-transparent" role="row">
                   <TableHead className="px-4 py-2" role="columnheader">Account</TableHead>
                   <TableHead className="hidden px-4 py-2 md:table-cell" role="columnheader">Role</TableHead>
+                  <TableHead className="hidden px-4 py-2 md:table-cell" role="columnheader">Plus</TableHead>
                   <TableHead className="px-4 py-2 text-right" role="columnheader">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -271,6 +373,7 @@ export default function AdminUsersPage() {
                                 {labelFor(u)}
                               </Link>
                               <span className="md:hidden"><RoleBadge role={u.role} /></span>
+                              <span className="md:hidden"><PlusBadge plus={u.plus} /></span>
                               {self && (
                                 <span className="border border-mathua-blue px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-mathua-blue">
                                   you
@@ -314,33 +417,67 @@ export default function AdminUsersPage() {
                       <TableCell className="hidden p-0 md:table-cell md:px-4 md:py-3" role="cell">
                         <RoleBadge role={u.role} />
                       </TableCell>
+                      <TableCell className="hidden p-0 md:table-cell md:px-4 md:py-3" role="cell">
+                        <PlusBadge plus={u.plus} />
+                      </TableCell>
                       <TableCell className="mt-3 block p-0 md:mt-0 md:table-cell md:px-4 md:py-3 md:text-right md:whitespace-nowrap" role="cell">
-                        {canManage && !self ? (
-                          <label className="sr-only" htmlFor={`role-${u.id}`}>Change role for {labelFor(u)}</label>
-                        ) : null}
-                        {canManage && !self ? (
-                          <select
-                            id={`role-${u.id}`}
-                            value=""
-                            onChange={(e) => {
-                              const next = e.target.value as Role
-                              if (!next) return
-                              setActionError('')
-                              setNotice('')
-                              setPending({ user: u, next })
-                            }}
-                            className="mt-2 h-11 w-full border border-mathua-border bg-mathua-surface px-2 font-mono text-[11px] text-mathua-secondary md:mt-0 md:h-9 md:w-auto"
-                          >
-                            <option value="">Change role…</option>
-                            {(me?.assignable_roles ?? []).filter((r) => r !== u.role).map((r) => (
-                              <option key={r} value={r}>{roleLabel(r)}</option>
-                            ))}
-                          </select>
-                        ) : (
-                          <span className="font-mono text-[10px] text-mathua-muted">
-                            {self ? 'your account' : '—'}
-                          </span>
-                        )}
+                        <div className="flex flex-col gap-2 md:inline-flex md:flex-row md:items-center md:justify-end">
+                          {canManagePlus && u.plus?.can_grant ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActionError('')
+                                setNotice('')
+                                setPlusDurationDays(0)
+                                setPlusReason('')
+                                setPendingPlus({ user: u, action: 'grant' })
+                              }}
+                              className="h-11 border border-mathua-blue px-3 font-mono text-[11px] text-mathua-blue hover:bg-mathua-blue-faint md:h-9"
+                            >
+                              Grant Plus
+                            </button>
+                          ) : null}
+                          {canManagePlus && u.plus?.can_revoke ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActionError('')
+                                setNotice('')
+                                setPlusReason('')
+                                setPendingPlus({ user: u, action: 'revoke' })
+                              }}
+                              className="h-11 border border-mathua-red px-3 font-mono text-[11px] text-mathua-red hover:bg-mathua-surface-elevated md:h-9"
+                            >
+                              Revoke Plus
+                            </button>
+                          ) : null}
+                          {canManage && !self ? (
+                            <>
+                              <label className="sr-only" htmlFor={`role-${u.id}`}>Change role for {labelFor(u)}</label>
+                              <select
+                                id={`role-${u.id}`}
+                                value=""
+                                onChange={(e) => {
+                                  const next = e.target.value as Role
+                                  if (!next) return
+                                  setActionError('')
+                                  setNotice('')
+                                  setPending({ user: u, next })
+                                }}
+                                className="h-11 w-full border border-mathua-border bg-mathua-surface px-2 font-mono text-[11px] text-mathua-secondary md:h-9 md:w-auto"
+                              >
+                                <option value="">Change role…</option>
+                                {(me?.assignable_roles ?? []).filter((r) => r !== u.role).map((r) => (
+                                  <option key={r} value={r}>{roleLabel(r)}</option>
+                                ))}
+                              </select>
+                            </>
+                          ) : (!canManagePlus || (!u.plus?.can_grant && !u.plus?.can_revoke)) ? (
+                            <span className="font-mono text-[10px] text-mathua-muted">
+                              {self ? 'your account' : 'No action'}
+                            </span>
+                          ) : null}
+                        </div>
                       </TableCell>
                     </TableRow>
                   )
@@ -385,6 +522,62 @@ export default function AdminUsersPage() {
             </p>
             <p className="text-mathua-muted">Recorded in the audit log.</p>
           </>
+        )}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={pendingPlus !== null}
+        title={
+          pendingPlus?.action === 'revoke'
+            ? 'Revoke Mathua Plus grant?'
+            : 'Grant Mathua Plus access?'
+        }
+        confirmLabel={pendingPlus?.action === 'revoke' ? 'Revoke Plus' : 'Grant Plus'}
+        tone={pendingPlus?.action === 'revoke' ? 'destructive' : 'default'}
+        busy={busy}
+        onCancel={() => setPendingPlus(null)}
+        onConfirm={confirmPlusChange}
+      >
+        {pendingPlus && (
+          <div className="space-y-3">
+            <p>
+              {pendingPlus.action === 'grant'
+                ? `${labelFor(pendingPlus.user)} will receive every Mathua Plus capability immediately, without a subscription or charge.`
+                : `${labelFor(pendingPlus.user)} will return to the Free plan immediately. Their learning history stays intact.`}
+            </p>
+            {pendingPlus.action === 'grant' ? (
+              <div>
+                <label htmlFor="plus-duration" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                  Duration
+                </label>
+                <select
+                  id="plus-duration"
+                  value={plusDurationDays}
+                  onChange={(e) => setPlusDurationDays(Number(e.target.value))}
+                  className="mt-1 h-10 w-full border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                >
+                  {PLUS_DURATIONS.map((opt) => (
+                    <option key={opt.days} value={opt.days}>{opt.label}</option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
+            <div>
+              <label htmlFor="plus-reason" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                Audit note (optional)
+              </label>
+              <input
+                id="plus-reason"
+                type="text"
+                maxLength={240}
+                value={plusReason}
+                onChange={(e) => setPlusReason(e.target.value)}
+                placeholder={pendingPlus.action === 'grant' ? 'e.g. Donor, beta tester or scholarship' : 'e.g. Pilot ended'}
+                className="mt-1 h-10 w-full border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+              />
+            </div>
+            <p className="text-mathua-muted">Recorded in the audit log.</p>
+          </div>
         )}
       </ConfirmDialog>
     </AdminShell>
