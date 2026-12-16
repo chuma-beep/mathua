@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import LeagueAvatar from '../LeagueAvatar'
 import Loading from '../Loading'
-import { useAuthState } from '../../hooks/useAuthState'
 import { useMyLeagueFrame } from '../../hooks/useMyLeagueFrame'
 import { Dices } from '../icons'
 import { Input } from '@/components/ui/input'
@@ -37,9 +36,9 @@ export default function ProfileSettings({
   onSettingsChange,
   highlightedId,
 }: ProfileSettingsProps) {
-  const { loggedIn, user } = useAuthState()
-  const leagueFrame = useMyLeagueFrame(loggedIn, user)
-  const [displayName, setDisplayName] = useState(() => getUserInfo()?.name ?? '')
+  const [user] = useState(() => getUserInfo())
+  const leagueFrame = useMyLeagueFrame(Boolean(user?.student_id), user)
+  const [displayName, setDisplayName] = useState(() => user?.name ?? '')
   const [recoveryEmail, setRecoveryEmail] = useState(() => getUserInfo()?.email ?? '')
   const [nameBusy, setNameBusy] = useState(false)
   const [nameMsg, setNameMsg] = useState('')

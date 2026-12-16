@@ -42,8 +42,9 @@ function loadLeagueFrame(studentId: string, fallbackXp: number | null): Promise<
   const existing = inflight.get(studentId)
   if (existing) return existing
 
-  const promise = getMyLeague()
-    .then((league: MyLeague | null): CacheEntry => {
+  const promise = Promise.resolve()
+    .then(() => (typeof getMyLeague === 'function' ? getMyLeague() : null))
+    .then((league: MyLeague | null | undefined): CacheEntry => {
       const tier = league?.tier || null
       const weeklyXp = typeof league?.me?.xp === 'number' ? league.me.xp : 0
       const resolvedXp = Math.max(fallbackXp ?? 0, weeklyXp)
