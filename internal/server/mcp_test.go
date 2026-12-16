@@ -847,4 +847,39 @@ func TestMCPOAuthConfidentialClientRefreshAndDiscovery(t *testing.T) {
 	if afterRev := mcpCall(t, mux, refOut.AccessToken, map[string]any{"jsonrpc": "2.0", "id": 3, "method": "ping"}); afterRev.Code != http.StatusUnauthorized {
 		t.Fatalf("access token still worked after revoking its refresh token: %d", afterRev.Code)
 	}
+
+	// Verify cross-client compatibility edge cases: desktop schemes (Cursor/VS Code),
+	// offline_access scope (OpenAI/Claude refresh flows) and bare-origin resource indicator.
+	for _, uri := range []string{
+		"https://claude.ai/api/mcp/auth_callback",
+		"https://claude.com/api/mcp/auth_callback",
+		"https://chatgpt.com/connector_platform_oauth_redirect",
+		"cursor://anysphere.cursor-mcp/oauth/callback",
+		"vscode://ms-vscode.mcp/auth-callback",
+		"trae://auth/mcp/callback",
+		"cherrystudio://oauth/callback",
+		"http://127.0.0.1:43123/callback",
+	} {
+		if !validMCPRedirectURI(uri) {
+			t.Fatalf("expected redirect URI %q to be allowed", uri)
+		}
+	}
+	for _, bad := range []string{"javascript:alert(1)", "http://evil.example/cb", "file:///etc/passwd"} {
+		if validMCPRedirectURI(bad) {
+			t.Fatalf("expected unsafe redirect URI %q to be rejected", bad)
+		}
+	}
+	if scope, ok := normalizeMCPOAuthScope("offline_access"); !ok || scope != mcpOAuthScopeReadStudy {
+		t.Fatalf("offline_access scope = (%q, %v), want (%q, true)", scope, ok, mcpOAuthScopeReadStudy)
+	}
+	if _, ok := normalizeMCPOAuthScope("read:study write:progress"); ok {
+		t.Fatalf("write scope must still be rejected")
+	}
+	baseReq := httptest.NewRequest(http.MethodPost, "https://example.com/api/mcp/oauth/token", nil)
+	if !validMCPResourceIndicator(baseReq, "https://example.com") || !validMCPResourceIndicator(baseReq, "https://example.com/api/mcp") {
+		t.Fatalf("expected origin and /api/mcp resource indicators to be accepted")
+	}
+	if validMCPResourceIndicator(baseReq, "https://evil.example/api/mcp") {
+		t.Fatalf("foreign resource indicator must be rejected")
+	}
 }

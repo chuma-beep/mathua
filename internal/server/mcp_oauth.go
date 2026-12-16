@@ -279,6 +279,25 @@ func mcpPublicOrigin(r *http.Request) string {
 	return scheme + "://" + host
 }
 
+var allowedDesktopRedirectSchemes = map[string]bool{
+	"cursor":          true,
+	"vscode":          true,
+	"vscode-insiders": true,
+	"windsurf":        true,
+	"zed":             true,
+	"raycast":         true,
+	"claude":          true,
+	"chatgpt":         true,
+	"trae":            true,
+	"cherrystudio":    true,
+	"qoder":           true,
+	"kimi":            true,
+	"qwen":            true,
+	"deepseek":        true,
+	"manus":           true,
+	"mistral":         true,
+}
+
 func validMCPRedirectURI(raw string) bool {
 	raw = strings.TrimSpace(raw)
 	if raw == "" || len(raw) > 512 {
@@ -288,12 +307,16 @@ func validMCPRedirectURI(raw string) bool {
 	if err != nil || u.Host == "" || u.Fragment != "" || u.User != nil {
 		return false
 	}
+	scheme := strings.ToLower(u.Scheme)
 	host := strings.ToLower(u.Hostname())
 	isLocal := host == "localhost" || host == "127.0.0.1" || host == "::1"
-	if u.Scheme == "http" {
+	if scheme == "http" {
 		return isLocal
 	}
-	if u.Scheme != "https" {
+	if allowedDesktopRedirectSchemes[scheme] {
+		return true
+	}
+	if scheme != "https" {
 		return false
 	}
 	if ip := net.ParseIP(host); ip != nil && !isLocal {
@@ -332,17 +355,18 @@ func normalizeMCPOAuthScope(raw string) (string, bool) {
 		return mcpOAuthScopeReadStudy, true
 	}
 	fields := strings.Fields(trimmed)
-	hasReadStudy := false
+	hasAllowed := false
 	for _, f := range fields {
 		lower := strings.ToLower(f)
 		if strings.HasPrefix(lower, "write:") || strings.HasPrefix(lower, "admin:") || strings.HasPrefix(lower, "delete:") {
 			return "", false
 		}
-		if f == mcpOAuthScopeReadStudy {
-			hasReadStudy = true
+		switch lower {
+		case mcpOAuthScopeReadStudy, "offline_access", "openid", "profile", "read":
+			hasAllowed = true
 		}
 	}
-	if !hasReadStudy {
+	if !hasAllowed {
 		return "", false
 	}
 	return mcpOAuthScopeReadStudy, true
@@ -418,8 +442,8 @@ func validMCPResourceIndicator(r *http.Request, raw string) bool {
 	if res == "" {
 		return true
 	}
-	expected := strings.TrimRight(mcpPublicOrigin(r), "/") + "/api/mcp"
-	return strings.EqualFold(res, expected)
+	origin := strings.TrimRight(mcpPublicOrigin(r), "/")
+	return strings.EqualFold(res, origin+"/api/mcp") || strings.EqualFold(res, origin)
 }
 
 func (s *Server) handleMCPOAuthRegister(w http.ResponseWriter, r *http.Request) {
