@@ -548,6 +548,33 @@ describe('CourseMapperPage v3 flows', () => {
     expect(await screen.findByRole('heading', { name: 'Linear Algebra Syllabus' })).toBeTruthy()
   })
 
+  it('keeps the From link tab active when getConfig resolves after the user switches tabs', async () => {
+    let resolveConfig: ((value: unknown) => void) | undefined
+    api.getConfig.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveConfig = resolve
+        }),
+    )
+    api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
+
+    render(<CourseMapperPage />)
+    fireEvent.click(await screen.findByRole('tab', { name: 'From link' }))
+    expect(screen.getByLabelText('Public HTTPS link')).toBeTruthy()
+
+    // Simulate getConfig resolving after the user already switched away from Upload file.
+    resolveConfig?.({
+      course_import_enabled: true,
+      integrations_enabled: true,
+      documents_enabled: true,
+    })
+
+    // The Cloud / Library tab mounts once config arrives, without resetting the user's chosen tab.
+    expect(await screen.findByRole('tab', { name: 'Cloud / Library' })).toBeTruthy()
+    expect(screen.getByLabelText('Public HTTPS link')).toBeTruthy()
+    expect(screen.getByRole('tab', { name: 'From link' }).getAttribute('aria-selected')).toBe('true')
+  })
+
   it('extracts a pasted syllabus outline as a Markdown file through Paste text', async () => {
     api.listCourseMapper.mockResolvedValue({ documents: [], maps: [] })
     api.uploadCourseDocument.mockResolvedValue({

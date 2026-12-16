@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import type { GooglePickerConfig } from '../../lib/api'
 import { Close } from '../icons'
@@ -74,16 +74,23 @@ function UploadFormBody({
   const [activeTab, setActiveTab] = useState<UploadSourceTab>(
     initialTab === 'cloud' && !showCloudTab ? 'file' : initialTab,
   )
+  const prevInitialTab = useRef<UploadSourceTab>(initialTab)
+  const userSwitchedTab = useRef(false)
 
   useEffect(() => {
-    if (initialTab === 'cloud' && showCloudTab) {
+    if (initialTab !== prevInitialTab.current) {
+      prevInitialTab.current = initialTab
+      userSwitchedTab.current = false
+      setActiveTab(initialTab === 'cloud' && !showCloudTab ? 'file' : initialTab)
+      return
+    }
+    if (!userSwitchedTab.current && initialTab === 'cloud' && showCloudTab) {
       setActiveTab('cloud')
-    } else if (initialTab !== 'cloud') {
-      setActiveTab(initialTab)
     }
   }, [initialTab, showCloudTab])
 
   const switchTab = (next: UploadSourceTab) => {
+    userSwitchedTab.current = true
     setActiveTab(next)
     onClearError?.()
   }
