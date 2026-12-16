@@ -32,9 +32,12 @@ import {
   ChevronsLeftIcon,
   ChevronsRightIcon,
   CompassIcon as CompassAnimatedIcon,
+  CopyCheckIcon,
+  CopyIcon,
   Dice5Icon,
   EllipsisIcon,
   EllipsisVerticalIcon,
+  ExpandIcon,
   FileTextIcon,
   FolderIcon,
   GithubIcon,
@@ -50,9 +53,11 @@ import {
   PencilIcon,
   PlayIcon,
   PlusIcon,
+  RotateCcwIcon,
   SearchIcon,
   SettingsIcon,
   ShieldIcon,
+  ShrinkIcon,
   SunMoonIcon,
   TrophyIcon,
   UserIcon,
@@ -194,6 +199,11 @@ export const MessagesSquare = wrap(MessagesSquareIcon as never)
 export const Close = wrap(XIcon as never)
 export const ArrowUp = wrap(ArrowUpIcon as never)
 export const ArrowDown = wrap(ArrowDownIcon as never)
+export const Expand = wrap(ExpandIcon as never)
+export const Shrink = wrap(ShrinkIcon as never)
+export const Copy = wrap(CopyIcon as never)
+export const CopyCheck = wrap(CopyCheckIcon as never)
+export const RotateCcw = wrap(RotateCcwIcon as never)
 
 // Settings' avatar randomiser. The app used lucide's `Dices` (two dice) and there is no animated
 // `Dices` in the set, `Dice5` is a single die. This is the one icon whose shape changes, and it

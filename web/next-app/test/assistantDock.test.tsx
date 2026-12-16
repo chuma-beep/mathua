@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import AssistantDock, {
 	ASSISTANT_CONSENT_KEY,
 	ASSISTANT_CONSENT_VERSION,
+	ASSISTANT_EXPANDED_KEY,
 } from '../components/AssistantDock'
 
 const getConfigMock = vi.fn()
@@ -64,8 +65,14 @@ vi.mock('next/dynamic', () => ({
 // links, so a change to the icon set does not fail a behaviour test.
 vi.mock('../components/icons', () => ({
 	ArrowUp: () => <span aria-hidden="true">up</span>,
+	Bell: () => <span aria-hidden="true">bell</span>,
 	Close: () => <span aria-hidden="true">close</span>,
+	Copy: () => <span aria-hidden="true">copy</span>,
+	CopyCheck: () => <span aria-hidden="true">copied</span>,
+	Expand: () => <span aria-hidden="true">expand</span>,
 	MessagesSquare: () => <span aria-hidden="true">chat</span>,
+	RotateCcw: () => <span aria-hidden="true">reset</span>,
+	Shrink: () => <span aria-hidden="true">shrink</span>,
 }))
 
 function openPanel() {
@@ -227,6 +234,35 @@ describe('AssistantDock', () => {
 		fireEvent.click(screen.getByRole('button', { name: 'Walk through integration by parts' }))
 		expect(await screen.findByText(/By parts uses/i)).toBeInTheDocument()
 		expect(screen.getAllByText('DeepSeek · deepseek-chat').length).toBeGreaterThanOrEqual(2)
+	})
+
+	it('expands and collapses for larger screens, persists preference and supports clearing turns', async () => {
+		getConfigMock.mockResolvedValue({ ai_enabled: true })
+		askAssistantMock.mockResolvedValue({ reply: 'Expanded reply.', segments: [] })
+		render(<AssistantDock />)
+
+		await screen.findByRole('button', { name: 'Open assistant' })
+		openPanel()
+
+		const dialog = screen.getByRole('dialog', { name: 'Mathua assistant' })
+		expect(dialog).toHaveAttribute('data-expanded', 'false')
+
+		fireEvent.click(screen.getByRole('button', { name: 'Expand assistant' }))
+		expect(dialog).toHaveAttribute('data-expanded', 'true')
+		expect(window.localStorage.getItem(ASSISTANT_EXPANDED_KEY)).toBe('1')
+		expect(screen.getByRole('button', { name: 'Collapse assistant' })).toBeInTheDocument()
+
+		const input = screen.getByLabelText('Your question')
+		fireEvent.change(input, { target: { value: 'Show proof' } })
+		fireEvent.keyDown(input, { key: 'Enter', shiftKey: false })
+		expect(await screen.findByText('Expanded reply.')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByRole('button', { name: 'New conversation' }))
+		expect(screen.queryByText('Expanded reply.')).toBeNull()
+
+		fireEvent.click(screen.getByRole('button', { name: 'Collapse assistant' }))
+		expect(dialog).toHaveAttribute('data-expanded', 'false')
+		expect(window.localStorage.getItem(ASSISTANT_EXPANDED_KEY)).toBe('0')
 	})
 })
 
