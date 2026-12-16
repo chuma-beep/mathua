@@ -118,6 +118,9 @@ func w8BaseString(n, base int) string {
 	return string(r)
 }
 
+// w8BaseFive asks one question per knowledge point, in the order of the lesson
+// sections: read a numeral, convert into base five, then regroup digits above 4.
+// The facts that only one case publishes select its steps in the solution schema.
 func w8BaseFive(kp int) generator.Problem {
 	n := w8RR(5, 124)
 	numeral := w8BaseString(n, 5)
@@ -125,19 +128,41 @@ func w8BaseFive(kp int) generator.Problem {
 	w8RI(f, "n", n)
 	switch kp {
 	case 1:
+		terms := make([]string, len(numeral))
+		for i, place := len(numeral)-1, 1; i >= 0; i, place = i-1, place*5 {
+			terms[i] = fmt.Sprintf("%c × %d", numeral[i], place)
+		}
+		f["expansion"] = strings.Join(terms, " + ")
 		return w8R(kp, fmt.Sprintf("What is the base-five numeral \\(%s_5\\) in decimal? (enter a number)", numeral), strconv.Itoa(n),
 			fmt.Sprintf("The place values are powers of five. The digits of %s evaluate to %d.", numeral, n), f)
 	case 2:
-		p := 1
-		for p*5 <= n {
-			p *= 5
+		var divisions []string
+		for q := n; q > 0; q /= 5 {
+			divisions = append(divisions, fmt.Sprintf("%d ÷ 5 = %d remainder %d", q, q/5, q%5))
 		}
-		w8RI(f, "power", p)
-		return w8R(kp, fmt.Sprintf("What is the largest power of five that is at most %d? (enter a number)", n), strconv.Itoa(p),
-			fmt.Sprintf("Multiply by five until the next power would exceed %d. The largest power is %d.", n, p), f)
-	default:
+		f["divisions"] = strings.Join(divisions, ", ")
 		return w8R(kp, fmt.Sprintf("What is %d written as a base-five numeral? (enter a number)", n), numeral,
 			fmt.Sprintf("Repeatedly divide %d by 5 and read the remainders from last to first to get %s.", n, numeral), f)
+	default:
+		// The ranges make every draw regroup both the ones and the fives.
+		twentyFives, fives, ones := w8RR(1, 3), w8RR(4, 8), w8RR(5, 9)
+		n = 25*twentyFives + 5*fives + ones
+		numeral = w8BaseString(n, 5)
+		f = map[string]string{"numeral": numeral}
+		w8RI(f, "n", n)
+		w8RI(f, "twenty_fives", twentyFives)
+		w8RI(f, "fives", fives)
+		w8RI(f, "ones", ones)
+		w8RI(f, "ones_digit", ones-5)
+		w8RI(f, "regrouped_fives", fives+1)
+		w8RI(f, "fives_digit", fives-4)
+		w8RI(f, "twenty_fives_digit", twentyFives+1)
+		unit := "twenty-fives"
+		if twentyFives == 1 {
+			unit = "twenty-five"
+		}
+		return w8R(kp, fmt.Sprintf("How do you write %d %s, %d fives and %d ones as a base-five numeral? (enter a number)", twentyFives, unit, fives, ones), numeral,
+			fmt.Sprintf("No digit can be more than 4. Regroup five ones into one five, then five fives into one twenty-five, to get %s.", numeral), f)
 	}
 }
 
