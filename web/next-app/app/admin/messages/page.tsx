@@ -81,6 +81,7 @@ function AdminMessagesInbox() {
           ? prev.map(t => (t.id === res.thread.id ? { ...t, admin_unread: 0 } : t))
           : prev,
       )
+      window.dispatchEvent(new Event('admin-messages-changed'))
     } catch (e) {
       setThreadError(getErrorMessage(e))
     }

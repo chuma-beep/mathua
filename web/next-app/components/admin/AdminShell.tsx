@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAdminMe } from '../../hooks/useAdminMe'
 import { useTheme } from '../../hooks/useTheme'
+import { listAdminMessages } from '../../lib/api'
 import { ADMIN_GROUPS, ADMIN_ITEMS, type AdminNavItem, isAdminNavActive } from './nav'
 import { ChevronsLeft, ChevronsRight, Close, House, PanelLeft, SunMoon } from '../icons'
 import { SheetClose } from '../ui/sheet'
@@ -27,11 +28,12 @@ type SidebarProps = {
   mounted: boolean
   toggleTheme: () => void
   collapsed: boolean
+  unreadMessages: number
   onToggle?: () => void
   onNavigate?: () => void
 }
 
-function AdminSidebar({ items, pathname, loading, me, mounted, toggleTheme, collapsed, onToggle, onNavigate }: SidebarProps) {
+function AdminSidebar({ items, pathname, loading, me, mounted, toggleTheme, collapsed, unreadMessages, onToggle, onNavigate }: SidebarProps) {
   return (
     <>
       <div className={`flex h-16 items-center border-b border-mathua-border ${collapsed ? 'justify-center px-1' : 'justify-between px-5'}`}>
@@ -84,12 +86,27 @@ function AdminSidebar({ items, pathname, loading, me, mounted, toggleTheme, coll
                             title={collapsed ? item.label : undefined}
                             className={
                               active
-                                ? `flex h-10 items-center gap-2.5 bg-mathua-blue-faint font-mono text-xs text-mathua-blue ${collapsed ? 'justify-center px-0' : 'px-3'}`
-                                : `flex h-10 items-center gap-2.5 font-mono text-xs text-mathua-secondary hover:bg-mathua-surface-elevated hover:text-mathua-primary ${collapsed ? 'justify-center px-0' : 'px-3'}`
+                                ? `relative flex h-10 items-center gap-2.5 bg-mathua-blue-faint font-mono text-xs text-mathua-blue ${collapsed ? 'justify-center px-0' : 'px-3'}`
+                                : `relative flex h-10 items-center gap-2.5 font-mono text-xs text-mathua-secondary hover:bg-mathua-surface-elevated hover:text-mathua-primary ${collapsed ? 'justify-center px-0' : 'px-3'}`
                             }
                           >
                             <Icon size={15} aria-hidden="true" />
                             {!collapsed && <span className="truncate">{item.label}</span>}
+                            {item.href === '/admin/messages' && unreadMessages > 0 ? (
+                              collapsed ? (
+                                <span
+                                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-mathua-blue"
+                                  aria-label={`${unreadMessages} unread ${unreadMessages === 1 ? 'thread' : 'threads'}`}
+                                />
+                              ) : (
+                                <span
+                                  className="ml-auto shrink-0 border border-mathua-blue bg-mathua-blue-faint px-1.5 py-0.5 font-mono text-[10px] leading-none text-mathua-blue"
+                                  aria-label={`${unreadMessages} unread ${unreadMessages === 1 ? 'thread' : 'threads'}`}
+                                >
+                                  {unreadMessages > 99 ? '99+' : unreadMessages}
+                                </span>
+                              )
+                            ) : null}
                           </Link>
                         </li>
                       )
@@ -138,6 +155,36 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const { mounted, toggleTheme } = useTheme()
   const [navOpen, setNavOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
+  const [unreadMessages, setUnreadMessages] = useState(0)
+  const canReadMessages = !loading && can('users.read')
+
+  useEffect(() => {
+    if (!canReadMessages) {
+      setUnreadMessages(0)
+      return
+    }
+    let live = true
+    const refresh = () => {
+      listAdminMessages({ status: 'open', limit: 1 })
+        .then((res) => {
+          if (live) setUnreadMessages(res.unread_threads)
+        })
+        .catch(() => {})
+    }
+    refresh()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh()
+    }
+    window.addEventListener('admin-messages-changed', refresh)
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      live = false
+      window.removeEventListener('admin-messages-changed', refresh)
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [canReadMessages, pathname])
 
   useEffect(() => {
     try {
@@ -172,6 +219,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           mounted={mounted}
           toggleTheme={toggleTheme}
           collapsed={collapsed}
+          unreadMessages={unreadMessages}
           onToggle={toggleCollapsed}
         />
       </aside>
@@ -208,6 +256,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                       mounted={mounted}
                       toggleTheme={toggleTheme}
                       collapsed={false}
+                      unreadMessages={unreadMessages}
                       onNavigate={() => setNavOpen(false)}
                     />
                   </div>
