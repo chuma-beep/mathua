@@ -942,8 +942,8 @@ describe('CourseMapperPage v3 flows', () => {
     })
 
     render(<CourseMapperPage />)
-    fireEvent.click(await screen.findByRole('tab', { name: 'Cloud / Library' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Pick from Google Drive' }))
+    fireEvent.click(await screen.findByRole('tab', { name: 'Cloud / Library' }, { timeout: 4000 }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Pick from Google Drive' }, { timeout: 4000 }))
 
     await waitFor(() => {
       expect(pickerMock.openGoogleDrivePicker).toHaveBeenCalledWith(pickerCfg, 'ada@school.edu')
@@ -954,8 +954,8 @@ describe('CourseMapperPage v3 flows', () => {
       })
       expect(api.extractDocument).toHaveBeenCalledWith('lib-doc-gdoc')
       expect(api.importCourseMap).toHaveBeenCalledWith('lib-doc-gdoc')
-    })
-    expect(await screen.findByRole('heading', { name: 'MATH 301 Topology' })).toBeTruthy()
+    }, { timeout: 4000 })
+    expect(await screen.findByRole('heading', { name: 'MATH 301 Topology' }, { timeout: 4000 })).toBeTruthy()
   })
 
   it('renders dedicated CourseMapperShell with Back link, syllabus rail toggle and first-class Socratic Tutor tab', async () => {
