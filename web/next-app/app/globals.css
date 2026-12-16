@@ -36,15 +36,46 @@
        reinforce it. Kept apart from the chart series, which encode data. */
     --league-bronze: #92522A;
     --league-bronze-soft: #D7A27C;
+    --league-bronze-hi: #FAD8B8;
+    --league-bronze-lit: #D88A52;
+    --league-bronze-mid: #A25728;
+    --league-bronze-deep: #5A2B0E;
+    --league-bronze-rim: #3E1C07;
     --league-silver: #6F7A87;
     --league-silver-soft: #C0C9D4;
+    --league-silver-hi: #FFFFFF;
+    --league-silver-lit: #DCE4EE;
+    --league-silver-mid: #8A97A8;
+    --league-silver-deep: #465261;
+    --league-silver-rim: #2B3440;
     --league-gold: #946200;
     --league-gold-soft: #E4BC55;
+    --league-gold-hi: #FFF7CC;
+    --league-gold-lit: #F2C447;
+    --league-gold-mid: #BE8207;
+    --league-gold-deep: #6C4200;
+    --league-gold-rim: #482B00;
+    --league-gold-glow: rgba(212, 152, 16, 0.32);
     --league-platinum: #4F7795;
     --league-platinum-soft: #B4D1E4;
+    --league-platinum-hi: #FFFFFF;
+    --league-platinum-lit: #CBE5F8;
+    --league-platinum-mid: #6392B8;
+    --league-platinum-deep: #2B4C69;
+    --league-platinum-rim: #183044;
+    --league-platinum-cyan: #0EA5E9;
+    --league-platinum-glow: rgba(79, 139, 184, 0.30);
     --league-diamond: #0F7C91;
     --league-diamond-soft: #83DEEB;
+    --league-diamond-hi: #FFFFFF;
+    --league-diamond-lit: #8FF0FB;
+    --league-diamond-mid: #169EB6;
+    --league-diamond-deep: #0B4D63;
+    --league-diamond-rim: #062D3E;
     --league-diamond-violet: #6C4CB8;
+    --league-diamond-violet-hi: #D8CCFF;
+    --league-diamond-glow-a: rgba(15, 168, 196, 0.36);
+    --league-diamond-glow-b: rgba(108, 76, 184, 0.44);
     --heat-0: #EBEFF4;
     --heat-1: #C0DAFC;
     --heat-2: #7DAEEC;
@@ -101,15 +132,46 @@
        luminance, so the three remain distinguishable in dark mode. */
     --league-bronze: #E29A63;
     --league-bronze-soft: #F5C9A5;
+    --league-bronze-hi: #FFE6CC;
+    --league-bronze-lit: #EC9F65;
+    --league-bronze-mid: #B7622C;
+    --league-bronze-deep: #5A2A0D;
+    --league-bronze-rim: #2B1103;
     --league-silver: #C6D0DD;
     --league-silver-soft: #E9EFF7;
+    --league-silver-hi: #FFFFFF;
+    --league-silver-lit: #E6EFFA;
+    --league-silver-mid: #9BA9BE;
+    --league-silver-deep: #485568;
+    --league-silver-rim: #1F2630;
     --league-gold: #F0C14B;
     --league-gold-soft: #FBE3A0;
+    --league-gold-hi: #FFFBE2;
+    --league-gold-lit: #FCD562;
+    --league-gold-mid: #D49312;
+    --league-gold-deep: #6F4300;
+    --league-gold-rim: #361F00;
+    --league-gold-glow: rgba(252, 213, 98, 0.38);
     --league-platinum: #9DC9E8;
     --league-platinum-soft: #D6EDFB;
+    --league-platinum-hi: #FFFFFF;
+    --league-platinum-lit: #DFF3FF;
+    --league-platinum-mid: #85BBE4;
+    --league-platinum-deep: #2E5272;
+    --league-platinum-rim: #15283B;
+    --league-platinum-cyan: #7CE8FF;
+    --league-platinum-glow: rgba(124, 232, 255, 0.36);
     --league-diamond: #7FE7F4;
     --league-diamond-soft: #C9FBFF;
-    --league-diamond-violet: #B9A2FF;
+    --league-diamond-hi: #FFFFFF;
+    --league-diamond-lit: #B5FAFF;
+    --league-diamond-mid: #32D0E8;
+    --league-diamond-deep: #0D5674;
+    --league-diamond-rim: #072638;
+    --league-diamond-violet: #A17EFF;
+    --league-diamond-violet-hi: #E5DBFF;
+    --league-diamond-glow-a: rgba(100, 235, 255, 0.45);
+    --league-diamond-glow-b: rgba(161, 126, 255, 0.62);
     --heat-0: #191B1D;
     --heat-1: #06384B;
     --heat-2: #005E82;
@@ -1232,5 +1294,146 @@ select:focus {
   .mathua-badge-cube,
   .mathua-badge-comet {
     animation: none;
+  }
+}
+
+/* 3D Celestial Armillary & Polyhedral League Borders (Direction B).
+   GPU-composited transform, opacity and stroke-dashoffset animations only. */
+@keyframes mathua-league-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mathua-league-spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes mathua-league-dash-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes mathua-league-dash-flow-rev {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 100; }
+}
+
+@keyframes mathua-league-star-pulse {
+  0%, 100% {
+    transform: scale(0.4) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.18) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes mathua-league-diamond-aura {
+  0%, 100% {
+    filter: drop-shadow(0 0 7px var(--league-diamond-glow-a)) drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.34));
+  }
+  50% {
+    filter: drop-shadow(0 0 13px var(--league-diamond-glow-b)) drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.34));
+  }
+}
+
+.mathua-league-shadow {
+  filter: drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.32));
+}
+
+.mathua-league-aura-gold {
+  filter: drop-shadow(0 0 8px var(--league-gold-glow)) drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.34));
+}
+
+.mathua-league-aura-platinum {
+  filter: drop-shadow(0 0 8px var(--league-platinum-glow)) drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.34));
+}
+
+.mathua-league-aura-diamond {
+  animation: mathua-league-diamond-aura 5.5s ease-in-out infinite;
+}
+
+.mathua-league-orbit-bronze {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-cw 18s linear infinite;
+}
+
+.mathua-league-orbit-silver {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-cw 12s linear infinite;
+}
+
+.mathua-league-orbit-gold-slow {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-cw 24s linear infinite;
+}
+
+.mathua-league-orbit-gold-fast {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-ccw 10s linear infinite;
+}
+
+.mathua-league-orbit-plat-cw {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-cw 16s linear infinite;
+}
+
+.mathua-league-orbit-plat-ccw {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-ccw 16s linear infinite;
+}
+
+.mathua-league-orbit-diam-cw {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-cw 14s linear infinite;
+}
+
+.mathua-league-orbit-diam-ccw {
+  transform-origin: 50px 50px;
+  animation: mathua-league-spin-ccw 14s linear infinite;
+}
+
+.mathua-league-flow-plat {
+  stroke-dasharray: 18 32;
+  animation: mathua-league-dash-flow 5s linear infinite;
+}
+
+.mathua-league-flow-diam {
+  stroke-dasharray: 18 32;
+  animation: mathua-league-dash-flow-rev 4s linear infinite;
+}
+
+.mathua-league-star-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mathua-league-star-pulse 2.8s ease-in-out infinite;
+}
+
+.mathua-league-star-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mathua-league-star-pulse 2.8s ease-in-out -1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mathua-league-aura-diamond,
+  .mathua-league-orbit-bronze,
+  .mathua-league-orbit-silver,
+  .mathua-league-orbit-gold-slow,
+  .mathua-league-orbit-gold-fast,
+  .mathua-league-orbit-plat-cw,
+  .mathua-league-orbit-plat-ccw,
+  .mathua-league-orbit-diam-cw,
+  .mathua-league-orbit-diam-ccw,
+  .mathua-league-flow-plat,
+  .mathua-league-flow-diam,
+  .mathua-league-star-a,
+  .mathua-league-star-b {
+    animation: none;
+  }
+  .mathua-league-aura-diamond {
+    filter: drop-shadow(0 0 8px var(--league-diamond-glow-a)) drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.34));
   }
 }

@@ -43,4 +43,16 @@ describe('LeagueAvatar', () => {
     expect(large.container.querySelectorAll('path').length).toBeGreaterThan(0)
   })
 
+  it('scopes SVG gradient IDs uniquely per avatar and layers 3D armillary rings on silver and gold', () => {
+    const { container } = render(
+      <>
+        <LeagueAvatar seed="a" name="Ada" tier="silver" weeklyXp={100} size={72} />
+        <LeagueAvatar seed="b" name="Noether" tier="gold" weeklyXp={200} size={72} />
+      </>,
+    )
+    const gradIds = Array.from(container.querySelectorAll('linearGradient, radialGradient')).map((el) => el.id)
+    expect(gradIds.length).toBeGreaterThan(0)
+    expect(new Set(gradIds).size).toBe(gradIds.length)
+    expect(container.querySelectorAll('ellipse').length).toBeGreaterThanOrEqual(3)
+  })
 })
