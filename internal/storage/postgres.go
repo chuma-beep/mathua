@@ -1743,6 +1743,35 @@ func pgAuthMigrate(db *sql.DB) error {
 	if err := ensureUsernameUniqueIndexPostgres(db); err != nil {
 		return err
 	}
+	// Trigram indexes keep the admin account search bounded as the learner
+	// table grows. The extension is optional in some managed Postgres setups,
+	// so a failure here logs and leaves the sequential scan working.
+	if err := ensurePgTrgmSearchIndexes(db); err != nil {
+		log.Printf("storage: trigram search indexes unavailable: %v", err)
+	}
+	return nil
+}
+
+// ensurePgTrgmSearchIndexes installs the pg_trgm extension and GIN indexes for
+// the leading-wildcard admin user search. Without them every search scans the
+// whole students table and the identities table; with them Postgres can use an
+// index for the substring patterns the admin page sends.
+func ensurePgTrgmSearchIndexes(db *sql.DB) error {
+	if _, err := db.Exec(`CREATE EXTENSION IF NOT EXISTS pg_trgm`); err != nil {
+		return fmt.Errorf("enable pg_trgm: %w", err)
+	}
+	statements := []string{
+		`CREATE INDEX IF NOT EXISTS idx_students_name_trgm ON students USING gin (name gin_trgm_ops)`,
+		`CREATE INDEX IF NOT EXISTS idx_students_username_trgm ON students USING gin (username gin_trgm_ops)`,
+		`CREATE INDEX IF NOT EXISTS idx_students_email_trgm ON students USING gin (email gin_trgm_ops)`,
+		`CREATE INDEX IF NOT EXISTS idx_students_id_trgm ON students USING gin (id gin_trgm_ops)`,
+		`CREATE INDEX IF NOT EXISTS idx_identities_email_trgm ON identities USING gin (email gin_trgm_ops)`,
+	}
+	for _, stmt := range statements {
+		if _, err := db.Exec(stmt); err != nil {
+			return fmt.Errorf("create trigram index: %w", err)
+		}
+	}
 	return nil
 }
 
@@ -3795,7 +3824,7 @@ func searchAdminUsersPG(q adminQueryerPG, query string, badges BadgeFilter, limi
 			placeholders[i] = fmt.Sprintf("$%d", len(args))
 		}
 		where = append(where, fmt.Sprintf(
-			`(id LIKE %s ESCAPE '\' OR email LIKE %s ESCAPE '\' OR username LIKE %s ESCAPE '\' OR name LIKE %s ESCAPE '\' OR EXISTS (SELECT 1 FROM identities i WHERE i.student_id = students.id AND i.email != '' AND i.email LIKE %s ESCAPE '\'))`,
+			`(id ILIKE %s ESCAPE '\' OR email ILIKE %s ESCAPE '\' OR username ILIKE %s ESCAPE '\' OR name ILIKE %s ESCAPE '\' OR EXISTS (SELECT 1 FROM identities i WHERE i.student_id = students.id AND i.email != '' AND i.email ILIKE %s ESCAPE '\'))`,
 			placeholders[0], placeholders[1], placeholders[2], placeholders[3], placeholders[4]))
 	}
 	switch badges {

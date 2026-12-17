@@ -1,7 +1,7 @@
 'use client'
 
 import AdminShell from '@/components/admin/AdminShell'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import SectionHeader from '../../../components/SectionHeader'
 import ConfirmDialog from '../../../components/ConfirmDialog'
@@ -199,11 +199,24 @@ export default function AdminUsersPage() {
   const [messageSendEmail, setMessageSendEmail] = useState(true)
   const [sentThreadId, setSentThreadId] = useState('')
   const [busy, setBusy] = useState(false)
+  const [searching, setSearching] = useState(false)
+  const requestSeq = useRef(0)
 
   const load = useCallback((q: string, badges: BadgeFilter) => {
+    const seq = ++requestSeq.current
+    setSearching(true)
     searchAdminUsers(q, badges === 'all' ? undefined : badges)
-      .then((res) => { setUsers(res.users); setListError('') })
-      .catch((e) => setListError(getErrorMessage(e)))
+      .then((res) => {
+        if (seq !== requestSeq.current) return
+        setUsers(res.users)
+        setListError('')
+        setSearching(false)
+      })
+      .catch((e) => {
+        if (seq !== requestSeq.current) return
+        setListError(getErrorMessage(e))
+        setSearching(false)
+      })
   }, [])
 
   useEffect(() => { load('', 'all') }, [load])
@@ -368,6 +381,10 @@ export default function AdminUsersPage() {
             </button>
           )}
         </form>
+
+        {searching && users !== null ? (
+          <p role="status" className="mb-3 font-mono text-[11px] text-mathua-muted">Searching accounts…</p>
+        ) : null}
 
         {actionError && (
           <p role="alert" className="mb-4 border border-mathua-red bg-mathua-surface p-4 font-mono text-xs text-mathua-red">
