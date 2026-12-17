@@ -2,7 +2,7 @@
 
 Status: draft, 2026-11-14.
 
-Copy for the launch week. Keep the claims to what the product does today. Do not promise email or push reminders until their providers are configured.
+Copy for the launch week. Keep the claims to what the product does today. Email reminders are on by default for verified addresses and can be turned off in Settings. Do not promise push reminders until a provider is configured.
 
 ## Boilerplate
 
@@ -120,7 +120,16 @@ I would welcome feedback from teachers, tutors and maintainers.
 
 ## Discord
 
-Mathua now has 3,030 concepts across 25 domains, a new Optimization domain with 200 concepts and in-app reminders for reviews, study days, milestones and inactivity.
+Mathua Plus is now live, and the complete core learning loop stays free: the 3,030-concept curriculum across 25 domains, adaptive diagnostic, worked lessons, generated practice, mastery checks, FSRS-6 spaced review, concept graph and leaderboards.
+
+Mathua Plus adds:
+
+- Course Mapper: upload a syllabus or textbook PDF, or connect Google Drive, OneDrive or Canvas, then map topics onto Mathua's prerequisite graph and ask questions against your course files.
+- Socratic Reasoning Lab: step-by-step tutoring and proof feedback with a 0-5 skill map.
+- Bring your own AI key: connect a provider in Settings and switch models across Course Mapper, Reasoning Lab and the assistant.
+- MCP connections: connect https://mathua.com/api/mcp to supported AI tools over OAuth 2.1 or a read-only personal access token.
+
+Open-source contributors with merged work receive complimentary Mathua Plus access when they sign in with GitHub, along with an optional Contributor badge that can be hidden at any time in Settings. Review, study, milestone and inactivity reminders appear in-app, and email reminders are on by default for verified addresses.
 
 The hosted site is at mathua.com. If you find a question that is wrong, use the report button. If you want to help, the repository has good first issues.
 

@@ -104,7 +104,7 @@ Review the numbers weekly. Change one thing at a time.
 
 - **One Fly machine.** A launch spike can saturate the API while the Worker keeps serving static pages. Watch response time and scale the machine before the Show HN post.
 - **No offsite backup yet.** Enable R2 and Litestream before the launch week, not after.
-- **Email and push are not configured.** Do not market reminders by email or push. In-app reminders work today.
+- **Push is not configured, and email depends on verified addresses.** Email reminders are on by default for verified addresses and can be turned off in Settings. Do not market push reminders. In-app reminders work today.
 - **Content quality.** A launch brings more reports. Keep the report queue below five open items and publish the fixes.
 - **Maintainer bandwidth.** A launch week is a support week. Block the calendar and keep the scope to fixes, not new features.
 

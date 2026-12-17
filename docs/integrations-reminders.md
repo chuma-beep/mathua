@@ -84,10 +84,12 @@ substitutes for them.
 
 ## Decisions that block a build
 
-- **Notifications channel.** A background read can finish after the learner
-  leaves the page. Telling them needs an email or push channel, a consent
-  record and a retention rule. No notification is sent today. Pick the channel
-  before that build starts.
+- **Background-read notifications.** A background read can finish after the
+  learner leaves the page. The learner notification pipeline now handles review,
+  study, milestone, inactivity and direct-message notices through in-app and
+  email channels, with push available when configured. No integration
+  background read sends a notification yet. Decide which events are worth
+  sending and which channel carries them before that build starts.
 - **Public provider catalog.** A second and third provider follow the same
   pattern as Google. The order matters less than the review: each new scope is
   a new consent sentence.
