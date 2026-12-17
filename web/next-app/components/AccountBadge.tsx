@@ -5,7 +5,7 @@ import type { AccountBadgeKind, Entitlement } from '../lib/api'
 
 const BADGE_META: Record<AccountBadgeKind, { label: string; title: string }> = {
   contributor: {
-    label: 'Contributor',
+    label: 'Contributor · Plus',
     title: 'Mathua Contributor',
   },
   plus: {
@@ -35,6 +35,20 @@ export function resolveAccountBadge(entitlement?: Entitlement | null): AccountBa
     return 'plus'
   }
   return null
+}
+
+// The admin list and account detail carry the resolved Plus summary rather than the
+// entitlement payload. This applies the same precedence as resolveAccountBadge so the
+// emblem staff see matches the one the learner sees.
+export function resolveAdminAccountBadge(
+  role?: string | null,
+  plus?: { active?: boolean; access_source?: string } | null,
+): AccountBadgeKind | null {
+  if (role === 'owner' || role === 'admin') return null
+  if (!plus?.active) return null
+  if (plus.access_source === 'owner' || plus.access_source === 'admin') return null
+  if (plus.access_source === 'contributor') return 'contributor'
+  return 'plus'
 }
 
 function ContributorCubeSvg({ idPrefix }: { idPrefix: string }) {
@@ -137,24 +151,38 @@ export default function AccountBadge({
   if (!kind) return null
   const meta = BADGE_META[kind]
   const sizeClass = compact ? 'h-5 w-5' : 'h-[22px] w-[22px]'
-  const mark = (
+  const emblem = (emblemKind: AccountBadgeKind, label: string) => (
     <span
       role="img"
-      aria-label={meta.title}
-      title={meta.title}
+      aria-label={label}
+      title={label}
       className={`inline-flex shrink-0 items-center justify-center select-none ${sizeClass}`}
     >
-      {kind === 'contributor' ? (
+      {emblemKind === 'contributor' ? (
         <ContributorCubeSvg idPrefix={idPrefix} />
       ) : (
         <PlusInfinitySvg idPrefix={idPrefix} />
       )}
     </span>
   )
-  if (!showLabel) return mark
+  // A contributor grant includes every Plus capability, so contributors carry the
+  // contributor cube and the Plus loop together. The cube leads as the rarer status.
+  const marks = (
+    <span className="inline-flex shrink-0 items-center gap-0.5">
+      {kind === 'contributor' ? (
+        <>
+          {emblem('contributor', 'Mathua Contributor')}
+          {emblem('plus', 'Mathua Plus')}
+        </>
+      ) : (
+        emblem('plus', 'Mathua Plus')
+      )}
+    </span>
+  )
+  if (!showLabel) return marks
   return (
     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-mathua-secondary">
-      {mark}
+      {marks}
       <span>{meta.label}</span>
     </span>
   )

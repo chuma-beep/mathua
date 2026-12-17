@@ -181,6 +181,28 @@ describe('the account list', () => {
     })
   })
 
+  it('shows the contributor and Plus emblems beside account names', async () => {
+    vi.mocked(searchAdminUsers).mockResolvedValue({
+      users: [
+        user({
+          id: 'c1',
+          name: 'Cora',
+          plus: { active: true, access_source: 'contributor', can_grant: false, can_revoke: false },
+        }),
+        user({
+          id: 'p1',
+          name: 'Pat',
+          plus: { active: true, access_source: 'admin_grant', can_grant: false, can_revoke: true },
+        }),
+      ],
+    })
+
+    render(<AdminUsersPage />)
+    await screen.findByText('Cora')
+    expect(screen.getByRole('img', { name: 'Mathua Contributor' }).querySelector('svg')).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: 'Mathua Plus' })).toHaveLength(2)
+  })
+
   it('lets an administrator send a direct message from the user list', async () => {
     vi.mocked(searchAdminUsers).mockResolvedValue({
       users: [

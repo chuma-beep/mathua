@@ -70,6 +70,17 @@ describe('admin account detail avatar', () => {
     expect(avatar.getAttribute('src')).toBe('https://api.dicebear.com/10.x/notionists/svg?seed=ada-seed')
   })
 
+  it('shows the contributor emblem for an approved contributor', async () => {
+    vi.mocked(getAdminUser).mockResolvedValue({
+      ...BASE,
+      plus: { active: true, access_source: 'contributor', can_grant: false, can_revoke: false },
+    })
+    render(<AdminUserDetailPage />)
+    const badge = await screen.findByRole('img', { name: 'Mathua Contributor' })
+    expect(badge.querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Mathua Plus' }).querySelector('svg')).toBeInTheDocument()
+  })
+
   it('keeps a custom avatar on the API origin', async () => {
     vi.mocked(getAdminUser).mockResolvedValue({
       ...BASE,

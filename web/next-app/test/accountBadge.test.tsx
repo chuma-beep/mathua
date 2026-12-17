@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import AccountBadge, { resolveAccountBadge } from '../components/AccountBadge'
+import AccountBadge, { resolveAccountBadge, resolveAdminAccountBadge } from '../components/AccountBadge'
 import BillingSettings from '../components/settings/BillingSettings'
 import PrivacySettings from '../components/settings/PrivacySettings'
 
@@ -40,19 +40,27 @@ describe('AccountBadge and opt-out controls', () => {
         capabilities: [],
       }),
     ).toBeNull()
+
+    expect(resolveAdminAccountBadge('student', { active: true, access_source: 'contributor' })).toBe('contributor')
+    expect(resolveAdminAccountBadge('student', { active: true, access_source: 'admin_grant' })).toBe('plus')
+    expect(resolveAdminAccountBadge('owner', { active: true, access_source: 'owner' })).toBeNull()
+    expect(resolveAdminAccountBadge('admin', { active: true, access_source: 'admin' })).toBeNull()
+    expect(resolveAdminAccountBadge('student', { active: false, access_source: 'free' })).toBeNull()
   })
 
   it('renders 3D SVG emblems for Contributor and Plus and nothing when unset', () => {
     const { rerender, container } = render(<AccountBadge kind="contributor" />)
     const contribBadge = screen.getByRole('img', { name: 'Mathua Contributor' })
     expect(contribBadge.querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Mathua Plus' }).querySelector('svg')).toBeInTheDocument()
 
     rerender(<AccountBadge kind="plus" compact />)
     const plusBadge = screen.getByRole('img', { name: 'Mathua Plus' })
     expect(plusBadge.querySelector('svg')).toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: 'Mathua Contributor' })).toBeNull()
 
     rerender(<AccountBadge kind="contributor" showLabel />)
-    expect(screen.getByText('Contributor')).toBeInTheDocument()
+    expect(screen.getByText('Contributor · Plus')).toBeInTheDocument()
 
     rerender(<AccountBadge kind={null} />)
     expect(container).toBeEmptyDOMElement()
@@ -80,7 +88,8 @@ describe('AccountBadge and opt-out controls', () => {
     )
 
     expect(screen.getByRole('img', { name: 'Mathua Contributor' }).querySelector('svg')).toBeInTheDocument()
-    expect(screen.getByText('Contributor')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Mathua Plus' }).querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByText('Contributor · Plus')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Hide my badge' }))
     expect(onShowBadges).toHaveBeenCalledWith(false)
   })

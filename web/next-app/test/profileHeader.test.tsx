@@ -86,6 +86,28 @@ describe('ProfileHeader', () => {
     expect(screen.getByRole('link', { name: /Plan your learning/ }).getAttribute('href')).toBe('/plan')
   })
 
+  it('puts the league frame around the picture and the account badge beside it', () => {
+    const { container } = render(
+      <ProfileHeader
+        name="Tester"
+        scores={scores}
+        catalogue={catalogue}
+        progress={progress}
+        avatarSeed="s1"
+        leagueTier="gold"
+        leagueWeeklyXp={120}
+        accountBadge="contributor"
+      />,
+    )
+    expect(container.querySelector('[data-league-frame="gold"]')).toBeTruthy()
+    const badge = screen.getByRole('img', { name: 'Mathua Contributor' })
+    expect(badge.querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Mathua Plus' }).querySelector('svg')).toBeInTheDocument()
+    const region = screen.getByRole('region', { name: 'Where you are' })
+    expect(region.contains(badge)).toBe(false)
+    expect(badge.compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('shows the profile picture as a circle on the left', () => {
     render(
       <ProfileHeader

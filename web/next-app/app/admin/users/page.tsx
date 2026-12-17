@@ -6,6 +6,7 @@ import Link from 'next/link'
 import SectionHeader from '../../../components/SectionHeader'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import LeagueAvatar from '../../../components/LeagueAvatar'
+import AccountBadge, { resolveAdminAccountBadge } from '../../../components/AccountBadge'
 import { Skeleton } from '../../../components/ui/skeleton'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '../../../components/ui/table'
 import {
@@ -462,6 +463,7 @@ export default function AdminUsersPage() {
                               >
                                 {labelFor(u)}
                               </Link>
+                              <AccountBadge kind={resolveAdminAccountBadge(u.role, u.plus)} compact />
                               <span className="md:hidden"><RoleBadge role={u.role} /></span>
                               <span className="md:hidden"><PlusBadge plus={u.plus} /></span>
                               <span className="md:hidden"><BadgeVisibilityBadge shown={badgeShown(u)} /></span>

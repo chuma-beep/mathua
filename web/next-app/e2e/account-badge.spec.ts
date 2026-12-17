@@ -142,8 +142,9 @@ test('a Plus learner sees the badge in the profile sidebar and header', async ({
   await expect(sidebar).toBeVisible({ timeout: 30_000 })
   await expect(sidebar.getByRole('img', { name: 'Mathua Plus' })).toBeVisible()
 
-  const header = page.locator('#profile-main #position')
+  const header = page.getByTestId('profile-header')
   await expect(header.getByRole('img', { name: 'Mathua Plus' })).toBeVisible({ timeout: 30_000 })
+  await expect(header.locator('[data-league-frame="bronze"]')).toBeVisible()
 })
 
 test('leaderboard and league rows render the badge the server sends', async ({ page }) => {
@@ -243,7 +244,7 @@ test('a learner who hid their badge sees none on profile', async ({ page }) => {
 
   const sidebar = page.getByTestId('profile-sidebar')
   await expect(sidebar).toBeVisible({ timeout: 30_000 })
-  await expect(page.locator('#profile-main #position')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('profile-header')).toBeVisible({ timeout: 30_000 })
   await expect(sidebar.getByRole('img', { name: 'Mathua Plus' })).toHaveCount(0)
   await expect(page.getByRole('img', { name: 'Mathua Plus' })).toHaveCount(0)
 })
@@ -256,12 +257,12 @@ test('a free learner has no account badge', async ({ page }) => {
 
   const sidebar = page.getByTestId('profile-sidebar')
   await expect(sidebar).toBeVisible({ timeout: 30_000 })
-  await expect(page.locator('#profile-main #position')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('profile-header')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('img', { name: 'Mathua Plus' })).toHaveCount(0)
   await expect(page.getByRole('img', { name: 'Mathua Contributor' })).toHaveCount(0)
 })
 
-test('a contributor sees the Contributor emblem instead of Plus', async ({ page }) => {
+test('a contributor sees the Contributor cube and the Plus loop', async ({ page }) => {
   await signedIn(page)
   await stubEntitlement(page, CONTRIBUTOR_ENTITLEMENT)
   await stubProfile(page, {})
@@ -270,5 +271,8 @@ test('a contributor sees the Contributor emblem instead of Plus', async ({ page 
   const sidebar = page.getByTestId('profile-sidebar')
   await expect(sidebar).toBeVisible({ timeout: 30_000 })
   await expect(sidebar.getByRole('img', { name: 'Mathua Contributor' })).toBeVisible()
-  await expect(page.getByRole('img', { name: 'Mathua Plus' })).toHaveCount(0)
+  await expect(sidebar.getByRole('img', { name: 'Mathua Plus' })).toBeVisible()
+  const header = page.getByTestId('profile-header')
+  await expect(header.getByRole('img', { name: 'Mathua Contributor' })).toBeVisible({ timeout: 30_000 })
+  await expect(header.getByRole('img', { name: 'Mathua Plus' })).toBeVisible()
 })

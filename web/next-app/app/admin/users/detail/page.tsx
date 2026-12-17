@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import SectionHeader from '../../../../components/SectionHeader'
 import LeagueAvatar from '../../../../components/LeagueAvatar'
+import AccountBadge, { resolveAdminAccountBadge } from '../../../../components/AccountBadge'
 import { dicebearUrl, isDicebearStyle } from '../../../../lib/dicebear'
 import {
   API_BASE,
@@ -236,7 +237,10 @@ function AccountDetail() {
             <section className="border border-mathua-border bg-mathua-surface p-4">
               <div className="flex items-center gap-3">
                 <UserAvatar user={data.user} avatar={data.avatar} leagueTier={data.league_tier} xpTotal={data.xp_total} />
-                <h2 className="font-mono text-sm text-mathua-primary">{labelFor(data.user)}</h2>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="font-mono text-sm text-mathua-primary">{labelFor(data.user)}</h2>
+                  <AccountBadge kind={resolveAdminAccountBadge(data.user.role, data.plus)} />
+                </div>
               </div>
               <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px] text-mathua-secondary">
                 <div><dt className="text-mathua-muted">Account id</dt><dd className="break-all" title={data.user.id}>{data.user.id}</dd></div>

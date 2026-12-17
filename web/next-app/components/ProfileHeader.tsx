@@ -56,10 +56,13 @@ export default function ProfileHeader({
   const levelNum = LEVEL_NAMES[scores.level] ?? '·'
 
   return (
-    <div className="border-[0.5px] border-mathua-border p-4 sm:px-5 w-full max-w-full min-w-0 overflow-hidden">
+    <div
+      data-testid="profile-header"
+      className="border-[0.5px] border-mathua-border p-4 sm:px-5 w-full max-w-full min-w-0 overflow-hidden"
+    >
       <div className="flex items-start gap-4 min-w-0">
-        {/* The profile picture and its earned league frame. */}
-        <div className="shrink-0">
+        {/* The profile picture, its earned league frame, and the account badge beside it. */}
+        <div className="flex shrink-0 items-center gap-1.5">
           <LeagueAvatar
             tier={leagueTier}
             weeklyXp={leagueWeeklyXp}
@@ -69,11 +72,11 @@ export default function ProfileHeader({
             url={avatarUrl}
             preset={avatarPreset ?? undefined}
           />
+          <AccountBadge kind={accountBadge} />
         </div>
         <section id="position" aria-label="Where you are" className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-mathua-primary break-words [overflow-wrap:anywhere]">
             <span>{name} · LV {levelNum} {scores.level}</span>
-            <AccountBadge kind={accountBadge} />
           </p>
           <p className="mt-1.5 font-mono text-[11px] text-mathua-secondary break-words [overflow-wrap:anywhere]">
             {counts.mastered} of {counts.unlocked} you can reach · {scores.xp_total.toLocaleString()} XP all-time · {scores.xp_today}/{scores.daily_xp_goal} XP today (net) · {scores.current_streak} day{scores.current_streak !== 1 ? 's' : ''} streak
