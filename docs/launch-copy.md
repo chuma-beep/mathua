@@ -72,7 +72,7 @@ The architecture choices that might interest this community:
 - An edge guard requires a shared secret on API requests, so the Fly origin cannot be called directly around the Cloudflare Worker.
 - Everything is embeddable and self-hostable, with Docker Compose in the repository.
 
-Repository: https://github.com/chuma-beep/mathua
+Repository: https://github.com/mathua-com/mathua
 
 I would appreciate a review of the storage and scheduler design and any advice on making the contributor path easier.
 
@@ -104,7 +104,7 @@ Review uses FSRS-6. Mastered concepts come back before they decay, and reviews b
 
 It is Go, Next.js, SQLite or Postgres, MIT licensed and self-hostable.
 
-Hosted at mathua.com. Repository: github.com/chuma-beep/mathua
+Hosted at mathua.com. Repository: github.com/mathua-com/mathua
 
 ## LinkedIn
 
@@ -132,6 +132,8 @@ Mathua Plus adds:
 Open-source contributors with merged work receive complimentary Mathua Plus access when they sign in with GitHub, along with an optional Contributor badge that can be hidden at any time in Settings. Review, study, milestone and inactivity reminders appear in-app, and email reminders are on by default for verified addresses.
 
 The hosted site is at mathua.com. If you find a question that is wrong, use the report button. If you want to help, the repository has good first issues.
+
+Mathua Domains is open for contributors too. The [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1) tracks 25 domain hubs and 32 views, and Wave 1 has seven paired pilot concepts (14 lesson and problem-generator tasks) in `real_analysis`, `probability_theory`, `linear_algebra` and `calc1`. Each task links its partner, includes the exact lesson or generator path and audit evidence, and uses the peer review rubric in `docs/mathua-domains.md`. Look for `good first issue` and `reward:contributor` tasks; merged reviewed work can qualify for Contributor status and complimentary Plus. If you teach or know a domain, ask to review a task.
 
 ## Replies to common questions
 

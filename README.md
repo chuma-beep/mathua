@@ -16,7 +16,7 @@
 
 <br>
 
-**[Start learning at mathua.com](https://mathua.com)** · **[Star Mathua on GitHub](https://github.com/chuma-beep/mathua)**
+**[Start learning at mathua.com](https://mathua.com)** · **[Star Mathua on GitHub](https://github.com/mathua-com/mathua)**
 
 </div>
 
@@ -44,7 +44,7 @@ The hosted version is at **[mathua.com](https://mathua.com)**. No account is nee
 
 ### Build from source
 ```bash
-git clone https://github.com/chuma-beep/mathua.git
+git clone https://github.com/mathua-com/mathua.git
 cd mathua
 
 go build -o bin/mathua ./cmd/mathua
@@ -181,7 +181,9 @@ The five-layer architecture, UI, API, Core Engine, Grading, Storage, is fully do
 
 The most impactful contributions are new concepts and improved generators. Adding a concept requires exactly three things: a JSON entry in the concept graph, a Go generator function and a fuzz test. Adding a lesson shard requires exactly 3 KPs per concept (`data/lessons/kp/<id>.json`) with verified section refs. See **[`CONTRIBUTING.md`](CONTRIBUTING.md)** for the quick-start guide and the full **[contributing docs](/docs/contributing)** for the detailed walkthrough with code examples and field schemas.
 
-If Mathua is useful to you, a star on GitHub helps other learners find it: **[github.com/chuma-beep/mathua](https://github.com/chuma-beep/mathua)**.
+For planned domain work, use the **[Mathua Domains project](https://github.com/orgs/mathua-com/projects/1)** and the **[domain overhaul rubric and peer review workflow](docs/mathua-domains.md)**. Wave 1 has paired lesson and problem tasks in `probability_theory`, `linear_algebra`, `calc1` and a `real_analysis` pilot, grouped by subdomain under each domain hub. The `reward:contributor` label marks eligible work; a maintainer awards Contributor status after substantive reviewed contributions merge.
+
+If Mathua is useful to you, a star on GitHub helps other learners find it: **[github.com/mathua-com/mathua](https://github.com/mathua-com/mathua)**.
 
 ---
 

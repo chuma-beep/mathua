@@ -2,12 +2,14 @@
 
 Mathua is community-built. Someone added every concept, every generator and every line of the concept graph. They wanted to help others learn math better. The most useful thing you can contribute is a new concept and it takes exactly three pieces.
 
+For planned domain work, start from the **[Mathua Domains project](https://github.com/orgs/mathua-com/projects/1)** and follow the **[domain overhaul rubric and peer review workflow](docs/mathua-domains.md)**. Wave 1 pilot tasks are paired lesson and problem issues grouped by subdomain under each domain hub. The `reward:contributor` label marks eligibility only; a maintainer awards Contributor status after substantive reviewed work merges.
+
 ## Quick start
 
 Clone the repo and make sure the web server works:
 
 ```bash
-git clone https://github.com/chuma-beep/mathua.git
+git clone https://github.com/mathua-com/mathua.git
 cd mathua
 
 go build ./cmd/mathua
@@ -264,8 +266,9 @@ A second audit guards the lesson corpus (`python3 scripts/audit_lessons.py:191`)
 5. (Recommended) Add KP shards under `data/lessons/kp/`.
 6. Run `go test ./...`, `go run scripts/validate_graph.go` and `python3 scripts/audit_lessons.py` locally.
 7. Content waves change the corpus size, run `python3 scripts/counts.py --write` to refresh the counts in the docs (CI runs `--check` and fails on drift).
-7. Open a PR. The CI pipeline runs the validator and all tests automatically.
-8. A maintainer reviews the concept ordering, thresholds and generator quality.
+8. Open a PR. The CI pipeline runs the validator and all tests automatically.
+9. A maintainer reviews the concept ordering, thresholds and generator quality.
+10. For a Mathua Domains task, follow the paired issue, include the Verification Note from the PR template and request the rubric review named in `docs/mathua-domains.md`.
 
 Reviews usually happen within a few days. If a week passes with no response, ping the thread. We read every PR.
 

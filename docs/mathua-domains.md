@@ -165,14 +165,26 @@ The repository template at `.github/pull_request_template.md` carries this block
 
 ## 9. GitHub Setup
 
-The repository-side assets are in place: this guide, issue templates, PR template, labels and `scripts/mathua_domains.py`. The script builds one hub issue per subject domain from `data/concepts/*.json` and `docs/audit/reviews/*.json`.
+The repository-side assets are in place: this guide, issue templates, PR template, labels, the hub and pilot seeding script `scripts/mathua_domains.py` and the public [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1). The script builds one hub issue per subject domain from `data/concepts/*.json` and `docs/audit/reviews/*.json` and seeds paired Wave 1 pilot tasks.
 
 ```bash
-# Dry run: inspect the hub titles and body preview
-python3 scripts/mathua_domains.py
+# Dry run: inspect hub coverage and the 7 paired pilot concepts (14 tasks)
+python3 scripts/mathua_domains.py --seed-pilot
 
 # Apply labels and hub issues once the Project accepts items
-python3 scripts/mathua_domains.py --apply --project-url 'https://github.com/orgs/mathua-com/projects/<number>'
+python3 scripts/mathua_domains.py --apply --project-url 'https://github.com/orgs/mathua-com/projects/1'
+
+# Seed or refresh the Wave 1 pilot tasks and Project fields
+python3 scripts/mathua_domains.py --apply --seed-pilot --project-url 'https://github.com/orgs/mathua-com/projects/1'
 ```
 
-Create the single Project first and give it the fields listed in Section 1. Each hub pins the Project view filtered to its `domain:<slug>` label. The script skips existing hubs by title, so rerunning updates their bodies instead of creating duplicates.
+Each hub pins the Project view filtered to its `domain:<slug>` label. The script is idempotent by title: rerunning updates hub and task bodies in place instead of creating duplicates.
+
+The pilot seeds paired `[Lesson] <concept>` and `[Problems] <concept>` issues for seven concepts:
+
+- `real_analysis`: `calc.limit.supremum`, `calc.limit.uniform_continuity`, `calc.seq.cauchy` and `calc.integral.riemann_criteria` (proof-heavy pilot, two-reviewer sign-off)
+- `probability_theory`: `prob.comb.birthday`
+- `linear_algebra`: `linalg.det.properties`
+- `calc1`: `calc.limit.numeric` (Starter)
+
+Each issue links its paired task and domain hub. Labels are `track:lesson` or `track:problems`, `domain:<slug>`, `wave:1` and `reward:contributor`; `help wanted` and `good first issue` are added to the two Starter concepts. The Project fields are set to the domain and subdomain, the track, `Wave = 1`, the issue difficulty (`Starter`, `Standard` or `Advanced`) and `Review state = Not reviewed`. The bodies carry the lesson or generator paths, audit evidence, rubric acceptance criteria and the Verification Note required in the PR.
