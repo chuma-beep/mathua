@@ -8,7 +8,7 @@ not a subject domain with lessons and generators.
 
 Usage:
   python3 scripts/mathua_domains.py
-  python3 scripts/mathua_domains.py --apply --project-url https://github.com/users/chuma-beep/projects/1
+  python3 scripts/mathua_domains.py --apply --project-url https://github.com/orgs/mathua-com/projects/1
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONCEPTS_DIR = os.path.join(ROOT, "data", "concepts")
 REVIEWS_DIR = os.path.join(ROOT, "docs", "audit", "reviews")
-REPO = "chuma-beep/mathua"
+REPO = "mathua-com/mathua"
 WAVE1 = {"probability_theory", "linear_algebra", "calc1", "real_analysis"}
 
 LABELS = {
@@ -209,7 +209,7 @@ def main():
     args = parser.parse_args()
     domains = load_domains()
     reviews = load_reviews()
-    project_url = args.project_url or "https://github.com/users/chuma-beep/projects/PROJECT_NUMBER"
+    project_url = args.project_url or "https://github.com/orgs/mathua-com/projects/PROJECT_NUMBER"
 
     if args.slug:
         if args.slug not in domains:

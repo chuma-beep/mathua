@@ -172,7 +172,7 @@ The repository-side assets are in place: this guide, issue templates, PR templat
 python3 scripts/mathua_domains.py
 
 # Apply labels and hub issues once the Project accepts items
-python3 scripts/mathua_domains.py --apply --project-url 'https://github.com/users/chuma-beep/projects/<number>'
+python3 scripts/mathua_domains.py --apply --project-url 'https://github.com/orgs/mathua-com/projects/<number>'
 ```
 
 Create the single Project first and give it the fields listed in Section 1. Each hub pins the Project view filtered to its `domain:<slug>` label. The script skips existing hubs by title, so rerunning updates their bodies instead of creating duplicates.
