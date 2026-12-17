@@ -1,0 +1,37 @@
+name: Domain hub
+description: Umbrella issue for one math domain overhaul
+title: "Domain overhaul: <domain>"
+labels: ["kind:domain-hub"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Generated domain hubs group tasks by subdomain and pin the filtered Project view. Use this form only for a manual hub draft. See docs/domain-overhauls.md for the definition of done.
+  - type: input
+    id: domain
+    attributes:
+      label: Domain slug
+      description: Exact slug used by domain:<slug> labels and data/concepts/<slug>.json
+      placeholder: probability_theory
+    validations:
+      required: true
+  - type: input
+    id: wave
+    attributes:
+      label: Wave
+      description: Wave 1 or tracking-only
+      placeholder: wave:1
+  - type: input
+    id: project
+    attributes:
+      label: Filtered Project view URL
+      description: Link to the Domain Overhauls Project filtered to this domain
+    validations:
+      required: true
+  - type: textarea
+    id: scorecard
+    attributes:
+      label: Current scorecard
+      description: Concept count, subdomain count, reviewed lessons, verified generators and open reports
+    validations:
+      required: true

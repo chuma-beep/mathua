@@ -1,0 +1,49 @@
+name: Problem generator task
+description: Harden a generator, pool and grading seam for a concept
+title: "[Problems] <concept id>"
+labels: ["track:problems"]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept ID
+      placeholder: linalg.det.properties
+    validations:
+      required: true
+  - type: input
+    id: subdomain
+    attributes:
+      label: Domain and subdomain
+      placeholder: linear_algebra / linear_algebra.determinants
+    validations:
+      required: true
+  - type: input
+    id: paired
+    attributes:
+      label: Linked lesson task
+      description: Cross-link the paired track:lesson issue
+      placeholder: "#124"
+  - type: textarea
+    id: scope
+    attributes:
+      label: Generator scope
+      description: Name the Go package, generator, grading type and audit or production report evidence
+    validations:
+      required: true
+  - type: checkboxes
+    id: rubric
+    attributes:
+      label: Rubric B acceptance
+      options:
+        - label: Answer key independently derived and checked against edge inputs
+        - label: Degenerate and boundary cases guarded
+        - label: Explanations dynamically match the generated instance
+        - label: Parameterization varies structure, signs or solution paths
+        - label: Repetitive and trivial degeneracies are filtered or bounded
+        - label: Difficulty tiers introduce real conceptual or algebraic complexity
+        - label: Generator fuzz tests pass without weakening assertions
+        - label: Pool diversity ratchet passes without weakening assertions
+        - label: Expected answer is cleanly enterable in MathLive on desktop and mobile
+        - label: Equivalent forms round-trip through grading/sympy_service.py
+        - label: GradeAnswer replay need is stated for production wrong-answer reports
+        - label: Verification Note is complete in the PR

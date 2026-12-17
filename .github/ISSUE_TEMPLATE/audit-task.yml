@@ -1,0 +1,36 @@
+name: Audit task
+description: Audit untouched concepts for mathematical and pedagogical issues
+title: "[Audit] <domain or concept>"
+labels: ["track:audit"]
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: Audit scope
+      description: Domain, subdomain or concept IDs
+      placeholder: probability_theory / probability_theory.characteristic
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Audit method
+      description: Rubric applied, sample or full coverage and review evidence file
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Expected output
+      description: Review records under docs/audit/reviews and follow-up lesson, problem or graph tasks
+    validations:
+      required: true
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: Acceptance
+      options:
+        - label: Every audited concept has a review record
+        - label: Findings name mathematical issues and edge cases
+        - label: Follow-up tasks are opened with rubric checklists
+        - label: No open PR is tracked by this audit issue

@@ -1,0 +1,59 @@
+name: Lesson task
+description: Rewrite or verify a lesson and its 3-KP shards
+title: "[Lesson] <concept id>"
+labels: ["track:lesson"]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept ID
+      placeholder: prob.chf.definition
+    validations:
+      required: true
+  - type: input
+    id: subdomain
+    attributes:
+      label: Domain and subdomain
+      placeholder: probability_theory / probability_theory.characteristic
+    validations:
+      required: true
+  - type: input
+    id: paired
+    attributes:
+      label: Linked problem task
+      description: Cross-link the paired track:problems issue
+      placeholder: "#123"
+  - type: textarea
+    id: scope
+    attributes:
+      label: Section-level overhaul scope
+      description: Name the lesson file, KP shard, review findings and required rewrite
+    validations:
+      required: true
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Source and license plan
+      options:
+        - Original work written for Mathua
+        - Adapted from OpenStax (CC BY-NC-SA 4.0) with section citation
+        - Adapted from Algebrica (CC BY-NC 4.0) with section citation
+    validations:
+      required: true
+  - type: checkboxes
+    id: rubric
+    attributes:
+      label: Rubric A acceptance
+      options:
+        - label: Every definition states domain, ambient space and edge conditions
+        - label: Every theorem has complete hypotheses
+        - label: Reasoning and proofs have no hidden leaps or division by zero risk
+        - label: Worked examples are independently recomputed
+        - label: Counterexamples are valid
+        - label: Notation is defined before use and stays consistent
+        - label: Prerequisites are respected
+        - label: At least one genuine domain misconception is named and resolved
+        - label: Worked examples align with paired generated practice
+        - label: All 3-KP sections resolve to real matching lesson sections
+        - label: License lineage matches docs/glossary-provenance.md with no copy-paste
+        - label: Verification Note is complete in the PR

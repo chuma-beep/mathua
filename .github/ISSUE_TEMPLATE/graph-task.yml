@@ -1,0 +1,35 @@
+name: Graph task
+description: Fix prerequisites, grading types, duplicate lesson mappings or KP alignment
+title: "[Graph] <scope>"
+labels: ["track:graph"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Domain and subdomain
+      placeholder: real_analysis / real_analysis.limit
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Audit output, duplicate map, report or concept IDs that show the defect
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed graph or mapping change
+      description: Concepts, prerequisites, grading types or lesson mappings to edit
+    validations:
+      required: true
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: Acceptance
+      options:
+        - label: validate_graph.go passes
+        - label: audit_lessons.py passes
+        - label: No duplicate or orphan lesson mapping remains
+        - label: Verification Note is complete in the PR
