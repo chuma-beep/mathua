@@ -3688,7 +3688,10 @@ func (s *PostgresStore) UpdateReportStatus(id int64, status string) error {
 
 // ── Administration (Postgres) ───────────────────────────────────────────────
 
-const pgAdminUserColumns = `id, name, username, email, role, created_at, (password_hash IS NOT NULL AND password_hash != '')`
+// pgAdminUserEmail is the Postgres twin of adminUserEmailSQLite.
+const pgAdminUserEmail = `COALESCE(NULLIF(email, ''), (SELECT i.email FROM identities i WHERE i.student_id = students.id AND i.email != '' ORDER BY i.email_verified DESC, i.linked_at DESC LIMIT 1), '')`
+
+const pgAdminUserColumns = `id, name, username, ` + pgAdminUserEmail + `, role, created_at, (password_hash IS NOT NULL AND password_hash != '')`
 
 func (s *PostgresStore) GetStudentRole(studentID string) (Role, error) {
 	var raw string
@@ -3784,14 +3787,16 @@ func searchAdminUsersPG(q adminQueryerPG, query string, badges BadgeFilter, limi
 	args := []interface{}{}
 	if term != "" {
 		needle := "%" + escapeLike(term) + "%"
-		placeholders := make([]string, 4)
+		// The identity arm mirrors searchAdminUsersSQLite: an administrator can find an account
+		// by the address on a linked identity even when students.email is empty.
+		placeholders := make([]string, 5)
 		for i := range placeholders {
 			args = append(args, needle)
 			placeholders[i] = fmt.Sprintf("$%d", len(args))
 		}
 		where = append(where, fmt.Sprintf(
-			`(id LIKE %s ESCAPE '\' OR email LIKE %s ESCAPE '\' OR username LIKE %s ESCAPE '\' OR name LIKE %s ESCAPE '\')`,
-			placeholders[0], placeholders[1], placeholders[2], placeholders[3]))
+			`(id LIKE %s ESCAPE '\' OR email LIKE %s ESCAPE '\' OR username LIKE %s ESCAPE '\' OR name LIKE %s ESCAPE '\' OR EXISTS (SELECT 1 FROM identities i WHERE i.student_id = students.id AND i.email != '' AND i.email LIKE %s ESCAPE '\'))`,
+			placeholders[0], placeholders[1], placeholders[2], placeholders[3], placeholders[4]))
 	}
 	switch badges {
 	case BadgeFilterHidden:

@@ -2505,11 +2505,17 @@ func parseReportTime(s string) time.Time {
 
 // ── Administration (SQLite) ────────────────────────────────────────────────
 
+// adminUserEmailSQLite falls back to the address on a linked identity when the account's own
+// email column is empty. OAuth sign-up writes students.email, but an account can lose it later
+// while the identity keeps the address the learner signed in with, so the administrator's view
+// would otherwise show no email for someone who has one.
+const adminUserEmailSQLite = `COALESCE(NULLIF(email, ''), (SELECT i.email FROM identities i WHERE i.student_id = students.id AND i.email != '' ORDER BY i.email_verified DESC, i.linked_at DESC LIMIT 1), '')`
+
 // adminUserColumns is one constant for the projection, so the SELECT that reads a user for
 // administration and the SELECT that counts them cannot drift into disagreeing about which
 // columns exist. `password_hash IS NOT NULL AND password_hash != ”` becomes the HasPassword
 // boolean: a fact about the account, never the hash itself.
-const adminUserColumns = `id, name, username, email, role, created_at, (password_hash IS NOT NULL AND password_hash != '')`
+const adminUserColumns = `id, name, username, ` + adminUserEmailSQLite + `, role, created_at, (password_hash IS NOT NULL AND password_hash != '')`
 
 func (s *SQLiteStore) GetStudentRole(studentID string) (Role, error) {
 	var raw string
@@ -2598,9 +2604,9 @@ type adminQueryer interface {
 	Query(query string, args ...interface{}) (*sql.Rows, error)
 }
 
-// SearchAdminUsers matches on the four identifiers an administrator actually has for someone.
-// An empty query lists newest first, so "who signed up most recently" needs no sorting
-// parameter.
+// SearchAdminUsers matches on the identifiers an administrator actually has for someone: id,
+// name, username and email, including the email on a linked identity. An empty query lists
+// newest first, so "who signed up most recently" needs no sorting parameter.
 //
 // The LIKE is over an escaped needle rather than a bare `%` + input, so a search for `x%`
 // cannot turn into a full scan-and-everything, and a needle containing `_` does not match any
@@ -2619,8 +2625,11 @@ func searchAdminUsersSQLite(q adminQueryer, query string, badges BadgeFilter, li
 	args := []interface{}{}
 	if term != "" {
 		needle := "%" + escapeLike(term) + "%"
-		where = append(where, `(id LIKE ? ESCAPE '\' OR email LIKE ? ESCAPE '\' OR username LIKE ? ESCAPE '\' OR name LIKE ? ESCAPE '\')`)
-		args = append(args, needle, needle, needle, needle)
+		// The identity arm is why an administrator can find an account by the address a learner
+		// signed in with. The address lives on identities, not always on students, and a search
+		// that only reads students.email reports that no such account exists.
+		where = append(where, `(id LIKE ? ESCAPE '\' OR email LIKE ? ESCAPE '\' OR username LIKE ? ESCAPE '\' OR name LIKE ? ESCAPE '\' OR EXISTS (SELECT 1 FROM identities i WHERE i.student_id = students.id AND i.email != '' AND i.email LIKE ? ESCAPE '\'))`)
+		args = append(args, needle, needle, needle, needle, needle)
 	}
 	switch badges {
 	case BadgeFilterHidden:

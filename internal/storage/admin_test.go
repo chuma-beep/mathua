@@ -360,6 +360,33 @@ func TestSearchAdminUsersFiltersBadgeVisibility(t *testing.T) {
 	}
 }
 
+func TestSearchAdminUsersFindsLinkedIdentityEmail(t *testing.T) {
+	repo := newTestStore(t)
+	st, err := repo.CreateUser("Espre", "espre55o", "hash")
+	if err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	if err := repo.CreateIdentity("google", "google-114710232321896312084", st.ID, "rolliver@gmail.com", true); err != nil {
+		t.Fatalf("create identity: %v", err)
+	}
+
+	rows, err := repo.SearchAdminUsers("rolliver@gmail.com", BadgeFilterAll, 10, 0)
+	if err != nil {
+		t.Fatalf("search by identity email: %v", err)
+	}
+	if len(rows) != 1 || rows[0].ID != st.ID {
+		t.Fatalf("rows = %+v, want only %s", rows, st.ID)
+	}
+	if rows[0].Email != "rolliver@gmail.com" {
+		t.Errorf("email = %q, want the linked identity email", rows[0].Email)
+	}
+
+	rows, err = repo.SearchAdminUsers("rolliver", BadgeFilterAll, 10, 0)
+	if err != nil || len(rows) != 1 || rows[0].ID != st.ID {
+		t.Fatalf("partial identity email search = %+v, err %v", rows, err)
+	}
+}
+
 // The audit log is append-only. There is no update and no delete method on either store, so the
 // table cannot be rewritten through the repository and these tests say so where a future
 // method would be added.
