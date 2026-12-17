@@ -287,7 +287,7 @@ func TestNotificationPreferencesAPI(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &prefs); err != nil {
 		t.Fatalf("decode prefs: %v", err)
 	}
-	if prefs.StudentID != sid || !prefs.InAppEnabled || prefs.Timezone != "UTC" {
+	if prefs.StudentID != sid || !prefs.InAppEnabled || !prefs.EmailEnabled || prefs.Timezone != "UTC" {
 		t.Fatalf("default prefs = %+v", prefs)
 	}
 

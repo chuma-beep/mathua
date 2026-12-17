@@ -1145,7 +1145,7 @@ CREATE TABLE IF NOT EXISTS announcement_views (
 -- migration 7, and every account creation path ensures a row.
 CREATE TABLE IF NOT EXISTS notification_preferences (
     student_id          TEXT PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
-    email_enabled       INTEGER NOT NULL DEFAULT 0,
+    email_enabled       INTEGER NOT NULL DEFAULT 1,
     push_enabled        INTEGER NOT NULL DEFAULT 0,
     digest              TEXT NOT NULL DEFAULT 'immediate',
     in_app_enabled      INTEGER NOT NULL DEFAULT 1,
@@ -1703,7 +1703,7 @@ func pgAuthMigrate(db *sql.DB) error {
 				study_enabled, milestones_enabled, inactivity_enabled,
 				preferred_time_min, study_days, study_time_min, timezone,
 				quiet_start_min, quiet_end_min, paused_until, created_at, updated_at
-			) SELECT id, 0, 1, 1, 0, 1, 0,
+			) SELECT id, 1, 1, 1, 0, 1, 0,
 				1080, '', 1080, 'UTC', 1320, 420, 0,
 				(extract(epoch from now()))::bigint,
 				(extract(epoch from now()))::bigint
@@ -1721,6 +1721,10 @@ func pgAuthMigrate(db *sql.DB) error {
 			WHERE status = 'MASTERED'
 				AND (last_reviewed IS NULL OR last_reviewed = '')
 				AND (fsrs_last_review IS NULL OR fsrs_last_review = '')`},
+		// v9 email reminders default on: mirrors the SQLite migration.
+		// Enable untouched rows only, preserving explicit learner opt-outs.
+		9: {`UPDATE notification_preferences SET email_enabled = 1
+			WHERE email_enabled = 0 AND updated_at = created_at`},
 	}
 	for v := 1; v <= len(dataMigrations); v++ {
 		if err := runOncePostgres(db, v, dataMigrations[v]); err != nil {

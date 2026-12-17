@@ -159,7 +159,7 @@ export default function NotificationsSettings({
           <SettingsCard
             id="setting-notification-channels"
             title="Notification channels"
-            description="In-app items appear in your notifications centre. Email requires a verified address and is off until you turn it on."
+            description="In-app items appear in your notifications centre. Email reminders are on by default for verified addresses and can be turned off here."
             highlighted={highlightedId === 'setting-notification-channels'}
           >
         <div className="space-y-4">
@@ -182,7 +182,7 @@ export default function NotificationsSettings({
             <div className="min-w-0">
               <span className="font-mono text-xs text-mathua-primary">Email</span>
               <p className="text-mathua-muted text-[11px] mt-0.5">
-                Requires a verified email. Review reminders arrive at your preferred time below.
+                On by default when your account has a verified email. Review reminders arrive at your preferred time below.
               </p>
             </div>
             <Switch

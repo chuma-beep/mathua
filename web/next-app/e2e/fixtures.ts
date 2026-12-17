@@ -121,13 +121,13 @@ export const test = base.extend({
       route.fulfill({ json: { unread: 0 } }),
     )
     // The settings page loads the notification preferences and saves them back.
-    // An account with the defaults, no email and no push is the empty account;
+    // An account with the defaults, email on and no push is the empty account;
     // a spec that wants a state registers its own route later and wins. A save
     // echoes the submitted body, which is what the real handler returns, so the
     // page's optimistic update and the response agree.
     const notificationPrefs = {
       student_id: 'e2e-student',
-      email_enabled: false,
+      email_enabled: true,
       push_enabled: false,
       digest: 'immediate',
       in_app_enabled: true,

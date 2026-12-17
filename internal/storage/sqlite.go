@@ -379,7 +379,7 @@ func authMigrate(db *sql.DB) error {
 				study_enabled, milestones_enabled, inactivity_enabled,
 				preferred_time_min, study_days, study_time_min, timezone,
 				quiet_start_min, quiet_end_min, paused_until, created_at, updated_at
-			) SELECT id, 0, 1, 1, 0, 1, 0,
+			) SELECT id, 1, 1, 1, 0, 1, 0,
 				1080, '', 1080, 'UTC', 1320, 420, 0,
 				CAST(strftime('%s','now') AS INTEGER),
 				CAST(strftime('%s','now') AS INTEGER)
@@ -396,6 +396,11 @@ func authMigrate(db *sql.DB) error {
 			WHERE status = 'MASTERED'
 				AND (last_reviewed IS NULL OR last_reviewed = '')
 				AND (fsrs_last_review IS NULL OR fsrs_last_review = '')`},
+		// v9 email reminders default on: earlier backfills wrote email_enabled
+		// off for every account. Enable it only for rows nobody has touched
+		// since creation, preserving explicit learner opt-outs.
+		9: {`UPDATE notification_preferences SET email_enabled = 1
+			WHERE email_enabled = 0 AND updated_at = created_at`},
 	}
 	for v := 1; v <= len(dataMigrations); v++ {
 		if err := runOnceSQLite(db, v, dataMigrations[v]); err != nil {

@@ -45,13 +45,31 @@ ON CONFLICT(student_id) DO UPDATE SET
 	paused_until = excluded.paused_until,
 	updated_at = excluded.updated_at`
 
+// notificationEffectiveEmailSQL resolves the address a notification should use.
+// An account can hold a verified email only on a linked identity (for example a
+// Google login created before students.email was populated), so the worker must
+// not treat an empty students.email as "no address". Verified addresses win over
+// unverified ones; an unverified student email is kept for explicit diagnostics.
+const notificationEffectiveEmailSQL = `CASE
+	WHEN s.email != '' AND s.email_verified <> 0 THEN s.email
+	WHEN EXISTS (SELECT 1 FROM identities i WHERE i.student_id = s.id AND i.email != '' AND i.email_verified <> 0)
+		THEN (SELECT i.email FROM identities i WHERE i.student_id = s.id AND i.email != '' AND i.email_verified <> 0 ORDER BY i.linked_at DESC LIMIT 1)
+	WHEN s.email != '' THEN s.email
+	ELSE COALESCE((SELECT i.email FROM identities i WHERE i.student_id = s.id AND i.email != '' ORDER BY i.email_verified DESC, i.linked_at DESC LIMIT 1), '')
+END`
+
+const notificationEffectiveEmailVerifiedSQL = `CASE
+	WHEN (s.email != '' AND s.email_verified <> 0)
+		OR EXISTS (SELECT 1 FROM identities i WHERE i.student_id = s.id AND i.email != '' AND i.email_verified <> 0)
+	THEN 1 ELSE 0 END`
+
 // DefaultNotificationPreferences returns the Phase 1 defaults for a new
-// learner: in-app reviews and milestones on, email and the schedule-based
-// nudges off.
+// learner: in-app reviews, milestones and email reminders for verified
+// addresses on, the schedule-based nudges and push off.
 func DefaultNotificationPreferences(studentID string, now time.Time) NotificationPreferences {
 	return NotificationPreferences{
 		StudentID:         studentID,
-		EmailEnabled:      false,
+		EmailEnabled:      true,
 		PushEnabled:       false,
 		Digest:            NotificationDigestImmediate,
 		InAppEnabled:      true,
@@ -398,7 +416,7 @@ const notificationRecipientColumns = `p.student_id, p.email_enabled, p.push_enab
 	p.inactivity_enabled, p.preferred_time_min, p.study_days, p.study_time_min,
 	p.timezone, p.quiet_start_min, p.quiet_end_min, p.paused_until,
 	p.created_at, p.updated_at,
-	s.name, s.email, s.email_verified, s.xp_total, s.xp_date, s.created_at,
+	s.name, ` + notificationEffectiveEmailSQL + `, ` + notificationEffectiveEmailVerifiedSQL + `, s.xp_total, s.xp_date, s.created_at,
 	(SELECT COUNT(*) FROM concept_progress cp
 		WHERE cp.student_id = s.id AND cp.status = 'MASTERED')`
 
@@ -588,17 +606,20 @@ func claimNotificationDeliveriesPostgres(db *sql.DB, now time.Time, lease time.D
 	ORDER BY d.next_attempt_at, d.notification_id
 	LIMIT $2
 	FOR UPDATE SKIP LOCKED
+), updated AS (
+	UPDATE notification_deliveries d
+	SET status = 'sending', attempts = d.attempts + 1, claimed_until = $3
+	FROM due
+	WHERE d.notification_id = due.notification_id
+	  AND d.channel = due.channel
+	RETURNING d.notification_id, d.channel, d.attempts, d.claimed_until
 )
-UPDATE notification_deliveries d
-SET status = 'sending', attempts = d.attempts + 1, claimed_until = $3
-FROM due, notifications n, students s
-WHERE d.notification_id = due.notification_id
-  AND d.channel = due.channel
-  AND n.id = d.notification_id
-  AND s.id = n.student_id
-RETURNING d.notification_id, n.student_id, d.channel, d.attempts,
-	n.kind, n.title, n.body, n.href, s.name, s.email, s.email_verified,
-	d.claimed_until`), nowUnix, limit, claimUntil)
+SELECT u.notification_id, n.student_id, u.channel, u.attempts,
+	n.kind, n.title, n.body, n.href, s.name, `+notificationEffectiveEmailSQL+`, `+notificationEffectiveEmailVerifiedSQL+`,
+	u.claimed_until
+FROM updated u
+JOIN notifications n ON n.id = u.notification_id
+JOIN students s ON s.id = n.student_id`), nowUnix, limit, claimUntil)
 	if err != nil {
 		return nil, fmt.Errorf("claim notification deliveries: %w", err)
 	}
@@ -678,7 +699,7 @@ RETURNING notification_id, channel, attempts, claimed_until`, claimUntil, nowUni
 	for _, c := range claimedRows {
 		var job NotificationDeliveryJob
 		var emailVerified int
-		err := tx.QueryRow(`SELECT n.student_id, n.kind, n.title, n.body, n.href, s.name, s.email, s.email_verified
+		err := tx.QueryRow(`SELECT n.student_id, n.kind, n.title, n.body, n.href, s.name, `+notificationEffectiveEmailSQL+`, `+notificationEffectiveEmailVerifiedSQL+`
 FROM notifications n JOIN students s ON s.id = n.student_id
 WHERE n.id = ?`, c.notificationID).Scan(
 			&job.StudentID, &job.Kind, &job.Title, &job.Body, &job.Href, &job.StudentName, &job.Email, &emailVerified)
@@ -1382,8 +1403,8 @@ func (s *PostgresStore) ListStudentNotificationDeliveries(studentID string, limi
 // worker claimed carries a different claimed_until, and a row still pending has
 // not been claimed at all, so neither can be settled by this message.
 const queryListDueNotificationDeliveries = `SELECT d.notification_id, n.student_id,
-	d.channel, d.attempts, n.kind, n.title, n.body, n.href, s.name, s.email,
-	s.email_verified, d.claimed_until
+	d.channel, d.attempts, n.kind, n.title, n.body, n.href, s.name, ` + notificationEffectiveEmailSQL + `,
+	` + notificationEffectiveEmailVerifiedSQL + `, d.claimed_until
 FROM notification_deliveries d
 JOIN notifications n ON n.id = d.notification_id
 JOIN students s ON s.id = n.student_id

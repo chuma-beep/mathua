@@ -32,8 +32,8 @@ func assertNotificationDefaults(t *testing.T, p *NotificationPreferences) {
 	if p == nil {
 		t.Fatal("notification preferences are nil")
 	}
-	if p.EmailEnabled {
-		t.Error("email should default off")
+	if !p.EmailEnabled {
+		t.Error("email should default on")
 	}
 	if !p.InAppEnabled {
 		t.Error("in-app should default on")
@@ -495,6 +495,128 @@ func TestNotificationRecipientsIncludeStudentDeliveryFields(t *testing.T) {
 	}
 }
 
+func TestNotificationEmailUsesVerifiedLinkedIdentity(t *testing.T) {
+	store := newTestStore(t)
+	ns := notificationStore(t, store)
+	learner := seedStudent(t, store)
+
+	// The student's own address is unverified; a linked Google identity is verified.
+	if err := store.SetEmail(learner.ID, "unverified@example.com"); err != nil {
+		t.Fatalf("set student email: %v", err)
+	}
+	if err := store.CreateIdentity("google", "google-notify-verified", learner.ID, "verified@example.com", true); err != nil {
+		t.Fatalf("create verified identity: %v", err)
+	}
+	now := time.Now().UTC().Truncate(time.Second)
+	if _, err := ns.EnsureNotificationPreferences(learner.ID, now); err != nil {
+		t.Fatalf("ensure preferences: %v", err)
+	}
+
+	page, err := ns.ListNotificationRecipients("", 20)
+	if err != nil {
+		t.Fatalf("list recipients: %v", err)
+	}
+	var found bool
+	for _, r := range page {
+		if r.StudentID != learner.ID {
+			continue
+		}
+		found = true
+		if r.Email != "verified@example.com" || !r.EmailVerified {
+			t.Fatalf("recipient = %+v, want the verified identity email", r)
+		}
+	}
+	if !found {
+		t.Fatalf("learner missing from recipients: %+v", page)
+	}
+
+	n := &Notification{
+		ID: "n-identity-email", StudentID: learner.ID, Kind: "review", DedupeKey: "identity-email",
+		Title: "Reviews are waiting", Body: "You have reviews due.", Href: "/review", CreatedAt: now,
+	}
+	if created, err := ns.CreateNotification(n); err != nil || !created {
+		t.Fatalf("create notification: %v %v", created, err)
+	}
+	if _, err := ns.CreateNotificationDelivery(&NotificationDelivery{
+		NotificationID: n.ID, Channel: NotificationChannelEmail, NextAttemptAt: now,
+	}); err != nil {
+		t.Fatalf("create delivery: %v", err)
+	}
+	jobs, err := ns.ClaimNotificationDeliveries(now, time.Minute, 10)
+	if err != nil {
+		t.Fatalf("claim: %v", err)
+	}
+	for _, job := range jobs {
+		if job.NotificationID == n.ID {
+			if job.Email != "verified@example.com" || !job.EmailVerified {
+				t.Fatalf("claimed job = %+v, want verified identity email", job)
+			}
+			return
+		}
+	}
+	t.Fatalf("identity delivery missing from claim: %+v", jobs)
+}
+
+func TestNotificationEmailMigrationPreservesExplicitOptOut(t *testing.T) {
+	store := newTestStore(t)
+	ns := notificationStore(t, store)
+	untouched := seedStudent(t, store)
+	optedOut := seedStudent(t, store)
+	now := time.Now().UTC()
+	for _, id := range []string{untouched.ID, optedOut.ID} {
+		if _, err := ns.EnsureNotificationPreferences(id, now); err != nil {
+			t.Fatalf("ensure preferences %s: %v", id, err)
+		}
+	}
+
+	created := now.Add(-time.Hour).Unix()
+	switch s := store.(type) {
+	case *SQLiteStore:
+		if _, err := s.db.Exec("UPDATE notification_preferences SET email_enabled = 0, created_at = ?, updated_at = ? WHERE student_id = ?", created, created, untouched.ID); err != nil {
+			t.Fatalf("set untouched row: %v", err)
+		}
+		if _, err := s.db.Exec("UPDATE notification_preferences SET email_enabled = 0, created_at = ?, updated_at = ? WHERE student_id = ?", created, created+60, optedOut.ID); err != nil {
+			t.Fatalf("set opted-out row: %v", err)
+		}
+		if _, err := s.db.Exec("DELETE FROM schema_migrations WHERE version = 9"); err != nil {
+			t.Fatalf("remove v9 marker: %v", err)
+		}
+		if err := authMigrate(s.db); err != nil {
+			t.Fatalf("rerun migrations: %v", err)
+		}
+	case *PostgresStore:
+		if _, err := s.db.Exec("UPDATE notification_preferences SET email_enabled = 0, created_at = $1, updated_at = $1 WHERE student_id = $2", created, untouched.ID); err != nil {
+			t.Fatalf("set untouched row: %v", err)
+		}
+		if _, err := s.db.Exec("UPDATE notification_preferences SET email_enabled = 0, created_at = $1, updated_at = $2 WHERE student_id = $3", created, created+60, optedOut.ID); err != nil {
+			t.Fatalf("set opted-out row: %v", err)
+		}
+		if _, err := s.db.Exec("DELETE FROM schema_migrations WHERE version = 9"); err != nil {
+			t.Fatalf("remove v9 marker: %v", err)
+		}
+		if err := pgAuthMigrate(s.db); err != nil {
+			t.Fatalf("rerun migrations: %v", err)
+		}
+	default:
+		t.Fatalf("unsupported store %T", store)
+	}
+
+	got, err := ns.GetNotificationPreferences(untouched.ID)
+	if err != nil {
+		t.Fatalf("get untouched preferences: %v", err)
+	}
+	if !got.EmailEnabled {
+		t.Error("v9 migration left an untouched legacy row opted out")
+	}
+	got, err = ns.GetNotificationPreferences(optedOut.ID)
+	if err != nil {
+		t.Fatalf("get opted-out preferences: %v", err)
+	}
+	if got.EmailEnabled {
+		t.Error("v9 migration overwrote an explicit email opt-out")
+	}
+}
+
 func TestNotificationDeliveryClaimLifecycle(t *testing.T) {
 	store := newTestStore(t)
 	ns := notificationStore(t, store)
@@ -613,7 +735,7 @@ func TestNotificationDeliverySuppressionAndScanState(t *testing.T) {
 func ExampleNotificationPreferences() {
 	p := DefaultNotificationPreferences("s1", time.Unix(0, 0).UTC())
 	fmt.Println(p.Timezone, p.PreferredTimeMin, p.EmailEnabled, p.InAppEnabled)
-	// Output: UTC 1080 false true
+	// Output: UTC 1080 true true
 }
 
 func TestNotificationDigestRoundTrip(t *testing.T) {

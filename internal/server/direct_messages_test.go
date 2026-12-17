@@ -3,7 +3,76 @@ package server
 import (
 	"encoding/json"
 	"testing"
+
+	"github.com/chuma-beep/mathua/internal/storage"
 )
+
+func TestDirectMessageEmailUsesIdentityAndHonorsOptOut(t *testing.T) {
+	t.Setenv("SENDBYTE_API_KEY", "sb_test")
+	t.Setenv("SENDBYTE_FROM", "Mathua <hello@mathua.com>")
+	e := newAdminEnv(t)
+	ns := e.store.(storage.NotificationStore)
+
+	// Ada has a verified linked identity email and no verified students.email.
+	if err := e.store.CreateIdentity("google", "google-direct-message", e.studentID, "ada.identity@example.com", true); err != nil {
+		t.Fatalf("create verified identity: %v", err)
+	}
+	prefs, err := ns.GetNotificationPreferences(e.studentID)
+	if err != nil {
+		t.Fatalf("get default preferences: %v", err)
+	}
+	if !prefs.EmailEnabled {
+		t.Fatal("email should be enabled by default")
+	}
+
+	body := `{"student_id":"` + e.studentID + `","subject":"Email check","body":"Welcome to Mathua Plus.","send_email":true}`
+	if rec := e.do(t, "POST", "/api/admin/messages", e.adminTok, body); rec.Code != 200 {
+		t.Fatalf("create direct message: %d %s", rec.Code, rec.Body.String())
+	}
+	deliveries, err := ns.ListStudentNotificationDeliveries(e.studentID, 50)
+	if err != nil {
+		t.Fatalf("list deliveries: %v", err)
+	}
+	emailDeliveries := 0
+	for _, d := range deliveries {
+		if d.Channel == storage.NotificationChannelEmail {
+			emailDeliveries++
+		}
+	}
+	if emailDeliveries != 1 {
+		t.Fatalf("email deliveries = %d, want 1 queued through the verified identity", emailDeliveries)
+	}
+
+	// Opting out of email prevents the next direct message from queueing email.
+	prefs.EmailEnabled = false
+	if err := ns.UpsertNotificationPreferences(prefs); err != nil {
+		t.Fatalf("disable email: %v", err)
+	}
+	body = `{"student_id":"` + e.studentID + `","subject":"Second message","body":"This one should stay in app.","send_email":true}`
+	if rec := e.do(t, "POST", "/api/admin/messages", e.adminTok, body); rec.Code != 200 {
+		t.Fatalf("create second direct message: %d %s", rec.Code, rec.Body.String())
+	}
+	deliveries, err = ns.ListStudentNotificationDeliveries(e.studentID, 50)
+	if err != nil {
+		t.Fatalf("list deliveries after opt-out: %v", err)
+	}
+	emailDeliveries = 0
+	inAppDeliveries := 0
+	for _, d := range deliveries {
+		switch d.Channel {
+		case storage.NotificationChannelEmail:
+			emailDeliveries++
+		case storage.NotificationChannelInApp:
+			inAppDeliveries++
+		}
+	}
+	if emailDeliveries != 1 {
+		t.Fatalf("email deliveries after opt-out = %d, want no new email row", emailDeliveries)
+	}
+	if inAppDeliveries != 2 {
+		t.Fatalf("in-app deliveries = %d, want 2", inAppDeliveries)
+	}
+}
 
 func TestDirectMessagesEndToEnd(t *testing.T) {
 	e := newAdminEnv(t)

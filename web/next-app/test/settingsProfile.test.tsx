@@ -92,7 +92,7 @@ import { DICEBEAR_STYLES } from '../lib/dicebear'
 
 const defaultNotificationPrefs = {
   student_id: 's1',
-  email_enabled: false,
+  email_enabled: true,
   in_app_enabled: true,
   reviews_enabled: true,
   study_enabled: false,
@@ -508,6 +508,19 @@ describe('Settings Profile section', () => {
     await waitFor(() =>
       expect(updateNotificationPreferencesMock).toHaveBeenCalledWith(
         expect.objectContaining({ student_id: 's1', in_app_enabled: false }),
+      ),
+    )
+  })
+
+  it('starts with email reminders on and lets the learner turn them off', async () => {
+    render(<SettingsPage />)
+    await openTab('Notifications')
+    const toggle = await screen.findByRole('switch', { name: 'Toggle email notifications' })
+    expect(toggle).toHaveAttribute('aria-checked', 'true')
+    fireEvent.click(toggle)
+    await waitFor(() =>
+      expect(updateNotificationPreferencesMock).toHaveBeenCalledWith(
+        expect.objectContaining({ student_id: 's1', email_enabled: false }),
       ),
     )
   })

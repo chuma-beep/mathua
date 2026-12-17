@@ -131,6 +131,27 @@ func directMessagePreview(body string) string {
 	return string(runes[:179]) + "…"
 }
 
+// hasVerifiedNotificationEmail reports whether the learner has a verified
+// address where direct messages can be emailed. A verified linked identity
+// counts even when students.email is empty; the delivery worker resolves the
+// same effective address for the actual send.
+func (s *Server) hasVerifiedNotificationEmail(studentID string) bool {
+	if student, err := s.repo.GetStudent(studentID); err == nil && student != nil &&
+		strings.TrimSpace(student.Email) != "" && student.EmailVerified {
+		return true
+	}
+	identities, err := s.repo.ListIdentities(studentID)
+	if err != nil {
+		return false
+	}
+	for _, identity := range identities {
+		if identity.EmailVerified && strings.TrimSpace(identity.Email) != "" {
+			return true
+		}
+	}
+	return false
+}
+
 // notifyLearnerDirectMessage publishes an in-app notification for a new admin
 // direct message or reply, and optionally queues email and push delivery through
 // the existing notification pipeline.
@@ -172,21 +193,19 @@ func (s *Server) notifyLearnerDirectMessage(studentID string, thread storage.Dir
 		log.Printf("direct message: record in-app delivery %s: %v", studentID, err)
 	}
 
-	if sendEmail && mailer.Configured() {
-		student, err := s.repo.GetStudent(studentID)
-		if err == nil && student != nil && strings.TrimSpace(student.Email) != "" && student.EmailVerified {
-			if _, err := nStore.CreateNotificationDelivery(&storage.NotificationDelivery{
-				NotificationID: notifID,
-				Channel:        storage.NotificationChannelEmail,
-				Status:         storage.NotificationDeliveryPending,
-				NextAttemptAt:  now,
-			}); err != nil {
-				log.Printf("direct message: queue email delivery %s: %v", studentID, err)
-			}
+	prefs, prefsErr := nStore.GetNotificationPreferences(studentID)
+	if sendEmail && mailer.Configured() && prefsErr == nil && prefs != nil && prefs.EmailEnabled && s.hasVerifiedNotificationEmail(studentID) {
+		if _, err := nStore.CreateNotificationDelivery(&storage.NotificationDelivery{
+			NotificationID: notifID,
+			Channel:        storage.NotificationChannelEmail,
+			Status:         storage.NotificationDeliveryPending,
+			NextAttemptAt:  now,
+		}); err != nil {
+			log.Printf("direct message: queue email delivery %s: %v", studentID, err)
 		}
 	}
 
-	if prefs, err := nStore.GetNotificationPreferences(studentID); err == nil && prefs != nil && prefs.PushEnabled {
+	if prefsErr == nil && prefs != nil && prefs.PushEnabled {
 		if _, err := nStore.CreateNotificationDelivery(&storage.NotificationDelivery{
 			NotificationID: notifID,
 			Channel:        storage.NotificationChannelPush,
