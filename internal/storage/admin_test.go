@@ -236,7 +236,7 @@ func TestAdminUserProjectionHasNoCredentialFields(t *testing.T) {
 		t.Fatalf("add xp: %v", err)
 	}
 
-	rows, err := s.SearchAdminUsers("ada", 10, 0)
+	rows, err := s.SearchAdminUsers("ada", BadgeFilterAll, 10, 0)
 	if err != nil {
 		t.Fatalf("search: %v", err)
 	}
@@ -267,14 +267,14 @@ func TestSearchAdminUsersEscapesWildcards(t *testing.T) {
 	if _, err := s.CreateUser("Ada", "ada", "hash"); err != nil {
 		t.Fatalf("create: %v", err)
 	}
-	rows, err := s.SearchAdminUsers("%", 10, 0)
+	rows, err := s.SearchAdminUsers("%", BadgeFilterAll, 10, 0)
 	if err != nil {
 		t.Fatalf("search: %v", err)
 	}
 	if len(rows) != 0 {
 		t.Errorf("a bare %% matched %d users", len(rows))
 	}
-	rows, err = s.SearchAdminUsers("_", 10, 0)
+	rows, err = s.SearchAdminUsers("_", BadgeFilterAll, 10, 0)
 	if err != nil {
 		t.Fatalf("search: %v", err)
 	}
@@ -291,12 +291,72 @@ func TestSearchAdminUsersEmptyQueryListsAll(t *testing.T) {
 			t.Fatalf("create: %v", err)
 		}
 	}
-	rows, err := s.SearchAdminUsers("  ", 10, 0)
+	rows, err := s.SearchAdminUsers("  ", BadgeFilterAll, 10, 0)
 	if err != nil {
 		t.Fatalf("search: %v", err)
 	}
 	if len(rows) != 3 {
 		t.Errorf("rows = %d, want 3", len(rows))
+	}
+}
+
+func TestSearchAdminUsersFiltersBadgeVisibility(t *testing.T) {
+	repo := newTestStore(t)
+	create := func(name, username, settings string) string {
+		t.Helper()
+		st, err := repo.CreateUser(name, username, "hash")
+		if err != nil {
+			t.Fatalf("create %s: %v", name, err)
+		}
+		if err := repo.UpdateSettings(st.ID, settings); err != nil {
+			t.Fatalf("settings %s: %v", name, err)
+		}
+		return st.ID
+	}
+	shownDefault := create("Shown Default", "showndefault", "{}")
+	shownTrue := create("Shown True", "showntrue", `{"show_badges":true}`)
+	hidden := create("Hidden Ada", "hiddenada", `{"show_badges":false,"leaderboard_privacy":"named"}`)
+	malformed := create("Malformed", "malformed", "not-json")
+
+	rows, err := repo.SearchAdminUsers("", BadgeFilterAll, 50, 0)
+	if err != nil {
+		t.Fatalf("all: %v", err)
+	}
+	if len(rows) != 4 {
+		t.Fatalf("all rows = %d, want 4", len(rows))
+	}
+
+	rows, err = repo.SearchAdminUsers("", BadgeFilterHidden, 50, 0)
+	if err != nil {
+		t.Fatalf("hidden: %v", err)
+	}
+	if len(rows) != 1 || rows[0].ID != hidden {
+		t.Fatalf("hidden rows = %+v, want only %s", rows, hidden)
+	}
+
+	rows, err = repo.SearchAdminUsers("", BadgeFilterShown, 50, 0)
+	if err != nil {
+		t.Fatalf("shown: %v", err)
+	}
+	if len(rows) != 3 {
+		t.Fatalf("shown rows = %d, want 3", len(rows))
+	}
+	got := map[string]bool{}
+	for _, row := range rows {
+		got[row.ID] = true
+	}
+	if got[hidden] || !got[shownDefault] || !got[shownTrue] || !got[malformed] {
+		t.Fatalf("shown set wrong: %v (hidden=%s default=%s true=%s malformed=%s)",
+			got, hidden, shownDefault, shownTrue, malformed)
+	}
+
+	rows, err = repo.SearchAdminUsers("hidden", BadgeFilterHidden, 50, 0)
+	if err != nil || len(rows) != 1 || rows[0].ID != hidden {
+		t.Fatalf("search + hidden = %+v, err %v", rows, err)
+	}
+	rows, err = repo.SearchAdminUsers("hidden", BadgeFilterShown, 50, 0)
+	if err != nil || len(rows) != 0 {
+		t.Fatalf("search + shown = %+v, err %v", rows, err)
 	}
 }
 

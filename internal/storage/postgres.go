@@ -3769,27 +3769,42 @@ type adminQueryerPG interface {
 // SearchAdminUsers escapes LIKE metacharacters the same way the SQLite store does. Postgres
 // would also treat a backslash as the default escape character, but it is spelled explicitly
 // here so the two stores cannot disagree about which character escapes what.
-func (s *PostgresStore) SearchAdminUsers(query string, limit, offset int) ([]AdminUser, error) {
-	return searchAdminUsersPG(s.db, query, limit, offset)
+func (s *PostgresStore) SearchAdminUsers(query string, badges BadgeFilter, limit, offset int) ([]AdminUser, error) {
+	return searchAdminUsersPG(s.db, query, badges, limit, offset)
 }
 
-func searchAdminUsersPG(q adminQueryerPG, query string, limit, offset int) ([]AdminUser, error) {
+// adminBadgeHiddenPG is the Postgres twin of adminBadgeHiddenSQLite. pg_input_is_valid keeps a
+// malformed settings blob from turning a list request into a cast error; it exists in Postgres
+// 16, which is the version the test suite and deployment target.
+const adminBadgeHiddenPG = `COALESCE(CASE WHEN pg_input_is_valid(settings, 'jsonb') THEN (settings::jsonb -> 'show_badges') = to_jsonb(false) END, false)`
+
+func searchAdminUsersPG(q adminQueryerPG, query string, badges BadgeFilter, limit, offset int) ([]AdminUser, error) {
 	term := strings.TrimSpace(query)
-	var (
-		query_ string
-		args   []interface{}
-	)
-	if term == "" {
-		query_ = `SELECT ` + pgAdminUserColumns + ` FROM students ORDER BY created_at DESC, id DESC LIMIT $1 OFFSET $2`
-		args = []interface{}{limit, offset}
-	} else {
+	where := []string{}
+	args := []interface{}{}
+	if term != "" {
 		needle := "%" + escapeLike(term) + "%"
-		query_ = `SELECT ` + pgAdminUserColumns + ` FROM students
-		 WHERE id LIKE $1 ESCAPE '\' OR email LIKE $2 ESCAPE '\'
-		    OR username LIKE $3 ESCAPE '\' OR name LIKE $4 ESCAPE '\'
-		 ORDER BY created_at DESC, id DESC LIMIT $5 OFFSET $6`
-		args = []interface{}{needle, needle, needle, needle, limit, offset}
+		placeholders := make([]string, 4)
+		for i := range placeholders {
+			args = append(args, needle)
+			placeholders[i] = fmt.Sprintf("$%d", len(args))
+		}
+		where = append(where, fmt.Sprintf(
+			`(id LIKE %s ESCAPE '\' OR email LIKE %s ESCAPE '\' OR username LIKE %s ESCAPE '\' OR name LIKE %s ESCAPE '\')`,
+			placeholders[0], placeholders[1], placeholders[2], placeholders[3]))
 	}
+	switch badges {
+	case BadgeFilterHidden:
+		where = append(where, adminBadgeHiddenPG)
+	case BadgeFilterShown:
+		where = append(where, "NOT "+adminBadgeHiddenPG)
+	}
+	query_ := `SELECT ` + pgAdminUserColumns + ` FROM students`
+	if len(where) > 0 {
+		query_ += ` WHERE ` + strings.Join(where, " AND ")
+	}
+	query_ += fmt.Sprintf(` ORDER BY created_at DESC, id DESC LIMIT $%d OFFSET $%d`, len(args)+1, len(args)+2)
+	args = append(args, limit, offset)
 
 	rows, err := q.Query(query_, args...)
 	if err != nil {
@@ -3854,7 +3869,7 @@ func (s *PostgresStore) ListAdminAudit(limit, offset int) ([]AdminAuditRecord, e
 
 // adminUserByIDPG is the exact-id read, mirroring adminUserByIDSQLite.
 func adminUserByIDPG(q adminQueryerPG, id string) (*AdminUser, error) {
-	rows, err := searchAdminUsersPG(q, id, 200, 0)
+	rows, err := searchAdminUsersPG(q, id, BadgeFilterAll, 200, 0)
 	if err != nil {
 		return nil, err
 	}

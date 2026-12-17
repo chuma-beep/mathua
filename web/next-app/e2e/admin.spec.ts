@@ -29,6 +29,7 @@ interface Account {
   role: Role
   created_at: string
   has_password: boolean
+  show_badges?: boolean
 }
 
 const ROOT: Account = { id: 'a-root', name: 'Root', email: 'root@example.com', role: 'owner', created_at: '2026-01-01T00:00:00Z', has_password: true }
@@ -76,9 +77,14 @@ function stubApi(page: Page, accounts: Account[], viewer: Role): Stub {
     if (!isStaff) return route.fulfill(json({ error: 'insufficient permission' }, 403))
 
     if (req.method() === 'GET') {
-      const q = new URL(req.url()).searchParams.get('q')?.toLowerCase() ?? ''
-      const match = rows.filter((r) =>
-        !q || [r.id, r.email, r.name, r.name.toLowerCase()].some((f) => f.toLowerCase().includes(q)))
+      const url = new URL(req.url())
+      const q = url.searchParams.get('q')?.toLowerCase() ?? ''
+      const badges = url.searchParams.get('badges')
+      const match = rows
+        .filter((r) =>
+          !q || [r.id, r.email, r.name, r.name.toLowerCase()].some((f) => f.toLowerCase().includes(q)))
+        .filter((r) =>
+          badges === 'hidden' ? r.show_badges === false : badges === 'shown' ? r.show_badges !== false : true)
       return route.fulfill(json({ users: match.map(project) }))
     }
 
@@ -289,6 +295,24 @@ test.describe('administrator management', () => {
     // asserted through the audit trail path instead: the server is the boundary, and the client
     // does not offer a control it knows the server will refuse for this row.
     await expect(row.getByRole('combobox')).toHaveCount(0)
+  })
+
+  test('shows and filters who has hidden their badge', async ({ page }) => {
+    stubApi(page, [ROOT, { ...CONTRIBUTOR, show_badges: false }], 'owner')
+    await signIn(page, 'owner')
+
+    await page.goto('/admin/users')
+    const hiddenRow = rowFor(page, 'ada@example.com')
+    await expect(hiddenRow).toContainText('Hidden')
+    await expect(rowFor(page, 'root@example.com')).toContainText('Shown')
+
+    await page.getByLabel('Badge visibility').selectOption('hidden')
+    await expect(hiddenRow).toBeVisible()
+    await expect(rowFor(page, 'root@example.com')).toHaveCount(0)
+
+    await page.getByLabel('Badge visibility').selectOption('shown')
+    await expect(rowFor(page, 'root@example.com')).toBeVisible()
+    await expect(hiddenRow).toHaveCount(0)
   })
 
   test('stacks the account list into cards on a phone', async ({ page }) => {

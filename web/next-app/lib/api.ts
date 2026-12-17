@@ -3123,6 +3123,9 @@ const AdminUserSchema = z.object({
 	has_password: z.boolean(),
 	avatar: AdminUserAvatarSchema.optional(),
 	plus: AdminUserPlusSchema.optional(),
+	// Whether the account badge is visible on profile, sidebar and leaderboard surfaces.
+	// Absent means shown, matching the client default for an older server.
+	show_badges: z.boolean().optional(),
 	league_tier: z.string().optional(),
 	xp_total: z.number().optional(),
 	// Absent for an account that has not made a signed-in request since the
@@ -3686,9 +3689,13 @@ export async function getAdminNotificationHistory(params: {
 	return data.deliveries ?? []
 }
 
-export async function searchAdminUsers(q: string): Promise<AdminUsersRes> {
+export async function searchAdminUsers(
+	q: string,
+	badges?: 'shown' | 'hidden',
+): Promise<AdminUsersRes> {
 	const params = new URLSearchParams()
 	if (q.trim()) params.set('q', q.trim())
+	if (badges) params.set('badges', badges)
 	const qs = params.toString()
 	const res = await authedFetch(`${API_BASE}/api/admin/users${qs ? `?${qs}` : ''}`, { cache: 'no-store' })
 	if (!res.ok) await throwWithResponse(res, 'Could not load users')

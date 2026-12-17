@@ -235,11 +235,27 @@ type adminUserListRow struct {
 	storage.AdminUser
 	Avatar     adminAccountAvatar `json:"avatar"`
 	Plus       adminUserPlusState `json:"plus"`
+	ShowBadges bool               `json:"show_badges"`
 	LeagueTier string             `json:"league_tier,omitempty"`
 	XPTotal    int                `json:"xp_total,omitempty"`
 	Country    string             `json:"country,omitempty"`
 	Device     string             `json:"device,omitempty"`
 	LastSeenAt string             `json:"last_seen_at,omitempty"`
+}
+
+// showBadgesEnabled mirrors the client's `show_badges !== false` rule. A missing key, a
+// malformed blob or a non-boolean value counts as shown.
+func showBadgesEnabled(settings string) bool {
+	if strings.TrimSpace(settings) == "" {
+		return true
+	}
+	var parsed struct {
+		ShowBadges *bool `json:"show_badges"`
+	}
+	if err := json.Unmarshal([]byte(settings), &parsed); err != nil {
+		return true
+	}
+	return parsed.ShowBadges == nil || *parsed.ShowBadges
 }
 
 func (s *Server) adminUserPlusSummary(studentID string) adminUserPlusState {
@@ -272,7 +288,14 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	q := r.URL.Query()
-	users, err := s.repo.SearchAdminUsers(q.Get("q"), adminLimit(q.Get("limit"), 50, 200), adminOffset(q.Get("offset")))
+	badges := storage.BadgeFilter(strings.ToLower(strings.TrimSpace(q.Get("badges"))))
+	switch badges {
+	case storage.BadgeFilterAll, storage.BadgeFilterShown, storage.BadgeFilterHidden:
+	default:
+		writeError(w, "invalid badges filter", 400)
+		return
+	}
+	users, err := s.repo.SearchAdminUsers(q.Get("q"), badges, adminLimit(q.Get("limit"), 50, 200), adminOffset(q.Get("offset")))
 	if err != nil {
 		writeError(w, "failed to search users", 500)
 		return
@@ -305,6 +328,7 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 		row := adminUserListRow{
 			AdminUser:  u,
 			Plus:       s.adminUserPlusSummary(u.ID),
+			ShowBadges: true,
 			LeagueTier: leagueTiers[u.ID],
 		}
 		student, err := s.repo.GetStudent(u.ID)
@@ -312,6 +336,7 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 			log.Printf("admin user list avatar %s: %v", u.ID, err)
 		} else if student != nil {
 			row.XPTotal = student.XPTotal
+			row.ShowBadges = showBadgesEnabled(student.Settings)
 			row.Avatar.AvatarURL, row.Avatar.AvatarDicebear, row.Avatar.AvatarPreset =
 				adminAvatar(student.ID, student.AvatarURL, student.Settings)
 		}

@@ -2605,30 +2605,43 @@ type adminQueryer interface {
 // The LIKE is over an escaped needle rather than a bare `%` + input, so a search for `x%`
 // cannot turn into a full scan-and-everything, and a needle containing `_` does not match any
 // character. ESCAPE is what makes the escape character itself matchable.
-func (s *SQLiteStore) SearchAdminUsers(query string, limit, offset int) ([]AdminUser, error) {
-	return searchAdminUsersSQLite(s.db, query, limit, offset)
+func (s *SQLiteStore) SearchAdminUsers(query string, badges BadgeFilter, limit, offset int) ([]AdminUser, error) {
+	return searchAdminUsersSQLite(s.db, query, badges, limit, offset)
 }
 
-func searchAdminUsersSQLite(q adminQueryer, query string, limit, offset int) ([]AdminUser, error) {
+// adminBadgeHiddenSQLite is true only for an explicit JSON false. A missing key, a malformed
+// blob or any other value counts as shown, matching the client's `show_badges !== false` rule.
+const adminBadgeHiddenSQLite = `COALESCE(CASE WHEN json_valid(settings) THEN json_type(settings, '$.show_badges') = 'false' END, 0)`
+
+func searchAdminUsersSQLite(q adminQueryer, query string, badges BadgeFilter, limit, offset int) ([]AdminUser, error) {
 	term := strings.TrimSpace(query)
-	if term == "" {
-		return queryAdminUsers(q,
-			`SELECT `+adminUserColumns+` FROM students ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`,
-			limit, offset)
+	where := []string{}
+	args := []interface{}{}
+	if term != "" {
+		needle := "%" + escapeLike(term) + "%"
+		where = append(where, `(id LIKE ? ESCAPE '\' OR email LIKE ? ESCAPE '\' OR username LIKE ? ESCAPE '\' OR name LIKE ? ESCAPE '\')`)
+		args = append(args, needle, needle, needle, needle)
 	}
-	needle := "%" + escapeLike(term) + "%"
-	return queryAdminUsers(q,
-		`SELECT `+adminUserColumns+` FROM students
-		 WHERE id LIKE ? ESCAPE '\' OR email LIKE ? ESCAPE '\' OR username LIKE ? ESCAPE '\' OR name LIKE ? ESCAPE '\'
-		 ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`,
-		needle, needle, needle, needle, limit, offset)
+	switch badges {
+	case BadgeFilterHidden:
+		where = append(where, adminBadgeHiddenSQLite)
+	case BadgeFilterShown:
+		where = append(where, "NOT "+adminBadgeHiddenSQLite)
+	}
+	sqlQuery := `SELECT ` + adminUserColumns + ` FROM students`
+	if len(where) > 0 {
+		sqlQuery += ` WHERE ` + strings.Join(where, " AND ")
+	}
+	sqlQuery += ` ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`
+	args = append(args, limit, offset)
+	return queryAdminUsers(q, sqlQuery, args...)
 }
 
 // adminUserByIDSQLite is the exact-id read SetRoleAudited uses. Searching by the id and
 // filtering keeps it to the one query in the package that can produce an AdminUser, so there
 // is still a single place that decides what an administrator may see.
 func adminUserByIDSQLite(q adminQueryer, id string) (*AdminUser, error) {
-	rows, err := searchAdminUsersSQLite(q, id, 200, 0)
+	rows, err := searchAdminUsersSQLite(q, id, BadgeFilterAll, 200, 0)
 	if err != nil {
 		return nil, err
 	}

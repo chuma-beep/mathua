@@ -95,6 +95,25 @@ function PlusBadge({ plus }: { plus?: AdminUserPlus }) {
   )
 }
 
+type BadgeFilter = 'all' | 'shown' | 'hidden'
+
+// The learner controls this from Settings -> Privacy or the Plan & billing card. A missing
+// field means shown, the same default the server and the badge renderer use.
+function badgeShown(u: AdminUser): boolean {
+  return u.show_badges !== false
+}
+
+function BadgeVisibilityBadge({ shown }: { shown: boolean }) {
+  const tone = shown
+    ? 'border-mathua-border text-mathua-muted'
+    : 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+  return (
+    <span className={`inline-flex items-center border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider ${tone}`}>
+      {shown ? 'Shown' : 'Hidden'}
+    </span>
+  )
+}
+
 function labelFor(u: AdminUser): string {
   return u.name || u.username || u.email || u.id
 }
@@ -160,6 +179,7 @@ function RoleBadge({ role }: { role: Role }) {
 export default function AdminUsersPage() {
   const { user } = useAuthState()
   const [query, setQuery] = useState('')
+  const [badgeFilter, setBadgeFilter] = useState<BadgeFilter>('all')
   const [users, setUsers] = useState<AdminUser[] | null>(null)
   // Two failures, because they are two different facts and one slot lost one of them. Refreshing
   // the list after a refused role change used to clear the shared error, so the message
@@ -179,13 +199,13 @@ export default function AdminUsersPage() {
   const [sentThreadId, setSentThreadId] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const load = useCallback((q: string) => {
-    searchAdminUsers(q)
+  const load = useCallback((q: string, badges: BadgeFilter) => {
+    searchAdminUsers(q, badges === 'all' ? undefined : badges)
       .then((res) => { setUsers(res.users); setListError('') })
       .catch((e) => setListError(getErrorMessage(e)))
   }, [])
 
-  useEffect(() => { load('') }, [load])
+  useEffect(() => { load('', 'all') }, [load])
 
   const { can, isStaff, me } = useAdminMe()
   const canManage = can('admins.manage')
@@ -233,7 +253,7 @@ export default function AdminUsersPage() {
           duration_days: plusDurationDays,
           reason: plusReason,
         })
-        load(query)
+        load(query, badgeFilter)
         setNotice(
           plusDurationDays > 0
             ? `Granted ${labelFor(pendingPlus.user)} Mathua Plus for ${plusDurationDays} days.`
@@ -241,7 +261,7 @@ export default function AdminUsersPage() {
         )
       } else {
         const res = await revokeAdminUserPlus(pendingPlus.user.id, plusReason)
-        load(query)
+        load(query, badgeFilter)
         setNotice(
           res.changed
             ? `Revoked Mathua Plus grant for ${labelFor(pendingPlus.user)}.`
@@ -254,7 +274,7 @@ export default function AdminUsersPage() {
     } catch (e) {
       setActionError(getErrorMessage(e))
       setPendingPlus(null)
-      load(query)
+      load(query, badgeFilter)
     } finally {
       setBusy(false)
     }
@@ -270,7 +290,7 @@ export default function AdminUsersPage() {
       // Re-read from the server rather than patching local state optimistically. The server may
       // have refused, the last administrator is the case that matters and this way the row
       // always shows what is actually stored.
-      load(query)
+      load(query, badgeFilter)
       setNotice(
         res.changed
           ? `${labelFor(pending.user)} is now ${roleLabel(pending.next)}.`
@@ -284,7 +304,7 @@ export default function AdminUsersPage() {
       // here, so the refusal survives it.
       setActionError(getErrorMessage(e))
       setPending(null)
-      load(query)
+      load(query, badgeFilter)
     } finally {
       setBusy(false)
     }
@@ -307,7 +327,7 @@ export default function AdminUsersPage() {
 
         <form
           className="mb-3 flex flex-wrap items-center gap-2"
-          onSubmit={(e) => { e.preventDefault(); setActionError(''); load(query) }}
+          onSubmit={(e) => { e.preventDefault(); setActionError(''); load(query, badgeFilter) }}
         >
           <label htmlFor="admin-user-search" className="sr-only">Search accounts</label>
           <input
@@ -318,13 +338,29 @@ export default function AdminUsersPage() {
             placeholder="Search by email, id, username or name…"
             className="h-11 w-full min-w-0 border border-mathua-border bg-mathua-surface px-3 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none sm:h-10 sm:w-auto sm:flex-1"
           />
+          <label htmlFor="admin-badge-filter" className="sr-only">Badge visibility</label>
+          <select
+            id="admin-badge-filter"
+            value={badgeFilter}
+            onChange={(e) => {
+              const next = e.target.value as BadgeFilter
+              setBadgeFilter(next)
+              setActionError('')
+              load(query, next)
+            }}
+            className="h-11 w-full border border-mathua-border bg-mathua-surface px-2 font-mono text-xs text-mathua-secondary focus:border-mathua-blue focus:outline-none sm:h-10 sm:w-auto"
+          >
+            <option value="all">All badges</option>
+            <option value="shown">Badge shown</option>
+            <option value="hidden">Badge hidden</option>
+          </select>
           <button type="submit" className="h-11 flex-1 border border-mathua-blue px-4 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint sm:h-10 sm:flex-none">
             Search
           </button>
           {query && (
             <button
               type="button"
-              onClick={() => { setQuery(''); setActionError(''); load('') }}
+              onClick={() => { setQuery(''); setActionError(''); load('', badgeFilter) }}
               className="h-11 flex-1 border border-mathua-border px-3 font-mono text-xs text-mathua-secondary hover:text-mathua-primary sm:h-10 sm:flex-none"
             >
               Clear
@@ -379,19 +415,26 @@ export default function AdminUsersPage() {
 
         {users !== null && users.length === 0 && (
           <p className="font-mono text-xs text-mathua-muted">
-            {query ? `No accounts match “${query}”.` : 'No accounts have been created yet.'}
+            {query
+              ? `No accounts match “${query}”${badgeFilter !== 'all' ? ` with badge ${badgeFilter}` : ''}.`
+              : badgeFilter === 'hidden'
+                ? 'No accounts have hidden their badge.'
+                : badgeFilter === 'shown'
+                  ? 'No accounts are showing a badge.'
+                  : 'No accounts have been created yet.'}
           </p>
         )}
 
         {users !== null && users.length > 0 && (
           <div className="border border-mathua-border bg-mathua-surface">
             <Table className="block md:table" role="table">
-              <TableCaption className="sr-only">Accounts, their roles, and the action available on each</TableCaption>
+              <TableCaption className="sr-only">Accounts, their roles, badge visibility, and the action available on each</TableCaption>
               <TableHeader className="hidden md:table-header-group" role="rowgroup">
                 <TableRow className="hover:bg-transparent" role="row">
                   <TableHead className="px-4 py-2" role="columnheader">Account</TableHead>
                   <TableHead className="hidden px-4 py-2 md:table-cell" role="columnheader">Role</TableHead>
                   <TableHead className="hidden px-4 py-2 md:table-cell" role="columnheader">Plus</TableHead>
+                  <TableHead className="hidden px-4 py-2 md:table-cell" role="columnheader">Badge</TableHead>
                   <TableHead className="px-4 py-2 text-right" role="columnheader">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -421,6 +464,7 @@ export default function AdminUsersPage() {
                               </Link>
                               <span className="md:hidden"><RoleBadge role={u.role} /></span>
                               <span className="md:hidden"><PlusBadge plus={u.plus} /></span>
+                              <span className="md:hidden"><BadgeVisibilityBadge shown={badgeShown(u)} /></span>
                               {self && (
                                 <span className="border border-mathua-blue px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-mathua-blue">
                                   you
@@ -466,6 +510,9 @@ export default function AdminUsersPage() {
                       </TableCell>
                       <TableCell className="hidden p-0 md:table-cell md:px-4 md:py-3" role="cell">
                         <PlusBadge plus={u.plus} />
+                      </TableCell>
+                      <TableCell className="hidden p-0 md:table-cell md:px-4 md:py-3" role="cell">
+                        <BadgeVisibilityBadge shown={badgeShown(u)} />
                       </TableCell>
                       <TableCell className="mt-3 block p-0 md:mt-0 md:table-cell md:px-4 md:py-3 md:text-right md:whitespace-nowrap" role="cell">
                         <div className="flex flex-col gap-2 md:inline-flex md:flex-row md:items-center md:justify-end">

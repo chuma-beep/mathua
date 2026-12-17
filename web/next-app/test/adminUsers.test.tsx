@@ -161,6 +161,26 @@ describe('the account list', () => {
     })
   })
 
+  it('shows who has hidden their badge and filters the list by it', async () => {
+    vi.mocked(searchAdminUsers).mockResolvedValue({
+      users: [
+        user({ id: 's1', name: 'Ada', email: 'ada@example.com', show_badges: false }),
+        user({ id: 's2', name: 'Bob', email: 'bob@example.com' }),
+      ],
+    })
+
+    render(<AdminUsersPage />)
+    await screen.findByText('Ada')
+
+    expect(screen.getAllByText('Hidden').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Shown').length).toBeGreaterThan(0)
+
+    fireEvent.change(screen.getByLabelText('Badge visibility'), { target: { value: 'hidden' } })
+    await waitFor(() => {
+      expect(searchAdminUsers).toHaveBeenCalledWith('', 'hidden')
+    })
+  })
+
   it('lets an administrator send a direct message from the user list', async () => {
     vi.mocked(searchAdminUsers).mockResolvedValue({
       users: [

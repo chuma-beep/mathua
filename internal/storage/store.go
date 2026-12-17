@@ -1064,6 +1064,16 @@ func ParseRole(s string) (Role, bool) {
 	return RoleStudent, false
 }
 
+// BadgeFilter selects accounts by whether their public account badge is shown. The setting lives
+// in the students.settings JSON blob; a missing key means shown, matching the client default.
+type BadgeFilter string
+
+const (
+	BadgeFilterAll    BadgeFilter = ""
+	BadgeFilterShown  BadgeFilter = "shown"
+	BadgeFilterHidden BadgeFilter = "hidden"
+)
+
 // AdminUser is the non-sensitive account projection administration reads.
 //
 // Deliberately not `Student`. That struct carries PasswordHash, ShareToken and the learner's
@@ -1464,9 +1474,10 @@ type Repository interface {
 	CountAdmins() (int, error)
 
 	// SearchAdminUsers finds accounts by email, id, username or name. An empty query lists
-	// newest-first. Password hashes, share tokens and learning state are not selected, so
-	// they cannot be returned even by a bug.
-	SearchAdminUsers(query string, limit, offset int) ([]AdminUser, error)
+	// newest-first. BadgeFilter narrows the result to accounts showing or hiding their badge.
+	// Password hashes, share tokens and learning state are not selected, so they cannot be
+	// returned even by a bug.
+	SearchAdminUsers(query string, badges BadgeFilter, limit, offset int) ([]AdminUser, error)
 
 	// GetAdminUser reads one account's non-sensitive projection, or nil when there is no such
 	// row. It is the read a role change does before deciding whether it is allowed, so it has to
