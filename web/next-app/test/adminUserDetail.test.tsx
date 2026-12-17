@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import AdminUserDetailPage from '../app/admin/users/detail/page'
-import { getAdminUser } from '../lib/api'
-import type { AdminUserDetail } from '../lib/api'
+import { approveAdminContributor, getAdminUser, revokeAdminContributor } from '../lib/api'
+import type { AdminContributor, AdminUserDetail } from '../lib/api'
 
 const params = new URLSearchParams('id=s1')
 
@@ -14,6 +14,8 @@ vi.mock('next/navigation', () => ({
 vi.mock('../lib/api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/api')>()),
   getAdminUser: vi.fn(),
+  approveAdminContributor: vi.fn(),
+  revokeAdminContributor: vi.fn(),
 }))
 
 vi.mock('../hooks/useAdminMe', () => ({
@@ -79,6 +81,46 @@ describe('admin account detail avatar', () => {
     const badge = await screen.findByRole('img', { name: 'Mathua Contributor' })
     expect(badge.querySelector('svg')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Mathua Plus' }).querySelector('svg')).toBeInTheDocument()
+  })
+
+  it('grants contributor status to an account without a linked identity', async () => {
+    vi.mocked(getAdminUser).mockResolvedValue({
+      ...BASE,
+      contributor: { active: false, can_grant: true, can_revoke: false },
+    })
+    vi.mocked(approveAdminContributor).mockResolvedValue({
+      id: 'c1', github_id: '', github_username: '', email: '', student_id: 's1',
+      status: 'approved', approved_by: 'root', approval_source: 'admin',
+      approval_reason: 'donated books', revoked_by: '', revocation_reason: '',
+    } satisfies Partial<AdminContributor> as AdminContributor)
+    render(<AdminUserDetailPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Grant Contributor' }))
+    const dialog = await screen.findByRole('dialog')
+    fireEvent.change(within(dialog).getByLabelText('Reason'), { target: { value: 'donated books' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Grant Contributor' }))
+    await waitFor(() => {
+      expect(approveAdminContributor).toHaveBeenCalledWith({ student_id: 's1', reason: 'donated books' })
+    })
+  })
+
+  it('revokes an active contributor grant with a reason', async () => {
+    vi.mocked(getAdminUser).mockResolvedValue({
+      ...BASE,
+      contributor: { active: true, contributor_id: 'c1', github_username: 'ada-gh', can_grant: false, can_revoke: true },
+    })
+    vi.mocked(revokeAdminContributor).mockResolvedValue({
+      id: 'c1', github_id: '8181', github_username: 'ada-gh', email: '', student_id: 's1',
+      status: 'revoked', approved_by: 'root', approval_source: 'admin',
+      approval_reason: 'donated books', revoked_by: 'root', revocation_reason: 'grant corrected',
+    } satisfies Partial<AdminContributor> as AdminContributor)
+    render(<AdminUserDetailPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Revoke Contributor' }))
+    const dialog = await screen.findByRole('dialog')
+    fireEvent.change(within(dialog).getByLabelText('Reason'), { target: { value: 'grant corrected' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Revoke Contributor' }))
+    await waitFor(() => {
+      expect(revokeAdminContributor).toHaveBeenCalledWith('c1', 'grant corrected')
+    })
   })
 
   it('keeps a custom avatar on the API origin', async () => {

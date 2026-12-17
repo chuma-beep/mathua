@@ -3113,6 +3113,19 @@ const AdminUserPlusSchema = z.object({
 
 export type AdminUserPlus = z.infer<typeof AdminUserPlusSchema>
 
+const AdminUserContributorSchema = z.object({
+	active: z.boolean(),
+	contributor_id: z.string().optional(),
+	github_id: z.string().optional(),
+	github_username: z.string().optional(),
+	email: z.string().optional(),
+	approval_reason: z.string().optional(),
+	can_grant: z.boolean(),
+	can_revoke: z.boolean(),
+})
+
+export type AdminUserContributor = z.infer<typeof AdminUserContributorSchema>
+
 const AdminUserSchema = z.object({
 	id: z.string(),
 	name: z.string(),
@@ -3425,6 +3438,7 @@ export interface AdminUserDetail {
 	user: AdminUser
 	avatar: AdminUserAvatar
 	plus?: AdminUserPlus
+	contributor?: AdminUserContributor
 	league_tier?: string
 	xp_total?: number
 	history: AdminAuditEvent[]
@@ -3441,6 +3455,7 @@ export async function getAdminUser(id: string): Promise<AdminUserDetail> {
 			user: AdminUserSchema,
 			avatar: AdminUserAvatarSchema,
 			plus: AdminUserPlusSchema.optional(),
+			contributor: AdminUserContributorSchema.optional(),
 			league_tier: z.string().optional(),
 			xp_total: z.number().optional(),
 			history: z.array(AdminAuditEventSchema),

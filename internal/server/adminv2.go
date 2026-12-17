@@ -804,6 +804,7 @@ func (s *Server) adminUserDetail(w http.ResponseWriter, r *http.Request, id stri
 		reports = []storage.QuestionReport{}
 	}
 	plus := s.adminUserPlusSummary(id)
+	contributor := s.adminUserContributorSummary(id, actorFrom(r).ID)
 	var leagueTier string
 	if lookup, ok := s.repo.(storage.LeagueTierLookup); ok {
 		if tiers, err := lookup.LatestLeagueTiers([]string{id}); err == nil {
@@ -815,7 +816,7 @@ func (s *Server) adminUserDetail(w http.ResponseWriter, r *http.Request, id stri
 		xpTotal = student.XPTotal
 	}
 	writeJSON(w, map[string]interface{}{
-		"user": user, "avatar": avatar, "plus": plus,
+		"user": user, "avatar": avatar, "plus": plus, "contributor": contributor,
 		"league_tier": leagueTier, "xp_total": xpTotal,
 		"history": history, "activity": activity, "reports": reports,
 	})

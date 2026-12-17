@@ -154,6 +154,49 @@ func TestContributorRejectsNonNumericGitHubID(t *testing.T) {
 	}
 }
 
+func TestContributorStudentOnlyApprovalReusesRecord(t *testing.T) {
+	repo := newTestStore(t)
+	store := contributorStoreFor(t, repo)
+	ada, err := repo.CreateStudent("student-only-ada")
+	if err != nil {
+		t.Fatal(err)
+	}
+	grace, err := repo.CreateStudent("student-only-grace")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	rec, err := store.ApproveContributor(ContributorRecord{StudentID: ada.ID}, "owner-1", "donor")
+	if err != nil {
+		t.Fatalf("student-only approve: %v", err)
+	}
+	if rec.Status != "approved" || rec.StudentID != ada.ID || rec.GithubID != "" || rec.Email != "" {
+		t.Fatalf("unexpected student-only record: %+v", rec)
+	}
+	got, err := store.GetApprovedContributorByStudent(ada.ID)
+	if err != nil || got == nil || got.ID != rec.ID {
+		t.Fatalf("student-only lookup: %+v %v", got, err)
+	}
+
+	// Adding a verified identity later updates the same record rather than
+	// creating a second one for the same account.
+	updated, err := store.ApproveContributor(ContributorRecord{
+		GithubID: "8181", GithubUsername: "ada-gh", StudentID: ada.ID,
+	}, "owner-1", "linked identity")
+	if err != nil {
+		t.Fatalf("identity update: %v", err)
+	}
+	if updated.ID != rec.ID || updated.GithubID != "8181" || updated.GithubUsername != "ada-gh" {
+		t.Fatalf("unexpected updated record: %+v", updated)
+	}
+
+	if _, err := store.ApproveContributor(ContributorRecord{
+		GithubID: "8181", StudentID: grace.ID,
+	}, "owner-1", "conflict"); !errors.Is(err, ErrContributorLinked) {
+		t.Fatalf("cross-account identity error = %v, want ErrContributorLinked", err)
+	}
+}
+
 func TestContributorApprovalAndLinkByEmail(t *testing.T) {
 	repo := newTestStore(t)
 	store := contributorStoreFor(t, repo)

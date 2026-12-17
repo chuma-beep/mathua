@@ -86,12 +86,12 @@ func (s *Server) handleAdminContributors(w http.ResponseWriter, r *http.Request)
 			writeError(w, "email must be a valid email address", http.StatusBadRequest)
 			return
 		}
-		if githubID == "" && email == "" {
-			writeError(w, "github_id or email is required", http.StatusBadRequest)
+		studentID := strings.TrimSpace(req.StudentID)
+		if githubID == "" && email == "" && studentID == "" {
+			writeError(w, "github_id, email or student_id is required", http.StatusBadRequest)
 			return
 		}
 		actorID := actorFrom(r).ID
-		studentID := strings.TrimSpace(req.StudentID)
 		if studentID != "" && studentID == actorID {
 			writeError(w, "you cannot approve your own contributor record", http.StatusForbidden)
 			return

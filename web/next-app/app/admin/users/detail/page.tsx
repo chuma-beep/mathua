@@ -10,13 +10,16 @@ import AccountBadge, { resolveAdminAccountBadge } from '../../../../components/A
 import { dicebearUrl, isDicebearStyle } from '../../../../lib/dicebear'
 import {
   API_BASE,
+  approveAdminContributor,
   getAdminUser,
   grantAdminUserPlus,
+  revokeAdminContributor,
   revokeAdminUserPlus,
   createAdminMessage,
   getErrorMessage,
   type AdminUser,
   type AdminUserAvatar,
+  type AdminUserContributor,
   type AdminUserDetail,
   type AdminUserPlus,
   type Role,
@@ -107,11 +110,19 @@ function plusLabel(plus?: AdminUserPlus): string {
   }
 }
 
+function contributorLabel(contributor?: AdminUserContributor): string {
+  if (!contributor?.active) return 'Not a contributor'
+  if (contributor.github_username) return `Contributor (${contributor.github_username})`
+  if (contributor.email) return `Contributor (${contributor.email})`
+  return 'Contributor'
+}
+
 function AccountDetail() {
   const params = useSearchParams()
   const id = params.get('id') ?? ''
   const { isStaff, can } = useAdminMe()
   const canManagePlus = can('contributors.manage')
+  const canManageContributors = can('contributors.manage')
   const canMessage = can('users.read')
   const [data, setData] = useState<AdminUserDetail | null>(null)
   const [error, setError] = useState('')
@@ -121,6 +132,9 @@ function AccountDetail() {
   const [pendingPlusAction, setPendingPlusAction] = useState<'grant' | 'revoke' | null>(null)
   const [durationDays, setDurationDays] = useState(0)
   const [reason, setReason] = useState('')
+  const [pendingContributorAction, setPendingContributorAction] = useState<'grant' | 'revoke' | null>(null)
+  const [contributorReason, setContributorReason] = useState('')
+  const [contributorDialogError, setContributorDialogError] = useState('')
   const [messageOpen, setMessageOpen] = useState(false)
   const [messageSubject, setMessageSubject] = useState('')
   const [messageBody, setMessageBody] = useState('')
@@ -166,6 +180,41 @@ function AccountDetail() {
     } catch (e) {
       setActionError(getErrorMessage(e))
       setPendingPlusAction(null)
+      refresh()
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function confirmContributorAction() {
+    if (!id || !pendingContributorAction) return
+    if (!contributorReason.trim()) {
+      setContributorDialogError('Enter a reason for this contributor change.')
+      return
+    }
+    setBusy(true)
+    setActionError('')
+    setNotice('')
+    setContributorDialogError('')
+    try {
+      if (pendingContributorAction === 'grant') {
+        await approveAdminContributor({ student_id: id, reason: contributorReason.trim() })
+        setNotice('Granted contributor status.')
+      } else {
+        const contributorID = data?.contributor?.contributor_id
+        if (!contributorID) {
+          setContributorDialogError('This account has no active contributor record.')
+          return
+        }
+        await revokeAdminContributor(contributorID, contributorReason.trim())
+        setNotice('Revoked contributor status.')
+      }
+      setPendingContributorAction(null)
+      setContributorReason('')
+      refresh()
+    } catch (e) {
+      setActionError(getErrorMessage(e))
+      setPendingContributorAction(null)
       refresh()
     } finally {
       setBusy(false)
@@ -246,6 +295,7 @@ function AccountDetail() {
                 <div><dt className="text-mathua-muted">Account id</dt><dd className="break-all" title={data.user.id}>{data.user.id}</dd></div>
                 <div><dt className="text-mathua-muted">Role</dt><dd className={data.user.role === 'student' ? 'text-mathua-muted' : 'text-mathua-blue'}>{roleLabel(data.user.role)}</dd></div>
                 <div><dt className="text-mathua-muted">Plus access</dt><dd className={data.plus?.active ? 'text-mathua-blue' : 'text-mathua-muted'}>{plusLabel(data.plus)}</dd></div>
+                <div><dt className="text-mathua-muted">Contributor status</dt><dd className={data.contributor?.active ? 'text-mathua-blue' : 'text-mathua-muted'}>{contributorLabel(data.contributor)}</dd></div>
                 <div><dt className="text-mathua-muted">Email</dt><dd className="break-all">{data.user.email || ', '}</dd></div>
                 <div><dt className="text-mathua-muted">Username</dt><dd>{data.user.username ? `@${data.user.username}` : ', '}</dd></div>
                 <div><dt className="text-mathua-muted">Created</dt><dd>{data.user.created_at || ', '}</dd></div>
@@ -254,7 +304,7 @@ function AccountDetail() {
                   <dd>{data.user.has_password ? 'Password' : 'OAuth provider, no password'}</dd>
                 </div>
               </dl>
-              {(canMessage && (data.user.email || data.user.has_password)) || (canManagePlus && (data.plus?.can_grant || data.plus?.can_revoke)) ? (
+              {(canMessage && (data.user.email || data.user.has_password)) || (canManagePlus && (data.plus?.can_grant || data.plus?.can_revoke)) || (canManageContributors && (data.contributor?.can_grant || data.contributor?.can_revoke)) ? (
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mathua-border pt-3">
                   {canMessage && (data.user.email || data.user.has_password) ? (
                     <button
@@ -281,6 +331,24 @@ function AccountDetail() {
                       className="h-9 border border-mathua-red px-3 font-mono text-xs text-mathua-red hover:bg-mathua-surface-elevated"
                     >
                       Revoke Plus
+                    </button>
+                  ) : null}
+                  {canManageContributors && data.contributor?.can_grant ? (
+                    <button
+                      type="button"
+                      onClick={() => { setActionError(''); setNotice(''); setSentThreadId(''); setContributorReason(''); setContributorDialogError(''); setPendingContributorAction('grant') }}
+                      className="h-9 border border-mathua-blue px-3 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
+                    >
+                      Grant Contributor
+                    </button>
+                  ) : null}
+                  {canManageContributors && data.contributor?.can_revoke ? (
+                    <button
+                      type="button"
+                      onClick={() => { setActionError(''); setNotice(''); setSentThreadId(''); setContributorReason(''); setContributorDialogError(''); setPendingContributorAction('revoke') }}
+                      className="h-9 border border-mathua-red px-3 font-mono text-xs text-mathua-red hover:bg-mathua-surface-elevated"
+                    >
+                      Revoke Contributor
                     </button>
                   ) : null}
                 </div>
@@ -426,6 +494,44 @@ function AccountDetail() {
               />
             </div>
             <p className="text-mathua-muted">Recorded in the audit log.</p>
+          </div>
+        )}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={pendingContributorAction !== null}
+        title={pendingContributorAction === 'revoke' ? 'Revoke contributor status?' : 'Grant contributor status?'}
+        confirmLabel={pendingContributorAction === 'revoke' ? 'Revoke Contributor' : 'Grant Contributor'}
+        tone={pendingContributorAction === 'revoke' ? 'destructive' : 'default'}
+        busy={busy}
+        onCancel={() => { setPendingContributorAction(null); setContributorDialogError('') }}
+        onConfirm={confirmContributorAction}
+      >
+        {data && (
+          <div className="space-y-3">
+            <p>
+              {pendingContributorAction === 'grant'
+                ? `${labelFor(data.user)} will receive Contributor status and every Mathua Plus capability immediately. This does not require a linked GitHub id or email.`
+                : `${labelFor(data.user)} will lose Contributor status and return to the plan their other access provides. Their learning history stays intact.`}
+            </p>
+            <div>
+              <label htmlFor="detail-contributor-reason" className="block font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                Reason
+              </label>
+              <input
+                id="detail-contributor-reason"
+                type="text"
+                maxLength={240}
+                value={contributorReason}
+                onChange={(e) => { setContributorReason(e.target.value); setContributorDialogError('') }}
+                placeholder={pendingContributorAction === 'grant' ? 'e.g. Merged contribution to Mathua' : 'e.g. Contribution reversed'}
+                className="mt-1 h-10 w-full border border-mathua-border bg-mathua-bg px-2.5 font-mono text-xs text-mathua-primary placeholder:text-mathua-muted focus:border-mathua-blue focus:outline-none"
+              />
+            </div>
+            {contributorDialogError ? (
+              <p role="alert" className="font-mono text-[11px] text-mathua-red">{contributorDialogError}</p>
+            ) : null}
+            <p className="text-mathua-muted">Recorded in the contributor audit log.</p>
           </div>
         )}
       </ConfirmDialog>

@@ -271,8 +271,9 @@ func (a contributorAccess) approve(record ContributorRecord, actor, reason strin
 			return ContributorRecord{}, fmt.Errorf("contributor: email is invalid")
 		}
 	}
-	if githubID == "" && email == "" {
-		return ContributorRecord{}, fmt.Errorf("contributor: github_id or email is required")
+	studentID := strings.TrimSpace(record.StudentID)
+	if githubID == "" && email == "" && studentID == "" {
+		return ContributorRecord{}, fmt.Errorf("contributor: github_id, email or student_id is required")
 	}
 	actor = strings.TrimSpace(actor)
 	if actor == "" {
@@ -280,10 +281,9 @@ func (a contributorAccess) approve(record ContributorRecord, actor, reason strin
 	}
 	reason = strings.TrimSpace(reason)
 	now := time.Now().UTC()
-	studentID := strings.TrimSpace(record.StudentID)
 	username := strings.TrimSpace(record.GithubUsername)
 
-	var byGithub, byEmail *ContributorRecord
+	var byGithub, byEmail, byStudent *ContributorRecord
 	var err error
 	if githubID != "" {
 		byGithub, err = a.getBy("github_id", githubID)
@@ -297,12 +297,27 @@ func (a contributorAccess) approve(record ContributorRecord, actor, reason strin
 			return ContributorRecord{}, err
 		}
 	}
+	if studentID != "" {
+		byStudent, err = a.getBy("student_id", studentID)
+		if err != nil {
+			return ContributorRecord{}, err
+		}
+	}
 	if byGithub != nil && byEmail != nil && byGithub.ID != byEmail.ID {
+		return ContributorRecord{}, ErrContributorLinked
+	}
+	if byGithub != nil && byStudent != nil && byGithub.ID != byStudent.ID {
+		return ContributorRecord{}, ErrContributorLinked
+	}
+	if byEmail != nil && byStudent != nil && byEmail.ID != byStudent.ID {
 		return ContributorRecord{}, ErrContributorLinked
 	}
 	existing := byGithub
 	if existing == nil {
 		existing = byEmail
+	}
+	if existing == nil {
+		existing = byStudent
 	}
 	if existing != nil {
 		if existing.GithubID != "" && githubID != "" && existing.GithubID != githubID {

@@ -71,9 +71,9 @@ export default function PlusContributorsPage() {
         <SectionHeader label="Administration" title="Plus contributors" />
         <p className="mt-3 max-w-3xl font-mono text-[11px] leading-6 text-mathua-secondary">
           Approved contributors and donors receive every Mathua Plus capability without a
-          subscription or payment. Match by immutable numeric GitHub id, verified email or both.
-          A username is display data and may change. A record linked to one Mathua account is
-          never transferred automatically.
+          subscription or payment. Match by immutable numeric GitHub id, verified email or a
+          Mathua student id. A username is display data and may change. A record linked to one
+          Mathua account is never transferred automatically.
         </p>
 
         {error ? <p role="alert" className="mt-4 border border-mathua-red bg-mathua-surface p-4 font-mono text-xs text-mathua-red">{error}</p> : null}
@@ -174,9 +174,10 @@ function ApproveForm({ onCreated }: { onCreated: () => void }) {
 
   const trimmedGithub = githubID.trim()
   const trimmedEmail = email.trim()
+  const trimmedStudent = studentID.trim()
   const githubValid = trimmedGithub === '' || /^\d+$/.test(trimmedGithub)
   const emailValid = trimmedEmail === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
-  const hasIdentity = trimmedGithub !== '' || trimmedEmail !== ''
+  const hasIdentity = trimmedGithub !== '' || trimmedEmail !== '' || trimmedStudent !== ''
 
   async function submit() {
     setBusy(true); setError('')
@@ -199,7 +200,7 @@ function ApproveForm({ onCreated }: { onCreated: () => void }) {
       <h2 className="font-serif text-lg text-mathua-primary">Approve a contributor or donor</h2>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="block">
-          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">GitHub numeric id (optional if email set)</span>
+          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">GitHub numeric id (optional if email or student id set)</span>
           <input value={githubID} onChange={(e) => setGithubID(e.target.value)} inputMode="numeric" className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
         <label className="block">
@@ -207,11 +208,11 @@ function ApproveForm({ onCreated }: { onCreated: () => void }) {
           <input value={username} onChange={(e) => setUsername(e.target.value)} className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
         <label className="block">
-          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Verified email (optional if GitHub id set)</span>
+          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Verified email (optional if GitHub id or student id set)</span>
           <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="name@gmail.com" className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
         <label className="block">
-          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Mathua student id (optional)</span>
+          <span className="font-mono text-[10px] uppercase tracking-wide text-mathua-muted">Mathua student id (optional if GitHub id or email set)</span>
           <input value={studentID} onChange={(e) => setStudentID(e.target.value)} className="mt-1 h-11 w-full border border-mathua-border bg-mathua-code px-3 font-mono text-xs text-mathua-primary" />
         </label>
         <label className="block sm:col-span-2">

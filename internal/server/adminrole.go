@@ -258,6 +258,45 @@ func showBadgesEnabled(settings string) bool {
 	return parsed.ShowBadges == nil || *parsed.ShowBadges
 }
 
+// adminUserContributorState is the account-detail summary of the contributor
+// grant. Contributor access is stored as a contributor record rather than an
+// entitlement row, so it is read from the contributor store.
+type adminUserContributorState struct {
+	Active         bool   `json:"active"`
+	ContributorID  string `json:"contributor_id,omitempty"`
+	GithubID       string `json:"github_id,omitempty"`
+	GithubUsername string `json:"github_username,omitempty"`
+	Email          string `json:"email,omitempty"`
+	ApprovalReason string `json:"approval_reason,omitempty"`
+	CanGrant       bool   `json:"can_grant"`
+	CanRevoke      bool   `json:"can_revoke"`
+}
+
+func (s *Server) adminUserContributorSummary(studentID, actorID string) adminUserContributorState {
+	out := adminUserContributorState{}
+	store, ok := s.repo.(storage.ContributorStore)
+	if !ok {
+		return out
+	}
+	rec, err := store.GetApprovedContributorByStudent(studentID)
+	if err != nil {
+		log.Printf("admin: contributor summary for %s: %v", studentID, err)
+		return out
+	}
+	if rec == nil {
+		out.CanGrant = studentID != actorID
+		return out
+	}
+	out.Active = true
+	out.ContributorID = rec.ID
+	out.GithubID = rec.GithubID
+	out.GithubUsername = rec.GithubUsername
+	out.Email = rec.Email
+	out.ApprovalReason = rec.ApprovalReason
+	out.CanRevoke = studentID != actorID
+	return out
+}
+
 func (s *Server) adminUserPlusSummary(studentID string) adminUserPlusState {
 	ent := s.entitlementForStudent(studentID)
 	out := adminUserPlusState{

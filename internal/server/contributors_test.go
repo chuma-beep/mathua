@@ -110,6 +110,64 @@ func TestContributorApprovalGrantsAllPlusAndIsAudited(t *testing.T) {
 	}
 }
 
+func TestContributorGrantByStudentIDFromAccountDetail(t *testing.T) {
+	env := newAdminEnv(t)
+
+	readDetail := func() adminUserContributorState {
+		t.Helper()
+		rec := env.do(t, "GET", "/api/admin/users/"+env.studentID, env.adminTok, "")
+		if rec.Code != 200 {
+			t.Fatalf("account detail: %d %s", rec.Code, rec.Body.String())
+		}
+		var detail struct {
+			Contributor adminUserContributorState `json:"contributor"`
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &detail); err != nil {
+			t.Fatalf("decode account detail: %v", err)
+		}
+		return detail.Contributor
+	}
+
+	before := readDetail()
+	if before.Active || !before.CanGrant || before.CanRevoke {
+		t.Fatalf("initial contributor state = %+v, want inactive with grant", before)
+	}
+
+	rec := env.do(t, "POST", "/api/admin/contributors", env.adminTok,
+		`{"student_id":"`+env.studentID+`","reason":"donated books"}`)
+	if rec.Code != 200 {
+		t.Fatalf("student-only approve: %d %s", rec.Code, rec.Body.String())
+	}
+	var created struct {
+		Contributor struct {
+			ID        string `json:"id"`
+			StudentID string `json:"student_id"`
+			Status    string `json:"status"`
+		} `json:"contributor"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &created); err != nil {
+		t.Fatal(err)
+	}
+	if created.Contributor.StudentID != env.studentID || created.Contributor.Status != "approved" {
+		t.Fatalf("student-only contributor = %s", rec.Body.String())
+	}
+
+	after := readDetail()
+	if !after.Active || after.CanGrant || !after.CanRevoke || after.ContributorID != created.Contributor.ID {
+		t.Fatalf("active contributor state = %+v", after)
+	}
+
+	rec = env.do(t, "POST", "/api/admin/contributors/"+created.Contributor.ID+"/revoke", env.adminTok,
+		`{"reason":"grant corrected"}`)
+	if rec.Code != 200 {
+		t.Fatalf("revoke: %d %s", rec.Code, rec.Body.String())
+	}
+	revoked := readDetail()
+	if revoked.Active || !revoked.CanGrant {
+		t.Fatalf("revoked contributor state = %+v", revoked)
+	}
+}
+
 func TestContributorApprovalRefusesTheApproversOwnGitHubIdentity(t *testing.T) {
 	env := newAdminEnv(t)
 	if err := env.store.CreateIdentity("github", "3003", env.adminID, "root@example.com", true); err != nil {
