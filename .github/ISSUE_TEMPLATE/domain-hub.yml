@@ -1,12 +1,12 @@
 name: Domain hub
-description: Umbrella issue for one math domain overhaul
-title: "Domain overhaul: <domain>"
+description: Umbrella issue for one math domain
+title: "Mathua Domains: <domain>"
 labels: ["kind:domain-hub"]
 body:
   - type: markdown
     attributes:
       value: |
-        Generated domain hubs group tasks by subdomain and pin the filtered Project view. Use this form only for a manual hub draft. See docs/domain-overhauls.md for the definition of done.
+        Generated domain hubs group tasks by subdomain and pin the filtered Project view. Use this form only for a manual hub draft. See docs/mathua-domains.md for the definition of done.
   - type: input
     id: domain
     attributes:
@@ -25,7 +25,7 @@ body:
     id: project
     attributes:
       label: Filtered Project view URL
-      description: Link to the Domain Overhauls Project filtered to this domain
+      description: Link to the Mathua Domains Project filtered to this domain
     validations:
       required: true
   - type: textarea

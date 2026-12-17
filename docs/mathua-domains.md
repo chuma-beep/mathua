@@ -1,15 +1,15 @@
-# Mathua Domain Overhauls & Peer Review Rubric
+# Mathua Domains & Peer Review Rubric
 
 Automated checks verify structure, schemas and generator stability, but they do not verify mathematical truth. Past human audits found over two mathematical issues per concept even on lessons rated structurally "strong".
 
-Every overhaul task therefore requires **both** automated gates and explicit human peer review against the rubrics below.
+Every domain task therefore requires **both** automated gates and explicit human peer review against the rubrics below.
 
 ---
 
-## 1. How Overhauls Are Organized
+## 1. How Mathua Domains Is Organized
 
-* **One GitHub Project (`Domain Overhauls`):** Tracks all tasks using custom fields (`Domain`, `Subdomain`, `Track`, `Wave`, `Difficulty`, `Review state`). Each domain hub issue pins a direct link to its filtered Project view.
-* **Domain Hub Issues (`domain:<slug>`):** Generated from `data/concepts/*.json` and audit files. Tasks inside each hub are grouped by `subdomain` so contributors can see section-level overhaul progress rather than a flat list of isolated tickets.
+* **One GitHub Project (`Mathua Domains`):** Tracks all tasks using custom fields (`Domain`, `Subdomain`, `Track`, `Wave`, `Difficulty`, `Review state`). Each domain hub issue pins a direct link to its filtered Project view.
+* **Domain Hub Issues (`domain:<slug>`):** Generated from `data/concepts/*.json` and audit files. Tasks inside each hub are grouped by `subdomain` so contributors can see section-level progress rather than a flat list of isolated tickets.
 * **Decoupled Tracks:**
   * `track:lesson`: Lesson prose, worked examples, misconceptions and 3-KP shards (`data/lessons/kp/*.json`). Requires math and pedagogy review. No Go required.
   * `track:problems`: Go problem generators, fuzz tests, difficulty calibration and MathLive/SymPy grading seams.
@@ -142,10 +142,10 @@ A domain hub issue may be closed as **Complete** when:
 
 ## 8. PR Template Verification Snippet
 
-The repository template at `.github/pull_request_template.md` carries this block for overhaul PRs:
+The repository template at `.github/pull_request_template.md` carries this block for Mathua Domains PRs:
 
 ```markdown
-## Overhaul Checklist
+## Mathua Domains Checklist
 - Domain / Subdomain:
 - Linked Issue(s):
 - Track: [ ] `track:lesson`  [ ] `track:problems`  [ ] `track:graph`
@@ -165,14 +165,14 @@ The repository template at `.github/pull_request_template.md` carries this block
 
 ## 9. GitHub Setup
 
-The repository-side assets are in place: this guide, issue templates, PR template, labels and `scripts/domain_overhauls.py`. The script builds one hub issue per subject domain from `data/concepts/*.json` and `docs/audit/reviews/*.json`.
+The repository-side assets are in place: this guide, issue templates, PR template, labels and `scripts/mathua_domains.py`. The script builds one hub issue per subject domain from `data/concepts/*.json` and `docs/audit/reviews/*.json`.
 
 ```bash
 # Dry run: inspect the hub titles and body preview
-python3 scripts/domain_overhauls.py
+python3 scripts/mathua_domains.py
 
 # Apply labels and hub issues once the Project accepts items
-python3 scripts/domain_overhauls.py --apply --project-url 'https://github.com/users/chuma-beep/projects/<number>'
+python3 scripts/mathua_domains.py --apply --project-url 'https://github.com/users/chuma-beep/projects/<number>'
 ```
 
 Create the single Project first and give it the fields listed in Section 1. Each hub pins the Project view filtered to its `domain:<slug>` label. The script skips existing hubs by title, so rerunning updates their bodies instead of creating duplicates.

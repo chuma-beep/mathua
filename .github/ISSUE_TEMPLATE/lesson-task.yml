@@ -26,7 +26,7 @@ body:
   - type: textarea
     id: scope
     attributes:
-      label: Section-level overhaul scope
+      label: Section-level scope
       description: Name the lesson file, KP shard, review findings and required rewrite
     validations:
       required: true

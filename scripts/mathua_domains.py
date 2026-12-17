@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and apply the Domain Overhauls GitHub issue hubs.
+"""Build and apply the Mathua Domains GitHub issue hubs.
 
 The script reads data/concepts/*.json and docs/audit/reviews/*.json. It is a
 dry run by default. With --apply it creates missing labels and creates or
@@ -7,8 +7,8 @@ updates one hub issue per subject domain. Enrichment is excluded because it is
 not a subject domain with lessons and generators.
 
 Usage:
-  python3 scripts/domain_overhauls.py
-  python3 scripts/domain_overhauls.py --apply --project-url https://github.com/users/chuma-beep/projects/1
+  python3 scripts/mathua_domains.py
+  python3 scripts/mathua_domains.py --apply --project-url https://github.com/users/chuma-beep/projects/1
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ LABELS = {
     "track:problems": ("0969da", "Go generators, fuzz tests and grading seams"),
     "track:graph": ("8250df", "Prerequisites, grading types and lesson mappings"),
     "track:audit": ("bf8700", "Audit untouched concepts"),
-    "wave:1": ("d97706", "Wave 1 overhaul domain"),
+    "wave:1": ("d97706", "Wave 1 domain"),
     "reward:contributor": ("fbca04", "Eligible for Contributor review after merged work"),
     "needs-math-review": ("d4c5f9", "Needs a math or pedagogy reviewer"),
     "needs-code-review": ("bfd4f2", "Needs a Go or grading reviewer"),
@@ -75,8 +75,8 @@ def build_hub_body(slug, concepts, reviews, project_url):
     lines = [
         "Generated from `data/concepts/%s.json` and `docs/audit/reviews/*.json`." % slug,
         "",
-        "**Project board:** [Domain Overhauls filtered to `domain:%s`](%s)" % (slug, filtered),
-        "**Rubric and review workflow:** [docs/domain-overhauls.md](../blob/main/docs/domain-overhauls.md)",
+        "**Project board:** [Mathua Domains filtered to `domain:%s`](%s)" % (slug, filtered),
+        "**Rubric and review workflow:** [docs/mathua-domains.md](../blob/main/docs/mathua-domains.md)",
         "",
     ]
     if slug in WAVE1:
@@ -116,7 +116,7 @@ def build_hub_body(slug, concepts, reviews, project_url):
         "### Definition of done",
         "",
         "Close this hub as Complete only when the six conditions in",
-        "`docs/domain-overhauls.md` Section 7 hold and the scorecard is updated.",
+        "`docs/mathua-domains.md` Section 7 hold and the scorecard is updated.",
         "",
     ]
     return "\n".join(lines)
@@ -168,7 +168,7 @@ def apply_hubs(domains, reviews, project_url, repo):
     for item in json.loads(out or "[]"):
         existing[item["title"]] = item["number"]
     for slug in sorted(domains):
-        title = "Domain overhaul: " + slug
+        title = "Mathua Domains: " + slug
         body = build_hub_body(slug, domains[slug], reviews, project_url)
         labels = ["kind:domain-hub", "domain:" + slug]
         if slug in WAVE1:
@@ -197,13 +197,13 @@ def apply_hubs(domains, reviews, project_url, repo):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build Domain Overhauls hub issues")
+    parser = argparse.ArgumentParser(description="Build Mathua Domains hub issues")
     parser.add_argument("--apply", action="store_true", help="Create labels and hub issues")
     parser.add_argument("--repo", default=REPO, help="GitHub repository owner/name")
     parser.add_argument(
         "--project-url",
-        default=os.environ.get("DOMAIN_OVERHAULS_PROJECT_URL", ""),
-        help="Domain Overhauls Project URL",
+        default=os.environ.get("MATHUA_DOMAINS_PROJECT_URL", ""),
+        help="Mathua Domains Project URL",
     )
     parser.add_argument("--slug", help="Print one hub body and exit")
     args = parser.parse_args()
