@@ -300,10 +300,12 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to search users", 500)
 		return
 	}
-	// One point read per row, because the search projection has no avatar fields.
-	// The page is staff-only and capped at 200 rows; at the default 50 that is
-	// fifty indexed reads, and widening the audit snapshot to avoid them would
-	// put a picture in every role-change record.
+	// The list reads its remaining per-account facts (student profile, approved
+	// contributor, entitlement and identity) in four batched queries instead of
+	// resolving each account's plan and avatar one row at a time. The search
+	// projection has no avatar or settings fields, and widening the audit
+	// snapshot to carry them would put a picture in every role-change record.
+	// Stores that do not implement the batch interface keep the per-row path.
 	//
 	// Country, device and last-seen come from one batch read instead: they are
 	// three short strings per row, and a column each on the audit projection
@@ -323,22 +325,41 @@ func (s *Server) handleAdminUsers(w http.ResponseWriter, r *http.Request) {
 			leagueTiers = tiers
 		}
 	}
+	var facts map[string]storage.AdminUserListFact
+	if batch, ok := s.repo.(storage.AdminUserListFactsStore); ok {
+		got, err := batch.AdminUserListFacts(ids)
+		if err != nil {
+			log.Printf("admin user list facts: %v", err)
+		} else {
+			facts = got
+		}
+	}
 	rows := make([]adminUserListRow, 0, len(users))
 	for _, u := range users {
 		row := adminUserListRow{
 			AdminUser:  u,
-			Plus:       s.adminUserPlusSummary(u.ID),
 			ShowBadges: true,
 			LeagueTier: leagueTiers[u.ID],
 		}
-		student, err := s.repo.GetStudent(u.ID)
-		if err != nil {
-			log.Printf("admin user list avatar %s: %v", u.ID, err)
-		} else if student != nil {
-			row.XPTotal = student.XPTotal
-			row.ShowBadges = showBadgesEnabled(student.Settings)
-			row.Avatar.AvatarURL, row.Avatar.AvatarDicebear, row.Avatar.AvatarPreset =
-				adminAvatar(student.ID, student.AvatarURL, student.Settings)
+		if f, ok := facts[u.ID]; ok {
+			row.Plus = s.adminUserPlusSummaryFromFacts(u.Role, f)
+			if f.Student != nil {
+				row.XPTotal = f.Student.XPTotal
+				row.ShowBadges = showBadgesEnabled(f.Student.Settings)
+				row.Avatar.AvatarURL, row.Avatar.AvatarDicebear, row.Avatar.AvatarPreset =
+					adminAvatar(f.Student.ID, f.Student.AvatarURL, f.Student.Settings)
+			}
+		} else {
+			row.Plus = s.adminUserPlusSummary(u.ID)
+			student, err := s.repo.GetStudent(u.ID)
+			if err != nil {
+				log.Printf("admin user list avatar %s: %v", u.ID, err)
+			} else if student != nil {
+				row.XPTotal = student.XPTotal
+				row.ShowBadges = showBadgesEnabled(student.Settings)
+				row.Avatar.AvatarURL, row.Avatar.AvatarDicebear, row.Avatar.AvatarPreset =
+					adminAvatar(student.ID, student.AvatarURL, student.Settings)
+			}
 		}
 		if a, ok := activity[u.ID]; ok {
 			row.Country = a.Country

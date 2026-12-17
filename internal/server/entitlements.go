@@ -142,6 +142,78 @@ func (s *Server) registeredAccount(studentID string) bool {
 	return len(identities) > 0
 }
 
+// registeredAccountFromFacts mirrors registeredAccount using the batch facts
+// read for the admin user list, so the list does not issue a per-row lookup.
+func registeredAccountFromFacts(facts storage.AdminUserListFact) bool {
+	if facts.Student == nil {
+		return false
+	}
+	if strings.TrimSpace(facts.Student.PasswordHash) != "" ||
+		strings.TrimSpace(facts.Student.Email) != "" ||
+		strings.TrimSpace(facts.Student.GoogleID) != "" {
+		return true
+	}
+	return facts.HasIdentity
+}
+
+// entitlementFromAdminFacts applies the same precedence as
+// resolveEntitlementUncached, using the batch facts instead of per-row reads.
+func (s *Server) entitlementFromAdminFacts(role storage.Role, facts storage.AdminUserListFact) entitlements.Entitlement {
+	resolver := s.entitlementResolver
+	if resolver == nil {
+		resolver = entitlements.NewResolver()
+	}
+	registered := registeredAccountFromFacts(facts)
+	if registered {
+		switch role {
+		case storage.RoleOwner:
+			return entitlements.OwnerGrant()
+		case storage.RoleAdmin:
+			return entitlements.AdminGrant()
+		}
+		if _, ok := s.repo.(storage.ContributorStore); ok && facts.Contributor {
+			return entitlements.ContributorGrant()
+		}
+	}
+	_, ok := s.repo.(storage.EntitlementStore)
+	if !ok || !registered || facts.Entitlement == nil {
+		return resolver.Resolve(nil)
+	}
+	record := facts.Entitlement
+	resolved := resolver.Resolve(&entitlements.State{
+		Plan:       entitlements.ParsePlan(record.Plan),
+		Status:     entitlements.ParseStatus(record.Status),
+		ValidUntil: record.ValidUntil,
+		GraceUntil: record.GraceUntil,
+	})
+	if resolved.Premium && strings.EqualFold(strings.TrimSpace(record.Source), adminPlusGrantSource) {
+		resolved.AccessSource = adminPlusGrantSource
+	}
+	return resolved
+}
+
+// adminUserPlusSummaryFromFacts mirrors adminUserPlusSummary using batch facts.
+func (s *Server) adminUserPlusSummaryFromFacts(role storage.Role, facts storage.AdminUserListFact) adminUserPlusState {
+	ent := s.entitlementFromAdminFacts(role, facts)
+	out := adminUserPlusState{
+		Active:       ent.Premium,
+		AccessSource: ent.AccessSource,
+		Status:       string(ent.Status),
+		CanGrant:     !ent.Premium && registeredAccountFromFacts(facts),
+		CanRevoke:    ent.Premium && ent.AccessSource == adminPlusGrantSource,
+	}
+	if out.AccessSource == "" {
+		out.AccessSource = "free"
+	}
+	if _, ok := s.repo.(storage.EntitlementStore); ok && ent.Premium && facts.Entitlement != nil && !facts.Entitlement.ValidUntil.IsZero() {
+		formatted := facts.Entitlement.ValidUntil.UTC().Format(time.RFC3339)
+		if !isIndefinitePlusGrant(formatted) {
+			out.ValidUntil = formatted
+		}
+	}
+	return out
+}
+
 // entitlementForRequest resolves the caller. Anonymous requests are Free.
 func (s *Server) entitlementForRequest(r *http.Request) entitlements.Entitlement {
 	studentID, _ := r.Context().Value(authStudentKey{}).(string)
