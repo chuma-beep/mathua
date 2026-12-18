@@ -1,0 +1,233 @@
+# Usage-based infrastructure and cost control
+
+Status: metering, resource policies, cost reporting and protection are
+implemented in the repository. No production deployment is performed by this
+change. Provider configuration changes remain explicit operator actions.
+
+## Audit summary, verified 2026-12-18
+
+| Component | State |
+|---|---|
+| Fly production `mathua` | `ams`, 2 web `performance-2x` 4 GB, 1 worker `shared-cpu-2x` 2 GB |
+| Fly SymPy | `mathua-sympy`, `ams`, 1 `performance-2x` 4 GB machine |
+| Fly staging | `mathua-staging`, `fra`, 2 web `performance-2x` 4 GB and 1 worker |
+| Neon | PostgreSQL 18, Launch plan, production and staging branches |
+| Neon compute | Both endpoints `0.25` to `8` CU, `pooler_enabled = false`, `suspend_timeout_seconds = 0` |
+| Database pool | 20 open and 5 idle per process in production; SQLite uses 8 open connections |
+| Background work | Worker process drains outbox, warms leaderboard, generates and delivers notifications and runs extraction jobs |
+| AI | Shared provider chain with per-identity and global daily request caps; BYOK records estimated spend |
+| Cost visibility | No provider billing import, no infrastructure cost dashboard and no per-user cost allocation before this change |
+
+Fixed costs are dominated by always-running Fly machines, especially the
+duplicate staging topology. Variable costs are Neon compute and transfer, AI
+tokens, SymPy and extraction CPU, R2 storage and operations, Redis commands,
+email and external integration calls. The earlier list-price estimate of about
+$380 to $450 per month is an estimate, not a provider invoice.
+
+## Metering design
+
+The hot path records only in-memory sharded counters. A flusher writes bounded
+batches every 30 seconds and on graceful shutdown. A store failure restores the
+unflushed batch and never fails a learning request. The buffer is bounded by
+`MATHUA_METERING_MAX_KEYS` (default 400000) and drops new keys rather than
+growing without limit.
+
+Subjects are pseudonymous:
+
+- A registered account uses a keyed digest of its account id.
+- A guest or anonymous caller uses a keyed digest of the trusted client
+  address. Raw addresses are not stored.
+- System rows hold application-wide totals.
+- Plan is recorded as `free`, `plus`, `anonymous` or `system`.
+
+The meter records API requests, response bandwidth bytes, AI requests and
+provider-reported prompt, output and reasoning tokens, database query count and
+execution time, background job count and duration, symbolic grading count and
+duration, storage bytes, quota denials and abuse flags. It never stores prompt
+text, answers, email addresses or raw IP addresses.
+
+### Tables
+
+All tables are additive and mirrored in SQLite and PostgreSQL:
+
+- `usage_daily`: `(day, subject_kind, subject_hash, plan, metric)` to value.
+- `usage_monthly`: the same shape keyed by `YYYY-MM`.
+- `usage_gauges`: point-in-time values such as storage bytes.
+- `infra_usage_samples`: operator-imported provider usage such as Neon CU
+  seconds or Fly machine hours.
+- `infra_billing_records`: operator-imported actual provider billing records.
+
+Existing `ai_usage`, `ai_usage_events` and `product_events` remain in place.
+
+## Resource policies
+
+Policies use the existing `internal/entitlements` resolver. There is no second
+subscription or entitlement system. Core learning has no plan quota: lessons,
+practice, answers, reviews, quizzes, mastery, spaced repetition, XP, streaks,
+history and reports remain Free.
+
+| Resource | Free | Plus |
+|---|---|---|
+| Shared AI requests | 5 per day, 100 per month | 50 per day, 1000 per month |
+| Shared AI tokens | 20,000 per day | 200,000 per day |
+| Course Mapper uploads | Capability-gated | 20 per day |
+| Course Mapper extraction jobs | Capability-gated | 100 per month |
+| Course Mapper AI mapping | Capability-gated | 20 per day, 100 per month |
+| Exports | Capability-gated | 20 per day |
+| BYOK AI | Not available unless granted | Existing per-connection monthly spending cap |
+
+Every limit is overridable with environment variables using the
+`MATHUA_QUOTA_FREE_*` and `MATHUA_QUOTA_PLUS_*` prefixes. Expensive operations
+use an atomic reservation transaction in `usage_daily` and `usage_monthly`.
+Daily keys reset at UTC midnight and monthly keys reset at the first UTC day of
+the month. Exhausted quotas return HTTP 429. A quota-store failure on an
+expensive operation returns HTTP 503; ordinary learning routes do not depend on
+the quota store.
+
+The global shared AI daily cap remains in force. A shared AI call reserves a
+conservative token estimate before the provider call and reconciles the
+provider-reported prompt and output tokens afterwards. A failed provider call
+releases the reservation.
+
+The shared token ceiling applies to assistant, goal scope, Socratic Tutor,
+Course Mapper mapping, the document agent and the shared fallback inside BYOK
+routing. BYOK provider calls bypass the shared token ceiling and still record
+tokens for reporting.
+
+## User payments and revenue
+
+The admin page at `/admin/billing` has two separate reports: user payments
+and infrastructure bills. User payment records live in `billing_transactions`
+and contain provider transaction ids, learner link, kind, status, currency and
+minor-unit amounts. They never contain card data or a raw provider payload.
+
+- Paddle transaction and approved adjustment webhooks record payment and
+  refund facts on the verified webhook path.
+- `GET /api/admin/billing/revenue?days=30` returns actual payment totals,
+  refunds, chargebacks, fees, net revenue, recent records and an estimated MRR
+  based on active or trialing subscriptions and the price list.
+- `POST /api/admin/billing/transactions` imports or backfills one payment,
+  refund or chargeback record idempotently.
+- Estimated MRR is labelled as an estimate. It is not collected cash.
+- Provider-reported payment totals are labelled as actual only when they come
+  from a verified webhook or an operator import.
+
+## Cost reporting
+
+Admin routes require the existing admin permission:
+
+- `GET /api/admin/infrastructure?range=30d` returns usage, active users,
+  Free versus Plus consumption, AI tokens, database and storage measurements,
+  background work, imported provider usage, actual billing records, estimated
+  monthly cost and per-user allocation.
+- `POST /api/admin/infrastructure/billing` imports an actual provider billing
+  record. The body carries provider, period, currency, amount in minor units,
+  category, source and an optional note.
+- `POST /api/admin/infrastructure/usage` imports a provider usage sample such as
+  Neon `compute_cu_seconds` or Fly machine hours.
+
+The response labels three different quantities:
+
+- **Actual provider-reported**: imported billing records. Empty until imported.
+- **Estimated**: configured rate card multiplied by measured or configured
+  usage. Not a provider invoice.
+- **Allocated per user**: estimated total divided by active users. It is an
+  allocation, not a provider charge per learner.
+
+The rate card is configured by `MATHUA_COST_*` environment variables. Defaults
+are documented list-price estimates and must not be presented as billed
+amounts. `MATHUA_MONTHLY_BUDGET_USD` enables the budget-exceeded flag when set
+above zero.
+
+## Protection changes
+
+- Guest tokens carry a guest marker. Ordinary rate limits key registered
+  accounts by account id and guests or anonymous callers by trusted client
+  address. Minting a fresh guest row no longer resets the bucket.
+- Slow AI and extraction requests keep the per-identity limit and gain a
+  process-wide `MATHUA_SLOW_MAX_CONCURRENCY` limit (default 16).
+- Repeated HTTP 429 and 403 responses are counted in a bounded abuse tracker.
+  Crossing `MATHUA_ABUSE_THRESHOLD` (default 20 in 300 seconds) records an abuse
+  flag and a metric. It does not block ordinary learning.
+- Existing request timeouts, grading deadline, load shedding, database pool
+  limits and graceful shutdown remain in force.
+- `scripts/check_deploy_limits.py` runs before deploy and rejects more than four
+  web replicas, more than one worker or a database connection budget above 100.
+  The ceilings are configurable with `MATHUA_MAX_WEB_REPLICAS`,
+  `MATHUA_MAX_WORKER_REPLICAS` and `MATHUA_DB_CONNECTION_BUDGET`.
+
+## Proposed infrastructure defaults
+
+These defaults are in the repository for approval and deployment, not applied
+by this implementation:
+
+- Production web: start with 2 replicas, allow up to 4, with
+  `auto_stop_machines = "stop"`, `auto_start_machines = true` and
+  `min_machines_running = 1`.
+- Production worker: 1 replica. SymPy: 1 machine until cold-start behavior is
+  measured.
+- Staging: reduce to 1 web machine and 1 worker when not running a load test,
+  and enable scale-to-zero where tests permit.
+- Neon production: `0.25` to `4` CU initially with scale-to-zero enabled and
+  cold-start latency measured. Raise the ceiling only with load evidence.
+- Neon staging: `0.25` to `1` or `2` CU with scale-to-zero.
+- Test transaction pooling in staging before enabling it in production. Keep
+  the Go pool at 20 open and 5 idle per process until the connection budget
+  shows a need for a change.
+
+## Testing and load tests
+
+Automated tests cover anonymous and authenticated metering, daily and monthly
+quota enforcement, quota reset keys, Free and Plus policy differences,
+concurrent reservations on SQLite and PostgreSQL when `TEST_POSTGRES_DSN` is
+set, metering store failures, guest rate-limit identity, abuse thresholds,
+cost estimation, storage and cost report endpoints and deployment ceilings.
+
+Load tests run only against staging. Record requests per second, p50, p95 and
+p99 latency, error rate, Neon compute and connections, memory and estimated
+cost per test. A 100000-user capacity claim still requires a reproducible load
+test at that concurrency; this change does not make that claim.
+
+## Deployment and rollback
+
+Deployment requires explicit approval:
+
+1. Run storage and server tests, including the PostgreSQL parity job.
+2. Deploy to staging and run the migration on the staging branch.
+3. Exercise AI quota, upload quota, cost import and cost report routes.
+4. Measure Neon cold start and Fly machine stop/start behavior.
+5. Deploy production only after staging evidence and approval.
+
+Rollback:
+
+- Set `MATHUA_METERING_ENABLED=0` to disable metering and quotas without a
+  schema change. The implementation also keeps routes working when the meter is
+  nil.
+- Revert `deploy/fly.scale.toml` and the deploy count if an elasticity default
+  causes a regression.
+- Usage and billing tables are additive and can remain in place during a
+  rollback.
+
+## Remaining risks
+
+- Neon usage is imported rather than queried from a provider billing API. Until
+  an operator imports it, Neon cost is an estimate or omitted.
+- Per-user cost is an allocation by usage, not a metered provider bill.
+- Inline extraction and queued extraction jobs both reserve against the monthly
+  extraction quota. Course Mapper AI mapping reserves the durable daily and
+  monthly mapping quota.
+- The outbox drain, outbox prune, leaderboard warmer, notification generator,
+  notification delivery and notification retention loops record background job
+  counts and durations.
+- The storage gauge counts database-backed document and image bytes plus the
+  database size. R2 object bytes and provider edge egress still require an
+  imported provider usage sample; the app does not call provider billing APIs.
+- Cost reporting is exposed as an admin API endpoint. A frontend dashboard and
+  provider-native spending alerts remain operator or UI work; the endpoint
+  reports the configured budget flag and all three cost labels.
+- Fly machine stop/start and Neon scale-to-zero cold-start latency need staging
+  measurement before production depends on them.
+- The in-process abuse tracker and slow-request guard are per replica. Shared
+  Redis counters can replace them if staging shows a need.
+- Provider-native spending alerts still need manual configuration in the Fly,
+  Neon, Upstash and Cloudflare consoles where those controls exist.

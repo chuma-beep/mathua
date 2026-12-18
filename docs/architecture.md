@@ -46,6 +46,17 @@ The image build verifies the installation, so grading is available in production
 
 SQLite for local development (`mathua.db`, `WAL` `storage/sqlite.go:26`). PostgreSQL for production web access via `DATABASE_URL=postgres://` (`internal/storage/postgres.go:21` `PostgresStore` via `pgx/v5/stdlib`, `pgSchema` `postgres.go:21`, `STRING_AGG` for activity). `cmd/mathua` checks `DATABASE_URL` and opens `pgx` when `postgres://` is set, otherwise SQLite. The data schema is identical across both databases, abstracted behind a `Repository` interface (`internal/storage/store.go`).
 
+## Usage metering and cost control
+
+The API records resource usage through an in-memory meter that flushes bounded
+batches to the `usage_daily`, `usage_monthly` and `usage_gauges` tables. The
+existing entitlement resolver supplies Free and Plus resource limits. Expensive
+operations reserve quota atomically and core learning remains free. Admin
+reporting reads `/api/admin/infrastructure` and separates imported provider
+billing, estimates and per-user allocation. See
+[`usage-based-infrastructure.md`](usage-based-infrastructure.md) for the audit,
+schema, policies, cost methodology and deployment rules.
+
 ## Administration
 
 Administration has its own document: [`administration.md`](administration.md) covers the four

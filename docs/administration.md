@@ -155,7 +155,24 @@ queries over the trail, not columns anyone maintains by hand.
 The before and after snapshots come from `storage.AdminUser`. That type has no field for a
 password hash, a share token or learner progress. A credential cannot reach the log through it.
 
-### What the frontend is not
+### User payments and infrastructure bills
+
+`/admin/billing` shows user payments and infrastructure bills as two separate
+reports. User payments come from verified Paddle webhooks or
+`POST /api/admin/billing/transactions`; the report is
+`GET /api/admin/billing/revenue?days=30`. It returns actual payment, refund,
+chargeback, fee and net totals, recent records and an estimated MRR from active
+or trialing subscriptions. No card data or provider secrets are stored or
+returned.
+
+Infrastructure provider bills use the separate admin routes under
+`/api/admin/infrastructure`. Actual provider-reported expenditure comes only
+from imported billing records. Estimated cost and allocated per-user cost are
+labeled separately and must not be presented as provider invoices. See
+[`usage-based-infrastructure.md`](usage-based-infrastructure.md) for the table,
+request shapes and revenue labels.
+
+## What the frontend is not
 
 `AdminNav` shows a section only when the caller holds the permission for it. The entry is a
 convenience. A hidden link is not authorization.
