@@ -10,7 +10,6 @@ import (
 	"strconv"
 
 	"github.com/chuma-beep/mathua/internal/agent"
-	"github.com/chuma-beep/mathua/internal/ai"
 	"github.com/chuma-beep/mathua/internal/audit"
 )
 
@@ -48,7 +47,7 @@ type agentAnswerResponse struct {
 // rebuilt rather than cached because it is two immutable structs and a map, and
 // a cached one would keep a stale service pointer after a document service is
 // replaced in a test.
-func (s *Server) agentRunner(chain *ai.Chain) (*agent.Runner, error) {
+func (s *Server) agentRunner(model agent.Completer) (*agent.Runner, error) {
 	if s.documents == nil || s.extractions == nil {
 		return nil, errors.New("agent: document services are not configured")
 	}
@@ -72,7 +71,7 @@ func (s *Server) agentRunner(chain *ai.Chain) (*agent.Runner, error) {
 	if err != nil {
 		return nil, err
 	}
-	return agent.NewRunner(registry, chain)
+	return agent.NewRunner(registry, model)
 }
 
 // agentEnabled reports whether the ask surface can answer. It needs the AI chain
@@ -120,7 +119,11 @@ func (s *Server) handleAgentAsk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	runner, err := s.agentRunner(chain)
+	var model agent.Completer = chain
+	if !isBYOK && s.quota != nil {
+		model = &sharedAIQuotaCompleter{s: s, inner: chain, studentID: studentID}
+	}
+	runner, err := s.agentRunner(model)
 	if err != nil {
 		log.Printf("agent: build runner: %v", err)
 		writeError(w, "the document assistant is unavailable", http.StatusServiceUnavailable)
@@ -131,6 +134,16 @@ func (s *Server) handleAgentAsk(w http.ResponseWriter, r *http.Request) {
 	}
 	answer, err := runner.Ask(r.Context(), studentID, req.Question)
 	if err != nil {
+		if errors.Is(err, errAITokenQuotaExceeded) {
+			w.Header().Set("Retry-After", "60")
+			writeError(w, "usage limit reached for this plan; try again later", http.StatusTooManyRequests)
+			return
+		}
+		if errors.Is(err, errAITokenQuotaUnavailable) {
+			log.Printf("usage quota: agent: %v", err)
+			writeError(w, "usage quota unavailable", http.StatusServiceUnavailable)
+			return
+		}
 		s.recordAgentAudit(r, studentID, "failed", agentAuditReason(err), nil)
 		switch {
 		case errors.Is(err, agent.ErrInvalidQuestion):

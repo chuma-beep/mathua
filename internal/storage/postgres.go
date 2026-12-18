@@ -612,6 +612,33 @@ CREATE INDEX IF NOT EXISTS idx_billing_events_student_time
 CREATE INDEX IF NOT EXISTS idx_billing_events_type_time
     ON billing_events(event_type, occurred_at);
 
+CREATE TABLE IF NOT EXISTS billing_transactions (
+    id                       BIGSERIAL PRIMARY KEY,
+    provider                 TEXT NOT NULL,
+    provider_transaction_id  TEXT NOT NULL DEFAULT '',
+    event_id                 TEXT NOT NULL DEFAULT '',
+    student_id               TEXT NOT NULL DEFAULT '',
+    provider_customer_id     TEXT NOT NULL DEFAULT '',
+    provider_subscription_id TEXT NOT NULL DEFAULT '',
+    kind                     TEXT NOT NULL,
+    status                   TEXT NOT NULL DEFAULT '',
+    currency                 TEXT NOT NULL DEFAULT 'USD',
+    gross_minor              BIGINT NOT NULL DEFAULT 0,
+    fee_minor                BIGINT NOT NULL DEFAULT 0,
+    net_minor                BIGINT NOT NULL DEFAULT 0,
+    occurred_at              BIGINT NOT NULL,
+    source                   TEXT NOT NULL DEFAULT '',
+    note                     TEXT NOT NULL DEFAULT '',
+    record_hash              TEXT NOT NULL UNIQUE,
+    created_at               BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_billing_transactions_provider_time
+    ON billing_transactions(provider, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_billing_transactions_student_time
+    ON billing_transactions(student_id, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_billing_transactions_currency_time
+    ON billing_transactions(currency, occurred_at);
+
 -- Contributor registry; see the SQLite schema comment for why student_id is not
 -- a foreign key and why github_id and email use partial unique indexes.
 CREATE TABLE IF NOT EXISTS contributors (
@@ -1318,6 +1345,76 @@ CREATE TABLE IF NOT EXISTS direct_messages (
 );
 CREATE INDEX IF NOT EXISTS idx_direct_messages_thread_created
     ON direct_messages(thread_id, created_at ASC);
+
+CREATE TABLE IF NOT EXISTS usage_daily (
+    day          TEXT NOT NULL,
+    subject_kind TEXT NOT NULL,
+    subject_hash TEXT NOT NULL DEFAULT '',
+    plan         TEXT NOT NULL DEFAULT '',
+    metric       TEXT NOT NULL,
+    value        BIGINT NOT NULL DEFAULT 0,
+    updated_at   BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, subject_kind, subject_hash, plan, metric)
+);
+CREATE INDEX IF NOT EXISTS idx_usage_daily_metric_day ON usage_daily(metric, day);
+CREATE INDEX IF NOT EXISTS idx_usage_daily_subject ON usage_daily(subject_kind, subject_hash, day);
+
+CREATE TABLE IF NOT EXISTS usage_monthly (
+    month        TEXT NOT NULL,
+    subject_kind TEXT NOT NULL,
+    subject_hash TEXT NOT NULL DEFAULT '',
+    plan         TEXT NOT NULL DEFAULT '',
+    metric       TEXT NOT NULL,
+    value        BIGINT NOT NULL DEFAULT 0,
+    updated_at   BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (month, subject_kind, subject_hash, plan, metric)
+);
+CREATE INDEX IF NOT EXISTS idx_usage_monthly_metric_month ON usage_monthly(metric, month);
+CREATE INDEX IF NOT EXISTS idx_usage_monthly_subject ON usage_monthly(subject_kind, subject_hash, month);
+
+CREATE TABLE IF NOT EXISTS usage_gauges (
+    day          TEXT NOT NULL,
+    subject_kind TEXT NOT NULL,
+    subject_hash TEXT NOT NULL DEFAULT '',
+    plan         TEXT NOT NULL DEFAULT '',
+    metric       TEXT NOT NULL,
+    value        BIGINT NOT NULL DEFAULT 0,
+    updated_at   BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, subject_kind, subject_hash, plan, metric)
+);
+CREATE INDEX IF NOT EXISTS idx_usage_gauges_metric_day ON usage_gauges(metric, day);
+
+CREATE TABLE IF NOT EXISTS infra_usage_samples (
+    id           BIGSERIAL PRIMARY KEY,
+    provider     TEXT NOT NULL,
+    resource     TEXT NOT NULL,
+    metric       TEXT NOT NULL,
+    period_start TEXT NOT NULL,
+    period_end   TEXT NOT NULL,
+    value        DOUBLE PRECISION NOT NULL DEFAULT 0,
+    unit         TEXT NOT NULL DEFAULT '',
+    source       TEXT NOT NULL DEFAULT '',
+    record_hash  TEXT NOT NULL UNIQUE,
+    imported_at  BIGINT NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_infra_usage_period ON infra_usage_samples(period_start, period_end);
+CREATE INDEX IF NOT EXISTS idx_infra_usage_provider ON infra_usage_samples(provider, resource);
+
+CREATE TABLE IF NOT EXISTS infra_billing_records (
+    id           BIGSERIAL PRIMARY KEY,
+    provider     TEXT NOT NULL,
+    period_start TEXT NOT NULL,
+    period_end   TEXT NOT NULL,
+    currency     TEXT NOT NULL DEFAULT 'USD',
+    amount_minor BIGINT NOT NULL DEFAULT 0,
+    category     TEXT NOT NULL DEFAULT '',
+    source       TEXT NOT NULL DEFAULT '',
+    note         TEXT NOT NULL DEFAULT '',
+    imported_by  TEXT NOT NULL DEFAULT '',
+    record_hash  TEXT NOT NULL UNIQUE,
+    imported_at  BIGINT NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_infra_billing_period ON infra_billing_records(period_start, period_end);
 `
 
 func envPositiveInt(name string, fallback, maxVal int) int {
@@ -1364,10 +1461,7 @@ func configurePostgresPool(db *sql.DB) {
 }
 
 func NewPostgresStore(dsn string) (*PostgresStore, error) {
-	db, err := sql.Open("pgx", dsn)
-	if err != nil {
-		return nil, fmt.Errorf("open postgres: %w", err)
-	}
+	db := sql.OpenDB(newMeteredConnector("pgx", dsn))
 	configurePostgresPool(db)
 	if err := db.Ping(); err != nil {
 		db.Close()
@@ -1375,11 +1469,7 @@ func NewPostgresStore(dsn string) (*PostgresStore, error) {
 	}
 	var readDB *sql.DB
 	if readDSN := strings.TrimSpace(os.Getenv("DATABASE_READ_URL")); readDSN != "" && readDSN != dsn {
-		rdb, rerr := sql.Open("pgx", readDSN)
-		if rerr != nil {
-			db.Close()
-			return nil, fmt.Errorf("open postgres read replica: %w", rerr)
-		}
+		rdb := sql.OpenDB(newMeteredConnector("pgx", readDSN))
 		configurePostgresPool(rdb)
 		if perr := rdb.Ping(); perr != nil {
 			rdb.Close()

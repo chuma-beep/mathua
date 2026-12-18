@@ -660,10 +660,13 @@ func (s *Server) completeSocraticModel(
 	if !byok && !s.reserveAIUsage(w, r) {
 		return socratic.ModelTurnOutput{}, false, false, "", true
 	}
-	res, err := chain.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err, handled := s.completeAI(w, r, chain, byok, ai.Request{
 		Messages:  msgs,
 		MaxTokens: socratic.SessionMaxOutputTokens,
 	})
+	if handled {
+		return socratic.ModelTurnOutput{}, false, false, "", true
+	}
 	if err != nil || strings.TrimSpace(res.Response.Text) == "" {
 		return socratic.DeterministicTutorFallback(topicTitle, dir), false, byok, "", false
 	}

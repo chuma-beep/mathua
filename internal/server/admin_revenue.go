@@ -1,0 +1,187 @@
+package server
+
+import (
+	"context"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/chuma-beep/mathua/internal/billing"
+	"github.com/chuma-beep/mathua/internal/storage"
+)
+
+type billingRevenueReport struct {
+	GeneratedAt   string                             `json:"generated_at"`
+	Range         map[string]any                     `json:"range"`
+	Labels        map[string]string                  `json:"labels"`
+	Totals        []storage.BillingTransactionTotal  `json:"totals"`
+	Subscriptions []storage.BillingSubscriptionCount `json:"subscriptions"`
+	MRR           map[string]any                     `json:"mrr_estimate"`
+	Recent        []storage.BillingTransactionRecord `json:"recent"`
+	Commercial    any                                `json:"commercial_counts,omitempty"`
+}
+
+// handleAdminBillingRevenue returns provider-recorded user payments, refunds
+// and subscription estimates. It is separate from infrastructure provider
+// bills and contains no card data or provider credentials.
+func (s *Server) handleAdminBillingRevenue(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	store, ok := s.repo.(storage.BillingRevenueStore)
+	if !ok {
+		writeError(w, "billing revenue reporting is unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	days := 30
+	if raw := strings.TrimSpace(r.URL.Query().Get("days")); raw != "" {
+		if n, err := strconv.Atoi(strings.TrimSuffix(raw, "d")); err == nil && n >= 1 && n <= 366 {
+			days = n
+		}
+	}
+	now := time.Now().UTC()
+	from := now.AddDate(0, 0, -(days - 1))
+	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+	defer cancel()
+	totals, err := store.BillingTransactionTotals(ctx, from, now)
+	if err != nil {
+		writeError(w, "could not load payment totals", http.StatusInternalServerError)
+		return
+	}
+	recent, err := store.ListBillingTransactions(ctx, from, now, 100)
+	if err != nil {
+		writeError(w, "could not load recent payments", http.StatusInternalServerError)
+		return
+	}
+	subs, err := store.BillingSubscriptionCounts(ctx)
+	if err != nil {
+		writeError(w, "could not load subscription counts", http.StatusInternalServerError)
+		return
+	}
+	prices := billing.PlusPriceList()
+	var monthlyPriceID, annualPriceID string
+	if s.paddle != nil {
+		monthlyPriceID = s.paddle.PriceID("monthly")
+		annualPriceID = s.paddle.PriceID("annual")
+	}
+	var activeSubs int
+	var mrrMinor int64
+	priceMatched := 0
+	for _, sub := range subs {
+		status := strings.ToLower(strings.TrimSpace(sub.Status))
+		if status != "active" && status != "trialing" {
+			continue
+		}
+		activeSubs += sub.Count
+		switch sub.PriceID {
+		case monthlyPriceID:
+			if monthlyPriceID != "" {
+				mrrMinor += int64(sub.Count) * prices.MonthlyMinor
+				priceMatched += sub.Count
+			}
+		case annualPriceID:
+			if annualPriceID != "" {
+				mrrMinor += int64(sub.Count) * prices.AnnualMonthlyEquivalentMinor
+				priceMatched += sub.Count
+			}
+		}
+	}
+	var commercial any
+	if summaryStore, ok := s.repo.(storage.BillingSummaryStore); ok {
+		if summary, err := summaryStore.BillingSummary(from); err == nil {
+			commercial = summary
+		}
+	}
+	report := billingRevenueReport{
+		GeneratedAt: now.Format(time.RFC3339),
+		Range:       map[string]any{"from": from.Format(time.RFC3339), "to": now.Format(time.RFC3339), "days": days},
+		Labels: map[string]string{
+			"actual_provider_reported": "Payments, refunds and chargebacks recorded from verified provider webhooks or operator imports. No card data is stored.",
+			"estimated_mrr":            "Active and trialing subscriptions multiplied by the configured price list. This is an estimate, not collected cash.",
+		},
+		Totals:        totals,
+		Subscriptions: subs,
+		MRR: map[string]any{
+			"currency":                    prices.Currency,
+			"estimated_monthly_minor":     mrrMinor,
+			"active_subscriptions":        activeSubs,
+			"price_matched_subscriptions": priceMatched,
+			"prices_configured":           monthlyPriceID != "" && annualPriceID != "",
+			"note":                        "Estimated recurring revenue from active and trialing subscriptions; not a provider invoice.",
+		},
+		Recent:     recent,
+		Commercial: commercial,
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	writeJSON(w, report)
+}
+
+type billingTransactionImportRequest struct {
+	Provider               string `json:"provider"`
+	ProviderTransactionID  string `json:"provider_transaction_id"`
+	EventID                string `json:"event_id"`
+	StudentID              string `json:"student_id"`
+	ProviderCustomerID     string `json:"provider_customer_id"`
+	ProviderSubscriptionID string `json:"provider_subscription_id"`
+	Kind                   string `json:"kind"`
+	Status                 string `json:"status"`
+	Currency               string `json:"currency"`
+	GrossMinor             int64  `json:"gross_minor"`
+	FeeMinor               int64  `json:"fee_minor"`
+	NetMinor               int64  `json:"net_minor"`
+	OccurredAt             string `json:"occurred_at"`
+	Source                 string `json:"source"`
+	Note                   string `json:"note"`
+}
+
+func (s *Server) handleAdminBillingTransactionImport(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	store, ok := s.repo.(storage.BillingRevenueStore)
+	if !ok {
+		writeError(w, "billing revenue reporting is unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	var req billingTransactionImportRequest
+	if err := decodeJSON(w, r, &req); err != nil {
+		return
+	}
+	if strings.TrimSpace(req.Provider) == "" {
+		req.Provider = "manual"
+	}
+	if strings.TrimSpace(req.Kind) == "" {
+		writeError(w, "kind is required", http.StatusBadRequest)
+		return
+	}
+	if req.GrossMinor < 0 || req.FeeMinor < 0 {
+		writeError(w, "gross_minor and fee_minor must be non-negative", http.StatusBadRequest)
+		return
+	}
+	occurred := parseBillingTime(req.OccurredAt, time.Now().UTC())
+	net := req.NetMinor
+	if net == 0 && req.GrossMinor != 0 {
+		switch strings.ToLower(req.Kind) {
+		case "payment":
+			net = req.GrossMinor - req.FeeMinor
+		case "refund", "chargeback":
+			net = req.GrossMinor
+		}
+	}
+	inserted, err := store.RecordBillingTransaction(r.Context(), storage.BillingTransactionRecord{
+		Provider: req.Provider, ProviderTransactionID: req.ProviderTransactionID,
+		EventID: req.EventID, StudentID: req.StudentID,
+		ProviderCustomerID: req.ProviderCustomerID, ProviderSubscriptionID: req.ProviderSubscriptionID,
+		Kind: req.Kind, Status: req.Status, Currency: req.Currency,
+		GrossMinor: req.GrossMinor, FeeMinor: req.FeeMinor, NetMinor: net,
+		OccurredAt: occurred, Source: strings.TrimSpace(req.Source), Note: req.Note,
+	})
+	if err != nil {
+		writeError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	writeJSON(w, map[string]any{"recorded": inserted, "duplicate": !inserted})
+}

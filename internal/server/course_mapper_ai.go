@@ -129,11 +129,14 @@ func (s *Server) handleCourseMapperSuggest(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	res, err := completer.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err, handled := s.completeAI(w, r, completer, isBYOK, ai.Request{
 		Messages:  courseSuggestMessages(cmap, *topic, candidates),
 		MaxTokens: s.aiGoalMaxTokens,
 		JSON:      true,
 	})
+	if handled {
+		return
+	}
 	if err != nil {
 		// The local suggestions are already on screen. A provider failure must
 		// read as a fallback, not as a broken course.
@@ -530,7 +533,7 @@ func (s *Server) handleCourseMapperReanalyze(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	if !isBYOK && !s.courseMapperAIBudget.take(studentID, time.Now()) {
+	if !isBYOK && !s.allowCourseAIMap(r.Context(), studentID) {
 		writeJSON(w, map[string]any{
 			"map":             mapJSON(&cmap),
 			"used_ai":         false,

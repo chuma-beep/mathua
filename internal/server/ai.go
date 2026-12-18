@@ -13,6 +13,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/ai"
 	"github.com/chuma-beep/mathua/internal/ai/ecosystem"
 	"github.com/chuma-beep/mathua/internal/entitlements"
+	"github.com/chuma-beep/mathua/internal/metering"
 )
 
 // Bounds for the AI endpoints. They are small on purpose: an assistant message
@@ -305,10 +306,13 @@ func (s *Server) handleAIAssistant(w http.ResponseWriter, r *http.Request) {
 	if isBYOK && maxTokens < byokAssistantMinMaxTokens {
 		maxTokens = byokAssistantMinMaxTokens
 	}
-	res, err := completer.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err, handled := s.completeAI(w, r, completer, isBYOK, ai.Request{
 		Messages:  actx.Messages(),
 		MaxTokens: maxTokens,
 	})
+	if handled {
+		return
+	}
 	if err != nil {
 		s.writeAIError(w, "assistant", err)
 		return
@@ -382,11 +386,14 @@ func (s *Server) handleAIGoalScope(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	res, err := s.aiChain.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err, handled := s.completeAI(w, r, s.aiChain, false, ai.Request{
 		Messages:  goalScopeMessages(goal, candidates),
 		MaxTokens: s.aiGoalMaxTokens,
 		JSON:      true,
 	})
+	if handled {
+		return
+	}
 	if err != nil {
 		// A provider failure is not worth an error page here: the client's
 		// deterministic match is the fallback and is already on screen. It is
@@ -521,6 +528,9 @@ func assistantDestinations(candidates []goalCandidate) []ai.Destination {
 // the error response itself when the budget is gone or the store failed. It
 // returns false when the request must stop.
 func (s *Server) reserveAIUsage(w http.ResponseWriter, r *http.Request) bool {
+	if s.quota != nil {
+		return s.reserveQuota(w, r, metering.MetricAIRequests)
+	}
 	if s.aiQuota == nil {
 		return true
 	}

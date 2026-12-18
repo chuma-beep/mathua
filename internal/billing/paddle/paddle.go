@@ -458,15 +458,192 @@ type paddleTransaction struct {
 	Status         string            `json:"status"`
 	CustomerID     string            `json:"customer_id"`
 	SubscriptionID string            `json:"subscription_id"`
+	CurrencyCode   string            `json:"currency_code"`
 	CustomData     map[string]string `json:"custom_data"`
 	CreatedAt      string            `json:"created_at"`
 	UpdatedAt      string            `json:"updated_at"`
 	BilledAt       string            `json:"billed_at"`
-	Items          []struct {
+	Details        struct {
+		Totals struct {
+			Subtotal   json.RawMessage `json:"subtotal"`
+			Discount   json.RawMessage `json:"discount"`
+			Tax        json.RawMessage `json:"tax"`
+			Total      json.RawMessage `json:"total"`
+			GrandTotal json.RawMessage `json:"grand_total"`
+		} `json:"totals"`
+	} `json:"details"`
+	Items []struct {
 		Price struct {
 			ID string `json:"id"`
 		} `json:"price"`
 	} `json:"items"`
+}
+
+// TransactionRecord is a provider-reported payment, refund or adjustment for
+// the admin revenue report. It is deliberately separate from billing.Event so
+// the entitlement state machine never depends on money amounts.
+type TransactionRecord struct {
+	ProviderTransactionID string
+	EventID               string
+	StudentID             string
+	CustomerID            string
+	SubscriptionID        string
+	Kind                  string
+	Status                string
+	Currency              string
+	GrossMinor            int64
+	FeeMinor              int64
+	NetMinor              int64
+	OccurredAt            time.Time
+}
+
+func parseMinor(raw json.RawMessage) int64 {
+	text := strings.TrimSpace(string(raw))
+	if text == "" || text == "null" {
+		return 0
+	}
+	text = strings.Trim(text, "\"")
+	if text == "" {
+		return 0
+	}
+	negative := strings.HasPrefix(text, "-")
+	text = strings.TrimPrefix(text, "-")
+	whole, frac, _ := strings.Cut(text, ".")
+	switch len(frac) {
+	case 0:
+		frac = "00"
+	case 1:
+		frac += "0"
+	default:
+		frac = frac[:2]
+	}
+	var wholePart int64
+	for _, r := range whole {
+		if r < '0' || r > '9' {
+			return 0
+		}
+		wholePart = wholePart*10 + int64(r-'0')
+	}
+	var fracPart int64
+	for i := 0; i < 2; i++ {
+		r := frac[i]
+		if r < '0' || r > '9' {
+			return 0
+		}
+		fracPart = fracPart*10 + int64(r-'0')
+	}
+	result := wholePart*100 + fracPart
+	if negative {
+		return -result
+	}
+	return result
+}
+
+// ParseTransactionRecord extracts the money movement from a verified Paddle
+// transaction or adjustment payload. It returns ok=false for subscription
+// events and for adjustments that are not approved.
+func ParseTransactionRecord(raw []byte) (TransactionRecord, bool, error) {
+	var payload paddleEvent
+	if err := json.Unmarshal(raw, &payload); err != nil {
+		return TransactionRecord{}, false, fmt.Errorf("paddle: decode event: %w", err)
+	}
+	occurred := parseTime(payload.OccurredAt, time.Now().UTC())
+	switch {
+	case strings.HasPrefix(payload.EventType, "transaction."):
+		var tx paddleTransaction
+		if err := json.Unmarshal(payload.Data, &tx); err != nil {
+			return TransactionRecord{}, false, fmt.Errorf("paddle: decode transaction: %w", err)
+		}
+		if strings.TrimSpace(tx.ID) == "" {
+			return TransactionRecord{}, false, nil
+		}
+		gross := parseMinor(tx.Details.Totals.GrandTotal)
+		if gross == 0 {
+			gross = parseMinor(tx.Details.Totals.Total)
+		}
+		status := strings.ToLower(strings.TrimSpace(tx.Status))
+		kind := "payment"
+		if strings.Contains(payload.EventType, "payment_failed") || strings.Contains(status, "past_due") || strings.Contains(status, "failed") {
+			status = "failed"
+		}
+		rec := TransactionRecord{
+			ProviderTransactionID: tx.ID,
+			EventID:               payload.EventID,
+			StudentID:             tx.CustomData["student_id"],
+			CustomerID:            tx.CustomerID,
+			SubscriptionID:        tx.SubscriptionID,
+			Kind:                  kind,
+			Status:                status,
+			Currency:              strings.ToUpper(strings.TrimSpace(tx.CurrencyCode)),
+			GrossMinor:            gross,
+			NetMinor:              gross,
+			OccurredAt:            parseTime(tx.BilledAt, parseTime(tx.CreatedAt, occurred)),
+		}
+		if rec.Currency == "" {
+			rec.Currency = "USD"
+		}
+		return rec, true, nil
+	case strings.HasPrefix(payload.EventType, "adjustment."):
+		var adj struct {
+			ID             string            `json:"id"`
+			Action         string            `json:"action"`
+			Status         string            `json:"status"`
+			CustomerID     string            `json:"customer_id"`
+			SubscriptionID string            `json:"subscription_id"`
+			TransactionID  string            `json:"transaction_id"`
+			CurrencyCode   string            `json:"currency_code"`
+			CustomData     map[string]string `json:"custom_data"`
+			CreatedAt      string            `json:"created_at"`
+			Totals         struct {
+				Total json.RawMessage `json:"total"`
+			} `json:"totals"`
+		}
+		if err := json.Unmarshal(payload.Data, &adj); err != nil {
+			return TransactionRecord{}, false, fmt.Errorf("paddle: decode adjustment: %w", err)
+		}
+		if strings.ToLower(strings.TrimSpace(adj.Status)) != "approved" {
+			return TransactionRecord{}, false, nil
+		}
+		kind := "adjustment"
+		switch {
+		case strings.Contains(strings.ToLower(adj.Action), "chargeback"):
+			kind = "chargeback"
+		case strings.Contains(strings.ToLower(adj.Action), "refund"):
+			kind = "refund"
+		}
+		gross := parseMinor(adj.Totals.Total)
+		if gross < 0 {
+			gross = -gross
+		}
+		rec := TransactionRecord{
+			ProviderTransactionID: firstNonEmpty(adj.TransactionID, adj.ID),
+			EventID:               payload.EventID,
+			StudentID:             adj.CustomData["student_id"],
+			CustomerID:            adj.CustomerID,
+			SubscriptionID:        adj.SubscriptionID,
+			Kind:                  kind,
+			Status:                "approved",
+			Currency:              strings.ToUpper(strings.TrimSpace(adj.CurrencyCode)),
+			GrossMinor:            gross,
+			NetMinor:              gross,
+			OccurredAt:            parseTime(adj.CreatedAt, occurred),
+		}
+		if rec.Currency == "" {
+			rec.Currency = "USD"
+		}
+		return rec, true, nil
+	default:
+		return TransactionRecord{}, false, nil
+	}
+}
+
+func firstNonEmpty(values ...string) string {
+	for _, v := range values {
+		if strings.TrimSpace(v) != "" {
+			return strings.TrimSpace(v)
+		}
+	}
+	return ""
 }
 
 // ParseEvent translates one verified Paddle payload. It deliberately does not

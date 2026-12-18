@@ -6,6 +6,8 @@
 >
 > The measured configuration needs 16 web replicas and 16 Neon compute units. Production currently has two web replicas and a Neon compute range of 0.25-8 CU, so the production deployment must be scaled to that configuration before it claims the same capacity. The answer path now makes two Postgres round trips per answer, one combined learner and effort read plus the single-statement commit; the scores endpoint makes one. Anchor persistence is coalesced in a 100 ms batch window while production uses local rate limiters instead of one Upstash round trip per write.
 
+> **Usage-based infrastructure note (2026-12-18):** Resource metering, Free and Plus fair-use policies, admin cost reporting, provider billing import and deploy ceilings are implemented. The repository proposes smaller production defaults, a bounded web pool of at most four replicas and a Neon range of 0.25-4 CU. Those defaults require staging measurement and explicit approval before production change. See `docs/usage-based-infrastructure.md`.
+
 
 Status: Phase 0, measurement only. This document does not authorize a storage
 migration, Redis or multiple API replicas.

@@ -105,7 +105,7 @@ func (s *Server) mapCourseDocument(ctx context.Context, studentID string, doc *c
 	if mapCompleter == nil || !mapCompleter.Enabled() {
 		mapCompleter = extractCompleter
 	}
-	if !isBYOK && !s.courseMapperAIBudget.take(studentID, time.Now()) {
+	if !isBYOK && !s.allowCourseAIMap(ctx, studentID) {
 		topics := mapper.MapDocument(doc)
 		return topics, append(append([]string{}, doc.Diagnostics...), "ai_extract=fallback:daily_cap")
 	}

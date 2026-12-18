@@ -10,6 +10,7 @@ import (
 
 	"github.com/chuma-beep/mathua/internal/extract"
 	"github.com/chuma-beep/mathua/internal/extractions"
+	"github.com/chuma-beep/mathua/internal/metering"
 )
 
 // extractionPageResponse is one citable page. Number is the PDF page and is 0
@@ -71,6 +72,9 @@ func (s *Server) handleDocumentExtract(w http.ResponseWriter, r *http.Request, s
 	}
 	if r.Method != http.MethodPost {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if !s.reserveQuota(w, r, metering.MetricCourseExtractions) {
 		return
 	}
 	result, err := s.extractions.Extract(r.Context(), studentID, documentID, extract.Limits{})

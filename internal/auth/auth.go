@@ -150,6 +150,10 @@ type Claims struct {
 	// narrower job can be rejected by ValidateToken rather than trusted for
 	// everything the subject is allowed to do.
 	Purpose string `json:"purpose,omitempty"`
+	// Guest marks a token minted by IssueGuestToken. It is advisory for
+	// metering and rate-limit identity; it never grants a capability. Existing
+	// guest tokens minted before this claim expire within their 30-day lifetime.
+	Guest bool `json:"guest,omitempty"`
 	jwt.RegisteredClaims
 }
 
@@ -529,6 +533,16 @@ func (a *AuthService) DisconnectProvider(studentID, provider string) error {
 }
 
 func (a *AuthService) ValidateToken(tokenStr string) (string, error) {
+	claims, err := a.ValidateTokenInfo(tokenStr)
+	if err != nil {
+		return "", err
+	}
+	return claims.StudentID, nil
+}
+
+// ValidateTokenInfo validates a session token and returns its claims, including
+// the guest marker used for metering and rate-limit identity.
+func (a *AuthService) ValidateTokenInfo(tokenStr string) (Claims, error) {
 	claims := &Claims{}
 	tok, err := jwt.ParseWithClaims(tokenStr, claims, func(t *jwt.Token) (interface{}, error) {
 		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
@@ -543,18 +557,18 @@ func (a *AuthService) ValidateToken(tokenStr string) (string, error) {
 		jwt.WithIssuer(sessionIssuer),
 		jwt.WithAudience(SessionAudience))
 	if err != nil {
-		return "", err
+		return Claims{}, err
 	}
 	if !tok.Valid {
-		return "", jwt.ErrSignatureInvalid
+		return Claims{}, jwt.ErrSignatureInvalid
 	}
 	// A session token never carries a purpose. Rejecting a non-empty one keeps
 	// any future narrow-purpose token from becoming a session by accident.
 	if claims.Purpose != "" {
-		return "", jwt.ErrTokenInvalidClaims
+		return Claims{}, jwt.ErrTokenInvalidClaims
 	}
 	if claims.StudentID == "" {
-		return "", jwt.ErrTokenRequiredClaimMissing
+		return Claims{}, jwt.ErrTokenRequiredClaimMissing
 	}
 	// A token minted before a password change carries an older generation and
 	// stops working here, without waiting for the 30-day expiry. The version is
@@ -562,15 +576,20 @@ func (a *AuthService) ValidateToken(tokenStr string) (string, error) {
 	// round trip; local password changes invalidate the cache immediately.
 	version, err := a.cachedTokenVersion(claims.StudentID)
 	if err != nil || version != claims.Version {
-		return "", jwt.ErrTokenInvalidClaims
+		return Claims{}, jwt.ErrTokenInvalidClaims
 	}
-	return claims.StudentID, nil
+	return *claims, nil
 }
 
 func generateToken(studentID string, version int) (string, error) {
+	return generateTokenWithGuest(studentID, version, false)
+}
+
+func generateTokenWithGuest(studentID string, version int, guest bool) (string, error) {
 	claims := &Claims{
 		StudentID: studentID,
 		Version:   version,
+		Guest:     guest,
 		RegisteredClaims: jwt.RegisteredClaims{
 			Issuer:    sessionIssuer,
 			Audience:  jwt.ClaimStrings{SessionAudience},
@@ -609,7 +628,7 @@ func IssueGuestToken(studentID string) (string, error) {
 	if strings.TrimSpace(studentID) == "" {
 		return "", errors.New("student_id is required")
 	}
-	return generateToken(studentID, 0)
+	return generateTokenWithGuest(studentID, 0, true)
 }
 
 func generateSecret() []byte {
