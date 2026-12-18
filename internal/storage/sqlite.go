@@ -52,10 +52,7 @@ func NewSQLiteStore(path string) (*SQLiteStore, error) {
 		// connection it lands on and leaves the other seven at their defaults.
 		dsn = path + sep + "_foreign_keys=on&_busy_timeout=5000&_txlock=immediate&_synchronous=NORMAL&_cache_size=-32768"
 	}
-	db, err := sql.Open("sqlite3", dsn)
-	if err != nil {
-		return nil, fmt.Errorf("open sqlite: %w", err)
-	}
+	db := sql.OpenDB(newMeteredConnector("sqlite3", dsn))
 	if path == ":memory:" {
 		if _, err := db.Exec("PRAGMA foreign_keys=ON"); err != nil {
 			return nil, fmt.Errorf("enable foreign keys: %w", err)

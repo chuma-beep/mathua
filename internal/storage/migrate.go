@@ -831,6 +831,35 @@ CREATE INDEX IF NOT EXISTS idx_billing_events_student_time
 CREATE INDEX IF NOT EXISTS idx_billing_events_type_time
     ON billing_events(event_type, occurred_at);
 
+-- User payment and refund records. These are provider-reported money
+-- movements, separate from infrastructure bills. Rows carry no card data.
+CREATE TABLE IF NOT EXISTS billing_transactions (
+    id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+    provider                 TEXT NOT NULL,
+    provider_transaction_id  TEXT NOT NULL DEFAULT '',
+    event_id                 TEXT NOT NULL DEFAULT '',
+    student_id               TEXT NOT NULL DEFAULT '',
+    provider_customer_id     TEXT NOT NULL DEFAULT '',
+    provider_subscription_id TEXT NOT NULL DEFAULT '',
+    kind                     TEXT NOT NULL,
+    status                   TEXT NOT NULL DEFAULT '',
+    currency                 TEXT NOT NULL DEFAULT 'USD',
+    gross_minor              INTEGER NOT NULL DEFAULT 0,
+    fee_minor                INTEGER NOT NULL DEFAULT 0,
+    net_minor                INTEGER NOT NULL DEFAULT 0,
+    occurred_at              INTEGER NOT NULL,
+    source                   TEXT NOT NULL DEFAULT '',
+    note                     TEXT NOT NULL DEFAULT '',
+    record_hash              TEXT NOT NULL UNIQUE,
+    created_at               INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_billing_transactions_provider_time
+    ON billing_transactions(provider, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_billing_transactions_student_time
+    ON billing_transactions(student_id, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_billing_transactions_currency_time
+    ON billing_transactions(currency, occurred_at);
+
 -- Contributor registry. A record is keyed by immutable numeric GitHub id,
 -- verified email or both, never a username. student_id is deliberately not a
 -- foreign key: deleting a Mathua account detaches and revokes the record, it
@@ -1423,6 +1452,76 @@ CREATE TABLE IF NOT EXISTS direct_messages (
 );
 CREATE INDEX IF NOT EXISTS idx_direct_messages_thread_created
     ON direct_messages(thread_id, created_at ASC);
+
+CREATE TABLE IF NOT EXISTS usage_daily (
+    day          TEXT NOT NULL,
+    subject_kind TEXT NOT NULL,
+    subject_hash TEXT NOT NULL DEFAULT '',
+    plan         TEXT NOT NULL DEFAULT '',
+    metric       TEXT NOT NULL,
+    value        INTEGER NOT NULL DEFAULT 0,
+    updated_at   INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, subject_kind, subject_hash, plan, metric)
+);
+CREATE INDEX IF NOT EXISTS idx_usage_daily_metric_day ON usage_daily(metric, day);
+CREATE INDEX IF NOT EXISTS idx_usage_daily_subject ON usage_daily(subject_kind, subject_hash, day);
+
+CREATE TABLE IF NOT EXISTS usage_monthly (
+    month        TEXT NOT NULL,
+    subject_kind TEXT NOT NULL,
+    subject_hash TEXT NOT NULL DEFAULT '',
+    plan         TEXT NOT NULL DEFAULT '',
+    metric       TEXT NOT NULL,
+    value        INTEGER NOT NULL DEFAULT 0,
+    updated_at   INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (month, subject_kind, subject_hash, plan, metric)
+);
+CREATE INDEX IF NOT EXISTS idx_usage_monthly_metric_month ON usage_monthly(metric, month);
+CREATE INDEX IF NOT EXISTS idx_usage_monthly_subject ON usage_monthly(subject_kind, subject_hash, month);
+
+CREATE TABLE IF NOT EXISTS usage_gauges (
+    day          TEXT NOT NULL,
+    subject_kind TEXT NOT NULL,
+    subject_hash TEXT NOT NULL DEFAULT '',
+    plan         TEXT NOT NULL DEFAULT '',
+    metric       TEXT NOT NULL,
+    value        INTEGER NOT NULL DEFAULT 0,
+    updated_at   INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, subject_kind, subject_hash, plan, metric)
+);
+CREATE INDEX IF NOT EXISTS idx_usage_gauges_metric_day ON usage_gauges(metric, day);
+
+CREATE TABLE IF NOT EXISTS infra_usage_samples (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    provider     TEXT NOT NULL,
+    resource     TEXT NOT NULL,
+    metric       TEXT NOT NULL,
+    period_start TEXT NOT NULL,
+    period_end   TEXT NOT NULL,
+    value        REAL NOT NULL DEFAULT 0,
+    unit         TEXT NOT NULL DEFAULT '',
+    source       TEXT NOT NULL DEFAULT '',
+    record_hash  TEXT NOT NULL UNIQUE,
+    imported_at  INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_infra_usage_period ON infra_usage_samples(period_start, period_end);
+CREATE INDEX IF NOT EXISTS idx_infra_usage_provider ON infra_usage_samples(provider, resource);
+
+CREATE TABLE IF NOT EXISTS infra_billing_records (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    provider     TEXT NOT NULL,
+    period_start TEXT NOT NULL,
+    period_end   TEXT NOT NULL,
+    currency     TEXT NOT NULL DEFAULT 'USD',
+    amount_minor INTEGER NOT NULL DEFAULT 0,
+    category     TEXT NOT NULL DEFAULT '',
+    source       TEXT NOT NULL DEFAULT '',
+    note         TEXT NOT NULL DEFAULT '',
+    imported_by  TEXT NOT NULL DEFAULT '',
+    record_hash  TEXT NOT NULL UNIQUE,
+    imported_at  INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_infra_billing_period ON infra_billing_records(period_start, period_end);
 
 CREATE TABLE IF NOT EXISTS schema_migrations (
     version    INTEGER PRIMARY KEY,
