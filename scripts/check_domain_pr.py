@@ -13,7 +13,6 @@ import argparse
 import json
 import os
 import re
-import sys
 import urllib.error
 import urllib.request
 
@@ -187,13 +186,18 @@ def main():
         if to_add:
             if not args.repo or not args.token:
                 raise RuntimeError("--repo and token are required with --apply-labels")
+            label_error = None
             try:
                 add_labels(args.repo, int(pr["number"]), to_add, args.token)
                 labels = labels + to_add
                 print("added labels:", ", ".join(to_add))
             except RuntimeError as err:
-                print("warning: could not add labels: %s" % err)
+                label_error = str(err)
+    else:
+        label_error = None
     errors = validate(body, labels)
+    if label_error:
+        errors.append("could not add labels: %s" % label_error)
     if errors:
         for error in errors:
             print("error:", error)
