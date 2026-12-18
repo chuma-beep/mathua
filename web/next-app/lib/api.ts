@@ -3401,6 +3401,186 @@ export async function adminAnalyticsLive(): Promise<AdminAnalyticsLive> {
 	return validateResponse(AdminAnalyticsLiveSchema, await res.json(), 'adminAnalyticsLive')
 }
 
+export const AdminRevenueSchema = z.object({
+	generated_at: z.string(),
+	range: z.object({ from: z.string(), to: z.string(), days: z.number() }),
+	labels: z.record(z.string(), z.string()),
+	totals: z.array(z.object({
+		currency: z.string(),
+		gross_minor: z.number(),
+		refund_minor: z.number(),
+		chargeback_minor: z.number(),
+		fee_minor: z.number(),
+		net_minor: z.number(),
+		payments: z.number(),
+		refunds: z.number(),
+		chargebacks: z.number(),
+	})),
+	subscriptions: z.array(z.object({ price_id: z.string(), status: z.string(), count: z.number() })),
+	mrr_estimate: z.object({
+		currency: z.string(),
+		estimated_monthly_minor: z.number(),
+		active_subscriptions: z.number(),
+		price_matched_subscriptions: z.number(),
+		prices_configured: z.boolean(),
+		note: z.string(),
+	}),
+	recent: z.array(z.object({
+		id: z.number(),
+		provider: z.string(),
+		provider_transaction_id: z.string().optional(),
+		kind: z.string(),
+		status: z.string().optional(),
+		currency: z.string(),
+		gross_minor: z.number(),
+		fee_minor: z.number(),
+		net_minor: z.number(),
+		occurred_at: z.string(),
+		student_id: z.string().optional(),
+		student_username: z.string().optional(),
+		student_name: z.string().optional(),
+	})),
+	commercial_counts: z.unknown().optional(),
+})
+export type AdminRevenue = z.infer<typeof AdminRevenueSchema>
+
+const AdminUsageTotalSchema = z.object({
+	Metric: z.string().optional(),
+	metric: z.string().optional(),
+	Plan: z.string().optional(),
+	plan: z.string().optional(),
+	SubjectKind: z.string().optional(),
+	subject_kind: z.string().optional(),
+	Value: z.number().optional(),
+	value: z.number().optional(),
+	Subjects: z.number().optional(),
+	subjects: z.number().optional(),
+})
+
+export const AdminInfrastructureSchema = z.object({
+	generated_at: z.string(),
+	range: z.object({ from: z.string(), to: z.string(), days: z.number() }),
+	labels: z.record(z.string(), z.string()),
+	usage: z.object({
+		active_users: z.object({
+			free_registered: z.number(),
+			plus_registered: z.number(),
+			anonymous: z.number(),
+			registered_total: z.number(),
+		}),
+		totals: z.array(AdminUsageTotalSchema),
+		daily: z.array(z.object({ Day: z.string().optional(), day: z.string().optional(), Metric: z.string().optional(), metric: z.string().optional(), Value: z.number().optional(), value: z.number().optional() })),
+		gauges: z.array(z.object({ Metric: z.string().optional(), metric: z.string().optional(), Value: z.number().optional(), value: z.number().optional(), SubjectKind: z.string().optional(), subject_kind: z.string().optional() })),
+		summary: z.record(z.string(), z.number()),
+	}),
+	cost: z.object({
+		currency: z.string(),
+		actual_provider_reported: z.object({ amount_minor: z.number(), records: z.array(z.unknown()) }),
+		estimated_monthly: z.object({
+			total_usd: z.number(),
+			fixed_usd: z.number(),
+			variable_usd: z.number(),
+			breakdown: z.record(z.string(), z.number()),
+			inputs: z.record(z.string(), z.union([z.number(), z.string()])),
+			rate_card: z.record(z.string(), z.number()),
+		}),
+		allocated_per_user: z.object({
+			cost_per_active_user_usd: z.number(),
+			cost_per_paying_user_usd: z.number(),
+		}),
+		monthly_budget_usd: z.number(),
+		budget_exceeded: z.boolean(),
+	}),
+})
+export type AdminInfrastructure = z.infer<typeof AdminInfrastructureSchema>
+
+export async function adminRevenue(days = 30): Promise<AdminRevenue> {
+	const res = await authedFetch(`${API_BASE}/api/admin/billing/revenue?days=${days}`, { cache: 'no-store' })
+	if (!res.ok) await throwWithResponse(res, 'Could not load revenue report')
+	return validateResponse(AdminRevenueSchema, await res.json(), 'adminRevenue')
+}
+
+export async function adminInfrastructure(days = 30): Promise<AdminInfrastructure> {
+	const res = await authedFetch(`${API_BASE}/api/admin/infrastructure?range=${days}d`, { cache: 'no-store' })
+	if (!res.ok) await throwWithResponse(res, 'Could not load infrastructure report')
+	return validateResponse(AdminInfrastructureSchema, await res.json(), 'adminInfrastructure')
+}
+
+export interface AdminBillingTransactionImport {
+	provider?: string
+	provider_transaction_id?: string
+	event_id?: string
+	student_id?: string
+	provider_customer_id?: string
+	provider_subscription_id?: string
+	kind: string
+	status?: string
+	currency?: string
+	gross_minor: number
+	fee_minor?: number
+	net_minor?: number
+	occurred_at?: string
+	source?: string
+	note?: string
+}
+
+export const AdminBillingTransactionImportResponseSchema = z.object({
+	recorded: z.boolean(),
+	duplicate: z.boolean(),
+})
+
+export async function importAdminBillingTransaction(payload: AdminBillingTransactionImport): Promise<{ recorded: boolean; duplicate: boolean }> {
+	const res = await authedFetch(`${API_BASE}/api/admin/billing/transactions`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(payload),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not import billing transaction')
+	return validateResponse(AdminBillingTransactionImportResponseSchema, await res.json(), 'importAdminBillingTransaction')
+}
+
+export interface AdminInfraBillingImport {
+	provider: string
+	period_start: string
+	period_end: string
+	currency?: string
+	amount_minor: number
+	category?: string
+	source?: string
+	note?: string
+}
+
+export async function importAdminInfrastructureBilling(payload: AdminInfraBillingImport): Promise<{ recorded: boolean; duplicate: boolean }> {
+	const res = await authedFetch(`${API_BASE}/api/admin/infrastructure/billing`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(payload),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not import provider billing record')
+	return validateResponse(AdminBillingTransactionImportResponseSchema, await res.json(), 'importAdminInfrastructureBilling')
+}
+
+export interface AdminInfraUsageImport {
+	provider: string
+	resource: string
+	metric: string
+	period_start: string
+	period_end: string
+	value: number
+	unit?: string
+	source?: string
+}
+
+export async function importAdminInfrastructureUsage(payload: AdminInfraUsageImport): Promise<{ recorded: boolean; duplicate: boolean }> {
+	const res = await authedFetch(`${API_BASE}/api/admin/infrastructure/usage`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(payload),
+	})
+	if (!res.ok) await throwWithResponse(res, 'Could not import provider usage record')
+	return validateResponse(AdminBillingTransactionImportResponseSchema, await res.json(), 'importAdminInfrastructureUsage')
+}
+
 // The account page reads one response: profile, role history, counts and the reports that
 // account filed. Splitting it into four requests would give the page four ways to half-load,
 // and the counts would disagree with the list while the slower one was still arriving.

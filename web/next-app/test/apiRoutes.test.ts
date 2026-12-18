@@ -93,6 +93,7 @@ describe('every API route has a caller', () => {
       ['/api/admin/contributors', 'operator contributor registry; see docs/mathua-contributor-program.md'],
       ['/api/admin/contributors/', 'operator contributor detail, revoke, restore and audit'],
       ['/api/admin/billing', 'operator commercial counts; no learner page calls it'],
+      ['/api/admin/billing/transactions', 'operator billing import endpoint; see docs/usage-based-infrastructure.md'],
     ])
 
     const orphans = routes.filter(r => {
