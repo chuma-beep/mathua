@@ -209,10 +209,21 @@ func (rl *rateLimiter) allow(key string) bool {
 // visible to this middleware when the auth wrapper runs first, so the practice
 // routes are registered that way.
 func (rl *rateLimiter) key(r *http.Request) string {
+	return requestIdentityKey(r, rl.ipHeader)
+}
+
+// requestIdentityKey keys ordinary rate limits by a registered account and
+// falls back to the client address for anonymous and guest callers. Guest IDs
+// are not used as buckets: POST /api/auth/guest creates them freely, so keying
+// by guest id would let one caller mint a fresh bucket.
+func requestIdentityKey(r *http.Request, ipHeader string) string {
 	if id, _ := r.Context().Value(authStudentKey{}).(string); id != "" {
-		return "student:" + id
+		guest, _ := r.Context().Value(authGuestKey{}).(bool)
+		if !guest {
+			return "student:" + id
+		}
 	}
-	return "ip:" + clientIP(r, rl.ipHeader)
+	return "ip:" + clientIP(r, ipHeader)
 }
 
 func (rl *rateLimiter) middleware(next http.HandlerFunc) http.HandlerFunc {

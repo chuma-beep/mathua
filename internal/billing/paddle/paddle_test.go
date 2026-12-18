@@ -284,6 +284,30 @@ func TestParseEventMapsTransactionAndAdjustment(t *testing.T) {
 
 // A created subscription must carry the status the provider sent. Forcing every
 // non-trial state to active granted access to paused and canceled subscriptions.
+func TestParseTransactionRecordExtractsPaymentAndRefund(t *testing.T) {
+	tx := []byte(`{"event_id":"evt_tx","event_type":"transaction.completed","occurred_at":"2026-12-18T10:00:00Z","data":{"id":"txn_1","status":"completed","customer_id":"ctm_1","subscription_id":"sub_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"billed_at":"2026-12-18T09:59:00Z","details":{"totals":{"total":"10.00","grand_total":"10.00"}}}}`)
+	rec, ok, err := ParseTransactionRecord(tx)
+	if err != nil || !ok {
+		t.Fatalf("payment parse: ok=%v err=%v", ok, err)
+	}
+	if rec.Kind != "payment" || rec.GrossMinor != 1000 || rec.Currency != "USD" || rec.StudentID != "stu_1" || rec.ProviderTransactionID != "txn_1" {
+		t.Fatalf("payment record = %+v", rec)
+	}
+	adj := []byte(`{"event_id":"evt_adj","event_type":"adjustment.created","data":{"id":"adj_1","action":"refund","status":"approved","transaction_id":"txn_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"totals":{"total":"2.50"}}}`)
+	rec, ok, err = ParseTransactionRecord(adj)
+	if err != nil || !ok || rec.Kind != "refund" || rec.GrossMinor != 250 || rec.ProviderTransactionID != "txn_1" {
+		t.Fatalf("refund record = %+v ok=%v err=%v", rec, ok, err)
+	}
+	pending := []byte(`{"event_id":"evt_pending","event_type":"adjustment.created","data":{"action":"refund","status":"pending"}}`)
+	if _, ok, err := ParseTransactionRecord(pending); err != nil || ok {
+		t.Fatalf("pending adjustment should not record: ok=%v err=%v", ok, err)
+	}
+	sub := []byte(`{"event_id":"evt_sub","event_type":"subscription.activated","data":{"id":"sub_1"}}`)
+	if _, ok, err := ParseTransactionRecord(sub); err != nil || ok {
+		t.Fatalf("subscription event should not be a payment: ok=%v err=%v", ok, err)
+	}
+}
+
 func TestParseEventMapsCreatedStatus(t *testing.T) {
 	cases := map[string]billing.EventType{
 		"active":   billing.EventSubscriptionActive,

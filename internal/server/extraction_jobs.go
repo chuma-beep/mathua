@@ -12,6 +12,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/extract"
 	"github.com/chuma-beep/mathua/internal/extractions"
 	"github.com/chuma-beep/mathua/internal/jobs"
+	"github.com/chuma-beep/mathua/internal/metering"
 )
 
 // maxListedJobs bounds how many of the caller's jobs the status route reads
@@ -52,6 +53,9 @@ func (s *Server) handleDocumentExtractionJob(w http.ResponseWriter, r *http.Requ
 }
 
 func (s *Server) enqueueDocumentExtraction(w http.ResponseWriter, r *http.Request, studentID, documentID string) {
+	if !s.reserveQuota(w, r, metering.MetricCourseExtractions) {
+		return
+	}
 	if s.jobQueue == nil || !s.jobsEnabled {
 		s.recordIntegrationAudit(r, studentID, "document.extract", "document", "failed", metricsOnly("reason", "queue_unavailable"))
 		writeError(w, "background work is not enabled", http.StatusServiceUnavailable)

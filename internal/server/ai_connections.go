@@ -1030,11 +1030,12 @@ func (s *Server) aiChainForStudentTask(ctx context.Context, studentID, taskKey s
 // logging automatically while falling back to the server chain only when the
 // learner has no connected AI provider.
 type routedStudentCompleter struct {
-	s         *Server
-	studentID string
-	taskKey   string
-	isBYOK    bool
-	fallback  *ai.Chain
+	s              *Server
+	studentID      string
+	taskKey        string
+	isBYOK         bool
+	sharedFallback bool
+	fallback       *ai.Chain
 }
 
 func (c *routedStudentCompleter) Enabled() bool {
@@ -1067,12 +1068,18 @@ func (c *routedStudentCompleter) Complete(ctx context.Context, class ai.DataClas
 			}, nil
 		}
 		if c.fallback != nil && c.fallback.Enabled() {
+			if c.sharedFallback {
+				return c.s.callSharedAIForStudent(ctx, c.studentID, c.fallback, req)
+			}
 			return c.fallback.Complete(ctx, class, req)
 		}
 		return ai.Result{}, errors.New("ai: no connected provider available")
 	}
 	if c.fallback == nil || !c.fallback.Enabled() {
 		return ai.Result{}, errors.New("ai: disabled")
+	}
+	if c.sharedFallback {
+		return c.s.callSharedAIForStudent(ctx, c.studentID, c.fallback, req)
 	}
 	return c.fallback.Complete(ctx, class, req)
 }
@@ -1117,11 +1124,12 @@ func (s *Server) studentTaskCompleter(ctx context.Context, studentID, taskKey st
 		return nil, false
 	}
 	return &routedStudentCompleter{
-		s:         s,
-		studentID: studentID,
-		taskKey:   taskKey,
-		isBYOK:    false,
-		fallback:  s.aiChain,
+		s:              s,
+		studentID:      studentID,
+		taskKey:        taskKey,
+		isBYOK:         false,
+		fallback:       s.aiChain,
+		sharedFallback: true,
 	}, false
 }
 

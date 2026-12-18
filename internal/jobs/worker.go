@@ -21,6 +21,9 @@ type WorkerOptions struct {
 	PollInterval time.Duration
 	JobTimeout   time.Duration
 	Now          func() time.Time
+	// Observer is called after one handler run with its kind and duration. It
+	// must be fast and must not fail the job.
+	Observer func(kind string, dur time.Duration)
 }
 
 // Worker claims and runs one job at a time. A process can run several workers
@@ -33,6 +36,7 @@ type Worker struct {
 	pollInterval time.Duration
 	jobTimeout   time.Duration
 	now          func() time.Time
+	observer     func(string, time.Duration)
 }
 
 // NewWorker validates the registry and timing. The job timeout must be shorter
@@ -86,6 +90,7 @@ func NewWorker(store Store, opts WorkerOptions) (*Worker, error) {
 		pollInterval: poll,
 		jobTimeout:   jobTimeout,
 		now:          now,
+		observer:     opts.Observer,
 	}, nil
 }
 
@@ -114,7 +119,11 @@ func (w *Worker) RunOnce(ctx context.Context) (bool, error) {
 
 	runCtx, cancel := context.WithTimeout(ctx, w.jobTimeout)
 	defer cancel()
+	started := time.Now()
 	handlerErr := runHandler(runCtx, handler, *job)
+	if w.observer != nil {
+		w.observer(job.Kind, time.Since(started))
+	}
 	if handlerErr != nil {
 		reason := handlerErr.Error()
 		if errors.Is(handlerErr, context.DeadlineExceeded) {

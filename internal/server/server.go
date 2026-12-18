@@ -44,6 +44,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/leaderboard"
 	"github.com/chuma-beep/mathua/internal/lessons"
 	"github.com/chuma-beep/mathua/internal/mastery"
+	"github.com/chuma-beep/mathua/internal/metering"
 	"github.com/chuma-beep/mathua/internal/proof"
 	"github.com/chuma-beep/mathua/internal/quiz"
 	"github.com/chuma-beep/mathua/internal/scoring"
@@ -218,6 +219,12 @@ type Server struct {
 	slowConcurrency   *userConcurrencyGuard
 	cache             cache.Store
 	loadtestMode      bool
+	// meter and quota are optional. Without them every route keeps working;
+	// metering is an observer, not a dependency of the learning loop.
+	meter          *metering.Meter
+	quota          *metering.Quota
+	resourceLimits func(entitlements.Entitlement) entitlements.ResourceLimits
+	abuse          *abuseTracker
 	// aiChain and aiQuota are optional. When aiChain is nil the AI endpoints
 	// answer "unavailable" and every deterministic path is unchanged: AI is an
 	// enhancement, never a dependency.
@@ -528,7 +535,7 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		mcpLimiter:             newRateLimiter(120, 40, time.Minute, trustedHeader),
 		writeLimiter:           newRateLimiter(20, 20, 3*time.Second, trustedHeader),
 		shareLimiter:           newRateLimiter(10, 10, 6*time.Second, trustedHeader),
-		slowConcurrency:        newUserConcurrencyGuard(3),
+		slowConcurrency:        newUserConcurrencyGuardWithGlobal(3, envIntDefault("MATHUA_SLOW_MAX_CONCURRENCY", 16)),
 		aiAssistantMaxTokens:   ai.DefaultAssistantMaxTokens,
 		aiGoalMaxTokens:        ai.DefaultGoalMaxTokens,
 		ipHeader:               trustedHeader,
@@ -537,6 +544,8 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 		billingProvider:        strings.TrimSpace(os.Getenv("MATHUA_BILLING_PROVIDER")),
 		paddle:                 paddleFromEnv(),
 		billingCheckoutEnabled: envBool("MATHUA_BILLING_CHECKOUT_ENABLED"),
+		resourceLimits:         defaultResourceLimits(),
+		abuse:                  newAbuseTracker(),
 	}
 	// MATHUA_LOADTEST=1 relaxes rate limits so load generators measure the
 	// app and database instead of the limiter. Local/staging use only,
@@ -581,6 +590,17 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 			// number that matters, and a counter cannot carry learner text.
 			if s.aiChain != nil {
 				log.Print(s.aiChain.Stats().Snapshot().Line())
+			}
+			if s.meter != nil {
+				if store, ok := s.repo.(storage.StorageUsageStore); ok {
+					ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+					if n, err := store.StorageUsageBytes(ctx); err == nil {
+						s.meter.SetGauge(metering.SystemSubject(), metering.MetricStorageBytes, n)
+					} else {
+						log.Printf("warning: storage usage snapshot: %v", err)
+					}
+					cancel()
+				}
 			}
 		}
 	}()
@@ -872,77 +892,77 @@ func (s *Server) endDiagnosticSession(id string) {
 }
 
 func (s *Server) Register(mux *http.ServeMux) {
-	mux.HandleFunc("/api/auth/signup", logRequest(cors(s.authLimiter.middleware(s.handleSignup))))
-	mux.HandleFunc("/api/auth/login", logRequest(cors(s.authLimiter.middleware(s.handleLogin))))
-	mux.HandleFunc("/api/auth/exchange", logRequest(cors(s.authLimiter.middleware(s.handleSessionExchange))))
-	mux.HandleFunc("/api/auth/guest", logRequest(cors(s.authLimiter.middleware(s.handleGuestToken))))
-	mux.HandleFunc("/api/auth/password", logRequest(cors(s.authLimiter.middleware(s.authMiddleware(s.handleChangePassword)))))
-	mux.HandleFunc("/api/auth/reset/request", logRequest(cors(s.authLimiter.middleware(s.handleResetRequest))))
-	mux.HandleFunc("/api/auth/reset/complete", logRequest(cors(s.authLimiter.middleware(s.handleResetComplete))))
-	mux.HandleFunc("/api/auth/google", logRequest(cors(s.authLimiter.middleware(s.handleGoogleOneTap))))
-	mux.HandleFunc("/api/auth/google/login", logRequest(cors(s.authLimiter.middleware(s.handleGoogleLogin))))
-	mux.HandleFunc("/api/auth/google/callback", logRequest(cors(s.authLimiter.middleware(s.handleGoogleCallback))))
-	mux.HandleFunc("/api/auth/google/connect", logRequest(cors(s.authLimiter.middleware(s.authMiddleware(s.handleGoogleConnect)))))
+	mux.HandleFunc("/api/auth/signup", s.logRequest(cors(s.authLimiter.middleware(s.handleSignup))))
+	mux.HandleFunc("/api/auth/login", s.logRequest(cors(s.authLimiter.middleware(s.handleLogin))))
+	mux.HandleFunc("/api/auth/exchange", s.logRequest(cors(s.authLimiter.middleware(s.handleSessionExchange))))
+	mux.HandleFunc("/api/auth/guest", s.logRequest(cors(s.authLimiter.middleware(s.handleGuestToken))))
+	mux.HandleFunc("/api/auth/password", s.logRequest(cors(s.authLimiter.middleware(s.authMiddleware(s.handleChangePassword)))))
+	mux.HandleFunc("/api/auth/reset/request", s.logRequest(cors(s.authLimiter.middleware(s.handleResetRequest))))
+	mux.HandleFunc("/api/auth/reset/complete", s.logRequest(cors(s.authLimiter.middleware(s.handleResetComplete))))
+	mux.HandleFunc("/api/auth/google", s.logRequest(cors(s.authLimiter.middleware(s.handleGoogleOneTap))))
+	mux.HandleFunc("/api/auth/google/login", s.logRequest(cors(s.authLimiter.middleware(s.handleGoogleLogin))))
+	mux.HandleFunc("/api/auth/google/callback", s.logRequest(cors(s.authLimiter.middleware(s.handleGoogleCallback))))
+	mux.HandleFunc("/api/auth/google/connect", s.logRequest(cors(s.authLimiter.middleware(s.authMiddleware(s.handleGoogleConnect)))))
 	// Generic OAuth providers. Both routes are written out per provider rather
 	// than built in a loop because the frontend route audit reads these
 	// literals from this file. Discord once shipped with a driver and a login
 	// button but no routes, so the button answered 404; the server test now
 	// follows the Discord login URL, so a missing pair fails there.
-	mux.HandleFunc("/api/auth/github/login", logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
-	mux.HandleFunc("/api/auth/github/callback", logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
-	mux.HandleFunc("/api/auth/facebook/login", logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
-	mux.HandleFunc("/api/auth/facebook/callback", logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
-	mux.HandleFunc("/api/auth/microsoft/login", logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
-	mux.HandleFunc("/api/auth/microsoft/callback", logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
-	mux.HandleFunc("/api/auth/apple/login", logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
-	mux.HandleFunc("/api/auth/apple/callback", logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
-	mux.HandleFunc("/api/auth/discord/login", logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
-	mux.HandleFunc("/api/auth/discord/callback", logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
-	mux.HandleFunc("/api/auth/link-token", logRequest(cors(s.authMiddleware(s.handleLinkToken))))
-	mux.HandleFunc("/api/auth/identities", logRequest(cors(s.authMiddleware(s.handleIdentities))))
-	mux.HandleFunc("/api/auth/identities/", logRequest(cors(s.authMiddleware(s.handleIdentityDelete))))
-	mux.HandleFunc("/api/auth/email/request", logRequest(cors(s.authEmailLimiter.middleware(s.authMiddleware(s.handleEmailRequest)))))
-	mux.HandleFunc("/api/auth/email/verify", logRequest(cors(s.authEmailLimiter.middleware(s.handleEmailVerify))))
-	mux.HandleFunc("/api/auth/me", logRequest(cors(s.handleMe)))
+	mux.HandleFunc("/api/auth/github/login", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
+	mux.HandleFunc("/api/auth/github/callback", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
+	mux.HandleFunc("/api/auth/facebook/login", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
+	mux.HandleFunc("/api/auth/facebook/callback", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
+	mux.HandleFunc("/api/auth/microsoft/login", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
+	mux.HandleFunc("/api/auth/microsoft/callback", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
+	mux.HandleFunc("/api/auth/apple/login", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
+	mux.HandleFunc("/api/auth/apple/callback", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
+	mux.HandleFunc("/api/auth/discord/login", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthLogin))))
+	mux.HandleFunc("/api/auth/discord/callback", s.logRequest(cors(s.authLimiter.middleware(s.handleOAuthCallback))))
+	mux.HandleFunc("/api/auth/link-token", s.logRequest(cors(s.authMiddleware(s.handleLinkToken))))
+	mux.HandleFunc("/api/auth/identities", s.logRequest(cors(s.authMiddleware(s.handleIdentities))))
+	mux.HandleFunc("/api/auth/identities/", s.logRequest(cors(s.authMiddleware(s.handleIdentityDelete))))
+	mux.HandleFunc("/api/auth/email/request", s.logRequest(cors(s.authEmailLimiter.middleware(s.authMiddleware(s.handleEmailRequest)))))
+	mux.HandleFunc("/api/auth/email/verify", s.logRequest(cors(s.authEmailLimiter.middleware(s.handleEmailVerify))))
+	mux.HandleFunc("/api/auth/me", s.logRequest(cors(s.handleMe)))
 	// Alias: older frontend bundles validate against /api/me (same handler).
-	mux.HandleFunc("/api/me", logRequest(cors(s.handleMe)))
-	mux.HandleFunc("/api/profile", logRequest(cors(s.authMiddleware(s.handleProfileUpdate))))
-	mux.HandleFunc("/api/documents", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentsList))))))
-	mux.HandleFunc("/api/agent/ask", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleAgentAsk)))))))
-	mux.HandleFunc("/api/approvals", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsList))))))
-	mux.HandleFunc("/api/approvals/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsRoute))))))
-	mux.HandleFunc("/api/documents/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentRoute))))))
-	mux.HandleFunc("/api/integrations", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleIntegrationsList)))))
-	mux.HandleFunc("/api/integrations/", logRequest(cors(s.optionalAuthMiddleware(s.aiLimiter.middleware(s.handleIntegrationsRoute)))))
-	mux.HandleFunc("/api/byok", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBYOKList)))))
-	mux.HandleFunc("/api/byok/", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBYOKProvider)))))
+	mux.HandleFunc("/api/me", s.logRequest(cors(s.handleMe)))
+	mux.HandleFunc("/api/profile", s.logRequest(cors(s.authMiddleware(s.handleProfileUpdate))))
+	mux.HandleFunc("/api/documents", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentsList))))))
+	mux.HandleFunc("/api/agent/ask", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleAgentAsk)))))))
+	mux.HandleFunc("/api/approvals", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsList))))))
+	mux.HandleFunc("/api/approvals/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleApprovalsRoute))))))
+	mux.HandleFunc("/api/documents/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityCourseMapper, s.handleDocumentRoute))))))
+	mux.HandleFunc("/api/integrations", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleIntegrationsList)))))
+	mux.HandleFunc("/api/integrations/", s.logRequest(cors(s.optionalAuthMiddleware(s.aiLimiter.middleware(s.handleIntegrationsRoute)))))
+	mux.HandleFunc("/api/byok", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBYOKList)))))
+	mux.HandleFunc("/api/byok/", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBYOKProvider)))))
 
-	mux.HandleFunc("/api/progress/", logRequest(cors(s.optionalAuthMiddleware(s.handleProgress))))
-	mux.HandleFunc("/api/scores/", logRequest(cors(s.optionalAuthMiddleware(s.handleScores))))
-	mux.HandleFunc("/api/config", logRequest(cors(s.optionalAuthMiddleware(getOnly(s.handleConfig)))))
+	mux.HandleFunc("/api/progress/", s.logRequest(cors(s.optionalAuthMiddleware(s.handleProgress))))
+	mux.HandleFunc("/api/scores/", s.logRequest(cors(s.optionalAuthMiddleware(s.handleScores))))
+	mux.HandleFunc("/api/config", s.logRequest(cors(s.optionalAuthMiddleware(getOnly(s.handleConfig)))))
 	// The resolved plan and capabilities for the caller only. Anonymous callers
 	// get Free, which is the same answer the resolver gives an unreadable row.
-	mux.HandleFunc("/api/entitlements", logRequest(cors(s.optionalAuthMiddleware(s.handleEntitlements))))
-	mux.HandleFunc("/api/graph", logRequest(cors(s.handleGraph)))
-	mux.HandleFunc("/api/curriculum/domains", logRequest(cors(s.optionalAuthMiddleware(s.handleCurriculumDomains))))
-	mux.HandleFunc("/api/curriculum/domains/", logRequest(cors(s.optionalAuthMiddleware(s.handleCurriculumDomain))))
-	mux.HandleFunc("/api/leaderboard", logRequest(cors(s.optionalAuthMiddleware(s.handleLeaderboard))))
-	mux.HandleFunc("/api/leagues", logRequest(cors(s.authMiddleware(s.handleLeagues))))
-	mux.HandleFunc("/api/share", logRequest(cors(s.authMiddleware(s.handleShareToggle))))
-	mux.HandleFunc("/api/share/", logRequest(cors(s.shareLimiter.middleware(s.handleShareReport))))
-	mux.HandleFunc("/api/courses", logRequest(cors(s.authMiddleware(s.handleCourses))))
-	mux.HandleFunc("/api/courses/", logRequest(cors(s.authMiddleware(s.handleCourseRoute))))
-	mux.HandleFunc("/api/destinations", logRequest(cors(s.authMiddleware(s.handleDestinations))))
-	mux.HandleFunc("/api/destinations/", logRequest(cors(s.authMiddleware(s.handleDestinationEstimate))))
-	mux.HandleFunc("/api/plans", logRequest(cors(s.authMiddleware(s.handlePlanSave))))
-	mux.HandleFunc("/api/plans/current", logRequest(cors(s.authMiddleware(s.handlePlanCurrent))))
-	mux.HandleFunc("/api/transcript", logRequest(cors(s.authMiddleware(s.handleTranscript))))
-	mux.HandleFunc("/api/attempts", logRequest(cors(s.authMiddleware(s.handleAttempts))))
-	mux.HandleFunc("/api/learner/reports", logRequest(cors(s.authMiddleware(s.handleLearnerReport))))
-	mux.HandleFunc("/api/learner/reports/history", logRequest(cors(s.authMiddleware(s.handleLearnerReportHistory))))
-	mux.HandleFunc("/api/reasoning/exercises", logRequest(cors(s.authMiddleware(s.handleReasoningExercises))))
-	mux.HandleFunc("/api/reasoning/attempts", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleReasoningAttempts)))))
-	mux.HandleFunc("/api/reasoning/index", logRequest(cors(s.optionalAuthMiddleware(s.handleReasoningIndex))))
+	mux.HandleFunc("/api/entitlements", s.logRequest(cors(s.optionalAuthMiddleware(s.handleEntitlements))))
+	mux.HandleFunc("/api/graph", s.logRequest(cors(s.handleGraph)))
+	mux.HandleFunc("/api/curriculum/domains", s.logRequest(cors(s.optionalAuthMiddleware(s.handleCurriculumDomains))))
+	mux.HandleFunc("/api/curriculum/domains/", s.logRequest(cors(s.optionalAuthMiddleware(s.handleCurriculumDomain))))
+	mux.HandleFunc("/api/leaderboard", s.logRequest(cors(s.optionalAuthMiddleware(s.handleLeaderboard))))
+	mux.HandleFunc("/api/leagues", s.logRequest(cors(s.authMiddleware(s.handleLeagues))))
+	mux.HandleFunc("/api/share", s.logRequest(cors(s.authMiddleware(s.handleShareToggle))))
+	mux.HandleFunc("/api/share/", s.logRequest(cors(s.shareLimiter.middleware(s.handleShareReport))))
+	mux.HandleFunc("/api/courses", s.logRequest(cors(s.authMiddleware(s.handleCourses))))
+	mux.HandleFunc("/api/courses/", s.logRequest(cors(s.authMiddleware(s.handleCourseRoute))))
+	mux.HandleFunc("/api/destinations", s.logRequest(cors(s.authMiddleware(s.handleDestinations))))
+	mux.HandleFunc("/api/destinations/", s.logRequest(cors(s.authMiddleware(s.handleDestinationEstimate))))
+	mux.HandleFunc("/api/plans", s.logRequest(cors(s.authMiddleware(s.handlePlanSave))))
+	mux.HandleFunc("/api/plans/current", s.logRequest(cors(s.authMiddleware(s.handlePlanCurrent))))
+	mux.HandleFunc("/api/transcript", s.logRequest(cors(s.authMiddleware(s.handleTranscript))))
+	mux.HandleFunc("/api/attempts", s.logRequest(cors(s.authMiddleware(s.handleAttempts))))
+	mux.HandleFunc("/api/learner/reports", s.logRequest(cors(s.authMiddleware(s.handleLearnerReport))))
+	mux.HandleFunc("/api/learner/reports/history", s.logRequest(cors(s.authMiddleware(s.handleLearnerReportHistory))))
+	mux.HandleFunc("/api/reasoning/exercises", s.logRequest(cors(s.authMiddleware(s.handleReasoningExercises))))
+	mux.HandleFunc("/api/reasoning/attempts", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleReasoningAttempts)))))
+	mux.HandleFunc("/api/reasoning/index", s.logRequest(cors(s.optionalAuthMiddleware(s.handleReasoningIndex))))
 	// Course Mapper is a Plus capability. Every operation below, including the
 	// read of an uploaded document, is behind the authenticated learner and the
 	// course_mapper entitlement, so a client cannot reach a premium path by
@@ -950,200 +970,205 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// Billing is provider-neutral and dark until a secret is configured. The
 	// webhook is the only unauthenticated route and it verifies an HMAC over the
 	// exact body before it writes anything.
-	mux.HandleFunc("/api/billing/status", logRequest(cors(s.authMiddleware(s.handleBillingStatus))))
-	mux.HandleFunc("/api/billing/events", logRequest(cors(s.authMiddleware(s.handleBillingEvents))))
-	mux.HandleFunc("/api/billing/checkout", logRequest(cors(s.authMiddleware(s.handleBillingCheckout))))
-	mux.HandleFunc("/api/billing/cancel", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBillingCancel)))))
-	mux.HandleFunc("/api/billing/portal", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBillingPortal)))))
-	mux.HandleFunc("/api/billing/webhook", logRequest(cors(s.handleBillingWebhook)))
-	mux.HandleFunc("/api/course-mapper", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
-	mux.HandleFunc("/api/course-mapper/import", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport)))))))
+	mux.HandleFunc("/api/billing/status", s.logRequest(cors(s.authMiddleware(s.handleBillingStatus))))
+	mux.HandleFunc("/api/billing/events", s.logRequest(cors(s.authMiddleware(s.handleBillingEvents))))
+	mux.HandleFunc("/api/billing/checkout", s.logRequest(cors(s.authMiddleware(s.handleBillingCheckout))))
+	mux.HandleFunc("/api/billing/cancel", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBillingCancel)))))
+	mux.HandleFunc("/api/billing/portal", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleBillingPortal)))))
+	mux.HandleFunc("/api/billing/webhook", s.logRequest(cors(s.handleBillingWebhook)))
+	mux.HandleFunc("/api/course-mapper", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
+	mux.HandleFunc("/api/course-mapper/import", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport)))))))
 	slowCourseMapperSuffixes := []string{"/documents", "/documents/from-url", "/retry", "/audit-ai", "/resolve-unplaced", "/reanalyze", "/suggest"}
-	mux.HandleFunc("/api/course-mapper/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middlewareForPaths(s.ipHeader, slowCourseMapperSuffixes, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
-	mux.HandleFunc("/api/socratic/turn", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleSocraticTurn))))))
-	mux.HandleFunc("/api/socratic/sessions", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessions)))))
-	mux.HandleFunc("/api/socratic/sessions/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessionItem)))))
-	mux.HandleFunc("/metrics", logRequest(s.handleMetrics))
-	mux.HandleFunc("/api/ai/providers", logRequest(cors(s.handleAIProviders)))
-	mux.HandleFunc("/api/ai/connections", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIConnections))))))
-	mux.HandleFunc("/api/ai/connections/", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIConnectionItem)))))))
-	mux.HandleFunc("/api/ai/routing", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIRouting))))))
-	mux.HandleFunc("/api/ai/usage", logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIUsage))))))
-	mux.HandleFunc("/api/tokens", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokens)))))
-	mux.HandleFunc("/api/tokens/", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokenByID)))))
-	mux.HandleFunc("/api/mcp", logRequest(mcpPublicCORS(s.handleMCP)))
-	mux.HandleFunc("/api/mcp/oauth/authorize", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleMCPOAuthAuthorize)))))
-	mux.HandleFunc("/api/mcp/oauth/", logRequest(mcpPublicCORS(s.writeLimiter.middleware(s.handleMCPOAuthRoute))))
-	mux.HandleFunc("/.well-known/oauth-protected-resource", logRequest(mcpPublicCORS(s.handleMCPOAuthProtectedResource)))
-	mux.HandleFunc("/.well-known/oauth-protected-resource/", logRequest(mcpPublicCORS(s.handleMCPOAuthProtectedResource)))
-	mux.HandleFunc("/.well-known/oauth-authorization-server", logRequest(mcpPublicCORS(s.handleMCPOAuthServerMetadata)))
-	mux.HandleFunc("/.well-known/oauth-authorization-server/", logRequest(mcpPublicCORS(s.handleMCPOAuthServerMetadata)))
-	mux.HandleFunc("/.well-known/openid-configuration", logRequest(mcpPublicCORS(s.handleMCPOAuthServerMetadata)))
-	mux.HandleFunc("/api/goal", logRequest(cors(s.authMiddleware(s.handleGoal))))
-	mux.HandleFunc("/api/goal/diagnostic", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticStart)))))
-	mux.HandleFunc("/api/goal/diagnostic/answer", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleGoalDiagnosticAnswer))))))
-	mux.HandleFunc("/api/goal/diagnostic/skip", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticSkip)))))
-	mux.HandleFunc("/api/goal/diagnostic/retry", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticRetry)))))
-	mux.HandleFunc("/api/goal/diagnostic/resume", logRequest(cors(s.optionalAuthMiddleware(s.handleGoalDiagnosticResume))))
-	mux.HandleFunc("/api/goal/plan", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalPlan)))))
-	mux.HandleFunc("/api/weaknesses", logRequest(cors(s.authMiddleware(s.handleWeaknesses))))
-	mux.HandleFunc("/api/goals/xp", logRequest(cors(s.authMiddleware(s.handleSetDailyXPGoal))))
-	mux.HandleFunc("/api/account/reset", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAccountReset)))))
-	mux.HandleFunc("/api/account", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAccountDelete)))))
-	mux.HandleFunc("/api/settings", logRequest(cors(s.authMiddleware(s.handleSettings))))
-	mux.HandleFunc("/api/learning-goal", logRequest(cors(s.authMiddleware(s.handleLearningGoal))))
-	mux.HandleFunc("/api/avatar", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAvatar)))))
-	mux.HandleFunc("/api/avatar/me", logRequest(cors(s.authMiddleware(s.handleAvatarMe))))
+	mux.HandleFunc("/api/course-mapper/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middlewareForPaths(s.ipHeader, slowCourseMapperSuffixes, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
+	mux.HandleFunc("/api/socratic/turn", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleSocraticTurn))))))
+	mux.HandleFunc("/api/socratic/sessions", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessions)))))
+	mux.HandleFunc("/api/socratic/sessions/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessionItem)))))
+	mux.HandleFunc("/metrics", s.logRequest(s.handleMetrics))
+	mux.HandleFunc("/api/ai/providers", s.logRequest(cors(s.handleAIProviders)))
+	mux.HandleFunc("/api/ai/connections", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIConnections))))))
+	mux.HandleFunc("/api/ai/connections/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIConnectionItem)))))))
+	mux.HandleFunc("/api/ai/routing", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIRouting))))))
+	mux.HandleFunc("/api/ai/usage", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIUsage))))))
+	mux.HandleFunc("/api/tokens", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokens)))))
+	mux.HandleFunc("/api/tokens/", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handlePersonalTokenByID)))))
+	mux.HandleFunc("/api/mcp", s.logRequest(mcpPublicCORS(s.handleMCP)))
+	mux.HandleFunc("/api/mcp/oauth/authorize", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleMCPOAuthAuthorize)))))
+	mux.HandleFunc("/api/mcp/oauth/", s.logRequest(mcpPublicCORS(s.writeLimiter.middleware(s.handleMCPOAuthRoute))))
+	mux.HandleFunc("/.well-known/oauth-protected-resource", s.logRequest(mcpPublicCORS(s.handleMCPOAuthProtectedResource)))
+	mux.HandleFunc("/.well-known/oauth-protected-resource/", s.logRequest(mcpPublicCORS(s.handleMCPOAuthProtectedResource)))
+	mux.HandleFunc("/.well-known/oauth-authorization-server", s.logRequest(mcpPublicCORS(s.handleMCPOAuthServerMetadata)))
+	mux.HandleFunc("/.well-known/oauth-authorization-server/", s.logRequest(mcpPublicCORS(s.handleMCPOAuthServerMetadata)))
+	mux.HandleFunc("/.well-known/openid-configuration", s.logRequest(mcpPublicCORS(s.handleMCPOAuthServerMetadata)))
+	mux.HandleFunc("/api/goal", s.logRequest(cors(s.authMiddleware(s.handleGoal))))
+	mux.HandleFunc("/api/goal/diagnostic", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticStart)))))
+	mux.HandleFunc("/api/goal/diagnostic/answer", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleGoalDiagnosticAnswer))))))
+	mux.HandleFunc("/api/goal/diagnostic/skip", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticSkip)))))
+	mux.HandleFunc("/api/goal/diagnostic/retry", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalDiagnosticRetry)))))
+	mux.HandleFunc("/api/goal/diagnostic/resume", s.logRequest(cors(s.optionalAuthMiddleware(s.handleGoalDiagnosticResume))))
+	mux.HandleFunc("/api/goal/plan", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleGoalPlan)))))
+	mux.HandleFunc("/api/weaknesses", s.logRequest(cors(s.authMiddleware(s.handleWeaknesses))))
+	mux.HandleFunc("/api/goals/xp", s.logRequest(cors(s.authMiddleware(s.handleSetDailyXPGoal))))
+	mux.HandleFunc("/api/account/reset", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAccountReset)))))
+	mux.HandleFunc("/api/account", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAccountDelete)))))
+	mux.HandleFunc("/api/settings", s.logRequest(cors(s.authMiddleware(s.handleSettings))))
+	mux.HandleFunc("/api/learning-goal", s.logRequest(cors(s.authMiddleware(s.handleLearningGoal))))
+	mux.HandleFunc("/api/avatar", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAvatar)))))
+	mux.HandleFunc("/api/avatar/me", s.logRequest(cors(s.authMiddleware(s.handleAvatarMe))))
 	// Public per-student photo for leaderboard avatars (custom uploads are
 	// board-visible by design; 404 when the student has none).
-	mux.HandleFunc("/api/avatar/u/", logRequest(cors(s.handleAvatarByUsername)))
-	mux.HandleFunc("/api/avatar/", logRequest(cors(s.handleAvatarPublic)))
-	mux.HandleFunc("/api/reviews/due", logRequest(cors(s.authMiddleware(s.handleDueReviews))))
+	mux.HandleFunc("/api/avatar/u/", s.logRequest(cors(s.handleAvatarByUsername)))
+	mux.HandleFunc("/api/avatar/", s.logRequest(cors(s.handleAvatarPublic)))
+	mux.HandleFunc("/api/reviews/due", s.logRequest(cors(s.authMiddleware(s.handleDueReviews))))
 	// GET /api/next, the one answer to "what should I do now?". Optional auth so a guest
 	// landing on the app gets the diagnostic recommendation rather than an error.
-	mux.HandleFunc("/api/next", logRequest(cors(s.optionalAuthMiddleware(s.handleNext))))
-	mux.HandleFunc("/api/reviews/session", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleReviewsSession)))))
-	mux.HandleFunc("/api/reviews/answer", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleReviewsAnswer))))))
-	mux.HandleFunc("/api/timed-quiz", logRequest(cors(s.authMiddleware(s.handleTimedQuizSummary))))
-	mux.HandleFunc("/api/timed-quiz/session", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleTimedQuizSession)))))
-	mux.HandleFunc("/api/timed-quiz/answer", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleTimedQuizAnswer))))))
-	mux.HandleFunc("/api/timed-quiz/skip", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleTimedQuizSkip)))))
-	mux.HandleFunc("/api/timed-quiz/finalize", logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleTimedQuizFinalize)))))
-	mux.HandleFunc("/api/timed-quiz/result", logRequest(cors(s.authMiddleware(s.handleTimedQuizResult))))
+	mux.HandleFunc("/api/next", s.logRequest(cors(s.optionalAuthMiddleware(s.handleNext))))
+	mux.HandleFunc("/api/reviews/session", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleReviewsSession)))))
+	mux.HandleFunc("/api/reviews/answer", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleReviewsAnswer))))))
+	mux.HandleFunc("/api/timed-quiz", s.logRequest(cors(s.authMiddleware(s.handleTimedQuizSummary))))
+	mux.HandleFunc("/api/timed-quiz/session", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleTimedQuizSession)))))
+	mux.HandleFunc("/api/timed-quiz/answer", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleTimedQuizAnswer))))))
+	mux.HandleFunc("/api/timed-quiz/skip", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleTimedQuizSkip)))))
+	mux.HandleFunc("/api/timed-quiz/finalize", s.logRequest(cors(s.authMiddleware(s.writeLimiter.middleware(s.handleTimedQuizFinalize)))))
+	mux.HandleFunc("/api/timed-quiz/result", s.logRequest(cors(s.authMiddleware(s.handleTimedQuizResult))))
 	// The lesson routes stay publicly readable, Study is reference and is
 	// indexed, so auth is optional, but it must be *present*: the practice
 	// branch writes the server-side answer anchor, and it can only key that
 	// anchor by student once the bearer token has been resolved into the
 	// request context. Without the middleware here the anchor was never
 	// written, and every study answer fell back to the client's own expected.
-	mux.HandleFunc("/api/lessons", logRequest(cors(s.optionalAuthMiddleware(s.handleLessons))))
-	mux.HandleFunc("/api/lessons/body", logRequest(cors(s.optionalAuthMiddleware(s.handleLessonBody))))
-	mux.HandleFunc("/api/lessons/", logRequest(cors(s.optionalAuthMiddleware(s.handleLessonConcept))))
-	mux.HandleFunc("/api/study/answer", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleStudyAnswer))))))
+	mux.HandleFunc("/api/lessons", s.logRequest(cors(s.optionalAuthMiddleware(s.handleLessons))))
+	mux.HandleFunc("/api/lessons/body", s.logRequest(cors(s.optionalAuthMiddleware(s.handleLessonBody))))
+	mux.HandleFunc("/api/lessons/", s.logRequest(cors(s.optionalAuthMiddleware(s.handleLessonConcept))))
+	mux.HandleFunc("/api/study/answer", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleStudyAnswer))))))
 	// Report creation only. Listing and resolving reports is administration now and lives under
 	// /api/admin/reports behind the role boundary; the old shared-password triage endpoints were
 	// removed in V2 so there is exactly one moderation path.
-	mux.HandleFunc("/api/reports", logRequest(cors(s.optionalAuthMiddleware(s.anonReportLimiter.middleware(s.handleCreateReport)))))
+	mux.HandleFunc("/api/reports", s.logRequest(cors(s.optionalAuthMiddleware(s.anonReportLimiter.middleware(s.handleCreateReport)))))
 	// Browsers post CSP violations here with no credentials, because the page
 	// that reports is not necessarily signed in. The body is capped at 16 KiB
 	// and the caller is limited by address: the endpoint has to be reachable by
 	// anyone whose browser loads the app.
-	mux.HandleFunc(cspReportPath, logRequest(cors(s.cspLimiter.middleware(handleCSPReport))))
-	mux.HandleFunc("/api/reports/mine", logRequest(cors(s.authMiddleware(s.handleMyReports))))
-	mux.HandleFunc("/api/reports/mine/read", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsRead)))))
-	mux.HandleFunc("/api/reports/mine/clear", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsClear)))))
-	mux.HandleFunc("/api/announcements", logRequest(cors(s.authMiddleware(s.handleAnnouncements))))
-	mux.HandleFunc("/api/announcements/read", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAnnouncementsRead)))))
-	mux.HandleFunc("/api/announcements/", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAnnouncementRead)))))
-	mux.HandleFunc("/api/announcements/clear", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAnnouncementsClear)))))
-	mux.HandleFunc("/api/notifications", logRequest(cors(s.authMiddleware(s.handleNotifications))))
-	mux.HandleFunc("/api/notifications/unread-count", logRequest(cors(s.authMiddleware(s.handleNotificationUnreadCount))))
-	mux.HandleFunc("/api/notifications/read", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationRead)))))
-	mux.HandleFunc("/api/notifications/read-all", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationsReadAll)))))
-	mux.HandleFunc("/api/notifications/preferences", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPreferences)))))
+	mux.HandleFunc(cspReportPath, s.logRequest(cors(s.cspLimiter.middleware(handleCSPReport))))
+	mux.HandleFunc("/api/reports/mine", s.logRequest(cors(s.authMiddleware(s.handleMyReports))))
+	mux.HandleFunc("/api/reports/mine/read", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsRead)))))
+	mux.HandleFunc("/api/reports/mine/clear", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleMyReportsClear)))))
+	mux.HandleFunc("/api/announcements", s.logRequest(cors(s.authMiddleware(s.handleAnnouncements))))
+	mux.HandleFunc("/api/announcements/read", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAnnouncementsRead)))))
+	mux.HandleFunc("/api/announcements/", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAnnouncementRead)))))
+	mux.HandleFunc("/api/announcements/clear", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAnnouncementsClear)))))
+	mux.HandleFunc("/api/notifications", s.logRequest(cors(s.authMiddleware(s.handleNotifications))))
+	mux.HandleFunc("/api/notifications/unread-count", s.logRequest(cors(s.authMiddleware(s.handleNotificationUnreadCount))))
+	mux.HandleFunc("/api/notifications/read", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationRead)))))
+	mux.HandleFunc("/api/notifications/read-all", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationsReadAll)))))
+	mux.HandleFunc("/api/notifications/preferences", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPreferences)))))
 	// Browser push. The key route is read-only and tells the client whether a
 	// subscription is possible at all; the two write routes are per device.
-	mux.HandleFunc("/api/notifications/push/key", logRequest(cors(s.authMiddleware(s.handleNotificationPushKey))))
-	mux.HandleFunc("/api/notifications/push/subscribe", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPushSubscribe)))))
-	mux.HandleFunc("/api/notifications/push/unsubscribe", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPushUnsubscribe)))))
-	mux.HandleFunc("/api/notifications/push/devices", logRequest(cors(s.authMiddleware(s.handleNotificationPushDevices))))
-	mux.HandleFunc("/api/notifications/push/revoke", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPushRevoke)))))
+	mux.HandleFunc("/api/notifications/push/key", s.logRequest(cors(s.authMiddleware(s.handleNotificationPushKey))))
+	mux.HandleFunc("/api/notifications/push/subscribe", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPushSubscribe)))))
+	mux.HandleFunc("/api/notifications/push/unsubscribe", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPushUnsubscribe)))))
+	mux.HandleFunc("/api/notifications/push/devices", s.logRequest(cors(s.authMiddleware(s.handleNotificationPushDevices))))
+	mux.HandleFunc("/api/notifications/push/revoke", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationPushRevoke)))))
 	// Engagement stamps. Open comes from the feed, click from the service worker
 	// after a push is followed; both are scoped to the authenticated learner.
-	mux.HandleFunc("/api/notifications/open", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationOpen)))))
-	mux.HandleFunc("/api/notifications/click", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationClick)))))
+	mux.HandleFunc("/api/notifications/open", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationOpen)))))
+	mux.HandleFunc("/api/notifications/click", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleNotificationClick)))))
 	// The signed link in a reminder email is the credential here, so the route
 	// is public. It only disables email; it cannot read or change anything else.
-	mux.HandleFunc("/api/notifications/unsubscribe", logRequest(cors(s.writeLimiter.middleware(s.handleNotificationUnsubscribe))))
-	mux.HandleFunc("/api/messages", logRequest(cors(s.authMiddleware(s.handleDirectMessages))))
-	mux.HandleFunc("/api/messages/", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleDirectMessageThread)))))
+	mux.HandleFunc("/api/notifications/unsubscribe", s.logRequest(cors(s.writeLimiter.middleware(s.handleNotificationUnsubscribe))))
+	mux.HandleFunc("/api/messages", s.logRequest(cors(s.authMiddleware(s.handleDirectMessages))))
+	mux.HandleFunc("/api/messages/", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleDirectMessageThread)))))
 	// Friends. Every route is behind MATHUA_FRIENDS; the handlers answer 404
 	// rather than pretending the surface is empty when the flag is off.
-	mux.HandleFunc("/api/friends", logRequest(cors(s.authMiddleware(s.handleFriends))))
-	mux.HandleFunc("/api/friends/", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleFriendRoute)))))
+	mux.HandleFunc("/api/friends", s.logRequest(cors(s.authMiddleware(s.handleFriends))))
+	mux.HandleFunc("/api/friends/", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleFriendRoute)))))
 	// Admin V2. Every route names the permission it needs, and requirePermission enforces it
 	// server-side on every request from the role the database holds, never from anything the
 	// client sends. The password login above is the old content-triage gate; it is not this
 	// boundary and does not open any of these routes.
-	mux.HandleFunc("/api/admin/me", logRequest(cors(s.requirePermission(admin.Access, s.handleAdminMe))))
-	mux.HandleFunc("/api/admin/overview", logRequest(cors(s.requirePermission(admin.Access, s.handleAdminOverview))))
-	mux.HandleFunc("/api/admin/analytics/live", logRequest(cors(s.requirePermission(admin.Access, s.handleAdminAnalyticsLive))))
-	mux.HandleFunc("/api/admin/analytics", logRequest(cors(s.requirePermission(admin.Access, s.handleAdminAnalytics))))
-	mux.HandleFunc("/api/admin/reports", logRequest(cors(s.requirePermission(admin.ReportsRead, s.handleAdminReports))))
+	mux.HandleFunc("/api/admin/me", s.logRequest(cors(s.requirePermission(admin.Access, s.handleAdminMe))))
+	mux.HandleFunc("/api/admin/overview", s.logRequest(cors(s.requirePermission(admin.Access, s.handleAdminOverview))))
+	mux.HandleFunc("/api/admin/analytics/live", s.logRequest(cors(s.requirePermission(admin.Access, s.handleAdminAnalyticsLive))))
+	mux.HandleFunc("/api/admin/analytics", s.logRequest(cors(s.requirePermission(admin.Access, s.handleAdminAnalytics))))
+	mux.HandleFunc("/api/admin/reports", s.logRequest(cors(s.requirePermission(admin.ReportsRead, s.handleAdminReports))))
 	// One decision across a concept's unsettled reports. A write, so it names
 	// ReportsModerate rather than ReportsRead; the exact pattern wins over the
 	// /api/admin/reports/ subtree.
-	mux.HandleFunc("/api/admin/reports/bulk", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ReportsModerate, s.handleAdminReportsBulk)))))
-	mux.HandleFunc("/api/admin/reports/", logRequest(cors(s.requirePermission(admin.ReportsRead, s.handleAdminReport))))
-	mux.HandleFunc("/api/admin/users", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminUsers))))
+	mux.HandleFunc("/api/admin/reports/bulk", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ReportsModerate, s.handleAdminReportsBulk)))))
+	mux.HandleFunc("/api/admin/reports/", s.logRequest(cors(s.requirePermission(admin.ReportsRead, s.handleAdminReport))))
+	mux.HandleFunc("/api/admin/users", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminUsers))))
 	// Location is country-level only, and it is read under the same account
 	// grant as Users: it is an aggregate about accounts, not a new dataset.
-	mux.HandleFunc("/api/admin/locations", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminLocations))))
-	mux.HandleFunc("/api/admin/users/", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminUser))))
-	mux.HandleFunc("/api/admin/messages", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminMessages)))))
-	mux.HandleFunc("/api/admin/messages/", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminMessageThread)))))
+	mux.HandleFunc("/api/admin/locations", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminLocations))))
+	mux.HandleFunc("/api/admin/users/", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminUser))))
+	mux.HandleFunc("/api/admin/messages", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminMessages)))))
+	mux.HandleFunc("/api/admin/messages/", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminMessageThread)))))
 	// Leagues are read under the same grant as accounts because a league row is an account plus
 	// its week: an administrator who may not look an account up does not get to enumerate the
 	// same people by cohort instead.
-	mux.HandleFunc("/api/admin/leagues", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminLeagues))))
-	mux.HandleFunc("/api/admin/leagues/range", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminLeagueRange))))
+	mux.HandleFunc("/api/admin/leagues", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminLeagues))))
+	mux.HandleFunc("/api/admin/leagues/range", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminLeagueRange))))
 	// Delivery health is read under the account grant: a delivery row names one
 	// learner and one message, and an operator who may not look an account up
 	// does not get to enumerate the same people through the delivery queue.
-	mux.HandleFunc("/api/admin/notifications", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminNotifications))))
-	mux.HandleFunc("/api/admin/notifications/replay", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminNotificationReplay)))))
-	mux.HandleFunc("/api/admin/notifications/history", logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminNotificationHistory))))
-	mux.HandleFunc("/api/admin/admins", logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminAdmins))))
+	mux.HandleFunc("/api/admin/notifications", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminNotifications))))
+	mux.HandleFunc("/api/admin/notifications/replay", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.UsersRead, s.handleAdminNotificationReplay)))))
+	mux.HandleFunc("/api/admin/notifications/history", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminNotificationHistory))))
+	mux.HandleFunc("/api/admin/admins", s.logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminAdmins))))
 	// Accepting an invitation is the one route here reachable by a non-staff account: it is how
 	// a learner becomes staff. It still requires authentication, and it is bound to the invited
 	// address.
-	mux.HandleFunc("/api/admin/invitations/accept", logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAdminInvitationAccept)))))
-	mux.HandleFunc("/api/admin/invitations", logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminInvitations))))
-	mux.HandleFunc("/api/admin/invitations/", logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminInvitationRevoke))))
+	mux.HandleFunc("/api/admin/invitations/accept", s.logRequest(cors(s.writeLimiter.middleware(s.authMiddleware(s.handleAdminInvitationAccept)))))
+	mux.HandleFunc("/api/admin/invitations", s.logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminInvitations))))
+	mux.HandleFunc("/api/admin/invitations/", s.logRequest(cors(s.requirePermission(admin.AdminsRead, s.handleAdminInvitationRevoke))))
 	// Contributor registry. Read and manage are separate grants; the handler
 	// re-checks manage for approval, revocation and restoration.
-	mux.HandleFunc("/api/admin/contributors", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContributorsRead, s.handleAdminContributors)))))
-	mux.HandleFunc("/api/admin/contributors/", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContributorsRead, s.handleAdminContributor)))))
-	mux.HandleFunc("/api/admin/billing", logRequest(cors(s.requirePermission(admin.Access, s.handleAdminBilling))))
-	mux.HandleFunc("/api/admin/audit", logRequest(cors(s.requirePermission(admin.AuditRead, s.handleAdminAudit))))
-	mux.HandleFunc("/api/admin/content", logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminContent))))
+	mux.HandleFunc("/api/admin/contributors", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContributorsRead, s.handleAdminContributors)))))
+	mux.HandleFunc("/api/admin/contributors/", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContributorsRead, s.handleAdminContributor)))))
+	mux.HandleFunc("/api/admin/billing", s.logRequest(cors(s.requirePermission(admin.Access, s.handleAdminBilling))))
+	mux.HandleFunc("/api/admin/billing/revenue", s.logRequest(cors(s.requirePermission(admin.Access, s.handleAdminBillingRevenue))))
+	mux.HandleFunc("/api/admin/billing/transactions", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.Access, s.handleAdminBillingTransactionImport)))))
+	mux.HandleFunc("/api/admin/infrastructure", s.logRequest(cors(s.requirePermission(admin.Access, s.handleAdminInfrastructure))))
+	mux.HandleFunc("/api/admin/infrastructure/billing", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.Access, s.handleAdminInfrastructureBilling)))))
+	mux.HandleFunc("/api/admin/infrastructure/usage", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.Access, s.handleAdminInfrastructureUsage)))))
+	mux.HandleFunc("/api/admin/audit", s.logRequest(cors(s.requirePermission(admin.AuditRead, s.handleAdminAudit))))
+	mux.HandleFunc("/api/admin/content", s.logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminContent))))
 	// Announcements are content. Reading uses content.read; creating and
 	// publishing re-check content.manage inside the handlers, so a moderator
 	// can inspect the queue without gaining a broadcast channel.
-	mux.HandleFunc("/api/admin/announcements", logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminAnnouncements))))
-	mux.HandleFunc("/api/admin/announcements/", logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminAnnouncement))))
+	mux.HandleFunc("/api/admin/announcements", s.logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminAnnouncements))))
+	mux.HandleFunc("/api/admin/announcements/", s.logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminAnnouncement))))
 	// FIRe status and dry-run are inspection. Activation changes scheduling for
 	// real learners, so the handlers additionally require the owner role.
-	mux.HandleFunc("/api/admin/fire", logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminFire))))
-	mux.HandleFunc("/api/admin/accountability", logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminAccountability))))
-	mux.HandleFunc("/api/admin/fire/report", logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminFireReport))))
-	mux.HandleFunc("/api/admin/fire/activate", logRequest(cors(s.requirePermission(admin.ContentManage, s.handleAdminFireActivate))))
-	mux.HandleFunc("/api/admin/fire/deactivate", logRequest(cors(s.requirePermission(admin.ContentManage, s.handleAdminFireDeactivate))))
+	mux.HandleFunc("/api/admin/fire", s.logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminFire))))
+	mux.HandleFunc("/api/admin/accountability", s.logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminAccountability))))
+	mux.HandleFunc("/api/admin/fire/report", s.logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminFireReport))))
+	mux.HandleFunc("/api/admin/fire/activate", s.logRequest(cors(s.requirePermission(admin.ContentManage, s.handleAdminFireActivate))))
+	mux.HandleFunc("/api/admin/fire/deactivate", s.logRequest(cors(s.requirePermission(admin.ContentManage, s.handleAdminFireDeactivate))))
 	// The lab. Read-only by construction: generate serves what the generator
 	// would produce, grade runs the same pure GradeAnswer the report replay
 	// uses, and neither touches a learner's evidence. content.read is inspection,
 	// which is exactly what this is.
-	mux.HandleFunc("/api/admin/lab/generate", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContentRead, s.handleAdminLabGenerate)))))
-	mux.HandleFunc("/api/admin/lab/grade", logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContentRead, s.handleAdminLabGrade)))))
-	mux.HandleFunc("/api/quiz/session", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleQuizSession)))))
-	mux.HandleFunc("/api/quiz/answer", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleQuizAnswer))))))
-	mux.HandleFunc("/api/quiz/skip", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleQuizSkip)))))
-	mux.HandleFunc("/api/health", logRequest(cors(getOnly(s.handleHealth))))
+	mux.HandleFunc("/api/admin/lab/generate", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContentRead, s.handleAdminLabGenerate)))))
+	mux.HandleFunc("/api/admin/lab/grade", s.logRequest(cors(s.writeLimiter.middleware(s.requirePermission(admin.ContentRead, s.handleAdminLabGrade)))))
+	mux.HandleFunc("/api/quiz/session", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleQuizSession)))))
+	mux.HandleFunc("/api/quiz/answer", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(gradingTimeout(gradingDeadline, s.handleQuizAnswer))))))
+	mux.HandleFunc("/api/quiz/skip", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleQuizSkip)))))
+	mux.HandleFunc("/api/health", s.logRequest(cors(getOnly(s.handleHealth))))
 	// The star count is public and read by the site header. It is cached here
 	// so the browser asks this origin rather than GitHub.
-	mux.HandleFunc("/api/github-stars", logRequest(cors(getOnly(s.handleGitHubStars))))
-	mux.HandleFunc("/api/activity", logRequest(cors(s.authMiddleware(s.handleActivity))))
-	mux.HandleFunc("/api/efficacy", logRequest(cors(s.authMiddleware(s.handleEfficacy))))
-	mux.HandleFunc("/api/efficacy/all", logRequest(cors(s.shareLimiter.middleware(s.handleEfficacyAll))))
-	mux.HandleFunc("/api/efficacy/trend", logRequest(cors(s.shareLimiter.middleware(s.handleEfficacyTrend))))
+	mux.HandleFunc("/api/github-stars", s.logRequest(cors(getOnly(s.handleGitHubStars))))
+	mux.HandleFunc("/api/activity", s.logRequest(cors(s.authMiddleware(s.handleActivity))))
+	mux.HandleFunc("/api/efficacy", s.logRequest(cors(s.authMiddleware(s.handleEfficacy))))
+	mux.HandleFunc("/api/efficacy/all", s.logRequest(cors(s.shareLimiter.middleware(s.handleEfficacyAll))))
+	mux.HandleFunc("/api/efficacy/trend", s.logRequest(cors(s.shareLimiter.middleware(s.handleEfficacyTrend))))
 
 	// Optional AI augmentation. Both routes are write-limited as well as
 	// quota-capped, so a burst cannot spend the whole organisation's free tier
 	// before the per-identity cap applies. Neither is on any learning path: a
 	// disabled or failed call leaves grading, scheduling and onboarding exactly
 	// as they are.
-	mux.HandleFunc("/api/ai/assistant", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleAIAssistant))))))
-	mux.HandleFunc("/api/ai/goal-scope", logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleAIGoalScope)))))
+	mux.HandleFunc("/api/ai/assistant", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleAIAssistant))))))
+	mux.HandleFunc("/api/ai/goal-scope", s.logRequest(cors(s.optionalAuthMiddleware(s.writeLimiter.middleware(s.handleAIGoalScope)))))
 }
 
 // GET /api/progress/{student_id}
@@ -4194,6 +4219,7 @@ func (s *Server) handleStudyAnswer(w http.ResponseWriter, r *http.Request) {
 }
 
 type authStudentKey struct{}
+type authGuestKey struct{}
 
 // authRoleKey carries the caller's role from requirePermission into the handler, so a handler
 // that needs to compare itself against a target (may it manage this account? is this a
@@ -4274,15 +4300,22 @@ func (s *Server) authMiddleware(next http.HandlerFunc) http.HandlerFunc {
 			http.Error(w, `{"error":"missing authorization"}`, 401)
 			return
 		}
-		studentID, err := s.auth.ValidateToken(token)
+		claims, err := s.auth.ValidateTokenInfo(token)
 		if err != nil {
 			http.Error(w, `{"error":"invalid token"}`, 401)
 			return
 		}
+		studentID := claims.StudentID
+		if meta, _ := r.Context().Value(requestMetaKey{}).(*requestMeta); meta != nil {
+			meta.studentID = studentID
+			meta.guest = claims.Guest
+		}
 		s.presence.Touch(studentID)
 		s.noteActivity(r, studentID)
 		ctx := r.Context()
-		r = r.WithContext(context.WithValue(ctx, authStudentKey{}, studentID))
+		ctx = context.WithValue(ctx, authStudentKey{}, studentID)
+		ctx = context.WithValue(ctx, authGuestKey{}, claims.Guest)
+		r = r.WithContext(ctx)
 		next(w, r)
 	}
 }
@@ -4298,17 +4331,24 @@ func (s *Server) optionalAuthMiddleware(next http.HandlerFunc) http.HandlerFunc 
 			next(w, r)
 			return
 		}
-		studentID, err := s.auth.ValidateToken(token)
+		claims, err := s.auth.ValidateTokenInfo(token)
 		if err != nil {
 			// Invalid token treated as unauthenticated, allow guest flow to proceed
 			log.Printf("optionalAuth: invalid token: %v", err)
 			next(w, r)
 			return
 		}
+		studentID := claims.StudentID
+		if meta, _ := r.Context().Value(requestMetaKey{}).(*requestMeta); meta != nil {
+			meta.studentID = studentID
+			meta.guest = claims.Guest
+		}
 		s.presence.Touch(studentID)
 		s.noteActivity(r, studentID)
 		ctx := r.Context()
-		r = r.WithContext(context.WithValue(ctx, authStudentKey{}, studentID))
+		ctx = context.WithValue(ctx, authStudentKey{}, studentID)
+		ctx = context.WithValue(ctx, authGuestKey{}, claims.Guest)
+		r = r.WithContext(ctx)
 		next(w, r)
 	}
 }
@@ -5922,6 +5962,7 @@ func newRequestID() string {
 type statusWriter struct {
 	http.ResponseWriter
 	status int
+	bytes  int64
 }
 
 func (w *statusWriter) WriteHeader(code int) {
@@ -5933,10 +5974,12 @@ func (w *statusWriter) Write(b []byte) (int, error) {
 	if w.status == 0 {
 		w.status = http.StatusOK
 	}
-	return w.ResponseWriter.Write(b)
+	n, err := w.ResponseWriter.Write(b)
+	w.bytes += int64(n)
+	return n, err
 }
 
-func logRequest(next http.HandlerFunc) http.HandlerFunc {
+func (s *Server) logRequest(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		id := r.Header.Get(requestIDHeader)
@@ -5945,6 +5988,8 @@ func logRequest(next http.HandlerFunc) http.HandlerFunc {
 		}
 		w.Header().Set(requestIDHeader, id)
 		rec := &statusWriter{ResponseWriter: w}
+		meta := &requestMeta{}
+		r = r.WithContext(context.WithValue(r.Context(), requestMetaKey{}, meta))
 		next(rec, r)
 		status := rec.status
 		if status == 0 {
@@ -5952,6 +5997,18 @@ func logRequest(next http.HandlerFunc) http.HandlerFunc {
 		}
 		dur := time.Since(start)
 		recordHTTPMetric(r.Method, r.URL.Path, status, dur)
+		if s.meter != nil {
+			subject := s.meteringSubject(r, meta)
+			s.meter.Record(subject, metering.MetricAPIRequests, 1)
+			if rec.bytes > 0 {
+				s.meter.Record(subject, metering.MetricBandwidthBytes, rec.bytes)
+			}
+			if status == http.StatusTooManyRequests || status == http.StatusForbidden {
+				if s.abuse != nil && s.abuse.Observe(requestIdentityKey(r, s.ipHeader)) {
+					s.meter.Record(subject, metering.MetricAbuseFlags, 1)
+				}
+			}
+		}
 		log.Printf("%s %s %d %s id=%s", r.Method, r.URL.Path, status,
 			dur.Round(time.Millisecond), id)
 	}

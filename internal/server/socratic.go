@@ -297,10 +297,13 @@ func (s *Server) handleSocraticTurn(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	res, err := chain.Complete(r.Context(), ai.DataPseudonymous, ai.Request{
+	res, err, handled := s.completeAI(w, r, chain, isBYOK, ai.Request{
 		Messages:  messages,
 		MaxTokens: socratic.MaxOutputTokens,
 	})
+	if handled {
+		return
+	}
 	if err != nil || strings.TrimSpace(res.Response.Text) == "" {
 		writeJSON(w, socraticTurnResponse{
 			Reply:           fallbackReply,

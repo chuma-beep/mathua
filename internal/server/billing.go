@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
@@ -391,6 +392,26 @@ func (s *Server) handleBillingWebhook(w http.ResponseWriter, r *http.Request) {
 			writeError(w, "malformed paddle webhook", http.StatusBadRequest)
 			return
 		}
+		if tx, ok, txErr := paddle.ParseTransactionRecord(body); txErr != nil {
+			log.Printf("billing: parse payment record: %v", txErr)
+		} else if ok {
+			s.recordBillingTransactionFromProvider(r.Context(), storage.BillingTransactionRecord{
+				Provider:               "paddle",
+				ProviderTransactionID:  tx.ProviderTransactionID,
+				EventID:                tx.EventID,
+				StudentID:              tx.StudentID,
+				ProviderCustomerID:     tx.CustomerID,
+				ProviderSubscriptionID: tx.SubscriptionID,
+				Kind:                   tx.Kind,
+				Status:                 tx.Status,
+				Currency:               tx.Currency,
+				GrossMinor:             tx.GrossMinor,
+				FeeMinor:               tx.FeeMinor,
+				NetMinor:               tx.NetMinor,
+				OccurredAt:             tx.OccurredAt,
+				Source:                 "paddle_webhook",
+			})
+		}
 		s.applyVerifiedBillingEvent(w, event, "paddle", now)
 		return
 	}
@@ -422,6 +443,13 @@ func (s *Server) handleBillingWebhook(w http.ResponseWriter, r *http.Request) {
 		TrialEndsAt      string `json:"trial_ends_at"`
 		CancelAt         string `json:"cancel_at"`
 		GraceUntil       string `json:"grace_until"`
+		Kind             string `json:"kind"`
+		Status           string `json:"status"`
+		Currency         string `json:"currency"`
+		GrossMinor       int64  `json:"gross_minor"`
+		FeeMinor         int64  `json:"fee_minor"`
+		NetMinor         int64  `json:"net_minor"`
+		TransactionID    string `json:"transaction_id"`
 	}
 	if err := json.Unmarshal(body, &payload); err != nil {
 		writeError(w, "malformed webhook payload", http.StatusBadRequest)
@@ -444,7 +472,38 @@ func (s *Server) handleBillingWebhook(w http.ResponseWriter, r *http.Request) {
 		CancelAt:         parseBillingTime(payload.CancelAt, time.Time{}),
 		GraceUntil:       parseBillingTime(payload.GraceUntil, time.Time{}),
 	}
+	if payload.Kind != "" || payload.GrossMinor != 0 || payload.FeeMinor != 0 || payload.NetMinor != 0 {
+		s.recordBillingTransactionFromProvider(r.Context(), storage.BillingTransactionRecord{
+			Provider:               s.billingProviderName(),
+			ProviderTransactionID:  payload.TransactionID,
+			EventID:                payload.ID,
+			StudentID:              payload.StudentID,
+			ProviderCustomerID:     payload.CustomerID,
+			ProviderSubscriptionID: payload.SubscriptionID,
+			Kind:                   payload.Kind,
+			Status:                 payload.Status,
+			Currency:               payload.Currency,
+			GrossMinor:             payload.GrossMinor,
+			FeeMinor:               payload.FeeMinor,
+			NetMinor:               payload.NetMinor,
+			OccurredAt:             event.OccurredAt,
+			Source:                 "webhook",
+		})
+	}
 	s.applyVerifiedBillingEvent(w, event, s.billingProviderName(), now)
+}
+
+func (s *Server) recordBillingTransactionFromProvider(ctx context.Context, rec storage.BillingTransactionRecord) {
+	store, ok := s.repo.(storage.BillingRevenueStore)
+	if !ok {
+		return
+	}
+	if rec.Kind == "" {
+		return
+	}
+	if _, err := store.RecordBillingTransaction(ctx, rec); err != nil {
+		log.Printf("billing: record transaction: %v", err)
+	}
 }
 
 // applyVerifiedBillingEvent resolves the learner, enforces provider ownership

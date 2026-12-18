@@ -30,11 +30,13 @@ import (
 	"github.com/chuma-beep/mathua/internal/engine"
 	"github.com/chuma-beep/mathua/internal/extractions"
 	"github.com/chuma-beep/mathua/internal/generator/all"
+	"github.com/chuma-beep/mathua/internal/grader"
 	"github.com/chuma-beep/mathua/internal/integrations"
 	"github.com/chuma-beep/mathua/internal/integrations/oauth"
 	"github.com/chuma-beep/mathua/internal/jobs"
 	"github.com/chuma-beep/mathua/internal/lessons"
 	"github.com/chuma-beep/mathua/internal/mailer"
+	"github.com/chuma-beep/mathua/internal/metering"
 	"github.com/chuma-beep/mathua/internal/notifications"
 	"github.com/chuma-beep/mathua/internal/planning"
 	"github.com/chuma-beep/mathua/internal/repair"
@@ -763,10 +765,35 @@ func main() {
 	}
 	defer cacheStore.Close()
 
+	var usageMeter *metering.Meter
+	var usageQuota *metering.Quota
+	meteringDisabled := strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_METERING_ENABLED")), "0") ||
+		strings.EqualFold(strings.TrimSpace(os.Getenv("MATHUA_METERING_ENABLED")), "false")
+	if usageStore, ok := repo.(storage.UsageStore); ok && !meteringDisabled {
+		usageMeter = metering.New(usageStore, metering.Options{})
+		usageMeter.Start(context.Background())
+		defer func() { _ = usageMeter.Close() }()
+		usageQuota = metering.NewQuota(usageStore)
+		storage.SetDBQueryObserver(func(d time.Duration) {
+			usageMeter.RecordSystem(metering.MetricDBQueries, 1)
+			if us := d.Microseconds(); us > 0 {
+				usageMeter.RecordSystem(metering.MetricDBQueryUS, us)
+			}
+		})
+		grader.SetSymPyObserver(func(d time.Duration) {
+			usageMeter.RecordSystem(metering.MetricSympyGrades, 1)
+			if us := d.Microseconds(); us > 0 {
+				usageMeter.RecordSystem(metering.MetricSympyUS, us)
+			}
+		})
+		fmt.Println("usage metering enabled: buffered daily and monthly aggregation")
+	}
+
 	opts := []server.Option{server.WithAI(aiChain, aiQuota, server.AILimits{
 		AssistantMaxTokens: aiSettings.AssistantMaxTokens,
 		GoalMaxTokens:      aiSettings.GoalMaxTokens,
-	}), server.WithFriends(friendsEnabled), server.WithPushPublicKey(pushOpts.PublicKey), server.WithCache(cacheStore)}
+	}), server.WithFriends(friendsEnabled), server.WithPushPublicKey(pushOpts.PublicKey), server.WithCache(cacheStore),
+		server.WithMetering(usageMeter, usageQuota)}
 	integrationOpt, integrationsEnabled, err := integrationOption(repo)
 	if err != nil {
 		log.Fatalf("integrations configuration: %v", err)
@@ -828,6 +855,15 @@ func main() {
 				Handlers:   handlers,
 				Lease:      2 * time.Minute,
 				JobTimeout: 90 * time.Second,
+				Observer: func(kind string, d time.Duration) {
+					if usageMeter == nil {
+						return
+					}
+					usageMeter.RecordSystem(metering.MetricBackgroundJobs, 1)
+					if us := d.Microseconds(); us > 0 {
+						usageMeter.RecordSystem(metering.MetricBackgroundJobMS, us)
+					}
+				},
 			})
 			if err != nil {
 				log.Fatalf("job worker: %v", err)
@@ -866,7 +902,7 @@ func main() {
 		var workerLoopCtx context.Context
 		workerLoopCtx, workerLoopCancel = context.WithCancel(context.Background())
 		go func() {
-			srv.WarmLeaderboardCache(workerLoopCtx)
+			recordBackgroundJob(usageMeter, func() { srv.WarmLeaderboardCache(workerLoopCtx) })
 			ticker := time.NewTicker(25 * time.Second)
 			defer ticker.Stop()
 			for {
@@ -874,7 +910,7 @@ func main() {
 				case <-workerLoopCtx.Done():
 					return
 				case <-ticker.C:
-					srv.WarmLeaderboardCache(workerLoopCtx)
+					recordBackgroundJob(usageMeter, func() { srv.WarmLeaderboardCache(workerLoopCtx) })
 				}
 			}
 		}()
@@ -886,8 +922,10 @@ func main() {
 				default:
 				}
 				started := time.Now()
-				if err := eng.ProcessStudyEffects("", 500); err != nil {
-					log.Printf("outbox: drain: %v", err)
+				var drainErr error
+				recordBackgroundJob(usageMeter, func() { drainErr = eng.ProcessStudyEffects("", 500) })
+				if drainErr != nil {
+					log.Printf("outbox: drain: %v", drainErr)
 					select {
 					case <-workerLoopCtx.Done():
 						return
@@ -906,7 +944,13 @@ func main() {
 		}()
 		go func() {
 			prune := func() {
-				n, err := eng.PruneStudyEffects(time.Now().Add(-7*24*time.Hour), 1000)
+				var (
+					n   int64
+					err error
+				)
+				recordBackgroundJob(usageMeter, func() {
+					n, err = eng.PruneStudyEffects(time.Now().Add(-7*24*time.Hour), 1000)
+				})
 				if err != nil {
 					log.Printf("outbox: prune: %v", err)
 				} else if n > 0 {
@@ -941,7 +985,11 @@ func main() {
 			go func() {
 				defer notifyWG.Done()
 				run := func() {
-					result, err := generator.RunOnce()
+					var (
+						result notifications.GenerationResult
+						err    error
+					)
+					recordBackgroundJob(usageMeter, func() { result, err = generator.RunOnce() })
 					if err != nil {
 						log.Printf("notifications: generate: %v", err)
 						return
@@ -992,7 +1040,11 @@ func main() {
 						case <-notifyCtx.Done():
 							return
 						case <-ticker.C:
-							result, err := delivery.RunOnce()
+							var (
+								result notifications.DeliveryResult
+								err    error
+							)
+							recordBackgroundJob(usageMeter, func() { result, err = delivery.RunOnce() })
 							if err != nil {
 								log.Printf("notifications: deliver: %v", err)
 								continue
@@ -1011,7 +1063,11 @@ func main() {
 			go func() {
 				defer notifyWG.Done()
 				run := func() {
-					result, err := notifications.RunRetention(notifyStore, time.Now().UTC())
+					var (
+						result notifications.RetentionResult
+						err    error
+					)
+					recordBackgroundJob(usageMeter, func() { result, err = notifications.RunRetention(notifyStore, time.Now().UTC()) })
 					if err != nil {
 						log.Printf("notifications: retention: %v", err)
 						return
@@ -1069,6 +1125,21 @@ func main() {
 // enforcing header would break the app before the report window has shown what
 // else needs an allowance. The Go binary served without these headers at all,
 // so a single-binary deployment had no CSP, HSTS or permissions policy.
+func recordBackgroundJob(m *metering.Meter, fn func()) {
+	if fn == nil {
+		return
+	}
+	started := time.Now()
+	fn()
+	if m == nil {
+		return
+	}
+	m.RecordSystem(metering.MetricBackgroundJobs, 1)
+	if us := time.Since(started).Microseconds(); us > 0 {
+		m.RecordSystem(metering.MetricBackgroundJobMS, us)
+	}
+}
+
 const contentSecurityPolicy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://accounts.google.com https://apis.google.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.paddle.com https://accounts.google.com https://apis.google.com https://www.googleapis.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://*.paddle.com https://accounts.google.com https://docs.google.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'"
 
 func securityHeaders(next http.Handler) http.Handler {

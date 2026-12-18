@@ -257,6 +257,24 @@ func (s *Server) handleMetrics(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(&b, "mathua_loadshed_max %d\n", maxInflight)
 	fmt.Fprintf(&b, "mathua_loadshed_rejected_total %d\n", shedTotal)
 
+	// Usage metering diagnostics.
+	if s.meter != nil {
+		ms := s.meter.Stats()
+		b.WriteString("# HELP mathua_metering_pending_keys Buffered usage keys waiting for flush.\n")
+		b.WriteString("# TYPE mathua_metering_pending_keys gauge\n")
+		fmt.Fprintf(&b, "mathua_metering_pending_keys %d\n", ms.PendingKeys)
+		b.WriteString("# HELP mathua_metering_dropped_total Usage counter increments dropped at the key bound.\n")
+		b.WriteString("# TYPE mathua_metering_dropped_total counter\n")
+		fmt.Fprintf(&b, "mathua_metering_dropped_total %d\n", ms.Dropped)
+		fmt.Fprintf(&b, "mathua_metering_flush_errors_total %d\n", ms.FlushErrors)
+		fmt.Fprintf(&b, "mathua_metering_last_flush_timestamp_seconds %d\n", ms.LastFlushUnix)
+	}
+	if s.abuse != nil {
+		b.WriteString("# HELP mathua_abuse_flagged_total Identities crossing the refusal threshold.\n")
+		b.WriteString("# TYPE mathua_abuse_flagged_total counter\n")
+		fmt.Fprintf(&b, "mathua_abuse_flagged_total %d\n", s.abuse.Flagged())
+	}
+
 	// Go runtime metrics.
 	var ms runtime.MemStats
 	runtime.ReadMemStats(&ms)

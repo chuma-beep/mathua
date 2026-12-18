@@ -21,6 +21,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/engine"
 	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/mastery"
+	"github.com/chuma-beep/mathua/internal/metering"
 	"github.com/chuma-beep/mathua/internal/scheduler"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
@@ -217,6 +218,9 @@ func (s *Server) handleCourseMapperDocuments(w http.ResponseWriter, r *http.Requ
 }
 
 func (s *Server) handleCourseMapperUpload(w http.ResponseWriter, r *http.Request, studentID string) {
+	if !s.reserveQuota(w, r, metering.MetricCourseUploads) {
+		return
+	}
 	maxBytes := courseMapperMaxBytes()
 	r.Body = http.MaxBytesReader(w, r.Body, maxBytes+(1<<20))
 	if err := r.ParseMultipartForm(maxBytes + (1 << 20)); err != nil {

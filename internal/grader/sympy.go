@@ -304,6 +304,9 @@ func gradeSymPy(expected, answer string) Result {
 		}
 	}
 
+	started := time.Now()
+	defer func() { observeSymPy(time.Since(started)) }()
+
 	if remote := getRemoteSymPyClient(); remote != nil {
 		ctx, cancel := context.WithTimeout(context.Background(), remoteSymPyTimeout)
 		defer cancel()

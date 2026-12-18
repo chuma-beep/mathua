@@ -9,28 +9,41 @@ import (
 // requests (such as Socratic Tutor LLM turns or syllabus uploads) per
 // authenticated learner so one caller cannot starve shared web goroutines.
 type userConcurrencyGuard struct {
-	mu       sync.Mutex
-	maxInFly int
-	active   map[string]int
+	mu           sync.Mutex
+	maxInFly     int
+	maxGlobal    int
+	activeGlobal int
+	active       map[string]int
 }
 
 func newUserConcurrencyGuard(maxPerUser int) *userConcurrencyGuard {
+	return newUserConcurrencyGuardWithGlobal(maxPerUser, 0)
+}
+
+func newUserConcurrencyGuardWithGlobal(maxPerUser, maxGlobal int) *userConcurrencyGuard {
 	if maxPerUser < 1 {
 		maxPerUser = 3
 	}
 	return &userConcurrencyGuard{
-		maxInFly: maxPerUser,
-		active:   make(map[string]int),
+		maxInFly:  maxPerUser,
+		maxGlobal: maxGlobal,
+		active:    make(map[string]int),
 	}
 }
 
 func (g *userConcurrencyGuard) acquire(key string) bool {
 	g.mu.Lock()
 	defer g.mu.Unlock()
+	if g.maxGlobal > 0 && g.activeGlobal >= g.maxGlobal {
+		return false
+	}
 	if g.active[key] >= g.maxInFly {
 		return false
 	}
 	g.active[key]++
+	if g.maxGlobal > 0 {
+		g.activeGlobal++
+	}
 	return true
 }
 
@@ -42,14 +55,14 @@ func (g *userConcurrencyGuard) release(key string) {
 	} else {
 		g.active[key] = n - 1
 	}
+	if g.maxGlobal > 0 && g.activeGlobal > 0 {
+		g.activeGlobal--
+	}
 }
 
 func (g *userConcurrencyGuard) middleware(ipHeader string, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		key, _ := r.Context().Value(authStudentKey{}).(string)
-		if key == "" {
-			key = "ip:" + clientIP(r, ipHeader)
-		}
+		key := requestIdentityKey(r, ipHeader)
 		if !g.acquire(key) {
 			w.Header().Set("Retry-After", "2")
 			writeError(w, "too many concurrent requests in flight; wait for one to finish", http.StatusTooManyRequests)
