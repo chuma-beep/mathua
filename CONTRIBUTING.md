@@ -2,7 +2,7 @@
 
 Mathua is community-built. Someone added every concept, every generator and every line of the concept graph. They wanted to help others learn math better. The most useful thing you can contribute is a new concept and it takes exactly three pieces.
 
-For planned domain work, start from the **[Mathua Domains project](https://github.com/orgs/mathua-com/projects/1)** and follow the **[domain overhaul rubric and peer review workflow](docs/mathua-domains.md)**. Wave 1 pilot tasks are paired lesson and problem issues grouped by subdomain under each domain hub. The `reward:contributor` label marks eligibility only; a maintainer awards Contributor status after substantive reviewed work merges.
+For planned domain work, start from the **[Mathua Domains project](https://github.com/orgs/mathua-com/projects/1)** and follow the **[domain overhaul rubric and peer review workflow](docs/mathua-domains.md)**. Wave 1 has the four domains `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 entries per domain, 480 entries total) as 960 paired lesson and problem issues, grouped by subdomain under each domain hub. The `reward:contributor` label marks eligibility only; a maintainer awards Contributor status after substantive reviewed work merges.
 
 ## Quick start
 

@@ -14,6 +14,17 @@ function fail(message) {
 }
 
 async function main() {
+  const healthResponse = await fetch(`${BASE}/api/health`)
+  if (!healthResponse.ok) fail(`health request failed: ${healthResponse.status}`)
+  const health = await healthResponse.json()
+  if (health.status !== 'ok') fail(`health status is not ok: ${JSON.stringify(health)}`)
+
+  for (const path of ['/api/leaderboard?view=weekly', '/api/entitlements']) {
+    const response = await fetch(`${BASE}${path}`)
+    if (!response.ok) fail(`${path} request failed: ${response.status}`)
+    await response.text()
+  }
+
   const configResponse = await fetch(`${BASE}/api/config`)
   if (!configResponse.ok) fail(`config request failed: ${configResponse.status}`)
   const config = await configResponse.json()

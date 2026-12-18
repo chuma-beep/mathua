@@ -8,8 +8,14 @@
 
 - **How I verified the math and edge cases:**
 - **Provenance (lessons only):** [ ] Original  [ ] OpenStax (CC BY-NC-SA 4.0)  [ ] Algebrica (CC BY-NC 4.0). Citation:
-- **MathLive & SymPy check (generators only):** [ ] Answer cleanly enterable in MathLive  [ ] Equivalent forms verified in `grading/sympy_service.py`  [ ] `GradeAnswer` replay needed? (Yes/No. Concept IDs:)
+- **MathLive & SymPy check (generators only):** [ ] Answer cleanly enterable in MathLive  [ ] Equivalent forms verified in `grading/sympy_service.py`  [ ] `GradeAnswer` replay needed? (Yes/No - concept IDs:)
 - **Automated checks run:** (paste commands and pass status)
+
+### Rubric Checklist
+
+- [ ] Rubric A: definitions, hypotheses, proofs, worked examples and 3-KP alignment checked (lessons)
+- [ ] Rubric B: answer key, edge cases, MathLive and SymPy seam checked (generators)
+- [ ] Rubric C: quantifier discipline and edge-case hypotheses checked (proof-heavy domains)
 
 ### Automated Gates
 

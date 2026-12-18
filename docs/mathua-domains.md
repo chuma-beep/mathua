@@ -17,7 +17,7 @@ Every domain task therefore requires **both** automated gates and explicit human
   * `track:audit`: Auditing untouched concepts in the corpus. Never used to track open PRs.
 * **Cross-Linking:** Paired `track:lesson` and `track:problems` issues for the same concept or subdomain link to each other so notation, definitions and difficulty stay aligned.
 * **Claiming & WIP Limits:** Comment on an unassigned `Ready to claim` issue to claim it. Contributors should hold at most 2 active tasks at a time so review queues stay responsive.
-* **Wave 1 Scope:** `probability_theory`, `linear_algebra`, `calc1` plus a scoped 3 to 5 concept pilot in `real_analysis` to calibrate proof-review throughput. Non-Wave-1 domain hubs are tracking-only until opened.
+* **Wave 1 Scope:** `probability_theory`, `linear_algebra`, `calc1` and `real_analysis`: 120 concepts per domain, 480 concepts and 960 paired `track:lesson` / `track:problems` tasks. Non-Wave-1 domain hubs are tracking-only until opened.
 
 ---
 
@@ -146,45 +146,62 @@ The repository template at `.github/pull_request_template.md` carries this block
 
 ```markdown
 ## Mathua Domains Checklist
+
 - Domain / Subdomain:
 - Linked Issue(s):
 - Track: [ ] `track:lesson`  [ ] `track:problems`  [ ] `track:graph`
 
 ### Verification Note (Required - no unverified AI-generated math)
-- **How I verified the math / edge cases:**
-- **Provenance (lessons only):** [ ] Original  [ ] OpenStax (CC BY-NC-SA 4.0)  [ ] Algebrica (CC BY-NC 4.0) - Citation:
-- **MathLive & SymPy check (generators only):** [ ] Answer cleanly enterable in MathLive  [ ] Equivalent forms verified in `sympy_service.py`  [ ] `GradeAnswer` replay needed? (Yes/No - concept IDs:)
+
+- **How I verified the math and edge cases:**
+- **Provenance (lessons only):** [ ] Original  [ ] OpenStax (CC BY-NC-SA 4.0)  [ ] Algebrica (CC BY-NC 4.0). Citation:
+- **MathLive & SymPy check (generators only):** [ ] Answer cleanly enterable in MathLive  [ ] Equivalent forms verified in `grading/sympy_service.py`  [ ] `GradeAnswer` replay needed? (Yes/No - concept IDs:)
 - **Automated checks run:** (paste commands and pass status)
 
+### Rubric Checklist
+
+- [ ] Rubric A: definitions, hypotheses, proofs, worked examples and 3-KP alignment checked (lessons)
+- [ ] Rubric B: answer key, edge cases, MathLive and SymPy seam checked (generators)
+- [ ] Rubric C: quantifier discipline and edge-case hypotheses checked (proof-heavy domains)
+
+### Automated Gates
+
+- [ ] `go run scripts/validate_graph.go`
+- [ ] `python3 scripts/audit_lessons.py`
+- [ ] `python3 scripts/audit_depth.py --check`
+- [ ] `GODEBUG=randseednop=0 go test ./internal/generator/... -run TestFuzz -count 100`
+- [ ] `GODEBUG=randseednop=0 go test ./internal/generator/ -run 'TestEasyPoolsDiscriminate|TestDeepPoolsAreDeepEnough' -count=1`
+- [ ] `pytest grading/tests/` (when grading or symbolic answers change)
+- [ ] `go test ./...`
+
 ### Reviewer Sign-Off
+
 - [ ] Rubric A (Lesson & 3-KP) / Rubric B (Generator & Seam) / Rubric C (Proofs) verified
-- Reviewed by: `@handle` - checked: (math / pedagogy / generator edge cases / grading seam)
+- Reviewed by: `@handle`. Checked: (math / pedagogy / generator edge cases / grading seam)
+- Proof-heavy PRs need two independent math reviewers and one maintainer merge.
 ```
+
+The `Domain review gate` workflow runs `scripts/check_domain_pr.py` on pull requests. It checks the linked issue, the track checkbox and label, the Verification Note fields, the Rubric Checklist and the review label. It adds the missing track label plus an initial `needs-math-review` or `needs-code-review` label.
 
 ---
 
 ## 9. GitHub Setup
 
-The repository-side assets are in place: this guide, issue templates, PR template, labels, the hub and pilot seeding script `scripts/mathua_domains.py` and the public [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1). The script builds one hub issue per subject domain from `data/concepts/*.json` and `docs/audit/reviews/*.json` and seeds paired Wave 1 pilot tasks.
+The repository-side assets are in place: this guide, issue templates, PR template, labels, the hub and task seeding script `scripts/mathua_domains.py`, the PR checker `scripts/check_domain_pr.py` and the public [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1). The script builds one hub issue per subject domain from `data/concepts/*.json` and `docs/audit/reviews/*.json` and seeds paired Wave 1 tasks.
 
 ```bash
-# Dry run: inspect hub coverage and the 7 paired pilot concepts (14 tasks)
-python3 scripts/mathua_domains.py --seed-pilot
+# Dry run: inspect hub coverage and all 480 Wave 1 concepts (960 tasks)
+python3 scripts/mathua_domains.py --seed-wave1
 
-# Apply labels and hub issues once the Project accepts items
-python3 scripts/mathua_domains.py --apply --project-url 'https://github.com/orgs/mathua-com/projects/1'
+# Create or refresh hubs and seed or refresh all Wave 1 tasks and Project fields
+python3 scripts/mathua_domains.py --apply --seed-wave1 --project-url 'https://github.com/orgs/mathua-com/projects/1'
 
-# Seed or refresh the Wave 1 pilot tasks and Project fields
+# Legacy pilot-only path for the first seven concepts (14 tasks)
 python3 scripts/mathua_domains.py --apply --seed-pilot --project-url 'https://github.com/orgs/mathua-com/projects/1'
 ```
 
-Each hub pins the Project view filtered to its `domain:<slug>` label. The script is idempotent by title: rerunning updates hub and task bodies in place instead of creating duplicates.
+The Wave 1 rollout seeds paired `[Lesson] <concept>` and `[Problems] <concept>` issues for all 480 concepts across `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 concepts per domain, 960 issues total). The script is idempotent by title: rerunning resumes from existing issues and updates hub and task bodies in place instead of creating duplicates. Issue creation, body updates and Project field updates use batched GraphQL requests with REST lookup and retry handling for partial failures.
 
-The pilot seeds paired `[Lesson] <concept>` and `[Problems] <concept>` issues for seven concepts:
+Each hub pins the Project view filtered to its `domain:<slug>` label and shows a live scorecard plus per-concept links to its paired lesson and problem tasks. Each task links its paired task and domain hub. Labels are `track:lesson` or `track:problems`, `domain:<slug>`, `wave:1`, `reward:contributor` and `help wanted`; `good first issue` is added to the selected Starter concepts. The Project fields are set to the domain and subdomain, the track, `Wave = 1`, the issue difficulty (`Starter`, `Standard` or `Advanced`) and `Review state = Not reviewed`. The bodies carry the lesson or generator paths, 3-KP sections, audit findings or a no-specific-review notice, rubric acceptance criteria and the Verification Note required in the PR. Seeding never labels a concept as peer-reviewed.
 
-- `real_analysis`: `calc.limit.supremum`, `calc.limit.uniform_continuity`, `calc.seq.cauchy` and `calc.integral.riemann_criteria` (proof-heavy pilot, two-reviewer sign-off)
-- `probability_theory`: `prob.comb.birthday`
-- `linear_algebra`: `linalg.det.properties`
-- `calc1`: `calc.limit.numeric` (Starter)
-
-Each issue links its paired task and domain hub. Labels are `track:lesson` or `track:problems`, `domain:<slug>`, `wave:1` and `reward:contributor`; `help wanted` and `good first issue` are added to the two Starter concepts. The Project fields are set to the domain and subdomain, the track, `Wave = 1`, the issue difficulty (`Starter`, `Standard` or `Advanced`) and `Review state = Not reviewed`. The bodies carry the lesson or generator paths, audit evidence, rubric acceptance criteria and the Verification Note required in the PR.
+The seven original pilot concepts remain paired in the Wave 1 board: `calc.limit.supremum`, `calc.limit.uniform_continuity`, `calc.seq.cauchy`, `calc.integral.riemann_criteria`, `prob.comb.birthday`, `linalg.det.properties` and `calc.limit.numeric`.

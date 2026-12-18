@@ -133,7 +133,13 @@ Open-source contributors with merged work receive complimentary Mathua Plus acce
 
 The hosted site is at mathua.com. If you find a question that is wrong, use the report button. If you want to help, the repository has good first issues.
 
-Mathua Domains is open for contributors too. The [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1) tracks 25 domain hubs and 32 views, and Wave 1 has seven paired pilot concepts (14 lesson and problem-generator tasks) in `real_analysis`, `probability_theory`, `linear_algebra` and `calc1`. Each task links its partner, includes the exact lesson or generator path and audit evidence, and uses the peer review rubric in `docs/mathua-domains.md`. Look for `good first issue` and `reward:contributor` tasks; merged reviewed work can qualify for Contributor status and complimentary Plus. If you teach or know a domain, ask to review a task.
+Mathua Domains is open for contributors too. The [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1) tracks 25 domain hubs and 32 views. Wave 1 covers 480 concepts as 960 paired lesson and problem-generator tasks across `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 concepts each). Each task links its partner and its domain hub and includes the exact lesson or generator path, 3-KP sections and audit evidence. Every task uses the peer review rubric in `docs/mathua-domains.md`. Look for `good first issue` and `reward:contributor` tasks; merged reviewed work can qualify for Contributor status and complimentary Plus. If you teach or know a domain, ask to review a task.
+
+## In-app announcement (draft, not published)
+
+**Title:** Mathua Domains Wave 1 is open for contributors
+
+**Body:** Wave 1 of Mathua Domains has 960 paired lesson and problem-generator tasks across 480 concepts in `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 concepts per domain). Each task links its domain hub and paired partner and carries the lesson or generator path, 3-KP sections and audit evidence. Pick a `good first issue` or `reward:contributor` task from the [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1), follow the peer review rubric in `docs/mathua-domains.md` and include the Verification Note in your PR. Merged reviewed work can qualify for Contributor status and complimentary Mathua Plus. If you teach or know a domain, ask to review a task. This announcement is ready to publish from the admin announcements screen after the Wave 1 board is verified; it is not published by the seeding script.
 
 ## Replies to common questions
 

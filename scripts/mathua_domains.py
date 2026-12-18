@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
-"""Build and apply Mathua Domains hubs and Wave 1 pilot task issues.
+"""Build and apply Mathua Domains hubs and paired task issues.
 
-The script reads data/concepts/*.json and docs/audit/reviews/*.json. It is a
-dry run by default. With --apply it creates missing labels and creates or
-updates one hub issue per subject domain. With --seed-pilot it also creates or
-updates the paired lesson and problem tasks for the seven pilot concepts and
-sets their Project fields. Enrichment is excluded because it is not a subject
-domain with lessons and generators.
+The script reads data/concepts/*.json, data/lessons/lessons.json,
+data/lessons/mapping.json, data/lessons/kp/*.json and
+docs/audit/reviews/*.json. It is a dry run by default. With --apply it creates
+missing labels and creates or updates one hub issue per subject domain. With
+--seed-pilot it seeds the seven pilot concepts. With --seed-wave1 it seeds
+paired lesson and problem tasks for every Wave 1 concept, adds them to the
+Project and refreshes hub task links and scorecards. Enrichment is excluded
+because it is not a subject domain with lessons and generators.
 
 Usage:
-  python3 scripts/mathua_domains.py --seed-pilot
-  python3 scripts/mathua_domains.py --apply --seed-pilot --project-url https://github.com/orgs/mathua-com/projects/1
+  python3 scripts/mathua_domains.py --seed-wave1
+  python3 scripts/mathua_domains.py --apply --seed-wave1 --project-url https://github.com/orgs/mathua-com/projects/1
 """
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.request
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -74,8 +80,63 @@ def cell(value):
     return str(value or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
-def build_hub_body(slug, concepts, reviews, project_url):
+def build_hub_body(slug, concepts, reviews, project_url, task_map=None):
     filtered = project_url + "?filterQuery=" + "domain%3A" + slug
+    groups = defaultdict(list)
+    for concept in concepts:
+        groups[concept.get("subdomain", "") or "unassigned"].append(concept)
+    reviewed_count = sum(1 for concept in concepts if concept.get("id") in reviews)
+    math_issues = sum(
+        len(reviews.get(concept.get("id"), {}).get("mathematical_issues", []))
+        for concept in concepts
+    )
+    concept_ids = {concept.get("id", "") for concept in concepts}
+    show_tasks = slug in WAVE1 or (
+        task_map is not None and any(cid in task_map for cid in concept_ids)
+    )
+    if task_map is None:
+        if slug in WAVE1:
+            score = (
+                "**Scorecard:** %d concepts across %d subdomains; %d reviewed concepts; "
+                "%d mathematical issues; %d paired tasks planned."
+                % (len(concepts), len(groups), reviewed_count, math_issues, len(concepts) * 2)
+            )
+        else:
+            score = (
+                "**Scorecard:** %d concepts across %d subdomains; %d reviewed concepts; "
+                "%d mathematical issues; tracking-only until opened."
+                % (len(concepts), len(groups), reviewed_count, math_issues)
+            )
+    else:
+        entries = [task_map[cid] for cid in concept_ids if cid in task_map]
+        seeded = 0
+        open_tasks = 0
+        peer_reviewed = 0
+        for entry in entries:
+            for key, label_key in (("lesson", "lesson_labels"), ("problems", "problem_labels")):
+                if not entry.get(key):
+                    continue
+                seeded += 1
+                if str(entry.get(key + "_state", "open")).lower() != "closed":
+                    open_tasks += 1
+                if "peer-reviewed" in (entry.get(label_key) or set()):
+                    peer_reviewed += 1
+        suffix = (
+            "%d seeded tasks (%d open, %d peer-reviewed)."
+            % (seeded, open_tasks, peer_reviewed)
+        )
+        if slug in WAVE1:
+            score = (
+                "**Scorecard:** %d concepts across %d subdomains; %d reviewed concepts; "
+                "%d mathematical issues; %s"
+                % (len(concepts), len(groups), reviewed_count, math_issues, suffix)
+            )
+        else:
+            score = (
+                "**Scorecard:** %d concepts across %d subdomains; %d reviewed concepts; "
+                "%d mathematical issues; %s"
+                % (len(concepts), len(groups), reviewed_count, math_issues, suffix)
+            )
     lines = [
         "Generated from `data/concepts/%s.json` and `docs/audit/reviews/*.json`." % slug,
         "",
@@ -89,32 +150,59 @@ def build_hub_body(slug, concepts, reviews, project_url):
         lines.append("**Wave:** tracking-only until opened. Do not claim tasks yet.")
     lines += [
         "",
-        "**Scorecard:** %d concepts across %d subdomains."
-        % (len(concepts), len({c.get("subdomain", "") or "unassigned" for c in concepts})),
+        score,
         "",
         "Tasks are grouped by `subdomain`. Paired `track:lesson` and `track:problems` issues link to each other.",
         "",
     ]
-    groups = defaultdict(list)
-    for concept in concepts:
-        groups[concept.get("subdomain", "") or "unassigned"].append(concept)
     for subdomain in sorted(groups):
         rows = groups[subdomain]
         lines += [
             "### `%s` (%d concepts)" % (subdomain, len(rows)),
             "",
-            "| Concept | Label | Depth issues | Human verdict |",
-            "| --- | --- | --- | --- |",
         ]
+        if show_tasks:
+            lines += [
+                "| Concept | Label | Lesson task | Problems task | Depth issues | Human verdict |",
+                "| --- | --- | --- | --- | --- | --- |",
+            ]
+        else:
+            lines += [
+                "| Concept | Label | Depth issues | Human verdict |",
+                "| --- | --- | --- | --- |",
+            ]
         for concept in sorted(rows, key=lambda c: c.get("id", "")):
             cid = concept.get("id", "")
             review = reviews.get(cid, {})
             issues = len(review.get("mathematical_issues", []))
             verdict = review.get("human_verdict", "not reviewed")
-            lines.append(
-                "| `%s` | %s | %d | %s |"
-                % (cell(cid), cell(concept.get("label", "")), issues, cell(verdict))
-            )
+            if show_tasks:
+                entry = (task_map or {}).get(cid) or {}
+                cells = []
+                for key in ("lesson", "problems"):
+                    number = entry.get(key)
+                    if number:
+                        cells.append("[#%d](../issues/%d)" % (number, number))
+                    elif task_map is None:
+                        cells.append("planned")
+                    else:
+                        cells.append("not seeded")
+                lines.append(
+                    "| `%s` | %s | %s | %s | %d | %s |"
+                    % (
+                        cell(cid),
+                        cell(concept.get("label", "")),
+                        cells[0],
+                        cells[1],
+                        issues,
+                        cell(verdict),
+                    )
+                )
+            else:
+                lines.append(
+                    "| `%s` | %s | %d | %s |"
+                    % (cell(cid), cell(concept.get("label", "")), issues, cell(verdict))
+                )
         lines.append("")
     lines += [
         "### Definition of done",
@@ -124,7 +212,6 @@ def build_hub_body(slug, concepts, reviews, project_url):
         "",
     ]
     return "\n".join(lines)
-
 
 def run_gh(args, repo):
     cmd = ["gh"] + args + ["--repo", repo]
@@ -152,7 +239,7 @@ def apply_labels(domains, repo):
         print("created label", name)
 
 
-def apply_hubs(domains, reviews, project_url, repo):
+def apply_hubs(domains, reviews, project_url, repo, task_map=None):
     existing = {}
     out = run_gh(
         [
@@ -173,7 +260,7 @@ def apply_hubs(domains, reviews, project_url, repo):
         existing[item["title"]] = item["number"]
     for slug in sorted(domains):
         title = "Mathua Domains: " + slug
-        body = build_hub_body(slug, domains[slug], reviews, project_url)
+        body = build_hub_body(slug, domains[slug], reviews, project_url, task_map)
         labels = ["kind:domain-hub", "domain:" + slug]
         if slug in WAVE1:
             labels.append("wave:1")
@@ -481,7 +568,7 @@ def validate_pilot():
 
 
 def hub_link(hub_number, task, project_url):
-    return "[#%d](../../issues/%d) - [Project view filtered to %s](%s?filterQuery=domain%%3A%s)" % (
+    return "[#%d](../issues/%d) - [Project view filtered to %s](%s?filterQuery=domain%%3A%s)" % (
         hub_number, hub_number, md("domain:" + task["domain"]), project_url, task["domain"]
     )
 
@@ -496,9 +583,9 @@ def build_lesson_task_body(task, hub_number, problem_number, project_url):
         else "Audit review: none yet; record Rubric A findings in the PR Verification Note"
     )
     lines = [
-        "## Wave 1 pilot: lesson task",
+        "## Wave 1 lesson task",
         "",
-        "Part of the Mathua Domains Wave 1 pilot. The paired problem generator task must stay aligned with this lesson's notation, definitions and difficulty.",
+        "Part of Mathua Domains Wave 1. The paired problem generator task must stay aligned with this lesson's notation, definitions and difficulty.",
         "",
         "### Concept ID",
         md(concept) + " - " + task["label"],
@@ -507,7 +594,7 @@ def build_lesson_task_body(task, hub_number, problem_number, project_url):
         md(task["domain"]) + " / " + md(task["subdomain"]),
         "",
         "### Linked problem task",
-        "#%d" % problem_number,
+        "[#%d](../issues/%d)" % (problem_number, problem_number),
         "",
         "### Domain hub",
         hub_link(hub_number, task, project_url),
@@ -565,9 +652,9 @@ def build_problem_task_body(task, hub_number, lesson_number, project_url):
         else "Verify the generated numeric answer is cleanly enterable in MathLive on desktop and mobile."
     )
     lines = [
-        "## Wave 1 pilot: problem generator task",
+        "## Wave 1 problem generator task",
         "",
-        "Part of the Mathua Domains Wave 1 pilot. Keep the generator, pool diversity and grading seam aligned with the paired lesson task.",
+        "Part of Mathua Domains Wave 1. Keep the generator, pool diversity and grading seam aligned with the paired lesson task.",
         "",
         "### Concept ID",
         md(concept) + " - " + task["label"],
@@ -576,7 +663,7 @@ def build_problem_task_body(task, hub_number, lesson_number, project_url):
         md(task["domain"]) + " / " + md(task["subdomain"]),
         "",
         "### Linked lesson task",
-        "#%d" % lesson_number,
+        "[#%d](../issues/%d)" % (lesson_number, lesson_number),
         "",
         "### Domain hub",
         hub_link(hub_number, task, project_url),
@@ -625,15 +712,18 @@ def write_temp_body(body):
 
 
 def list_issue_index(repo):
-    out = gh(["issue", "list", "--repo", repo, "--state", "all", "--limit", "1000", "--json", "number,title,labels"])
+    api = FastGitHub(repo)
     index = {}
-    for item in json.loads(out or "[]"):
+    for item in api.rest_pages("/repos/%s/issues" % repo):
+        if "pull_request" in item:
+            continue
         index[item["title"]] = {
             "number": item["number"],
+            "node_id": item["node_id"],
+            "state": item.get("state", "open"),
             "labels": {label["name"] for label in item.get("labels", [])},
         }
     return index
-
 
 def ensure_issue(repo, index, title, labels, placeholder):
     if title in index:
@@ -758,10 +848,571 @@ def apply_pilot(repo, owner, project_number, project_url):
 
 
 
+def load_lesson_sources():
+    with open(os.path.join(ROOT, "data", "lessons", "lessons.json")) as f:
+        return {item["concept_id"]: item["source"] for item in json.load(f)}
+
+
+def load_lesson_mapping():
+    with open(os.path.join(ROOT, "data", "lessons", "mapping.json")) as f:
+        return json.load(f)
+
+
+def generator_index():
+    regs = defaultdict(list)
+    base = os.path.join(ROOT, "internal", "generator")
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = sorted(d for d in dirnames if d != "__pycache__")
+        for name in sorted(filenames):
+            if not name.endswith(".go") or name.endswith("_test.go"):
+                continue
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, ROOT)
+            with open(path, errors="ignore") as f:
+                for lineno, line in enumerate(f, 1):
+                    for match in re.finditer(r'reg\.Register\("([^"]+)"', line):
+                        regs[match.group(1)].append("%s:%d" % (rel, lineno))
+    return regs
+
+
+def dedupe_items(items):
+    out = []
+    for item in items:
+        text = str(item or "").strip()
+        if text and text not in out:
+            out.append(text)
+    return out
+
+
+def build_wave1_tasks(domains, reviews):
+    lessons = load_lesson_sources()
+    mapping = load_lesson_mapping()
+    generators = generator_index()
+    pilot = {task["concept"]: task for task in PILOT}
+    tasks = []
+    for slug in sorted(WAVE1):
+        for concept in sorted(domains[slug], key=lambda c: c.get("id", "")):
+            cid = concept.get("id", "")
+            if not cid:
+                continue
+            if cid in pilot:
+                task = dict(pilot[cid])
+                task["good_first"] = cid in ("prob.comb.birthday", "calc.limit.numeric")
+                if not task.get("label"):
+                    task["label"] = concept.get("label", "")
+                tasks.append(task)
+                continue
+            source = lessons.get(cid)
+            if not source:
+                raise FileNotFoundError("lesson source missing for " + cid)
+            lesson_path = "data/lessons/" + source
+            kp_path = "data/lessons/kp/%s.json" % cid
+            if not os.path.isfile(os.path.join(ROOT, kp_path)):
+                raise FileNotFoundError(kp_path)
+            review = reviews.get(cid)
+            review_path = "docs/audit/reviews/%s.json" % cid if review else ""
+            if review_path and not os.path.isfile(os.path.join(ROOT, review_path)):
+                raise FileNotFoundError(review_path)
+            grading = concept.get("grading_type", "numeric")
+            band = (review or {}).get("band", "")
+            prereq_count = len(concept.get("prerequisites") or [])
+            avg_time = (concept.get("mastery_threshold") or {}).get("avg_time_seconds", 0) or 0
+            if band == "proof" or grading in ("symbolic", "expression", "polynomial"):
+                difficulty = "Advanced"
+            elif prereq_count <= 1 and avg_time <= 30:
+                difficulty = "Starter"
+            else:
+                difficulty = "Standard"
+            mapped = mapping.get(cid, {})
+            if mapped.get("source") == "openstax_calc":
+                provenance = "openstax"
+            elif source.startswith("algebrica/"):
+                provenance = "algebrica"
+            else:
+                provenance = "original"
+            if review:
+                issues = dedupe_items(
+                    list(review.get("deficiencies") or []) + list(review.get("mathematical_issues") or [])
+                )
+                evidence = issues[:8] or ["Human review verdict: %s." % review.get("human_verdict", "reviewed")]
+                remediation = dedupe_items(review.get("remediation") or [])
+                changes = remediation or [
+                    "Rewrite the lesson and 3-KP shards against Rubric A to resolve every audit finding."
+                ]
+                band_note = "Audit band: %s; human verdict: %s." % (
+                    band or "not stated",
+                    review.get("human_verdict", "not stated"),
+                )
+                evidence = evidence + [band_note]
+            else:
+                kp_sections_list = kp_sections(cid)
+                evidence = [
+                    "No concept-specific depth review exists in docs/audit/reviews/ for this concept; record Rubric A findings in the PR Verification Note.",
+                    "Lesson source: %s." % lesson_path,
+                    "3-KP shard: %s with sections: %s." % (kp_path, ", ".join(kp_sections_list)),
+                    "Grading type: %s." % grading,
+                ]
+                changes = [
+                    "Read the lesson and its 3-KP shard against every Rubric A item and record each finding in the PR Verification Note.",
+                    "Verify definitions, hypotheses, proofs, worked examples and counterexamples by hand.",
+                    "Check provenance and license lineage against docs/glossary-provenance.md.",
+                    "Align all three KP sections with the lesson and the paired problem generator.",
+                ]
+            paths = generators.get(cid, [])
+            if paths:
+                generator = ", ".join(paths)
+            else:
+                generator = (
+                    "No explicit reg.Register entry found for %s in internal/generator/**/*.go; "
+                    "locate the generator or add a registration before editing." % cid
+                )
+            if grading in ("symbolic", "expression", "polynomial"):
+                seam = "Verify equivalent forms round-trip through grading/sympy_service.py and MathLive entry on desktop and mobile."
+            else:
+                seam = "Verify numeric or tuple answers are cleanly enterable in MathLive on desktop and mobile."
+            generator_changes = [
+                "Confirm the generator registration for `%s`, derive the answer key independently and check boundary inputs." % cid,
+                "Guard degenerate cases and verify explanations match the generated instance.",
+                seam,
+                "Run the generator fuzz tests and pool diversity ratchets without weakening assertions.",
+                "State whether GradeAnswer replay or repair is needed for any linked production wrong-answer report.",
+            ]
+            if review:
+                generator_changes.append(
+                    "Resolve audit findings that affect generated answers, explanations or grading fits."
+                )
+            tasks.append(
+                {
+                    "concept": cid,
+                    "label": concept.get("label", ""),
+                    "domain": slug,
+                    "subdomain": concept.get("subdomain", ""),
+                    "difficulty": difficulty,
+                    "grading": grading,
+                    "lesson": lesson_path,
+                    "review": review_path,
+                    "generator": generator,
+                    "provenance": provenance,
+                    "evidence": evidence,
+                    "changes": changes,
+                    "generator_changes": generator_changes,
+                    "good_first": difficulty == "Starter" and not review and avg_time <= 15,
+                }
+            )
+    return tasks
+
+
+def validate_wave1(tasks):
+    if len(tasks) != 480:
+        raise ValueError("expected 480 Wave 1 tasks, found %d" % len(tasks))
+    seen = set()
+    for task in tasks:
+        cid = task["concept"]
+        if cid in seen:
+            raise ValueError("duplicate Wave 1 task " + cid)
+        seen.add(cid)
+        for key in ("lesson", "review"):
+            path = task.get(key) or ""
+            if path and not os.path.isfile(os.path.join(ROOT, path)):
+                raise FileNotFoundError(path)
+        kp = os.path.join(ROOT, "data", "lessons", "kp", cid + ".json")
+        if not os.path.isfile(kp):
+            raise FileNotFoundError(kp)
+        if task["provenance"] not in ("original", "openstax", "algebrica"):
+            raise ValueError("bad provenance for " + cid)
+        if task["difficulty"] not in ("Starter", "Standard", "Advanced"):
+            raise ValueError("bad difficulty for " + cid)
+
+
+def labels_for_task(task, track):
+    labels = [
+        "track:" + track,
+        "domain:" + task["domain"],
+        "wave:1",
+        "reward:contributor",
+        "help wanted",
+    ]
+    if task.get("good_first"):
+        labels.append("good first issue")
+    return labels
+
+
+class FastGitHub:
+    def __init__(self, repo):
+        self.repo = repo
+        self.token = subprocess.check_output(["gh", "auth", "token"], text=True).strip()
+        self.api = "https://api.github.com"
+        self.sleep_between = 0.2
+
+    def _request(self, url, method="GET", payload=None):
+        data = None
+        headers = {
+            "Authorization": "Bearer " + self.token,
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "mathua-domains-seeder",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+        if payload is not None:
+            data = json.dumps(payload).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        for attempt in range(8):
+            req = urllib.request.Request(url, data=data, headers=headers, method=method)
+            try:
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    body = resp.read().decode("utf-8")
+                    return json.loads(body) if body else None
+            except urllib.error.HTTPError as err:
+                detail = err.read().decode("utf-8", errors="replace")[:500]
+                if err.code in (403, 429, 502, 503):
+                    retry_after = err.headers.get("Retry-After")
+                    reset = err.headers.get("X-RateLimit-Reset")
+                    wait = None
+                    low = detail.lower()
+                    if retry_after and retry_after.isdigit():
+                        wait = int(retry_after)
+                    elif "content creation" in low:
+                        wait = 900
+                    elif "secondary rate limit" in low:
+                        wait = 60 + 15 * attempt
+                    elif "rate limit" in low and reset and reset.isdigit():
+                        wait = max(1, int(reset) - int(time.time()) + 5)
+                    elif err.code == 403:
+                        wait = min(15 * (attempt + 1), 60)
+                    else:
+                        wait = min(10 * (attempt + 1), 60)
+                    if wait is not None and attempt < 7:
+                        print("retry %s %s in %ds: %s" % (method, url.split("?")[0], wait, detail[:120]))
+                        time.sleep(min(wait, 900))
+                        continue
+                raise RuntimeError("GitHub API %s %s failed: %s %s" % (method, url, err.code, detail))
+            except urllib.error.URLError as err:
+                if attempt < 7:
+                    time.sleep(min(5 * (attempt + 1), 30))
+                    continue
+                raise RuntimeError("GitHub API %s %s failed: %s" % (method, url, err))
+            except (http.client.IncompleteRead, OSError) as err:
+                if attempt < 7:
+                    print("retry %s %s after read error: %s" % (method, url.split("?")[0], str(err)[:120]))
+                    time.sleep(min(5 * (attempt + 1), 30))
+                    continue
+                raise RuntimeError("GitHub API %s %s failed: %s" % (method, url, err))
+        raise RuntimeError("GitHub API request failed after retries")
+
+    def rest_get(self, path):
+        return self._request(self.api + path)
+
+    def rest_pages(self, path):
+        sep = "&" if "?" in path else "?"
+        page = 1
+        while True:
+            items = self.rest_get("%s%sper_page=100&page=%d" % (path, sep, page))
+            if not items:
+                return
+            for item in items:
+                yield item
+            if len(items) < 100:
+                return
+            page += 1
+
+    def graphql(self, query):
+        result = self._request(self.api + "/graphql", method="POST", payload={"query": query})
+        if result.get("errors"):
+            raise RuntimeError("GraphQL errors: %s" % json.dumps(result["errors"])[:1000])
+        return result.get("data") or {}
+
+
+def gq(value):
+    return json.dumps(str(value))
+
+
+def chunks(items, size):
+    for idx in range(0, len(items), size):
+        yield items[idx : idx + size]
+
+
+def issue_id_lookup(api):
+    repo_info = api.rest_get("/repos/" + api.repo)
+    labels = {}
+    for item in api.rest_pages("/repos/%s/labels" % api.repo):
+        labels[item["name"]] = item["node_id"]
+    issues = {}
+    for item in api.rest_pages("/repos/%s/issues" % api.repo):
+        if "pull_request" in item:
+            continue
+        issues[item["title"]] = {
+            "number": item["number"],
+            "node_id": item["node_id"],
+            "state": item.get("state", "open"),
+            "labels": {label["name"] for label in item.get("labels", [])},
+            "body": item.get("body") or "",
+        }
+    return repo_info["node_id"], labels, issues
+
+
+def find_issue_by_title(api, title):
+    for page in range(1, 11):
+        items = api.rest_get(
+            "/repos/%s/issues?state=all&sort=created&direction=desc&per_page=100&page=%d"
+            % (api.repo, page)
+        )
+        if not items:
+            return None
+        for item in items:
+            if item.get("title") == title and "pull_request" not in item:
+                return item
+        if len(items) < 100:
+            return None
+    return None
+
+
+def create_issue_single_graphql(api, repo_node, title, label_ids, body):
+    query = (
+        "mutation { c0: createIssue(input:{repositoryId:%s, title:%s, body:%s, labelIds:[%s]}) { issue { id number } } }"
+        % (
+            gq(repo_node),
+            gq(title),
+            gq(body),
+            ", ".join(gq(label_id) for label_id in label_ids),
+        )
+    )
+    for attempt in range(6):
+        data = api.graphql(query)
+        issue = (data.get("c0") or {}).get("issue")
+        if issue is not None:
+            return {"number": issue["number"], "id": issue["id"], "created": True}
+        existing = find_issue_by_title(api, title)
+        if existing is not None:
+            return {
+                "number": existing["number"],
+                "id": existing["node_id"],
+                "created": False,
+            }
+        wait = 65 + attempt * 10
+        print("createIssue returned null for %r; waiting %ds before retry" % (title, wait))
+        time.sleep(wait)
+    raise RuntimeError("createIssue returned null for %r after retries" % title)
+
+def create_issue_rest(api, title, label_names, body):
+    item = api._request(
+        api.api + "/repos/%s/issues" % api.repo,
+        method="POST",
+        payload={"title": title, "body": body, "labels": label_names},
+    )
+    return item
+
+
+def ensure_issues_graphql(api, repo_node, labels, issues, tasks, project_url, hub_by_domain):
+    created_titles = set()
+
+    def create_missing(track, title_for, label_for, final_body_for):
+        missing = [task for task in tasks if title_for(task) not in issues]
+        if not missing:
+            return
+        print("creating %d %s issues via REST" % (len(missing), track))
+        for idx, task in enumerate(missing, 1):
+            title = title_for(task)
+            label_names = label_for(task)
+            body = final_body_for(task)
+            if body is None:
+                body = "Seeded Wave 1 task. Details are filled in by scripts/mathua_domains.py.\n"
+            item = create_issue_rest(api, title, label_names, body)
+            issues[title] = {
+                "number": item["number"],
+                "node_id": item["node_id"],
+                "state": item.get("state", "open"),
+                "labels": {label["name"] for label in item.get("labels", [])},
+                "body": body,
+            }
+            created_titles.add(title)
+            print("created", title, "#%d" % item["number"])
+            if idx % 20 == 0 or idx == len(missing):
+                print("progress %s %d/%d" % (track, idx, len(missing)))
+            time.sleep(1.8)
+
+    def lesson_body(task):
+        return None
+
+    def problem_body(task):
+        lesson_title = "[Lesson] " + task["concept"]
+        lesson = issues.get(lesson_title)
+        hub_number = hub_by_domain.get(task["domain"])
+        if lesson is None or not hub_number:
+            return None
+        return build_problem_task_body(task, hub_number, lesson["number"], project_url)
+
+    create_missing(
+        "lesson",
+        lambda t: "[Lesson] " + t["concept"],
+        lambda t: labels_for_task(t, "lesson"),
+        lesson_body,
+    )
+    create_missing(
+        "problems",
+        lambda t: "[Problems] " + t["concept"],
+        lambda t: labels_for_task(t, "problems"),
+        problem_body,
+    )
+    return created_titles
+
+
+def update_issue_bodies_graphql(api, issues, tasks, hub_by_domain, project_url, label_map, skip_titles=None):
+    skip_titles = skip_titles or set()
+    updates = []
+    for task in tasks:
+        cid = task["concept"]
+        lesson_title = "[Lesson] " + cid
+        problem_title = "[Problems] " + cid
+        lesson = issues[lesson_title]
+        problem = issues[problem_title]
+        hub_number = hub_by_domain.get(task["domain"])
+        if not hub_number:
+            raise RuntimeError("missing domain hub for " + task["domain"])
+        if lesson_title not in skip_titles:
+            lesson_body = build_lesson_task_body(task, hub_number, problem["number"], project_url)
+            lesson_labels = labels_for_task(task, "lesson")
+            if issues[lesson_title].get("body") != lesson_body or issues[lesson_title].get("labels") != set(lesson_labels):
+                updates.append((lesson_title, lesson_body, lesson_labels))
+        if problem_title not in skip_titles:
+            problem_body = build_problem_task_body(task, hub_number, lesson["number"], project_url)
+            problem_labels = labels_for_task(task, "problems")
+            if issues[problem_title].get("body") != problem_body or issues[problem_title].get("labels") != set(problem_labels):
+                updates.append((problem_title, problem_body, problem_labels))
+    for batch in chunks(updates, 10):
+        parts = []
+        for idx, (title, body, label_names) in enumerate(batch):
+            node_id = issues[title]["node_id"]
+            label_ids = [label_map[name] for name in label_names]
+            label_ids_str = ", ".join(gq(label_id) for label_id in label_ids)
+            parts.append(
+                "u%d: updateIssue(input:{id:%s, body:%s, labelIds:[%s]}) { issue { id number } }"
+                % (idx, gq(node_id), gq(body), label_ids_str)
+            )
+        query = "mutation {\n" + "\n".join(parts) + "\n}"
+        for attempt in range(6):
+            try:
+                data = api.graphql(query)
+                missing = [idx for idx in range(len(batch)) if ((data.get("u%d" % idx) or {}).get("issue") is None)]
+                if missing:
+                    raise RuntimeError("updateIssue returned null for %d issues" % len(missing))
+                break
+            except RuntimeError as err:
+                if attempt == 5:
+                    raise
+                wait = 65 + attempt * 10
+                print("updateIssue failed (%s); waiting %ds before retry" % (str(err)[:160], wait))
+                time.sleep(wait)
+        for title, body, label_names in batch:
+            issues[title]["labels"] = set(label_names)
+            issues[title]["body"] = body
+        print("updated bodies", len(batch), "issues")
+        time.sleep(max(api.sleep_between, 8.5))
+
+def sync_project_graphql(api, owner, project_number, project_id, fields, issues, tasks):
+    def mutate(query, label):
+        for attempt in range(6):
+            try:
+                return api.graphql(query)
+            except RuntimeError as err:
+                if attempt == 5:
+                    raise
+                wait = 65 + attempt * 10
+                print("%s failed (%s); waiting %ds before retry" % (label, str(err)[:160], wait))
+                time.sleep(wait)
+    # Existing project items, including hubs, from the existing CLI context.
+    _, _, existing_by_number = project_context(owner, project_number)
+    by_number = dict(existing_by_number)
+    to_add = []
+    for task in tasks:
+        for title in ("[Lesson] " + task["concept"], "[Problems] " + task["concept"]):
+            number = issues[title]["number"]
+            if number not in by_number:
+                to_add.append((number, issues[title]["node_id"]))
+    for batch in chunks(to_add, 20):
+        parts = []
+        for idx, (number, node_id) in enumerate(batch):
+            parts.append(
+                "a%d: addProjectV2ItemById(input:{projectId:%s, contentId:%s}) { item { id } }"
+                % (idx, gq(project_id), gq(node_id))
+            )
+        data = mutate("mutation {\n" + "\n".join(parts) + "\n}", "addProjectV2ItemById")
+        for idx, (number, node_id) in enumerate(batch):
+            by_number[number] = data["a%d" % idx]["item"]["id"]
+        print("added project items", len(batch))
+        time.sleep(api.sleep_between)
+    field_parts = []
+    for task in tasks:
+        for title, track in (("[Lesson] " + task["concept"], "lesson"), ("[Problems] " + task["concept"], "problems")):
+            number = issues[title]["number"]
+            item_id = by_number[number]
+            values = [
+                ("Domain", task["domain"]),
+                ("Subdomain", task["subdomain"]),
+                ("Track", track),
+                ("Wave", "1"),
+                ("Difficulty", task["difficulty"]),
+                ("Review state", "Not reviewed"),
+            ]
+            for field_name, value in values:
+                field = fields[field_name]
+                if field.get("options"):
+                    match = next((o for o in field["options"] if o["name"] == value), None)
+                    if match is None:
+                        raise ValueError("unknown option %r for field %r" % (value, field_name))
+                    val = "{singleSelectOptionId:%s}" % gq(match["id"])
+                else:
+                    val = "{text:%s}" % gq(value)
+                field_parts.append(
+                    "f%d: updateProjectV2ItemFieldValue(input:{projectId:%s, itemId:%s, fieldId:%s, value:%s}) { projectV2Item { id } }"
+                    % (len(field_parts), gq(project_id), gq(item_id), gq(field["id"]), val)
+                )
+    total = len(field_parts)
+    done = 0
+    for batch in chunks(field_parts, 25):
+        data = mutate("mutation {\n" + "\n".join(batch) + "\n}", "updateProjectV2ItemFieldValue")
+        done += len(batch)
+        if done % 500 == 0 or done == total:
+            print("updated project fields %d/%d" % (done, total))
+        time.sleep(0.5)
+    return by_number
+
+
+def apply_wave1(repo, owner, project_number, project_url, domains, reviews):
+    tasks = build_wave1_tasks(domains, reviews)
+    validate_wave1(tasks)
+    api = FastGitHub(repo)
+    repo_node, label_map, issues = issue_id_lookup(api)
+    hub_by_domain = {}
+    prefix = "Mathua Domains: "
+    for title, info in issues.items():
+        if title.startswith(prefix):
+            hub_by_domain[title[len(prefix) :]] = info["number"]
+    created_titles = ensure_issues_graphql(api, repo_node, label_map, issues, tasks, project_url, hub_by_domain)
+    update_issue_bodies_graphql(api, issues, tasks, hub_by_domain, project_url, label_map, created_titles)
+    project_id, fields, _ = project_context(owner, project_number)
+    by_number = sync_project_graphql(api, owner, project_number, project_id, fields, issues, tasks)
+    task_map = {}
+    for task in tasks:
+        cid = task["concept"]
+        lesson = issues["[Lesson] " + cid]
+        problem = issues["[Problems] " + cid]
+        task_map[cid] = {
+            "lesson": lesson["number"],
+            "lesson_state": lesson["state"],
+            "lesson_labels": lesson["labels"],
+            "problems": problem["number"],
+            "problems_state": problem["state"],
+            "problem_labels": problem["labels"],
+        }
+    apply_hubs(domains, reviews, project_url, repo, task_map)
+    print("seeded wave1 tasks:", len(tasks), "paired issues:", len(tasks) * 2)
+    return task_map
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Build Mathua Domains hub issues and Wave 1 pilot tasks")
-    parser.add_argument("--apply", action="store_true", help="Create labels, hubs and pilot tasks")
-    parser.add_argument("--seed-pilot", action="store_true", help="Seed the paired Wave 1 pilot lesson and problem tasks")
+    parser = argparse.ArgumentParser(description="Build Mathua Domains hubs and Wave 1 tasks")
+    parser.add_argument("--apply", action="store_true", help="Create labels, hubs and task issues")
+    parser.add_argument("--seed-pilot", action="store_true", help="Seed the seven paired pilot tasks")
+    parser.add_argument("--seed-wave1", action="store_true", help="Seed all 480 Wave 1 paired tasks and refresh hubs")
     parser.add_argument("--repo", default=REPO, help="GitHub repository owner/name")
     parser.add_argument(
         "--project-url",
@@ -793,20 +1444,39 @@ def main():
             validate_pilot()
             print("pilot concepts:", len(PILOT), "paired tasks:", len(PILOT) * 2)
             for task in PILOT:
-                print("  [Lesson] %s + [Problems] %s (%s / %s, %s, %s)" % (task["concept"], task["concept"], task["domain"], task["subdomain"], task["difficulty"], task["grading"]))
-        print("dry run only; pass --apply --seed-pilot to create labels, hubs and pilot tasks")
+                print("  [Lesson] %s + [Problems] %s (%s / %s, %s, %s)" % (
+                    task["concept"], task["concept"], task["domain"], task["subdomain"], task["difficulty"], task["grading"]
+                ))
+        if args.seed_wave1:
+            tasks = build_wave1_tasks(domains, reviews)
+            validate_wave1(tasks)
+            by_domain = defaultdict(int)
+            by_difficulty = defaultdict(int)
+            good_first = 0
+            for task in tasks:
+                by_domain[task["domain"]] += 1
+                by_difficulty[task["difficulty"]] += 1
+                if task.get("good_first"):
+                    good_first += 1
+            print("wave1 concepts:", len(tasks), "paired tasks:", len(tasks) * 2)
+            print("wave1 domains:", ", ".join("%s=%d" % (k, v) for k, v in sorted(by_domain.items())))
+            print("wave1 difficulty:", ", ".join("%s=%d" % (k, v) for k, v in sorted(by_difficulty.items())))
+            print("wave1 good first concepts:", good_first)
+        print("dry run only; pass --apply --seed-pilot or --apply --seed-wave1 to create labels, hubs and tasks")
         return 0
 
     if not args.project_url:
         print("--project-url is required with --apply", file=sys.stderr)
         return 1
     apply_labels(domains, args.repo)
-    apply_hubs(domains, reviews, project_url, args.repo)
-    if args.seed_pilot:
-        owner, number = parse_project_url(project_url)
-        apply_pilot(args.repo, owner, number, project_url)
+    owner, number = parse_project_url(project_url)
+    if args.seed_wave1:
+        apply_wave1(args.repo, owner, number, project_url, domains, reviews)
+    else:
+        apply_hubs(domains, reviews, project_url, args.repo)
+        if args.seed_pilot:
+            apply_pilot(args.repo, owner, number, project_url)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
