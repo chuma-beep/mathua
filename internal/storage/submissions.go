@@ -110,6 +110,22 @@ func commitStudySubmissionTx(db *sql.DB, rebind func(string) string, forUpdate s
 	if err := insertStudyEffectsTx(tx, rebind, c.StudentID, c.SubmissionID, c.Effects, now); err != nil {
 		return StudySubmissionOutcome{}, err
 	}
+	if c.AnalyticsEventName != "" && c.AnalyticsDedupKey != "" {
+		if _, err := tx.Exec(rebind(`
+			INSERT INTO product_events (student_id, event_name, dedup_key, occurred_at, concept_id, source, value)
+			VALUES (?, ?, ?, ?, ?, ?, ?)
+			ON CONFLICT(student_id, dedup_key) DO NOTHING
+		`), c.StudentID, c.AnalyticsEventName, c.AnalyticsDedupKey, now,
+			c.AnalyticsConceptID, c.AnalyticsSource, c.AnalyticsValue); err != nil {
+			return StudySubmissionOutcome{}, fmt.Errorf("study submission: analytics event: %w", err)
+		}
+	}
+	if c.RemoveRemedialConceptID != "" {
+		if _, err := tx.Exec(rebind(`DELETE FROM student_remedial_queue WHERE student_id = ? AND concept_id = ?`),
+			c.StudentID, c.RemoveRemedialConceptID); err != nil {
+			return StudySubmissionOutcome{}, fmt.Errorf("study submission: remove remedial: %w", err)
+		}
+	}
 	if c.Progress != nil {
 		if _, err := tx.Exec(rebind(upsertProgressSQL),
 			c.Progress.StudentID, c.Progress.ConceptID, c.Progress.Status, c.Progress.Streak, c.Progress.BestStreak,

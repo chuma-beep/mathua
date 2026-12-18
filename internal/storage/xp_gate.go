@@ -13,10 +13,22 @@ func XPSinceLastQuiz(repo Repository, studentID string) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	return XPSinceLastQuizWithTotal(repo, studentID, total)
+}
+
+// XPSinceLastQuizWithTotal is XPSinceLastQuiz for callers that already read the
+// lifetime balance, avoiding a duplicate students query.
+func XPSinceLastQuizWithTotal(repo Repository, studentID string, total int) (int, error) {
 	last, err := repo.LastQuizCompletion(studentID)
 	if err != nil {
 		return 0, err
 	}
+	return XPSinceLastQuizWithLast(repo, studentID, total, last)
+}
+
+// XPSinceLastQuizWithLast is XPSinceLastQuizWithTotal for callers that already
+// loaded the latest quiz completion row alongside their other reads.
+func XPSinceLastQuizWithLast(repo Repository, studentID string, total int, last *QuizCompletion) (int, error) {
 	earnedStore, _ := repo.(EffortStore)
 	if earnedStore == nil {
 		if last == nil {

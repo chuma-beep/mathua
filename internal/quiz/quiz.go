@@ -256,9 +256,12 @@ type quizCandidate struct {
 
 func pickQuizConcepts(dag *concepts.DAG, weakness map[string]float64, recent map[string]bool, fallback bool) []*concepts.Concept {
 	var list []quizCandidate
-	for _, c := range dag.Order() {
-		if w, ok := weakness[c.ID]; ok {
-			list = append(list, quizCandidate{c, w})
+	if len(weakness) > 0 {
+		list = make([]quizCandidate, 0, len(weakness))
+		for cid, w := range weakness {
+			if c := dag.Concept(cid); c != nil {
+				list = append(list, quizCandidate{c, w})
+			}
 		}
 	}
 	if len(list) == 0 {

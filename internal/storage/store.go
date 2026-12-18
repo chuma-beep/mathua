@@ -125,6 +125,16 @@ type AttemptRow struct {
 	Source    string
 }
 
+// XPEvent is one ledger row written by a batch replay. CreatedAt is set to the
+// current time when zero, matching RecordXPEvent.
+type XPEvent struct {
+	StudentID string
+	Amount    int
+	Reason    string
+	EventKey  string
+	CreatedAt time.Time
+}
+
 type AttemptEntry struct {
 	// ID is the persistent row id (set on read; ignored on insert).
 	ID             int64     `json:"id,omitempty"`
@@ -207,6 +217,17 @@ type StudySubmissionCommit struct {
 	AdjustmentEventKey string
 	// EffortSignal is recorded atomically with the submission when non-nil.
 	EffortSignal *EffortSignal
+	// Analytics fields are recorded atomically with a new submission when
+	// AnalyticsEventName is set. Replays write nothing.
+	AnalyticsEventName string
+	AnalyticsDedupKey  string
+	AnalyticsConceptID string
+	AnalyticsSource    string
+	AnalyticsValue     int64
+	// RemoveRemedialConceptID, when non-empty, deletes the concept's remedial
+	// queue row inside the same commit. This replaces an outbox row plus a
+	// worker round trip on every correct study answer.
+	RemoveRemedialConceptID string
 }
 
 // StudySubmissionOutcome reports whether the commit wrote a new answer or
@@ -1330,6 +1351,14 @@ type Repository interface {
 	// counters. It exists for replaying awards made before the ledger existed:
 	// the counters already contain them, so this must not add again.
 	RecordXPEvent(studentID string, amount int, reason, eventKey string) (bool, error)
+	// RecordXPEventsBatch writes replay ledger rows in batches and returns how
+	// many rows were inserted. Existing (student_id, event_key) pairs are left
+	// untouched, so it is safe to run on every startup.
+	RecordXPEventsBatch(events []XPEvent) (int, error)
+	// AttemptsMissingXPEventSince returns attempts in the window that have no
+	// matching attempt:<id> ledger row yet. The weekly replay uses it so a
+	// normal restart does not scan every attempt of the week into memory.
+	AttemptsMissingXPEventSince(since time.Time) ([]AttemptRow, error)
 	// AttemptsSince returns attempts at or after since, oldest first.
 	AttemptsSince(since time.Time) ([]AttemptRow, error)
 	// RecordDiagnosticAttempt stores the verdict for one answered diagnostic

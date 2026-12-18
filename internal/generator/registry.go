@@ -3,6 +3,7 @@ package generator
 import (
 	"fmt"
 	"math/rand"
+	"os"
 	"sort"
 	"strings"
 	"sync"
@@ -10,6 +11,11 @@ import (
 	"github.com/chuma-beep/mathua/internal/latex"
 	"github.com/chuma-beep/mathua/internal/solutions"
 )
+
+// validateGeneratedLatex gates the per-question diagnostic scan. The scan
+// canonicalizes and validates every generated problem, which is useful while
+// authoring generators but too expensive to run on every live practice serve.
+var validateGeneratedLatex = os.Getenv("MATHUA_VALIDATE_GENERATORS") == "1"
 
 type Registry struct {
 	mu        sync.RWMutex
@@ -138,8 +144,10 @@ func (r *Registry) GenerateContext(conceptID string, ctx GeneratorContext) (Prob
 			p.ScaffoldSteps = sp.ScaffoldSteps(ctx)
 		}
 	}
-	for _, w := range latex.Validate(p.Question+"\n"+p.Explanation, latex.Generators) {
-		fmt.Printf("latex warning in generator %q: %s\n", conceptID, w)
+	if validateGeneratedLatex {
+		for _, w := range latex.Validate(p.Question+"\n"+p.Explanation, latex.Generators) {
+			fmt.Printf("latex warning in generator %q: %s\n", conceptID, w)
+		}
 	}
 	return p, nil
 }
@@ -192,8 +200,10 @@ func (r *Registry) BatchGenerateContext(conceptID string, count int, ctx Generat
 		p.Explanation = r.explain(conceptID, p)
 		p.Difficulty = difficultyOf(ctx.Difficulty)
 		p.KPOrdinal = ctx.KPOrdinal
-		for _, w := range latex.Validate(p.Question+"\n"+p.Explanation, latex.Generators) {
-			fmt.Printf("latex warning in generator %q (batch): %s\n", conceptID, w)
+		if validateGeneratedLatex {
+			for _, w := range latex.Validate(p.Question+"\n"+p.Explanation, latex.Generators) {
+				fmt.Printf("latex warning in generator %q (batch): %s\n", conceptID, w)
+			}
 		}
 		if !seen[p.Question] {
 			seen[p.Question] = true

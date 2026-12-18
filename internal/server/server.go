@@ -217,6 +217,7 @@ type Server struct {
 	shareLimiter      *rateLimiter
 	slowConcurrency   *userConcurrencyGuard
 	cache             cache.Store
+	loadtestMode      bool
 	// aiChain and aiQuota are optional. When aiChain is nil the AI endpoints
 	// answer "unavailable" and every deterministic path is unchanged: AI is an
 	// enhancement, never a dependency.
@@ -434,7 +435,8 @@ func WithCache(store cache.Store) Option {
 			return
 		}
 		s.cache = store
-		if rc := store.Redis(); rc != nil {
+		localLimits := s.loadtestMode || os.Getenv("MATHUA_LOCAL_RATE_LIMIT") == "1"
+		if rc := store.Redis(); rc != nil && !localLimits {
 			s.authLimiter.attachRedis("auth", rc)
 			s.authEmailLimiter.attachRedis("auth_email", rc)
 			s.anonReportLimiter.attachRedis("anon_report", rc)
@@ -540,6 +542,7 @@ func New(eng *engine.Engine, repo storage.Repository, auth *auth.AuthService, op
 	// app and database instead of the limiter. Local/staging use only,
 	// never set in production.
 	if os.Getenv("MATHUA_LOADTEST") == "1" {
+		s.loadtestMode = true
 		log.Print("loadtest mode: rate limits relaxed")
 		s.authLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
 		s.authEmailLimiter = newRateLimiter(100000, 100000, time.Second, trustedHeader)
@@ -1207,19 +1210,43 @@ func (s *Server) handleScores(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	// Authed: always serve the caller's own scores, the path ID is ignored.
-	scores, err := s.eng.GetScores(studentID)
+	var scoreCtx *storage.ScoreContext
+	if ctxStore, ok := s.repo.(interface {
+		GetScoreContext(studentID string) (*storage.ScoreContext, error)
+	}); ok {
+		if ctx, cerr := ctxStore.GetScoreContext(studentID); cerr == nil {
+			scoreCtx = ctx
+		}
+	}
+	var scores *scoring.Scores
+	var err error
+	if scoreCtx != nil {
+		scores, err = s.eng.GetScoresWithContext(studentID, scoreCtx)
+	} else {
+		scores, err = s.eng.GetScores(studentID)
+	}
 	if err != nil {
 		writeError(w, "failed to get scores", 500)
 		return
 	}
 	// quiz_active is a live in-memory fact, not part of the persisted score row.
 	// The same lock the session map uses keeps this read consistent with reuse.
-	scores.QuizActive = s.quizActive(studentID)
+	if scoreCtx != nil && !scoreCtx.HasActiveQuiz {
+		scores.QuizActive = false
+	} else {
+		scores.QuizActive = s.quizActive(studentID)
+	}
 	// The XP gate alone is not enough to advertise a check. When every learned
 	// concept is mastered, the session endpoint has no candidate and answers
 	// 422; do not recommend an action that cannot start (report 291).
 	if scores.QuizDue {
-		if ready, err := s.eng.HasQuizCandidates(studentID); err == nil && !ready {
+		var ready bool
+		if scoreCtx != nil {
+			ready, err = s.eng.HasQuizCandidatesWithProgress(studentID, scoreCtx.Progress)
+		} else {
+			ready, err = s.eng.HasQuizCandidates(studentID)
+		}
+		if err == nil && !ready {
 			scores.QuizDue = false
 		}
 	}
@@ -2725,7 +2752,7 @@ func (s *Server) handleLessonConcept(w http.ResponseWriter, r *http.Request) {
 			"weak":       weak,
 			"missing":    missing,
 		}
-		if el, err := s.eng.EligibilityFor(sid, conceptID); err == nil {
+		if el, err := s.eng.EligibilityForWithProgress(sid, conceptID, rawProgress); err == nil {
 			resp["eligible"] = el.Eligible
 			resp["state"] = el.State
 			resp["reason"] = el.Reason
@@ -2795,12 +2822,22 @@ func (s *Server) handleLessonConcept(w http.ResponseWriter, r *http.Request) {
 	// UI explain this in advance; this is the enforcement behind that promise
 	// (invariant 3). Serving questions and anchoring answers for a locked
 	// concept would let the frontend's choice stand in for knowledge.
-	if el, err := s.eng.EligibilityFor(s.lessonStudentID(r), conceptID); err != nil {
+	//
+	// A concept with no prerequisites is always eligible, so the root-topic
+	// practice path skips the progress read entirely.
+	c := s.eng.GetDAG().Concept(conceptID)
+	if c == nil {
 		writeError(w, "unknown concept", 404)
 		return
-	} else if !el.Eligible {
-		writeTopicLocked(w, el)
-		return
+	}
+	if len(c.Prerequisites) > 0 {
+		if el, err := s.eng.EligibilityFor(s.lessonStudentID(r), conceptID); err != nil {
+			writeError(w, "unknown concept", 404)
+			return
+		} else if !el.Eligible {
+			writeTopicLocked(w, el)
+			return
+		}
 	}
 	// P1 fresh variants: optional seed for a different parameter set, and
 	// exclude[] question texts the client already saw (miss => new variant,
@@ -2850,53 +2887,57 @@ func (s *Server) handleLessonConcept(w http.ResponseWriter, r *http.Request) {
 	// which is where the digits-only keypad in front of "5 R 2" came from.
 	qFormat := s.answerFormatOf(conceptID)
 
-	// Try DB first (filtered by exclude so retries vary)
-	dbQs, err := s.eng.GetQuestions(conceptID, count+len(excluded)+5)
-	if err == nil && len(dbQs) > 0 {
-		filtered := dbQs[:0]
-		for _, q := range dbQs {
-			if !excluded[q.Question] {
-				filtered = append(filtered, q)
-			}
-			if len(filtered) >= count {
-				break
-			}
-		}
-		if len(filtered) > 0 {
-			dbQs = filtered
-			questions := make([]qInfo, len(dbQs))
-			for i, q := range dbQs {
-				src := q.Source
-				if src == "" {
-					src = "curated"
-				}
-				questions[i] = qInfo{Question: q.Question, Source: src, AnswerHint: qFormat.Hint, AnswerInputMode: qFormat.InputMode, Proof: publicProofPayload(q.Answer)}
-			}
-			qa := make(map[string]engine.Anchor, len(dbQs))
+	// Generated concepts have their stored question rows purged at boot, so a
+	// database lookup there can never return a row and only costs a round trip.
+	// Curated-only concepts keep the database-first path.
+	reg := s.eng.GetGeneratorRegistry()
+	if reg == nil || !reg.Has(conceptID) {
+		dbQs, err := s.eng.GetQuestions(conceptID, count+len(excluded))
+		if err == nil && len(dbQs) > 0 {
+			filtered := dbQs[:0]
 			for _, q := range dbQs {
-				// questions.difficulty is NOT NULL DEFAULT 0.5, so a curated row always has
-				// a real value. It is the same field the generator path fills in, so both
-				// branches of this serve hand the grader the same kind of evidence.
-				d := q.Difficulty
-				qa[q.Question] = engine.Anchor{Answer: q.Answer, Explanation: q.Explanation, Difficulty: &d}
+				if !excluded[q.Question] {
+					filtered = append(filtered, q)
+				}
+				if len(filtered) >= count {
+					break
+				}
 			}
-			if studentID, _ := r.Context().Value(authStudentKey{}).(string); s.ownsStudentID(r, studentID) {
-				s.eng.SetStudyAnchorBatch(studentID, conceptID, qa)
-			} else if sid := r.URL.Query().Get("student_id"); s.ownsStudentID(r, sid) {
-				s.eng.SetStudyAnchorBatch(sid, conceptID, qa)
+			if len(filtered) > 0 {
+				dbQs = filtered
+				questions := make([]qInfo, len(dbQs))
+				for i, q := range dbQs {
+					src := q.Source
+					if src == "" {
+						src = "curated"
+					}
+					questions[i] = qInfo{Question: q.Question, Source: src, AnswerHint: qFormat.Hint, AnswerInputMode: qFormat.InputMode, Proof: publicProofPayload(q.Answer)}
+				}
+				qa := make(map[string]engine.Anchor, len(dbQs))
+				for _, q := range dbQs {
+					// questions.difficulty is NOT NULL DEFAULT 0.5, so a curated row always has
+					// a real value. It is the same field the generator path fills in, so both
+					// branches of this serve hand the grader the same kind of evidence.
+					d := q.Difficulty
+					qa[q.Question] = engine.Anchor{Answer: q.Answer, Explanation: q.Explanation, Difficulty: &d}
+				}
+				if studentID, _ := r.Context().Value(authStudentKey{}).(string); s.ownsStudentID(r, studentID) {
+					s.eng.SetStudyAnchorBatch(studentID, conceptID, qa)
+				} else if sid := r.URL.Query().Get("student_id"); s.ownsStudentID(r, sid) {
+					s.eng.SetStudyAnchorBatch(sid, conceptID, qa)
+				}
+				writeJSON(w, map[string]interface{}{"questions": questions, "concept_id": conceptID})
+				return
 			}
-			writeJSON(w, map[string]interface{}{"questions": questions, "concept_id": conceptID})
-			return
 		}
 	}
 
 	// Fallback to generator (seeded + exclude-filtered for fresh variants)
-	reg := s.eng.GetGeneratorRegistry()
 	if reg == nil {
 		writeJSON(w, map[string]interface{}{"questions": []interface{}{}})
 		return
 	}
-	problems, err := reg.BatchGenerateContext(conceptID, count+len(excluded)+5, generator.GeneratorContext{Difficulty: diff, Seed: seed, KPOrdinal: kpOrdinal})
+	problems, err := reg.BatchGenerateContext(conceptID, count+len(excluded), generator.GeneratorContext{Difficulty: diff, Seed: seed, KPOrdinal: kpOrdinal})
 	if err != nil {
 		writeError(w, err.Error(), 404)
 		return
@@ -3760,6 +3801,9 @@ func (s *Server) handleAccountDelete(w http.ResponseWriter, r *http.Request) {
 	// this an in-flight answer re-creates attempts rows for an identity that
 	// no longer exists.
 	s.dropStudentLiveSessions(studentID)
+	if s.auth != nil {
+		s.auth.InvalidateTokenVersion(studentID)
+	}
 	log.Printf("auth: account deleted for student %s", studentID)
 	writeJSON(w, map[string]interface{}{"deleted": true})
 }
@@ -4018,20 +4062,75 @@ func (s *Server) handleStudyAnswer(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "answer submitted too quickly", 400)
 		return
 	}
+	// Load progress, topic speed, settings and answer-aux context once for
+	// eligibility, the mastery flag, the accommodated threshold and the engine
+	// write.
+	var progress *storage.ConceptProgress
+	var topicSpeed *storage.TopicSpeed
+	var allProgress map[string]*storage.ConceptProgress
+	var progressErr error
+	var preloadedAux *storage.AnswerAuxContext
+	hasWeakProgress := true
+	topicSpeedLoaded := false
+	settingsLoaded := false
+	settingsRaw := ""
+	if studyCtx, serr := s.eng.LoadStudyContext(studentID, req.ConceptID, engine.EffortAnswerSignature(req.Answer)); serr == nil && studyCtx != nil {
+		allProgress = studyCtx.Learner.Progress
+		topicSpeed = studyCtx.Learner.Speeds[req.ConceptID]
+		topicSpeedLoaded = true
+		settingsRaw = studyCtx.Learner.Settings
+		settingsLoaded = true
+		preloadedAux = studyCtx.Aux
+		hasWeakProgress = false
+		for _, p := range allProgress {
+			if p != nil && p.WeaknessScore > 0.3 {
+				hasWeakProgress = true
+				break
+			}
+		}
+	} else if ctxStore, ok := s.repo.(interface {
+		GetLearnerContext(studentID string) (*storage.LearnerContext, error)
+	}); ok {
+		var ctx *storage.LearnerContext
+		ctx, progressErr = ctxStore.GetLearnerContext(studentID)
+		if progressErr == nil && ctx != nil {
+			allProgress = ctx.Progress
+			topicSpeed = ctx.Speeds[req.ConceptID]
+			topicSpeedLoaded = true
+			settingsRaw = ctx.Settings
+			settingsLoaded = true
+		}
+	} else if speedStore, ok := s.repo.(interface {
+		GetAllProgressWithSpeeds(studentID string) (map[string]*storage.ConceptProgress, map[string]*storage.TopicSpeed, error)
+	}); ok {
+		var speeds map[string]*storage.TopicSpeed
+		allProgress, speeds, progressErr = speedStore.GetAllProgressWithSpeeds(studentID)
+		if progressErr == nil {
+			topicSpeed = speeds[req.ConceptID]
+			topicSpeedLoaded = true
+		}
+	} else {
+		allProgress, progressErr = s.repo.GetAllProgress(studentID)
+	}
+	if progressErr != nil {
+		writeError(w, "failed to load progress", 500)
+		return
+	}
+	progress = allProgress[req.ConceptID]
 	// Defense in depth behind the practice gate: an answer for a concept whose
 	// prerequisites are unmet is refused rather than recorded, so no path can
 	// turn a learner's choice into evidence for a topic they were not ready for.
-	if el, err := s.eng.EligibilityFor(studentID, req.ConceptID); err == nil && !el.Eligible {
+	if el, err := s.eng.EligibilityForWithProgress(studentID, req.ConceptID, allProgress); err == nil && !el.Eligible {
 		writeTopicLocked(w, el)
 		return
 	}
 	priorMastered := false
-	if p, perr := s.repo.GetProgress(studentID, req.ConceptID); perr == nil && p != nil {
-		priorMastered = p.Status == string(mastery.StatusMastered) || p.Status == "DECAYING"
+	if progress != nil {
+		priorMastered = progress.Status == string(mastery.StatusMastered) || progress.Status == "DECAYING"
 	}
 	var res *engine.AnswerResult
 	var err error
-	res, err = s.eng.SubmitStudyAnswerWithSubmission(studentID, req.ConceptID, req.Answer, req.Elapsed, req.Question, req.SubmissionID)
+	res, err = s.eng.SubmitStudyAnswerWithSubmissionAndProgressAnalytics(studentID, req.ConceptID, req.Answer, req.Elapsed, req.Question, req.SubmissionID, progress, true, topicSpeed, topicSpeedLoaded, opaqueEventKey("submission", req.SubmissionID), settingsRaw, settingsLoaded, preloadedAux, hasWeakProgress)
 	if err != nil {
 		if errors.Is(err, engine.ErrUnknownConcept) {
 			writeError(w, "unknown concept", 404)
@@ -4062,7 +4161,6 @@ func (s *Server) handleStudyAnswer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if res != nil && !res.Ungraded {
-		s.emitLearningProgression(studentID, req.SubmissionID, req.ConceptID, res.XP)
 		if !priorMastered && res.NewStatus == mastery.StatusMastered {
 			s.emitFirstMastery(studentID, req.ConceptID, "study")
 		}

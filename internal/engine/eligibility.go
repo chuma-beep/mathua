@@ -5,9 +5,52 @@ import (
 	"os"
 	"time"
 
+	"github.com/chuma-beep/mathua/internal/mastery"
 	"github.com/chuma-beep/mathua/internal/scheduler"
 	"github.com/chuma-beep/mathua/internal/storage"
 )
+
+// eligibilitySnapshotsFrom builds only the snapshot fields EligibilityOf reads.
+// It deliberately skips topic speeds and banked credit: the eligibility rule
+// depends on prerequisites and decay, so loading those two extra tables on every
+// practice and answer request bought nothing.
+func (e *Engine) eligibilitySnapshotsFrom(progress map[string]*storage.ConceptProgress) map[string]*scheduler.ConceptSnapshot {
+	snapshots := make(map[string]*scheduler.ConceptSnapshot, len(progress))
+	for cid, p := range progress {
+		reqStreak := 0
+		timeThresh := 0.0
+		encompassed := false
+		if c := e.dag.Concept(cid); c != nil {
+			reqStreak = c.MasteryThreshold.Streak
+			timeThresh = c.MasteryThreshold.AvgTimeSeconds
+			encompassed = len(c.Encompasses) > 0
+		}
+		snapshots[cid] = &scheduler.ConceptSnapshot{
+			Status:         mastery.Status(p.Status),
+			Streak:         p.Streak,
+			LastAttempted:  timeOrZero(p.LastAttempted),
+			LastReviewed:   timeOrZero(p.LastReviewed),
+			MasteredAt:     timeOrZero(p.MasteredAt),
+			NextReviewDue:  p.NextReviewDue,
+			RequiredStreak: reqStreak,
+			TimeThreshold:  timeThresh,
+			WeaknessScore:  p.WeaknessScore,
+			Placement:      p.PlacementSeeded,
+			IsProvisional:  p.IsProvisional,
+			Repetitions:    p.SM2Repetitions,
+			Interval:       p.SM2Interval,
+			EFactor:        p.SM2EFactor,
+			FSRSStability:  p.FSRSStability,
+			FSRSDifficulty: p.FSRSDifficulty,
+			FSRSLastReview: p.FSRSLastReview,
+			Encompassed:    encompassed,
+		}
+	}
+	// Concepts without a progress row stay absent: EligibilityOf treats a nil
+	// snapshot as UNSEEN, which is exactly what the old full-DAG loop produced,
+	// without allocating 3030 snapshots on every practice and answer request.
+	return snapshots
+}
 
 // ConceptEligibility is the learner-facing answer to "may I start this, and if
 // not, why". The decision is made in internal/scheduler (EligibilityOf), which
@@ -36,17 +79,23 @@ type EligibilityPrereq struct {
 // and the curriculum surfaces ask, so a locked topic cannot be started through
 // any of them (invariant 3).
 func (e *Engine) EligibilityFor(studentID, conceptID string) (*ConceptEligibility, error) {
+	return e.EligibilityForWithProgress(studentID, conceptID, nil)
+}
+
+// EligibilityForWithProgress is EligibilityFor with an already loaded progress
+// map. Callers that just read progress for the same student reuse it instead
+// of issuing a second GetAllProgress round trip on the answer hot path.
+func (e *Engine) EligibilityForWithProgress(studentID, conceptID string, progress map[string]*storage.ConceptProgress) (*ConceptEligibility, error) {
 	c := e.dag.Concept(conceptID)
 	if c == nil {
 		return nil, fmt.Errorf("%w: %q", ErrUnknownConcept, conceptID)
 	}
-	var progress map[string]*storage.ConceptProgress
-	if studentID != "" {
+	if progress == nil && studentID != "" {
 		if p, err := e.repo.GetAllProgress(studentID); err == nil {
 			progress = p
 		}
 	}
-	snapshots := e.conceptSnapshotsFrom(studentID, progress)
+	snapshots := e.eligibilitySnapshotsFrom(progress)
 	now := time.Now()
 	el := scheduler.EligibilityOf(snapshots, now, c)
 

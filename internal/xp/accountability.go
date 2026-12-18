@@ -348,6 +348,14 @@ type Input struct {
 	// detection remains immediate.
 	TaskComplete bool
 	Config       Config
+
+	// Optional precomputed summaries for hot paths that aggregate effort
+	// signals in storage. When set, Evaluate and EvaluatePerformance use these
+	// instead of re-summarizing Attempts and Recent.
+	EffortStats       *TaskStats
+	PerformanceStats  *TaskStats
+	ExpectedCorrect   *float64
+	RecentFarmingFast *int
 }
 
 // Decision is the result for one task. Amount is signed: negative deducts,
@@ -376,43 +384,43 @@ func (d Decision) LedgerReason() string {
 	return "accountability:" + string(d.Reason)
 }
 
-// taskStats is the summary the effort rules read. None of these numbers is an
+// TaskStats is the summary the effort rules read. None of these numbers is an
 // accuracy threshold used on its own; each rule also requires a pattern of
 // repeated or implausibly fast answers.
-type taskStats struct {
-	attempts     int
-	correct      int
-	fastWrong    int
-	sameWrong    int
-	fastCorrect  int
-	farmingFast  int
-	legacyFired  bool
-	maxDiff      float64
-	totalElapsed float64
-	xpEarned     int
+type TaskStats struct {
+	Attempts     int
+	Correct      int
+	FastWrong    int
+	SameWrong    int
+	FastCorrect  int
+	FarmingFast  int
+	LegacyFired  bool
+	MaxDiff      float64
+	TotalElapsed float64
+	XPEarned     int
 }
 
-func summarize(attempts []AttemptSignal, cfg Config) taskStats {
-	var s taskStats
+func summarize(attempts []AttemptSignal, cfg Config) TaskStats {
+	var s TaskStats
 	counts := map[string]int{}
 	for _, a := range attempts {
-		s.attempts++
-		s.totalElapsed += a.ElapsedSeconds
-		if a.Difficulty > s.maxDiff {
-			s.maxDiff = a.Difficulty
+		s.Attempts++
+		s.TotalElapsed += a.ElapsedSeconds
+		if a.Difficulty > s.MaxDiff {
+			s.MaxDiff = a.Difficulty
 		}
 		if a.XPEarned > 0 {
-			s.xpEarned += a.XPEarned
+			s.XPEarned += a.XPEarned
 		}
 		if a.LegacyPenalty {
-			s.legacyFired = true
+			s.LegacyFired = true
 		}
 		if a.Correct {
-			s.correct++
+			s.Correct++
 			if a.ElapsedSeconds >= 0 && a.ElapsedSeconds < cfg.FarmingFastSeconds {
-				s.fastCorrect++
+				s.FastCorrect++
 				if a.Mastered {
-					s.farmingFast++
+					s.FarmingFast++
 				}
 			}
 			continue
@@ -423,12 +431,12 @@ func summarize(attempts []AttemptSignal, cfg Config) taskStats {
 			continue
 		}
 		if a.ElapsedSeconds >= 0 && a.ElapsedSeconds < cfg.FastAnswerSeconds {
-			s.fastWrong++
+			s.FastWrong++
 		}
 		if a.AnswerSignature != "" && a.ElapsedSeconds >= 0 && a.ElapsedSeconds < cfg.SameWrongSeconds {
 			counts[a.AnswerSignature]++
-			if counts[a.AnswerSignature] > s.sameWrong {
-				s.sameWrong = counts[a.AnswerSignature]
+			if counts[a.AnswerSignature] > s.SameWrong {
+				s.SameWrong = counts[a.AnswerSignature]
 			}
 		}
 	}
@@ -449,16 +457,26 @@ func Evaluate(in Input) Decision {
 			Source:      SourceEffort,
 		}
 	}
-	if cfg.Disabled || len(in.Attempts) == 0 {
+	if cfg.Disabled || (len(in.Attempts) == 0 && in.EffortStats == nil) {
 		return Decision{Outcome: OutcomeFull}
 	}
 
-	task := summarize(in.Attempts, cfg)
-	recent := summarize(in.Recent, cfg)
+	task := TaskStats{}
+	if in.EffortStats != nil {
+		task = *in.EffortStats
+	} else {
+		task = summarize(in.Attempts, cfg)
+	}
+	recent := TaskStats{}
+	if in.RecentFarmingFast != nil {
+		recent.FarmingFast = *in.RecentFarmingFast
+	} else {
+		recent = summarize(in.Recent, cfg)
+	}
 
 	// The legacy rule already charged this task for rapid wrong answers. Do not
 	// stack a second deduction on the same task; the existing penalty stands.
-	if task.legacyFired {
+	if task.LegacyFired {
 		return Decision{
 			Outcome:     OutcomeFull,
 			Reason:      ReasonLegacyPenalty,
@@ -471,30 +489,30 @@ func Evaluate(in Input) Decision {
 	// Farming is independent of accuracy: a long run of very fast correct
 	// answers on material already mastered is not practice, whether or not any
 	// answer was wrong.
-	if recent.farmingFast >= cfg.FarmingMinCorrect {
+	if recent.FarmingFast >= cfg.FarmingMinCorrect {
 		return penalize(in, cfg, ReasonFarming, task)
 	}
 
 	// A pattern of implausibly fast wrong answers. The legacy rule owns the
 	// sub-RushSeconds case when it fires; this catches the band between
 	// FastAnswerSeconds and RushSeconds, and hosts whose legacy counter is cold.
-	if task.attempts >= cfg.MinTaskAttempts && task.fastWrong >= cfg.MinFastWrong {
+	if task.Attempts >= cfg.MinTaskAttempts && task.FastWrong >= cfg.MinFastWrong {
 		return penalize(in, cfg, ReasonInsufficientEffort, task)
 	}
 
 	// The same wrong answer repeated unanswered is answer churn, not thinking.
 	// It is not a single wrong answer and not a low score.
-	if task.sameWrong >= cfg.MinSameWrong && task.correct == 0 {
+	if task.SameWrong >= cfg.MinSameWrong && task.Correct == 0 {
 		return penalize(in, cfg, ReasonRepeatedGuessing, task)
 	}
 
 	// Genuine difficulty: a full task of considered wrong answers, a failed
 	// mastery check or a low quiz score lands here with no note and no change.
-	if task.correct == 0 && task.maxDiff >= 0.7 {
+	if task.Correct == 0 && task.MaxDiff >= 0.7 {
 		return Decision{Outcome: OutcomeFull, Reason: ReasonGenuineDifficulty, Source: SourceEffort}
 	}
 
-	if cfg.EnableBonus && task.attempts >= 5 && task.correct == task.attempts && task.fastWrong == 0 && task.maxDiff >= 0.7 {
+	if cfg.EnableBonus && task.Attempts >= 5 && task.Correct == task.Attempts && task.FastWrong == 0 && task.MaxDiff >= 0.7 {
 		return Decision{
 			Outcome:     OutcomeBonus,
 			Amount:      cfg.BonusAmount,
@@ -522,17 +540,7 @@ func EvaluatePerformance(in Input) Decision {
 			Source:      SourceEffort,
 		}
 	}
-	if cfg.Disabled || cfg.Performance.Disabled || len(in.Attempts) == 0 {
-		return Decision{Outcome: OutcomeFull}
-	}
-
-	attempts := make([]AttemptSignal, 0, len(in.Attempts))
-	for _, a := range in.Attempts {
-		if !a.DontKnow {
-			attempts = append(attempts, a)
-		}
-	}
-	if len(attempts) == 0 {
+	if cfg.Disabled || cfg.Performance.Disabled || (len(in.Attempts) == 0 && in.PerformanceStats == nil) {
 		return Decision{Outcome: OutcomeFull}
 	}
 	// A task key is idempotent, so a performance verdict written before the
@@ -541,40 +549,61 @@ func EvaluatePerformance(in Input) Decision {
 		return Decision{Outcome: OutcomeFull}
 	}
 
-	task := summarize(attempts, cfg)
+	var task TaskStats
+	var expected float64
+	if in.PerformanceStats != nil {
+		task = *in.PerformanceStats
+		if task.Attempts == 0 {
+			return Decision{Outcome: OutcomeFull}
+		}
+		if in.ExpectedCorrect != nil {
+			expected = *in.ExpectedCorrect
+		}
+	} else {
+		attempts := make([]AttemptSignal, 0, len(in.Attempts))
+		for _, a := range in.Attempts {
+			if !a.DontKnow {
+				attempts = append(attempts, a)
+			}
+		}
+		if len(attempts) == 0 {
+			return Decision{Outcome: OutcomeFull}
+		}
+		task = summarize(attempts, cfg)
+		expected = expectedCorrect(attempts)
+	}
 	p := cfg.Performance
-	if task.attempts < p.MinAttempts {
+	if task.Attempts < p.MinAttempts {
 		return Decision{Outcome: OutcomeFull}
 	}
-	if task.legacyFired {
+	if task.LegacyFired {
 		return Decision{Outcome: OutcomeFull, Reason: ReasonLegacyPenalty, Source: SourceLegacy}
 	}
 
-	if task.correct == 0 && task.maxDiff >= 0.7 {
+	if task.Correct == 0 && task.MaxDiff >= 0.7 {
 		return Decision{Outcome: OutcomeFull, Reason: ReasonGenuineDifficulty, Source: SourcePerformance}
 	}
 
-	expected := expectedCorrect(attempts)
 	if expected <= 0 {
 		return Decision{Outcome: OutcomeFull}
 	}
-	ratio := float64(task.correct) / expected
+	ratio := float64(task.Correct) / expected
 
 	// A high-difficulty task is not made more culpable by a single correct
 	// answer. Without this branch, one correct answer could fall into the
 	// negative band while zero correct answers were fully exempt, so a learner
 	// could be punished for improving. Remove earned XP at most, never add the
 	// negative penalty on a task the difficulty itself explains.
-	if task.maxDiff >= 0.7 && ratio < p.NegativeRatio {
-		if task.xpEarned <= 0 {
+	if task.MaxDiff >= 0.7 && ratio < p.NegativeRatio {
+		if task.XPEarned <= 0 {
 			return Decision{Outcome: OutcomeFull, Reason: ReasonGenuineDifficulty, Source: SourcePerformance}
 		}
-		return performanceAdjustment(OutcomeZero, -task.xpEarned, ReasonGenuineDifficulty,
+		return performanceAdjustment(OutcomeZero, -task.XPEarned, ReasonGenuineDifficulty,
 			"The task was difficult. XP earned on it was removed, but no negative penalty was applied.")
 	}
 
-	if task.attempts >= p.NegativeMinAttempts && expected >= p.NegativeMinExpectedCorrect && ratio < p.NegativeRatio {
-		amount := -(task.xpEarned + p.NegativePenalty)
+	if task.Attempts >= p.NegativeMinAttempts && expected >= p.NegativeMinExpectedCorrect && ratio < p.NegativeRatio {
+		amount := -(task.XPEarned + p.NegativePenalty)
 		if amount >= 0 {
 			return Decision{
 				Outcome:     OutcomeZero,
@@ -589,7 +618,7 @@ func EvaluatePerformance(in Input) Decision {
 	}
 
 	if expected >= p.MinExpectedCorrect && ratio < p.AcceptableRatio {
-		if task.xpEarned <= 0 {
+		if task.XPEarned <= 0 {
 			return Decision{
 				Outcome:     OutcomeZero,
 				Reason:      ReasonPoorPerformance,
@@ -598,20 +627,20 @@ func EvaluatePerformance(in Input) Decision {
 				Source:      SourcePerformance,
 			}
 		}
-		return performanceAdjustment(OutcomeZero, -task.xpEarned, ReasonPoorPerformance,
+		return performanceAdjustment(OutcomeZero, -task.XPEarned, ReasonPoorPerformance,
 			"Task performance was poor, so the XP earned on this task was removed.")
 	}
 
 	if expected >= p.MinExpectedCorrect && ratio < p.GoodRatio {
-		if task.xpEarned <= 0 {
+		if task.XPEarned <= 0 {
 			return Decision{Outcome: OutcomeFull}
 		}
-		deduction := int(math.Round(float64(task.xpEarned) * p.AcceptableDeduction))
+		deduction := int(math.Round(float64(task.XPEarned) * p.AcceptableDeduction))
 		if deduction < 1 && p.AcceptableDeduction > 0 {
 			deduction = 1
 		}
-		if deduction > task.xpEarned {
-			deduction = task.xpEarned
+		if deduction > task.XPEarned {
+			deduction = task.XPEarned
 		}
 		if deduction <= 0 {
 			return Decision{Outcome: OutcomeFull}
@@ -620,8 +649,8 @@ func EvaluatePerformance(in Input) Decision {
 			"Task performance was acceptable, so part of the XP earned was removed.")
 	}
 
-	if cfg.EnableBonus && cfg.BonusAmount > 0 && task.attempts >= p.BonusMinAttempts &&
-		task.correct == task.attempts && (task.maxDiff >= 0.7 || ratio >= p.BonusRatio) {
+	if cfg.EnableBonus && cfg.BonusAmount > 0 && task.Attempts >= p.BonusMinAttempts &&
+		task.Correct == task.Attempts && (task.MaxDiff >= 0.7 || ratio >= p.BonusRatio) {
 		return Decision{
 			Outcome:     OutcomeBonus,
 			Amount:      cfg.BonusAmount,
@@ -666,6 +695,12 @@ func expectedCorrect(attempts []AttemptSignal) float64 {
 // itself evidence that one number cannot be read as a probability across
 // question families. Unknown or zero difficulty is treated as a neutral 50%,
 // not as a maximally easy question.
+// ExpectedCorrectForDifficulty exposes the per-attempt expected-correct prior
+// so callers that precompute task aggregates can add the current attempt.
+func ExpectedCorrectForDifficulty(difficulty float64) float64 {
+	return difficultyCorrectPrior(difficulty)
+}
+
 func difficultyCorrectPrior(difficulty float64) float64 {
 	if difficulty <= 0 {
 		return 0.50
@@ -738,7 +773,7 @@ func Combine(effort, performance Decision) Decision {
 	return effort
 }
 
-func penalize(in Input, cfg Config, reason ReasonCode, task taskStats) Decision {
+func penalize(in Input, cfg Config, reason ReasonCode, task TaskStats) Decision {
 	level := in.PriorAdjustments
 	if level > 2 {
 		level = 2
@@ -758,7 +793,7 @@ func penalize(in Input, cfg Config, reason ReasonCode, task taskStats) Decision 
 	}
 
 	outcome := OutcomeNegative
-	if task.correct > 0 {
+	if task.Correct > 0 {
 		// Some work in the task was productive, so this is a reduction of what
 		// the task earned rather than an extra charge on top of nothing.
 		outcome = OutcomePartial

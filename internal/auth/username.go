@@ -90,7 +90,15 @@ func (a *AuthService) EnsureUsername(studentID string) string {
 // BackfillUsernames assigns random handles to every student missing one
 // (pre-random-username OAuth accounts). Idempotent, safe to run at boot.
 func (a *AuthService) BackfillUsernames() (int, error) {
-	ids, err := a.repo.ListStudentsMissingUsernames()
+	var ids []string
+	var err error
+	if filtered, ok := a.repo.(interface {
+		ListStudentsNeedingUsernameBackfill() ([]string, error)
+	}); ok {
+		ids, err = filtered.ListStudentsNeedingUsernameBackfill()
+	} else {
+		ids, err = a.repo.ListStudentsMissingUsernames()
+	}
 	if err != nil {
 		return 0, err
 	}

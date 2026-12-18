@@ -122,6 +122,7 @@ func (a *AuthService) CompletePasswordReset(token, newPassword string) (string, 
 	if err := a.repo.BumpTokenVersion(studentID); err != nil {
 		return "", nil, err
 	}
+	a.invalidateTokenVersion(studentID)
 	st, err := a.repo.GetStudent(studentID)
 	if err != nil || st == nil {
 		return "", nil, fmt.Errorf("load student: %w", err)
@@ -181,5 +182,6 @@ func (a *AuthService) ChangePassword(studentID, currentPassword, newPassword str
 	if err := a.repo.BumpTokenVersion(studentID); err != nil {
 		return "", err
 	}
+	a.invalidateTokenVersion(studentID)
 	return a.issueToken(studentID)
 }

@@ -35,6 +35,16 @@ type effortObservation struct {
 	// signal. Performance waits for it; effort does not.
 	TaskComplete bool
 	At           time.Time
+
+	// Optional preloaded effort context from the study answer read path.
+	availableXP             int
+	priorDeductions         int
+	effortContextLoad       bool
+	precomputedEffort       *xppolicy.TaskStats
+	precomputedPerf         *xppolicy.TaskStats
+	precomputedExpected     *float64
+	precomputedFarming      *int
+	sameWrongSignatureCount int
 }
 
 // effortAssessment is a decision plus the observation that produced it. It is
@@ -68,6 +78,12 @@ func taskIDForEffort(taskKind, sessionID, conceptID string, now time.Time) strin
 
 // effortAnswerSignature is a one-way digest used only to notice the same wrong
 // answer repeated. It never leaves the database and is not reversible.
+// EffortAnswerSignature exposes the answer signature used by accountability
+// so the server can pass it with the preloaded study context.
+func EffortAnswerSignature(answer string) string {
+	return effortAnswerSignature(answer)
+}
+
 func effortAnswerSignature(answer string) string {
 	a := strings.ToLower(strings.TrimSpace(answer))
 	if a == "" {
@@ -129,64 +145,191 @@ func (e *Engine) assessEffort(o effortObservation, pendingAward int) effortAsses
 	if lookback < 6*time.Hour {
 		lookback = 6 * time.Hour
 	}
-	recent, err := store.EffortSignalsSince(o.StudentID, now.Add(-lookback), 400)
-	if err != nil {
-		log.Printf("warning: read effort signals for %s: %v", o.StudentID, err)
+	var recent []storage.EffortSignal
+	var err error
+	prior := 0
+	available := 0
+	if o.effortContextLoad {
+		available = o.availableXP
+		prior = o.priorDeductions
+	} else if ctxStore, ok := e.repo.(interface {
+		GetEffortContext(studentID string, signalsSince time.Time, limit int, deductionsSince time.Time) ([]storage.EffortSignal, int, int, error)
+	}); ok {
+		loaded, total, deductions, xerr := ctxStore.GetEffortContext(o.StudentID, now.Add(-lookback), 400, now.Add(-cfg.EscalationWindow))
+		if xerr != nil {
+			log.Printf("warning: get effort context for %s: %v", o.StudentID, xerr)
+		} else {
+			recent = loaded
+			available = total
+			prior = deductions
+		}
+	} else {
+		recent, err = store.EffortSignalsSince(o.StudentID, now.Add(-lookback), 400)
+		if err != nil {
+			log.Printf("warning: read effort signals for %s: %v", o.StudentID, err)
+		}
+		if xpStore, ok := e.repo.(interface {
+			GetXPWithDeductions(studentID string, since time.Time) (int, int, int, error)
+		}); ok {
+			total, _, deductions, xerr := xpStore.GetXPWithDeductions(o.StudentID, now.Add(-cfg.EscalationWindow))
+			if xerr != nil {
+				log.Printf("warning: get xp with deductions for %s: %v", o.StudentID, xerr)
+			} else {
+				available = total
+				prior = deductions
+			}
+		} else {
+			prior, err = store.CountXPDeductions(o.StudentID, now.Add(-cfg.EscalationWindow))
+			if err != nil {
+				log.Printf("warning: count xp deductions for %s: %v", o.StudentID, err)
+				prior = 0
+			}
+			available, _, err = e.repo.GetXP(o.StudentID)
+			if err != nil {
+				available = 0
+			}
+		}
 	}
 
-	attempts := make([]xppolicy.AttemptSignal, 0, 8)
-	recentAttempts := make([]xppolicy.AttemptSignal, 0, len(recent)+1)
-	farmingFrom := now.Add(-cfg.FarmingWindow)
-	seenCurrent := false
-	for _, s := range recent {
-		if s.TaskKind == o.TaskKind && s.TaskID == o.TaskID && s.AttemptKey == o.AttemptKey {
-			seenCurrent = true
+	var attempts []xppolicy.AttemptSignal
+	var recentAttempts []xppolicy.AttemptSignal
+	if !o.effortContextLoad {
+		attempts = make([]xppolicy.AttemptSignal, 0, 8)
+		recentAttempts = make([]xppolicy.AttemptSignal, 0, len(recent)+1)
+		farmingFrom := now.Add(-cfg.FarmingWindow)
+		seenCurrent := false
+		for _, s := range recent {
+			if s.TaskKind == o.TaskKind && s.TaskID == o.TaskID && s.AttemptKey == o.AttemptKey {
+				seenCurrent = true
+			}
+			if s.TaskKind == o.TaskKind && s.TaskID == o.TaskID {
+				attempts = append(attempts, effortAttemptSignal(s))
+			}
+			if !s.CreatedAt.Before(farmingFrom) {
+				recentAttempts = append(recentAttempts, effortAttemptSignal(s))
+			}
 		}
-		if s.TaskKind == o.TaskKind && s.TaskID == o.TaskID {
-			attempts = append(attempts, effortAttemptSignal(s))
+		if !seenCurrent {
+			attempts = append(attempts, effortAttemptSignal(sig))
+			recentAttempts = append(recentAttempts, effortAttemptSignal(sig))
 		}
-		if !s.CreatedAt.Before(farmingFrom) {
-			recentAttempts = append(recentAttempts, effortAttemptSignal(s))
-		}
-	}
-	if !seenCurrent {
-		attempts = append(attempts, effortAttemptSignal(sig))
-		recentAttempts = append(recentAttempts, effortAttemptSignal(sig))
 	}
 
-	prior, err := store.CountXPDeductions(o.StudentID, now.Add(-cfg.EscalationWindow))
-	if err != nil {
-		log.Printf("warning: count xp deductions for %s: %v", o.StudentID, err)
-		prior = 0
-	}
-	available, _, err := e.repo.GetXP(o.StudentID)
-	if err != nil {
-		available = 0
-	}
 	if pendingAward > 0 {
 		available += pendingAward
 	}
 
+	preEffort := o.precomputedEffort
+	prePerf := o.precomputedPerf
+	preExpected := o.precomputedExpected
+	preFarming := o.precomputedFarming
+	if o.effortContextLoad && preEffort != nil && prePerf != nil {
+		es := *preEffort
+		ps := *prePerf
+		applyCurrent := func(t *xppolicy.TaskStats) {
+			t.Attempts++
+			if o.Correct {
+				t.Correct++
+				if o.Elapsed >= 0 && o.Elapsed < cfg.FarmingFastSeconds {
+					t.FastCorrect++
+				}
+			} else if !o.DontKnow {
+				if o.Elapsed >= 0 && o.Elapsed < cfg.FastAnswerSeconds {
+					t.FastWrong++
+				}
+				if o.Elapsed >= 0 && o.Elapsed < cfg.SameWrongSeconds && sig.AnswerSignature != "" {
+					cnt := o.sameWrongSignatureCount + 1
+					if cnt > t.SameWrong {
+						t.SameWrong = cnt
+					}
+				}
+			}
+			if o.LegacyPenalty {
+				t.LegacyFired = true
+			}
+			if o.Difficulty > t.MaxDiff {
+				t.MaxDiff = o.Difficulty
+			}
+			t.TotalElapsed += o.Elapsed
+			if o.XPEarned > 0 {
+				t.XPEarned += o.XPEarned
+			}
+		}
+		applyCurrent(&es)
+		if !o.DontKnow {
+			applyCurrent(&ps)
+		}
+		expected := 0.0
+		if preExpected != nil {
+			expected = *preExpected
+		}
+		if !o.DontKnow {
+			expected += xppolicy.ExpectedCorrectForDifficulty(o.Difficulty)
+		}
+		farming := 0
+		if preFarming != nil {
+			farming = *preFarming
+		}
+		if o.Correct && o.Mastered && o.Elapsed >= 0 && o.Elapsed < cfg.FarmingFastSeconds {
+			farming++
+		}
+		preEffort = &es
+		prePerf = &ps
+		preExpected = &expected
+		preFarming = &farming
+	}
 	in := xppolicy.Input{
-		TaskKind:         o.TaskKind,
-		TaskID:           o.TaskID,
-		Attempts:         attempts,
-		Recent:           recentAttempts,
-		PriorAdjustments: prior,
-		AvailableXP:      available,
-		TaskComplete:     o.TaskComplete,
-		Config:           cfg,
+		TaskKind:          o.TaskKind,
+		TaskID:            o.TaskID,
+		Attempts:          attempts,
+		Recent:            recentAttempts,
+		PriorAdjustments:  prior,
+		AvailableXP:       available,
+		TaskComplete:      o.TaskComplete,
+		Config:            cfg,
+		EffortStats:       preEffort,
+		PerformanceStats:  prePerf,
+		ExpectedCorrect:   preExpected,
+		RecentFarmingFast: preFarming,
 	}
 	out.decision = xppolicy.Combine(xppolicy.Evaluate(in), xppolicy.EvaluatePerformance(in))
 	e.accountabilityStats.recordDecision(out.decision)
+	attemptsCount := len(attempts)
+	if o.effortContextLoad && o.precomputedEffort != nil {
+		attemptsCount = o.precomputedEffort.Attempts + 1
+	}
 	if o.TaskKind != xppolicy.TaskDiagnostic {
 		if !o.TaskComplete {
 			e.accountabilityStats.recordIncomplete()
-		} else if len(attempts) < cfg.Performance.MinAttempts {
+		} else if attemptsCount < cfg.Performance.MinAttempts {
 			e.accountabilityStats.recordShortTask()
 		}
 	}
 	return out
+}
+
+func precomputedTaskStats(stats *xppolicy.TaskStats, loaded bool) *xppolicy.TaskStats {
+	if !loaded {
+		return nil
+	}
+	copy := *stats
+	return &copy
+}
+
+func precomputedFloat(v *float64, loaded bool) *float64 {
+	if !loaded {
+		return nil
+	}
+	copy := *v
+	return &copy
+}
+
+func precomputedInt(v *int, loaded bool) *int {
+	if !loaded {
+		return nil
+	}
+	copy := *v
+	return &copy
 }
 
 func effortAttemptSignal(s storage.EffortSignal) xppolicy.AttemptSignal {

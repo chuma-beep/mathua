@@ -879,14 +879,15 @@ func main() {
 			}
 		}()
 		go func() {
-			if err := eng.ProcessStudyEffects("", 50); err != nil {
-				log.Printf("outbox: initial drain: %v", err)
-			}
-			ticker := time.NewTicker(5 * time.Second)
-			defer ticker.Stop()
-			for range ticker.C {
-				if err := eng.ProcessStudyEffects("", 50); err != nil {
+			for {
+				started := time.Now()
+				if err := eng.ProcessStudyEffects("", 500); err != nil {
 					log.Printf("outbox: drain: %v", err)
+					time.Sleep(time.Second)
+					continue
+				}
+				if time.Since(started) < 100*time.Millisecond {
+					time.Sleep(250 * time.Millisecond)
 				}
 			}
 		}()

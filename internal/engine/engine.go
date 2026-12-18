@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"hash/fnv"
 	"log"
+	"os"
 	"regexp"
 	"sort"
 	"strings"
@@ -140,6 +141,11 @@ const (
 	studyAnchorMaxEntries = 64
 )
 
+type persistedStudyAnchor struct {
+	blob    string
+	expires time.Time
+}
+
 // isFutureRFC3339 reports whether exp (RFC3339 UTC) is still in the future.
 // Unparseable timestamps are treated as expired (fail closed).
 func isFutureRFC3339(exp string) bool {
@@ -271,6 +277,21 @@ type Engine struct {
 	// H1b: server-side anchors for the study seam, the answer each served
 	// question must be graded against plus the explanation owed for it.
 	studyAnchor map[string]string
+	// studyAnchorDecoded caches the decoded anchor map for each key. Decoding
+	// the JSON blob on every answer and every merge was a measurable share of
+	// request CPU. Maps published here are treated as immutable; writers build
+	// a new map and swap it under e.mu.
+	studyAnchorDecoded map[string]map[string]Anchor
+	// studyAnchorPersisted records the last blob written to server_sessions for
+	// a key, so repeated practice serves of the same questions skip a database
+	// write while the durable row is still fresh.
+	studyAnchorPersisted map[string]persistedStudyAnchor
+	// Batched anchor persistence. When MATHUA_BATCH_ANCHORS=1 and the store
+	// supports a batched upsert, practice serves queue their durable write and
+	// a short-interval flusher coalesces bursts into one round trip.
+	anchorWriteMu        sync.Mutex
+	anchorWritePending   map[string]storage.ServerSessionWrite
+	anchorFlusherStarted bool
 	// Immediate remedial queue from quiz misses (studentID → conceptIDs).
 	// In-memory by design, same as diag/quiz sessions: a restart just means
 	// a retake; weakness propagation (+0.2/miss) is the durable signal.
@@ -337,29 +358,30 @@ func WithEffortPolicy(cfg xppolicy.Config) Option {
 
 func New(repo storage.Repository, dag *concepts.DAG, reg *generator.Registry, ll *lessons.Loader, planner *planning.Planner, opts ...Option) *Engine {
 	e := &Engine{
-		dag:           dag,
-		repo:          repo,
-		sched:         scheduler.New(dag),
-		registry:      reg,
-		gr:            grader.NewRouter(),
-		machine:       &mastery.Machine{},
-		scorer:        scoring.NewUpdater(dag, repo),
-		lboard:        leaderboard.NewComputer(repo),
-		diag:          diagnostic.NewEngine(dag, reg),
-		ll:            ll,
-		planner:       planner,
-		fireMode:      fire.Shadow,
-		fireConfig:    fire.ParseConfig("shadow", "", "", ""),
-		sessions:      make(map[string]*activeSession),
-		activePath:    make(map[string]map[string]bool),
-		studyMisses:   make(map[string]int),
-		studyRush:     make(map[string]int),
-		studySessions: make(map[string]string),
-		studyAnchor:   make(map[string]string),
-		quizRemedial:  make(map[string][]string),
-		resetGen:      make(map[string]uint64),
-		kpStates:      make(map[string]*mastery.KPStateMachine),
-		effortConfig:  xppolicy.DefaultConfig(),
+		dag:                dag,
+		repo:               repo,
+		sched:              scheduler.New(dag),
+		registry:           reg,
+		gr:                 grader.NewRouter(),
+		machine:            &mastery.Machine{},
+		scorer:             scoring.NewUpdater(dag, repo),
+		lboard:             leaderboard.NewComputer(repo),
+		diag:               diagnostic.NewEngine(dag, reg),
+		ll:                 ll,
+		planner:            planner,
+		fireMode:           fire.Shadow,
+		fireConfig:         fire.ParseConfig("shadow", "", "", ""),
+		sessions:           make(map[string]*activeSession),
+		activePath:         make(map[string]map[string]bool),
+		studyMisses:        make(map[string]int),
+		studyRush:          make(map[string]int),
+		studySessions:      make(map[string]string),
+		studyAnchor:        make(map[string]string),
+		studyAnchorDecoded: make(map[string]map[string]Anchor),
+		quizRemedial:       make(map[string][]string),
+		resetGen:           make(map[string]uint64),
+		kpStates:           make(map[string]*mastery.KPStateMachine),
+		effortConfig:       xppolicy.DefaultConfig(),
 	}
 	for _, opt := range opts {
 		if opt != nil {
@@ -467,11 +489,116 @@ func (e *Engine) SetStudyAnchor(studentID, conceptID, expected string) {
 // The server_sessions kind deliberately stays "study_expected": the stored
 // value is an opaque JSON blob, and renaming the kind would touch every reset
 // statement in both stores plus their tests for no behavioural gain.
+var (
+	anchorBatchOnce sync.Once
+	anchorBatchOn   bool
+)
+
+func anchorBatchingEnabled() bool {
+	anchorBatchOnce.Do(func() {
+		anchorBatchOn = os.Getenv("MATHUA_BATCH_ANCHORS") == "1"
+	})
+	return anchorBatchOn
+}
+
+// persistStudyAnchor writes one anchor row, or queues it for the batched
+// flusher when batching is enabled and the repository supports it.
+func (e *Engine) persistStudyAnchor(key, blobText string, expires time.Time) {
+	if e.repo == nil {
+		return
+	}
+	exp := expires.Format(time.RFC3339)
+	if anchorBatchingEnabled() {
+		if _, ok := e.repo.(interface {
+			UpsertServerSessionsBatch(rows []storage.ServerSessionWrite) error
+		}); ok {
+			e.enqueueAnchorWrite(storage.ServerSessionWrite{
+				Kind: serverSessionStudyExpected, Key: key, Value: blobText, ExpiresAt: exp,
+			})
+			return
+		}
+	}
+	if err := e.repo.UpsertServerSession(serverSessionStudyExpected, key, blobText, exp); err != nil {
+		log.Printf("warning: persist study anchor %s: %v", key, err)
+		return
+	}
+	e.mu.Lock()
+	if e.studyAnchorPersisted == nil {
+		e.studyAnchorPersisted = make(map[string]persistedStudyAnchor)
+	}
+	if e.studyAnchor[key] == blobText {
+		e.studyAnchorPersisted[key] = persistedStudyAnchor{blob: blobText, expires: expires}
+	}
+	e.mu.Unlock()
+}
+
+func (e *Engine) enqueueAnchorWrite(row storage.ServerSessionWrite) {
+	e.anchorWriteMu.Lock()
+	if e.anchorWritePending == nil {
+		e.anchorWritePending = make(map[string]storage.ServerSessionWrite)
+	}
+	e.anchorWritePending[row.Key] = row
+	if !e.anchorFlusherStarted {
+		e.anchorFlusherStarted = true
+		go e.anchorWriteFlusher()
+	}
+	e.anchorWriteMu.Unlock()
+}
+
+func (e *Engine) anchorWriteFlusher() {
+	ticker := time.NewTicker(100 * time.Millisecond)
+	defer ticker.Stop()
+	for range ticker.C {
+		e.flushAnchorWrites()
+	}
+}
+
+func (e *Engine) flushAnchorWrites() {
+	e.anchorWriteMu.Lock()
+	if len(e.anchorWritePending) == 0 {
+		e.anchorWriteMu.Unlock()
+		return
+	}
+	batch := make([]storage.ServerSessionWrite, 0, len(e.anchorWritePending))
+	for key, row := range e.anchorWritePending {
+		batch = append(batch, row)
+		delete(e.anchorWritePending, key)
+	}
+	e.anchorWriteMu.Unlock()
+	store, ok := e.repo.(interface {
+		UpsertServerSessionsBatch(rows []storage.ServerSessionWrite) error
+	})
+	if !ok {
+		return
+	}
+	if err := store.UpsertServerSessionsBatch(batch); err != nil {
+		log.Printf("warning: persist %d study anchors: %v", len(batch), err)
+		return
+	}
+	e.mu.Lock()
+	if e.studyAnchorPersisted == nil {
+		e.studyAnchorPersisted = make(map[string]persistedStudyAnchor)
+	}
+	for _, row := range batch {
+		if e.studyAnchor[row.Key] != row.Value {
+			continue
+		}
+		exp, err := time.Parse(time.RFC3339, row.ExpiresAt)
+		if err != nil {
+			continue
+		}
+		e.studyAnchorPersisted[row.Key] = persistedStudyAnchor{blob: row.Value, expires: exp}
+	}
+	e.mu.Unlock()
+}
+
 func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map[string]Anchor) {
 	if len(byQuestion) == 0 {
 		return
 	}
 	key := studentID + "|" + conceptID
+	now := time.Now().UTC()
+	expires := now.Add(studyAnchorTTL)
 
 	// Read-merge-write under one lock. Two serves racing could otherwise
 	// interleave and drop a batch even though each merge was individually
@@ -480,16 +607,25 @@ func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map
 	if e.studyAnchor == nil {
 		e.studyAnchor = make(map[string]string)
 	}
-	merged := make(map[string]Anchor, len(byQuestion))
-	// Only decode a blob that actually exists. decodeStudyAnchor's final
-	// fallback for unparseable input is a single ""-keyed entry, so handing it
-	// an empty string would plant a phantom empty anchor -- and studyAnchorFor
-	// falls back to the "" key, which would then report every unknown question
-	// as "found" (with an empty answer).
-	if existing := e.studyAnchor[key]; existing != "" {
+	if e.studyAnchorDecoded == nil {
+		e.studyAnchorDecoded = make(map[string]map[string]Anchor)
+	}
+	var merged map[string]Anchor
+	changed := false
+	if cached, ok := e.studyAnchorDecoded[key]; ok {
+		merged = make(map[string]Anchor, len(cached)+len(byQuestion))
+		for q, a := range cached {
+			merged[q] = a
+		}
+	} else if existing := e.studyAnchor[key]; existing != "" {
 		merged = decodeStudyAnchor(existing)
+	} else {
+		merged = make(map[string]Anchor, len(byQuestion))
 	}
 	for question, anchor := range byQuestion {
+		if old, ok := merged[question]; !ok || old != anchor {
+			changed = true
+		}
 		merged[question] = anchor
 	}
 	if len(merged) > studyAnchorMaxEntries {
@@ -503,10 +639,33 @@ func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map
 				continue
 			}
 			delete(merged, question)
+			changed = true
 			if len(merged) <= studyAnchorMaxEntries {
 				break
 			}
 		}
+	}
+	if !changed {
+		// Same batch already served: keep the decoded cache warm and avoid
+		// re-marshalling. Only rewrite the durable row if its expiry is close.
+		e.studyAnchorDecoded[key] = merged
+		if e.repo == nil {
+			e.mu.Unlock()
+			return
+		}
+		if persisted, ok := e.studyAnchorPersisted[key]; ok &&
+			persisted.blob == e.studyAnchor[key] &&
+			persisted.expires.After(now.Add(studyAnchorTTL/2)) {
+			e.mu.Unlock()
+			return
+		}
+		blobText := e.studyAnchor[key]
+		e.mu.Unlock()
+		if blobText == "" {
+			return
+		}
+		e.persistStudyAnchor(key, blobText, expires)
+		return
 	}
 	blob, err := json.Marshal(merged)
 	if err != nil {
@@ -514,14 +673,21 @@ func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map
 		log.Printf("warning: marshal study anchor %s: %v", key, err)
 		return
 	}
-	e.studyAnchor[key] = string(blob)
+	blobText := string(blob)
+	e.studyAnchor[key] = blobText
+	e.studyAnchorDecoded[key] = merged
+	skipPersist := false
+	if e.repo != nil {
+		if persisted, ok := e.studyAnchorPersisted[key]; ok &&
+			persisted.blob == blobText &&
+			persisted.expires.After(now.Add(studyAnchorTTL/2)) {
+			skipPersist = true
+		}
+	}
 	e.mu.Unlock()
 
-	if e.repo != nil {
-		exp := time.Now().UTC().Add(studyAnchorTTL).Format(time.RFC3339)
-		if err := e.repo.UpsertServerSession(serverSessionStudyExpected, key, string(blob), exp); err != nil {
-			log.Printf("warning: persist study anchor %s: %v", key, err)
-		}
+	if e.repo != nil && !skipPersist {
+		e.persistStudyAnchor(key, blobText, expires)
 	}
 }
 
@@ -531,21 +697,57 @@ func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map
 func (e *Engine) studyAnchorFor(studentID, conceptID, question string) (Anchor, bool) {
 	key := studentID + "|" + conceptID
 	e.mu.Lock()
-	blob, ok := e.studyAnchor[key]
+	byQuestion, ok := e.studyAnchorDecoded[key]
+	blob, hasBlob := e.studyAnchor[key]
 	e.mu.Unlock()
+	if !ok && hasBlob {
+		decoded := decodeStudyAnchor(blob)
+		e.mu.Lock()
+		if existing, found := e.studyAnchorDecoded[key]; found {
+			byQuestion = existing
+		} else {
+			e.studyAnchorDecoded[key] = decoded
+			byQuestion = decoded
+		}
+		e.mu.Unlock()
+		ok = true
+	}
 	if !ok && e.repo != nil {
-		if v, exp, found, err := e.repo.GetServerSession(serverSessionStudyExpected, key); err == nil && found {
-			if exp == "" || isFutureRFC3339(exp) {
-				blob, ok = v, true
+		attempts := 1
+		if anchorBatchingEnabled() {
+			// Another replica may have served the practice and not flushed its
+			// batched anchor yet. Wait one flush window before declaring the
+			// anchor missing.
+			attempts = 2
+		}
+		for attempt := 0; attempt < attempts && !ok; attempt++ {
+			if attempt > 0 {
+				time.Sleep(120 * time.Millisecond)
 			}
-		} else if err != nil {
-			log.Printf("warning: read study anchor %s: %v", key, err)
+			if v, exp, found, err := e.repo.GetServerSession(serverSessionStudyExpected, key); err == nil && found {
+				if exp == "" || isFutureRFC3339(exp) {
+					decoded := decodeStudyAnchor(v)
+					e.mu.Lock()
+					if existing, found := e.studyAnchorDecoded[key]; found {
+						byQuestion = existing
+					} else {
+						e.studyAnchorDecoded[key] = decoded
+						if e.studyAnchor != nil {
+							e.studyAnchor[key] = v
+						}
+						byQuestion = decoded
+					}
+					e.mu.Unlock()
+					ok = true
+				}
+			} else if err != nil {
+				log.Printf("warning: read study anchor %s: %v", key, err)
+			}
 		}
 	}
 	if !ok {
 		return Anchor{}, false
 	}
-	byQuestion := decodeStudyAnchor(blob)
 	if question != "" {
 		if a, found := byQuestion[question]; found {
 			return a, true
@@ -711,7 +913,14 @@ func (e *Engine) accommodatedThreshold(studentID string, base float64) float64 {
 		return base
 	}
 	raw, err := e.repo.GetSettings(studentID)
-	if err != nil || raw == "" || raw == "{}" {
+	if err != nil {
+		return base
+	}
+	return e.accommodatedThresholdSettings(base, raw)
+}
+
+func (e *Engine) accommodatedThresholdSettings(base float64, raw string) float64 {
+	if base <= 0 || raw == "" || raw == "{}" {
 		return base
 	}
 	var cfg struct {
@@ -2057,7 +2266,7 @@ func (e *Engine) SubmitAnswer(sessionID, studentID, attemptID, answer string, el
 // is a stronger source than a caller could supply, for the same reason the expected answer
 // does.
 func (e *Engine) SubmitStudyAnswer(studentID, conceptID, answer string, elapsedSeconds float64, questionText string) (*AnswerResult, error) {
-	return e.submitStudyAnswer(studentID, conceptID, answer, elapsedSeconds, questionText, "")
+	return e.submitStudyAnswer(studentID, conceptID, answer, elapsedSeconds, questionText, "", nil, false, nil, false, "", "", false, nil, true)
 }
 
 // SubmitStudyAnswerWithSubmission is the idempotent study path. submissionID
@@ -2065,10 +2274,24 @@ func (e *Engine) SubmitStudyAnswer(studentID, conceptID, answer string, elapsedS
 // layer. The same id with the same payload returns the stored response and
 // writes nothing; the same id with a different payload is refused.
 func (e *Engine) SubmitStudyAnswerWithSubmission(studentID, conceptID, answer string, elapsedSeconds float64, questionText, submissionID string) (*AnswerResult, error) {
+	return e.SubmitStudyAnswerWithSubmissionAndProgress(studentID, conceptID, answer, elapsedSeconds, questionText, submissionID, nil, false, nil, false)
+}
+
+// SubmitStudyAnswerWithSubmissionAndProgress is SubmitStudyAnswerWithSubmission
+// with a progress row the caller already loaded. progressLoaded distinguishes
+// "no row yet" (nil, loaded) from "caller did not load it".
+func (e *Engine) SubmitStudyAnswerWithSubmissionAndProgress(studentID, conceptID, answer string, elapsedSeconds float64, questionText, submissionID string, progress *storage.ConceptProgress, progressLoaded bool, topicSpeed *storage.TopicSpeed, topicSpeedLoaded bool) (*AnswerResult, error) {
+	return e.SubmitStudyAnswerWithSubmissionAndProgressAnalytics(studentID, conceptID, answer, elapsedSeconds, questionText, submissionID, progress, progressLoaded, topicSpeed, topicSpeedLoaded, "", "", false, nil, true)
+}
+
+// SubmitStudyAnswerWithSubmissionAndProgressAnalytics is the server path that
+// also records the learning_progression analytics event in the answer
+// transaction, so the answer does not pay for a second insert round trip.
+func (e *Engine) SubmitStudyAnswerWithSubmissionAndProgressAnalytics(studentID, conceptID, answer string, elapsedSeconds float64, questionText, submissionID string, progress *storage.ConceptProgress, progressLoaded bool, topicSpeed *storage.TopicSpeed, topicSpeedLoaded bool, analyticsDedupKey string, settings string, settingsLoaded bool, preloadedAux *storage.AnswerAuxContext, hasWeakProgress bool) (*AnswerResult, error) {
 	lock := e.studySubmissionLock(studentID)
 	lock.Lock()
 	defer lock.Unlock()
-	return e.submitStudyAnswer(studentID, conceptID, answer, elapsedSeconds, questionText, submissionID)
+	return e.submitStudyAnswer(studentID, conceptID, answer, elapsedSeconds, questionText, submissionID, progress, progressLoaded, topicSpeed, topicSpeedLoaded, analyticsDedupKey, settings, settingsLoaded, preloadedAux, hasWeakProgress)
 }
 
 func (e *Engine) studySubmissionLock(studentID string) *sync.Mutex {
@@ -2077,12 +2300,12 @@ func (e *Engine) studySubmissionLock(studentID string) *sync.Mutex {
 	return &e.submissionLocks[h.Sum32()%uint32(len(e.submissionLocks))]
 }
 
-func (e *Engine) submitStudyAnswer(studentID, conceptID, answer string, elapsedSeconds float64, questionText, submissionID string) (*AnswerResult, error) {
+func (e *Engine) submitStudyAnswer(studentID, conceptID, answer string, elapsedSeconds float64, questionText, submissionID string, progress *storage.ConceptProgress, progressLoaded bool, topicSpeed *storage.TopicSpeed, topicSpeedLoaded bool, analyticsDedupKey string, settings string, settingsLoaded bool, preloadedAux *storage.AnswerAuxContext, hasWeakProgress bool) (*AnswerResult, error) {
 	taskType := TaskLesson
 	if strings.HasSuffix(conceptID, ".word") {
 		taskType = TaskMultistep
 	}
-	return e.submitAnswerWithTask(studentID, conceptID, answer, "", elapsedSeconds, taskType, true, false, questionText, "", submissionID, "study", nil, "", false)
+	return e.submitAnswerWithTaskWithProgress(studentID, conceptID, answer, "", elapsedSeconds, taskType, true, false, questionText, "", submissionID, "study", nil, "", false, progress, progressLoaded, topicSpeed, topicSpeedLoaded, analyticsDedupKey, settings, settingsLoaded, preloadedAux, hasWeakProgress)
 }
 
 // SubmitQuizAnswer is the single-path quiz grader: TaskQuiz base XP (20),
@@ -2154,10 +2377,16 @@ func (e *Engine) SubmitTimedQuizDontKnowWithCompletion(studentID, conceptID, exp
 // current weakness, because that is a different number: it is the difficulty a *future*
 // question would get, not the one the learner just answered.
 func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected string, elapsedSeconds float64, taskType string, useAnchor bool, dontKnow bool, questionText string, servedItemGradingType string, submissionID, operation string, difficulty *float64, taskID string, taskComplete bool) (*AnswerResult, error) {
+	return e.submitAnswerWithTaskWithProgress(studentID, conceptID, answer, expected, elapsedSeconds, taskType, useAnchor, dontKnow, questionText, servedItemGradingType, submissionID, operation, difficulty, taskID, taskComplete, nil, false, nil, false, "", "", false, nil, true)
+}
+
+func (e *Engine) submitAnswerWithTaskWithProgress(studentID, conceptID, answer, expected string, elapsedSeconds float64, taskType string, useAnchor bool, dontKnow bool, questionText string, servedItemGradingType string, submissionID, operation string, difficulty *float64, taskID string, taskComplete bool, preloadedProgress *storage.ConceptProgress, progressLoaded bool, preloadedTopicSpeed *storage.TopicSpeed, topicSpeedLoaded bool, analyticsDedupKey string, settings string, settingsLoaded bool, preloadedAux *storage.AnswerAuxContext, hasWeakProgress bool) (*AnswerResult, error) {
 	if e.dag.Concept(conceptID) == nil {
 		return nil, fmt.Errorf("%w: %q", ErrUnknownConcept, conceptID)
 	}
 	itemGradingType := servedItemGradingType
+	servedAnchor := Anchor{}
+	servedAnchorFound := false
 	if useAnchor {
 		anchor, found := e.studyAnchorFor(studentID, conceptID, questionText)
 		if !found || anchor.Answer == "" {
@@ -2166,6 +2395,8 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 			// answer must never be graded against is a guess from the client.
 			return nil, ErrNoStudyAnchor
 		}
+		servedAnchor = anchor
+		servedAnchorFound = true
 		expected = anchor.Answer
 		itemGradingType = anchor.ItemGradingType
 		// The anchor is the record of what was served, so it wins over the argument. This
@@ -2200,7 +2431,11 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 		requiredStreak = c.MasteryThreshold.Streak
 		timeThreshold = c.MasteryThreshold.AvgTimeSeconds
 	}
-	timeThreshold = e.accommodatedThreshold(studentID, timeThreshold)
+	if settingsLoaded {
+		timeThreshold = e.accommodatedThresholdSettings(timeThreshold, settings)
+	} else {
+		timeThreshold = e.accommodatedThreshold(studentID, timeThreshold)
+	}
 	if timeThreshold == 0 {
 		timeThreshold = 10.0
 	}
@@ -2228,9 +2463,18 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 		return nil, fmt.Errorf("question served before account wipe: %w", ErrNoActiveQuestion)
 	}
 
-	progress, err := e.repo.GetProgress(studentID, conceptID)
-	if err != nil {
-		return nil, fmt.Errorf("get progress: %w", err)
+	var progress *storage.ConceptProgress
+	if progressLoaded {
+		if preloadedProgress != nil {
+			copy := *preloadedProgress
+			progress = &copy
+		}
+	} else {
+		var perr error
+		progress, perr = e.repo.GetProgress(studentID, conceptID)
+		if perr != nil {
+			return nil, fmt.Errorf("get progress: %w", perr)
+		}
 	}
 	if progress == nil {
 		progress = &storage.ConceptProgress{
@@ -2243,24 +2487,96 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 	if operation == "" {
 		operation = "study"
 	}
+	var auxCtx *storage.AnswerAuxContext
+	if preloadedAux != nil {
+		auxCtx = preloadedAux
+	} else if submissionID != "" {
+		if auxStore, ok := e.repo.(interface {
+			GetAnswerAuxContext(q storage.AnswerAuxQuery) (*storage.AnswerAuxContext, error)
+		}); ok {
+			cfg := xppolicy.NormalizeConfig(e.effortConfig)
+			lookback := cfg.FarmingWindow
+			if lookback < 6*time.Hour {
+				lookback = 6 * time.Hour
+			}
+			now := nowUTC()
+			effortKind := xppolicy.TaskStudy
+			if sourceForTaskType(taskType) == "quiz" {
+				effortKind = xppolicy.TaskQuiz
+				if operationOrDefault(operation) == "timed_quiz" {
+					effortKind = xppolicy.TaskTimedQuiz
+				}
+			}
+			effortTaskID := taskIDForEffort(effortKind, "", conceptID, now)
+			if taskID != "" {
+				effortTaskID = taskID
+			}
+			aux, auxErr := auxStore.GetAnswerAuxContext(storage.AnswerAuxQuery{
+				StudentID:          studentID,
+				ConceptID:          conceptID,
+				TaskKind:           effortKind,
+				TaskID:             effortTaskID,
+				AttemptsLimit:      mastery.EvidenceWindow,
+				SignalsSince:       now.Add(-lookback),
+				DeductionsSince:    now.Add(-cfg.EscalationWindow),
+				FarmingSince:       now.Add(-cfg.FarmingWindow),
+				FastAnswerSeconds:  cfg.FastAnswerSeconds,
+				FarmingFastSeconds: cfg.FarmingFastSeconds,
+				SameWrongSeconds:   cfg.SameWrongSeconds,
+				AnswerSignature:    effortAnswerSignature(answer),
+			})
+			if auxErr != nil {
+				log.Printf("warning: answer aux context for %s/%s: %v", studentID, conceptID, auxErr)
+			} else {
+				auxCtx = aux
+			}
+		}
+	}
 	ga := gradedAttempt{
-		attemptID:      fmt.Sprintf("task:%s:%s:%d", studentID, conceptID, nowUTC().UnixNano()),
-		studentID:      studentID,
-		conceptID:      conceptID,
-		requiredStreak: requiredStreak,
-		timeThreshold:  timeThreshold,
-		elapsed:        elapsedSeconds,
-		correct:        gr.Correct,
-		questionText:   questionText,
-		difficulty:     difficulty,
-		review:         false,
-		operation:      operation,
-		source:         sourceForTaskType(taskType),
+		attemptID:        fmt.Sprintf("task:%s:%s:%d", studentID, conceptID, nowUTC().UnixNano()),
+		studentID:        studentID,
+		conceptID:        conceptID,
+		requiredStreak:   requiredStreak,
+		timeThreshold:    timeThreshold,
+		elapsed:          elapsedSeconds,
+		correct:          gr.Correct,
+		questionText:     questionText,
+		difficulty:       difficulty,
+		review:           false,
+		operation:        operation,
+		source:           sourceForTaskType(taskType),
+		topicSpeed:       preloadedTopicSpeed,
+		topicSpeedLoaded: topicSpeedLoaded,
+	}
+	if auxCtx != nil {
+		ga.recentAttempts = auxCtx.RecentAttempts
+		ga.recentAttemptsLoaded = true
+		ga.effortStats = xppolicy.TaskStats{
+			Attempts: auxCtx.EffortStats.Attempts, Correct: auxCtx.EffortStats.Correct,
+			FastWrong: auxCtx.EffortStats.FastWrong, SameWrong: auxCtx.EffortStats.SameWrong,
+			FastCorrect: auxCtx.EffortStats.FastCorrect, LegacyFired: auxCtx.EffortStats.LegacyFired,
+			MaxDiff: auxCtx.EffortStats.MaxDiff, TotalElapsed: auxCtx.EffortStats.TotalElapsed,
+			XPEarned: auxCtx.EffortStats.XPEarned,
+		}
+		ga.performanceStats = xppolicy.TaskStats{
+			Attempts: auxCtx.PerformanceStats.Attempts, Correct: auxCtx.PerformanceStats.Correct,
+			FastWrong: auxCtx.PerformanceStats.FastWrong, SameWrong: auxCtx.PerformanceStats.SameWrong,
+			FastCorrect: auxCtx.PerformanceStats.FastCorrect, LegacyFired: auxCtx.PerformanceStats.LegacyFired,
+			MaxDiff: auxCtx.PerformanceStats.MaxDiff, TotalElapsed: auxCtx.PerformanceStats.TotalElapsed,
+			XPEarned: auxCtx.PerformanceStats.XPEarned,
+		}
+		ga.expectedCorrect = auxCtx.ExpectedCorrect
+		ga.recentFarmingFast = auxCtx.RecentFarmingFast
+		ga.sameWrongSigCount = auxCtx.SameWrongSignatureCount
+		ga.effortAvailableXP = auxCtx.XPTotal
+		ga.effortPriorDeductions = auxCtx.XPDeductions
+		ga.effortContextLoaded = true
 	}
 	var newStatus mastery.Status
 	var evidence mastery.Evidence
 	var topicSpeed *storage.TopicSpeed
 	var kpUpdate *kpStateUpdate
+	var err error
 	effortWasMastered := effortMastered(progress)
 	if submissionID != "" {
 		newStatus, evidence, topicSpeed, kpUpdate, err = e.computeGradedAttempt(progress, ga)
@@ -2278,7 +2594,9 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 	// ("Incorrect"), not teaching, so it is only a last resort for an anchor
 	// that predates the explanation being carried.
 	explanation := ""
-	if anchor, found := e.studyAnchorFor(studentID, conceptID, questionText); found {
+	if servedAnchorFound {
+		explanation = servedAnchor.Explanation
+	} else if anchor, found := e.studyAnchorFor(studentID, conceptID, questionText); found {
 		explanation = anchor.Explanation
 	}
 	if explanation == "" {
@@ -2304,7 +2622,7 @@ func (e *Engine) submitAnswerWithTask(studentID, conceptID, answer, expected str
 	xp := computeXPForTask(gr.Correct, elapsedSeconds, timeThreshold, progress.Streak, taskType)
 
 	if submissionID != "" {
-		return e.commitStudyAnswer(studentID, conceptID, submissionID, answer, elapsedSeconds, questionText, gr, progress, ga, attemptEntry, topicSpeed, kpUpdate, newStatus, evidence, explanation, xp, dontKnow, effortWasMastered, taskID, taskComplete || (operationOrDefault(operation) == "study" && !effortWasMastered && newStatus == mastery.StatusMastered))
+		return e.commitStudyAnswer(studentID, conceptID, submissionID, answer, elapsedSeconds, questionText, gr, progress, ga, attemptEntry, topicSpeed, kpUpdate, newStatus, evidence, explanation, xp, dontKnow, effortWasMastered, taskID, taskComplete || (operationOrDefault(operation) == "study" && !effortWasMastered && newStatus == mastery.StatusMastered), analyticsDedupKey, hasWeakProgress)
 	}
 
 	xpAttemptID, err := e.repo.RecordAttempt(attemptEntry)
@@ -2491,7 +2809,7 @@ func studyAnswerResponseJSON(res *AnswerResult) string {
 // computation are already finished; this function computes the response,
 // commits the attempt, progress, topic speed and XP in one transaction, then
 // runs the best-effort effects that are not part of the answer record.
-func (e *Engine) commitStudyAnswer(studentID, conceptID, submissionID, answer string, elapsed float64, questionText string, gr grader.Result, progress *storage.ConceptProgress, ga gradedAttempt, attemptEntry storage.AttemptEntry, topicSpeed *storage.TopicSpeed, kpUpdate *kpStateUpdate, newStatus mastery.Status, evidence mastery.Evidence, explanation string, xp int, dontKnow bool, effortWasMastered bool, taskID string, taskComplete bool) (*AnswerResult, error) {
+func (e *Engine) commitStudyAnswer(studentID, conceptID, submissionID, answer string, elapsed float64, questionText string, gr grader.Result, progress *storage.ConceptProgress, ga gradedAttempt, attemptEntry storage.AttemptEntry, topicSpeed *storage.TopicSpeed, kpUpdate *kpStateUpdate, newStatus mastery.Status, evidence mastery.Evidence, explanation string, xp int, dontKnow bool, effortWasMastered bool, taskID string, taskComplete bool, analyticsDedupKey string, hasWeakProgress bool) (*AnswerResult, error) {
 	store, ok := e.repo.(storage.StudySubmissionStore)
 	if !ok {
 		return nil, fmt.Errorf("idempotent study storage is not available")
@@ -2538,21 +2856,29 @@ func (e *Engine) commitStudyAnswer(studentID, conceptID, submissionID, answer st
 		effortTaskID = taskID
 	}
 	effortAssess := e.assessEffort(effortObservation{
-		StudentID:     studentID,
-		TaskKind:      effortKind,
-		TaskID:        effortTaskID,
-		ConceptID:     conceptID,
-		AttemptKey:    submissionID,
-		Answer:        answer,
-		Correct:       gr.Correct,
-		DontKnow:      dontKnow,
-		Mastered:      effortWasMastered,
-		LegacyPenalty: xp == xppolicy.RushPenalty,
-		Elapsed:       elapsed,
-		Difficulty:    effortDifficulty(ga.difficulty),
-		XPEarned:      xp,
-		TaskComplete:  taskComplete,
-		At:            effortNow,
+		StudentID:               studentID,
+		TaskKind:                effortKind,
+		TaskID:                  effortTaskID,
+		ConceptID:               conceptID,
+		AttemptKey:              submissionID,
+		Answer:                  answer,
+		Correct:                 gr.Correct,
+		DontKnow:                dontKnow,
+		Mastered:                effortWasMastered,
+		LegacyPenalty:           xp == xppolicy.RushPenalty,
+		Elapsed:                 elapsed,
+		Difficulty:              effortDifficulty(ga.difficulty),
+		XPEarned:                xp,
+		TaskComplete:            taskComplete,
+		At:                      effortNow,
+		availableXP:             ga.effortAvailableXP,
+		priorDeductions:         ga.effortPriorDeductions,
+		effortContextLoad:       ga.effortContextLoaded,
+		precomputedEffort:       precomputedTaskStats(&ga.effortStats, ga.effortContextLoaded),
+		precomputedPerf:         precomputedTaskStats(&ga.performanceStats, ga.effortContextLoaded),
+		precomputedExpected:     precomputedFloat(&ga.expectedCorrect, ga.effortContextLoaded),
+		precomputedFarming:      precomputedInt(&ga.recentFarmingFast, ga.effortContextLoaded),
+		sameWrongSignatureCount: ga.sameWrongSigCount,
 	}, max(xp, 0))
 	var effortSignal *storage.EffortSignal
 	adjustmentAmount := 0
@@ -2589,7 +2915,7 @@ func (e *Engine) commitStudyAnswer(studentID, conceptID, submissionID, answer st
 	}
 	responseJSON := studyAnswerResponseJSON(res)
 	var responseJSONForAdjustment func(applied int) string
-	if effortAssess.enabled {
+	if effortAssess.enabled && adjustmentAmount != 0 {
 		responseJSONForAdjustment = func(applied int) string {
 			xpAdjustment, xpNote, xpReasonCode := noteForApplied(effortAssess.decision, applied)
 			res.XPAdjustment = xpAdjustment
@@ -2616,7 +2942,23 @@ func (e *Engine) commitStudyAnswer(studentID, conceptID, submissionID, answer st
 		TopicSpeed:                topicSpeed,
 		XPAmount:                  xp,
 		XPReason:                  xpReasonForOperation(ga.operation),
-		Effects:                   e.studyEffectsFor(ga.source, conceptID, ga.attemptID, gr.Correct, halted, remedial),
+		Effects:                   e.filteredStudyEffects(ga.source, conceptID, ga.attemptID, gr.Correct, halted, remedial, hasWeakProgress || !gr.Correct || progress.WeaknessScore > 0.3),
+		RemoveRemedialConceptID: func() string {
+			if gr.Correct {
+				return conceptID
+			}
+			return ""
+		}(),
+		AnalyticsEventName: func() string {
+			if analyticsDedupKey != "" {
+				return "learning_progression"
+			}
+			return ""
+		}(),
+		AnalyticsDedupKey:  analyticsDedupKey,
+		AnalyticsConceptID: conceptID,
+		AnalyticsSource:    "study",
+		AnalyticsValue:     int64(xp),
 	})
 	if err != nil {
 		return nil, err
@@ -2900,12 +3242,12 @@ func (e *Engine) timedQuizCandidateWeakness(studentID string, progress map[strin
 	if len(progress) == 0 {
 		return nil
 	}
-	snapshots := e.conceptSnapshotsFrom(studentID, progress)
+	snapshots := e.eligibilitySnapshotsFrom(progress)
 	now := time.Now()
 	out := make(map[string]float64, len(progress))
-	for _, c := range e.dag.Order() {
-		p := progress[c.ID]
-		if p == nil || p.Status == string(mastery.StatusUnseen) {
+	for cid, p := range progress {
+		c := e.dag.Concept(cid)
+		if c == nil || p == nil || p.Status == string(mastery.StatusUnseen) {
 			continue
 		}
 		if p.Attempts == 0 {
@@ -2930,6 +3272,15 @@ func (e *Engine) HasQuizCandidates(studentID string) (bool, error) {
 	progress, err := e.repo.GetAllProgress(studentID)
 	if err != nil {
 		return false, fmt.Errorf("load quiz candidates: %w", err)
+	}
+	return e.HasQuizCandidatesWithProgress(studentID, progress)
+}
+
+// HasQuizCandidatesWithProgress is HasQuizCandidates for callers that already
+// loaded the learner's progress for the same request.
+func (e *Engine) HasQuizCandidatesWithProgress(studentID string, progress map[string]*storage.ConceptProgress) (bool, error) {
+	if studentID == "" {
+		return true, nil
 	}
 	return len(e.quizCandidateWeakness(studentID, progress)) > 0, nil
 }
@@ -3155,6 +3506,46 @@ func (e *Engine) ProgressWithMasteryPct(studentID string) (map[string]ProgressVi
 
 func (e *Engine) GetScores(studentID string) (*scoring.Scores, error) {
 	return e.scorer.Compute(studentID)
+}
+
+// GetScoresWithContext computes scores from a score context the caller already
+// loaded, so the scores endpoint reads the learner once.
+func (e *Engine) GetScoresWithContext(studentID string, ctx *storage.ScoreContext) (*scoring.Scores, error) {
+	return e.scorer.ComputeWithContext(studentID, ctx)
+}
+
+// LoadStudyContext loads the learner and effort context the study answer
+// endpoint needs in one query, when the repository supports it. A nil context
+// means the caller should use its individual fallback reads.
+func (e *Engine) LoadStudyContext(studentID, conceptID, answerSignature string) (*storage.StudyContext, error) {
+	store, ok := e.repo.(interface {
+		GetStudyContext(q storage.AnswerAuxQuery) (*storage.StudyContext, error)
+	})
+	if !ok {
+		return nil, nil
+	}
+	cfg := xppolicy.NormalizeConfig(e.effortConfig)
+	lookback := cfg.FarmingWindow
+	if lookback < 6*time.Hour {
+		lookback = 6 * time.Hour
+	}
+	now := nowUTC()
+	effortKind := xppolicy.TaskStudy
+	effortTaskID := taskIDForEffort(effortKind, "", conceptID, now)
+	return store.GetStudyContext(storage.AnswerAuxQuery{
+		StudentID:          studentID,
+		ConceptID:          conceptID,
+		TaskKind:           effortKind,
+		TaskID:             effortTaskID,
+		AttemptsLimit:      mastery.EvidenceWindow,
+		SignalsSince:       now.Add(-lookback),
+		DeductionsSince:    now.Add(-cfg.EscalationWindow),
+		FarmingSince:       now.Add(-cfg.FarmingWindow),
+		FastAnswerSeconds:  cfg.FastAnswerSeconds,
+		FarmingFastSeconds: cfg.FarmingFastSeconds,
+		SameWrongSeconds:   cfg.SameWrongSeconds,
+		AnswerSignature:    answerSignature,
+	})
 }
 
 func (e *Engine) GetDAG() *concepts.DAG {
@@ -3784,12 +4175,12 @@ func (e *Engine) quizCandidateWeakness(studentID string, progress map[string]*st
 	if len(progress) == 0 {
 		return nil
 	}
-	snapshots := e.conceptSnapshotsFrom(studentID, progress)
+	snapshots := e.eligibilitySnapshotsFrom(progress)
 	now := time.Now()
 	out := make(map[string]float64, len(progress))
-	for _, c := range e.dag.Order() {
-		p := progress[c.ID]
-		if p == nil || p.Status == string(mastery.StatusUnseen) {
+	for cid, p := range progress {
+		c := e.dag.Concept(cid)
+		if c == nil || p == nil || p.Status == string(mastery.StatusUnseen) {
 			continue
 		}
 		if p.Status == string(mastery.StatusMastered) || p.Status == "DECAYING" {
@@ -4157,27 +4548,31 @@ func attemptDifficulty(as *activeSession) *float64 {
 // A failed read is not fatal. With no window the ladder simply does not advance, and the
 // learner's next answer will see a full one. The alternative, advancing on no evidence,
 // would be mastery without a record of what it was based on.
-func (e *Engine) buildEvidenceWindow(studentID, conceptID string, current mastery.Attempt) mastery.Evidence {
+func (e *Engine) buildEvidenceWindow(studentID, conceptID string, current mastery.Attempt, preloaded []storage.AttemptEntry, preloadedLoaded bool) mastery.Evidence {
 	opts := mastery.EvidenceOptions{}
 	if c := e.dag.Concept(conceptID); c != nil {
 		opts.TimeThreshold = c.MasteryThreshold.AvgTimeSeconds
 	}
 
 	prior := make([]mastery.Attempt, 0, mastery.EvidenceWindow)
-	if e.repo != nil {
-		rows, err := e.repo.GetRecentAttemptsForConcept(studentID, conceptID, mastery.EvidenceWindow)
+	var rows []storage.AttemptEntry
+	if preloadedLoaded {
+		rows = preloaded
+	} else if e.repo != nil {
+		var err error
+		rows, err = e.repo.GetRecentAttemptsForConcept(studentID, conceptID, mastery.EvidenceWindow)
 		if err != nil {
 			log.Printf("warning: recent attempts for %s/%s: %v", studentID, conceptID, err)
-		} else {
-			for _, r := range rows {
-				prior = append(prior, mastery.Attempt{
-					Correct:    r.Correct,
-					Elapsed:    r.ElapsedSeconds,
-					Difficulty: r.Difficulty,
-					Instance:   r.Question,
-				})
-			}
+			rows = nil
 		}
+	}
+	for _, r := range rows {
+		prior = append(prior, mastery.Attempt{
+			Correct:    r.Correct,
+			Elapsed:    r.ElapsedSeconds,
+			Difficulty: r.Difficulty,
+			Instance:   r.Question,
+		})
 	}
 
 	window := make([]mastery.Attempt, 0, len(prior)+1)
@@ -4213,6 +4608,22 @@ type gradedAttempt struct {
 	// source is the stored attempt source: practice, review, quiz and so on.
 	// FIRe credit is only allocated from a qualifying practice attempt.
 	source string
+	// topicSpeed is an optional preloaded student_topic_speed row for the
+	// answer hot path. topicSpeedLoaded distinguishes a missing row from not
+	// loaded.
+	topicSpeed       *storage.TopicSpeed
+	topicSpeedLoaded bool
+	// Optional preloaded reads for the idempotent study answer path.
+	recentAttempts        []storage.AttemptEntry
+	recentAttemptsLoaded  bool
+	effortStats           xppolicy.TaskStats
+	performanceStats      xppolicy.TaskStats
+	expectedCorrect       float64
+	recentFarmingFast     int
+	sameWrongSigCount     int
+	effortAvailableXP     int
+	effortPriorDeductions int
+	effortContextLoaded   bool
 }
 
 // applyGradedAttempt is the single mastery authority.
@@ -4301,7 +4712,7 @@ func (e *Engine) computeGradedAttempt(progress *storage.ConceptProgress, o grade
 		Elapsed:    o.elapsed,
 		Difficulty: o.difficulty,
 		Instance:   o.questionText,
-	})
+	}, o.recentAttempts, o.recentAttemptsLoaded)
 
 	var kpSM *mastery.KPStateMachine
 	var kpUpdate *kpStateUpdate
@@ -4366,7 +4777,11 @@ func (e *Engine) computeGradedAttempt(progress *storage.ConceptProgress, o grade
 		Interval:    progress.SM2Interval,
 	}
 	learningSpeed := 1.0
-	if ts, err := e.repo.GetTopicSpeed(o.studentID, o.conceptID); err == nil && ts != nil {
+	if o.topicSpeedLoaded {
+		if o.topicSpeed != nil {
+			learningSpeed = o.topicSpeed.LearningSpeed
+		}
+	} else if ts, err := e.repo.GetTopicSpeed(o.studentID, o.conceptID); err == nil && ts != nil {
 		learningSpeed = ts.LearningSpeed
 	}
 	nextSM2 := scheduler.ComputeSM2WithSpeed(prevSM2, quality, learningSpeed)
@@ -4601,11 +5016,11 @@ func (e *Engine) allocateImplicitCreditErr(o gradedAttempt) error {
 // unique index rather than counted twice.
 func (e *Engine) BackfillWeeklyXP(now time.Time) (int, error) {
 	start := leaderboard.WeekStart(now)
-	attempts, err := e.repo.AttemptsSince(start)
+	attempts, err := e.repo.AttemptsMissingXPEventSince(start)
 	if err != nil {
 		return 0, err
 	}
-	replayed := 0
+	events := make([]storage.XPEvent, 0, len(attempts))
 	for _, a := range attempts {
 		if !a.Correct || a.Source == "diagnostic" || a.StudentID == "" || storage.IsGuestID(a.StudentID) {
 			continue
@@ -4620,15 +5035,17 @@ func (e *Engine) BackfillWeeklyXP(now time.Time) (int, error) {
 		if amount <= 0 {
 			continue
 		}
-		inserted, err := e.repo.RecordXPEvent(a.StudentID, amount, "replay", fmt.Sprintf("attempt:%d", a.ID))
-		if err != nil {
-			return replayed, err
-		}
-		if inserted {
-			replayed++
-		}
+		events = append(events, storage.XPEvent{
+			StudentID: a.StudentID,
+			Amount:    amount,
+			Reason:    "replay",
+			EventKey:  fmt.Sprintf("attempt:%d", a.ID),
+		})
 	}
-	return replayed, nil
+	if len(events) == 0 {
+		return 0, nil
+	}
+	return e.repo.RecordXPEventsBatch(events)
 }
 
 // resolveChoiceAnswer turns a tapped option letter into the option text the

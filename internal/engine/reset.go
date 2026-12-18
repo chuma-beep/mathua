@@ -77,9 +77,18 @@ func (e *Engine) ResetAccountProgress(studentID, phrase string) error {
 			delete(e.studyRush, k)
 		}
 	}
+	e.anchorWriteMu.Lock()
+	for k := range e.anchorWritePending {
+		if strings.HasPrefix(k, prefix) {
+			delete(e.anchorWritePending, k)
+		}
+	}
+	e.anchorWriteMu.Unlock()
 	for k := range e.studyAnchor {
 		if strings.HasPrefix(k, prefix) {
 			delete(e.studyAnchor, k)
+			delete(e.studyAnchorDecoded, k)
+			delete(e.studyAnchorPersisted, k)
 		}
 	}
 	for k := range e.kpStates {
@@ -132,9 +141,18 @@ func (e *Engine) DeleteAccount(studentID, phrase string) error {
 			delete(e.studyRush, k)
 		}
 	}
+	e.anchorWriteMu.Lock()
+	for k := range e.anchorWritePending {
+		if strings.HasPrefix(k, prefix) {
+			delete(e.anchorWritePending, k)
+		}
+	}
+	e.anchorWriteMu.Unlock()
 	for k := range e.studyAnchor {
 		if strings.HasPrefix(k, prefix) {
 			delete(e.studyAnchor, k)
+			delete(e.studyAnchorDecoded, k)
+			delete(e.studyAnchorPersisted, k)
 		}
 	}
 	for k := range e.kpStates {

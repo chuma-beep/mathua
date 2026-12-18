@@ -45,9 +45,139 @@ func NewUpdater(dag *concepts.DAG, repo storage.Repository) *Updater {
 }
 
 func (u *Updater) Compute(studentID string) (*Scores, error) {
-	progress, err := u.repo.GetAllProgress(studentID)
+	if ctxStore, ok := u.repo.(interface {
+		GetScoreContext(studentID string) (*storage.ScoreContext, error)
+	}); ok {
+		ctx, err := ctxStore.GetScoreContext(studentID)
+		if err != nil {
+			return nil, err
+		}
+		return u.ComputeWithContext(studentID, ctx)
+	}
+	return u.computeFromRepo(studentID)
+}
+
+// ComputeWithContext is Compute for a caller that already loaded the score
+// context. It avoids repeating the learner and quiz-gate reads.
+func (u *Updater) ComputeWithContext(studentID string, ctx *storage.ScoreContext) (*Scores, error) {
+	if ctx == nil {
+		return u.Compute(studentID)
+	}
+	progress := ctx.Progress
+	speeds := ctx.Speeds
+	if len(speeds) == 0 {
+		// The joined read only returns speeds that have a progress row; a
+		// learner with only legacy/standalone speed rows still needs them.
+		speeds, _ = u.repo.GetAllTopicSpeeds(studentID)
+	}
+	xpTotal, xpToday, dailyGoal, settingsRaw := ctx.XPTotal, ctx.XPToday, ctx.DailyXPGoal, ctx.Settings
+	monday := weekStart(time.Now().UTC())
+
+	mastered := 0
+	weeklyCount := 0
+	speedBonus := 0.0
+	for _, p := range progress {
+		if p.Status == string(mastery.StatusMastered) {
+			mastered++
+			if p.MasteredAt != nil && !p.MasteredAt.Before(monday) {
+				weeklyCount++
+			}
+			speedBonus += computeSpeedBonus(p)
+		}
+	}
+	weeklyScore := weeklyCount*100 + int(speedBonus)
+	lifetimePoints := mastered * 100
+	level := levels.Compute(mastered)
+	streak := computeCurrentStreak(progress)
+	if dailyGoal <= 0 {
+		dailyGoal = xp.DefaultDailyGoal
+	}
+	spacedReps := make(map[string]float64)
+	var speedSum float64
+	var speedCount int
+	for cid, ts := range speeds {
+		dark := ts.LearningSpeed * (0.3 + float64(ts.Repetitions)*0.15)
+		if dark > 1 {
+			dark = 1
+		}
+		spacedReps[cid] = math.Round(dark*100) / 100
+		speedSum += ts.LearningSpeed
+		speedCount++
+	}
+	avgSpeed := 1.0
+	if speedCount > 0 {
+		avgSpeed = speedSum / float64(speedCount)
+	}
+	var xpSinceQuiz int
+	var err error
+	if ctx.HasLastQuiz {
+		last := &storage.QuizCompletion{
+			StudentID:   studentID,
+			CompletedAt: ctx.LastQuizCompletedAt,
+			XPTotal:     ctx.LastQuizXPTotal,
+		}
+		xpSinceQuiz, err = storage.XPSinceLastQuizWithLast(u.repo, studentID, xpTotal, last)
+	} else {
+		xpSinceQuiz = ctx.PositiveXPTotal
+	}
 	if err != nil {
-		return nil, err
+		xpSinceQuiz = xpTotal
+		if xpSinceQuiz < 0 {
+			xpSinceQuiz = 0
+		}
+	}
+	return &Scores{
+		LifetimePoints:   lifetimePoints,
+		WeeklyScore:      weeklyScore,
+		SpeedBonus:       speedBonus,
+		ConceptsMastered: mastered,
+		CurrentStreak:    streak,
+		Level:            level,
+		XPTotal:          xpTotal,
+		XPToday:          xpToday,
+		DailyXPGoal:      dailyGoal,
+		SpacedReps:       spacedReps,
+		AvgLearningSpeed: math.Round(avgSpeed*100) / 100,
+		PausedUntil:      pausedUntilSettings(settingsRaw),
+		XPSinceQuiz:      xpSinceQuiz,
+		QuizDue:          xpSinceQuiz >= xp.QuizGateXP,
+		QuizGateXP:       xp.QuizGateXP,
+	}, nil
+}
+
+func (u *Updater) computeFromRepo(studentID string) (*Scores, error) {
+	var progress map[string]*storage.ConceptProgress
+	var speeds map[string]*storage.TopicSpeed
+	var xpTotal, xpToday, dailyGoal int
+	settingsRaw := "{}"
+	var err error
+	if ctxStore, ok := u.repo.(interface {
+		GetLearnerContext(studentID string) (*storage.LearnerContext, error)
+	}); ok {
+		ctx, cerr := ctxStore.GetLearnerContext(studentID)
+		if cerr != nil {
+			return nil, cerr
+		}
+		progress, speeds = ctx.Progress, ctx.Speeds
+		xpTotal, xpToday, dailyGoal, settingsRaw = ctx.XPTotal, ctx.XPToday, ctx.DailyXPGoal, ctx.Settings
+	} else {
+		progress, err = u.repo.GetAllProgress(studentID)
+		if err != nil {
+			return nil, err
+		}
+		speeds, _ = u.repo.GetAllTopicSpeeds(studentID)
+		xpTotal, xpToday, _ = u.repo.GetXP(studentID)
+		if st, serr := u.repo.GetStudent(studentID); serr == nil && st != nil && st.DailyXPGoal > 0 {
+			dailyGoal = st.DailyXPGoal
+		}
+		if settings, serr := u.repo.GetSettings(studentID); serr == nil {
+			settingsRaw = settings
+		}
+	}
+	if len(speeds) == 0 {
+		// The joined read only returns speeds that have a progress row; a
+		// learner with only legacy/standalone speed rows still needs them.
+		speeds, _ = u.repo.GetAllTopicSpeeds(studentID)
 	}
 	monday := weekStart(time.Now().UTC())
 
@@ -69,27 +199,23 @@ func (u *Updater) Compute(studentID string) (*Scores, error) {
 	lifetimePoints := mastered * 100
 	level := levels.Compute(mastered)
 	streak := computeCurrentStreak(progress)
-	xpTotal, xpToday, _ := u.repo.GetXP(studentID)
-	dailyGoal := xp.DefaultDailyGoal
-	if st, err := u.repo.GetStudent(studentID); err == nil && st != nil && st.DailyXPGoal > 0 {
-		dailyGoal = st.DailyXPGoal
+	if dailyGoal <= 0 {
+		dailyGoal = xp.DefaultDailyGoal
 	}
 
 	// PR 1.2: per-topic spaced-reps profile (blue-oval darkness) + avg learning speed
 	spacedReps := make(map[string]float64)
 	var speedSum float64
 	var speedCount int
-	if speeds, err := u.repo.GetAllTopicSpeeds(studentID); err == nil {
-		for cid, ts := range speeds {
-			// darkness = stability = repetitions * learning_speed clamped to [0,1] feel
-			dark := ts.LearningSpeed * (0.3 + float64(ts.Repetitions)*0.15)
-			if dark > 1 {
-				dark = 1
-			}
-			spacedReps[cid] = math.Round(dark*100) / 100
-			speedSum += ts.LearningSpeed
-			speedCount++
+	for cid, ts := range speeds {
+		// darkness = stability = repetitions * learning_speed clamped to [0,1] feel
+		dark := ts.LearningSpeed * (0.3 + float64(ts.Repetitions)*0.15)
+		if dark > 1 {
+			dark = 1
 		}
+		spacedReps[cid] = math.Round(dark*100) / 100
+		speedSum += ts.LearningSpeed
+		speedCount++
 	}
 	avgSpeed := 1.0
 	if speedCount > 0 {
@@ -99,7 +225,7 @@ func (u *Updater) Compute(studentID string) (*Scores, error) {
 	// XP earned since last completed quiz drives the quiz gate. Use the same
 	// storage helper as the engine so a negative lifetime balance cannot make
 	// the dashboard and the actual quiz start disagree.
-	xpSinceQuiz, err := storage.XPSinceLastQuiz(u.repo, studentID)
+	xpSinceQuiz, err := storage.XPSinceLastQuizWithTotal(u.repo, studentID, xpTotal)
 	if err != nil {
 		xpSinceQuiz = xpTotal
 		if xpSinceQuiz < 0 {
@@ -119,7 +245,7 @@ func (u *Updater) Compute(studentID string) (*Scores, error) {
 		DailyXPGoal:      dailyGoal,
 		SpacedReps:       spacedReps,
 		AvgLearningSpeed: math.Round(avgSpeed*100) / 100,
-		PausedUntil:      pausedUntil(u, studentID),
+		PausedUntil:      pausedUntilSettings(settingsRaw),
 		XPSinceQuiz:      xpSinceQuiz,
 		QuizDue:          xpSinceQuiz >= xp.QuizGateXP,
 		QuizGateXP:       xp.QuizGateXP,
@@ -129,7 +255,14 @@ func (u *Updater) Compute(studentID string) (*Scores, error) {
 // pausedUntil reads settings.pause_until (ISO date) if still in the future.
 func pausedUntil(u *Updater, studentID string) string {
 	raw, err := u.repo.GetSettings(studentID)
-	if err != nil || raw == "" || raw == "{}" {
+	if err != nil {
+		return ""
+	}
+	return pausedUntilSettings(raw)
+}
+
+func pausedUntilSettings(raw string) string {
+	if raw == "" || raw == "{}" {
 		return ""
 	}
 	var cfg struct {

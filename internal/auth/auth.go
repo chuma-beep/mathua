@@ -163,10 +163,77 @@ const (
 
 type AuthService struct {
 	repo storage.Repository
+
+	tokenMu       sync.Mutex
+	tokenVersions map[string]tokenVersionEntry
 }
+
+type tokenVersionEntry struct {
+	version int
+	expires time.Time
+}
+
+// tokenVersionCacheTTL bounds how long a password change or reset on another
+// replica can lag before an old token is rejected. Local changes invalidate
+// the cache immediately.
+const tokenVersionCacheTTL = 30 * time.Second
 
 func New(repo storage.Repository) *AuthService {
 	return &AuthService{repo: repo}
+}
+
+func (a *AuthService) cachedTokenVersion(studentID string) (int, error) {
+	now := time.Now()
+	a.tokenMu.Lock()
+	if entry, ok := a.tokenVersions[studentID]; ok && now.Before(entry.expires) {
+		a.tokenMu.Unlock()
+		return entry.version, nil
+	}
+	a.tokenMu.Unlock()
+
+	version, err := a.repo.TokenVersion(studentID)
+	if err != nil {
+		return 0, err
+	}
+	a.tokenMu.Lock()
+	if a.tokenVersions == nil {
+		a.tokenVersions = make(map[string]tokenVersionEntry)
+	}
+	if len(a.tokenVersions) > 10000 {
+		for id, entry := range a.tokenVersions {
+			if !now.Before(entry.expires) {
+				delete(a.tokenVersions, id)
+			}
+		}
+		if len(a.tokenVersions) > 10000 {
+			a.tokenVersions = make(map[string]tokenVersionEntry)
+		}
+	}
+	a.tokenVersions[studentID] = tokenVersionEntry{version: version, expires: now.Add(tokenVersionCacheTTL)}
+	a.tokenMu.Unlock()
+	return version, nil
+}
+
+func (a *AuthService) setCachedTokenVersion(studentID string, version int) {
+	a.tokenMu.Lock()
+	if a.tokenVersions == nil {
+		a.tokenVersions = make(map[string]tokenVersionEntry)
+	}
+	a.tokenVersions[studentID] = tokenVersionEntry{version: version, expires: time.Now().Add(tokenVersionCacheTTL)}
+	a.tokenMu.Unlock()
+}
+
+func (a *AuthService) invalidateTokenVersion(studentID string) {
+	a.tokenMu.Lock()
+	delete(a.tokenVersions, studentID)
+	a.tokenMu.Unlock()
+}
+
+// InvalidateTokenVersion drops the cached token generation for a student.
+// Account deletion uses it so a token for the removed row is rejected instead
+// of being accepted from the cache until the next expiry.
+func (a *AuthService) InvalidateTokenVersion(studentID string) {
+	a.invalidateTokenVersion(studentID)
 }
 
 func SecretMinLength() int { return 32 }
@@ -490,8 +557,10 @@ func (a *AuthService) ValidateToken(tokenStr string) (string, error) {
 		return "", jwt.ErrTokenRequiredClaimMissing
 	}
 	// A token minted before a password change carries an older generation and
-	// stops working here, without waiting for the 30-day expiry.
-	version, err := a.repo.TokenVersion(claims.StudentID)
+	// stops working here, without waiting for the 30-day expiry. The version is
+	// cached briefly so every authenticated request does not pay a database
+	// round trip; local password changes invalidate the cache immediately.
+	version, err := a.cachedTokenVersion(claims.StudentID)
 	if err != nil || version != claims.Version {
 		return "", jwt.ErrTokenInvalidClaims
 	}
@@ -519,6 +588,7 @@ func (a *AuthService) issueToken(studentID string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	a.setCachedTokenVersion(studentID, version)
 	return generateToken(studentID, version)
 }
 

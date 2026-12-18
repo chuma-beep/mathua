@@ -73,6 +73,25 @@ func (e *Engine) studyEffectsFor(source, conceptID, attemptID string, correct, h
 	return effects
 }
 
+// filteredStudyEffects drops effects whose work is done directly in the
+// answer transaction or is a no-op. remove_remedial is handled by the commit
+// DELETE, and propagate_weakness only matters when some concept is actually
+// weak or this answer is a miss.
+func (e *Engine) filteredStudyEffects(source, conceptID, attemptID string, correct, halted bool, remedial []string, propagateWeakness bool) []storage.StudyEffectInput {
+	all := e.studyEffectsFor(source, conceptID, attemptID, correct, halted, remedial)
+	out := make([]storage.StudyEffectInput, 0, len(all))
+	for _, effect := range all {
+		if effect.Effect == studyEffectRemoveRemedial {
+			continue
+		}
+		if effect.Effect == studyEffectPropagateWeakness && !propagateWeakness {
+			continue
+		}
+		out = append(out, effect)
+	}
+	return out
+}
+
 // ProcessStudyEffects claims pending effects and applies them. It is safe to
 // call after every answer and from the background worker. A failure is left
 // pending with a retry time rather than failing the answer that produced it.

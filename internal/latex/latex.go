@@ -173,12 +173,20 @@ func escapeDollars(s string) string {
 // collapse (the doubled dialect is not Algebrica-exclusive, authored
 // lessons use it too).
 func preprocessGeneric(s string) string {
-	s = entityReplacer.Replace(s)
-	s = strings.ReplaceAll(s, `\amp`, "&")
-	s = stripSpanWrappers(s)
-	s = protectRowbreaks(s)
-	s = collapseDoubled(s)
-	s = normalizeDoubledDelims(s)
+	if strings.IndexByte(s, '&') >= 0 {
+		s = entityReplacer.Replace(s)
+	}
+	if strings.Contains(s, `\amp`) {
+		s = strings.ReplaceAll(s, `\amp`, "&")
+	}
+	if strings.Contains(s, "<span") {
+		s = stripSpanWrappers(s)
+	}
+	if strings.Contains(s, `\\`) {
+		s = protectRowbreaks(s)
+		s = collapseDoubled(s)
+		s = normalizeDoubledDelims(s)
+	}
 	return s
 }
 
@@ -193,6 +201,13 @@ var textCmdRe = regexp.MustCompile(`\\text\{\\([a-zA-Z]+)\}`)
 var textPunctRe = regexp.MustCompile(`\\text\{([/\\-])\}`)
 
 func mathNorm(s string) string {
+	// Simple generated mathematics (for example "$3 + 4 = ?$") has none of
+	// the backslash or brace dialect artifacts every pass below repairs. The
+	// only transformation that still applies is trimming trailing whitespace
+	// and a dangling backslash, which repairBraces performs at the end.
+	if !strings.ContainsAny(s, "\\{}") {
+		return strings.TrimRight(s, " ")
+	}
 	s = protectRowbreaks(s)
 	s = collapseDoubled(s)
 	s = repairBraces(s)
@@ -288,9 +303,14 @@ func canonicalizeOnce(s string, a Adapter) string {
 			// Escaped dollars end in $ but are inert (the frontend honors
 			// the escape), so they do not set lastRawDollar. Stray \( and \)
 			// here are unmatched scrape leftovers, literal parens.
-			prose := escapeDollars(r.Content)
-			prose = strings.ReplaceAll(prose, `\(`, "(")
-			prose = strings.ReplaceAll(prose, `\)`, ")")
+			prose := r.Content
+			if strings.IndexByte(prose, '$') >= 0 {
+				prose = escapeDollars(prose)
+			}
+			if strings.Contains(prose, `\(`) || strings.Contains(prose, `\)`) {
+				prose = strings.ReplaceAll(prose, `\(`, "(")
+				prose = strings.ReplaceAll(prose, `\)`, ")")
+			}
 			b.WriteString(prose)
 		case latexnorm.Inline:
 			// A scanner-validated pair can still be prose: word-problem

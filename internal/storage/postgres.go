@@ -2508,6 +2508,28 @@ func (s *PostgresStore) ListStudentsMissingUsernames() ([]string, error) {
 	return ids, rows.Err()
 }
 
+func (s *PostgresStore) ListStudentsNeedingUsernameBackfill() ([]string, error) {
+	rows, err := s.db.Query(`SELECT s.id FROM students s
+		WHERE (s.username IS NULL OR TRIM(s.username) = '')
+		  AND (COALESCE(s.password_hash, '') <> ''
+		       OR COALESCE(s.email, '') <> ''
+		       OR COALESCE(s.google_id, '') <> ''
+		       OR EXISTS (SELECT 1 FROM identities i WHERE i.student_id = s.id))`)
+	if err != nil {
+		return nil, fmt.Errorf("list students needing username backfill: %w", err)
+	}
+	defer rows.Close()
+	var ids []string
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, fmt.Errorf("scan username backfill student: %w", err)
+		}
+		ids = append(ids, id)
+	}
+	return ids, rows.Err()
+}
+
 func (s *PostgresStore) SetEmail(studentID string, email string) error {
 	_, err := s.db.Exec("UPDATE students SET email = $1 WHERE id = $2", email, studentID)
 	if err != nil {
@@ -3138,6 +3160,9 @@ func insertAttemptPostgresTx(tx *sql.Tx, entry AttemptEntry) (int64, error) {
 }
 
 func (s *PostgresStore) CommitStudySubmission(c StudySubmissionCommit) (StudySubmissionOutcome, error) {
+	if c.AdjustmentAmount == 0 && c.ResponseJSONForAdjustment == nil {
+		return commitStudySubmissionPostgresFast(s.db, c)
+	}
 	return commitStudySubmissionTx(s.db, rebindDollars, " FOR UPDATE", insertAttemptPostgresTx, c)
 }
 
@@ -4018,6 +4043,48 @@ func (s *PostgresStore) RecordXPEvent(studentID string, amount int, reason, even
 	return n > 0, nil
 }
 
+func (s *PostgresStore) RecordXPEventsBatch(events []XPEvent) (int, error) {
+	if len(events) == 0 {
+		return 0, nil
+	}
+	const chunkSize = 500
+	total := 0
+	now := time.Now().UTC().UnixNano()
+	for start := 0; start < len(events); start += chunkSize {
+		end := start + chunkSize
+		if end > len(events) {
+			end = len(events)
+		}
+		chunk := events[start:end]
+		args := make([]any, 0, len(chunk)*5)
+		placeholders := make([]string, 0, len(chunk))
+		for i, ev := range chunk {
+			if ev.StudentID == "" || ev.EventKey == "" {
+				return total, fmt.Errorf("xp event needs a student and an event key")
+			}
+			created := now
+			if !ev.CreatedAt.IsZero() {
+				created = ev.CreatedAt.UTC().UnixNano()
+			}
+			base := i * 5
+			placeholders = append(placeholders, fmt.Sprintf("($%d, $%d, $%d, $%d, $%d)", base+1, base+2, base+3, base+4, base+5))
+			args = append(args, ev.StudentID, ev.Amount, ev.Reason, ev.EventKey, created)
+		}
+		res, err := s.db.Exec(`INSERT INTO xp_events (student_id, amount, reason, event_key, created_at)
+			VALUES `+strings.Join(placeholders, ", ")+`
+			ON CONFLICT (student_id, event_key) DO NOTHING`, args...)
+		if err != nil {
+			return total, fmt.Errorf("record xp events batch: %w", err)
+		}
+		n, err := res.RowsAffected()
+		if err != nil {
+			return total, fmt.Errorf("record xp events batch: %w", err)
+		}
+		total += int(n)
+	}
+	return total, nil
+}
+
 func (s *PostgresStore) AttemptsSince(since time.Time) ([]AttemptRow, error) {
 	rows, err := s.db.Query(
 		`SELECT id, student_id, concept_id, correct, source
@@ -4040,6 +4107,41 @@ func (s *PostgresStore) AttemptsSince(since time.Time) ([]AttemptRow, error) {
 	}
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("read attempts since: %w", err)
+	}
+	return out, nil
+}
+
+func (s *PostgresStore) AttemptsMissingXPEventSince(since time.Time) ([]AttemptRow, error) {
+	rows, err := s.db.Query(
+		`SELECT a.id, a.student_id, a.concept_id, a.correct, a.source
+		 FROM attempts a
+		 WHERE a.timestamp::timestamptz >= $1
+		   AND a.correct = 1
+		   AND a.source <> 'diagnostic'
+		   AND a.student_id <> ''
+		   AND a.student_id NOT LIKE 'guest_%'
+		   AND NOT EXISTS (
+		       SELECT 1 FROM xp_events e
+		       WHERE e.student_id = a.student_id
+		         AND e.event_key = 'attempt:' || a.id::text
+		   )
+		 ORDER BY a.id ASC`, since.UTC())
+	if err != nil {
+		return nil, fmt.Errorf("read attempts missing xp event: %w", err)
+	}
+	defer rows.Close()
+	var out []AttemptRow
+	for rows.Next() {
+		var r AttemptRow
+		var correct int
+		if err := rows.Scan(&r.ID, &r.StudentID, &r.ConceptID, &correct, &r.Source); err != nil {
+			return nil, fmt.Errorf("scan attempt missing xp event: %w", err)
+		}
+		r.Correct = correct != 0
+		out = append(out, r)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("read attempts missing xp event: %w", err)
 	}
 	return out, nil
 }
