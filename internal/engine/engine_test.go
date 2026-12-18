@@ -1265,6 +1265,51 @@ func TestEngine_StudyAnchor_MergesAcrossBatches(t *testing.T) {
 	}
 }
 
+// Two replicas serving different batches for the same learner must merge into
+// one durable anchor map and each must be able to read questions the other
+// cached or wrote. The old full-blob write from a replica with an empty local
+// cache overwrote the other replica's questions, producing 409 "could not be
+// graded" replies even though the question had been served seconds earlier.
+func TestEngine_StudyAnchor_CrossReplicaMergeAndRead(t *testing.T) {
+	e1 := testEngine(t)
+	st, _ := e1.CreateStudent("study_cross_replica")
+	e2 := New(e1.repo, e1.dag, e1.registry, nil, nil)
+
+	q1 := map[string]Anchor{"Q1": {Answer: "11", Explanation: "first"}}
+	q2 := map[string]Anchor{"Q2": {Answer: "22", Explanation: "second"}}
+	e1.SetStudyAnchorBatch(st.ID, "a", q1)
+	e2.SetStudyAnchorBatch(st.ID, "a", q2)
+
+	if got, ok := e1.studyAnchorFor(st.ID, "a", "Q2"); !ok || got.Answer != "22" {
+		t.Fatalf("replica 1 could not read replica 2's anchor: %+v ok=%v", got, ok)
+	}
+	if got, ok := e2.studyAnchorFor(st.ID, "a", "Q1"); !ok || got.Answer != "11" {
+		t.Fatalf("replica 2 could not read replica 1's anchor: %+v ok=%v", got, ok)
+	}
+
+	// Exercise the batched flusher path too: queue one batch on each replica
+	// and flush each against the shared durable row.
+	q3 := map[string]Anchor{"Q3": {Answer: "33", Explanation: "third"}}
+	q4 := map[string]Anchor{"Q4": {Answer: "44", Explanation: "fourth"}}
+	exp := time.Now().UTC().Add(studyAnchorTTL).Format(time.RFC3339)
+	e1.enqueueAnchorWrite(st.ID+"|a", q3, exp)
+	e1.flushAnchorWrites()
+	e2.enqueueAnchorWrite(st.ID+"|a", q4, exp)
+	e2.flushAnchorWrites()
+	for _, q := range []struct {
+		engine *Engine
+		text   string
+		answer string
+	}{
+		{e1, "Q1", "11"}, {e1, "Q2", "22"}, {e1, "Q3", "33"}, {e1, "Q4", "44"},
+		{e2, "Q1", "11"}, {e2, "Q2", "22"}, {e2, "Q3", "33"}, {e2, "Q4", "44"},
+	} {
+		if got, ok := q.engine.studyAnchorFor(st.ID, "a", q.text); !ok || got.Answer != q.answer {
+			t.Errorf("anchor %s = %+v ok=%v, want answer %s", q.text, got, ok, q.answer)
+		}
+	}
+}
+
 // Incoming entries win on identical text. Deterministic generators give the
 // same text the same answer, so this is not lossy, but a re-serve carrying a
 // corrected explanation must not be shadowed by the stale copy.

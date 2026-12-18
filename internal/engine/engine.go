@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
@@ -290,7 +291,7 @@ type Engine struct {
 	// supports a batched upsert, practice serves queue their durable write and
 	// a short-interval flusher coalesces bursts into one round trip.
 	anchorWriteMu        sync.Mutex
-	anchorWritePending   map[string]storage.ServerSessionWrite
+	anchorWritePending   map[string]pendingAnchorWrite
 	anchorFlusherStarted bool
 	// Immediate remedial queue from quiz misses (studentID → conceptIDs).
 	// In-memory by design, same as diag/quiz sessions: a restart just means
@@ -501,43 +502,138 @@ func anchorBatchingEnabled() bool {
 	return anchorBatchOn
 }
 
-// persistStudyAnchor writes one anchor row, or queues it for the batched
-// flusher when batching is enabled and the repository supports it.
-func (e *Engine) persistStudyAnchor(key, blobText string, expires time.Time) {
-	if e.repo == nil {
+// pendingAnchorWrite is the unflushed question batch for one learner and
+// concept. The durable merge happens at flush time against the current row,
+// so another replica's served questions are never overwritten.
+type pendingAnchorWrite struct {
+	anchors map[string]Anchor
+	expires time.Time
+}
+
+func mergeAnchorMaps(existing, incoming map[string]Anchor) map[string]Anchor {
+	out := make(map[string]Anchor, len(existing)+len(incoming))
+	for q, a := range existing {
+		out[q] = a
+	}
+	for q, a := range incoming {
+		out[q] = a
+	}
+	if len(out) > studyAnchorMaxEntries {
+		for q := range out {
+			if _, keep := incoming[q]; keep {
+				continue
+			}
+			delete(out, q)
+			if len(out) <= studyAnchorMaxEntries {
+				break
+			}
+		}
+	}
+	return out
+}
+
+func mergeStudyAnchorBlob(existing string, incoming map[string]Anchor) (string, error) {
+	var prev map[string]Anchor
+	if existing != "" {
+		prev = decodeStudyAnchor(existing)
+	}
+	merged := mergeAnchorMaps(prev, incoming)
+	blob, err := json.Marshal(merged)
+	if err != nil {
+		return "", err
+	}
+	return string(blob), nil
+}
+
+// persistStudyAnchor merges an incoming question batch into the durable row,
+// or queues it for the batched flusher. A full-blob read-modify-write would
+// lose questions whenever another replica served the same learner concurrently.
+func (e *Engine) persistStudyAnchor(key string, anchors map[string]Anchor, expires time.Time) {
+	if e.repo == nil || len(anchors) == 0 {
 		return
 	}
 	exp := expires.Format(time.RFC3339)
 	if anchorBatchingEnabled() {
-		if _, ok := e.repo.(interface {
-			UpsertServerSessionsBatch(rows []storage.ServerSessionWrite) error
-		}); ok {
-			e.enqueueAnchorWrite(storage.ServerSessionWrite{
-				Kind: serverSessionStudyExpected, Key: key, Value: blobText, ExpiresAt: exp,
-			})
+		e.enqueueAnchorWrite(key, anchors, exp)
+		return
+	}
+	merger, ok := e.repo.(storage.ServerSessionMerger)
+	if !ok {
+		// Legacy stores without a transactional merge: merge against the current
+		// row read before writing. The transactional seam is used everywhere
+		// production runs.
+		existing := ""
+		if v, _, found, err := e.repo.GetServerSession(serverSessionStudyExpected, key); err == nil && found {
+			existing = v
+		}
+		blobText, err := mergeStudyAnchorBlob(existing, anchors)
+		if err != nil {
+			log.Printf("warning: marshal study anchor %s: %v", key, err)
 			return
 		}
+		if err := e.repo.UpsertServerSession(serverSessionStudyExpected, key, blobText, exp); err != nil {
+			log.Printf("warning: persist study anchor %s: %v", key, err)
+			return
+		}
+		e.storeAnchorResult(key, blobText, expires)
+		return
 	}
-	if err := e.repo.UpsertServerSession(serverSessionStudyExpected, key, blobText, exp); err != nil {
+	values, err := merger.MergeServerSessions(context.Background(), []storage.ServerSessionMerge{{
+		Kind: serverSessionStudyExpected, Key: key, ExpiresAt: exp,
+		Merge: func(existing string) (string, error) {
+			return mergeStudyAnchorBlob(existing, anchors)
+		},
+	}})
+	if err != nil {
 		log.Printf("warning: persist study anchor %s: %v", key, err)
 		return
 	}
+	if len(values) > 0 {
+		e.storeAnchorResult(key, values[0], expires)
+	}
+}
+
+func (e *Engine) storeAnchorResult(key, blobText string, expires time.Time) {
+	var decoded map[string]Anchor
+	if blobText != "" {
+		decoded = decodeStudyAnchor(blobText)
+	}
 	e.mu.Lock()
+	if e.studyAnchor == nil {
+		e.studyAnchor = make(map[string]string)
+	}
+	if e.studyAnchorDecoded == nil {
+		e.studyAnchorDecoded = make(map[string]map[string]Anchor)
+	}
 	if e.studyAnchorPersisted == nil {
 		e.studyAnchorPersisted = make(map[string]persistedStudyAnchor)
 	}
-	if e.studyAnchor[key] == blobText {
-		e.studyAnchorPersisted[key] = persistedStudyAnchor{blob: blobText, expires: expires}
-	}
+	e.studyAnchor[key] = blobText
+	e.studyAnchorDecoded[key] = decoded
+	e.studyAnchorPersisted[key] = persistedStudyAnchor{blob: blobText, expires: expires}
 	e.mu.Unlock()
 }
 
-func (e *Engine) enqueueAnchorWrite(row storage.ServerSessionWrite) {
+func (e *Engine) enqueueAnchorWrite(key string, anchors map[string]Anchor, expiresAt string) {
+	exp, err := time.Parse(time.RFC3339, expiresAt)
+	if err != nil {
+		return
+	}
 	e.anchorWriteMu.Lock()
 	if e.anchorWritePending == nil {
-		e.anchorWritePending = make(map[string]storage.ServerSessionWrite)
+		e.anchorWritePending = make(map[string]pendingAnchorWrite)
 	}
-	e.anchorWritePending[row.Key] = row
+	pending := e.anchorWritePending[key]
+	if pending.anchors == nil {
+		pending.anchors = make(map[string]Anchor, len(anchors))
+	}
+	for q, a := range anchors {
+		pending.anchors[q] = a
+	}
+	if exp.After(pending.expires) {
+		pending.expires = exp
+	}
+	e.anchorWritePending[key] = pending
 	if !e.anchorFlusherStarted {
 		e.anchorFlusherStarted = true
 		go e.anchorWriteFlusher()
@@ -559,37 +655,42 @@ func (e *Engine) flushAnchorWrites() {
 		e.anchorWriteMu.Unlock()
 		return
 	}
-	batch := make([]storage.ServerSessionWrite, 0, len(e.anchorWritePending))
-	for key, row := range e.anchorWritePending {
-		batch = append(batch, row)
+	pending := make(map[string]pendingAnchorWrite, len(e.anchorWritePending))
+	for key, batch := range e.anchorWritePending {
+		pending[key] = batch
 		delete(e.anchorWritePending, key)
 	}
 	e.anchorWriteMu.Unlock()
-	store, ok := e.repo.(interface {
-		UpsertServerSessionsBatch(rows []storage.ServerSessionWrite) error
-	})
+	merger, ok := e.repo.(storage.ServerSessionMerger)
 	if !ok {
 		return
 	}
-	if err := store.UpsertServerSessionsBatch(batch); err != nil {
-		log.Printf("warning: persist %d study anchors: %v", len(batch), err)
+	keys := make([]string, 0, len(pending))
+	updates := make([]storage.ServerSessionMerge, 0, len(pending))
+	expiresByKey := make(map[string]time.Time, len(pending))
+	for key, batch := range pending {
+		keys = append(keys, key)
+		expiresByKey[key] = batch.expires
+		anchors := batch.anchors
+		updates = append(updates, storage.ServerSessionMerge{
+			Kind: serverSessionStudyExpected, Key: key,
+			ExpiresAt: batch.expires.Format(time.RFC3339),
+			Merge: func(existing string) (string, error) {
+				return mergeStudyAnchorBlob(existing, anchors)
+			},
+		})
+	}
+	values, err := merger.MergeServerSessions(context.Background(), updates)
+	if err != nil {
+		log.Printf("warning: persist %d study anchors: %v", len(updates), err)
 		return
 	}
-	e.mu.Lock()
-	if e.studyAnchorPersisted == nil {
-		e.studyAnchorPersisted = make(map[string]persistedStudyAnchor)
-	}
-	for _, row := range batch {
-		if e.studyAnchor[row.Key] != row.Value {
-			continue
+	for i, key := range keys {
+		if i >= len(values) {
+			break
 		}
-		exp, err := time.Parse(time.RFC3339, row.ExpiresAt)
-		if err != nil {
-			continue
-		}
-		e.studyAnchorPersisted[row.Key] = persistedStudyAnchor{blob: row.Value, expires: exp}
+		e.storeAnchorResult(key, values[i], expiresByKey[key])
 	}
-	e.mu.Unlock()
 }
 
 func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map[string]Anchor) {
@@ -664,7 +765,7 @@ func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map
 		if blobText == "" {
 			return
 		}
-		e.persistStudyAnchor(key, blobText, expires)
+		e.persistStudyAnchor(key, byQuestion, expires)
 		return
 	}
 	blob, err := json.Marshal(merged)
@@ -687,7 +788,7 @@ func (e *Engine) SetStudyAnchorBatch(studentID, conceptID string, byQuestion map
 	e.mu.Unlock()
 
 	if e.repo != nil && !skipPersist {
-		e.persistStudyAnchor(key, blobText, expires)
+		e.persistStudyAnchor(key, byQuestion, expires)
 	}
 }
 
@@ -712,7 +813,28 @@ func (e *Engine) studyAnchorFor(studentID, conceptID, question string) (Anchor, 
 		e.mu.Unlock()
 		ok = true
 	}
-	if !ok && e.repo != nil {
+	lookup := func() (Anchor, bool) {
+		if !ok {
+			return Anchor{}, false
+		}
+		if question != "" {
+			if a, found := byQuestion[question]; found {
+				return a, true
+			}
+		}
+		if a, found := byQuestion[""]; found {
+			return a, true
+		}
+		return Anchor{}, false
+	}
+	if a, found := lookup(); found {
+		return a, true
+	}
+	// The local cache can be stale when another replica served this question,
+	// and a merged durable write can contain questions this replica has not
+	// cached yet. A local map that lacks the requested question must not skip
+	// the durable row.
+	if e.repo != nil {
 		attempts := 1
 		if anchorBatchingEnabled() {
 			// Another replica may have served the practice and not flushed its
@@ -720,7 +842,7 @@ func (e *Engine) studyAnchorFor(studentID, conceptID, question string) (Anchor, 
 			// anchor missing.
 			attempts = 2
 		}
-		for attempt := 0; attempt < attempts && !ok; attempt++ {
+		for attempt := 0; attempt < attempts; attempt++ {
 			if attempt > 0 {
 				time.Sleep(120 * time.Millisecond)
 			}
@@ -728,33 +850,22 @@ func (e *Engine) studyAnchorFor(studentID, conceptID, question string) (Anchor, 
 				if exp == "" || isFutureRFC3339(exp) {
 					decoded := decodeStudyAnchor(v)
 					e.mu.Lock()
-					if existing, found := e.studyAnchorDecoded[key]; found {
-						byQuestion = existing
-					} else {
-						e.studyAnchorDecoded[key] = decoded
-						if e.studyAnchor != nil {
-							e.studyAnchor[key] = v
-						}
-						byQuestion = decoded
+					merged := mergeAnchorMaps(byQuestion, decoded)
+					e.studyAnchorDecoded[key] = merged
+					if e.studyAnchor != nil {
+						e.studyAnchor[key] = v
 					}
-					e.mu.Unlock()
+					byQuestion = merged
 					ok = true
+					e.mu.Unlock()
+					if a, found := lookup(); found {
+						return a, true
+					}
 				}
 			} else if err != nil {
 				log.Printf("warning: read study anchor %s: %v", key, err)
 			}
 		}
-	}
-	if !ok {
-		return Anchor{}, false
-	}
-	if question != "" {
-		if a, found := byQuestion[question]; found {
-			return a, true
-		}
-	}
-	if a, found := byQuestion[""]; found {
-		return a, true
 	}
 	return Anchor{}, false
 }
