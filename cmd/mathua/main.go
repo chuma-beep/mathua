@@ -880,14 +880,27 @@ func main() {
 		}()
 		go func() {
 			for {
+				select {
+				case <-workerLoopCtx.Done():
+					return
+				default:
+				}
 				started := time.Now()
 				if err := eng.ProcessStudyEffects("", 500); err != nil {
 					log.Printf("outbox: drain: %v", err)
-					time.Sleep(time.Second)
+					select {
+					case <-workerLoopCtx.Done():
+						return
+					case <-time.After(time.Second):
+					}
 					continue
 				}
 				if time.Since(started) < 100*time.Millisecond {
-					time.Sleep(250 * time.Millisecond)
+					select {
+					case <-workerLoopCtx.Done():
+						return
+					case <-time.After(250 * time.Millisecond):
+					}
 				}
 			}
 		}()
