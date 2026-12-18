@@ -1,5 +1,8 @@
 # Capacity plan
 
+> **Status note (2026-12-18):** This document records the Phase 0 baseline from 2026-10-25. It is not a current description of the application. The study answer path now requires `submission_id` and commits the submission, attempt, progress, topic speed, XP and effects in one transaction. Quiz and diagnostic sessions persist in Postgres/Neon and can resume on another replica. Production uses Neon Postgres and Upstash Redis. A standalone SymPy service (`mathua-sympy`) is deployed and wired into the staging app. The live `mathua` app is still one Fly machine. A two-replica staging deployment using `deploy/fly.scale.toml` is running at `mathua-staging.fly.dev`. No 100k concurrent load test has passed.
+
+
 Status: Phase 0, measurement only. This document does not authorize a storage
 migration, Redis or multiple API replicas.
 
