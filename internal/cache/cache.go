@@ -3,6 +3,8 @@ package cache
 import (
 	"context"
 	"errors"
+	"os"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -25,6 +27,20 @@ type Store interface {
 	Redis() *RedisClient
 	Stats() Stats
 	Close() error
+}
+
+// RedisPrefix returns the key prefix shared by cache entries and distributed
+// rate limiters. MATHUA_REDIS_PREFIX lets a staging deployment share one Redis
+// instance without sharing buckets or cache keys with production.
+func RedisPrefix() string {
+	prefix := strings.TrimSpace(os.Getenv("MATHUA_REDIS_PREFIX"))
+	if prefix == "" {
+		prefix = "mathua:"
+	}
+	if !strings.HasSuffix(prefix, ":") {
+		prefix += ":"
+	}
+	return prefix
 }
 
 type memEntry struct {

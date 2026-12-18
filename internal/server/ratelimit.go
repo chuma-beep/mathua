@@ -140,7 +140,7 @@ func (rl *rateLimiter) Allow(key string) bool {
 func (rl *rateLimiter) allow(key string) bool {
 	if rl.redis != nil {
 		ctx, cancel := context.WithTimeout(context.Background(), 250*time.Millisecond)
-		allowed, err := rl.redis.AllowTokenBucket(ctx, "mathua:rl:"+rl.name+":"+key, rl.rate, rl.burst, rl.interval, rl.now())
+		allowed, err := rl.redis.AllowTokenBucket(ctx, cache.RedisPrefix()+"rl:"+rl.name+":"+key, rl.rate, rl.burst, rl.interval, rl.now())
 		cancel()
 		if err == nil {
 			if !allowed {

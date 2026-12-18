@@ -755,7 +755,7 @@ func main() {
 			log.Printf("warning: REDIS_URL connect failed (%v); falling back to bounded in-memory cache", rerr)
 			cacheStore = cache.NewMemoryStore(8192)
 		} else {
-			cacheStore = cache.NewRedisStore(rc, "mathua:")
+			cacheStore = cache.NewRedisStore(rc, cache.RedisPrefix())
 			fmt.Println("cache enabled: Redis connected via REDIS_URL (shared cache and distributed rate limits)")
 		}
 	} else {

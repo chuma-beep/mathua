@@ -15,6 +15,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import socket
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -91,7 +92,7 @@ def _make_handler(executor: concurrent.futures.ProcessPoolExecutor, auth_token: 
 
 def main():
     parser = argparse.ArgumentParser(description="Mathua standalone SymPy HTTP grader")
-    parser.add_argument("--host", default=os.environ.get("SYMPY_HOST", "0.0.0.0"))
+    parser.add_argument("--host", default=os.environ.get("SYMPY_HOST", "::"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("SYMPY_PORT", "8090")))
     parser.add_argument("--workers", type=int, default=int(os.environ.get("SYMPY_WORKERS", str(os.cpu_count() or 2))))
     args = parser.parse_args()
@@ -100,8 +101,16 @@ def main():
     auth_token = os.environ.get("SYMPY_AUTH_TOKEN", "").strip()
     sem = threading.Semaphore(workers * 4)
 
+    class GraderHTTPServer(ThreadingHTTPServer):
+        address_family = socket.AF_INET6 if ":" in args.host else socket.AF_INET
+
+        def server_bind(self):
+            if self.address_family == socket.AF_INET6:
+                self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+            super().server_bind()
+
     with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as executor:
-        server = ThreadingHTTPServer((args.host, args.port), _make_handler(executor, auth_token, sem))
+        server = GraderHTTPServer((args.host, args.port), _make_handler(executor, auth_token, sem))
         print(f"sympy http grader listening on {args.host}:{args.port} ({workers} workers)", flush=True)
         try:
             server.serve_forever()

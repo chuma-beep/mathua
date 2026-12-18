@@ -23,8 +23,9 @@ primary_region = "ams"
     grace_period = "15s"
 
 [[vm]]
-  size = "performance-4x"
-  memory = "2gb"
+  size = "performance-2x"
+  memory = "4gb"
 
 [env]
+  SYMPY_HOST = "::"
   SYMPY_WORKERS = "4"
