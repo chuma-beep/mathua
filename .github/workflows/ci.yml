@@ -479,7 +479,10 @@ jobs:
             echo "installed flyctl is not $FLYCTL_VERSION" >&2
             exit 1
           fi
-      - run: flyctl deploy --remote-only --wait-timeout 300
+      - name: Deploy scale configuration to Fly.io
         if: steps.scope.outputs.docs_only != 'true'
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          flyctl deploy --config deploy/fly.scale.toml --remote-only --ha=false --wait-timeout 300
+          flyctl scale count web=2 worker=1 -a mathua -c deploy/fly.scale.toml -y
