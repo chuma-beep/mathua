@@ -70,7 +70,7 @@ The architecture is streamlined with a single UI delivery method through the RES
 
 ### Schema Overview
 
-The schema has 79 tables. The five that carry the learning loop are `students`, `concept_progress`,
+The schema has 81 tables. The five that carry the learning loop are `students`, `concept_progress`,
 `sessions`, `attempts` and `questions`. The rest support the product around them, including
 `active_sessions`, `student_topic_speed`, `quiz_completions`, `avatar_images`,
 `password_resets`, `identities`, `email_verifications`, `link_tokens`, `question_reports`,
@@ -159,7 +159,7 @@ Course Mapper tables described below.
 - `sessions(student_id)`  --  Session history
 - `attempts(session_id)`  --  Attempts per session
 - `attempts(student_id, timestamp)`  --  Time-series queries
-- `attempts(student_id, concept_id, timestamp)`  --  Aggregate efficacy `GetAllAttempts` (`sqlite.go:1837`)
+- `attempts(student_id, concept_id, timestamp)`  --  Aggregate efficacy `GetAllAttempts` (`sqlite.go:1924`)
 - `questions(concept_id)`  --  Question lookup
 - `students(share_token)`  --  Share link lookup (`migrate.go:69`)
 - `active_sessions(student_id)`, `active_sessions(attempt_id)`  --  Session recovery
@@ -619,7 +619,7 @@ Trade-off: generation latency. Complex polynomial questions require a SymPy subp
 
 ### Why No ORM?
 
-The schema has 79 tables with straightforward relationships. Raw SQL with `database/sql` gives:
+The schema has 81 tables with straightforward relationships. Raw SQL with `database/sql` gives:
 - Full control over query optimization (especially the FSRS-6 review upsert and leaderboard queries)
 - No query generation overhead
 - Transparent SQL for debugging
