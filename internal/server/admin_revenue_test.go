@@ -13,6 +13,35 @@ import (
 	"github.com/chuma-beep/mathua/internal/storage"
 )
 
+func TestAdminRevenueReportEmptyArrays(t *testing.T) {
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+	server := New(nil, store, nil)
+	rec := httptest.NewRecorder()
+	server.handleAdminBillingRevenue(rec, httptest.NewRequest("GET", "/api/admin/billing/revenue?days=30", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("revenue = %d %s", rec.Code, rec.Body.String())
+	}
+	var body struct {
+		Totals        json.RawMessage `json:"totals"`
+		Subscriptions json.RawMessage `json:"subscriptions"`
+		Recent        json.RawMessage `json:"recent"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	for name, raw := range map[string]json.RawMessage{
+		"totals": body.Totals, "subscriptions": body.Subscriptions, "recent": body.Recent,
+	} {
+		if string(raw) != "[]" {
+			t.Errorf("%s = %s, want [] not null", name, raw)
+		}
+	}
+}
+
 func TestAdminRevenueReportAndImport(t *testing.T) {
 	store, err := storage.NewSQLiteStore(":memory:")
 	if err != nil {

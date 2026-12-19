@@ -325,6 +325,49 @@ func TestSharedAIQuotaCoversRoutedAndCourseMapPaths(t *testing.T) {
 	}
 }
 
+func TestAdminInfrastructureReportEmptyArrays(t *testing.T) {
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+	server := New(nil, store, nil)
+	rec := httptest.NewRecorder()
+	server.handleAdminInfrastructure(rec, httptest.NewRequest("GET", "/api/admin/infrastructure?range=30d", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("report = %d %s", rec.Code, rec.Body.String())
+	}
+	var body struct {
+		Usage struct {
+			Totals  json.RawMessage `json:"totals"`
+			Daily   json.RawMessage `json:"daily"`
+			Monthly json.RawMessage `json:"monthly"`
+			Gauges  json.RawMessage `json:"gauges"`
+		} `json:"usage"`
+		Cost struct {
+			Actual struct {
+				Records json.RawMessage `json:"records"`
+			} `json:"actual_provider_reported"`
+		} `json:"cost"`
+		Imported json.RawMessage `json:"imported_usage_samples"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("decode report: %v", err)
+	}
+	for name, raw := range map[string]json.RawMessage{
+		"usage.totals":                  body.Usage.Totals,
+		"usage.daily":                   body.Usage.Daily,
+		"usage.monthly":                 body.Usage.Monthly,
+		"usage.gauges":                  body.Usage.Gauges,
+		"cost.actual_provider_reported": body.Cost.Actual.Records,
+		"imported_usage_samples":        body.Imported,
+	} {
+		if string(raw) != "[]" {
+			t.Errorf("%s = %s, want [] not null", name, raw)
+		}
+	}
+}
+
 func TestAdminInfrastructureReportAndImport(t *testing.T) {
 	store, _ := storage.NewSQLiteStore(":memory:")
 	t.Cleanup(func() { store.Close() })

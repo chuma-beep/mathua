@@ -59,6 +59,15 @@ func envFloat64(name string, fallback float64) float64 {
 	return v
 }
 
+// nonNilSlice keeps JSON report arrays as [] when a query has no rows. Go
+// encodes a nil slice as null, which breaks the client's array validation.
+func nonNilSlice[T any](in []T) []T {
+	if in == nil {
+		return []T{}
+	}
+	return in
+}
+
 func usageTotalValue(rows []storage.UsageTotal, metric, kind string) int64 {
 	var total int64
 	for _, r := range rows {
@@ -128,6 +137,10 @@ func (s *Server) handleAdminInfrastructure(w http.ResponseWriter, r *http.Reques
 		writeError(w, "failed to load gauges", http.StatusInternalServerError)
 		return
 	}
+	totals = nonNilSlice(totals)
+	daily = nonNilSlice(daily)
+	monthly = nonNilSlice(monthly)
+	gauges = nonNilSlice(gauges)
 
 	var (
 		billingRecords []storage.InfraBillingRecord
@@ -141,6 +154,8 @@ func (s *Server) handleAdminInfrastructure(w http.ResponseWriter, r *http.Reques
 			actualTotal += rec.AmountMinor
 		}
 	}
+	billingRecords = nonNilSlice(billingRecords)
+	usageSamples = nonNilSlice(usageSamples)
 
 	activeFree := usageTotalSubjects(totals, metering.MetricAPIRequests, storage.UsageSubjectUser, metering.PlanFree)
 	activePlus := usageTotalSubjects(totals, metering.MetricAPIRequests, storage.UsageSubjectUser, metering.PlanPlus)
