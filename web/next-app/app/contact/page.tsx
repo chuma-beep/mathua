@@ -88,6 +88,16 @@ export default function ContactPage() {
         </p>
         <ContactBox />
 
+        <h2 style={h2Style}>Billing and refunds</h2>
+        <p style={textStyle}>
+          Use the message box above for a Mathua Plus billing, cancellation or refund question.
+          Include the account email, the approximate charge date and the last four digits of the
+          payment method if relevant. Never send a full card number or your password. Settings
+          has billing controls for cancellation and the Paddle portal for payment methods and
+          invoices. Do not post payment details, email addresses or account information publicly
+          on X, Discord or GitHub.
+        </p>
+
         <h2 style={h2Style}>Discord</h2>
         <p style={textStyle}>
           The{' '}

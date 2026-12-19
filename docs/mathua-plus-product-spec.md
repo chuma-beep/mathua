@@ -197,16 +197,14 @@ curriculum. See `docs/mathua-plus-provenance.md`.
   prediction product.
 - Course Mapper extraction is deterministic and lexical. OCR is detected and
   reported rather than performed as a supported feature; production images do
-  not bundle server-side OCR. The public upgrade page claims scanned textbooks
-  up to 64 MB with automatic OCR; that copy is inconsistent with the implemented
-  and packaged behavior and must be corrected or backed by an explicit feature
-  decision. This specification does not claim OCR support.
+  not bundle server-side OCR. The public upgrade page states that scanned
+  documents are detected and reported and OCR is not yet supported. This
+  specification does not claim OCR support.
 - Content licensing and provenance clearance remains pending external counsel.
 - Admin contributor operations have an API and audit trail but no polished
   admin screen in this change set.
-- Final legal review, tax and merchant-of-record confirmation, Nigerian payout
-  confirmation and product-owner resolution of the OCR copy remain external
-  gates.
+- Final legal review, tax and merchant-of-record confirmation and Nigerian
+  payout confirmation remain external gates.
 
 ## Acceptance criteria
 

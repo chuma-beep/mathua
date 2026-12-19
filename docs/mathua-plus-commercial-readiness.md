@@ -11,8 +11,7 @@ real card payments. The product boundary, server-side entitlement enforcement,
 contributor grant, billing foundation, privacy controls and tests are in place.
 Unrestricted launch still depends on final Terms, Privacy and Refund legal
 wording, tax and merchant-of-record confirmation, Nigerian payout confirmation,
-a support and refund runbook, content licensing and provenance clearance, and
-resolution of the public OCR copy inconsistency.
+a support and refund runbook, and content licensing and provenance clearance.
 
 ## What is implemented
 
@@ -135,17 +134,14 @@ manual webhook adapter remains for tests and operator-simulated state.
    payout terms for the live account.
 4. Written support, refund, chargeback and grace-period runbook, including who
    handles billing disputes and account deletion.
-5. Resolution of the OCR copy inconsistency: the public upgrade page advertises
-   scanned OCR up to 64 MB, while the product specification and production
-   packaging report OCR as detected and reported rather than performed and do
-   not bundle server-side OCR. The public claim must be corrected or backed by a
-   deliberate feature decision.
-6. Owner confirmation on whether paid features may use any NC content. The
+5. Owner confirmation on whether paid features may use any NC content. The
    current boundary is that they do not.
 
 Resolved earlier on 2026-12-19: the unlicensed footer artwork and its test
 contract were removed, and the footer now uses the theme-token panel with only
-licensed DiceBear shape avatars.
+licensed DiceBear shape avatars. The public upgrade page now states that scanned
+documents are detected and reported and OCR is not yet supported, so it matches
+the implemented and packaged behavior.
 
 ## Security findings
 

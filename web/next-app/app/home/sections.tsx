@@ -779,7 +779,7 @@ export function CourseToolsSection() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wide text-mathua-muted">
-                <span>Source document · PDF / DOCX / URL / OCR</span>
+                <span>Source document · PDF / DOCX / URL / text</span>
                 <span className="text-mathua-blue">Up to 64 MB</span>
               </div>
               <div className="mt-3 border border-mathua-border bg-mathua-bg p-4">
