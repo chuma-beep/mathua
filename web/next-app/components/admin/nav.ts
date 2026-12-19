@@ -23,7 +23,7 @@ export interface AdminNavItem {
   href: string
   perm: string
   icon: IconComponent
-  group: 'Operate' | 'Publish' | 'Review'
+  group: 'Operate' | 'Finance' | 'Publish' | 'Review'
 }
 
 export const ADMIN_ITEMS: AdminNavItem[] = [
@@ -34,13 +34,14 @@ export const ADMIN_ITEMS: AdminNavItem[] = [
   { label: 'Audience', href: '/admin/audience', perm: 'users.read', icon: Globe, group: 'Operate' },
   { label: 'Leagues', href: '/admin/leagues', perm: 'users.read', icon: Trophy, group: 'Operate' },
   { label: 'Notifications', href: '/admin/notifications', perm: 'users.read', icon: Bell, group: 'Operate' },
+  { label: 'Billing & revenue', href: '/admin/billing', perm: 'admin.access', icon: FileText, group: 'Finance' },
+  { label: 'Infrastructure costs', href: '/admin/billing/costs', perm: 'admin.access', icon: ChartNoAxesColumn, group: 'Finance' },
   { label: 'Team', href: '/admin/contributors', perm: 'admins.read', icon: Handshake, group: 'Publish' },
   { label: 'Plus access', href: '/admin/plus-contributors', perm: 'contributors.read', icon: Handshake, group: 'Publish' },
   { label: 'Content', href: '/admin/content', perm: 'content.read', icon: Layers, group: 'Publish' },
   { label: 'Announcements', href: '/admin/announcements', perm: 'content.read', icon: MessagesSquare, group: 'Publish' },
   { label: 'Lab', href: '/admin/lab', perm: 'content.read', icon: Dices, group: 'Publish' },
   { label: 'Audit Log', href: '/admin/audit', perm: 'audit.read', icon: Shield, group: 'Review' },
-  { label: 'Billing & costs', href: '/admin/billing', perm: 'admin.access', icon: FileText, group: 'Review' },
 ]
 
 export function isAdminNavActive(pathname: string, href: string): boolean {
@@ -50,7 +51,15 @@ export function isAdminNavActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(href + '/')
 }
 
-export const ADMIN_GROUPS: AdminNavItem['group'][] = ['Operate', 'Publish', 'Review']
+// adminActiveHref picks the most specific matching item so nested finance
+// routes mark only Infrastructure costs active, not Billing & revenue too.
+export function adminActiveHref(items: AdminNavItem[], pathname: string): string | undefined {
+  return [...items]
+    .filter((item) => isAdminNavActive(pathname, item.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href
+}
+
+export const ADMIN_GROUPS: AdminNavItem['group'][] = ['Operate', 'Finance', 'Publish', 'Review']
 
 // Subpages that are not sections of their own. The mapping keeps a breadcrumb
 // readable without adding a route table the nav already owns.
