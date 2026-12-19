@@ -368,6 +368,48 @@ func TestAdminInfrastructureReportEmptyArrays(t *testing.T) {
 	}
 }
 
+func TestAdminInfrastructureActiveDailyTrend(t *testing.T) {
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+	now := time.Now().UTC()
+	day := now.Format("2006-01-02")
+	month := now.Format("2006-01")
+	ctx := context.Background()
+	if err := store.AddUsage(ctx, []storage.UsageDelta{
+		{Day: day, Month: month, SubjectKind: storage.UsageSubjectUser, SubjectHash: "u1", Plan: metering.PlanFree, Metric: metering.MetricAPIRequests, Value: 2},
+		{Day: day, Month: month, SubjectKind: storage.UsageSubjectAnonymous, SubjectHash: "guest1", Metric: metering.MetricAPIRequests, Value: 1},
+	}); err != nil {
+		t.Fatalf("seed usage: %v", err)
+	}
+	server := New(nil, store, nil)
+	rec := httptest.NewRecorder()
+	server.handleAdminInfrastructure(rec, httptest.NewRequest("GET", "/api/admin/infrastructure?range=7d", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("report = %d %s", rec.Code, rec.Body.String())
+	}
+	var body struct {
+		Usage struct {
+			ActiveDaily []storage.UsageDayActive `json:"active_daily"`
+		} `json:"usage"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if len(body.Usage.ActiveDaily) != 7 {
+		t.Fatalf("active_daily points = %d, want 7: %+v", len(body.Usage.ActiveDaily), body.Usage.ActiveDaily)
+	}
+	last := body.Usage.ActiveDaily[len(body.Usage.ActiveDaily)-1]
+	if last.Day != day || last.Registered != 1 || last.Anonymous != 1 || last.Active != 2 {
+		t.Errorf("last active point = %+v", last)
+	}
+	if body.Usage.ActiveDaily[0].Active != 0 {
+		t.Errorf("first active point = %+v, want 0 active", body.Usage.ActiveDaily[0])
+	}
+}
+
 func TestAdminInfrastructureReportAndImport(t *testing.T) {
 	store, _ := storage.NewSQLiteStore(":memory:")
 	t.Cleanup(func() { store.Close() })
