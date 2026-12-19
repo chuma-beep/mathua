@@ -141,6 +141,38 @@ are documented list-price estimates and must not be presented as billed
 amounts. `MATHUA_MONTHLY_BUDGET_USD` enables the budget-exceeded flag when set
 above zero.
 
+### Import Neon consumption history
+
+`scripts/import_neon_usage.py` imports daily Neon project consumption for
+`compute_unit_seconds`, `public_network_transfer_bytes` and
+`root_branch_bytes_month` into `infra_usage_samples`. The script runs
+`neon api /consumption_history/v2/projects`, so the Neon CLI reads
+`NEON_API_KEY` from the environment or the operator's Neon credential profile.
+The script does not place the token in the command line and does not print
+tokens or connection strings.
+
+1. Set `NEON_ORG_ID` and `NEON_PROJECT_ID`. Use `--org-id` and `--project-id`
+   when the environment variables are not set. Repeat `--project-id` or pass a
+   comma-separated list to import more than one project.
+2. Pass `--from` and `--to` dates in UTC. The command is a dry run by default
+   and prints the rows and record hashes without changing a database.
+3. Run the same command with `--apply` to insert the rows.
+
+```bash
+NEON_ORG_ID=org-example NEON_PROJECT_ID=delicate-dawn-54854667 \
+  python3 scripts/import_neon_usage.py --from 2026-12-14 --to 2026-12-19
+
+NEON_ORG_ID=org-example NEON_PROJECT_ID=delicate-dawn-54854667 \
+  python3 scripts/import_neon_usage.py --from 2026-12-14 --to 2026-12-19 --apply
+```
+
+`--apply` pipes the SQL to `neon psql production -- ...` by default. Use
+`--branch` or `--target-project-id` to change the Neon target, or pass
+`--psql-command` for another psql-compatible command that reads SQL from
+standard input. The insert uses `ON CONFLICT (record_hash) DO NOTHING`, so a
+rerun leaves existing rows unchanged. Values for the same metric and timeframe
+are summed across projects because `infra_usage_samples` has no project column.
+
 ## Protection changes
 
 - Guest tokens carry a guest marker. Ordinary rate limits key registered
