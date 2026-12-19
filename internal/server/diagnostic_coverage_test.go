@@ -254,6 +254,7 @@ func TestGoalDiagnosticRetry(t *testing.T) {
 		t.Fatalf("start: %d %v", code, start)
 	}
 	sid, _ := start["session_id"].(string)
+	studentID, _ := start["student_id"].(string)
 	c1, _ := start["concept_id"].(string)
 	if sid == "" || c1 == "" {
 		t.Fatalf("expected session + first concept, got %v", start)
@@ -316,6 +317,37 @@ func TestGoalDiagnosticRetry(t *testing.T) {
 	code, _ = postJSON(t, mux, "/api/goal/diagnostic/retry", `{"session_id":"`+sid+`","concept_id":"b"}`)
 	if code != 400 {
 		t.Errorf("expected 400 on second retry, got %d", code)
+	}
+
+	// Answer the retried question wrong. The concept's retry is spent, so the
+	// response must not offer another retry and the endpoint must reject it.
+	code, ans4 := answer("b", "999")
+	if code != 200 || ans4["done"] == true {
+		t.Fatalf("retry miss answer: %d %v", code, ans4)
+	}
+	if ans4["retry_available"] == true {
+		t.Errorf("infinite retry re-offered after a failed retry: %v", ans4)
+	}
+	code, _ = postJSON(t, mux, "/api/goal/diagnostic/retry", `{"session_id":"`+sid+`","concept_id":"b"}`)
+	if code != 400 {
+		t.Errorf("expected 400 after exhausted retry, got %d", code)
+	}
+	// The retry is an assessment step, never XP or mastery.
+	if studentID != "" {
+		st, err := s.repo.GetStudent(studentID)
+		if err != nil || st == nil {
+			t.Fatalf("get student after retry: %v", err)
+		}
+		if st.XPTotal != 0 {
+			t.Errorf("retry awarded XP: %d", st.XPTotal)
+		}
+		progress, err := s.repo.GetAllProgress(studentID)
+		if err != nil {
+			t.Fatalf("get progress after retry: %v", err)
+		}
+		if len(progress) != 0 {
+			t.Errorf("retry wrote progress/mastery: %+v", progress)
+		}
 	}
 
 	// Unknown session → 404; correct answers cannot be retried.

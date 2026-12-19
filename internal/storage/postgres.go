@@ -420,10 +420,12 @@ CREATE TABLE IF NOT EXISTS report_images (
 -- Live diagnostic runs. See the SQLite schema for why the adaptive model is
 -- stored as an opaque snapshot rather than derived from attempts.
 CREATE TABLE IF NOT EXISTS diagnostic_sessions (
-    id         TEXT PRIMARY KEY,
-    student_id TEXT NOT NULL DEFAULT '',
-    data       BYTEA NOT NULL,
-    updated_at BIGINT NOT NULL
+    id           TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL DEFAULT '',
+    data         BYTEA NOT NULL,
+    updated_at   BIGINT NOT NULL,
+    retry_counts TEXT NOT NULL DEFAULT '{}',
+    retry_total  BIGINT NOT NULL DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS idx_diagnostic_sessions_student ON diagnostic_sessions(student_id);
@@ -1752,6 +1754,8 @@ func pgAuthMigrate(db *sql.DB) error {
 		"ALTER TABLE contributors DROP CONSTRAINT IF EXISTS contributors_github_id_key",
 		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_github_id_unique ON contributors(github_id) WHERE github_id != ''",
 		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_email_unique ON contributors(email) WHERE email != ''",
+		"ALTER TABLE diagnostic_sessions ADD COLUMN IF NOT EXISTS retry_counts TEXT NOT NULL DEFAULT '{}'",
+		"ALTER TABLE diagnostic_sessions ADD COLUMN IF NOT EXISTS retry_total BIGINT NOT NULL DEFAULT 0",
 	}
 	for _, m := range migrations {
 		if _, err := db.Exec(m); err != nil {

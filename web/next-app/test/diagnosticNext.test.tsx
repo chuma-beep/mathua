@@ -586,6 +586,45 @@ describe('onboard diagnostic flow', () => {
     expect(screen.queryByRole('button', { name: 'I made a silly mistake, retry' })).toBeNull()
     expect(await findAnswerField()).toBe(document.activeElement)
   })
+
+  it('does not re-offer retry after the retried answer is also wrong', async () => {
+    vi.mocked(submitGoalAnswer).mockResolvedValueOnce({
+      done: false,
+      correct: false,
+      feedback: 'Nope',
+      concept_id: 'c2',
+      concept_name: 'Q2 concept',
+      question: 'Q2 text',
+      grading_type: 'numeric',
+      retry_available: true,
+      progress: { ...PROG0, answered: 1 },
+    })
+    await beginDiagnostic()
+
+    typeAnswer(await findAnswerField(), 'wrong')
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }))
+    await screen.findByText('Nope')
+    fireEvent.click(screen.getByRole('button', { name: 'I made a silly mistake, retry' }))
+    await screen.findByText('Q1 text')
+
+    vi.mocked(submitGoalAnswer).mockResolvedValueOnce({
+      done: false,
+      correct: false,
+      feedback: 'Still wrong',
+      concept_id: 'c2',
+      concept_name: 'Q2 concept',
+      question: 'Q2 text',
+      grading_type: 'numeric',
+      retry_available: false,
+      progress: { ...PROG0, answered: 1 },
+    })
+    typeAnswer(await findAnswerField(), 'wrong again')
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }))
+    await screen.findByText('Still wrong')
+
+    expect(screen.queryByRole('button', { name: 'I made a silly mistake, retry' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Next →' })).toBeInTheDocument()
+  })
 })
 
 describe('QuizHost manual advance', () => {
