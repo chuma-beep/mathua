@@ -5,10 +5,12 @@
 # REDIS_URL points to Redis/Upstash and SYMPY_SERVICE_URL points to the standalone
 # SymPy service (deploy/fly.sympy.toml).
 #
-# Deploy example (the CI guard rejects more than 4 web replicas, 1 worker or
-# 100 total database connections unless its ceilings are explicitly raised):
+# Deploy example (the CI guard rejects more than 16 web replicas, 1 worker or
+# 400 total database connections unless its ceilings are explicitly raised).
+# The web machines use autostop with min_machines_running = 1, so 16 is the
+# on-demand ceiling rather than 16 continuously running machines.
 #   fly deploy -c deploy/fly.scale.toml
-#   fly scale count web=2 worker=1 -c deploy/fly.scale.toml
+#   fly scale count web=16 worker=1 -c deploy/fly.scale.toml
 
 app = "mathua"
 primary_region = "ams"

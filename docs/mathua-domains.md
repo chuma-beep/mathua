@@ -4,6 +4,8 @@ Automated checks verify structure, schemas and generator stability, but they do 
 
 Every domain task therefore requires **both** automated gates and explicit human peer review against the rubrics below.
 
+For the current Wave 1 counts, starter review batch and sign-off template, see `docs/mathua-domains-wave1-reviewer-packet.md`.
+
 ---
 
 ## 1. How Mathua Domains Is Organized
