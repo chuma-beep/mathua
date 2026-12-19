@@ -1,7 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import AdminBillingDashboard from '../components/admin/billing'
-import { ADMIN_ITEMS } from '../components/admin/nav'
+import AdminBillingInfrastructure from '../components/admin/billing-infrastructure'
+import AdminBillingRevenue from '../components/admin/billing-revenue'
+import { ADMIN_GROUPS, ADMIN_ITEMS, adminActiveHref } from '../components/admin/nav'
 import { AdminInfrastructureSchema, AdminRevenueSchema, adminInfrastructure, adminRevenue } from '../lib/api'
 
 vi.mock('../lib/api', async (importOriginal) => ({
@@ -90,13 +91,20 @@ beforeEach(() => {
   })
 })
 
-describe('admin billing navigation and report contracts', () => {
-  it('places Billing & costs last under Review', () => {
-    const review = ADMIN_ITEMS.filter(item => item.group === 'Review')
-    expect(review[review.length - 1]).toMatchObject({
-      label: 'Billing & costs',
-      href: '/admin/billing',
-    })
+describe('admin finance navigation and report contracts', () => {
+  it('groups billing and infrastructure costs under Finance', () => {
+    expect(ADMIN_GROUPS).toEqual(['Operate', 'Finance', 'Publish', 'Review'])
+    expect(ADMIN_ITEMS.filter(item => item.group === 'Finance')).toMatchObject([
+      { label: 'Billing & revenue', href: '/admin/billing' },
+      { label: 'Infrastructure costs', href: '/admin/billing/costs' },
+    ])
+    expect(ADMIN_ITEMS.filter(item => item.href.startsWith('/admin/billing')).every(item => item.group === 'Finance')).toBe(true)
+    expect(ADMIN_ITEMS.filter(item => item.group === 'Review').some(item => item.href.startsWith('/admin/billing'))).toBe(false)
+  })
+
+  it('marks only the most specific finance route active', () => {
+    expect(adminActiveHref(ADMIN_ITEMS, '/admin/billing')).toBe('/admin/billing')
+    expect(adminActiveHref(ADMIN_ITEMS, '/admin/billing/costs')).toBe('/admin/billing/costs')
   })
 
   it('accepts empty report arrays from the server', () => {
@@ -141,21 +149,28 @@ describe('admin billing navigation and report contracts', () => {
   })
 })
 
-describe('admin billing dashboard', () => {
-  it('shows user payments and infrastructure bills separately', async () => {
-    render(<AdminBillingDashboard />)
+describe('admin finance pages', () => {
+  it('shows the revenue dashboard without loading infrastructure data', async () => {
+    render(<AdminBillingRevenue />)
     await screen.findByRole('heading', { name: 'Payments and revenue' })
     expect(screen.getByText('Gross payments (USD)')).toBeTruthy()
     expect(screen.getAllByText('$20.00').length).toBeGreaterThan(0)
     expect(screen.getByText('@ada')).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Infrastructure costs' })).toBeTruthy()
     expect(screen.getByText('Daily cash flow')).toBeTruthy()
+    expect(screen.getByText('Cumulative net revenue')).toBeTruthy()
+    expect(adminRevenue).toHaveBeenCalledWith(30)
+    expect(adminInfrastructure).not.toHaveBeenCalled()
+  })
+
+  it('shows the infrastructure dashboard without loading revenue data', async () => {
+    render(<AdminBillingInfrastructure />)
+    await screen.findByRole('heading', { name: 'Costs and usage' })
     expect(screen.getByText('Estimated cost breakdown')).toBeTruthy()
     expect(screen.getByText('Active learners')).toBeTruthy()
     expect(screen.getAllByText('$250.50').length).toBeGreaterThan(0)
     expect(screen.getAllByText('$123.45').length).toBeGreaterThan(0)
     expect(screen.getByText(/within the configured budget/)).toBeTruthy()
-    expect(adminRevenue).toHaveBeenCalledWith(30)
     expect(adminInfrastructure).toHaveBeenCalledWith(30)
+    expect(adminRevenue).not.toHaveBeenCalled()
   })
 })

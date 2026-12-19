@@ -96,16 +96,18 @@ tokens for reporting.
 
 ## User payments and revenue
 
-The admin page at `/admin/billing` has two separate reports: user payments
-and infrastructure bills. User payment records live in `billing_transactions`
-and contain provider transaction ids, learner link, kind, status, currency and
-minor-unit amounts. They never contain card data or a raw provider payload.
+The admin Finance section has two dedicated pages: `/admin/billing` shows user
+payments and revenue, and `/admin/billing/costs` shows infrastructure bills and
+resource usage. User payment records live in `billing_transactions` and contain
+provider transaction ids, learner link, kind, status, currency and minor-unit
+amounts. They never contain card data or a raw provider payload.
 
 - Paddle transaction and approved adjustment webhooks record payment and
   refund facts on the verified webhook path.
 - `GET /api/admin/billing/revenue?days=30` returns actual payment totals,
-  refunds, chargebacks, fees, net revenue, recent records and an estimated MRR
-  based on active or trialing subscriptions and the price list.
+  refunds, chargebacks, fees, net revenue, a daily series, previous-period
+  totals, recent records and an estimated MRR based on active or trialing
+  subscriptions and the price list.
 - `POST /api/admin/billing/transactions` imports or backfills one payment,
   refund or chargeback record idempotently.
 - Estimated MRR is labelled as an estimate. It is not collected cash.
