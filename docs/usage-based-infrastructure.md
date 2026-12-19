@@ -16,7 +16,7 @@ provider-native spending alerts remain explicit operator actions.
 | Database pool | 20 open and 5 idle per process in production; SQLite uses 8 open connections |
 | Background work | Worker process drains outbox, warms leaderboard, generates and delivers notifications and runs extraction jobs |
 | AI | Shared provider chain with per-identity and global daily request caps; BYOK records estimated spend |
-| Cost visibility | Admin Finance pages at `/admin/billing` and `/admin/billing/costs`; Neon consumption history imported on demand, while Fly and Cloudflare bills remain manual imports |
+| Cost visibility | Admin Finance pages at `/admin/billing` and `/admin/billing/costs`; Neon consumption history imported daily by GitHub Actions, while Fly and Cloudflare bills remain manual imports |
 
 Fixed costs are dominated by always-running Fly machines, especially the
 duplicate staging topology. Variable costs are Neon compute and transfer, AI
@@ -173,6 +173,12 @@ standard input. The insert uses `ON CONFLICT (record_hash) DO NOTHING`, so a
 rerun leaves existing rows unchanged. Values for the same metric and timeframe
 are summed across projects because `infra_usage_samples` has no project column.
 
+The workflow `.github/workflows/neon-usage-import.yml` runs this import daily at
+04:17 UTC and on manual dispatch. It uses the project-scoped GitHub Actions
+secret `NEON_API_KEY` and imports the last seven days into production with
+`--apply`. Overlapping days are safe because the insert is idempotent. A
+workflow run fails without writing if the Neon API key is missing or revoked.
+
 ## Protection changes
 
 - Guest tokens carry a guest marker. Ordinary rate limits key registered
@@ -274,10 +280,11 @@ Rollback:
 
 ## Remaining risks
 
-- Neon usage is imported from the provider consumption-history API rather than
-  queried live by the app. Fifteen daily samples covering 2026-12-14 through
-  2026-12-18 were imported into `infra_usage_samples`; future periods still
-  require periodic operator import, and no Neon invoice has been imported yet.
+- Fifteen daily samples covering 2026-12-14 through 2026-12-18 were backfilled
+  into `infra_usage_samples`. The scheduled workflow now imports the last seven
+  days daily, so future periods are covered without an operator command. No
+  Neon invoice has been imported yet, and a failed workflow run does not retry
+  on its own until the next scheduled run or manual dispatch.
   A `$25/month` notification-only spending threshold is configured with
   suspension disabled; Neon emails org admins at 80% and 100%.
 - Fly organization spend alerts are configured at `$50/month`, with warning
