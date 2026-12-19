@@ -464,6 +464,13 @@ export default function OnboardPage() {
       }
       setLoading(false)
     } catch (e) {
+      // A stale tab or replica can still submit the question that was just
+      // superseded. Reload the current staged question from the durable run
+      // instead of leaving the learner stuck on a 400.
+      if (getErrorStatus(e) === 400 && getErrorMessage(e).includes('concept_id does not match')) {
+        await resumeDiagnostic(sessionId.current)
+        return
+      }
       // A 404 means no session under this id any more, which is what happens when
       // the final answer committed but its response was lost: the server deleted
       // the finished session and the retry has nothing to answer. Ask for the

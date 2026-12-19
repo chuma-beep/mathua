@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useAdminMe } from '../../hooks/useAdminMe'
 import { useTheme } from '../../hooks/useTheme'
 import { listAdminMessages } from '../../lib/api'
-import { ADMIN_GROUPS, ADMIN_ITEMS, type AdminNavItem, isAdminNavActive } from './nav'
+import { ADMIN_GROUPS, ADMIN_ITEMS, adminActiveHref, type AdminNavItem } from './nav'
 import { ChevronsLeft, ChevronsRight, Close, House, PanelLeft, SunMoon } from '../icons'
 import { SheetClose } from '../ui/sheet'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
@@ -34,6 +34,7 @@ type SidebarProps = {
 }
 
 function AdminSidebar({ items, pathname, loading, me, mounted, toggleTheme, collapsed, unreadMessages, onToggle, onNavigate }: SidebarProps) {
+  const activeHref = adminActiveHref(items, pathname ?? '')
   return (
     <>
       <div className={`flex h-16 items-center border-b border-mathua-border ${collapsed ? 'justify-center px-1' : 'justify-between px-5'}`}>
@@ -75,7 +76,7 @@ function AdminSidebar({ items, pathname, loading, me, mounted, toggleTheme, coll
                   {!collapsed && <p className="px-3 pb-1 font-mono text-[9px] uppercase tracking-[0.18em] text-mathua-muted">{group}</p>}
                   <ul className="space-y-1">
                     {groupItems.map((item) => {
-                      const active = isAdminNavActive(pathname ?? '', item.href)
+                      const active = activeHref === item.href
                       const Icon = item.icon
                       return (
                         <li key={item.href}>

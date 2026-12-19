@@ -50,6 +50,17 @@ func TestUsageAddAndAggregate(t *testing.T) {
 	if err != nil || len(monthly) == 0 {
 		t.Fatalf("monthly: %v rows=%d", err, len(monthly))
 	}
+	activeStore, ok := store.(ActiveUsageStore)
+	if !ok {
+		t.Fatalf("store %T lacks ActiveUsageStore", store)
+	}
+	active, err := activeStore.UsageDayActive(ctx, "2026-12-18", "2026-12-18")
+	if err != nil || len(active) != 1 {
+		t.Fatalf("active daily: %+v err=%v", active, err)
+	}
+	if active[0].Day != "2026-12-18" || active[0].Registered != 2 || active[0].Anonymous != 0 || active[0].Active != 2 {
+		t.Fatalf("unexpected active daily point: %+v", active[0])
+	}
 }
 
 func TestUsageReserveDailyAndMonthlyCaps(t *testing.T) {

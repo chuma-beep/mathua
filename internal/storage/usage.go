@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 )
@@ -85,6 +86,16 @@ type UsageGaugeValue struct {
 	Value       int64
 }
 
+// UsageDayActive is the distinct active learner count for one UTC day. It is
+// derived from usage rows, not stored separately, so it covers the same
+// metered actions as the rest of the report.
+type UsageDayActive struct {
+	Day        string `json:"day"`
+	Registered int64  `json:"registered"`
+	Anonymous  int64  `json:"anonymous"`
+	Active     int64  `json:"active"`
+}
+
 // InfraUsageSample is a provider-reported usage sample imported by an
 // operator. It is deliberately separate from app-measured usage: a dashboard
 // must not present an import as an app measurement.
@@ -139,6 +150,12 @@ type InfraBillingStore interface {
 	ListInfraBillingRecords(ctx context.Context, fromPeriod, toPeriod string) ([]InfraBillingRecord, error)
 }
 
+// ActiveUsageStore reports distinct daily learners for the growth charts. It
+// is optional so minimal usage fakes keep compiling.
+type ActiveUsageStore interface {
+	UsageDayActive(ctx context.Context, fromDay, toDay string) ([]UsageDayActive, error)
+}
+
 type usageAccess struct {
 	db     *sql.DB
 	rebind func(string) string
@@ -156,6 +173,8 @@ var _ UsageStore = (*SQLiteStore)(nil)
 var _ UsageStore = (*PostgresStore)(nil)
 var _ InfraBillingStore = (*SQLiteStore)(nil)
 var _ InfraBillingStore = (*PostgresStore)(nil)
+var _ ActiveUsageStore = (*SQLiteStore)(nil)
+var _ ActiveUsageStore = (*PostgresStore)(nil)
 
 func normalizeUsageDelta(d UsageDelta) UsageDelta {
 	d.Day = strings.TrimSpace(d.Day)
@@ -406,6 +425,55 @@ func (a usageAccess) daily(ctx context.Context, fromDay, toDay string) ([]UsageD
 	return out, nil
 }
 
+func (a usageAccess) usageDayActive(ctx context.Context, fromDay, toDay string) ([]UsageDayActive, error) {
+	rows, err := a.db.QueryContext(ctx, a.rebind(`
+		SELECT day, subject_kind, COUNT(DISTINCT subject_hash)
+		FROM usage_daily
+		WHERE day >= ? AND day <= ?
+		  AND subject_hash <> ''
+		  AND subject_kind IN (?, ?)
+		GROUP BY day, subject_kind
+		ORDER BY day
+	`), fromDay, toDay, UsageSubjectUser, UsageSubjectAnonymous)
+	if err != nil {
+		return nil, fmt.Errorf("usage active daily: %w", err)
+	}
+	defer rows.Close()
+	byDay := make(map[string]*UsageDayActive)
+	for rows.Next() {
+		var day, kind string
+		var count int64
+		if err := rows.Scan(&day, &kind, &count); err != nil {
+			return nil, fmt.Errorf("usage active daily scan: %w", err)
+		}
+		row := byDay[day]
+		if row == nil {
+			row = &UsageDayActive{Day: day}
+			byDay[day] = row
+		}
+		switch kind {
+		case UsageSubjectUser:
+			row.Registered += count
+		case UsageSubjectAnonymous:
+			row.Anonymous += count
+		}
+		row.Active = row.Registered + row.Anonymous
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("usage active daily rows: %w", err)
+	}
+	days := make([]string, 0, len(byDay))
+	for day := range byDay {
+		days = append(days, day)
+	}
+	sort.Strings(days)
+	out := make([]UsageDayActive, 0, len(days))
+	for _, day := range days {
+		out = append(out, *byDay[day])
+	}
+	return out, nil
+}
+
 func (a usageAccess) latestGauges(ctx context.Context, day string) ([]UsageGaugeValue, error) {
 	rows, err := a.db.QueryContext(ctx, a.rebind(`
 		SELECT metric, plan, subject_kind, COALESCE(SUM(value), 0)
@@ -574,6 +642,9 @@ func (s *SQLiteStore) UsageMonthlyTotals(ctx context.Context, month string) ([]U
 func (s *SQLiteStore) LatestGauges(ctx context.Context, day string) ([]UsageGaugeValue, error) {
 	return s.usage().latestGauges(ctx, day)
 }
+func (s *SQLiteStore) UsageDayActive(ctx context.Context, fromDay, toDay string) ([]UsageDayActive, error) {
+	return s.usage().usageDayActive(ctx, fromDay, toDay)
+}
 func (s *SQLiteStore) RecordInfraUsageSample(ctx context.Context, sample InfraUsageSample) (bool, error) {
 	return s.usage().recordInfraUsageSample(ctx, sample)
 }
@@ -607,6 +678,9 @@ func (s *PostgresStore) UsageMonthlyTotals(ctx context.Context, month string) ([
 }
 func (s *PostgresStore) LatestGauges(ctx context.Context, day string) ([]UsageGaugeValue, error) {
 	return s.usage().latestGauges(ctx, day)
+}
+func (s *PostgresStore) UsageDayActive(ctx context.Context, fromDay, toDay string) ([]UsageDayActive, error) {
+	return s.usage().usageDayActive(ctx, fromDay, toDay)
 }
 func (s *PostgresStore) RecordInfraUsageSample(ctx context.Context, sample InfraUsageSample) (bool, error) {
 	return s.usage().recordInfraUsageSample(ctx, sample)

@@ -3401,11 +3401,27 @@ export async function adminAnalyticsLive(): Promise<AdminAnalyticsLive> {
 	return validateResponse(AdminAnalyticsLiveSchema, await res.json(), 'adminAnalyticsLive')
 }
 
+const AdminBillingTotalSchema = z.object({
+	currency: z.string(),
+	gross_minor: z.number(),
+	refund_minor: z.number(),
+	chargeback_minor: z.number(),
+	fee_minor: z.number(),
+	net_minor: z.number(),
+	payments: z.number(),
+	refunds: z.number(),
+	chargebacks: z.number(),
+})
+
 export const AdminRevenueSchema = z.object({
 	generated_at: z.string(),
 	range: z.object({ from: z.string(), to: z.string(), days: z.number() }),
+	previous_range: z.object({ from: z.string(), to: z.string(), days: z.number() }),
 	labels: z.record(z.string(), z.string()),
-	totals: z.array(z.object({
+	totals: z.array(AdminBillingTotalSchema),
+	previous_totals: z.array(AdminBillingTotalSchema),
+	daily: z.array(z.object({
+		day: z.string(),
 		currency: z.string(),
 		gross_minor: z.number(),
 		refund_minor: z.number(),
@@ -3470,6 +3486,12 @@ export const AdminInfrastructureSchema = z.object({
 		}),
 		totals: z.array(AdminUsageTotalSchema),
 		daily: z.array(z.object({ Day: z.string().optional(), day: z.string().optional(), Metric: z.string().optional(), metric: z.string().optional(), Value: z.number().optional(), value: z.number().optional() })),
+		active_daily: z.array(z.object({
+			day: z.string(),
+			registered: z.number(),
+			anonymous: z.number(),
+			active: z.number(),
+		})),
 		gauges: z.array(z.object({ Metric: z.string().optional(), metric: z.string().optional(), Value: z.number().optional(), value: z.number().optional(), SubjectKind: z.string().optional(), subject_kind: z.string().optional() })),
 		summary: z.record(z.string(), z.number()),
 	}),

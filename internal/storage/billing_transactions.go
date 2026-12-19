@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 )
@@ -49,6 +50,23 @@ type BillingTransactionTotal struct {
 	Chargebacks     int    `json:"chargebacks"`
 }
 
+// BillingTransactionDaily is one UTC day's provider-recorded payment flow in
+// one currency. Gross is payments only; refunds and chargebacks are positive
+// magnitudes. Net applies the same fee and subtraction rules as the totals
+// report.
+type BillingTransactionDaily struct {
+	Day             string `json:"day"`
+	Currency        string `json:"currency"`
+	GrossMinor      int64  `json:"gross_minor"`
+	RefundMinor     int64  `json:"refund_minor"`
+	ChargebackMinor int64  `json:"chargeback_minor"`
+	FeeMinor        int64  `json:"fee_minor"`
+	NetMinor        int64  `json:"net_minor"`
+	Payments        int    `json:"payments"`
+	Refunds         int    `json:"refunds"`
+	Chargebacks     int    `json:"chargebacks"`
+}
+
 // BillingSubscriptionCount is one active subscription bucket used to estimate
 // recurring revenue from the configured plan price list.
 type BillingSubscriptionCount struct {
@@ -62,6 +80,7 @@ type BillingRevenueStore interface {
 	RecordBillingTransaction(ctx context.Context, rec BillingTransactionRecord) (bool, error)
 	ListBillingTransactions(ctx context.Context, from, to time.Time, limit int) ([]BillingTransactionRecord, error)
 	BillingTransactionTotals(ctx context.Context, from, to time.Time) ([]BillingTransactionTotal, error)
+	BillingTransactionDaily(ctx context.Context, from, to time.Time) ([]BillingTransactionDaily, error)
 	BillingSubscriptionCounts(ctx context.Context) ([]BillingSubscriptionCount, error)
 }
 
@@ -213,6 +232,74 @@ func (a usageAccess) billingTransactionTotals(ctx context.Context, from, to time
 	return out, nil
 }
 
+// billingTransactionDaily aggregates provider-recorded flows in Go so SQLite
+// and PostgreSQL share one UTC day boundary. The row volume is bounded by the
+// selected report window, and the totals query remains the source for the
+// headline sums.
+func (a usageAccess) billingTransactionDaily(ctx context.Context, from, to time.Time) ([]BillingTransactionDaily, error) {
+	rows, err := a.db.QueryContext(ctx, a.rebind(`
+		SELECT occurred_at, currency, kind, gross_minor, fee_minor
+		FROM billing_transactions
+		WHERE occurred_at >= ? AND occurred_at <= ?
+		  AND status NOT IN ('failed', 'pending', 'rejected', 'canceled')
+	`), from.UTC().Unix(), to.UTC().Unix())
+	if err != nil {
+		return nil, fmt.Errorf("billing transaction: daily: %w", err)
+	}
+	defer rows.Close()
+	type dayKey struct{ day, currency string }
+	byDay := make(map[dayKey]*BillingTransactionDaily)
+	for rows.Next() {
+		var occurred, gross, fee int64
+		var currency, kind string
+		if err := rows.Scan(&occurred, &currency, &kind, &gross, &fee); err != nil {
+			return nil, fmt.Errorf("billing transaction: daily scan: %w", err)
+		}
+		day := time.Unix(occurred, 0).UTC().Format("2006-01-02")
+		key := dayKey{day: day, currency: currency}
+		point := byDay[key]
+		if point == nil {
+			point = &BillingTransactionDaily{Day: day, Currency: currency}
+			byDay[key] = point
+		}
+		point.FeeMinor += fee
+		switch kind {
+		case "payment":
+			point.GrossMinor += gross
+			point.NetMinor += gross - fee
+			point.Payments++
+		case "refund":
+			point.RefundMinor += gross
+			point.NetMinor -= gross
+			point.Refunds++
+		case "chargeback":
+			point.ChargebackMinor += gross
+			point.NetMinor -= gross
+			point.Chargebacks++
+		default:
+			point.NetMinor -= fee
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("billing transaction: daily rows: %w", err)
+	}
+	keys := make([]dayKey, 0, len(byDay))
+	for key := range byDay {
+		keys = append(keys, key)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if keys[i].day != keys[j].day {
+			return keys[i].day < keys[j].day
+		}
+		return keys[i].currency < keys[j].currency
+	})
+	out := make([]BillingTransactionDaily, 0, len(keys))
+	for _, key := range keys {
+		out = append(out, *byDay[key])
+	}
+	return out, nil
+}
+
 func (a usageAccess) billingSubscriptionCounts(ctx context.Context) ([]BillingSubscriptionCount, error) {
 	rows, err := a.db.QueryContext(ctx, a.rebind(`
 		SELECT price_id, status, COUNT(*) FROM billing_subscriptions
@@ -245,6 +332,9 @@ func (s *SQLiteStore) ListBillingTransactions(ctx context.Context, from, to time
 func (s *SQLiteStore) BillingTransactionTotals(ctx context.Context, from, to time.Time) ([]BillingTransactionTotal, error) {
 	return s.usage().billingTransactionTotals(ctx, from, to)
 }
+func (s *SQLiteStore) BillingTransactionDaily(ctx context.Context, from, to time.Time) ([]BillingTransactionDaily, error) {
+	return s.usage().billingTransactionDaily(ctx, from, to)
+}
 func (s *SQLiteStore) BillingSubscriptionCounts(ctx context.Context) ([]BillingSubscriptionCount, error) {
 	return s.usage().billingSubscriptionCounts(ctx)
 }
@@ -257,6 +347,9 @@ func (s *PostgresStore) ListBillingTransactions(ctx context.Context, from, to ti
 }
 func (s *PostgresStore) BillingTransactionTotals(ctx context.Context, from, to time.Time) ([]BillingTransactionTotal, error) {
 	return s.usage().billingTransactionTotals(ctx, from, to)
+}
+func (s *PostgresStore) BillingTransactionDaily(ctx context.Context, from, to time.Time) ([]BillingTransactionDaily, error) {
+	return s.usage().billingTransactionDaily(ctx, from, to)
 }
 func (s *PostgresStore) BillingSubscriptionCounts(ctx context.Context) ([]BillingSubscriptionCount, error) {
 	return s.usage().billingSubscriptionCounts(ctx)

@@ -157,6 +157,28 @@ func (s *Server) handleAdminInfrastructure(w http.ResponseWriter, r *http.Reques
 	billingRecords = nonNilSlice(billingRecords)
 	usageSamples = nonNilSlice(usageSamples)
 
+	var (
+		activeDaily = make([]storage.UsageDayActive, 0, days)
+	)
+	if activeStore, ok := s.repo.(storage.ActiveUsageStore); ok {
+		rows, err := activeStore.UsageDayActive(ctx, fromDay, toDay)
+		if err != nil {
+			writeError(w, "failed to load active learner trend", http.StatusInternalServerError)
+			return
+		}
+		byDay := make(map[string]storage.UsageDayActive, len(rows))
+		for _, row := range rows {
+			byDay[row.Day] = row
+		}
+		start := now.AddDate(0, 0, -(days - 1))
+		for d := 0; d < days; d++ {
+			day := start.AddDate(0, 0, d).Format("2006-01-02")
+			point := byDay[day]
+			point.Day = day
+			activeDaily = append(activeDaily, point)
+		}
+	}
+
 	activeFree := usageTotalSubjects(totals, metering.MetricAPIRequests, storage.UsageSubjectUser, metering.PlanFree)
 	activePlus := usageTotalSubjects(totals, metering.MetricAPIRequests, storage.UsageSubjectUser, metering.PlanPlus)
 	activeAnon := usageTotalSubjects(totals, metering.MetricAPIRequests, storage.UsageSubjectAnonymous, "")
@@ -233,10 +255,11 @@ func (s *Server) handleAdminInfrastructure(w http.ResponseWriter, r *http.Reques
 				"anonymous":        activeAnon,
 				"registered_total": activeUsers,
 			},
-			"totals":  totals,
-			"daily":   daily,
-			"monthly": monthly,
-			"gauges":  gauges,
+			"totals":       totals,
+			"daily":        daily,
+			"active_daily": activeDaily,
+			"monthly":      monthly,
+			"gauges":       gauges,
 			"summary": map[string]any{
 				"api_requests":        usageTotalValue(totals, metering.MetricAPIRequests, ""),
 				"ai_requests":         aiRequests,

@@ -157,13 +157,14 @@ password hash, a share token or learner progress. A credential cannot reach the 
 
 ### User payments and infrastructure bills
 
-`/admin/billing` shows user payments and infrastructure bills as two separate
-reports. User payments come from verified Paddle webhooks or
-`POST /api/admin/billing/transactions`; the report is
+The admin Finance section has two dedicated pages. `/admin/billing` shows user
+payments and revenue, while `/admin/billing/costs` shows infrastructure costs
+and resource usage. User payments come from verified Paddle webhooks or
+`POST /api/admin/billing/transactions`; the revenue report is
 `GET /api/admin/billing/revenue?days=30`. It returns actual payment, refund,
-chargeback, fee and net totals, recent records and an estimated MRR from active
-or trialing subscriptions. No card data or provider secrets are stored or
-returned.
+chargeback, fee and net totals, a daily series, previous-period totals, recent
+records and an estimated MRR from active or trialing subscriptions. No card
+data or provider secrets are stored or returned.
 
 Infrastructure provider bills use the separate admin routes under
 `/api/admin/infrastructure`. Actual provider-reported expenditure comes only

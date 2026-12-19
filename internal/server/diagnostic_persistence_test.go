@@ -2,6 +2,8 @@ package server
 
 import (
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
 )
@@ -65,6 +67,46 @@ func TestDiagnosticSession_PlanConsumesTheFinishedRun(t *testing.T) {
 	}
 	if _, found, _ := s.repo.LoadDiagnosticSession(dsid); found {
 		t.Error("plan left the consumed run in storage")
+	}
+}
+
+// Two production replicas serve one diagnostic. Replica 2 loaded the initial
+// question earlier; replica 1 then graded it and staged the next. When the
+// learner answers the staged question through replica 2, that process must
+// reload the durable run instead of its older in-memory copy or it answers 400
+// "concept_id does not match the current question".
+func TestDiagnosticSession_SecondReplicaReloadsLatestState(t *testing.T) {
+	s1, mux1 := twoConceptServer(t)
+	s2 := New(s1.eng, s1.repo, nil)
+	mux2 := http.NewServeMux()
+	s2.Register(mux2)
+
+	code, start := postJSON(t, mux1, "/api/goal/diagnostic", `{"name":"replica","concept_ids":["a","b"]}`)
+	if code != 200 {
+		t.Fatalf("start: %d %v", code, start)
+	}
+	dsid, _ := start["session_id"].(string)
+	firstCID, _ := start["concept_id"].(string)
+	rec := httptest.NewRecorder()
+	mux2.ServeHTTP(rec, httptest.NewRequest("GET", "/api/goal/diagnostic/resume?session_id="+dsid, nil))
+	if rec.Code != 200 {
+		t.Fatalf("replica 2 resume: %d %s", rec.Code, rec.Body.String())
+	}
+
+	code, firstAns := postJSON(t, mux1, "/api/goal/diagnostic/answer",
+		fmt.Sprintf(`{"session_id":"%s","concept_id":"%s","answer":"4","elapsed":1.0}`, dsid, firstCID))
+	if code != 200 {
+		t.Fatalf("replica 1 answer: %d %v", code, firstAns)
+	}
+	nextCID, _ := firstAns["concept_id"].(string)
+	if nextCID == "" {
+		t.Fatalf("no staged next concept: %v", firstAns)
+	}
+
+	code, secondAns := postJSON(t, mux2, "/api/goal/diagnostic/answer",
+		fmt.Sprintf(`{"session_id":"%s","concept_id":"%s","answer":"4","elapsed":1.0}`, dsid, nextCID))
+	if code != 200 {
+		t.Fatalf("replica 2 stale-cache answer = %d %v, want 200", code, secondAns)
 	}
 }
 

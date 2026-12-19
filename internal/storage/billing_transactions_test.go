@@ -53,6 +53,16 @@ func TestBillingTransactionsRecordListAndTotals(t *testing.T) {
 		total.FeeMinor != 50 || total.NetMinor != 750 || total.Payments != 1 || total.Refunds != 1 {
 		t.Fatalf("unexpected totals: %+v", total)
 	}
+	daily, err := store.BillingTransactionDaily(ctx, at.Add(-time.Hour), at.Add(2*time.Hour))
+	if err != nil || len(daily) != 1 {
+		t.Fatalf("daily = %+v err=%v", daily, err)
+	}
+	if daily[0].Day != "2026-12-18" || daily[0].Currency != "USD" ||
+		daily[0].GrossMinor != 1000 || daily[0].RefundMinor != 200 ||
+		daily[0].FeeMinor != 50 || daily[0].NetMinor != 750 ||
+		daily[0].Payments != 1 || daily[0].Refunds != 1 {
+		t.Fatalf("unexpected daily point: %+v", daily[0])
+	}
 	recent, err := store.ListBillingTransactions(ctx, at.Add(-time.Hour), at.Add(2*time.Hour), 10)
 	if err != nil || len(recent) != 3 {
 		t.Fatalf("recent = %+v err=%v", recent, err)
