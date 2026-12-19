@@ -559,7 +559,10 @@ type TransactionRecord struct {
 }
 
 func parseMinor(raw json.RawMessage) int64 {
-	value, _ := parseMinorOptional(raw)
+	value, ok := parseMinorOptional(raw)
+	if !ok {
+		return 0
+	}
 	return value
 }
 
