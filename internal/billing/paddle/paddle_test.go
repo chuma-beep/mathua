@@ -329,10 +329,13 @@ func TestCompletedTransactionsPaginatesAndMapsMinorUnits(t *testing.T) {
 		}
 		if pages == 1 {
 			next := ts.URL + "/transactions?status=completed&per_page=100&after=cursor_2"
-			_, _ = w.Write([]byte(`{"data":[{"id":"txn_1","status":"completed","customer_id":"ctm_1","subscription_id":"sub_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"billed_at":"2026-12-15T22:43:21Z","details":{"totals":{"total":"1150","grand_total":"1150","fee":"108","earnings":"892"}}}],"meta":{"pagination":{"next":"` + next + `"}}}`))
+			_, _ = w.Write([]byte(`{"data":[{"id":"txn_1","status":"completed","customer_id":"ctm_1","subscription_id":"sub_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"billed_at":"2026-12-15T22:43:21Z","details":{"totals":{"total":"1150","grand_total":"1150","fee":"108","earnings":"892"}}}],"meta":{"pagination":{"next":"` + next + `","has_more":true}}}`))
 			return
 		}
-		_, _ = w.Write([]byte(`{"data":[{"id":"txn_2","status":"completed","currency_code":"USD","details":{"totals":{"total":"0","grand_total":"0","fee":"0","earnings":"0"}}}],"meta":{"pagination":{}}}`))
+		// Paddle repeats a next link even when has_more is false; it must not
+		// be followed or the client hits the provider's rate limit.
+		repeated := ts.URL + "/transactions?status=completed&per_page=100&after=last"
+		_, _ = w.Write([]byte(`{"data":[{"id":"txn_2","status":"completed","currency_code":"USD","details":{"totals":{"total":"0","grand_total":"0","fee":"0","earnings":"0"}}}],"meta":{"pagination":{"next":"` + repeated + `","has_more":false}}}`))
 	}))
 	defer ts.Close()
 	c := New(Config{APIKey: "pdl_sdbx_test", Environment: "sandbox", BaseURL: ts.URL})
@@ -367,7 +370,7 @@ func TestParseTransactionEntityFromAPIRecord(t *testing.T) {
 
 func TestCompletedTransactionsRejectsForeignPaginationURL(t *testing.T) {
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_, _ = w.Write([]byte(`{"data":[],"meta":{"pagination":{"next":"https://evil.example/transactions?after=x"}}}`))
+		_, _ = w.Write([]byte(`{"data":[],"meta":{"pagination":{"next":"https://evil.example/transactions?after=x","has_more":true}}}`))
 	}))
 	defer ts.Close()
 	c := New(Config{APIKey: "pdl_sdbx_test", Environment: "sandbox", BaseURL: ts.URL})
