@@ -171,17 +171,24 @@ Applied to production through `deploy/fly.scale.toml` and the deploy guard:
   than one worker or a database connection budget above 100 unless its ceilings
   are raised.
 
-Still pending before changing production defaults:
+Staging validation completed:
 
-- Neon production: evaluate `0.25` to `4` CU with scale-to-zero enabled and
-  measure cold-start latency before applying it. Current range is `0.25` to
-  `8` CU.
-- Staging: reduced to 1 web machine and 1 worker outside load tests.
+- Staging is reduced to 1 web machine and 1 worker outside load tests.
   Scale back up for load runs.
-- Staging Neon scale-to-zero was validated on 2026-12-19: after manually suspending
-  the staging endpoint, the first database-backed request returned HTTP 200 in
+- Neon scale-to-zero was validated on 2026-12-19: after manually suspending the
+  staging endpoint, the first database-backed request returned HTTP 200 in
   1.19 seconds and the compute restarted. The endpoint timeout was restored to
   `0` (plan default) afterward.
+- Fly autostart was validated on 2026-12-19: after stopping the single web
+  machine, the first public request started it through the Fly proxy and
+  returned HTTP 200 in 7.88 seconds. Follow-up health and database-backed
+  requests returned in 0.4 to 0.6 seconds. Staging was restored to 1 web and
+  1 worker.
+
+Still pending before changing production defaults:
+
+- Neon production: evaluate `0.25` to `4` CU with scale-to-zero enabled before
+  applying it. Current range is `0.25` to `8` CU.
 - Test transaction pooling in staging before enabling it in production. Keep
   the Go pool at 20 open and 5 idle per process until the connection budget
   shows a need for a change.
@@ -211,9 +218,17 @@ Production rollout completed after staging measurement and owner approval:
 3. AI quota, upload quota, cost import and cost report routes were exercised.
 4. The deployment-default guard passed before the production release.
 
-Remaining staging checks include controlled Fly autostart latency and
-concurrency scaling before production depends on them further. Neon staging
-cold start has been measured and is recorded above.
+Remaining staging work is concurrency scaling before production depends on
+tighter instance limits. Neon staging cold start and Fly staging autostart have
+both been measured and are recorded above.
+
+Production restore drill on 2026-12-19: a temporary Neon branch was created
+from production, reached ready, matched production's public schema fingerprint
+and matched row counts for six key tables (`answer_submissions` 141,597,
+`diagnostic_sessions` 124, `infra_usage_samples` 15, `question_reports` 562,
+`students` 41,030 and `usage_daily` 1,167). The temporary branch was deleted.
+This restored the current production tip rather than a historical point in
+time and did not run an application read test against the restored branch.
 
 Rollback:
 
@@ -231,7 +246,13 @@ Rollback:
   queried live by the app. Fifteen daily samples covering 2026-12-14 through
   2026-12-18 were imported into `infra_usage_samples`; future periods still
   require periodic operator import, and no Neon invoice has been imported yet.
-  The Neon organization spending limit is currently disabled.
+  A `$25/month` notification-only spending threshold is configured with
+  suspension disabled; Neon emails org admins at 80% and 100%.
+- Fly organization spend alerts are configured at `$50/month`, with warning
+  emails at 90% and 100%; it is a notification only and does not cap resources.
+- Cloudflare billing and budget-alert APIs returned 403 with the current OAuth
+  token scopes. Cloudflare budget alerts and Workers spend policies still need
+  an owner-configured Billing token or dashboard action.
 - Per-user cost is an allocation by usage, not a metered provider bill.
 - Inline extraction and queued extraction jobs both reserve against the monthly
   extraction quota. Course Mapper AI mapping reserves the durable daily and
@@ -243,17 +264,14 @@ Rollback:
   database size. R2 object bytes and provider edge egress still require an
   imported provider usage sample; the app does not call provider billing APIs.
 - Cost reporting has deployed admin pages at `/admin/billing` and
-  `/admin/billing/costs`. Provider-native spending alerts still need manual
-  configuration in the Fly, Neon, Upstash and Cloudflare consoles where those
-  controls exist.
+  `/admin/billing/costs`.
 - The cost estimate includes imported Neon compute samples for covered windows
   and warns when no Neon provider usage sample is present. The estimate also
   does not include R2 object bytes or edge egress until provider usage is
   imported.
 - Fly autostop is observed in production with one web machine stopped while the
-  other serves traffic. Controlled start/stop latency still needs staging
-  measurement before production depends on more aggressive scaling.
+  other serves traffic. Staging manual-stop autostart was measured at 7.88
+  seconds; controlled concurrency wake-up under load still needs measurement
+  before more aggressive production scaling.
 - The in-process abuse tracker and slow-request guard are per replica. Shared
   Redis counters can replace them if staging shows a need.
-- Provider-native spending alerts still need manual configuration in the Fly,
-  Neon, Upstash and Cloudflare consoles where those controls exist.
