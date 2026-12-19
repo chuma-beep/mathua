@@ -835,16 +835,40 @@ func (s *Server) loadDiagnosticSession(id string) *diagnostic.Session {
 	if id == "" {
 		return nil
 	}
-	data, found, err := s.repo.LoadDiagnosticSession(id)
-	if err != nil {
-		log.Printf("warning: load diagnostic session %s: %v", id, err)
-		return nil
-	}
-	if !found {
-		s.mu.Lock()
-		delete(s.diagSessions, id)
-		s.mu.Unlock()
-		return nil
+	var (
+		data        []byte
+		found       bool
+		retryCounts map[string]int
+		retryTotal  int
+	)
+	if stateStore, ok := s.repo.(storage.DiagnosticSessionStateStore); ok {
+		state, ok, err := stateStore.LoadDiagnosticSessionState(id)
+		if err != nil {
+			log.Printf("warning: load diagnostic session state %s: %v", id, err)
+			return nil
+		}
+		if !ok {
+			s.mu.Lock()
+			delete(s.diagSessions, id)
+			s.mu.Unlock()
+			return nil
+		}
+		data = state.Data
+		retryCounts = state.RetryCounts
+		retryTotal = state.RetryTotal
+	} else {
+		var err error
+		data, found, err = s.repo.LoadDiagnosticSession(id)
+		if err != nil {
+			log.Printf("warning: load diagnostic session %s: %v", id, err)
+			return nil
+		}
+		if !found {
+			s.mu.Lock()
+			delete(s.diagSessions, id)
+			s.mu.Unlock()
+			return nil
+		}
 	}
 	session, err := s.eng.DecodeDiagnosticSession(data)
 	if err != nil {
@@ -856,6 +880,9 @@ func (s *Server) loadDiagnosticSession(id string) *diagnostic.Session {
 		delete(s.diagSessions, id)
 		s.mu.Unlock()
 		return nil
+	}
+	if retryCounts != nil || retryTotal > 0 {
+		session.MergeRetryBudget(retryCounts, retryTotal)
 	}
 	s.mu.Lock()
 	s.diagSessions[id] = session
@@ -876,7 +903,13 @@ func (s *Server) persistDiagnosticSession(session *diagnostic.Session) {
 		log.Printf("warning: encode diagnostic session %s: %v", session.ID, err)
 		return
 	}
-	if err := s.repo.SaveDiagnosticSession(session.ID, session.StudentID, data); err != nil {
+	if stateStore, ok := s.repo.(storage.DiagnosticSessionStateStore); ok {
+		counts, total := session.RetryBudget()
+		err = stateStore.SaveDiagnosticSessionState(session.ID, session.StudentID, data, counts, total)
+	} else {
+		err = s.repo.SaveDiagnosticSession(session.ID, session.StudentID, data)
+	}
+	if err != nil {
 		log.Printf("warning: persist diagnostic session %s: %v", session.ID, err)
 		return
 	}

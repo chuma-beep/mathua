@@ -54,6 +54,14 @@ const (
 	conditionalStripFactor = 0.8
 	// maxSupplementalProbes caps extra re-probes per concept.
 	maxSupplementalProbes = 1
+	// maxRetriesPerConcept allows one "silly mistake" retry for a concept.
+	// maxRetriesPerSession bounds the whole run independently of its length.
+	maxRetriesPerConcept = 1
+	maxRetriesPerSession = 3
+	// retryCorrectEvidenceWeight reduces a correct retry answer's belief and
+	// IRT evidence. A retry is a second chance after a slip, not the same
+	// independent demonstration as a first-try correct answer.
+	retryCorrectEvidenceWeight = 0.5
 )
 
 type Session struct {
@@ -95,6 +103,12 @@ type Session struct {
 	// retryUsed marks that the pending question's "silly mistake" retry was
 	// consumed; reset whenever NextQuestion serves a new problem.
 	retryUsed bool
+	// retryCounts and retryTotal are durable retry budget counters. The pending
+	// flag marks the restored question so its next recorded answer is tagged as
+	// corrected evidence rather than an independent first-try answer.
+	retryCounts  map[string]int
+	retryTotal   int
+	retryPending bool
 	// seenQuestions records every question stem already served in this session
 	// so re-probing a concept never repeats an identical question back to back.
 	seenQuestions map[string]bool
@@ -116,6 +130,9 @@ type Attempt struct {
 	// BeliefSnapshot captures concept beliefs before this attempt's update
 	// so a voided "silly mistake" retry can restore exact prior state.
 	BeliefSnapshot map[string]float64
+	// Retried marks an answer given on a restored retry question. It receives
+	// reduced evidence and cannot qualify as a fast independent answer.
+	Retried bool `json:"retried,omitempty"`
 }
 
 // Progress is the backend truth for the progress bar. The bar is Answered over
@@ -218,6 +235,9 @@ type Snapshot struct {
 	SeenQuestions []string        `json:"seen_questions,omitempty"`
 	TotalAsked    int             `json:"total_asked"`
 	RetryUsed     bool            `json:"retry_used"`
+	RetryCounts   map[string]int  `json:"retry_counts,omitempty"`
+	RetryTotal    int             `json:"retry_total,omitempty"`
+	RetryPending  bool            `json:"retry_pending,omitempty"`
 	Theta         float64         `json:"theta,omitempty"`
 	SE            float64         `json:"se,omitempty"`
 }
@@ -247,6 +267,12 @@ func (s *Session) Encode() ([]byte, error) {
 		seen = append(seen, q)
 	}
 	sort.Strings(seen)
+	retryCounts := make(map[string]int, len(s.retryCounts))
+	for cid, n := range s.retryCounts {
+		if n > 0 {
+			retryCounts[cid] = n
+		}
+	}
 	snap := Snapshot{
 		ID:                s.ID,
 		StudentID:         s.StudentID,
@@ -270,6 +296,9 @@ func (s *Session) Encode() ([]byte, error) {
 		SeenQuestions:     seen,
 		TotalAsked:        s.totalAsked,
 		RetryUsed:         s.retryUsed,
+		RetryCounts:       retryCounts,
+		RetryTotal:        s.retryTotal,
+		RetryPending:      s.retryPending,
 		Theta:             s.theta,
 		SE:                s.se,
 	}
@@ -331,6 +360,9 @@ func (e *Engine) Decode(data []byte) (*Session, error) {
 		supplementalCount: orZeroInt(snap.SupplementalCount),
 		totalAsked:        snap.TotalAsked,
 		retryUsed:         snap.RetryUsed,
+		retryCounts:       orZeroInt(snap.RetryCounts),
+		retryTotal:        snap.RetryTotal,
+		retryPending:      snap.RetryPending,
 		theta:             snap.Theta,
 		se:                snap.SE,
 	}
@@ -338,6 +370,40 @@ func (e *Engine) Decode(data []byte) (*Session, error) {
 		s.se = 1.0
 	}
 	return s, nil
+}
+
+// RetryBudget returns a copy of the durable retry counters. Storage keeps a
+// sidecar copy so an older replica rewriting only the session JSON cannot
+// erase counters written by a newer replica during a rolling deploy.
+func (s *Session) RetryBudget() (map[string]int, int) {
+	s.Lock()
+	defer s.Unlock()
+	out := make(map[string]int, len(s.retryCounts))
+	for cid, n := range s.retryCounts {
+		if n > 0 {
+			out[cid] = n
+		}
+	}
+	return out, s.retryTotal
+}
+
+// MergeRetryBudget folds persisted counters into the loaded session. Counters
+// only increase, so taking the maximum is safe when a snapshot and sidecar
+// disagree during a mixed-version rollout.
+func (s *Session) MergeRetryBudget(counts map[string]int, total int) {
+	s.Lock()
+	defer s.Unlock()
+	if s.retryCounts == nil {
+		s.retryCounts = make(map[string]int)
+	}
+	for cid, n := range counts {
+		if n > s.retryCounts[cid] {
+			s.retryCounts[cid] = n
+		}
+	}
+	if total > s.retryTotal {
+		s.retryTotal = total
+	}
 }
 
 func orZero(m map[string]float64) map[string]float64 {
@@ -401,6 +467,7 @@ func (e *Engine) StartWithPathFocus(path []*concepts.Concept, focusIDs []string)
 		doneSet:           make(map[string]bool, len(path)),
 		supplementalCount: make(map[string]int),
 		focus:             focus,
+		retryCounts:       make(map[string]int),
 		seenQuestions:     make(map[string]bool),
 		theta:             0.0,
 		se:                1.0,
@@ -845,6 +912,7 @@ func (e *Engine) NextQuestion(s *Session) (*generator.Problem, string, error) {
 	s.LastConceptID = cid
 	s.LastConceptName = concept.Label
 	s.retryUsed = false
+	s.retryPending = false
 	return s.LastProblem, cid, nil
 }
 
@@ -862,6 +930,9 @@ func (e *Engine) NextQuestion(s *Session) (*generator.Problem, string, error) {
 // Caller must hold s.Lock. Genuine unknowns on hard material get no offer.
 func (e *Engine) retryEligibleForLocked(s *Session, missedCID, nextCID string) bool {
 	if s.State == StateDone || s.retryUsed {
+		return false
+	}
+	if s.retryCounts[missedCID] >= maxRetriesPerConcept || s.retryTotal >= maxRetriesPerSession {
 		return false
 	}
 	n := len(s.Attempts)
@@ -908,6 +979,12 @@ func (e *Engine) RetryServe(s *Session, conceptID string) (*generator.Problem, s
 	if s.retryUsed {
 		return nil, "", "", fmt.Errorf("retry already used for this question")
 	}
+	if s.retryCounts[conceptID] >= maxRetriesPerConcept {
+		return nil, "", "", fmt.Errorf("retry already used for this concept")
+	}
+	if s.retryTotal >= maxRetriesPerSession {
+		return nil, "", "", fmt.Errorf("retry limit reached for this diagnostic")
+	}
 	n := len(s.Attempts)
 	if n == 0 || s.prevProblem == nil {
 		return nil, "", "", fmt.Errorf("nothing to retry")
@@ -931,6 +1008,12 @@ func (e *Engine) RetryServe(s *Session, conceptID string) (*generator.Problem, s
 	s.LastProblem, s.LastConceptID, s.LastConceptName = s.prevProblem, s.prevConceptID, s.prevConceptName
 	s.prevProblem, s.prevConceptID, s.prevConceptName = nil, "", ""
 	s.retryUsed = true
+	s.retryPending = true
+	if s.retryCounts == nil {
+		s.retryCounts = make(map[string]int)
+	}
+	s.retryCounts[last.ConceptID]++
+	s.retryTotal++
 	return s.LastProblem, s.LastConceptID, s.LastConceptName, nil
 }
 
@@ -997,7 +1080,9 @@ func (e *Engine) recordTimed(s *Session, conceptID string, correct bool, elapsed
 		}
 		fast = elapsed < thresh
 	}
-	if dontKnow {
+	retried := s.retryPending
+	s.retryPending = false
+	if dontKnow || retried {
 		fast = false
 	}
 	snapshot := make(map[string]float64, len(s.beliefs))
@@ -1012,6 +1097,7 @@ func (e *Engine) recordTimed(s *Session, conceptID string, correct bool, elapsed
 		Timestamp:      time.Now().UTC(),
 		DontKnow:       dontKnow,
 		BeliefSnapshot: snapshot,
+		Retried:        retried,
 	})
 	s.totalCount[conceptID]++
 	s.totalAsked++
@@ -1035,9 +1121,13 @@ func (e *Engine) recordTimed(s *Session, conceptID string, correct bool, elapsed
 			slowFactor = 0.5
 		}
 	}
+	effectiveFactor := slowFactor
+	if retried && correct {
+		effectiveFactor *= retryCorrectEvidenceWeight
+	}
 	b := s.beliefs[conceptID]
 	if correct {
-		b += 0.35 * slowFactor * (1 - b)
+		b += 0.35 * effectiveFactor * (1 - b)
 		if fast {
 			b += 0.1 * (1 - b)
 		}
@@ -1056,7 +1146,7 @@ func (e *Engine) recordTimed(s *Session, conceptID string, correct bool, elapsed
 	// lend positive evidence to prerequisites (diminished when slow);
 	// incorrect answers lend negative evidence to dependents and strip
 	// barely-passing "conditional" credit from prerequisites.
-	e.propagateEvidence(s, conceptID, correct, slowFactor)
+	e.propagateEvidence(s, conceptID, correct, effectiveFactor)
 
 	// Update latent ability theta and measurement error SE via 2PL IRT MAP estimation.
 	e.updateThetaLocked(s)
@@ -1346,6 +1436,9 @@ func (e *Engine) updateThetaLocked(s *Session) {
 					} else if att.ElapsedSeconds > 2*thresh {
 						u = 0.75
 					}
+				}
+				if att.Retried {
+					u *= retryCorrectEvidenceWeight
 				}
 			}
 			firstDeriv += a * (u - p)

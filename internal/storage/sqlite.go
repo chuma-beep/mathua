@@ -303,6 +303,8 @@ func authMigrate(db *sql.DB) error {
 		"ALTER TABLE contributors ADD COLUMN email TEXT NOT NULL DEFAULT ''",
 		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_github_id_unique ON contributors(github_id) WHERE github_id != ''",
 		"CREATE UNIQUE INDEX IF NOT EXISTS idx_contributors_email_unique ON contributors(email) WHERE email != ''",
+		"ALTER TABLE diagnostic_sessions ADD COLUMN retry_counts TEXT NOT NULL DEFAULT '{}'",
+		"ALTER TABLE diagnostic_sessions ADD COLUMN retry_total INTEGER NOT NULL DEFAULT 0",
 	}
 	for _, m := range migrations {
 		if _, err := db.Exec(m); err != nil {

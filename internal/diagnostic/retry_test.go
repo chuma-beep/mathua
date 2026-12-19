@@ -179,3 +179,148 @@ func TestRetry_Rejections(t *testing.T) {
 		t.Errorf("expected mismatch error, got %v", err)
 	}
 }
+
+// A failed retry consumes the concept's only chance: after the retried
+// question is missed again, staging another question must not re-offer the
+// same infinite retry loop. The second retry endpoint also rejects without
+// changing the session.
+func TestRetry_SecondMissCannotRetryAgain(t *testing.T) {
+	e := NewEngine(testDAG(t), mustRegistry(t))
+	s := e.Start()
+
+	_, cid, err := e.NextQuestion(s)
+	if err != nil {
+		t.Fatalf("first question: %v", err)
+	}
+	s.beliefs[cid] = 0.85
+	e.RecordAnswerTimed(s, cid, false, 5.0, 10.0)
+	if _, _, err := e.NextQuestion(s); err != nil {
+		t.Fatalf("stage next: %v", err)
+	}
+	if !e.RetryAvailableFor(s, cid, s.LastConceptID) {
+		t.Fatal("expected first eligible miss to offer retry")
+	}
+	if _, rcid, _, err := e.RetryServe(s, cid); err != nil || rcid != cid {
+		t.Fatalf("retry restore: cid=%q err=%v", rcid, err)
+	}
+	counts, total := s.RetryBudget()
+	if counts[cid] != 1 || total != 1 || !s.retryPending {
+		t.Fatalf("retry budget after serve = %v total=%d pending=%v", counts, total, s.retryPending)
+	}
+
+	// Answer the restored question incorrectly. The attempt is marked as a
+	// corrected retry and the next question must not offer another retry.
+	e.RecordAnswerTimed(s, cid, false, 5.0, 10.0)
+	if len(s.Attempts) != 1 || !s.Attempts[0].Retried || s.Attempts[0].Correct {
+		t.Fatalf("retry miss attempt = %+v", s.Attempts)
+	}
+	_, nextCID, err := e.NextQuestion(s)
+	if err != nil {
+		t.Fatalf("stage after retry miss: %v", err)
+	}
+	if e.RetryAvailableFor(s, cid, nextCID) {
+		t.Fatalf("retry re-offered after retry miss; next staged %q", nextCID)
+	}
+	beforeAttempts := len(s.Attempts)
+	beforeBelief := s.beliefs[cid]
+	if _, _, _, err := e.RetryServe(s, cid); err == nil || !strings.Contains(err.Error(), "already used") {
+		t.Fatalf("second retry err = %v, want already used", err)
+	}
+	if len(s.Attempts) != beforeAttempts || s.beliefs[cid] != beforeBelief || s.retryTotal != 1 {
+		t.Fatalf("rejected retry mutated session: attempts=%d belief=%v total=%d", len(s.Attempts), s.beliefs[cid], s.retryTotal)
+	}
+}
+
+func TestRetry_SessionBudgetIsEnforced(t *testing.T) {
+	if maxRetriesPerConcept != 1 || maxRetriesPerSession != 3 {
+		t.Fatalf("retry limits changed: perConcept=%d perSession=%d", maxRetriesPerConcept, maxRetriesPerSession)
+	}
+	e := NewEngine(testDAG(t), mustRegistry(t))
+	s := e.Start()
+	_, cid, err := e.NextQuestion(s)
+	if err != nil {
+		t.Fatalf("first question: %v", err)
+	}
+	s.beliefs[cid] = 0.85
+	e.RecordAnswerTimed(s, cid, false, 5.0, 10.0)
+	if _, _, err := e.NextQuestion(s); err != nil {
+		t.Fatalf("stage next: %v", err)
+	}
+	s.retryTotal = maxRetriesPerSession
+	if e.RetryAvailableFor(s, cid, s.LastConceptID) {
+		t.Fatal("retry was offered past the session budget")
+	}
+	if _, _, _, err := e.RetryServe(s, cid); err == nil || !strings.Contains(err.Error(), "limit") {
+		t.Fatalf("retry past session budget err = %v, want limit error", err)
+	}
+	if len(s.Attempts) != 1 {
+		t.Fatalf("rejected session-budget retry mutated attempts: %d", len(s.Attempts))
+	}
+}
+
+func TestRetry_CorrectedEvidenceIsWeakerAndNotFast(t *testing.T) {
+	e := NewEngine(testDAG(t), mustRegistry(t))
+	first := e.Start()
+	_, cid, err := e.NextQuestion(first)
+	if err != nil {
+		t.Fatalf("first question: %v", err)
+	}
+	first.beliefs[cid] = 0.5
+	e.RecordAnswerTimed(first, cid, true, 5.0, 10.0)
+
+	retried := e.Start()
+	_, rcid, err := e.NextQuestion(retried)
+	if err != nil {
+		t.Fatalf("retry question: %v", err)
+	}
+	if rcid != cid {
+		t.Fatalf("deterministic first concept = %q, want %q", rcid, cid)
+	}
+	retried.beliefs[rcid] = 0.5
+	retried.retryPending = true
+	e.RecordAnswerTimed(retried, rcid, true, 5.0, 10.0)
+
+	if retried.beliefs[rcid] >= first.beliefs[cid] {
+		t.Errorf("retry-correct belief %v must be weaker than first-try %v", retried.beliefs[rcid], first.beliefs[cid])
+	}
+	att := retried.Attempts[len(retried.Attempts)-1]
+	if !att.Retried || !att.Correct {
+		t.Errorf("retry attempt = %+v, want retried correct", att)
+	}
+	if att.Fast {
+		t.Error("retry-correct attempt was recorded as fast")
+	}
+	if retried.retryPending {
+		t.Error("retry pending marker survived answer recording")
+	}
+}
+
+func TestRetry_BudgetPersistsThroughSnapshot(t *testing.T) {
+	e := NewEngine(testDAG(t), mustRegistry(t))
+	s := e.Start()
+	s.ID = "retry-budget"
+	_, cid, err := e.NextQuestion(s)
+	if err != nil {
+		t.Fatalf("question: %v", err)
+	}
+	s.retryCounts = map[string]int{cid: 1}
+	s.retryTotal = 2
+	s.retryPending = true
+	data, err := s.Encode()
+	if err != nil {
+		t.Fatalf("encode: %v", err)
+	}
+	restored, err := e.Decode(data)
+	if err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	counts, total := restored.RetryBudget()
+	if counts[cid] != 1 || total != 2 || !restored.retryPending {
+		t.Fatalf("restored budget = %v total=%d pending=%v", counts, total, restored.retryPending)
+	}
+	restored.MergeRetryBudget(map[string]int{cid: 1, "other": 1}, 3)
+	counts, total = restored.RetryBudget()
+	if counts[cid] != 1 || counts["other"] != 1 || total != 3 {
+		t.Fatalf("merged budget = %v total=%d", counts, total)
+	}
+}
