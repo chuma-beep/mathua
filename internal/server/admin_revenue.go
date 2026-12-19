@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -12,14 +13,57 @@ import (
 )
 
 type billingRevenueReport struct {
-	GeneratedAt   string                             `json:"generated_at"`
-	Range         map[string]any                     `json:"range"`
-	Labels        map[string]string                  `json:"labels"`
-	Totals        []storage.BillingTransactionTotal  `json:"totals"`
-	Subscriptions []storage.BillingSubscriptionCount `json:"subscriptions"`
-	MRR           map[string]any                     `json:"mrr_estimate"`
-	Recent        []storage.BillingTransactionRecord `json:"recent"`
-	Commercial    any                                `json:"commercial_counts,omitempty"`
+	GeneratedAt    string                             `json:"generated_at"`
+	Range          map[string]any                     `json:"range"`
+	PreviousRange  map[string]any                     `json:"previous_range"`
+	Labels         map[string]string                  `json:"labels"`
+	Totals         []storage.BillingTransactionTotal  `json:"totals"`
+	PreviousTotals []storage.BillingTransactionTotal  `json:"previous_totals"`
+	Daily          []storage.BillingTransactionDaily  `json:"daily"`
+	Subscriptions  []storage.BillingSubscriptionCount `json:"subscriptions"`
+	MRR            map[string]any                     `json:"mrr_estimate"`
+	Recent         []storage.BillingTransactionRecord `json:"recent"`
+	Commercial     any                                `json:"commercial_counts,omitempty"`
+}
+
+// fillBillingDaily returns one point per UTC day and currency so the revenue
+// chart has a continuous series. Currencies with no activity stay absent.
+func fillBillingDaily(rows []storage.BillingTransactionDaily, totals []storage.BillingTransactionTotal, from time.Time, days int) []storage.BillingTransactionDaily {
+	currencies := make(map[string]bool)
+	for _, t := range totals {
+		if t.Currency != "" {
+			currencies[t.Currency] = true
+		}
+	}
+	for _, r := range rows {
+		if r.Currency != "" {
+			currencies[r.Currency] = true
+		}
+	}
+	if len(currencies) == 0 {
+		return nonNilSlice(rows)
+	}
+	byKey := make(map[string]storage.BillingTransactionDaily, len(rows))
+	for _, r := range rows {
+		byKey[r.Day+"|"+r.Currency] = r
+	}
+	currenciesSorted := make([]string, 0, len(currencies))
+	for c := range currencies {
+		currenciesSorted = append(currenciesSorted, c)
+	}
+	sort.Strings(currenciesSorted)
+	out := make([]storage.BillingTransactionDaily, 0, len(currenciesSorted)*days)
+	for d := 0; d < days; d++ {
+		day := from.AddDate(0, 0, d).Format("2006-01-02")
+		for _, currency := range currenciesSorted {
+			point, ok := byKey[day+"|"+currency]
+			if !ok {
+				point = storage.BillingTransactionDaily{Day: day, Currency: currency}
+			}
+			out = append(out, point)
+		}
+	}
+	return out
 }
 
 // handleAdminBillingRevenue returns provider-recorded user payments, refunds
@@ -42,12 +86,25 @@ func (s *Server) handleAdminBillingRevenue(w http.ResponseWriter, r *http.Reques
 		}
 	}
 	now := time.Now().UTC()
-	from := now.AddDate(0, 0, -(days - 1))
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	from := today.AddDate(0, 0, -(days - 1))
+	previousTo := from.Add(-time.Second)
+	previousFrom := from.AddDate(0, 0, -days)
 	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 	defer cancel()
 	totals, err := store.BillingTransactionTotals(ctx, from, now)
 	if err != nil {
 		writeError(w, "could not load payment totals", http.StatusInternalServerError)
+		return
+	}
+	daily, err := store.BillingTransactionDaily(ctx, from, now)
+	if err != nil {
+		writeError(w, "could not load daily payments", http.StatusInternalServerError)
+		return
+	}
+	previousTotals, err := store.BillingTransactionTotals(ctx, previousFrom, previousTo)
+	if err != nil {
+		writeError(w, "could not load previous payment totals", http.StatusInternalServerError)
 		return
 	}
 	recent, err := store.ListBillingTransactions(ctx, from, now, 100)
@@ -61,6 +118,8 @@ func (s *Server) handleAdminBillingRevenue(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	totals = nonNilSlice(totals)
+	daily = fillBillingDaily(daily, totals, from, days)
+	previousTotals = nonNilSlice(previousTotals)
 	recent = nonNilSlice(recent)
 	subs = nonNilSlice(subs)
 	prices := billing.PlusPriceList()
@@ -98,14 +157,19 @@ func (s *Server) handleAdminBillingRevenue(w http.ResponseWriter, r *http.Reques
 		}
 	}
 	report := billingRevenueReport{
-		GeneratedAt: now.Format(time.RFC3339),
-		Range:       map[string]any{"from": from.Format(time.RFC3339), "to": now.Format(time.RFC3339), "days": days},
+		GeneratedAt:   now.Format(time.RFC3339),
+		Range:         map[string]any{"from": from.Format(time.RFC3339), "to": now.Format(time.RFC3339), "days": days},
+		PreviousRange: map[string]any{"from": previousFrom.Format(time.RFC3339), "to": previousTo.Format(time.RFC3339), "days": days},
 		Labels: map[string]string{
 			"actual_provider_reported": "Payments, refunds and chargebacks recorded from verified provider webhooks or operator imports. No card data is stored.",
 			"estimated_mrr":            "Active and trialing subscriptions multiplied by the configured price list. This is an estimate, not collected cash.",
+			"daily_series":             "One point per UTC day and currency. Zero days are filled for currencies with activity in the selected range.",
+			"previous_period":          "The immediately preceding window of the same length, used only for period-over-period comparison.",
 		},
-		Totals:        totals,
-		Subscriptions: subs,
+		Totals:         totals,
+		PreviousTotals: previousTotals,
+		Daily:          daily,
+		Subscriptions:  subs,
 		MRR: map[string]any{
 			"currency":                    prices.Currency,
 			"estimated_monthly_minor":     mrrMinor,

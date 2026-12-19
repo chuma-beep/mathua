@@ -13,6 +13,54 @@ import (
 	"github.com/chuma-beep/mathua/internal/storage"
 )
 
+func TestAdminRevenueDailyAndPreviousPeriod(t *testing.T) {
+	store, err := storage.NewSQLiteStore(":memory:")
+	if err != nil {
+		t.Fatalf("store: %v", err)
+	}
+	t.Cleanup(func() { store.Close() })
+	now := time.Now().UTC()
+	recentTime := now.Add(-time.Minute)
+	ctx := context.Background()
+	for _, rec := range []storage.BillingTransactionRecord{
+		{Provider: "paddle", ProviderTransactionID: "today_1", Kind: "payment", Status: "completed", Currency: "USD", GrossMinor: 1000, FeeMinor: 50, NetMinor: 950, OccurredAt: recentTime},
+		{Provider: "paddle", ProviderTransactionID: "prior_1", Kind: "payment", Status: "completed", Currency: "USD", GrossMinor: 500, FeeMinor: 10, NetMinor: 490, OccurredAt: now.AddDate(0, 0, -7)},
+	} {
+		if _, err := store.RecordBillingTransaction(ctx, rec); err != nil {
+			t.Fatalf("record %s: %v", rec.ProviderTransactionID, err)
+		}
+	}
+	server := New(nil, store, nil)
+	rec := httptest.NewRecorder()
+	server.handleAdminBillingRevenue(rec, httptest.NewRequest("GET", "/api/admin/billing/revenue?days=7", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("revenue = %d %s", rec.Code, rec.Body.String())
+	}
+	var body struct {
+		Daily          []storage.BillingTransactionDaily `json:"daily"`
+		PreviousTotals []storage.BillingTransactionTotal `json:"previous_totals"`
+		PreviousRange  struct {
+			Days int `json:"days"`
+		} `json:"previous_range"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if len(body.Daily) != 7 {
+		t.Fatalf("daily points = %d, want 7: %+v", len(body.Daily), body.Daily)
+	}
+	last := body.Daily[len(body.Daily)-1]
+	if last.GrossMinor != 1000 || last.NetMinor != 950 || last.Payments != 1 {
+		t.Errorf("last daily point = %+v", last)
+	}
+	if body.PreviousRange.Days != 7 {
+		t.Errorf("previous_range.days = %d, want 7", body.PreviousRange.Days)
+	}
+	if len(body.PreviousTotals) != 1 || body.PreviousTotals[0].GrossMinor != 500 || body.PreviousTotals[0].NetMinor != 490 {
+		t.Errorf("previous_totals = %+v", body.PreviousTotals)
+	}
+}
+
 func TestAdminRevenueReportEmptyArrays(t *testing.T) {
 	store, err := storage.NewSQLiteStore(":memory:")
 	if err != nil {

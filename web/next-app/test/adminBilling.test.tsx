@@ -15,14 +15,31 @@ beforeEach(() => {
   vi.mocked(adminRevenue).mockResolvedValue({
     generated_at: '2026-12-18T12:00:00Z',
     range: { from: '2026-11-19T12:00:00Z', to: '2026-12-18T12:00:00Z', days: 30 },
+    previous_range: { from: '2026-10-20T00:00:00Z', to: '2026-11-18T23:59:59Z', days: 30 },
     labels: {
       actual_provider_reported: 'Verified provider webhooks or operator imports.',
       estimated_mrr: 'Active subscriptions times the configured price list.',
+      daily_series: 'One point per UTC day and currency.',
+      previous_period: 'The immediately preceding window of the same length.',
     },
     totals: [{
       currency: 'USD', gross_minor: 2000, refund_minor: 1000, chargeback_minor: 0,
       fee_minor: 100, net_minor: 900, payments: 2, refunds: 1, chargebacks: 0,
     }],
+    previous_totals: [{
+      currency: 'USD', gross_minor: 1000, refund_minor: 0, chargeback_minor: 0,
+      fee_minor: 50, net_minor: 950, payments: 1, refunds: 0, chargebacks: 0,
+    }],
+    daily: [
+      {
+        day: '2026-11-19', currency: 'USD', gross_minor: 0, refund_minor: 0, chargeback_minor: 0,
+        fee_minor: 0, net_minor: 0, payments: 0, refunds: 0, chargebacks: 0,
+      },
+      {
+        day: '2026-12-18', currency: 'USD', gross_minor: 2000, refund_minor: 1000, chargeback_minor: 0,
+        fee_minor: 100, net_minor: 900, payments: 2, refunds: 1, chargebacks: 0,
+      },
+    ],
     subscriptions: [{ price_id: 'pri_monthly', status: 'active', count: 2 }],
     mrr_estimate: {
       currency: 'USD', estimated_monthly_minor: 2000, active_subscriptions: 2,
@@ -45,7 +62,16 @@ beforeEach(() => {
     usage: {
       active_users: { free_registered: 10, plus_registered: 2, anonymous: 3, registered_total: 12 },
       totals: [],
-      daily: [],
+      daily: [
+        { day: '2026-12-18', metric: 'api_requests', value: 500 },
+        { day: '2026-12-18', metric: 'ai_requests', value: 4 },
+        { day: '2026-12-18', metric: 'ai_tokens', value: 1200 },
+        { day: '2026-12-18', metric: 'quota_denials', value: 2 },
+      ],
+      active_daily: [
+        { day: '2026-11-19', registered: 0, anonymous: 0, active: 0 },
+        { day: '2026-12-18', registered: 12, anonymous: 3, active: 15 },
+      ],
       gauges: [],
       summary: { api_requests: 500, ai_requests: 4, ai_tokens: 1200, db_queries: 800, quota_denials: 2 },
     },
@@ -77,8 +103,11 @@ describe('admin billing navigation and report contracts', () => {
     const revenue = AdminRevenueSchema.safeParse({
       generated_at: '2026-12-18T12:00:00Z',
       range: { from: '2026-11-19T00:00:00Z', to: '2026-12-18T12:00:00Z', days: 30 },
+      previous_range: { from: '2026-10-20T00:00:00Z', to: '2026-11-18T23:59:59Z', days: 30 },
       labels: {},
       totals: [],
+      previous_totals: [],
+      daily: [],
       subscriptions: [],
       mrr_estimate: {
         currency: 'USD', estimated_monthly_minor: 0, active_subscriptions: 0,
@@ -94,7 +123,7 @@ describe('admin billing navigation and report contracts', () => {
       labels: {},
       usage: {
         active_users: { free_registered: 0, plus_registered: 0, anonymous: 0, registered_total: 0 },
-        totals: [], daily: [], gauges: [], summary: {},
+        totals: [], daily: [], active_daily: [], gauges: [], summary: {},
       },
       cost: {
         currency: 'USD',
@@ -120,8 +149,11 @@ describe('admin billing dashboard', () => {
     expect(screen.getAllByText('$20.00').length).toBeGreaterThan(0)
     expect(screen.getByText('@ada')).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Infrastructure costs' })).toBeTruthy()
-    expect(screen.getByText('$250.50')).toBeTruthy()
-    expect(screen.getByText('$123.45')).toBeTruthy()
+    expect(screen.getByText('Daily cash flow')).toBeTruthy()
+    expect(screen.getByText('Estimated cost breakdown')).toBeTruthy()
+    expect(screen.getByText('Active learners')).toBeTruthy()
+    expect(screen.getAllByText('$250.50').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('$123.45').length).toBeGreaterThan(0)
     expect(screen.getByText(/within the configured budget/)).toBeTruthy()
     expect(adminRevenue).toHaveBeenCalledWith(30)
     expect(adminInfrastructure).toHaveBeenCalledWith(30)
