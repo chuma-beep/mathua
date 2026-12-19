@@ -170,7 +170,23 @@ describe('admin finance pages', () => {
     expect(screen.getAllByText('$250.50').length).toBeGreaterThan(0)
     expect(screen.getAllByText('$123.45').length).toBeGreaterThan(0)
     expect(screen.getByText(/within the configured budget/)).toBeTruthy()
+    expect(screen.getByText(/No provider usage samples are imported/)).toBeTruthy()
+    expect(screen.getByText(/Neon compute, object-storage bytes and edge egress are missing/)).toBeTruthy()
     expect(adminInfrastructure).toHaveBeenCalledWith(30)
     expect(adminRevenue).not.toHaveBeenCalled()
+  })
+
+  it('clears the Neon usage warning when a Neon provider sample is imported', async () => {
+    const base = await vi.mocked(adminInfrastructure)()
+    vi.mocked(adminInfrastructure).mockResolvedValueOnce({
+      ...base,
+      imported_usage_samples: [{
+        Provider: 'neon', Resource: 'postgres', Metric: 'compute_cu_hours', Value: 2,
+      }],
+    })
+    render(<AdminBillingInfrastructure />)
+    await screen.findByRole('heading', { name: 'Costs and usage' })
+    expect(screen.queryByText(/Neon compute is still missing/)).toBeNull()
+    expect(screen.getByText(/1 provider usage sample imported/)).toBeTruthy()
   })
 })
