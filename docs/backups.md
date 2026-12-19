@@ -118,3 +118,18 @@ Use `scripts/verify-litestream-restore.sh <config> <database>` to restore into
 an isolated temporary directory. The script requires the integrity check and
 application row counts to pass before it prints PASS. Do not describe a restore
 as verified from a snapshot listing, a file size or a copied database alone.
+
+## Neon production restore drill (2026-12-19)
+
+Production runs Neon PostgreSQL. A temporary Neon branch was created from the
+production branch, verified ready and checked read-only. Its public schema
+fingerprint matched production and row counts matched for
+`answer_submissions` (141,597), `diagnostic_sessions` (124),
+`infra_usage_samples` (15), `question_reports` (562), `students` (41,030) and
+`usage_daily` (1,167). The temporary branch was deleted after the check.
+
+Limits of this drill: it restored the current production tip rather than a
+historical timestamp, compared catalog metadata rather than full data checksums
+and did not run the application against the restored branch. The legacy
+Litestream drill above remains the procedure for the SQLite single-binary
+deployment; the Neon drill covers the hosted Postgres deployment.
