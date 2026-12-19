@@ -12,7 +12,7 @@ provider-native spending alerts remain explicit operator actions.
 | Fly SymPy | `mathua-sympy`, `ams`, 1 `performance-2x` 4 GB machine |
 | Fly staging | `mathua-staging`, `fra`, 1 web `performance-2x` 4 GB and 1 worker |
 | Neon | PostgreSQL 18, Launch plan, production and staging branches |
-| Neon compute | Production `0.25` to `16` CU max and staging `0.25` to `8` CU, `pooler_enabled = false`, `suspend_timeout_seconds = 0` |
+| Neon compute | Both production and staging endpoints `0.25` to `8` CU max, `pooler_enabled = false`, `suspend_timeout_seconds = 0` |
 | Database pool | 20 open and 5 idle per process in production; SQLite uses 8 open connections |
 | Background work | Worker process drains outbox, warms leaderboard, generates and delivers notifications and runs extraction jobs |
 | AI | Shared provider chain with per-identity and global daily request caps; BYOK records estimated spend |
@@ -23,11 +23,12 @@ duplicate staging topology. Variable costs are Neon compute and transfer, AI
 tokens, SymPy and extraction CPU, R2 storage and operations, Redis commands,
 email and external integration calls. The earlier list-price estimate of about
 $380 to $450 per month is an estimate, not a provider invoice. At the full
-16-web-machine and 16-CU ceiling, if all of it ran continuously, the list-price
-rate card would be about $2,536 per month for production web, worker, SymPy and
-Neon compute before storage, AI and egress. The autostop configuration keeps
-the idle floor near one web machine and minimum Neon compute instead of that
-full ceiling.
+16-web-machine ceiling if all machines ran continuously, the list-price rate
+card would be about $1,056 per month for web machines; the full production
+compute ceiling with 8 Neon CU running continuously adds about $701 per month,
+plus $79 for worker and SymPy before storage, AI and egress. The autostop
+configuration keeps the idle floor near one web machine and minimum Neon
+compute instead of that full ceiling.
 
 ## Metering design
 
@@ -231,7 +232,11 @@ Staging validation completed:
 Still pending before changing production defaults:
 
 - Neon production: evaluate `0.25` to `4` CU with scale-to-zero enabled before
-  applying a smaller cap. Current range is `0.25` to `16` CU max.
+  applying a smaller cap. Current range is `0.25` to `8` CU max. On the Launch
+  plan, the API rejected `0.25` to `16` CU with `max - min must be <= 8 CU`.
+  Reaching the measured 16 CU requires raising the minimum to 8 CU (about $701
+  per month at the list-price rate card if continuously active) or changing
+  the plan; no production Neon change was made.
 - Test transaction pooling in staging before enabling it in production. Keep
   the Go pool at 20 open and 5 idle per process until the connection budget
   shows a need for a change.
@@ -248,11 +253,12 @@ Load tests run only against staging. Record requests per second, p50, p95 and
 p99 latency, error rate, Neon compute and connections, memory and estimated
 cost per test. `docs/capacity-plan.md` records a staging measurement at 100,000
 simulated users using 16 web replicas and 16 Neon compute units. Production is
-configured with the same on-demand ceiling of 16 web machines and `0.25` to
-`16` Neon CU max with minimum 1 web machine. The staging measurement ran all 16
-machines and fixed compute rather than a cold simultaneous wake-up, so
-production still does not claim that capacity until a controlled on-demand
-cold-start load test is recorded.
+configured with a 16-web-machine on-demand ceiling and the current `0.25` to
+`8` Neon CU max with minimum 1 web machine. The staging measurement ran all 16
+machines and fixed 16 CU rather than a cold simultaneous wake-up, and
+production cannot set a `0.25` minimum with a 16 CU maximum on the Launch plan.
+Production therefore still does not claim that capacity until a controlled
+on-demand cold-start load test is recorded with an approved Neon configuration.
 
 ## Rollout and rollback
 
@@ -320,7 +326,8 @@ Rollback:
   seconds. Production now has 16 web machines configured as an on-demand
   ceiling with minimum 1 running; controlled simultaneous wake-up and load
   behavior for all 16 still needs measurement before claiming 100,000-user
-  capacity. A $50 organization spend alert is notification-only and does not
-  cap scale-out cost.
+  capacity. Neon remains `0.25` to `8` CU max on the Launch plan, below the 16
+  CU measured staging ceiling. A $50 organization spend alert is
+  notification-only and does not cap scale-out cost.
 - The in-process abuse tracker and slow-request guard are per replica. Shared
   Redis counters can replace them if staging shows a need.
