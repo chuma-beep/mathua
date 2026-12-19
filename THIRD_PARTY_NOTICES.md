@@ -131,8 +131,9 @@ visitor.
 
 They have been removed from the repository and the footer no longer references them.
 The footer is now a theme-token panel in `components/Footer.tsx`; it ships no
-photograph and makes no image request. The old `test/footerArt.test.tsx` contract was
-deleted with the images because it guarded dimensions of files that no longer exist.
+photograph. Its only remote image requests are the three licensed DiceBear shape
+avatars. The old `test/footerArt.test.tsx` contract was deleted with the images
+because it guarded dimensions of files that no longer exist.
 
 If the owner later supplies artwork with a recorded author/source/licence, it may be
 added back, but that is a new provenance decision, not a restoration of this set. The

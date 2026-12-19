@@ -111,7 +111,9 @@ only implemented adapter and is not a production provider.
 4. Written refund, chargeback and grace-period policy.
 5. Tax and invoice handling for the chosen provider.
 6. A support process for billing disputes and account deletion.
-7. Resolution or replacement of the nine unlicensed footer images.
+7. ~~Resolution or replacement of the nine unlicensed footer images.~~ Resolved
+   2026-12-19: the unlicensed artwork and its test contract were removed, and the
+   footer now uses the theme-token panel with only licensed DiceBear shape avatars.
 8. A decision on whether paid features may use any NC content. The current
    boundary is that they do not.
 
