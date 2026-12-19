@@ -3513,6 +3513,7 @@ export const AdminInfrastructureSchema = z.object({
 		monthly_budget_usd: z.number(),
 		budget_exceeded: z.boolean(),
 	}),
+	imported_usage_samples: z.array(z.unknown()).optional(),
 })
 export type AdminInfrastructure = z.infer<typeof AdminInfrastructureSchema>
 

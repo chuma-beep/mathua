@@ -149,6 +149,13 @@ export default function AdminBillingInfrastructure() {
 
 	const maxCost = Math.max(0, ...costRows.map((row) => row.value))
 	const billRecords = infra?.cost.actual_provider_reported.records ?? []
+	const importedUsageSamples = infra?.imported_usage_samples ?? []
+	const hasNeonUsageSample = importedUsageSamples.some((sample) => {
+		const provider = textValue(sample, ['Provider', 'provider']).toLowerCase()
+		const resource = textValue(sample, ['Resource', 'resource']).toLowerCase()
+		const metric = textValue(sample, ['Metric', 'metric']).toLowerCase()
+		return provider === 'neon' && resource === 'postgres' && (metric === 'compute_cu_hours' || metric === 'compute_cu_seconds')
+	})
 
 	return (
 		<div className="space-y-8">
@@ -177,6 +184,27 @@ export default function AdminBillingInfrastructure() {
 							<p className="font-mono text-[11px] leading-5 text-mathua-secondary">{infra.labels.estimated}</p>
 							<p className="font-mono text-[11px] leading-5 text-mathua-secondary">{infra.labels.actual_provider_reported}</p>
 							<p className="font-mono text-[11px] leading-5 text-mathua-muted">{infra.labels.allocated_per_user}</p>
+							{importedUsageSamples.length === 0 && (
+								<div className="w-full border-t border-mathua-border pt-2">
+									<p className="font-mono text-[11px] leading-5 text-mathua-secondary">
+										No provider usage samples are imported for this window. Neon compute, object-storage bytes and edge egress are missing from the cost estimate until imported.
+									</p>
+								</div>
+							)}
+							{importedUsageSamples.length > 0 && !hasNeonUsageSample && (
+								<div className="w-full border-t border-mathua-border pt-2">
+									<p className="font-mono text-[11px] leading-5 text-mathua-secondary">
+										Neon compute is still missing from the cost estimate until a Neon Postgres usage sample is imported for this window.
+									</p>
+								</div>
+							)}
+							{importedUsageSamples.length > 0 && hasNeonUsageSample && (
+								<div className="w-full border-t border-mathua-border pt-2">
+									<p className="font-mono text-[11px] leading-5 text-mathua-muted">
+										{number(importedUsageSamples.length)} provider usage sample{importedUsageSamples.length === 1 ? '' : 's'} imported for this window. Object-storage bytes and edge egress still require their own provider usage samples.
+									</p>
+								</div>
+							)}
 						</CardContent>
 					</Card>
 					<section aria-labelledby="infra-heading" className="space-y-4">
