@@ -70,6 +70,14 @@ describe('the contact page', () => {
     )
   })
 
+  it('routes billing and refunds privately and warns against public payment details', () => {
+    render(<ContactPage />)
+    expect(screen.getByRole('heading', { name: 'Billing and refunds' })).toBeInTheDocument()
+    expect(screen.getByText(/Never send a full card number or your password/)).toBeInTheDocument()
+    expect(screen.getByText(/Do not post payment details, email addresses or account information publicly/)).toBeInTheDocument()
+    expect(screen.getByText(/Settings\s+has billing controls/)).toBeInTheDocument()
+  })
+
   it('never asks for a password and publishes no address to harvest', () => {
     const { container } = render(<ContactPage />)
 

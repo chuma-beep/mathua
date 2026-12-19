@@ -63,9 +63,10 @@ export default function PrivacyPage() {
         </h1>
 
         <p style={textStyle}>
-          One feature sends what you type to another company: the assistant. This page says
-          what it sends, who receives it and what Mathua keeps. Everything else in Mathua runs
-          on Mathua&rsquo;s own server.
+          Some Mathua features send data to other companies. The assistant sends what you type to
+          its AI providers. Mathua Plus checkout and billing are handled by Paddle. Optional AI
+          integrations send data to providers you connect. This page explains what leaves Mathua
+          and what Mathua keeps.
         </p>
 
         <h2 style={h2Style}>The assistant</h2>
@@ -104,10 +105,15 @@ export default function PrivacyPage() {
         <p style={textStyle}>
           Settings has a Delete account control. It asks you to type
           &ldquo;delete my account&rdquo; and, for a password account, the current
-          password. It then removes the account and everything owned by it:
-          progress, attempts, sessions, quiz history, connected sign-ins,
-          settings, plans and avatars. Nothing is kept. Guest progress lives in
-          the browser and goes when you clear site data.
+          password. If you have an active, trialing or past-due Paddle subscription,
+          cancel it first. The subscription must end before the account can be
+          deleted. Deletion then removes your account and learning data: progress,
+          attempts, sessions, quiz history, connected sign-ins, settings, plans,
+          avatars, entitlement rows and the ended subscription row. Billing event
+          and payment transaction records are retained for dispute and financial
+          audit as described below. The contributor record is also handled
+          separately. Guest progress lives in the browser and goes when you clear
+          site data.
         </p>
         <p style={textStyle}>
           A contributor record is handled differently. It is evidence that a
@@ -141,20 +147,25 @@ export default function PrivacyPage() {
         <p style={textStyle}>
           Mathua Plus billing is handled by Paddle. Mathua stores the provider
           customer and subscription identifiers, the plan status, the current
-          period and an audit row for each verified webhook. It does not store
-          card numbers. A contributor record stores the GitHub numeric account
-          id, the current username, the linked Mathua account, the approval and
-          revocation decision and an audit trail. The registry is not public and
-          is readable only by authorized administrators.
+          period, an audit row for each verified webhook and provider-reported
+          payment transaction records. Transaction records include transaction
+          and event identifiers, amounts, currency, status, provider fees and
+          earnings. Mathua does not store card numbers. Billing event and
+          transaction records are retained after account deletion for dispute
+          handling and financial audit. A contributor record stores the GitHub
+          numeric account id, the current username, the linked Mathua account,
+          the approval and revocation decision and an audit trail. The registry
+          is not public and is readable only by authorized administrators.
         </p>
 
         <h2 style={h2Style}>The contact box</h2>
         <p style={textStyle}>
           The box on the contact page writes your message into the same table as a report
-          about a question. The text you write is stored, and so is your account id if you
-          are signed in, or the guest id your browser already carries if you are not. It is
-          read in the moderation queue and kept so that the conversation about a fix has a
-          record. Do not put a password in it, and do not put anyone else&rsquo;s details in it.
+          about a question. It also receives billing and refund support messages. The text
+          you write is stored, and so is your account id if you are signed in, or the guest
+          id your browser already carries if you are not. It is read in the moderation
+          queue and kept so that the conversation about a fix has a record. Do not put a
+          password in it, and do not put anyone else&rsquo;s details in it.
         </p>
 
         <h2 style={h2Style}>Age</h2>

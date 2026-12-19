@@ -47,7 +47,7 @@ const FREE_FEATURES = [
 const PLUS_FEATURES = [
   {
     title: 'Course Mapper',
-    body: 'Upload a PDF, DOCX, Markdown, public link, pasted outline, cloud document or scanned textbook up to 64 MB with automatic OCR. Clean and group topics into units with AI, review every mapping and build an exam-paced study plan.',
+    body: 'Upload a PDF, DOCX, Markdown, public link, pasted outline or cloud document up to 64 MB. Clean and group topics into units with AI, review every mapping and build an exam-paced study plan. Scanned documents are detected and reported; OCR is not yet supported.',
     href: '/course-mapper',
   },
   {
@@ -430,10 +430,11 @@ export default function UpgradePage() {
           <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-mathua-muted">Cancellation and refunds</h2>
           <p className="mt-2 text-sm text-mathua-secondary">
             Cancel in Settings at any time. Access continues to the paid-through date. A failed
-            renewal has a three-day grace period. A first charge can be refunded within 14 days if
-            Plus was not substantially used. The full policy is on the{' '}
-            <Link href="/refund-policy" className="text-mathua-blue underline underline-offset-4">refund page</Link>{' '}
-            and the{' '}
+            renewal has a 72-hour grace period while payment is retried. Refund requests follow
+            the draft{' '}
+            <Link href="/refund-policy" className="text-mathua-blue underline underline-offset-4">refund policy</Link>
+            , which is pending owner and counsel review; the guideline is a request within 14 days
+            of a first charge if Plus was not substantially used. See the{' '}
             <Link href="/terms" className="text-mathua-blue underline underline-offset-4">terms page</Link>.
           </p>
         </section>
