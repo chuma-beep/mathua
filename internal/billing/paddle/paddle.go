@@ -385,7 +385,8 @@ func (c *Client) CompletedTransactions(ctx context.Context) ([]TransactionRecord
 			Data []json.RawMessage `json:"data"`
 			Meta struct {
 				Pagination struct {
-					Next string `json:"next"`
+					Next    string `json:"next"`
+					HasMore bool   `json:"has_more"`
 				} `json:"pagination"`
 			} `json:"meta"`
 		}
@@ -401,7 +402,12 @@ func (c *Client) CompletedTransactions(ctx context.Context) ([]TransactionRecord
 				out = append(out, rec)
 			}
 		}
-		next = strings.TrimSpace(body.Meta.Pagination.Next)
+		// Paddle returns a next link even when has_more is false; following it
+		// immediately repeats the last page and can hit the provider's rate limit.
+		next = ""
+		if body.Meta.Pagination.HasMore {
+			next = strings.TrimSpace(body.Meta.Pagination.Next)
+		}
 	}
 	return out, nil
 }
