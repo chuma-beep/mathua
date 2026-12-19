@@ -60,6 +60,9 @@ func (s *Server) handleAdminBillingRevenue(w http.ResponseWriter, r *http.Reques
 		writeError(w, "could not load subscription counts", http.StatusInternalServerError)
 		return
 	}
+	totals = nonNilSlice(totals)
+	recent = nonNilSlice(recent)
+	subs = nonNilSlice(subs)
 	prices := billing.PlusPriceList()
 	var monthlyPriceID, annualPriceID string
 	if s.paddle != nil {

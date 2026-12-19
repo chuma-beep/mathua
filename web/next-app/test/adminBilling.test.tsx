@@ -1,7 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import AdminBillingDashboard from '../components/admin/billing'
-import { adminInfrastructure, adminRevenue } from '../lib/api'
+import { ADMIN_ITEMS } from '../components/admin/nav'
+import { AdminInfrastructureSchema, AdminRevenueSchema, adminInfrastructure, adminRevenue } from '../lib/api'
 
 vi.mock('../lib/api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/api')>()),
@@ -60,6 +61,54 @@ beforeEach(() => {
       monthly_budget_usd: 400,
       budget_exceeded: false,
     },
+  })
+})
+
+describe('admin billing navigation and report contracts', () => {
+  it('places Billing & costs last under Review', () => {
+    const review = ADMIN_ITEMS.filter(item => item.group === 'Review')
+    expect(review[review.length - 1]).toMatchObject({
+      label: 'Billing & costs',
+      href: '/admin/billing',
+    })
+  })
+
+  it('accepts empty report arrays from the server', () => {
+    const revenue = AdminRevenueSchema.safeParse({
+      generated_at: '2026-12-18T12:00:00Z',
+      range: { from: '2026-11-19T00:00:00Z', to: '2026-12-18T12:00:00Z', days: 30 },
+      labels: {},
+      totals: [],
+      subscriptions: [],
+      mrr_estimate: {
+        currency: 'USD', estimated_monthly_minor: 0, active_subscriptions: 0,
+        price_matched_subscriptions: 0, prices_configured: false, note: '',
+      },
+      recent: [],
+    })
+    expect(revenue.success).toBe(true)
+
+    const infrastructure = AdminInfrastructureSchema.safeParse({
+      generated_at: '2026-12-18T12:00:00Z',
+      range: { from: '2026-11-19', to: '2026-12-18', days: 30 },
+      labels: {},
+      usage: {
+        active_users: { free_registered: 0, plus_registered: 0, anonymous: 0, registered_total: 0 },
+        totals: [], daily: [], gauges: [], summary: {},
+      },
+      cost: {
+        currency: 'USD',
+        actual_provider_reported: { amount_minor: 0, records: [] },
+        estimated_monthly: {
+          total_usd: 0, fixed_usd: 0, variable_usd: 0,
+          breakdown: {}, inputs: {}, rate_card: {},
+        },
+        allocated_per_user: { cost_per_active_user_usd: 0, cost_per_paying_user_usd: 0 },
+        monthly_budget_usd: 0,
+        budget_exceeded: false,
+      },
+    })
+    expect(infrastructure.success).toBe(true)
   })
 })
 
