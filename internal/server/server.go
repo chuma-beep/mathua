@@ -812,23 +812,28 @@ func (s *Server) endQuizSession(id, studentID string) {
 	}
 }
 
-// loadDiagnosticSession returns the live run for id, restoring it from storage
-// when this process has never seen it, the ordinary case after a deploy.
-//
-// The map stays the fast path: a run is answered at human speed and read on
-// every request, while a reload costs one row read and a JSON decode. A row that
-// no longer decodes (the corpus changed under it, or the write was truncated) is
-// treated as absent and deleted, because a run that cannot be resumed should 404
-// once and then stop occupying space.
+// lockDiagnosticSession serializes work on one diagnostic run across replicas.
+// The repo seam is optional so minimal test stores keep working; production
+// stores implement the cross-replica lock.
+func (s *Server) lockDiagnosticSession(ctx context.Context, id string) (func(), error) {
+	if id == "" {
+		return func() {}, nil
+	}
+	locker, ok := s.repo.(storage.DiagnosticSessionLocker)
+	if !ok {
+		return func() {}, nil
+	}
+	return locker.LockDiagnosticSession(ctx, id)
+}
+
+// loadDiagnosticSession always reads the durable row. The old process-local
+// map made a replica answer with an older run after another replica had
+// advanced it, producing "concept_id does not match the current question" and
+// repeating questions the learner had already answered. The map is refreshed
+// for observability and the eviction tests, never trusted as the truth.
 func (s *Server) loadDiagnosticSession(id string) *diagnostic.Session {
 	if id == "" {
 		return nil
-	}
-	s.mu.Lock()
-	session := s.diagSessions[id]
-	s.mu.Unlock()
-	if session != nil {
-		return session
 	}
 	data, found, err := s.repo.LoadDiagnosticSession(id)
 	if err != nil {
@@ -836,24 +841,23 @@ func (s *Server) loadDiagnosticSession(id string) *diagnostic.Session {
 		return nil
 	}
 	if !found {
+		s.mu.Lock()
+		delete(s.diagSessions, id)
+		s.mu.Unlock()
 		return nil
 	}
-	session, err = s.eng.DecodeDiagnosticSession(data)
+	session, err := s.eng.DecodeDiagnosticSession(data)
 	if err != nil {
 		log.Printf("warning: diagnostic session %s is unreadable, dropping: %v", id, err)
 		if delErr := s.repo.DeleteDiagnosticSession(id); delErr != nil {
 			log.Printf("warning: delete unreadable diagnostic session %s: %v", id, delErr)
 		}
+		s.mu.Lock()
+		delete(s.diagSessions, id)
+		s.mu.Unlock()
 		return nil
 	}
 	s.mu.Lock()
-	// A concurrent request may have restored it first. Prefer that object: two
-	// goroutines mutating two copies of one adaptive model would each persist
-	// their own answers and the last write would erase the other.
-	if existing := s.diagSessions[id]; existing != nil {
-		s.mu.Unlock()
-		return existing
-	}
 	s.diagSessions[id] = session
 	s.diagCreated[id] = time.Now()
 	s.mu.Unlock()
@@ -862,8 +866,7 @@ func (s *Server) loadDiagnosticSession(id string) *diagnostic.Session {
 
 // persistDiagnosticSession saves the run after a mutation. Failure is logged,
 // not returned: the answer was already graded, and failing the request would
-// lose the very work this protects. The next mutation retries, and the map
-// still holds the truth for this process.
+// lose the very work this protects. The next mutation retries from storage.
 func (s *Server) persistDiagnosticSession(session *diagnostic.Session) {
 	if session == nil || session.ID == "" {
 		return
@@ -875,7 +878,12 @@ func (s *Server) persistDiagnosticSession(session *diagnostic.Session) {
 	}
 	if err := s.repo.SaveDiagnosticSession(session.ID, session.StudentID, data); err != nil {
 		log.Printf("warning: persist diagnostic session %s: %v", session.ID, err)
+		return
 	}
+	s.mu.Lock()
+	s.diagSessions[session.ID] = session
+	s.diagCreated[session.ID] = time.Now()
+	s.mu.Unlock()
 }
 
 // endDiagnosticSession removes a finished run from memory and storage. The
@@ -1826,6 +1834,12 @@ func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Reque
 		writeError(w, "answer submitted too quickly", 400)
 		return
 	}
+	unlock, err := s.lockDiagnosticSession(r.Context(), req.SessionID)
+	if err != nil {
+		writeError(w, "failed to lock diagnostic session", 500)
+		return
+	}
+	defer unlock()
 	session := s.loadDiagnosticSession(req.SessionID)
 	if session == nil {
 		writeError(w, "diagnostic session not found", 404)
@@ -2061,6 +2075,12 @@ func (s *Server) handleGoalDiagnosticSkip(w http.ResponseWriter, r *http.Request
 		writeError(w, "invalid request", 400)
 		return
 	}
+	unlock, err := s.lockDiagnosticSession(r.Context(), req.SessionID)
+	if err != nil {
+		writeError(w, "failed to lock diagnostic session", 500)
+		return
+	}
+	defer unlock()
 	session := s.loadDiagnosticSession(req.SessionID)
 	if session == nil {
 		writeError(w, "diagnostic session not found", 404)
@@ -2174,6 +2194,12 @@ func (s *Server) handleGoalDiagnosticRetry(w http.ResponseWriter, r *http.Reques
 		writeError(w, "concept_id required", 400)
 		return
 	}
+	unlock, err := s.lockDiagnosticSession(r.Context(), req.SessionID)
+	if err != nil {
+		writeError(w, "failed to lock diagnostic session", 500)
+		return
+	}
+	defer unlock()
 	session := s.loadDiagnosticSession(req.SessionID)
 	if session == nil {
 		writeError(w, "diagnostic session not found", 404)
@@ -2227,6 +2253,12 @@ func (s *Server) handleGoalDiagnosticResume(w http.ResponseWriter, r *http.Reque
 		writeError(w, "session_id required", 400)
 		return
 	}
+	unlock, err := s.lockDiagnosticSession(r.Context(), sid)
+	if err != nil {
+		writeError(w, "failed to lock diagnostic session", 500)
+		return
+	}
+	defer unlock()
 	session := s.loadDiagnosticSession(sid)
 	if session == nil {
 		writeError(w, "diagnostic session not found", 404)
@@ -2310,6 +2342,12 @@ func (s *Server) handleGoalPlan(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "invalid request", 400)
 		return
 	}
+	unlock, err := s.lockDiagnosticSession(r.Context(), req.SessionID)
+	if err != nil {
+		writeError(w, "failed to lock diagnostic session", 500)
+		return
+	}
+	defer unlock()
 	session := s.loadDiagnosticSession(req.SessionID)
 	if session == nil {
 		writeError(w, "diagnostic session not found", 404)
