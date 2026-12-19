@@ -6,6 +6,49 @@ import (
 	"time"
 )
 
+func TestBillingTransactionsProviderNetAndDuplicatePayment(t *testing.T) {
+	ctx := context.Background()
+	repo := newTestStore(t)
+	store := repo.(BillingRevenueStore)
+	at := time.Date(2026, 12, 16, 17, 10, 52, 0, time.UTC)
+	failed := BillingTransactionRecord{
+		Provider: "paddle", ProviderTransactionID: "txn_dup", EventID: "evt_failed",
+		Kind: "payment", Status: "failed", Currency: "USD",
+		GrossMinor: 1150, FeeMinor: 108, NetMinor: 892, OccurredAt: at.Add(-time.Hour), Source: "test",
+	}
+	if inserted, err := store.RecordBillingTransaction(ctx, failed); err != nil || !inserted {
+		t.Fatalf("record failed attempt: inserted=%v err=%v", inserted, err)
+	}
+	paid := BillingTransactionRecord{
+		Provider: "paddle", ProviderTransactionID: "txn_dup", EventID: "evt_completed",
+		Kind: "payment", Status: "completed", Currency: "USD",
+		GrossMinor: 1150, FeeMinor: 108, NetMinor: 892, OccurredAt: at, Source: "test",
+	}
+	if inserted, err := store.RecordBillingTransaction(ctx, paid); err != nil || !inserted {
+		t.Fatalf("record completed payment: inserted=%v err=%v", inserted, err)
+	}
+	duplicate := paid
+	duplicate.EventID = "evt_paid_second_alias"
+	if inserted, err := store.RecordBillingTransaction(ctx, duplicate); err != nil || inserted {
+		t.Fatalf("duplicate provider transaction: inserted=%v err=%v", inserted, err)
+	}
+	totals, err := store.BillingTransactionTotals(ctx, at.Add(-2*time.Hour), at.Add(time.Hour))
+	if err != nil || len(totals) != 1 {
+		t.Fatalf("totals = %+v err=%v", totals, err)
+	}
+	// Net uses Paddle earnings (892), not gross - fee (1042 after tax).
+	if totals[0].GrossMinor != 1150 || totals[0].FeeMinor != 108 || totals[0].NetMinor != 892 || totals[0].Payments != 1 {
+		t.Fatalf("unexpected provider-net totals: %+v", totals[0])
+	}
+	daily, err := store.BillingTransactionDaily(ctx, at.Add(-2*time.Hour), at.Add(time.Hour))
+	if err != nil || len(daily) != 1 {
+		t.Fatalf("daily = %+v err=%v", daily, err)
+	}
+	if daily[0].GrossMinor != 1150 || daily[0].FeeMinor != 108 || daily[0].NetMinor != 892 || daily[0].Payments != 1 {
+		t.Fatalf("unexpected provider-net daily: %+v", daily[0])
+	}
+}
+
 func TestBillingTransactionsRecordListAndTotals(t *testing.T) {
 	ctx := context.Background()
 	repo := newTestStore(t)

@@ -192,10 +192,10 @@ type portalSessionResponse struct {
 	} `json:"data"`
 }
 
-// CreateCheckout creates a Paddle transaction in sandbox and returns its hosted
-// checkout URL. The student id is carried in custom_data so the webhook can
-// bind the subscription to the Mathua account. A client-supplied price, amount
-// or entitlement is never accepted.
+// CreateCheckout creates a Paddle transaction and returns its hosted checkout
+// URL. The student id is carried in custom_data so the webhook can bind the
+// subscription to the Mathua account. A client-supplied price, amount or
+// entitlement is never accepted.
 func (c *Client) CreateCheckout(ctx context.Context, studentID, plan string) (Checkout, error) {
 	if !c.Configured() {
 		return Checkout{}, errors.New("paddle: checkout is not configured")
@@ -347,6 +347,65 @@ func (c *Client) CreatePortalSession(ctx context.Context, customerID string, sub
 	return link, nil
 }
 
+// CompletedTransactions lists completed provider transactions for read-only
+// reconciliation. It follows Paddle's cursor links only when they stay on the
+// configured API host, so an unexpected link cannot send the API key elsewhere.
+func (c *Client) CompletedTransactions(ctx context.Context) ([]TransactionRecord, error) {
+	if !c.apiReady() {
+		return nil, errors.New("paddle: billing is not configured")
+	}
+	next := c.baseURL + "/transactions?status=completed&per_page=100"
+	var out []TransactionRecord
+	for page := 0; next != "" && page < 1000; page++ {
+		parsed, err := url.Parse(next)
+		base, baseErr := url.Parse(c.baseURL)
+		if err != nil || baseErr != nil || parsed.Scheme != base.Scheme ||
+			parsed.Host != base.Host || parsed.Path != base.Path+"/transactions" {
+			return nil, errors.New("paddle: unexpected transaction pagination url")
+		}
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, next, nil)
+		if err != nil {
+			return nil, err
+		}
+		req.Header.Set("Authorization", "Bearer "+c.apiKey)
+		req.Header.Set("Paddle-Version", "1")
+		res, err := c.http.Do(req)
+		if err != nil {
+			return nil, fmt.Errorf("paddle: list transactions: %w", err)
+		}
+		raw, readErr := io.ReadAll(io.LimitReader(res.Body, 4<<20))
+		res.Body.Close()
+		if readErr != nil {
+			return nil, fmt.Errorf("paddle: read transactions: %w", readErr)
+		}
+		if res.StatusCode < 200 || res.StatusCode >= 300 {
+			return nil, fmt.Errorf("paddle: list transactions: status %d", res.StatusCode)
+		}
+		var body struct {
+			Data []json.RawMessage `json:"data"`
+			Meta struct {
+				Pagination struct {
+					Next string `json:"next"`
+				} `json:"pagination"`
+			} `json:"meta"`
+		}
+		if err := json.Unmarshal(raw, &body); err != nil {
+			return nil, fmt.Errorf("paddle: decode transactions: %w", err)
+		}
+		for _, rawTx := range body.Data {
+			rec, ok, err := ParseTransactionEntity(rawTx)
+			if err != nil {
+				return nil, err
+			}
+			if ok {
+				out = append(out, rec)
+			}
+		}
+		next = strings.TrimSpace(body.Meta.Pagination.Next)
+	}
+	return out, nil
+}
+
 // VerifyWebhook checks the Paddle-Signature header against the exact body. The
 // header may carry several h1 values during secret rotation, so one match is
 // enough. The timestamp is bounded to reject a replay.
@@ -470,6 +529,8 @@ type paddleTransaction struct {
 			Tax        json.RawMessage `json:"tax"`
 			Total      json.RawMessage `json:"total"`
 			GrandTotal json.RawMessage `json:"grand_total"`
+			Fee        json.RawMessage `json:"fee"`
+			Earnings   json.RawMessage `json:"earnings"`
 		} `json:"totals"`
 	} `json:"details"`
 	Items []struct {
@@ -498,16 +559,41 @@ type TransactionRecord struct {
 }
 
 func parseMinor(raw json.RawMessage) int64 {
+	value, ok := parseMinorOptional(raw)
+	if !ok {
+		return 0
+	}
+	return value
+}
+
+// parseMinorOptional parses Paddle's lowest-unit integer strings ("1150" for
+// $11.50) and retains a decimal major-unit fallback ("11.50") for older
+// payloads and tests. The returned bool distinguishes a missing value from a
+// legitimate zero so fee/earnings defaults do not overwrite a zero.
+func parseMinorOptional(raw json.RawMessage) (int64, bool) {
 	text := strings.TrimSpace(string(raw))
 	if text == "" || text == "null" {
-		return 0
+		return 0, false
 	}
 	text = strings.Trim(text, "\"")
 	if text == "" {
-		return 0
+		return 0, false
 	}
 	negative := strings.HasPrefix(text, "-")
 	text = strings.TrimPrefix(text, "-")
+	if !strings.Contains(text, ".") {
+		if text == "" {
+			return 0, false
+		}
+		value, err := strconv.ParseInt(text, 10, 64)
+		if err != nil {
+			return 0, false
+		}
+		if negative {
+			value = -value
+		}
+		return value, true
+	}
 	whole, frac, _ := strings.Cut(text, ".")
 	switch len(frac) {
 	case 0:
@@ -517,26 +603,81 @@ func parseMinor(raw json.RawMessage) int64 {
 	default:
 		frac = frac[:2]
 	}
-	var wholePart int64
-	for _, r := range whole {
-		if r < '0' || r > '9' {
-			return 0
-		}
-		wholePart = wholePart*10 + int64(r-'0')
+	if whole == "" {
+		whole = "0"
+	}
+	wholePart, err := strconv.ParseInt(whole, 10, 64)
+	if err != nil {
+		return 0, false
 	}
 	var fracPart int64
 	for i := 0; i < 2; i++ {
 		r := frac[i]
 		if r < '0' || r > '9' {
-			return 0
+			return 0, false
 		}
 		fracPart = fracPart*10 + int64(r-'0')
 	}
-	result := wholePart*100 + fracPart
+	value := wholePart*100 + fracPart
 	if negative {
-		return -result
+		value = -value
 	}
-	return result
+	return value, true
+}
+
+func transactionRecordFromEntity(tx paddleTransaction, eventID, eventType string, occurred time.Time) (TransactionRecord, bool) {
+	if strings.TrimSpace(tx.ID) == "" {
+		return TransactionRecord{}, false
+	}
+	grossRaw := tx.Details.Totals.GrandTotal
+	if _, present := parseMinorOptional(grossRaw); !present {
+		grossRaw = tx.Details.Totals.Total
+	}
+	gross := parseMinor(grossRaw)
+	var fee, net int64
+	var feePresent, earningsPresent bool
+	fee, feePresent = parseMinorOptional(tx.Details.Totals.Fee)
+	net, earningsPresent = parseMinorOptional(tx.Details.Totals.Earnings)
+	if !feePresent {
+		fee = 0
+	}
+	if !earningsPresent {
+		net = gross - fee
+	}
+	status := strings.ToLower(strings.TrimSpace(tx.Status))
+	if strings.Contains(eventType, "payment_failed") || strings.Contains(status, "past_due") || strings.Contains(status, "failed") {
+		status = "failed"
+	}
+	rec := TransactionRecord{
+		ProviderTransactionID: tx.ID,
+		EventID:               eventID,
+		StudentID:             tx.CustomData["student_id"],
+		CustomerID:            tx.CustomerID,
+		SubscriptionID:        tx.SubscriptionID,
+		Kind:                  "payment",
+		Status:                status,
+		Currency:              strings.ToUpper(strings.TrimSpace(tx.CurrencyCode)),
+		GrossMinor:            gross,
+		FeeMinor:              fee,
+		NetMinor:              net,
+		OccurredAt:            parseTime(tx.BilledAt, parseTime(tx.CreatedAt, occurred)),
+	}
+	if rec.Currency == "" {
+		rec.Currency = "USD"
+	}
+	return rec, true
+}
+
+// ParseTransactionEntity extracts one Paddle transaction object as returned by
+// the API list/detail endpoints (not wrapped in an event envelope).
+func ParseTransactionEntity(raw []byte) (TransactionRecord, bool, error) {
+	var tx paddleTransaction
+	if err := json.Unmarshal(raw, &tx); err != nil {
+		return TransactionRecord{}, false, fmt.Errorf("paddle: decode transaction: %w", err)
+	}
+	fallback := parseTime(tx.BilledAt, parseTime(tx.CreatedAt, time.Now().UTC()))
+	rec, ok := transactionRecordFromEntity(tx, "", "", fallback)
+	return rec, ok, nil
 }
 
 // ParseTransactionRecord extracts the money movement from a verified Paddle
@@ -554,35 +695,8 @@ func ParseTransactionRecord(raw []byte) (TransactionRecord, bool, error) {
 		if err := json.Unmarshal(payload.Data, &tx); err != nil {
 			return TransactionRecord{}, false, fmt.Errorf("paddle: decode transaction: %w", err)
 		}
-		if strings.TrimSpace(tx.ID) == "" {
-			return TransactionRecord{}, false, nil
-		}
-		gross := parseMinor(tx.Details.Totals.GrandTotal)
-		if gross == 0 {
-			gross = parseMinor(tx.Details.Totals.Total)
-		}
-		status := strings.ToLower(strings.TrimSpace(tx.Status))
-		kind := "payment"
-		if strings.Contains(payload.EventType, "payment_failed") || strings.Contains(status, "past_due") || strings.Contains(status, "failed") {
-			status = "failed"
-		}
-		rec := TransactionRecord{
-			ProviderTransactionID: tx.ID,
-			EventID:               payload.EventID,
-			StudentID:             tx.CustomData["student_id"],
-			CustomerID:            tx.CustomerID,
-			SubscriptionID:        tx.SubscriptionID,
-			Kind:                  kind,
-			Status:                status,
-			Currency:              strings.ToUpper(strings.TrimSpace(tx.CurrencyCode)),
-			GrossMinor:            gross,
-			NetMinor:              gross,
-			OccurredAt:            parseTime(tx.BilledAt, parseTime(tx.CreatedAt, occurred)),
-		}
-		if rec.Currency == "" {
-			rec.Currency = "USD"
-		}
-		return rec, true, nil
+		rec, ok := transactionRecordFromEntity(tx, payload.EventID, payload.EventType, occurred)
+		return rec, ok, nil
 	case strings.HasPrefix(payload.EventType, "adjustment."):
 		var adj struct {
 			ID             string            `json:"id"`

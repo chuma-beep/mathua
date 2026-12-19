@@ -115,7 +115,7 @@ const adminActorCLI = "cli"
 
 func adminCommand(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: mathua admin promote <email> | backfill-leagues [week] | resolve-reports <ids> <resolution>")
+		return errors.New("usage: mathua admin promote <email> | backfill-leagues [week] | resolve-reports <ids> <resolution> | reconcile-paddle-transactions [--apply]")
 	}
 	switch args[0] {
 	case "promote":
@@ -218,8 +218,13 @@ func adminCommand(args []string) error {
 		}
 		fmt.Printf("seated %d learners in leagues for week %s\n", seated, week)
 		return nil
+	case "reconcile-paddle-transactions":
+		if len(args) > 2 || (len(args) == 2 && strings.TrimSpace(args[1]) != "--apply") {
+			return errors.New("usage: mathua admin reconcile-paddle-transactions [--apply]")
+		}
+		return reconcilePaddleTransactions(len(args) == 2 && strings.TrimSpace(args[1]) == "--apply")
 	default:
-		return fmt.Errorf("unknown admin command %q. Available: promote <email>, backfill-leagues [week], resolve-reports <ids> <resolution>", args[0])
+		return fmt.Errorf("unknown admin command %q. Available: promote <email>, backfill-leagues [week], resolve-reports <ids> <resolution>, reconcile-paddle-transactions [--apply]", args[0])
 	}
 }
 

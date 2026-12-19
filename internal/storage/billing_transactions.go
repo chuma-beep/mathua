@@ -37,7 +37,8 @@ type BillingTransactionRecord struct {
 
 // BillingTransactionTotal is one currency's revenue summary for a period.
 // Gross is payments only; Refund and Chargeback are positive magnitudes that
-// are subtracted from gross along with fees to produce Net.
+// are subtracted from Net. Payment rows use provider-reported net earnings
+// after tax and provider fees; other fees and adjustments are subtracted.
 type BillingTransactionTotal struct {
 	Currency        string `json:"currency"`
 	GrossMinor      int64  `json:"gross_minor"`
@@ -52,8 +53,8 @@ type BillingTransactionTotal struct {
 
 // BillingTransactionDaily is one UTC day's provider-recorded payment flow in
 // one currency. Gross is payments only; refunds and chargebacks are positive
-// magnitudes. Net applies the same fee and subtraction rules as the totals
-// report.
+// magnitudes. Net applies the same provider-earnings and subtraction rules as
+// the totals report.
 type BillingTransactionDaily struct {
 	Day             string `json:"day"`
 	Currency        string `json:"currency"`
@@ -107,8 +108,13 @@ func normalizeBillingTransaction(rec BillingTransactionRecord) BillingTransactio
 	} else {
 		rec.OccurredAt = rec.OccurredAt.UTC()
 	}
-	if rec.NetMinor == 0 && rec.GrossMinor != 0 && rec.FeeMinor != 0 {
-		rec.NetMinor = rec.GrossMinor - rec.FeeMinor
+	if rec.NetMinor == 0 && rec.GrossMinor != 0 {
+		switch rec.Kind {
+		case "payment":
+			rec.NetMinor = rec.GrossMinor - rec.FeeMinor
+		case "refund", "chargeback":
+			rec.NetMinor = rec.GrossMinor
+		}
 	}
 	return rec
 }
@@ -138,7 +144,7 @@ func (a usageAccess) recordBillingTransaction(ctx context.Context, rec BillingTr
 			 provider_subscription_id, kind, status, currency, gross_minor, fee_minor,
 			 net_minor, occurred_at, source, note, record_hash, created_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-		ON CONFLICT (record_hash) DO NOTHING
+		ON CONFLICT DO NOTHING
 	`), rec.Provider, rec.ProviderTransactionID, rec.EventID, rec.StudentID,
 		rec.ProviderCustomerID, rec.ProviderSubscriptionID, rec.Kind, rec.Status,
 		rec.Currency, rec.GrossMinor, rec.FeeMinor, rec.NetMinor, rec.OccurredAt.Unix(),
@@ -201,7 +207,7 @@ func (a usageAccess) billingTransactionTotals(ctx context.Context, from, to time
 		       COALESCE(SUM(CASE WHEN kind = 'chargeback' THEN gross_minor ELSE 0 END), 0),
 		       COALESCE(SUM(fee_minor), 0),
 		       COALESCE(SUM(CASE
-		           WHEN kind = 'payment' THEN gross_minor - fee_minor
+		           WHEN kind = 'payment' THEN net_minor
 		           WHEN kind IN ('refund', 'chargeback') THEN -gross_minor
 		           ELSE -fee_minor END), 0),
 		       SUM(CASE WHEN kind = 'payment' THEN 1 ELSE 0 END),
@@ -238,7 +244,7 @@ func (a usageAccess) billingTransactionTotals(ctx context.Context, from, to time
 // headline sums.
 func (a usageAccess) billingTransactionDaily(ctx context.Context, from, to time.Time) ([]BillingTransactionDaily, error) {
 	rows, err := a.db.QueryContext(ctx, a.rebind(`
-		SELECT occurred_at, currency, kind, gross_minor, fee_minor
+		SELECT occurred_at, currency, kind, gross_minor, fee_minor, net_minor
 		FROM billing_transactions
 		WHERE occurred_at >= ? AND occurred_at <= ?
 		  AND status NOT IN ('failed', 'pending', 'rejected', 'canceled')
@@ -250,9 +256,9 @@ func (a usageAccess) billingTransactionDaily(ctx context.Context, from, to time.
 	type dayKey struct{ day, currency string }
 	byDay := make(map[dayKey]*BillingTransactionDaily)
 	for rows.Next() {
-		var occurred, gross, fee int64
+		var occurred, gross, fee, net int64
 		var currency, kind string
-		if err := rows.Scan(&occurred, &currency, &kind, &gross, &fee); err != nil {
+		if err := rows.Scan(&occurred, &currency, &kind, &gross, &fee, &net); err != nil {
 			return nil, fmt.Errorf("billing transaction: daily scan: %w", err)
 		}
 		day := time.Unix(occurred, 0).UTC().Format("2006-01-02")
@@ -266,7 +272,7 @@ func (a usageAccess) billingTransactionDaily(ctx context.Context, from, to time.
 		switch kind {
 		case "payment":
 			point.GrossMinor += gross
-			point.NetMinor += gross - fee
+			point.NetMinor += net
 			point.Payments++
 		case "refund":
 			point.RefundMinor += gross

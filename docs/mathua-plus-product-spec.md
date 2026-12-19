@@ -1,9 +1,8 @@
 # Mathua Plus product specification
 
-Status: implementation specification for the uncommitted commercial-readiness
-work on `feat/academic-depth-m1`. This document separates what the code does
-today from what is proposed. It is not a pricing page, a legal opinion or an
-offer.
+Status: implementation specification updated 2026-12-19. This document
+separates what the code does today from what is proposed. It is not a pricing
+page, a legal opinion or an offer.
 
 ## Free Mathua
 
@@ -133,6 +132,10 @@ or delete them.
 | Approved contributor | allowed | allowed without a subscription |
 | Revoked contributor | allowed | paid state only, otherwise denied |
 
+Account deletion is refused while a subscription is `active`, `trialing` or
+`past_due`; the learner must cancel first. Cancellation keeps access until the
+paid-through date.
+
 ## User journeys
 
 ### Free learner
@@ -146,7 +149,11 @@ loop is blocked.
 
 A verified provider webhook writes the subscription and entitlement rows. The
 learner opens `/upgrade` to see status, paid-through date and cancellation
-state. A Paddle sandbox checkout can be enabled by an explicit owner flag; no live checkout exists in this build.
+state. Paddle production checkout is live with monthly USD 10 and annual
+USD 84 prices; the adapter also supports sandbox. Checkout returns a hosted
+Paddle URL and a redirect is not proof of payment. Cancellation schedules the
+subscription to end at the next billing period, and the customer portal opens
+Paddle's hosted page for card updates, invoices and receipts.
 
 ### Contributor
 
@@ -163,7 +170,8 @@ is already linked to another Mathua account is never transferred automatically.
 - Course Mapper: uploaded document, extracted JSON, map, topics, diagnostic,
   plan and revisions.
 - Billing: provider customer and subscription ids, status, periods, verified
-  event rows.
+  event rows, and provider-reported payment, refund and chargeback rows with
+  fee and earnings minor units.
 - Contributor: GitHub numeric id, current username, linked Mathua account,
   approval and revocation record, audit rows.
 
@@ -172,17 +180,33 @@ curriculum. See `docs/mathua-plus-provenance.md`.
 
 ## Known limitations
 
-- Billing is sandbox-only. Paddle merchant approval and merchant-of-record terms are not confirmed, and no price is final.
-- The billing adapter is a signed manual webhook, not a live Paddle or Stripe
-  integration.
+- Paddle production checkout is live with one active product at monthly
+  USD 10 and annual USD 84. The adapter supports sandbox and production;
+  `checkout_available` and `prices_approved` are computed from configuration
+  and environment.
+- Final Terms, Privacy and Refund legal wording awaits owner and counsel.
+  Tax, merchant-of-record terms, Nigerian payout confirmation and the
+  support/refund/chargeback runbook are pending written confirmation.
+- Reconciliation is an operator command,
+  `mathua admin reconcile-paddle-transactions [--apply]`, dry-run by default;
+  there is no automatic scheduled reconciliation job. Provider-paid revenue in
+  `billing_transactions` is distinct from allocated per-user costs.
+- No automatic dunning exists beyond Paddle, and no proration or plan change
+  flow is implemented.
 - Readiness is a dashboard over Course Mapper data; it is not a standalone
   prediction product.
 - Course Mapper extraction is deterministic and lexical. OCR is detected and
-  reported but not performed.
+  reported rather than performed as a supported feature; production images do
+  not bundle server-side OCR. The public upgrade page claims scanned textbooks
+  up to 64 MB with automatic OCR; that copy is inconsistent with the implemented
+  and packaged behavior and must be corrected or backed by an explicit feature
+  decision. This specification does not claim OCR support.
+- Content licensing and provenance clearance remains pending external counsel.
 - Admin contributor operations have an API and audit trail but no polished
   admin screen in this change set.
-- Legal review, provider merchant approval and product-owner price approval
-  remain external gates.
+- Final legal review, tax and merchant-of-record confirmation, Nigerian payout
+  confirmation and product-owner resolution of the OCR copy remain external
+  gates.
 
 ## Acceptance criteria
 
@@ -190,6 +214,8 @@ curriculum. See `docs/mathua-plus-provenance.md`.
 - No free learning route is wrapped in a premium capability.
 - A client cannot grant itself a plan or contributor status.
 - A duplicate or stale webhook cannot change state twice.
+- Account deletion is refused while a subscription is active, trialing or
+  past_due, and succeeds after cancellation.
 - Contributor revocation removes the grant but not an independent paid
   subscription.
 - Course Mapper documents remain owner-scoped and deletable.

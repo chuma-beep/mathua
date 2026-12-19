@@ -1,7 +1,13 @@
 # Controlled launch checklist
 
-Status: engineering evidence for the current uncommitted tree. Nothing here is a
-deployment, a production approval or a payment approval.
+> Historical release-candidate snapshot. This file records the
+> `feat/academic-depth-m1` release candidate and deployed build version 739 from
+> November 2026. It is not the current state. As of 2026-12-19 Paddle production
+> is live and checkout is enabled; see `docs/mathua-paddle-integration.md` and
+> `docs/mathua-plus-commercial-readiness.md` for current state.
+
+Status: historical snapshot marked on 2026-12-19. Nothing here is a current
+deployment, production approval or payment approval.
 
 ## Release candidate
 
@@ -15,12 +21,12 @@ deployment, a production approval or a payment approval.
 
 ## Differences to expect
 
-The current tree adds the Plus entitlement, billing and contributor schema, the
-Paddle sandbox adapter, the upgrade and policy pages, the skip link, the
-contributor admin page and the documentation. The deployed build predates all of
-it and serves a stale 3,015-concept corpus while this tree has 3,030.
+The snapshot tree added the Plus entitlement, billing and contributor schema,
+the Paddle sandbox adapter, the upgrade and policy pages, the skip link, the
+contributor admin page and the documentation. The deployed build predated all of
+it and served a stale 3,015-concept corpus while this snapshot tree has 3,030.
 
-## Required environment
+## Required environment at the time of this snapshot
 
 New variables, all documented in `.env.example`:
 
@@ -31,15 +37,19 @@ New variables, all documented in `.env.example`:
 - `PADDLE_PRICE_MONTHLY`, `PADDLE_PRICE_ANNUAL` (sandbox price ids)
 - Existing `JWT_SECRET`, database URL, Litestream R2 variables.
 
-No live Paddle credential is present. Checkout stays disabled unless
-`MATHUA_BILLING_CHECKOUT_ENABLED=true` and Paddle is fully configured in
-sandbox. Do not set it in production for this release.
+At the time of this snapshot no live Paddle credential was present. The snapshot
+instruction was to keep checkout disabled unless
+`MATHUA_BILLING_CHECKOUT_ENABLED=true` and Paddle was fully configured in
+sandbox. That instruction is historical: Paddle production is now live with a
+live credential and production checkout enabled.
 
 ## Database
 
 - SQLite and PostgreSQL both run the migrations in `internal/storage`.
-- New tables: `billing_subscriptions`, `billing_events`, `contributors`,
-  `contributor_audit`; new columns on `entitlements` and `course_topics`.
+- New tables at the time of this snapshot: `billing_subscriptions`,
+  `billing_events`, `contributors` and `contributor_audit`. New columns were
+  added to `entitlements` and `course_topics`. `billing_transactions` was added
+  later and is not part of this snapshot.
 - Migrations are additive and idempotent. The Postgres suite and the SQLite suite
   pass.
 - Before deploy, take a backup and confirm the restore procedure. The production
@@ -82,7 +92,7 @@ writes one log line for each report and stores nothing.
 4. Add an allowance to the policy for each directive that fires on a page we own.
 5. Change the header to enforcing only after a full day of reports is empty.
 
-## Pre-deploy checklist
+## Pre-deploy checklist at the time of this snapshot
 
 1. Freeze writes or take a fresh backup.
 2. Verify the backup with an isolated restore. This is currently unproven.
@@ -96,11 +106,14 @@ writes one log line for each report and stores nothing.
 8. Keep the old image available until the health check and a real learner
    journey pass.
 
-## Not done
+## Not done at the time of this snapshot
 
 - Production restore proof.
 - Staging deploy and rollback proof.
 - Production migration dry run.
-- Live Paddle credentials, merchant approval and payout confirmation.
-- Legal, tax and refund approval.
+- Live Paddle credentials, merchant approval and payout confirmation. Live
+  credentials and merchant onboarding were completed later. Written payout
+  terms, tax and merchant-of-record confirmation remain pending.
+- Legal, tax and refund approval. Final legal wording and support/refund runbook
+  confirmation remain pending.
 - Full manual screen-reader review and WCAG conformance claim.
