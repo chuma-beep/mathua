@@ -3933,12 +3933,17 @@ func (e *Engine) ApplyGoalResults(studentID string, session *diagnostic.Session)
 		}
 		status := string(mastery.StatusUnseen)
 		weakness := 1.0
-		if att.Correct && att.Fast {
+		if att.Correct && att.Fast && !att.Retried {
 			status = string(mastery.StatusPracticing)
 			weakness = 0.1
-		} else if att.Correct {
+		} else if att.Correct && !att.Retried {
 			status = string(mastery.StatusLearning)
 			weakness = 0.3
+		} else if att.Correct && att.Retried {
+			// A corrected retry is still placement, never mastery, but it is
+			// weaker evidence than a first-try correct answer.
+			status = string(mastery.StatusLearning)
+			weakness = 0.45
 		} else {
 			weakness = 0.8
 		}

@@ -103,3 +103,45 @@ func TestDiagnosticSessions_CrossReplicaLockSerializes(t *testing.T) {
 		t.Fatal("second replica did not acquire the lock after release")
 	}
 }
+
+// Retry counters live in dedicated columns so an older replica that rewrites
+// only the original snapshot columns during a rolling deploy cannot erase
+// counters written by a newer replica.
+func TestDiagnosticSessions_RetryBudgetSurvivesOldSnapshotRewrite(t *testing.T) {
+	s := newTestStore(t)
+	stateStore, ok := s.(DiagnosticSessionStateStore)
+	if !ok {
+		t.Fatalf("store %T lacks DiagnosticSessionStateStore", s)
+	}
+	before := []byte(`{"id":"run-retry","state":"probing","retry_total":1}`)
+	if err := stateStore.SaveDiagnosticSessionState("run-retry", "student-1", before, map[string]int{"a": 1}, 1); err != nil {
+		t.Fatalf("save state: %v", err)
+	}
+	// Simulate an older binary rewriting the session payload and original
+	// columns only.
+	after := []byte(`{"id":"run-retry","state":"probing"}`)
+	if err := s.SaveDiagnosticSession("run-retry", "student-1", after); err != nil {
+		t.Fatalf("old save rewrite: %v", err)
+	}
+	state, found, err := stateStore.LoadDiagnosticSessionState("run-retry")
+	if err != nil || !found {
+		t.Fatalf("load state: found=%v err=%v", found, err)
+	}
+	if !bytes.Equal(state.Data, after) {
+		t.Errorf("rewritten data = %s, want %s", state.Data, after)
+	}
+	if state.RetryCounts["a"] != 1 || state.RetryTotal != 1 {
+		t.Errorf("retry budget after old rewrite = %v total=%d", state.RetryCounts, state.RetryTotal)
+	}
+	// A row created by the old writer has empty budget defaults.
+	if err := s.SaveDiagnosticSession("legacy", "student-1", []byte(`{"id":"legacy"}`)); err != nil {
+		t.Fatalf("legacy save: %v", err)
+	}
+	legacy, found, err := stateStore.LoadDiagnosticSessionState("legacy")
+	if err != nil || !found {
+		t.Fatalf("legacy load: found=%v err=%v", found, err)
+	}
+	if len(legacy.RetryCounts) != 0 || legacy.RetryTotal != 0 {
+		t.Errorf("legacy budget = %v total=%d, want empty", legacy.RetryCounts, legacy.RetryTotal)
+	}
+}

@@ -116,6 +116,44 @@ func TestApplyGoalResults_PlacementUnlocksWithoutMastery(t *testing.T) {
 	}
 }
 
+func TestApplyGoalResults_RetriedCorrectIsWeakerThanFirstTry(t *testing.T) {
+	e := testEngine(t)
+	first, err := e.CreateStudent("first-try")
+	if err != nil {
+		t.Fatalf("create first: %v", err)
+	}
+	corrected, err := e.CreateStudent("corrected-try")
+	if err != nil {
+		t.Fatalf("create corrected: %v", err)
+	}
+	if err := e.ApplyGoalResults(first.ID, &diagnostic.Session{
+		StudentID: first.ID,
+		Attempts:  []diagnostic.Attempt{{ConceptID: "a", Correct: true, Fast: true}},
+	}); err != nil {
+		t.Fatalf("apply first: %v", err)
+	}
+	if err := e.ApplyGoalResults(corrected.ID, &diagnostic.Session{
+		StudentID: corrected.ID,
+		Attempts:  []diagnostic.Attempt{{ConceptID: "a", Correct: true, Fast: true, Retried: true}},
+	}); err != nil {
+		t.Fatalf("apply corrected: %v", err)
+	}
+	fp, err := e.repo.GetProgress(first.ID, "a")
+	if err != nil || fp == nil {
+		t.Fatalf("first progress: %v %+v", err, fp)
+	}
+	cp, err := e.repo.GetProgress(corrected.ID, "a")
+	if err != nil || cp == nil {
+		t.Fatalf("corrected progress: %v %+v", err, cp)
+	}
+	if fp.Status != "PRACTICING" || cp.Status != "LEARNING" || cp.WeaknessScore <= fp.WeaknessScore {
+		t.Fatalf("first=%+v corrected=%+v, want weaker corrected evidence", fp, cp)
+	}
+	if fp.Status == "MASTERED" || cp.Status == "MASTERED" {
+		t.Fatal("diagnostic placement wrote mastery")
+	}
+}
+
 // Conditionally completed concepts from the diagnostic report seed reachability
 // as PRACTICING, unlocking their successors at the frontier. A struggle on the
 // successor demotes the provisional prerequisite to LEARNING, which relocks

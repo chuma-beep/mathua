@@ -467,10 +467,12 @@ CREATE TABLE IF NOT EXISTS report_images (
 -- "diagnostic session not found". student_id is indexed because ResetProgress
 -- and account deletion must evict the rows, not just the map entries.
 CREATE TABLE IF NOT EXISTS diagnostic_sessions (
-    id         TEXT PRIMARY KEY,
-    student_id TEXT NOT NULL DEFAULT '',
-    data       BLOB NOT NULL,
-    updated_at INTEGER NOT NULL
+    id           TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL DEFAULT '',
+    data         BLOB NOT NULL,
+    updated_at   INTEGER NOT NULL,
+    retry_counts TEXT NOT NULL DEFAULT '{}',
+    retry_total  INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS idx_diagnostic_sessions_student ON diagnostic_sessions(student_id);
