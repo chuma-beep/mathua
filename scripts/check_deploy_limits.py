@@ -49,9 +49,9 @@ def main() -> int:
 
     config = FLY_CONFIG.read_text()
     workflow = CI_WORKFLOW.read_text()
-    max_web = env_int("MATHUA_MAX_WEB_REPLICAS", 4)
+    max_web = env_int("MATHUA_MAX_WEB_REPLICAS", 16)
     max_worker = env_int("MATHUA_MAX_WORKER_REPLICAS", 1)
-    max_connections = env_int("MATHUA_DB_CONNECTION_BUDGET", 100)
+    max_connections = env_int("MATHUA_DB_CONNECTION_BUDGET", 400)
     max_open = toml_int(config, "MATHUA_DB_MAX_OPEN", 20)
 
     counts = scale_counts(workflow)

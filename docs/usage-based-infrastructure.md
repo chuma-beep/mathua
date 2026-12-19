@@ -4,15 +4,15 @@ Status: metering, resource policies, cost reporting and protection are
 implemented and deployed to production. Provider billing imports and
 provider-native spending alerts remain explicit operator actions.
 
-## Deployment state, verified 2026-12-18
+## Deployment state, verified 2026-12-19
 
 | Component | State |
 |---|---|
-| Fly production `mathua` | `ams`, 2 web `performance-2x` 4 GB with autostop and minimum 1 running, 1 worker `shared-cpu-2x` 2 GB |
+| Fly production `mathua` | `ams`, 16 web `performance-2x` 4 GB machines configured as an on-demand ceiling with autostop and minimum 1 running, 1 worker `shared-cpu-2x` 2 GB |
 | Fly SymPy | `mathua-sympy`, `ams`, 1 `performance-2x` 4 GB machine |
 | Fly staging | `mathua-staging`, `fra`, 1 web `performance-2x` 4 GB and 1 worker |
 | Neon | PostgreSQL 18, Launch plan, production and staging branches |
-| Neon compute | Both endpoints `0.25` to `8` CU, `pooler_enabled = false`, `suspend_timeout_seconds = 0` |
+| Neon compute | Both production and staging endpoints `0.25` to `8` CU max, `pooler_enabled = false`, `suspend_timeout_seconds = 0` |
 | Database pool | 20 open and 5 idle per process in production; SQLite uses 8 open connections |
 | Background work | Worker process drains outbox, warms leaderboard, generates and delivers notifications and runs extraction jobs |
 | AI | Shared provider chain with per-identity and global daily request caps; BYOK records estimated spend |
@@ -22,7 +22,13 @@ Fixed costs are dominated by always-running Fly machines, especially the
 duplicate staging topology. Variable costs are Neon compute and transfer, AI
 tokens, SymPy and extraction CPU, R2 storage and operations, Redis commands,
 email and external integration calls. The earlier list-price estimate of about
-$380 to $450 per month is an estimate, not a provider invoice.
+$380 to $450 per month is an estimate, not a provider invoice. At the full
+16-web-machine ceiling if all machines ran continuously, the list-price rate
+card would be about $1,056 per month for web machines; the full production
+compute ceiling with 8 Neon CU running continuously adds about $701 per month,
+plus $79 for worker and SymPy before storage, AI and egress. The autostop
+configuration keeps the idle floor near one web machine and minimum Neon
+compute instead of that full ceiling.
 
 ## Metering design
 
@@ -191,8 +197,8 @@ workflow run fails without writing if the Neon API key is missing or revoked.
   flag and a metric. It does not block ordinary learning.
 - Existing request timeouts, grading deadline, load shedding, database pool
   limits and graceful shutdown remain in force.
-- `scripts/check_deploy_limits.py` runs before deploy and rejects more than four
-  web replicas, more than one worker or a database connection budget above 100.
+- `scripts/check_deploy_limits.py` runs before deploy and rejects more than 16
+  web replicas, more than one worker or a database connection budget above 400.
   The ceilings are configurable with `MATHUA_MAX_WEB_REPLICAS`,
   `MATHUA_MAX_WORKER_REPLICAS` and `MATHUA_DB_CONNECTION_BUDGET`.
 
@@ -200,13 +206,13 @@ workflow run fails without writing if the Neon API key is missing or revoked.
 
 Applied to production through `deploy/fly.scale.toml` and the deploy guard:
 
-- Production web: 2 replicas, up to 4 allowed by the guard, with
+- Production web: 16 configured machines as the on-demand ceiling, with
   `auto_stop_machines = "stop"`, `auto_start_machines = true` and
   `min_machines_running = 1`.
 - Production worker: 1 replica. SymPy: 1 machine until cold-start behavior is
   measured.
-- `scripts/check_deploy_limits.py` rejects more than four web replicas, more
-  than one worker or a database connection budget above 100 unless its ceilings
+- `scripts/check_deploy_limits.py` rejects more than 16 web replicas, more
+  than one worker or a database connection budget above 400 unless its ceilings
   are raised.
 
 Staging validation completed:
@@ -226,7 +232,11 @@ Staging validation completed:
 Still pending before changing production defaults:
 
 - Neon production: evaluate `0.25` to `4` CU with scale-to-zero enabled before
-  applying it. Current range is `0.25` to `8` CU.
+  applying a smaller cap. Current range is `0.25` to `8` CU max. On the Launch
+  plan, the API rejected `0.25` to `16` CU with `max - min must be <= 8 CU`.
+  Reaching the measured 16 CU requires raising the minimum to 8 CU (about $701
+  per month at the list-price rate card if continuously active) or changing
+  the plan; no production Neon change was made.
 - Test transaction pooling in staging before enabling it in production. Keep
   the Go pool at 20 open and 5 idle per process until the connection budget
   shows a need for a change.
@@ -242,10 +252,13 @@ cost estimation, storage and cost report endpoints and deployment ceilings.
 Load tests run only against staging. Record requests per second, p50, p95 and
 p99 latency, error rate, Neon compute and connections, memory and estimated
 cost per test. `docs/capacity-plan.md` records a staging measurement at 100,000
-simulated users using 16 web replicas and 16 Neon compute units. Production
-still runs 2 web replicas and the `0.25` to `8` CU Neon range, so production
-does not claim that capacity until it is scaled to the measured configuration
-with explicit approval.
+simulated users using 16 web replicas and 16 Neon compute units. Production is
+configured with a 16-web-machine on-demand ceiling and the current `0.25` to
+`8` Neon CU max with minimum 1 web machine. The staging measurement ran all 16
+machines and fixed 16 CU rather than a cold simultaneous wake-up, and
+production cannot set a `0.25` minimum with a 16 CU maximum on the Launch plan.
+Production therefore still does not claim that capacity until a controlled
+on-demand cold-start load test is recorded with an approved Neon configuration.
 
 ## Rollout and rollback
 
@@ -310,7 +323,11 @@ Rollback:
   imported.
 - Fly autostop is observed in production with one web machine stopped while the
   other serves traffic. Staging manual-stop autostart was measured at 7.88
-  seconds; controlled concurrency wake-up under load still needs measurement
-  before more aggressive production scaling.
+  seconds. Production now has 16 web machines configured as an on-demand
+  ceiling with minimum 1 running; controlled simultaneous wake-up and load
+  behavior for all 16 still needs measurement before claiming 100,000-user
+  capacity. Neon remains `0.25` to `8` CU max on the Launch plan, below the 16
+  CU measured staging ceiling. A $50 organization spend alert is
+  notification-only and does not cap scale-out cost.
 - The in-process abuse tracker and slow-request guard are per replica. Shared
   Redis counters can replace them if staging shows a need.
