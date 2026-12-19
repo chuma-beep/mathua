@@ -72,3 +72,34 @@ func TestDiagnosticSessions_EmptyIDIsRefused(t *testing.T) {
 		t.Error("saving a session without an id was accepted")
 	}
 }
+
+func TestDiagnosticSessions_CrossReplicaLockSerializes(t *testing.T) {
+	s := newTestStore(t)
+	locker, ok := s.(DiagnosticSessionLocker)
+	if !ok {
+		t.Fatalf("store %T lacks DiagnosticSessionLocker", s)
+	}
+	unlock, err := locker.LockDiagnosticSession(t.Context(), "run-lock")
+	if err != nil {
+		t.Fatalf("first lock: %v", err)
+	}
+	acquired := make(chan struct{})
+	go func() {
+		unlock2, lockErr := locker.LockDiagnosticSession(t.Context(), "run-lock")
+		if lockErr == nil {
+			unlock2()
+			close(acquired)
+		}
+	}()
+	select {
+	case <-acquired:
+		t.Fatal("second replica acquired the same session lock before the first released it")
+	case <-time.After(50 * time.Millisecond):
+	}
+	unlock()
+	select {
+	case <-acquired:
+	case <-time.After(2 * time.Second):
+		t.Fatal("second replica did not acquire the lock after release")
+	}
+}
