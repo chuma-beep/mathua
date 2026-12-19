@@ -1,7 +1,7 @@
 # Mathua Plus privacy and retention
 
-Status: implemented controls plus a retention proposal. Not a legal opinion and
-not a claim of GDPR, NDPR or other compliance.
+Status: implemented controls plus a retention proposal updated 2026-12-19. Not
+a legal opinion and not a claim of GDPR, NDPR or other compliance.
 
 ## Data classes
 
@@ -14,8 +14,9 @@ not a claim of GDPR, NDPR or other compliance.
 | Plan and revisions | `course_plans`, items, revisions | schedule and history | map delete, account delete |
 | Learner corrections | `course_topics` | preserve the learner's review | map/document/account delete |
 | Contributor record | `contributors`, `contributor_audit` | access evidence and audit | account deletion detaches and revokes; record kept for audit |
-| Billing subscription | `billing_subscriptions` | entitlement source and paid-through date | account delete removes |
-| Billing events | `billing_events` | idempotency and audit | account delete does not delete provider event history yet |
+| Billing subscription | `billing_subscriptions` | entitlement source and paid-through date | account deletion is refused while `active`, `trialing` or `past_due`; after cancellation, account delete removes the subscription row |
+| Billing events | `billing_events` | idempotency and audit | retained after account deletion for dispute and audit; no automatic deletion job |
+| Billing transactions | `billing_transactions` | provider-reported payments, refunds, chargebacks, fees and earnings | retained after account deletion for financial audit and disputes; no automatic deletion job |
 | Product events | `product_events` | first-party product analytics | account delete removes |
 | Session and auth | existing tables | sign-in and security | existing account delete |
 
@@ -30,9 +31,15 @@ not a claim of GDPR, NDPR or other compliance.
   diagnostic references.
 - Map deletion removes the map and derived rows while keeping the uploaded
   document.
-- Account deletion removes learning data and entitlement/subscription rows. It
-  detaches and revokes a contributor record instead of deleting the audit
-  evidence.
+- Account deletion is refused with 409 while a subscription is `active`,
+  `trialing` or `past_due`; the learner must cancel first. After cancellation,
+  account deletion removes learning data, entitlement rows and the subscription
+  row. It detaches and revokes a contributor record instead of deleting the
+  audit evidence.
+- `billing_events` and `billing_transactions` are retained after account
+  deletion for dispute handling and financial audit. `billing_transactions`
+  stores provider transaction ids, amounts, provider fee and earnings, status
+  and timestamps, with no card data and no raw provider payload.
 - Uploaded text is not written to application logs or product events.
 - No OCR service receives an uploaded document. Course Mapper AI assistance is
   off unless the operator enables AI.
@@ -62,6 +69,7 @@ implemented as an automatic job in this build.
 | Diagnostic result | until map deletion or account deletion | bound to the map |
 | Billing subscription | 7 years after account closure or as tax law requires | financial record |
 | Billing events | 7 years, or provider/audit requirement | dispute and reconciliation |
+| Billing transactions | 7 years, or tax/provider requirement | payment, refund and chargeback audit |
 | Contributor record and audit | life of the programme plus 7 years | evidence of a grant and revocation |
 | Product events | 24 months | product reporting, not learner history |
 | Application logs | 30 days | incident response, no document content |
@@ -72,9 +80,9 @@ delete partial data.
 
 ## Open policy questions
 
-- Does keeping billing event history after account deletion conflict with the
-  deletion promise? A tax or dispute obligation may require it; counsel must
-  decide.
+- Does keeping billing event and billing transaction history after account
+  deletion conflict with the deletion promise? A tax or dispute obligation may
+  require it; counsel must decide.
 - Does keeping contributor identity after account deletion require a separate
   notice and a lawful basis?
 - Should a learner be able to export extracted text before deletion?
@@ -88,6 +96,6 @@ delete partial data.
 - Backups must be encrypted and access-controlled. A restore test is required
   before launch.
 - Support must never ask for a full card number or a password.
-- Incident response must preserve `billing_events` and `contributor_audit`
-  while limiting access to uploaded documents.
+- Incident response must preserve `billing_events`, `billing_transactions` and
+  `contributor_audit` while limiting access to uploaded documents.
 - Secret rotation is documented in `docs/mathua-paddle-integration.md`.

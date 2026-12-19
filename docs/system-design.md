@@ -672,16 +672,27 @@ immutable numeric GitHub id, and the username is display data only.
 
 Billing is provider-independent. `internal/billing` owns the subscription state machine;
 `internal/storage` applies a verified event, the subscription row and the entitlement row
-in one transaction. The Paddle adapter under `internal/billing/paddle` is sandbox-only and
-disabled unless `MATHUA_BILLING_CHECKOUT_ENABLED` is set. It verifies the
-`Paddle-Signature` HMAC over the raw body, deduplicates by `event_id`, rejects stale
-events and maps subscription, transaction and adjustment events onto the same state
-machine. Production checkout is not enabled in this tree.
+in one transaction. The Paddle adapter under `internal/billing/paddle` supports both sandbox
+and production and is live in production with one active product. The production prices are
+USD 10 monthly and USD 84 annual, and the production configuration rejects a sandbox key. It
+verifies the `Paddle-Signature` HMAC over the raw body, deduplicates by `event_id`, rejects
+stale events and maps subscription, transaction and adjustment events onto the same state
+machine. Only approved adjustments revoke access; `chargeback_reverse` restores a stored
+paid period, and `subscription.updated` with a scheduled cancellation records `CancelAt`
+without ending access early. The adapter also mints customer portal sessions and schedules
+cancellation at the next billing period. `checkout_available` requires a configured adapter
+and `MATHUA_BILLING_CHECKOUT_ENABLED`; `prices_approved` requires available production
+checkout. Provider-reported payments, refunds and
+chargebacks are recorded in `billing_transactions` with integer minor units and provider fee
+and earnings; the operator command `mathua admin reconcile-paddle-transactions [--apply]`
+imports completed payments idempotently, dry-run by default. Reconciliation is not automatic
+and no automatic dunning or proration exists.
 
 The commercial tables are `entitlements`, `billing_subscriptions`, `billing_events`,
-`contributors` and `contributor_audit`. Course Mapper adds seven owner-scoped tables, and
-MCP plus the global AI ecosystem add `personal_access_tokens`, `ai_connections`,
-`ai_routing_prefs` and `ai_usage_events`. All are included in the 79-table count.
+`billing_transactions`, `contributors` and `contributor_audit`. Course Mapper adds seven
+owner-scoped tables, and MCP plus the global AI ecosystem add `personal_access_tokens`,
+`ai_connections`, `ai_routing_prefs` and `ai_usage_events`. All are included in the
+87-table count.
 
 ## 13. Production Operations and Backup
 

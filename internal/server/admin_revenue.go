@@ -161,7 +161,7 @@ func (s *Server) handleAdminBillingRevenue(w http.ResponseWriter, r *http.Reques
 		Range:         map[string]any{"from": from.Format(time.RFC3339), "to": now.Format(time.RFC3339), "days": days},
 		PreviousRange: map[string]any{"from": previousFrom.Format(time.RFC3339), "to": previousTo.Format(time.RFC3339), "days": days},
 		Labels: map[string]string{
-			"actual_provider_reported": "Payments, refunds and chargebacks recorded from verified provider webhooks or operator imports. No card data is stored.",
+			"actual_provider_reported": "Payments, refunds and chargebacks recorded from verified provider webhooks, operator imports or reconciliation. Net uses provider earnings after provider fees and tax. No card data is stored.",
 			"estimated_mrr":            "Active and trialing subscriptions multiplied by the configured price list. This is an estimate, not collected cash.",
 			"daily_series":             "One point per UTC day and currency. Zero days are filled for currencies with activity in the selected range.",
 			"previous_period":          "The immediately preceding window of the same length, used only for period-over-period comparison.",

@@ -285,15 +285,21 @@ func TestParseEventMapsTransactionAndAdjustment(t *testing.T) {
 // A created subscription must carry the status the provider sent. Forcing every
 // non-trial state to active granted access to paused and canceled subscriptions.
 func TestParseTransactionRecordExtractsPaymentAndRefund(t *testing.T) {
-	tx := []byte(`{"event_id":"evt_tx","event_type":"transaction.completed","occurred_at":"2026-12-18T10:00:00Z","data":{"id":"txn_1","status":"completed","customer_id":"ctm_1","subscription_id":"sub_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"billed_at":"2026-12-18T09:59:00Z","details":{"totals":{"total":"10.00","grand_total":"10.00"}}}}`)
+	tx := []byte(`{"event_id":"evt_tx","event_type":"transaction.completed","occurred_at":"2026-12-18T10:00:00Z","data":{"id":"txn_1","status":"completed","customer_id":"ctm_1","subscription_id":"sub_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"billed_at":"2026-12-18T09:59:00Z","details":{"totals":{"subtotal":"1000","tax":"150","total":"1150","grand_total":"1150","fee":"108","earnings":"892"}}}}`)
 	rec, ok, err := ParseTransactionRecord(tx)
 	if err != nil || !ok {
 		t.Fatalf("payment parse: ok=%v err=%v", ok, err)
 	}
-	if rec.Kind != "payment" || rec.GrossMinor != 1000 || rec.Currency != "USD" || rec.StudentID != "stu_1" || rec.ProviderTransactionID != "txn_1" {
+	if rec.Kind != "payment" || rec.GrossMinor != 1150 || rec.FeeMinor != 108 || rec.NetMinor != 892 ||
+		rec.Currency != "USD" || rec.StudentID != "stu_1" || rec.ProviderTransactionID != "txn_1" {
 		t.Fatalf("payment record = %+v", rec)
 	}
-	adj := []byte(`{"event_id":"evt_adj","event_type":"adjustment.created","data":{"id":"adj_1","action":"refund","status":"approved","transaction_id":"txn_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"totals":{"total":"2.50"}}}`)
+	zero := []byte(`{"event_id":"evt_zero","event_type":"transaction.completed","occurred_at":"2026-12-18T10:00:00Z","data":{"id":"txn_zero","status":"completed","currency_code":"USD","details":{"totals":{"subtotal":"930","discount":"930","total":"0","grand_total":"0","fee":"0","earnings":"0"}}}}`)
+	rec, ok, err = ParseTransactionRecord(zero)
+	if err != nil || !ok || rec.GrossMinor != 0 || rec.FeeMinor != 0 || rec.NetMinor != 0 {
+		t.Fatalf("zero-value payment record = %+v ok=%v err=%v", rec, ok, err)
+	}
+	adj := []byte(`{"event_id":"evt_adj","event_type":"adjustment.created","data":{"id":"adj_1","action":"refund","status":"approved","transaction_id":"txn_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"totals":{"total":"250"}}}`)
 	rec, ok, err = ParseTransactionRecord(adj)
 	if err != nil || !ok || rec.Kind != "refund" || rec.GrossMinor != 250 || rec.ProviderTransactionID != "txn_1" {
 		t.Fatalf("refund record = %+v ok=%v err=%v", rec, ok, err)
@@ -305,6 +311,68 @@ func TestParseTransactionRecordExtractsPaymentAndRefund(t *testing.T) {
 	sub := []byte(`{"event_id":"evt_sub","event_type":"subscription.activated","data":{"id":"sub_1"}}`)
 	if _, ok, err := ParseTransactionRecord(sub); err != nil || ok {
 		t.Fatalf("subscription event should not be a payment: ok=%v err=%v", ok, err)
+	}
+}
+
+func TestCompletedTransactionsPaginatesAndMapsMinorUnits(t *testing.T) {
+	var (
+		pages int
+		ts    *httptest.Server
+	)
+	ts = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		pages++
+		if r.Method != http.MethodGet || r.URL.Path != "/transactions" || r.URL.Query().Get("status") != "completed" {
+			t.Errorf("unexpected request %s %s", r.Method, r.URL.String())
+		}
+		if r.Header.Get("Authorization") != "Bearer pdl_sdbx_test" {
+			t.Errorf("missing auth header")
+		}
+		if pages == 1 {
+			next := ts.URL + "/transactions?status=completed&per_page=100&after=cursor_2"
+			_, _ = w.Write([]byte(`{"data":[{"id":"txn_1","status":"completed","customer_id":"ctm_1","subscription_id":"sub_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"billed_at":"2026-12-15T22:43:21Z","details":{"totals":{"total":"1150","grand_total":"1150","fee":"108","earnings":"892"}}}],"meta":{"pagination":{"next":"` + next + `"}}}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"data":[{"id":"txn_2","status":"completed","currency_code":"USD","details":{"totals":{"total":"0","grand_total":"0","fee":"0","earnings":"0"}}}],"meta":{"pagination":{}}}`))
+	}))
+	defer ts.Close()
+	c := New(Config{APIKey: "pdl_sdbx_test", Environment: "sandbox", BaseURL: ts.URL})
+	records, err := c.CompletedTransactions(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pages != 2 || len(records) != 2 {
+		t.Fatalf("pages=%d records=%+v", pages, records)
+	}
+	if records[0].ProviderTransactionID != "txn_1" || records[0].GrossMinor != 1150 ||
+		records[0].FeeMinor != 108 || records[0].NetMinor != 892 || records[0].Status != "completed" {
+		t.Fatalf("first record = %+v", records[0])
+	}
+	if records[1].ProviderTransactionID != "txn_2" || records[1].GrossMinor != 0 || records[1].NetMinor != 0 {
+		t.Fatalf("second record = %+v", records[1])
+	}
+}
+
+func TestParseTransactionEntityFromAPIRecord(t *testing.T) {
+	raw := []byte(`{"id":"txn_api_1","status":"completed","customer_id":"ctm_1","subscription_id":"sub_1","currency_code":"USD","custom_data":{"student_id":"stu_1"},"billed_at":"2026-12-16T17:10:52Z","details":{"totals":{"total":"1000","grand_total":"1000","fee":"100","earnings":"747"}}}`)
+	rec, ok, err := ParseTransactionEntity(raw)
+	if err != nil || !ok {
+		t.Fatalf("parse entity: ok=%v err=%v", ok, err)
+	}
+	if rec.ProviderTransactionID != "txn_api_1" || rec.GrossMinor != 1000 ||
+		rec.FeeMinor != 100 || rec.NetMinor != 747 || rec.StudentID != "stu_1" ||
+		rec.SubscriptionID != "sub_1" {
+		t.Fatalf("entity record = %+v", rec)
+	}
+}
+
+func TestCompletedTransactionsRejectsForeignPaginationURL(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"data":[],"meta":{"pagination":{"next":"https://evil.example/transactions?after=x"}}}`))
+	}))
+	defer ts.Close()
+	c := New(Config{APIKey: "pdl_sdbx_test", Environment: "sandbox", BaseURL: ts.URL})
+	if _, err := c.CompletedTransactions(t.Context()); err == nil {
+		t.Fatal("foreign pagination URL was followed")
 	}
 }
 

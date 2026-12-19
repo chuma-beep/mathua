@@ -861,6 +861,10 @@ CREATE INDEX IF NOT EXISTS idx_billing_transactions_student_time
     ON billing_transactions(student_id, occurred_at);
 CREATE INDEX IF NOT EXISTS idx_billing_transactions_currency_time
     ON billing_transactions(currency, occurred_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_billing_transactions_provider_payment
+    ON billing_transactions(provider, provider_transaction_id)
+    WHERE kind = 'payment' AND provider_transaction_id <> ''
+      AND status NOT IN ('failed', 'pending', 'rejected', 'canceled');
 
 -- Contributor registry. A record is keyed by immutable numeric GitHub id,
 -- verified email or both, never a username. student_id is deliberately not a

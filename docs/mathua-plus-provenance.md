@@ -1,7 +1,7 @@
 # Mathua Plus provenance and content boundaries
 
-Status: internal provenance review. This is not legal clearance. External counsel
-approval remains pending.
+Status: internal provenance review updated 2026-12-19. This is not legal
+clearance. External counsel approval remains pending.
 
 ## The boundary that matters
 
@@ -11,7 +11,7 @@ the question bank or the answer keys.
 
 | Plus surface | Lesson prose | Question text | Answer keys | Concept labels and DAG | Learner data | New original content | Third-party reproduction |
 |---|---|---|---|---|---|---|---|
-| Reasoning Lab | no | no | no | yes | attempts | 24 exercises | none |
+| Reasoning Lab | no | no | no | yes | attempts | 150 exercises | none |
 | Readiness and Retention | no | no | no | yes | mastery, review, map, plan | reports derived from learner data | none |
 | Course Mapper | no | no | no | yes | uploaded document, corrections, diagnostic, plan | extraction and mapping output | the learner's own upload, processed privately |
 
@@ -55,7 +55,7 @@ the application. `THIRD_PARTY_NOTICES.md` records the removal.
 
 ### Reasoning Lab
 
-The 24 exercises are original. Each records the classical result it is built
+The 150 exercises are original. Each records the classical result it is built
 on, not a copied passage. The catalogue validation checks concept and knowledge
 point alignment, dependency soundness and answer-key uniqueness. An independent
 human editorial review is still required before launch.
