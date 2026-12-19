@@ -83,6 +83,30 @@ func TestAddDecimalAcceptsFractionOverHundred(t *testing.T) {
 	}
 }
 
+// Reports 561-564: the pipe-and-drain branch reused the "spend 1/a then 1/b
+// of what remains" formula, expecting (a-1)(b-1)/(ab). The drain removes 1/b
+// of the 1/a that is present, so (b-1)/(ab) is left.
+func TestWordMultiStepPipeDrainAnswer(t *testing.T) {
+	g := &fracBridgeGen{kind: "word_multi_step"}
+	re := regexp.MustCompile(`A pipe fills 1/(\d+) of a pool, a drain empties 1/(\d+) of what is present`)
+	for i := 0; i < 300; i++ {
+		p := g.Generate(generator.GeneratorContext{KPOrdinal: 3})
+		m := re.FindStringSubmatch(p.Question)
+		if m == nil {
+			t.Fatalf("unexpected pipe-and-drain question: %q", p.Question)
+		}
+		a, _ := strconv.Atoi(m[1])
+		b, _ := strconv.Atoi(m[2])
+		want := fracValue(b-1, a*b)
+		if p.Answer != want {
+			t.Fatalf("%q answered %s, want %s", p.Question, p.Answer, want)
+		}
+		if !strings.Contains(p.Explanation, want) {
+			t.Fatalf("explanation %q does not state %s", p.Explanation, want)
+		}
+	}
+}
+
 // Reports 454 and 460: 57/100 and 1 were marked wrong because the generator
 // counted every fraction above 1/2 instead of every fraction above 3/4.
 func TestFractionEstimateCountsCloserToOne(t *testing.T) {
