@@ -1,0 +1,46 @@
+name: Neon usage import
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neon-usage-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24.22.1'
+      - name: Install Neon CLI
+        run: npm install --global neon@9.15.5
+      - name: Ensure psql is available
+        run: command -v psql >/dev/null || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Import daily Neon consumption
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_ORG_ID: org-steep-snow-84283711
+          NEON_PROJECT_ID: wispy-dew-74896361
+        run: |
+          from="$(date -u -d '7 days ago' +%F)"
+          to="$(date -u +%F)"
+          python3 scripts/import_neon_usage.py \
+            --from "$from" \
+            --to "$to" \
+            --branch production \
+            --target-project-id wispy-dew-74896361 \
+            --apply
